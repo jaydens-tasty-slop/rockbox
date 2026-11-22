@@ -460,13 +460,12 @@ static void ui_run_request(char *path)
         return;
     }
     if (!strncmp(path, "@browse:", 8)) {
-        /* the file browser opens on this file next time: Files starts from
+        /* Files opens on this file next time: it starts from
          * browse_last_folder (root_menu.c), as onplay's Show in Files sets
-         * it. Only an open browser selects it now: with none open,
-         * set_current_file() would have the next browser enter the file
-         * (tree.c out_of_tree), playing it */
-        if (tree_get_context()->is_browsing)
-            set_current_file(path + 8);
+         * it. Callers leave any browser first. Not set_current_file(): with
+         * no browser open it has the next one enter the file (tree.c
+         * out_of_tree, playing it), and an open one takes its list's
+         * selection back on every pass */
         strmemccpy(global_status.browse_last_folder, path + 8,
                    sizeof global_status.browse_last_folder);
         return;
@@ -1126,7 +1125,7 @@ static bool sh_cfg(char *arg)
 
 static bool sh_browse(char *arg)
 {
-    /* browse PATH: select PATH in the file browser (UI thread) */
+    /* browse PATH: Files opens on PATH next (UI thread) */
     ui_run_post("@browse:%s", arg);
     return true;
 }
