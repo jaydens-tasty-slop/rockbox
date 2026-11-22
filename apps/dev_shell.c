@@ -460,8 +460,11 @@ static void ui_run_request(char *path)
         return;
     }
     if (!strncmp(path, "@browse:", 8)) {
-        /* the file browser opens on this file next time (tree.c) */
+        /* the file browser opens on this file next time: Files starts from
+         * browse_last_folder (root_menu.c), as onplay's Show in Files sets it */
         set_current_file(path + 8);
+        strmemccpy(global_status.browse_last_folder, path + 8,
+                   sizeof global_status.browse_last_folder);
         return;
     }
     if (!strcmp(path, "@wps")) {
