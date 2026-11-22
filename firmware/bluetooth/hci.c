@@ -551,8 +551,8 @@ static void page_failed(uint8_t status)
     struct bt_link *l = &bt->link;
     /* a device that did not answer (auto-connect at power-on, the menu)
      * is paged a few times more, through the re-page timer, unless that
-     * is already paging it (YP3 gate torture bt-onoff 727: one page
-     * timeout and no link for 25 s) */
+     * is already paging it (one page timeout once left a headset
+     * unconnected for 25 s) */
     bool retry = (l->flags & LF_OUTGOING) && status != ERR_CONN_EXISTS &&
                  !bt->repages;
     bt_addr_t addr = l->addr;
