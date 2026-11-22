@@ -461,8 +461,12 @@ static void ui_run_request(char *path)
     }
     if (!strncmp(path, "@browse:", 8)) {
         /* the file browser opens on this file next time: Files starts from
-         * browse_last_folder (root_menu.c), as onplay's Show in Files sets it */
-        set_current_file(path + 8);
+         * browse_last_folder (root_menu.c), as onplay's Show in Files sets
+         * it. Only an open browser selects it now: with none open,
+         * set_current_file() would have the next browser enter the file
+         * (tree.c out_of_tree), playing it */
+        if (tree_get_context()->is_browsing)
+            set_current_file(path + 8);
         strmemccpy(global_status.browse_last_folder, path + 8,
                    sizeof global_status.browse_last_folder);
         return;
