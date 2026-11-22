@@ -98,6 +98,9 @@ enum {
     T_REPAGE,               /* page the device whose link was lost */
     T_ANNOUNCE,             /* post the audio state again: unacknowledged */
     T_RESTART,              /* restart the controller: it kept a link */
+#ifdef BT_SCAN_REWRITE
+    T_RESCAN,               /* write the page scan again (BT_SCAN_REWRITE) */
+#endif
 #ifdef HAVE_BLUETOOTH_HID
     T_HID,                  /* the input device's channels are not up */
 #endif
@@ -366,6 +369,9 @@ void hci_power_off(void);           /* disconnect: we are powering off */
 void hci_secure(void);
 void hci_sec_timer(void);
 void hci_repage_timer(void);
+#ifdef BT_SCAN_REWRITE
+void hci_rescan_timer(void);
+#endif
 void hci_restart_timer(void);
 bool hci_rx_flow(const uint8_t *p, size_t len);  /* driver context */
 /* Send the len-byte L2CAP payload at buf + BT_HDR on channel cid */

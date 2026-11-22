@@ -372,7 +372,21 @@ static void set_connectable(bool on)
 {
     uint8_t p = on ? SCAN_ENABLE_PAGE : SCAN_ENABLE_NONE;
     hci_cmd(OP_WRITE_SCAN_ENABLE, &p, 1);
+#ifdef BT_SCAN_REWRITE
+    bt_timer(T_RESCAN, on ? BT_SCAN_REWRITE : 0);
+#endif
 }
+
+#ifdef BT_SCAN_REWRITE
+/* T_RESCAN: page scan once more, the controller settled (the timers run
+ * once it is up); a link that came up meanwhile stays the only one */
+void hci_rescan_timer(void)
+{
+    uint8_t p = SCAN_ENABLE_PAGE;
+    if (bt->link.state == LINK_NONE)
+        hci_cmd(OP_WRITE_SCAN_ENABLE, &p, 1);
+}
+#endif
 
 /* Controller set-up, one command per Command Complete (init_complete) */
 static void init_next(void)

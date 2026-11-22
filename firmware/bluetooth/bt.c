@@ -171,6 +171,11 @@ static void run_timers(void)
         case T_RESTART:
             hci_restart_timer();
             break;
+#ifdef BT_SCAN_REWRITE
+        case T_RESCAN:
+            hci_rescan_timer();
+            break;
+#endif
 #ifdef HAVE_BLUETOOTH_HID
         case T_HID:
             hid_timer();
