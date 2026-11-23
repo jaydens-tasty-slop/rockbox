@@ -172,9 +172,12 @@ extern volatile uint8_t yp3_pmu_events30;
                                            content unknown */
 
 /* 0x47: bit 4 requests a battery voltage conversion (set it, wait, read
- * PMU_REG_BATTERY, clear it). Bit 0 is charger config
- * set before Rockbox runs; other bits unknown. */
+ * PMU_REG_BATTERY, clear it). Bit 0 turns the measurement on, in an
+ * earlier write than bit 4 (set together, nothing converts). A PMU that
+ * lost power (a flat cell, a power switch off) starts with it clear and
+ * reads 0. Other bits unknown. */
 #define PMU_REG_47              0x47
+#define PMU47_MEASURE_ON        0x01
 #define PMU47_BATTERY_MEASURE   0x10
 
 #endif

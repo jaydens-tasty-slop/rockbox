@@ -496,7 +496,8 @@ static void charge_guard(int mv)
 }
 
 /* Request a conversion with PMU[0x47] bit 4, read the 7-bit result from
- * PMU[0x2e] (constants above). */
+ * PMU[0x2e] (constants above). Bit 0 stays set: the charge guard depends on
+ * a real reading after the PMU lost power. */
 int _battery_voltage(void)
 {
     static int last_mv = BATTERY_MV_INITIAL;
@@ -505,6 +506,8 @@ int _battery_voltage(void)
     if (!pmu_lock_wait())
         return last_mv;
     if (yp3_pmu_read(PMU_REG_47, PMU_POLLS, &ctl) &&
+        ((ctl & PMU47_MEASURE_ON) ||
+         yp3_pmu_write(PMU_REG_47, ctl |= PMU47_MEASURE_ON, PMU_POLLS)) &&
         yp3_pmu_write(PMU_REG_47, ctl | PMU47_BATTERY_MEASURE, PMU_POLLS)) {
         /* conversion time: 2 ms read stale data, 20 ms works;
          * +1 tick so at least 20 ms pass */
