@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
-/* YP3 LCD: 128x160 GC9106 panel on the SL6801 LCD controller. The
+/* YP3 LCD: 128x160 panel on the SL6801 LCD controller: a GC9106 on the
+ * YP3, an ST7735-type panel on the power-switch boards (board-yp3.h). The
  * framebuffer is byte-swapped RGB565 (the controller shifts out the low byte
  * first, the panel wants the high byte first), so updates DMA it unchanged
  * into the controller FIFO. Cold init sends the panel's init command
@@ -14,6 +15,7 @@
 #include "lcd-yp3.h"
 #include "dev-yp3.h"
 #include "gpio-yp3.h"
+#include "board-yp3.h"
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -78,8 +80,9 @@
 #define LCD_CTRL_DATA \
     (LCD_CTRL_START | LCD_CTRL_WRITE | LCD_CTRL_NO_COMMAND)
 
-/* ---- GC9106 panel commands ----------------------------------------------
+/* ---- panel commands -----------------------------------------------------
  * Standard MIPI DCS commands. */
+#define DCS_SOFT_RESET  0x01u
 #define DCS_SLEEP_IN    0x10u
 #define DCS_SLEEP_OUT   0x11u   /* panel needs 120 ms before the next sleep */
 #define DCS_INVERT_OFF  0x20u
@@ -95,9 +98,9 @@
                                    RGB/BGR) */
 #define DCS_PIXEL_FORMAT 0x3au  /* data 0x05 = 16 bits/pixel */
 #define DCS_TEAR_SCANLINE 0x44u
-/* MADCTL 0xc0: row and column order reversed (DCS bits MY|MX), i.e. the
- * image turned 180 degrees. */
-#define MADCTL_FINAL    0xc0u
+/* MADCTL: row and column order reversed (DCS bits MY|MX), i.e. the image
+ * turned 180 degrees; the switch boards' panels also take BGR order. */
+#define MADCTL_FINAL    (yp3_board_switch() ? 0xc8u : 0xc0u)
 /* GalaxyCore commands. GC9106 datasheet: FEh/EFh = "Inter Register
  * Enable 1/2". `fe fe ef` is sent at the start of the init (standard
  * DCS commands such as 21/36/3a and 10/11 still follow, so it is not a
@@ -134,10 +137,10 @@
 #define COUNTER_TICKS_PER_MS 1000u
 #define PUSH_POLLS      10000u   /* status polls in the pixel push */
 
-/* The 128x160 image sits at column 2, row 1 of the panel's memory, so
- * window coordinates are shifted by these. */
-#define COLUMN_OFFSET   2u
-#define ROW_OFFSET      1u
+/* On the YP3 the 128x160 image sits at column 2, row 1 of the panel's
+ * memory, so window coordinates are shifted by these. */
+#define COLUMN_OFFSET   (yp3_board_switch() ? 0u : 2u)
+#define ROW_OFFSET      (yp3_board_switch() ? 0u : 1u)
 
 /* Panel timing (Rockbox ticks). */
 #define PANEL_SLEEP_SETTLE (HZ * 12 / 100) /* 120 ms around sleep in/out */
@@ -313,7 +316,8 @@ static const uint32_t lcd_pins[] = {
 struct command_data {
     uint8_t command;
     uint8_t length;
-    uint8_t bytes[14];
+    uint8_t bytes[16];
+    uint8_t wait_ms;            /* after the command and its data */
 };
 
 /* GC9106 init table, sent after `fe fe ef` (panel_init); values from stock
@@ -322,20 +326,77 @@ struct command_data {
  * are GalaxyCore vendor registers; their roles are not documented here
  * (f0/f1 have the shape of gamma curves). */
 static const struct command_data init_data[] = {
-    {0xaf, 1, {0x80}},
-    {0xb3, 1, {0x03}},
-    {0xb6, 1, {0x11}},
-    {0xac, 1, {0x1a}},
-    {0xa3, 1, {0x11}},
-    {DCS_MADCTL, 1, {0xd0}},        /* MY|MX|ML; replaced by MADCTL_FINAL */
-    {DCS_PIXEL_FORMAT, 1, {0x05}},  /* 16 bits/pixel (RGB565) */
-    {0xb4, 1, {0x21}},
+    {0xaf, 1, {0x80}, 0},
+    {0xb3, 1, {0x03}, 0},
+    {0xb6, 1, {0x11}, 0},
+    {0xac, 1, {0x1a}, 0},
+    {0xa3, 1, {0x11}, 0},
+    {DCS_MADCTL, 1, {0xd0}, 0},        /* MY|MX|ML; replaced by MADCTL_FINAL */
+    {DCS_PIXEL_FORMAT, 1, {0x05}, 0},  /* 16 bits/pixel (RGB565) */
+    {0xb4, 1, {0x21}, 0},
     {0xf0, 14, {0x31,0x4c,0x24,0x58,0xa8,0x26,0x28,
-                 0x00,0x2c,0x0c,0x0c,0x15,0x15,0x0f}},
+                 0x00,0x2c,0x0c,0x0c,0x15,0x15,0x0f}, 0},
     {0xf1, 14, {0x0e,0x2d,0x24,0x3e,0x99,0x12,0x13,
-                 0x00,0x0a,0x0d,0x0d,0x14,0x13,0x0f}},
-    {DCS_TEAR_ON, 1, {0x00}},       /* mode 0 */
-    {DCS_TEAR_SCANLINE, 1, {0x00}},
+                 0x00,0x0a,0x0d,0x0d,0x14,0x13,0x0f}, 0},
+    {DCS_TEAR_ON, 1, {0x00}, 0},       /* mode 0 */
+    {DCS_TEAR_SCANLINE, 1, {0x00}, 0},
+};
+
+/* The switch boards' ST7735-type panels: DCS plus the panel's frame-rate,
+ * power and gamma registers (b1..c5, e0/e1; the YP3-A's also f0/f4).
+ * Values and waits from stock firmware. */
+static const struct command_data init_yp3s[] = {
+    {DCS_SOFT_RESET, 0, {0}, 120},
+    {DCS_SLEEP_OUT, 0, {0}, 240},
+    {0xb1, 3, {0x05, 0x3c, 0x3c}, 0},
+    {0xb4, 1, {0x02}, 0},
+    {0xb4, 1, {0x03}, 0},
+    {0xc0, 3, {0x28, 0x08, 0x84}, 0},
+    {0xc1, 1, {0xc0}, 0},
+    {0xc2, 2, {0x0d, 0x00}, 0},
+    {0xc3, 2, {0x8d, 0x2a}, 0},
+    {0xc4, 2, {0x8d, 0xee}, 0},
+    {0xc5, 1, {0x16}, 0},
+    {0xe0, 16, {0x04,0x22,0x07,0x0a,0x2e,0x30,0x25,0x2a,
+                0x28,0x26,0x2e,0x3a,0x00,0x01,0x03,0x13}, 0},
+    {0xe1, 16, {0x04,0x16,0x06,0x0d,0x2d,0x26,0x23,0x27,
+                0x27,0x25,0x2d,0x3b,0x00,0x01,0x04,0x13}, 0},
+    {DCS_PIXEL_FORMAT, 1, {0x05}, 0},   /* 16 bits/pixel (RGB565) */
+    {DCS_DISPLAY_ON, 0, {0}, 0},
+    {DCS_MADCTL, 1, {0xc8}, 0},
+    {DCS_COLUMN_SET, 4, {0x00, 0x00, 0x00, LCD_WIDTH - 1}, 0},
+    {DCS_ROW_SET, 4, {0x00, 0x00, 0x00, LCD_HEIGHT - 1}, 0},
+    {DCS_MEMORY_WRITE, 0, {0}, 0},
+    {DCS_MADCTL, 1, {0xc8}, 0},
+};
+
+static const struct command_data init_yp3a[] = {
+    {DCS_SOFT_RESET, 0, {0}, 120},
+    {DCS_SLEEP_OUT, 0, {0}, 240},
+    {0xf0, 1, {0x11}, 0},
+    {0xf4, 3, {0xca, 0x78, 0x64}, 0},
+    {0xb1, 3, {0x01, 0x08, 0x05}, 0},
+    {0xb2, 3, {0x01, 0x08, 0x05}, 0},
+    {0xb3, 6, {0x01, 0x08, 0x05, 0x01, 0x08, 0x05}, 0},
+    {0xb4, 1, {0x02}, 0},
+    {0xb4, 1, {0x03}, 0},
+    {0xc0, 3, {0x28, 0x08, 0x04}, 0},
+    {0xc1, 1, {0xc0}, 0},
+    {0xc2, 2, {0x0d, 0x00}, 0},
+    {0xc3, 2, {0x8d, 0x2a}, 0},
+    {0xc4, 2, {0x8d, 0xee}, 0},
+    {0xc5, 1, {0x07}, 0},
+    {0xe0, 16, {0x04,0x22,0x07,0x0a,0x2e,0x30,0x25,0x2a,
+                0x28,0x26,0x2e,0x3a,0x00,0x01,0x03,0x13}, 0},
+    {0xe1, 16, {0x04,0x16,0x06,0x0d,0x2d,0x26,0x23,0x27,
+                0x27,0x25,0x2d,0x3b,0x00,0x01,0x04,0x13}, 0},
+    {DCS_PIXEL_FORMAT, 1, {0x05}, 0},
+    {DCS_DISPLAY_ON, 0, {0}, 0},
+    {DCS_MADCTL, 1, {0xc8}, 0},
+    {DCS_COLUMN_SET, 4, {0x00, 0x00, 0x00, LCD_WIDTH - 1}, 0},
+    {DCS_ROW_SET, 4, {0x00, 0x00, 0x00, LCD_HEIGHT - 1}, 0},
+    {DCS_MEMORY_WRITE, 0, {0}, 200},
+    {DCS_MADCTL, 1, {0xc8}, 0},
 };
 
 /* Progress of the tail reordering in lcd_command()/lcd_data(). */
@@ -510,18 +571,32 @@ static int panel_init(struct cold_ctx *c)
     return 0;
 }
 
+static int send_table(const struct command_data *t, unsigned n)
+{
+    for (unsigned i = 0; i < n; ++i) {
+        if (lcd_command_raw(t[i].command)) return 1;
+        for (unsigned j = 0; j < t[i].length; ++j)
+            if (lcd_data_raw(t[i].bytes[j])) return 1;
+        if (t[i].wait_ms && delay_units(t[i].wait_ms)) return 1;
+    }
+    return 0;
+}
+#define TABLE(t) (t), sizeof(t) / sizeof((t)[0])
+
 /* Reset pulse and the full init table: from any panel state. */
 static int panel_restart(struct cold_ctx *c)
 {
-    /* Panel reset pulse (low = reset): high 10, low 10, high 50 ms, then
-     * the init. */
+    /* Panel reset pulse (low = reset): high 10, low 10, high 50 ms (the
+     * YP3-A 120 ms), then the init. */
     yp3_pin_write(PIN_OWNER_LCD, PIN_LCD_RESET, true);
     if (delay_units(10)) return 1;
     yp3_pin_write(PIN_OWNER_LCD, PIN_LCD_RESET, false);
     if (delay_units(10)) return 1;
     yp3_pin_write(PIN_OWNER_LCD, PIN_LCD_RESET, true);
-    if (delay_units(50)) return 1;
+    if (delay_units(yp3_board() == YP3_BOARD_YP3A ? 120 : 50)) return 1;
 
+    if (yp3_board() == YP3_BOARD_YP3A) return send_table(TABLE(init_yp3a));
+    if (yp3_board() == YP3_BOARD_YP3S) return send_table(TABLE(init_yp3s));
     if (panel_init(c)) return 1;
     /* Final standalone 36=c0 orientation. */
     if (lcd_command_raw(DCS_MADCTL) || lcd_data_raw(MADCTL_FINAL)) return 1;
@@ -609,6 +684,13 @@ void lcd_init_device(void)
 
 static bool lcd_inverted;       /* lcd_set_invert_display, kept for wakes */
 
+/* The YP3's panel shows RGB565 values as themselves with inversion on, the
+ * switch boards' panels with it off. */
+static uint32_t invert_command(bool inverted)
+{
+    return inverted == yp3_board_switch() ? DCS_INVERT_ON : DCS_INVERT_OFF;
+}
+
 #ifdef HAVE_LCD_ENABLE
 /* Off (lcd_sleep, a while after the backlight went off): display off and
  * asleep; on (backlight on): awake with the current frame, then the
@@ -623,9 +705,12 @@ static bool lcd_inverted;       /* lcd_set_invert_display, kept for wakes */
 static bool lcd_on = true;
 static long lcd_slept_tick;
 
-/* One command after `fe ef` (inter register enable 1/2), then `fe ff`. */
+/* Sleep in/out. GC9106: one command after `fe ef` (inter register enable
+ * 1/2), then `fe ff`; the switch boards' panels take it plainly. */
 static int panel_page_command(uint8_t command)
 {
+    if (yp3_board_switch())
+        return push_command(command);
     return push_command(GC_INTER_REG_EN1) || push_command(GC_INTER_REG_EN2) ||
            push_command(command) ||
            push_command(GC_INTER_REG_EN1) || push_command(GC_CMD_FF);
@@ -648,7 +733,7 @@ void lcd_enable(bool on)
             err = dma_setup();
         }
         err = err || panel_page_command(DCS_SLEEP_OUT) ||
-              push_command(lcd_inverted ? DCS_INVERT_OFF : DCS_INVERT_ON);
+              push_command(invert_command(lcd_inverted));
         if (!err) {
             sleep(PANEL_SLEEP_SETTLE + 1);
             err = push_rows((const fb_data *)lcd_framebuffer_default.fb_ptr,
@@ -739,7 +824,7 @@ void lcd_update(void)
 #endif
 }
 
-/* The panel inverts in hardware: INVON (0x21) is normal here.
+/* The YP3's panel inverts in hardware: INVON (0x21) is normal there.
  * While the panel sleeps (controller clock gated) the setting waits for
  * the wake. */
 void lcd_set_invert_display(bool yesno)
@@ -752,7 +837,7 @@ void lcd_set_invert_display(bool yesno)
 #ifdef HAVE_LCD_ENABLE
         lcd_on &&
 #endif
-        push_command(yesno ? DCS_INVERT_OFF : DCS_INVERT_ON))
+        push_command(invert_command(yesno)))
         lcd_state = LCD_FAILED;
     if (lock)
         mutex_unlock(&lcd_mtx);

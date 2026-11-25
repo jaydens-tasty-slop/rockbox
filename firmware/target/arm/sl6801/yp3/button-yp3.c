@@ -16,21 +16,42 @@
 #include "pmu-yp3.h"
 #include "dev-yp3.h"
 #include "mmio-sl6801.h"
+#include "board-yp3.h"
 
 #define SETTLE_TICKS      1000u   /* 1 ms of the 1 MHz counter */
 
-/* Key ladder levels on ADC channel 1 (12-bit sample; idle reads high). */
-#define LADDER_DOWN_BELOW 0x5c0u       /* < : Down */
-#define LADDER_UP_BELOW   0xc90u       /* < : Up */
-#define LADDER_NONE_BELOW 0xd00u       /* < : no key */
-#define LADDER_SD_BELOW   0xf50u       /* < : SD-detect level (unverified) */
-/* Key ids the ladder levels map to. */
-#define KEY_ID_NONE       0x00u
-#define KEY_ID_UP         0x25u
-#define KEY_ID_SD_DETECT  0x38u        /* not a button */
-#define KEY_ID_LEFT       0x42u
-#define KEY_ID_RIGHT      0x43u
-#define KEY_ID_DOWN       0x45u
+/* Key ladder on ADC channel 1 (12-bit sample; idle reads high): a sample
+ * below `below` and at or above the previous band's gives `buttons`. */
+struct ladder_band {
+    uint16_t below;
+    uint16_t buttons;
+};
+
+/* YP3: Up and Down; Left/Right are on GPIO3.12. 0xd00..0xf50 is a level
+ * of unverified meaning (an SD detect?), not a button. */
+static const struct ladder_band ladder_yp3[] = {
+    {0x5c0, BUTTON_DOWN}, {0xc90, BUTTON_UP},
+};
+/* YP3-S (band edges from stock firmware; levels measured: Left 0x01c,
+ * Right 0x446, Down 0x7a7, Up 0x999, idle 0xff0). */
+static const struct ladder_band ladder_yp3s[] = {
+    {0x150, BUTTON_LEFT}, {0x250, 0}, {0x5a0, BUTTON_RIGHT},
+    {0x850, BUTTON_DOWN}, {0xb90, BUTTON_UP},
+};
+/* YP3-A (band edges from stock firmware; levels measured: Right 0x001,
+ * Left 0x3a3, Up 0x7de..0x820, Down 0xaa2, idle 0xff4). Up+Left has a
+ * level of its own, 0x2f2..0x313 (Home), split off the bottom of Left's
+ * band; Down+Left (0x354..0x392) reads as Left, chords with Right as Right. */
+static const struct ladder_band ladder_yp3a[] = {
+    {0x050, BUTTON_RIGHT}, {0x250, 0}, {0x330, BUTTON_UP | BUTTON_LEFT},
+    {0x410, BUTTON_LEFT}, {0x6a0, 0}, {0x860, BUTTON_UP}, {0x900, 0},
+    {0xb10, BUTTON_DOWN},
+};
+
+/* Left/Right on GPIO3.12 (YP3 only): */
+#define GPIO_LR_NONE      0x00u
+#define GPIO_LR_LEFT      0x42u
+#define GPIO_LR_RIGHT     0x43u
 
 /* Debounce: a new state is accepted on the DEBOUNCE_SCANS-th consecutive
  * scan that sees it (the first sighting counts 1). */
@@ -56,7 +77,8 @@
 
 static bool buttons_ready;
 static uint32_t stable_buttons, pending_buttons;
-static uint8_t pending_count, scan_phase, adc_id, gpio_id;
+static uint8_t pending_count, scan_phase, gpio_id;
+static uint32_t ladder_buttons;
 static uint64_t settle_started;
 static volatile uint32_t published_buttons;
 static volatile uint32_t center_buttons;
@@ -67,13 +89,24 @@ static volatile bool center_pending;
 static uint8_t center_tap;        /* ticks left of a latched tap */
 
 
-KEYS_ICODE static uint8_t adc_key_id(uint32_t raw)
+#define LADDER(t) (t), sizeof(t) / sizeof((t)[0])
+KEYS_ICODE static uint32_t ladder_band_buttons(uint32_t raw,
+                                               const struct ladder_band *t,
+                                               unsigned n)
 {
-    if (raw < LADDER_DOWN_BELOW) return KEY_ID_DOWN;
-    if (raw < LADDER_UP_BELOW)   return KEY_ID_UP;
-    if (raw < LADDER_NONE_BELOW) return KEY_ID_NONE;
-    if (raw < LADDER_SD_BELOW)   return KEY_ID_SD_DETECT;
-    return KEY_ID_NONE;
+    for (unsigned i = 0; i < n; ++i)
+        if (raw < t[i].below)
+            return t[i].buttons;
+    return 0;
+}
+
+KEYS_ICODE static uint32_t ladder_decode(uint32_t raw)
+{
+    switch (yp3_board()) {
+    case YP3_BOARD_YP3S: return ladder_band_buttons(raw, LADDER(ladder_yp3s));
+    case YP3_BOARD_YP3A: return ladder_band_buttons(raw, LADDER(ladder_yp3a));
+    default:             return ladder_band_buttons(raw, LADDER(ladder_yp3));
+    }
 }
 
 /* Centre key (GPIO2.2): pin mux, IRQ pad and mask, clearing a stale
@@ -325,11 +358,9 @@ static void center_init(void)
 
 KEYS_ICODE static uint32_t map_scan(void)
 {
-    uint32_t v = 0;
-    if (adc_id == KEY_ID_DOWN) v |= BUTTON_DOWN;
-    if (adc_id == KEY_ID_UP) v |= BUTTON_UP;
-    if (gpio_id == KEY_ID_LEFT) v |= BUTTON_LEFT;
-    if (gpio_id == KEY_ID_RIGHT) v |= BUTTON_RIGHT;
+    uint32_t v = ladder_buttons;
+    if (gpio_id == GPIO_LR_LEFT) v |= BUTTON_LEFT;
+    if (gpio_id == GPIO_LR_RIGHT) v |= BUTTON_RIGHT;
     return v;
 }
 
@@ -368,7 +399,7 @@ KEYS_ICODE static void discard_scan(void)
     stable_buttons = 0;
     pending_buttons = 0;
     pending_count = 0;
-    adc_id = gpio_id = 0;
+    ladder_buttons = gpio_id = 0;
     scan_phase = 0;
     published_buttons = 0;
 }
@@ -384,7 +415,11 @@ KEYS_ICODE static void scan_tick(void)
     }
     switch (scan_phase) {
     case 0:
-        adc_id = adc_key_id(REG(ADC_KEY_SAMPLE));
+        ladder_buttons = ladder_decode(REG(ADC_KEY_SAMPLE));
+        if (yp3_board_switch()) {       /* no keys on GPIO3.12 */
+            finish_scan();
+            break;
+        }
         yp3_pin_config(PIN_OWNER_KEYS, PIN_KEY_LR_PULLUP);
         if (!sl6801_counter64(&settle_started))
             return;
@@ -394,7 +429,7 @@ KEYS_ICODE static void scan_tick(void)
         if (!sl6801_counter64(&now) || now - settle_started < SETTLE_TICKS)
             return;
         if (!(REG(PIN_KEY_LR_INPUT) & PIN_KEY_LR_BIT)) {
-            gpio_id = KEY_ID_RIGHT;     /* low with the pull-up */
+            gpio_id = GPIO_LR_RIGHT;    /* low with the pull-up */
             finish_scan();
             break;
         }
@@ -407,8 +442,8 @@ KEYS_ICODE static void scan_tick(void)
         if (!sl6801_counter64(&now) || now - settle_started < SETTLE_TICKS)
             return;
         /* high with the pull-down */
-        gpio_id = (REG(PIN_KEY_LR_INPUT) & PIN_KEY_LR_BIT) ? KEY_ID_LEFT
-                                                         : KEY_ID_NONE;
+        gpio_id = (REG(PIN_KEY_LR_INPUT) & PIN_KEY_LR_BIT) ? GPIO_LR_LEFT
+                                                         : GPIO_LR_NONE;
         finish_scan();
         break;
     }
@@ -439,9 +474,9 @@ KEYS_ICODE int button_read_device(void)
         same_ticks = (state && state == last_state) ? same_ticks + 1 : 0;
         last_state = state;
         if (same_ticks == 5 * HZ)
-            dev_log("keys: 0x%lx held 5 s (adc %02x gpio %02x raw %03lx "
+            dev_log("keys: 0x%lx held 5 s (ladder %02lx gpio %02x raw %03lx "
                         "centre rdy %d pend %d)", (unsigned long)state,
-                        adc_id, gpio_id,
+                        (unsigned long)ladder_buttons, gpio_id,
                         (unsigned long)(REG(ADC_KEY_SAMPLE) & 0xfff),
                         center_ready, center_pending);
         /* Select down 1.5 s without the PMU's long-press flag (a real
