@@ -317,7 +317,15 @@ static void core_voltage_init(void)
 #define P_DC                     (PMU_BASE + 0xdc)
 #define P_E0                     (PMU_BASE + 0xe0)
 #define P_E4                     (PMU_BASE + 0xe4)
-#define SLOW_CLOCK_POLLS         20000u     /* 1 us apart */
+#define SLOW_CLOCK_POLLS         40000u     /* 1 us apart */
+/* P+0x80 starts the PMU's count of its slow oscillator (F-0240): a 0-to-1
+ * edge of bit 31 counts over bits 29:20 periods (1023, ~19 ms) and P+0x84
+ * then holds the rate; bit 31 reads 0 again when it's done (measured). A
+ * power cut leaves P+0x84 at its nominal 32768 Hz, so without the count
+ * the calendar and the sequencer timing run 1.64x fast (YP3-S). */
+#define P_80                     (PMU_BASE + 0x80)
+#define P_80_START               (1u << 31)
+#define P_80_COUNT               0xbff00001u
 /* Sequencer step times (us), stored in slow-clock periods next to fixed
  * bits whose roles are unknown. */
 #define P_DC_STEP_US             3000u
@@ -345,10 +353,18 @@ static void trim_bank_on(void)
         REG(CLK_SEL_1B) |= CLK_SEL_ENABLE;
 }
 
+static void slow_clock_count(void)
+{
+    REG(P_80) &= ~P_80_START;
+    REG(P_80) = P_80_COUNT;
+}
+
 /* F-0043: sequencer step times from the measured slow-clock rate. */
 static void sequencer_timing(void)
 {
     uint32_t hz = 0;
+    for (uint32_t i = 0; i < SLOW_CLOCK_POLLS && (REG(P_80) & P_80_START); i++)
+        wait_us(1);
     for (uint32_t i = 0; i < SLOW_CLOCK_POLLS && !(hz = REG(PMU_PORT_SLOW_CLOCK)); i++)
         wait_us(1);
     if (!hz)
@@ -367,6 +383,7 @@ static void yp3_board_setup(void)
     if (!yp3_pmu_try_lock())
         return;
     int irq = disable_irq_save();
+    slow_clock_count();     /* the set-up's waits overlap the count */
     yp3_pmu_write(PMU_REG_2F, 0, PMU_POLLS);
     yp3_pmu_write(PMU_REG_MASK19, PMU_MASK19_BOOT, PMU_POLLS);
     yp3_pmu_write(PMU_REG_MASK1A, PMU_MASK1A_BOOT, PMU_POLLS);
@@ -567,8 +584,6 @@ void system_exception_wait(void)
 #define CLK_SEL_DIV_POLLS        10000u
 #define CLK_REG_FC               0x400800fcu
 #define P_60                     (PMU_BASE + 0x60)
-#define P_80                     (PMU_BASE + 0x80)
-#define P_80_OFF                 0xbff00001u
 #define P_B0                     (PMU_BASE + 0xb0)
 #define P_B8                     (PMU_BASE + 0xb8)
 #define P_D0                     (PMU_BASE + 0xd0)
@@ -631,8 +646,7 @@ static void yp3_pmu_off_arm(void)
         REG(NVIC_ICER_BASE + 4 * i) = 0xffffffffu;
         REG(NVIC_ICPR_BASE + 4 * i) = 0xffffffffu;
     }
-    REG(P_80) &= ~(1u << 31);
-    REG(P_80) = P_80_OFF;
+    slow_clock_count();
     yp3_pmu_read(PMU_REG_21, PMU_POLLS, &a);
     uint32_t b = (a & 0xe7u) | 4u;
     REG(P_B0) = ((uint32_t)(a | 3u) << 8) | 0x21u;

@@ -2,9 +2,9 @@
 /* SL6801 calendar RTC in the PMU block (aligned 32-bit loads/stores). It
  * survives watchdog resets and a power-off followed by a key power-on. It
  * counts an internal ~53.7 kHz oscillator, which the PMU
- * measures against the crystal (P+0x84, Hz, read-only); once the board
- * set-up has run that reads ~0xd1dd and the calendar counts real seconds
- * (2026-11-01). Before it, it read 0x8000 and the calendar ran ~1.63x fast.
+ * measures against the crystal (P+0x84, Hz, read-only) when the board
+ * set-up starts its count; then that reads ~0xd1dd and the calendar counts
+ * real seconds. Unmeasured (0x8000) the calendar runs ~1.64x fast.
  *   0x40085004: day[4:0] month[11:8] year-2000[22:16] leap year[24]
  *   0x40085008: sec[5:0] min[13:8] hour[20:16] weekday[26:24] (Sunday = 0)
  */

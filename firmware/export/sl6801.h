@@ -247,7 +247,8 @@
  * bridge). Named by offset: roles are not
  * established beyond what is said. */
 /* P+0x84: the PMU's measurement of its slow internal oscillator against the
- * crystal, in Hz, read-only; 0 until measured (rtc-yp3.c). */
+ * crystal, in Hz, read-only; the nominal 0x8000 after a power cut until a
+ * count has run (P+0x80, power-yp3.c; rtc-yp3.c). */
 #define PMU_PORT_SLOW_CLOCK     (PMU_BASE + 0x84)
 /* P+0x98: core LDO control and voltage selector (fields in
  * power-yp3.c). */
