@@ -110,8 +110,14 @@ extern volatile uint8_t yp3_pmu_events30;
 #define PMU_REG_RESET           0x20
 #define PMU20_RESET_REQUEST     0x80
 /* The value in normal boots, written at boot (bits 3:0 and 5; roles
- * unknown); early recovery refuses to arm on anything else. */
+ * unknown). */
 #define PMU20_NORMAL            0x2f
+/* A PMU that lost power (a flat cell, the slide switch of the YP3-S and
+ * YP3-A) comes up with PMU[0x20] = 0x3c and PMU[0x00] bits 7:6 = 1 (0x48;
+ * measured); the board set-up writes the running values. Early recovery
+ * arms on these or the normal ones, nothing else. */
+#define PMU20_POWER_UP          0x3c
+#define PMU00_STATE_POWER_UP    0x40
 
 /* 0x21: read for the power-off sequence; 0x22: cleared at boot. Roles
  * unknown. */

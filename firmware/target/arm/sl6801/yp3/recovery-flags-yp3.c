@@ -20,10 +20,12 @@
 #define EARLY __attribute__((section(".init.yp3_early_recovery"), noinline))
 
 /* PMU register values seen in normal boots (PMU23/00/20 = 00|c0 / 08|09 /
- * 2f; registers and bits in pmu-yp3.h). Anything else means an unknown
- * state, and arming is refused.
+ * 2f; registers and bits in pmu-yp3.h), or right after the PMU powered up
+ * (00 = 48|49 with 20 = 3c). Anything else means an unknown state, and
+ * arming is refused.
  * PMU[0x00] is PMU00_BIT3 alone or with PMU00_REASON_BIT0, PMU[0x23] is 0
- * or PMU23_REASON_MASK, and PMU[0x20] is PMU20_NORMAL. */
+ * or PMU23_REASON_MASK, and PMU[0x20] is PMU20_NORMAL; or PMU[0x00] has
+ * PMU00_STATE_POWER_UP too, with PMU[0x20] PMU20_POWER_UP. */
 /* Word for the PMU emergency port (PMU_EMERGENCY, recovery-hw-yp3.S):
  * the working config writes ((PMU[0x20] | 0x80) << 8) | 0x20. Read as
  * value << 8 | PMU index; that layout is inferred, not documented. */
@@ -115,13 +117,18 @@ EARLY int yp3_early_recovery_arm_flags(uint32_t output[EARLY_OUT_WORDS])
         !transfer(&s, PMU_REG_00, 0, &flags00) ||
         !transfer(&s, PMU_REG_RESET, 0, &reset20))
         return 0;
-    uint32_t base00 = flags00;
+    uint32_t base00 = flags00, normal20 = reset20;
+    if ((base00 & PMU00_STATE_MASK) == PMU00_STATE_POWER_UP &&
+        reset20 == PMU20_POWER_UP) {
+        base00 &= ~PMU00_STATE_POWER_UP;
+        normal20 = PMU20_NORMAL;    /* as the board set-up will write it */
+    }
     if ((reason23 != 0 && reason23 != PMU23_REASON_MASK) ||
         (base00 != PMU00_BIT3 &&
          base00 != (PMU00_BIT3 | PMU00_REASON_BIT0)) ||
-        reset20 != PMU20_NORMAL)
+        normal20 != PMU20_NORMAL)
         return 0;
-    output[EARLY_OUT_RESET_BYTE] = reset20 | PMU20_RESET_REQUEST;
+    output[EARLY_OUT_RESET_BYTE] = normal20 | PMU20_RESET_REQUEST;
 #ifdef YP3_WATCHDOG_POWEROFF
     /* Clear any reason left set, PMU[0x23] first (as
      * pmu_clear_recovery_reason in power-yp3.c), so a partial clear never leaves 6; each
