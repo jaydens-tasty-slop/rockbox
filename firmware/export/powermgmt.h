@@ -73,6 +73,9 @@ enum shutdown_type
 {
     SHUTDOWN_POWER_OFF,
     SHUTDOWN_REBOOT,
+#ifdef HAVE_REBOOT_RECOVERY
+    SHUTDOWN_REBOOT_RECOVERY,   /* system_reboot_recovery() */
+#endif
 };
 
 #if CONFIG_CHARGING == CHARGING_TARGET

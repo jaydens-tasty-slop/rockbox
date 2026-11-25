@@ -123,6 +123,9 @@ enum
 #ifdef USB_FIREWIRE_HANDLING
     USB_REQUEST_REBOOT,      /* Event */
 #endif
+#if defined(HAVE_REBOOT_RECOVERY) && defined(HAVE_USBSTACK)
+    USB_REQUEST_RECOVERY,    /* Event - the host asked for recovery mode */
+#endif
     USB_QUIT,                /* Event */
 #if defined(HAVE_USB_CHARGING_ENABLE) && defined(HAVE_USBSTACK)
     USB_CHARGER_UPDATE,      /* Event */

@@ -560,6 +560,22 @@ static void NORETURN_ATTR usb_thread(void)
             break;
 #endif
 
+#if defined(HAVE_REBOOT_RECOVERY) && defined(HAVE_USBSTACK)
+        case USB_REQUEST_RECOVERY:
+            /* let the request's status stage reach the host first */
+            sleep(HZ / 10);
+            /* Threads that acked SYS_USB_CONNECTED wait for the host to let
+             * go of the disk, so the audio stop in shutdown_hw() would never
+             * return; the host has the disk anyway. Otherwise stop audio and
+             * settle storage as for any reboot. Not through SYS_REBOOT: the
+             * apps ignore it while a charger (the host) is attached. */
+            if(exclusive_storage_requested)
+                system_reboot_recovery();
+            else
+                shutdown_hw(SHUTDOWN_REBOOT_RECOVERY);
+            break;
+#endif
+
         /* CHARGING */
 #if defined(HAVE_USB_CHARGING_ENABLE) && defined(HAVE_USBSTACK)
         case USB_CHARGER_UPDATE:

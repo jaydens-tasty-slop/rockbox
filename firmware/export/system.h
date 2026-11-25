@@ -27,6 +27,13 @@
 #include "gcc_extensions.h" /* for LIKELY/UNLIKELY */
 
 extern void system_reboot (void);
+#ifdef HAVE_REBOOT_RECOVERY
+/* Restart into the player's recovery mode (its boot ROM's or bootloader's
+ * USB download mode, where it can be flashed) instead of the firmware; no
+ * cleanup, as system_reboot(). With cleanup:
+ * shutdown_hw(SHUTDOWN_REBOOT_RECOVERY). */
+extern void system_reboot_recovery(void);
+#endif
 /* Called from any UIE handler and panicf - wait for a key and return
  * to reboot system. */
 extern void system_exception_wait(void);

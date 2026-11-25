@@ -555,8 +555,20 @@ static void pmu_clear_recovery_reason(void)
         yp3_pmu_write(PMU_REG_00, v & ~PMU00_REASON_BIT0, PMU_POLLS);
 }
 
-/* PMU reset into the firmware again. */
-void system_reboot(void)
+/* Arm recovery reason 7 for the next start (ROM USB), the inverse of
+ * pmu_clear_recovery_reason(): PMU[0] bit 0 first, so stopping after the
+ * first step leaves reason 1, a normal start, never 6 (SD update). */
+static void pmu_set_recovery_reason(void)
+{
+    uint8_t v;
+    if (yp3_pmu_read(PMU_REG_00, PMU_POLLS, &v) &&
+        yp3_pmu_write(PMU_REG_00, v | PMU00_REASON_BIT0, PMU_POLLS) &&
+        yp3_pmu_read(PMU_REG_REASON, PMU_POLLS, &v))
+        yp3_pmu_write(PMU_REG_REASON, v | PMU23_REASON_MASK, PMU_POLLS);
+}
+
+/* PMU reset into ROM USB (recovery) or into the firmware again. */
+static void __attribute__((noreturn)) pmu_reset(bool recovery)
 {
     uint8_t v;
 #ifdef YP3_WATCHDOG_POWEROFF
@@ -564,10 +576,23 @@ void system_reboot(void)
 #endif
     pmu_lock_final();
     disable_irq();
-    pmu_clear_recovery_reason();
+    if (recovery)
+        pmu_set_recovery_reason();
+    else
+        pmu_clear_recovery_reason();
     if (yp3_pmu_read(PMU_REG_RESET, PMU_POLLS, &v))
         yp3_pmu_write(PMU_REG_RESET, v | PMU20_RESET_REQUEST, PMU_POLLS);
     yp3_recovery_park();          /* reset takes effect; else watchdog */
+}
+
+void system_reboot(void)
+{
+    pmu_reset(false);
+}
+
+void system_reboot_recovery(void)
+{
+    pmu_reset(true);
 }
 
 void system_exception_wait(void)

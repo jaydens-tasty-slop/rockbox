@@ -45,6 +45,9 @@
  * a plain key (button_set_power_hold()), and the main menu offers Shut
  * down instead. */
 #define HAVE_SELECT_POWER_KEY
+/* system_reboot_recovery(): into ROM USB (recovery reason 7); also on the
+ * host's USB request (usb_core.c) */
+#define HAVE_REBOOT_RECOVERY
 #define CONFIG_LCD LCD_YP3
 #define LCD_WIDTH 128
 #define LCD_HEIGHT 160

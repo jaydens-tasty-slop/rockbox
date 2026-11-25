@@ -1145,6 +1145,28 @@ static void request_handler_endpoint(struct usb_ctrlrequest* req, uint8_t* reqda
     }
 }
 
+#ifdef HAVE_REBOOT_RECOVERY
+/* Recovery mode on the host's request: a vendor request to the device,
+ * host to device, no data, with a key no other request carries (bRequest
+ * 'R', wValue "RB", wIndex "RC"). It is acknowledged; the USB thread then
+ * restarts the player (usb.c, USB_REQUEST_RECOVERY). */
+#define USB_REQ_RECOVERY        0x52
+#define USB_RECOVERY_KEY_VALUE  0x5242
+#define USB_RECOVERY_KEY_INDEX  0x5243
+
+static bool recovery_request(struct usb_ctrlrequest* req)
+{
+    if(req->bRequestType != (USB_DIR_OUT | USB_TYPE_VENDOR | USB_RECIP_DEVICE) ||
+       req->bRequest != USB_REQ_RECOVERY ||
+       req->wValue != USB_RECOVERY_KEY_VALUE ||
+       req->wIndex != USB_RECOVERY_KEY_INDEX || req->wLength != 0)
+        return false;
+    usb_core_control_response(USB_CONTROL_ACK, NULL, 0);
+    usb_signal_notify(USB_REQUEST_RECOVERY, 0);
+    return true;
+}
+#endif
+
 /* Handling USB requests starts here */
 static void usb_core_control_request_handler(struct usb_ctrlrequest* req, uint8_t* reqdata, size_t reqdata_size)
 {
@@ -1156,6 +1178,11 @@ static void usb_core_control_request_handler(struct usb_ctrlrequest* req, uint8_
     }
 #endif
     usb_core_init_interfaces();
+
+#ifdef HAVE_REBOOT_RECOVERY
+    if(recovery_request(req))
+        return;
+#endif
 
     switch(req->bRequestType & USB_RECIP_MASK) {
         case USB_RECIP_DEVICE:

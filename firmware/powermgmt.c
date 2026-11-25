@@ -1089,6 +1089,12 @@ void shutdown_hw(enum shutdown_type sd_type)
     case SHUTDOWN_REBOOT:
         system_reboot();
         break;
+
+#ifdef HAVE_REBOOT_RECOVERY
+    case SHUTDOWN_REBOOT_RECOVERY:
+        system_reboot_recovery();
+        break;
+#endif
     }
 }
 
