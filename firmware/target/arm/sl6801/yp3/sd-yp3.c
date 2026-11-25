@@ -732,7 +732,7 @@ static int csd_capacity(const uint32_t csd[4], uint32_t *sectors)
  * CMD13. Fills the card info; performs no data transfer. */
 static int cold_prepare(void)
 {
-    uint32_t response = 0, ocrtry, i, rca, ccs, ocr = 0, csd[4], sectors;
+    uint32_t response = 0, ocrtry, i, rca, ccs, ocr = 0, csd[4], cid[4], sectors;
     int status;
 
     setup_clock_and_pins();
@@ -761,6 +761,8 @@ static int cold_prepare(void)
     ccs = (response >> OCR_CCS_SHIFT) & 1u;
     status = cold_command(2, 0, true, &response);
     if (status) return status;
+    for (i = 0; i < 4u; i++)                /* R2 as for the CSD below */
+        cid[i] = REG(SD_RESP0 + (3u - i) * 4u);
     status = cold_command(3, 0, true, &response);
     if (status) return status;
     rca = response >> RCA_SHIFT;   /* R6: new RCA in bits 31:16 */
@@ -799,8 +801,10 @@ static int cold_prepare(void)
     card_info.ocr = ocr;
     card_info.rca = rca;
     card_info.numblocks = sectors;
-    for (i = 0; i < 4u; i++)
+    for (i = 0; i < 4u; i++) {
         card_info.csd[i] = csd[i];
+        card_info.cid[i] = cid[i];
+    }
     card_info.sd2plus = ((csd[0] >> 30) & 3u) >= CSD_V2;  /* CSD_STRUCTURE */
     return 0;
 }

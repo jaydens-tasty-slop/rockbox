@@ -36,6 +36,8 @@
 #include "core_alloc.h"
 #include "core_alloc_top.h"
 #include "panic.h"
+#include "crc32.h"
+#include "sdmmc.h"
 #include <string.h>
 #ifdef YP3_DEV
 #include <stdio.h>
@@ -1081,13 +1083,43 @@ static void link_hooks_install(void)
  * 0x3ba30. For controller_init().
  * ====================================================================== */
 #define BDADDR_LEN 6
+#define LAP_RESERVED_FIRST  0x9e8b00u   /* the inquiry access codes' LAPs */
+#define LAP_RESERVED_LAST   0x9e8b3fu
+
+/* Without a bt_addr record (the YP3-S's and YP3-A's settings sectors hold
+ * none, and we never write there): one derived from the SD card's CID, so
+ * it stays with the card that holds the link keys. Byte 0 first, as the
+ * record. */
+static bool card_bdaddr(uint8_t a[BDADDR_LEN])
+{
+    const tCardInfo *card = card_get_info(0);
+    if (!card || !(card->cid[0] | card->cid[1] | card->cid[2] | card->cid[3]))
+        return false;
+    uint32_t lo = crc_32r(card->cid, sizeof card->cid, 0xffffffff);
+    uint32_t hi = crc_32r(card->cid, sizeof card->cid, lo);
+    uint32_t lap = lo & 0xffffff;
+    if (lap >= LAP_RESERVED_FIRST && lap <= LAP_RESERVED_LAST)
+        lap ^= 0x800000;
+    a[0] = lap;
+    a[1] = lap >> 8;
+    a[2] = lap >> 16;
+    a[3] = lo >> 24;                    /* UAP */
+    a[4] = hi;                          /* NAP */
+    a[5] = hi >> 8;
+    return true;
+}
 
 static void program_bdaddr(void)
 {
     uint8_t a[BDADDR_LEN];
     if (bt_yp3_psmp_read("bt_addr", a, sizeof a) != BDADDR_LEN) {
-        dev_log("bt ctrl: no bt_addr in PSMP");
-        return;
+        if (!card_bdaddr(a)) {
+            dev_log("bt ctrl: no bt_addr in PSMP, no card CID");
+            return;
+        }
+        dev_log("bt ctrl: no bt_addr in PSMP; from the card: "
+                "%02x:%02x:%02x:%02x:%02x:%02x",
+                a[5], a[4], a[3], a[2], a[1], a[0]);
     }
     struct { uint32_t lo; uint16_t hi; } bd;
     bd.lo = a[0] | (a[1] << 8) | (a[2] << 16) | ((uint32_t)a[3] << 24);
