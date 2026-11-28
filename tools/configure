@@ -629,6 +629,22 @@ mipsr2elcc () {
  gccchoice="9.5.0"
 }
 
+x8664uefcc () {
+ # Freestanding x86-64 code run as a UEFI application. The host compiler is
+ # used; UEFI calls use the MS ABI via __attribute__((ms_abi)).
+ prefixtools "$CROSS_COMPILE"
+ GCCOPTS="$CCOPTS -m64 -march=x86-64 -mno-red-zone -fno-pic -fno-pie"
+ GCCOPTS="$GCCOPTS -mcmodel=small -fno-stack-protector -fno-asynchronous-unwind-tables"
+ GCCOPTS="$GCCOPTS -ffunction-sections -fdata-sections -Wno-parentheses"
+ # The host compiler is not a bare-metal one: keep its own headers (stdint.h,
+ # stdarg.h...) but not the host C library's, and drop the OS macros.
+ GCCOPTS="$GCCOPTS -nostdinc -isystem `${CC} -print-file-name=include` -D_LIBC_LIMITS_H_"
+ GCCOPTS="$GCCOPTS -U__linux__ -U__linux -Ulinux -U__gnu_linux__ -U__unix__ -U__unix -Uunix"
+ GLOBAL_LDOPTS="$GLOBAL_LDOPTS -no-pie -Wl,--build-id=none"
+ GCCOPTIMIZE="-fomit-frame-pointer"
+ endian="little"
+}
+
 arm1176jzlinuxcc () {
  GCCOPTS=`echo $CCOPTS | sed -e s/-ffreestanding// -e s/-nostdlib//`
  # Although the ARM1176JZ-S supports unaligned accesses, those seems to disabled
@@ -1773,6 +1789,9 @@ cat <<EOF
  ==Echo project==
  270) Echo R1 (WIP)       ==Nintendo==          ==Hidizs==
                           290) 3DS (WIP)        302) AP80 Pro Max (WIP)
+
+ ==PC==
+ 310) UEFI x86-64 (WIP)
 EOF
 
   buildfor=`input`;
@@ -4276,6 +4295,30 @@ fi
     t_model="psp"
     ;;
 
+
+   310|uefix64)
+    target_id=134
+    modelname="uefix64"
+    target="UEFI_X64"
+    memory=128
+    x8664uefcc
+    appextra=""
+    plugins="yes"
+    # rockbox.bin is a stripped ELF linked at a fixed address; turn it into
+    # a non-relocatable PE32+ image that firmware loads at that address.
+    USE_ELF="yes"
+    tool="$rootdir/tools/mkuefi.sh "
+    boottool="$rootdir/tools/mkuefi.sh "
+    output="rockbox.efi"
+    bootoutput="bootx64.efi"
+    sysfontbl="16-Terminus"
+    toolset="$genericbitmaptools"
+    bmp2rb_mono="$rootdir/tools/bmp2rb -f 0"
+    bmp2rb_native="$rootdir/tools/bmp2rb -f 4"
+    t_cpu="x86_64"
+    t_manufacturer="uefi"
+    t_model="generic"
+    ;;
 
    *)
     echo "Please select a supported target platform!"

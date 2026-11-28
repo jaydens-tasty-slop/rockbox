@@ -36,6 +36,12 @@
 #endif
 #endif
 
+#ifdef CPU_X86_64
+/* rbx, rbp, r12-r15, rsp, rip */
+#define _JBTYPE long
+#define _JBLEN 8
+#endif
+
 #ifdef _JBLEN
 #ifdef _JBTYPE
 typedef _JBTYPE jmp_buf[_JBLEN];

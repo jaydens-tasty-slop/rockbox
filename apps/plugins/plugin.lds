@@ -10,6 +10,8 @@ OUTPUT_FORMAT(elf32-m68k)
 OUTPUT_FORMAT(elf32-littlearm)
 #elif defined(CPU_MIPS)
 OUTPUT_FORMAT(elf32-littlemips)
+#elif defined(CPU_X86_64)
+OUTPUT_FORMAT(elf64-x86-64)
 #else
 /* We can have an #error here we don't use this file when build sims! */
 #error Unknown CPU architecture
@@ -130,6 +132,10 @@ OUTPUT_FORMAT(elf32-littlemips)
 #define DRAMORIG CACHED_DRAM_ADDR
 #define DRAMSIZE (DRAM_SIZE - PLUGIN_BUFFER_SIZE - CODEC_SIZE - FRAME_SIZE - TTB_SIZE)
 
+#elif CONFIG_CPU == X86_64_UEFI
+#define DRAMORIG DRAM_BASE
+#define DRAMSIZE (DRAM_SIZE - PLUGIN_BUFFER_SIZE - CODEC_SIZE)
+
 #elif CONFIG_CPU == STM32H743
 #define DRAMORIG STM32_SDRAM1_BASE
 #define DRAMSIZE (MEMORYSIZE * 0x100000) - PLUGIN_BUFFER_SIZE - CODEC_SIZE
@@ -229,6 +235,10 @@ SECTIONS
 #ifdef CPU_MIPS
         *(.MIPS.abiflags)
         *(.rel.dyn)
+#endif
+#ifdef CPU_X86_64
+        *(.note.gnu.property)
+        *(.rela.dyn)
 #endif
     }
 

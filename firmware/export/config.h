@@ -85,6 +85,7 @@
 #define STM32H743   32743
 #define N10480H     10480
 #define TACHYON     4000
+#define X86_64_UEFI 8664
 
 /* platforms
  * bit fields to allow PLATFORM_HOSTED to be OR'ed e.g. with a
@@ -279,6 +280,7 @@
 #define LCD_ECHO_R1       72 /* ILI9342, as used by the Echo R1 */
 #define LCD_AGPTEK_ROCKER 73 /* ST7735S, as used by the Agptek Rocker (native) */
 #define LCD_HIBY_R1       74 /* as used by the HiBy R1 (native) */
+#define LCD_UEFI          75 /* UEFI GOP framebuffer */
 
 /* LCD_PIXELFORMAT */
 #define HORIZONTAL_PACKING 1
@@ -363,6 +365,7 @@ Lyre prototype 1 */
 #define RTC_NANO4G   26 /* Dialog Semiconductor D1759 ??? */
 #define RTC_STM32H743 27
 #define RTC_X1600    28 /* Ingenic X1600 */
+#define RTC_UEFI     29 /* UEFI runtime services */
 
 /* USB On-the-go */
 #define USBOTG_M66591   6591 /* M:Robe 500 */
@@ -599,6 +602,8 @@ Lyre prototype 1 */
 #include "config/hidizsap80max.h"
 #elif defined(SONY_PSP)
 #include "config/sonypsp.h"
+#elif defined(UEFI_X64)
+#include "config/uefix64.h"
 #elif defined(HIBY_R1_NATIVE)
 #include "config/hibyr1native.h"
 #else
@@ -732,6 +737,10 @@ Lyre prototype 1 */
 
 #if ARCH == ARCH_MIPS
 #define CPU_MIPS ARCH_VERSION /* 32, 64 */
+#endif
+
+#if ARCH == ARCH_AMD64 && (CONFIG_PLATFORM & PLATFORM_NATIVE)
+#define CPU_X86_64
 #endif
 
 #endif /*__PCTOOL__*/

@@ -62,6 +62,8 @@
 #include "x1600.h"
 #elif CONFIG_CPU == STM32H743
 #include "stm32h743.h"
+#elif CONFIG_CPU == X86_64_UEFI
+#include "x86_64-uefi.h"
 #endif
 
 #if (CONFIG_PLATFORM & PLATFORM_NATIVE) && (defined(CPU_ARM) || defined(CPU_MIPS))
