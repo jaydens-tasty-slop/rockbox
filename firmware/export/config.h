@@ -84,6 +84,7 @@
 #define STM32H743   32743
 #define SL6801       6801
 #define N10480H     10480
+#define X86_64_UEFI 8664
 
 /* platforms
  * bit fields to allow PLATFORM_HOSTED to be OR'ed e.g. with a
@@ -277,6 +278,7 @@
 #define LCD_EROSQ         71 /* as used by the ErosQ (native) */
 #define LCD_ECHO_R1       72 /* ILI9342, as used by the Echo R1 */
 #define LCD_YP3           73 /* Experimental low-memory logical display */
+#define LCD_UEFI          74 /* UEFI GOP framebuffer */
 
 /* LCD_PIXELFORMAT */
 #define HORIZONTAL_PACKING 1
@@ -361,6 +363,7 @@ Lyre prototype 1 */
 #define RTC_NANO4G   26 /* Dialog Semiconductor D1759 ??? */
 #define RTC_STM32H743 27
 #define RTC_SL6801   28 /* SL6801 PMU calendar */
+#define RTC_UEFI     29 /* UEFI runtime services */
 
 /* USB On-the-go */
 #define USBOTG_M66591   6591 /* M:Robe 500 */
@@ -597,6 +600,8 @@ Lyre prototype 1 */
 #include "config/hibyr1.h"
 #elif defined(HIDIZS_AP80MAX)
 #include "config/hidizsap80max.h"
+#elif defined(UEFI_X64)
+#include "config/uefix64.h"
 #else
 #error "unknown hardware platform!"
 #endif
@@ -735,6 +740,10 @@ Lyre prototype 1 */
 
 #if ARCH == ARCH_MIPS
 #define CPU_MIPS ARCH_VERSION /* 32, 64 */
+#endif
+
+#if ARCH == ARCH_AMD64 && (CONFIG_PLATFORM & PLATFORM_NATIVE)
+#define CPU_X86_64
 #endif
 
 #endif /*__PCTOOL__*/

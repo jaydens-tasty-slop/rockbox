@@ -1,0 +1,127 @@
+Rockbox on x86-64 PCs (UEFI)
+============================
+
+This target runs Rockbox natively on a PC: Rockbox's own kernel, scheduler,
+file system, codecs and plugins, with no operating system underneath. It is
+started as a UEFI application and never calls ExitBootServices(), so the
+firmware stays resident and acts as the driver layer for the hardware that
+is hard to drive directly. Audio is the exception and is driven directly.
+
+  display   EFI_GRAPHICS_OUTPUT_PROTOCOL: Rockbox renders at 320x240 RGB565,
+            which is integer-scaled and centred on the firmware framebuffer
+            (or drawn with Blt() on BLT-only adapters)
+  keyboard  a USB HID boot keyboard polled by the firmware's USB stack, or
+            the PS/2 (i8042) controller read directly, both for real
+            make/break, with EFI_SIMPLE_TEXT_INPUT_PROTOCOL (presses only) as
+            a last resort
+  storage   EFI_BLOCK_IO_PROTOCOL of the volume Rockbox was booted from,
+            mounted by Rockbox's FAT driver in "superfloppy" mode
+  audio     Intel High Definition Audio, programmed directly (hda.c)
+  tick      a periodic firmware timer event at TPL_CALLBACK
+  RTC       UEFI runtime services GetTime()/SetTime()
+
+
+Building
+--------
+
+The host gcc and binutils are used; no cross compiler is needed.
+
+    mkdir build && cd build
+    ../tools/configure --target=uefix64 --type=n
+    make -j$(nproc)
+    make fullzip
+
+This produces rockbox.efi and rockbox-full.zip. To build a bootable disk
+image (one FAT32 partition with EFI/BOOT/BOOTX64.EFI, .rockbox and music)
+and run it in QEMU:
+
+    ../utils/uefi/mkdisk.sh rockbox.efi rockbox-full.zip disk.img song.mp3
+    ../utils/uefi/run-qemu.sh disk.img
+
+The same image can be written to a USB stick. On real hardware Secure Boot
+must be disabled.
+
+
+Keyboard
+--------
+
+The keyboard drives the Gigabeat S keypad, so the existing keymaps and plugin
+button definitions are reused:
+
+    arrows              up/down/left/right
+    enter               select
+    esc, backspace      back
+    m, tab              menu
+    space, p            play/pause
+    + =, page up        volume up
+    -, page down        volume down
+    [ , home            previous
+    ] . end             next
+    q, F10              power
+
+Three backends are tried in turn at startup; the first that claims a keyboard
+wins. The EFI console is always polled alongside it as a safety net, and
+because a claimed keyboard is taken away from the console, a keystroke is
+never counted twice.
+
+USB HID. A USB boot keyboard is claimed by disconnecting the firmware's own
+USB keyboard driver (DisconnectController) and handing its interrupt endpoint
+back to the firmware's USB stack to poll on our behalf, through
+EFI_USB_IO_PROTOCOL.UsbAsyncInterruptTransfer -- the same mechanism edk2's
+UsbKbDxe uses. The firmware calls us back with each 8-byte boot report, the
+full set of currently-pressed keys, so we get real make and break without
+ever blocking on a read. If the firmware refuses the transfer, or accepts it
+but never delivers a report within a few seconds, the keyboard is handed
+straight back and input falls through to the next backend.
+
+PS/2. On a machine with an i8042 keyboard the firmware's driver is
+disconnected (DisconnectController on the keyboard's ACPI PNP0303 handle) so
+it stops polling and draining the controller, and ports 0x60/0x64 are then
+read directly for make/break scan codes.
+
+Either of those gives proper press and release: held buttons, chording and a
+clean tap-vs-hold all work.
+
+EFI console. The last resort is EFI_SIMPLE_TEXT_INPUT_PROTOCOL, which reports
+key presses but not releases. There a button is held until the keyboard's
+typematic repeats stop arriving, so holding a key reads as a short press, a
+pause, then a held button, and Shift + a letter key (e.g. M) gives an explicit
+long press.
+
+
+Design notes
+------------
+
+* Memory: tools/mkuefi.sh converts the fixed-address ELF into a PE32+ image
+  with relocations stripped, which UEFI loads at its link address
+  (UEFI_IMAGE_BASE). The whole of "DRAM" (code, data, the audio buffer and
+  the codec and plugin buffers) is part of the image, so codecs and plugins
+  are linked and loaded at fixed addresses exactly as on other native
+  targets. The firmware's identity mapping means virtual == physical, so
+  DMA needs no translation.
+
+* Interrupts belong to the firmware. The kernel tick is a timer event
+  notification, which preempts the running thread just like an interrupt;
+  disable_irq() is cli. Firmware services are only ever called from thread
+  context, never from the tick, so firmware code is never re-entered.
+
+* Audio is polled: the HDA stream plays a cyclic buffer of four segments and
+  the tick refills the segments the DMA engine has moved past. The codec is
+  configured by walking the widget graph from each output pin (line out,
+  speaker, headphone) back to a DAC, unmuting along the way. Volume is in
+  software.
+
+
+Limitations / TODO
+------------------
+
+* Fixed load address (256MiB): this fails if firmware has that memory in
+  use. Building page tables to map the image wherever it lands would remove
+  the restriction.
+* Only 512-byte sectors on the boot volume.
+* No key release events only on machines where neither the USB HID nor the
+  PS/2 backend can claim the keyboard and input falls back to the firmware
+  console (see above).
+* HDA: no laptop GPIO/amplifier quirks, no jack detection, a single output
+  stream. Only 16-bit 44.1/48kHz.
+* No power management beyond shutdown/reboot through ResetSystem().

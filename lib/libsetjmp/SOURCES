@@ -12,4 +12,8 @@ m68k/setjmp.S
 mips/setjmp.S
 #endif
 
+#ifdef CPU_X86_64
+x86_64/setjmp.S
+#endif
+
 #endif
