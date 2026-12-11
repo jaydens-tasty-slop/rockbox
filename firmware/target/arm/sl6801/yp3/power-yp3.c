@@ -23,6 +23,10 @@
 #define BATTERY_MV_BASE          2800
 #define BATTERY_UV_PER_STEP      14173
 #define BATTERY_MV_INITIAL       3800    /* returned until the first reading */
+/* A first reading below this is taken again every 500 ms, up to 10 more
+ * times (values from stock firmware). */
+#define BATTERY_MV_RETRY_BELOW   2999
+#define BATTERY_RETRIES          10
 
 /* Cached by the power thread (_battery_voltage): PMU[0x2a] bit 2 = external
  * power present, PMU[0x17] bit 2 = charging enabled. */
@@ -514,14 +518,14 @@ static void charge_guard(int mv)
 
 /* Request a conversion with PMU[0x47] bit 4, read the 7-bit result from
  * PMU[0x2e] (constants above). Bit 0 stays set: the charge guard depends on
- * a real reading after the PMU lost power. */
-int _battery_voltage(void)
+ * a real reading after the PMU lost power. Returns mv when nothing was
+ * read. */
+static int battery_sample(int mv)
 {
-    static int last_mv = BATTERY_MV_INITIAL;
     uint8_t ctl, raw;
 
     if (!pmu_lock_wait())
-        return last_mv;
+        return mv;
     if (yp3_pmu_read(PMU_REG_47, PMU_POLLS, &ctl) &&
         ((ctl & PMU47_MEASURE_ON) ||
          yp3_pmu_write(PMU_REG_47, ctl |= PMU47_MEASURE_ON, PMU_POLLS)) &&
@@ -530,12 +534,35 @@ int _battery_voltage(void)
          * +1 tick so at least 20 ms pass */
         sleep(HZ / 50 + 1);
         if (yp3_pmu_read(PMU_REG_BATTERY, PMU_POLLS, &raw))
-            last_mv = BATTERY_MV_BASE +
-                      (raw & PMU2E_BATTERY_MASK) * BATTERY_UV_PER_STEP / 1000;
+            mv = BATTERY_MV_BASE +
+                 (raw & PMU2E_BATTERY_MASK) * BATTERY_UV_PER_STEP / 1000;
         yp3_pmu_write(PMU_REG_47, ctl & ~PMU47_BATTERY_MEASURE, PMU_POLLS);
-        charge_guard(last_mv);
+        charge_guard(mv);
     }
     yp3_pmu_unlock();
+    return mv;
+}
+
+/* powermgmt starts its filter from the first reading. After a switch-on
+ * from a PMU that lost power, that reading came out ~2.85 V with a full
+ * cell (every later one right), and the filter took minutes to climb out
+ * of "battery empty". So a low first reading is taken again. */
+int _battery_voltage(void)
+{
+    static int last_mv = BATTERY_MV_INITIAL;
+    static bool first = true;
+
+    last_mv = battery_sample(last_mv);
+    if (first) {
+        first = false;
+        dev_log("battery: first reading %d mV", last_mv);
+        for (int i = 0; i < BATTERY_RETRIES &&
+                        last_mv < BATTERY_MV_RETRY_BELOW; i++) {
+            sleep(HZ / 2);
+            last_mv = battery_sample(last_mv);
+            dev_log("battery: again %d mV", last_mv);
+        }
+    }
     return last_mv;
 }
 
