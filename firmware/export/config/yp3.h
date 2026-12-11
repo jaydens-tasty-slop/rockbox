@@ -46,8 +46,11 @@
  * down instead. */
 #define HAVE_SELECT_POWER_KEY
 /* system_reboot_recovery(): into ROM USB (recovery reason 7); also on the
- * host's USB request (usb_core.c) */
+ * host's USB request (usb_core.c). The player only: the simulator has no
+ * ROM to return to. */
+#ifndef SIMULATOR
 #define HAVE_REBOOT_RECOVERY
+#endif
 #define CONFIG_LCD LCD_YP3
 #define LCD_WIDTH 128
 #define LCD_HEIGHT 160
