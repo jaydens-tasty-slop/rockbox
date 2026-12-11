@@ -11,4 +11,10 @@ bool yp3_lcd_ready(void);
  * Called once from lcd_init_device(). Returns 0 on success. */
 int yp3_backlight_cold_setup(void);
 
+#ifdef YP3_DEV
+#include <stdint.h>
+int yp3_lcd_read_probe(uint8_t command, uint32_t bytes, uint32_t *status,
+                       uint32_t *words, int nwords);
+#endif
+
 #endif

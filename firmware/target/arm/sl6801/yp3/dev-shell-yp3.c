@@ -22,6 +22,7 @@
 #include "pcm-yp3.h"
 #include "pmu-yp3.h"
 #include "capture-yp3.h"
+#include "lcd-yp3.h"
 #ifdef HAVE_BLUETOOTH
 #include "bt-yp3.h"
 #endif
@@ -225,6 +226,22 @@ static bool sh_pmu(char *arg)
         return false;
     dev_log("pmu[%02x] = %02x", idx, val);
     return true;
+}
+
+static bool sh_lcdrd(char *arg)
+{
+    /* lcdrd CMD [BYTES]: read the panel after one command byte */
+    char *save, *c = strtok_r(arg, " ", &save);
+    char *n = strtok_r(NULL, " ", &save);
+    if (!c)
+        return false;
+    uint32_t status = 0, w[4] = {0};
+    int rc = yp3_lcd_read_probe(strtoul(c, NULL, 0),
+                                n ? strtoul(n, NULL, 0) : 4, &status, w, 4);
+    dev_log("lcdrd %s: rc %d status %08lx data %08lx %08lx %08lx %08lx", c, rc,
+            (unsigned long)status, (unsigned long)w[0], (unsigned long)w[1],
+            (unsigned long)w[2], (unsigned long)w[3]);
+    return rc == 0;
 }
 
 static bool sh_fm(char *arg)
@@ -459,6 +476,7 @@ void dev_target_boot(void)
 
 static const struct dev_cmd cmds[] = {
     { "pmu",       sh_pmu,        "pmu IDX [VAL]" },
+    { "lcdrd",     sh_lcdrd,      "lcdrd CMD [BYTES]" },
     { "fm",        sh_fm,         "fm KHZ|off" },
     { "fmregs",    sh_fmregs,     "fmregs" },
     { "fmgain",    sh_fmgain,     "fmgain N" },

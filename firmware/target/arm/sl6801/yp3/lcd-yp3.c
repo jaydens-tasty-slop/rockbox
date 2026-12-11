@@ -843,6 +843,39 @@ void lcd_set_invert_display(bool yesno)
         mutex_unlock(&lcd_mtx);
 }
 
+#ifdef YP3_DEV
+/* Dev shell `lcdrd`: one command, then a read of `bytes` (1..16) from the
+ * panel, for its ID registers (04h, DAh..DCh). A read is the command +
+ * data shape with the write bit clear; where the controller puts the
+ * bytes is not known, so the transmit FIFO word is read back `words`
+ * times. Returns 0, or -1 (not ready, or no done). */
+int yp3_lcd_read_probe(uint8_t command, uint32_t bytes, uint32_t *status,
+                       uint32_t *words, int nwords)
+{
+    bool lock = dma_irq_mode && irq_enabled() && get_interrupt_number() == 0;
+    int rc = -1;
+    if (lock)
+        mutex_lock(&lcd_mtx);
+    if (lcd_state == LCD_READY && bytes >= 1 && bytes <= 16) {
+        REG(LCD_COMMAND) = command;
+        REG(LCD_COUNT) = bytes - 1u;
+        if (!push_wait(LCD_STATUS_BUSY, 0)) {
+            REG(LCD_CONTROL) = (REG(LCD_CONTROL) &
+                                ~(LCD_CTRL_CMD_BYTES_MASK | LCD_CTRL_KIND_MASK))
+                               | LCD_CTRL_START;
+            rc = push_wait(LCD_STATUS_DONE, LCD_STATUS_DONE);
+            *status = REG(LCD_STATUS);
+            for (int i = 0; i < nwords; ++i)
+                words[i] = REG(LCD_DATA);
+            REG(LCD_STATUS) = LCD_STATUS_DONE;
+        }
+    }
+    if (lock)
+        mutex_unlock(&lcd_mtx);
+    return rc;
+}
+#endif
+
 void lcd_set_contrast(int contrast) { (void)contrast; }
 /* Greyscale/mono blitting (pluginlib) is not supported on this panel. */
 void lcd_blit_mono(const unsigned char *p, int x, int y, int w, int h,
