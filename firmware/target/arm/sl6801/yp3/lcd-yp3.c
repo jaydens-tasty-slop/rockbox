@@ -151,6 +151,10 @@ enum { LCD_UNINIT = 0, LCD_READY, LCD_FAILED };
 extern struct frame_buffer_t lcd_framebuffer_default;
 
 static uint8_t lcd_state;
+
+#if !defined(YP3_VARIANT_A) && !defined(YP3_VARIANT_S)
+enum yp3_board yp3_board_id = YP3_BOARD_YP3;
+#endif
 /* Once the panel is up, updates from threads sleep on the DMA completion
  * interrupt instead of polling; the mutex keeps threads (UI, scroll) from
  * interleaving transfers while one sleeps. Polling remains for IRQs off. */

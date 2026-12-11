@@ -6,9 +6,10 @@
  *  - YP3-S and YP3-A: power slide switch, ST7735-type panel, all four
  *    directions on the key ladder (each board its own levels), GPIO3.12
  *    unused (YP3-S) or the card detect (YP3-A).
- * One board per build (-DYP3_VARIANT_S, -DYP3_VARIANT_A; neither: the
- * YP3). yp3_board() is a constant, so each build keeps only its board's
- * code and tables. */
+ * One image runs on all three: the panel driver detects the board at its
+ * first start (lcd-yp3.c), before anything else asks. -DYP3_VARIANT_S or
+ * -DYP3_VARIANT_A fixes the board at build time instead (bring-up), and
+ * keeps only that board's code and tables. */
 #ifndef BOARD_YP3_H
 #define BOARD_YP3_H
 
@@ -18,16 +19,22 @@ enum yp3_board {
     YP3_BOARD_YP3A,
 };
 
+#if defined(YP3_VARIANT_A) || defined(YP3_VARIANT_S)
 static inline enum yp3_board yp3_board(void)
 {
 #if defined(YP3_VARIANT_A)
     return YP3_BOARD_YP3A;
-#elif defined(YP3_VARIANT_S)
-    return YP3_BOARD_YP3S;
 #else
-    return YP3_BOARD_YP3;
+    return YP3_BOARD_YP3S;
 #endif
 }
+#else
+extern enum yp3_board yp3_board_id;     /* lcd-yp3.c; YP3 until detected */
+static inline enum yp3_board yp3_board(void)
+{
+    return yp3_board_id;
+}
+#endif
 
 /* The two power-switch boards (ST7735-type panel, four-way key ladder). */
 static inline int yp3_board_switch(void)
