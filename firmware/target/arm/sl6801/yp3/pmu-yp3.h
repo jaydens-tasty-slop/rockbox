@@ -86,9 +86,33 @@ extern volatile uint8_t yp3_pmu_events30;
 /* 0x11: trim from the efuse bank ; not written by us. */
 #define PMU_REG_11              0x11
 
-/* 0x17: charger control; bit 2 = charging enabled . */
+/* 0x13, 0x14, 0x16, 0x1c: charger set-up (values from stock firmware, written at
+ * every boot; a PMU that lost power starts with others: 0x14 = 0x54, a
+ * higher voltage tier, and 0x16 = 0x99).
+ * 0x14 bits 6:5 = charge voltage tier (1 = 4.25 V), other fields unknown.
+ * 0x16 bits 5:0 = charge current code; its scale depends on bit 7, which
+ * is kept as found: clear, mA = 2.5 + 5 x code; set, mA = 4 + 8 x code.
+ * Bit 6 is set; role unknown. */
+#define PMU_REG_13              0x13
+#define PMU13_KEEP              0x07
+#define PMU13_SET               0x28
+#define PMU_REG_14              0x14
+#define PMU14_VALUE             0x34
+/* 0x15: stock firmware writes 0x84 here, yet it reads 0x87 both cold and
+ * after stock ran; we leave it alone. */
+#define PMU_REG_16              0x16
+#define PMU16_SCALE8            0x80
+#define PMU16_SET               0x40
+#define PMU_REG_1C              0x1c
+#define PMU1C_KEEP              0x1f
+#define PMU1C_SET               0x80
+
+/* 0x17: charger control; bit 2 = charging enabled. Bit 4 set and bit 0
+ * clear at the charger set-up (roles unknown). */
 #define PMU_REG_CHARGE          0x17
 #define PMU17_CHARGE_ENABLE     0x04
+#define PMU17_SETUP_SET         0x10
+#define PMU17_SETUP_CLEAR       0x01
 
 /* 0x19, 0x1a, 0x4b: event interrupt masks, 1 = masked (only some bits read
  * back). */

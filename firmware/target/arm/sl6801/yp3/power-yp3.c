@@ -9,6 +9,7 @@
 #include "backlight-target.h"
 #include "regs/cortex-m/cm_systick.h"
 #include "pmu-yp3.h"
+#include "board-yp3.h"
 #include "recovery-yp3.h"
 #include "dev-yp3.h"
 #include "mmio-sl6801.h"
@@ -450,8 +451,8 @@ void power_init(void)
     yp3_board_setup();
 }
 
-/* Charging: the PMU charger is configured by the stock loader
- * (PMU[0x13..0x16], [0x1c]); charging runs while PMU[0x17] bit 2 is set. It
+/* Charging: the PMU charger is set up before the first battery reading
+ * (charger_setup); charging runs while PMU[0x17] bit 2 is set. It
  * is set on charger-in and cleared on charger-out and on the charge-full
  * event (PMU[0x30] bit 1). The voltage limit is a safety net: readings while
  * charging sit ~80 mV high. */
@@ -543,6 +544,50 @@ static int battery_sample(int mv)
     return mv;
 }
 
+/* Charge current per board, mA (stock firmware's settings; the cells'
+ * ratings are not known). */
+static unsigned charge_current_ma(void)
+{
+    switch (yp3_board()) {
+    case YP3_BOARD_YP3S: return 200;
+    case YP3_BOARD_YP3A: return 300;
+    default:             return 150;
+    }
+}
+
+/* The charger set-up, before the first battery reading (values and order
+ * from stock firmware; pmu-yp3.h). A PMU that lost power otherwise keeps
+ * its own: a higher voltage tier and another current. */
+static void charger_setup(void)
+{
+    unsigned ma = charge_current_ma();
+    uint8_t v16 = 0, v13, v17, v1c = 0;
+    bool ok;
+
+    if (!pmu_lock_wait())
+        return;
+    ok = yp3_pmu_read(PMU_REG_16, PMU_POLLS, &v16);
+    if (ok) {
+        unsigned code = (v16 & PMU16_SCALE8) ? (ma - 4) / 8 : (2 * ma - 5) / 10;
+        v16 = (v16 & PMU16_SCALE8) | PMU16_SET | (code & 0x3f);
+        ok = yp3_pmu_write(PMU_REG_16, v16, PMU_POLLS) &&
+             yp3_pmu_write(PMU_REG_14, PMU14_VALUE, PMU_POLLS) &&
+             yp3_pmu_read(PMU_REG_13, PMU_POLLS, &v13) &&
+             yp3_pmu_write(PMU_REG_13, (v13 & PMU13_KEEP) | PMU13_SET,
+                           PMU_POLLS) &&
+             yp3_pmu_read(PMU_REG_CHARGE, PMU_POLLS, &v17) &&
+             yp3_pmu_write(PMU_REG_CHARGE,
+                           (v17 | PMU17_SETUP_SET) & ~PMU17_SETUP_CLEAR,
+                           PMU_POLLS) &&
+             yp3_pmu_read(PMU_REG_1C, PMU_POLLS, &v1c) &&
+             yp3_pmu_write(PMU_REG_1C, v1c = (v1c & PMU1C_KEEP) | PMU1C_SET,
+                           PMU_POLLS);
+    }
+    yp3_pmu_unlock();
+    dev_log("charger set-up %s: 16=%02x 1c=%02x (%u mA)",
+            ok ? "done" : "failed", v16, v1c, ma);
+}
+
 /* powermgmt starts its filter from the first reading. After a switch-on
  * from a PMU that lost power, that reading came out ~2.85 V with a full
  * cell (every later one right), and the filter took minutes to climb out
@@ -552,6 +597,8 @@ int _battery_voltage(void)
     static int last_mv = BATTERY_MV_INITIAL;
     static bool first = true;
 
+    if (first)
+        charger_setup();
     last_mv = battery_sample(last_mv);
     if (first) {
         first = false;
