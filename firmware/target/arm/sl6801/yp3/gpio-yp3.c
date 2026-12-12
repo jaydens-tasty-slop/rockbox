@@ -18,7 +18,7 @@ static const struct {
 } yp3_pins[] __attribute__((section(".irodata"))) = {
     { 1, 0, PIN_OWNER_LCD }, { 1, 1, PIN_OWNER_LCD }, { 1, 2, PIN_OWNER_LCD },
     { 1, 3, PIN_OWNER_LCD }, { 1, 4, PIN_OWNER_LCD }, { 1, 5, PIN_OWNER_LCD },
-    { 1, 10, PIN_OWNER_LCD }, { 1, 18, PIN_OWNER_LCD },
+    { 1, 10, PIN_OWNER_LCD }, { 1, 18, PIN_OWNER_LCD }, { 1, 19, PIN_OWNER_LCD },
     { 3, 1, PIN_OWNER_LCD }, { 3, 2, PIN_OWNER_LCD }, { 3, 3, PIN_OWNER_LCD },
     { 3, 10, PIN_OWNER_LCD },
     { 3, 4, PIN_OWNER_SD }, { 3, 5, PIN_OWNER_SD }, { 3, 6, PIN_OWNER_SD },

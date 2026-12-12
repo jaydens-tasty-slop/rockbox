@@ -109,6 +109,9 @@
 #define PIN_LCD_BUS_3_10    YP3_PIN(3, 10, MUX_LCD, 0, DIR_0, PULL_NONE)
 /* Panel reset (pulsed high/low/high at bring-up). */
 #define PIN_LCD_RESET       YP3_PIN(1, 10, MUX_1, 1, DIR_0, PULL_UP)
+/* The panel's tearing-effect output, read as a plain input (pulled down: a
+ * pad nothing drives reads 0). Wired on the YP3-A only. */
+#define PIN_LCD_TE          YP3_PIN(1, 19, MUX_GPIO, 0, DIR_0, PULL_DOWN)
 
 /* SD bus on GPIO3.4-3.9; which pad is CLK/CMD/DAT0-3 is not known (applied in
  * the order 4, 6, 7, 8, 9, 5). */

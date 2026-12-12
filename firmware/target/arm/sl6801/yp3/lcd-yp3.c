@@ -16,6 +16,8 @@
 #include "dev-yp3.h"
 #include "gpio-yp3.h"
 #include "board-yp3.h"
+#include "adc.h"
+#include "adc-yp3.h"
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -618,6 +620,81 @@ static void controller_config(void)
     REG(LCD_PIN_SEL_HI) = LCD_PIN_SEL_HI_VALUE;
 }
 
+#if !defined(YP3_VARIANT_A) && !defined(YP3_VARIANT_S)
+/* Board detection, before the panel's first start (measured on each board,
+ * 2026-12-11). The panels' ID registers read nothing back on these boards
+ * (no read strobe), so:
+ *  - the key ladder at idle: the YP3's sits at ~0xe74, the switch boards'
+ *    near full scale (0xfe9..0xfff). A held key reads lower on every
+ *    board; wait for idle, and take the YP3 if it never comes.
+ *  - on a switch board, the panel's tearing-effect output: only the
+ *    YP3-A's module wires it (to GPIO1.19), a pulse a frame. */
+#define LADDER_IDLE_MIN     0xd00u  /* below: a key is held */
+#define LADDER_SWITCH_IDLE  0xfa0u  /* at or above: a switch board */
+#define LADDER_WAIT_MS      1000u
+#define TE_WATCH_US         50000u  /* the YP3-A's panel: 12 edges in 50 ms */
+#define TE_EDGES            2u
+
+static uint32_t ladder_idle(void)
+{
+    uint32_t raw = 0;
+    adc_init();
+    if (!yp3_adc_ready())
+        return 0;
+    for (unsigned ms = 0; ms <= LADDER_WAIT_MS; ms += 10) {
+        sl6801_udelay(ms ? 10000 : 1000);
+        raw = REG(ADC_KEY_SAMPLE) & 0xfffu;
+        if (raw >= LADDER_IDLE_MIN)
+            break;
+    }
+    return raw;
+}
+
+static unsigned te_edges(void)
+{
+    unsigned edges = 0;
+    uint32_t last, t0;
+    yp3_pin_config(PIN_OWNER_LCD, PIN_LCD_TE);
+    sl6801_udelay(100);
+    last = REG(YP3_PIN_INPUT(PIN_LCD_TE)) & YP3_PIN_BIT(PIN_LCD_TE);
+    t0 = REG(SL6801_COUNTER_LO);
+    while (REG(SL6801_COUNTER_LO) - t0 < TE_WATCH_US && edges < TE_EDGES) {
+        uint32_t v = REG(YP3_PIN_INPUT(PIN_LCD_TE)) & YP3_PIN_BIT(PIN_LCD_TE);
+        if (v != last)
+            edges++;
+        last = v;
+    }
+    return edges;
+}
+
+/* Sets yp3_board_id. Returns 1 on a panel error; *started says whether the
+ * panel already runs with the detected board's set-up. */
+static int detect_board(struct cold_ctx *c, bool *started)
+{
+    uint32_t raw = ladder_idle();
+    unsigned edges = 0;
+
+    *started = false;
+    if (raw >= LADDER_SWITCH_IDLE) {
+        /* Start as the YP3-S, then look for the YP3-A's TE pulses. */
+        yp3_board_id = YP3_BOARD_YP3S;
+        if (panel_restart(c) || lcd_command_raw(DCS_TEAR_ON) || lcd_data_raw(0))
+            return 1;
+        edges = te_edges();
+        if (edges >= TE_EDGES)
+            yp3_board_id = YP3_BOARD_YP3A;
+        else
+            *started = true;
+    }
+#ifdef YP3_DEV
+    static const char *const names[] = { "YP3", "YP3-S", "YP3-A" };
+    dev_log("board: %s (key ladder %03lx, TE edges %u)",
+            names[yp3_board_id], (unsigned long)raw, edges);
+#endif
+    return 0;
+}
+#endif
+
 static int cold_start(void)
 {
     struct cold_ctx c = {0};
@@ -645,6 +722,13 @@ static int cold_start(void)
     rmw(CLK_SEL_3F, 0, CLK_SEL_ENABLE);
 
     controller_config();
+#if !defined(YP3_VARIANT_A) && !defined(YP3_VARIANT_S)
+    bool started;
+    if (detect_board(&c, &started))
+        return 1;
+    if (started)
+        return 0;
+#endif
     return panel_restart(&c);
 }
 
