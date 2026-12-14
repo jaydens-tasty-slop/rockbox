@@ -20,12 +20,15 @@
 #define EARLY __attribute__((section(".init.yp3_early_recovery"), noinline))
 
 /* PMU register values seen in normal boots (PMU23/00/20 = 00|c0 / 08|09 /
- * 2f; registers and bits in pmu-yp3.h), or right after the PMU powered up
- * (00 = 48|49 with 20 = 3c). Anything else means an unknown state, and
- * arming is refused.
+ * 2f; registers and bits in pmu-yp3.h), right after the PMU powered up
+ * (00 = 48|49 with 20 = 3c), or after a reset the PMU ran through (the
+ * RESET pin, a watchdog reset: 00 = 88|89, the board set-up's run state).
+ * Anything else means an unknown state, and arming is refused, which
+ * leaves the player in ROM USB.
  * PMU[0x00] is PMU00_BIT3 alone or with PMU00_REASON_BIT0, PMU[0x23] is 0
  * or PMU23_REASON_MASK, and PMU[0x20] is PMU20_NORMAL; or PMU[0x00] has
- * PMU00_STATE_POWER_UP too, with PMU[0x20] PMU20_POWER_UP. */
+ * PMU00_STATE_POWER_UP too, with PMU[0x20] PMU20_POWER_UP; or it has
+ * PMU00_STATE_RUN too. */
 /* Word for the PMU emergency port (PMU_EMERGENCY, recovery-hw-yp3.S):
  * the working config writes ((PMU[0x20] | 0x80) << 8) | 0x20. Read as
  * value << 8 | PMU index; that layout is inferred, not documented. */
@@ -122,6 +125,8 @@ EARLY int yp3_early_recovery_arm_flags(uint32_t output[EARLY_OUT_WORDS])
         reset20 == PMU20_POWER_UP) {
         base00 &= ~PMU00_STATE_POWER_UP;
         normal20 = PMU20_NORMAL;    /* as the board set-up will write it */
+    } else if ((base00 & PMU00_STATE_MASK) == PMU00_STATE_RUN) {
+        base00 &= ~PMU00_STATE_RUN;
     }
     if ((reason23 != 0 && reason23 != PMU23_REASON_MASK) ||
         (base00 != PMU00_BIT3 &&
