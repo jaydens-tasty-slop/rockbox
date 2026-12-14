@@ -33,10 +33,14 @@ static const struct ladder_band ladder_yp3[] = {
     {0x5c0, BUTTON_DOWN}, {0xc90, BUTTON_UP},
 };
 /* YP3-S (band edges from stock firmware; levels measured: Left 0x01c,
- * Right 0x446, Down 0x7a7, Up 0x999, idle 0xff0). */
+ * Right 0x446, Down 0x7a7, Up 0x999, idle 0xff0). Left pulls the ladder
+ * to the floor, so Up+Left reads as Left (0x02a); the Home chord is
+ * Up+Right instead (0x392; Down+Right 0x33e reads the same), split off
+ * the bottom of Right's band and reported as the Home code the keymaps
+ * use (Up+Left on the other boards). */
 static const struct ladder_band ladder_yp3s[] = {
-    {0x150, BUTTON_LEFT}, {0x250, 0}, {0x5a0, BUTTON_RIGHT},
-    {0x850, BUTTON_DOWN}, {0xb90, BUTTON_UP},
+    {0x150, BUTTON_LEFT}, {0x250, 0}, {0x3ec, BUTTON_UP | BUTTON_LEFT},
+    {0x5a0, BUTTON_RIGHT}, {0x850, BUTTON_DOWN}, {0xb90, BUTTON_UP},
 };
 /* YP3-A (band edges from stock firmware; levels measured: Right 0x001,
  * Left 0x3a3, Up 0x7de..0x820, Down 0xaa2, idle 0xff4). Up+Left has a
