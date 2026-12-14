@@ -223,6 +223,9 @@ enum {
 };
 
 enum sd_state { STATE_UNINIT, STATE_READY, STATE_FAILED };
+#ifdef YP3_DEV
+static bool sd_retrying;     /* waiting for a card: quiet log */
+#endif
 
 static struct mutex sd_mutex;
 static tCardInfo card_info;
@@ -677,7 +680,7 @@ static int cold_command(uint32_t id, uint32_t argument, bool response,
         return SD_E_TIMEOUT;
     status = sd_check_response(id, last);
 #ifdef YP3_DEV
-    if (status)
+    if (status && !sd_retrying)
         dev_log("sd cmd%lu: rc %d event %08lx status %08lx resp %08lx",
                 (unsigned long)id, status, (unsigned long)last,
                 (unsigned long)REG(SD_STATUS), (unsigned long)REG(SD_RESP0));
@@ -846,7 +849,7 @@ static int card_init(void)
     if (rc == 0)
         rc = bind_card();
 #ifdef YP3_DEV
-    if (rc != 0)
+    if (rc != 0 && !sd_retrying)
         dev_log("sd init: rc %d", rc);
 #endif
     return rc;
@@ -856,13 +859,48 @@ static int card_init(void)
  * Say so and look for a card once a second; on battery, power off after
  * NO_CARD_OFF_S without one. */
 #define NO_CARD_OFF_S 300
+
+/* "Insert a card" as a picture, as no translation is loaded this early: a
+ * card seen from its contacts, contact end (with the cut corner) down, an
+ * arrow down, the slot in the player's edge; an English line under it.
+ * Black on white, in units of 1/32 of the screen width. */
+static void draw_insert_card(void)
+{
+    const int u = LCD_WIDTH / 32, cx = LCD_WIDTH / 2;
+    const int x = cx - 4 * u, y = LCD_HEIGHT / 2 - 9 * u;
+    unsigned fg = lcd_get_foreground(), bg = lcd_get_background();
+    const unsigned char *text = "Insert SD card";
+    int w;
+
+    lcd_set_background(LCD_WHITE);
+    lcd_clear_display();
+    lcd_set_foreground(LCD_BLACK);
+    lcd_fillrect(x, y, 8 * u, 10 * u);                  /* the card */
+    for (int r = 0; r < 2 * u; r++)                     /* the arrow */
+        lcd_hline(cx - 2 * u + r, cx + 2 * u - 1 - r, y + 13 * u + r);
+    lcd_fillrect(cx - u / 2, y + 11 * u, u, 2 * u);
+    lcd_fillrect(cx - 7 * u, y + 16 * u, 14 * u, u);    /* the edge */
+    lcd_set_foreground(LCD_WHITE);
+    for (int r = 0; r < 2 * u; r++)                     /* cut corner */
+        lcd_hline(x + 6 * u + r, x + 8 * u - 1, y + 10 * u - 1 - r);
+    for (int i = 0; i < 4; i++)                         /* contacts */
+        lcd_fillrect(x + u + i * 3 * u / 2, y + 7 * u, MAX(u / 2, 1), 2 * u);
+    lcd_fillrect(cx - 5 * u, y + 16 * u, 10 * u, MAX(u / 2, 1));   /* slot */
+    lcd_set_foreground(LCD_BLACK);
+    lcd_getstringsize(text, &w, NULL);
+    lcd_putsxy((LCD_WIDTH - w) / 2, y + 18 * u, text);
+    lcd_update();
+    lcd_set_foreground(fg);
+    lcd_set_background(bg);
+}
+
 static void wait_for_card(void)
 {
     long off_tick = current_tick + NO_CARD_OFF_S * HZ;
-    lcd_clear_display();
-    lcd_puts(0, 1, "No SD card");
-    lcd_puts(0, 3, "Insert one to start");
-    lcd_update();
+    draw_insert_card();
+#ifdef YP3_DEV
+    sd_retrying = true;         /* the first failure is logged, not each */
+#endif
     do {
         sleep(HZ);
         if (charger_inserted())
@@ -870,6 +908,9 @@ static void wait_for_card(void)
         else if (TIME_AFTER(current_tick, off_tick))
             power_off();
     } while (card_init() != 0);
+#ifdef YP3_DEV
+    sd_retrying = false;
+#endif
     button_clear_queue();
 }
 
