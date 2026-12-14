@@ -139,7 +139,8 @@ echo "module ID $(sed 's/.*= //; s/;//' module_build_id.lds); card tree $(du -sh
 PKG=rockbox-yp3-$VERSION.tar.xz
 python3 "$MKPKG" yp3 --placer "$SRC/tools/yp3/package.py" --elf "$B/rockbox.elf" \
     --codecs "$B/lib/rbcodec/codecs/xip/codecs.flash" --card "$C" \
-    --version "$VERSION" --title "Rockbox for the YP3" -o "$OUT/$PKG"
+    --version "$VERSION" --title "Rockbox for the YP3, YP3-S and YP3-A" \
+    --boards yp3,yp3-s,yp3-a -o "$OUT/$PKG"
 cd "$OUT"
 sha256sum "$PKG" > "$PKG.sha256"
 cat "$PKG.sha256"
