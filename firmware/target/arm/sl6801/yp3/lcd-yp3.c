@@ -621,9 +621,35 @@ static void controller_config(void)
 }
 
 #if !defined(YP3_VARIANT_A) && !defined(YP3_VARIANT_S)
-/* Board detection, before the panel's first start (measured on each board,
- * 2026-12-11). The panels' ID registers read nothing back on these boards
- * (no read strobe), so:
+/* Board detection, before the panel's first start. The panels' ID
+ * registers read nothing back on these boards (no read strobe).
+ *
+ * First the stock partition table at flash 0xd000, which Rockbox never
+ * writes: its firmware entry (from stock firmware) gives "FIRM", 0xe000,
+ * then the stock firmware's length, which differs per board. */
+#define STOCK_FIRM_ENTRY    ((const volatile uint32_t *)0xc0d010u)  /* XIP */
+#define STOCK_FIRM_TAG      0x4d524946u                             /* "FIRM" */
+static const struct { uint32_t len; enum yp3_board board; } stock_firm[] = {
+    { 0x192b18u, YP3_BOARD_YP3 },
+    { 0x174190u, YP3_BOARD_YP3S },
+    { 0x1b9550u, YP3_BOARD_YP3A },
+};
+
+static int stock_board(uint32_t *len)
+{
+    *len = 0;
+    if (STOCK_FIRM_ENTRY[0] != STOCK_FIRM_TAG || STOCK_FIRM_ENTRY[1] != 0xe000u)
+        return -1;
+    *len = STOCK_FIRM_ENTRY[2];
+    for (unsigned i = 0; i < sizeof stock_firm / sizeof stock_firm[0]; i++)
+        if (stock_firm[i].len == *len)
+            return stock_firm[i].board;
+    return -1;
+}
+
+/* An unknown table (another stock version) falls back to measurements
+ * (2026-12-11), which a YP3 without a card defeats (its idle ladder then
+ * reads as a switch board's):
  *  - the key ladder at idle: the YP3's sits at ~0xe74, the switch boards'
  *    near full scale (0xfe9..0xfff). A held key reads lower on every
  *    board; wait for idle, and take the YP3 if it never comes.
@@ -671,11 +697,14 @@ static unsigned te_edges(void)
  * panel already runs with the detected board's set-up. */
 static int detect_board(struct cold_ctx *c, bool *started)
 {
-    uint32_t raw = ladder_idle();
+    uint32_t len, raw = 0;
     unsigned edges = 0;
+    int board = stock_board(&len);
 
     *started = false;
-    if (raw >= LADDER_SWITCH_IDLE) {
+    if (board >= 0) {
+        yp3_board_id = board;
+    } else if ((raw = ladder_idle()) >= LADDER_SWITCH_IDLE) {
         /* Start as the YP3-S, then look for the YP3-A's TE pulses. */
         yp3_board_id = YP3_BOARD_YP3S;
         if (panel_restart(c) || lcd_command_raw(DCS_TEAR_ON) || lcd_data_raw(0))
@@ -688,8 +717,8 @@ static int detect_board(struct cold_ctx *c, bool *started)
     }
 #ifdef YP3_DEV
     static const char *const names[] = { "YP3", "YP3-S", "YP3-A" };
-    dev_log("board: %s (key ladder %03lx, TE edges %u)",
-            names[yp3_board_id], (unsigned long)raw, edges);
+    dev_log("board: %s (stock firmware %06lx, key ladder %03lx, TE edges %u)",
+            names[yp3_board_id], (unsigned long)len, (unsigned long)raw, edges);
 #endif
     return 0;
 }
