@@ -18,6 +18,9 @@
 #include "sd.h"
 #include "sdmmc.h"
 #include "storage.h"
+#include "button.h"
+#include "lcd.h"
+#include "power.h"
 #include "gpio-yp3.h"
 #include "mmio-sl6801.h"
 
@@ -837,6 +840,39 @@ static int bind_card(void)
 /* ------------------------------------------------------------------ */
 /* Rockbox storage API.                                                */
 
+static int card_init(void)
+{
+    int rc = cold_prepare();
+    if (rc == 0)
+        rc = bind_card();
+#ifdef YP3_DEV
+    if (rc != 0)
+        dev_log("sd init: rc %d", rc);
+#endif
+    return rc;
+}
+
+/* The card holds everything past the core: without one, boot can't go on.
+ * Say so and look for a card once a second; on battery, power off after
+ * NO_CARD_OFF_S without one. */
+#define NO_CARD_OFF_S 300
+static void wait_for_card(void)
+{
+    long off_tick = current_tick + NO_CARD_OFF_S * HZ;
+    lcd_clear_display();
+    lcd_puts(0, 1, "No SD card");
+    lcd_puts(0, 3, "Insert one to start");
+    lcd_update();
+    do {
+        sleep(HZ);
+        if (charger_inserted())
+            off_tick = current_tick + NO_CARD_OFF_S * HZ;
+        else if (TIME_AFTER(current_tick, off_tick))
+            power_off();
+    } while (card_init() != 0);
+    button_clear_queue();
+}
+
 int sd_init(void)
 {
     if (sd_state == STATE_READY)
@@ -844,16 +880,8 @@ int sd_init(void)
     if (sd_state == STATE_FAILED)
         return -EIO;
     mutex_init(&sd_mutex);
-    int rc = cold_prepare();
-    if (rc == 0)
-        rc = bind_card();
-    if (rc != 0) {
-#ifdef YP3_DEV
-        dev_log("sd init: rc %d", rc);
-#endif
-        sd_state = STATE_FAILED;
-        return -EIO;
-    }
+    if (card_init() != 0)
+        wait_for_card();
     card_info.initialized = 1;
     card_info.blocksize = SD_BLOCK_SIZE;
     card_info.current_bank = 0;
