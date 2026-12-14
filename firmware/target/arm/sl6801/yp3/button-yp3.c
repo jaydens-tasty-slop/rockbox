@@ -341,8 +341,26 @@ static void center_irq(void)
     center_pending = true;
 }
 
+/* Key events the PMU latched before the driver ran (the power-on press
+ * and its release): acknowledge them unread, or the first pass reports a
+ * Select before the UI is up. A key still held gives a lone release. */
+static void center_drop_latched(void)
+{
+    uint8_t v;
+    for (int i = 0; i < HZ / 10; i++) {
+        if (yp3_pmu_try_lock()) {
+            if (yp3_pmu_read(PMU_REG_EVENT31, PMU_POLLS, &v) && v)
+                yp3_pmu_write(PMU_REG_EVENT31, v, PMU_POLLS);
+            yp3_pmu_unlock();
+            return;
+        }
+        sleep(1);
+    }
+}
+
 static void center_init(void)
 {
+    center_drop_latched();
     int oldlevel = disable_irq_save();
     bool armed = center_rearm();
     if (armed) {

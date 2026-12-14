@@ -17,6 +17,7 @@ void yp3_pmu_unlock(void);
 /* poll_budget is the maximum number of busy-bit polls per command (each
  * poll waits 500 us; capped at 64). Return false on timeout or a bridge
  * status error. */
+#define PMU_POLLS 1000     /* the usual budget (so 64 polls) */
 bool yp3_pmu_read(uint8_t index, uint32_t poll_budget, uint8_t *value);
 bool yp3_pmu_write(uint8_t index, uint32_t value, uint32_t poll_budget);
 

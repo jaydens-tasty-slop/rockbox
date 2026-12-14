@@ -14,7 +14,6 @@
 #include "dev-yp3.h"
 #include "mmio-sl6801.h"
 
-#define PMU_POLLS 1000     /* bridge poll budget (capped at 64 polls) */
 
 /* Thread-context lock wait: up to 50 sleeps of one tick each. */
 #define PMU_LOCK_TRIES 50
