@@ -632,6 +632,7 @@ static void controller_config(void)
 static const struct { uint32_t len; enum yp3_board board; } stock_firm[] = {
     { 0x192b18u, YP3_BOARD_YP3 },
     { 0x174190u, YP3_BOARD_YP3S },
+    { 0x174270u, YP3_BOARD_YP3S },     /* the black YP3-S's stock */
     { 0x1b9550u, YP3_BOARD_YP3A },
 };
 
