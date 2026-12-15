@@ -1,0 +1,102 @@
+name: New player request
+description: A player rockslop doesn't support yet. Send what Triage found, so we can tell whether Rockbox can run on it.
+title: "New player: "
+labels: ["unknown board", "new variant"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! The steps are explained on [Triage a new player](https://rockslop.jayd.ml/development/triage/).
+
+        Is your player already supported, and Rockbox misbehaves on it? Open a blank issue instead.
+        Is the installer failing on a supported player? That goes to [rockslop's issues](https://github.com/jaydens-tasty-slop/rockslop/issues).
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you file
+      options:
+        - label: "I searched the [issues](https://github.com/jaydens-tasty-slop/rockbox/issues?q=is%3Aissue), open and closed, and nobody has filed this player."
+          required: true
+        - label: "It isn't a known variant: it's not on the [players list](https://rockslop.jayd.ml/players/) or the [failed ports](https://rockslop.jayd.ml/players/failed/), and it's not one of the [YP3 family](https://rockslop.jayd.ml/players/yp3/#yp3-family)."
+          required: true
+
+  # rockslop's Triage prefills this field (?template=new-player.yml&rockslop=...).
+  - type: textarea
+    id: rockslop
+    attributes:
+      label: What rockslop found
+      description: rockslop fills this in when it opens this form. If you couldn't run Triage, say why.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: kit
+    attributes:
+      label: Triage kit
+      description: |
+        Drag in the `triage-....zip` rockslop saved. It holds a copy of your player's firmware and its
+        settings, including its Bluetooth address. If you'd rather not post that publicly, email it to
+        rockslop@jayd.ml instead, with this issue's number in the subject, and say so here.
+
+  - type: dropdown
+    id: download-mode
+    attributes:
+      label: Did Triage find download mode?
+      options:
+        - "Yes"
+        - "No"
+        - "I couldn't run Triage"
+    validations:
+      required: true
+
+  - type: input
+    id: download-keys
+    attributes:
+      label: Keys for download mode
+      description: The key you held while plugging in USB, or the keys you tried.
+      placeholder: "e.g. switched off, held Down, plugged in USB"
+
+  - type: input
+    id: name
+    attributes:
+      label: What it's sold as
+      description: Brand, model, and anything printed on the player, the box or a sticker.
+      placeholder: "e.g. \"MP3 Player\", model M01 on a sticker on the back"
+    validations:
+      required: true
+
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: |
+        Drag them in. On a plain white background, in bright, even light: the front with the screen on,
+        then the front, back, left, right, top and bottom; the box (front and back) and any stickers; the
+        manual's pages about keys and specifications. Turn off location in your camera, or remove it,
+        before uploading.
+    validations:
+      required: true
+
+  - type: input
+    id: bought
+    attributes:
+      label: Where you bought it
+      description: A link to the listing, and the price you paid.
+      placeholder: "https://... ($12.99)"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Stock firmware version
+      description: From the player's own settings (About, System info or Version). Copy it exactly.
+      placeholder: "e.g. yp3_2.0.43"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: How it looks inside, chips you can read, what works on stock (Bluetooth, FM radio, speaker, touchscreen).
