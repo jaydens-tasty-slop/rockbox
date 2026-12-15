@@ -245,6 +245,13 @@
 /* Disk-only database with reduced buffers. */
 #define HAVE_TAGCACHE
 #define TAGCACHE_LOWMEM
+/* main.c's boot hook runs the first-boot welcome plugin, which returns at
+ * once when it has been shown for this release. Not in dev builds: their
+ * runs inject keys from boot, and their card pushes land after the hook */
+#ifndef YP3_DEV
+#define AUTOROCK     PLUGIN_APPS_DIR "/welcome.rock"
+#define AUTOROCK_ARG "boot"
+#endif
 #define HAVE_NO_VOICE /* no voice files: compile out talk/voice (frees RAM) */
 #define HAVE_NO_SOFTLOCK /* keymap has no key-lock action: hide its settings */
 /* Cuesheet scratch is 73 KiB; exclude this option from the initial build. */

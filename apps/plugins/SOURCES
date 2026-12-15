@@ -222,6 +222,10 @@ superdom.c
 rock88.c
 jetisland.c
 #endif
+#if CONFIG_KEYPAD == YP3_PAD
+/* first-boot welcome, run by the target's boot hook (AUTOROCK) */
+welcome.c
+#endif
 #if defined(HAVE_LCD_COLOR)
 microcity.c
 rockcraft.c
