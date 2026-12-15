@@ -24,7 +24,8 @@
 #define TEXT_SCREEN_CHARS 256
 #define TEXT_SCREEN_WORDS 64
 
-bool text_screen(const char *text)
+/* Draws TEXT; with WAIT_ANY, waits for a key. True if USB was connected */
+static bool show(const char *text, bool wait_any)
 {
     static char newline[] = "";   /* display_text's line break */
     char buf[TEXT_SCREEN_CHARS];
@@ -48,15 +49,45 @@ bool text_screen(const char *text)
     }
 
     rb->lcd_setfont(FONT_SYSFIXED);   /* a full screen of text fits */
-    usb = display_text(n, words, NULL, NULL, true);
+    usb = display_text(n, words, NULL, NULL, wait_any);
     rb->lcd_setfont(FONT_UI);
+    return usb;
+}
 
-    /* The key that dismissed the screen is still down: wait for its
-     * release, then drop it and its release event */
+/* The keys that dismissed the screen are still down: wait for their
+ * release, then drop them and their release events */
+static bool drain(bool usb)
+{
     while (!usb && rb->button_status() != BUTTON_NONE)
         rb->sleep(HZ / 50);
     rb->button_clear_queue();
     return usb;
+}
+
+bool text_screen(const char *text)
+{
+    return drain(show(text, true));
+}
+
+enum text_screen_result text_screen_keys(const char *text, int keys,
+                                        int timeout)
+{
+    long end = *rb->current_tick + timeout;
+    enum text_screen_result res = TEXT_SCREEN_TIMEOUT;
+
+    if (show(text, false))
+        res = TEXT_SCREEN_USB;
+    while (res == TEXT_SCREEN_TIMEOUT && TIME_BEFORE(*rb->current_tick, end)) {
+        int button = rb->button_get_w_tmo(end - *rb->current_tick);
+
+        if (rb->default_event_handler(button) == SYS_USB_CONNECTED)
+            res = TEXT_SCREEN_USB;
+        else if (button != BUTTON_NONE && !IS_SYSEVENT(button)
+                 && !(button & BUTTON_REL) && (button & keys) == keys)
+            res = TEXT_SCREEN_KEYS;
+    }
+    drain(res == TEXT_SCREEN_USB);
+    return res;
 }
 
 bool exit_hint(const char *hint)

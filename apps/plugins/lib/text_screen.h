@@ -35,6 +35,20 @@
  */
 bool text_screen(const char *text);
 
+enum text_screen_result {
+    TEXT_SCREEN_KEYS,       /* the keys were pressed */
+    TEXT_SCREEN_TIMEOUT,
+    TEXT_SCREEN_USB,        /* USB was connected */
+};
+
+/*
+ * The same screen, but only `keys` held together (e.g. BUTTON_UP |
+ * BUTTON_LEFT) dismiss it, other keys doing nothing; it goes by itself
+ * after `timeout` ticks.
+ */
+enum text_screen_result text_screen_keys(const char *text, int keys,
+                                        int timeout);
+
 /*
  * The start screen of a plugin whose way out isn't obvious: `hint` (e.g.
  * EXIT_HINT_UP_CENTER), then "Press any key to start." Same return.
