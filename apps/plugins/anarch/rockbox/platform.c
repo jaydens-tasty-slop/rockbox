@@ -3,6 +3,9 @@
 #include "lib/helper.h"
 #include "lib/playback_control.h"
 #include "lib/pluginlib_actions.h"
+#if CONFIG_KEYPAD == YP3_PAD
+#include "lib/text_screen.h"
+#endif
 
 /* Use the shared Rockbox maps for physical keys, wheel and touchscreen.
  * Read raw releases too: PLA intentionally omits many direction releases. */
@@ -353,6 +356,10 @@ static int native_menu(void)
 }
 enum plugin_status plugin_start(const void *parameter)
 {
+#if CONFIG_KEYPAD == YP3_PAD
+    if (exit_hint(EXIT_HINT_UP_CENTER))
+        return PLUGIN_USB_CONNECTED;
+#endif
     const char *path=parameter?parameter:PLUGIN_GAMES_DATA_DIR "/anarch.dat";
     if(!anarch_assets_open(path)) {
         rb->splash(3*HZ,"Anarch: missing/invalid anarch.dat");return PLUGIN_ERROR;

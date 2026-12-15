@@ -22,6 +22,12 @@
 #include "lib/configfile.h"
 #include "lib/display_text.h"
 #include "lib/helper.h"
+#if CONFIG_KEYPAD == YP3_PAD
+#include "lib/text_screen.h"
+/* RT_LEAVE is the Home chord, which the YP3-S's keys give as Up+Right */
+#define RT_EXIT_HINT \
+    "To leave: press Up + Left (YP3-S: Up + Right), then choose Quit."
+#endif
 
 struct app app;
 struct settings cfg = {
@@ -805,6 +811,10 @@ static int start_menu(void)
 
 enum plugin_status plugin_start(const void *parameter)
 {
+#if CONFIG_KEYPAD == YP3_PAD
+    if (exit_hint(RT_EXIT_HINT))
+        return PLUGIN_USB_CONNECTED;
+#endif
     size_t asize = 0, bsize = 0;
     void *a = rb->plugin_get_buffer(&asize);
     rb->audio_stop();

@@ -4,6 +4,9 @@
 #include "lib/playback_control.h"
 #include "lib/pluginlib_actions.h"
 #include "api.h"
+#if CONFIG_KEYPAD == YP3_PAD
+#include "lib/text_screen.h"
+#endif
 #ifndef CELESTE_COLOR
 #ifdef HAVE_LCD_COLOR
 #define CELESTE_COLOR 1
@@ -344,6 +347,10 @@ static bool menu(void)
 }
 enum plugin_status plugin_start(const void *parameter)
 {
+#if CONFIG_KEYPAD == YP3_PAD
+    if (exit_hint(EXIT_HINT_CENTER))
+        return PLUGIN_USB_CONNECTED;
+#endif
     (void)parameter;int old_mode=rb->lcd_get_drawmode();
 #if LCD_DEPTH>1
     unsigned old_fg=rb->lcd_get_foreground(),old_bg=rb->lcd_get_background();

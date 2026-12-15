@@ -92,6 +92,9 @@ SOFTWARE.
 #include "lib/helper.h"
 #include "lib/playback_control.h"
 #include "lib/pluginlib_actions.h"
+#if CONFIG_KEYPAD == YP3_PAD
+#include "lib/text_screen.h"
+#endif
 
 #ifndef ROCKCRAFT_COLOR
 #ifdef HAVE_LCD_COLOR
@@ -1234,6 +1237,10 @@ static bool game_menu(void)
 
 enum plugin_status plugin_start(const void *parameter)
 {
+#if CONFIG_KEYPAD == YP3_PAD
+    if (exit_hint(EXIT_HINT_UP_CENTER))
+        return PLUGIN_USB_CONNECTED;
+#endif
     (void)parameter;
     usb=false; dirty=false;
     rb->memset(&input,0,sizeof(input)); rb->button_clear_queue();

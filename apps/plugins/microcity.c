@@ -60,6 +60,9 @@
 #include "lib/pluginlib_actions.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
+#if CONFIG_KEYPAD == YP3_PAD
+#include "lib/text_screen.h"
+#endif
 
 /* The Pokitto color artwork is used on color LCDs; define MICROCITY_MONO to
  * force the monochrome art. */
@@ -4314,6 +4317,10 @@ static int GestureInput(int a)
 
 enum plugin_status plugin_start(const void *parameter)
 {
+#if CONFIG_KEYPAD == YP3_PAD
+    if (exit_hint(EXIT_HINT_UP_CENTER))
+        return PLUGIN_USB_CONNECTED;
+#endif
     (void)parameter;
     enum plugin_status status = PLUGIN_OK;
 #if LCD_DEPTH > 1

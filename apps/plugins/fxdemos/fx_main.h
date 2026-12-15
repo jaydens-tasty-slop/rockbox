@@ -33,6 +33,9 @@
 #include "lib/display_text.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
+#if CONFIG_KEYPAD == YP3_PAD
+#include "lib/text_screen.h"
+#endif
 
 #ifndef FX_PAUSE_MS
 #define FX_PAUSE_MS 500
@@ -231,6 +234,10 @@ static bool fx_play(void)
 
 enum plugin_status plugin_start(const void *parameter)
 {
+#if CONFIG_KEYPAD == YP3_PAD
+  if (exit_hint(EXIT_HINT_UP_CENTER))
+      return PLUGIN_USB_CONNECTED;
+#endif
   (void)parameter;
 
   backlight_ignore_timeout();

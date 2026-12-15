@@ -27,6 +27,9 @@
 #include "plugin.h"
 #include "lib/plugin_fpu.h"
 #include "llm.h"
+#if CONFIG_KEYPAD == YP3_PAD
+#include "lib/text_screen.h"
+#endif
 
 #if CONFIG_KEYPAD == YP3_PAD
 #define CHAT_UP     BUTTON_UP
@@ -1823,6 +1826,10 @@ static bool animate_keyboard(void)
 
 enum plugin_status plugin_start(const void *parameter)
 {
+#if CONFIG_KEYPAD == YP3_PAD
+    if (exit_hint(EXIT_HINT_CENTER))
+        return PLUGIN_USB_CONNECTED;
+#endif
     rb->memset(&s, 0, sizeof(s));
     s.rng = (*rb->current_tick ^ usec()) * 2654435761u + 1;
     s.temp_idx = 1;

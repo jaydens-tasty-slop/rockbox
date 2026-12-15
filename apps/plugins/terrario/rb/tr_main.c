@@ -18,6 +18,9 @@
 #include "npc.h"
 #include "chat.h"
 #include "tr_game.h"
+#if CONFIG_KEYPAD == YP3_PAD
+#include "lib/text_screen.h"
+#endif
 
 /* Globals upstream defines in main.c */
 GYRAM char varBuffer[VAR_BUF_HEIGHT][VAR_BUF_WIDTH];
@@ -535,6 +538,10 @@ static void __attribute__((noinline)) tr_menu_loop(void)
 
 enum plugin_status plugin_start(const void *parameter)
 {
+#if CONFIG_KEYPAD == YP3_PAD
+	if (exit_hint(EXIT_HINT_UP_CENTER))
+		return PLUGIN_USB_CONNECTED;
+#endif
 	(void)parameter;
 
 	backlight_ignore_timeout();

@@ -29,6 +29,9 @@
 #include "subs.h"
 #include "osd.h"
 #include "stats.h"
+#if CONFIG_KEYPAD == YP3_PAD
+#include "lib/text_screen.h"
+#endif
 
 #define CFG_FILE        "videoplayer.cfg"
 #define CFG_VERSION     1
@@ -1438,6 +1441,10 @@ enum plugin_status plugin_start(const void *parameter)
         rb->splash(HZ * 2, "Play a video from the file browser");
         return PLUGIN_OK;
     }
+#if CONFIG_KEYPAD == YP3_PAD
+    if (exit_hint(EXIT_HINT_CENTER))
+        return PLUGIN_USB_CONNECTED;
+#endif
     configfile_load(CFG_FILE, config, ARRAYLEN(config), CFG_VERSION);
     if (rotation < 0 || rotation > ROTATE_NEVER)
         rotation = ROTATE_CW;

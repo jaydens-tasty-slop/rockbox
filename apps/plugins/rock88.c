@@ -49,6 +49,9 @@
 #include "lib/pluginlib_actions.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
+#if CONFIG_KEYPAD == YP3_PAD
+#include "lib/text_screen.h"
+#endif
 #if LCD_WIDTH < 96 || LCD_HEIGHT < 64
 #error "Rock88 requires a bitmap LCD of at least 96x64"
 #endif
@@ -603,6 +606,9 @@ static bool menu(void){
  return quit;
 }
 enum plugin_status plugin_start(const void *parameter){
+#if CONFIG_KEYPAD == YP3_PAD
+ if(exit_hint(EXIT_HINT_UP_CENTER))return PLUGIN_USB_CONNECTED;
+#endif
 #ifdef DEPTH_IN_AUDIO_BUFFER
  size_t abuf_size;
  depth=rb->plugin_get_audio_buffer(&abuf_size);

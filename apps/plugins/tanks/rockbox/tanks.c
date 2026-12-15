@@ -14,6 +14,9 @@
 #include "lib/display_text.h"
 #include "lib/playback_control.h"
 #include "../engine/tanks_core.h"
+#if CONFIG_KEYPAD == YP3_PAD
+#include "lib/text_screen.h"
+#endif
 
 #define FRAME_TICKS 3
 #define PAUSE_TICKS HZ /* SELECT+UP is the aim chord: hold 1000 ms */
@@ -299,6 +302,10 @@ enum { M_START, M_NEW, M_SETTINGS, M_HELP, M_ABOUT, M_PLAYBACK, M_QUIT };
 
 enum plugin_status plugin_start(const void *parameter)
 {
+#if CONFIG_KEYPAD == YP3_PAD
+    if (exit_hint(EXIT_HINT_UP_CENTER))
+        return PLUGIN_USB_CONNECTED;
+#endif
     MENUITEM_STRINGLIST(m, "Tanks!", NULL, "Start / Resume", "New Game",
                         "Settings", "Help", "About", "Playback Control", "Quit");
     int sel = 0;
