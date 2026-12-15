@@ -62,8 +62,12 @@ enum plugin_status plugin_start(const void *parameter)
 
     if (boot && seen())
         return PLUGIN_OK;
+    /* A boot with the cable in (straight after an install) goes into USB
+     * mode: leave the cable to the UI and show this on a later boot */
+    if (boot && rb->usb_inserted())
+        return PLUGIN_OK;
     usb = text_screen(welcome_text);
-    if (boot)
+    if (boot && !usb)
         mark_seen();
     return usb ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
 }
