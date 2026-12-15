@@ -16,7 +16,7 @@ body:
     attributes:
       label: Before you file
       options:
-        - label: "I searched the [issues](https://github.com/jaydens-tasty-slop/rockbox/issues?q=is%3Aissue), open and closed, and nobody has filed this player."
+        - label: "I searched the [new player reports](https://github.com/jaydens-tasty-slop/rockbox/issues?q=is%3Aissue%20label%3A%22unknown%20board%22%2C%22new%20variant%22), open and closed, and nobody has filed this player."
           required: true
         - label: "It isn't a known variant: it's not on the [players list](https://rockslop.jayd.ml/players/) or the [failed ports](https://rockslop.jayd.ml/players/failed/), and it's not one of the [YP3 family](https://rockslop.jayd.ml/players/yp3/#yp3-family)."
           required: true
