@@ -3,14 +3,16 @@
 # flasher. A rolling release: every push to master (or a manual run)
 # publishes a release named after the version the player's boot screen
 # shows, the commit's hash and date (tools/version.sh with the commit's
-# time as SOURCE_DATE_EPOCH, as release.sh builds it). Pull requests build
-# and keep the package as a workflow artifact only.
+# time as SOURCE_DATE_EPOCH, as release.sh builds it); a push that only
+# changes the issue forms doesn't. Pull requests build and keep the
+# package as a workflow artifact only.
 
 name: yp3-release
 
 on:
   push:
     branches: [master]
+    paths-ignore: ['.github/ISSUE_TEMPLATE/**']
   pull_request:
   workflow_dispatch:
 

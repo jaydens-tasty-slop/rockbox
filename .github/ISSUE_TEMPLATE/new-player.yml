@@ -77,7 +77,7 @@ body:
         manual's pages about keys and specifications. Turn off location in your camera, or remove it,
         before uploading.
     validations:
-      required: true
+      required: false
 
   - type: input
     id: bought
@@ -86,7 +86,7 @@ body:
       description: A link to the listing, and the price you paid.
       placeholder: "https://... ($12.99)"
     validations:
-      required: true
+      required: false
 
   - type: input
     id: version
