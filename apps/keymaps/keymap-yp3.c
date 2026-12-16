@@ -4,9 +4,9 @@
  * main action, hold Select the screen's menu, hold Up a second action where
  * Up does not scroll, Up+Left home (main menu, or cancel on prompts), hold
  * Left back where Left already acts.
- * The TS17 uses this keymap too; its volume keys (BUTTON_VOL_UP/DOWN) change
- * the volume in lists, Now Playing and FM radio, and a tap of on/off stands
- * in for Up+Left. */
+ * The TS17 and the YP3-V use it too: their volume keys (BUTTON_VOL_UP/DOWN)
+ * change the volume in lists, Now Playing and FM radio, and a tap of their
+ * on/off key (BUTTON_POWER) is Home as well. */
 #include "config.h"
 #include "action.h"
 #include "button.h"
@@ -14,10 +14,12 @@
 #include "board-yp3.h"
 #endif
 
-#ifdef TS17_LARK
-/* The TS17's ring and centre share one ladder, which reads one key at a
- * time, so Up+Left can't be pressed: a tap of on/off does its job (held,
- * on/off still powers off). */
+#ifdef BUTTON_POWER
+/* A board with an on/off key of its own (the TS17, the YP3-V; the YP3's is
+ * its centre, Select): a tap does Up+Left's job, on release, so a hold
+ * never goes home first (held, on/off still powers off). The TS17 can't
+ * press Up+Left at all: its ring and centre share one ladder, which reads
+ * one key at a time. */
 #define ON_OFF_TAP(action) { action, BUTTON_POWER|BUTTON_REL, BUTTON_POWER },
 #else
 #define ON_OFF_TAP(action)
@@ -240,11 +242,22 @@ const char *key_text(enum key_text what)
         return "Home is a tap of the on/off button (held, it powers off).";
     }
 #else
-    /* the YP3-S's Up + Right reaches us as Up + Left (button-yp3.c) */
+    /* the YP3-S's Up + Right reaches us as Up + Left (button-yp3.c); the
+     * YP3-V's Home is a tap of its Power key (ON_OFF_TAP), held 3 s it
+     * powers off (Up + Left works there too) */
     bool yp3s = yp3_board() == YP3_BOARD_YP3S;
     /* wps[]'s ACTION_WPS_BROWSE, in lines that fit 128 pixels */
 #define FILES_CHORD_TEXT "In Now Playing,\nSelect + Up goes back\nto your files."
 
+    if (yp3_board() == YP3_BOARD_YP3V) {
+        switch (what) {
+        case KEY_TEXT_HOME:
+            return "Power (a short tap)";
+        case KEY_TEXT_WELCOME:
+            return "Home is a tap of the Power key (held, it powers off).";
+        }
+        return "";
+    }
     switch (what) {
     case KEY_TEXT_HOME:
         return yp3s ? "Up + Right" : "Up + Left";

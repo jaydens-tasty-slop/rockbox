@@ -31,15 +31,18 @@
 /* Home is a stroke from the edge, which a plugin doesn't get as one key:
  * a tap continues */
 #define CONTINUE_KEYS    BUTTON_TOUCHSCREEN
+#define CONTINUE_ALT     0
 #define CONTINUE_TEXT    "Tap to continue."
-#elif defined(TS17_LARK)
-/* A tap of on/off is Home (keymap-yp3.c); only it dismisses, to teach it */
-#define CONTINUE_KEYS    BUTTON_POWER
-#define CONTINUE_TEXT    "Press Home to continue."
 #else
-/* The Home chord (keymap-yp3.c): the YP3-S's Up + Right reads as it too;
- * only Home dismisses, to teach it */
+/* Home (keymap-yp3.c), and only Home, to teach it: Up + Left (the YP3-S's
+ * Up + Right reads as it too), or a tap of on/off where a board has that key
+ * (the TS17, which can't press the chord, and the YP3-V) */
 #define CONTINUE_KEYS    (BUTTON_UP | BUTTON_LEFT)
+#ifdef BUTTON_POWER
+#define CONTINUE_ALT     BUTTON_POWER
+#else
+#define CONTINUE_ALT     0
+#endif
 #define CONTINUE_TEXT    "Press Home to continue."
 #endif
 /* Nobody is held up by it: it goes after this, and shows again next boot */
@@ -97,7 +100,7 @@ enum plugin_status plugin_start(const void *parameter)
     rb->touchscreen_set_mode(TOUCHSCREEN_POINT);   /* a tap anywhere */
 #endif
     rb->snprintf(text, sizeof(text), welcome_text, home);
-    res = text_screen_keys(text, CONTINUE_KEYS, WELCOME_TIMEOUT);
+    res = text_screen_keys(text, CONTINUE_KEYS, CONTINUE_ALT, WELCOME_TIMEOUT);
     if (boot && res == TEXT_SCREEN_KEYS)
         mark_seen();
     return res == TEXT_SCREEN_USB ? PLUGIN_USB_CONNECTED : PLUGIN_OK;

@@ -7,10 +7,13 @@
 #define BUTTON_LEFT 0x04
 #define BUTTON_RIGHT 0x08
 #define BUTTON_SELECT 0x10
-/* The YP3-V's volume keys; no other board has them. */
+/* The YP3-V's volume keys and side Power key; no other board has them
+ * (their PMU key is the centre, BUTTON_SELECT). */
 #define BUTTON_VOL_UP 0x20
 #define BUTTON_VOL_DOWN 0x40
-#define BUTTON_MAIN 0x7f
-/* Centre held 3 s powers off; plugins turn that off while they run. */
+#define BUTTON_POWER 0x80
+#define BUTTON_MAIN 0xff
+/* The PMU key (the centre, or the YP3-V's Power) held 3 s powers off;
+ * plugins turn that off while they run. */
 void button_set_power_hold(bool enable);
 #endif

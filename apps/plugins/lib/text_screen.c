@@ -78,7 +78,7 @@ bool text_screen(const char *text)
     return drain(show(text, true));
 }
 
-enum text_screen_result text_screen_keys(const char *text, int keys,
+enum text_screen_result text_screen_keys(const char *text, int keys, int alt,
                                         int timeout)
 {
     long end = *rb->current_tick + timeout;
@@ -92,7 +92,8 @@ enum text_screen_result text_screen_keys(const char *text, int keys,
         if (rb->default_event_handler(button) == SYS_USB_CONNECTED)
             res = TEXT_SCREEN_USB;
         else if (button != BUTTON_NONE && !IS_SYSEVENT(button)
-                 && !(button & BUTTON_REL) && (button & keys) == keys)
+                 && !(button & BUTTON_REL)
+                 && ((button & keys) == keys || (button & alt)))
             res = TEXT_SCREEN_KEYS;
     }
     drain(res == TEXT_SCREEN_USB);

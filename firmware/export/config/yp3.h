@@ -41,6 +41,8 @@
 #define TARGET_SIMULATOR_HEAP_SIZE (200 * 1024)
 #endif
 #define CONFIG_KEYPAD YP3_PAD
+/* The YP3-V's volume rocker works in lists too (the other boards have none) */
+#define HAVE_VOLUME_IN_LIST
 /* key_text(): the keymap's words for Home, for the first-boot welcome and
  * plugins' start screens (the one image names the YP3-S's own chord) */
 #define HAVE_KEY_TEXT
