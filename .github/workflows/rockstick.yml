@@ -1,0 +1,50 @@
+# RockStick: build the x86-64 UEFI port (target uefix64) with the host gcc
+# and keep rockbox.efi and the card tree as a workflow artifact. Nothing is
+# published as a release; the yp3-release workflow does that for the YP3.
+
+name: rockstick
+
+on:
+  push:
+    paths-ignore: ['.github/ISSUE_TEMPLATE/**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential perl python3 \
+              git zip ccache qemu-system-x86 ovmf mtools dosfstools fdisk
+      - name: Build
+        run: |
+          mkdir build
+          cd build
+          printf '\n' | ../tools/configure --target=uefix64 --type=n
+          make -j"$(nproc)"
+          make -j"$(nproc)" fullzip
+      - name: Boot smoke test
+        run: |
+          cd build
+          sh ../utils/uefi/mkdisk.sh rockbox.efi rockbox-full.zip disk.img
+          timeout 90 sh ../utils/uefi/run-qemu.sh disk.img -display none -monitor none \
+              > qemu.log 2>&1 || true
+          cat -v qemu.log
+          grep -q 'Rockbox UEFI PC starting' qemu.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rockstick
+          path: |
+            build/rockbox.efi
+            build/rockbox-full.zip
+          if-no-files-found: error
