@@ -8,6 +8,9 @@
 #define MODEL_NAME      "UEFI PC"
 #define MODEL_NUMBER    134
 
+/* Rockbox files live here on the boot volume (also used by rb-loader.c) */
+#define BOOTDIR "/.rockbox"
+
 /* CPU defines */
 #define CONFIG_CPU      X86_64_UEFI
 /* Nominal only; the real clock is whatever the firmware left it at */

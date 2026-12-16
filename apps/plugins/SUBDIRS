@@ -98,7 +98,7 @@ picross
 xrick
 #endif
 
-#if LCD_WIDTH >= 96 && LCD_HEIGHT >= 64
+#if LCD_WIDTH >= 96 && LCD_HEIGHT >= 64 && CONFIG_CPU != X86_64_UEFI /* keymap lacks this pad */
 anarch
 celeste
 #endif
@@ -114,7 +114,8 @@ rocktrack
 #endif
 
 /* YP3 research ports (newplugins/research.txt) */
-#if defined(HAVE_LCD_COLOR) && LCD_WIDTH >= 128 && LCD_HEIGHT >= 128
+#if defined(HAVE_LCD_COLOR) && LCD_WIDTH >= 128 && LCD_HEIGHT >= 128 \
+    && CONFIG_CPU != X86_64_UEFI /* C++ ports need a libstdc++ the host build lacks */
 saf
 s3l
 ardurogue
