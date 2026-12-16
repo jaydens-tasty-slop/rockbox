@@ -8,6 +8,7 @@
 #include "adc.h"
 #include "adc-target.h"
 #include "adc-yp3.h"
+#include "board-yp3.h"
 #include "gpio-yp3.h"
 #include "irq-yp3.h"
 #include "mmio-sl6801.h"
@@ -37,13 +38,17 @@
 
 static bool adc_ok;
 
-/* The key ladder pad (GPIO3.0) as analog input to the ADC. */
+/* The key ladder pads (GPIO3.0; the YP3-V's GPIO1.30 too) as analog inputs
+ * to the ADC. */
 static void configure_pin(void)
 {
     yp3_pin_config(PIN_OWNER_KEYS, PIN_KEY_LADDER);
+    if (yp3_board() == YP3_BOARD_YP3V)
+        yp3_pin_config(PIN_OWNER_KEYS, PIN_KEY_LADDER_YP3V);
 }
 
-/* F-0020: clock, reset values, channel 1 only, settle, then run. The
+/* F-0020: clock, reset values, channel 1 only (the YP3-V's channel 0 too,
+ * set up the same way, F-0258), settle, then run. The
  * waits are not shown to be needed (F-0020: GUESS); they cost 5 ms once.
  * Battery voltage comes from the PMU, not this block (F-0018). */
 static bool adc_controller_start(void)
@@ -56,9 +61,12 @@ static bool adc_controller_start(void)
     REG(ADC_REG_0C) = 0u;
     REG(ADC_MODE0) = 0u;
     REG(ADC_MODE1) = 0u;
-    REG(ADC_CTRL) |= 1u << ADC_KEY_CHANNEL;
+    uint32_t keys = 1u << ADC_KEY_CHANNEL;
+    if (yp3_board() == YP3_BOARD_YP3V)
+        keys |= 1u << ADC_KEY2_CHANNEL;
+    REG(ADC_CTRL) |= keys;
     for (unsigned ch = 0; ch < ADC_CHANNELS; ch++)
-        REG(ADC_CH_CONFIG(ch)) = ch == ADC_KEY_CHANNEL ? ADC_KEY_CONFIG : 0u;
+        REG(ADC_CH_CONFIG(ch)) = keys & (1u << ch) ? ADC_KEY_CONFIG : 0u;
     sl6801_udelay(ADC_SETTLE_US);
     REG(ADC_RUN) = ADC_RUN_VALUE;
     return true;
@@ -90,7 +98,9 @@ void adc_init(void)
 #ifdef YP3_DEV
     if (adc_ok) {
         sl6801_udelay(1000);
-        dev_log("adc: key ladder idle %03lx", (unsigned long)REG(ADC_KEY_SAMPLE));
+        dev_log("adc: key ladder idle %03lx, channel 0 %03lx",
+                (unsigned long)REG(ADC_KEY_SAMPLE),
+                (unsigned long)REG(ADC_KEY2_SAMPLE));
     }
 #endif
     if (!adc_ok) {

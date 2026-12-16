@@ -51,6 +51,17 @@ static const struct ladder_band ladder_yp3a[] = {
     {0x410, BUTTON_LEFT}, {0x6a0, 0}, {0x860, BUTTON_UP}, {0x900, 0},
     {0xb10, BUTTON_DOWN},
 };
+/* YP3-V, stock firmware's bands (F-0258; measured: Vol+ 0x032, Vol- 0x404,
+ * Up 0x9a9, centre 0xd5d, idle 0xfff). Its Down, Left and Right are on
+ * channel 0 (not measured). Up+Left is a real chord here: two ladders. */
+static const struct ladder_band ladder_yp3v[] = {
+    {0x300, BUTTON_VOL_UP}, {0x890, BUTTON_VOL_DOWN}, {0xc00, BUTTON_UP},
+    {0xf50, BUTTON_SELECT},
+};
+static const struct ladder_band ladder_yp3v_ch0[] = {
+    {0x590, BUTTON_DOWN}, {0x690, 0}, {0x900, BUTTON_RIGHT},
+    {0xc90, BUTTON_LEFT},
+};
 
 /* Left/Right on GPIO3.12 (YP3 only): */
 #define GPIO_LR_NONE      0x00u
@@ -109,6 +120,10 @@ KEYS_ICODE static uint32_t ladder_decode(uint32_t raw)
     switch (yp3_board()) {
     case YP3_BOARD_YP3S: return ladder_band_buttons(raw, LADDER(ladder_yp3s));
     case YP3_BOARD_YP3A: return ladder_band_buttons(raw, LADDER(ladder_yp3a));
+    case YP3_BOARD_YP3V:
+        return ladder_band_buttons(raw, LADDER(ladder_yp3v)) |
+               ladder_band_buttons(REG(ADC_KEY2_SAMPLE) & 0xfffu,
+                                   LADDER(ladder_yp3v_ch0));
     default:             return ladder_band_buttons(raw, LADDER(ladder_yp3));
     }
 }
@@ -438,7 +453,7 @@ KEYS_ICODE static void scan_tick(void)
     switch (scan_phase) {
     case 0:
         ladder_buttons = ladder_decode(REG(ADC_KEY_SAMPLE));
-        if (yp3_board_switch()) {       /* no keys on GPIO3.12 */
+        if (yp3_board() != YP3_BOARD_YP3) {     /* no keys on GPIO3.12 */
             finish_scan();
             break;
         }

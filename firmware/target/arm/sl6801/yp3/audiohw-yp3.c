@@ -14,6 +14,7 @@
 #include "audiohw.h"
 #include "audio.h"
 #include "capture-yp3.h"
+#include "board-yp3.h"
 #include "pcm_sw_volume.h"
 #include "dev-yp3.h"
 #include "pcm-yp3.h"
@@ -44,11 +45,14 @@ unsigned yp3_audiohw_status(void)
     return open_status;
 }
 
-/* ---- PA amplifier (GPIO1.30) ---- */
+/* ---- PA amplifier (GPIO1.30; GPIO1.6 on the YP3-V) ---- */
 
 static void amp_set(bool on)
 {
-    yp3_pin_config(PIN_OWNER_AUDIO, on ? PIN_AMP_ON : PIN_AMP_OFF);
+    if (yp3_board() == YP3_BOARD_YP3V)
+        yp3_pin_config(PIN_OWNER_AUDIO, on ? PIN_AMP_YP3V_ON : PIN_AMP_YP3V_OFF);
+    else
+        yp3_pin_config(PIN_OWNER_AUDIO, on ? PIN_AMP_ON : PIN_AMP_OFF);
 }
 
 static int volume_l, volume_r;
