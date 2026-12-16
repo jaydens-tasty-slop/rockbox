@@ -141,11 +141,18 @@
  * = off; mux 0, latch low). */
 #define PIN_AMP_ON          YP3_PIN(1, 30, MUX_GPIO, 0, DIR_0, PULL_UP)
 #define PIN_AMP_OFF         YP3_PIN(1, 30, MUX_GPIO, 0, DIR_0, PULL_NONE)
+/* The YP3-V's amplifier enable, the same way on GPIO1.6 (from stock
+ * firmware, F-0259); its GPIO1.30 is a key ladder. */
+#define PIN_AMP_YP3V_ON     YP3_PIN(1, 6, MUX_GPIO, 0, DIR_0, PULL_UP)
+#define PIN_AMP_YP3V_OFF    YP3_PIN(1, 6, MUX_GPIO, 0, DIR_0, PULL_NONE)
 
 /* Up/Down resistor ladder into the key ADC (it also shows an SD-detect
  * level); it must also be analog during LCD bring-up (without it the
  * LCD shows coloured noise), so the LCD driver configures it too. */
 #define PIN_KEY_LADDER      YP3_PIN(3, 0, MUX_ANALOG, 0, DIR_0, PULL_NONE)
+/* The YP3-V's second ladder (Down, Left, Right) into ADC channel 0
+ * (F-0258). */
+#define PIN_KEY_LADDER_YP3V YP3_PIN(1, 30, MUX_ANALOG, 0, DIR_0, PULL_NONE)
 /* Left/Right: one pad, probed with a pull-up (Right reads low) and a
  * pull-down (Left reads high). */
 #define PIN_KEY_LR_PULLUP   YP3_PIN(3, 12, MUX_GPIO, 0, DIR_0, PULL_UP)

@@ -7,6 +7,7 @@
 #include "system.h"
 #include "gpio-yp3.h"
 #include "mmio-sl6801.h"
+#include "board-yp3.h"
 #ifdef YP3_DEV
 #include "dev-yp3.h"
 #endif
@@ -35,26 +36,47 @@ static const struct {
     { 1, 22, PIN_OWNER_USB }, { 1, 23, PIN_OWNER_USB },
 };
 
+/* The YP3-V's pads that differ (F-0258, F-0259): its GPIO1.30 is a key
+ * ladder, its amplifier enable GPIO1.6. Looked up first on that board. */
+static const struct {
+    uint8_t bank, pin, owner;
+} yp3v_pins[] __attribute__((section(".irodata"))) = {
+    { 1, 30, PIN_OWNER_KEYS }, { 1, 6, PIN_OWNER_AUDIO },
+};
+
+/* The pad's owner, or -1 for a pad not in the map. */
+__attribute__((section(".icode"))) static int
+pad_owner(uint32_t bank, uint32_t pin)
+{
+    if (yp3_board() == YP3_BOARD_YP3V)
+        for (unsigned i = 0; i < sizeof yp3v_pins / sizeof yp3v_pins[0]; i++)
+            if (yp3v_pins[i].bank == bank && yp3v_pins[i].pin == pin)
+                return yp3v_pins[i].owner;
+    for (unsigned i = 0; i < sizeof yp3_pins / sizeof yp3_pins[0]; i++)
+        if (yp3_pins[i].bank == bank && yp3_pins[i].pin == pin)
+            return yp3_pins[i].owner;
+    return -1;
+}
+
 __attribute__((section(".icode"))) static bool
 pin_allowed(enum yp3_pin_owner owner, uint32_t desc)
 {
     uint32_t bank = YP3_PIN_BANK(desc), pin = YP3_PIN_NUM(desc);
-    for (unsigned i = 0; i < sizeof yp3_pins / sizeof yp3_pins[0]; i++) {
-        if (yp3_pins[i].bank != bank || yp3_pins[i].pin != pin)
-            continue;
-        if (yp3_pins[i].owner == owner || owner == PIN_OWNER_DEV) {
+    int holder = pad_owner(bank, pin);
+    if (holder >= 0) {
+        if (holder == (int)owner || owner == PIN_OWNER_DEV) {
 #ifdef YP3_DEV
             if (owner == PIN_OWNER_DEV)
                 dev_log("pin GPIO%lu.%lu: dev override of owner %u",
                             (unsigned long)bank, (unsigned long)pin,
-                            (unsigned)yp3_pins[i].owner);
+                            (unsigned)holder);
 #endif
             return true;
         }
 #ifdef YP3_DEV
         dev_log("pin GPIO%lu.%lu REFUSED: owner %u, requested by %u",
                     (unsigned long)bank, (unsigned long)pin,
-                    (unsigned)yp3_pins[i].owner, (unsigned)owner);
+                    (unsigned)holder, (unsigned)owner);
 #endif
         return false;
     }

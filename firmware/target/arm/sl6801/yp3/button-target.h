@@ -7,7 +7,10 @@
 #define BUTTON_LEFT 0x04
 #define BUTTON_RIGHT 0x08
 #define BUTTON_SELECT 0x10
-#define BUTTON_MAIN 0x1f
+/* The YP3-V's volume keys; no other board has them. */
+#define BUTTON_VOL_UP 0x20
+#define BUTTON_VOL_DOWN 0x40
+#define BUTTON_MAIN 0x7f
 /* Centre held 3 s powers off; plugins turn that off while they run. */
 void button_set_power_hold(bool enable);
 #endif
