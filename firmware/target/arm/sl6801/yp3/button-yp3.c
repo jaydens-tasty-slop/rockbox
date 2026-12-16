@@ -247,6 +247,8 @@ static int event_advance(void)
  * and the key level from the power status. */
 static void center_decode(void)
 {
+    /* The YP3-V's PMU key is a side Power key: its centre is on the ladder */
+    int pmu_key = yp3_board() == YP3_BOARD_YP3V ? BUTTON_POWER : BUTTON_SELECT;
     uint8_t keys = event_values[EVENT_KEYS];
     yp3_pmu_events30 |= event_values[EVENT_CHARGER];
 #ifdef YP3_DEV
@@ -265,12 +267,12 @@ static void center_decode(void)
         /* A tap shorter than one read: report it down for two ticks
          * (button_read() takes a state only when two ticks in a row return
          * it), or the button tick never sees it (a "dead" Select). */
-        center_buttons = BUTTON_SELECT;
+        center_buttons = pmu_key;
         center_tap = CENTER_TAP_TICKS;
     } else if (keys & PMU31_KEY_RELEASE) {
         center_buttons = 0;
     } else if (keys & PMU31_KEY_PRESS) {
-        center_buttons = BUTTON_SELECT;
+        center_buttons = pmu_key;
     } else if (center_buttons && !center_tap &&
                !(event_status & PMU2A_KEY_DOWN)) {
         center_buttons = 0;     /* up, with no release latched */

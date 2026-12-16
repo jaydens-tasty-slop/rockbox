@@ -49,10 +49,10 @@ enum text_screen_result {
 
 /*
  * The same screen, but only `keys` held together (e.g. BUTTON_UP |
- * BUTTON_LEFT) dismiss it, other keys doing nothing; it goes by itself
- * after `timeout` ticks.
+ * BUTTON_LEFT), or any one key of `alt` (0: none), dismiss it, other keys
+ * doing nothing; it goes by itself after `timeout` ticks.
  */
-enum text_screen_result text_screen_keys(const char *text, int keys,
+enum text_screen_result text_screen_keys(const char *text, int keys, int alt,
                                         int timeout);
 
 /*
