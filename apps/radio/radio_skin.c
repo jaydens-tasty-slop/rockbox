@@ -36,6 +36,9 @@
 #include "misc.h"
 #endif
 #include "skin_engine/wps_internals.h"
+#ifdef HAVE_TOUCH_GESTURES
+#include "transition.h"
+#endif
 
 
 char* default_radio_skin(enum screen_type screen)
@@ -104,12 +107,30 @@ int fms_do_button_loop(bool update_screen)
 #ifdef HAVE_TOUCHSCREEN
     struct gui_wps *gwps = skin_get_gwps(FM_SCREEN, SCREEN_MAIN);
     int offset;
+#ifdef HAVE_TOUCH_GESTURES
+    /* The edges before the areas, as on Now Playing: up from the bottom
+     * Home, in from the left back; the radio plays on */
+    if (button == ACTION_TOUCHSCREEN)
+    {
+        button = transition_edge_swipe(EDGE_NO_PULL);
+        if (button == ACTION_STD_MENU)  /* not the radio's own menu */
+        {
+            transition_ask_home();
+            return ACTION_FM_EXIT;
+        }
+    }
+    if (button == ACTION_TOUCHSCREEN)
+        button = transition_swipe_back();
+#endif
     if (button == ACTION_TOUCHSCREEN)
         button = skin_get_touchaction(gwps, &offset);
     switch (button)
     {
         case ACTION_WPS_STOP:
             return ACTION_FM_STOP;
+#ifdef HAVE_TOUCH_GESTURES
+        case ACTION_WPS_BROWSE:     /* a swipe away (transition_swipe_back()) */
+#endif
         case ACTION_STD_CANCEL:
             return ACTION_FM_EXIT;
         case ACTION_WPS_VOLUP:

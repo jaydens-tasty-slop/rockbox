@@ -369,11 +369,30 @@ static struct
    there looking stupid and comatose until the user does something */
 static bool codec_skip_pending = false;
 static int  codec_skip_status;
-#ifdef YP3_SL6801
-/* Codec starts that failed in a row. A failure is an auto skip, and under
- * repeat one that comes back to the same track (under repeat all, around
- * a playlist where nothing plays): the load was retried in a tight loop */
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+/* Tracks that failed in a row before they played: a codec that would not
+ * start, or one that stopped with an error at 0 s (an ALAC file it could
+ * not open). A failure is an auto skip, and under repeat one that comes
+ * back to the same track (under repeat all, around a playlist where
+ * nothing plays): the track restarted in a tight loop whose log lines
+ * starved everything else */
+#define PLAYBACK_FAILURE_STOP
 static int codec_start_failures;
+static bool codec_failure_counted;  /* the next codec error, a start failure, counted */
+
+/* Count one more failure: true (playback told to stop) once every track
+ * the auto skips reach has failed, plus one retry (a load can fail while a
+ * skin parse holds the arena) */
+static bool audio_failure_stops(void)
+{
+    if (++codec_start_failures <= (global_settings.repeat_mode == REPEAT_ONE ?
+                                   1 : playlist_amount()))
+        return false;
+    dev_log("track failed %d times in a row: stop", codec_start_failures);
+    codec_start_failures = 0;
+    audio_queue_post(Q_AUDIO_STOP, 0);
+    return true;
+}
 #endif
 static bool codec_seeking = false;          /* Codec seeking ack expected? */
 static unsigned int position_key = 0;
@@ -831,7 +850,7 @@ static void track_list_clear(unsigned int action)
         struct track_buf_info *tbip = track_buf_info_get(hid);
         if (!tbip)
         {
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
             /* The links to the rest went with it. A list kept here hangs
              * every later play (the load finish finds no last track):
              * forget it, and remake the buffer at the next fill, which
@@ -1385,7 +1404,7 @@ static void audio_reset_buffer(void)
 {
     if (audiobuf_handle > 0)
     {
-#ifdef TARGET_AUDIO_BUFFER_CAP
+#if defined(TARGET_AUDIO_BUFFER_CAP) || (CONFIG_CPU == LARK)
         /* Close the buffering handles while their list (inside this buffer)
          * is intact: the new buffer may not come back at the same place
          * with the old contents (the fallback below allocates after other
@@ -1592,17 +1611,12 @@ static void audio_handle_track_load_status(int trackstat)
             break;
 
     case LOAD_TRACK_ERR_START_CODEC:
-#ifdef YP3_SL6801
-        /* Stop once every track the auto skips reach has failed, plus one
-         * retry (a load can fail while a skin parse holds the arena) */
-        if (trackstat == LOAD_TRACK_ERR_START_CODEC &&
-            ++codec_start_failures > (global_settings.repeat_mode == REPEAT_ONE ?
-                                      1 : playlist_amount()))
+#ifdef PLAYBACK_FAILURE_STOP
+        if (trackstat == LOAD_TRACK_ERR_START_CODEC)
         {
-            dev_log("codec start failed %d times: stop", codec_start_failures);
-            codec_start_failures = 0;
-            audio_queue_post(Q_AUDIO_STOP, 0);
-            break;
+            if (audio_failure_stops())
+                break;
+            codec_failure_counted = true;
         }
 #endif
         audio_queue_post(Q_AUDIO_CODEC_COMPLETE, CODEC_ERROR);
@@ -2226,9 +2240,6 @@ static bool audio_start_codec(bool auto_skip)
     }
 
     buf_pin_handle(info.id3_hid, false);
-#ifdef YP3_SL6801
-    codec_start_failures = 0;
-#endif
     return true;
 
     (void)auto_skip; /* ifndef HAVE_TAGCACHE */
@@ -2561,7 +2572,7 @@ static int audio_load_track(void)
             playlist_next(0);
     }
 
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
     /* The last entry did not open either (deleted, a bad path): end here
      * as at the playlist's end. Its id3 handle would never finish, as the
      * buffering thread cannot open the file either, and playback would sit
@@ -2893,7 +2904,7 @@ static int audio_fill_file_buffer(void)
 #endif
         )
     {
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
         /* Tracks still loaded: a remake here closes their handles under
          * the track list and the codec. A sink switch changes the rate,
          * and with it the size of a rate-sized PCM ring, without asking
@@ -3409,6 +3420,19 @@ static void audio_on_codec_complete(int status)
 
     codec_skip_pending = false;
 
+#ifdef PLAYBACK_FAILURE_STOP
+    /* A track that played, even partly, ends the run of failures. A codec
+     * that never started was counted as it failed (its error comes here
+     * with the last track's metadata still the codec's). */
+    struct mp3entry *codec_id3 = id3_get(CODEC_ID3);
+    if (codec_failure_counted)
+        codec_failure_counted = false;
+    else if (status >= CODEC_OK || (codec_id3 && codec_id3->elapsed))
+        codec_start_failures = 0;
+    else if (audio_failure_stops())
+        return;
+#endif
+
     int trackstat = LOAD_TRACK_OK;
 
     track_event_flags = TEF_AUTO_SKIP;
@@ -3636,6 +3660,12 @@ static void audio_start_playback(const struct audio_resume_info *resume_info,
 static void audio_stop_playback(void)
 {
     logf("%s()", __func__);
+
+#ifdef PLAYBACK_FAILURE_STOP
+    /* failures in a row are one playback's */
+    codec_start_failures = 0;
+    codec_failure_counted = false;
+#endif
 
     if (play_status == PLAY_STOPPED)
         return;
@@ -4106,7 +4136,9 @@ void audio_playback_handler(struct queue_event *ev)
             if (ev->data == 0)
                 audio_release_buffer();
 #endif
-            if (ev->data != 0)
+            /* Unplug can queue the disconnect while playback stops.
+             * Leave it for usb_wait_for_disconnect() to consume. */
+            if (ev->data != 0 && ev->id != SYS_USB_CONNECTED)
                 queue_clear(&audio_queue);
             return; /* no more playback */
 
@@ -4118,7 +4150,7 @@ void audio_playback_handler(struct queue_event *ev)
         case Q_AUDIO_SKIP:
             LOGFQUEUE("playback < Q_AUDIO_SKIP");
             audio_on_skip();
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
             if (play_status == PLAY_STOPPED)
                 return; /* just zeroed skip_offset (audio_thread.c) */
 #endif
@@ -4127,7 +4159,7 @@ void audio_playback_handler(struct queue_event *ev)
         case Q_AUDIO_DIR_SKIP:
             LOGFQUEUE("playback < Q_AUDIO_DIR_SKIP");
             audio_on_dir_skip(ev->data);
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
             if (play_status == PLAY_STOPPED)
                 return;
 #endif

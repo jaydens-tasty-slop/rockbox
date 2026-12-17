@@ -39,6 +39,7 @@
 #include "viewport.h"
 #include "appevents.h"
 #include "statusbar-skinned.h"
+#include "transition.h"
 #ifdef HAVE_DEVLOG
 #include "dev_shell.h"
 #endif
@@ -229,6 +230,9 @@ int gui_list_get_item_offset(struct gui_synclist * gui_list,
  */
 void gui_synclist_draw(struct gui_synclist *gui_list)
 {
+#ifdef HAVE_TOUCH_FLING
+    gui_synclist_coast(gui_list);
+#endif
     if (list_is_dirty(gui_list))
     {
         list_init_viewports(gui_list);
@@ -652,8 +656,27 @@ bool gui_synclist_do_button(struct gui_synclist * lists, int *actionptr)
     if (action == ACTION_TOUCHSCREEN)
         action = *actionptr = gui_synclist_do_touchscreen(lists);
     else if (action > ACTION_TOUCHSCREEN_MODE)
+    {
+#ifdef HAVE_TOUCH_FLING
+        /* After a touch scroll a key first shows the selection: OK and
+         * context don't act on a row nobody can see */
+        if (_gui_synclist_selection_hidden(lists) &&
+            (action == ACTION_STD_OK || action == ACTION_STD_CONTEXT))
+            action = *actionptr = ACTION_REDRAW;
+#endif
         /* cancel kinetic if we got a normal button event */
         _gui_synclist_stop_kinetic_scrolling(lists);
+    }
+#ifdef HAVE_TOUCH_FLING
+    /* idle: a list caught past an end by a touch something else took
+     * goes back (gui_synclist_coast()) */
+    else if (action == ACTION_NONE && _gui_synclist_selection_hidden(lists))
+        gui_synclist_coast(lists);
+#endif
+#endif
+#ifdef HAVE_UI_TRANSITIONS
+    /* OK, cancel and context lead to another screen, mostly */
+    transition_list_action(action);
 #endif
 
     /* Disable the skin redraw callback */
@@ -909,6 +932,11 @@ bool simplelist_show_list(struct simplelist_info *info)
         sb_set_persistent_title(info->title, info->title_icon, i);
         viewportmanager_theme_enable(i, !info->hide_theme, NULL);
     }
+#ifdef HAVE_TOUCH_FLING
+    /* a plugin's runs in its grid mode: the rows are tapped, as a menu's */
+    const enum touchscreen_mode old_mode = touchscreen_get_mode();
+    touchscreen_set_mode(global_settings.touch_mode);
+#endif
 
     gui_synclist_init(&lists, getname,  info->callback_data,
                       info->scroll_all, info->selection_size, NULL);
@@ -938,6 +966,13 @@ bool simplelist_show_list(struct simplelist_info *info)
 
     while(1)
     {
+#ifdef HAVE_TOUCH_GESTURES
+        if (transition_asked() != ACTION_NONE)  /* in a screen this list opened */
+        {
+            info->selection = transition_home_asked() ? -1 : -2;
+            break;
+        }
+#endif
         list_do_action(CONTEXT_TREE|ALLOW_SOFTLOCK, info->timeout, &lists, &action);
 
         /* We must yield in this case or no other thread can run */
@@ -964,9 +999,27 @@ bool simplelist_show_list(struct simplelist_info *info)
             info->selection = -1;
             break;
         }
+#ifdef HAVE_TOUCH_GESTURES
+        else if (action == ACTION_STD_MENU)
+        {
+            transition_ask_home();
+            info->selection = -1;
+            break;
+        }
+#endif
         else if (action == ACTION_TREE_WPS)
         {
+#ifdef HAVE_TOUCH_GESTURES
+            if (transition_ask(action)) /* pulled down, over it, left for it */
+            {
+                gui_synclist_draw(&lists);
+                continue;
+            }
+            /* most callers drop the -2: asked */
+            info->selection = transition_home_asked() ? -1 : -2;
+#else
             info->selection = -2;
+#endif
             break;
         }
         else if (action == ACTION_STD_OK)
@@ -1006,6 +1059,9 @@ bool simplelist_show_list(struct simplelist_info *info)
         sb_set_persistent_title(info->title, info->title_icon, i);
         viewportmanager_theme_undo(i, false);
     }
+#ifdef HAVE_TOUCH_FLING
+    touchscreen_set_mode(old_mode);
+#endif
     return ret;
 }
 

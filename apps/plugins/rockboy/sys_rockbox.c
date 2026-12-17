@@ -74,7 +74,7 @@ void ev_poll(void)
             btn = rb->button_status();
         }
         buttons |= btn;
-#if CONFIG_KEYPAD == YP3_PAD
+#if CONFIG_KEYPAD == YP3_PAD && !defined(TS17_LARK)
         /* Only five keys: a long SELECT is a virtual MENU key */
         if (btn == (BUTTON_SELECT | BUTTON_REPEAT))
             buttons |= YP3_ROCKBOY_MENU;

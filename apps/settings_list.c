@@ -52,6 +52,9 @@
 #include "lcd-remote.h"
 #endif
 #include "list.h"
+#ifdef HAVE_UI_TRANSITIONS
+#include "transition.h"
+#endif
 #include "rbunicode.h"
 #include "peakmeter.h"
 #include "menus/eq_menu.h"
@@ -100,7 +103,9 @@
  || defined(ONDA_VX747)  \
  || defined(ONDA_VX767)  \
  || defined(ONDA_VX747P) \
- || defined(ONDA_VX777)
+ || defined(ONDA_VX777) \
+ || defined(HIBY_R1_NATIVE) \
+ || defined(TS28_LARK)
 #define DEFAULT_TOUCHSCREEN_MODE TOUCHSCREEN_POINT
 #else
 #define DEFAULT_TOUCHSCREEN_MODE TOUCHSCREEN_BUTTON
@@ -340,6 +345,7 @@ static const char graphic_numeric[] = "graphic,numeric";
 #define DEFAULT_WPSNAME  "cabbiev2"
 #define DEFAULT_SBSNAME  "-"
 #define DEFAULT_FMS_NAME "cabbiev2"
+#define DEFAULT_WRS_NAME "cabbiev2"
 
 #if LCD_HEIGHT <= 64
   #define DEFAULT_FONT_HEIGHT 8
@@ -357,7 +363,7 @@ static const char graphic_numeric[] = "graphic,numeric";
   #define DEFAULT_FONT_HEIGHT 15
 #elif LCD_HEIGHT <= 320
   #define DEFAULT_FONT_HEIGHT 18
-#elif defined(SHANLING_Q1)
+#elif defined(SHANLING_Q1) || defined(SONY_PSP)
   /* 16pt font looks pretty aliased & ugly */
   #define DEFAULT_FONT_HEIGHT 18
 #elif LCD_HEIGHT <= 400
@@ -385,6 +391,10 @@ static const char graphic_numeric[] = "graphic,numeric";
   #elif DEFAULT_FONT_HEIGHT >= 23
     #define DEFAULT_ICONSET "tango_icons.24x24"
     #define DEFAULT_VIEWERS_ICONSET "tango_icons_viewers.24x24"
+  #elif defined(SONY_PSP)
+    /* 16pt icons looks too small on the PSP screen */
+    #define DEFAULT_ICONSET "tango_icons.18x18"
+    #define DEFAULT_VIEWERS_ICONSET "tango_icons_viewers.18x18"
   #elif DEFAULT_FONT_HEIGHT >= 15
     #define DEFAULT_ICONSET "tango_icons.16x16"
     #define DEFAULT_VIEWERS_ICONSET "tango_icons_viewers.16x16"
@@ -417,6 +427,7 @@ static const char graphic_numeric[] = "graphic,numeric";
 #define DEFAULT_THEME_SELECTOR_END LCD_RGBPACK(0xb5, 0x8e, 0x00)
 #define DEFAULT_THEME_SELECTOR_TEXT LCD_RGBPACK(0x00, 0x00, 0x00)
 #define DEFAULT_THEME_SEPARATOR  LCD_RGBPACK(0x80, 0x80, 0x80)
+#define DEFAULT_THEME_ACCENT     LCD_RGBPACK(0x0A, 0x84, 0xFF)
 
 #define DEFAULT_BACKDROP    BACKDROP_DIR "/cabbiev2.bmp"
 
@@ -446,6 +457,10 @@ static const char graphic_numeric[] = "graphic,numeric";
 #  define DEFAULT_REC_MIC_GAIN 84
 #  define DEFAULT_REC_LEFT_GAIN 22
 #  define DEFAULT_REC_RIGHT_GAIN 22
+# elif defined(HAVE_LARK_CODEC) /* 0.1 dB (lark_codec.h) */
+#  define DEFAULT_REC_MIC_GAIN LARK_MIC_GAIN_DEFAULT
+#  define DEFAULT_REC_LEFT_GAIN LARK_LINE_GAIN_DEFAULT
+#  define DEFAULT_REC_RIGHT_GAIN LARK_LINE_GAIN_DEFAULT
 # endif
 
 #endif /* HAVE_RECORDING */
@@ -1359,13 +1374,13 @@ const struct settings_list settings[] = {
                 "scrollbar width",UNIT_INT, 3, MAX(LCD_WIDTH/10,25), 1,
                 NULL, NULL, NULL),
 #ifdef HAVE_TOUCHSCREEN
-    TABLE_SETTING(F_ALLOW_ARBITRARY_VALS, list_line_padding, LANG_LIST_LINE_PADDING,
+    TABLE_SETTING(F_THEMESETTING|F_ALLOW_ARBITRARY_VALS, list_line_padding, LANG_LIST_LINE_PADDING,
                   -1, "list padding", "auto,off", UNIT_PIXEL, list_pad_formatter,
                   list_pad_getlang, NULL, 16,
                   -1,0,2,4,6,8,10,12,16,20,24,28,32,38,44,50),
 #endif
 #if LCD_DEPTH > 1
-    TABLE_SETTING(F_ALLOW_ARBITRARY_VALS, list_separator_height, LANG_LIST_SEPARATOR,
+    TABLE_SETTING(F_THEMESETTING|F_ALLOW_ARBITRARY_VALS, list_separator_height, LANG_LIST_SEPARATOR,
                   0, "list separator height", "auto,off", UNIT_PIXEL,
                   list_pad_formatter, list_pad_getlang, NULL, 15,
                   -1,0,1,2,3,4,5,7,9,11,13,16,20,25,30),
@@ -1373,6 +1388,24 @@ const struct settings_list settings[] = {
     {F_T_INT|F_RGB|F_THEMESETTING ,&global_settings.list_separator_color,-1,
         INT(DEFAULT_THEME_SEPARATOR),"list separator color",UNUSED},
 #endif
+#endif
+#ifdef HAVE_SKIN_FX
+    {F_T_INT|F_RGB|F_THEMESETTING ,&global_settings.accent_color,-1,
+        INT(DEFAULT_THEME_ACCENT),"accent color",UNUSED},
+    {F_T_INT|F_HAS_CFGVALS|F_THEMESETTING, &global_settings.alert_style, -1,
+        INT(0), "alert style", {.cfg_vals = "pill,text,frame,block"}},
+    {F_T_INT|F_THEMESETTING, &global_settings.selector_radius, -1,
+        INT(0), "selector radius", UNUSED},
+    {F_T_INT|F_THEMESETTING, &global_settings.selector_inset, -1,
+        INT(0), "selector inset", UNUSED},
+    {F_T_INT|F_THEMESETTING, &global_settings.selector_outline, -1,
+        INT(0), "selector outline", UNUSED},
+    {F_T_INT|F_RGB|F_THEMESETTING, &global_settings.selector_outline_color, -1,
+        INT(DEFAULT_THEME_ACCENT), "selector outline color", UNUSED},
+    {F_T_INT|F_HAS_CFGVALS|F_THEMESETTING, &global_settings.icon_tint, -1,
+        INT(0), "icon tint", {.cfg_vals = "off,on"}},
+    {F_T_INT|F_RGB|F_THEMESETTING, &global_settings.icon_tint_color, -1,
+        INT(DEFAULT_THEME_FOREGROUND), "icon tint color", UNUSED},
 #endif
     CHOICE_SETTING(F_THEMESETTING, volume_type, LANG_VOLUME_DISPLAY, 0,
                    "volume display", graphic_numeric, NULL, 2,
@@ -1384,7 +1417,7 @@ const struct settings_list settings[] = {
     CHOICE_SETTING(0, timeformat, LANG_TIMEFORMAT, 0,
         "time format", "24hour,12hour", NULL, 2,
         ID2P(LANG_24_HOUR_CLOCK), ID2P(LANG_12_HOUR_CLOCK)),
-    OFFON_SETTING(0,show_icons, LANG_SHOW_ICONS ,true,"show icons", NULL),
+    OFFON_SETTING(F_THEMESETTING,show_icons, LANG_SHOW_ICONS ,true,"show icons", NULL),
     /* system */
     INT_SETTING(F_TIME_SETTING, poweroff, LANG_POWEROFF_IDLE, 10,
                 "idle poweroff", UNIT_MIN, 0,60,1,
@@ -2247,6 +2280,14 @@ const struct settings_list settings[] = {
                      DEFAULT_FMS_NAME, SBS_DIR "/", ".rfms"),
 #endif
 #endif /* CONFIG_TUNER */
+#ifdef HAVE_RECORDING
+    TEXT_SETTING(F_THEMESETTING|F_THEMERESET|F_NEEDAPPLY, wrs_file, "wrs",
+                     DEFAULT_WRS_NAME, WPS_DIR "/", ".wrs"),
+#ifdef HAVE_REMOTE_LCD
+    TEXT_SETTING(F_THEMESETTING|F_THEMERESET|F_NEEDAPPLY, rwrs_file, "rwrs",
+                     DEFAULT_WRS_NAME, WPS_DIR "/", ".rwrs"),
+#endif
+#endif
     TEXT_SETTING(F_THEMESETTING|F_NEEDAPPLY, font_file, "font",
                      DEFAULT_FONTNAME, FONT_DIR "/", ".fnt"),
     INT_SETTING(0, glyphs_to_cache, LANG_GLYPHS, DEFAULT_GLYPHS,
@@ -2268,7 +2309,7 @@ const struct settings_list settings[] = {
 #endif
     TEXT_SETTING(0,lang_file,"lang","",LANG_DIR "/",".lng"),
 #if LCD_DEPTH > 1
-    TEXT_SETTING(F_THEMESETTING|F_NEEDAPPLY,backdrop_file,"backdrop",
+    TEXT_SETTING(F_THEMESETTING|F_THEMERESET|F_NEEDAPPLY,backdrop_file,"backdrop",
                      DEFAULT_BACKDROP, NULL, NULL),
 #endif
     TEXT_SETTING(0,kbd_file,"kbd","-",ROCKBOX_DIR "/",".kbd"),
@@ -2456,7 +2497,7 @@ const struct settings_list settings[] = {
 #ifndef DEFAULT_SPEAKER_MODE
 #define DEFAULT_SPEAKER_MODE 0
 #endif
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || defined(TS28_LARK)
 /* The value is 0 = off, 1 = on (audio_enable_speaker, the labels): the
  * names elsewhere save "on" for off */
 #define SPEAKER_MODE_NAMES "off,on"
@@ -2477,6 +2518,15 @@ const struct settings_list settings[] = {
     CHOICE_SETTING(0, touch_enable_flick_shortcuts, LANG_TOUCHSCREEN_FLICK_SHORTCUTS, true,
                    "touchscreen flick shortcuts", "off,on", NULL,
                    2, ID2P(LANG_OFF), ID2P(LANG_ON)),
+#endif
+#ifdef HAVE_UI_TRANSITIONS
+    /* the values are enum transition_style's */
+    CHOICE_SETTING(0, ui_transition, LANG_UI_TRANSITIONS, 1,
+                   "screen transitions", "off,slide,cube,tiles", transition_set_style,
+                   4, ID2P(LANG_OFF), ID2P(LANG_UI_TRANSITION_SLIDE),
+                   ID2P(LANG_UI_TRANSITION_CUBE), ID2P(LANG_UI_TRANSITION_TILES)),
+#endif
+#ifdef HAVE_TOUCHSCREEN
     CUSTOM_SETTING(0, ts_calibration_data, -1,
                     &default_calibration_parameters, "touchscreen calibration",
                     tsc_load_from_cfg, tsc_write_to_cfg,
@@ -2497,7 +2547,7 @@ const struct settings_list settings[] = {
                    &list_kinetic_scroll_press_default, "kinetic scroll press",
                    list_kinetic_load_from_cfg, list_kinetic_write_to_cfg,
                    list_kinetic_is_default, list_kinetic_set_default),
-#endif
+#endif /* TOUCHSCREEN */
     OFFON_SETTING(0, prevent_skip, LANG_PREVENT_SKIPPING, false, "prevent track skip", NULL),
     OFFON_SETTING(0, rewind_across_tracks, LANG_REWIND_ACROSS_TRACKS, false, "rewind across tracks", NULL),
 #ifdef HAVE_PITCHCONTROL

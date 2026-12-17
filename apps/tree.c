@@ -75,6 +75,9 @@
 #include "appevents.h"
 
 #include "root_menu.h"
+#ifdef HAVE_TOUCH_GESTURES
+#include "transition.h"
+#endif
 
 static struct gui_synclist tree_lists;
 
@@ -570,7 +573,7 @@ void resume_directory(const char *dir)
 
 /* Returns the current working directory and also writes cwd to buf if
    non-NULL.  In case of error, returns NULL. */
-#ifdef N3DS
+#if defined(N3DS) || defined(SONY_PSP)
 char *__wrap_getcwd(char *buf, getcwd_size_t size)
 #else
 char *getcwd(char *buf, getcwd_size_t size)
@@ -767,6 +770,11 @@ static int dirbrowse(void)
             tc.dirlevel = 0; /* shouldnt be needed.. this code needs work! */
 
         keyclick_set_callback(gui_synclist_keyclick_callback, &tree_lists);
+#ifdef HAVE_TOUCH_GESTURES
+        if (transition_asked() != ACTION_NONE)  /* in a screen it opened */
+            button = transition_asked();
+        else
+#endif
         button = get_action(CONTEXT_TREE|ALLOW_SOFTLOCK,
                             list_do_action_timeout(&tree_lists, HZ/2));
         oldbutton = button;
@@ -866,6 +874,15 @@ static int dirbrowse(void)
 #endif
 
             case ACTION_TREE_WPS:
+#ifdef HAVE_TOUCH_GESTURES
+                if (transition_ask(button)) /* pulled down, over it, left for it */
+                {
+                    restore = true;
+                    break;
+                }
+                if (transition_home_asked())    /* left for another */
+                    return exit_to_new_screen(GO_TO_ROOT);
+#endif
                 return exit_to_new_screen(GO_TO_PREVIOUS_MUSIC);
                 break;
 #ifdef HAVE_QUICKSCREEN

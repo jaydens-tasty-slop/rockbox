@@ -48,8 +48,10 @@ src/untangle.c
 src/unfinished/group.c
 #endif
 /* YP3: the generator's search outgrows the heap (128 KB plugin buffer plus
- * 125 KB of audio buffer): every preset ends out of memory */
-#if !defined(WIN32) && !defined(YP3_SL6801)
+ * 125 KB of audio buffer): every preset ends out of memory. Lark: it hung
+ * the player too; newboard()'s plain malloc never takes
+ * the audio buffer, so it gets only what the plugin buffer has left */
+#if !defined(WIN32) && !defined(YP3_SL6801) && !(CONFIG_CPU == LARK)
 src/unfinished/slide.c
 #endif
 #ifndef WIN32

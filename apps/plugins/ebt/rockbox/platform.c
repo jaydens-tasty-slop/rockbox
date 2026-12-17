@@ -330,6 +330,11 @@ static void player_loop(bool *usb, bool *quit)
             }
             sel_repeated = false;
             break;
+#ifdef TS17_LARK
+        case BUTTON_POWER | BUTTON_REL: /* SELECT+UP can't be pressed here */
+            open_menu = true;
+            break;
+#endif
 #ifdef HAVE_BLUETOOTH_HID
         case BUTTON_PAD_A:
             mute ^= 1u << sel_ch;

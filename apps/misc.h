@@ -254,6 +254,14 @@ void push_activity_without_refresh(enum current_activity screen);
 void pop_current_activity(void);
 void pop_current_activity_without_refresh(void);
 enum current_activity get_current_activity(void);
+#if defined(HAVE_TOUCH_GESTURES) || defined(HAVE_USB_SETTINGS_RELOAD)
+/* A plugin runs, its screen or one it opened on top */
+bool in_plugin_activity(void);
+#endif
+#ifdef HAVE_TOUCH_GESTURES
+/* SCREEN is in front or beneath (a screen it opened on top) */
+bool in_activity(enum current_activity screen);
+#endif
 
 /* Format a sound value like: "-1.05 dB"    (negative values)
  *                            " 1.05 dB"    (positive values include leading space)

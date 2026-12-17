@@ -1741,6 +1741,8 @@ static bool build_lookup_list(struct tagcache_search *tcs)
     {
         struct master_header tcmh;
         tcs->masterfd = open_master_fd(&tcmh, false);
+        if (tcs->masterfd < 0)
+            return false;
     }
 
     lseek(tcs->masterfd, tcs->seek_pos * sizeof(struct index_entry) +
@@ -1799,11 +1801,11 @@ bool tagcache_search(struct tagcache_search *tcs, int tag)
     struct master_header   master_hdr;
     int i;
 
-    while (read_lock)
-        sleep(1);
-
+    /* Refuse rather than wait while a commit holds read_lock: that lasts
+     * the whole commit, and the caller may be the audio thread. Callers
+     * treat false as the database being busy. */
     memset(tcs, 0, sizeof(struct tagcache_search));
-    if (tc_stat.commit_step > 0 || !tc_stat.ready)
+    if (read_lock || tc_stat.commit_step > 0 || !tc_stat.ready)
         return false;
 
     tcs->position = sizeof(struct tagcache_header);
@@ -1838,7 +1840,11 @@ bool tagcache_search(struct tagcache_search *tcs, int tag)
         {
             tcs->idxfd[tcs->type] = open_tag_fd(&tag_hdr, tcs->type, false);
             if (tcs->idxfd[tcs->type] < 0)
+            {
+                close(tcs->masterfd);
+                tcs->masterfd = -1;
                 return false;
+            }
 
             tcs->entry_count = tag_hdr.entry_count;
         }
@@ -3679,11 +3685,21 @@ static void command_queue_sync_callback(void)
 
     mutex_lock(&command_queue_mutex);
 
+    /* A commit rewrites the master, so the queue waits for the next flush
+     * after it rather than writing into it. */
+    if (read_lock)
+    {
+        mutex_unlock(&command_queue_mutex);
+        return;
+    }
     if ( (masterfd = open_master_fd(&myhdr, true)) < 0)
 #ifdef TAGCACHE_LOWMEM
         goto discard;   /* don't return with the mutex held */
 #else
+    {
+        mutex_unlock(&command_queue_mutex);
         return;
+    }
 #endif
 
     while (command_queue_ridx != command_queue_widx)
@@ -3702,7 +3718,10 @@ static void command_queue_sync_callback(void)
 #ifdef TAGCACHE_LOWMEM
                     goto discard;
 #else
+                {
+                    mutex_unlock(&command_queue_mutex);
                     return;
+                }
 #endif
 
                 break;
@@ -3773,6 +3792,16 @@ static void queue_command(int cmd, long idx_id, int tag, long data)
 
         /* Queue is full, try again later... */
         mutex_unlock(&command_queue_mutex);
+
+        /* ...unless a commit is running: the queue isn't flushed until it
+         * ends, and the caller may be the audio thread. Drop the command
+         * rather than stall it for the whole commit. */
+        if (read_lock)
+        {
+            logf("queue full during commit, dropping command %d", cmd);
+            break;
+        }
+
         sleep(1);
     }
 }
@@ -3784,9 +3813,9 @@ long tagcache_increase_serial(void)
     if (!tc_stat.ready)
         return -2;
 
-    while (read_lock)
-        sleep(1);
-
+    /* No wait for a commit: the audio thread calls this at every track end.
+     * An increment made during a commit can be lost, so two plays may share
+     * a serial. */
     old = current_tcmh.serial++;
     queue_command(CMD_UPDATE_MASTER_HEADER, 0, 0, 0);
 
@@ -4797,7 +4826,7 @@ failure:
 }
 #endif /* HAVE_TC_RAMCACHE */
 
-static bool check_file_refs(bool auto_update)
+static bool check_deleted_file_refs(bool auto_update)
 {
     int fd;
     bool ret = true;
@@ -4904,11 +4933,6 @@ wend_finished:
     logf("done");
 
     return ret;
-}
-
-static bool check_deleted_files(void)
-{
-    return check_file_refs(true);
 }
 
 /* Note that this function must not be inlined, otherwise the whole point
@@ -5158,9 +5182,24 @@ void do_tagcache_build(const char *path[])
     cachefd = open_db_fd(TAGCACHE_FILE_TEMP, O_RDONLY);
     if (cachefd >= 0)
     {
-        logf("skipping, cache already waiting for commit");
+        /* An interrupted build left its entries waiting. Commit them now,
+         * as the next boot would, rather than skipping this update. */
         close(cachefd);
-        return ;
+        logf("committing cache waiting from an interrupted build");
+#ifdef __PCTOOL__
+        allocate_tempbuf();
+#endif
+        commit();
+#ifdef __PCTOOL__
+        free_tempbuf();
+#endif
+        cachefd = open_db_fd(TAGCACHE_FILE_TEMP, O_RDONLY);
+        if (cachefd >= 0)
+        {
+            logf("skipping, cache already waiting for commit");
+            close(cachefd);
+            return ;
+        }
     }
 
     cachefd = open_db_fd(TAGCACHE_FILE_TEMP, O_RDWR | O_CREAT | O_TRUNC);
@@ -5180,6 +5219,12 @@ void do_tagcache_build(const char *path[])
     write(cachefd, &header, sizeof(struct tagcache_header));
 
     ret = true;
+
+    if (path[0] == NULL)
+    {
+        logf("tagcache path empty, skipping...");
+        goto commit;
+    }
 
     roots_ll[0].path = path[0];
     roots_ll[0].next = NULL;
@@ -5258,6 +5303,7 @@ void do_tagcache_build(const char *path[])
     }
     free_search_roots(&roots_ll[0]);
 
+commit:
     /* Write the header. */
     header.magic = TAGCACHE_MAGIC;
     header.datasize = data_size;
@@ -5458,7 +5504,7 @@ static void tagcache_thread(void)
 #ifdef HAVE_TC_RAMCACHE
                 load_ramcache();
 #endif
-                check_deleted_files();
+                check_deleted_file_refs(true);
 #ifdef TAGCACHE_LOWMEM
                 builds_done++;
 #endif
@@ -5476,7 +5522,7 @@ static void tagcache_thread(void)
                 {
                     load_ramcache();
                     if (global_settings.tagcache_ram == TAGCACHE_RAM_ON)
-                        check_file_refs(global_settings.tagcache_autoupdate);
+                        check_deleted_file_refs(global_settings.tagcache_autoupdate);
                     if (tc_stat.ramcache && global_settings.tagcache_autoupdate)
                         tagcache_build();
                 }
@@ -5493,7 +5539,7 @@ static void tagcache_thread(void)
                     /* This will be very slow unless dircache is enabled
                        or target is flash based, but do it anyway for
                        consistency. */
-                    check_deleted_files();
+                    check_deleted_file_refs(true);
                 }
 
                 logf("tagcache check done");
@@ -5698,7 +5744,7 @@ void tagcache_init(void)
 void tagcache_reverse_scan(void)
 {
     logf("Checking for deleted files");
-    check_deleted_files();
+    check_deleted_file_refs(true);
 }
 #endif
 

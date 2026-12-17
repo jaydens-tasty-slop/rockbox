@@ -80,6 +80,11 @@ struct line_desc {
 
 /* default initializer, can be used for static initialitation also.
  * This initializer will result in single lines without style that don't scroll */
+#if defined(HAVE_SKIN_FX) && defined(HAVE_LCD_COLOR)
+/* a line's text start without icons, clear of the rounded selector */
+int line_text_indent(struct screen *display, int height);
+#endif
+
 #define LINE_DESC_DEFINIT { .style = STYLE_DEFAULT, .height = -1, .separator_height = 0, .line = 0, .nlines = 1, .scroll = false }
 
 /**

@@ -1,7 +1,7 @@
 mikmod (https://mikmod.sourceforge.net/)
 
-Based on upstream commit 72424e1bebab470fbf8a2914dcd7903b742205e6
-corresponding to mikmod 3.2.9 / libmikmod 3.3.12
+Based on upstream commit b5f742e4e995d7503efee695ef26f275bba4c938
+corresponding to just after mikmod 3.2.10 / libmikmod 3.3.15
 
 Heavily customized for rockbox use:
 

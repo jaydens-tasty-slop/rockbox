@@ -47,10 +47,15 @@ XIPCODEC_FLASH := $(XIPCODECDIR)/codecs.flash
 
 xipcodecs: $(XIPCODEC_FLASH)
 
+# The slots and the RAM images were sized at -Os (aac's decoder at -O2):
+# upstream's -O2 for all codecs (a7871a0d) took opus, vorbis and wma past
+# their slots and aac's heap from 12.5 to 9.7 KB
+XIP_OPT := -Os
+
 $(XIPCODECDIR)/%.o: $(RBCODECLIB_DIR)/codecs/%.c
 	$(SILENT)mkdir -p $(dir $@)
 	$(call PRINTS,CC xip/$(subst $(ROOTDIR)/,,$<))$(CC) \
-		-I$(dir $<) $(CODECFLAGS) -DCODEC_XIP -MMD -MP -c $< -o $@
+		-I$(dir $<) $(CODECFLAGS) $(XIP_OPT) -DCODEC_XIP -MMD -MP -c $< -o $@
 
 # lib<name>.a for XIP: C sources rebuilt, assembly from the normal build
 define XIP_LIB_template
@@ -71,7 +76,7 @@ $(foreach c,$(XIP_CODEC_ALL),$(eval $(call XIP_LIB_template,$(c),$(XIP_$(c)_LIB)
 -include $(XIP_OBJ:.o=.d)
 
 # the normal build's per-library flags
-$(XIPCODECDIR)/libfaad.a: CODECFLAGS += -O2
+$(XIPCODECDIR)/libfaad.a: XIP_OPT := -O2
 $(XIPCODECDIR)/libwma.a: CODECFLAGS += -Wno-shift-negative-value
 $(XIPCODECDIR)/libmad.a: CODECFLAGS += -I$(RBCODECLIB_DIR)/codecs/libmad \
 	-UDEBUG -DNDEBUG -DHAVE_LIMITS_H -DHAVE_ASSERT_H

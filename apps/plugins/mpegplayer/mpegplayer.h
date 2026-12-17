@@ -35,7 +35,9 @@
 #define MIN_MEMMARGIN (4*1024)
 
 /** Video thread **/
+#ifndef LIBMPEG2_ALLOC_SIZE     /* a target's own (its simulator's too) */
 #define LIBMPEG2_ALLOC_SIZE (2*1024*1024)
+#endif
 
 /** MPEG audio buffer **/
 #define AUDIOBUF_GUARD_SIZE (MPA_MAX_FRAME_SIZE + 2*MAD_BUFFER_GUARD)

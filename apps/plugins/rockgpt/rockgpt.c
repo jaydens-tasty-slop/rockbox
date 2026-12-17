@@ -17,6 +17,11 @@
  * scrolls the conversation (the keyboard gets out of the way), DOWN at the
  * bottom brings it back. SELECT in the conversation: response actions.
  * Long SELECT: menu.
+ * By touch: tap the input for the keyboard (keys type on release, the
+ * finger may slide; Del repeats held), drag the conversation (it coasts),
+ * tap a reply for its actions or an icon under it, the title for the menu.
+ * The TS28's keys: Back closes or quits, Menu the menu, Play sends, the
+ * volume keys scroll.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -37,6 +42,13 @@
 #define CHAT_LEFT   BUTTON_LEFT
 #define CHAT_RIGHT  BUTTON_RIGHT
 #define CHAT_SELECT BUTTON_SELECT
+#elif CONFIG_KEYPAD == TS28_PAD
+/* touch first (touch()); the keys beside the screen */
+#define CHAT_UP     BUTTON_VOL_UP
+#define CHAT_DOWN   BUTTON_VOL_DOWN
+#define CHAT_SELECT BUTTON_PLAY
+#define CHAT_MENU   BUTTON_MENU
+#define CHAT_BACK   BUTTON_BACK
 #else
 #error No keymap defined!
 #endif
@@ -66,15 +78,35 @@
 #define C_SHEET   LCD_RGBPACK(40, 40, 48)
 #define C_WARN    LCD_RGBPACK(255, 200, 90)
 
-#define HEADER_H  14
-#define INPUT_H   17
+/* Layout: made for 128x160 in the 5x8 system font. A screen twice that (the
+ * TS28's 240x320) draws it twice the size in the UI font: S() scales the
+ * spacing, FH is the font's height, and the rows a finger presses grow */
+#if LCD_WIDTH >= 240 && LCD_HEIGHT >= 320
+#define SC        2
+#define CHAT_FONT FONT_UI
+#define FH        s.fh
+#define KB_ROW_H  (LINE_H + 12)     /* ~5 mm */
+#define ROW_H     (LINE_H + 16)     /* a sheet's rows */
+#define CHIP_H    (FH + 14)
+#else
+#define SC        1
+#define CHAT_FONT FONT_SYSFIXED
+#define FH        8
 #define KB_ROW_H  12
-#define KB_H      (4 * KB_ROW_H + 2)
-#define NOTE_H    9
-#define LINE_H    9
-#define BOT_X     12
-#define BOT_W     (LCD_WIDTH - BOT_X - 3)
-#define USER_W    86
+#define ROW_H     12
+#define CHIP_H    12
+#endif
+#define S(n)      ((n) * SC)
+#define LINE_H    (FH + SC)
+#define NOTE_H    LINE_H
+#define HEADER_H  (LINE_H + S(5))
+#define INPUT_H   (LINE_H + S(8))
+#define KB_H      (4 * KB_ROW_H + S(2))
+#define BOT_X     S(12)
+#define BOT_W     (LCD_WIDTH - BOT_X - S(3))
+#define USER_W    S(86)
+/* an icon beside text whose top is y */
+#define IC_Y(y)   ((y) + (FH - S(7)) / 2)
 
 /* ---- copy ---- */
 static const char *const tiers[] = {
@@ -359,7 +391,42 @@ static struct {
 
     char line[96];
     uint8_t cw[128];
+#if SC > 1
+    int fh;                   /* the UI font's height (FH) */
+#endif
+#ifdef HAVE_TOUCHSCREEN
+    struct gesture g;         /* the finger: a tap or a drag (the core's slop) */
+    struct gesture_vel gv;    /* its speed, for the fling */
+    int t_on, t_idx;          /* what it pressed (T_*), which one */
+    int t_y;                  /* its last y while it drags */
+    bool t_moved;             /* it dragged (past the core's slop) */
+    long t_next;              /* Del held: the next delete */
+    bool t_repeated;          /* Del held: it repeated, no delete on release */
+    int fling, fling_sub;     /* the chat coasting: px/s, a pixel's part */
+    long fling_t;
+    bool keyed;               /* the last input was a key: show the focus */
+    int16_t msg_y[MAX_MSGS];  /* each message's top as drawn (chat viewport) */
+    int16_t act_y[MAX_MSGS];  /* its action row's top, -1 when not drawn */
+    int16_t chip_y[3];        /* the chips' tops, -1 when not drawn */
+#endif
 } s;
+
+enum { T_NONE, T_KEY, T_SEND, T_INPUT, T_TITLE, T_PLUS, T_CHAT, T_DRAG, T_ROW,
+       T_PAGE };
+
+/* where a sheet, page or the keys leave the focus: the keyboard, or by
+ * touch the conversation (the keyboard comes with a tap on the input) */
+#ifdef HAVE_TOUCHSCREEN
+#define F_REST    F_CHAT
+#define KEY_SHOWN (s.t_on == T_KEY)
+#define SEL_SHOWN (s.t_on == T_ROW || s.keyed)
+#define BAR_SHOWN (s.t_on == T_DRAG || s.fling || (s.focus == F_CHAT && s.keyed))
+#else
+#define F_REST    F_KB
+#define KEY_SHOWN true
+#define SEL_SHOWN true
+#define BAR_SHOWN (s.focus == F_CHAT)
+#endif
 
 /* ---- helpers ---- */
 
@@ -402,16 +469,26 @@ static void icon(const char *const *ic, int x, int y, unsigned c)
     for (int r = 0; r < 7; r++)
         for (int i = 0; i < 7; i++)
             if (ic[r][i] == '#')
-                rb->lcd_drawpixel(x + i, y + r);
+                rb->lcd_fillrect(x + S(i), y + S(r), SC, SC);
 }
+
+/* a rounded rectangle: each corner's inset by row */
+#if SC > 1
+static const uint8_t corner[] = { 4, 2, 1, 1 };
+#else
+static const uint8_t corner[] = { 2, 1 };
+#endif
 
 static void rrect(int x, int y, int w, int h, unsigned c)
 {
+    const int n = sizeof(corner);
     rb->lcd_set_drawmode(DRMODE_SOLID);
     rb->lcd_set_foreground(c);
-    rb->lcd_fillrect(x + 2, y, w - 4, h);
-    rb->lcd_fillrect(x + 1, y + 1, w - 2, h - 2);
-    rb->lcd_fillrect(x, y + 2, w, h - 4);
+    for (int i = 0; i < n; i++) {
+        rb->lcd_hline(x + corner[i], x + w - 1 - corner[i], y + i);
+        rb->lcd_hline(x + corner[i], x + w - 1 - corner[i], y + h - 1 - i);
+    }
+    rb->lcd_fillrect(x, y + n, w, h - 2 * n);
 }
 
 static void boost(bool on)
@@ -555,30 +632,30 @@ static int layout_msg(struct msg *m, int y, bool draw)
     case R_USER: {
         int w = 0;
         int lines = wrap(m->text, m->len, USER_W, measure_line, &w);
-        h = lines * LINE_H + 5;
+        h = lines * LINE_H + S(5);
         if (draw && y + h > 0 && y < s.view_h) {
-            int bx = LCD_WIDTH - 3 - (w + 10);
-            rrect(bx, y, w + 10, h, C_BUBBLE);
-            c.x = LCD_WIDTH - 8;
-            c.y = y + 3;
+            int bx = LCD_WIDTH - S(3) - (w + S(10));
+            rrect(bx, y, w + S(10), h, C_BUBBLE);
+            c.x = LCD_WIDTH - S(8);
+            c.y = y + S(3);
             wrap(m->text, m->len, USER_W, draw_user_line, &c);
         }
         if (m->flags & M_MEMORY) {
             if (draw)
             {
                 const char *t = memories[m->note];
-                int n = rb->strlen(t), x = LCD_WIDTH - 5 - text_w(t, n);
-                icon(ic_check, x - 10, y + h + 2, C_MUTED);
-                put(x, y + h + 2, t, n, C_MUTED);
+                int n = rb->strlen(t), x = LCD_WIDTH - S(5) - text_w(t, n);
+                icon(ic_check, x - S(10), IC_Y(y + h + S(2)), C_MUTED);
+                put(x, y + h + S(2), t, n, C_MUTED);
             }
-            h += NOTE_H + 2;
+            h += NOTE_H + S(2);
         }
         break;
     }
     case R_BOT: {
         bool think = m->flags & M_THINKING;
-        if (draw && y + 9 > 0 && y < s.view_h)
-            icon(ic_spark, 1, y + 1, C_ACCENT);
+        if (draw && y + LINE_H > 0 && y < s.view_h)
+            icon(ic_spark, S(1), IC_Y(y + S(1)), C_ACCENT);
         c.x = BOT_X;
         if (think) {                          /* "Thinking" shimmer */
             if (draw) {
@@ -586,39 +663,40 @@ static int layout_msg(struct msg *m, int y, bool draw)
                 const char *t = "Thinking";
                 for (int i = 0; t[i]; i++) {
                     int d = (i - ph) < 0 ? ph - i : i - ph;
-                    put(x, y + 1, t + i, 1, d < 2 ? C_TEXT : d < 4 ? C_MUTED
+                    put(x, y + S(1), t + i, 1, d < 2 ? C_TEXT : d < 4 ? C_MUTED
                                                                      : C_DIM);
                     x += s.cw[(unsigned char)t[i]];
                 }
             }
             char buf[48];
             rb->snprintf(buf, sizeof(buf), thoughts[s.thought], s.params);
-            c.y = y + 1 + LINE_H;
+            c.y = y + S(1) + LINE_H;
             c.c = C_DIM;
             return (1 + wrap(buf, rb->strlen(buf), BOT_W,
-                             draw ? draw_line : NULL, &c)) * LINE_H + 2;
+                             draw ? draw_line : NULL, &c)) * LINE_H + S(2);
         }
         if (m->think_s) {
             if (draw) {
                 char buf[24];
                 rb->snprintf(buf, sizeof(buf), "Thought for %ds", m->think_s);
-                put(BOT_X, y + 1, buf, rb->strlen(buf), C_MUTED);
-                icon(ic_chev, BOT_X + text_w(buf, rb->strlen(buf)) + 1, y,
-                     C_MUTED);
+                put(BOT_X, y + S(1), buf, rb->strlen(buf), C_MUTED);
+                icon(ic_chev, BOT_X + text_w(buf, rb->strlen(buf)) + S(1),
+                     IC_Y(y), C_MUTED);
             }
-            h += LINE_H + 2;
+            h += LINE_H + S(2);
         }
-        c.y = y + 1 + h;
+        c.y = y + S(1) + h;
         int lines = m->len ? wrap(m->text, m->len, BOT_W,
                                   draw ? draw_line : NULL, &c) : 1;
         if (!m->len)
             c.last_w = 0;
-        h += lines * LINE_H + 1;
+        h += lines * LINE_H + S(1);
         if (draw && (m->flags & M_STREAMING)) {   /* the typing dot */
-            int dx = BOT_X + c.last_w + 2, dy = c.y + (lines - 1) * LINE_H + 2;
-            if (dx > LCD_WIDTH - 6)
-                dx = LCD_WIDTH - 6;
-            rrect(dx, dy, 5, 5, C_TEXT);
+            int dx = BOT_X + c.last_w + S(2),
+                dy = c.y + (lines - 1) * LINE_H + (FH - S(5)) / 2 + SC;
+            if (dx > LCD_WIDTH - S(6))
+                dx = LCD_WIDTH - S(6);
+            rrect(dx, dy, S(5), S(5), C_TEXT);
         }
         if (!(m->flags & M_STREAMING)) {
             if (m->flags & M_STOPPED) {
@@ -628,41 +706,44 @@ static int layout_msg(struct msg *m, int y, bool draw)
                 h += LINE_H;
             }
             if (draw) {                       /* action row */
-                int iy = y + h + 1;
-                icon(ic_copy, BOT_X, iy, C_DIM);
-                icon(ic_up, BOT_X + 11, iy, C_DIM);
-                icon(ic_down, BOT_X + 22, iy, C_DIM);
-                icon(ic_retry, BOT_X + 33, iy, C_DIM);
+                int iy = y + h + S(1);
+                icon(ic_copy, BOT_X, IC_Y(iy), C_DIM);
+                icon(ic_up, BOT_X + S(11), IC_Y(iy), C_DIM);
+                icon(ic_down, BOT_X + S(22), IC_Y(iy), C_DIM);
+                icon(ic_retry, BOT_X + S(33), IC_Y(iy), C_DIM);
                 if (m->tps10) {
                     char buf[24];
                     rb->snprintf(buf, sizeof(buf), "%d.%d tok/s",
                                  m->tps10 / 10, m->tps10 % 10);
-                    put(LCD_WIDTH - 3 - text_w(buf, rb->strlen(buf)), iy,
+                    put(LCD_WIDTH - S(3) - text_w(buf, rb->strlen(buf)), iy,
                         buf, rb->strlen(buf), C_DIM);
                 }
+#ifdef HAVE_TOUCHSCREEN
+                s.act_y[m - s.msgs] = iy;
+#endif
             }
-            h += LINE_H + 1;
+            h += LINE_H + S(1);
             if (m->followup >= 0) {
                 const char *f = followups[m->followup];
-                c.y = y + h + 1;
+                c.y = y + h + S(1);
                 c.c = C_MUTED;
                 h += wrap(f, rb->strlen(f), BOT_W,
-                          draw ? draw_line : NULL, &c) * LINE_H + 2;
+                          draw ? draw_line : NULL, &c) * LINE_H + S(2);
             }
         }
         break;
     }
     case R_BANNER: {
-        c.x = 8;
-        c.y = y + 4;
+        c.x = S(8);
+        c.y = y + S(4);
         c.c = C_TEXT;
-        int lines = wrap(m->text, m->len, LCD_WIDTH - 16, NULL, NULL);
-        h = lines * LINE_H + 7 + LINE_H;
+        int lines = wrap(m->text, m->len, LCD_WIDTH - S(16), NULL, NULL);
+        h = lines * LINE_H + S(7) + LINE_H;
         if (draw && y + h > 0 && y < s.view_h) {
-            rrect(3, y, LCD_WIDTH - 6, h, C_ACCENT);
-            rrect(4, y + 1, LCD_WIDTH - 8, h - 2, C_SHEET);
-            wrap(m->text, m->len, LCD_WIDTH - 16, draw_line, &c);
-            put(8, y + 4 + lines * LINE_H + 1, "Get Plus", 8, C_ACCENT);
+            rrect(S(3), y, LCD_WIDTH - S(6), h, C_ACCENT);
+            rrect(S(4), y + S(1), LCD_WIDTH - S(8), h - S(2), C_SHEET);
+            wrap(m->text, m->len, LCD_WIDTH - S(16), draw_line, &c);
+            put(S(8), y + S(4) + lines * LINE_H + S(1), "Get Plus", 8, C_ACCENT);
         }
         break;
     }
@@ -677,7 +758,7 @@ static int layout_msg(struct msg *m, int y, bool draw)
     return h;
 }
 
-#define GAP 6
+#define GAP S(6)
 
 static int msg_height(struct msg *m)
 {
@@ -688,28 +769,32 @@ static int msg_height(struct msg *m)
 
 static void draw_empty(void)
 {
-    int y = s.view_h / 2 - 42;
-    if (y < 2)
-        y = 2;
+    int y = s.view_h / 2 - S(42);
+    if (y < S(2))
+        y = S(2);
     /* big sparkle */
     for (int r = 0; r < 7; r++)
         for (int i = 0; i < 7; i++)
             if (ic_spark[r][i] == '#') {
                 rb->lcd_set_foreground(r < 3 ? C_ACCENT : C_ACCENT2);
-                rb->lcd_fillrect(LCD_WIDTH / 2 - 7 + i * 2, y + r * 2, 2, 2);
+                rb->lcd_fillrect(LCD_WIDTH / 2 - S(7) + i * S(2), y + r * S(2),
+                                 S(2), S(2));
             }
-    y += 18;
+    y += S(18);
     puts_c(y, "What can I help with?", C_TEXT);
-    y += LINE_H + 5;
+    y += LINE_H + S(5);
     for (int i = 0; i < 3; i++) {
         const char *t = suggestions[s.chips[i]];
-        int w = text_w(t, rb->strlen(t)) + 10;
+        int w = text_w(t, rb->strlen(t)) + S(10);
         bool hi = s.focus == F_CHIPS && s.sel == i;
-        if (y + 12 > s.view_h)
+        if (y + CHIP_H > s.view_h)
             break;
-        rrect((LCD_WIDTH - w) / 2, y, w, 12, hi ? C_ACCENT : C_BUBBLE);
-        puts_c(y + 2, t, C_TEXT);
-        y += 15;
+        rrect((LCD_WIDTH - w) / 2, y, w, CHIP_H, hi ? C_ACCENT : C_BUBBLE);
+        puts_c(y + (CHIP_H - FH) / 2, t, C_TEXT);
+#ifdef HAVE_TOUCHSCREEN
+        s.chip_y[i] = y;
+#endif
+        y += CHIP_H + S(3);
     }
 }
 
@@ -721,16 +806,20 @@ static void draw_chat(void)
     vp.y = HEADER_H;
     vp.width = LCD_WIDTH;
     vp.height = s.view_h;
-    vp.font = FONT_SYSFIXED;
+    vp.font = CHAT_FONT;
     rb->lcd_set_viewport(&vp);
     rb->lcd_set_drawmode(DRMODE_SOLID);
     rb->lcd_set_foreground(C_BG);
     rb->lcd_fillrect(0, 0, vp.width, vp.height);
+#ifdef HAVE_TOUCHSCREEN
+    for (int i = 0; i < 3; i++)
+        s.chip_y[i] = -1;
+#endif
 
     if (!s.nmsgs) {
         draw_empty();
     } else {
-        int total = 4;
+        int total = S(4);
         for (int i = 0; i < s.nmsgs; i++)
             total += msg_height(&s.msgs[i]) + GAP;
         s.content_h = total;
@@ -742,38 +831,46 @@ static void draw_chat(void)
         int y = s.view_h - total + s.scroll;
         if (total < s.view_h)
             y = 0;
-        y += 4;
+        y += S(4);
         for (int i = 0; i < s.nmsgs; i++) {
             int h = msg_height(&s.msgs[i]);
+#ifdef HAVE_TOUCHSCREEN
+            s.msg_y[i] = y;
+            s.act_y[i] = -1;
+#endif
             if (y + h > 0 && y < s.view_h)
                 layout_msg(&s.msgs[i], y, true);
             y += h + GAP;
         }
         if (s.scroll > 0) {                   /* "jump to bottom" bubble */
-            int x = LCD_WIDTH / 2 - 6, yy = s.view_h - 14;
-            rrect(x, yy, 13, 12, C_KEY);
-            icon(ic_down, x + 3, yy + 3, C_TEXT);
+            int x = LCD_WIDTH / 2 - S(6), yy = s.view_h - S(14);
+            rrect(x, yy, S(13), S(12), C_KEY);
+            icon(ic_down, x + S(3), yy + S(3), C_TEXT);
         }
-        if (s.focus == F_CHAT) {              /* scroll indicator */
+        if (BAR_SHOWN) {                      /* scroll indicator */
             int th = s.view_h * s.view_h / (total > s.view_h ? total : s.view_h);
             int ty = (s.view_h - th) * (max_scroll - s.scroll) /
                      (max_scroll ? max_scroll : 1);
             rb->lcd_set_drawmode(DRMODE_SOLID);
             rb->lcd_set_foreground(C_DIM);
-            rb->lcd_fillrect(LCD_WIDTH - 2, ty, 2, th);
+            rb->lcd_fillrect(LCD_WIDTH - S(2), ty, S(2), th);
         }
     }
     if (s.toast && TIME_BEFORE(*rb->current_tick, s.toast_until)) {
         int n = rb->strlen(s.toast), w = 0;
-        int lines = wrap(s.toast, n, LCD_WIDTH - 16, measure_line, &w);
-        struct line_ctx c = { (LCD_WIDTH - w) / 2, 5, 0, s.view_h, C_BG, 0 };
-        rrect((LCD_WIDTH - w) / 2 - 5, 3, w + 10, lines * LINE_H + 4, C_TEXT);
-        wrap(s.toast, n, LCD_WIDTH - 16, draw_line, &c);
+        int lines = wrap(s.toast, n, LCD_WIDTH - S(16), measure_line, &w);
+        struct line_ctx c = { (LCD_WIDTH - w) / 2, S(5), 0, s.view_h, C_BG, 0 };
+        rrect((LCD_WIDTH - w) / 2 - S(5), S(3), w + S(10), lines * LINE_H + S(4),
+              C_TEXT);
+        wrap(s.toast, n, LCD_WIDTH - S(16), draw_line, &c);
     } else {
         s.toast = NULL;
     }
     rb->lcd_set_viewport(NULL);
 }
+
+/* the header's "Plus" button: from here to the right */
+#define PLUS_X (LCD_WIDTH - MAX(S(31), text_w("Plus", 4) + S(13)))
 
 static void draw_header(void)
 {
@@ -781,20 +878,21 @@ static void draw_header(void)
     rb->lcd_set_foreground(C_BG);
     rb->lcd_fillrect(0, 0, LCD_WIDTH, HEADER_H);
     const char *t = tiers[s.tier];
-    int n = rb->strlen(t), w = text_w(t, n);
-    if (w > 78) {                             /* "RockGPT o7 Dee..." */
-        while (n > 0 && text_w(t, n) > 70)
+    int n = rb->strlen(t), w = text_w(t, n), ty = (HEADER_H - FH) / 2;
+    if (w > PLUS_X - S(19)) {                 /* "RockGPT o7 Dee..." */
+        while (n > 0 && text_w(t, n) > PLUS_X - S(27))
             n--;
-        put(4, 3, t, n, C_TEXT);
-        put(4 + text_w(t, n), 3, "...", 3, C_TEXT);
+        put(S(4), ty, t, n, C_TEXT);
+        put(S(4) + text_w(t, n), ty, "...", 3, C_TEXT);
         w = text_w(t, n) + text_w("...", 3);
     } else {
-        put(4, 3, t, n, C_TEXT);
+        put(S(4), ty, t, n, C_TEXT);
     }
-    icon(ic_chev, 6 + w, 3, C_MUTED);
-    rrect(LCD_WIDTH - 31, 2, 29, 11, C_ACCENT);
-    icon(ic_spark, LCD_WIDTH - 29, 4, C_TEXT);
-    put(LCD_WIDTH - 21, 3, "Plus", 4, C_TEXT);
+    icon(ic_chev, S(6) + w, IC_Y(ty), C_MUTED);
+    int ph = FH + S(3), py = (HEADER_H - ph + 1) / 2;
+    rrect(PLUS_X, py, LCD_WIDTH - S(2) - PLUS_X, ph, C_ACCENT);
+    icon(ic_spark, PLUS_X + S(2), py + (ph - S(7)) / 2, C_TEXT);
+    put(PLUS_X + S(10), py + (ph - FH) / 2, "Plus", 4, C_TEXT);
     rb->lcd_set_foreground(C_KEYSP);
     rb->lcd_hline(0, LCD_WIDTH - 1, HEADER_H - 1);
 }
@@ -804,31 +902,35 @@ static void draw_input(int y)
     rb->lcd_set_drawmode(DRMODE_SOLID);
     rb->lcd_set_foreground(C_BG);
     rb->lcd_fillrect(0, y, LCD_WIDTH, INPUT_H);
-    rrect(2, y + 1, LCD_WIDTH - 4, INPUT_H - 2, C_INPUT);
-    int maxw = LCD_WIDTH - 26;
+    rrect(S(2), y + S(1), LCD_WIDTH - S(4), INPUT_H - S(2), C_INPUT);
+    int maxw = LCD_WIDTH - S(26), ty = y + (INPUT_H - FH + 1) / 2;
     if (s.input_len) {
         int st = 0;                           /* show the tail */
         while (text_w(s.input + st, s.input_len - st) > maxw)
             st++;
-        put(7, y + 5, s.input + st, s.input_len - st, C_TEXT);
+        put(S(7), ty, s.input + st, s.input_len - st, C_TEXT);
         if ((*rb->current_tick / (HZ / 2)) & 1 || s.focus != F_KB) {
+            int x = S(8) + text_w(s.input + st, s.input_len - st);
             rb->lcd_set_foreground(C_ACCENT2);
-            rb->lcd_vline(8 + text_w(s.input + st, s.input_len - st), y + 4,
-                          y + 12);
+            for (int i = 0; i < SC; i++)
+                rb->lcd_vline(x + i, ty - SC, ty + FH - SC);
         }
     } else {
-        put(7, y + 5, placeholders[s.placeholder],
+        put(S(7), ty, placeholders[s.placeholder],
             rb->strlen(placeholders[s.placeholder]), C_DIM);
     }
     bool busy = s.gen != G_IDLE;
     unsigned c = busy || s.input_len ? C_TEXT : C_DIM;
-    rrect(LCD_WIDTH - 18, y + 2, 15, INPUT_H - 4, c);
-    icon(busy ? ic_stop : ic_send, LCD_WIDTH - 14, y + 4, C_BG);
+    rrect(LCD_WIDTH - S(18), y + S(2), S(15), INPUT_H - S(4), c);
+    icon(busy ? ic_stop : ic_send, LCD_WIDTH - S(14),
+         y + (INPUT_H - S(7) - SC) / 2, C_BG);
 }
 
-/* key rectangles: rows 0-2 ten keys, row 3: shift 123 space del send */
+/* key rectangles: rows 0-2 ten keys, row 3: shift 123 space del send, as
+ * laid out across 128 px, scaled to the screen */
 static const uint8_t r3x[5] = { 2, 22, 44, 86, 106 };
 static const uint8_t r3w[5] = { 19, 21, 41, 19, 20 };
+#define KEY_PITCH ((LCD_WIDTH - S(4)) / 10)
 
 static int key_count(int row)
 {
@@ -838,11 +940,12 @@ static int key_count(int row)
 static int key_x(int row, int i, int *w)
 {
     if (row < 3) {
-        *w = 11;
-        return 4 + i * 12;
+        *w = KEY_PITCH - SC;
+        return (LCD_WIDTH - 10 * KEY_PITCH) / 2 + i * KEY_PITCH;
     }
-    *w = r3w[i];
-    return r3x[i];
+    int x = r3x[i] * LCD_WIDTH / 128;
+    *w = (r3x[i] + r3w[i]) * LCD_WIDTH / 128 - x;
+    return x;
 }
 
 static void draw_keyboard(int y)
@@ -853,59 +956,78 @@ static void draw_keyboard(int y)
     if (s.kb_h < NOTE_H) {                    /* keyboard away: disclaimer */
         rb->lcd_set_foreground(C_BG);
         rb->lcd_fillrect(0, y, LCD_WIDTH, LCD_HEIGHT - y);
-        puts_c(y + 1, "RockGPT can make mistakes.", C_DIM);
+        puts_c(y + S(1), "RockGPT can make mistakes.", C_DIM);
         return;
     }
     for (int r = 0; r < 4; r++) {
-        int ky = y + 2 + r * KB_ROW_H;
+        int ky = y + S(2) + r * KB_ROW_H;
         if (ky >= LCD_HEIGHT)
             break;
+        int ty = ky + (KB_ROW_H - FH) / 2, iy = ky + (KB_ROW_H - SC - S(7)) / 2;
         for (int i = 0; i < key_count(r); i++) {
             int w, kx = key_x(r, i, &w);
-            bool hi = s.focus == F_KB && s.ky == r && s.kx == i;
+            bool hi = s.focus == F_KB && s.ky == r && s.kx == i && KEY_SHOWN;
             unsigned bg = hi ? C_ACCENT : (r == 3 && i != 2) ? C_KEYSP : C_KEY;
             if (r == 3 && i == 4 && !hi)
                 bg = s.input_len ? C_TEXT : C_KEYSP;
-            rrect(kx, ky, w, KB_ROW_H - 1, bg);
+            rrect(kx, ky, w, KB_ROW_H - SC, bg);
             unsigned fg = (r == 3 && i == 4 && s.input_len && !hi) ? C_BG
                                                                   : C_TEXT;
             if (r < 3) {
                 char ch = kb_rows[s.symbols][r][i];
                 if (s.shift && ch >= 'a' && ch <= 'z')
                     ch -= 32;
-                put(kx + (w - s.cw[(unsigned char)ch]) / 2 + 1, ky + 2, &ch, 1,
+                put(kx + (w - s.cw[(unsigned char)ch]) / 2 + SC, ty, &ch, 1,
                     fg);
             } else if (i == 0) {
-                icon(ic_shift, kx + 6, ky + 2, s.shift ? C_ACCENT2 : fg);
+                icon(ic_shift, kx + (w - S(7)) / 2, iy,
+                     s.shift ? C_ACCENT2 : fg);
             } else if (i == 1) {
                 const char *t = s.symbols ? "abc" : "123";
-                put(kx + (w - text_w(t, 3)) / 2, ky + 2, t, 3, fg);
+                put(kx + (w - text_w(t, 3)) / 2, ty, t, 3, fg);
             } else if (i == 2) {
-                put(kx + (w - text_w("space", 5)) / 2, ky + 2, "space", 5, fg);
+                put(kx + (w - text_w("space", 5)) / 2, ty, "space", 5, fg);
             } else if (i == 3) {
-                icon(ic_del, kx + 6, ky + 2, fg);
+                icon(ic_del, kx + (w - S(7)) / 2, iy, fg);
             } else {
-                icon(ic_send, kx + 6, ky + 2, fg);
+                icon(ic_send, kx + (w - S(7)) / 2, iy, fg);
             }
         }
     }
+#ifdef HAVE_TOUCHSCREEN
+    if (s.t_on == T_KEY && s.ky < 3) {        /* the letter above the finger */
+        int w, kx = key_x(s.ky, s.kx, &w), ky = y + S(2) + s.ky * KB_ROW_H;
+        int bw = w + S(12), bx = kx - S(6), by = ky - KB_ROW_H - S(4);
+        char ch = kb_rows[s.symbols][s.ky][s.kx];
+        if (s.shift && ch >= 'a' && ch <= 'z')
+            ch -= 32;
+        bx = MAX(0, MIN(bx, LCD_WIDTH - bw));
+        rrect(bx, by, bw, KB_ROW_H + S(2), C_ACCENT);
+        put(bx + (bw - s.cw[(unsigned char)ch]) / 2 + SC,
+            by + (KB_ROW_H + S(2) - FH) / 2, &ch, 1, C_TEXT);
+    }
+#endif
 }
+
+/* a sheet of n rows: its top, and its first row's */
+#define SHEET_Y(n)    (LCD_HEIGHT - S(6) - FH - (n) * ROW_H)
+#define SHEET_ROWS(n) (LCD_HEIGHT - (n) * ROW_H)
 
 static void draw_sheet(const char *title, const char *const *items, int n)
 {
-    int h = 14 + n * 12;
-    int y = LCD_HEIGHT - h;
+    int y = SHEET_Y(n);
     rb->lcd_set_drawmode(DRMODE_SOLID);
-    rrect(0, y, LCD_WIDTH, h + 4, C_SHEET);
+    rrect(0, y, LCD_WIDTH, LCD_HEIGHT - y + S(4), C_SHEET);
     rb->lcd_set_foreground(C_DIM);
-    rb->lcd_fillrect(LCD_WIDTH / 2 - 8, y + 2, 16, 2);
-    put(6, y + 4, title, rb->strlen(title), C_MUTED);
+    rb->lcd_fillrect(LCD_WIDTH / 2 - S(8), y + S(2), S(16), S(2));
+    put(S(6), y + S(4), title, rb->strlen(title), C_MUTED);
     for (int i = 0; i < n; i++) {
-        int iy = y + 14 + i * 12;
-        if (i == s.sel)
-            rrect(2, iy - 1, LCD_WIDTH - 4, 12, C_KEY);
-        put(6, iy + 1, items[i], rb->strlen(items[i]),
-            i == s.sel ? C_TEXT : C_MUTED);
+        int iy = SHEET_ROWS(n) + i * ROW_H;
+        bool hi = i == s.sel && SEL_SHOWN;
+        if (hi)
+            rrect(S(2), iy - SC, LCD_WIDTH - S(4), ROW_H, C_KEY);
+        put(S(6), iy - SC + (ROW_H - FH) / 2, items[i], rb->strlen(items[i]),
+            hi ? C_TEXT : C_MUTED);
     }
 }
 
@@ -920,9 +1042,16 @@ static const char *const action_items[] = {
 };
 #define ACTION_N 5
 
-#define PAGE_TOP    18
-#define PAGE_LINES  ((LCD_HEIGHT - PAGE_TOP - 14) / LINE_H)
+#define PAGE_TOP    (S(10) + FH)
+#define PAGE_LINES  ((LCD_HEIGHT - PAGE_TOP - S(6) - FH) / LINE_H)
 #define PAGE_BOTTOM (PAGE_TOP + PAGE_LINES * LINE_H)
+#ifdef HAVE_TOUCHSCREEN
+#define PAGE_BACK   "Tap to close"
+#define PAGE_MORE   "Drag for more"
+#else
+#define PAGE_BACK   "SELECT: back"
+#define PAGE_MORE   "UP/DOWN"
+#endif
 
 /* Full screen text page: title, then the body, scrollable with UP/DOWN. */
 static void draw_page(void)
@@ -934,10 +1063,10 @@ static void draw_page(void)
     int n = rb->strlen(t), nl = 0;
     while (nl < n && t[nl] != '\n')
         nl++;
-    put(6, 5, t, nl, C_ACCENT);
+    put(S(6), S(5), t, nl, C_ACCENT);
     const char *body = t + nl + (nl < n);
     int bn = n - nl - (nl < n), view = PAGE_BOTTOM - PAGE_TOP;
-    int h = wrap(body, bn, LCD_WIDTH - 14, NULL, NULL) * LINE_H;
+    int h = wrap(body, bn, LCD_WIDTH - S(14), NULL, NULL) * LINE_H;
     int max = h > view ? h - view : 0;
     if (s.page_scroll > max)
         s.page_scroll = max;
@@ -948,28 +1077,29 @@ static void draw_page(void)
     vp.y = PAGE_TOP;
     vp.width = LCD_WIDTH;
     vp.height = view;
-    vp.font = FONT_SYSFIXED;
+    vp.font = CHAT_FONT;
     rb->lcd_set_viewport(&vp);
-    struct line_ctx c = { 6, -s.page_scroll, 0, view, C_TEXT, 0 };
-    wrap(body, bn, LCD_WIDTH - 14, draw_line, &c);
+    struct line_ctx c = { S(6), -s.page_scroll, 0, view, C_TEXT, 0 };
+    wrap(body, bn, LCD_WIDTH - S(14), draw_line, &c);
     if (max) {                                /* scroll bar */
         int th = view * view / h;
         rb->lcd_set_drawmode(DRMODE_SOLID);
         rb->lcd_set_foreground(C_DIM);
-        rb->lcd_fillrect(LCD_WIDTH - 3, (view - th) * s.page_scroll / max, 2,
-                         th);
+        rb->lcd_fillrect(LCD_WIDTH - S(3), (view - th) * s.page_scroll / max,
+                         S(2), th);
     }
     rb->lcd_set_viewport(NULL);
-    rb->lcd_setfont(FONT_SYSFIXED);
+    rb->lcd_setfont(CHAT_FONT);
     rb->lcd_set_foreground(C_KEYSP);
     rb->lcd_hline(0, LCD_WIDTH - 1, PAGE_BOTTOM);
-    int fy = PAGE_BOTTOM + (LCD_HEIGHT - PAGE_BOTTOM - 8) / 2 + 1;
+    int fy = PAGE_BOTTOM + (LCD_HEIGHT - PAGE_BOTTOM - FH) / 2 + SC;
     if (max) {
-        put(5, fy, "SELECT: back", 12, C_DIM);
-        put(LCD_WIDTH - 5 - text_w("UP/DOWN", 7), fy, "UP/DOWN", 7,
+        put(S(5), fy, PAGE_BACK, sizeof(PAGE_BACK) - 1, C_DIM);
+        put(LCD_WIDTH - S(5) - text_w(PAGE_MORE, sizeof(PAGE_MORE) - 1), fy,
+            PAGE_MORE, sizeof(PAGE_MORE) - 1,
             s.page_scroll < max ? C_MUTED : C_DIM);
     } else {
-        puts_c(fy, "SELECT: back", C_DIM);
+        puts_c(fy, PAGE_BACK, C_DIM);
     }
 }
 
@@ -977,7 +1107,7 @@ static void redraw(bool chat_only)
 {
     int kb = s.kb_h > NOTE_H ? s.kb_h : NOTE_H;
     s.view_h = LCD_HEIGHT - HEADER_H - INPUT_H - kb;
-    rb->lcd_setfont(FONT_SYSFIXED);
+    rb->lcd_setfont(CHAT_FONT);
     if (s.focus == F_PAGE) {
         draw_page();
         rb->lcd_update();
@@ -1016,12 +1146,12 @@ static bool sd_read(void *ctx, uint32_t off, void *buf, uint32_t n)
         return false;
     if (s.load_total && !ctx) {               /* loading progress */
         s.load_done += n;
-        int w = (int)((long long)(LCD_WIDTH - 40) * s.load_done / s.load_total);
-        rrect(20, 118, LCD_WIDTH - 40, 4, C_KEY);
-        if (w > 2)
-            rrect(20, 118, w > LCD_WIDTH - 40 ? LCD_WIDTH - 40 : w, 4,
-                  C_ACCENT);
-        rb->lcd_update_rect(0, 116, LCD_WIDTH, 8);
+        int bw = LCD_WIDTH - S(40);
+        int w = (int)((long long)bw * s.load_done / s.load_total);
+        rrect(S(20), S(118), bw, S(4), C_KEY);
+        if (w > S(2))
+            rrect(S(20), S(118), w > bw ? bw : w, S(4), C_ACCENT);
+        rb->lcd_update_rect(0, S(116), LCD_WIDTH, S(8));
     }
     return true;
 }
@@ -1129,18 +1259,19 @@ static void splash_screen(void)
 {
     rb->lcd_set_background(C_BG);
     rb->lcd_clear_display();
-    rb->lcd_setfont(FONT_SYSFIXED);
+    rb->lcd_setfont(CHAT_FONT);
     for (int r = 0; r < 7; r++)
         for (int i = 0; i < 7; i++)
             if (ic_spark[r][i] == '#') {
                 rb->lcd_set_foreground(r < 3 ? C_ACCENT : C_ACCENT2);
-                rb->lcd_fillrect(LCD_WIDTH / 2 - 14 + i * 4, 30 + r * 4, 4, 4);
+                rb->lcd_fillrect(LCD_WIDTH / 2 - S(14) + i * S(4),
+                                 S(30) + r * S(4), S(4), S(4));
             }
-    puts_c(66, "RockGPT", C_TEXT);
-    puts_c(80, "Frontier intelligence.", C_MUTED);
-    puts_c(90, "Now in your pocket.", C_MUTED);
-    puts_c(104, "Loading our most capable", C_DIM);
-    puts_c(128, "model ever...", C_DIM);
+    puts_c(S(66), "RockGPT", C_TEXT);
+    puts_c(S(80), "Frontier intelligence.", C_MUTED);
+    puts_c(S(90), "Now in your pocket.", C_MUTED);
+    puts_c(S(104), "Loading our most capable", C_DIM);
+    puts_c(S(128), "model ever...", C_DIM);
     rb->lcd_update();
 }
 
@@ -1422,6 +1553,14 @@ static void new_chat(void)
     }
 }
 
+static void send_input(void)
+{
+    send(s.input);
+    s.input_len = 0;
+    s.input[0] = '\0';
+    s.shift = true;
+}
+
 static void key_press(void)
 {
     if (s.ky < 3) {
@@ -1441,12 +1580,8 @@ static void key_press(void)
         s.shift = !s.input_len;
         break;
     case 4:
-        if (s.gen != G_IDLE)
-            break;
-        send(s.input);
-        s.input_len = 0;
-        s.input[0] = '\0';
-        s.shift = true;
+        if (s.gen == G_IDLE)
+            send_input();
         break;
     }
 }
@@ -1516,7 +1651,7 @@ static const char *upgrade_text(void)
 /* returns false to quit */
 static bool menu_choose(int i)
 {
-    s.focus = F_KB;
+    s.focus = F_REST;
     switch (i) {
     case 0:
         if (s.gen != G_IDLE)
@@ -1569,7 +1704,8 @@ static void action_choose(int i)
 
 /* ---- sim test script (ROCKGPT_TEST="U D S H t:hi_there E g shot q") ----
  * U D L R S: buttons, H: long SELECT, t:text (_ = space), E: send, g: wait
- * for the reply, w:N: sleep N ticks, shot: screendump, q: quit */
+ * for the reply, w:N: sleep N ticks, shot: screendump, q: quit.
+ * ROCKGPT_SEED=N: the same chips, copy and replies every run */
 #ifdef SIMULATOR
 #include <stdlib.h>
 #include <dlfcn.h>
@@ -1596,8 +1732,10 @@ static long script_button(void)
     switch (t[0]) {
     case 'U': pending = CHAT_UP | BUTTON_REL; return CHAT_UP;
     case 'D': pending = CHAT_DOWN | BUTTON_REL; return CHAT_DOWN;
+#ifdef CHAT_LEFT
     case 'L': pending = CHAT_LEFT | BUTTON_REL; return CHAT_LEFT;
     case 'R': pending = CHAT_RIGHT | BUTTON_REL; return CHAT_RIGHT;
+#endif
     case 'S': pending = CHAT_SELECT | BUTTON_REL; return CHAT_SELECT;
     case 'H': pending = CHAT_SELECT | BUTTON_REL;
               return CHAT_SELECT | BUTTON_REPEAT;
@@ -1651,11 +1789,298 @@ static long get_button(int tmo)
     return tmo ? rb->button_get_w_tmo(tmo) : rb->button_get(false);
 }
 
+#ifdef HAVE_TOUCHSCREEN
+/* ---- touch ---- */
+
+/* the key in row r under x, or the nearest */
+static int key_at(int r, int x)
+{
+    int best = 0, bd = LCD_WIDTH;
+    for (int i = 0; i < key_count(r); i++) {
+        int w, kx = key_x(r, i, &w);
+        int d = x < kx ? kx - x : x >= kx + w ? x - (kx + w - 1) : 0;
+        if (d < bd) {
+            bd = d;
+            best = i;
+        }
+    }
+    return best;
+}
+
+/* What (x, y) is on (T_*) and which one: a key's row * 10 + its index, a
+ * sheet's row (-1 above the sheet, -2 its title) */
+static int hit(int x, int y, int *idx)
+{
+    int top = HEADER_H + s.view_h;            /* the input row */
+    *idx = -1;
+    if (s.focus == F_PAGE)
+        return T_PAGE;
+    if (s.focus == F_MENU || s.focus == F_ACTIONS) {
+        int n = s.focus == F_MENU ? MENU_N : ACTION_N;
+        if (y >= SHEET_ROWS(n))
+            *idx = MIN((y - SHEET_ROWS(n)) / ROW_H, n - 1);
+        else if (y >= SHEET_Y(n))
+            *idx = -2;
+        return T_ROW;
+    }
+    if (y < HEADER_H)
+        return x >= PLUS_X ? T_PLUS : T_TITLE;
+    if (y < top)
+        return T_CHAT;
+    if (y < top + INPUT_H)
+        return x >= LCD_WIDTH - S(20) ? T_SEND : T_INPUT;
+    if (s.kb_h != KB_H)
+        return T_INPUT;                       /* the disclaimer */
+    int r = MAX(0, MIN((y - top - INPUT_H - S(2)) / KB_ROW_H, 3));
+    *idx = r * 10 + key_at(r, x);
+    return T_KEY;
+}
+
+/* A tap in the conversation at (x, cy), cy in its viewport; false to quit */
+static bool chat_tap(int x, int cy)
+{
+    if (s.focus == F_KB) {                    /* the keyboard goes */
+        s.focus = F_CHAT;
+        return true;
+    }
+    if (s.scroll > 0 && cy >= s.view_h - S(18) &&
+        x >= LCD_WIDTH / 2 - S(12) && x < LCD_WIDTH / 2 + S(12)) {
+        s.scroll = 0;                         /* "jump to bottom" */
+        return true;
+    }
+    if (s.gen != G_IDLE)
+        return true;
+    for (int i = 0; i < s.nmsgs; i++) {
+        struct msg *m = &s.msgs[i];
+        if (cy < s.msg_y[i] || cy >= s.msg_y[i] + msg_height(m))
+            continue;
+        if (m->role == R_BANNER)
+            return menu_choose(3);            /* "Get Plus" */
+        if (m->role != R_BOT)
+            break;
+        /* an icon of its action row, or the actions' sheet */
+        int ay = s.act_y[i], k = (x - BOT_X + S(2)) / S(11);
+        if (ay >= 0 && cy >= ay - S(3) && cy < ay + LINE_H + S(3) &&
+            x >= BOT_X - S(2) && k < 4) {
+            action_choose(k);
+        } else {
+            s.focus = F_ACTIONS;
+            s.sel = -1;
+        }
+        break;
+    }
+    return true;
+}
+
+/* The finger (point mode): taps, drags and flings through the core's
+ * gesture recognizer; false to quit */
+static bool touch(long b)
+{
+    struct touchevent ev = {
+        .type = (b & BUTTON_REL) ? TOUCHEVENT_RELEASE :
+                (b & BUTTON_REPEAT) ? TOUCHEVENT_CONTACT : TOUCHEVENT_PRESS,
+        .x = rb->button_get_data() >> 16,
+        .y = rb->button_get_data() & 0xffff,
+        .tick = *rb->current_tick,
+    };
+    struct gesture_event g = { .id = GESTURE_NONE };
+    int x = ev.x, y = ev.y, idx;
+
+    s.keyed = false;
+    if (ev.type == TOUCHEVENT_PRESS)
+        rb->gesture_vel_reset(&s.gv);
+    rb->gesture_process(&s.g, &ev);
+    rb->gesture_vel_process(&s.gv, &ev);
+    rb->gesture_get_event_in_vp(&s.g, &g, NULL);
+
+    if (ev.type == TOUCHEVENT_PRESS) {
+        bool caught = s.fling;                /* it stops the coasting chat */
+        s.fling = 0;
+        s.t_on = hit(x, y, &s.t_idx);
+        s.t_y = y;
+        s.t_moved = caught && s.t_on == T_CHAT;
+        s.t_repeated = false;
+        s.t_next = ev.tick + HZ / 2;
+        if (s.t_on == T_KEY) {
+            s.focus = F_KB;
+            s.ky = s.t_idx / 10;
+            s.kx = s.t_idx % 10;
+        } else if (s.t_on == T_ROW) {
+            s.sel = s.t_idx;
+        } else if (s.t_on == T_CHAT && !s.nmsgs && !caught) {
+            for (int i = 0; i < 3; i++)       /* a chip lights while pressed */
+                if (s.chip_y[i] >= 0 && y - HEADER_H >= s.chip_y[i] &&
+                    y - HEADER_H < s.chip_y[i] + CHIP_H) {
+                    s.focus = F_CHIPS;
+                    s.sel = i;
+                }
+        }
+        return true;
+    }
+
+    if (ev.type == TOUCHEVENT_CONTACT) {
+        if (g.id == GESTURE_DRAGSTART) {      /* from here: no jump by the slop */
+            s.t_moved = true;
+            s.t_y = y;
+        }
+        switch (s.t_on) {
+        case T_KEY:                           /* slides to the key under it */
+            if (hit(x, y, &idx) != T_KEY) {
+                s.t_on = T_NONE;              /* off the top: no key */
+            } else if (idx != s.t_idx) {
+                s.t_idx = idx;
+                s.ky = idx / 10;
+                s.kx = idx % 10;
+                s.t_next = ev.tick + HZ / 2;
+            } else if (idx == 33 && TIME_AFTER(ev.tick, s.t_next)) {
+                key_press();                  /* Del held: it repeats */
+                s.t_next = ev.tick + HZ / 10;
+                s.t_repeated = true;
+            }
+            break;
+        case T_CHAT:
+            if (!s.t_moved)
+                break;
+            s.t_on = T_DRAG;
+            s.focus = F_CHAT;                 /* the keyboard goes, a chip unlights */
+            /* fall through */
+        case T_DRAG:
+            s.scroll = MAX(0, s.scroll + y - s.t_y);
+            s.t_y = y;
+            break;
+        case T_PAGE:
+            if (s.t_moved) {
+                s.page_scroll = MAX(0, s.page_scroll - (y - s.t_y));
+                s.t_y = y;
+            }
+            break;
+        case T_ROW:                           /* slides between the rows */
+            hit(x, y, &idx);
+            s.t_idx = s.sel = idx;
+            break;
+        default:                              /* a button: dragging off lets go */
+            if (s.t_moved)
+                s.t_on = T_NONE;
+            break;
+        }
+        return true;
+    }
+
+    int on = s.t_on;                          /* released */
+    s.t_on = T_NONE;
+    switch (on) {
+    case T_KEY:
+        if (s.t_repeated)
+            break;
+        if (s.ky == 3 && s.kx == 4 && s.gen != G_IDLE)
+            finish_reply(true);               /* send while it answers: stop */
+        else
+            key_press();
+        break;
+    case T_DRAG: {
+        int xv, yv;
+        rb->gesture_vel_get(&s.gv, &xv, &yv);
+        if (yv > S(60) || yv < -S(60)) {
+            s.fling = MAX(-S(2500), MIN(yv, S(2500)));
+            s.fling_sub = 0;
+            s.fling_t = ev.tick;
+        }
+        break;
+    }
+    case T_CHAT:
+        if (s.focus == F_CHIPS) {
+            s.focus = F_REST;
+            send(suggestions[s.chips[s.sel]]);
+        } else if (!s.t_moved) {
+            return chat_tap(x, y - HEADER_H);
+        }
+        break;
+    case T_SEND:
+        if (s.gen != G_IDLE) {
+            finish_reply(true);
+        } else if (s.input_len) {
+            send_input();
+        } else {
+            s.focus = F_KB;
+            s.scroll = 0;
+        }
+        break;
+    case T_INPUT:
+        s.focus = F_KB;
+        s.scroll = 0;
+        break;
+    case T_TITLE:
+        s.focus = F_MENU;
+        s.sel = -1;
+        break;
+    case T_PLUS:
+        return menu_choose(3);
+    case T_ROW:
+        if (s.t_idx == -1)
+            s.focus = F_REST;                 /* tapped above it: it closes */
+        else if (s.t_idx >= 0 && s.focus == F_MENU)
+            return menu_choose(s.t_idx);
+        else if (s.t_idx >= 0)
+            action_choose(s.t_idx);
+        break;
+    case T_PAGE:
+        if (!s.t_moved)
+            s.focus = F_REST;
+        break;
+    }
+    return true;
+}
+
+/* The chat coasting after a fling; true while it moves */
+static bool fling_step(void)
+{
+    if (!s.fling)
+        return false;
+    long now = *rb->current_tick;
+    for (; TIME_BEFORE(s.fling_t, now) && s.fling; s.fling_t++) {
+        s.fling_sub += s.fling;               /* a tick at px/s */
+        s.scroll += s.fling_sub / HZ;
+        s.fling_sub %= HZ;
+        s.fling -= s.fling / 32;              /* slows down in ~0.3 s */
+        if (s.fling > -S(20) && s.fling < S(20))
+            s.fling = 0;
+    }
+    int max = MAX(0, s.content_h - s.view_h);
+    if (s.scroll <= 0 || s.scroll >= max) {
+        s.scroll = MAX(0, MIN(s.scroll, max));
+        s.fling = 0;
+    }
+    return true;
+}
+#endif /* HAVE_TOUCHSCREEN */
+
 /* ---- main loop ---- */
 
 static bool handle(long b)
 {
     static bool long_sel;
+#ifdef HAVE_TOUCHSCREEN
+    if (b & SYS_EVENT)                        /* not a key (a battery update) */
+        return true;
+    if (b & BUTTON_TOUCHSCREEN)
+        return touch(b);
+    s.keyed = true;
+#endif
+#ifdef CHAT_BACK
+    if (b == CHAT_BACK) {                     /* closes what's open, or quits */
+        if (s.focus == F_CHAT || s.focus == F_CHIPS)
+            return false;
+        s.focus = F_CHAT;
+        return true;
+    }
+    if (b == CHAT_MENU) {
+        if (s.focus != F_PAGE) {
+            s.focus = s.focus == F_MENU ? F_REST : F_MENU;
+            s.sel = 0;
+        }
+        return true;
+    }
+#endif
 #ifdef HAVE_BLUETOOTH_HID
     /* A: key / choose, B: delete or back, Y: send, Options: menu, PS: quit */
     switch (b & ~BUTTON_REL) {
@@ -1681,12 +2106,8 @@ static bool handle(long b)
         }
         return true;
     case BUTTON_PAD_Y:
-        if (!(b & BUTTON_REL) && s.focus == F_KB && s.gen == G_IDLE) {
-            send(s.input);
-            s.input_len = 0;
-            s.input[0] = '\0';
-            s.shift = true;
-        }
+        if (!(b & BUTTON_REL) && s.focus == F_KB && s.gen == G_IDLE)
+            send_input();
         return true;
     case BUTTON_PAD_MENU:
         if (!(b & BUTTON_REL) && s.focus != F_PAGE) {
@@ -1706,7 +2127,7 @@ static bool handle(long b)
             if (!long_sel) {
                 long_sel = true;
                 if (s.focus == F_MENU) {
-                    s.focus = F_KB;
+                    s.focus = F_REST;
                 } else if (s.focus != F_PAGE) {
                     s.focus = F_MENU;
                     s.sel = 0;
@@ -1726,11 +2147,15 @@ static bool handle(long b)
             if (s.gen != G_IDLE)
                 finish_reply(true);
             else
+#ifdef HAVE_TOUCHSCREEN
+                send_input();                 /* no key cursor: it sends */
+#else
                 key_press();
+#endif
             break;
         case F_CHIPS:
             send(suggestions[s.chips[s.sel]]);
-            s.focus = F_KB;
+            s.focus = F_REST;
             break;
         case F_CHAT:
             if (s.gen != G_IDLE) {
@@ -1742,20 +2167,27 @@ static bool handle(long b)
             break;
         case F_MENU: return menu_choose(s.sel);
         case F_ACTIONS: action_choose(s.sel); break;
-        case F_PAGE: s.focus = F_KB; break;
+        case F_PAGE: s.focus = F_REST; break;
         }
         return true;
     }
     if (rel || k == BUTTON_NONE)
         return true;
 
+#ifdef HAVE_TOUCHSCREEN
+    if ((k == CHAT_UP || k == CHAT_DOWN) && (s.focus == F_KB || s.focus == F_CHIPS))
+        s.focus = F_CHAT;                     /* no key cursor: they scroll */
+#endif
     switch (s.focus) {
     case F_KB:
+#ifdef CHAT_LEFT
         if (k == CHAT_LEFT)
             kb_move(-1, 0);
         else if (k == CHAT_RIGHT)
             kb_move(1, 0);
-        else if (k == CHAT_DOWN && s.ky < 3)
+        else
+#endif
+        if (k == CHAT_DOWN && s.ky < 3)
             kb_move(0, 1);
         else if (k == CHAT_UP && s.ky > 0)
             kb_move(0, -1);
@@ -1776,18 +2208,23 @@ static bool handle(long b)
         break;
     case F_CHAT:
         if (k == CHAT_UP) {
-            s.scroll += rep ? 18 : 10;
+            s.scroll += rep ? S(18) : S(10);
         } else if (k == CHAT_DOWN) {
+#ifndef HAVE_TOUCHSCREEN
             if (s.scroll == 0 && !rep)
                 s.focus = F_KB;
-            s.scroll -= rep ? 18 : 10;
+#endif
+            s.scroll -= rep ? S(18) : S(10);
             if (s.scroll < 0)
                 s.scroll = 0;
-        } else if (k == CHAT_RIGHT) {
+        }
+#ifdef CHAT_LEFT
+        else if (k == CHAT_RIGHT) {
             s.scroll = 0;
         } else if (k == CHAT_LEFT) {
             s.scroll = s.content_h;
         }
+#endif
         break;
     case F_PAGE:
         if (k == CHAT_UP)
@@ -1803,25 +2240,43 @@ static bool handle(long b)
             s.sel = (s.sel + n - 1) % n;
         else if (k == CHAT_DOWN)
             s.sel = (s.sel + 1) % n;
+#ifdef CHAT_LEFT
         else if (k == CHAT_LEFT)
             s.focus = s.focus == F_MENU ? F_KB : F_CHAT;
+#endif
         break;
     }
     }
     return true;
 }
 
-/* keyboard slides away once the conversation is scrolled up a bit */
+/* keyboard slides away once the conversation is scrolled up a bit (by
+ * touch: it's up while the input has the focus) */
 static bool animate_keyboard(void)
 {
+#ifdef HAVE_TOUCHSCREEN
+    int target = s.focus == F_KB ? KB_H : 0;
+#else
     int target = (s.focus == F_CHAT && s.scroll > 24) ? 0 : KB_H;
+#endif
     if (s.kb_h == target)
         return false;
-    s.kb_h += s.kb_h < target ? 17 : -17;
+    s.kb_h += s.kb_h < target ? S(17) : -S(17);
     if ((s.kb_h - target) * (s.kb_h < target ? -1 : 1) < 0 || s.kb_h < 0 ||
         s.kb_h > KB_H)
         s.kb_h = target;
     return true;
+}
+
+/* a step of what moves on its own; true while something does */
+static bool animate(void)
+{
+    bool kb = animate_keyboard();
+#ifdef HAVE_TOUCHSCREEN
+    return fling_step() || kb;
+#else
+    return kb;
+#endif
 }
 
 enum plugin_status plugin_start(const void *parameter)
@@ -1838,10 +2293,23 @@ enum plugin_status plugin_start(const void *parameter)
     s.kx = 4;
 #ifdef SIMULATOR
     script = getenv("ROCKGPT_TEST");
+    if (getenv("ROCKGPT_SEED"))
+        s.rng = atoi(getenv("ROCKGPT_SEED")) * 2654435761u + 1;
 #endif
-    struct font *pf = rb->font_get(FONT_SYSFIXED);
+    struct font *pf = rb->font_get(CHAT_FONT);
+#if SC > 1
+    s.fh = pf->height;
+#endif
     for (int c = 0; c < 128; c++)
         s.cw[c] = c >= 32 ? rb->font_get_width(pf, c) : 0;
+#ifdef HAVE_TOUCHSCREEN
+    /* the finger where it lands; the keyboard comes with a tap on the input */
+    const enum touchscreen_mode old_mode = rb->touchscreen_get_mode();
+    rb->touchscreen_set_mode(TOUCHSCREEN_POINT);
+    rb->gesture_reset(&s.g);
+    s.focus = F_CHAT;
+    s.kb_h = 0;
+#endif
 
     splash_screen();
     plugin_fpu_enable(true);
@@ -1866,6 +2334,9 @@ enum plugin_status plugin_start(const void *parameter)
         plugin_fpu_enable(false);
         if (s.fd >= 0)
             rb->close(s.fd);
+#ifdef HAVE_TOUCHSCREEN
+        rb->touchscreen_set_mode(old_mode);
+#endif
         return PLUGIN_OK;
     }
     if (s.draft_skipped)    /* runs, but at half speed */
@@ -1879,9 +2350,14 @@ enum plugin_status plugin_start(const void *parameter)
         if (s.gen != G_IDLE) {
             gen_step();
             rb->reset_poweroff_timer();
-            if (s.gen == G_IDLE || TIME_AFTER(now, s.next_draw)) {
+#ifdef HAVE_TOUCHSCREEN
+            bool moved = animate();           /* a fling or the keyboard */
+#else
+            const bool moved = false;
+#endif
+            if (moved || s.gen == G_IDLE || TIME_AFTER(now, s.next_draw)) {
                 uint32_t t0 = usec();
-                redraw(s.gen != G_IDLE);
+                redraw(s.gen != G_IDLE && !moved);
                 s.draw_us += usec() - t0;
                 s.next_draw = now + HZ / 8;
             }
@@ -1896,7 +2372,7 @@ enum plugin_status plugin_start(const void *parameter)
             }
             continue;
         }
-        bool anim = animate_keyboard();
+        bool anim = animate();
         redraw(false);
         long b = get_button(anim ? 1 : HZ / 4);
         if (b == SYS_POWEROFF || b == SYS_USB_CONNECTED) {
@@ -1910,5 +2386,8 @@ enum plugin_status plugin_start(const void *parameter)
     io_end();
     plugin_fpu_enable(false);
     rb->close(s.fd);
+#ifdef HAVE_TOUCHSCREEN
+    rb->touchscreen_set_mode(old_mode);
+#endif
     return PLUGIN_OK;
 }

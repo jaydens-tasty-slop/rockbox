@@ -241,6 +241,12 @@
 #define ROCKBLOX_DROP          BUTTON_PLAY
 #define ROCKBLOX_RESTART       BUTTON_MENU
 
+#elif CONFIG_KEYPAD == TS28_PAD
+/* moves by touch (below); the keys beside the screen */
+#define ROCKBLOX_OFF           BUTTON_BACK
+#define ROCKBLOX_RESTART       BUTTON_MENU
+#define ROCKBLOX_ROTATE_CW     BUTTON_PLAY
+
 #elif CONFIG_KEYPAD == ONDAVX747_PAD
 #define ROCKBLOX_OFF           BUTTON_POWER
 #define ROCKBLOX_RESTART       BUTTON_MENU
@@ -411,19 +417,6 @@
 #define ROCKBLOX_DROP          (BUTTON_PLAY|BUTTON_REL)
 #define ROCKBLOX_RESTART       (BUTTON_PLAY|BUTTON_REPEAT)
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-
-#define ROCKBLOX_OFF            BUTTON_POWER
-#define ROCKBLOX_ROTATE_CCW     BUTTON_HOME
-#define ROCKBLOX_ROTATE_CCW2    BUTTON_VOL_DOWN
-#define ROCKBLOX_ROTATE_CW      BUTTON_VOL_UP
-#define ROCKBLOX_DOWN           BUTTON_OPTION
-#define ROCKBLOX_LEFT           BUTTON_PREV
-#define ROCKBLOX_RIGHT          BUTTON_NEXT
-#define ROCKBLOX_DROP           (BUTTON_PLAY|BUTTON_REL)
-#define ROCKBLOX_RESTART        (BUTTON_PLAY|BUTTON_REPEAT)
-#define ROCKBLOX_SCROLL_ENABLED 1 //Untested Probably needed
-
 #elif (CONFIG_KEYPAD == IHIFI_770_PAD) || (CONFIG_KEYPAD == IHIFI_800_PAD)
 
 #define ROCKBLOX_OFF           BUTTON_POWER
@@ -499,7 +492,14 @@
 #define ROCKBLOX_LEFT   BUTTON_LEFT
 #define ROCKBLOX_RIGHT  BUTTON_RIGHT
 #define ROCKBLOX_ROTATE_CW BUTTON_UP
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so no ring chord can be
+ * pressed there: vol+ (which can be held with a ring key) takes SELECT's
+ * place in chords and a tap of on/off is pause/menu. */
+#define ROCKBLOX_ROTATE_CCW (BUTTON_UP | BUTTON_VOL_UP)
+#else
 #define ROCKBLOX_ROTATE_CCW (BUTTON_UP | BUTTON_SELECT)
+#endif
 #define ROCKBLOX_DOWN   BUTTON_DOWN
 #define ROCKBLOX_DROP   (BUTTON_SELECT | BUTTON_REL)
 #define ROCKBLOX_DROP_PRE BUTTON_SELECT
@@ -516,6 +516,18 @@
 #define ROCKBLOX_DOWN          BUTTON_X
 #define ROCKBLOX_DROP          BUTTON_A
 #define ROCKBLOX_RESTART       BUTTON_START
+
+#elif CONFIG_KEYPAD == PSP_PAD
+
+#define ROCKBLOX_OFF           BUTTON_BACK
+#define ROCKBLOX_ROTATE_CCW    BUTTON_POWER
+#define ROCKBLOX_ROTATE_CW     BUTTON_MENU
+#define ROCKBLOX_ROTATE        BUTTON_UP
+#define ROCKBLOX_DOWN          BUTTON_DOWN
+#define ROCKBLOX_LEFT          BUTTON_LEFT
+#define ROCKBLOX_RIGHT         BUTTON_RIGHT
+#define ROCKBLOX_DROP          BUTTON_SELECT
+#define ROCKBLOX_RESTART       BUTTON_USER
 
 #else
 #error No keymap defined!
@@ -585,6 +597,19 @@
 #define SCORE_Y 58
 #define LEVEL_Y 142
 #define LINES_Y 218
+
+#elif (LCD_WIDTH == 480) && (LCD_HEIGHT == 272)
+
+#define BLOCK_WIDTH 10
+#define BLOCK_HEIGHT 10
+#define BOARD_X 219
+#define BOARD_Y 13
+#define PREVIEW_X 154
+#define PREVIEW_Y 151
+#define LABEL_X 148
+#define SCORE_Y 43
+#define LEVEL_Y 78
+#define LINES_Y 106
 
 #elif (LCD_WIDTH == 360) && (LCD_HEIGHT == 640)
 
@@ -1791,7 +1816,7 @@ enum plugin_status plugin_start (const void *parameter)
 
     (void) parameter;
 
-    rb->srand (*rb->current_tick);
+
 
     /* Load HighScore if any */
     highscore_load(SCORE_FILE, highscores, NUM_SCORES);

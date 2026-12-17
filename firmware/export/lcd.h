@@ -215,6 +215,13 @@ extern int  lcd_getstringsize(const unsigned char *str, int *w, int *h);
 
 extern struct viewport* lcd_init_viewport(struct viewport* vp);
 extern struct viewport* lcd_set_viewport(struct viewport* vp);
+#if defined(HAVE_SKIN_FX) && defined(HAVE_LCD_COLOR)
+/* a 4-bit alpha mask (0 = opaque) in the viewport's foreground colour;
+ * apps/gui/rounded.c draws its anti-aliased corners with it */
+extern void lcd_alpha_bitmap_part(const unsigned char *src, int src_x,
+                                  int src_y, int stride, int x, int y,
+                                  int width, int height);
+#endif
 extern struct viewport* lcd_set_viewport_ex(struct viewport* vp, int flags);
 
 extern void lcd_update(void);
@@ -531,6 +538,27 @@ extern void lcd_enable(bool on);
 /* Put the LCD into a power saving state deeper than lcd_enable(false). */
 extern void lcd_sleep(void);
 #endif /* HAVE_LCD_SLEEP */
+
+#ifdef HAVE_UI_TRANSITIONS
+/* Animated screen changes (apps/gui/transition.c). lcd_hold(): for TICKS
+ * (0: no more) lcd_update() draws the framebuffer but the panel keeps what
+ * it shows. A run of frames: lcd_frames_begin() (false: the panel is off),
+ * then lcd_frame_show() per frame, a whole screen the LCD's DMA can read,
+ * sent from the first refresh at or after NOT_BEFORE (lcd_usec() time); it
+ * returns when the frame before it has started and the one before that is
+ * sent, so that its buffer can be drawn again: two buffers in turn. lcd_te_phase(): the last refresh's start (0: none seen yet) and
+ * the refresh period. lcd_frames_end() once the last frame has gone:
+ * the refreshes a frame's DMA outlasted (where it may have torn). */
+void lcd_hold(long ticks);
+bool lcd_held(void);
+unsigned long lcd_usec(void);
+bool lcd_frames_begin(void);
+void lcd_frame_show(const fb_data *frame, unsigned long not_before);
+void lcd_te_phase(unsigned long *last, unsigned long *period);
+int lcd_frames_end(void);
+#elif defined(HAVE_TOUCH_FLING)
+unsigned long lcd_usec(void);   /* the touch's reports and a list's coast are timed by it */
+#endif /* HAVE_UI_TRANSITIONS */
 #if defined(HAVE_LCD_ENABLE) || defined(HAVE_LCD_SLEEP)
 /* Register a hook that is called when the lcd is powered and after the
  * framebuffer data is synchronized */

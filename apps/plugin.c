@@ -106,6 +106,9 @@ extern struct battery_tables_t device_battery_tables; /* powermgmt.c */
 /* File handle leak prophylaxis */
 #include "bitarray.h"
 #include "file_internal.h" /* for MAX_OPEN_FILES */
+#ifdef HAVE_TOUCH_GESTURES
+#include "gui/transition.h"
+#endif
 
 #define PCOC_WRAPPER(_x_)   WRAPPER(_x_)
 
@@ -533,7 +536,7 @@ static const struct plugin_api rockbox_api = {
     reset_poweroff_timer,
     set_sleeptimer_duration, /*stub*/
     get_sleep_timer, /*stub*/
-#if (CONFIG_PLATFORM & PLATFORM_NATIVE)
+#if (CONFIG_PLATFORM & PLATFORM_NATIVE) || defined(SONY_PSP)
 #if defined(CPU_COLDFIRE)
     system_memory_guard,
 #endif
@@ -898,11 +901,24 @@ static const struct plugin_api rockbox_api = {
 #ifdef HAVE_HW_H264
     &target_hw_h264_api,
 #endif
+#ifdef HAVE_JPEG
+    clip_jpeg_fd,
+#endif
 
     /* new stuff at the end, sort into place next time
        the API gets incompatible */
+    settings_apply,
 #ifdef HAVE_BLUETOOTH
     pcm_sink_latency_ms,
+#endif
+#ifdef HAVE_TOUCH_GESTURES
+    transition_edge_zone,
+    transition_back_zone,
+    transition_swipe_taken,
+    transition_arrived_moving,
+#endif
+#ifdef HAVE_KEY_TEXT
+    key_text,
 #endif
 };
 
@@ -1173,10 +1189,13 @@ int plugin_load(const char* plugin, const void* parameter)
 
     status_save(false);
 
+    /* Reseed the RNG as plugins may have mucked with it */
+    srand(prng_newseed());
+
     if (rc == PLUGIN_ERROR)
     {
         dev_msg("plugin", "%s returned error", plugin);
-        splash(HZ*2, str(LANG_PLUGIN_ERROR));
+        splash(HZ*2, ID2P(LANG_PLUGIN_ERROR));
     }
 
     if (resume_plugin && rc != PLUGIN_GOTO_PLUGIN && !pfn_tsr_exit)

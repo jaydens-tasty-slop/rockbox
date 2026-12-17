@@ -423,7 +423,7 @@ typedef real_t complex_t[2];
 /* common functions */
 uint8_t cpu_has_sse(void);
 uint32_t random_int(void);
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
 void random_reset(void);
 #endif
 #define wl_min_lzc(x) bs_generic(x, BS_LOG2|BS_0_0)

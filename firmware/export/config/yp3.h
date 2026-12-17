@@ -41,6 +41,9 @@
 #define TARGET_SIMULATOR_HEAP_SIZE (200 * 1024)
 #endif
 #define CONFIG_KEYPAD YP3_PAD
+/* key_text(): the keymap's words for Home, for the first-boot welcome and
+ * plugins' start screens (the one image names the YP3-S's own chord) */
+#define HAVE_KEY_TEXT
 /* The centre key's long press powers off (button-yp3.c). Plugins get it as
  * a plain key (button_set_power_hold()), and the main menu offers Shut
  * down instead. */
@@ -357,7 +360,8 @@
 #define CONFIG_BATTERY_MEASURE VOLTAGE_MEASURE
 /* The PMU charges by itself; power-yp3.c reports input/charging state. */
 #define CONFIG_CHARGING CHARGING_MONITOR
-/* Settings > System > Battery > Charge Limit (power-yp3.c) */
+/* Settings > System > Battery > Charge Limit (powermgmt.c, asked by
+ * power-yp3.c) */
 #define HAVE_CHARGE_LIMIT
 /* On USB with charging off the battery rests: percent_to_volt_rest */
 #define HAVE_BATTERY_REST_CURVE

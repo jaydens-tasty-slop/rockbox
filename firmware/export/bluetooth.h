@@ -86,11 +86,12 @@ bool bt_forget(const bt_addr_t *addr);
 
 /* AVRCP absolute volume: a headset that has it plays at the Rockbox volume
  * itself. firmware/sound.c hands every volume change to bt_volume() (cb in
- * centibels within [min_cb, max_cb]), which returns true while the headset
+ * centibels within [min_cb, max_cb], in steps of step_cb), which returns
+ * true while the headset
  * is the output and takes the volume: the PCM then goes at full scale. The
  * headset's own changes come back as SYS_BT_VOLUME (data: centibels), as
  * does the volume whenever this true/false answer changes. Any thread. */
-bool bt_volume(int cb, int min_cb, int max_cb);
+bool bt_volume(int cb, int min_cb, int max_cb, int step_cb);
 
 /* The connected headset's battery level in percent, -1 until it reports
  * one (over hands-free; headsets without it never do). Any thread. */

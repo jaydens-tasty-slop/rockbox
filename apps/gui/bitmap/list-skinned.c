@@ -214,6 +214,11 @@ bool skinlist_draw(struct screen *display, struct gui_synclist *list)
             break;
         current_drawing_line = list_start_item+cur_line;
         is_selected = list_start_item+cur_line == list->selected_item;
+#ifdef HAVE_TOUCH_FLING
+        /* as in a plain list: a touch scroll moves no selection along */
+        if (_gui_synclist_selection_hidden(list))
+            is_selected = false;
+#endif
 
         for (viewport = SKINOFFSETTOPTR(get_skin_buffer(wps.data), listcfg[screen]->data->tree);
              viewport;

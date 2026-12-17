@@ -58,10 +58,14 @@
 #include "rk27xx.h"
 #elif CONFIG_CPU == X1000
 #include "x1000.h"
+#elif CONFIG_CPU == X1600
+#include "x1600.h"
 #elif CONFIG_CPU == STM32H743
 #include "stm32h743.h"
 #elif CONFIG_CPU == SL6801
 #include "sl6801.h"
+#elif CONFIG_CPU == LARK
+#include "lark.h"
 #elif CONFIG_CPU == X86_64_UEFI
 #include "x86_64-uefi.h"
 #endif

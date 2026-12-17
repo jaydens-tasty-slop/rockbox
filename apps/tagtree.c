@@ -2319,8 +2319,15 @@ int tagtree_enter(struct tree_context* c, bool is_visible)
         is_random_item = true;
         if(c->filesindir<=c->special_entry_count) /* Menu contains only special entries */
             return 0;
-        srand(current_tick);
+
         dptr = (tagtree_get_entry(c, c->special_entry_count+(rand() % (c->filesindir-c->special_entry_count))));
+        /* NULL when the entry had to be read and the search was refused,
+         * as it is while the database is being committed */
+        if (!dptr)
+        {
+            splash(HZ, ID2P(LANG_TAGCACHE_BUSY));
+            return 0;
+        }
         seek = dptr->extraseek;
     }
     newextra = dptr->newtable;
@@ -2617,6 +2624,9 @@ static bool insert_all_playlist(struct tree_context *c,
     {
         if (playlist_insert_context_create(NULL, &context, position, queue, false) < 0)
         {
+            /* create() keeps the playlist lock even when it fails;
+             * release() is the only thing that gives it back. */
+            playlist_insert_context_release(&context);
             tagcache_search_finish(&tcs);
             cpu_boost(false);
             return false;
@@ -2647,6 +2657,7 @@ static bool insert_all_playlist(struct tree_context *c,
         if (slots_remaining <= 0)
         {
             logf("Playlist has no space remaining");
+            playlist_insert_context_release(&context);
             tagcache_search_finish(&tcs);
             cpu_boost(false);
             return false;
@@ -2656,7 +2667,6 @@ static bool insert_all_playlist(struct tree_context *c,
 
         if (fill_randomly)
         {
-            srand(current_tick);
             size_t bufsize = 0;
             bool *buffer = (bool *) plugin_get_buffer(&bufsize);
             rand_bool_array = fill_random_playlist_indexes(buffer, bufsize,
@@ -2717,7 +2727,17 @@ static bool insert_all_playlist(struct tree_context *c,
             }
         }
 
-        if (!tagcache_retrieve(&tcs, tagtree_get_entry(c, i)->extraseek, tcs.type, buf, sizeof buf))
+        struct tagentry *entry = tagtree_get_entry(c, i);
+
+        /* NULL when the entry had to be read and the search was refused,
+         * as it is once a database commit has started */
+        if (!entry)
+        {
+            exit_loop_now = true;
+            break;
+        }
+
+        if (!tagcache_retrieve(&tcs, entry->extraseek, tcs.type, buf, sizeof buf))
             continue;
 
         if (playlist == NULL)
@@ -2861,7 +2881,12 @@ bool tagtree_entries_iterate(struct tagcache_search *tcs,
                 last_tick = current_tick;
             }
 
-            if (!action_cb(tagcache_retrieve(tcs, tagtree_get_entry(tc, i)->extraseek,
+            struct tagentry *entry = tagtree_get_entry(tc, i);
+
+            /* NULL when the entry had to be read and the search was
+             * refused, as it is once a database commit has started */
+            if (!entry ||
+                !action_cb(tagcache_retrieve(tcs, entry->extraseek,
                                              tcs->type, buf, buf_sz) ? buf : NULL))
             {
                 ret = false;
@@ -2938,7 +2963,7 @@ static int tagtree_play_folder(struct tree_context* c)
 
     if (global_settings.playlist_shuffle)
     {
-        start_index = playlist_shuffle(current_tick, start_index);
+        start_index = playlist_shuffle(0, start_index);
         if (!global_settings.play_selected)
             start_index = 0;
     }

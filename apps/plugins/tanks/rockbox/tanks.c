@@ -131,6 +131,11 @@ static enum play_result play(void)
         while ((ev = rb->button_get(false)) != BUTTON_NONE) {
             if (ev == SYS_POWEROFF)
                 continue; /* SELECT is the fire/aim key */
+#ifdef TS17_LARK
+            /* SELECT+UP can't be pressed on the TS17: a tap of on/off */
+            if (ev == (BUTTON_POWER | BUTTON_REL))
+                return PLAY_MENU;
+#endif
             if (ev == BUTTON_SELECT) {
                 sel_down = true;
                 chord = false;

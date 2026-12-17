@@ -23,8 +23,14 @@
 #include "plugin.h"
 
 /* The usual ways out of a game's play screen on this keypad */
+#ifdef TS17_LARK
+/* the TS17's ring can't chord: these games take a tap of on/off instead */
+#define EXIT_HINT_UP_CENTER \
+    "To leave: tap the on/off button for the menu, then choose Quit."
+#else
 #define EXIT_HINT_UP_CENTER \
     "To leave: hold Up + Center for the menu, then choose Quit."
+#endif
 #define EXIT_HINT_CENTER \
     "To leave: hold Center for the menu, then choose Quit."
 

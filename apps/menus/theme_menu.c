@@ -235,6 +235,12 @@ static struct browse_folder_info sbs   = {SBS_DIR, SHOW_SBS};
 #if CONFIG_TUNER
 static struct browse_folder_info fms   = {WPS_DIR, SHOW_FMS};
 #endif
+#ifdef HAVE_RECORDING
+static struct browse_folder_info wrs   = {WPS_DIR, SHOW_WRS};
+#ifdef HAVE_REMOTE_LCD
+static struct browse_folder_info rwrs  = {WPS_DIR, SHOW_RWRS};
+#endif
+#endif
 static struct browse_folder_info wps = {WPS_DIR, SHOW_WPS};
 #ifdef HAVE_REMOTE_LCD
 static struct browse_folder_info rwps = {WPS_DIR, SHOW_RWPS};
@@ -244,6 +250,22 @@ static struct browse_folder_info rfms   = {WPS_DIR, SHOW_RFMS};
 #endif
 #endif
 static struct browse_folder_info themes = {THEME_DIR, SHOW_CFG};
+
+/* What the menu that opened the browser does next (BROWSE_FOLDER_FLAGS):
+ * with the gestures, Home, Now Playing or the recording screen asked for in
+ * the browser leave the menu too; anything else (Back) returns to it */
+static int browse_folder_left(int ret)
+{
+#ifdef HAVE_TOUCH_GESTURES
+    if (ret != GO_TO_ROOT && ret != GO_TO_PREVIOUS_MUSIC
+#ifdef HAVE_RECORDING
+        && ret != GO_TO_RECSCREEN
+#endif
+       )
+        return 0;
+#endif
+    return ret;
+}
 
 int browse_folder(void *param)
 {
@@ -261,7 +283,7 @@ int browse_folder(void *param)
 
     if (!dir_exists(info->dir)) {
         splash(HZ, ID2P(LANG_PLAYLIST_DIRECTORY_ACCESS_ERROR));
-        return GO_TO_PREVIOUS;
+        return browse_folder_left(GO_TO_PREVIOUS);
     }
 
     /* if we are in a special settings folder, center the current setting */
@@ -297,6 +319,20 @@ int browse_folder(void *param)
             lang_id = LANG_RADIOSCREEN;
             break;
 #endif /* CONFIG_TUNER */
+#ifdef HAVE_RECORDING
+        case SHOW_WRS:
+            ext = "wrs";
+            setting = global_settings.wrs_file;
+            lang_id = LANG_RECORDING_SCREEN;
+            break;
+#ifdef HAVE_REMOTE_LCD
+        case SHOW_RWRS:
+            ext = "rwrs";
+            setting = global_settings.rwrs_file;
+            lang_id = LANG_REMOTE_RECORDING_SCREEN;
+            break;
+#endif
+#endif
 #ifdef HAVE_REMOTE_LCD
         case SHOW_RWPS:
             ext = "rwps";
@@ -332,27 +368,35 @@ int browse_folder(void *param)
     }
 
     tree_get_context()->browse = NULL;  /*bugfix - force root dir reload */
-    return rockbox_browse(&browse);
+    return browse_folder_left(rockbox_browse(&browse));
 }
 
-MENUITEM_FUNCTION_W_PARAM(browse_fonts, 0, ID2P(LANG_CUSTOM_FONT),
+MENUITEM_FUNCTION_W_PARAM(browse_fonts, BROWSE_FOLDER_FLAGS, ID2P(LANG_CUSTOM_FONT),
                           browse_folder, (void*)&fonts, NULL, Icon_Font);
 
-MENUITEM_FUNCTION_W_PARAM(browse_sbs, 0, ID2P(LANG_BASE_SKIN),
+MENUITEM_FUNCTION_W_PARAM(browse_sbs, BROWSE_FOLDER_FLAGS, ID2P(LANG_BASE_SKIN),
                           browse_folder, (void*)&sbs, NULL, Icon_Wps);
 #if CONFIG_TUNER
-MENUITEM_FUNCTION_W_PARAM(browse_fms, 0, ID2P(LANG_RADIOSCREEN),
+MENUITEM_FUNCTION_W_PARAM(browse_fms, BROWSE_FOLDER_FLAGS, ID2P(LANG_RADIOSCREEN),
                           browse_folder, (void*)&fms, NULL, Icon_Wps);
 #endif
-MENUITEM_FUNCTION_W_PARAM(browse_wps, 0, ID2P(LANG_WHILE_PLAYING),
+#ifdef HAVE_RECORDING
+MENUITEM_FUNCTION_W_PARAM(browse_wrs, BROWSE_FOLDER_FLAGS, ID2P(LANG_RECORDING_SCREEN),
+                          browse_folder, (void*)&wrs, NULL, Icon_Wps);
+#ifdef HAVE_REMOTE_LCD
+MENUITEM_FUNCTION_W_PARAM(browse_rwrs, BROWSE_FOLDER_FLAGS, ID2P(LANG_REMOTE_RECORDING_SCREEN),
+                          browse_folder, (void*)&rwrs, NULL, Icon_Wps);
+#endif
+#endif
+MENUITEM_FUNCTION_W_PARAM(browse_wps, BROWSE_FOLDER_FLAGS, ID2P(LANG_WHILE_PLAYING),
                           browse_folder, (void*)&wps, NULL, Icon_Wps);
 #ifdef HAVE_REMOTE_LCD
-MENUITEM_FUNCTION_W_PARAM(browse_rwps, 0, ID2P(LANG_REMOTE_WHILE_PLAYING),
+MENUITEM_FUNCTION_W_PARAM(browse_rwps, BROWSE_FOLDER_FLAGS, ID2P(LANG_REMOTE_WHILE_PLAYING),
                           browse_folder, (void*)&rwps, NULL, Icon_Wps);
-MENUITEM_FUNCTION_W_PARAM(browse_rsbs, 0, ID2P(LANG_REMOTE_BASE_SKIN),
+MENUITEM_FUNCTION_W_PARAM(browse_rsbs, BROWSE_FOLDER_FLAGS, ID2P(LANG_REMOTE_BASE_SKIN),
                           browse_folder, (void*)&rsbs, NULL, Icon_Wps);
 #if CONFIG_TUNER
-MENUITEM_FUNCTION_W_PARAM(browse_rfms, 0, ID2P(LANG_REMOTE_RADIOSCREEN),
+MENUITEM_FUNCTION_W_PARAM(browse_rfms, BROWSE_FOLDER_FLAGS, ID2P(LANG_REMOTE_RADIOSCREEN),
                           browse_folder, (void*)&rfms, NULL, Icon_Wps);
 #endif
 #endif
@@ -378,7 +422,7 @@ static int showicons_callback(int action,
 }
 
 MENUITEM_SETTING(show_icons, &global_settings.show_icons, showicons_callback);
-MENUITEM_FUNCTION_W_PARAM(browse_themes, 0, ID2P(LANG_CUSTOM_THEME),
+MENUITEM_FUNCTION_W_PARAM(browse_themes, BROWSE_FOLDER_FLAGS, ID2P(LANG_CUSTOM_THEME),
                           browse_folder, (void*)&themes, NULL, Icon_Config);
 MENUITEM_SETTING(cursor_style, &global_settings.cursor_style, NULL);
 #if LCD_DEPTH > 1
@@ -397,6 +441,12 @@ MAKE_MENU(theme_menu, ID2P(LANG_THEME_MENU),
             &browse_fms,
 #ifdef HAVE_REMOTE_LCD
             &browse_rfms,
+#endif
+#endif
+#ifdef HAVE_RECORDING
+            &browse_wrs,
+#ifdef HAVE_REMOTE_LCD
+            &browse_rwrs,
 #endif
 #endif
             &browse_sbs,

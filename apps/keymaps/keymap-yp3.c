@@ -3,10 +3,25 @@
  * Left back / Right in, Up/Down move (volume on playing screens), Select the
  * main action, hold Select the screen's menu, hold Up a second action where
  * Up does not scroll, Up+Left home (main menu, or cancel on prompts), hold
- * Left back where Left already acts. */
+ * Left back where Left already acts.
+ * The TS17 uses this keymap too; its volume keys (BUTTON_VOL_UP/DOWN) change
+ * the volume in lists, Now Playing and FM radio, and a tap of on/off stands
+ * in for Up+Left. */
 #include "config.h"
 #include "action.h"
 #include "button.h"
+#if defined(HAVE_KEY_TEXT) && !defined(TS17_LARK)
+#include "board-yp3.h"
+#endif
+
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, which reads one key at a
+ * time, so Up+Left can't be pressed: a tap of on/off does its job (held,
+ * on/off still powers off). */
+#define ON_OFF_TAP(action) { action, BUTTON_POWER|BUTTON_REL, BUTTON_POWER },
+#else
+#define ON_OFF_TAP(action)
+#endif
 
 static const struct button_mapping standard[] = {
     { ACTION_STD_PREV, BUTTON_UP, BUTTON_NONE },
@@ -22,6 +37,13 @@ static const struct button_mapping standard[] = {
 /* Browser, lists and menus: Up+Left goes home (main menu). */
 static const struct button_mapping lists[] = {
     { ACTION_STD_MENU, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
+    ON_OFF_TAP(ACTION_STD_MENU)
+#ifdef HAVE_VOLUME_IN_LIST
+    { ACTION_LIST_VOLUP, BUTTON_VOL_UP, BUTTON_NONE },
+    { ACTION_LIST_VOLUP, BUTTON_VOL_UP|BUTTON_REPEAT, BUTTON_NONE },
+    { ACTION_LIST_VOLDOWN, BUTTON_VOL_DOWN, BUTTON_NONE },
+    { ACTION_LIST_VOLDOWN, BUTTON_VOL_DOWN|BUTTON_REPEAT, BUTTON_NONE },
+#endif
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 };
 /* Now Playing: Up acts on release so that holding it can stop. */
@@ -40,6 +62,13 @@ static const struct button_mapping wps[] = {
     { ACTION_WPS_VOLDOWN, BUTTON_DOWN, BUTTON_NONE },
     { ACTION_WPS_VOLDOWN, BUTTON_DOWN|BUTTON_REPEAT, BUTTON_NONE },
     { ACTION_WPS_MENU, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
+    ON_OFF_TAP(ACTION_WPS_MENU)
+#ifdef BUTTON_VOL_UP
+    { ACTION_WPS_VOLUP, BUTTON_VOL_UP, BUTTON_NONE },
+    { ACTION_WPS_VOLUP, BUTTON_VOL_UP|BUTTON_REPEAT, BUTTON_NONE },
+    { ACTION_WPS_VOLDOWN, BUTTON_VOL_DOWN, BUTTON_NONE },
+    { ACTION_WPS_VOLDOWN, BUTTON_VOL_DOWN|BUTTON_REPEAT, BUTTON_NONE },
+#endif
     LAST_ITEM_IN_LIST
 };
 /* Option values: Up/Down change it. */
@@ -49,8 +78,10 @@ static const struct button_mapping settings[] = {
     { ACTION_SETTINGS_DEC, BUTTON_DOWN, BUTTON_NONE },
     { ACTION_SETTINGS_DECREPEAT, BUTTON_DOWN|BUTTON_REPEAT, BUTTON_NONE },
     { ACTION_STD_CANCEL, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
+    ON_OFF_TAP(ACTION_STD_CANCEL)
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 };
+#ifdef HAVE_RECORDING
 /* Recording: Left/Right change the selected value, so hold Left is back;
  * Up moves on release so that holding it starts a new file. */
 static const struct button_mapping recscreen[] = {
@@ -65,8 +96,10 @@ static const struct button_mapping recscreen[] = {
     { ACTION_STD_CANCEL, BUTTON_LEFT|BUTTON_REPEAT, BUTTON_LEFT },
     { ACTION_NONE, BUTTON_LEFT, BUTTON_NONE },
     { ACTION_STD_CANCEL, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
+    ON_OFF_TAP(ACTION_STD_CANCEL)
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 };
+#endif
 /* Colour chooser, equaliser, record trigger: Left/Right change the value,
  * Up/Down choose the field. */
 static const struct button_mapping values[] = {
@@ -76,6 +109,7 @@ static const struct button_mapping values[] = {
     { ACTION_STD_CANCEL, BUTTON_LEFT|BUTTON_REPEAT, BUTTON_LEFT },
     { ACTION_NONE, BUTTON_LEFT, BUTTON_NONE },
     { ACTION_STD_CANCEL, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
+    ON_OFF_TAP(ACTION_STD_CANCEL)
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 };
 /* Set time/date: the fields sit side by side, so Left/Right move between
@@ -90,6 +124,7 @@ static const struct button_mapping settime[] = {
     { ACTION_STD_CANCEL, BUTTON_LEFT|BUTTON_REPEAT, BUTTON_LEFT },
     { ACTION_NONE, BUTTON_LEFT, BUTTON_NONE },
     { ACTION_STD_CANCEL, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
+    ON_OFF_TAP(ACTION_STD_CANCEL)
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 };
 #if CONFIG_TUNER
@@ -106,6 +141,13 @@ static const struct button_mapping fm[] = {
     { ACTION_SETTINGS_DEC, BUTTON_DOWN, BUTTON_NONE },
     { ACTION_SETTINGS_DECREPEAT, BUTTON_DOWN|BUTTON_REPEAT, BUTTON_NONE },
     { ACTION_FM_EXIT, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
+    ON_OFF_TAP(ACTION_FM_EXIT)
+#ifdef BUTTON_VOL_UP
+    { ACTION_SETTINGS_INC, BUTTON_VOL_UP, BUTTON_NONE },
+    { ACTION_SETTINGS_INCREPEAT, BUTTON_VOL_UP|BUTTON_REPEAT, BUTTON_NONE },
+    { ACTION_SETTINGS_DEC, BUTTON_VOL_DOWN, BUTTON_NONE },
+    { ACTION_SETTINGS_DECREPEAT, BUTTON_VOL_DOWN|BUTTON_REPEAT, BUTTON_NONE },
+#endif
     LAST_ITEM_IN_LIST
 };
 #endif
@@ -123,6 +165,7 @@ static const struct button_mapping keyboard[] = {
     { ACTION_KBD_SELECT, BUTTON_SELECT|BUTTON_REL, BUTTON_SELECT },
     { ACTION_KBD_DONE, BUTTON_SELECT|BUTTON_REPEAT, BUTTON_SELECT },
     { ACTION_KBD_ABORT, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
+    ON_OFF_TAP(ACTION_KBD_ABORT)
     LAST_ITEM_IN_LIST
 };
 /* Yes/no: Select is yes; any other key (Up+Left too) is no. */
@@ -146,6 +189,7 @@ static const struct button_mapping pitchscreen[] = {
     { ACTION_PS_TOGGLE_MODE, BUTTON_SELECT|BUTTON_REL, BUTTON_SELECT },
     { ACTION_PS_RESET, BUTTON_SELECT|BUTTON_REPEAT, BUTTON_SELECT },
     { ACTION_PS_EXIT, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
+    ON_OFF_TAP(ACTION_PS_EXIT)
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 };
 #endif
@@ -175,3 +219,29 @@ const struct button_mapping *get_context_mapping(int context)
     default: return standard;
     }
 }
+
+#ifdef HAVE_KEY_TEXT
+const char *key_text(enum key_text what)
+{
+#ifdef TS17_LARK
+    /* Home is ON_OFF_TAP; held ~2 s it powers off */
+    switch (what) {
+    case KEY_TEXT_HOME:
+        return "on/off (a short tap)";
+    case KEY_TEXT_WELCOME:
+        return "Home is a tap of the on/off button (held, it powers off).";
+    }
+#else
+    /* the YP3-S's Up + Right reaches us as Up + Left (button-yp3.c) */
+    bool yp3s = yp3_board() == YP3_BOARD_YP3S;
+
+    switch (what) {
+    case KEY_TEXT_HOME:
+        return yp3s ? "Up + Right" : "Up + Left";
+    case KEY_TEXT_WELCOME:
+        return yp3s ? "Home is Up + Right." : "Home is Up + Left.";
+    }
+#endif
+    return "";
+}
+#endif

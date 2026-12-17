@@ -1,6 +1,6 @@
 # RockStick: build the x86-64 UEFI port (target uefix64) with the host gcc
 # and keep rockbox.efi and the card tree as a workflow artifact. Nothing is
-# published as a release; the yp3-release workflow does that for the YP3.
+# published as a release; the release workflow does that for the players.
 
 name: rockstick
 

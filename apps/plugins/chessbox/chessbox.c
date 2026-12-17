@@ -546,7 +546,7 @@ static struct pgn_game_node* cb_restoreposition ( void ) {
 /* ---- show menu in viewer mode---- */
 static int cb_menu_viewer(void)
 {
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
     int selection = 0;  /* do_menu opens on it: not on a stray item */
 #else
     int selection;
@@ -809,7 +809,7 @@ static bool cb_start_viewer(const char* filename){
 /* ---- show menu ---- */
 static int cb_menu(void)
 {
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
     int selection = 0;  /* do_menu opens on it: not on a stray item */
 #else
     int selection;

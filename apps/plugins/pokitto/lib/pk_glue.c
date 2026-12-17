@@ -210,9 +210,15 @@ static bool menu_check(unsigned s)
 {
     /* The menu gesture is holding SELECT+UP; true while the chord is down
      * (the caller then hides the keys from the game). */
+#ifdef TS17_LARK
+    /* a tap of on/off (see pk_buttons) */
+    unsigned want = BUTTON_POWER;
+    unsigned ms = 0;
+#else
     unsigned want = pk_game.menu_keys ? pk_game.menu_keys
                                       : PK_P_SELECT | PK_P_UP;
     unsigned ms = pk_game.menu_ms ? pk_game.menu_ms : 500;
+#endif
     if ((s & want) == want) {
         long now = *rb->current_tick;
         if (menu_since < 0)
@@ -229,8 +235,10 @@ static bool menu_check(unsigned s)
     return true;
 }
 
+#ifndef TS17_LARK
 static bool sel_chord, sel_holdfired;
 static long sel_since;
+#endif
 
 uint8_t pk_buttons(void)
 {
@@ -241,6 +249,19 @@ uint8_t pk_buttons(void)
     const struct pk_keys *k = pk_game.keys ? pk_game.keys() : &default_keys;
     const struct pk_rule *r = k->rules;
 
+#ifdef TS17_LARK
+    /* The TS17's ring and centre share one ladder, so no chord of them can
+     * be pressed: A is vol+ (it can be held with a ring key), B is the
+     * centre, C is vol-, and a tap of on/off opens the menu. The game's
+     * rules see the ring alone. */
+    s &= ~BUTTON_SELECT;
+    if (raw & BUTTON_VOL_UP)
+        out |= PK_B_A;
+    if (raw & BUTTON_SELECT)
+        out |= PK_B_B;
+    if (raw & BUTTON_VOL_DOWN)
+        out |= PK_B_C;
+#else
     if (k->tap || k->hold) {
         long now = *rb->current_tick;
         long hold = (k->hold_ms ? k->hold_ms : 450) / (1000 / PK_HZ);
@@ -263,6 +284,7 @@ uint8_t pk_buttons(void)
             sel_since = 0;
         }
     }
+#endif
     for (; r->phys; r++) {
         if ((s & r->phys) == r->phys && !(used & r->phys)) {
             out |= r->out;
@@ -286,7 +308,12 @@ static int vp_x, vp_y;
 
 static void draw_background(void)
 {
+#ifdef TS17_LARK
+    /* The per-game hints name Select chords the TS17 can't press. */
+    hint_strip_draw("Vol+=A  Ctr=B|Vol-=C|On/off=menu", vp_y + vp_h);
+#else
     hint_strip_draw(pk_game.hint, vp_y + vp_h);
+#endif
     rb->lcd_update();
 }
 
@@ -556,6 +583,15 @@ static const char *const layer_credits[] = {
     NULL
 };
 
+#ifdef TS17_LARK
+/* The game's help below names Select chords the TS17 can't press. */
+static const char *const ts17_help[] = {
+    "On the TS17: Vol+ is A,", "the centre key is B,", "Vol- is C. A tap of",
+    "on/off opens the menu.", "Ignore the Select", "chords below.", "",
+    NULL
+};
+#endif
+
 static bool show_text(const char *title, const char *const *a,
                       const char *const *b)
 {
@@ -647,7 +683,11 @@ static void game_menu(bool resume)
             settings_menu();
             break;
         case 2:
+#ifdef TS17_LARK
+            if (show_text("Help", ts17_help, pk_game.help))
+#else
             if (show_text("Help", pk_game.help, NULL))
+#endif
                 exit(PLUGIN_USB_CONNECTED);
             break;
         case 3:

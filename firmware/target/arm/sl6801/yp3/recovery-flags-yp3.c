@@ -24,7 +24,8 @@
  * (00 = 48|49 with 20 = 3c), or after a reset the PMU ran through (the
  * RESET pin, a watchdog reset: 00 = 88|89, the board set-up's run state).
  * Anything else means an unknown state, and arming is refused, which
- * leaves the player in ROM USB.
+ * leaves a dev build in ROM USB; a release build boots unarmed
+ * (recovery-entry-yp3.S).
  * PMU[0x00] is PMU00_BIT3 alone or with PMU00_REASON_BIT0, PMU[0x23] is 0
  * or PMU23_REASON_MASK, and PMU[0x20] is PMU20_NORMAL; or PMU[0x00] has
  * PMU00_STATE_POWER_UP too, with PMU[0x20] PMU20_POWER_UP; or it has

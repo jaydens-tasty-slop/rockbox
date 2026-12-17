@@ -34,6 +34,10 @@
 #include "splash.h"
 #include "menu.h"
 #include "quickscreen.h"
+#include "transition.h"
+#ifdef HAVE_TOUCH_FLING
+#include "touchscreen.h"
+#endif
 
 /* HASFLAG compares value to flags returns true if set, false otherwise */
 #define HASFLAG(settings_list, flag) ((settings_list->flags & (flag)) == (flag))
@@ -509,6 +513,11 @@ bool option_screen(const struct settings_list *setting,
     }
     else return false; /* only int/bools can go here */
     push_current_activity(ACTIVITY_OPTIONSELECT);
+#ifdef HAVE_TOUCH_FLING
+    /* a plugin's runs in its grid mode: the rows are tapped, as a menu's */
+    const enum touchscreen_mode old_mode = touchscreen_get_mode();
+    touchscreen_set_mode(global_settings.touch_mode);
+#endif
     gui_synclist_init(&lists, value_setting_get_name_cb,
                       (void*)setting, false, 1, parent);
     if (setting->lang_id == -1)
@@ -548,8 +557,19 @@ bool option_screen(const struct settings_list *setting,
         }
         else if (action == ACTION_NONE)
             continue;
-        else if (action == ACTION_STD_CANCEL || action == ACTION_STD_MENU)
+        else if (action == ACTION_STD_CANCEL || action == ACTION_STD_MENU
+#ifdef HAVE_TOUCH_GESTURES
+                 || action == ACTION_TREE_WPS   /* pulled down: Now Playing */
+#endif
+                )
         {
+#ifdef HAVE_TOUCH_GESTURES
+            if (transition_ask(action)) /* pulled down, over it, left for it */
+            {
+                gui_synclist_draw(&lists);
+                continue;
+            }
+#endif
             /* setting canceled, restore old value if changed */
             if (*variable != oldvalue)
             {
@@ -588,6 +608,9 @@ bool option_screen(const struct settings_list *setting,
         }
         else if(default_event_handler(action) == SYS_USB_CONNECTED)
         {
+#ifdef HAVE_TOUCH_FLING
+            touchscreen_set_mode(old_mode);
+#endif
             pop_current_activity();
             return true;
         }
@@ -605,6 +628,9 @@ bool option_screen(const struct settings_list *setting,
         }
 
     }
+#ifdef HAVE_TOUCH_FLING
+    touchscreen_set_mode(old_mode);
+#endif
     pop_current_activity();
     return false;
 }

@@ -148,8 +148,12 @@
 #elif CONFIG_KEYPAD == COWON_D2_PAD
 #define CLIX_BUTTON_QUIT    BUTTON_POWER
 
-#elif (CONFIG_KEYPAD == ONDAVX747_PAD)
+#elif CONFIG_KEYPAD == ONDAVX747_PAD
 #define CLIX_BUTTON_QUIT    BUTTON_POWER
+#define CLIX_BUTTON_CLICK   BUTTON_MENU
+
+#elif CONFIG_KEYPAD == TS28_PAD
+#define CLIX_BUTTON_QUIT    BUTTON_BACK
 #define CLIX_BUTTON_CLICK   BUTTON_MENU
 
 #elif (CONFIG_KEYPAD == ONDAVX777_PAD)
@@ -273,14 +277,6 @@
 #define CLIX_BUTTON_RIGHT         BUTTON_NEXT
 #define CLIX_BUTTON_CLICK         BUTTON_PLAY
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define CLIX_BUTTON_QUIT          BUTTON_POWER
-#define CLIX_BUTTON_UP            BUTTON_HOME
-#define CLIX_BUTTON_DOWN          BUTTON_OPTION
-#define CLIX_BUTTON_LEFT          BUTTON_PREV
-#define CLIX_BUTTON_RIGHT         BUTTON_NEXT
-#define CLIX_BUTTON_CLICK         BUTTON_PLAY
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD
 #define CLIX_BUTTON_QUIT          BUTTON_POWER
 #define CLIX_BUTTON_UP            BUTTON_PREV
@@ -345,6 +341,14 @@
 #define CLIX_BUTTON_LEFT        BUTTON_LEFT
 #define CLIX_BUTTON_RIGHT       BUTTON_RIGHT
 #define CLIX_BUTTON_CLICK       (BUTTON_SELECT|BUTTON_REL)
+#define CLIX_BUTTON_UP          BUTTON_UP
+#define CLIX_BUTTON_DOWN        BUTTON_DOWN
+
+#elif (CONFIG_KEYPAD == PSP_PAD)
+#define CLIX_BUTTON_QUIT        BUTTON_BACK
+#define CLIX_BUTTON_LEFT        BUTTON_LEFT
+#define CLIX_BUTTON_RIGHT       BUTTON_RIGHT
+#define CLIX_BUTTON_CLICK       BUTTON_SELECT
 #define CLIX_BUTTON_UP          BUTTON_UP
 #define CLIX_BUTTON_DOWN        BUTTON_DOWN
 
@@ -498,7 +502,7 @@ static void clix_init_new_level(struct clix_game_state_t* state)
     state->y = BOARD_HEIGHT / 2;
     state->x = BOARD_WIDTH / 2;
 
-    rb->srand( *rb->current_tick);
+
     /* create a random colored board, according to the current level */
     for(i = 0; i < BOARD_HEIGHT * BOARD_WIDTH; ++i)
     {

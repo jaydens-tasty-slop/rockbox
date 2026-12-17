@@ -22,6 +22,7 @@
 #include "plugin.h"
 #include "lib/helper.h"
 #include "lib/configfile.h"
+#include "lib/touch_edges.h"
 #include "videoplayer.h"
 #include "demux.h"
 #include "video.h"
@@ -48,7 +49,16 @@
 #define SEEK_DECODE_MAX 600     /* pictures decoded to reach a seek's */
 #define DELAY_STEP      20      /* ms */
 #define DELAY_MAX       500
+/* The sound's ring, which also holds MPEG audio's decoder stack and part
+ * queue (sound.c). A Bluetooth sink takes its latency's worth (250 ms) at
+ * once when the sound starts or resumes; a ring shorter than that plays
+ * a short silence there. The Lark players have the memory for ~500 ms at
+ * 44.1 kHz; the YP3's arena does not. */
+#if CONFIG_CPU == LARK
+#define RING_SIZE       (128 * 1024)
+#else
 #define RING_SIZE       (32 * 1024)
+#endif
 #define RING_MIN        (8 * 1024)
 #define MPEG_PIECE      (4 * 1024)     /* read at a time (libmpeg2 copies) */
 #define VBUF_MIN        (32 * 1024)
@@ -502,6 +512,8 @@ static bool scan_end(void)
 enum key {
     K_NONE, K_UP, K_RIGHT, K_DOWN, K_LEFT, K_SELECT,
     K_MENU, K_BARS, K_CAPTIONS, K_AUDIO, K_PREV, K_NEXT, K_INFO, K_QUIT,
+    K_VOL_UP, K_VOL_DOWN,
+    K_BACK,     /* a menu closes, else the video quits */
 };
 
 /* Directions as the picture is held */
@@ -512,11 +524,26 @@ static enum key key_of(long button)
 
     switch (button & ~(BUTTON_REL | BUTTON_REPEAT))
     {
+#if CONFIG_KEYPAD == TS28_PAD
+    /* the touch grid's middle row and column (BUTTON_LEFT and BUTTON_RIGHT
+     * are its sides), and the keys beside the screen */
+    case BUTTON_TOPMIDDLE:      dir = 0; break;
+    case BUTTON_BOTTOMMIDDLE:   dir = 2; break;
+    case BUTTON_CENTER:
+    case BUTTON_PLAY:           return K_SELECT;
+    case BUTTON_MENU:           return K_MENU;
+    case BUTTON_BACK:           return K_BACK;
+#else
     case BUTTON_UP:     dir = 0; break;
-    case BUTTON_RIGHT:  dir = 1; break;
     case BUTTON_DOWN:   dir = 2; break;
-    case BUTTON_LEFT:   dir = 3; break;
     case BUTTON_SELECT: return K_SELECT;
+#endif
+    case BUTTON_RIGHT:  dir = 1; break;
+    case BUTTON_LEFT:   dir = 3; break;
+#ifdef BUTTON_VOL_UP
+    case BUTTON_VOL_UP:   return K_VOL_UP;
+    case BUTTON_VOL_DOWN: return K_VOL_DOWN;
+#endif
 #ifdef HAVE_BLUETOOTH_HID
     case BUTTON_PAD_A:  return K_SELECT;
     case BUTTON_PAD_B:  return K_BARS;
@@ -625,7 +652,281 @@ enum result {
     R_END,      /* played to the end (or could not go on) */
     R_NEXT, R_PREV,
     R_QUIT, R_USB,
+    R_HOME,     /* out to the main menu */
 };
+
+#ifdef HAVE_TOUCHSCREEN
+/* ---- touch: point mode, controls drawn with the bars, edge swipes ---- */
+
+/* What the touch driver was set to before */
+static enum touchscreen_mode touch_saved;
+
+static struct {
+    struct touch_edges e;       /* its gestures, and where it last was */
+    enum osd_ctl ctl;           /* the control it went down on */
+    enum { TM_PRESS, TM_SEEK, TM_SCRUB, TM_SCROLL, TM_EDGE, TM_NONE } mode;
+    enum key hold_key;          /* its hold's key, once it has one */
+    uint32_t base_ms;           /* a seek drag's start */
+    int base;                   /* a drag's start along its way (canvas px) */
+    int base_first;             /* a card's first row then */
+} t;
+
+/* A finger's state forgotten */
+static void touch_reset(void)
+{
+    touch_edges_reset(&t.e);
+    t.hold_key = K_NONE;
+    osd_press(OSD_CTL_NONE);
+}
+
+/* Point mode for the whole of the playback, menus and all */
+static void touch_mode(bool point)
+{
+    rb->touchscreen_set_mode(point ? TOUCHSCREEN_POINT : touch_saved);
+    touch_reset();
+}
+
+/* Aim a seek at ms (it goes once the finger or the taps rest) */
+static void seek_to(uint32_t ms)
+{
+    if (!p.seeking)
+    {
+        p.seeking = true;
+        p.seek_from = p.pos;
+    }
+    p.seek_ms = clamp_ms(ms);
+    p.seek_tick = *rb->current_tick;
+    if (p.paused)
+        refresh();
+}
+
+/* A finger's event (button: BUTTON_TOUCHSCREEN, a point or its release)
+ * to the gesture it makes; *press: the finger has just gone down */
+static bool touch_feed(long button, struct gesture_event *g, bool *press)
+{
+    bool got = touch_edges_feed(&t.e, button, g, press);
+
+    if (*press)
+    {
+        t.mode = TM_PRESS;
+        t.hold_key = K_NONE;
+    }
+    return got;
+}
+
+#ifdef HAVE_TOUCH_GESTURES
+/* A drag has begun: is it Home's or Back's, as the core takes them? */
+static bool touch_edge_start(const struct gesture_event *g)
+{
+    if (touch_edges_drag_start(&t.e, g) == TOUCH_EDGE_NONE)
+        return false;
+    t.mode = TM_EDGE;
+    return true;
+}
+
+/* The finger is up after a drag: where an edge's leaves to, else R_BACK
+ * (nowhere) */
+static enum result touch_edge_end(const struct gesture_event *g)
+{
+    switch (touch_edges_release(&t.e, g))
+    {
+    case TOUCH_EDGE_HOME:   return R_HOME;
+    case TOUCH_EDGE_BACK:   return R_QUIT;
+    default:                return R_BACK;
+    }
+}
+#endif
+
+/* A drag has just begun on the picture: what it is */
+static void touch_drag_start(const struct gesture_event *g)
+{
+    int cx, cy, bx, by;
+
+    osd_press(OSD_CTL_NONE);
+    osd_to_canvas(g->ox, g->oy, &bx, &by);
+    osd_to_canvas(g->x, g->y, &cx, &cy);
+    t.mode = TM_NONE;
+#ifdef HAVE_TOUCH_GESTURES
+    if (touch_edge_start(g))
+        return;
+#endif
+    if (!movie.duration || abs(cx - bx) <= abs(cy - by))
+        return;
+    if (t.ctl == OSD_CTL_TIMELINE)
+        t.mode = TM_SCRUB;
+    else if (t.ctl == OSD_CTL_NONE)
+    {
+#ifdef HAVE_TOUCH_GESTURES
+        /* a seek is not an edge's */
+        const int zone = rb->transition_edge_zone();
+        if (g->oy < zone || g->oy >= LCD_HEIGHT - zone ||
+            g->ox < rb->transition_back_zone())
+            return;
+#endif
+        t.mode = TM_SEEK;
+        t.base = bx;
+        t.base_ms = p.seeking ? p.seek_ms : p.pos;
+    }
+}
+
+/* A finger's event on the picture: the key it comes to, as a press of that
+ * key; *leave is set if it leaves */
+static enum key touch_event(long button, enum key_event *ev, enum result *leave)
+{
+    struct gesture_event g;
+    enum key key = K_NONE;
+    bool press;
+
+    *ev = EV_NONE;
+    if (!touch_feed(button, &g, &press))
+        return K_NONE;
+    if (press)
+    {
+        t.ctl = osd_hit(t.e.x, t.e.y);
+        if (t.ctl != OSD_CTL_NONE && t.ctl != OSD_CTL_TIMELINE)
+        {
+            osd_press(t.ctl);
+            if (p.paused)
+                refresh();
+        }
+    }
+
+    switch (g.id)
+    {
+    case GESTURE_LONG_PRESS:
+        /* a hold on a skip scans */
+        if (t.mode == TM_PRESS && !t.hold_key &&
+            (t.ctl == OSD_CTL_REW || t.ctl == OSD_CTL_FWD))
+        {
+            t.hold_key = t.ctl == OSD_CTL_REW ? K_LEFT : K_RIGHT;
+            key = t.hold_key;
+            *ev = EV_HOLD;
+        }
+        break;
+    case GESTURE_DRAGSTART:
+        if (t.mode == TM_PRESS && !t.hold_key)
+            touch_drag_start(&g);
+        /* fall through */
+    case GESTURE_DRAG:
+        if (t.mode == TM_SEEK || t.mode == TM_SCRUB)
+        {
+            uint32_t span = MIN(MAX(movie.duration / 8, 60000), 600000), ms;
+            if (t.mode == TM_SCRUB)
+                ms = (uint64_t)movie.duration * osd_timeline_at(g.x, g.y) / 1000;
+            else
+            {
+                int cx, cy;
+                osd_to_canvas(g.x, g.y, &cx, &cy);
+                ms = clamp_ms((int64_t)t.base_ms +
+                              (int64_t)(cx - t.base) * span / video_canvas()->w);
+            }
+            seek_to(ms);
+            /* held until the finger lifts */
+            p.seek_tick = *rb->current_tick + HZ * 60;
+        }
+        break;
+    case GESTURE_TAP:
+        touch_edges_up(&t.e);
+        osd_press(OSD_CTL_NONE);
+        *ev = EV_PRESS;
+        switch (t.ctl)
+        {
+        case OSD_CTL_BACK:      key = K_BACK; break;
+        case OSD_CTL_MENU:      key = K_MENU; break;
+        case OSD_CTL_CAPTIONS:  key = K_CAPTIONS; break;
+        case OSD_CTL_PLAY:      key = K_SELECT; *ev = EV_TAP; break;
+        case OSD_CTL_REW:       key = K_LEFT; *ev = EV_TAP; break;
+        case OSD_CTL_FWD:       key = K_RIGHT; *ev = EV_TAP; break;
+        case OSD_CTL_TIMELINE:
+            if (movie.duration)
+                seek_to((uint64_t)movie.duration * osd_timeline_at(g.x, g.y) / 1000);
+            break;
+        default:                key = K_BARS; break;
+        }
+        break;
+    case GESTURE_RELEASE:
+        touch_edges_up(&t.e);
+        osd_press(OSD_CTL_NONE);
+        if (t.hold_key)
+        {
+            key = t.hold_key;
+            *ev = EV_RELEASE;
+            t.hold_key = K_NONE;
+        }
+        else if (t.mode == TM_SEEK || t.mode == TM_SCRUB)
+            p.seek_tick = *rb->current_tick - SEEK_DELAY - 1;   /* seek now */
+#ifdef HAVE_TOUCH_GESTURES
+        else
+            *leave = touch_edge_end(&g);
+#else
+        (void)leave;
+#endif
+        break;
+    }
+    return key;
+}
+
+/* What a finger did on a card */
+enum card_touch {
+    CT_NONE,
+    CT_ROW,         /* tapped item *row (*left: in its left quarter) */
+    CT_CLOSE,       /* tapped off the card, or swiped back */
+    CT_HOME,
+};
+
+static enum card_touch card_touch(long button, int *row, bool *left)
+{
+    struct gesture_event g;
+    bool press;
+    enum card_touch r = CT_NONE;
+
+    if (!touch_feed(button, &g, &press))
+        return CT_NONE;
+    switch (g.id)
+    {
+    case GESTURE_DRAGSTART:
+        if (t.mode != TM_PRESS)
+            break;
+        t.mode = TM_NONE;
+#ifdef HAVE_TOUCH_GESTURES
+        if (touch_edge_start(&g))
+            break;
+#endif
+        {
+            int cx;
+            t.mode = TM_SCROLL;
+            osd_to_canvas(g.ox, g.oy, &cx, &t.base);
+            t.base_first = osd_card_first();
+        }
+        /* fall through */
+    case GESTURE_DRAG:
+        if (t.mode == TM_SCROLL)
+        {
+            int cx, cy;
+            osd_to_canvas(g.x, g.y, &cx, &cy);
+            osd_card_scroll(t.base_first - (cy - t.base) / osd_card_row_h());
+        }
+        break;
+    case GESTURE_TAP:
+        touch_edges_up(&t.e);
+        *row = osd_card_hit(g.x, g.y, left);
+        r = *row == OSD_CARD_OUTSIDE ? CT_CLOSE : CT_ROW;
+        break;
+    case GESTURE_RELEASE:
+        touch_edges_up(&t.e);
+#ifdef HAVE_TOUCH_GESTURES
+        if (t.mode == TM_EDGE)
+        {
+            enum result to = touch_edge_end(&g);
+            r = to == R_HOME ? CT_HOME : to == R_QUIT ? CT_CLOSE : CT_NONE;
+        }
+#endif
+        break;
+    }
+    (void)press;
+    return r;
+}
+#endif /* HAVE_TOUCHSCREEN */
 
 static void label_audio(char *buf, size_t size)
 {
@@ -685,7 +986,7 @@ static void draw_info_card(void)
     p.osd_drawn = true;
 }
 
-static bool file_info(const char *path)
+static enum result file_info(const char *path)
 {
     static char v[48], a[48], s[32], len[16], size[16], rate[16], shown[24];
     const struct track *vt = &movie.tracks[movie.video];
@@ -746,9 +1047,25 @@ static bool file_info(const char *path)
     {
         long button = wait_button(draw_info_card);
         if (default_event(button) == SYS_USB_CONNECTED)
-            return false;
+            return R_USB;
+#ifdef HAVE_TOUCHSCREEN
+        if (button & BUTTON_TOUCHSCREEN)
+        {
+            int row;
+            bool left;
+            switch (card_touch(button, &row, &left))
+            {
+            case CT_NONE:
+                continue;
+            case CT_HOME:
+                return R_HOME;
+            default:        /* a tap anywhere, or Back */
+                return R_BACK;
+            }
+        }
+#endif
         if (!(button & (BUTTON_REL | BUTTON_REPEAT)))
-            return true;
+            return R_BACK;
     }
 }
 
@@ -801,13 +1118,54 @@ static enum result menu(const char *path)
         long button = wait_button(draw_menu_card);
         if (default_event(button) == SYS_USB_CONNECTED)
             return R_USB;
-        enum key k = key_of(button);
-        enum key_event ev = event_of(button);
+        enum key k;
+        enum key_event ev;
+#ifdef HAVE_TOUCHSCREEN
+        if (button & BUTTON_TOUCHSCREEN)
+        {
+            int row;
+            bool left;
+            switch (card_touch(button, &row, &left))
+            {
+            case CT_NONE:
+                continue;
+            case CT_HOME:
+                return R_HOME;
+            case CT_CLOSE:
+                return close_menu(0, R_BACK);
+            case CT_ROW:
+                if (row < 0)
+                    continue;
+                card.selected = row;
+                if (card.items[row].adjust)
+                {
+                    k = left ? K_LEFT : K_RIGHT;
+                    ev = EV_PRESS;
+                }
+                else
+                {
+                    k = K_SELECT;
+                    ev = EV_TAP;
+                }
+                break;
+            }
+        }
+        else
+#endif
+        {
+            k = key_of(button);
+            ev = event_of(button);
+        }
         /* Select on its release (its hold opened this); the rest on their
            press and repeats */
         if (k == K_SELECT ? ev != EV_TAP :
             ev == EV_TAP || ev == EV_RELEASE)
             continue;
+#if CONFIG_KEYPAD == TS28_PAD
+        /* the volume keys move in a menu, as in the TS28's lists */
+        if (k == K_VOL_UP || k == K_VOL_DOWN)
+            k = k == K_VOL_UP ? K_UP : K_DOWN;
+#endif
         int id = what[card.selected], dir = k == K_LEFT ? -1 : 1;
         bool adjust = card.items[card.selected].adjust;
         switch (k)
@@ -829,6 +1187,7 @@ static enum result menu(const char *path)
             break;
         case K_MENU:
         case K_BARS:
+        case K_BACK:
             return close_menu(button, R_BACK);
         case K_QUIT:
             return R_QUIT;
@@ -869,10 +1228,13 @@ static enum result menu(const char *path)
             then = then == THEN_NEXT ? THEN_STOP : THEN_NEXT;
             break;
         case M_INFO:
-            if (!file_info(path))
-                return R_USB;
+        {
+            enum result r = file_info(path);
+            if (r != R_BACK)
+                return r;
             osd_card_open();
             break;
+        }
         case M_START:
             return R_START;
         case M_QUIT:
@@ -1050,8 +1412,27 @@ static enum result play(uint32_t start, const char *path)
             pause_to(!p.paused);
             continue;
         }
-        enum key k = key_of(button);
-        enum key_event ev = event_of(button);
+        enum key k;
+        enum key_event ev;
+#ifdef HAVE_TOUCHSCREEN
+        if (button & BUTTON_TOUCHSCREEN)
+        {
+            enum result leave = R_BACK;
+            k = touch_event(button, &ev, &leave);
+            if (leave != R_BACK)
+            {
+                p.stop_ms = p.pos;
+                return leave;
+            }
+            if (k == K_NONE)
+                continue;
+        }
+        else
+#endif
+        {
+            k = key_of(button);
+            ev = event_of(button);
+        }
         if (ev == EV_NONE)
             continue;
         switch (k)
@@ -1078,9 +1459,11 @@ static enum result play(uint32_t start, const char *path)
         }
         case K_UP:
         case K_DOWN:
+        case K_VOL_UP:
+        case K_VOL_DOWN:
             if (ev == EV_PRESS || ev == EV_HOLD || ev == EV_REPEAT)
             {
-                rb->adjust_volume(k == K_UP ? 1 : -1);
+                rb->adjust_volume(k == K_UP || k == K_VOL_UP ? 1 : -1);
                 osd_show_volume();
                 if (p.paused)
                     refresh();
@@ -1136,13 +1519,21 @@ static enum result play(uint32_t start, const char *path)
             {
                 bool was = p.paused;
                 set_paused(true);
-                if (!file_info(path))
-                    return R_USB;
+                enum result r = file_info(path);
+                if (r != R_BACK)
+                {
+                    p.stop_ms = p.pos;
+                    return r;
+                }
+#ifdef HAVE_TOUCHSCREEN
+                touch_reset();
+#endif
                 set_paused(was);
                 refresh();
             }
             break;
         case K_QUIT:
+        case K_BACK:
             if (ev == EV_PRESS)
             {
                 p.stop_ms = p.pos;
@@ -1170,6 +1561,9 @@ static enum result play(uint32_t start, const char *path)
                 restart_at(p.seek_ms);
             }
             enum result r = menu(path);
+#ifdef HAVE_TOUCHSCREEN
+            touch_reset();
+#endif
             switch (r)
             {
             case R_BACK:
@@ -1403,7 +1797,13 @@ static enum result play_file(const char *path)
     boost(true);
 
     stats_begin();
+#ifdef HAVE_TOUCHSCREEN
+    touch_mode(true);
+#endif
     r = play(saved, path);
+#ifdef HAVE_TOUCHSCREEN
+    touch_mode(false);
+#endif
     stats_report(true, p.shown, p.dropped, p.bad,
                  atrack >= 0 ? sound_ring_ms() : 0,
                  sink_latency_ms(), *delay_now());
@@ -1451,12 +1851,20 @@ enum plugin_status plugin_start(const void *parameter)
     rb->strlcpy(path, parameter, sizeof(path));
 
     enum plugin_status status = PLUGIN_OK;
+#ifdef HAVE_TOUCHSCREEN
+    touch_saved = rb->touchscreen_get_mode();
+#endif
     for (;;)
     {
         enum result r = play_file(path);
         if (r == R_USB)
         {
             status = PLUGIN_USB_CONNECTED;
+            break;
+        }
+        if (r == R_HOME)
+        {
+            status = PLUGIN_GOTO_ROOT;
             break;
         }
         if (r == R_QUIT || (r == R_END && then == THEN_STOP) ||

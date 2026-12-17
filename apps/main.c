@@ -464,6 +464,8 @@ static void init(void)
 #if CONFIG_TUNER
     radio_init();
 #endif
+    prng_init();
+
     /* Keep the order of this 3 (viewportmanager handles statusbars)
      * Must be done before any code uses the multi-screen API */
     gui_syncstatusbar_init(&statusbars);
@@ -489,7 +491,6 @@ static void init(void)
     filetype_init();
     playlist_init();
     shortcuts_init();
-
     audio_init();
     talk_announce_voice_invalid(); /* notify user w/ voice prompt if voice file invalid */
     settings_apply_skins();
@@ -603,6 +604,7 @@ static void init(void)
 #if CONFIG_TUNER
     radio_init();
 #endif
+    prng_init();  /* After RTC */
 
 #ifdef HAVE_HARDWARE_CLICK
     piezo_init();
@@ -629,12 +631,14 @@ static void init(void)
     if(rc)
     {
         lcd_clear_display();
-        lcd_putsf(0, 1, "ATA error: %d", rc);
+        lcd_putsf(0, 1, "Disk error: %d", rc);
         lcd_puts(0, 3, "Press button to debug");
         lcd_update();
         while(!(button_get(true) & BUTTON_REL)); /* DO NOT CHANGE TO ACTION SYSTEM */
+#ifdef HAVE_DBG_PORTS
         dbg_ports();
-        panicf("ata: %d", rc);
+#endif
+        panicf("disk: %d", rc);
     }
 
 #if defined(NEED_ATA_POWER_BATT_MEASURE) && \
@@ -739,6 +743,10 @@ static void init(void)
         }
     }
 
+#ifdef HAVE_RTC_STATE_FILE
+    rtc_load_state();
+#endif
+
     pcm_init();
     dsp_init();
 
@@ -765,6 +773,9 @@ static void init(void)
     {
         splash(HZ*2, str(LANG_RESET_DONE_CLEAR));
         settings_reset();
+#ifdef DEFAULT_THEME
+        settings_load_default_theme();
+#endif
     }
 #endif
     CHART(">init_battery_tables");

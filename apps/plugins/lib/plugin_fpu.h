@@ -6,7 +6,7 @@
  *   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
  *                     \/            \/     \/    \/            \/
  *
- * FPU for one plugin thread on YP3 (as rockgpt does). The core is
+ * FPU for one plugin thread on YP3 and TS17 (as rockgpt does). The core is
  * soft-float and runs with FP access off and no FP state stacking, so
  * nothing else ever touches the FP registers. A plugin may compile its game
  * code with -mfloat-abi=softfp -mfpu=fpv4-sp-d16 (PLUGIN_FPU set; ABI
@@ -27,7 +27,7 @@
 #ifndef PLUGIN_FPU_H
 #define PLUGIN_FPU_H
 
-#if defined(PLUGIN_FPU) && defined(YP3_SL6801) && \
+#if defined(PLUGIN_FPU) && (defined(YP3_SL6801) || (CONFIG_CPU == LARK)) && \
     (CONFIG_PLATFORM & PLATFORM_NATIVE)
 #define PLUGIN_CPACR       (*(volatile unsigned long *)0xe000ed88)
 #define PLUGIN_CPACR_FPU   0x00f00000ul  /* CP10/CP11 full access */

@@ -19,4 +19,9 @@ void flipper_gui_dispatch(const InputEvent *ev);
 void flipper_gui_redraw(void);      /* draw the viewport if it is dirty */
 void flipper_gui_refresh_all(void); /* repaint border and screen after a menu */
 void flipper_gui_reset(void);
+
+#ifdef TS17_LARK
+/* flipper_core.c: the hint strip text for the TS17's keys */
+void flipper_ts17_hint(char *buf, size_t size);
+#endif
 #endif

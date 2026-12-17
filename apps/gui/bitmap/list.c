@@ -42,6 +42,12 @@
 #include "debug.h"
 #include "line.h"
 #include "fixedpoint.h"
+#include "gui/transition.h"
+#ifdef HAVE_TOUCH_FLING
+#include "touchscreen.h"
+#include "devlog.h"
+#include "gui/spring.h"
+#endif
 
 #define ICON_PADDING 1
 #define ICON_PADDING_S "1"
@@ -53,11 +59,28 @@ enum {
     SCROLL_BAR,             /* scroll by using the scrollbar */
     SCROLL_SWIPE,           /* scroll by wiping over the screen */
     SCROLL_KINETIC,         /* state after releasing swipe */
+#ifdef HAVE_TOUCH_FLING
+    SCROLL_RESTING,         /* a touch scroll ended: no row shows selected */
+#endif
 };
 #endif
 
 /* these are static to make scrolling work */
 static struct viewport list_text[NB_SCREENS], title_text[NB_SCREENS];
+
+#ifdef HAVE_TOUCH_FLING
+/* How far the touched list is drawn past an end (the ends' give, below):
+ * down past its top when positive, up past its bottom when negative */
+static struct {
+    struct gui_synclist *list;
+    int over;
+} edge;
+
+static int edge_over(const struct gui_synclist *list)
+{
+    return edge.list == list && list->scroll_mode != SCROLL_NONE ? edge.over : 0;
+}
+#endif
 
 /* list-private helpers from the generic list.c (move to header?) */
 int gui_list_get_item_offset(struct gui_synclist * gui_list, int item_width,
@@ -136,6 +159,11 @@ static void _default_listdraw_fn(struct list_putlineinfo_t *list_info)
     }
     else
     {
+#if defined(HAVE_SKIN_FX) && defined(HAVE_LCD_COLOR)
+        /* the iconset's cells place the text after an icon; without one
+         * it would start in the rounded selector's left end */
+        item_indent += line_text_indent(display, linedes->height);
+#endif
         display->put_line(x, y, linedes, "$*s$*t", item_indent, item_offset, dsp_text);
     }
 }
@@ -268,6 +296,10 @@ void list_draw(struct screen *display, struct gui_synclist *list)
     if(nb_lines < list->nb_items && spare_space > 0 && end < list->nb_items)
         if(end < list->nb_items)
             end++;
+#ifdef HAVE_TOUCH_FLING
+    if (screen == SCREEN_MAIN)
+        draw_offset += edge_over(list);
+#endif
 #else
     #define draw_offset 0
 #endif
@@ -504,6 +536,7 @@ static int scrollbar_scroll(struct gui_synclist *gui_list, int y)
     return ACTION_NONE;
 }
 
+#ifndef HAVE_TOUCH_FLING
 /* Handle swipe scrolling on a list. 'delta' is the distance to scroll
  * relative to gui_list->scroll_base_y, which should be set up at the
  * beginning of scrolling. */
@@ -560,6 +593,7 @@ struct kinetic {
 
 static struct kinetic kinetic;
 static struct gesture_vel list_gvel;
+#endif /* !HAVE_TOUCH_FLING */
 
 /*
  * NOTE: defaults were chosen for the Shanling Q1, and may need
@@ -588,6 +622,7 @@ const struct list_kinetic_scroll_settings list_kinetic_scroll_press_default = {
     .delay = 250 * HZ / 1000,                   /* 250 ms */
 };
 
+#ifndef HAVE_TOUCH_FLING
 static void kinetic_stop_scrolling(struct kinetic *k, struct gui_synclist *list)
 {
     if (k->cb_data.list == list)
@@ -723,6 +758,349 @@ static bool kinetic_start_scrolling(struct kinetic *k, struct gui_synclist *list
                      (intptr_t)&k->cb_data);
     return true;
 }
+#else /* HAVE_TOUCH_FLING */
+/* Lists that move like a phone's. A drag moves the list from where it
+ * passed the touch slop, without a jump, and takes up the slop over the
+ * next DRAG_CATCH slops of the drag, so that the list ends under the
+ * finger (it lagged by the slop, 2.5 mm: hard to get going, the TS28's
+ * hands session). A flick's velocity comes from the
+ * touch driver's timed reports (touchscreen_fling()); the list then coasts
+ * as Android's do (below), placed by the time at each frame: each frame
+ * asks for the next, and the LCD paces them to its refresh. A touch on a coasting
+ * list stops it and selects nothing, but a flick from it adds the coast's
+ * speed, so that repeated flicks speed through a long list. A touch lights
+ * its row only once held still a moment, so that a scroll flashes none,
+ * and after a touch scroll no row shows selected until a tap or a key
+ * picks one (gui/list.c). */
+/* The coast is Android's fling: its OverScroller's spline (a deceleration
+ * of gravity at the panel's pixels per inch, inflexion 0.35), in the
+ * closed form of Flutter's ClampingScrollSimulation, with D = ln 0.78 /
+ * ln 0.9 = 2.3582, but friction 0.0095, not Android's 0.015: its coasts
+ * stopped short by hand (the TS28's hands session), these go 1.4x as far
+ * and long. fC = 3.0802 px/s^2 per dpi:
+ *   T = 0.35 D (0.35 |v| / fC)^(1 / (D - 1)) s,  S = v T / D,
+ *   y(t) = y0 + S (1 - (1 - t/T)^D),  v(t) = v (1 - t/T)^(D - 1)
+ * At 160 dpi 1000 px/s goes 272 px in 642 ms, 4000 px/s 3020 px in 1.78 s
+ * (Android's 194 and 2157 px; iOS's decay, here before, 500 and 2000
+ * px). Flings below 50 dp/s
+ * stop, above 8000 dp/s are held to it (ViewConfiguration). From AOSP's
+ * OverScroller and ViewConfiguration (Apache-2.0) and Flutter's
+ * scroll_simulation.dart (BSD-3-Clause), described in the port's notes;
+ * the code is this port's own. */
+#ifdef LCD_DPI
+#define FLING_DPI       LCD_DPI
+#else
+#define FLING_DPI       lcd_get_dpi()
+#endif
+#define COAST_MIN       (50 * FLING_DPI / 160)      /* px/s: a slower release just stops */
+#define COAST_MAX       (8000 * FLING_DPI / 160)    /* px/s */
+#define FLING_D         154548      /* D, Q16 */
+#define FLING_D1        89012       /* D - 1, Q16 */
+#define FLING_INV_D1    48252       /* 1 / (D - 1), Q16 */
+#define FLING_T_US      825375      /* 0.35 D, in us a second */
+#define FLING_R         7447        /* 0.35 / fC per dpi, Q16 */
+#define COAST_BOOST     (HZ / 3)    /* a flick this soon after a catch adds its speed */
+/* The ends give, as a phone's do. A drag past one moves the list less the
+ * further it goes: x past the end draws it d x c / (d + x c) past (the
+ * rubber band commonly fitted to iOS's, c = 0.55, d the list's height), and
+ * letting go springs it back. A coast that reaches an end goes on past it
+ * at its speed there and springs back, a bounce as in Flutter's
+ * BouncingScrollSimulation. The spring (gui/spring.h) is critically damped
+ * at about Flutter's stiffness over mass there (100 / 0.5: w = 14.1 /s),
+ *   x(t) = (x0 + (v0 + w x0) t) e^(-w t),
+ * so a coast at v0 goes v0 / (w e) past (1000 px/s: 26 px) in 1 / w (71 ms)
+ * and is back in about half a second. From Flutter's scroll_simulation.dart
+ * and scroll_physics.dart (BSD-3-Clause; there the spring's damping ratio
+ * is 1.1); the code is this port's own. */
+#define RUBBER_C        55          /* c, % */
+#define SPRING_OMEGA    14          /* w, /s */
+#define SPRING_OUT_US   (1000000 / SPRING_OMEGA)    /* 1 / w: a bounce's farthest */
+#define SPRING_US       1500000     /* the longest a spring runs */
+#define SPRING_VMAX     10          /* px/s per px of list: past by at most about a quarter */
+#define PRESS_SHOW      (HZ / 10)   /* a touch held still this long lights its row */
+#define DRAG_CATCH      2           /* slops of drag that take up the slop */
+
+static struct {
+    struct gui_synclist *list;      /* coasting, or NULL */
+    bool spring;                    /* springing back to an end (edge.over) */
+    unsigned long start;            /* lcd_usec() at the release */
+    int from;                       /* y_pos then; the spring's edge.over */
+    int velocity;                   /* y_pos's, px/s; the spring's edge.over's */
+    unsigned long length;           /* T, us */
+    int distance;                   /* S, px */
+#ifdef HAVE_DEVLOG
+    int frames;
+    int far;                        /* the spring's farthest edge.over */
+#endif
+} coast;
+
+static struct {
+    int caught;                     /* the speed of the coast it stopped, or 0 */
+    long caught_tick;
+    int drag_from;                  /* y where the drag passed the slop */
+    bool spent;                     /* it stopped a coast: it selects nothing */
+    bool shown;                     /* its row is lit */
+} touch;
+
+/* (1 - t/T)^POWER (POWER Q16) at NOW, Q16; 0 at the coast's end */
+static int32_t coast_left(unsigned long now, int32_t power)
+{
+    const unsigned long t = now - coast.start;
+    if (t >= coast.length)
+        return 0;
+    const int32_t w = 65536 - (int32_t)((uint64_t)t * 65536 / coast.length);
+    return fp16_exp((int64_t)power * fp16_log(w) >> 16);
+}
+
+/* The CPU boosted while a list moves: at 96 MHz its draw took ~12.5 ms,
+ * which with a frame's 14.4 ms send missed every other refresh */
+static void sync_boost(const struct gui_synclist *list)
+{
+    static bool boosted;
+    const bool moving = list->scroll_mode == SCROLL_SWIPE ||
+                        list->scroll_mode == SCROLL_BAR ||
+                        list->scroll_mode == SCROLL_KINETIC;
+    if (moving != boosted) {
+        boosted = moving;
+        cpu_boost(moving);
+    }
+}
+
+static void coast_end(struct gui_synclist *list, int mode)
+{
+    if (coast.list == list)
+        coast.list = NULL;
+    if (mode == SCROLL_NONE && edge.list == list)
+        edge.over = 0;
+    list->scroll_mode = mode;
+    sync_boost(list);
+}
+
+/* The rows' height on screen: as list_draw() last laid them out, or a
+ * skinned list's lines (skinlist_draw() doesn't set list_text) */
+static int rows_height(struct gui_synclist *list)
+{
+    if (skinlist_get_line_count(SCREEN_MAIN, list) >= 0)
+        return list_get_nb_lines(list, SCREEN_MAIN) * list->line_height[SCREEN_MAIN];
+    return list_text[SCREEN_MAIN].height;
+}
+
+static int list_max_y(struct gui_synclist *list)
+{
+    return MAX(list->nb_items * list->line_height[SCREEN_MAIN] - rows_height(list), 0);
+}
+
+/* How far past an end the list is drawn for a drag X past it */
+static int rubber_band(struct gui_synclist *list, int x)
+{
+    const int d = rows_height(list);
+    if (d <= 0)
+        return 0;
+    const int ax = abs(x);
+    const int o = (int64_t)d * ax * RUBBER_C / ((int64_t)ax * RUBBER_C + d * 100);
+    return x < 0 ? -o : o;
+}
+
+/* The drag past an end that draws the list O past it */
+static int rubber_band_inverse(struct gui_synclist *list, int o)
+{
+    const int d = rows_height(list);
+    if (d <= 1)
+        return 0;
+    const int ao = MIN(abs(o), d - 1);
+    const int x = (int64_t)ao * d * 100 / ((int64_t)RUBBER_C * (d - ao));
+    return o < 0 ? -x : x;
+}
+
+/* Back to the end from X0 past it, moving out at V0 px/s */
+static void spring_start(struct gui_synclist *list, unsigned long now, int x0, int v0)
+{
+    const int vmax = rows_height(list) * SPRING_VMAX;
+    coast.list = list;
+    coast.spring = true;
+    coast.start = now;
+    coast.from = x0;
+    coast.velocity = MIN(MAX(v0, -vmax), vmax);
+#ifdef HAVE_DEVLOG
+    coast.frames = 0;
+    coast.far = x0;
+#endif
+    edge.list = list;
+    edge.over = x0;
+    list->scroll_mode = SCROLL_KINETIC;
+    sync_boost(list);
+    button_queue_try_post(BUTTON_REDRAW, 0);
+}
+
+/* A caught spring let go: back to the end from where it was held */
+static void edge_let_go(struct gui_synclist *list)
+{
+    if (list->scroll_mode == SCROLL_RESTING && edge_over(list))
+        spring_start(list, lcd_usec(), edge.over, 0);
+}
+
+static void spring_frame(struct gui_synclist *list, unsigned long now)
+{
+    const unsigned long t = now - coast.start;
+    const int x = t >= SPRING_US ? 0 :
+        spring(coast.from * 65536, coast.velocity * 65536, SPRING_OMEGA, t) / 65536;
+#ifdef HAVE_DEVLOG
+    coast.frames++;
+    if (abs(x) > abs(coast.far))
+        coast.far = x;
+#endif
+    if ((x == 0 && t >= SPRING_OUT_US) || t >= SPRING_US) {
+#ifdef HAVE_DEVLOG
+        dev_log("spring %d px, %d px/s: %d px out, back in %lu ms, %d frames", coast.from,
+                coast.velocity, coast.far, t / 1000, coast.frames);
+#endif
+        edge.over = 0;
+        coast_end(list, SCROLL_RESTING);
+    } else {
+        edge.over = x;
+        button_queue_try_post(BUTTON_REDRAW, 0);
+    }
+}
+
+void gui_synclist_coast(struct gui_synclist *list)
+{
+    /* caught past an end by a touch that something else took (a swipe
+     * from an edge: no release came here), now up: back to the end */
+    if (list->scroll_mode == SCROLL_RESTING && edge_over(list) &&
+        !(button_status() & BUTTON_TOUCHSCREEN)) {
+        edge_let_go(list);
+        return;
+    }
+    if (list->scroll_mode != SCROLL_KINETIC || coast.list != list)
+        return;
+    const unsigned long now = lcd_usec();
+    if (coast.spring) {
+        spring_frame(list, now);
+        return;
+    }
+    const int32_t left = coast_left(now, FLING_D);
+    const int y = coast.from + ((int64_t)coast.distance * (65536 - left) >> 16);
+    const int at = MIN(MAX(y, 0), list_max_y(list));
+    do_touch_scroll(list, at);
+#ifdef HAVE_DEVLOG
+    coast.frames++;
+#endif
+    const bool end = at != y;
+    if (end || now - coast.start >= coast.length) {
+#ifdef HAVE_DEVLOG
+        dev_log("coast %d px/s: %d px in %lu ms, %d frames%s", coast.velocity,
+                list->y_pos - coast.from, (now - coast.start) / 1000, coast.frames,
+                end ? ", at the end" : "");
+#endif
+        if (end)        /* on past the end at its speed there, and back */
+            spring_start(list, now, 0,
+                         -((int64_t)coast.velocity * coast_left(now, FLING_D1) >> 16));
+        else
+            coast_end(list, SCROLL_RESTING);
+    } else {
+        /* the next frame as soon as this one is sent: a tick's wait
+         * missed every other refresh. A list no longer drawn asks no more */
+        button_queue_try_post(BUTTON_REDRAW, 0);
+    }
+}
+
+/* At a drag's release: a coast if it was a flick */
+static bool coast_start(struct gui_synclist *list)
+{
+    const unsigned long now = lcd_usec();
+    int xv, yv;
+    touchscreen_fling(now, &xv, &yv);
+    int v = -yv;                            /* y_pos runs against the finger */
+    const bool boost = abs(v) >= COAST_MIN && touch.caught && (v ^ touch.caught) >= 0 &&
+                       TIME_BEFORE(current_tick, touch.caught_tick + COAST_BOOST);
+    if (boost)
+        v += touch.caught;
+    touch.caught = 0;
+#ifdef HAVE_DEVLOG
+    dev_log("fling %d px/s%s", v, boost ? " (boosted)" : "");
+#endif
+    if (edge_over(list)) {
+        /* let go past an end: back, further out first if flung that way */
+        const int over = edge.over;
+        spring_start(list, now, over, (-v ^ over) >= 0 ? -v : 0);
+        return true;
+    }
+    if (abs(v) < COAST_MIN || list_get_nb_lines(list, SCREEN_MAIN) >= list->nb_items)
+        return false;
+    coast.list = list;
+    coast.spring = false;
+    coast.start = now;
+    coast.from = list->y_pos;
+    coast.velocity = MIN(MAX(v, -COAST_MAX), COAST_MAX);
+    const int32_t r = (int64_t)abs(coast.velocity) * FLING_R / FLING_DPI;
+    coast.length = (int64_t)fp16_exp((int64_t)fp16_log(r) * FLING_INV_D1 >> 16) *
+                   FLING_T_US >> 16;
+    coast.distance = (int64_t)coast.velocity * (int64_t)coast.length * 65536 /
+                     (1000000LL * FLING_D);
+#ifdef HAVE_DEVLOG
+    coast.frames = 0;
+#endif
+    list->scroll_mode = SCROLL_KINETIC;
+    sync_boost(list);
+    return true;
+}
+
+/* A touch on a coasting list: it stops, and the touch is spent */
+static void coast_catch(struct gui_synclist *list)
+{
+    touch.spent = list->scroll_mode == SCROLL_KINETIC;
+    touch.shown = false;
+    if (!touch.spent)
+        return;
+    const bool spring = coast.list == list && coast.spring;
+    touch.caught = coast.list != list || spring ? 0 :
+                   (int64_t)coast.velocity * coast_left(lcd_usec(), FLING_D1) >> 16;
+    touch.caught_tick = current_tick;
+#ifdef HAVE_DEVLOG
+    if (spring)
+        dev_log("spring %d px: caught at %d px", coast.from, edge.over);
+    else
+        dev_log("coast %d px/s: caught at %d px/s, %d px on", coast.velocity,
+                touch.caught, list->y_pos - coast.from);
+#endif
+    coast_end(list, SCROLL_RESTING);
+}
+
+/* A drag: the list under the finger, giving past its ends */
+/* The drag's offset from where it passed the slop at Y: 0 there, then the
+ * slop taken up in proportion, the finger's whole travel from DRAG_CATCH
+ * slops on */
+static int drag_offset(int y, int oy)
+{
+    const int d = y - touch.drag_from, slop = touch.drag_from - oy;
+    const int over = touchscreen_get_scroll_threshold() * DRAG_CATCH;
+    return d + slop * MIN(abs(d), over) / over;
+}
+
+static int drag_scroll(struct gui_synclist *list, int delta)
+{
+    if (list_get_nb_lines(list, SCREEN_MAIN) >= list->nb_items)
+        return ACTION_NONE;
+    const int y = list->scroll_base_y - delta;
+    const int at = MIN(MAX(y, 0), list_max_y(list));
+    do_touch_scroll(list, at);
+    edge.list = list;
+    edge.over = rubber_band(list, at - y);
+    return ACTION_REDRAW;
+}
+
+/* A key: the selection shows, and a drag in hand settles too */
+void _gui_synclist_stop_kinetic_scrolling(struct gui_synclist *list)
+{
+    if (list->scroll_mode != SCROLL_NONE)
+        coast_end(list, SCROLL_NONE);
+}
+
+bool _gui_synclist_selection_hidden(struct gui_synclist *list)
+{
+    return list->scroll_mode != SCROLL_NONE;    /* as list_draw()'s */
+}
+#endif /* HAVE_TOUCH_FLING */
 
 #define OUTSIDE    0
 #define TITLE_TEXT (1<<0)
@@ -743,6 +1121,13 @@ static int get_click_location(struct gui_synclist *list, int x, int y)
     struct viewport *text = &list_text[screen];
     struct viewport *title = &title_text[screen];
 
+#ifdef HAVE_TOUCH_FLING
+    /* A skinned list draws no title or scrollbar of its own and leaves
+     * these viewports as the last plain list did (zero after a boot into
+     * it: every touch hit the scrollbar, which divided by its height) */
+    if (skinlist_get_line_count(screen, list) >= 0)
+        return viewport_point_within_vp(parent, x, y) ? LIST_TEXT : OUTSIDE;
+#endif
     if (viewport_point_within_vp(parent, x, y))
     {
         /* see if the title was clicked */
@@ -802,6 +1187,12 @@ static int get_click_location(struct gui_synclist *list, int x, int y)
 
 static int list_do_flick(const struct gesture_event *gevent)
 {
+#ifdef HAVE_TOUCH_GESTURES
+    /* The edges' swipes are the gestures' (transition_edge_swipe()):
+     * these took a fast scroll starting near the top for the quick screen */
+    (void)gevent;
+    return ACTION_NONE;
+#endif
     if (!global_settings.touch_enable_flick_shortcuts)
         return ACTION_NONE;
 
@@ -823,6 +1214,20 @@ unsigned gui_synclist_do_touchscreen(struct gui_synclist *list)
     struct touchevent tevent;
     struct gesture_event gevent;
 
+#ifdef HAVE_TOUCH_GESTURES
+    const int swiped = transition_swipe_back();
+    if (swiped != ACTION_TOUCHSCREEN) {
+#ifdef HAVE_TOUCH_FLING
+        /* the touch is the swipe's: a list it caught past an end goes back
+         * there if the swipe leaves it here, else settles as it goes */
+        if (swiped == ACTION_NONE)
+            edge_let_go(list);
+        else if (edge_over(list))
+            coast_end(list, SCROLL_NONE);
+#endif
+        return swiped;
+    }
+#endif
     action_get_touch_event(&tevent);
     if (!action_gesture_get_event(&gevent))
         return ACTION_NONE;
@@ -837,20 +1242,40 @@ unsigned gui_synclist_do_touchscreen(struct gui_synclist *list)
     int action = ACTION_NONE;
     int click_loc;
 
+#ifndef HAVE_TOUCH_FLING
     if (action_gesture_is_pressed())
         kinetic.cb_data.press_duration = gevent.last_tick - gevent.start_tick;
     else
         kinetic.cb_data.press_duration = -1;
+#endif
 
     switch (gevent.id)
     {
     case GESTURE_NONE:
         if (!action_gesture_is_pressed())
             break;
+#ifdef HAVE_TOUCH_FLING
+        if (tevent.type == TOUCHEVENT_PRESS)
+            coast_catch(list);
+        if (touch.spent || touch.shown ||
+            TIME_BEFORE(gevent.last_tick, gevent.start_tick + PRESS_SHOW))
+            break;
+        touch.shown = true;
+#endif
         /* fallthrough */
 
     case GESTURE_TAP:
     case GESTURE_LONG_PRESS:
+#ifdef HAVE_TOUCH_FLING
+        if (touch.spent)
+        {
+            if (gevent.id != GESTURE_NONE) {
+                action_gesture_reset();
+                edge_let_go(list);
+            }
+            break;
+        }
+#else
         /* In kinetic mode taps and presses only decelerate scrolling.
          * User needs to wait until scrolling stops to select an item. */
         if (list->scroll_mode == SCROLL_KINETIC)
@@ -859,6 +1284,7 @@ unsigned gui_synclist_do_touchscreen(struct gui_synclist *list)
                 gesture_vel_reset(&list_gvel);
             break;
         }
+#endif
 
         click_loc = get_click_location(list, gevent.x, gevent.y);
         if (click_loc & LIST)
@@ -878,6 +1304,9 @@ unsigned gui_synclist_do_touchscreen(struct gui_synclist *list)
                     new_item -= new_item % list->selected_size;
 
                 list->selected_item = new_item;
+#ifdef HAVE_TOUCH_FLING
+                list->scroll_mode = SCROLL_NONE;    /* shown again */
+#endif
                 gui_synclist_speak_item(list);
 
                 if (gevent.id == GESTURE_TAP)
@@ -906,16 +1335,27 @@ unsigned gui_synclist_do_touchscreen(struct gui_synclist *list)
 
         if (action != ACTION_REDRAW)
             gui_synclist_select_item(list, list->selected_item);
+#ifdef HAVE_TOUCH_FLING
+        /* A quick tap's row lights now: the screen it leaves shows it */
+        if ((action == ACTION_STD_OK || action == ACTION_STD_CONTEXT) && !touch.shown)
+            gui_synclist_draw(list);
+#endif
         if (gevent.id != GESTURE_NONE)
             action_gesture_reset();
         break;
 
     case GESTURE_DRAGSTART:
+#ifdef HAVE_TOUCH_FLING
+        touch.drag_from = gevent.y;
+#else
         gesture_vel_reset(&list_gvel);
+#endif
         /* fallthrough */
 
     case GESTURE_DRAG:
+#ifndef HAVE_TOUCH_FLING
         gesture_vel_process(&list_gvel, &tevent);
+#endif
 
         action = list_do_flick(&gevent);
         if (action != ACTION_NONE)
@@ -924,9 +1364,21 @@ unsigned gui_synclist_do_touchscreen(struct gui_synclist *list)
             break;
         }
 
-        if (list->scroll_mode == SCROLL_NONE)
+        if (list->scroll_mode == SCROLL_NONE
+#ifdef HAVE_TOUCH_FLING
+            || list->scroll_mode == SCROLL_RESTING
+#endif
+           )
         {
             list->scroll_base_y = list->y_pos;
+#ifdef HAVE_TOUCH_FLING
+            /* from where a caught spring held it, past the end; the drag
+             * draws it there again (an offset left from an earlier touch
+             * of this list, or a list set up again in its place, goes) */
+            list->scroll_base_y -= rubber_band_inverse(list, edge_over(list));
+            if (edge.list == list)
+                edge.over = 0;
+#endif
             click_loc = get_click_location(list, gevent.ox, gevent.oy);
 
             if (click_loc & SCROLLBAR)
@@ -938,15 +1390,33 @@ unsigned gui_synclist_do_touchscreen(struct gui_synclist *list)
         if (list->scroll_mode == SCROLL_BAR)
             action = scrollbar_scroll(list, gevent.y);
         else if (list->scroll_mode == SCROLL_SWIPE)
+        {
+#ifdef HAVE_TOUCH_FLING
+            const int was = list->y_pos, was_over = edge_over(list);
+            action = drag_scroll(list, drag_offset(gevent.y, gevent.oy));
+            /* still: no frame, but the first hides the selection */
+            if (list->y_pos == was && edge_over(list) == was_over &&
+                gevent.id == GESTURE_DRAG)
+                action = ACTION_NONE;
+#else
             action = swipe_scroll(list, gevent.y - gevent.oy);
+#endif
+        }
         break;
 
     case GESTURE_RELEASE:
         if (list->scroll_mode == SCROLL_BAR)
             list->scroll_mode = SCROLL_NONE;
+#ifdef HAVE_TOUCH_FLING
+        else if (list->scroll_mode == SCROLL_SWIPE && !coast_start(list))
+            list->scroll_mode = SCROLL_RESTING;
+        else if (list->scroll_mode == SCROLL_RESTING)
+            edge_let_go(list);
+#else
         else if(!kinetic_start_scrolling(&kinetic, list) &&
                 list->scroll_mode != SCROLL_KINETIC)
             list->scroll_mode = SCROLL_NONE;
+#endif
 
         action_gesture_reset();
         action = ACTION_REDRAW;
@@ -956,6 +1426,9 @@ unsigned gui_synclist_do_touchscreen(struct gui_synclist *list)
         break;
     }
 
+#ifdef HAVE_TOUCH_FLING
+    sync_boost(list);
+#endif
     return action;
 }
 

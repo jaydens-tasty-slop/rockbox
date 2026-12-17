@@ -48,7 +48,7 @@ unsigned short percent_to_volt_charge[11] =
 void power_init(void)
 {
     /* Initialize driver */
-    i2c_x1000_set_freq(2, I2C_FREQ_400K);
+    i2c_ingenic_set_freq(2, I2C_FREQ_400K);
     axp_init();
 
     /* Set lowest sample rate */
@@ -63,6 +63,13 @@ void power_init(void)
         (1 << ADC_VBUS_CURRENT) |
         (1 << ADC_INTERNAL_TEMP) |
         (1 << ADC_APS_VOLTAGE));
+
+    /*
+     * Drop VCORE voltage to the standard 1200mV, for some reason the
+     * default is 1400mV which is unnecessarily high and outside the
+     * recommended operating range.
+     */
+    axp_supply_set_voltage(AXP_SUPPLY_DCDC2, 1200);
 
     /* Turn on all power outputs */
     i2c_reg_modify1(AXP_PMU_BUS, AXP_PMU_ADDR,

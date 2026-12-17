@@ -63,6 +63,7 @@
 #include "statusbar-skinned.h"
 #include "skin_engine/wps_internals.h"
 #include "open_plugin.h"
+#include "transition.h"
 
 #ifdef USB_ENABLE_AUDIO
 #include "usbstack/usb_audio.h"
@@ -179,8 +180,11 @@ static int skintouch_to_wps(void)
         {
         case GESTURE_FLICK_TOP:
             return ACTION_WPS_QUICKSCREEN;
+#ifndef HAVE_TOUCH_GESTURES     /* there the left edge's swipe back, which a
+                                 * bar's drag (a seek from its start) keeps */
         case GESTURE_FLICK_LEFT:
             return ACTION_WPS_BROWSE;
+#endif
         case GESTURE_FLICK_RIGHT:
             return ACTION_WPS_VIEW_PLAYLIST;
         case GESTURE_FLICK_BOTTOM:
@@ -619,8 +623,10 @@ static void gwps_enter_wps(bool theme_enabled)
 #ifdef HAVE_TOUCHSCREEN
     gwps = skin_get_gwps(WPS, SCREEN_MAIN);
     skin_disarm_touchregions(gwps);
+#ifndef HAVE_TOUCH_GESTURES
     if (gwps->data->touchregions < 0)
         touchscreen_set_mode(TOUCHSCREEN_BUTTON);
+#endif /* else a skin without touch regions keeps the edges' swipes */
 #endif
      /* Screen was cleared, so redraw SBS if enabled, and update screen */
     send_event(GUI_EVENT_ACTIONUPDATE, (void*)1);
@@ -797,6 +803,13 @@ long gui_wps_show(void)
         if (button && !IS_SYSEVENT(button) )
             storage_spin();
 
+#ifdef HAVE_TOUCH_GESTURES
+        if (transition_home_asked())    /* in a screen it opened (Shortcuts) */
+            button = ACTION_WPS_MENU;
+        else if (transition_pull_refused())     /* pulled down too little */
+            button = ACTION_WPS_BROWSE;
+        else
+#endif
         button = skin_wait_for_action(WPS, CONTEXT_WPS|ALLOW_SOFTLOCK, HZ/5);
 
         /* Exit if audio has stopped playing. This happens e.g. at end of
@@ -804,12 +817,31 @@ long gui_wps_show(void)
         if (!(audio_status() & AUDIO_STATUS_PLAY))
             exit = true;
 #ifdef HAVE_TOUCHSCREEN
+#ifdef HAVE_TOUCH_GESTURES
+        if (button == ACTION_TOUCHSCREEN)   /* the edges before the areas */
+        {
+            button = transition_edge_swipe(EDGE_NO_PULL);
+            if (button == ACTION_STD_MENU)  /* up from the bottom: Home */
+                button = ACTION_WPS_MENU;
+        }
+        struct gesture_event g;         /* in from the left: Back, but a bar's */
+        if (button == ACTION_TOUCHSCREEN && !(action_gesture_get_event(&g) &&
+                skin_touch_bar_at(skin_get_gwps(WPS, SCREEN_MAIN), g.ox, g.oy)))
+        {
+            button = transition_swipe_back();
+            if (button == ACTION_STD_CANCEL)
+                button = ACTION_WPS_BROWSE;
+        }
+#endif
         if (button == ACTION_TOUCHSCREEN)
             button = skintouch_to_wps();
 #endif
         button = do_party_mode(button); /* block select actions in party mode */
 
         button = action_wpsab_single(button); /* iPods/X5/M5 */
+#ifdef HAVE_UI_TRANSITIONS
+        transition_wps_action(button);  /* to another screen, mostly */
+#endif
 
         switch(button)
         {
@@ -1139,6 +1171,34 @@ static void track_info_callback(unsigned short id, void *param)
     skin_request_full_update(WPS);
 }
 
+/* Hook the WPS state's track pointers to playback. The statusbar reads
+ * them too (a mini player), so they are hooked when it loads as well, for
+ * playback started before the WPS was ever shown. */
+#ifndef HAVE_SKIN_FX
+static
+#endif
+void wps_track_events_init(void)
+{
+#ifdef HAVE_SKIN_FX
+    /* playback started before this (the statusbar's mini player): catch up */
+    struct wps_state *state = get_wps_state();
+    if (!state->id3 && (audio_status() & AUDIO_STATUS_PLAY))
+    {
+        state->id3 = audio_current_track();
+        state->nid3 = audio_next_track();
+    }
+#endif
+    /* add the WPS track event callbacks (add_event ignores repeats) */
+    add_event(PLAYBACK_EVENT_TRACK_CHANGE, track_info_callback);
+    add_event(PLAYBACK_EVENT_NEXTTRACKID3_AVAILABLE, track_info_callback);
+    /* Use the same callback as ..._TRACK_CHANGE for when remaining handles have
+       finished */
+    add_event(PLAYBACK_EVENT_CUR_TRACK_READY, track_info_callback);
+#ifdef AUDIO_FAST_SKIP_PREVIEW
+    add_event(PLAYBACK_EVENT_TRACK_SKIP, track_info_callback);
+#endif
+}
+
 static void wps_state_init(void)
 {
     struct wps_state *state = get_wps_state();
@@ -1155,13 +1215,5 @@ static void wps_state_init(void)
     }
     /* We'll be updating due to restore initialized with true */
     skin_request_full_update(WPS);
-    /* add the WPS track event callbacks */
-    add_event(PLAYBACK_EVENT_TRACK_CHANGE, track_info_callback);
-    add_event(PLAYBACK_EVENT_NEXTTRACKID3_AVAILABLE, track_info_callback);
-    /* Use the same callback as ..._TRACK_CHANGE for when remaining handles have
-       finished */
-    add_event(PLAYBACK_EVENT_CUR_TRACK_READY, track_info_callback);
-#ifdef AUDIO_FAST_SKIP_PREVIEW
-    add_event(PLAYBACK_EVENT_TRACK_SKIP, track_info_callback);
-#endif
+    wps_track_events_init();
 }

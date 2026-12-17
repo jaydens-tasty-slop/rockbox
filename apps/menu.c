@@ -58,6 +58,7 @@
 
 /* gui api */
 #include "list.h"
+#include "transition.h"
 
 #define MAX_MENUS 8
 /* used to allow for dynamic menus */
@@ -119,6 +120,15 @@ static int find_menu_selection(int selected)
     for (i=0; i< current_subitems_count; i++)
         if (current_subitems[i] == selected)
             return i;
+#ifdef HAVE_TOUCH_GESTURES
+    /* An item that hid itself (Bluetooth's Disconnect once it has run):
+     * the one shown below it, or the last, not the top of the list */
+    for (i=0; i< current_subitems_count; i++)
+        if (current_subitems[i] > selected)
+            return i;
+    if (current_subitems_count > 0)
+        return current_subitems_count - 1;
+#endif
     return 0;
 }
 static const char* get_menu_item_name(int selected_item,
@@ -443,10 +453,26 @@ int do_menu(const struct menu_item_ex *start_menu, int *start_selected,
             action = start_action;
             start_action = ACTION_ENTER_MENUITEM;
         }
+#ifdef HAVE_TOUCH_GESTURES
+        else if (transition_asked() == ACTION_TREE_WPS)
+            action = ACTION_TREE_WPS;   /* in a screen this menu opened */
+        else if (transition_home_asked() && menu != &root_menu_)
+            action = ACTION_STD_MENU;   /* the same */
+#endif
         else
+        {
+#ifdef HAVE_TOUCH_GESTURES
+            if (menu == &root_menu_)
+                transition_ask_done();      /* Home is here */
+            transition_menu_waits(menu == &root_menu_);
+#endif
             action = get_action(CONTEXT_MAINMENU|ALLOW_SOFTLOCK,
                                 list_do_action_timeout(&lists, HZ));
             /* HZ so the status bar redraws corectly */
+#ifdef HAVE_TOUCH_GESTURES
+            transition_menu_waits(false);   /* an item's screen is not */
+#endif
+        }
 
         /* query audio status to see if it changed */
         redraw_lists = query_audio_status(&old_audio_status);
@@ -500,8 +526,22 @@ int do_menu(const struct menu_item_ex *start_menu, int *start_selected,
 #endif
         else if (action == ACTION_TREE_WPS)
         {
-            ret = GO_TO_PREVIOUS_MUSIC;
-            done = true;
+#ifdef HAVE_TOUCH_GESTURES
+            /* asked for a screen that drops GO_TO_PREVIOUS_MUSIC; pulled
+             * down, over this menu and left for it, or for another (Home) */
+            if (transition_ask(action))
+                redraw_lists = true;
+            else if (transition_home_asked())
+            {
+                ret = GO_TO_ROOT;
+                done = true;
+            }
+            else
+#endif
+            {
+                ret = GO_TO_PREVIOUS_MUSIC;
+                done = true;
+            }
         }
         else if (action == ACTION_TREE_STOP)
         {
@@ -604,6 +644,9 @@ int do_menu(const struct menu_item_ex *start_menu, int *start_selected,
         {
             if (menu != &root_menu_)
             {
+#ifdef HAVE_TOUCH_GESTURES
+                transition_ask_home();  /* for a screen that drops GO_TO_ROOT */
+#endif
                 ret = GO_TO_ROOT;
                 done = true;
             }

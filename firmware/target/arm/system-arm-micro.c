@@ -45,10 +45,18 @@ void __attribute__((naked)) __div0(void)
     asm volatile ("b yp3_fault_divzero_entry");
 }
 #else
+#if CONFIG_CPU == LARK && defined(LARK_DEV)
+/* An unexpected exception or interrupt: logged as a fault (dev-lark.c) */
+void __attribute__((naked)) UIE(void)
+{
+    asm volatile ("b lark_dev_fault_entry");
+}
+#else
 void UIE(void)
 {
     while (1);
 }
+#endif
 
 void __div0(void)
 {
@@ -86,4 +94,6 @@ void securefault_handler(void) ATTR_IRQ_HANDLER;
  */
 #if CONFIG_CPU == STM32H743
 # include "irqhandlers-stm32h743.c"
+#elif CONFIG_CPU == LARK
+# include "irqhandlers-lark.c"
 #endif

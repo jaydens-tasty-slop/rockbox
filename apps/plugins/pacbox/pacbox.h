@@ -212,7 +212,7 @@
 #define PACMAN_COIN    BUTTON_MENU
 #define PACMAN_MENU    BUTTON_POWER
 
-#elif CONFIG_KEYPAD == ONDAVX747_PAD
+#elif CONFIG_KEYPAD == ONDAVX747_PAD || CONFIG_KEYPAD == TS28_PAD
 
 #define PACMAN_MENU     (BUTTON_MENU|BUTTON_REL)
 
@@ -349,15 +349,6 @@
 #define PACMAN_1UP      BUTTON_VOL_UP
 #define PACMAN_COIN     BUTTON_PLAY
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define PACMAN_UP       BUTTON_PREV
-#define PACMAN_DOWN     BUTTON_NEXT
-#define PACMAN_LEFT     BUTTON_HOME
-#define PACMAN_RIGHT    BUTTON_VOL_DOWN
-#define PACMAN_MENU     BUTTON_POWER
-#define PACMAN_1UP      BUTTON_VOL_UP
-#define PACMAN_COIN     BUTTON_PLAY
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD
 
 #define PACMAN_UP       BUTTON_PREV
@@ -449,7 +440,25 @@
 #define PACMAN_RIGHT    BUTTON_RIGHT
 #define PACMAN_1UP      BUTTON_SELECT
 #define PACMAN_COIN     BUTTON_SELECT
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so no ring chord can be
+ * pressed there: vol+ (which can be held with a ring key) takes SELECT's
+ * place in chords and a tap of on/off is pause/menu. */
+#define PACMAN_MENU     BUTTON_POWER
+#else
 #define PACMAN_MENU     (BUTTON_SELECT | BUTTON_LEFT)
+#endif
+
+#elif CONFIG_KEYPAD == PSP_PAD
+
+#define PACMAN_UP       BUTTON_UP
+#define PACMAN_DOWN     BUTTON_DOWN
+#define PACMAN_LEFT     BUTTON_LEFT
+#define PACMAN_RIGHT    BUTTON_RIGHT
+#define PACMAN_1UP      BUTTON_SELECT
+#define PACMAN_2UP      BUTTON_POWER
+#define PACMAN_COIN     BUTTON_USER
+#define PACMAN_MENU     BUTTON_MENU
 
 #else
 

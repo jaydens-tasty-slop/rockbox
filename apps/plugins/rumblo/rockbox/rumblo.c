@@ -151,6 +151,11 @@ static enum fight_result fight(void)
         while ((ev = rb->button_get(false)) != BUTTON_NONE) {
             if (ev == SYS_POWEROFF)
                 continue; /* SELECT is the attack key: do not power off */
+#ifdef TS17_LARK
+            /* UP+SELECT can't be pressed on the TS17: a tap of on/off */
+            if (ev == (BUTTON_POWER | BUTTON_REL))
+                return FIGHT_PAUSE;
+#endif
             if (ev == BUTTON_UP)
                 in.jump = true;
             else if (ev == BUTTON_SELECT || ev == (BUTTON_SELECT | BUTTON_REPEAT))

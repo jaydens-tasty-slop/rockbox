@@ -584,6 +584,9 @@ static int line_padding_callback(int action,
 }
 
 MENUITEM_SETTING(touch_mode, &global_settings.touch_mode, touch_mode_callback);
+#ifdef HAVE_UI_TRANSITIONS
+MENUITEM_SETTING(ui_transition, &global_settings.ui_transition, NULL);
+#endif
 MENUITEM_SETTING(touch_enable_flick_shortcuts,
                  &global_settings.touch_enable_flick_shortcuts, NULL);
 
@@ -637,5 +640,8 @@ MAKE_MENU(display_menu, ID2P(LANG_DISPLAY),
             &codepage_setting,
 #ifdef HAVE_TOUCHSCREEN
             &touchscreen_menu,
+#endif
+#ifdef HAVE_UI_TRANSITIONS
+            &ui_transition,
 #endif
             );

@@ -55,14 +55,25 @@ typedef struct {
     int16_t x_index;
 } qmfa_info;
 
-typedef struct {
-#ifdef FAAD_SBR_LOWMEM
-    real_t  v[64*20]; /* single ring buffer, see sbr_qmf_synthesis_64() */
+/* The synthesis history is 1280 values.  On ARM the window handles the
+ * wrap of the ring (sbr_qmf_arm.S); elsewhere it is stored twice so that
+ * the window never wraps.  The storage is faad_qmfs_v in decoder.c.
+ * FAAD_SBR_LOWMEM stores it once too, windowed in C (sbr_qmf.c), and
+ * allocates it per track (sbr_reserve()). */
+#if defined(CPU_ARM_CLASSIC) || defined(FAAD_SBR_LOWMEM)
+#define QMFS_V_SIZE 1280
 #else
-    real_t  v[2*64*20]; /* Size was "(downSampledSBR)?32:64". We use 64 now. */
+#define QMFS_V_SIZE 2560
 #endif
+
+typedef struct {
+    real_t  *v;
     int16_t v_index;
 } qmfs_info;
+
+#ifndef FAAD_SBR_LOWMEM
+extern real_t *const faad_qmfs_v[2];
+#endif
 
 typedef struct
 {
@@ -168,14 +179,13 @@ typedef struct
 
     uint8_t id_aac;
     qmfa_info qmfa[2] MEM_ALIGN_ATTR;
+    qmfs_info qmfs[2] MEM_ALIGN_ATTR;
+
 #ifdef FAAD_SBR_LOWMEM
-    qmfs_info *qmfs; /* [2], allocated apart: smaller blocks fit the heaps */
     /* the QMF matrix of a channel is in sbr_frame_matrix() while it is
        processed; its last T_HFGEN slots are kept for the next frame */
     qmf_t Xsbr_prev[2][MAX_NTSRHFG - MAX_NTSR /* T_HFGEN */][64] MEM_ALIGN_ATTR;
 #else
-    qmfs_info qmfs[2] MEM_ALIGN_ATTR;
-
     qmf_t Xsbr[2][MAX_NTSRHFG][64] MEM_ALIGN_ATTR;
 #endif
 

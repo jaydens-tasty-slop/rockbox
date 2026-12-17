@@ -31,6 +31,9 @@
 #include "settings.h"
 #include "debug.h"
 #include "viewport.h"
+#ifdef HAVE_SKIN_FX
+#include "rounded.h"
+#endif
 #include "debug.h"
 
 #ifdef HAVE_REMOTE_LCD
@@ -40,7 +43,16 @@
 #endif
 
 
+#if defined(HAVE_SKIN_FX) && defined(HAVE_LCD_COLOR)
+#define ROUNDED_SELECTOR    /* the colour bar drawn rounded */
+static int style_line(struct screen *display, int x, int y, struct line_desc *line);
+static bool rounded_bar(struct screen *display, int x, int y, int bar_height,
+                        unsigned colour);
+static void rounded_cap(struct screen *display, int y, int bar_height,
+                        unsigned colour);
+#else
 static void style_line(struct screen *display, int x, int y, struct line_desc *line);
+#endif
 
 static void put_text(struct screen *display, int x, int y, struct line_desc *line,
                       const char *text, bool prevent_scroll, int text_skip_pixels);
@@ -88,8 +100,16 @@ static void scroller(struct scrollinfo *s, struct screen *display)
     }
     else
     {
+#ifdef ROUNDED_SELECTOR
+        int y = s->y - (line->desc.height/2 - display->getcharheight()/2);
+        int rounded = style_line(display, s->x, y, &line->desc);
+        put_text(display, s->x, s->y, &line->desc, s->line, true, s->offset);
+        if (rounded)
+            rounded_cap(display, y, rounded, line->desc.line_color);
+#else
         style_line(display, s->x, s->y - (line->desc.height/2 - display->getcharheight()/2), &line->desc);
         put_text(display, s->x, s->y, &line->desc, s->line, true, s->offset);
+#endif
     }
 }
 
@@ -124,6 +144,20 @@ static void put_icon(struct screen *display, int x, int y,
         drmode = DRMODE_SOLID | DRMODE_INVERSEVID;
 
     display->set_drawmode(drmode);
+#ifdef HAVE_SKIN_FX
+    if (global_settings.icon_tint && display->depth > 1)
+    {
+        /* the foreground is the line's text colour here: keep it on the
+         * selector, use the tint colour elsewhere */
+        unsigned fg = display->get_foreground();
+        bool selected = line->style & (STYLE_INVERT|STYLE_COLORBAR|STYLE_GRADIENT);
+        if (!selected)
+            display->set_foreground(global_settings.icon_tint_color);
+        screen_put_iconxy_tinted(display, x, y, icon);
+        display->set_foreground(fg);
+        return;
+    }
+#endif
     screen_put_iconxy(display, x, y, icon);
 }
 
@@ -292,8 +326,99 @@ next:
     }
 }
 
+#ifdef ROUNDED_SELECTOR
+/* the colour bar's inset from the list's sides, and a quarter of that from
+ * the row's edges */
+static int bar_inset(int width)
+{
+    return MIN(MAX(global_settings.selector_inset, 0), width / 4);
+}
+
+static int bar_vinset(int inset, int bar_height)
+{
+    return MIN(inset / 4, bar_height / 8);
+}
+
+/* the colour bar as a rounded rectangle, inset (bar_inset()), optionally
+ * outlined (Breeze). The scroller redraws from the text's x: clip there, so
+ * the icon and the left corners stay. */
+static bool rounded_bar(struct screen *display, int x, int y, int bar_height,
+                        unsigned colour)
+{
+    struct viewport *vp = display->set_viewport_ex(NULL, 0);
+    struct viewport clip;
+    int width = vp->width;
+    int inset = bar_inset(width);
+    int vinset = bar_vinset(inset, bar_height);
+    int r = global_settings.selector_radius;
+
+    display->set_viewport_ex(vp, 0);
+    if (display->screen_type != SCREEN_MAIN || r <= 0 || x >= width)
+        return false;
+    clip = *vp;
+    clip.x += x;
+    clip.width -= x;
+    display->set_viewport_ex(&clip, 0);
+    int bx = inset - x, by = y + vinset;
+    int bw = width - 2 * inset, bh = bar_height - 2 * vinset;
+    int ol = MIN(MAX(global_settings.selector_outline, 0), bh / 4);
+    if (ol > 0)
+    {
+        fill_rounded_rect(&clip, bx, by, bw, bh, r,
+                          global_settings.selector_outline_color, true);
+        fill_rounded_rect(&clip, bx + ol, by + ol, bw - 2 * ol, bh - 2 * ol,
+                          MAX(0, r - ol), colour, false);
+    }
+    else
+        fill_rounded_rect(&clip, bx, by, bw, bh, r, colour, true);
+    display->set_viewport_ex(vp, 0);
+    display->set_drawmode(DRMODE_FG);
+    return true;
+}
+
+/* the bar's right end again, over text that ran into its curve */
+static void rounded_cap(struct screen *display, int y, int bar_height,
+                        unsigned colour)
+{
+    int width = display->getwidth();
+    int inset = bar_inset(width);
+    /* as the bar draws it: a large setting is clamped to the bar */
+    int r = rounded_radius(global_settings.selector_radius, width - 2 * inset,
+                           bar_height - 2 * bar_vinset(inset, bar_height));
+
+    /* text also ran on past the bar, into the inset: clear it to what's
+     * behind (the backdrop where there is one) */
+    display->set_drawmode(DRMODE_SOLID | DRMODE_INVERSEVID);
+    display->fillrect(width - inset, y, inset, bar_height);
+    rounded_bar(display, width - inset - MAX(r / 2, 4), y, bar_height, colour);
+}
+
+/* where a line's text starts when nothing (icon, cursor) comes before it:
+ * clear of the rounded bar's inset and left end, as rounded_cap() keeps
+ * the right one. 0 without a rounded bar. */
+int line_text_indent(struct screen *display, int height)
+{
+    int width = display->getwidth();
+    int inset = bar_inset(width);
+    if (global_settings.selector_radius <= 0)
+        return 0;
+    if (height <= 0)
+        height = display->getcharheight();
+    int r = rounded_radius(global_settings.selector_radius, width - 2 * inset,
+                           height - 2 * bar_vinset(inset, height));
+    return inset + MAX(r / 2, 4);
+}
+#endif
+
+#ifdef ROUNDED_SELECTOR
+/* returns the bar's height when it was drawn rounded (the text's caller
+ * then redraws its right end), else 0 */
+static int style_line(struct screen *display,
+                      int x, int y, struct line_desc *line)
+#else
 static void style_line(struct screen *display,
                        int x, int y, struct line_desc *line)
+#endif
 {
     int style = line->style;
     int width = display->getwidth();
@@ -344,6 +469,13 @@ static void style_line(struct screen *display,
                                             height*line->line);
             break;
         case STYLE_COLORBAR:
+#ifdef ROUNDED_SELECTOR
+            if (rounded_bar(display, x, y, bar_height, line->line_color))
+            {
+                display->set_foreground(line->text_color);
+                return bar_height;
+            }
+#endif
             /*display->set_drawmode(DRMODE_FG);*/
             display->set_foreground(line->line_color);
             /*display->fillrect(x, y, width - x, bar_height);*/
@@ -376,6 +508,9 @@ static void style_line(struct screen *display,
             display->set_foreground(line->text_color);
     }
 #endif
+#ifdef ROUNDED_SELECTOR
+    return 0;
+#endif
 }
 
 void vput_line(struct screen *display,
@@ -391,8 +526,15 @@ void vput_line(struct screen *display,
         bg = display->get_background();
     }
 #endif
+#ifdef ROUNDED_SELECTOR
+    int rounded = style_line(display, x, y, line);
+    print_line(display, x, y, line, fmt, ap);
+    if (rounded)
+        rounded_cap(display, y, rounded, line->line_color);
+#else
     style_line(display, x, y, line);
     print_line(display, x, y, line, fmt, ap);
+#endif
 #if (LCD_DEPTH > 1 || (defined(LCD_REMOTE_DEPTH) && LCD_REMOTE_DEPTH > 1))
     if (display->depth > 1 && line->style > STYLE_INVERT)
     {

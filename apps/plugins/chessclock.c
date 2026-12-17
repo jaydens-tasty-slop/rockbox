@@ -194,6 +194,16 @@
 #define CHC_SETTINGS_DEC    BUTTON_VOL_DOWN
 #define CHC_SETTINGS_CANCEL BUTTON_POWER
 
+#elif CONFIG_KEYPAD == TS28_PAD
+/* As the VX747's, with Back for its Power, and reset on the touch grid's
+ * top left (below): its volume keys share one resistor ladder, so both at
+ * once read as Vol- */
+#define CHC_QUIT            BUTTON_BACK
+#define CHC_MENU            BUTTON_MENU
+#define CHC_SETTINGS_INC    BUTTON_VOL_UP
+#define CHC_SETTINGS_DEC    BUTTON_VOL_DOWN
+#define CHC_SETTINGS_CANCEL BUTTON_BACK
+
 #elif CONFIG_KEYPAD == ONDAVX777_PAD
 #define CHC_QUIT            BUTTON_POWER
 #define CHC_SETTINGS_CANCEL BUTTON_POWER
@@ -344,16 +354,6 @@
 #define CHC_SETTINGS_OK     BUTTON_PLAY
 #define CHC_SETTINGS_CANCEL BUTTON_POWER
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define CHC_QUIT            BUTTON_POWER
-#define CHC_STARTSTOP       BUTTON_PLAY
-#define CHC_RESET           BUTTON_OPTION
-#define CHC_MENU            BUTTON_HOME
-#define CHC_SETTINGS_INC    BUTTON_NEXT
-#define CHC_SETTINGS_DEC    BUTTON_PREV
-#define CHC_SETTINGS_OK     BUTTON_PLAY
-#define CHC_SETTINGS_CANCEL BUTTON_POWER
-
 #elif (CONFIG_KEYPAD == IHIFI_770_PAD) || (CONFIG_KEYPAD == IHIFI_800_PAD)
 #define CHC_QUIT            BUTTON_POWER
 #define CHC_STARTSTOP       BUTTON_PLAY
@@ -436,6 +436,16 @@
 #define CHC_SETTINGS_DEC    BUTTON_DOWN
 #define CHC_SETTINGS_OK     (BUTTON_SELECT|BUTTON_REL)
 #define CHC_SETTINGS_CANCEL BUTTON_LEFT
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define CHC_QUIT            BUTTON_BACK
+#define CHC_STARTSTOP       BUTTON_SELECT
+#define CHC_RESET           BUTTON_USER
+#define CHC_MENU            BUTTON_MENU
+#define CHC_SETTINGS_INC    BUTTON_UP
+#define CHC_SETTINGS_DEC    BUTTON_DOWN
+#define CHC_SETTINGS_OK     BUTTON_SELECT
+#define CHC_SETTINGS_CANCEL BUTTON_BACK
 
 #else
 #error No keymap defined!

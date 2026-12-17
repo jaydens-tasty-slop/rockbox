@@ -48,6 +48,9 @@
 #include "wps.h"
 #include "skin_buffer.h"
 #include "disk.h"
+#ifdef HAVE_TOUCH_GESTURES
+#include "transition.h"
+#endif
 
 static const struct browse_folder_info config = {ROCKBOX_DIR, SHOW_CFG};
 static int show_info(void);
@@ -73,6 +76,9 @@ static int reset_settings(void)
     {
         case YESNO_YES:
             settings_reset();
+#ifdef DEFAULT_THEME
+            settings_load_default_theme();
+#endif
             settings_save();
             settings_apply(true);
             settings_apply_skins();
@@ -90,7 +96,7 @@ static int write_settings_file(void* param)
     return settings_save_config((intptr_t)param);
 }
 
-MENUITEM_FUNCTION_W_PARAM(browse_configs, 0, ID2P(LANG_CUSTOM_CFG),
+MENUITEM_FUNCTION_W_PARAM(browse_configs, BROWSE_FOLDER_FLAGS, ID2P(LANG_CUSTOM_CFG),
                           browse_folder, (void*)&config, NULL, Icon_NOICON);
 MENUITEM_FUNCTION_W_PARAM(save_settings_item, 0, ID2P(LANG_SAVE_SETTINGS),
                           write_settings_file, (void*)SETTINGS_SAVE_ALL,
@@ -113,19 +119,33 @@ MAKE_MENU(manage_settings, ID2P(LANG_MANAGE_MENU), NULL, Icon_Config,
 /***********************************/
 /*      INFO MENU                  */
 
+/* A viewer an Info item runs; an error shows the Info screen. False after
+ * Home there (PLUGIN_GOTO_ROOT): the menus unwind */
+static bool show_viewer(const char *plugin, const char *file)
+{
+    int ret = plugin_load(plugin, file);
+#ifdef HAVE_TOUCH_GESTURES
+    if (ret == PLUGIN_GOTO_ROOT)
+    {
+        transition_ask_home();
+        return false;
+    }
+#endif
+    if (ret != PLUGIN_OK)
+        show_info();
+    return true;
+}
+
 static int show_credits(void)
 {
-    if (plugin_load(VIEWERS_DIR "/credits.rock", NULL) != PLUGIN_OK)
-        show_info();
+    show_viewer(VIEWERS_DIR "/credits.rock", NULL);
     return 0;
 }
 
 static int show_legal(void)
 {
-    if (plugin_load(VIEWERS_DIR "/text_viewer.rock", ROCKBOX_DIR "/docs/COPYING.txt") != PLUGIN_OK)
-        show_info();
-    if (plugin_load(VIEWERS_DIR "/text_viewer.rock", ROCKBOX_DIR "/docs/LICENSES.txt") != PLUGIN_OK)
-        show_info();
+    if (show_viewer(VIEWERS_DIR "/text_viewer.rock", ROCKBOX_DIR "/docs/COPYING.txt"))
+        show_viewer(VIEWERS_DIR "/text_viewer.rock", ROCKBOX_DIR "/docs/LICENSES.txt");
     return 0;
 }
 

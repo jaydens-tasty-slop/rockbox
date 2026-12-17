@@ -183,6 +183,9 @@ struct mpeg_settings settings;
 #elif CONFIG_KEYPAD == ONDAVX747_PAD
 #define MPEG_START_TIME_EXIT        BUTTON_POWER
 
+#elif CONFIG_KEYPAD == TS28_PAD
+#define MPEG_START_TIME_EXIT        BUTTON_BACK
+
 #elif CONFIG_KEYPAD == ONDAVX777_PAD
 #define MPEG_START_TIME_EXIT        BUTTON_POWER
 
@@ -308,16 +311,6 @@ struct mpeg_settings settings;
 #define MPEG_START_TIME_RIGHT2      BUTTON_VOL_DOWN
 #define MPEG_START_TIME_EXIT        BUTTON_POWER
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define MPEG_START_TIME_SELECT      BUTTON_PLAY
-#define MPEG_START_TIME_LEFT        BUTTON_PREV
-#define MPEG_START_TIME_RIGHT       BUTTON_NEXT
-#define MPEG_START_TIME_UP          BUTTON_HOME
-#define MPEG_START_TIME_DOWN        BUTTON_OPTION
-#define MPEG_START_TIME_LEFT2       BUTTON_VOL_UP
-#define MPEG_START_TIME_RIGHT2      BUTTON_VOL_DOWN
-#define MPEG_START_TIME_EXIT        BUTTON_POWER
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD
 #define MPEG_START_TIME_SELECT      BUTTON_PLAY
 #define MPEG_START_TIME_LEFT        BUTTON_HOME
@@ -380,6 +373,22 @@ struct mpeg_settings settings;
 #define MPEG_START_TIME_UP          BUTTON_UP
 #define MPEG_START_TIME_DOWN        BUTTON_DOWN
 #define MPEG_START_TIME_EXIT        BUTTON_B
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define MPEG_START_TIME_SELECT      BUTTON_SELECT
+#define MPEG_START_TIME_LEFT        BUTTON_LEFT
+#define MPEG_START_TIME_RIGHT       BUTTON_RIGHT
+#define MPEG_START_TIME_UP          BUTTON_UP
+#define MPEG_START_TIME_DOWN        BUTTON_DOWN
+#define MPEG_START_TIME_EXIT        BUTTON_BACK
+
+#elif defined(TS17_LARK)
+#define MPEG_START_TIME_SELECT      BUTTON_SELECT
+#define MPEG_START_TIME_LEFT        BUTTON_LEFT
+#define MPEG_START_TIME_RIGHT       BUTTON_RIGHT
+#define MPEG_START_TIME_UP          BUTTON_UP
+#define MPEG_START_TIME_DOWN        BUTTON_DOWN
+#define MPEG_START_TIME_EXIT        BUTTON_POWER
 
 #else
 #error No keymap defined!
@@ -454,7 +463,7 @@ static const struct opt_items globaloff[2] = {
     { STR(LANG_USE_SOUND_SETTING) },
 };
 
-static void mpeg_settings(void);
+static bool mpeg_settings(void);
 static bool mpeg_set_option(const char* string,
                             void* variable,
                             enum optiontype type,
@@ -1027,6 +1036,23 @@ static int get_start_time(uint32_t duration)
     return button;
 }
 
+/* The menus, with the theme on touch gestures' targets: its edges are the
+ * core's, as in its own menus (Back, and Home: GO_TO_ROOT, which also
+ * leaves the menus this one is in) */
+static int mpeg_do_menu(const struct menu_item_ex *menu, int *selected)
+{
+#ifdef HAVE_TOUCH_GESTURES
+    FOR_NB_SCREENS(i)
+        rb->viewportmanager_theme_enable(i, true, NULL);
+#endif
+    int result = rb->do_menu(menu, selected, NULL, false);
+#ifdef HAVE_TOUCH_GESTURES
+    FOR_NB_SCREENS(i)
+        rb->viewportmanager_theme_undo(i, false);
+#endif
+    return result;
+}
+
 static int show_start_menu(uint32_t duration)
 {
     int selected = 0;
@@ -1045,7 +1071,7 @@ static int show_start_menu(uint32_t duration)
     while (!menu_quit)
     {
         mpeg_sysevent_clear();
-        result = rb->do_menu(&menu, &selected, NULL, false);
+        result = mpeg_do_menu(&menu, &selected);
 
         switch (result)
         {
@@ -1072,8 +1098,22 @@ static int show_start_menu(uint32_t duration)
             break;
 
         case MPEG_START_SETTINGS:
+#ifdef HAVE_TOUCH_GESTURES
+            if (mpeg_settings()) {
+                result = MPEG_START_HOME;
+                menu_quit = true;
+            }
+#else
             mpeg_settings();
+#endif
             break;
+
+#ifdef HAVE_TOUCH_GESTURES
+        case GO_TO_ROOT:            /* the Home stroke (mpeg_do_menu()) */
+            result = MPEG_START_HOME;
+            menu_quit = true;
+            break;
+#endif
 
         default:
             result = MPEG_START_QUIT;
@@ -1126,12 +1166,17 @@ int mpeg_menu(void)
 
     mpeg_sysevent_clear();
 
-    result = rb->do_menu(&menu, NULL, NULL, false);
+    result = mpeg_do_menu(&menu, NULL);
 
     switch (result)
     {
     case MPEG_MENU_SETTINGS:
+#ifdef HAVE_TOUCH_GESTURES
+        if (mpeg_settings())
+            result = MPEG_MENU_HOME;
+#else
         mpeg_settings();
+#endif
         break;
 
     case MPEG_MENU_RESUME:
@@ -1139,6 +1184,12 @@ int mpeg_menu(void)
 
     case MPEG_MENU_QUIT:
         break;
+
+#ifdef HAVE_TOUCH_GESTURES
+    case GO_TO_ROOT:                /* the Home stroke (mpeg_do_menu()) */
+        result = MPEG_MENU_HOME;
+        break;
+#endif
 
     default:
         break;
@@ -1173,7 +1224,7 @@ static void display_options(void)
     while (!menu_quit)
     {
         mpeg_sysevent_clear();
-        result = rb->do_menu(&menu, &selected, NULL, false);
+        result = mpeg_do_menu(&menu, &selected);
 
         switch (result)
         {
@@ -1245,7 +1296,7 @@ static void audio_options(void)
     while (!menu_quit)
     {
         mpeg_sysevent_clear();
-        result = rb->do_menu(&menu, &selected, NULL, false);
+        result = mpeg_do_menu(&menu, &selected);
 
         switch (result)
         {
@@ -1313,7 +1364,9 @@ static void clear_resume_count(void)
                     SETTINGS_VERSION);
 }
 
-static void mpeg_settings(void)
+/* True if left by the Home stroke (mpeg_do_menu()), here or in a submenu
+ * (that leaves this one's next do_menu() at once too) */
+static bool mpeg_settings(void)
 {
     int selected = 0;
     int result;
@@ -1332,7 +1385,7 @@ static void mpeg_settings(void)
     {
         mpeg_sysevent_clear();
 
-        result = rb->do_menu(&menu, &selected, NULL, false);
+        result = mpeg_do_menu(&menu, &selected);
 
         switch (result)
         {
@@ -1365,6 +1418,11 @@ static void mpeg_settings(void)
         if (mpeg_sysevent() != 0)
             menu_quit = true;
     }
+#ifdef HAVE_TOUCH_GESTURES
+    return result == GO_TO_ROOT;
+#else
+    return false;
+#endif
 }
 
 void init_settings(const char* filename)

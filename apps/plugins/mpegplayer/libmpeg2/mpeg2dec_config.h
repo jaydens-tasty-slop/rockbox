@@ -3,6 +3,12 @@
 
 #define ATTRIBUTE_ALIGNED_MAX 16
 
+/* The Lark players' plugins share ~2.5 MB of PSRAM: a coded picture up to 256 KB
+ * leaves mpegplayer room for its disk buffer (mpegplayer.h) */
+#if (defined(TS17_LARK) || defined(TS28_LARK)) && !defined(MPEG2_CHUNK_SIZE) /* no config.h here */
+#define MPEG2_CHUNK_SIZE (256*1024)
+#endif
+
 #ifdef HAVE_LCD_COLOR
 #define MPEG2_COLOR 1
 #define MPEG2_COMPONENTS 3

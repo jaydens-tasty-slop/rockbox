@@ -27,6 +27,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <limits.h>
+#include <string.h>
 #include "inttypes.h"
 #include "config.h"
 #include "rbpaths.h"
@@ -76,8 +77,17 @@
 #endif
 #include "wps.h"
 #include "skin_engine/skin_engine.h"
+#ifdef HAVE_USB_SETTINGS_RELOAD
+#include "dir.h"
+#ifdef HAVE_DEVLOG
+#include "dev_shell.h"
+#endif
+#endif
 #include "viewport.h"
 #include "statusbar-skinned.h"
+#ifdef HAVE_UI_TRANSITIONS
+#include "transition.h"
+#endif
 #include "bootchart.h"
 #include "scroll_engine.h"
 #ifdef HAVE_GENERAL_PURPOSE_LED
@@ -196,6 +206,81 @@ static bool settings_crc_changed(void)
 }
 
 /** Reading from a config file **/
+#ifdef DEFAULT_THEME
+/* The target's own theme rather than the built-in look, where a player
+ * starts afresh: a first boot (no config.cfg) and after a settings reset.
+ * A theme's .cfg is settings, as config.cfg is; once a setting changes,
+ * config.cfg keeps the theme with the rest. Not in settings_reset(): it
+ * also runs before config.cfg loads, which leaves out settings at their
+ * built-in values, and the theme's would take their place */
+void settings_load_default_theme(void)
+{
+    settings_load_config(THEME_DIR "/" DEFAULT_THEME ".cfg", false);
+}
+#endif
+
+#ifdef HAVE_USB_SETTINGS_RELOAD
+/* config.cfg and the .new a write leaves for the next boot (settings_load()
+ * renames it in), as size and time; size -1: absent */
+struct config_stamp
+{
+    long size;
+    time_t mtime;
+};
+static struct config_stamp config_stamps[2];
+
+static void config_stamp(struct config_stamp stamps[2])
+{
+    const char *names[2] = { strrchr(CONFIGFILE, '/') + 1,
+                             strrchr(CONFIGFILE_TEMP, '/') + 1 };
+    for (int i = 0; i < 2; i++)
+        stamps[i] = (struct config_stamp){ -1, 0 };
+    DIR *dir = opendir(ROCKBOX_DIR);
+    if (!dir)
+        return;
+    struct dirent *entry;
+    while ((entry = readdir(dir)))
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            if (strcasecmp(entry->d_name, names[i]))
+                continue;
+            struct dirinfo info = dir_get_info(dir, entry);
+            stamps[i] = (struct config_stamp){ info.size, info.mtime };
+        }
+    }
+    closedir(dir);
+}
+
+void settings_usb_connected(void)
+{
+    config_stamp(config_stamps);
+}
+
+/* A PC that changed config.cfg (an installer resetting a theme's keys, a
+ * hand edit) gets its settings now, as at boot: else the ones in memory
+ * stay, and the next settings change writes them back over its edit. Not
+ * in a plugin, whose buffers the fonts and skins may share */
+void settings_usb_disconnected(void)
+{
+    struct config_stamp now[2];
+    config_stamp(now);
+    bool changed = false;
+    for (int i = 0; i < 2; i++)
+        changed |= now[i].size != config_stamps[i].size ||
+                   now[i].mtime != config_stamps[i].mtime;
+    if (!changed || in_plugin_activity())
+        return;
+    settings_reset();
+    settings_load();
+#ifdef HAVE_DEVLOG
+    dev_settings_loaded();      /* the run's overrides, as main() */
+#endif
+    settings_apply(true);
+    settings_apply_skins();
+}
+#endif /* HAVE_USB_SETTINGS_RELOAD */
+
 /*
  * load settings from disk
  */
@@ -208,6 +293,10 @@ void settings_load(void)
     rename_temp_file(RESUMEFILE_TEMP, RESUMEFILE, RESUMEFILE".old");
     rename_temp_file(CONFIGFILE_TEMP, CONFIGFILE, CONFIGFILE".old");
 
+#ifdef DEFAULT_THEME
+    if (!file_exists(CONFIGFILE))   /* a first boot */
+        settings_load_default_theme();
+#endif
     settings_load_config(CONFIGFILE, false); /* load user_settings items */
     settings_load_config(RESUMEFILE, false); /* load system_status items */
 
@@ -329,7 +418,17 @@ bool string_to_cfg(const char *name, char* value, bool *theme_changed)
 #endif
             if (setting_get_cfgvals(setting) == NULL)
             {
-                *(int*)setting->setting = atoi(value);
+                int v = atoi(value);
+                /* A hand-edited .cfg isn't trusted: callers divide and loop
+                 * on these. Some ranges are declared high to low. */
+                if (flags & F_INT_SETTING)
+                {
+                    const struct int_setting *info = setting->int_setting;
+                    int lo = MIN(info->min, info->max);
+                    int hi = MAX(info->min, info->max);
+                    v = MIN(MAX(v, lo), hi);
+                }
+                *(int*)setting->setting = v;
                 logf("Val: %s\r\n",value);
             }
             else
@@ -380,11 +479,11 @@ bool string_to_cfg(const char *name, char* value, bool *theme_changed)
     case F_T_BOOL:
     {
         int temp;
-        if (cfg_string_to_int(setting, &temp, value))
-        {
-            *(bool*)setting->setting = !!temp;
-            logf("Val: %s\r\n", value);
-        }
+        /* An unparsed value leaves the setting alone, and temp unset. */
+        if (!cfg_string_to_int(setting, &temp, value))
+            return false;
+        *(bool*)setting->setting = !!temp;
+        logf("Val: %s\r\n", value);
         if (setting->bool_setting->option_callback)
         {
             setting->bool_setting->option_callback(!!temp);
@@ -416,6 +515,29 @@ bool settings_load_config(const char* file, bool apply)
     fd = open_utf8(file, O_RDONLY);
     if (fd < 0)
         return false;
+
+    /* if this config is inside the themes dir,
+     * reset all settings to avoid keeping
+     * settings from previous theme cfg */
+    if (apply && strstr(file, THEME_DIR))
+    {
+        for (int i = 0; i < nb_settings; i++)
+        {
+            if (!(settings[i].flags & F_THEMESETTING))
+                continue;
+            else if (settings[i].flags & F_THEMERESET)
+            {
+                if ((settings[i].flags & F_T_MASK) == F_T_CHARPTR ||
+                    (settings[i].flags & F_T_MASK) == F_T_UCHARPTR)
+                {
+                    ((char *) settings[i].setting)[0] = '-';
+                    ((char *) settings[i].setting)[1] = '\0';
+                }
+            }
+            else
+                reset_setting(&settings[i], settings[i].setting);
+        }
+    }
 
     while (read_line(fd, line, sizeof line) > 0)
     {
@@ -1163,6 +1285,9 @@ void settings_apply(bool read_disk)
 #ifdef HAVE_TOUCHSCREEN
     touchscreen_set_mode(global_settings.touch_mode);
     memcpy(&calibration_parameters, &global_settings.ts_calibration_data, sizeof(struct touchscreen_parameter));
+#endif
+#ifdef HAVE_UI_TRANSITIONS
+    transition_set_style(global_settings.ui_transition);
 #endif
 
 #if !defined(SIMULATOR) && !defined(USB_NONE) && (defined(HAVE_USB_ADB) || defined(HAVE_USB_POWER))

@@ -29,6 +29,7 @@
 #include "lcd.h"
 #include "language.h" /* is_lang_rtl() */
 #include "iap-usb.h"
+#include "rbpaths.h"
 
 #ifdef HAVE_DIRCACHE
 #include "dircache.h"
@@ -50,6 +51,9 @@
 #include "settings.h"
 #include "storage.h"
 #include "ata_idle_notify.h"
+#ifdef HAVE_RTC_STATE_FILE
+#include "rtc.h"
+#endif
 #include "kernel.h"
 #include "power.h"
 #include "powermgmt.h"
@@ -353,6 +357,9 @@ static void system_flush(void)
     playlist_shutdown();
     tree_flush();
     open_plugin_cache_flush();
+#ifdef HAVE_RTC_STATE_FILE
+    rtc_save_state();
+#endif
     call_storage_idle_notifys(true); /*doesnt work on usb and shutdown from ata thread */
 }
 
@@ -367,10 +374,7 @@ static bool clean_shutdown(enum shutdown_type sd_type,
     long msg_id = -1;
 
     if (!global_settings.show_shutdown_message && get_sleep_timer_active())
-    {
-        talk_force_shutup();
         talk_disable(true);
-    }
 
     status_save(true);
 
@@ -682,6 +686,9 @@ long default_event_handler_ex(long event, void (*callback)(void *), void *parame
             check_bootfile(false); /* gets initial size */
 #endif
 #endif
+#ifdef HAVE_USB_SETTINGS_RELOAD
+            settings_usb_connected();
+#endif
             gui_usb_screen_run(false, seqnum);
 #ifdef BOOTFILE
 #if !defined(USB_NONE) && !defined(USB_HANDLED_BY_OF)
@@ -689,6 +696,9 @@ long default_event_handler_ex(long event, void (*callback)(void *), void *parame
 #endif
 #endif
             system_restore();
+#ifdef HAVE_USB_SETTINGS_RELOAD
+            settings_usb_disconnected();
+#endif
             return SYS_USB_CONNECTED;
         }
 
@@ -1893,6 +1903,28 @@ void pop_current_activity_without_refresh(void)
 {
     pop_current_activity_refresh(false);
 }
+
+#if defined(HAVE_TOUCH_GESTURES) || defined(HAVE_USB_SETTINGS_RELOAD)
+static inline bool activity_on_stack(enum current_activity screen)
+{
+    for (int i = 0; i < current_activity_top; i++)
+        if (current_activity[i] == screen)
+            return true;
+    return false;
+}
+
+bool in_plugin_activity(void)
+{
+    return activity_on_stack(ACTIVITY_PLUGIN);
+}
+
+#ifdef HAVE_TOUCH_GESTURES
+bool in_activity(enum current_activity screen)
+{
+    return activity_on_stack(screen);
+}
+#endif
+#endif
 
 enum current_activity get_current_activity(void)
 {

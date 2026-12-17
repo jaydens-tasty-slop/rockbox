@@ -23,6 +23,9 @@
 #include "config.h"
 #include "core_alloc_top.h"
 #include "bt_sbc.h"
+#ifdef __ARM_FEATURE_SIMD32
+#include <arm_acle.h>
+#endif
 
 /* Frame header: syncword; sampling frequency << 6 | (blocks / 4 - 1) << 4 |
  * channel mode << 2 | allocation method << 1 | (subbands == 8); bitpool;
@@ -88,13 +91,15 @@ static const int8_t sbc_offset8[4][8] ICONST_ATTR = {
  * prototype part is multiplied by a factor C0..C7 and the matching cosine
  * coefficients are divided by it, for precision. */
 #define PROTO_SCALE         16
+/* The tables' pairs are read as one word where SMLAD is used */
+#define SBC_PAIRS           __attribute__((aligned(4)))
 #define F_PROTO(x)          ((int32_t)(((x) * 2) * 32768.0 + 0.5))
 #define F_COS(x)            ((int32_t)((x) * 32768.0 + 0.5))
 
 /* Each table holds the reordered "proto" part followed by the reordered
  * "cos" part. Due to non-symmetrical reordering, separate tables for "even"
  * and "odd" blocks are needed. */
-static const int16_t analysis_consts4_even[40 + 16] = {
+static const int16_t analysis_consts4_even[40 + 16] SBC_PAIRS = {
 #define C0 1.0932568993
 #define C1 1.3056875580
 #define C2 1.3056875580
@@ -139,7 +144,7 @@ static const int16_t analysis_consts4_even[40 + 16] = {
 #undef C3
 };
 
-static const int16_t analysis_consts4_odd[40 + 16] = {
+static const int16_t analysis_consts4_odd[40 + 16] SBC_PAIRS = {
 #define C0 1.3056875580
 #define C1 1.6772280856
 #define C2 1.0932568993
@@ -184,7 +189,7 @@ static const int16_t analysis_consts4_odd[40 + 16] = {
 #undef C3
 };
 
-static const int16_t analysis_consts8_even[80 + 64] ICONST_ATTR = {
+static const int16_t analysis_consts8_even[80 + 64] ICONST_ATTR SBC_PAIRS = {
 #define C0 2.7906148894
 #define C1 2.4270044280
 #define C2 2.8015616024
@@ -281,7 +286,7 @@ static const int16_t analysis_consts8_even[80 + 64] ICONST_ATTR = {
 #undef C7
 };
 
-static const int16_t analysis_consts8_odd[80 + 64] ICONST_ATTR = {
+static const int16_t analysis_consts8_odd[80 + 64] ICONST_ATTR SBC_PAIRS = {
 #define C0 2.5377944043
 #define C1 2.4270044280
 #define C2 2.8015616024
@@ -426,6 +431,17 @@ static void ICODE_ATTR sbc_input(struct sbc_enc *e, const int16_t *pcm)
     e->position = position;
 }
 
+#ifdef __ARM_FEATURE_SIMD32
+/* Two adjacent int16 as one SMLAD operand, one word load. The filter reads
+ * pairs at even indexes of X (its positions stay even) and of the tables
+ * (SBC_PAIRS), so the word is aligned. */
+typedef int16x2_t __attribute__((may_alias)) sbc_pair_t;
+static inline int16x2_t sbc_pair(const int16_t *p)
+{
+    return *(const sbc_pair_t *)p;
+}
+#endif
+
 /* Polyphase analysis filter for one block: 10 * sb reordered input samples
  * to sb subband samples. The Q15 cosine table matches SCALE_OUT_BITS, so
  * the transform output needs no final shift. */
@@ -433,12 +449,33 @@ static void ICODE_ATTR sbc_analyze_block(const int16_t *in, int32_t *out,
                               const int16_t *consts, int sb)
 {
     int32_t t1[8];
-    int16_t t2[8];
     int i, j, hop;
 
     /* low pass polyphase filter, with rounding */
     for (i = 0; i < sb; i++)
         t1[i] = 1 << (PROTO_SCALE - 1);
+#ifdef __ARM_FEATURE_SIMD32
+    /* The same sums as the C below, two products per SMLAD; both wrap at
+     * 32 bits, so the output is the same bit for bit. */
+    int16x2_t t2[4];
+    for (hop = 0; hop < 10 * sb; hop += 2 * sb)
+        for (i = 0; i < sb; i++)
+            t1[i] = __smlad(sbc_pair(in + hop + 2 * i),
+                            sbc_pair(consts + hop + 2 * i), t1[i]);
+    for (i = 0; i < sb / 2; i++)
+        t2[i] = (uint16_t)(t1[2 * i] >> PROTO_SCALE) |
+                (uint32_t)(t1[2 * i + 1] >> PROTO_SCALE) << 16;
+
+    /* cosine transform */
+    consts += 10 * sb;
+    for (i = 0; i < sb; i++) {
+        int32_t s = 0;
+        for (j = 0; j < sb / 2; j++)
+            s = __smlad(t2[j], sbc_pair(consts + 2 * sb * j + 2 * i), s);
+        out[i] = s;
+    }
+#else
+    int16_t t2[8];
     for (hop = 0; hop < 10 * sb; hop += 2 * sb)
         for (i = 0; i < 2 * sb; i += 2)
             t1[i / 2] += in[hop + i] * consts[hop + i] +
@@ -455,6 +492,7 @@ static void ICODE_ATTR sbc_analyze_block(const int16_t *in, int32_t *out,
                  t2[j + 1] * consts[j * sb + 2 * i + 1];
         out[i] = s;
     }
+#endif
 }
 
 /* Subband samples of one frame, from the newest X samples. */

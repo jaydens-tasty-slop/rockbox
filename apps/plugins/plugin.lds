@@ -123,6 +123,10 @@ OUTPUT_FORMAT(elf64-x86-64)
 #define DRAMORIG X1000_DRAM_BASE
 #define DRAMSIZE (X1000_DRAM_SIZE - PLUGIN_BUFFER_SIZE - CODEC_SIZE)
 
+#elif CONFIG_CPU == X1600
+#define DRAMORIG X1600_DRAM_BASE
+#define DRAMSIZE (X1600_DRAM_SIZE - PLUGIN_BUFFER_SIZE - CODEC_SIZE)
+
 #elif CONFIG_CPU == RK27XX
 #define DRAMORIG 0x60000000
 #define DRAMSIZE (MEMORYSIZE * 0x100000) - PLUGIN_BUFFER_SIZE - CODEC_SIZE
@@ -146,6 +150,11 @@ OUTPUT_FORMAT(elf64-x86-64)
 #define DRAMSIZE (SL6801_MODULE_BASE - DRAMORIG)
 #define CODEC_ORIGIN SL6801_MODULE_BASE
 #define PLUGIN_ORIGIN SL6801_MODULE_BASE
+
+#elif CONFIG_CPU == LARK
+/* Codec and plugin buffers at the top of PSRAM (firmware/target/arm/lark/app.lds) */
+#define DRAMORIG LARK_PSRAM_BASE
+#define DRAMSIZE (LARK_PSRAM_SIZE - PLUGIN_BUFFER_SIZE - CODEC_SIZE)
 
 #else
 # error "DRAM/IRAM memory map not defined!"
@@ -213,7 +222,7 @@ SECTIONS
     .data :
     {
         *(.data*)
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
         /* C++ static constructors, run by plugin_crt0.c */
         . = ALIGN(4);
         __plugin_init_array_start = .;

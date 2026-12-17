@@ -439,7 +439,14 @@ static void present(void)
     fb_data row[128];
 
     if (gui.full) {
+#ifdef TS17_LARK
+        /* The per-game hints name Select chords the TS17 can't press. */
+        char hint[96];
+        flipper_ts17_hint(hint, sizeof(hint));
+        hint_strip_draw(hint, oy + c->h);
+#else
         hint_strip_draw(flipper_game.hint, oy + c->h);
+#endif
         rb->lcd_set_background(rb->global_settings->bg_color);
     }
     for (y = 0; y < c->h; y++) {

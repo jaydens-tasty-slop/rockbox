@@ -233,6 +233,24 @@ int ar_wait_btn(void)
             base &= ~BUTTON_PAD_ALL; /* the keys held with it */
         }
 #endif
+#ifdef TS17_LARK
+        /* The TS17's ring and centre share one ladder, so no chord of them
+           can be pressed: vol+ is A, the centre is B, and a tap of on/off
+           opens the menu. */
+        if(ev == BUTTON_VOL_UP)
+            return AR_A;
+        if(ev == BUTTON_SELECT)
+            return AR_B;
+        if(ev == (BUTTON_POWER | BUTTON_REL)) {
+            int r = menu();
+            if(r != AR_NONE)
+                return r;
+            continue;
+        }
+        if(!(ev & SYS_EVENT) && (base & (BUTTON_SELECT | BUTTON_VOL_UP |
+                                         BUTTON_POWER)))
+            continue; /* their releases and repeats */
+#endif
         if(ev & BUTTON_REL) {
             bool act = sel_down && !sel_used;
             if(sel_down && !(rb->button_status() & BUTTON_SELECT))

@@ -77,6 +77,36 @@ void osd_draw_menu(const char *title, const struct osd_item *items, int n,
 void osd_draw_info(const char *title, const struct osd_item *items, int n);
 void osd_draw_message(const char *title, const char *text);
 
+#ifdef HAVE_TOUCHSCREEN
+#ifndef LCD_DPI
+#define LCD_DPI 160
+#endif
+/* The controls that show with the bars, for a finger (about 48 px at
+ * 160 dpi) */
+enum osd_ctl {
+    OSD_CTL_NONE,
+    OSD_CTL_BACK, OSD_CTL_MENU, OSD_CTL_CAPTIONS,
+    OSD_CTL_PLAY, OSD_CTL_REW, OSD_CTL_FWD,
+    OSD_CTL_TIMELINE,       /* the bottom panel, to seek by */
+};
+/* The control at a screen point, if the bars are in */
+enum osd_ctl osd_hit(int x, int y);
+/* Where along the timeline a screen point is, 0 .. 1000 */
+int osd_timeline_at(int x, int y);
+/* A screen point as the picture is held */
+void osd_to_canvas(int x, int y, int *cx, int *cy);
+/* The menu card's rows, for a finger: the item at a screen point (-1: none
+ * there, OSD_CARD_OUTSIDE: off the card); *left: in the row's left quarter */
+#define OSD_CARD_OUTSIDE (-2)
+int osd_card_hit(int x, int y, bool *left);
+/* The first row shown, and to scroll it (drawn within range) */
+int osd_card_first(void);
+void osd_card_scroll(int first);
+int osd_card_row_h(void);
+/* The control under a finger, lit (OSD_CTL_NONE: none) */
+void osd_press(enum osd_ctl c);
+#endif
+
 /* Text in the OSD's font, for layout by others */
 int osd_text_width(const char *s);
 

@@ -14,7 +14,7 @@ rgb_hsv.c
 highscore.c
 simple_viewer.c
 display_text.c
-#if CONFIG_KEYPAD == YP3_PAD
+#if CONFIG_KEYPAD == YP3_PAD || CONFIG_KEYPAD == TS28_PAD
 text_screen.c
 #endif
 printcell_helper.c
@@ -70,6 +70,7 @@ kbd_helper.c
 
 #ifdef HAVE_TOUCHSCREEN
 pluginlib_touchscreen.c
+touch_edges.c
 #endif
 
 mul_id3.c

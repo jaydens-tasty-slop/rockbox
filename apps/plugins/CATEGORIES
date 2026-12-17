@@ -43,7 +43,6 @@ fire,demos
 fireworks,demos
 firmware_flash,apps
 flipit,games
-frotz,viewers
 goban,games
 greyscale,demos
 helloworld,demos
@@ -181,6 +180,7 @@ sudoku,games
 test_boost,apps
 test_mem,apps
 test_codec,viewers
+test_cyc,apps
 test_disk,apps
 test_fps,apps
 test_grey,apps

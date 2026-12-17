@@ -34,9 +34,17 @@
 
 #define CGL_LAUNCHER PLUGIN_GAMES_DIR "/cgl.rock"
 
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so SELECT+UP can't be
+ * pressed: a tap of on/off opens the menu. */
+#define PAUSE_TICKS 0
+#define PAUSE_HELD(b) ((b) & BUTTON_POWER)
+#else
 /* SELECT+UP held this long opens the menu: time, not frames, so a game
  * that runs below 60 fps does not need a longer hold. */
 #define PAUSE_TICKS (HZ / 2)
+#define PAUSE_HELD(b) (((b) & BTN_ACTION) && ((b) & BTN_UP))
+#endif
 
 
 /* ---------------------------------------------------------------- view */
@@ -185,7 +193,11 @@ static enum run_result run_game_loop(void)
     long start = *rb->current_tick;
     long frame = 0;
     long chord_since = -1;
+    #ifdef TS17_LARK
+    hint_strip_draw("On/off=menu", view_oy + view_ph);
+#else
     hint_strip_draw("Hold Sel+Up=menu", view_oy + view_ph);
+#endif
     rb->lcd_update();
     for (;;) {
         long due = start + frame * HZ / 60;
@@ -207,7 +219,7 @@ static enum run_result run_game_loop(void)
             rb->default_event_handler(ev) == SYS_USB_CONNECTED)
             return RUN_USB;
         int b = rb->button_status();
-        bool menu = (b & BTN_ACTION) && (b & BTN_UP);
+        bool menu = PAUSE_HELD(b);
         if (!menu)
             chord_since = -1;
         else if (chord_since < 0)
@@ -282,7 +294,11 @@ static void show_help(int game)
     add_line("");
     add_line("SELECT: the game button");
     add_line("Arrows: directions");
+#ifdef TS17_LARK
+    add_line("On/off (tap): menu");
+#else
     add_line("SELECT+UP (hold): menu");
+#endif
 #ifdef HAVE_BLUETOOTH_HID
     add_line("Pad: A/B, Options=menu");
 #endif

@@ -24,9 +24,18 @@
 #include "lib/helper.h"
 #if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
+#ifdef HAVE_KEY_TEXT
+/* RT_LEAVE is the Home chord: the keymap gives its words */
+#define RT_EXIT_HINT "To leave: press %s, then choose Quit."
+#elif defined(TS17_LARK)
+/* RT_LEAVE is a tap of on/off on the TS17 */
+#define RT_EXIT_HINT \
+    "To leave: tap the on/off button, then choose Quit."
+#else
 /* RT_LEAVE is the Home chord, which the YP3-S's keys give as Up+Right */
 #define RT_EXIT_HINT \
     "To leave: press Up + Left (YP3-S: Up + Right), then choose Quit."
+#endif
 #endif
 
 struct app app;
@@ -516,7 +525,11 @@ static const char help_text[] =
     "MIDI. The demo songs never change: saving one asks for a new name. "
     "Your work is kept when you quit: Resume picks it up again."
 #if CONFIG_KEYPAD == YP3_PAD
+#ifdef TS17_LARK
+    " A tap of on/off goes back to the start menu."
+#else
     " Up+Left together goes back to the start menu."
+#endif
 #endif
 #ifdef HAVE_BLUETOOTH_HID
     "\n\nWith a game controller: A is Select, B Back, X play/stop, Y "
@@ -812,7 +825,13 @@ static int start_menu(void)
 enum plugin_status plugin_start(const void *parameter)
 {
 #if CONFIG_KEYPAD == YP3_PAD
-    if (exit_hint(RT_EXIT_HINT))
+#ifdef HAVE_KEY_TEXT
+    char hint[96];
+    rb->snprintf(hint, sizeof(hint), RT_EXIT_HINT, rb->key_text(KEY_TEXT_HOME));
+#else
+    const char *hint = RT_EXIT_HINT;
+#endif
+    if (exit_hint(hint))
         return PLUGIN_USB_CONNECTED;
 #endif
     size_t asize = 0, bsize = 0;

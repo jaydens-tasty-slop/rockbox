@@ -107,6 +107,7 @@ float           between_row = 0.0f;
 int             hv_resolution = 60;
 int             dump_glyphs = 0;
 int             digits_equally_wide = 1; /* Try to make digits equally wide */
+int             use_advance = 0;  /* -a: cells are the advance, ink at its bearing */
 int             trimming    = 0;
 int             trim_dp     = 0; /* trim descent percent */
 int             trim_da     = 0; /* trim descnet actual  */
@@ -211,6 +212,9 @@ void usage(void)
         "    -ta    Convert all fonts in ttc (ignores outfile option)\n"
         "    -w     Don't try to make digits (0-9) equally wide\n"
         "    -L     Use lighter hinting algorithm\n"
+        "    -a     Size each glyph by its advance and place it at its left\n"
+        "           side bearing, as text renderers do (default: the ink\n"
+        "           width, centred: uneven spacing in proportional fonts)\n"
     };
     fprintf(stderr, "%s", help);
     exit( 1 );
@@ -522,6 +526,11 @@ int glyph_width( FT_Face face, FT_Long code, FT_Long digit_width )
     {
         width = digit_width;
     }
+    else if (use_advance && face->glyph->metrics.horiAdvance > 0)
+    {
+        unsigned spacing = (unsigned)(between_chr * (1<<6));
+        width = (face->glyph->metrics.horiAdvance + spacing + 32) >> 6;
+    }
     else
     {
         int pitch, h_adv;
@@ -797,7 +806,17 @@ void convttf(char* path, char* destfile, FT_Long face_index)
         print_raw_glyph( face );
 #endif
         w = glyph_width( face, code, digit_width );
-        if (w == 0) continue;
+        if (w == 0)
+        {
+            /* nothing to draw (a zero-width space): a defined empty entry,
+             * not whatever the tables held */
+            if ( use_long_offset )
+                export_font.offset_long[code - firstchar] = idx;
+            else
+                export_font.offset[code - firstchar] = idx;
+            export_font.width[code - firstchar] = 0;
+            continue;
+        }
         empty_first_col = empty_last_col = 0;
 
         if(trimming)
@@ -826,14 +845,27 @@ void convttf(char* path, char* destfile, FT_Long face_index)
         col_off = w - stride;
         if (col_off > 1) col_off /= 2;
         if (col_off < 0) col_off = 0;
+        int ncols = stride;
+        if (use_advance && slot->metrics.horiAdvance > 0)
+        {
+            /* the ink at its bearing; a tabular digit centred in its cell.
+             * Ink past the cell (an f's hook) is clipped. A zero-advance
+             * glyph (a combining accent) keeps its ink width: Rockbox draws
+             * it over the letter before. */
+            int adv = (slot->metrics.horiAdvance + 32) >> 6;
+            col_off = slot->bitmap_left + (w - adv) / 2;
+            ncols = source->width;
+        }
 
         for(row=0; row < glyph_height; row++)
         {
             if(row+start_y < 0 || row+start_y >= h)
                 continue;
-            for(col = empty_first_col; col < stride; col++)
+            for(col = empty_first_col; col < ncols; col++)
             {
                 unsigned char *tsrc, *dst;
+                if (col + col_off < 0 || col + col_off >= w)
+                    continue;
                 dst = buf + (w*(start_y+row)) + col + col_off;
                 tsrc = src + stride*row + col;
                 if (dst < endbuf && dst >= tmpbuf)
@@ -1280,6 +1312,9 @@ void getopts(int *pac, char ***pav)
                 break;
             case 'L':     /* Light rendering algorithm */
                 ft_load_opts |= FT_LOAD_TARGET_LIGHT;
+                break;
+            case 'a':     /* advance widths and bearings */
+                use_advance = 1;
                 break;
 
             default:

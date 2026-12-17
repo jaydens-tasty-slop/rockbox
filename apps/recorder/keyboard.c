@@ -38,6 +38,9 @@
 #include "file.h"
 #include "splash.h"
 #include "core_alloc.h"
+#ifdef HAVE_TOUCH_GESTURES
+#include "transition.h"
+#endif
 
 #ifndef O_BINARY
 #define O_BINARY 0
@@ -538,6 +541,38 @@ int kbd_input(char* text, int buflen, ucschar_t *kbd)
                     "ŚśŹ␣␣␣␣źŻż";
                 pm->default_lines = 8;
                 pm->max_line_len = 10;
+#elif (LCD_WIDTH >= 240) && (LCD_HEIGHT >= 320)
+            /* The same characters for a 240x320 screen: ten 24 px columns and
+             * five rows a page (cells of 5 mm or more at 160 dpi), the space
+             * bar in the same cells on every page. Page two is page one
+             * shifted; then the accented letters and the symbols. */
+                p = "1234567890\n"
+                    "qwertyuiop\n"
+                    "asdfghjkl;\n"
+                    "zxcvbnm,./\n"
+                    "`-=␣␣␣␣[]\\\n"
+                    "!@#$%^&*()\n"
+                    "QWERTYUIOP\n"
+                    "ASDFGHJKL:\n"
+                    "ZXCVBNM<>?\n"
+                    "~_+␣␣␣␣{}|\n"
+                    "àáâäåçèéêë\n"
+                    "ìíîïñòóôöù\n"
+                    "úûüÿ'æøðþý\n"
+                    "×÷ßÃãÕõ€Œœ\n"
+                    "¡¢£␣␣␣␣¤¥¦\n"
+                    "ÀÁÂÄÅÇÈÉÊË\n"
+                    "ÌÍÎÏÑÒÓÔÖÙ\n"
+                    "ÚÛÜŸ\"ÆØÐÞÝ\n"
+                    "§¨©ª«¬®¯°±\n"
+                    "²³´␣␣␣␣µ¶·\n"
+                    "ĐđČčĎďĚěŇň\n"
+                    "ŘřŠšŤťŮůŽž\n"
+                    "ĄąĆćĘęŁłŃń\n"
+                    "¸¹º»¼½¾¿ŚŹ\n"
+                    "śźŻ␣␣␣␣ż";
+                pm->default_lines = 5;
+                pm->max_line_len = 10;
 #else
 # error "HAVE_KBD_POINT_MODE: no point-mode layout for this screen size"
 #endif
@@ -715,6 +750,25 @@ int kbd_input(char* text, int buflen, ucschar_t *kbd)
 #endif
         pm = &param[button_screen];
 #ifdef HAVE_TOUCHSCREEN
+#ifdef HAVE_TOUCH_GESTURES
+        /* The edges' swipes, as on other screens: in from the left leaves
+         * the keyboard (as Back held), up from the bottom too and goes on
+         * Home, but in a plugin (no Home there) only leaves. A pull from
+         * the top has nothing to give here. Left to the keys, a swipe
+         * typed the key it let go on */
+        if (button == ACTION_TOUCHSCREEN)
+            button = transition_edge_swipe(in_plugin_activity() ?
+                                           EDGE_NO_PULL | EDGE_NO_HOME : 0);
+        if (button == ACTION_TOUCHSCREEN)
+            button = transition_swipe_back();
+        if (button == ACTION_STD_MENU)
+            transition_ask_home();
+        if (button == ACTION_STD_MENU || button == ACTION_STD_CANCEL ||
+            button == ACTION_WPS_BROWSE)
+            button = ACTION_KBD_ABORT;
+        else if (button == ACTION_TREE_WPS)
+            button = ACTION_NONE;
+#endif
         if (button == ACTION_TOUCHSCREEN)
         {
             struct screen *sc = &screens[button_screen];

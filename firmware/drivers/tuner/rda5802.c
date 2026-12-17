@@ -30,6 +30,9 @@
 #include "fmradio.h"
 #include "fmradio_i2c.h" /* physical interface driver */
 #include "audio.h"
+#ifdef HAVE_DEVLOG
+#include "devlog.h"
+#endif
 #include "backlight.h"
 #ifdef RDA5802_RDS
 #include "rds.h"
@@ -304,6 +307,9 @@ bool rda5802_detect(void)
     cache[CHIPID] = buf[0x6c] << 8 | buf[0x6d];
     cache[1] = buf[0x6e] << 8 | buf[0x6f]; /* unknown register, maybe firmware ID or related */
 
+#ifdef HAVE_DEVLOG
+    dev_log("rda5802: chip id %04x", cache[CHIPID]);
+#endif
     return ((cache[CHIPID] & 0xFF00) == 0x5800);
  }
 

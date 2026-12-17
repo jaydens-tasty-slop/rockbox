@@ -81,9 +81,12 @@
 #define IMX233        233
 #define RK27XX       2700
 #define X1000        1000
+#define X1600        1600
 #define STM32H743   32743
 #define SL6801       6801
+#define LARK         2351
 #define N10480H     10480
+#define TACHYON     4000
 #define X86_64_UEFI 8664
 
 /* platforms
@@ -150,8 +153,8 @@
 #define IHIFI_800_PAD      68
 #define XDUOO_X3II_PAD     69
 #define XDUOO_X20_PAD      70
-#define FIIO_M3K_LINUX_PAD 71
 #define EROSQ_PAD          72
+// 71 can be reused
 #define FIIO_M3K_PAD       73
 #define SHANLING_Q1_PAD    74
 #define ECHO_R1_PAD        75
@@ -160,7 +163,9 @@
 #define N3DS_PAD           78
 #define HIBY_R3PROII_PAD   79
 #define HIDIZS_AP80MAX_PAD 80
-#define YP3_PAD           81
+#define PSP_PAD            81
+#define YP3_PAD            82
+#define TS28_PAD           83
 
 /* CONFIG_REMOTE_KEYPAD */
 #define H100_REMOTE   1
@@ -277,8 +282,11 @@
 #define LCD_SHANLING_Q1   70 /* as used by the Shanling Q1 */
 #define LCD_EROSQ         71 /* as used by the ErosQ (native) */
 #define LCD_ECHO_R1       72 /* ILI9342, as used by the Echo R1 */
-#define LCD_YP3           73 /* Experimental low-memory logical display */
-#define LCD_UEFI          74 /* UEFI GOP framebuffer */
+#define LCD_AGPTEK_ROCKER 73 /* ST7735S, as used by the Agptek Rocker (native) */
+#define LCD_HIBY_R1       74 /* as used by the HiBy R1 (native) */
+#define LCD_YP3           75 /* Experimental low-memory logical display */
+#define LCD_TENGSEN       76 /* Tengsen players' DCS panels on the Lark LCD controller */
+#define LCD_UEFI          77 /* UEFI GOP framebuffer */
 
 /* LCD_PIXELFORMAT */
 #define HORIZONTAL_PACKING 1
@@ -362,8 +370,10 @@ Lyre prototype 1 */
 #define RTC_NANO3G   25 /* Dialog Semiconductor D1671 ??? */
 #define RTC_NANO4G   26 /* Dialog Semiconductor D1759 ??? */
 #define RTC_STM32H743 27
-#define RTC_SL6801   28 /* SL6801 PMU calendar */
-#define RTC_UEFI     29 /* UEFI runtime services */
+#define RTC_X1600    28 /* Ingenic X1600 */
+#define RTC_SL6801   29 /* SL6801 PMU calendar */
+#define RTC_LARK     30 /* Actions Lark RTC_0 */
+#define RTC_UEFI     31 /* UEFI runtime services */
 
 /* USB On-the-go */
 #define USBOTG_M66591   6591 /* M:Robe 500 */
@@ -574,20 +584,24 @@ Lyre prototype 1 */
 #include "config/xduoox3ii.h"
 #elif defined(XDUOO_X20)
 #include "config/xduoox20.h"
-#elif defined(FIIO_M3K_LINUX)
-#include "config/fiiom3klinux.h"
 #elif defined(FIIO_M3K)
 #include "config/fiiom3k.h"
 #elif defined(EROS_Q)
 #include "config/aigoerosq.h"
 #elif defined(SHANLING_Q1)
 #include "config/shanlingq1.h"
+#elif defined(AGPTEK_ROCKER_NATIVE)
+#include "config/agptekrockernative.h"
 #elif defined(EROS_QN)
 #include "config/erosqnative.h"
 #elif defined(ECHO_R1)
 #include "config/echor1.h"
 #elif defined(YP3_SL6801)
 #include "config/yp3.h"
+#elif defined(TS17_LARK)
+#include "config/ts17.h"
+#elif defined(TS28_LARK)
+#include "config/ts28.h"
 #elif defined(SURFANS_F28)
 #include "config/surfansf28.h"
 #elif defined(RG_NANO)
@@ -600,6 +614,10 @@ Lyre prototype 1 */
 #include "config/hibyr1.h"
 #elif defined(HIDIZS_AP80MAX)
 #include "config/hidizsap80max.h"
+#elif defined(SONY_PSP)
+#include "config/sonypsp.h"
+#elif defined(HIBY_R1_NATIVE)
+#include "config/hibyr1native.h"
 #elif defined(UEFI_X64)
 #include "config/uefix64.h"
 #else
@@ -931,6 +949,12 @@ Lyre prototype 1 */
 #define HAVE_STORAGE_FLUSH
 #endif
 
+/* ATA drives may cache writes, so flush them before power may be cut: on
+ * USB eject, at shutdown and on ROLO. */
+#if (CONFIG_STORAGE & STORAGE_ATA) && !defined(HAVE_STORAGE_FLUSH)
+#define HAVE_STORAGE_FLUSH
+#endif
+
 #if (CONFIG_STORAGE & (CONFIG_STORAGE - 1)) != 0
 /* Multiple storage drivers */
 #define CONFIG_STORAGE_MULTI
@@ -1056,11 +1080,12 @@ Lyre prototype 1 */
 #if defined(ASSEMBLER_THREADS) \
     || defined(HAVE_WIN32_FIBER_THREADS) \
     || defined(HAVE_SIGALTSTACK_THREADS) \
-    || defined(N3DS)
+    || defined(N3DS) \
+    || defined(SONY_PSP)
 #define HAVE_PRIORITY_SCHEDULING
 #endif
 
-#if (CONFIG_PLATFORM & PLATFORM_NATIVE)
+#if (CONFIG_PLATFORM & PLATFORM_NATIVE) || defined(SONY_PSP)
 #define HAVE_PRIORITY_SCHEDULING
 #define HAVE_SCHEDULER_BOOSTCTRL
 #endif /* PLATFORM_NATIVE */
@@ -1220,6 +1245,10 @@ Lyre prototype 1 */
 #elif (CONFIG_CPU == SL6801) && \
       ((!defined(PLUGIN) && !defined(CODEC)) || defined(CODEC_XIP))
 # define USE_IRAM
+
+/* LARK: core only (codecs and plugins run from PSRAM) */
+#elif (CONFIG_CPU == LARK) && !defined(PLUGIN) && !defined(CODEC)
+# define USE_IRAM
 #endif
 
 #endif /* (CONFIG_PLATFORM & PLATFORM_NATIVE) */
@@ -1344,10 +1373,10 @@ Lyre prototype 1 */
 
 #endif /* NUM_CORES */
 
-#ifdef HAVE_HEADPHONE_DETECTION
-/* Timeout objects required if headphone detection is enabled */
+#if defined(HAVE_HEADPHONE_DETECTION) || defined(HAVE_LINEOUT_DETECTION)
+/* Timeout objects required if headphone or line out detection is enabled */
 #define INCLUDE_TIMEOUT_API
-#endif /* HAVE_HEADPHONE_DETECTION */
+#endif /* HAVE_HEADPHONE_DETECTION || HAVE_LINEOUT_DETECTION */
 
 #ifdef HAVE_TOUCHSCREEN
 /* Timeout objects required for kinetic list scrolling */
@@ -1355,6 +1384,13 @@ Lyre prototype 1 */
 /* Enable skin variable system, may not be the best place for this #define. */
 #define HAVE_SKIN_VARIABLES
 #endif /* HAVE_TOUCHSCREEN */
+
+#if defined(HAVE_UI_TRANSITIONS) && !defined(HAVE_TOUCH_GESTURES)
+/* The animated screen changes come with the touch gestures they draw (the
+ * edges' swipes, the swipe back, Home); a target can have the gestures
+ * alone (apps/gui/transition.h) */
+#define HAVE_TOUCH_GESTURES
+#endif
 
 #if defined(HAVE_USB_CHARGING_ENABLE) && defined(HAVE_USBSTACK)
 /* USB charging support in the USB stack requires timeout objects */

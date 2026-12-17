@@ -87,7 +87,7 @@ enum plugin_status plugin_start(const void* parameter) {
     int action;
 
     dice_init(&dice);
-    rb->srand(*rb->current_tick);
+
 
     configfile_load(CFG_FILE, config, 2, 0);
     dice.nb_sides = nb_sides_values[sides_index];
@@ -180,7 +180,7 @@ static void dice_print(struct dices* dice, struct screen* display){
 }
 
 static bool dice_menu(struct dices * dice) {
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
     int selection = 0;  /* do_menu opens on it: not on a stray item */
 #else
     int selection;

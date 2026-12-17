@@ -289,6 +289,13 @@ int skinlist_get_line_count(enum screen_type screen, struct gui_synclist *list);
 extern unsigned gui_synclist_do_touchscreen(struct gui_synclist * gui_list);
 /* only for private use in gui/list.c */
 extern void _gui_synclist_stop_kinetic_scrolling(struct gui_synclist * gui_list);
+#ifdef HAVE_TOUCH_FLING
+/* true: no row shows selected (a touch scroll in hand, coasting, or
+ * left so) */
+extern bool _gui_synclist_selection_hidden(struct gui_synclist * gui_list);
+/* the coast's position now, before each draw */
+extern void gui_synclist_coast(struct gui_synclist * gui_list);
+#endif
 #endif
 
 /* If the list has a pending postponed scheduled announcement, that

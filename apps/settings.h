@@ -159,7 +159,7 @@ enum
 enum { SHOW_ALL, SHOW_SUPPORTED, SHOW_MUSIC, SHOW_PLAYLIST, SHOW_ID3DB,
        NUM_FILTER_MODES,
        SHOW_WPS, SHOW_RWPS, SHOW_FMS, SHOW_RFMS, SHOW_SBS, SHOW_RSBS, SHOW_FMR, SHOW_CFG,
-       SHOW_LNG, SHOW_MOD, SHOW_FONT, SHOW_PLUGINS, SHOW_M3U};
+       SHOW_LNG, SHOW_MOD, SHOW_FONT, SHOW_PLUGINS, SHOW_M3U, SHOW_WRS, SHOW_RWRS};
 
 /* file and dir sort options */
 enum { SORT_ALPHA, SORT_DATE, SORT_DATE_REVERSED, SORT_TYPE, /* available as settings */
@@ -282,6 +282,15 @@ struct settings_list;
 struct filename_setting;
 void reset_setting(const struct settings_list *setting, void *var);
 void settings_reset(void);
+#ifdef HAVE_USB_SETTINGS_RELOAD
+/* Around a USB session (misc.c): config.cfg as the player's own flush left
+ * it; after, the settings loaded again if the PC changed it */
+void settings_usb_connected(void);
+void settings_usb_disconnected(void);
+#endif
+#ifdef DEFAULT_THEME
+void settings_load_default_theme(void);
+#endif
 void sound_settings_apply(void);
 
 /* call this after loading a .wps/.rwps or other skin files, so that the
@@ -369,6 +378,15 @@ struct system_status
     int volume_is_bt;  /* `volume` is the Bluetooth one */
 #endif
 };
+
+#ifdef HAVE_SKIN_FX
+enum alert_style {              /* the "alert style" setting */
+    ALERT_STYLE_PILL,           /* pill buttons (iOS) */
+    ALERT_STYLE_TEXT,           /* text buttons (Material) */
+    ALERT_STYLE_FRAME,          /* framed buttons (KDE Breeze); from here, framed */
+    ALERT_STYLE_BLOCK,          /* square blocks, hairlines */
+};
+#endif
 
 struct user_settings
 {
@@ -605,6 +623,18 @@ struct user_settings
 #if LCD_DEPTH > 1
     int list_separator_height; /* -1=auto (== 1 currently), 0=disabled, X=height in pixels */
     int list_separator_color;
+#endif
+#ifdef HAVE_SKIN_FX
+    int accent_color;          /* popups' primary button (yes/no) */
+    int alert_style;           /* enum alert_style */
+    int selector_radius;       /* colour bar selector: corner radius in px, 0: square */
+    int selector_inset;        /* rounded selector: px in from the list's sides */
+    int selector_outline;      /* rounded selector: outline width in px, 0: none */
+    int selector_outline_color;
+    int icon_tint;             /* list icons drawn as masks: the selector's text
+                                  colour on the selected line, icon_tint_color
+                                  elsewhere (iconsets with an alpha channel) */
+    int icon_tint_color;
 #endif
     /* goto current song when exiting WPS */
     bool browse_current; /* 1=goto current song,
@@ -956,6 +986,18 @@ struct user_settings
     bool playback_log; /* ROCKBOX_DIR/playback.log for tracks played */
 #if defined(HAVE_GENERAL_PURPOSE_LED)
     bool use_led_indicators;
+#endif
+#ifdef HAVE_RECORDING
+    /* last wrs, "-" for none: without one, or without the file for this
+     * screen size, the recording screen draws itself. At the end, not with
+     * the other skins, to keep the layout plugins see. */
+    unsigned char wrs_file[MAX_FILENAME+1];
+#ifdef HAVE_REMOTE_LCD
+    unsigned char rwrs_file[MAX_FILENAME+1];  /* last remote-wrs */
+#endif
+#endif
+#ifdef HAVE_UI_TRANSITIONS
+    int ui_transition;  /* enum transition_style; at the end, as wrs_file */
 #endif
 };
 

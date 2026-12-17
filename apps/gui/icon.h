@@ -84,6 +84,12 @@ extern void screen_put_cursorxy(struct screen * screen, int x, int y, bool on);
  */
 extern void screen_put_iconxy(struct screen * screen,
                               int x, int y, enum themable_icons icon);
+#ifdef HAVE_SKIN_FX
+/* as screen_put_iconxy, but an iconset with an alpha channel is drawn as a
+ * mask in the foreground colour */
+extern void screen_put_iconxy_tinted(struct screen * screen,
+                              int x, int y, enum themable_icons icon);
+#endif
 /* For both of these, the icon will be placed in the center of the rectangle */
 /* as above, but x,y are letter position, NOT PIXEL */
 extern void screen_put_icon(struct screen * screen,

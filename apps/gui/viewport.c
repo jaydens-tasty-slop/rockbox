@@ -207,6 +207,13 @@ static bool is_theme_enabled(enum screen_type screen)
     return theme_stack[screen][top].enabled;
 }
 
+#ifdef HAVE_TOUCH_GESTURES
+bool viewportmanager_theme_enabled(enum screen_type screen)
+{
+    return is_theme_enabled(screen);
+}
+#endif
+
 int viewport_get_nb_lines(const struct viewport *vp)
 {
     return vp->height/font_get(vp->font)->height;

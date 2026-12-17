@@ -25,6 +25,9 @@
 #include "string.h"
 #include "logf.h"
 #include "lcd.h"
+#if defined(HAVE_TOUCH_FLING) || defined(TOUCHSCREEN_FINGER_OFFSET)
+#include "system.h"
+#endif
 
 /* Size of the 'dead zone' around each 3x3 button */
 #define BUTTON_MARGIN_X (int)(LCD_WIDTH * 0.03)
@@ -118,6 +121,31 @@ static void map_pixels(int *x, int *y)
 #undef C
 }
 
+#ifdef TOUCHSCREEN_FINGER_OFFSET
+/* A fingertip's contact lands below the point its owner aims at, the
+ * keyboards' well-known offset (docs: 0.7-1.5 mm on phones, outward at the
+ * sides too). The full shift from about a third of the way down; none at
+ * the top, where aim and contact agree, rising over the next tenths; and
+ * tapering to none over the bottom 2x the shift, so that the last rows and
+ * the edge, where Home's swipe starts, stay reachable. Monotonic. */
+int touchscreen_finger_y(int y)
+{
+    const int full = TOUCHSCREEN_FINGER_OFFSET;
+    const int top = LCD_HEIGHT / 10, ramp = LCD_HEIGHT * 4 / 10;
+    const int bottom = LCD_HEIGHT - 1 - 2 * full;
+    int shift;
+    if (y <= top)
+        shift = 0;
+    else if (y < ramp)
+        shift = full * (y - top) / (ramp - top);
+    else if (y <= bottom)
+        shift = full;
+    else
+        shift = MAX(0, full * (LCD_HEIGHT - 1 - y) / (LCD_HEIGHT - 1 - bottom));
+    return y - shift;
+}
+#endif
+
 /* TODO: add jitter (and others) filter */
 int touchscreen_to_pixels(int x, int y, int *data)
 {
@@ -160,6 +188,124 @@ int touchscreen_to_pixels(int x, int y, int *data)
         return BUTTON_TOUCHSCREEN;
     }
 }
+
+#ifdef HAVE_TOUCH_FLING
+/* Android's velocity estimate, its VelocityTracker's default (LSQ2): the
+ * reports of the last 100 ms, none from before a pause over 40 ms, fitted
+ * by least squares to position = b0 + b1 t + b2 t^2, and the slope b1 at
+ * the newest; two reports give a line. Its 40 ms for the release is 80
+ * here, as in Chromium's port of it, for a release that comes late (here:
+ * the button tick and the UI thread's queue). From the behaviour and
+ * constants of AOSP's VelocityTracker (Apache-2.0) and Chromium's
+ * ui/events/velocity_tracker (BSD-3-Clause), described in the port's
+ * notes; the code is this port's own. */
+#define TRACK_SAMPLES   12      /* ~145 ms of reports at the TS28's ~82 a second */
+#define TRACK_WINDOW    100000  /* us: the fit is over the reports this recent */
+#define TRACK_GAP       40000   /* us: a pause this long ends the motion before it */
+#define TRACK_STALE     80000   /* us: an older newest report means a still touch */
+
+static struct { short x, y; unsigned long t; } track[TRACK_SAMPLES];
+static int track_next, track_count;
+static bool track_ended;            /* let go, at track_end_t */
+static unsigned long track_end_t;
+
+void touchscreen_track(int x, int y, unsigned long usec, bool first)
+{
+    x &= 0xffff;
+    y &= 0xffff;
+    map_pixels(&x, &y);
+    if (first) {
+        track_count = 0;
+        track_ended = false;
+    }
+    track[track_next].x = x;
+    track[track_next].y = y;
+    track[track_next].t = usec;
+    track_next = (track_next + 1) % TRACK_SAMPLES;
+    if (track_count < TRACK_SAMPLES)
+        track_count++;
+}
+
+/* NUM / DEN * SCALE without overflow: both shrink first (to 51 bits) */
+static int scaled_ratio(int64_t num, int64_t den, int scale)
+{
+    while (num > (1LL << 51) || num < -(1LL << 51) || den > (1LL << 51) ||
+           den < -(1LL << 51)) {
+        num /= 2;
+        den /= 2;
+    }
+    return den ? num * scale / den : 0;
+}
+
+bool touchscreen_last(int *x, int *y, unsigned long *usec)
+{
+    int oldlevel = disable_irq_save();
+    const int n = track_count, k = (track_next + TRACK_SAMPLES - 1) % TRACK_SAMPLES;
+    *x = track[k].x;
+    *y = track[k].y;
+    *usec = track[k].t;
+    restore_irq(oldlevel);
+    return n > 0;
+}
+
+void touchscreen_track_end(unsigned long usec)
+{
+    track_end_t = usec;
+    track_ended = true;
+}
+
+void touchscreen_fling(unsigned long now, int *xv, int *yv)
+{
+    typeof(track) s;
+    int oldlevel = disable_irq_save();  /* a key script's touches come from the tick */
+    int n = track_count, newest = track_next + TRACK_SAMPLES - 1;
+    memcpy(s, track, sizeof s);
+    if (track_ended && (long)(now - track_end_t) > 0)
+        now = track_end_t;              /* let go: the velocity at the release */
+    restore_irq(oldlevel);
+
+    *xv = *yv = 0;
+    if (n < 2)
+        return;
+    const int k0 = newest % TRACK_SAMPLES;
+    const unsigned long last = s[k0].t;
+    if ((long)(now - last) > TRACK_STALE)
+        return;
+    /* sums over the reports, time u in half milliseconds back from the
+     * newest (u <= 0), positions from the newest's: within 2^63 for 12 */
+    int64_t c = 0, su = 0, suu = 0, su3 = 0, su4 = 0;
+    int64_t sx = 0, sux = 0, suux = 0, sy = 0, suy = 0, suuy = 0;
+    long before = 0;
+    for (int i = 0; i < n; i++) {
+        const int k = (newest - i) % TRACK_SAMPLES;
+        const long t = (long)(s[k].t - last);   /* <= 0 */
+        if (-t > TRACK_WINDOW || before - t > TRACK_GAP)
+            break;
+        before = t;
+        const int64_t u = t / 500, uu = u * u;
+        const int x = s[k].x - s[k0].x, y = s[k].y - s[k0].y;
+        c++;
+        su += u; suu += uu; su3 += uu * u; su4 += uu * uu;
+        sx += x; sux += u * x; suux += uu * x;
+        sy += y; suy += u * y; suuy += uu * y;
+    }
+    if (c < 2)
+        return;
+    /* Cramer's rule for b1: the curve's determinant, else a line's */
+    const int64_t det = c * (suu * su4 - su3 * su3) - su * (su * su4 - su3 * suu) +
+                        suu * (su * su3 - suu * suu);
+    if (c >= 3 && det) {
+        *xv = scaled_ratio(c * (sux * su4 - su3 * suux) - sx * (su * su4 - su3 * suu) +
+                           suu * (su * suux - sux * suu), det, 2000);
+        *yv = scaled_ratio(c * (suy * su4 - su3 * suuy) - sy * (su * su4 - su3 * suu) +
+                           suu * (su * suuy - suy * suu), det, 2000);
+    } else {
+        const int64_t d = c * suu - su * su;
+        *xv = scaled_ratio(c * sux - su * sx, d, 2000);
+        *yv = scaled_ratio(c * suy - su * sy, d, 2000);
+    }
+}
+#endif /* HAVE_TOUCH_FLING */
 
 void touchscreen_set_mode(enum touchscreen_mode mode)
 {

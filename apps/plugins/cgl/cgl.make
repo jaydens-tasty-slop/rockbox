@@ -29,7 +29,7 @@ $(call c2obj, $(CGL_SRC)): PLUGINFLAGS += -fsingle-precision-constant
 # YP3: everything but the synth (mixer callback, interrupt context) and the
 # launcher runs on the FPU (lib/plugin_fpu.h; yp3dev/fpucheck.py
 # cgl_<game>.elf audio_more checks the callback stays soft-float).
-ifneq (,$(and $(findstring YP3_SL6801,$(TARGET)),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
+ifneq (,$(and $(or $(findstring YP3_SL6801,$(TARGET)),$(findstring _LARK,$(TARGET))),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
 $(call c2obj, $(filter-out %/rockbox/cgl_audio.c %/rockbox/launcher.c,$(CGL_SRC))): \
     PLUGINFLAGS += -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -DPLUGIN_FPU
 endif

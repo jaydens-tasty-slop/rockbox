@@ -30,8 +30,16 @@
 #endif
 
 static fb_data s3lrb_fb[S3LRB_W * S3LRB_H];
+#ifdef TS17_LARK
+/* Ring chords can't be pressed on the TS17: a tap of on/off opens the menu */
+#undef S3LRB_MENU_MS
+#define S3LRB_MENU_MS 1
+#define S3LRB_MENU_KEYS BUTTON_POWER
+#else
 #ifndef S3LRB_MENU_MS
 #define S3LRB_MENU_MS 500
+#endif
+#define S3LRB_MENU_KEYS (BUTTON_SELECT | BUTTON_UP)
 #endif
 
 static bool s3lrb_usb;
@@ -52,7 +60,11 @@ static void S3LRB_SETTINGS(void);
 
 static void s3lrb_draw_strip(void)
 {
+#ifdef TS17_LARK
+  hint_strip_draw(S3LRB_HINT "|On/off=menu", S3LRB_H);
+#else
   hint_strip_draw(S3LRB_HINT "|Hold Sel+Up=menu", S3LRB_H);
+#endif
   rb->lcd_update();
 }
 
@@ -91,7 +103,14 @@ static bool s3lrb_menu(bool started)
                       "Resume", "Help", "About", "Playback Control", "Quit");
   const int skip = 1; /* no Settings entry: shift to the full layout */
 #endif
-  static char *help[] = { S3LRB_HELP };
+  static char *help[] = {
+#ifdef TS17_LARK
+    /* Ring and centre can't be chorded on the TS17: the Select functions
+     * below are out of reach. */
+    "On the TS17: a tap of", "on/off opens the", "menu. Select chords", "can't be pressed, so",
+    "ignore them below.", "",
+#endif
+    S3LRB_HELP };
   static char *about[] = { S3LRB_ABOUT,
     "", "Rockbox port: YP3.", "small3dlib and", "tinyphysicsengine by", "drummyfish, CC0." };
   int sel = 0;
@@ -183,7 +202,7 @@ static bool s3lrb_play(void)
       return true;
     }
 #endif
-    if ((keys & (BUTTON_SELECT | BUTTON_UP)) == (BUTTON_SELECT | BUTTON_UP))
+    if ((keys & S3LRB_MENU_KEYS) == S3LRB_MENU_KEYS)
     {
       if (!chord_since)
         chord_since = *rb->current_tick ? *rb->current_tick : 1;
@@ -196,7 +215,7 @@ static bool s3lrb_play(void)
         return true;
       }
 #if S3LRB_MENU_MS <= 500
-      keys &= ~(BUTTON_SELECT | BUTTON_UP);
+      keys &= ~S3LRB_MENU_KEYS;
 #endif
     }
     else

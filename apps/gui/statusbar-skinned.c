@@ -39,9 +39,13 @@
 #include "icons.h"
 #include "option_select.h"
 #include "string-extra.h"
+#include "wps.h"
 #ifdef HAVE_TOUCHSCREEN
 #include "sound.h"
 #include "misc.h"
+#ifdef HAVE_TOUCH_GESTURES
+#include "transition.h"
+#endif
 #endif
 
 /* initial setup of wps_data  */
@@ -128,14 +132,50 @@ void sb_process(enum screen_type screen, struct wps_data *data, bool preprocess)
         }
         sb_set_info_vp(screen, VP_DEFAULT_LABEL);
         sbs_loaded[screen] = true;
+#ifdef HAVE_SKIN_FX
+        /* a mini player shows the track before the WPS ever has */
+        wps_track_events_init();
+#endif
     }
     viewportmanager_theme_undo(screen, false);
 }
 
 static OFFSETTYPE(char*) infovp_label[NB_SCREENS];
 static OFFSETTYPE(char*) oldinfovp_label[NB_SCREENS];
+
+/* whether two %VI labels name the same viewport */
+static bool same_info_vp(enum screen_type screen, OFFSETTYPE(char*) a, OFFSETTYPE(char*) b)
+{
+    if (a == b)
+        return true;
+#ifdef HAVE_SKIN_FX
+    /* each %VI tag holds its own copy of the name: %?mp<%VI(full)|%VI(mini)|
+     * %VI(mini)...> changes the offset on play/pause, not the viewport */
+    if (a == VP_DEFAULT_LABEL || b == VP_DEFAULT_LABEL)
+        return false;
+    char *buf = get_skin_buffer(skin_get_gwps(CUSTOM_STATUSBAR, screen)->data);
+    char *na = SKINOFFSETTOPTR(buf, a), *nb = SKINOFFSETTOPTR(buf, b);
+    return na && nb && !strcmp(na, nb);
+#else
+    (void)screen;
+    return false;
+#endif
+}
+
 void sb_set_info_vp(enum screen_type screen, OFFSETTYPE(char*) label)
 {
+#ifdef HAVE_SKIN_FX
+    /* The UI viewport moved in an update (a mini player came or went).
+     * Viewports that hid cleared to their own colour: mark the lists'
+     * viewports stale, and a full update makes the list redraw in its new
+     * viewport over them. */
+    if (sbs_loaded[screen] && !same_info_vp(screen, label, infovp_label[screen]))
+    {
+        send_event(GUI_EVENT_THEME_CHANGED, NULL);
+        skin_request_full_update(CUSTOM_STATUSBAR);
+        sb_skin_force_next_update();
+    }
+#endif
     infovp_label[screen] = label;
 }
 
@@ -147,7 +187,7 @@ struct viewport *sb_skin_get_info_vp(enum screen_type screen)
     struct skin_viewport *vp = NULL;
     char *label;
     if (oldinfovp_label[screen] &&
-        (oldinfovp_label[screen] != infovp_label[screen]))
+        !same_info_vp(screen, oldinfovp_label[screen], infovp_label[screen]))
     {
         /* UI viewport changed, so force a redraw */
         oldinfovp_label[screen] = infovp_label[screen];
@@ -342,6 +382,25 @@ int sb_touch_to_button(int context)
 {
     static int last_context = -1;
     int button, offset;
+#ifdef HAVE_TOUCH_GESTURES
+    /* the edges before the areas, where Menu is Home (not the recording
+     * screen's settings, a question, the keyboard or a plugin's own; Now
+     * Playing and the radio take theirs themselves), also on a screen
+     * drawn without the theme (the graphical EQ), but a plugin's */
+    const int ctx = context & ~(ALLOW_SOFTLOCK | CONTEXT_LOCKED | CONTEXT_REMOTE);
+    if ((!bypass_sb_touchregions || !in_plugin_activity()) &&
+        !(ctx & (CONTEXT_PLUGIN | CONTEXT_CUSTOM | CONTEXT_CUSTOM2)) &&
+        ctx != CONTEXT_RECSCREEN && ctx != CONTEXT_YESNOSCREEN &&
+        ctx != CONTEXT_KEYBOARD && ctx != CONTEXT_WPS
+#if CONFIG_TUNER
+        && ctx != CONTEXT_FM
+#endif
+       ) {
+        button = transition_edge_swipe(0);
+        if (button != ACTION_TOUCHSCREEN)
+            return button;
+    }
+#endif
     if (bypass_sb_touchregions)
         return ACTION_TOUCHSCREEN;
 

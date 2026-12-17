@@ -19,10 +19,10 @@ $(TERRARIO_BUILDDIR)/terrario.rock: $(TERRARIO_OBJ)
 $(TERRARIO_OBJ): PLUGINFLAGS += -I$(TERRARIO_SRCDIR)/include -I$(TERRARIO_SRCDIR)/rb \
 	-I$(TERRARIO_SRCDIR) -w -fno-strict-aliasing
 
-# YP3: the whole game runs on the FPU (lib/plugin_fpu.h). It has no mixer or
-# timer callbacks and no extra threads. Upstream writes float maths with
-# double literals; keep it single.
-ifneq (,$(and $(findstring YP3_SL6801,$(TARGET)),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
+# YP3, TS17: the whole game runs on the FPU (lib/plugin_fpu.h). It has no
+# mixer or timer callbacks and no extra threads. Upstream writes float maths
+# with double literals; keep it single.
+ifneq (,$(and $(or $(findstring YP3_SL6801,$(TARGET)),$(findstring _LARK,$(TARGET))),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
 $(TERRARIO_OBJ): PLUGINFLAGS += -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -DPLUGIN_FPU \
 	-fsingle-precision-constant
 endif

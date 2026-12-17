@@ -73,4 +73,30 @@ bool touchscreen_is_enabled(void);
 
 void touchscreen_last_state(int *x, int *y, int *state);
 
+#ifdef TOUCHSCREEN_FINGER_OFFSET
+/* Where a finger aimed, from the Y its contact reported: the contact's
+ * centre sits about TOUCHSCREEN_FINGER_OFFSET px below the aim. For a
+ * target driver's real touches (not a script's), before the mapping */
+int touchscreen_finger_y(int y);
+#endif
+
+#ifdef HAVE_TOUCH_FLING
+/* A flick's velocity from the touch's timed reports, not from the button
+ * events, which reach the UI late and in clumps. The target driver passes
+ * each report while touched (raw, as for touchscreen_to_pixels()) at USEC,
+ * lcd_usec() time; FIRST starts a touch. touchscreen_fling(): the velocity
+ * at the newest report, in pixels a second, from a curve fitted to the last
+ * 100 ms of them (Android's estimate), and 0 if the newest is over 80 ms
+ * before NOW (a touch held still that the part stopped reporting). */
+void touchscreen_track(int x, int y, unsigned long usec, bool first);
+void touchscreen_fling(unsigned long now, int *xv, int *yv);
+/* The touch let go at USEC (the target driver, when it sees the release):
+ * touchscreen_fling() then gives the velocity at the release, whenever the
+ * UI asks, not one gone stale while the UI was busy (a skin loading) */
+void touchscreen_track_end(unsigned long usec);
+/* The newest report: where (pixels) and when; false before any touch.
+ * After a release, where it let go (the button status holds no point). */
+bool touchscreen_last(int *x, int *y, unsigned long *usec);
+#endif
+
 #endif /* __TOUCHSCREEN_INCLUDE_H_ */

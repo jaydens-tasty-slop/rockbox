@@ -170,6 +170,11 @@ dir is the current direction of the snake - 0=up, 1=right, 2=down, 3=left;
 #define SNAKE_QUIT BUTTON_POWER
 #define SNAKE_RC_QUIT BUTTON_RC_DOWN
 
+#elif CONFIG_KEYPAD == TS28_PAD
+/* turns by touch (below); the keys beside the screen */
+#define SNAKE_QUIT      BUTTON_BACK
+#define SNAKE_PLAYPAUSE BUTTON_PLAY
+
 #elif (CONFIG_KEYPAD == ONDAVX747_PAD)
 #define SNAKE_QUIT BUTTON_POWER
 
@@ -272,14 +277,6 @@ dir is the current direction of the snake - 0=up, 1=right, 2=down, 3=left;
 #define SNAKE_DOWN      BUTTON_OPTION
 #define SNAKE_PLAYPAUSE BUTTON_PLAY
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define SNAKE_QUIT      BUTTON_POWER
-#define SNAKE_LEFT      BUTTON_PREV
-#define SNAKE_RIGHT     BUTTON_NEXT
-#define SNAKE_UP        BUTTON_HOME
-#define SNAKE_DOWN      BUTTON_OPTION
-#define SNAKE_PLAYPAUSE BUTTON_PLAY
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD
 #define SNAKE_QUIT      BUTTON_POWER
 #define SNAKE_LEFT      BUTTON_HOME
@@ -346,6 +343,14 @@ dir is the current direction of the snake - 0=up, 1=right, 2=down, 3=left;
 #define SNAKE_UP        BUTTON_UP
 #define SNAKE_DOWN      BUTTON_DOWN
 #define SNAKE_PLAYPAUSE BUTTON_START
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define SNAKE_QUIT      BUTTON_BACK
+#define SNAKE_LEFT      BUTTON_LEFT
+#define SNAKE_RIGHT     BUTTON_RIGHT
+#define SNAKE_UP        BUTTON_UP
+#define SNAKE_DOWN      BUTTON_DOWN
+#define SNAKE_PLAYPAUSE BUTTON_SELECT
 
 #else
 #error No keymap defined!
@@ -592,8 +597,22 @@ static int snake_game_loop (void) {
         return 1;
 
     ingame = true;
+#if CONFIG_CPU == LARK
+    long next_frame = *rb->current_tick;
+    int heading = dir;      /* the last frame's: two keys in a frame never reverse */
+#define SNAKE_HEADING heading
+#else
+#define SNAKE_HEADING dir
+#endif
     while (true) {
+#if CONFIG_CPU == LARK
+        /* a frame when it is due and every key as it comes: one key a
+         * frame lagged a second a key at the slowest speed (a tap's
+         * release is one too) */
+        if (!pause && !TIME_BEFORE(*rb->current_tick, next_frame)) {
+#else
         if (!pause) {
+#endif
             snake_frame();
             if (dead) {
                 ingame = false;
@@ -610,15 +629,26 @@ static int snake_game_loop (void) {
                 rb->lcd_fillrect(x*4,(y*4)+1,4,2);
             }
 
+#if CONFIG_CPU == LARK
+            next_frame = *rb->current_tick + HZ/level;
+            heading = dir;
+        }
+
+        /* Paused, wait for a key: polling here never yielded, which starved
+         * every other thread (the recovery watchdog reset the player). */
+        button = pause ? rb->button_get(true)
+                       : rb->button_get_w_tmo(MAX(next_frame - *rb->current_tick, 0));
+#else
             rb->sleep(HZ/level);
         }
 
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801)
         /* Paused, wait for a key: polling here never yielded, which starved
          * every other thread (the recovery watchdog reset the player). */
         button=rb->button_get(pause);
 #else
         button=rb->button_get(false);
+#endif
 #endif
 
 #ifdef HAS_BUTTON_HOLD
@@ -627,16 +657,16 @@ static int snake_game_loop (void) {
 #endif
         switch (button) {
             case SNAKE_UP:
-                if (dir!=2) dir=0;
+                if (SNAKE_HEADING!=2) dir=0;
                 break;
             case SNAKE_RIGHT:
-                if (dir!=3) dir=1;
+                if (SNAKE_HEADING!=3) dir=1;
                 break;
             case SNAKE_DOWN:
-                if (dir!=0) dir=2;
+                if (SNAKE_HEADING!=0) dir=2;
                 break;
             case SNAKE_LEFT:
-                if (dir!=1) dir=3;
+                if (SNAKE_HEADING!=1) dir=3;
                 break;
 #ifdef HAVE_BLUETOOTH_HID
             case BUTTON_PAD_A:

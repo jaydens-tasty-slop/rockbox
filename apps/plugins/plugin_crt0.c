@@ -30,6 +30,34 @@ void __aeabi_unwind_cpp_pr0(void) {}
 struct _reent * _EXFUN(__getreent, (void)) { return NULL; }
 #endif
 
+#ifdef SONY_PSP
+#include <psploadexec.h>
+#include <pspmoduleinfo.h>
+
+PSP_MODULE_INFO("plugin", 0, 0, 1);
+PSP_NO_CREATE_MAIN_THREAD();
+PSP_HEAP_SIZE_KB( 512 );
+
+int module_start (SceSize argc, void* argp)
+{
+    return 0;
+    (void) argc;
+    (void) argp;
+}
+
+/* pluginlib.S export */
+extern const struct plugin_header __header;
+void *plugin_get_header(void)
+{
+    return (void *) &__header;
+}
+
+/* Unresolved symbols */
+int abs (int i) { return (i < 0) ? -i : i; }
+long labs (long i) { return (i < 0) ? -i : i; }
+long long llabs (long long i) { return (i < 0) ? -i : i; }
+#endif
+
 /*
  * EXIT_MAGIC magic, because 0 cannot be used due to setjmp()
  * must be > 0
@@ -101,7 +129,7 @@ enum plugin_status plugin__start(const void *param)
      * may read garbage */
     rb->commit_dcache();
 
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
     {   /* C++ static constructors (kept by plugin.lds) */
         extern void (*__plugin_init_array_start[])(void);
         extern void (*__plugin_init_array_end[])(void);

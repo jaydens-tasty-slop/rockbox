@@ -56,7 +56,7 @@ $(FLIPPER_BUILDDIR)/mystic/%.o: PLUGINFLAGS += -I$(FLIPPER_SRCDIR)/mystic
 # YP3: games and the layer run on the FPU (lib/plugin_fpu.h). Nothing here
 # runs in interrupt context; timers are serviced from the main thread's pump
 # and no game starts a furi thread (a thread would have to be soft-float).
-ifneq (,$(and $(findstring YP3_SL6801,$(TARGET)),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
+ifneq (,$(and $(or $(findstring YP3_SL6801,$(TARGET)),$(findstring _LARK,$(TARGET))),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
 $(FLIPPER_BUILDDIR)/%.o: PLUGINFLAGS += -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -DPLUGIN_FPU
 # Their float maths is written with double literals; keep it single.
 $(FLIPPER_BUILDDIR)/asteroids/%.o: PLUGINFLAGS += -fsingle-precision-constant

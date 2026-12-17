@@ -286,6 +286,7 @@ typedef fb_data pix_t;
 #define ERROR_BUFFER_FULL   -2
 #define ERROR_NO_ARTISTS    -3
 #define ERROR_USER_ABORT    -4
+#define ERROR_DB_BUSY       -5 /* a search was refused during a commit */
 
 /* current version for cover cache */
 #define CACHE_VERSION 4
@@ -359,6 +360,10 @@ struct albumart_t {
     struct bitmap input_bmp;
     char pfraw_file[MAX_PATH];
     char file[MAX_PATH];
+#ifdef HAVE_ALBUMART
+    struct mp3_albumart embedded; /* type is AA_TYPE_UNKNOWN unless file
+                                     is a track with the art embedded */
+#endif
     int idx;
     int slides;
     int inspected;
@@ -507,7 +512,7 @@ static struct configdata config[] =
       NULL },
     { TYPE_INT, 0, MAX_SLIDES_COUNT, { .int_p = &pf_cfg.num_slides }, "slides count",
       NULL },
-    { TYPE_INT, 0, 300, { .int_p = &pf_cfg.zoom }, "zoom", NULL },
+    { TYPE_INT, 10, 300, { .int_p = &pf_cfg.zoom }, "zoom", NULL },
     { TYPE_BOOL, 0, 1, { .bool_p = &pf_cfg.show_fps }, "show fps", NULL },
     { TYPE_BOOL, 0, 1, { .bool_p = &pf_cfg.resize }, "resize", NULL },
     { TYPE_INT, 0, 100, { .int_p = &pf_cfg.cache_version }, "cache version", NULL },
@@ -567,6 +572,7 @@ static struct pf_index_t pf_idx;
 static struct pf_track_t pf_tracks;
 
 static struct mp3entry id3;
+static bool id3_from_ramcache; /* tags only, no embedded album art */
 
 void reset_track_list(void);
 
@@ -1295,6 +1301,8 @@ static int create_album_untagged(struct tagcache_search *tcs,
             }
         }
     }
+    else
+        ret = ERROR_DB_BUSY;
 
     return ret;
 }
@@ -1313,7 +1321,8 @@ static int build_artist_index(struct tagcache_search *tcs,
     /* artist names starts at beginning of buf */
     pf_idx.artist_names = *buf;
 
-    rb->tagcache_search(tcs, tag_albumartist);
+    if (!rb->tagcache_search(tcs, tag_albumartist))
+        return ERROR_DB_BUSY;
     res = get_tcs_search_res(ePFS_ARTIST, tcs, &(*buf), bufsz);
     rb->tagcache_search_finish(tcs);
     if (res < SUCCESS)
@@ -1370,6 +1379,8 @@ static int assign_album_year(void)
                     album_year = track_year;
             }
         }
+        else
+            return ERROR_DB_BUSY;
         rb->tagcache_search_finish(&tcs);
 
         pf_idx.album_index[album_idx].year = album_year;
@@ -1411,7 +1422,8 @@ static int create_album_index(void)
     /* album_names starts at the beginning of buf */
     pf_idx.album_names = buf;
 
-    rb->tagcache_search(&tcs, tag_album);
+    if (!rb->tagcache_search(&tcs, tag_album))
+        return ERROR_DB_BUSY;
     res = get_tcs_search_res(ePFS_ALBUM, &tcs, &buf, &buf_size);
     rb->tagcache_search_finish(&tcs);
     if (res < SUCCESS)
@@ -1446,7 +1458,8 @@ static int create_album_index(void)
 
         if (pf_idx.album_index[j].artist_seek >= 0) { continue; }
 
-        rb->tagcache_search(&tcs, tag_albumartist);
+        if (!rb->tagcache_search(&tcs, tag_albumartist))
+            return ERROR_DB_BUSY;
         rb->tagcache_search_add_filter(&tcs, tag_album, pf_idx.album_index[j].seek);
 
         last = 0;
@@ -2059,21 +2072,100 @@ bool retrieve_id3(struct mp3entry *id3, const char* file)
     if (rb->tagcache_fill_tags(id3, file))
     {
         rb->strlcpy(id3->path, file, sizeof(id3->path));
+        id3_from_ramcache = true;
         return true;
     }
 #endif
 
+    id3_from_ramcache = false;
     return rb->get_metadata(id3, -1, file);
+}
+
+#ifdef HAVE_ALBUMART
+/**
+  Find a JPEG embedded in the track. On success the track's path is in buf
+  and the position of the JPEG in *aa.
+ */
+static bool get_embedded_albumart(struct mp3entry *id3, char *buf, int buflen,
+                                  struct mp3_albumart *aa)
+{
+    /* tags from the database don't say whether the track has album art,
+       so read them from the track. get_metadata() clears id3, path
+       included, so pass it a copy of the path. */
+    rb->strlcpy(buf, id3->path, buflen);
+    if (id3_from_ramcache)
+    {
+        if (!rb->get_metadata(id3, -1, buf))
+        {
+            /* it clears id3 on failure too; fill it from the database
+               again so that image files can still be searched for */
+            retrieve_id3(id3, buf);
+            return false;
+        }
+        id3_from_ramcache = false;
+    }
+
+    /* only JPEG can be decoded */
+    if (!id3->has_embedded_albumart ||
+        (id3->albumart.type & AA_CLEAR_FLAGS_MASK) != AA_TYPE_JPG)
+        return false;
+
+    *aa = id3->albumart;
+    return true;
+}
+
+static int read_embedded_jpeg(const char *path, const struct mp3_albumart *aa,
+                              struct bitmap *bm, int maxsize, int format,
+                              const struct custom_format *cformat)
+{
+    int fd = rb->open(path, O_RDONLY);
+    if (fd < 0)
+        return fd;
+    rb->lseek(fd, aa->pos, SEEK_SET);
+    int ret = clip_jpeg_fd(fd, aa->type, aa->size, bm, maxsize, format,
+                           cformat);
+    rb->close(fd);
+    return ret;
+}
+#endif /* HAVE_ALBUMART */
+
+/**
+  Find the album art of the track: an image file found by
+  search_albumart_files() or a JPEG embedded in the track, in the order
+  the album art setting prefers (files only when album art is switched
+  off). The file name goes in buf, and if the art is embedded, its position
+  in the file goes in aa->embedded.
+ */
+static bool find_track_albumart(struct mp3entry *id3, char *buf, int buflen,
+                                struct albumart_t *aa)
+{
+#ifdef HAVE_ALBUMART
+    int pref = rb->global_settings->album_art;
+    aa->embedded.type = AA_TYPE_UNKNOWN;
+    if (pref == AA_PREFER_EMBEDDED &&
+        get_embedded_albumart(id3, buf, buflen, &aa->embedded))
+        return true;
+#else
+    (void)aa;
+#endif
+    if (search_albumart_files(id3, ":", buf, buflen))
+        return true;
+#ifdef HAVE_ALBUMART
+    if (pref == AA_PREFER_IMAGE_FILE &&
+        get_embedded_albumart(id3, buf, buflen, &aa->embedded))
+        return true;
+#endif
+    return false;
 }
 
 /**
   Determine filename of the album art for the given slide_index and
   store the result in buf.
   The algorithm looks for the first track of the given album uses
-  find_albumart to find the filename.
+  find_track_albumart to find the filename.
  */
 static bool get_albumart_for_index_from_db(const int slide_index, char *buf,
-                                    int buflen)
+                                    int buflen, struct albumart_t *aa)
 {
     bool ret;
     char tcs_buf[TAGCACHE_BUFSZ];
@@ -2090,7 +2182,7 @@ static bool get_albumart_for_index_from_db(const int slide_index, char *buf,
 
     ret = rb->tagcache_get_next(&tcs, tcs_buf, tcs_bufsz) &&
           retrieve_id3(&id3, tcs.result) &&
-          search_albumart_files(&id3, ":", buf, buflen);
+          find_track_albumart(&id3, buf, buflen, aa);
 
     rb->tagcache_search_finish(&tcs);
     return ret;
@@ -2257,7 +2349,8 @@ static bool incremental_albumart_cache(bool verbose)
         goto aa_success;
     }
 
-    if (!get_albumart_for_index_from_db(idx, aa_cache.file, sizeof(aa_cache.file)))
+    if (!get_albumart_for_index_from_db(idx, aa_cache.file,
+                                        sizeof(aa_cache.file), &aa_cache))
         goto aa_failure; //rb->strcpy(aa_cache.file, EMPTY_SLIDE_BMP);
 
 
@@ -2265,8 +2358,15 @@ static bool incremental_albumart_cache(bool verbose)
     aa_cache.input_bmp.width = DISPLAY_WIDTH;
     aa_cache.input_bmp.height = DISPLAY_HEIGHT;
 
-    ret = read_image_file(aa_cache.file, &aa_cache.input_bmp,
-                          aa_cache.buf_sz, format, &format_transposed);
+#ifdef HAVE_ALBUMART
+    if (aa_cache.embedded.type != AA_TYPE_UNKNOWN)
+        ret = read_embedded_jpeg(aa_cache.file, &aa_cache.embedded,
+                                 &aa_cache.input_bmp, aa_cache.buf_sz,
+                                 format, &format_transposed);
+    else
+#endif
+        ret = read_image_file(aa_cache.file, &aa_cache.input_bmp,
+                              aa_cache.buf_sz, format, &format_transposed);
     if (ret <= 0) {
         if (verbose) {
             rb->splashf(HZ, "Album art is bad: %s", get_album_name(idx));
@@ -2465,8 +2565,8 @@ static void initialize_slide_cache(void)
         ind_ = next_; \
         next_ = pf_sldcache.cache[ind_].next; \
         i_++; \
-    } while (next_ != pf_sldcache.used && (cond) && i_ < SLIDE_CACHE_SIZE); \
-    if (i_ >= SLIDE_CACHE_SIZE) \
+    } while (next_ != pf_sldcache.used && (cond) && i_ <= SLIDE_CACHE_SIZE); \
+    if (i_ > SLIDE_CACHE_SIZE) \
     /* TODO: Not supposed to happen */ \
         ind_ = -1; \
     ind_; \
@@ -2480,8 +2580,8 @@ static void initialize_slide_cache(void)
         ind_ = next_; \
         next_ = pf_sldcache.cache[ind_].prev; \
         i_++; \
-    } while (ind_ != pf_sldcache.used && (cond) && i_ < SLIDE_CACHE_SIZE); \
-    if (i_ >= SLIDE_CACHE_SIZE) \
+    } while (ind_ != pf_sldcache.used && (cond) && i_ <= SLIDE_CACHE_SIZE); \
+    if (i_ > SLIDE_CACHE_SIZE) \
     /* TODO: Not supposed to happen */ \
         ind_ = -1; \
     ind_; \
@@ -2782,7 +2882,7 @@ bool load_new_slide(void)
             pf_sldcache.cache[ind_].index - 1 == pf_sldcache.cache[next_].index);
 
         pf_sldcache.right_idx = _SEEK_RIGHT_WHILE(pf_sldcache.right_idx,
-            pf_sldcache.cache[ind_].index - 1 == pf_sldcache.cache[next_].index);
+            pf_sldcache.cache[ind_].index + 1 == pf_sldcache.cache[next_].index);
         if (pf_sldcache.right_idx == -1 || pf_sldcache.left_idx == -1)
             goto fatal_fail;
 
@@ -2794,7 +2894,7 @@ bool load_new_slide(void)
 
         int prio_l = center - left + 1;
         int prio_r = right - center + 1;
-        if ((prio_l < prio_r || right >= number_of_slides) && left > 0)
+        if ((prio_l < prio_r || right >= number_of_slides - 1) && left > 0)
         {
             if (pf_sldcache.free == -1 && !free_slide_prio(prio_l))
             {
@@ -3072,7 +3172,7 @@ static void render_slide(struct slide_data *slide, const int alpha)
     int x;
     int dy = PFREAL_ONE;
     for (x = xi; x < w; x++) {
-        int column = (xs - slide_left) / PFREAL_ONE;
+        int column = MAX(0, xs - slide_left) / PFREAL_ONE;
         if (column >= sw)
             break;
         if (zo || slide->angle)
@@ -4358,7 +4458,7 @@ static bool start_playback(bool return_to_WPS)
             return false;
         }
         if (shuffle)
-            start_index = rb->playlist_shuffle(*rb->current_tick, pf_tracks.sel);
+            start_index = rb->playlist_shuffle(0, pf_tracks.sel);
     }
     rb->playlist_start(start_index, 0, 0);
     old_shuffle = shuffle;
@@ -4381,6 +4481,7 @@ static void draw_album_text(void)
         return;
 
     static int prev_albumtxt_index = -1;
+    static int prev_artisttxt_index = -1;
     static bool prev_show_year = false;
     int albumtxt_index;
     int char_height;
@@ -4392,7 +4493,7 @@ static void draw_album_text(void)
     int c;
     /* Draw album text */
     if ( pf_state == pf_scrolling ) {
-        c = ((slide_frame & 0xffff )/ 255);
+        c = fade;
         if (step < 0) c = 255-c;
         if (c > 128 ) { /* half way to next slide .. still not perfect! */
             albumtxt_index = center_index+step;
@@ -4448,7 +4549,10 @@ static void draw_album_text(void)
             mylcd_putsxy(albumtxt_x, albumtxt_y, album_and_year);
 
         artisttxt = get_album_artist(albumtxt_index);
-        set_scroll_line(artisttxt, PF_SCROLL_ARTIST);
+        if (albumtxt_index != prev_artisttxt_index) {
+            set_scroll_line(artisttxt, PF_SCROLL_ARTIST);
+            prev_artisttxt_index = albumtxt_index;
+        }
         artisttxt_x = get_scroll_line_offset(PF_SCROLL_ARTIST);
         int y_offset = char_height + char_height/2;
         mylcd_putsxy(artisttxt_x, albumtxt_y + y_offset, artisttxt);
@@ -4560,6 +4664,11 @@ static bool init(void)
     }
     else if (ret == ERROR_USER_ABORT)
         return false;
+    else if (ret == ERROR_DB_BUSY)
+    {
+        error_wait("Database busy");
+        return false;
+    }
 
     number_of_slides = pf_idx.album_ct;
 

@@ -306,6 +306,12 @@ enum {
 #define BJACK_QUIT          BUTTON_POWER
 #define BJACK_DOUBLEDOWN    BUTTON_VOL_DOWN
 
+#elif CONFIG_KEYPAD == TS28_PAD
+#define BJACK_QUIT_NAME     "BACK"
+#define BJACK_DOUBLE_NAME   "Vol-"
+#define BJACK_QUIT          BUTTON_BACK
+#define BJACK_DOUBLEDOWN    BUTTON_VOL_DOWN
+
 #elif CONFIG_KEYPAD == ONDAVX777_PAD
 #define BJACK_QUIT_NAME     "POWER"
 #define BJACK_QUIT          BUTTON_POWER
@@ -510,22 +516,6 @@ enum {
 #define BJACK_RIGHT         BUTTON_NEXT
 #define BJACK_LEFT          BUTTON_PREV
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define BJACK_SELECT_NAME   "PLAY"
-#define BJACK_STAY_NAME     "NEXT"
-#define BJACK_QUIT_NAME     "POWER"
-#define BJACK_DOUBLE_NAME   "PREV"
-#define BJACK_SELECT        BUTTON_PLAY
-#define BJACK_QUIT          BUTTON_POWER
-#define BJACK_MAX           BUTTON_VOL_UP
-#define BJACK_MIN           BUTTON_VOL_DOWN
-#define BJACK_STAY          BUTTON_NEXT
-#define BJACK_DOUBLEDOWN    BUTTON_PREV
-#define BJACK_UP            BUTTON_HOME
-#define BJACK_DOWN          BUTTON_OPTION
-#define BJACK_RIGHT         BUTTON_NEXT
-#define BJACK_LEFT          BUTTON_PREV
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD
 #define BJACK_SELECT_NAME   "PLAY"
 #define BJACK_STAY_NAME     "NEXT"
@@ -650,8 +640,32 @@ enum {
 #define BJACK_DOUBLE_NAME   "SELECT+DOWN"
 #define BJACK_SELECT        (BUTTON_SELECT | BUTTON_REL)
 #define BJACK_QUIT          (BUTTON_SELECT | BUTTON_REPEAT)
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so no ring chord can be
+ * pressed there: vol+ (which can be held with a ring key) takes SELECT's
+ * place in chords and a tap of on/off is pause/menu. */
+#define BJACK_STAY          (BUTTON_VOL_UP | BUTTON_UP)
+#define BJACK_DOUBLEDOWN    (BUTTON_VOL_UP | BUTTON_DOWN)
+#else
 #define BJACK_STAY          (BUTTON_SELECT | BUTTON_UP)
 #define BJACK_DOUBLEDOWN    (BUTTON_SELECT | BUTTON_DOWN)
+#endif
+#define BJACK_UP            BUTTON_UP
+#define BJACK_DOWN          BUTTON_DOWN
+#define BJACK_RIGHT         BUTTON_RIGHT
+#define BJACK_LEFT          BUTTON_LEFT
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define BJACK_SELECT_NAME   "Cross"
+#define BJACK_STAY_NAME     "Triangle"
+#define BJACK_QUIT_NAME     "Circle"
+#define BJACK_DOUBLE_NAME   "Square"
+#define BJACK_SELECT        BUTTON_SELECT
+#define BJACK_QUIT          BUTTON_BACK
+#define BJACK_MAX           (BUTTON_LEFT|BUTTON_UP)
+#define BJACK_MIN           (BUTTON_RIGHT|BUTTON_DOWN)
+#define BJACK_STAY          BUTTON_MENU
+#define BJACK_DOUBLEDOWN    BUTTON_USER
 #define BJACK_UP            BUTTON_UP
 #define BJACK_DOWN          BUTTON_DOWN
 #define BJACK_RIGHT         BUTTON_RIGHT
@@ -751,7 +765,7 @@ static struct highscore highscores[NUM_SCORES];
 ******************************************************************************/
 static void blackjack_init(struct game_context* bj) {
     /* seed the rand generator */
-    rb->srand(*rb->current_tick);
+
 
     /* reset card positions */
     dealer_x = 4;

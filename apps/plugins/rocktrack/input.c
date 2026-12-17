@@ -31,7 +31,13 @@
 #define RT_SEL      BUTTON_SELECT
 /* Up+Left together, the player's back chord (keymap-yp3.c): it leaves to
  * the start menu as QUIT does, so the YP3 has a way out without the grid */
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so Up+Left can't be pressed:
+ * a tap of on/off leaves instead */
+#define RT_LEAVE    BUTTON_POWER
+#else
 #define RT_LEAVE    (BUTTON_UP | BUTTON_LEFT)
+#endif
 
 #elif CONFIG_KEYPAD == IPOD_4G_PAD || CONFIG_KEYPAD == IPOD_3G_PAD || \
       CONFIG_KEYPAD == IPOD_1G2G_PAD
@@ -103,6 +109,15 @@
                   BUTTON_PAD_HOME)
 #undef KEYS
 #define KEYS    (ARROWS | RT_SEL | RT_PLAY | RT_BACK | RT_MENU | RT_MARK | PAD_KEYS)
+#endif
+#ifdef TS17_LARK
+/* on/off (RT_LEAVE) is one of the keys read */
+#ifndef PAD_KEYS
+#define PAD_KEYS 0
+#endif
+#undef KEYS
+#define KEYS    (ARROWS | RT_SEL | RT_PLAY | RT_BACK | RT_MENU | RT_MARK | \
+                 RT_LEAVE | PAD_KEYS)
 #endif
 
 /* timings in ticks */

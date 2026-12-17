@@ -109,12 +109,11 @@
 #define CMD_RETRIES         2           /* ...then sent this often again */
 
 /* The Rockbox volume, from bt_volume() also while Bluetooth is off */
-static int vol_cb, vol_min, vol_max;
+static int vol_cb, vol_min, vol_max, vol_step;
 static bool vol_known;
 
 /* Volume in centibels to 0..VOLUME_MAX and back, linear and rounded both
- * ways (with steps finer than 1/127 of the range, a round trip through
- * the nearest step comes back to the same value) */
+ * ways */
 static int to_abs(int cb)
 {
     int range = vol_max - vol_min;
@@ -127,6 +126,18 @@ static int to_abs(int cb)
 static int from_abs(int v)
 {
     return vol_min + (v * (vol_max - vol_min) + VOLUME_MAX / 2) / VOLUME_MAX;
+}
+
+/* The Rockbox volume step nearest the headset's volume v. Where the steps
+ * are coarser than 1/127 of the range, to_abs() of it can be another value
+ * than v: send_volume() must not send that back, or a headset with levels
+ * of its own and Rockbox set each other back and forth for ever. */
+static int step_of_abs(int v)
+{
+    int cb = from_abs(v);
+    if (vol_step > 0)
+        cb = vol_min + (cb - vol_min + vol_step / 2) / vol_step * vol_step;
+    return cb;
 }
 
 /* One passthrough operation; false if we do not support it. Keys act when
@@ -343,8 +354,8 @@ static void send_volume(void)
     int v = to_abs(vol_cb);
     if (r->abs == ABS_ARMED)
         v = MIN(v, r->vol);             /* the first: no louder than now */
-    else if (v == r->vol)
-        return;
+    else if (v == r->vol || vol_cb == step_of_abs(r->vol))
+        return;                         /* the headset is there already */
     params()[0] = r->sent = v;
     command(CTYPE_CONTROL, PDU_SET_VOLUME, 1);
 }
@@ -354,7 +365,7 @@ static void send_volume(void)
 static void volume_to_apps(void)
 {
     if (vol_known)
-        button_queue_post(SYS_BT_VOLUME, from_abs(bt->avrcp.vol));
+        button_queue_post(SYS_BT_VOLUME, step_of_abs(bt->avrcp.vol));
 }
 
 /* Absolute volume off: the PCM carries the volume again */
@@ -430,7 +441,7 @@ static void controller_rx(const uint8_t *p, size_t len)
             /* first one taken (the PCM goes to full scale), or the
              * headset chose another volume: Rockbox takes it */
             r->abs = ABS_ON;
-            vol_cb = from_abs(r->vol);
+            vol_cb = step_of_abs(r->vol);
             volume_to_apps();
         }
         send_volume();                  /* changed meanwhile */
@@ -555,12 +566,13 @@ void avrcp_volume(void)
 }
 
 /* Any thread (firmware/sound.c): the Rockbox volume, cb within [min_cb,
- * max_cb]; true if the headset plays at it itself */
-bool bt_volume(int cb, int min_cb, int max_cb)
+ * max_cb] in steps of step_cb; true if the headset plays at it itself */
+bool bt_volume(int cb, int min_cb, int max_cb, int step_cb)
 {
     vol_cb = cb;
     vol_min = min_cb;
     vol_max = max_cb;
+    vol_step = step_cb;
     vol_known = true;
     struct bt_state *s = bt;
     if (!s || s->avrcp.abs < ABS_ARMED)

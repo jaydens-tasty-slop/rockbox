@@ -181,11 +181,20 @@ static bool fx_play(void)
     if (keys & BUTTON_PAD_MENU)
       break;
 #endif
-    if ((rb->button_status() & (BUTTON_SELECT | BUTTON_UP)) == (BUTTON_SELECT | BUTTON_UP))
+#ifdef TS17_LARK
+    /* Ring chords can't be pressed on the TS17: a tap of on/off opens the
+     * menu */
+#define FX_MENU_KEYS BUTTON_POWER
+#define FX_MENU_MS 1
+#else
+#define FX_MENU_KEYS (BUTTON_SELECT | BUTTON_UP)
+#define FX_MENU_MS FX_PAUSE_MS
+#endif
+    if ((rb->button_status() & FX_MENU_KEYS) == FX_MENU_KEYS)
     {
       if (!hold_start)
         hold_start = *rb->current_tick;
-      else if ((*rb->current_tick - hold_start) * 1000 >= FX_PAUSE_MS * HZ)
+      else if ((*rb->current_tick - hold_start) * 1000 >= FX_MENU_MS * HZ)
         break;
     }
     else

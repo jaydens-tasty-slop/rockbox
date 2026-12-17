@@ -22,7 +22,7 @@ ROCKGPTFLAGS = $(filter-out -O%,$(PLUGINFLAGS)) -O2
 
 # The engine runs on the FPU (lib/plugin_fpu.h): only llm.o is built for it,
 # through the soft-float-compatible softfp ABI.
-ifneq (,$(and $(findstring YP3_SL6801,$(TARGET)),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
+ifneq (,$(and $(or $(findstring YP3_SL6801,$(TARGET)),$(findstring _LARK,$(TARGET))),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
 ROCKGPTFLAGS += -DPLUGIN_FPU
 $(ROCKGPTBUILDDIR)/llm.o: ROCKGPTFLAGS += -mfloat-abi=softfp -mfpu=fpv4-sp-d16
 endif

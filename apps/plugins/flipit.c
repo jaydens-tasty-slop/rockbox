@@ -279,6 +279,10 @@
 
 #define FLIPIT_QUIT         BUTTON_POWER
 
+#elif CONFIG_KEYPAD == TS28_PAD
+
+#define FLIPIT_QUIT         BUTTON_BACK
+
 #elif CONFIG_KEYPAD == ONDAVX777_PAD
 
 #define FLIPIT_QUIT         BUTTON_POWER
@@ -433,18 +437,6 @@
 #define FLIPIT_STEP_BY_STEP (BUTTON_HOME | BUTTON_PLAY)
 #define FLIPIT_TOGGLE       BUTTON_PLAY
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-
-#define FLIPIT_LEFT         BUTTON_PREV
-#define FLIPIT_RIGHT        BUTTON_NEXT
-#define FLIPIT_UP           BUTTON_HOME
-#define FLIPIT_DOWN         BUTTON_OPTION
-#define FLIPIT_QUIT         BUTTON_POWER
-#define FLIPIT_SHUFFLE      (BUTTON_HOME | BUTTON_PREV)
-#define FLIPIT_SOLVE        (BUTTON_HOME | BUTTON_NEXT)
-#define FLIPIT_STEP_BY_STEP (BUTTON_HOME | BUTTON_PLAY)
-#define FLIPIT_TOGGLE       BUTTON_PLAY
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD
 
 #define FLIPIT_LEFT         BUTTON_HOME
@@ -541,11 +533,32 @@
 #define FLIPIT_UP           BUTTON_UP
 #define FLIPIT_DOWN         BUTTON_DOWN
 #define FLIPIT_QUIT         (BUTTON_SELECT | BUTTON_REPEAT)
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so no ring chord can be
+ * pressed there: vol+ (which can be held with a ring key) takes SELECT's
+ * place in chords and a tap of on/off is pause/menu. */
+#define FLIPIT_SHUFFLE      (BUTTON_VOL_UP | BUTTON_LEFT)
+#define FLIPIT_SOLVE        (BUTTON_VOL_UP | BUTTON_UP)
+#define FLIPIT_STEP_BY_STEP (BUTTON_VOL_UP | BUTTON_RIGHT)
+#else
 #define FLIPIT_SHUFFLE      (BUTTON_SELECT | BUTTON_LEFT)
 #define FLIPIT_SOLVE        (BUTTON_SELECT | BUTTON_UP)
 #define FLIPIT_STEP_BY_STEP (BUTTON_SELECT | BUTTON_RIGHT)
+#endif
 #define FLIPIT_TOGGLE_PRE   BUTTON_SELECT
 #define FLIPIT_TOGGLE       (BUTTON_SELECT | BUTTON_REL)
+
+#elif CONFIG_KEYPAD == PSP_PAD
+
+#define FLIPIT_LEFT         BUTTON_LEFT
+#define FLIPIT_RIGHT        BUTTON_RIGHT
+#define FLIPIT_UP           BUTTON_UP
+#define FLIPIT_DOWN         BUTTON_DOWN
+#define FLIPIT_QUIT         BUTTON_BACK
+#define FLIPIT_SHUFFLE      BUTTON_MENU
+#define FLIPIT_SOLVE        BUTTON_USER
+#define FLIPIT_STEP_BY_STEP BUTTON_POWER
+#define FLIPIT_TOGGLE       BUTTON_SELECT
 
 #else
 #error No keymap defined!
@@ -994,7 +1007,7 @@ enum plugin_status plugin_start(const void* parameter)
     }
     rb->lcd_update();
     rb->sleep(HZ*3/2);
-    rb->srand(*rb->current_tick);
+
 
     rc = flipit_loop();
     return rc;

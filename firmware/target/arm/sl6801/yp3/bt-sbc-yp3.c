@@ -19,6 +19,7 @@
 #include "system.h"
 #include "core_alloc.h"
 #include "core_alloc_top.h"
+#include "crc32.h"
 #include "bluetooth.h"
 #include "bt_sbc.h"
 #include "bt-yp3.h"
@@ -441,7 +442,7 @@ static bool dev_test(char *arg)
         return true;
     int16_t pcm[2 * DEV_FRAME_SAMPLES];
     uint8_t out[DEV_FRAME_MAX];
-    uint32_t total = 0, worst = 0;
+    uint32_t total = 0, worst = 0, crc = 0xffffffff;
     unsigned bad = 0;
     for (unsigned f = 0; f < frames; f++) {
         dev_tone_frame(&tone, pcm);
@@ -452,6 +453,7 @@ static bool dev_test(char *arg)
         worst = MAX(worst, dt);
         if (n != bt_sbc_frame_bytes())
             bad++;
+        crc = crc_32(out, n, crc);
         if (f == 0) {
             char hex[3 * DEV_HEX_BYTES + 1];
             for (unsigned i = 0; i < DEV_HEX_BYTES; i++)
@@ -463,9 +465,10 @@ static bool dev_test(char *arg)
     }
     /* One frame lasts 128 / 44.1 kHz = 2902 us. */
     uint32_t avg = total / frames;
-    dev_log("sbc test: %u frames, %u bytes/frame, %u bad, %lu us avg, "
-                "%lu us max per frame (%lu.%lu%% of real time)",
+    dev_log("sbc test: %u frames, %u bytes/frame, %u bad, crc %08lx, "
+                "%lu us avg, %lu us max per frame (%lu.%lu%% of real time)",
                 frames, (unsigned)bt_sbc_frame_bytes(), bad,
+                (unsigned long)crc,
                 (unsigned long)avg, (unsigned long)worst,
                 (unsigned long)(avg * 1000 / DEV_FRAME_US / 10),
                 (unsigned long)(avg * 1000 / DEV_FRAME_US % 10));

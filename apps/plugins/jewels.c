@@ -236,6 +236,10 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define JEWELS_CANCEL BUTTON_POWER
 #define HK_CANCEL "POWER"
 
+#elif CONFIG_KEYPAD == TS28_PAD
+#define JEWELS_CANCEL BUTTON_BACK
+#define HK_CANCEL "BACK"
+
 #elif (CONFIG_KEYPAD == SAMSUNG_YH820_PAD) || \
       (CONFIG_KEYPAD == SAMSUNG_YH92X_PAD)
 #define JEWELS_UP     BUTTON_UP
@@ -317,16 +321,6 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define HK_CANCEL "Power"
 
 #elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
-#define JEWELS_UP     BUTTON_HOME
-#define JEWELS_DOWN   BUTTON_OPTION
-#define JEWELS_LEFT   BUTTON_PREV
-#define JEWELS_RIGHT  BUTTON_NEXT
-#define JEWELS_SELECT BUTTON_PLAY
-#define JEWELS_CANCEL BUTTON_POWER
-#define HK_SELECT "PLAY"
-#define HK_CANCEL "POWER"
-
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
 #define JEWELS_UP     BUTTON_HOME
 #define JEWELS_DOWN   BUTTON_OPTION
 #define JEWELS_LEFT   BUTTON_PREV
@@ -418,6 +412,16 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define JEWELS_CANCEL   (BUTTON_SELECT | BUTTON_REPEAT)
 #define HK_SELECT       "SELECT release"
 #define HK_CANCEL       "Long SELECT"
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define JEWELS_UP     BUTTON_UP
+#define JEWELS_DOWN   BUTTON_DOWN
+#define JEWELS_LEFT   BUTTON_LEFT
+#define JEWELS_RIGHT  BUTTON_RIGHT
+#define JEWELS_SELECT BUTTON_SELECT
+#define JEWELS_CANCEL BUTTON_BACK
+#define HK_SELECT "Cross"
+#define HK_CANCEL "Circle"
 
 #else
 #error No keymap defined!
@@ -1382,7 +1386,7 @@ static unsigned int jewels_initlevel(struct game_context* bj) {
 ******************************************************************************/
 static void jewels_init(struct game_context* bj) {
     /* seed the rand generator */
-    rb->srand(*rb->current_tick);
+
 
     bj->type = bj->tmp_type;
     bj->level = 1;

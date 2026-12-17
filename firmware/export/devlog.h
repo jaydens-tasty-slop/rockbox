@@ -37,6 +37,9 @@ size_t dev_log_read(uint32_t *pos, char *out, size_t size);
 void dev_thread_trace(unsigned int thread_id);
 void dev_thread_trace_name(const char *name);
 void dev_thread_trace_all(void);
+/* THREAD_ID's trace; if it is blocked for good (a queue_send()'s reply, a
+ * mutex), every thread's too: the one it waits on among them */
+void dev_thread_trace_waiter(unsigned int thread_id);
 /* Up to MAX return addresses into code found from SP up to END, as one
  * "PREFIX: ..." line */
 void dev_log_returns(const char *prefix, const uint32_t *sp,
@@ -48,15 +51,22 @@ int dev_files_open(bool log);
 /* Key script (shell `keys`, run config keys=), in the calling thread.
  * Tokens split by spaces or commas. Letters press buttons together:
  * U D L R S (ring or pad, centre), V v (volume up, down) and P (power)
- * where the player has them. A press lasts 150 ms; X+ holds 1 s, X++ 2 s
- * and so on, X* 1.2 s, X~ 1/8 s; 200 ms released follow it. A number
- * waits that many ms. */
+ * where the player has them. With a touchscreen, @X:Y touches there and
+ * @X:Y>X2:Y2 drags from one to the other over the press (the panel's
+ * coordinates, as its driver reads them). A press lasts 150 ms; X+ holds
+ * 1 s, X++ 2 s and so on, X* 1.2 s, X~ 1/8 s; 200 ms released follow it.
+ * A number waits that many ms. */
 void dev_keys(const char *script);
 /* The buttons a key script holds: the target's button driver reports them
  * as pressed, so a script is a user at the keys. The press ends at its
  * tick, not when the script's thread next runs: a busy UI cannot stretch
  * it past the repeat delay into extra presses. */
 int dev_held_buttons(void);
+#ifdef HAVE_TOUCHSCREEN
+/* The touch a key script holds: true, and where (along a drag, by tick).
+ * The target's touchscreen driver reports it as a touch. */
+bool dev_held_touch(int *x, int *y);
+#endif
 /* USB may attach (run config usb=; the target's usb_detect()) */
 extern bool dev_usb_enabled;
 /* A power-off returns to the host instead (shell `dryoff`, run config
@@ -125,7 +135,15 @@ struct dev_cmd {
 };
 const struct dev_cmd *dev_target_cmd(size_t i);
 #else
-#define dev_log(...) do { } while (0)
-#define dev_msg(...) do { } while (0)
+/* No log, but the arguments still count as used and are type-checked (as
+ * Linux's no_printk), so a value kept for a log line warns in no build */
+static inline __attribute__((format(printf, 1, 2)))
+void dev_log_none(const char *fmt, ...)
+{
+    (void)fmt;
+}
+#define dev_log(...) do { if (0) dev_log_none(__VA_ARGS__); } while (0)
+#define dev_msg(kind, ...) do { if (0) { (void)(kind); \
+                                         dev_log_none(__VA_ARGS__); } } while (0)
 #endif
 #endif

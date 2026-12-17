@@ -35,6 +35,13 @@
 #ifdef HAVE_DEVLOG
 #include "dev_shell.h"
 #endif
+#if defined(HAVE_SKIN_FX) && defined(HAVE_TOUCHSCREEN)
+#include "rounded.h"
+#define YESNO_ALERT
+#endif
+#ifdef HAVE_UI_TRANSITIONS
+#include "transition.h"
+#endif
 
 struct gui_yesno
 {
@@ -45,6 +52,11 @@ struct gui_yesno
     /* timeout data */
     long end_tick;
     enum yesno_res tmo_default_res;
+#ifdef YESNO_ALERT
+    /* the alert card's buttons, viewport relative, for the hit test */
+    bool drawn;
+    int btn_y, btn_h, btn_w, no_x, yes_x;
+#endif
 };
 
 static void talk_text_message(const struct text_message * message, bool enqueue)
@@ -75,6 +87,197 @@ static int put_message(struct screen *display,
     return i;
 }
 
+#ifdef YESNO_ALERT
+#define BUTTON_MIN_H 44     /* a pill or text button: a finger's height */
+
+/* wrap s at spaces to maxw; returns the number of lines added (none once
+ * the buffer is full: plugins can ask with any number of long lines) */
+static int wrap_lines(struct screen *display, const char *s, int maxw,
+                      char **bufp, char *end, const char **lines, int max)
+{
+    int n = 0;
+    char *p = *bufp;
+    if (end - p < 2)
+        return 0;
+    strlcpy(p, s, end - p);
+    *bufp = p + strlen(p) + 1;
+    while (*p && n < max)
+    {
+        char *fit = NULL, *q;
+        lines[n++] = p;
+        for (q = p;; q++)
+        {
+            if (*q != ' ' && *q != '\0')
+                continue;
+            char c = *q;
+            int w;
+            *q = '\0';
+            display->getstringsize(p, &w, NULL);
+            *q = c;
+            if (w > maxw && fit)
+                break;
+            fit = q;
+            if (!c)
+                break;
+        }
+        if (*fit)
+            *fit++ = '\0';
+        p = fit;
+    }
+    return n;
+}
+
+/* an outlined rounded rectangle (Breeze's frames): line, then fill 1 px in */
+static void framed_rect(struct viewport *vp, int x, int y, int w, int h,
+                        int r, unsigned line, unsigned fill)
+{
+    fill_rounded_rect(vp, x, y, w, h, r, line, false);
+    fill_rounded_rect(vp, x + 1, y + 1, w - 2, h - 2, MAX(0, r - 1), fill, false);
+}
+
+/* one button: fill its box with the card first, so a redraw (the
+ * countdown) doesn't build up a pill's anti-aliased ends */
+static void alert_button(struct gui_yesno *yn, int x, const char *label,
+                         bool countdown, unsigned card, unsigned fill,
+                         unsigned text, unsigned line)
+{
+    struct screen *display = yn->display;
+    struct viewport *vp = &yn->vp;
+    char buf[32];
+    int w, h;
+    if (countdown)
+        snprintf(buf, sizeof(buf), "%s (%d)", label,
+                 MAX(0, (int)(yn->end_tick - current_tick) / HZ));
+    else
+        strlcpy(buf, label, sizeof(buf));
+    vp->fg_pattern = card;
+    vp->drawmode = DRMODE_SOLID;
+    display->fillrect(x, yn->btn_y, yn->btn_w, yn->btn_h);
+    if (global_settings.alert_style == ALERT_STYLE_PILL)
+        fill_rounded_rect(vp, x, yn->btn_y, yn->btn_w, yn->btn_h, yn->btn_h / 2, fill, false);
+    else if (global_settings.alert_style >= ALERT_STYLE_FRAME)
+        framed_rect(vp, x, yn->btn_y, yn->btn_w, yn->btn_h,
+                    global_settings.alert_style == ALERT_STYLE_BLOCK ? 0 : 5, line, fill);
+    else
+        text = fill;    /* a text button: the label in the button's colour */
+    display->getstringsize(buf, &w, &h);
+    vp->fg_pattern = text;
+    vp->drawmode = DRMODE_FG;
+    display->putsxy(x + (yn->btn_w - w) / 2, yn->btn_y + (yn->btn_h - h) / 2, buf);
+}
+
+/* an alert: the list dimmed, a rounded card with the message left-aligned.
+ * "alert style" pill (iOS 26): two 48 px pills across the card, No
+ * (cancel) left, Yes right in the theme's accent colour. text (Material
+ * 3): text buttons in the accent colour at the bottom right. frame (KDE
+ * Breeze): an outlined card, outlined buttons at the bottom right in KDE's
+ * order (Yes, then No), Yes the default button (accent outline, tinted).
+ * block: the same layout, square: a hairline card, No outlined, Yes a solid
+ * block in the accent. */
+static void gui_yesno_draw_alert(struct gui_yesno *yn)
+{
+    struct screen *display = yn->display;
+    struct viewport *vp = &yn->vp;
+    const struct text_message *msg = yn->main_message;
+    unsigned fg = vp->fg_pattern, bg = vp->bg_pattern;
+    unsigned card = mix_native(bg, fg, 28);
+    unsigned second = mix_native(bg, fg, 54);
+    unsigned accent = global_settings.accent_color;
+    int fh = display->getcharheight();
+    int margin = vp->width / 10, cw = vp->width - 2 * margin;
+    bool pills = global_settings.alert_style == ALERT_STYLE_PILL;
+    bool block = global_settings.alert_style == ALERT_STYLE_BLOCK;
+    bool frame = global_settings.alert_style == ALERT_STYLE_FRAME || block;
+    int pad = MAX(14, fh * 3 / 4), inset = frame ? pad / 2 + 4 : 14;
+    static char buf[256];
+    char *bp = buf;
+    const char *lines[8];
+    int n = 0;
+
+    for (int i = 0; i < msg->nb_lines && n < (int)ARRAYLEN(lines); i++)
+        n += wrap_lines(display, P2STR((unsigned char *)msg->message_lines[i]),
+                        cw - 2 * pad, &bp, buf + sizeof(buf), lines + n,
+                        ARRAYLEN(lines) - n);
+    n = MIN(n, MAX(1, (vp->height - 3 * pad - BUTTON_MIN_H) / fh));
+
+    unsigned line = mix_native(bg, fg, 64);
+    yn->btn_h = frame ? MAX(36, fh + 16) : MAX(BUTTON_MIN_H, fh * 2 + 6);
+    if (pills)
+        yn->btn_w = (cw - 2 * inset - 8) / 2;
+    else
+    {
+        int wy, wn;
+        display->getstringsize(str(LANG_SET_BOOL_YES), &wy, NULL);
+        display->getstringsize(str(LANG_SET_BOOL_NO), &wn, NULL);
+        yn->btn_w = MAX(frame ? 64 : 48, MAX(wy, wn) + 24);
+    }
+    int ch = pad + n * fh + (pills ? pad : pad / 2) + yn->btn_h + inset;
+    int cx = margin, cy = MAX(0, (vp->height - ch) / 2);
+    yn->btn_y = cy + ch - inset - yn->btn_h;
+    if (frame)
+    {
+        card = mix_native(bg, fg, 20);
+        yn->no_x = cx + cw - inset - yn->btn_w;
+        yn->yes_x = yn->no_x - 8 - yn->btn_w;
+    }
+    else
+    {
+        yn->yes_x = cx + cw - inset - yn->btn_w;
+        yn->no_x = pills ? cx + inset : yn->yes_x - 8 - yn->btn_w;
+    }
+
+    if (!yn->drawn)
+    {
+        /* iOS dims what is behind, less on a light page (a heavy dim
+         * there is a grey wash); Material's scrim covers the whole
+         * screen, which the list's viewport can't, so text has none */
+        if (pills || frame)
+            dim_viewport(vp, text_on_native(bg) == LCD_BLACK ? 4 : 9);
+        if (frame)
+            framed_rect(vp, cx, cy, cw, ch, block ? 0 : 8, block ? mix_native(bg, fg, 90) : line, card);
+        else
+            fill_rounded_rect(vp, cx, cy, cw, ch, pills ? MIN(32, cw / 10) : MIN(28, cw / 7),
+                              card, false);
+        vp->fg_pattern = fg;
+        vp->drawmode = DRMODE_FG;
+        for (int i = 0; i < n; i++)
+            display->putsxy(cx + pad, cy + pad + i * fh, lines[i]);
+    }
+    if (!yn->drawn || yn->tmo_default_res != YESNO_TMO)
+    {
+        if (frame)
+        {
+            /* Breeze's button face: a step lighter than the card; the
+             * default button tinted with the accent and outlined in it */
+            unsigned face = block ? card : mix_native(card, fg, 14);
+            alert_button(yn, yn->no_x, str(LANG_SET_BOOL_NO),
+                         yn->tmo_default_res == YESNO_NO, card, face, fg,
+                         block ? mix_native(bg, fg, 90) : line);
+            if (block)
+                alert_button(yn, yn->yes_x, str(LANG_SET_BOOL_YES),
+                             yn->tmo_default_res == YESNO_YES, card,
+                             accent, text_on_native(accent), accent);
+            else
+                alert_button(yn, yn->yes_x, str(LANG_SET_BOOL_YES),
+                             yn->tmo_default_res == YESNO_YES, card,
+                             mix_native(face, accent, 64), fg, accent);
+        }
+        else
+        {
+            alert_button(yn, yn->no_x, str(LANG_SET_BOOL_NO),
+                         yn->tmo_default_res == YESNO_NO, card,
+                         pills ? second : accent, fg, 0);
+            alert_button(yn, yn->yes_x, str(LANG_SET_BOOL_YES),
+                         yn->tmo_default_res == YESNO_YES, card, accent,
+                         text_on_native(accent), 0);
+        }
+    }
+    yn->drawn = true;
+    vp->fg_pattern = fg;
+    vp->drawmode = DRMODE_SOLID;
+}
+#endif
+
 /*
  * Draws the yesno
  *  - yn : the yesno structure
@@ -89,6 +292,15 @@ static void gui_yesno_draw(struct gui_yesno * yn)
     int line_shift = 0;
     struct viewport *last_vp = display->set_viewport_ex(vp, VP_FLAG_VP_SET_CLEAN);
 
+#ifdef YESNO_ALERT
+    if (display->screen_type == SCREEN_MAIN && display->depth >= 16)
+    {
+        gui_yesno_draw_alert(yn);
+        display->update_viewport();
+        display->set_viewport(last_vp);
+        return;
+    }
+#endif
     /* do our own clear to avoid stopping scrolling */
     int oldmode = vp->drawmode;
     vp->drawmode ^= DRMODE_INVERSEVID;
@@ -188,6 +400,24 @@ static void gui_yesno_draw_result(struct gui_yesno * yn, const struct text_messa
     struct viewport *last_vp = display->set_viewport_ex(vp, VP_FLAG_VP_SET_CLEAN);
 
     display->clear_viewport();
+#ifdef YESNO_ALERT
+    if (display->screen_type == SCREEN_MAIN && display->depth >= 16)
+    {
+        /* the alert goes; the result is a splash card, like the progress or
+         * "Cancelled" after it */
+        char buf[160] = "";
+        for (int i = 0; i < message->nb_lines; i++)
+        {
+            if (i)
+                strlcat(buf, " ", sizeof(buf));
+            strlcat(buf, P2STR((const unsigned char *)message->message_lines[i]), sizeof(buf));
+        }
+        display->update_viewport();
+        display->set_viewport(last_vp);
+        splashf(0, "%s", buf);
+        return;
+    }
+#endif
     put_message(display, message, 0, yn->vp_lines);
     display->update_viewport();
     display->set_viewport(last_vp);
@@ -241,6 +471,10 @@ enum yesno_res gui_syncyesno_run_w_tmo(int ticks, enum yesno_res tmo_default_res
 #ifdef HAVE_DEVLOG
     dev_yesno(main_message->message_lines, main_message->nb_lines);
 #endif
+#ifdef HAVE_UI_TRANSITIONS
+    /* over the screen as it was before the action that asked: no slide */
+    transition_prepare(TRANSITION_OVERLAY, -1, -1);
+#endif
 
     FOR_NB_SCREENS(i)
     {
@@ -248,6 +482,9 @@ enum yesno_res gui_syncyesno_run_w_tmo(int ticks, enum yesno_res tmo_default_res
         yn[i].tmo_default_res = tmo_default_res;
         yn[i].main_message=main_message;
         yn[i].display=&screens[i];
+#ifdef YESNO_ALERT
+        yn[i].drawn = false;
+#endif
         screens[i].scroll_stop();
         sb_set_persistent_title(title, Icon_NOICON, i);
         viewportmanager_theme_enable(i, true, &(yn[i].vp));
@@ -293,6 +530,22 @@ enum yesno_res gui_syncyesno_run_w_tmo(int ticks, enum yesno_res tmo_default_res
                 if (action_gesture_get_event_in_vp(&gevent, &yn[0].vp) &&
                     gevent.id == GESTURE_TAP)
                 {
+#ifdef YESNO_ALERT
+                    if (yn[0].drawn)
+                    {
+                        if (gevent.y >= yn[0].btn_y &&
+                            gevent.y < yn[0].btn_y + yn[0].btn_h)
+                        {
+                            if (gevent.x >= yn[0].no_x &&
+                                gevent.x < yn[0].no_x + yn[0].btn_w)
+                                result = YESNO_NO;
+                            else if (gevent.x >= yn[0].yes_x &&
+                                     gevent.x < yn[0].yes_x + yn[0].btn_w)
+                                result = YESNO_YES;
+                        }
+                    }
+                    else
+#endif
                     if (gevent.y > yn[0].vp.height/2)
                     {
                         if (gevent.x <= yn[0].vp.width/2)
@@ -344,8 +597,15 @@ exit:
 
         if (resmsg != NULL)
         {
+#ifdef HAVE_UI_TRANSITIONS
+            /* the alert fades into its result, which fades out as it goes */
+            transition_prepare(TRANSITION_OVERLAY, -1, -1);
+#endif
             FOR_NB_SCREENS(i)
                 gui_yesno_draw_result(&(yn[i]), resmsg);
+#ifdef HAVE_UI_TRANSITIONS
+            transition_commit();
+#endif
 
             if (talk_menu)
             {
@@ -357,6 +617,9 @@ exit:
         }
     }
 
+#ifdef HAVE_UI_TRANSITIONS
+    transition_overlay_gone();
+#endif
     FOR_NB_SCREENS(i)
     {
         screens[i].scroll_stop_viewport(&(yn[i].vp));

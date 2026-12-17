@@ -41,6 +41,35 @@ void skin_disarm_touchregions(struct gui_wps *gwps)
     gesture_reset(&gwps->data->gesture);
 }
 
+#ifdef HAVE_TOUCH_GESTURES
+/* Whether a touch from X,Y (the screen's) is a bar's (a visible scrollbar,
+ * volume or setting region, its padding included): a drag there is the
+ * bar's, before the left edge's swipe back, as a phone's edge gestures
+ * give way to a seek bar */
+bool skin_touch_bar_at(struct gui_wps *gwps, int x, int y)
+{
+    struct wps_data *data = gwps->data;
+    char* skin_buffer = get_skin_buffer(data);
+    struct skin_token_list *regions = SKINOFFSETTOPTR(skin_buffer, data->touchregions);
+    for (; regions; regions = SKINOFFSETTOPTR(skin_buffer, regions->next))
+    {
+        struct wps_token *token = SKINOFFSETTOPTR(skin_buffer, regions->token);
+        struct touchregion *r = SKINOFFSETTOPTR(skin_buffer, token->value.data);
+        struct skin_viewport *wvp = SKINOFFSETTOPTR(skin_buffer, r->wvp);
+        if (wvp->hidden_flags & VP_DRAW_HIDDEN)
+            continue;
+        if (r->action != ACTION_TOUCH_SCROLLBAR &&
+            r->action != ACTION_TOUCH_VOLUME && r->action != ACTION_TOUCH_SETTING)
+            continue;
+        const int rx = x - wvp->vp.x, ry = y - wvp->vp.y;
+        if (r->x - r->wpad <= rx && rx < r->x + r->width + r->wpad &&
+            r->y - r->hpad <= ry && ry < r->y + r->height + r->hpad)
+            return true;
+    }
+    return false;
+}
+#endif
+
 /* Get the touched action.
  * egde_offset is a percentage value for the position of the touch
  * inside the bar for regions which arnt WPS_TOUCHREGION_ACTION type.

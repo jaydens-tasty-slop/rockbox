@@ -7,7 +7,8 @@
 #include <stdbool.h>
 
 /* The run config's settings overrides (bluetooth=), right after
- * settings_load() and before the drivers they steer start (main.c) */
+ * settings_load() and before the drivers they steer start (main.c), and
+ * again after a load of config.cfg changed over USB (settings.c) */
 void dev_settings_loaded(void);
 /* Boot tasks from the run config, the shell among them (main.c) */
 void dev_boot(void);

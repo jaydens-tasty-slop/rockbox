@@ -53,6 +53,14 @@ struct browse_folder_info {
     int show_options;
 };
 int browse_folder(void *param); /* in theme_menu.c as it is mostly used there */
+/* browse_folder()'s items' flags. With the edges' swipes (the gestures), Home
+ * and Now Playing taken in the browser leave the menu that opened it, as
+ * from the menu's own list; else they went back to the menu */
+#ifdef HAVE_TOUCH_GESTURES
+#define BROWSE_FOLDER_FLAGS MENU_FUNC_CHECK_RETVAL
+#else
+#define BROWSE_FOLDER_FLAGS 0
+#endif
 
 #endif /* ! PLUGIN */
 #endif /*_EXPORTED_MENUS_H */

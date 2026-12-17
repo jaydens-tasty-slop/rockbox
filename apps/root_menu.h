@@ -74,5 +74,15 @@ void root_menu_set_default(void* setting, void* defaultval);
 bool root_menu_is_changed(void* setting, void* defaultval);
 #endif
 
+#ifdef HAVE_TOUCH_GESTURES
+/* Now Playing over the screen in front, which stays beneath it (a pull,
+ * transition_ask()): false when it isn't shown (no music, the radio's, or
+ * a Now Playing beneath already). TO: GO_TO_PREVIOUS when it was left for
+ * that screen (Back, the music stopping), else where it was left for */
+bool root_menu_now_playing_over(int *to);
+/* It would be shown over the screen in front */
+bool root_menu_now_playing_nests(void);
+#endif
+
 
 #endif /* __ROOT_MENU_H__ */

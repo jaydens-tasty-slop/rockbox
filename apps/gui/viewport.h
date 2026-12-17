@@ -57,6 +57,10 @@ void viewportmanager_theme_enable(enum screen_type screen, bool enable,
  * currently enabled (i,e the undo doing nothing).
  * Should almost always be set to false except coming out of fully skinned screens */
 void viewportmanager_theme_undo(enum screen_type screen, bool force_redraw);
+#ifdef HAVE_TOUCH_GESTURES
+/* The screen in front draws the theme's bars (not one that hides them) */
+bool viewportmanager_theme_enabled(enum screen_type screen);
+#endif
 
 /* call this when a theme changed */
 void viewportmanager_theme_changed(const int);

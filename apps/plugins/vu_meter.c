@@ -231,6 +231,12 @@
 #define LABEL_QUIT "POWER"
 #define LABEL_MENU "MENU"
 
+#elif CONFIG_KEYPAD == TS28_PAD
+#define VUMETER_QUIT BUTTON_BACK
+#define VUMETER_MENU BUTTON_MENU
+#define LABEL_QUIT "BACK"
+#define LABEL_MENU "MENU"
+
 #elif CONFIG_KEYPAD == ONDAVX777_PAD
 #define VUMETER_QUIT BUTTON_POWER
 #define LABEL_QUIT "POWER"
@@ -399,17 +405,6 @@
 #define LABEL_MENU      "PLAY"
 #define LABEL_VOLUME    "VOL UP/DN"
 
-#elif (CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD)
-#define VUMETER_QUIT    BUTTON_POWER
-#define VUMETER_HELP    BUTTON_HOME
-#define VUMETER_MENU    BUTTON_PLAY
-#define VUMETER_UP      BUTTON_VOL_UP
-#define VUMETER_DOWN    BUTTON_VOL_DOWN
-#define LABEL_HELP      "HOME"
-#define LABEL_QUIT      "POWER"
-#define LABEL_MENU      "PLAY"
-#define LABEL_VOLUME    "VOL UP/DN"
-
 #elif (CONFIG_KEYPAD == IHIFI_770_PAD) || (CONFIG_KEYPAD == IHIFI_800_PAD)
 #define VUMETER_QUIT    BUTTON_POWER
 #define VUMETER_HELP    BUTTON_HOME
@@ -492,7 +487,14 @@
 
 #elif CONFIG_KEYPAD == YP3_PAD
 #define VUMETER_QUIT (BUTTON_SELECT | BUTTON_REPEAT)
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so no ring chord can be
+ * pressed there: vol+ (which can be held with a ring key) takes SELECT's
+ * place in chords and a tap of on/off is pause/menu. */
+#define VUMETER_HELP (BUTTON_VOL_UP | BUTTON_LEFT)
+#else
 #define VUMETER_HELP (BUTTON_SELECT | BUTTON_LEFT)
+#endif
 #define VUMETER_MENU_PRE BUTTON_SELECT
 #define VUMETER_MENU (BUTTON_SELECT | BUTTON_REL)
 #define VUMETER_UP BUTTON_UP
@@ -501,6 +503,17 @@
 #define LABEL_QUIT "Long SELECT"
 #define LABEL_MENU "SELECT"
 #define LABEL_VOLUME "UP/DOWN"
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define VUMETER_QUIT BUTTON_BACK
+#define VUMETER_HELP BUTTON_USER
+#define VUMETER_MENU BUTTON_MENU
+#define VUMETER_UP   BUTTON_UP
+#define VUMETER_DOWN BUTTON_DOWN
+#define LABEL_HELP   "Square"
+#define LABEL_QUIT   "Cross"
+#define LABEL_MENU   "Triangle"
+#define LABEL_VOLUME "Up/Down"
 
 #else
 #error No keymap defined!
@@ -685,7 +698,7 @@ static void change_volume(int delta) {
 
 static bool vu_meter_menu(void)
 {
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
     int selection = 0;  /* do_menu opens on it: not on a stray item */
 #else
     int selection;

@@ -50,6 +50,9 @@
 #include "list.h"
 #include "wps.h"
 #include "strmemccpy.h"
+#ifdef HAVE_SKIN_FX
+#include "rounded.h"
+#endif
 
 #define MAX_LINE 1024
 
@@ -190,6 +193,21 @@ static bool do_non_text_tags(struct gui_wps *gwps, struct skin_draw_info *info,
             if (do_refresh)
                 draw_peakmeters(gwps, info->line_number, &skin_vp->vp);
             break;
+#ifdef HAVE_SKIN_FX
+        case SKIN_TOKEN_DRAWROUNDEDRECT:
+            /* the corners blend into the viewport's background colour, so
+             * a redraw without a clear changes nothing */
+            if (do_refresh && gwps->display->screen_type == SCREEN_MAIN)
+            {
+                struct draw_rectangle *rect =
+                        SKINOFFSETTOPTR(skin_buffer, token->value.data);
+                if (rect)
+                    fill_rounded_rect(&skin_vp->vp, rect->x, rect->y, rect->width,
+                                      rect->height, rect->radius,
+                                      rect->start_colour, true);
+            }
+            break;
+#endif
         case SKIN_TOKEN_DRAWRECTANGLE:
             if (do_refresh)
             {

@@ -55,6 +55,7 @@
 
 #include "ctype.h"
 #include "plugin.h"
+#include "transition.h"
 
 #if CONFIG_CHARGING
 void charging_splash(void)
@@ -146,10 +147,10 @@ bool set_time_screen(const char* title, struct tm *tm, bool set_date)
     /* speak selection when screen is entered */
     say_time(cursorpos, tm);
 
-#ifdef HAVE_TOUCHSCREEN
+#if defined(HAVE_TOUCHSCREEN) && !defined(HAVE_TOUCH_GESTURES)
     enum touchscreen_mode old_mode = touchscreen_get_mode();
     touchscreen_set_mode(TOUCHSCREEN_BUTTON);
-#endif
+#endif /* else point mode: the edges' Home */
     while (!done) {
         int button;
         unsigned int i, realyear, min, max;
@@ -321,6 +322,10 @@ bool set_time_screen(const char* title, struct tm *tm, bool set_date)
         }
 
         button = get_action(CONTEXT_SETTINGS_TIME, TIMEOUT_BLOCK);
+#ifdef HAVE_TOUCH_GESTURES
+        if (button == ACTION_TOUCHSCREEN)
+            button = transition_swipe_back();   /* in from the left: Back */
+#endif
         switch ( button ) {
             case ACTION_STD_PREV:
                 cursorpos = clamp_value_wrap(--cursorpos, last_item, 0);
@@ -345,6 +350,13 @@ bool set_time_screen(const char* title, struct tm *tm, bool set_date)
                 done = true;
                 break;
 
+#ifdef HAVE_TOUCH_GESTURES
+            case ACTION_TREE_WPS:       /* pulled down: Now Playing */
+            case ACTION_STD_MENU:
+                if (transition_ask(button))
+                    break;              /* over it and left for it: drawn */
+                /* fallthrough: they leave it as Back does */
+#endif
             case ACTION_STD_CANCEL:
                 done = true;
                 tm->tm_year = -1;
@@ -358,7 +370,7 @@ bool set_time_screen(const char* title, struct tm *tm, bool set_date)
     }
     FOR_NB_SCREENS(s)
         screens[s].scroll_stop_viewport(&viewports[s]);
-#ifdef HAVE_TOUCHSCREEN
+#if defined(HAVE_TOUCHSCREEN) && !defined(HAVE_TOUCH_GESTURES)
     touchscreen_set_mode(old_mode);
 #endif
     return usb;
@@ -977,6 +989,18 @@ static int get_sample(struct touchscreen_calibration *cal, int x, int y, int i,
     while(true)
     {
         action = get_action(CONTEXT_STD, TIMEOUT_BLOCK);
+#ifdef HAVE_TOUCH_GESTURES
+        /* the edges' swipes, as on the other screens that can only go back:
+         * left to the samples, a swipe's release was one (a tap stays one) */
+        if (action == ACTION_TOUCHSCREEN)
+            action = transition_swipe_back();
+        if (action == ACTION_STD_MENU || action == ACTION_TREE_WPS)
+        {
+            transition_unpull();    /* raw: no Now Playing over it */
+            transition_ask(action);
+            action = ACTION_STD_CANCEL;
+        }
+#endif
         if(action == ACTION_TOUCHSCREEN)
         {
             if(action_get_touchscreen_press(&ts_x, &ts_y) == BUTTON_REL)

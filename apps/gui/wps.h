@@ -49,6 +49,9 @@ void wps_do_action(enum wps_do_action_type, bool updatewps);
 #define wps_do_playpause(update) wps_do_action(WPS_PLAYPAUSE, update)
 
 struct wps_state *get_wps_state(void);
+#ifdef HAVE_SKIN_FX
+void wps_track_events_init(void);
+#endif
 
 /* in milliseconds */
 #define DEFAULT_SKIP_THRESH          3000l

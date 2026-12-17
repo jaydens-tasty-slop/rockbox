@@ -212,6 +212,11 @@ CONFIG_KEYPAD == SANSA_M200_PAD
 #define LEFT    BUTTON_VOL_DOWN
 #define RIGHT   BUTTON_VOL_UP
 #define SELECT  BUTTON_MENU
+#elif CONFIG_KEYPAD == TS28_PAD
+#define QUIT    BUTTON_BACK
+#define LEFT    BUTTON_VOL_DOWN
+#define RIGHT   BUTTON_VOL_UP
+#define SELECT  BUTTON_MENU
 #elif CONFIG_KEYPAD == ONDAVX777_PAD
 #define QUIT    BUTTON_POWER
 
@@ -317,16 +322,6 @@ CONFIG_KEYPAD == SANSA_M200_PAD
 #define UP        BUTTON_HOME
 #define DOWN      BUTTON_OPTION
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define QUIT      BUTTON_POWER
-#define LEFT      BUTTON_PREV
-#define RIGHT     BUTTON_NEXT
-#define ALTLEFT   BUTTON_VOL_DOWN
-#define ALTRIGHT  BUTTON_VOL_UP
-#define SELECT    BUTTON_PLAY
-#define UP        BUTTON_HOME
-#define DOWN      BUTTON_OPTION
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD ||  CONFIG_KEYPAD == IHIFI_800_PAD
 #define QUIT      BUTTON_POWER
 #define LEFT      BUTTON_HOME
@@ -391,6 +386,14 @@ CONFIG_KEYPAD == SANSA_M200_PAD
 
 #elif CONFIG_KEYPAD == YP3_PAD
 #define QUIT        (BUTTON_SELECT | BUTTON_REPEAT)
+#define LEFT        BUTTON_LEFT
+#define RIGHT       BUTTON_RIGHT
+#define SELECT      BUTTON_SELECT
+#define UP          BUTTON_UP
+#define DOWN        BUTTON_DOWN
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define QUIT        BUTTON_BACK
 #define LEFT        BUTTON_LEFT
 #define RIGHT       BUTTON_RIGHT
 #define SELECT      BUTTON_SELECT
@@ -2654,7 +2657,7 @@ enum plugin_status plugin_start(const void* parameter)
     backlight_ignore_timeout();
 
     /* now go ahead and have fun! */
-    rb->srand( *rb->current_tick );
+
     brickmania_loadgame();
     resume_file = resume;
     while(!brickmania_game_loop())

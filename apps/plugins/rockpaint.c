@@ -177,8 +177,12 @@
 #define ROCKPAINT_LEFT      BUTTON_PREV
 #define ROCKPAINT_RIGHT     BUTTON_NEXT
 
-#elif ( CONFIG_KEYPAD == ONDAVX747_PAD )
+#elif CONFIG_KEYPAD == ONDAVX747_PAD
 #define ROCKPAINT_QUIT      BUTTON_POWER
+#define ROCKPAINT_MENU      BUTTON_MENU
+
+#elif CONFIG_KEYPAD == TS28_PAD
+#define ROCKPAINT_QUIT      BUTTON_BACK
 #define ROCKPAINT_MENU      BUTTON_MENU
 
 #elif ( CONFIG_KEYPAD == ONDAVX777_PAD )
@@ -348,17 +352,6 @@
 #define ROCKPAINT_LEFT        BUTTON_PREV
 #define ROCKPAINT_RIGHT       BUTTON_NEXT
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define ROCKPAINT_QUIT        BUTTON_POWER
-#define ROCKPAINT_DRAW        BUTTON_PLAY
-#define ROCKPAINT_MENU        (BUTTON_HOME | BUTTON_POWER)
-#define ROCKPAINT_TOOLBAR     BUTTON_VOL_UP
-#define ROCKPAINT_TOOLBAR2    BUTTON_VOL_DOWN
-#define ROCKPAINT_UP          BUTTON_HOME
-#define ROCKPAINT_DOWN        BUTTON_OPTION
-#define ROCKPAINT_LEFT        BUTTON_PREV
-#define ROCKPAINT_RIGHT       BUTTON_NEXT
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD
 #define ROCKPAINT_QUIT        BUTTON_POWER
 #define ROCKPAINT_DRAW        BUTTON_PLAY
@@ -405,6 +398,17 @@
 #define ROCKPAINT_DOWN      BUTTON_NEXT
 #define ROCKPAINT_LEFT      BUTTON_SCROLL_BACK
 #define ROCKPAINT_RIGHT     BUTTON_SCROLL_FWD
+
+#elif CONFIG_KEYPAD == AGPTEK_ROCKER_PAD
+#define ROCKPAINT_QUIT      BUTTON_POWER
+#define ROCKPAINT_DRAW      BUTTON_SELECT
+#define ROCKPAINT_MENU      (BUTTON_POWER|BUTTON_SELECT)
+#define ROCKPAINT_TOOLBAR   BUTTON_VOLUP
+#define ROCKPAINT_TOOLBAR2  BUTTON_VOLDOWN
+#define ROCKPAINT_UP        BUTTON_UP
+#define ROCKPAINT_DOWN      BUTTON_DOWN
+#define ROCKPAINT_LEFT      BUTTON_LEFT
+#define ROCKPAINT_RIGHT     BUTTON_RIGHT
 
 #elif CONFIG_KEYPAD == MA_PAD
 #define ROCKPAINT_QUIT      BUTTON_BACK
@@ -453,11 +457,33 @@
 #elif CONFIG_KEYPAD == YP3_PAD
 /* SELECT draws on press (and SELECT|REPEAT finishes a curve), so the
    other functions are SELECT chords */
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so no ring chord can be
+ * pressed there: vol+ (which can be held with a ring key) takes SELECT's
+ * place in chords and a tap of on/off is pause/menu. */
+#define ROCKPAINT_QUIT      ( ~BUTTON_MAIN )
+#define ROCKPAINT_DRAW      BUTTON_VOL_UP
+#define ROCKPAINT_MENU      BUTTON_POWER
+#define ROCKPAINT_TOOLBAR   BUTTON_SELECT
+#define ROCKPAINT_TOOLBAR2  BUTTON_VOL_DOWN
+#else
 #define ROCKPAINT_QUIT      ( BUTTON_SELECT | BUTTON_LEFT )
 #define ROCKPAINT_DRAW      BUTTON_SELECT
 #define ROCKPAINT_MENU      ( BUTTON_SELECT | BUTTON_UP )
 #define ROCKPAINT_TOOLBAR   ( BUTTON_SELECT | BUTTON_RIGHT )
 #define ROCKPAINT_TOOLBAR2  ( BUTTON_SELECT | BUTTON_DOWN )
+#endif
+#define ROCKPAINT_UP        BUTTON_UP
+#define ROCKPAINT_DOWN      BUTTON_DOWN
+#define ROCKPAINT_LEFT      BUTTON_LEFT
+#define ROCKPAINT_RIGHT     BUTTON_RIGHT
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define ROCKPAINT_QUIT      BUTTON_BACK
+#define ROCKPAINT_DRAW      BUTTON_SELECT
+#define ROCKPAINT_MENU      BUTTON_MENU
+#define ROCKPAINT_TOOLBAR   BUTTON_USER
+#define ROCKPAINT_TOOLBAR2  ( BUTTON_USER | BUTTON_REPEAT )
 #define ROCKPAINT_UP        BUTTON_UP
 #define ROCKPAINT_DOWN      BUTTON_DOWN
 #define ROCKPAINT_LEFT      BUTTON_LEFT
@@ -2877,6 +2903,16 @@ static void toolbar( void )
                 }
                 inv_cursor(true);
                 break;
+#ifdef TS17_LARK
+            case ROCKPAINT_MENU:
+                /* the tap of on/off that opens the menu on the canvas opens
+                 * it here too (the toolbar's Menu needs vol+) */
+                goto_menu();
+                restore_screen();
+                draw_toolbars( false );
+                inv_cursor( true );
+                break;
+#endif
 #ifdef HAVE_BLUETOOTH_HID
             case ROCKPAINT_PAD_QUIT:
             case ROCKPAINT_PAD_QUIT2:

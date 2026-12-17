@@ -49,6 +49,7 @@
 #include "pcmbuf.h"
 #include "option_select.h"
 #include "string-extra.h"
+#include "transition.h"
 
 static void eq_apply(void);
 
@@ -439,6 +440,20 @@ enum eq_slider_mode {
     Q,
 };
 
+#ifdef HAVE_TOUCH_FLING
+/* The main screen's bands as last drawn, for touch: a tap on a band's
+ * line picks it and the field tapped (the edit mode), its slider takes
+ * the value from the finger while it stays down, a tap on the title
+ * changes the edit mode as OK does */
+static struct {
+    int top, pitch, first, count;   /* bands: the first's top and number */
+    int line_h;                     /* the fields' line; the slider below */
+    int bar_x, bar_w;
+    int field_x[EQ_NUM_BANDS][Q + 1];
+} eq_drawn;
+static enum { EQ_HELD_NONE, EQ_HELD_TITLE, EQ_HELD_SLIDER } eq_held;
+#endif
+
 /* Draw the UI for a whole EQ band */
 static int draw_eq_slider(struct screen * screen, int x, int y,
     int width, int cutoff, int q, int gain, bool selected,
@@ -499,6 +514,9 @@ static int draw_eq_slider(struct screen * screen, int x, int y,
     }
 
     w = screen->getstringsize("A", NULL, &h);
+#ifdef HAVE_TOUCH_FLING
+    const int w_label = w;
+#endif
 
     x1 += 5*w; /* 4 chars for label + 1 space = 5 */
 
@@ -539,6 +557,18 @@ static int draw_eq_slider(struct screen * screen, int x, int y,
     x1 = x1 + (x2 - x1 - w)/2;
     screen->putsxy(x1, y1, buf);
 
+#ifdef HAVE_TOUCH_FLING
+    if (screen->screen_type == SCREEN_MAIN) {
+        eq_drawn.field_x[band][TYPE] = x;
+        eq_drawn.field_x[band][GAIN] = x + 2 + 5*w_label;
+        eq_drawn.field_x[band][CUTOFF] = x1;
+        eq_drawn.field_x[band][Q] = x2;
+        eq_drawn.line_h = 2 + h;
+        eq_drawn.bar_x = x + 3;
+        eq_drawn.bar_w = width - 6;
+    }
+#endif
+
     /* Draw selection box */
     total_height = 3 + h + 1 + scrollbar_size + 3;
     screen->set_drawmode(DRMODE_SOLID);
@@ -561,6 +591,14 @@ static void draw_eq_sliders(struct screen * screen, int x, int y,
     int height = y;
 
     start_item = MIN(start_item, EQ_NUM_BANDS - nb_eq_sliders);
+#ifdef HAVE_TOUCH_FLING
+    if (screen->screen_type == SCREEN_MAIN) {
+        eq_drawn.top = y;
+        eq_drawn.first = start_item;
+        eq_drawn.count = nb_eq_sliders;
+        eq_drawn.pitch = 3 + screen->getcharheight() + 1 + scrollbar_size + 3 + 1;
+    }
+#endif
 
     for (int i = 0; i < EQ_NUM_BANDS; i++) {
         struct eq_band_setting *setting = &global_settings.eq_band_settings[i];
@@ -589,6 +627,88 @@ static void draw_eq_sliders(struct screen * screen, int x, int y,
     return;
 }
 
+#ifdef HAVE_TOUCH_FLING
+/* A touch (eq_drawn): picks *BAND and *MODE, or sets *SETTING (in steps
+ * of STEP between MIN and MAX) from its band's slider. Returns
+ * ACTION_STD_OK for a tap on the title, true in *CHANGED for a value. */
+static int eq_touch(int *band, enum eq_slider_mode *mode, int *setting,
+                    int step, int min, int max, bool *changed)
+{
+    struct touchevent ev;
+    int type = action_get_touch_event(&ev);
+    if (type == TOUCHEVENT_NONE)
+        return ACTION_NONE;
+    bool tap = false;           /* let go in an edge's zone: a tap there */
+#ifdef HAVE_TOUCH_GESTURES
+    /* A press in an edge's zone may be its swipe (transition_edge_swipe()
+     * or, from the left, transition_swipe_back() takes it, and the rest of
+     * it, once it moves): it counts let go. Taken at once, a swipe back's
+     * press set the band's value under it */
+    static bool at_edge;
+    if (type == TOUCHEVENT_PRESS) {
+        const int zone = transition_edge_zone();
+        at_edge = ev.y < zone || ev.y >= LCD_HEIGHT - zone ||
+                  ev.x < transition_back_zone();
+    }
+    if (at_edge) {
+        if (type != TOUCHEVENT_RELEASE)
+            return ACTION_NONE;
+        at_edge = false;
+        type = TOUCHEVENT_PRESS;
+        tap = true;
+    }
+#endif
+
+    const int row = ev.y < eq_drawn.top ? -1 :
+                    (ev.y - eq_drawn.top) / eq_drawn.pitch;
+    const int y_in = ev.y - eq_drawn.top - row * eq_drawn.pitch;
+    if (type == TOUCHEVENT_PRESS) {
+        eq_held = EQ_HELD_NONE;
+        if (row < 0)
+            eq_held = EQ_HELD_TITLE;
+        else if (row < eq_drawn.count) {
+            const int b = eq_drawn.first + row;
+            if (y_in < eq_drawn.line_h) {   /* a field: band and mode */
+                enum eq_slider_mode m = TYPE;
+                while (m < Q && ev.x >= eq_drawn.field_x[b][m + 1])
+                    m++;
+                *band = b;
+                *mode = m;
+                return ACTION_NONE;
+            }
+            if (b != *band) {   /* the value next event, from its own */
+                *band = b;
+                eq_held = tap ? EQ_HELD_NONE : EQ_HELD_SLIDER;
+                return ACTION_NONE;
+            }
+            eq_held = EQ_HELD_SLIDER;
+        }
+    }
+
+    if (eq_held == EQ_HELD_TITLE) {
+        if (type != TOUCHEVENT_RELEASE && !tap)
+            return ACTION_NONE;
+        eq_held = EQ_HELD_NONE;
+        return row < 0 ? ACTION_STD_OK : ACTION_NONE;
+    }
+    if (eq_held != EQ_HELD_SLIDER)
+        return ACTION_NONE;
+    if (type == TOUCHEVENT_RELEASE || tap)
+        eq_held = EQ_HELD_NONE;
+
+    /* the value under the finger, as the slider draws it */
+    const int off = MAX(0, MIN(ev.x - eq_drawn.bar_x, eq_drawn.bar_w));
+    int value = min + (off * (max - min) + eq_drawn.bar_w / 2) / eq_drawn.bar_w;
+    value = min + (value - min + step / 2) / step * step;
+    value = MAX(min, MIN(value, max));
+    if (value != *setting) {
+        *setting = value;
+        *changed = true;
+    }
+    return ACTION_NONE;
+}
+#endif /* HAVE_TOUCH_FLING */
+
 /* Provides a graphical means of editing the EQ settings */
 int eq_menu_graphical(void)
 {
@@ -601,6 +721,9 @@ int eq_menu_graphical(void)
     enum eq_slider_mode mode;
     int h, height, start_item, nb_eq_sliders[NB_SCREENS];
     int scrollbar_size[NB_SCREENS];
+#ifdef HAVE_TOUCH_FLING
+    int first_band[NB_SCREENS] = { 0 };
+#endif
 
     FOR_NB_SCREENS(i)
         viewportmanager_theme_enable(i, false, NULL);
@@ -689,6 +812,21 @@ int eq_menu_graphical(void)
             /* Draw scrollbar if needed */
             if (nb_eq_sliders[i] != EQ_NUM_BANDS)
             {
+#ifdef HAVE_TOUCH_FLING
+                /* the bands stay put while the current one is inside,
+                 * a band beyond it shown at either end (a tap doesn't move
+                 * the one tapped, unless at an end; a held slider not
+                 * until let go) */
+                int *first = &first_band[i];
+                if (eq_held == EQ_HELD_SLIDER)
+                    ;
+                else if (current_band <= *first)
+                    *first = current_band - 1;
+                else if (current_band >= *first + nb_eq_sliders[i] - 1)
+                    *first = current_band - nb_eq_sliders[i] + 2;
+                *first = MAX(0, MIN(*first, EQ_NUM_BANDS - nb_eq_sliders[i]));
+                start_item = *first;
+#else
                 if (current_band == 0) {
                     start_item = 0;
                 } else if (current_band == EQ_NUM_BANDS - 1) {
@@ -696,6 +834,7 @@ int eq_menu_graphical(void)
                 } else {
                     start_item = current_band - 1;
                 }
+#endif
                 x = scrollbar_size[i];
             } else {
                 x = 1;
@@ -709,6 +848,16 @@ int eq_menu_graphical(void)
         }
 
         button = get_action(CONTEXT_SETTINGS_EQ,TIMEOUT_BLOCK);
+#ifdef HAVE_TOUCH_FLING
+#ifdef HAVE_TOUCH_GESTURES
+        if (button == ACTION_TOUCHSCREEN)
+            button = transition_swipe_back();   /* in from the left: Back */
+#endif
+        if (button == ACTION_TOUCHSCREEN)
+            button = eq_touch(&current_band, &mode, setting,
+                              mode == GAIN ? fast_step : step, /* whole dB */
+                              min, max, &has_changed);
+#endif
 
         switch (button) {
         case ACTION_SETTINGS_DEC:
@@ -759,6 +908,13 @@ int eq_menu_graphical(void)
                 mode = TYPE; /* wrap around */
             break;
 
+#ifdef HAVE_TOUCH_GESTURES
+        case ACTION_TREE_WPS:           /* pulled down: Now Playing */
+        case ACTION_STD_MENU:
+            if (transition_ask(button))
+                break;                  /* over it and left for it: drawn */
+            /* fallthrough: they leave it as Back does */
+#endif
         case ACTION_STD_CANCEL:
             exit_request = true;
             result = false;
@@ -821,7 +977,7 @@ MENUITEM_FUNCTION(eq_save, 0, ID2P(LANG_EQUALIZER_SAVE),
                   eq_save_preset, NULL, Icon_NOICON);
 MENUITEM_FUNCTION(eq_reset, 0, ID2P(LANG_RESET_EQUALIZER),
                   eq_reset_defaults, NULL, Icon_NOICON);
-MENUITEM_FUNCTION_W_PARAM(eq_browse, 0, ID2P(LANG_EQUALIZER_BROWSE),
+MENUITEM_FUNCTION_W_PARAM(eq_browse, BROWSE_FOLDER_FLAGS, ID2P(LANG_EQUALIZER_BROWSE),
                           browse_folder, (void*)&eqs,
                           lowlatency_callback, Icon_NOICON);
 

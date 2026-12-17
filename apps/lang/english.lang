@@ -16054,20 +16054,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_WPS
-  desc: in Settings
-  user: core
-  <source>
-    *: "What's Playing Screen"
-  </source>
-  <dest>
-    *: "What's Playing Screen"
-  </dest>
-  <voice>
-    *: "What's Playing Screen"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_DEFAULT_BROWSER
   desc: deprecated
   user: core
@@ -17234,6 +17220,74 @@
   </voice>
 </phrase>
 <phrase>
+  id: LANG_RECORDING_SCREEN
+  desc: in the theme menu: browse recording screen skins
+  user: core
+  <source>
+    *: none
+    recording: "Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording: "Recording Screen"
+  </dest>
+  <voice>
+    *: none
+    recording: "Recording Screen"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_WRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording: ""
+  </source>
+  <dest>
+    *: none
+    recording: ""
+  </dest>
+  <voice>
+    *: none
+    recording: "recording screen skin"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_RECORDING_SCREEN
+  desc: in the theme menu: browse remote recording screen skins
+  user: core
+  <source>
+    *: none
+    recording_remote: "Remote Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording_remote: "Remote Recording Screen"
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "Remote Recording Screen"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_RWRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording_remote: ""
+  </source>
+  <dest>
+    *: none
+    recording_remote: ""
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "remote recording screen skin"
+  </voice>
+</phrase>
+<phrase>
   id: LANG_TAGCACHE_NO_MEMORY
   desc: database menus do not fit in free memory (low-memory targets, usually while playing)
   user: core
@@ -17656,18 +17710,86 @@
 </phrase>
 <phrase>
   id: LANG_REC_NO_MEMORY
-  desc: the recording buffer does not fit in free memory (yp3: a theme or Bluetooth holds too much)
+  desc: the recording buffer does not fit in free memory (yp3, ts28: a theme or Bluetooth holds too much)
   user: core
   <source>
     *: none
-    yp3: "Not enough memory to record. Try a lighter theme."
+    yp3,ts28: "Not enough memory to record. Try a lighter theme."
   </source>
   <dest>
     *: none
-    yp3: "Not enough memory to record. Try a lighter theme."
+    yp3,ts28: "Not enough memory to record. Try a lighter theme."
   </dest>
   <voice>
     *: none
-    yp3: "Not enough memory"
+    yp3,ts28: "Not enough memory"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITIONS
+  desc: in display settings: how one screen changes to the next
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Screen Transitions"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Screen Transitions"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Screen Transitions"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_SLIDE
+  desc: screen transitions: the new screen slides over
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Slide"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Slide"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Slide"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_CUBE
+  desc: screen transitions: the screens turn as a cube's faces
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Cube"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Cube"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Cube"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_TILES
+  desc: screen transitions: tiles flip over from the touch
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Tiles"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Tiles"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Tiles"
   </voice>
 </phrase>

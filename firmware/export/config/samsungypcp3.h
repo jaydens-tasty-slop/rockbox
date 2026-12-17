@@ -20,6 +20,12 @@
                        | SAMPR_CAP_48 | SAMPR_CAP_24 | SAMPR_CAP_12 \
                        | SAMPR_CAP_32 | SAMPR_CAP_16 | SAMPR_CAP_8)
 
+/* Line gain, used for the FM radio, in 0.01 dB: start at the +12 dB the
+ * radio is heard at when not recording (wm8751.c), so recording it is as
+ * loud as listening to it */
+#define DEFAULT_REC_LEFT_GAIN   1200
+#define DEFAULT_REC_RIGHT_GAIN  1200
+
 /* define this if you have a colour LCD */
 #define HAVE_LCD_COLOR
 
@@ -45,6 +51,11 @@
 
 #define CONFIG_NAND NAND_RK27XX
 #define CONFIG_RK27XX_FTL RK27XX_FTL_SCHEME_A
+
+/* the NAND is writable through the FTL (ftl-rk27xx.c); the bootloader then
+ * starts Rockbox on a USB wake-up too, as Rockbox can serve the NAND to the
+ * host read-write */
+#define FTL_ALLOW_WRITE
 
 /* commented for now */
 /* #define HAVE_HOTSWAP */
@@ -77,6 +88,9 @@
 #define LCD_DPI 155
 #define LCD_DEPTH  16   /* pseudo 262.144 colors */
 #define LCD_PIXELFORMAT RGB565 /* rgb565 */
+
+/* Define this if your LCD can be enabled/disabled */
+#define HAVE_LCD_ENABLE
 
 /* Define this if your LCD can be put to sleep. HAVE_LCD_ENABLE
    should be defined as well. */
@@ -133,7 +147,7 @@
 #define HAVE_SW_POWEROFF
 
 /* The number of bytes reserved for loadable codecs */
-#define CODEC_SIZE 0x100000
+#define CODEC_SIZE 0x80000
 
 /* The number of bytes reserved for loadable plugins */
 #define PLUGIN_BUFFER_SIZE 0x80000
@@ -186,4 +200,3 @@
 #define RKW_FORMAT
 #define BOOTFILE_EXT "rkw"
 #define BOOTFILE "rockbox." BOOTFILE_EXT
-#define BOOTDIR "/.rockbox"

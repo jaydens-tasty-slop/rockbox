@@ -873,12 +873,20 @@ static bool race(void)
 
     unsigned keys = rb->button_status() | latched;
     latched = 0;
+#ifdef TS17_LARK
+    /* Ring chords can't be pressed on the TS17: a tap of on/off pauses */
+#define PAUSE_KEYS BUTTON_POWER
+#define PAUSE_TICKS 0
+#else
     /* Hold SELECT+UP for 500 ms: pause menu */
-    if ((keys & (BUTTON_SELECT | BUTTON_UP)) == (BUTTON_SELECT | BUTTON_UP))
+#define PAUSE_KEYS (BUTTON_SELECT | BUTTON_UP)
+#define PAUSE_TICKS (HZ / 2)
+#endif
+    if ((keys & PAUSE_KEYS) == PAUSE_KEYS)
     {
       if (!hold_start)
         hold_start = *rb->current_tick;
-      else if (TIME_AFTER(*rb->current_tick, hold_start + HZ / 2))
+      else if (TIME_AFTER(*rb->current_tick, hold_start + PAUSE_TICKS))
       {
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
         rb->cpu_boost(false);

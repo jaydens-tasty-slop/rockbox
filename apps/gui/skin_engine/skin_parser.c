@@ -398,6 +398,9 @@ static int parse_image_load(struct skin_element *element,
     /* format: %x(n,filename.bmp[,x,y])
        or %xl(n,filename.bmp[,x,y])
        or %xl(n,filename.bmp[,x,y,num_subimages])
+       or, with HAVE_SKIN_FX, %xl(n,filename.bmp,x,y,num_subimages,over):
+       an image with alpha blended over what is already on the screen
+       (album art, a bar) instead of over the backdrop
     */
 
     id = get_param_text(element, 0);
@@ -417,6 +420,16 @@ static int parse_image_load(struct skin_element *element,
         if (element->params_count == 5)
             subimages = get_param(element, 4)->data.number;
     }
+#ifdef HAVE_SKIN_FX
+    bool blend_over = false;
+    if (element->params_count == 6)
+    {
+        if (strcmp(get_param_text(element, 5), "over"))
+            return WPS_ERROR_INVALID_PARAM;
+        subimages = get_param(element, 4)->data.number;
+        blend_over = true;
+    }
+#endif
     /* check the image number and load state */
     if(skin_find_item(id, SKIN_FIND_IMAGE, wps_data))
     {
@@ -438,6 +451,9 @@ static int parse_image_load(struct skin_element *element,
     img->is_9_segment = false;
     img->loaded = false;
     img->dither = false;
+#ifdef HAVE_SKIN_FX
+    img->blend_over = blend_over;
+#endif
 
     if (token->type == SKIN_TOKEN_IMAGE_DISPLAY)
     {
@@ -605,6 +621,9 @@ static int parse_listitemviewport(struct skin_element *element,
         cfg->tile = true;
     token->value.data = PTRTOSKINOFFSET(skin_buffer, (void*)cfg);
 #endif
+    (void)element;
+    (void)token;
+    (void)wps_data;
     return 0;
 }
 
@@ -691,16 +710,25 @@ static int parse_drawrectangle( struct skin_element *element,
     rect->start_colour = curr_vp->vp.fg_pattern;
     rect->end_colour = curr_vp->vp.fg_pattern;
 
-    if (element->params_count > 4)
+    int colour = 4;     /* the first colour's parameter */
+#ifdef HAVE_SKIN_FX
+    rect->radius = 0;
+    if (token->type == SKIN_TOKEN_DRAWROUNDEDRECT)
     {
-        if (!parse_color(curr_screen, get_param_text(element, 4),
+        rect->radius = get_param(element, 4)->data.number;
+        colour = 5;     /* one colour: no gradient */
+    }
+#endif
+    if (element->params_count > colour)
+    {
+        if (!parse_color(curr_screen, get_param_text(element, colour),
                     &rect->start_colour))
             return -1;
         rect->end_colour = rect->start_colour;
     }
-    if (element->params_count > 5)
+    if (element->params_count > colour + 1)
     {
-        if (!parse_color(curr_screen, get_param_text(element, 5),
+        if (!parse_color(curr_screen, get_param_text(element, colour + 1),
                     &rect->end_colour))
             return -1;
     }
@@ -987,7 +1015,9 @@ static int parse_progressbar_tag(struct skin_element* element,
     struct viewport *vp = &curr_vp->vp;
     struct skin_tag_parameter *param = get_param(element, 0);
     int curr_param = 0;
+#ifndef __PCTOOL__
     int setting_offset = 0;
+#endif
     char *image_filename = NULL;
 #ifdef HAVE_TOUCHSCREEN
     bool suppress_touchregion = false;
@@ -1007,6 +1037,10 @@ static int parse_progressbar_tag(struct skin_element* element,
     pb->nofill = false;
     pb->noborder = false;
     pb->nobar = false;
+    pb->hold = false;
+    pb->hold_size = 1;
+    pb->level = pb->hold_pos = 0;
+    pb->last_tick = pb->hold_tick = 0;
     pb->image = PTRTOSKINOFFSET(skin_buffer, NULL);
     pb->slider = PTRTOSKINOFFSET(skin_buffer, NULL);
     pb->backdrop = PTRTOSKINOFFSET(skin_buffer, NULL);
@@ -1092,14 +1126,16 @@ static int parse_progressbar_tag(struct skin_element* element,
     {
         eINVERT = 0, eNOFILL, eNOBORDER, eNOBAR, eSLIDER, eIMAGE,
         eBACKDROP, eVERTICAL, eHORIZONTAL, eNOTOUCH, eSETTING, eSETTING_OFFSET,
-        e_PB_TAG_COUNT
+        eHOLD, e_PB_TAG_COUNT
     };
 
     static const char *pb_options[e_PB_TAG_COUNT + 1] = {[eINVERT] = "invert",
                  [eNOFILL] = "nofill", [eNOBORDER] = "noborder", [eNOBAR] = "nobar",
                  [eSLIDER] = "slider", [eIMAGE] = "image", [eBACKDROP] = "backdrop",
                  [eVERTICAL] = "vertical", [eHORIZONTAL] = "horizontal",
-                 [eNOTOUCH] = "notouch", [eSETTING] = "setting", [eSETTING_OFFSET] = "soffset", [e_PB_TAG_COUNT] = NULL};
+                 [eNOTOUCH] = "notouch", [eSETTING] = "setting",
+                 [eSETTING_OFFSET] = "soffset", [eHOLD] = "hold",
+                 [e_PB_TAG_COUNT] = NULL};
     int pb_op;
 
     while (curr_param < element->params_count)
@@ -1117,6 +1153,32 @@ static int parse_progressbar_tag(struct skin_element* element,
             pb->noborder = true;
         else if (pb_op == eNOBAR)
             pb->nobar = true;
+        else if (pb_op == eHOLD)
+        {
+            pb->hold = true;
+            /* optional: the thickness of the held peak */
+            if (curr_param+1 < element->params_count)
+            {
+                struct skin_tag_parameter *next = param + 1;
+                int size = -1;
+                if (next->type == INTEGER)
+                    size = next->data.number;
+                else if (next->type == STRING)
+                {
+                    text = SKINOFFSETTOPTR(skin_buffer, next->data.text);
+                    if (isdigit(*text))
+                        size = atoi(text);
+                }
+                if (size >= 0)
+                {
+                    if (size == 0)
+                        return WPS_ERROR_INVALID_PARAM;
+                    pb->hold_size = size;
+                    curr_param++;
+                    param++;
+                }
+            }
+        }
         else if (pb_op == eSLIDER)
         {
             if (curr_param+1 < element->params_count)
@@ -1184,7 +1246,9 @@ static int parse_progressbar_tag(struct skin_element* element,
             {
                 curr_param++;
                 param++;
+#ifndef __PCTOOL__
                 setting_offset = param->data.number;
+#endif
             }
         }
         else if (token->type == SKIN_TOKEN_SETTING && pb_op == eSETTING)
@@ -2474,6 +2538,9 @@ static int skin_element_callback(struct skin_element* element, void* data)
                     break;
 #if (LCD_DEPTH > 1) || (defined(HAVE_REMOTE_LCD) && (LCD_REMOTE_DEPTH > 1))
                 case SKIN_TOKEN_DRAWRECTANGLE:
+#ifdef HAVE_SKIN_FX
+                case SKIN_TOKEN_DRAWROUNDEDRECT:
+#endif
                     function = parse_drawrectangle;
                     break;
 #endif

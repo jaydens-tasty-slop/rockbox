@@ -62,7 +62,12 @@ static const struct tag_info legal_tags[] =
     TAG(SKIN_TOKEN_FILE_VBR,              "Fv", "", SKIN_REFRESH_STATIC),
     TAG(SKIN_TOKEN_FILE_DIRECTORY,        "D"  , "I", SKIN_REFRESH_STATIC),
 
+#if !defined(ROCKBOX) || defined(HAVE_SKIN_FX)
+    /* the trailing word is HAVE_SKIN_FX's "over" (apps/gui/skin_engine) */
+    TAG(SKIN_TOKEN_IMAGE_PRELOAD,         "xl", "SF|[IP][IP]IS", 0|NOBREAK),
+#else
     TAG(SKIN_TOKEN_IMAGE_PRELOAD,         "xl", "SF|[IP][IP]I", 0|NOBREAK),
+#endif
     TAG(SKIN_TOKEN_IMAGE_PRELOAD_DISPLAY, "xd", "S|[IT]I", 0),
     TAG(SKIN_TOKEN_IMAGE_BACKDROP,        "X"  , "f", SKIN_REFRESH_STATIC|NOBREAK),
     TAG(SKIN_TOKEN_IMAGE_DISPLAY,         "x", "SF|II", SKIN_REFRESH_STATIC|NOBREAK),
@@ -262,6 +267,13 @@ static const struct tag_info legal_tags[] =
     TAG(SKIN_TOKEN_REC_SECONDS,   "Rs"   , "", SKIN_REFRESH_DYNAMIC),
     TAG(SKIN_TOKEN_REC_MINUTES,   "Rn"   , "", SKIN_REFRESH_DYNAMIC),
     TAG(SKIN_TOKEN_REC_HOURS,     "Rh"   , "", SKIN_REFRESH_DYNAMIC),
+    TAG(SKIN_TOKEN_REC_SIZE,      "RS"   , "", SKIN_REFRESH_DYNAMIC),
+    TAG(SKIN_TOKEN_REC_PRERECORD, "RP"   , "", SKIN_REFRESH_DYNAMIC),
+    TAG(SKIN_TOKEN_REC_CLIPCOUNT, "Rc"   , "", SKIN_REFRESH_DYNAMIC),
+    TAG(SKIN_TOKEN_REC_TRIGGER,   "Rt"   , "", SKIN_REFRESH_DYNAMIC),
+    TAG(SKIN_TOKEN_REC_WARNING,   "Rw"   , "", SKIN_REFRESH_DYNAMIC),
+    TAG(SKIN_TOKEN_REC_SOURCE,    "Ri"   , "", SKIN_REFRESH_DYNAMIC),
+    TAG(SKIN_TOKEN_REC_GAIN,      "Rg"   , "", SKIN_REFRESH_DYNAMIC),
 
     /* Skin variables */
     TAG(SKIN_TOKEN_VAR_SET,       "vs",   "SSi|I", SKIN_REFRESH_DYNAMIC),
@@ -270,6 +282,10 @@ static const struct tag_info legal_tags[] =
 
     TAG(SKIN_TOKEN_SUBSTRING,     "ss",   "IiT|s", SKIN_REFRESH_DYNAMIC),
     TAG(SKIN_TOKEN_DRAWRECTANGLE, "dr",   "[IP][IP][ip][ip]|ss", SKIN_REFRESH_STATIC),
+#if !defined(ROCKBOX) || defined(HAVE_SKIN_FX)
+    /* %dR(x,y,width,height,radius[,colour]): anti-aliased corners */
+    TAG(SKIN_TOKEN_DRAWROUNDEDRECT, "dR", "[IP][IP][ip][ip]I|s", SKIN_REFRESH_STATIC),
+#endif
     TAG(SKIN_TOKEN_UNKNOWN,       ""  ,   "", 0)
     /* Keep this here to mark the end of the table */
 };

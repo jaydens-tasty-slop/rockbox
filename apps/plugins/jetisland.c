@@ -1407,6 +1407,10 @@ static const struct button_mapping yp3_context[]={
     {PLA_SELECT,PORT_CENTER_BUTTON,BUTTON_NONE},
     {PLA_SELECT_REL,PORT_CENTER_BUTTON|BUTTON_REL,BUTTON_NONE},
     {PLA_SELECT_REPEAT,PORT_CENTER_BUTTON|BUTTON_REPEAT,BUTTON_NONE},
+#ifdef TS17_LARK
+    /* a tap of on/off opens the menu: the TS17's ring can't chord */
+    {PLA_EXIT,BUTTON_POWER|BUTTON_REL,BUTTON_POWER},
+#endif
     LAST_ITEM_IN_LIST
 };
 #define PORT_MAIN_CONTEXT yp3_context

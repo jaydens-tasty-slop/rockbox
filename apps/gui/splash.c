@@ -34,6 +34,7 @@
 #include "font.h"
 #ifndef BOOTLOADER
 #include "misc.h" /* get_current_activity */
+#include "transition.h"
 #ifdef HAVE_DEVLOG
 #include "dev_shell.h"
 #endif
@@ -54,7 +55,14 @@ static long progress_next_tick, talked_tick;
     #define MAXBUFFER (512)
 #endif
 
+#if defined(HAVE_SKIN_FX) && defined(HAVE_LCD_COLOR) && !defined(BOOTLOADER)
+/* a rounded card in the theme's colours, no border (gui/rounded.c) */
+#include "rounded.h"
+#define SPLASH_CARD
+#define RECT_SPACING 10
+#else
 #define RECT_SPACING 3
+#endif
 #define SPLASH_MEMORY_INTERVAL (HZ)
 
 /* splash_internal does the actual drawing of the splash box and text
@@ -331,6 +339,21 @@ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
 #endif
         vp->drawmode = (DRMODE_SOLID|DRMODE_INVERSEVID);
 
+#ifdef SPLASH_CARD
+    bool card = screen->screen_type == SCREEN_MAIN && screen->depth >= 16 && !broken;
+    if (card && global_settings.alert_style == ALERT_STYLE_BLOCK)
+    {
+        /* "block": square, a hairline round it */
+        fill_rounded_rect(vp, 0, 0, vp->width, vp->height, 0, mix_native(bg, fg, 90), true);
+        fill_rounded_rect(vp, 1, 1, vp->width - 2, vp->height - 2, 0,
+                          mix_native(bg, fg, 24), true);
+    }
+    else if (card)
+        /* over_bg: splash_progress() redraws it in place */
+        fill_rounded_rect(vp, 0, 0, vp->width, vp->height,
+                          MIN(16, vp->height / 2), mix_native(bg, fg, 40), true);
+    else
+#endif
     screen->fill_viewport();
 
 #if LCD_DEPTH > 1
@@ -343,6 +366,9 @@ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
 #endif
         vp->drawmode = DRMODE_SOLID;
 
+#ifdef SPLASH_CARD
+    if (!card)
+#endif
     screen->draw_border_viewport();
 
     /* center y within the available splash box */
@@ -383,6 +409,10 @@ void splashf(int ticks, const char *fmt, ...)
     dev_splash(fmt, ap);
     va_end(ap);
 #endif
+#ifdef HAVE_UI_TRANSITIONS
+    if (ticks)                  /* one that waits is seen */
+        transition_splash(false);
+#endif
     FOR_NB_SCREENS(i)
     {
         struct screen * screen = &(screens[i]);
@@ -397,6 +427,10 @@ void splashf(int ticks, const char *fmt, ...)
 
         screen->set_viewport(last_vp);
     }
+#ifdef HAVE_UI_TRANSITIONS
+    if (ticks)
+        transition_splash(true);
+#endif
     if (ticks)
         sleep(ticks);
 }

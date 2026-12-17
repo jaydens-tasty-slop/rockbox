@@ -248,7 +248,7 @@ static void setoptions (void)
         options.SELECT  = BUTTON_LEFT;
         options.MENU    = BUTTON_MENU;
 
-#elif CONFIG_KEYPAD == ONDAVX747_PAD
+#elif CONFIG_KEYPAD == ONDAVX747_PAD || CONFIG_KEYPAD == TS28_PAD
         options.A       = BUTTON_VOL_UP;
         options.B       = BUTTON_VOL_DOWN;
         options.MENU    = BUTTON_MENU;
@@ -414,16 +414,6 @@ static void setoptions (void)
         options.SELECT  = BUTTON_VOL_UP;
         options.MENU    = BUTTON_POWER;
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-        options.UP      = BUTTON_PREV;
-        options.DOWN    = BUTTON_NEXT;
-
-        options.A       = BUTTON_HOME;
-        options.B       = BUTTON_OPTION;
-        options.START   = BUTTON_VOL_DOWN;
-        options.SELECT  = BUTTON_VOL_UP;
-        options.MENU    = BUTTON_POWER;
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD
         options.UP      = BUTTON_PREV;
         options.DOWN    = BUTTON_NEXT;
@@ -514,11 +504,34 @@ static void setoptions (void)
         options.LEFT   = BUTTON_LEFT;
         options.RIGHT  = BUTTON_RIGHT;
 
+#ifdef TS17_LARK
+        /* The TS17's ring and centre share one ladder, so no chord of them
+         * can be pressed: A is vol+ (it can be held with a ring key), B the
+         * centre, START vol-, and a tap of on/off opens the menu. */
+        options.A      = BUTTON_VOL_UP;
+        options.B      = BUTTON_SELECT;
+        options.START  = BUTTON_VOL_DOWN;
+        options.SELECT = 0;
+        options.MENU   = BUTTON_POWER;
+#else
         options.A      = BUTTON_SELECT;
         options.B      = 0;
         options.START  = 0;
         options.SELECT = 0;
         options.MENU   = YP3_ROCKBOY_MENU;
+#endif
+
+#elif CONFIG_KEYPAD == PSP_PAD
+        options.UP     = BUTTON_UP;
+        options.DOWN   = BUTTON_DOWN;
+        options.LEFT   = BUTTON_LEFT;
+        options.RIGHT  = BUTTON_RIGHT;
+
+        options.A      = BUTTON_SELECT;
+        options.B      = BUTTON_BACK;
+        options.START  = BUTTON_POWER;
+        options.SELECT = BUTTON_USER;
+        options.MENU   = BUTTON_MENU;
 
 #else
 #error No Keymap Defined!

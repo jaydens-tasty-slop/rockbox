@@ -57,6 +57,9 @@
 #include "plugin.h"
 #include "onplay.h"
 #include "misc.h"
+#ifdef HAVE_TOUCH_GESTURES
+#include "transition.h"
+#endif
 
 #if !defined(SIMULATOR) && !defined(USB_NONE) && (defined(HAVE_USB_ADB) || defined(HAVE_USB_POWER))
 #define HAVE_USB_MODE
@@ -146,7 +149,13 @@ static void tagcache_update_with_splash(void)
 
 static int dirs_to_scan(void)
 {
-    if(plugin_load(VIEWERS_DIR"/db_folder_select.rock", NULL) > PLUGIN_OK)
+    int ret = plugin_load(VIEWERS_DIR"/db_folder_select.rock", NULL);
+#ifdef HAVE_TOUCH_GESTURES
+    if (ret == PLUGIN_GOTO_ROOT)
+        transition_ask_home();          /* Home there: the menus unwind */
+    else
+#endif
+    if (ret > PLUGIN_OK)
     {
         static const char *lines[] = {ID2P(LANG_TAGCACHE_BUSY),
                                       ID2P(LANG_TAGCACHE_FORCE_UPDATE)};
@@ -835,7 +844,7 @@ MENUITEM_FUNCTION(reset_wps_item, 0, ID2P(LANG_RESET), reset_wps_items, NULL, Ic
 /***********************************/
 /*    WPS Settings MENU            */
 
-MAKE_MENU(wps_settings, ID2P(LANG_WPS), 0, Icon_Playback_menu
+MAKE_MENU(wps_settings, ID2P(LANG_WHILE_PLAYING), 0, Icon_Playback_menu
 #ifdef HAVE_HOTKEY
             ,&hotkey_wps_item /* this is item 0 */
 #else
@@ -857,7 +866,7 @@ MAKE_MENU(wps_settings, ID2P(LANG_WPS), 0, Icon_Playback_menu
 #ifndef HAVE_BUILTIN_LANGUAGE_ONLY
 static struct browse_folder_info langs = { LANG_DIR, SHOW_LNG };
 
-MENUITEM_FUNCTION_W_PARAM(browse_langs, 0, ID2P(LANG_LANGUAGE),
+MENUITEM_FUNCTION_W_PARAM(browse_langs, BROWSE_FOLDER_FLAGS, ID2P(LANG_LANGUAGE),
                           browse_folder, (void*)&langs, NULL, Icon_Language);
 #endif
 

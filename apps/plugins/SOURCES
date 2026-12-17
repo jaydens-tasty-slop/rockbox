@@ -92,7 +92,10 @@ crypt_firmware.c
 
 #if defined(HAVE_LCD_COLOR) && (LCD_STRIDEFORMAT == HORIZONTAL_STRIDE) && !defined(RG_NANO) /* Build issues */
 #if (PLUGIN_BUFFER_SIZE > 0x14000) && (CONFIG_PLATFORM & (PLATFORM_NATIVE |PLATFORM_HOSTED)) && (defined(CPU_ARM) || defined(CPU_MIPS))
-#ifndef YP3_SL6801 /* loaders for engines that do not fit the 128 KB arena */
+/* loaders for engines that do not fit the YP3's 128 KB arena, nor build for
+ * the Lark players (SUBDIRS leaves out sdl: a loader without its .ovl only
+ * errors) */
+#if !defined(YP3_SL6801) && !(CONFIG_CPU == LARK)
 duke3d.c
 quake.c
 wolf3d.c
@@ -222,8 +225,9 @@ superdom.c
 rock88.c
 jetisland.c
 #endif
-#if CONFIG_KEYPAD == YP3_PAD
-/* first-boot welcome, run by the target's boot hook (AUTOROCK) */
+#ifdef HAVE_KEY_TEXT
+/* first-boot welcome, run by the target's boot hook (AUTOROCK); in the
+ * keymap's words (key_text()) */
 welcome.c
 #endif
 #if defined(HAVE_LCD_COLOR)
@@ -232,12 +236,15 @@ rockcraft.c
 #endif
 
 #ifdef HAVE_TEST_PLUGINS /* enable in advanced build options */
-#ifdef HAVE_ADJUSTABLE_CPU_FREQ
 test_boost.c
-#endif
 test_codec.c
 #ifdef HAVE_JPEG
 test_core_jpeg.c
+#endif
+#if (CONFIG_PLATFORM & PLATFORM_NATIVE) && defined(CPU_ARM) \
+    && !defined(CPU_ARM_MICRO) \
+    && PLUGIN_BUFFER_SIZE > 0x20000 /* about 140 KB on ARMv5 */
+test_cyc.c
 #endif
 test_disk.c
 test_fps.c

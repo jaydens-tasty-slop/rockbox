@@ -55,6 +55,9 @@ enum mpeg_start_id
     MPEG_START_SETTINGS,
     MPEG_START_QUIT,
     MPEG_START_EXIT,
+#ifdef HAVE_TOUCH_GESTURES
+    MPEG_START_HOME,    /* the Home stroke: quit, for the main menu */
+#endif
 };
 
 enum mpeg_setting_id
@@ -71,6 +74,9 @@ enum mpeg_menu_id
     MPEG_MENU_SETTINGS,
     MPEG_MENU_RESUME,
     MPEG_MENU_QUIT,
+#ifdef HAVE_TOUCH_GESTURES
+    MPEG_MENU_HOME,     /* the same */
+#endif
 };
 
 struct mpeg_settings {

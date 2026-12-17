@@ -101,6 +101,7 @@
 #include "plugin.h"
 #include "mpegplayer.h"
 #include "lib/helper.h"
+#include "lib/touch_edges.h"
 #include "mpeg_settings.h"
 #include "video_out.h"
 #include "stream_thread.h"
@@ -295,6 +296,12 @@ CONFIG_KEYPAD == SANSA_M200_PAD
 #define MPEG_VOLDOWN    BUTTON_VOL_DOWN
 #define MPEG_VOLUP      BUTTON_VOL_UP
 
+#elif CONFIG_KEYPAD == TS28_PAD
+#define MPEG_MENU       (BUTTON_MENU|BUTTON_REL)
+#define MPEG_STOP       BUTTON_BACK
+#define MPEG_VOLDOWN    BUTTON_VOL_DOWN
+#define MPEG_VOLUP      BUTTON_VOL_UP
+
 #elif CONFIG_KEYPAD == ONDAVX777_PAD
 #define MPEG_MENU       BUTTON_POWER
 
@@ -440,15 +447,6 @@ CONFIG_KEYPAD == SANSA_M200_PAD
 #define MPEG_RW         BUTTON_PREV
 #define MPEG_FF         BUTTON_NEXT
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define MPEG_MENU       BUTTON_PLAY
-#define MPEG_STOP       BUTTON_POWER
-#define MPEG_PAUSE      BUTTON_HOME
-#define MPEG_VOLDOWN    BUTTON_VOL_DOWN
-#define MPEG_VOLUP      BUTTON_VOL_UP
-#define MPEG_RW         BUTTON_PREV
-#define MPEG_FF         BUTTON_NEXT
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD
 #define MPEG_MENU       BUTTON_PLAY
 #define MPEG_STOP       BUTTON_POWER
@@ -510,6 +508,24 @@ CONFIG_KEYPAD == SANSA_M200_PAD
 #define MPEG_MENU       BUTTON_UP
 #define MPEG_PAUSE      BUTTON_DOWN
 #define MPEG_STOP       BUTTON_POWER
+#define MPEG_VOLDOWN    BUTTON_VOL_DOWN
+#define MPEG_VOLUP      BUTTON_VOL_UP
+#define MPEG_RW         BUTTON_LEFT
+#define MPEG_FF         BUTTON_RIGHT
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define MPEG_MENU       BUTTON_MENU
+#define MPEG_PAUSE      BUTTON_SELECT
+#define MPEG_STOP       BUTTON_POWER
+#define MPEG_VOLDOWN    BUTTON_DOWN
+#define MPEG_VOLUP      BUTTON_UP
+#define MPEG_RW         BUTTON_LEFT
+#define MPEG_FF         BUTTON_RIGHT
+
+#elif defined(TS17_LARK)
+#define MPEG_MENU       BUTTON_UP
+#define MPEG_PAUSE      (BUTTON_SELECT | BUTTON_REL)
+#define MPEG_STOP       (BUTTON_SELECT | BUTTON_REPEAT)
 #define MPEG_VOLDOWN    BUTTON_VOL_DOWN
 #define MPEG_VOLUP      BUTTON_VOL_UP
 #define MPEG_RW         BUTTON_LEFT
@@ -596,6 +612,27 @@ extern const unsigned char mpegplayer_status_icons_8x8x1[];
 extern const unsigned char mpegplayer_status_icons_12x12x1[];
 extern const unsigned char mpegplayer_status_icons_16x16x1[];
 
+#ifdef HAVE_TOUCHSCREEN
+/* A finger-sized control: 48 px at 160 dpi */
+#ifdef LCD_DPI
+#define TOUCH_BTN_SIZE  (LCD_DPI * 48 / 160)
+#else
+#define TOUCH_BTN_SIZE  48
+#endif
+#define TOUCH_SEEK_STEP (10*TS_SECOND) /* Skip of the seek controls */
+
+enum touch_ctl
+{
+    TCTL_NONE = -1,
+    TCTL_BACK,      /* Leave the player */
+    TCTL_REW,
+    TCTL_PLAY,      /* Play/pause */
+    TCTL_FF,
+    TCTL_MENU,
+    TCTL_PROGRESS,  /* Not a button: seek to the touched point */
+};
+#endif
+
 /* Main border areas that contain OSD elements */
 #define OSD_BDR_L 2
 #define OSD_BDR_T 2
@@ -630,6 +667,9 @@ struct osd
     unsigned auto_refresh;
     unsigned flags;
     int font;
+#ifdef HAVE_TOUCHSCREEN
+    int btn;                   /* Side of a touch control, 0 if none */
+#endif
 };
 
 struct fps
@@ -1301,6 +1341,16 @@ static void osd_text_init(void)
 #ifdef HAVE_LCD_COLOR
     osd.height = ALIGN_UP(osd.height, 2);
 #endif
+#ifdef HAVE_TOUCHSCREEN
+    /* A row of finger-sized controls on top of the rest */
+    osd.btn = MIN(TOUCH_BTN_SIZE, SCREEN_WIDTH / 5) & ~1;
+    vo_rect_offset(&osd.time_rect, 0, osd.btn);
+    vo_rect_offset(&osd.dur_rect, 0, osd.btn);
+    vo_rect_offset(&osd.stat_rect, 0, osd.btn);
+    vo_rect_offset(&osd.prog_rect, 0, osd.btn);
+    vo_rect_offset(&osd.vol_rect, 0, osd.btn);
+    osd.height += osd.btn;
+#endif
     osd.y = SCREEN_HEIGHT - osd.height;
 
     draw_setfont(FONT_SYSFIXED);
@@ -1359,6 +1409,133 @@ static void osd_cancel_refresh(unsigned refresh)
     osd.auto_refresh &= ~refresh;
 }
 
+#ifdef HAVE_TOUCHSCREEN
+/* Where a control lies in the OSD, in OSD coordinates; the five buttons are
+ * the top row of the OSD */
+static void touch_ctl_rect(enum touch_ctl ctl, struct vo_rect *rc)
+{
+    int x = (osd.width - osd.btn) / 2;
+
+    switch (ctl)
+    {
+    case TCTL_BACK: x = 0; break;
+    case TCTL_REW:  x -= osd.btn; break;
+    case TCTL_FF:   x += osd.btn; break;
+    case TCTL_MENU: x = osd.width - osd.btn; break;
+    default:        break; /* TCTL_PLAY */
+    }
+
+    vo_rect_set_ext(rc, x, 0, osd.btn, osd.btn);
+}
+
+/* A triangle w wide and h high with its tip to the right or left */
+static void draw_touch_arrow(int x, int y, int w, int h, bool right)
+{
+    int i;
+
+    for (i = 0; i < w; i++) {
+        int half = h * (w - i) / (2*w);
+        draw_vline(right ? x + i : x + w - 1 - i,
+                   y + h/2 - half, y + h/2 + half);
+    }
+}
+
+/* Draw one control: its box and its symbol */
+static void osd_draw_touch_ctl(enum touch_ctl ctl)
+{
+    struct vo_rect rc;
+    int g = osd.btn / 3; /* Symbol size */
+    int cx, cy;
+
+    touch_ctl_rect(ctl, &rc);
+    cx = (rc.l + rc.r) / 2;
+    cy = (rc.t + rc.b) / 2;
+
+    draw_clear_area_rect(&rc);
+#ifdef HAVE_LCD_COLOR
+    mylcd_set_foreground(draw_blendcolor(osd.bgcolor, MYLCD_BLACK, 96));
+#endif
+    draw_hline(rc.l, rc.r - 1, rc.t + 2);
+    draw_hline(rc.l, rc.r - 1, rc.b - 1);
+    draw_vline(rc.l, rc.t + 2, rc.b - 1);
+    draw_vline(rc.r - 1, rc.t + 2, rc.b - 1);
+    mylcd_set_foreground(osd.fgcolor);
+
+    switch (ctl)
+    {
+    case TCTL_BACK:
+        draw_touch_arrow(cx - g/2, cy - g/2, g/2, g, false);
+        draw_fillrect(cx, cy - 1, g/2, 3);
+        break;
+    case TCTL_REW:
+        draw_touch_arrow(cx - g/2, cy - g/2, g/2, g, false);
+        draw_touch_arrow(cx, cy - g/2, g/2, g, false);
+        break;
+    case TCTL_FF:
+        draw_touch_arrow(cx - g/2, cy - g/2, g/2, g, true);
+        draw_touch_arrow(cx, cy - g/2, g/2, g, true);
+        break;
+    case TCTL_PLAY:
+        if (osd.status == OSD_STATUS_PLAYING) {
+            draw_fillrect(cx - g/2, cy - g/2, g/3, g);
+            draw_fillrect(cx + g/2 - g/3, cy - g/2, g/3, g);
+        } else {
+            draw_touch_arrow(cx - g/4, cy - g/2, g/2 + 2, g, true);
+        }
+        break;
+    case TCTL_MENU:
+        draw_fillrect(cx - g/2, cy - g/2, g, 3);
+        draw_fillrect(cx - g/2, cy - 1, g, 3);
+        draw_fillrect(cx - g/2, cy + g/2 - 2, g, 3);
+        break;
+    default:
+        break;
+    }
+
+    vo_rect_union(&osd.update_rect, &osd.update_rect, &rc);
+}
+
+/* A touch point on the screen to OSD coordinates */
+static void touch_to_osd(int tx, int ty, int *x, int *y)
+{
+#ifdef LCD_LANDSCAPE
+    *x = tx;
+    *y = ty;
+#else
+    *x = ty;
+    *y = SCREEN_HEIGHT - 1 - tx;
+#endif
+    *x -= osd.x;
+    *y -= osd.y;
+}
+
+/* The control at a point on the screen, TCTL_NONE if it is on the OSD's
+ * background or outside it */
+static enum touch_ctl osd_touch_hit(int tx, int ty)
+{
+    int x, y, i;
+
+    touch_to_osd(tx, ty, &x, &y);
+
+    if (x < 0 || y < 0 || x >= osd.width || y >= osd.height)
+        return TCTL_NONE;
+
+    for (i = TCTL_BACK; i <= TCTL_MENU; i++) {
+        struct vo_rect rc;
+        touch_ctl_rect(i, &rc);
+        if (x >= rc.l && x < rc.r && y >= rc.t && y < rc.b)
+            return i;
+    }
+
+    /* The progress bar is thin: take a finger's reach around it */
+    if (x >= osd.prog_rect.l && x < osd.prog_rect.r &&
+        y >= osd.prog_rect.t - osd.btn/4 && y < osd.prog_rect.b + osd.btn/4)
+        return TCTL_PROGRESS;
+
+    return TCTL_NONE;
+}
+#endif /* HAVE_TOUCHSCREEN */
+
 /* Refresh the background area */
 static void osd_refresh_background(void)
 {
@@ -1406,6 +1583,14 @@ static void osd_refresh_background(void)
         draw_putsxy_oriented(osd.dur_rect.l, osd.dur_rect.t, buf);
     }
     /* else don't know the duration */
+
+#ifdef HAVE_TOUCHSCREEN
+    if (osd.btn) {
+        enum touch_ctl ctl;
+        for (ctl = TCTL_BACK; ctl <= TCTL_MENU; ctl++)
+            osd_draw_touch_ctl(ctl);
+    }
+#endif
 }
 
 /* Refresh the current time display + the progress bar */
@@ -1454,6 +1639,11 @@ static void osd_refresh_volume(void)
 static void osd_refresh_status(void)
 {
     int icon_size = osd.stat_rect.r - osd.stat_rect.l;
+
+#ifdef HAVE_TOUCHSCREEN
+    if (osd.btn)
+        osd_draw_touch_ctl(TCTL_PLAY);
+#endif
 
     draw_clear_area_rect(&osd.stat_rect);
 
@@ -2144,6 +2334,105 @@ static void osd_handle_phone_plug(bool inserted)
 }
 #endif
 
+#ifdef HAVE_TOUCHSCREEN
+/* ---- Touch: point mode, the OSD's controls and the edge swipes ---- */
+
+static struct
+{
+    struct touch_edges e;       /* a finger's gestures */
+    bool goto_root;             /* Left by Home: out to the main menu */
+    enum touchscreen_mode saved;/* The driver's mode to restore */
+} touch;
+
+/* A finger's event in the playback: the key it comes to as the button loop
+ * knows it, BUTTON_NONE if there is nothing to do or it is done here */
+static int touch_button(long button)
+{
+    struct gesture_event g;
+    uint32_t now, duration;
+    enum touch_ctl ctl;
+    bool press;
+
+    if (!touch_edges_feed(&touch.e, button, &g, &press))
+        return BUTTON_NONE;
+
+    switch (g.id)
+    {
+#ifdef HAVE_TOUCH_GESTURES
+    case GESTURE_DRAGSTART:
+        touch_edges_drag_start(&touch.e, &g);
+        break;
+#endif
+    case GESTURE_RELEASE:
+        touch_edges_up(&touch.e);
+#ifdef HAVE_TOUCH_GESTURES
+        switch (touch_edges_release(&touch.e, &g))
+        {
+        case TOUCH_EDGE_HOME:
+            touch.goto_root = true;
+            return ACTION_STD_CANCEL;
+        case TOUCH_EDGE_BACK:
+            return ACTION_STD_CANCEL;
+        default:
+            break;
+        }
+#endif
+        break;
+    case GESTURE_TAP:
+        touch_edges_up(&touch.e);
+
+        if (!(osd.flags & OSD_SHOW)) {
+            /* A tap on the picture brings up the controls */
+            osd_update_time();
+            osd_show(OSD_SHOW);
+            osd_refresh(OSD_REFRESH_DEFAULT);
+            break;
+        }
+
+        ctl = osd_touch_hit(g.x, g.y);
+        duration = stream_get_duration();
+        osd_update_time();
+        now = osd.curr_time;
+
+        switch (ctl)
+        {
+        case TCTL_BACK:
+            return ACTION_STD_CANCEL;
+        case TCTL_MENU:
+            return MPEG_MENU;
+        case TCTL_PLAY:
+            osd_show(OSD_SHOW); /* Keep them up a while longer */
+            return MPEG_PAUSE;
+        case TCTL_REW:
+            osd_show(OSD_SHOW);
+            osd_seek_time(now > TOUCH_SEEK_STEP ? now - TOUCH_SEEK_STEP : 0);
+            break;
+        case TCTL_FF:
+            osd_show(OSD_SHOW);
+            osd_seek_time(MIN(now + TOUCH_SEEK_STEP, duration));
+            break;
+        case TCTL_PROGRESS:
+        {
+            int x, y;
+            touch_to_osd(g.x, g.y, &x, &y);
+            osd_show(OSD_SHOW);
+            if (duration != INVALID_TIMESTAMP)
+                osd_seek_time(muldiv_uint32(duration, x - osd.prog_rect.l,
+                                osd.prog_rect.r - osd.prog_rect.l));
+            break;
+        }
+        default:
+            /* Elsewhere hides them */
+            osd_show(OSD_HIDE);
+            break;
+        }
+        break;
+    }
+
+    return BUTTON_NONE;
+}
+#endif /* HAVE_TOUCHSCREEN */
+
 static int button_loop(void)
 {
     int next_action = (settings.play_mode == 0) ? VIDEO_STOP : VIDEO_NEXT;
@@ -2162,8 +2451,18 @@ static int button_loop(void)
 
     osd_init();
 
+#ifdef HAVE_TOUCHSCREEN
+    /* Raw touch points for the controls and the swipes */
+    touch.saved = rb->touchscreen_get_mode();
+    rb->touchscreen_set_mode(TOUCHSCREEN_POINT);
+    touch_edges_reset(&touch.e);
+#endif
+
     /* Start playback at the specified starting time */
     if (osd_play(settings.resume_time) < STREAM_OK) {
+#ifdef HAVE_TOUCHSCREEN
+        rb->touchscreen_set_mode(touch.saved);
+#endif
         rb->splash(HZ*2, "Playback failed");
         return VIDEO_STOP;
     }
@@ -2172,6 +2471,16 @@ static int button_loop(void)
     while (stream_status() != STREAM_STOPPED)
     {
         int button = mpeg_button_get(OSD_MIN_UPDATE_INTERVAL/2);
+
+#ifdef HAVE_TOUCHSCREEN
+        if (button & BUTTON_TOUCHSCREEN) {
+            button = touch_button(button);
+            if (button == BUTTON_NONE) {
+                osd_refresh(OSD_REFRESH_DEFAULT);
+                continue;
+            }
+        }
+#endif
 
         switch (button)
         {
@@ -2252,8 +2561,17 @@ static int button_loop(void)
             rb->lcd_clear_display();
             rb->lcd_update();
 
+#ifdef HAVE_TOUCHSCREEN
+            touch_edges_reset(&touch.e);
+#endif
+
             switch (result)
             {
+#ifdef HAVE_TOUCH_GESTURES
+            case MPEG_MENU_HOME:
+                touch.goto_root = true;
+                /* fall through */
+#endif
             case MPEG_MENU_QUIT:
                 next_action = VIDEO_STOP;
                 osd_stop();
@@ -2412,6 +2730,10 @@ static int button_loop(void)
 
     osd_stop();
 
+#ifdef HAVE_TOUCHSCREEN
+    rb->touchscreen_set_mode(touch.saved);
+#endif
+
 #if defined(HAVE_LCD_ENABLE) || defined(HAVE_LCD_SLEEP)
     /* Be sure hook is removed before exiting since the stop will put it
      * back because of the backlight restore. */
@@ -2434,6 +2756,12 @@ enum plugin_status plugin_start(const void* parameter)
         rb->splash(HZ*2, "No File");
         return PLUGIN_ERROR;
     }
+
+#ifdef HAVE_TOUCH_GESTURES
+    /* Its menus are lists: taps, scrolls and the edges' strokes (the
+     * loader starts plugins in grid mode, which has none) */
+    rb->touchscreen_set_mode(TOUCHSCREEN_POINT);
+#endif
 
 #ifdef HAVE_LCD_COLOR
     rb->lcd_set_backdrop(NULL);
@@ -2468,6 +2796,12 @@ enum plugin_status plugin_start(const void* parameter)
                 result = mpeg_start_menu(stream_get_duration());
 
                 next_action = VIDEO_STOP;
+#ifdef HAVE_TOUCH_GESTURES
+                if (result == MPEG_START_HOME) {
+                    touch.goto_root = true;
+                    result = MPEG_START_QUIT;
+                }
+#endif
                 if (result != MPEG_START_QUIT) {
                     /* Enter button loop and process UI */
                     next_action = button_loop();
@@ -2584,6 +2918,11 @@ enum plugin_status plugin_start(const void* parameter)
 #endif
 
     stream_exit();
+
+#ifdef HAVE_TOUCHSCREEN
+    if (touch.goto_root)
+        status = PLUGIN_GOTO_ROOT;
+#endif
 
     /* Actually handle delayed processing of system events of interest
      * that were captured in other button loops */

@@ -283,6 +283,10 @@ void iap_tx_strlcpy(const unsigned char *str)
     ptrdiff_t txfree;
     int r;
 
+    /* Metadata fields are NULL when a file lacks the tag */
+    if (str == NULL)
+        str = "";
+
     txfree = TX_BUFLEN - (iap_txnext - iap_txstart);
     r = strlcpy(iap_txnext, str, txfree);
 
@@ -434,47 +438,54 @@ static void iap_track_changed(unsigned short id, void *ignored)
     }
 }
 
-/* Do general setup of the needed infrastructure.
- *
- * Please note that a lot of additional work is done by iap_start()
+/* Set up the needed infrastructure: the message queue and message
+ * handler thread. This runs at boot, in thread context. The buffers and
+ * the notification timer are set up later by iap_malloc(), on the iAP
+ * thread, after the first sync byte.
  */
 void iap_setup(const int ratenum)
 {
     iap_bitrate_set(ratenum);
     iap_remotebtn = BUTTON_NONE;
-    iap_setupflag = true;
-    iap_started = false;
     iap_running = false;
+
+    if (!iap_started)
+    {
+        unsigned int tid;
+
+        iap_reset_device(&device);
+        queue_init(&iap_queue, true);
+        tid = create_thread(iap_thread, thread_stack, sizeof(thread_stack),
+                0, "iap"
+                IF_PRIO(, PRIORITY_SYSTEM)
+                IF_COP(, CPU));
+        if (!tid)
+            panicf("Could not create iap thread");
+        add_event(PLAYBACK_EVENT_TRACK_CHANGE, iap_track_changed);
+        iap_started = true;
+    }
+
+    /* Only now let the UART interrupt post to the queue */
+    iap_setupflag = true;
 }
 
-/* Actually bring up the message queue, message handler thread and
- * notification timer
+/* Start up on the first received sync byte.
  *
- * NOTE: This is running in interrupt context
+ * NOTE: This is running in interrupt context. Creating threads and
+ * allocating memory are not allowed here, so post a message to our own
+ * queue and let the iAP thread allocate the buffers.
  */
 static void iap_start(void)
 {
-    unsigned int tid;
+    static bool malloc_posted = false;
 
-    if (iap_started)
+    /* Every sync byte calls this until iap_malloc() has run, so post
+     * only once instead of filling the queue */
+    if (malloc_posted)
         return;
 
-    iap_reset_device(&device);
-    queue_init(&iap_queue, true);
-    tid = create_thread(iap_thread, thread_stack, sizeof(thread_stack),
-            0, "iap"
-            IF_PRIO(, PRIORITY_SYSTEM)
-            IF_COP(, CPU));
-    if (!tid)
-        panicf("Could not create iap thread");
-    timeout_register(&iap_task_tmo, iap_task, MS_TO_TICKS(100), (intptr_t)NULL);
-    add_event(PLAYBACK_EVENT_TRACK_CHANGE, iap_track_changed);
-
-    /* Since we cannot allocate memory while in interrupt context
-     * post a message to our own queue to get that done
-     */
+    malloc_posted = true;
     queue_post(&iap_queue, IAP_EV_MALLOC, 0);
-    iap_started = true;
 }
 
 static void iap_malloc(void)
@@ -497,6 +508,10 @@ static void iap_malloc(void)
 
     iap_reset_buffers();
     iap_running = true;
+
+    /* Only tick the iAP thread once an accessory has sent a sync byte */
+    timeout_register(&iap_task_tmo, iap_task, MS_TO_TICKS(100),
+                     (intptr_t)NULL);
 }
 
 void iap_bitrate_set(const int ratenum)
@@ -650,8 +665,10 @@ bool iap_getc(IF_IAP_MP(int port,) const unsigned char x)
             /* large packet */
             s->state = ST_LENH;
         } else {
-            /* small packet */
-            if (x > (iap_rxlen-2))
+            /* small packet. Compare by addition: iap_rxlen is unsigned,
+             * so (iap_rxlen-2) wraps once the buffer is within a byte of
+             * full, and every frame would then be accepted. */
+            if ((uint32_t)x + 2 > iap_rxlen)
             {
                 /* Packet too long for buffer */
                 s->state = ST_SYNC;
@@ -671,7 +688,7 @@ bool iap_getc(IF_IAP_MP(int port,) const unsigned char x)
     case ST_LENL:
         s->check += x;
         s->len += x;
-        if ((s->len == 0) || (s->len > (iap_rxlen-2))) {
+        if ((s->len == 0) || ((uint32_t)s->len + 2 > iap_rxlen)) {
             /* invalid length */
             s->state = ST_SYNC;
             break;
@@ -1321,6 +1338,20 @@ void iap_handlepkt(void)
         logf("R: %s", hexstring(iap_rxstart+2, (length)));
 #endif
 
+        /* A corrupt length would walk iap_rxpayload past the start of
+         * the buffer, so stop draining and resynchronise instead.
+         */
+        if ((length + 2) > (iap_rxpayload - iap_rxstart))
+        {
+            level = disable_irq_save();
+            iap_rxnext = iap_rxstart;
+            iap_rxpayload = iap_rxstart;
+            iap_rxlen = RX_BUFLEN+2;
+            frame_state.state = ST_SYNC;
+            restore_irq(level);
+            return;
+        }
+
         if (length != 0) {
             unsigned char mode = *(iap_rxstart+2);
             switch (mode) {
@@ -1344,7 +1375,13 @@ void iap_handlepkt(void)
          * cleanly
          */
         level = disable_irq_save();
-        memmove(iap_rxstart, iap_rxstart+(length+2), (RX_BUFLEN+2)-(length+2));
+        /* Move only what is buffered: the complete packets still to
+         * handle and the frame being received, up to iap_rxnext, rather
+         * than the whole 64KB buffer with interrupts disabled. The check
+         * above guarantees the length is not negative.
+         */
+        memmove(iap_rxstart, iap_rxstart+(length+2),
+                (iap_rxnext - iap_rxstart) - (length+2));
         iap_rxnext -= (length+2);
         iap_rxpayload -= (length+2);
         iap_rxlen += (length+2);

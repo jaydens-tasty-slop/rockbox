@@ -11,9 +11,9 @@
  * Timers: T_AVDTP delays our discovery when the sink opened signalling
  * (it usually configures us itself), opens signalling when a sink that
  * paged us opened none (the WH-1000XM3 sometimes connects hands-free
- * only), times out our pending command (a query is asked again, anything
- * else drops the link) and restarts a stream the sink suspended while
- * Rockbox plays; T_SUSPEND is the idle suspend. */
+ * only) or refused ours, times out our pending command (a query is asked
+ * again, anything else drops the link) and restarts a stream the sink
+ * suspended while Rockbox plays; T_SUSPEND is the idle suspend. */
 #include "bt.h"
 #include <string.h>
 #include "button.h"
@@ -114,6 +114,7 @@
                                          * also our channel request */
 #define SINK_CONFIG_WAIT    (2 * HZ)    /* sink opened signalling: let it act */
 #define SINK_OPEN_WAIT      (3 * HZ)    /* sink paged us: open ours if it has not */
+#define SIG_REFUSED_WAIT    HZ          /* our request refused: ask again */
 #define IDLE_SUSPEND        (3 * HZ)    /* PCM sink idle this long: suspend */
 #define AVRCP_WAIT          (2 * HZ)    /* stream open, no AVRCP yet: connect */
 #define RESTART_DELAY       HZ          /* sink suspended, we play: START */
@@ -616,9 +617,13 @@ void avdtp_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len)
         break;
     case CHAN_CLOSED:
         if (c == a->sig) {
+            /* our request refused: when both sides ask at once each may
+             * refuse the other's, so ask again unless the sink opens one */
+            bool refused = c->state == CH_W4_CONN &&
+                           bt->link.state == LINK_UP;
             a->sig = NULL;
             stream_reset();
-            bt_timer(T_AVDTP, 0);
+            bt_timer(T_AVDTP, refused ? SIG_REFUSED_WAIT : 0);
             audio_device(false);
         } else if (c == a->media) {
             a->media = NULL;
@@ -677,7 +682,7 @@ void avdtp_timer(int t)
         logf("bt: avdtp signal %u timed out", a->pending);
         hci_drop_silent();
     } else if (!a->sig) {
-        if (bt->link.state == LINK_UP) {
+        if (bt->link.state == LINK_UP && a->retries++ < SIG_RETRIES) {
             logf("bt: the sink opened no signalling: opening ours");
             open_sig();
         }

@@ -457,36 +457,7 @@ void power_init(void)
  * charging sit ~80 mV high. */
 #define CHARGE_STOP_MV    4250      /* = the charger's CV tier (PMU[0x14]) */
 #define CHARGE_RESUME_MV  4100      /* hysteresis after a stop */
-#define CHARGE_LIMIT_BAND 10        /* % below the limit before it resumes */
 
-static int charge_limit = 100;      /* Settings > Battery > Charge Limit */
-static bool limit_reached;
-
-void set_charge_limit(int percent)
-{
-    if (percent != charge_limit) {
-        charge_limit = percent;
-        limit_reached = false;      /* decide afresh against the new limit */
-    }
-}
-
-/* The limit applies to battery_level(), the level the user sees: from the
- * charge curve while charging, the rest curve when stopped (they agree
- * within a few percent). Charging stops at the
- * limit and resumes CHARGE_LIMIT_BAND below it; plugged in at or above
- * the limit, it does not start. */
-static bool charge_limited(void)
-{
-    int level = battery_level();
-    if (!power_present || charge_limit >= 100 || level < 0)
-        limit_reached = false;
-    else if (charge_enabled)
-        limit_reached = level >= charge_limit;
-    else
-        limit_reached = level >= charge_limit -
-                                 (limit_reached ? CHARGE_LIMIT_BAND : 0);
-    return limit_reached;
-}
 
 static void charge_guard(int mv)
 {
@@ -504,14 +475,18 @@ static void charge_guard(int mv)
         stopped = true;
     else if (!power_present || mv < CHARGE_RESUME_MV)
         stopped = false;
-    bool limited = charge_limited();    /* every time: it tracks unplugs */
+    /* Charge Limit (powermgmt.c): the level is the user's, from the charge
+     * curve while charging and the rest curve when stopped, which agree
+     * within a few percent */
+    bool limited = charge_limit_reached(power_present, charge_enabled);
     bool want = power_present && !stopped && !limited;
     if (want != (bool)(v & PMU17_CHARGE_ENABLE)) {
         v = want ? (v | PMU17_CHARGE_ENABLE) : (v & ~PMU17_CHARGE_ENABLE);
         if (!yp3_pmu_write(PMU_REG_CHARGE, v, PMU_POLLS))
             return;
         dev_log("charging %s at %d mV, level %d%%, limit %d%%",
-                    want ? "on" : "off", mv, battery_level(), charge_limit);
+                    want ? "on" : "off", mv, battery_level(),
+                    get_charge_limit());
     }
     charge_enabled = want;
 }

@@ -108,6 +108,9 @@ struct gui_img {
     bool using_preloaded_icons; /* using the icon system instead of a bmp */
     bool is_9_segment;
     bool dither;
+#ifdef HAVE_SKIN_FX
+    bool blend_over;        /* alpha over the screen, not the backdrop */
+#endif
 };
 
 struct image_display {
@@ -136,6 +139,12 @@ struct progressbar {
     bool nofill;
     bool noborder;
     bool nobar;
+    /* peak meter bars: fall back at the peak release rate and mark the
+     * held peak, as the recording screen's peak meter does */
+    bool hold;
+    int hold_size;          /* thickness of the held peak, in pixels */
+    int level, hold_pos;    /* in units of MAX_PEAK */
+    long last_tick, hold_tick;
     OFFSETTYPE(struct gui_img *) slider;
 
     OFFSETTYPE(struct gui_img *) backdrop;
@@ -149,6 +158,9 @@ struct draw_rectangle {
     int16_t height;
     unsigned start_colour;
     unsigned end_colour;
+#ifdef HAVE_SKIN_FX
+    int16_t radius;     /* %dR */
+#endif
 };
 
 struct align_pos {
@@ -452,6 +464,13 @@ enum skin_find_what {
 };
 void *skin_find_item(const char *label, enum skin_find_what what,
                      struct wps_data *data);
+
+#ifdef HAVE_DEVLOG
+/* Skins loaded since the boot: a theme's, or a screen's at its first use
+ * (the recording screen's); the heap they hold moves the level free memory
+ * settles at (the dev shell's health) */
+unsigned int skin_loads(void);
+#endif
 
 #if defined(SIMULATOR) || defined(CHECKWPS)
 #define DEBUG_SKIN_ENGINE

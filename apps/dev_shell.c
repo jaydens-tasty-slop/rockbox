@@ -6,6 +6,9 @@
  *   ls=/,/.rockbox     log directory listings
  *   play=/a/b.mp3      start playback of one file
  *   keys=D D S 2000 R  a key script (devlog.h, dev_keys())
+ *   sh=CMD;CMD         shell commands at boot (below)
+ *   then=CMD;CMD       shell commands once the key script is done: its
+ *                      pauses time them (keys=8000, then=fmstat)
  *   volume=-30         set the volume (dB) before play
  *   bluetooth=off      Bluetooth off for this boot, whatever the setting says
  *   poweroff=real|dry  a clean Rockbox shutdown after 3 s; dry: power_off()
@@ -34,6 +37,7 @@
 #include "misc.h"
 #include "gui/wps.h"
 #include "gui/list.h"
+#include "gui/skin_engine/wps_internals.h"
 #ifdef HAVE_TAGCACHE
 #include "tagcache.h"
 #include "tagtree.h"
@@ -82,7 +86,11 @@
 #include "pcm_record.h"
 #endif
 #include "timefuncs.h"
+#ifdef HAVE_RTC_ALARM
+#include "rtc.h"
+#endif
 #include "power.h"
+#include "gui/transition.h"
 #ifdef CPU_ARM_MICRO
 #include "regs/cortex-m/cm_scb.h"
 #endif
@@ -270,8 +278,14 @@ void dev_pcm_stopped(void)
 
 /* The last messages a user would have seen (splashes, prompts, plugin
  * errors) and the decode hashes, numbered, for `msgs`: torture reads them
- * after each step, and the 4 KB log ring loses lines between steps. */
+ * after each step, and the 4 KB log ring loses lines between steps. A step
+ * of random keys that skips through tracks leaves a decode hash per track:
+ * 13 in one TS28 step, which lost a plugin's error from the 8 kept. */
+#if MEMORYSIZE >= 4
+#define DEV_MSGS 32
+#else
 #define DEV_MSGS 8
+#endif
 static struct { unsigned seq; char text[96]; } dev_msgs[DEV_MSGS];
 static unsigned dev_msg_seq;
 
@@ -338,6 +352,7 @@ void dev_yesno(const char **lines, int count)
 static struct {
     unsigned draws;
     int selected, count;
+    const struct gui_synclist *list;
     char title[32], item[48];
 } drawn_list;
 
@@ -356,16 +371,20 @@ void dev_list_drawn(struct gui_synclist *list)
             sizeof drawn_list.title);
     drawn_list.selected = list->selected_item;
     drawn_list.count = list->nb_items;
+    drawn_list.list = list;
     drawn_list.draws++;
 }
 
 static bool sh_sel(char *arg)
 {
     /* sel: the list drawn last: its selected item (from 0) of how many, how
-     * many lists were drawn so far, its title and the selected item's text */
+     * many lists were drawn so far, the list's address (a screen opened over
+     * a list draws its own: an option screen titled as its menu is not the
+     * menu changed in place), its title and the selected item's text */
     (void)arg;
-    dev_log("sel %d/%d draw %u | %s | %s", drawn_list.selected, drawn_list.count,
-            drawn_list.draws, drawn_list.title, drawn_list.item);
+    dev_log("sel %d/%d draw %u list %08lx | %s | %s", drawn_list.selected,
+            drawn_list.count, drawn_list.draws, (unsigned long)drawn_list.list,
+            drawn_list.title, drawn_list.item);
     return true;
 }
 
@@ -422,6 +441,10 @@ static bool dev_db_busy(void)
 
 static int dev_usb_mode = -1;       /* usb= config: kept across a `cfg` */
 
+#ifdef HAVE_BACKLIGHT_BRIGHTNESS
+static void backlight_steps(int secs);
+#endif
+
 static void ui_run_request(char *path)
 {
     if (dev_db_busy()) {    /* in the build's splash: the commit holds the heap */
@@ -460,12 +483,11 @@ static void ui_run_request(char *path)
         return;
     }
     if (!strncmp(path, "@browse:", 8)) {
-        /* Files opens on this file next time: it starts from
-         * browse_last_folder (root_menu.c), as onplay's Show in Files sets
-         * it. Callers leave any browser first. Not set_current_file(): with
-         * no browser open it has the next one enter the file (tree.c
-         * out_of_tree, playing it), and an open one takes its list's
-         * selection back on every pass */
+        /* Files opens on this file next, as after Show in Files (onplay.c
+         * reveal(), root_menu.c). Leave any browser first: leaving one
+         * saves its own file there. Not set_current_file(): with no
+         * browser open the next one would enter the file (tree.c
+         * out_of_tree), and an open one takes its list's selection back */
         strmemccpy(global_status.browse_last_folder, path + 8,
                    sizeof global_status.browse_last_folder);
         return;
@@ -486,6 +508,13 @@ static void ui_run_request(char *path)
         }
         return;
     }
+#ifdef HAVE_BACKLIGHT_BRIGHTNESS
+    if (!strncmp(path, "@backlight:", 11)) {
+        int secs = atoi(path + 11);
+        backlight_steps(secs > 0 ? secs : 10);
+        return;
+    }
+#endif
 #if CONFIG_TUNER
     if (!strcmp(path, "@radio")) {
         /* the FM screen, as the main menu's FM Radio entry */
@@ -530,7 +559,17 @@ bool dev_ui_run(void)
 }
 
 static char keys_script[256];
+#if defined(USB_ENABLE_SERIAL) && CONFIG_CPU == LARK
+/* then= runs shell commands here, as the shell thread does (sh_stack):
+ * `set` (settings_save()) took 1128 bytes, past the default 1 KiB (TS28) */
+static long keys_stack[4 * DEFAULT_STACK_SIZE / sizeof(long)];
+#else
 static long keys_stack[DEFAULT_STACK_SIZE / sizeof(long)];
+#endif
+
+#ifdef USB_ENABLE_SERIAL
+static void run_script(char *script);
+#endif
 
 static void keys_thread(void)
 {
@@ -538,6 +577,12 @@ static void keys_thread(void)
     dev_log("keys: %s", keys_script);
     dev_keys(keys_script);
     dev_log("keys: done");
+#ifdef USB_ENABLE_SERIAL
+    /* then=: shell commands once the keys are done, read into the keys'
+     * buffer (spent by now): no RAM of its own in every build */
+    if (dev_config("then", keys_script, sizeof keys_script))
+        run_script(keys_script);
+#endif
     thread_exit();
 }
 
@@ -827,10 +872,11 @@ static bool sh_health(char *arg)
     struct mp3entry *id3 = audio_current_track();
     /* abuf: the playback buffer, while playback holds it; it takes nearly
      * all free memory, and on targets that keep it after a stop, free alone
-     * says whether it is held, not whether memory leaked */
+     * says whether it is held, not whether memory leaked. skins: loads since
+     * the boot, each a new level for free memory */
     dev_log("health up %lu s audio %d elapsed %lu/%lu underruns %u/%u stalls %u "
                 "maxstall %lu ui_late %u ui_age %ld free %lu cpu %ld act %d plugin %s db %d "
-                "abuf %lu arena %x",
+                "abuf %lu skins %u arena %x",
                 (unsigned long)(current_tick / HZ), audio_status(),
                 id3 ? (unsigned long)id3->elapsed : 0, id3 ? (unsigned long)id3->length : 0,
                 health.starved_playing, health.starved - health.starved_seen,
@@ -840,7 +886,8 @@ static bool sh_health(char *arg)
                 (unsigned long)core_available(), (long)(cpu_frequency / 1000000),
                 (int)get_current_activity(),   /* enum current_activity, misc.h */
                 health_plugin(), (int)dev_db_busy(),
-                (unsigned long)audio_buffer_size(), module_arena_state());
+                (unsigned long)audio_buffer_size(), skin_loads(),
+                module_arena_state());
     return true;
 }
 
@@ -908,6 +955,50 @@ static bool sh_radio(char *arg)
     return true;
 }
 
+static bool sh_fmscan(char *arg)
+{
+    /* fmscan: the band in the region's steps, as the FM screen's preset
+     * scan takes it (presets_scan): each frequency the tuner's station test
+     * passes (RADIO_SCAN_FREQUENCY) logged, then the station it was on
+     * again. Needs the tuner up (radio). */
+    (void)arg;
+    const struct fm_region_data *fmr = &fm_region_data[global_settings.fm_region];
+    int n = 0;
+    tuner_set(RADIO_MUTE, 1);
+    for (int f = fmr->freq_min; f <= fmr->freq_max; f += fmr->freq_step) {
+        if (tuner_set(RADIO_SCAN_FREQUENCY, f)) {
+            dev_log("fmscan %d kHz", f / 1000);
+            n++;
+        }
+        yield();
+    }
+    tuner_set(RADIO_FREQUENCY,
+              fmr->freq_min + global_status.last_frequency * fmr->freq_step);
+    tuner_set(RADIO_MUTE, 0);
+    dev_log("fmscan: %d stations", n);
+    return true;
+}
+
+static bool sh_fmstat(char *arg)
+{
+    /* fmstat: the tuner as the radio screen reads it, and the station's
+     * RDS identity (PI, name): a known station's prove the frequency */
+    (void)arg;
+    const struct fm_region_data *fmr = &fm_region_data[global_settings.fm_region];
+    uint16_t pi = 0;
+    char name[16] = "";
+#ifdef HAVE_RDS_CAP
+    tuner_get_rds_info(RADIO_RDS_PROGRAM_INFO, &pi, sizeof pi);
+    tuner_get_rds_info(RADIO_RDS_NAME, name, sizeof name);
+#endif
+    /* rda5802.c reads its RSSI only with the backlight on (else its max) */
+    dev_log("fmstat %d kHz: present %d tuned %d stereo %d rssi %d%s; rds pi %04x '%s'",
+            (fmr->freq_min + global_status.last_frequency * fmr->freq_step) / 1000,
+            tuner_get(RADIO_PRESENT), tuner_get(RADIO_TUNED), tuner_get(RADIO_STEREO),
+            tuner_get(RADIO_RSSI), is_backlight_on(true) ? "" : " (backlight off)", pi, name);
+    return true;
+}
+
 #ifdef HAVE_RDS_EXTENDED
 static bool sh_rds(char *arg)
 {
@@ -963,7 +1054,12 @@ static bool sh_rec(char *arg)
     }
     struct audio_recording_options o;
     rec_init_recording_options(&o);
+#if INPUT_SRC_CAPS & SRC_CAP_MIC
     o.rec_source = src && !strcmp(src, "mic") ? AUDIO_SRC_MIC : AUDIO_SRC_FMRADIO;
+#else
+    (void)src;                          /* FM is the only source */
+    o.rec_source = AUDIO_SRC_FMRADIO;
+#endif
     o.rec_channels = chans && !strcmp(chans, "mono") ? 1 : 0;
     o.enc_config.rec_format = format;
     global_to_encoder_config(&o.enc_config);
@@ -976,6 +1072,14 @@ static bool sh_rec(char *arg)
     }
 #endif
     rec_set_recording_options(&o);
+    /* the settings' gain, as the recording screen applies it */
+#if INPUT_SRC_CAPS & SRC_CAP_MIC
+    if (o.rec_source == AUDIO_SRC_MIC)
+        audio_set_recording_gain(global_settings.rec_mic_gain, 0, AUDIO_GAIN_MIC);
+    else
+#endif
+        audio_set_recording_gain(global_settings.rec_left_gain,
+                                 global_settings.rec_right_gain, AUDIO_GAIN_LINEIN);
     if (o.rec_prerecord_time)
         sleep((o.rec_prerecord_time + 1) * HZ);
     audio_record(path);
@@ -1030,6 +1134,87 @@ static bool sh_cpu(char *arg)
     dev_log("cpu %ld MHz", cpu_frequency / 1000000);
     return true;
 }
+
+#ifdef HAVE_BACKLIGHT_BRIGHTNESS
+/* The backlight test, on the UI thread: a white screen with the backlight
+ * off, then at each brightness from the lowest to the highest, SECS seconds
+ * each, each step logged with its tick for a webcam; then the settings'
+ * brightness and timeouts again. The theme is off meanwhile, as for a
+ * plugin: its status bar drew over the white screen (in its white, so it
+ * looked inverted), and the screen behind is redrawn after. */
+static void backlight_steps(int secs)
+{
+    FOR_NB_SCREENS(i)
+        viewportmanager_theme_enable(i, false, NULL);
+    lcd_set_viewport(NULL);
+    unsigned fg = lcd_get_foreground();
+    backlight_set_timeout(0);               /* always on meanwhile (-1: always off) */
+#if CONFIG_CHARGING
+    backlight_set_timeout_plugged(0);
+#endif
+    lcd_set_foreground(LCD_WHITE);
+    for (int level = MIN_BRIGHTNESS_SETTING - 1; level <= MAX_BRIGHTNESS_SETTING; level++) {
+        lcd_fillrect(0, 0, LCD_WIDTH, LCD_HEIGHT);
+        lcd_update();
+        if (level < MIN_BRIGHTNESS_SETTING) {
+            backlight_off();
+        } else {
+            backlight_set_brightness(level);
+            backlight_on();
+        }
+        dev_log("backlight %d at tick %ld", level < MIN_BRIGHTNESS_SETTING ? 0 : level,
+                current_tick);
+        sleep(secs * HZ);
+    }
+    lcd_set_foreground(fg);
+    backlight_set_brightness(global_settings.brightness);
+    backlight_set_timeout(global_settings.backlight_timeout);
+#if CONFIG_CHARGING
+    backlight_set_timeout_plugged(global_settings.backlight_timeout_plugged);
+#endif
+    backlight_on();
+    FOR_NB_SCREENS(i)
+        viewportmanager_theme_undo(i, true);
+}
+
+static bool sh_backlight(char *arg)
+{
+    /* backlight [S]: the backlight test (above), S seconds a step (default
+     * 10), on the UI thread */
+    ui_run_post("@backlight:%s", arg);
+    return true;
+}
+#endif
+
+#if CONFIG_CPU == LARK
+static bool sh_udelay(char *arg)
+{
+    /* udelay [US]: udelay(US), or each of 1 us to 1 s by tens, timed
+     * against the tick and repeated to a second (the tick's 10 ms are 1% of
+     * it): what a call takes, interrupts and the call included. Yields
+     * between lengths (the heartbeat). */
+    static const unsigned long lengths[] = { 1, 10, 100, 1000, 10000, 100000, 1000000 };
+    unsigned long one = strtoul(arg, NULL, 0);
+    for (size_t i = 0; i < ARRAYLEN(lengths); i++) {
+        unsigned long us = one ? one : lengths[i];
+        unsigned long reps = us >= 1000000 ? 1 : 1000000 / us;
+        yield();
+        long t0 = current_tick;
+        while (current_tick == t0)
+            ;                               /* from a tick's edge */
+        t0 = current_tick;
+        for (unsigned long r = 0; r < reps; r++)
+            udelay(us);
+        long ticks = current_tick - t0;
+        unsigned long ns = (uint64_t)ticks * (1000000000 / HZ) / reps;
+        dev_log("udelay %lu us x %lu at %ld MHz: %ld ticks, %lu.%03lu us a call",
+                us, reps, cpu_frequency / 1000000, ticks, ns / 1000, ns % 1000);
+        if (one)
+            break;
+    }
+    return true;
+}
+#endif /* CONFIG_CPU == LARK */
 
 static bool sh_sdtest(char *arg)
 {
@@ -1125,7 +1310,7 @@ static bool sh_cfg(char *arg)
 
 static bool sh_browse(char *arg)
 {
-    /* browse PATH: Files opens on PATH next (UI thread) */
+    /* browse PATH: Files opens with PATH selected (UI thread) */
     ui_run_post("@browse:%s", arg);
     return true;
 }
@@ -1315,6 +1500,88 @@ static bool sh_usbcycle(char *arg)
     return true;
 }
 
+#if defined(HAVE_USB_SETTINGS_RELOAD) && defined(HAVE_USB_POWER)
+/* usbstorage S: the card on the PC as USB mass storage while the build runs,
+ * as a cable plugged in with that USB mode would put it (SYS_USB_CONNECTED,
+ * the USB screen), for at most S s or until `usbstorage end`; then
+ * unplugged, as only an unplug ends the USB screen, and plugged in again in
+ * the shell's mode. The serial shell stays on beside the disk (the USB mode
+ * picks the disk, not the serial port). Its own thread: the reply goes out
+ * before the switch, and the shell takes `usbstorage end` meanwhile. For the
+ * check that a config.cfg changed over USB loads at once (settings.c) */
+static long usbstorage_stack[2 * DEFAULT_STACK_SIZE / sizeof(long)];
+static struct semaphore usbstorage_ended;
+static long usbstorage_ticks;
+static bool usbstorage_on;      /* from the command to the shell's mode again */
+
+static void usbstorage_thread(void)
+{
+    sleep(HZ / 2);              /* the reply first */
+    dev_usb_enabled = false;    /* unplugged for 3 s, as usbcycle */
+    sleep(3 * HZ);
+    usb_set_mode(USB_MODE_MASS_STORAGE);
+    dev_usb_enabled = true;
+    dev_log("usbstorage: plugged in as mass storage");
+    long end = current_tick + usbstorage_ticks;
+    bool screen = false;
+    while (TIME_BEFORE(current_tick, end) &&
+           semaphore_wait(&usbstorage_ended, HZ / 4) == OBJ_WAIT_TIMEDOUT) {
+        if (!screen && get_current_activity() == ACTIVITY_USBSCREEN) {
+            screen = true;
+            dev_log("usbstorage: USB screen");
+        }
+    }
+    sleep(HZ / 2);              /* the reply to `end` first */
+    dev_log("usbstorage: unplugged%s", screen ? "" : "; the USB screen never came");
+    dev_usb_enabled = false;
+    sleep(3 * HZ);
+    /* The USB screen leaves; the UI thread then loads the settings again if
+     * the PC changed config.cfg, and that sets the user's USB mode. The UI
+     * answers a ping only back in its event loop, after all that: the
+     * shell's mode goes in once it has (or 10 s on, a UI that ignores it) */
+    long t0 = current_tick;
+    while (get_current_activity() == ACTIVITY_USBSCREEN && current_tick - t0 < 10 * HZ)
+        sleep(HZ / 10);
+    long ping = current_tick;
+    button_queue_post(SYS_DEV_RUN, 0);
+    while (health.ui_pong_tick - ping < 0 && current_tick - ping < 10 * HZ)
+        sleep(HZ / 10);
+    usb_set_mode(dev_usb_mode);
+    dev_usb_enabled = true;
+    dev_log("usbstorage: plugged in as the shell's");
+    usbstorage_on = false;
+    thread_exit();
+}
+
+static bool sh_usbstorage(char *arg)
+{
+    /* usbstorage S | end | (nothing: on or off) */
+    if (!*arg) {
+        dev_log("usbstorage: %s", usbstorage_on ? "on" : "off");
+        return true;
+    }
+    if (!strcmp(arg, "end")) {
+        if (!usbstorage_on)
+            return false;
+        semaphore_release(&usbstorage_ended);
+        return true;
+    }
+    int secs = atoi(arg);
+    if (usbstorage_on || secs <= 0 || dev_usb_mode < 0)
+        return false;
+    semaphore_init(&usbstorage_ended, 1, 0);
+    usbstorage_ticks = secs * HZ;
+    usbstorage_on = true;
+    if (!create_thread(usbstorage_thread, usbstorage_stack, sizeof usbstorage_stack, 0,
+                       "dev usbstorage" IF_PRIO(, PRIORITY_USER_INTERFACE) IF_COP(, CPU))) {
+        usbstorage_on = false;
+        return false;
+    }
+    dev_log("usbstorage: the card on USB for at most %d s", secs);
+    return true;
+}
+#endif
+
 static bool sh_keylog(char *arg)
 {
     /* keylog SECONDS: log button state changes (arb TARGET checks keys) */
@@ -1325,9 +1592,9 @@ static bool sh_keylog(char *arg)
         int b = button_status();
         if (b != last) {
 #ifdef ADC_BUTTONS
-            dev_log("buttons %x (adc %d)", b, adc_read(ADC_BUTTONS));
+            dev_log("buttons %x (adc %d) at tick %ld", b, adc_read(ADC_BUTTONS), current_tick);
 #else
-            dev_log("buttons %x", b);
+            dev_log("buttons %x at tick %ld", b, current_tick);
 #endif
             last = b;
         }
@@ -1378,13 +1645,18 @@ static bool sh_mem(char *arg)
 
 static bool sh_fill(char *arg)
 {
-    /* fill R G B: whole screen one colour */
+    /* fill R G B: whole screen one colour, from this thread: the UI may
+     * draw over it (torture's lcdfill allows for that). The foreground is
+     * the UI's viewport's, put back at once: left changed, the UI drew its
+     * text in the fill colour afterwards. */
     char *save, *r = strtok_r(arg, " ", &save), *g = strtok_r(NULL, " ", &save),
          *b = strtok_r(NULL, " ", &save);
     if (!r || !g || !b)
         return false;
+    unsigned fg = lcd_get_foreground();
     lcd_set_foreground(LCD_RGBPACK(atoi(r), atoi(g), atoi(b)));
     lcd_fillrect(0, 0, LCD_WIDTH, LCD_HEIGHT);
+    lcd_set_foreground(fg);
     lcd_update();
     backlight_on();
     return true;
@@ -1474,6 +1746,39 @@ static bool sh_dryoff(char *arg)
     }
     dev_poweroff_dry = strcmp(arg, "0") != 0;
     dev_log("dryoff %d", dev_poweroff_dry);
+    return true;
+}
+
+static bool sh_peek(char *arg)
+{
+    /* peek ADDR [WORDS]: log WORDS (default 1) 32-bit words from hex ADDR,
+     * four a line; an address that faults panics */
+    char *save, *a = strtok_r(arg, " ", &save), *n = strtok_r(NULL, " ", &save);
+    if (!a)
+        return false;
+    uintptr_t addr = strtoul(a, NULL, 16) & ~(uintptr_t)3;
+    int words = n ? atoi(n) : 1;
+    for (int i = 0; i < words; i += 4) {
+        const volatile uint32_t *w = (const volatile uint32_t *)(addr + 4 * i);
+        char line[48];
+        int len = snprintf(line, sizeof line, "%08lx:", (unsigned long)(addr + 4 * i));
+        for (int j = 0; j < 4 && i + j < words; j++)
+            len += snprintf(line + len, sizeof line - len, " %08lx", (unsigned long)w[j]);
+        dev_log("%s", line);
+    }
+    return true;
+}
+
+static bool sh_poke(char *arg)
+{
+    /* poke ADDR VALUE: write a 32-bit word (hex both) */
+    char *save, *a = strtok_r(arg, " ", &save), *v = strtok_r(NULL, " ", &save);
+    if (!a || !v)
+        return false;
+    uintptr_t addr = strtoul(a, NULL, 16) & ~(uintptr_t)3;
+    *(volatile uint32_t *)addr = strtoul(v, NULL, 16);
+    dev_log("poke %08lx = %08lx", (unsigned long)addr,
+            (unsigned long)*(volatile uint32_t *)addr);
     return true;
 }
 
@@ -1604,6 +1909,47 @@ static bool sh_reboot(char *arg)
     return true;
 }
 
+/* poweroff: as the power key's hold does it (settings saved, then power_off()) */
+static bool sh_poweroff(char *arg)
+{
+    (void)arg;
+    sys_poweroff();
+    return true;
+}
+
+#ifdef HAVE_RTC_ALARM
+/* alarm MIN: the wake-up alarm MIN minutes from now (at least 1), as the
+ * alarm menu sets it: a power-off's wake without a hand */
+static bool sh_alarm(char *arg)
+{
+    struct tm *tm = get_time();
+    int at = tm->tm_hour * 60 + tm->tm_min + MAX(1, atoi(arg));
+    rtc_set_alarm(at / 60 % 24, at % 60);
+    rtc_enable_alarm(true);
+    dev_log("alarm at %02d:%02d", at / 60 % 24, at % 60);
+    return true;
+}
+#endif
+
+#ifdef HAVE_UI_TRANSITIONS
+/* anim STYLE [SLOWDOWN]: the screen transition (off, push, cube, tiles),
+ * its durations times SLOWDOWN (frames for the webcam) */
+static bool sh_anim(char *arg)
+{
+    char *slow = strchr(arg, ' ');
+    if (slow)
+        *slow++ = '\0';
+    for (int i = 0; i < TRANSITION_STYLES; i++)
+        if (!strcmp(arg, transition_style_names[i])) {
+            transition_style = i;
+            transition_slowdown = slow ? MAX(atoi(slow), 1) : 1;
+            dev_log("anim %s x%d", arg, transition_slowdown);
+            return true;
+        }
+    return false;
+}
+#endif
+
 static bool sh_rom(char *arg)
 {
     /* back to the host's loader, the log ring kept */
@@ -1636,6 +1982,8 @@ static const struct dev_cmd sh_cmds[] = {
 #endif
 #if CONFIG_TUNER
     { "radio",     sh_radio,      "radio [KHZ] (FM screen)" },
+    { "fmstat",    sh_fmstat,     "fmstat" },
+    { "fmscan",    sh_fmscan,     "fmscan" },
 #ifdef HAVE_RDS_EXTENDED
     { "rds",       sh_rds,        "rds" },
 #endif
@@ -1647,6 +1995,12 @@ static const struct dev_cmd sh_cmds[] = {
 #endif
     { "cpu",       sh_cpu,        "cpu max|normal|auto" },
     { "sdtest",    sh_sdtest,     "sdtest KB [BUFKB [odd]]" },
+#if CONFIG_CPU == LARK  /* the Lark's udelay() (system-target.h) */
+    { "udelay",    sh_udelay,     "udelay [US]" },
+#endif
+#ifdef HAVE_BACKLIGHT_BRIGHTNESS
+    { "backlight", sh_backlight,  "backlight [S]" },
+#endif
     { "cfg",       sh_cfg,        "cfg PATH" },
     { "browse",    sh_browse,     "browse PATH" },
 #ifdef HAVE_RECORDING
@@ -1663,6 +2017,9 @@ static const struct dev_cmd sh_cmds[] = {
     { "mkcheck",   sh_mkcheck,    NULL },
     { "mkfiles",   sh_mkfiles,    NULL },
     { "usbcycle",  sh_usbcycle,   "usbcycle" },
+#if defined(HAVE_USB_SETTINGS_RELOAD) && defined(HAVE_USB_POWER)
+    { "usbstorage", sh_usbstorage, "usbstorage [S|end]" },
+#endif
     { "keylog",    sh_keylog,     "keylog S" },
     { "hog",       sh_hog,        "hog KB" },
     { "mem",       sh_mem,        "mem [blocks]" },
@@ -1676,6 +2033,8 @@ static const struct dev_cmd sh_cmds[] = {
 #endif
     { "dryoff",    sh_dryoff,     "dryoff [0|now]" },
     { "uptime",    sh_uptime,     "uptime" },
+    { "peek",      sh_peek,       "peek ADDR [WORDS]" },
+    { "poke",      sh_poke,       "poke ADDR VALUE" },
     { "threads",   sh_threads,    "threads" },
     { "meta",      sh_meta,       "meta PATH" },
 #ifdef HAVE_BLUETOOTH
@@ -1683,7 +2042,14 @@ static const struct dev_cmd sh_cmds[] = {
                                   "forget ADDR|status|sink bt|builtin" },
 #endif
     { "reboot",    sh_reboot,     "reboot" },
+    { "poweroff",  sh_poweroff,   "poweroff" },
+#ifdef HAVE_RTC_ALARM
+    { "alarm",     sh_alarm,      "alarm MIN" },
+#endif
     { "rom",       sh_rom,        "rom" },
+#ifdef HAVE_UI_TRANSITIONS
+    { "anim",      sh_anim,       "anim off|push|cube|tiles [SLOWDOWN]" },
+#endif
 };
 
 /* The shared commands, then the target's */
@@ -1726,6 +2092,24 @@ static bool sh_run(char *cmd, char *arg)
         if (!strcmp(cmd, c->name))
             return c->fn(arg);
     return false;
+}
+
+/* sh= and then=: shell commands, as if typed, for a player whose shell the
+ * host cannot reach */
+static void run_script(char *script)
+{
+    char *save;
+    for (char *l = strtok_r(script, ";", &save); l; l = strtok_r(NULL, ";", &save)) {
+        char *arg = strchr(l, ' ');
+        if (arg)
+            *arg++ = '\0';
+        else
+            arg = l + strlen(l);
+        dev_log("sh: %s %s", l, arg);
+        if (!sh_run(l, arg))
+            dev_log("sh: %s: err", l);
+        dev_buf_free();
+    }
 }
 
 static void sh_thread(void)
@@ -1919,7 +2303,7 @@ static void health_thread(void)
             ui_logged = true;
             dev_log("UI not answering for %ld s", (current_tick - ping_tick) / HZ);
             if (health.ui_thread)
-                dev_thread_trace(health.ui_thread);
+                dev_thread_trace_waiter(health.ui_thread);
         }
     }
 }
@@ -1985,10 +2369,61 @@ void dev_settings_loaded(void)
 #endif
 }
 
+/* memtest=KB: up to KB of the buffer heap (PSRAM on the Lark players; the
+ * largest power-of-two fraction free) filled with
+ * its words' addresses, the cache written back and discarded, read back at
+ * once and again after 10 s; then the inverse, read back at once. Wrong
+ * words are counted, the first few logged: it tests the memory and its
+ * controller, not the cache. */
+static void memtest_pass(const uint32_t *w, size_t n, uint32_t flip,
+                         const char *what)
+{
+    size_t wrong = 0;
+    commit_discard_dcache();
+    for (size_t i = 0; i < n; i++) {
+        uint32_t want = (uint32_t)(uintptr_t)&w[i] ^ flip;
+        if (w[i] != want && wrong++ < 4)
+            dev_log("memtest: %08lx wrote %08lx read %08lx",
+                    (unsigned long)(uintptr_t)&w[i], (unsigned long)want,
+                    (unsigned long)w[i]);
+    }
+    dev_log("memtest: %s: %lu of %lu words wrong", what, (unsigned long)wrong,
+            (unsigned long)n);
+}
+
+static void memtest(int kb)
+{
+    int h;
+    while ((h = core_alloc(kb * 1024)) <= 0 && kb > 64)
+        kb /= 2;                /* what the heap has free, at most KB */
+    if (h <= 0) {
+        dev_log("memtest: no buffer");
+        return;
+    }
+    uint32_t *w = core_get_data_pinned(h);
+    size_t n = kb * 256;
+    dev_log("memtest: %d KiB at %08lx", kb, (unsigned long)(uintptr_t)w);
+    for (uint32_t flip = 0; ; flip = ~0u) {
+        for (size_t i = 0; i < n; i++)
+            w[i] = (uint32_t)(uintptr_t)&w[i] ^ flip;
+        memtest_pass(w, n, flip, flip ? "inverse, at once" : "at once");
+        if (flip)
+            break;
+        sleep(10 * HZ);
+        memtest_pass(w, n, flip, "after 10 s");
+    }
+    core_unpin(h);
+    core_free(h);
+}
+
 void dev_boot(void)
 {
     char v[256], *save;
+    /* main()'s init done: the menus come next */
+    dev_log("boot: init done at tick %ld", current_tick);
     dev_target_boot();
+    if (dev_config("memtest", v, sizeof v))
+        memtest(atoi(v));
     if (dev_config("ls", v, sizeof v))
         for (char *d = strtok_r(v, ",", &save); d; d = strtok_r(NULL, ",", &save))
             list_dir(d);
@@ -2037,5 +2472,9 @@ void dev_boot(void)
     if (dev_config("keys", keys_script, sizeof keys_script))
         create_thread(keys_thread, keys_stack, sizeof keys_stack, 0,
                       "dev keys" IF_PRIO(, PRIORITY_USER_INTERFACE) IF_COP(, CPU));
+#ifdef USB_ENABLE_SERIAL
+    if (dev_config("sh", v, sizeof v))
+        run_script(v);
+#endif
     dev_usb();
 }

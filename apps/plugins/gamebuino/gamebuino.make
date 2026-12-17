@@ -69,7 +69,7 @@ GAMEBUINO_HEADERS := $(wildcard $(GAMEBUINO_SRCDIR)/lib/*.h \
 OTHER_SRC += $(GAMEBUINO_LIB_C)
 ROCKS += $(foreach g,$(GAMEBUINO_GAMES),$(GAMEBUINO_BUILDDIR)/$(g).rock)
 
-ifneq (,$(and $(findstring YP3_SL6801,$(TARGET)),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
+ifneq (,$(and $(or $(findstring YP3_SL6801,$(TARGET)),$(findstring _LARK,$(TARGET))),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
 $(call c2obj, $(GAMEBUINO_SRCDIR)/lib/gb_fmath.cpp): \
 	PLUGINFLAGS += -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -DPLUGIN_FPU
 # gb_glue.c stays soft-float (mixer callback) but switches FPU access on.
@@ -77,8 +77,8 @@ $(call c2obj, $(GAMEBUINO_SRCDIR)/lib/gb_glue.c): PLUGINFLAGS += -DPLUGIN_FPU
 endif
 
 define GAMEBUINO_GAME_RULE
-ifneq (,$$(and $$(findstring YP3_SL6801,$$(TARGET)),$$(findstring -mcpu=cortex-m4,$$(GCCOPTS))))
-# YP3: the game runs on the FPU (lib/plugin_fpu.h); the layer (lib/), which
+ifneq (,$$(and $$(or $$(findstring YP3_SL6801,$$(TARGET)),$$(findstring _LARK,$$(TARGET))),$$(findstring -mcpu=cortex-m4,$$(GCCOPTS))))
+# YP3, TS17: the game runs on the FPU (lib/plugin_fpu.h); the layer (lib/), which
 # holds the mixer callback and the synth it calls, stays soft-float.
 $$(call c2obj, $$(addprefix $$(GAMEBUINO_SRCDIR)/$(1)/,$$(GAMEBUINO_$(1)_SRC))): \
 	PLUGINFLAGS += -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -DPLUGIN_FPU

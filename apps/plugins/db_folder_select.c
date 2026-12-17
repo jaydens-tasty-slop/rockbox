@@ -358,8 +358,19 @@ static int child_set_state_expand(struct child *this, struct folder *parent)
     return newstate;
 }
 
+#ifdef HAVE_TOUCH_GESTURES
+static bool home;   /* Back held: Home, as from the screens a menu opens */
+#endif
+
 static int folder_action_callback(int action, struct gui_synclist *list)
 {
+#ifdef HAVE_TOUCH_GESTURES
+    if (action == ACTION_STD_MENU)
+    {
+        home = true;
+        return ACTION_STD_CANCEL;
+    }
+#endif
     struct folder *root = (struct folder*)list->data;
     struct folder *parent;
     struct child *this = find_index(root, list->selected_item, &parent), *child;
@@ -650,6 +661,10 @@ enum plugin_status plugin_start(const void* parameter)
     {
         return 1;
     }
+#ifdef HAVE_TOUCH_GESTURES
+    if (home)       /* from either list: nothing changed, the caller goes Home */
+        return PLUGIN_GOTO_ROOT;
+#endif
 
     return PLUGIN_OK;
 }

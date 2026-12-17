@@ -45,6 +45,14 @@ bool rtc_check_alarm_started(bool release_alarm);
 bool rtc_check_alarm_flag(void);
 #endif /* HAVE_RTC_ALARM */
 
+#ifdef HAVE_RTC_STATE_FILE
+/* For an RTC that stops at power-off while something else keeps counting:
+ * the driver keeps what carries the time across in a file. Load it once
+ * the disk is mounted; save it before shutdown and USB mode. */
+void rtc_load_state(void);
+void rtc_save_state(void);
+#endif
+
 #endif /* CONFIG_RTC */
 
 #endif

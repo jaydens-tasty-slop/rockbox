@@ -148,9 +148,11 @@ void sdl_set_gradient(SDL_Surface *surface, SDL_Color *start, SDL_Color *end,
 #endif
 }
 
+#if !defined(LCD_DPI) || (LCD_DPI <= 0)   /* else lcd.h's */
 int lcd_get_dpi(void)
 {
     /* TODO: find a way to query it from the OS, SDL doesn't support it
      * directly; for now assume the more or less standard 96 */
     return 96;
 }
+#endif

@@ -24,7 +24,13 @@
 #include "system.h"
 
 /* could be a setting */
+#ifdef HAVE_TOUCH_FLING
+/* lists that move like a phone's press long as Android's do (its
+ * ViewConfiguration's 400 ms): 300 ms opened a context menu on a slow tap */
+#define TOUCH_LONG_PRESS_TIME (40 * HZ / 100)
+#else
 #define TOUCH_LONG_PRESS_TIME (30 * HZ / 100)
+#endif
 
 void gesture_reset(struct gesture *g)
 {

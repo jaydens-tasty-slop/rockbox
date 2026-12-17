@@ -35,6 +35,7 @@
 #include "icon.h"
 #include "color_picker.h"
 #include "viewport.h"
+#include "transition.h"
 
 /* structure for color info */
 struct rgb_pick
@@ -425,6 +426,10 @@ bool set_color(struct screen *display, char *title,
 
         button = get_action(CONTEXT_SETTINGS_COLOURCHOOSER, TIMEOUT_BLOCK);
 #ifdef HAVE_TOUCHSCREEN
+#ifdef HAVE_TOUCH_GESTURES
+        if (button == ACTION_TOUCHSCREEN)   /* in from the left: Back, not */
+            button = transition_swipe_back();   /* the slider it crosses */
+#endif
         if (button == ACTION_TOUCHSCREEN
                 && display->screen_type == SCREEN_MAIN)
             button = touchscreen_slider(display, &rgb, &slider);
@@ -467,6 +472,13 @@ bool set_color(struct screen *display, char *title,
                 exit = 1;
                 break;
 
+#ifdef HAVE_TOUCH_GESTURES
+            case ACTION_TREE_WPS:       /* pulled down: Now Playing */
+            case ACTION_STD_MENU:
+                if (transition_ask(button))
+                    break;              /* over it and left for it: drawn */
+                /* fallthrough: they leave it as Back does */
+#endif
             case ACTION_STD_CANCEL:
                 exit = 1;
                 break;

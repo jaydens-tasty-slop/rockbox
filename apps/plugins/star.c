@@ -309,10 +309,15 @@
 #define STAR_LEVEL_DOWN_NAME "VOL DOWN"
 #define STAR_LEVEL_REPEAT_NAME "RIGHT"
 
-#elif (CONFIG_KEYPAD == ONDAVX747_PAD)
+#elif CONFIG_KEYPAD == ONDAVX747_PAD
 
 #define STAR_QUIT           BUTTON_POWER
 #define STAR_QUIT_NAME      "POWER"
+
+#elif CONFIG_KEYPAD == TS28_PAD
+
+#define STAR_QUIT           BUTTON_BACK
+#define STAR_QUIT_NAME      "BACK"
 
 #elif (CONFIG_KEYPAD == ONDAVX777_PAD)
 #define STAR_QUIT           BUTTON_POWER
@@ -586,22 +591,6 @@
 #define STAR_LEVEL_DOWN_NAME "PLAY + PREV"
 #define STAR_LEVEL_REPEAT_NAME "PLAY + OPTION"
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define STAR_QUIT           BUTTON_POWER
-#define STAR_LEFT           BUTTON_PREV
-#define STAR_RIGHT          BUTTON_NEXT
-#define STAR_UP             BUTTON_HOME
-#define STAR_DOWN           BUTTON_OPTION
-#define STAR_TOGGLE_CONTROL BUTTON_PLAY
-#define STAR_LEVEL_UP      (BUTTON_PLAY | BUTTON_NEXT)
-#define STAR_LEVEL_DOWN    (BUTTON_PLAY | BUTTON_PREV)
-#define STAR_LEVEL_REPEAT  (BUTTON_PLAY | BUTTON_OPTION)
-#define STAR_TOGGLE_CONTROL_NAME "PLAY"
-#define STAR_QUIT_NAME      "POWER"
-#define STAR_LEVEL_UP_NAME  "PLAY + NEXT"
-#define STAR_LEVEL_DOWN_NAME "PLAY + PREV"
-#define STAR_LEVEL_REPEAT_NAME "PLAY + OPTION"
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD
 #define STAR_QUIT           BUTTON_POWER
 #define STAR_LEFT           BUTTON_HOME
@@ -730,14 +719,40 @@
 #define STAR_DOWN           BUTTON_DOWN
 #define STAR_TOGGLE_CONTROL_PRE BUTTON_SELECT
 #define STAR_TOGGLE_CONTROL (BUTTON_SELECT | BUTTON_REL)
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so no ring chord can be
+ * pressed there: vol+ (which can be held with a ring key) takes SELECT's
+ * place in chords and a tap of on/off is pause/menu. */
+#define STAR_LEVEL_UP       (BUTTON_VOL_UP | BUTTON_RIGHT)
+#define STAR_LEVEL_DOWN     (BUTTON_VOL_UP | BUTTON_LEFT)
+#define STAR_LEVEL_REPEAT   (BUTTON_VOL_UP | BUTTON_DOWN)
+#else
 #define STAR_LEVEL_UP       (BUTTON_SELECT | BUTTON_RIGHT)
 #define STAR_LEVEL_DOWN     (BUTTON_SELECT | BUTTON_LEFT)
 #define STAR_LEVEL_REPEAT   (BUTTON_SELECT | BUTTON_DOWN)
+#endif
 #define STAR_TOGGLE_CONTROL_NAME "SELECT"
 #define STAR_QUIT_NAME      "Long SELECT"
 #define STAR_LEVEL_UP_NAME  "SELECT + RIGHT"
 #define STAR_LEVEL_DOWN_NAME "SELECT + LEFT"
 #define STAR_LEVEL_REPEAT_NAME "SELECT + DOWN"
+
+#elif CONFIG_KEYPAD == PSP_PAD
+
+#define STAR_QUIT           BUTTON_BACK
+#define STAR_LEFT           BUTTON_LEFT
+#define STAR_RIGHT          BUTTON_RIGHT
+#define STAR_UP             BUTTON_UP
+#define STAR_DOWN           BUTTON_DOWN
+#define STAR_TOGGLE_CONTROL BUTTON_SELECT
+#define STAR_LEVEL_UP       BUTTON_MENU
+#define STAR_LEVEL_DOWN     BUTTON_POWER
+#define STAR_LEVEL_REPEAT   BUTTON_USER
+#define STAR_TOGGLE_CONTROL_NAME "Select"
+#define STAR_QUIT_NAME      "Cross"
+#define STAR_LEVEL_UP_NAME  "Triangle"
+#define STAR_LEVEL_DOWN_NAME "Start"
+#define STAR_LEVEL_REPEAT_NAME "Square"
 
 #else
 #error No keymap defined!

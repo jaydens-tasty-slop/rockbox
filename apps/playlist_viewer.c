@@ -59,6 +59,9 @@
 #if defined (HAVE_TAGCACHE) && defined(HAVE_TC_RAMCACHE) && defined(HAVE_DIRCACHE)
 #include "tagcache.h"
 #endif
+#ifdef HAVE_TOUCH_GESTURES
+#include "transition.h"
+#endif
 
 /* Maximum number of tracks we can have loaded at one time                   */
 #if MEMORYSIZE < 2
@@ -1060,7 +1063,13 @@ enum playlist_viewer_result playlist_viewer_ex(const char* filename,
         }
 
         /* Timeout so we can determine if play status has changed */
-        bool res = list_do_action(CONTEXT_TREE|ALLOW_SOFTLOCK, HZ/2, &playlist_lists, &button);
+        bool res = false;
+#ifdef HAVE_TOUCH_GESTURES
+        if (transition_asked() != ACTION_NONE)  /* in a screen it opened */
+            button = transition_asked();
+        else
+#endif
+        res = list_do_action(CONTEXT_TREE|ALLOW_SOFTLOCK, HZ/2, &playlist_lists, &button);
         /* during moving, another redraw is going to be needed,
          * since viewer.selected_track is updated too late (after the first draw)
          * drawing the moving item needs it */
@@ -1092,6 +1101,13 @@ enum playlist_viewer_result playlist_viewer_ex(const char* filename,
                 }
                 else
                 {
+#ifdef HAVE_TOUCH_GESTURES
+                    if (button == ACTION_TREE_WPS && transition_ask(button))
+                    {   /* pulled down, over it and left for it */
+                        gui_synclist_draw(&playlist_lists);
+                        break;
+                    }
+#endif
                     exit = true;
                     ret = button == ACTION_TREE_WPS ?
                                     PLAYLIST_VIEWER_OK : PLAYLIST_VIEWER_CANCEL;
@@ -1144,7 +1160,7 @@ enum playlist_viewer_result playlist_viewer_ex(const char* filename,
                     if (!ret_val)
                     {
                         if (global_settings.playlist_shuffle)
-                            start_index = playlist_shuffle(current_tick, start_index);
+                            start_index = playlist_shuffle(0, start_index);
 #ifdef HAVE_SHARED_CODEC_PLUGIN_BUFFER
                         /* The viewer exits next: give its block back before
                          * playback sizes its buffer (an AAC start found no
@@ -1196,6 +1212,9 @@ enum playlist_viewer_result playlist_viewer_ex(const char* filename,
                 break;
             }
             case ACTION_STD_MENU:
+#ifdef HAVE_TOUCH_GESTURES
+                transition_ask_home();  /* some callers drop the result */
+#endif
                 ret = PLAYLIST_VIEWER_MAINMENU;
                 goto exit;
 #ifdef HAVE_QUICKSCREEN

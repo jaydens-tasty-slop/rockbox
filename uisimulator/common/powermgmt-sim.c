@@ -172,13 +172,6 @@ void accessory_supply_set(bool enable)
 }
 #endif
 
-#ifdef HAVE_CHARGE_LIMIT
-void set_charge_limit(int percent)
-{
-    (void)percent;
-}
-#endif
-
 #ifdef HAVE_LINEOUT_POWEROFF
 void lineout_set(bool enable)
 {

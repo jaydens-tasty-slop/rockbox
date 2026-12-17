@@ -20,6 +20,11 @@
 
 static volatile int held_buttons;   /* a key script's press (dev_keys)... */
 static volatile long held_until;    /* ...until this tick */
+#ifdef HAVE_TOUCHSCREEN
+static volatile bool held_touch;    /* ...or its touch, from held_pos[0..1] at */
+static volatile long held_from;     /* this tick to held_pos[2..3] at held_until */
+static volatile int held_pos[4];
+#endif
 bool dev_usb_enabled;
 bool dev_poweroff_dry;
 struct dev_sd_stats dev_sd_stats;
@@ -275,6 +280,15 @@ void dev_thread_trace(unsigned int thread_id)
     thread_trace(__thread_id_entry(thread_id));
 }
 
+void dev_thread_trace_waiter(unsigned int thread_id)
+{
+    const struct thread_entry *t = __thread_id_entry(thread_id);
+    if (t->state == STATE_BLOCKED)
+        dev_thread_trace_all();
+    else
+        thread_trace(t);
+}
+
 void dev_thread_trace_name(const char *name)
 {
     for (unsigned int i = 0; i < MAXTHREADS; i++) {
@@ -315,9 +329,25 @@ bool devlog_config_find(const char *text, size_t size, const char *key,
     return false;
 }
 
+/* The letters of the keys the target has (arb's key_letters): the ring,
+ * S its centre (or, without one, play), B back, M menu, the volume keys and
+ * the on/off key */
 static const struct { char letter; int button; } key_letters[] = {
+#ifdef BUTTON_UP
     { 'U', BUTTON_UP }, { 'D', BUTTON_DOWN }, { 'L', BUTTON_LEFT },
-    { 'R', BUTTON_RIGHT }, { 'S', BUTTON_SELECT },
+    { 'R', BUTTON_RIGHT },
+#endif
+#if defined(BUTTON_SELECT)
+    { 'S', BUTTON_SELECT },
+#elif defined(BUTTON_PLAY)
+    { 'S', BUTTON_PLAY },
+#endif
+#if defined(BUTTON_BACK) && !defined(BUTTON_UP)
+    { 'B', BUTTON_BACK },
+#endif
+#if defined(BUTTON_MENU) && !defined(BUTTON_UP)
+    { 'M', BUTTON_MENU },
+#endif
 #ifdef BUTTON_VOL_UP
     { 'V', BUTTON_VOL_UP }, { 'v', BUTTON_VOL_DOWN },
 #endif
@@ -339,6 +369,45 @@ int dev_held_buttons(void)
     return TIME_BEFORE(current_tick, held_until) ? held_buttons : 0;
 }
 
+#ifdef HAVE_TOUCHSCREEN
+bool dev_held_touch(int *x, int *y)
+{
+    long now = current_tick, from = held_from, until = held_until;
+    if (!held_touch || !TIME_BEFORE(now, until))
+        return false;
+    /* the first report the driver takes (a tick after the script's) is the
+     * start point, as a finger's first report is where it came down */
+    long span = MAX(until - from - 2, 1), t = MAX(0, MIN(now - from - 1, span));
+    *x = held_pos[0] + (held_pos[2] - held_pos[0]) * t / span;
+    *y = held_pos[1] + (held_pos[3] - held_pos[1]) * t / span;
+    return true;
+}
+#endif
+
+static const char *parse_number(const char *s, long *n)
+{
+    for (*n = 0; isdigit((unsigned char)*s); s++)
+        *n = *n * 10 + *s - '0';
+    return s;
+}
+
+#ifdef HAVE_TOUCHSCREEN
+/* "X:Y" at S into POS; its end, or NULL */
+static const char *parse_point(const char *s, int pos[2])
+{
+    long x, y;
+    const char *e = parse_number(s, &x);
+    if (e == s || *e != ':')
+        return NULL;
+    const char *f = parse_number(e + 1, &y);
+    if (f == e + 1)
+        return NULL;
+    pos[0] = x;
+    pos[1] = y;
+    return f;
+}
+#endif
+
 void dev_keys(const char *script)
 {
     const char *p = script;
@@ -349,10 +418,27 @@ void dev_keys(const char *script)
             return;
         const char *c = p;
         int buttons = 0;
-        for (int b; (b = key_button(*c)); c++)
-            buttons |= b;
+        bool touch = false;
+#ifdef HAVE_TOUCHSCREEN
+        int pos[4];
+        if (*c == '@') {
+            c = parse_point(c + 1, &pos[0]);
+            if (c && *c == '>') {
+                c = parse_point(c + 1, &pos[2]);
+            } else if (c) {
+                pos[2] = pos[0];
+                pos[3] = pos[1];
+            }
+            touch = c != NULL;
+            if (!c)
+                c = p;          /* reported below */
+        }
+#endif
+        if (!touch)
+            for (int b; (b = key_button(*c)); c++)
+                buttons |= b;
         long ticks = 0;
-        if (buttons) {
+        if (buttons || touch) {
             ticks = HZ * 15 / 100;
             if (*c == '+')
                 for (ticks = 0; *c == '+'; c++)
@@ -362,18 +448,26 @@ void dev_keys(const char *script)
             else if (*c == '~')
                 ticks = HZ / 8, c++;
         } else {
-            long ms = 0;
-            for (; isdigit((unsigned char)*c); c++)
-                ms = ms * 10 + *c - '0';
+            long ms;
+            c = parse_number(c, &ms);
             ticks = ms * HZ / 1000;
         }
         if (c == p || (*c && *c != ' ' && *c != ',')) {
             dev_log("keys: bad token at '%s'", p);
             return;
         }
-        if (buttons) {
+        if (buttons || touch) {
+            long now = current_tick;
+#ifdef HAVE_TOUCHSCREEN
+            if (touch) {
+                for (int i = 0; i < 4; i++)
+                    held_pos[i] = pos[i];
+                held_from = now;
+            }
+            held_touch = touch;
+#endif
             held_buttons = buttons;
-            held_until = current_tick + ticks;
+            held_until = now + ticks;
             sleep(ticks);
             held_buttons = 0;
             ticks = HZ / 5;

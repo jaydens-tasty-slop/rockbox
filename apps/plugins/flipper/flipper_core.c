@@ -921,11 +921,18 @@ static void poll_input(void)
                    now - u->t_down >= flipper_game.back_up_hold_ms, now);
     }
 #endif
+#ifdef TS17_LARK
+    /* A tap of on/off opens the pause menu: the TS17's ring can't chord. */
+    if (raw & BUTTON_POWER) {
+        if (!chord_since) chord_since = now ? now : 1;
+        if (!menu_fired && !S.quitting) {
+#else
     /* Holding SELECT+UP opens the pause menu. */
     if ((raw & BUTTON_SELECT) && (raw & BUTTON_UP)) {
         if (!chord_since) chord_since = now ? now : 1;
         if (!menu_fired && !S.quitting &&
             now - chord_since >= (flipper_game.menu_hold_ms ? flipper_game.menu_hold_ms : BACK_HOLD_MS)) {
+#endif
             menu_fired = true;
             pause_menu();
         }
@@ -1019,6 +1026,28 @@ void flipper_pump(void)
 /* ----------------------------------------------------------------------- */
 /* Start / pause menu, help and credits. */
 
+#ifdef TS17_LARK
+/* The keys a TS17 has in this game, '|' separated lines. */
+void flipper_ts17_hint(char *buf, size_t size)
+{
+    size_t n = rb->snprintf(buf, size, "Ring=move  Ctr=OK");
+    if (flipper_game.sel_tap_key)
+        n += rb->snprintf(buf + n, size - n, " (tap/hold)");
+    if (flipper_game.back_up_hold_ms)
+        n += rb->snprintf(buf + n, size - n, "|Hold Up=Back");
+    else if (flipper_game.back == FLIPPER_BACK_PASS_OK)
+        n += rb->snprintf(buf + n, size - n, "|Hold Ctr=Back");
+    rb->snprintf(buf + n, size - n, "|On/off=menu");
+}
+
+/* The game's help below names Select chords the TS17 can't press. */
+static const char *const ts17_help[] = {
+    "On the TS17: the ring", "moves, the centre key", "is OK. A tap of on/off",
+    "opens the menu. Ignore", "the Select chords", "below.", "",
+    NULL
+};
+#endif
+
 static void show_text(const char *const *lines)
 {
     static char *words[220];
@@ -1074,7 +1103,20 @@ static int show_menu(bool resuming)
     for (;;) {
         switch (rb->do_menu(resuming ? &pause_menu_items : &start_menu, &sel, NULL, false)) {
         case 0: return 0;
+#ifdef TS17_LARK
+        case 1: {
+            static const char *lines[200];
+            unsigned n = 0;
+            const char *const *l;
+            for (l = ts17_help; *l && n < ARRAYLEN(lines) - 1; l++) lines[n++] = *l;
+            for (l = flipper_game.help; *l && n < ARRAYLEN(lines) - 1; l++) lines[n++] = *l;
+            lines[n] = NULL;
+            show_text(lines);
+            break;
+        }
+#else
         case 1: show_text(flipper_game.help); break;
+#endif
         case 2: show_about(); break;
         case 3: playback_control(NULL); break;
         case 4: return 1;

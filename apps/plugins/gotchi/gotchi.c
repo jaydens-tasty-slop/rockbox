@@ -351,6 +351,11 @@ static enum run_result run(void)
         long ev = rb->button_get_w_tmo(1);
         if (ev != SYS_POWEROFF && rb->default_event_handler(ev) == SYS_USB_CONNECTED)
             return RUN_USB;
+#ifdef TS17_LARK
+        /* SELECT+UP can't be pressed on the TS17: a tap of on/off */
+        if (ev == (BUTTON_POWER | BUTTON_REL))
+            return RUN_MENU;
+#endif
 #ifdef HAVE_BLUETOOTH_HID
         if (ev == BUTTON_PAD_MENU || ev == BUTTON_PAD_HOME)
             return RUN_MENU;

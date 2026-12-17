@@ -165,6 +165,9 @@ void set_battery_capacity(int capacity); /* set local battery capacity value */
 int get_battery_capacity(void); /* get local battery capacity value */
 #ifdef HAVE_CHARGE_LIMIT
 void set_charge_limit(int percent); /* stop charging at this level; 100 = full */
+int get_charge_limit(void);
+/* for the target's charger code: hold charging off now? */
+bool charge_limit_reached(bool present, bool charging);
 #endif
 
 void set_sleeptimer_duration(int minutes);

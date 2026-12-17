@@ -13,7 +13,8 @@ clock
 xworld
 
 /* for duke3d, wolf3d and quake */
-#if (PLUGIN_BUFFER_SIZE > 0x14000) && (CONFIG_PLATFORM & (PLATFORM_NATIVE|PLATFORM_HOSTED)) && (defined(CPU_ARM) || defined(CPU_MIPS)) && !defined(RG_NANO)
+#if (PLUGIN_BUFFER_SIZE > 0x14000) && (CONFIG_PLATFORM & (PLATFORM_NATIVE|PLATFORM_HOSTED)) && (defined(CPU_ARM) || defined(CPU_MIPS)) && !defined(RG_NANO) && !defined(SONY_PSP) && !defined(N3DS) \
+    && (CONFIG_CPU != LARK) /* no Lark keymaps; duke3d's bss is over 1 MiB */
 sdl
 #endif
 
@@ -24,9 +25,10 @@ puzzles
     && (CONFIG_KEYPAD != HM60X_PAD) /* not enough buttons */ \
     && (LCD_PIXELFORMAT != HORIZONTAL_PACKING) /* TODO */ \
     && (LCD_PIXELFORMAT != VERTICAL_INTERLEAVED) /* TODO */ \
-    && (defined(HAVE_LCD_COLOR) || (LCD_HEIGHT == 64) && (LCD_DEPTH == 1) || \
-                                   (LCD_HEIGHT == 128) && (LCD_DEPTH == 2))
+    && (defined(HAVE_LCD_COLOR) || ((LCD_HEIGHT > 64) && (LCD_DEPTH >= 2)))
+#ifndef N3DS
 rockboy
+#endif
 #endif
 
 #if defined(HAVE_TAGCACHE)
@@ -44,7 +46,6 @@ imageviewer
 sudoku
 reversi
 goban
-frotz
 
 #ifndef OLYMPUS_MROBE_500
 #if PLUGIN_BUFFER_SIZE > 0x40000 || PLUGIN_BUFFER_SIZE <= 0x20000 /* overlay */
@@ -61,12 +62,15 @@ pacbox
 
 #if (defined(HAVE_LCD_COLOR) || defined(MROBE_100) || defined(SANSA_CLIPPLUS) \
     || defined(SANSA_CLIPV2) || (LCD_DEPTH == 2)) \
-    && (MEMORYSIZE > 2 && !defined(RB_PROFILE)) && !defined(RG_NANO) /* musl libc issues */
+    && (MEMORYSIZE > 2 && !defined(RB_PROFILE)) && !defined(RG_NANO) /* musl libc issues */ \
+    && !defined(TS17_LARK) /* no YP3_PAD keymap */
 doom
 #endif
 
 #if MEMORYSIZE > 2 /* we need a lot of RAM for instruments */
+#ifndef TS17_LARK /* no YP3_PAD keymap */
 midi
+#endif
 mikmod
 #endif
 
@@ -74,7 +78,8 @@ mikmod
     (CONFIG_KEYPAD == SANSA_FUZE_PAD) || (CONFIG_KEYPAD == SANSA_E200_PAD) || \
     (CONFIG_KEYPAD == IPOD_4G_PAD) || (CONFIG_KEYPAD == IPOD_3G_PAD) || \
     (CONFIG_KEYPAD == IPOD_1G2G_PAD || CONFIG_KEYPAD == SAMSUNG_YPR0_PAD) || \
-    (CONFIG_KEYPAD == SANSA_FUZEPLUS_PAD) || (CONFIG_KEYPAD == N3DS_PAD) || (CONFIG_KEYPAD == EROSQ_PAD)
+    (CONFIG_KEYPAD == SANSA_FUZEPLUS_PAD) || (CONFIG_KEYPAD == N3DS_PAD) || \
+    (CONFIG_KEYPAD == EROSQ_PAD) || (CONFIG_KEYPAD == PSP_PAD)
 /* PDBox is confirmed to run on these player models. */
 pdbox
 #endif
@@ -98,24 +103,30 @@ picross
 xrick
 #endif
 
-#if LCD_WIDTH >= 96 && LCD_HEIGHT >= 64 && CONFIG_CPU != X86_64_UEFI /* keymap lacks this pad */
+#if LCD_WIDTH >= 96 && LCD_HEIGHT >= 64
+/* its keys: the YP3's and the TS17's d-pad; no touch controls */
+#if CONFIG_KEYPAD == YP3_PAD
 anarch
+#endif
 celeste
 #endif
 
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || defined(TS17_LARK) || defined(TS28_LARK)
 videoplayer
+#endif
+#if defined(YP3_SL6801) || defined(TS17_LARK) || defined(TS28_LARK)
 rockgpt
 #endif
 
 /* RockTrack tracker (rocktrack/DESIGN.md); only tried on the YP3 so far */
-#if defined(YP3_SL6801) || defined(ROCKTRACK_ANY_TARGET)
+#if defined(YP3_SL6801) || defined(TS17_LARK) || defined(ROCKTRACK_ANY_TARGET)
 rocktrack
 #endif
 
-/* YP3 research ports (newplugins/research.txt) */
+/* YP3 research ports (newplugins/research.txt): d-pad games that read the
+ * YP3's keys (the YP3's, the TS17's); no touch controls */
 #if defined(HAVE_LCD_COLOR) && LCD_WIDTH >= 128 && LCD_HEIGHT >= 128 \
-    && CONFIG_CPU != X86_64_UEFI /* C++ ports need a libstdc++ the host build lacks */
+    && CONFIG_KEYPAD == YP3_PAD
 saf
 s3l
 ardurogue
@@ -127,7 +138,9 @@ fxdemos
 gamebuino
 prizmracing
 terrario
+#if CONFIG_RTC /* its clock */
 gotchi
+#endif
 ebt
 rumblo
 #if LCD_HEIGHT >= 160

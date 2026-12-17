@@ -1,0 +1,34 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+/* The TS17's panel: ST7735-type, 128x160 (lcd-tengsen.c drives it) */
+#include "config.h"
+#include "lcd-tengsen.h"
+
+/* Sleep-out first, then the frame rate, power, VCOM and gamma values for
+ * this panel. NOT FROM A DATASHEET: the panel's part is not known, and
+ * these values are the stock firmware's init table for it (a data table);
+ * the commands' names are the ST7735's, which the panel answers to. */
+const uint8_t lcd_panel_init[] =
+{
+    0x11, 0,                            /* sleep out */
+    0xb1, 3, 0x05, 0x3a, 0x3a,
+    0xb2, 3, 0x05, 0x3a, 0x3a,
+    0xb3, 5, 0x05, 0x3a, 0x05, 0x3a, 0x3a,
+    0xb4, 1, 0x03,
+    0xc0, 3, 0x44, 0x04, 0x04,
+    0xc1, 1, 0xc0,
+    0xc2, 2, 0x0d, 0x00,
+    0xc3, 2, 0x8d, 0x6a,
+    0xc4, 2, 0x8d, 0xee,
+    0xc5, 1, 0x15,
+    0xe0, 16, 0x1c, 0x27, 0x11, 0x15, 0x25, 0x1e, 0x19, 0x1f,
+              0x20, 0x20, 0x2a, 0x39, 0x00, 0x1c, 0x00, 0x10,
+    0xe1, 16, 0x10, 0x24, 0x10, 0x17, 0x28, 0x22, 0x1d, 0x22,
+              0x23, 0x23, 0x2d, 0x3b, 0x00, 0x1f, 0x07, 0x10,
+    0x3a, 1, 0x05,                      /* 16 bits per pixel */
+    /* Row and column order flipped (the glass is upside down); ML: the
+     * panel refreshes in the order the rows are written, so a frame
+     * written from the blank's start stays ahead of the refresh */
+    0x36, 1, 0xd0,
+    0x35, 1, 0x00,                      /* TE on: vertical blank only */
+    0
+};

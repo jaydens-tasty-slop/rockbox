@@ -45,6 +45,9 @@
 #include "shortcuts.h"
 #include "dircache.h"
 #include "viewport.h"
+#ifdef HAVE_TOUCH_GESTURES
+#include "transition.h"
+#endif
 #ifdef HAVE_TAGCACHE
 #include "tagcache.h"
 #endif
@@ -229,6 +232,10 @@ static int dbg_threads_action_callback(int action, struct gui_synclist *lists)
     }
     else if (IS_SYSEVENT(action))
     {
+#ifdef HAVE_DEVLOG
+        if (action == SYS_DEV_RUN)  /* the dev shell's UI ping */
+            default_event_handler(action);
+#endif
         return ACTION_REDRAW;
     }
     else if (action == ACTION_STD_OK)
@@ -244,6 +251,10 @@ static int dbg_threads_action_callback(int action, struct gui_synclist *lists)
     }
     else if (IS_SYSEVENT(action))
     {
+#ifdef HAVE_DEVLOG
+        if (action == SYS_DEV_RUN)  /* the dev shell's UI ping */
+            default_event_handler(action);
+#endif
         return ACTION_REDRAW;
     }
     else if (action != ACTION_UNKNOWN)
@@ -400,6 +411,28 @@ static void dbg_audio_task(void)
     ticks++;
 }
 
+/* The keys of a screen with its own loop. With the gestures, Back held is
+ * Home, as from any screen a menu opens (the Debug list and the menus
+ * unwind), and the system's events are handled as a list handles them. */
+static int dbg_get_action(int timeout)
+{
+    int action = get_action(CONTEXT_STD, timeout);
+#ifdef HAVE_TOUCH_GESTURES
+    if (action == ACTION_STD_MENU || action == ACTION_TREE_WPS)
+        /* Home, or Now Playing pulled down: over it and left for it, the
+         * screen draws again */
+        return transition_ask(action) ? ACTION_REDRAW : ACTION_STD_CANCEL;
+    if (IS_SYSEVENT(action)
+        && default_event_handler(action) == SYS_USB_CONNECTED)
+        return ACTION_STD_CANCEL;
+#elif defined(HAVE_DEVLOG)
+    /* the dev shell's UI ping, which these loops would drop */
+    if (action == SYS_DEV_RUN)
+        default_event_handler(action);
+#endif
+    return action;
+}
+
 static bool dbg_buffering_thread(void)
 {
     int button;
@@ -431,7 +464,7 @@ static bool dbg_buffering_thread(void)
 
     while(!done)
     {
-        button = get_action(CONTEXT_STD,HZ/5);
+        button = dbg_get_action(HZ/5);
         switch(button)
         {
             case ACTION_STD_NEXT:
@@ -838,7 +871,7 @@ static bool dbg_cpufreq(void)
 #endif
 
         lcd_update();
-        button = get_action(CONTEXT_STD,HZ/10);
+        button = dbg_get_action(HZ/10);
 
         switch(button)
         {
@@ -1251,7 +1284,7 @@ static bool view_battery(void)
 
         lcd_update();
 
-        switch(get_action(CONTEXT_STD,HZ/2))
+        switch(dbg_get_action(HZ/2))
         {
             case ACTION_STD_PREV:
                 if (view)
@@ -1455,7 +1488,9 @@ static int disk_callback(int btn, struct gui_synclist *lists)
     char buf[128];
     unsigned short* identify_info = ata_get_identify();
     bool timing_info_present = false;
-    (void)btn;
+
+    if (btn != ACTION_REDRAW)
+        return btn;
 
     simplelist_reset_lines();
 
@@ -1846,14 +1881,21 @@ static bool dbg_ata_smart(void)
 #else /* No SD, MMC or ATA */
 static int disk_callback(int btn, struct gui_synclist *lists)
 {
-    (void)lists;
     struct storage_info info;
+
+    if (btn != ACTION_REDRAW)
+        return btn;
+
+    simplelist_reset_lines();
+
+    (void)lists;
+
     storage_get_info(0,&info);
     simplelist_addline("Vendor: %s", info.vendor);
     simplelist_addline("Model: %s", info.product);
     simplelist_addline("Firmware: %s", info.revision);
     simplelist_addline(
-            "Size: %lu MB", (unsigned long)(info.num_sectors*(info.sector_size/512)/2048));
+            "Size: %lu MB", (unsigned long)(info.num_sectors*info.sector_size/1024/1024));
     sector_t free;
     volume_size( IF_MV(0,) NULL, &free );
     simplelist_addline(
@@ -2039,7 +2081,11 @@ static bool dbg_tagcache_info(void)
     /* info.timeout = TIMEOUT_NOBLOCK; */
     info.timeout = 1;
     tagcache_screensync_enable(true);
-    return simplelist_show_list(&info);
+    /* SELECT and USB leave the list without ACTION_STD_CANCEL; left on,
+     * screensync makes the next scan wait for this screen forever. */
+    bool ret = simplelist_show_list(&info);
+    tagcache_screensync_enable(false);
+    return ret;
 }
 #endif
 
@@ -2672,9 +2718,9 @@ static bool dbg_boot_data(void)
     if (!boot_data_valid)
     {
         simplelist_setline("Boot data invalid");
-        simplelist_addline("Magic[0]: %08lx", boot_data.magic[0]);
-        simplelist_addline("Magic[1]: %08lx", boot_data.magic[1]);
-        simplelist_addline("Length: %lu", boot_data.length);
+        simplelist_addline("Magic[0]: %08lx", (unsigned long)boot_data.magic[0]);
+        simplelist_addline("Magic[1]: %08lx", (unsigned long)boot_data.magic[1]);
+        simplelist_addline("Length: %lu", (unsigned long)boot_data.length);
     }
     else
     {
@@ -2941,6 +2987,39 @@ static bool dbg_ftl_scheme(void)
 }
 #endif
 
+#if (CONFIG_PLATFORM & PLATFORM_NATIVE) && defined(CONFIG_NAND) \
+    && (CONFIG_NAND == NAND_RK27XX) \
+    && (CONFIG_STORAGE & STORAGE_NAND)
+#include "ftl-target.h"
+#endif
+
+#ifdef FTL_SYS_ON_USB
+/* The NAND's hidden SYS volume, shown to a USB host in place of USER for
+ * one connection */
+static bool dbg_nand_sys_usb(void)
+{
+    ftl_set_sys_on_usb(!ftl_get_sys_on_usb());
+    splashf(HZ, "NAND SYS on next USB %sabled",
+            ftl_get_sys_on_usb() ? "en" : "dis");
+    return false;
+}
+#endif
+
+#if CONFIG_CPU == LARK
+#include "yesno.h"
+#include "boot-lark.h"
+/* USB download mode, where the host tools reach the player, from any build:
+ * a clean shutdown whose reset lands there (system-lark.c) */
+static bool dbg_download_mode(void)
+{
+    if (yesno_pop("Reboot to USB download mode?")) {
+        lark_next_boot_download_mode();
+        sys_reboot();
+    }
+    return false;
+}
+#endif
+
 /****** The menu *********/
 static const struct {
     unsigned char *desc; /* string or ID */
@@ -2952,10 +3031,7 @@ static const struct {
     CONFIG_CPU == AS3525 || CONFIG_CPU == RK27XX
         { "Dump ROM contents", dbg_save_roms },
 #endif
-#if defined(CPU_COLDFIRE) || defined(CPU_PP) \
-    || CONFIG_CPU == S3C2440 || CONFIG_CPU == IMX31L || CONFIG_CPU == AS3525 \
-    || CONFIG_CPU == DM320 || defined(CPU_S5L87XX) || CONFIG_CPU == AS3525v2 \
-    || CONFIG_CPU == RK27XX || CONFIG_CPU == JZ4760B
+#ifdef HAVE_DBG_PORTS
         { "View I/O ports", dbg_ports },
 #endif
 #if (CONFIG_RTC == RTC_PCF50605) && (CONFIG_PLATFORM & PLATFORM_NATIVE)
@@ -2990,13 +3066,16 @@ static const struct {
         { "Screendump", dbg_screendump },
 #endif
         { "Skin Engine RAM usage", dbg_skin_engine },
-#if ((CONFIG_PLATFORM & PLATFORM_NATIVE) || defined(SONY_NWZ_LINUX) || defined(HIBY_LINUX) || defined(FIIO_M3K_LINUX)) && !defined(SIMULATOR)
+#if ((CONFIG_PLATFORM & PLATFORM_NATIVE) || defined(SONY_NWZ_LINUX) || defined(HIBY_LINUX)) && !defined(SIMULATOR)
         { "View HW info", dbg_hw_info },
 #endif
 #if (CONFIG_PLATFORM & PLATFORM_NATIVE) && defined(CONFIG_NAND) \
     && (CONFIG_NAND == NAND_RK27XX) \
     && !(CONFIG_STORAGE & STORAGE_NAND)
         { "View FTL scheme", dbg_ftl_scheme },
+#endif
+#ifdef FTL_SYS_ON_USB
+        { "NAND SYS on next USB", dbg_nand_sys_usb },
 #endif
 #if (CONFIG_PLATFORM & PLATFORM_NATIVE)
         { "View partitions", dbg_partitions },
@@ -3073,6 +3152,9 @@ static const struct {
 #if defined(IPOD_6G) && !defined(SIMULATOR)
         {"View SysCfg", dbg_syscfg },
         {"Dump bootflash to file", dbg_bootflash_dump },
+#endif
+#if CONFIG_CPU == LARK
+        {"Reboot to USB download mode", dbg_download_mode },
 #endif
 };
 

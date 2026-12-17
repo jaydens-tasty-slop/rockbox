@@ -187,10 +187,13 @@
 #define AST_RIGHT BUTTON_NEXT
 #define AST_FIRE BUTTON_LEFT
 
-#elif (CONFIG_KEYPAD == ONDAVX747_PAD) || \
-      (CONFIG_KEYPAD == ONDAVX777_PAD) || \
-      (CONFIG_KEYPAD == MROBE500_PAD)
+#elif CONFIG_KEYPAD == ONDAVX747_PAD || \
+      CONFIG_KEYPAD == ONDAVX777_PAD || \
+      CONFIG_KEYPAD == MROBE500_PAD
 #define AST_QUIT BUTTON_POWER
+
+#elif CONFIG_KEYPAD == TS28_PAD
+#define AST_QUIT BUTTON_BACK
 
 #elif (CONFIG_KEYPAD == SAMSUNG_YH820_PAD) || \
       (CONFIG_KEYPAD == SAMSUNG_YH92X_PAD)
@@ -326,15 +329,6 @@
 #define AST_RIGHT       BUTTON_NEXT
 #define AST_FIRE        BUTTON_PLAY
 
-#elif (CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD)
-#define AST_PAUSE       BUTTON_VOL_UP
-#define AST_QUIT        BUTTON_POWER
-#define AST_THRUST      BUTTON_HOME
-#define AST_HYPERSPACE  BUTTON_OPTION
-#define AST_LEFT        BUTTON_PREV
-#define AST_RIGHT       BUTTON_NEXT
-#define AST_FIRE        BUTTON_PLAY
-
 #elif (CONFIG_KEYPAD == IHIFI_770_PAD) || (CONFIG_KEYPAD == IHIFI_800_PAD)
 #define AST_PAUSE       BUTTON_PLAY
 #define AST_QUIT        BUTTON_POWER
@@ -404,8 +398,24 @@
 
 #elif CONFIG_KEYPAD == YP3_PAD
 /* SELECT|REPEAT is autofire, so quit is a long DOWN */
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so no ring chord can be
+ * pressed there: vol+ (which can be held with a ring key) takes SELECT's
+ * place in chords and a tap of on/off is pause/menu. */
+#define AST_PAUSE       BUTTON_POWER
+#else
 #define AST_PAUSE       (BUTTON_SELECT | BUTTON_DOWN)
+#endif
 #define AST_QUIT        (BUTTON_DOWN | BUTTON_REPEAT)
+#define AST_THRUST      BUTTON_UP
+#define AST_HYPERSPACE  BUTTON_DOWN
+#define AST_LEFT        BUTTON_LEFT
+#define AST_RIGHT       BUTTON_RIGHT
+#define AST_FIRE        BUTTON_SELECT
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define AST_PAUSE       BUTTON_MENU
+#define AST_QUIT        BUTTON_BACK
 #define AST_THRUST      BUTTON_UP
 #define AST_HYPERSPACE  BUTTON_DOWN
 #define AST_LEFT        BUTTON_LEFT
@@ -2184,7 +2194,7 @@ enum plugin_status plugin_start(const void* parameter)
     backlight_ignore_timeout();
 
     highscore_load(SCORE_FILE, highscores, NUM_SCORES);
-    rb->srand(*rb->current_tick);
+
 
     /* create stars once, and once only: */
     create_stars();

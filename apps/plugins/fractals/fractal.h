@@ -250,6 +250,9 @@
 #elif CONFIG_KEYPAD == ONDAVX747_PAD || CONFIG_KEYPAD == MROBE500_PAD
 #define FRACTAL_QUIT            BUTTON_POWER
 
+#elif CONFIG_KEYPAD == TS28_PAD
+#define FRACTAL_QUIT            BUTTON_BACK
+
 #elif CONFIG_KEYPAD == ONDAVX777_PAD
 #define FRACTAL_QUIT            BUTTON_POWER
 
@@ -443,18 +446,6 @@
 #define FRACTAL_PRECISION_DEC   (BUTTON_PLAY | BUTTON_PREV)
 #define FRACTAL_RESET           (BUTTON_HOME | BUTTON_POWER)
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define FRACTAL_QUIT            BUTTON_POWER
-#define FRACTAL_UP              BUTTON_HOME
-#define FRACTAL_DOWN            BUTTON_OPTION
-#define FRACTAL_LEFT            BUTTON_PREV
-#define FRACTAL_RIGHT           BUTTON_NEXT
-#define FRACTAL_ZOOM_IN         BUTTON_VOL_UP
-#define FRACTAL_ZOOM_OUT        BUTTON_VOL_DOWN
-#define FRACTAL_PRECISION_INC   (BUTTON_PLAY | BUTTON_NEXT)
-#define FRACTAL_PRECISION_DEC   (BUTTON_PLAY | BUTTON_PREV)
-#define FRACTAL_RESET           (BUTTON_HOME | BUTTON_POWER)
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD
 #define FRACTAL_QUIT            BUTTON_POWER
 #define FRACTAL_UP              BUTTON_PREV
@@ -548,12 +539,34 @@
 #define FRACTAL_DOWN            BUTTON_DOWN
 #define FRACTAL_LEFT            BUTTON_LEFT
 #define FRACTAL_RIGHT           BUTTON_RIGHT
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so no ring chord can be
+ * pressed there: vol+ (which can be held with a ring key) takes SELECT's
+ * place in chords and a tap of on/off is pause/menu. */
+#define FRACTAL_ZOOM_IN         (BUTTON_VOL_UP | BUTTON_UP)
+#define FRACTAL_ZOOM_OUT        (BUTTON_VOL_UP | BUTTON_DOWN)
+#define FRACTAL_PRECISION_INC   (BUTTON_VOL_UP | BUTTON_RIGHT)
+#define FRACTAL_PRECISION_DEC   (BUTTON_VOL_UP | BUTTON_LEFT)
+#else
 #define FRACTAL_ZOOM_IN         (BUTTON_SELECT | BUTTON_UP)
 #define FRACTAL_ZOOM_OUT        (BUTTON_SELECT | BUTTON_DOWN)
 #define FRACTAL_PRECISION_INC   (BUTTON_SELECT | BUTTON_RIGHT)
 #define FRACTAL_PRECISION_DEC   (BUTTON_SELECT | BUTTON_LEFT)
+#endif
 #define FRACTAL_RESET_PRE       BUTTON_SELECT
 #define FRACTAL_RESET           (BUTTON_SELECT | BUTTON_REL)
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define FRACTAL_QUIT            BUTTON_BACK
+#define FRACTAL_UP              BUTTON_UP
+#define FRACTAL_DOWN            BUTTON_DOWN
+#define FRACTAL_LEFT            BUTTON_LEFT
+#define FRACTAL_RIGHT           BUTTON_RIGHT
+#define FRACTAL_ZOOM_IN         (BUTTON_MENU|BUTTON_REL)
+#define FRACTAL_ZOOM_OUT        (BUTTON_USER|BUTTON_REL)
+#define FRACTAL_PRECISION_INC   (BUTTON_MENU|BUTTON_REPEAT)
+#define FRACTAL_PRECISION_DEC   (BUTTON_USER|BUTTON_REPEAT)
+#define FRACTAL_RESET           BUTTON_POWER
 
 #else
 #error No keymap defined!

@@ -40,8 +40,13 @@ static void _rb_store_save(void)
 
 static void _rb_draw_strip(void)
 {
+#ifdef TS17_LARK
+  /* The game's hint names Select chords the TS17 can't press. */
+  hint_strip_draw("Vol+=A  Ctr=B|Vol-=C|On/off=menu", 2 * SAF_SCREEN_HEIGHT);
+#else
   hint_strip_draw(SAFRB_HINT "|Sel=A  Sel+Left/Right=B|Sel+Down=C|Hold Sel+Up=menu",
                   2 * SAF_SCREEN_HEIGHT);
+#endif
   rb->lcd_update();
 }
 
@@ -74,7 +79,12 @@ static void _rb_handle_event(int ev)
     return; /* a held SELECT must not power off during play */
 
   if (!(ev & (BUTTON_REL | BUTTON_REPEAT)))
+#ifdef TS17_LARK
+    _rb_latched |= ev & (DIR_MASK | BUTTON_SELECT | BUTTON_VOL_UP |
+                         BUTTON_VOL_DOWN | BUTTON_POWER);
+#else
     _rb_latched |= ev & (DIR_MASK | BUTTON_SELECT);
+#endif
 
   if (rb->default_event_handler(ev) == SYS_USB_CONNECTED)
     _rb_usb = true;
@@ -82,7 +92,11 @@ static void _rb_handle_event(int ev)
 
 static void _rb_wait_release(void)
 {
+#ifdef TS17_LARK
+  while (rb->button_status() & BUTTON_POWER)
+#else
   while (rb->button_status() & (BUTTON_SELECT | BUTTON_UP))
+#endif
     rb->sleep(HZ / 50);
   rb->button_clear_queue();
   _rb_latched = 0;
@@ -95,7 +109,13 @@ static bool _rb_menu(bool started)
                       "Start", "Help", "About", "Playback Control", "Quit");
   MENUITEM_STRINGLIST(pause_menu, SAF_PROGRAM_NAME, NULL,
                       "Resume", "Help", "About", "Playback Control", "Restart", "Quit");
-  static char *help[] = { SAFRB_HELP };
+  static char *help[] = {
+#ifdef TS17_LARK
+    /* The game's help below names Select chords the TS17 can't press. */
+    "On the TS17:", "Vol+ is A, the", "centre key is B,", "Vol- is C. A tap", "of on/off opens",
+    "the menu. Ignore", "the Select chords", "below.", "",
+#endif
+    SAFRB_HELP };
   static char *about[] = { SAFRB_ABOUT,
     "", "Frontend: SAF for", "Rockbox, YP3 port", "(CC0).",
     "", "SAF by drummyfish,", "CC0. Rockbox is", "GPLv2+." };
@@ -181,6 +201,19 @@ static bool _rb_play(void)
 
     rb->memset(_rb_buttons, 0, sizeof(_rb_buttons));
 
+#ifdef TS17_LARK
+    /* The TS17's ring and centre share one ladder, so no chord of them can
+     * be pressed: a tap of on/off opens the menu, vol+ is A, the centre is
+     * B and vol- is C. */
+    if (st & BUTTON_POWER)
+    {
+      _rb_sound_stop();
+      _rb_wait_release();
+      return true;
+    }
+    sel = false;
+#endif
+
 #ifdef HAVE_BLUETOOTH_HID
     /* Options opens the pause menu, PS leaves the game */
     if (st & BUTTON_PAD_MENU)
@@ -246,6 +279,14 @@ static bool _rb_play(void)
       _rb_buttons[SAF_BUTTON_A] = 1;
       a_frames--;
     }
+#ifdef TS17_LARK
+    if (st & BUTTON_VOL_UP)
+      _rb_buttons[SAF_BUTTON_A] = 1;
+    if (st & BUTTON_SELECT)
+      _rb_buttons[SAF_BUTTON_B] = 1;
+    if (st & BUTTON_VOL_DOWN)
+      _rb_buttons[SAF_BUTTON_C] = 1;
+#endif
 
 #ifdef HAVE_BLUETOOTH_HID
     /* pad: A, B, X are the game's buttons A, B, C */

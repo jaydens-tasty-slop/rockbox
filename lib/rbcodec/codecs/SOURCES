@@ -84,6 +84,7 @@ sid.c
 kss.c
 #endif
 aac_bsf.c
+dsd.c
 #endif /* HAVE_XIP_CODECS */
 
 /* warble is decoder-only */

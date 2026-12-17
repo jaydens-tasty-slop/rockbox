@@ -42,6 +42,9 @@
 
 #ifdef HAVE_TOUCHSCREEN
 #include "touchscreen.h"
+#ifdef HAVE_TOUCH_FLING
+#include "lcd.h"
+#endif
 static int mouse_coords = 0;
 #endif
 /* how long until repeat kicks in */
@@ -98,7 +101,8 @@ extern bool debug_wps;
 extern bool mapping;
 
 #ifdef HAVE_TOUCHSCREEN
-static void touchscreen_event(int x, int y)
+/* FIRST: the mouse button went down (a touch starts) */
+static void touchscreen_event(int x, int y, bool first)
 {
     if(background) {
         x -= UI_LCD_POSX;
@@ -107,6 +111,11 @@ static void touchscreen_event(int x, int y)
 
     if(x >= 0 && y >= 0 && x < SIM_LCD_WIDTH && y < SIM_LCD_HEIGHT) {
         mouse_coords = (x << 16) | y;
+#ifdef HAVE_TOUCH_FLING
+        touchscreen_track(x, y, lcd_usec(), first);
+#else
+        (void)first;
+#endif
         button_event(BUTTON_TOUCHSCREEN, true);
         if (debug_wps)
             printf("Mouse at 1: (%d, %d)\n", x, y);
@@ -168,7 +177,18 @@ static void mouse_event(SDL_MouseButtonEvent *event, bool button_up)
 #endif
 #ifdef HAVE_TOUCHSCREEN
                 else
+                {
                     button_event(BUTTON_TOUCHSCREEN, false);
+#ifdef HAVE_TOUCH_FLING
+                    touchscreen_track_end(lcd_usec());
+                    /* grid mode: the cell let go may not be the one pressed
+                     * (a drag), the player's reads the point each time */
+                    btn &= ~(BUTTON_TOPLEFT | BUTTON_TOPMIDDLE | BUTTON_TOPRIGHT |
+                             BUTTON_MIDLEFT | BUTTON_CENTER | BUTTON_MIDRIGHT |
+                             BUTTON_BOTTOMLEFT | BUTTON_BOTTOMMIDDLE |
+                             BUTTON_BOTTOMRIGHT);
+#endif
+                }
 #endif
             break;
         }
@@ -194,7 +214,7 @@ static void mouse_event(SDL_MouseButtonEvent *event, bool button_up)
             }
 #endif
 #ifdef HAVE_TOUCHSCREEN
-            touchscreen_event(event->x, event->y);
+            touchscreen_event(event->x, event->y, true);
 #endif
             break;
         }
@@ -332,7 +352,7 @@ static bool event_handler(SDL_Event *event)
         {
             int x = event->motion.x;
             int y = event->motion.y;
-            touchscreen_event(x, y);
+            touchscreen_event(x, y, false);
         }
 #endif
         break;

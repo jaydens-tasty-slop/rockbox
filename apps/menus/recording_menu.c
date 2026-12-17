@@ -288,7 +288,7 @@ static int recmenu_callback(int action,
         case ACTION_REQUEST_MENUITEM:
             if (this_item == &recsource && no_source_in_menu)
                 return ACTION_EXIT_MENUITEM;
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || defined(TS17_LARK) || defined(TS28_LARK)
             /* one recording rate: nothing to choose */
             if (this_item == &recfrequency &&
                 !(REC_SAMPR_CAPS & (REC_SAMPR_CAPS - 1)))
@@ -581,7 +581,7 @@ MENUITEM_FUNCTION(rectrigger_item, 0, ID2P(LANG_RECORD_TRIGGER),
                   rectrigger, NULL, Icon_Menu_setting);
 
 static struct browse_folder_info rec_config_browse = {RECPRESETS_DIR, SHOW_CFG};
-MENUITEM_FUNCTION_W_PARAM(browse_recconfigs, 0, ID2P(LANG_CUSTOM_CFG),
+MENUITEM_FUNCTION_W_PARAM(browse_recconfigs, BROWSE_FOLDER_FLAGS, ID2P(LANG_CUSTOM_CFG),
                           browse_folder, (void*)&rec_config_browse,
                           NULL, Icon_Config);
 static int write_settings_file(void)

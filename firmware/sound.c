@@ -251,7 +251,9 @@ static void set_prescaled_volume(void)
     const int bt_min = sound_value_to_cb(SOUND_VOLUME, sound_min(SOUND_VOLUME));
     int bt_cut = 0;
     if (bt_volume(volume, bt_min,
-                  sound_value_to_cb(SOUND_VOLUME, sound_max(SOUND_VOLUME))) &&
+                  sound_value_to_cb(SOUND_VOLUME, sound_max(SOUND_VOLUME)),
+                  sound_value_to_cb(SOUND_VOLUME, sound_min(SOUND_VOLUME) +
+                                    sound_steps(SOUND_VOLUME)) - bt_min) &&
         volume > bt_min)
         bt_cut = volume;
 #endif

@@ -25,18 +25,32 @@
  * it was shown for. Opened from Apps, it always shows. */
 #define WELCOME_SEEN     PLUGIN_APPS_DATA_DIR "/welcome.seen"
 
-/* The Home chord (keymap-yp3.c): the YP3-S's Up + Right reads as it too */
-#define HOME_KEYS        (BUTTON_UP | BUTTON_LEFT)
+/* What dismisses the screen. Each player's words for Home come from its
+ * keymap (key_text()). */
+#ifdef HAVE_TOUCHSCREEN
+/* Home is a stroke from the edge, which a plugin doesn't get as one key:
+ * a tap continues */
+#define CONTINUE_KEYS    BUTTON_TOUCHSCREEN
+#define CONTINUE_TEXT    "Tap to continue."
+#elif defined(TS17_LARK)
+/* A tap of on/off is Home (keymap-yp3.c); only it dismisses, to teach it */
+#define CONTINUE_KEYS    BUTTON_POWER
+#define CONTINUE_TEXT    "Press Home to continue."
+#else
+/* The Home chord (keymap-yp3.c): the YP3-S's Up + Right reads as it too;
+ * only Home dismisses, to teach it */
+#define CONTINUE_KEYS    (BUTTON_UP | BUTTON_LEFT)
+#define CONTINUE_TEXT    "Press Home to continue."
+#endif
 /* Nobody is held up by it: it goes after this, and shows again next boot */
 #define WELCOME_TIMEOUT  (30 * HZ)
 
-/* Only Home dismisses it: the screen teaches Home */
 static const char welcome_text[] =
     "Welcome to Unofficial Rockbox\n\n"
-    "Home is Up + Left (YP3-S: Up + Right).\n\n"
+    "%s\n\n"
     "To change the look: Settings > Theme Settings > Browse Theme Files\n\n"
     "Report bugs to rockslop.jayd.ml\n\n"
-    "Press Home to continue.";
+    CONTINUE_TEXT;
 
 static bool seen(void)
 {
@@ -70,6 +84,8 @@ enum plugin_status plugin_start(const void *parameter)
     (void)parameter;
 #endif
     enum text_screen_result res;
+    const char *home = rb->key_text(KEY_TEXT_WELCOME);
+    char text[sizeof(welcome_text) + 128];
 
     if (boot && seen())
         return PLUGIN_OK;
@@ -77,7 +93,11 @@ enum plugin_status plugin_start(const void *parameter)
      * mode: leave the cable to the UI and show this on a later boot */
     if (boot && rb->usb_inserted())
         return PLUGIN_OK;
-    res = text_screen_keys(welcome_text, HOME_KEYS, WELCOME_TIMEOUT);
+#ifdef HAVE_TOUCHSCREEN
+    rb->touchscreen_set_mode(TOUCHSCREEN_POINT);   /* a tap anywhere */
+#endif
+    rb->snprintf(text, sizeof(text), welcome_text, home);
+    res = text_screen_keys(text, CONTINUE_KEYS, WELCOME_TIMEOUT);
     if (boot && res == TEXT_SCREEN_KEYS)
         mark_seen();
     return res == TEXT_SCREEN_USB ? PLUGIN_USB_CONNECTED : PLUGIN_OK;

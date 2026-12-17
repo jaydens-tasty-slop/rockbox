@@ -185,15 +185,10 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define ACTION     BUTTON_SELECT
 #define ACTIONTEXT "Select"
 
-#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD || CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD || CONFIG_KEYPAD == EROSQ_PAD
+#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == FIIO_M3K_PAD || CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD || CONFIG_KEYPAD == EROSQ_PAD
 #define QUIT       BUTTON_POWER
 #define ACTION     BUTTON_PLAY
 #define ACTIONTEXT "PLAY"
-
-#elif CONFIG_KEYPAD == FIIO_M3K_PAD
-#define QUIT        BUTTON_POWER
-#define ACTION      BUTTON_PLAY
-#define ACTIONTEXT  "PLAY"
 
 #elif CONFIG_KEYPAD == MA_PAD
 #define QUIT        BUTTON_BACK
@@ -223,6 +218,12 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define ACTION      BUTTON_SELECT
 #define ACTION2     BUTTON_UP
 #define ACTIONTEXT  "SELECT"
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define QUIT        BUTTON_BACK
+#define ACTION      BUTTON_SELECT
+#define ACTION2     BUTTON_MENU
+#define ACTIONTEXT  "Cross"
 
 #elif !defined(HAVE_TOUCHSCREEN)
 #error No keymap defined!
@@ -1129,7 +1130,7 @@ enum plugin_status plugin_start(const void* parameter)
     backlight_ignore_timeout();
 
 
-    rb->srand( *rb->current_tick );
+
 
     configfile_load(CFG_FILE, config, 1, 0);
 

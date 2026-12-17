@@ -456,4 +456,15 @@ int action_get_touchscreen_press_in_vp(short *x1, short *y1, struct viewport *vp
 */
 void action_wait_for_release(void);
 
+#ifdef HAVE_KEY_TEXT
+/* The target keymap's words for what does a thing on every screen, for
+ * screens that teach it (the first-boot welcome, plugins' start screens) */
+enum key_text {
+    KEY_TEXT_HOME,      /* the keys for Home, after "press": "Up + Left" */
+    KEY_TEXT_WELCOME,   /* the welcome's lines on Home (and the strokes
+                         * beside it), each of 34 characters at most */
+};
+const char *key_text(enum key_text what);
+#endif
+
 #endif /* __ACTION_H__ */

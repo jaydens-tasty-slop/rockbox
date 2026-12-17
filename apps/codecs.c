@@ -291,10 +291,14 @@ static int codec_load_ram(struct codec_api *api)
 #endif
     {
         logf("codec api version error");
+#ifdef HAVE_EXACT_MODULE_API
+#ifdef HAVE_EXACT_MODULE_API
         /* e.g. a card codec from another build (refresh the card's codecs) */
         dev_log("codec api %u build %08lx, core wants %u %08lx",
                     hdr->api_version, hdr->build_id,
                     CODEC_API_VERSION, MODULE_BUILD_ID);
+#endif
+#endif
         lc_close(curr_handle);
         curr_handle = NULL;
         module_arena_release_codec();

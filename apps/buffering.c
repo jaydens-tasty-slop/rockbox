@@ -1777,7 +1777,7 @@ bool buffering_reset(char *buf, size_t buflen)
 
     /* If handles weren't closed above, just do it */
     struct memory_handle *h;
-#ifdef TARGET_AUDIO_BUFFER_CAP
+#if defined(TARGET_AUDIO_BUFFER_CAP) || (CONFIG_CPU == LARK)
     /* The list lives inside the old buffer: if that was freed and reused
      * (heap moves), a closed handle stays first and this looped forever.
      * Stop when closing makes no progress; the lists are reset below. */

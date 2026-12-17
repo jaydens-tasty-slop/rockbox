@@ -136,6 +136,7 @@
 #define ASC_READ_ERROR              0x11
 #define ASC_NOT_READY               0x04
 #define ASC_INVALID_COMMAND         0x20
+#define ASC_LOGICAL_UNIT_NOT_SUPPORTED 0x25
 #define ASC_WRITE_PROTECTED         0x27
 
 /* A drive whose driver can only read it is reported write protected */
@@ -331,6 +332,23 @@ static void send_and_read_next(void);
 static bool ejected[NUM_DRIVES];
 static bool locked[NUM_DRIVES];
 
+static bool set_transfer_range(uint64_t usb_lba, uint32_t usb_count,
+                               unsigned int multiplier, sector_t hw_sector_cnt)
+{
+    usb_lba *= multiplier;
+
+    if(usb_lba > hw_sector_cnt)
+        return false;
+
+    uint64_t blocks = (uint64_t)usb_count * multiplier;
+    if(usb_lba > hw_sector_cnt || blocks > hw_sector_cnt - usb_lba)
+        return false;
+
+    cur_cmd.sector = usb_lba;
+    cur_cmd.count = blocks;
+    return true;
+}
+
 static int usb_interface;
 
 static struct usb_class_driver_ep_allocation ep_allocs[2] = {
@@ -465,9 +483,13 @@ static int alloc_hard(size_t size)
 }
 #endif
 
-static int usb_storage_init_connection(void)
+/* Sets up the buffers and primes the rx endpoint for the first command.
+ * The buffers are allocated only once Rockbox has handed the storage over:
+ * the host configures the device before every thread has acknowledged the
+ * connect, while for example the recording buffer still holds all free
+ * memory. Until then the host's first command waits at the endpoint. */
+static void start_receiving_commands(void)
 {
-    logf("ums: set config");
     /* prime rx endpoint. We only need room for commands */
     state = WAITING_FOR_COMMAND;
 
@@ -485,6 +507,9 @@ static int usb_storage_init_connection(void)
 #endif
 #else
     unsigned char * buffer;
+
+    if (usb_handle > 0)
+        return; /* already receiving */
 
     // Add 31 to handle worst-case misalignment
     usb_handle = core_alloc_ex(ALLOCATE_BUFFER_SIZE + MAX_CBW_SIZE + 31,
@@ -509,6 +534,25 @@ static int usb_storage_init_connection(void)
 #endif
 #endif
     usb_drv_recv_nonblocking(EP_OUT, cbw_buffer, MAX_CBW_SIZE);
+}
+
+static bool receiving_commands(void)
+{
+#ifdef USB_STATIC_ALLOC
+    return true;
+#else
+    return usb_handle > 0;
+#endif
+}
+
+static int usb_storage_init_connection(void)
+{
+    logf("ums: set config");
+    state = WAITING_FOR_COMMAND;
+#ifndef USB_STATIC_ALLOC
+    if(usb_exclusive_storage())
+#endif
+        start_receiving_commands();
 
     int i;
     for(i=0;i<storage_num_drives();i++) {
@@ -550,9 +594,14 @@ static void usb_storage_transfer_complete(int ep,int dir,int status,int length)
             }
             logf("scsi write %llu %d", cur_cmd.sector, cur_cmd.count);
             if(status==0) {
-                if((unsigned int)length!=(cur_cmd.block_size* cur_cmd.count)
-                  && (unsigned int)length!=WRITE_BUFFER_SIZE) {
-                    logf("unexpected length :%d",length);
+                unsigned int expected = MIN(WRITE_BUFFER_SIZE,
+                                    cur_cmd.block_size * cur_cmd.count);
+                if((unsigned int)length != expected) {
+                    logf("unexpected length: %d != %u", length, expected);
+                    cur_sense_data.sense_key = SENSE_MEDIUM_ERROR;
+                    cur_sense_data.asc = ASC_WRITE_ERROR;
+                    cur_sense_data.ascq = 0;
+                    send_csw(UMS_STATUS_FAIL);
                     break;
                 }
 
@@ -739,19 +788,19 @@ static void usb_storage_send_smart(uint8_t cmd)
 /* called by usb_core_control_request() */
 static bool usb_storage_control_request(struct usb_ctrlrequest* req, uint8_t* reqdata, size_t reqdata_size)
 {
-    (void)reqdata;
     (void)reqdata_size;
 
     bool handled = false;
 
     switch (req->bRequest) {
         case USB_BULK_GET_MAX_LUN: {
-            *tb.max_lun = storage_num_drives() - 1;
+            /* comes before the handover, without the transfer buffer */
+            reqdata[0] = storage_num_drives() - 1;
 #if defined(HAVE_MULTIDRIVE)
-            if(skip_first) (*tb.max_lun) --;
+            if(skip_first) reqdata[0]--;
 #endif
             logf("ums: getmaxlun");
-            usb_core_control_response(USB_CONTROL_ACK, tb.max_lun, 1);
+            usb_core_control_response(USB_CONTROL_ACK, reqdata, 1);
             handled = true;
             break;
         }
@@ -819,10 +868,10 @@ static void handle_scsi_ready(struct command_block_wrapper* cbw)
 {
     struct storage_info info;
     unsigned int length = cbw->data_transfer_length;
-    sector_t block_count;
-    unsigned int block_size;
+    sector_t hw_sector_count;
+    unsigned int hw_sector_size;
+    unsigned short lun = cbw->lun;
     bool lun_present=true;
-    unsigned char lun = cbw->lun;
 
     if(letoh32(cbw->signature) != CBW_SIGNATURE) {
         logf("ums: bad cbw signature (%x)", cbw->signature);
@@ -839,20 +888,30 @@ static void handle_scsi_ready(struct command_block_wrapper* cbw)
     if(skip_first) lun++;
 #endif
 
+    /* The LUN comes from the host and indexes ejected[] and locked[], so
+     * refuse one past the last drive before it is used anywhere. */
+    if(lun >= storage_num_drives()) {
+        cur_cmd.data_residue = letoh32(cbw->data_transfer_length);
+        cur_cmd.tag = cbw->tag;
+        reject_command(cbw);
+        cur_sense_data.asc = ASC_LOGICAL_UNIT_NOT_SUPPORTED;
+        return;
+    }
+
     storage_get_info(lun,&info);
 #ifdef USB_USE_RAMDISK
-    block_size = SECTOR_SIZE;
-    block_count = RAMDISK_SIZE;
+    hw_sector_size = SECTOR_SIZE;
+    hw_sector_count = RAMDISK_SIZE;
 #else
-    block_size=info.sector_size;
-    block_count=info.num_sectors;
+    hw_sector_size=info.sector_size;
+    hw_sector_count=info.num_sectors;
 #endif
 
     if(storage_removable(lun) && !storage_present(lun))
         ejected[lun] = true;
 
     /* A fixed drive can be unavailable without a hotswap/present callback. */
-    if(ejected[lun] || block_count == 0)
+    if(ejected[lun] || hw_sector_count == 0)
         lun_present = false;
 
     unsigned int block_size_mult = 1; /* Number of LOGICAL storage device blocks in each USB block */
@@ -860,8 +919,8 @@ static void handle_scsi_ready(struct command_block_wrapper* cbw)
     block_size_mult = disk_get_sector_multiplier(IF_MD(lun));
 #endif
 
-    uint32_t bsize = block_size*block_size_mult;
-    sector_t bcount = block_count/block_size_mult;
+    uint32_t bsize = hw_sector_size*block_size_mult;
+    sector_t bcount = hw_sector_count/block_size_mult;
 
     cur_cmd.data_residue = letoh32(cbw->data_transfer_length);
     cur_cmd.tag = cbw->tag;
@@ -1208,25 +1267,18 @@ static void handle_scsi_ready(struct command_block_wrapper* cbw)
             cur_cmd.data[0] = tb.transfer_buffer;
             cur_cmd.data[1] = &tb.transfer_buffer[READ_BUFFER_SIZE];
             cur_cmd.data_select=0;
-            cur_cmd.sector = block_size_mult *
-                (cbw->command_block[2] << 24 |
-                 cbw->command_block[3] << 16 |
-                 cbw->command_block[4] << 8  |
-                 cbw->command_block[5] );
-            cur_cmd.count = block_size_mult *
-                (cbw->command_block[7] << 8 |
-                 cbw->command_block[8]);
-            cur_cmd.block_size = block_size;
+            cur_cmd.block_size = hw_sector_size;
 
-            logf("scsi read %llu %d", cur_cmd.sector, cur_cmd.count);
-
-            if((cur_cmd.sector + cur_cmd.count) > block_count) {
+            if(!set_transfer_range(load_be32(&cbw->command_block[2]),
+                                   load_be16(&cbw->command_block[7]),
+                                   block_size_mult, hw_sector_count)) {
                 send_csw(UMS_STATUS_FAIL);
                 cur_sense_data.sense_key=SENSE_ILLEGAL_REQUEST;
                 cur_sense_data.asc=ASC_LBA_OUT_OF_RANGE;
                 cur_sense_data.ascq=0;
             }
             else {
+                logf("scsi read %llu %d", cur_cmd.sector, cur_cmd.count);
 #ifdef USB_USE_RAMDISK
                 memcpy(cur_cmd.data[cur_cmd.data_select],
                         ramdisk_buffer + cur_cmd.sector*cur_cmd.block_size,
@@ -1253,31 +1305,18 @@ static void handle_scsi_ready(struct command_block_wrapper* cbw)
             cur_cmd.data[0] = tb.transfer_buffer;
             cur_cmd.data[1] = &tb.transfer_buffer[READ_BUFFER_SIZE];
             cur_cmd.data_select=0;
-            cur_cmd.sector = block_size_mult *
-                 ((uint64_t)cbw->command_block[2] << 56 |
-                 (uint64_t)cbw->command_block[3] << 48 |
-                 (uint64_t)cbw->command_block[4] << 40 |
-                 (uint64_t)cbw->command_block[5] << 32 |
-                 cbw->command_block[6] << 24 |
-                 cbw->command_block[7] << 16 |
-                 cbw->command_block[8] << 8  |
-                 cbw->command_block[9]);
-            cur_cmd.count = block_size_mult *
-                (cbw->command_block[10] << 24 |
-                 cbw->command_block[11] << 16 |
-                 cbw->command_block[12] << 8 |
-                 cbw->command_block[13]);
-            cur_cmd.block_size = block_size;
+            cur_cmd.block_size = hw_sector_size;
 
-            logf("scsi read %llu %d", cur_cmd.sector, cur_cmd.count);
-
-            if((cur_cmd.sector + cur_cmd.count) > block_count) {
+            if(!set_transfer_range(load_be64(&cbw->command_block[2]),
+                                   load_be32(&cbw->command_block[10]),
+                                   block_size_mult, hw_sector_count)) {
                 send_csw(UMS_STATUS_FAIL);
                 cur_sense_data.sense_key=SENSE_ILLEGAL_REQUEST;
                 cur_sense_data.asc=ASC_LBA_OUT_OF_RANGE;
                 cur_sense_data.ascq=0;
             }
             else {
+                logf("scsi read %llu %d", cur_cmd.sector, cur_cmd.count);
 #ifdef USB_USE_RAMDISK
                 memcpy(cur_cmd.data[cur_cmd.data_select],
                         ramdisk_buffer + cur_cmd.sector*cur_cmd.block_size,
@@ -1311,22 +1350,15 @@ static void handle_scsi_ready(struct command_block_wrapper* cbw)
             cur_cmd.data[0] = tb.transfer_buffer;
             cur_cmd.data[1] = &tb.transfer_buffer[WRITE_BUFFER_SIZE];
             cur_cmd.data_select=0;
-            cur_cmd.sector = block_size_mult *
-                (cbw->command_block[2] << 24 |
-                 cbw->command_block[3] << 16 |
-                 cbw->command_block[4] << 8  |
-                 cbw->command_block[5] );
-            cur_cmd.count = block_size_mult *
-                (cbw->command_block[7] << 8 |
-                 cbw->command_block[8]);
-            cur_cmd.block_size = block_size;
+            cur_cmd.block_size = hw_sector_size;
 
             /* expect data */
-            if((cur_cmd.sector + cur_cmd.count) > block_count) {
-                send_csw(UMS_STATUS_FAIL);
-                cur_sense_data.sense_key=SENSE_ILLEGAL_REQUEST;
+            if(!set_transfer_range(load_be32(&cbw->command_block[2]),
+                                   load_be16(&cbw->command_block[7]),
+                                   block_size_mult, hw_sector_count)) {
+                /* the host is about to send the data: stall it */
+                reject_command(cbw);
                 cur_sense_data.asc=ASC_LBA_OUT_OF_RANGE;
-                cur_sense_data.ascq=0;
             }
             else {
                 receive_block_data(cur_cmd.data[0],
@@ -1353,28 +1385,15 @@ static void handle_scsi_ready(struct command_block_wrapper* cbw)
             cur_cmd.data[0] = tb.transfer_buffer;
             cur_cmd.data[1] = &tb.transfer_buffer[WRITE_BUFFER_SIZE];
             cur_cmd.data_select=0;
-            cur_cmd.sector = block_size_mult *
-                ((uint64_t)cbw->command_block[2] << 56 |
-                 (uint64_t)cbw->command_block[3] << 48 |
-                 (uint64_t)cbw->command_block[4] << 40 |
-                 (uint64_t)cbw->command_block[5] << 32 |
-                 cbw->command_block[6] << 24 |
-                 cbw->command_block[7] << 16 |
-                 cbw->command_block[8] << 8  |
-                 cbw->command_block[9]);
-            cur_cmd.count = block_size_mult *
-                (cbw->command_block[10] << 24 |
-                 cbw->command_block[11] << 16 |
-                 cbw->command_block[12] << 8 |
-                 cbw->command_block[13]);
-            cur_cmd.block_size = block_size;
+            cur_cmd.block_size = hw_sector_size;
 
             /* expect data */
-            if((cur_cmd.sector + cur_cmd.count) > block_count) {
-                send_csw(UMS_STATUS_FAIL);
-                cur_sense_data.sense_key=SENSE_ILLEGAL_REQUEST;
+            if(!set_transfer_range(load_be64(&cbw->command_block[2]),
+                                   load_be32(&cbw->command_block[10]),
+                                   block_size_mult, hw_sector_count)) {
+                /* the host is about to send the data: stall it */
+                reject_command(cbw);
                 cur_sense_data.asc=ASC_LBA_OUT_OF_RANGE;
-                cur_sense_data.ascq=0;
             }
             else {
                 receive_block_data(cur_cmd.data[0],
@@ -1471,6 +1490,11 @@ static void handle_scsi(struct command_block_wrapper* cbw)
 static void usb_storage_notify_event(intptr_t data)
 {
     (void)data;
+    if(!receiving_commands()) {
+        if(usb_exclusive_storage())
+            start_receiving_commands();
+        return;
+    }
     if(state == WAITING_FOR_STORAGE && usb_exclusive_storage())
         handle_scsi((struct command_block_wrapper*)cbw_buffer);
 }

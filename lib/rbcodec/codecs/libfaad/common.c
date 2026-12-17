@@ -221,7 +221,7 @@ uint32_t random_int(void)
     return (__r1 = (t3 >> 1) | t1 ) ^ (__r2 = (t4 + t4) | t2 );
 }
 
-#ifdef YP3_SL6801
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
 /* Per stream, as later faad2 keeps the state in the decoder: otherwise a
  * track's PNS noise depends on the tracks decoded before it in the same
  * codec load. */

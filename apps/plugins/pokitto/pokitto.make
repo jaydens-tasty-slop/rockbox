@@ -146,9 +146,9 @@ OTHER_SRC += $(POKITTO_LIB_C)
 POKITTO_ROCKS := $(foreach g,$(POKITTO_GAMES),$(POKITTO_BUILDDIR)/pokitto_$(g).rock)
 ROCKS += $(POKITTO_ROCKS)
 
-# YP3: pk_glue.c stays soft-float (mixer callback, interrupt context) but
-# switches FPU access on for the game (lib/plugin_fpu.h).
-ifneq (,$(and $(findstring YP3_SL6801,$(TARGET)),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
+# YP3, TS17: pk_glue.c stays soft-float (mixer callback, interrupt context)
+# but switches FPU access on for the game (lib/plugin_fpu.h).
+ifneq (,$(and $(or $(findstring YP3_SL6801,$(TARGET)),$(findstring _LARK,$(TARGET))),$(findstring -mcpu=cortex-m4,$(GCCOPTS))))
 $(call c2obj, $(POKITTO_LIB_C)): PLUGINFLAGS += -DPLUGIN_FPU
 endif
 
@@ -162,8 +162,8 @@ $$(POKITTO_BUILDDIR)/$(1)/lib/%.o: $$(POKITTO_SRCDIR)/lib/%.cpp $$(POKITTO_HEADE
 POKITTO_$(1)_OBJ := $$(call c2obj, $$(addprefix $$(POKITTO_SRCDIR)/$(1)/,$$(POKITTO_$(1)_SRC)))
 POKITTO_$(1)_COBJ := $$(call c2obj, $$(addprefix $$(POKITTO_SRCDIR)/$(1)/,$$(POKITTO_$(1)_CSRC)))
 OTHER_SRC += $$(addprefix $$(POKITTO_SRCDIR)/$(1)/,$$(POKITTO_$(1)_CSRC))
-ifneq (,$$(and $$(findstring YP3_SL6801,$$(TARGET)),$$(findstring -mcpu=cortex-m4,$$(GCCOPTS)),$$(filter-out $$(POKITTO_SOFT_GAMES),$(1))))
-# YP3: the game and layer run on the FPU (lib/plugin_fpu.h); only pk_glue.c,
+ifneq (,$$(and $$(or $$(findstring YP3_SL6801,$$(TARGET)),$$(findstring _LARK,$$(TARGET))),$$(findstring -mcpu=cortex-m4,$$(GCCOPTS)),$$(filter-out $$(POKITTO_SOFT_GAMES),$(1))))
+# YP3, TS17: the game and layer run on the FPU (lib/plugin_fpu.h); only pk_glue.c,
 # which holds the mixer callback (interrupt context), stays soft-float.
 $$(POKITTO_$(1)_OBJ) $$(POKITTO_$(1)_COBJ) $$(POKITTO_$(1)_LIBOBJ): \
 	PLUGINFLAGS += -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -DPLUGIN_FPU

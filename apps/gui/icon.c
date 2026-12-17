@@ -94,8 +94,8 @@ void screen_put_icon_with_offset(struct screen * display,
 }
 
 /* x,y in pixels */
-void screen_put_iconxy(struct screen * display,
-                       int xpos, int ypos, enum themable_icons icon)
+static void put_iconxy(struct screen * display,
+                       int xpos, int ypos, enum themable_icons icon, bool tint)
 {
     const int screen = display->screen_type;
     const int width = ICON_WIDTH(screen);
@@ -118,7 +118,7 @@ void screen_put_iconxy(struct screen * display,
            (global_status.viewer_icon_count * height > iconset->height) ||
            (icon * height + height > iconset->height))
         {
-            screen_put_iconxy(display, xpos, ypos, Icon_Questionmark);
+            put_iconxy(display, xpos, ypos, Icon_Questionmark, tint);
             return;
         }
     }
@@ -135,8 +135,33 @@ void screen_put_iconxy(struct screen * display,
         xpos = display->getwidth() - xpos - width;
 
 
+#if defined(HAVE_SKIN_FX) && defined(HAVE_LCD_COLOR) && !defined(DISABLE_ALPHA_BITMAP)
+    if (tint && screen == SCREEN_MAIN && iconset->alpha_offset > 0)
+    {
+        lcd_alpha_bitmap_part(iconset->data + iconset->alpha_offset,
+                              0, height * icon, ALIGN_UP(iconset->width, 2),
+                              xpos, ypos, width, height);
+        return;
+    }
+#else
+    (void)tint;
+#endif
     display->bmp_part(iconset, 0, height * icon, xpos, ypos, width, height);
 }
+
+void screen_put_iconxy(struct screen * display,
+                       int xpos, int ypos, enum themable_icons icon)
+{
+    put_iconxy(display, xpos, ypos, icon, false);
+}
+
+#ifdef HAVE_SKIN_FX
+void screen_put_iconxy_tinted(struct screen * display,
+                       int xpos, int ypos, enum themable_icons icon)
+{
+    put_iconxy(display, xpos, ypos, icon, true);
+}
+#endif
 
 void screen_put_cursorxy(struct screen * display, int x, int y, bool on)
 {

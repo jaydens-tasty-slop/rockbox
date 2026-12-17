@@ -198,7 +198,7 @@
 #define BTN_FIRE       BUTTON_PLUS
 #define BTN_PAUSE      BUTTON_MINUS
 
-#elif (CONFIG_KEYPAD == ONDAVX747_PAD) || \
+#elif (CONFIG_KEYPAD == ONDAVX747_PAD || CONFIG_KEYPAD == TS28_PAD) || \
       (CONFIG_KEYPAD == DX50_PAD)
 #define BTN_LEFT       BUTTON_LEFT
 #define BTN_RIGHT      BUTTON_RIGHT
@@ -210,14 +210,6 @@
 #define BTN_PAUSE      BUTTON_POWER
 
 #elif (CONFIG_KEYPAD == XDUOO_X3_PAD) || (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD)
-#define BTN_UP           BUTTON_VOL_UP
-#define BTN_DOWN         BUTTON_VOL_DOWN
-#define BTN_LEFT         BUTTON_PREV
-#define BTN_RIGHT        BUTTON_NEXT
-#define BTN_FIRE         BUTTON_PLAY
-#define BTN_PAUSE        BUTTON_POWER
-
-#elif (CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD)
 #define BTN_UP           BUTTON_VOL_UP
 #define BTN_DOWN         BUTTON_VOL_DOWN
 #define BTN_LEFT         BUTTON_PREV
@@ -296,7 +288,20 @@
 #define BTN_LEFT        BUTTON_LEFT
 #define BTN_RIGHT       BUTTON_RIGHT
 #define BTN_FIRE        BUTTON_SELECT
+#ifdef TS17_LARK
+/* Select+Down can't be pressed on the TS17's one-key ladder: on/off pauses */
+#define BTN_PAUSE       BUTTON_POWER
+#else
 #define BTN_PAUSE       (BUTTON_SELECT | BUTTON_DOWN)
+#endif
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define BTN_UP          BUTTON_UP
+#define BTN_DOWN        BUTTON_DOWN
+#define BTN_LEFT        BUTTON_LEFT
+#define BTN_RIGHT       BUTTON_RIGHT
+#define BTN_FIRE        BUTTON_USER
+#define BTN_PAUSE       BUTTON_MENU
 
 #else
 #error Unsupported keypad

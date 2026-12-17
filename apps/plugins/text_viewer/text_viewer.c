@@ -30,12 +30,15 @@
 enum plugin_status plugin_start(const void* file)
 {
     int button;
-#if defined(TV_AUTOSCROLL_PRE) || defined(TV_MENU_PRE)
+#if defined(TV_AUTOSCROLL_PRE) || defined(TV_MENU_PRE) || defined(TV_HOME_PRE)
     int lastbutton = BUTTON_NONE;
 #endif
     bool autoscroll = false;
     long old_tick;
     bool done = false;
+#ifdef TV_HOME
+    bool home = false;
+#endif
     bool display_update = true;
     size_t size;
     unsigned char *plugin_buf;
@@ -209,10 +212,23 @@ enum plugin_status plugin_start(const void* file)
                 break;
 #endif
 
+#ifdef TV_HOME
+            case TV_QUIT:               /* Back's release, after Back alone */
+                if (lastbutton == TV_HOME_PRE)
+                    done = true;
+                break;
+
+            case TV_HOME:               /* Back held */
+                if (lastbutton == TV_HOME_PRE)
+                    home = done = true;
+                break;
+#endif
 #ifdef TV_RC_QUIT
             case TV_RC_QUIT:
 #endif
+#ifndef TV_HOME
             case TV_QUIT:
+#endif
 #ifdef TV_QUIT2
             case TV_QUIT2:
 #endif
@@ -257,7 +273,7 @@ enum plugin_status plugin_start(const void* file)
         }
         if (button != BUTTON_NONE)
         {
-#if defined(TV_AUTOSCROLL_PRE) || defined(TV_MENU_PRE)
+#if defined(TV_AUTOSCROLL_PRE) || defined(TV_MENU_PRE) || defined(TV_HOME_PRE)
             lastbutton = button;
 #endif
             rb->yield();
@@ -272,5 +288,9 @@ enum plugin_status plugin_start(const void* file)
             }
         }
     }
+#ifdef TV_HOME
+    if (home)
+        return PLUGIN_GOTO_ROOT;        /* the caller goes Home */
+#endif
     return PLUGIN_OK;
 }

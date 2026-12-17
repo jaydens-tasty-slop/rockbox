@@ -95,6 +95,9 @@ iap/iap-lingo7.c
 screen_access.c
 gui/icon.c
 gui/list.c
+#ifdef HAVE_TOUCH_GESTURES
+gui/transition.c
+#endif
 gui/line.c
 gui/bitmap/list.c
 gui/bitmap/list-skinned.c
@@ -113,6 +116,9 @@ gui/mask_select.c
 gui/wps.c
 gui/scrollbar.c
 gui/splash.c
+#ifdef HAVE_SKIN_FX
+gui/rounded.c
+#endif
 gui/statusbar.c
 gui/statusbar-skinned.c
 #if (CONFIG_PLATFORM&PLATFORM_ANDROID)
@@ -141,6 +147,8 @@ recorder/bmp.c
 recorder/icons.c
 #if (CONFIG_PLATFORM&PLATFORM_ANDROID)
 hosted/android/keyboard.c
+#elif defined(N3DS)
+hosted/3ds/keyboard.c
 #else
 recorder/keyboard.c
 #endif
@@ -174,9 +182,9 @@ radio/radioart.c
 #endif
 #endif
 
-#if INPUT_SRC_CAPS != 0
+#if INPUT_SRC_CAPS != 0 || defined(HAVE_SPEAKER)
 audio_path.c
-#endif /* INPUT_SRC_CAPS != 0 */
+#endif
 audio_thread.c
 pcmbuf.c
 codec_thread.c
@@ -306,8 +314,6 @@ keymaps/keymap-xduoox3.c
 keymaps/keymap-xduoox3ii.c
 #elif CONFIG_KEYPAD == XDUOO_X20_PAD
 keymaps/keymap-xduoox20.c
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-keymaps/keymap-fiiom3klinux.c
 #elif CONFIG_KEYPAD == FIIO_M3K_PAD
 keymaps/keymap-fiiom3k.c
 #elif CONFIG_KEYPAD == EROSQ_PAD
@@ -318,6 +324,8 @@ keymaps/keymap-shanlingq1.c
 keymaps/keymap-echor1.c
 #elif CONFIG_KEYPAD == YP3_PAD
 keymaps/keymap-yp3.c
+#elif CONFIG_KEYPAD == TS28_PAD
+keymaps/keymap-ts28.c
 #elif CONFIG_KEYPAD == SURFANS_F28_PAD
 keymaps/keymap-surfansf28.c
 #elif CONFIG_KEYPAD == RG_NANO_PAD
@@ -328,4 +336,6 @@ keymaps/keymap-3ds.c
 keymaps/keymap-hibyr3proii.c
 #elif CONFIG_KEYPAD == HIDIZS_AP80MAX_PAD
 keymaps/keymap-hidizsap80max.c
+#elif CONFIG_KEYPAD == PSP_PAD
+keymaps/keymap-psp.c
 #endif

@@ -73,6 +73,10 @@
 #include "language.h"
 #include "plugin.h"
 #include "disk.h"
+#include "transition.h"
+#ifdef HAVE_TOUCH_GESTURES
+#include "statusbar-skinned.h"
+#endif
 
 struct root_items {
     int (*function)(void* param);
@@ -357,6 +361,59 @@ static int recscrn(void* param)
     return GO_TO_ROOT;
 }
 #endif
+#ifdef HAVE_TOUCH_GESTURES
+bool root_menu_now_playing_nests(void)
+{
+    return previous_music == GO_TO_WPS && (audio_status() & AUDIO_STATUS_PLAY) &&
+           !in_activity(ACTIVITY_WPS);
+}
+
+bool root_menu_now_playing_over(int *to)
+{
+    if (!root_menu_now_playing_nests())
+        return false;
+    /* The bars' title, which a screen drawing none of its own (Set Time)
+     * has from its menu: as it was, after */
+    const char *title[NB_SCREENS];
+    char kept[NB_SCREENS][80];
+    enum themable_icons icon[NB_SCREENS];
+    FOR_NB_SCREENS(i)
+    {
+        title[i] = sb_get_title(i);
+        icon[i] = sb_get_icon(i) - 2;   /* as sb_set_title_text() takes it */
+        if (sb_get_persistent_title(i))
+            strlcpy(kept[i], title[i], sizeof kept[i]);
+        else
+            kept[i][0] = '\0';
+    }
+    push_current_activity(ACTIVITY_WPS);
+    talk_shutup();
+    int ret = gui_wps_show();
+    bool back = ret == GO_TO_PREVIOUS || ret == GO_TO_PREVIOUS_BROWSER;
+    bool bars = false;
+    FOR_NB_SCREENS(i)
+        bars |= viewportmanager_theme_enabled(i);
+    if (back)
+    {
+        FOR_NB_SCREENS(i)
+        {
+            if (kept[i][0])
+                sb_set_persistent_title(kept[i], icon[i], i);
+            else if (title[i])
+                sb_set_title_text(title[i], icon[i], i);
+        }
+        if (bars)
+            pop_current_activity();     /* the screen beneath, its bars drawn */
+        else    /* one that hides them (the EQ's): no bars nor backdrop */
+            pop_current_activity_without_refresh();
+    }
+    else
+        pop_current_activity_without_refresh();
+    *to = back ? GO_TO_PREVIOUS : ret;
+    return true;
+}
+#endif
+
 static int wpsscrn(void* param)
 {
     int ret_val = GO_TO_PREVIOUS;
@@ -1013,6 +1070,18 @@ void root_menu(void)
             case MENU_SELECTED_EXIT:
                 /* fall through */
             case GO_TO_ROOT:
+#ifdef HAVE_TOUCH_GESTURES
+                if (transition_home_asked())
+                {
+                    int to = transition_asked_screen();
+                    transition_ask_done();
+                    if (to != GO_TO_ROOT)   /* where a pulled Now Playing went */
+                    {
+                        next_screen = to;
+                        break;
+                    }
+                }
+#endif
                 if (last_screen != GO_TO_ROOT)
                     selected = get_selection(last_screen);
                 global_status.last_screen = GO_TO_ROOT; /* We've returned to ROOT */
@@ -1058,6 +1127,9 @@ void root_menu(void)
                 break;
 
             case GO_TO_PREVIOUS_MUSIC:
+#ifdef HAVE_TOUCH_GESTURES
+                transition_ask_done();      /* Now Playing (or the radio) is next */
+#endif
                 next_screen = previous_music;
                 break;
             case GO_TO_ROOTITEM_CONTEXT:

@@ -43,7 +43,12 @@ void ce_zero(void *p,size_t n){rb->memset(p,0,n);}
 static const struct button_mapping yp3_context[]={
     {PLA_UP,BUTTON_UP,BUTTON_NONE}, {PLA_DOWN,BUTTON_DOWN,BUTTON_NONE},
     {PLA_LEFT,BUTTON_LEFT,BUTTON_NONE}, {PLA_RIGHT,BUTTON_RIGHT,BUTTON_NONE},
-    {PLA_SELECT,PORT_CENTER_BUTTON,BUTTON_NONE}, LAST_ITEM_IN_LIST
+    {PLA_SELECT,PORT_CENTER_BUTTON,BUTTON_NONE},
+#ifdef TS17_LARK
+    /* a tap of on/off opens the menu: the TS17's ring can't chord */
+    {PLA_CANCEL,BUTTON_POWER|BUTTON_REL,BUTTON_POWER},
+#endif
+    LAST_ITEM_IN_LIST
 };
 #define MAIN_CONTEXT yp3_context
 #else

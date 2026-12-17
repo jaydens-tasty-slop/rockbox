@@ -23,7 +23,7 @@
 #include "config.h"
 #include "apps/core_asmdefs.h"
 
-#if CONFIG_CPU == SL6801
+#if CONFIG_CPU == SL6801 || CONFIG_CPU == LARK
 /* Thumb-2 on a Cortex-M4: an LDRD (literal) faults (UNALIGNED) unless it
  * sits on a word boundary, and an interrupt stacks its frame below the
  * thread's SP, over anything kept there */

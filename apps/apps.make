@@ -32,14 +32,15 @@ $(BUILDDIR)/apps/features: $(APPSDIR)/features.txt  $(BUILDDIR)/firmware/common/
 
 # genlang keeps the English IDs it gives .lng files in english.list and
 # reuses them while that is newer than english.lang: other features need
-# new IDs (YP3 only; other targets build as upstream's).
+# new IDs (the YP3 and the Lark players only; other targets build as
+# upstream's).
 $(BUILDDIR)/apps/genlang-features:  $(BUILDDIR)/apps/features
 	$(call PRINTS,GEN $(subst $(BUILDDIR)/,,$@))tr \\n : < $< > $@
-ifeq ($(MODELNAME),yp3)
+ifneq ($(filter yp3 ts17 ts28,$(MODELNAME)),)
 	$(SILENT)rm -f $(BUILDDIR)/apps/lang/english.list
 endif
 
-ifeq ($(MODELNAME),yp3)
+ifneq ($(filter yp3 ts17 ts28,$(MODELNAME)),)
 # Modules reach core structs (mp3entry, user_settings, ...) by pointer, so a
 # layout change need not change the API size. With HAVE_EXACT_MODULE_API the
 # core and every module link in a hash of the core's view of the module API

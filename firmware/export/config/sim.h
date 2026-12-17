@@ -20,7 +20,9 @@
 #undef CONFIG_LCD
 #define CONFIG_LCD 0
 
+#ifndef SIMULATOR_TARGET_DPI
 #undef LCD_DPI /* likely to be too different on a PC */
+#endif
 
 #undef CONFIG_LED
 
@@ -60,7 +62,6 @@
 #undef MI4_FORMAT
 #undef BOOTFILE_EXT
 #undef BOOTFILE
-#undef BOOTDIR
 
 #undef BOOTLOADER_ENTRYPOINT
 

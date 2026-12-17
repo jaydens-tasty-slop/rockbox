@@ -1,0 +1,127 @@
+# Release: build each player's firmware, codecs, plugins and card tree from
+# source with tools/yp3/release.sh (PLAYER picks the player) and package
+# them for the rockslop flasher. A rolling release: every push to master
+# (or a manual run) publishes one release named after the version the
+# players' boot screens show, the commit's hash and date (tools/version.sh
+# with the commit's time as SOURCE_DATE_EPOCH, as release.sh builds it),
+# with a package for each player, and only when every player built; a push
+# that only changes the issue forms doesn't. Pull requests build and keep
+# the packages as workflow artifacts only.
+
+name: release
+
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['.github/ISSUE_TEMPLATE/**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  # rockslop's packaging/mkpkg.py makes the packages (its FORMAT is the one
+  # the flasher reads): a pinned commit of its repository
+  ROCKSLOP_REF: fa68c97cdf30d9011f28ec544baf4a1739fdc3b4
+  # What is not built from source: the staged themes (the YP3's and the
+  # TS17's) and RockGPT's models (release.sh, YP3_ASSETS), a release asset
+  # of this repository
+  YP3_ASSETS: ${{ github.server_url }}/${{ github.repository }}/releases/download/yp3-assets-2/yp3-assets-2.tar.xz
+  YP3_ASSETS_SHA256: df35fd206afddffad66ec6e85c801113f858ac8f4d7bfccdb5c333dd68c49757
+
+jobs:
+  build:
+    strategy:
+      # every player's build runs to the end, for its log; the release
+      # still needs them all
+      fail-fast: false
+      matrix:
+        player: [yp3, ts17]
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: jaydens-tasty-slop/rockslop
+          ref: ${{ env.ROCKSLOP_REF }}
+          path: rockslop
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential perl python3 \
+              git curl ca-certificates bzip2 xz-utils zip
+      # the Arm toolchain tarball (release.sh checks its sha256)
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/yp3/toolchain/*.tar.bz2
+          key: yp3-toolchain-gcc-arm-none-eabi-10.3-2021.10
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/yp3/pokitto
+          key: yp3-pokitto-${{ hashFiles('apps/plugins/pokitto/tools/fetch_upstream.sh') }}
+          restore-keys: yp3-pokitto-
+      # the boot screen's version: release.sh builds with the commit's time
+      - id: version
+        run: |
+          v=$(SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) tools/version.sh .)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Build
+        env:
+          MKPKG: rockslop/packaging/mkpkg.py
+          PLAYER: ${{ matrix.player }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: YP3_CACHE=$HOME/.cache/yp3 tools/yp3/release.sh "$VERSION" "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rockbox-${{ matrix.player }}-${{ steps.version.outputs.version }}
+          path: |
+            ${{ runner.temp }}/out/rockbox-${{ matrix.player }}-*.tar.xz
+            ${{ runner.temp }}/out/rockbox-${{ matrix.player }}-*.tar.xz.sha256
+          if-no-files-found: error
+          compression-level: 0
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-log-${{ matrix.player }}
+          path: ${{ runner.temp }}/out/build.log
+          if-no-files-found: ignore
+
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: rockbox-*-${{ needs.build.outputs.version }}
+          merge-multiple: true
+          path: dist
+      # the notes name each package by the title its MANIFEST gives it
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          {
+            echo "Rockbox $VERSION, built from $GITHUB_SHA."
+            echo
+            echo "Flash your player's package with rockslop:"
+            echo "https://github.com/jaydens-tasty-slop/rockslop/releases"
+            echo
+            for p in dist/rockbox-*.tar.xz; do
+              title=$(tar -xJOf "$p" MANIFEST | sed -n 's/^title=//p')
+              echo "- ${title:-$(basename "$p")}: \`$(basename "$p")\`"
+            done
+          } > notes.md
+          cat notes.md
+          ls -l dist
+          gh release create "$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Rockbox $VERSION" --notes-file notes.md --latest

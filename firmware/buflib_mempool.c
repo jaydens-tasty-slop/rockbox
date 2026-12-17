@@ -885,10 +885,12 @@ buflib_allocatable(struct buflib_context* ctx)
 
     /* select the best */
     max_free_space = MAX(max_free_space, free_space);
-#if defined(YP3_SL6801)
+#if defined(YP3_SL6801) || defined(HAVE_BLUETOOTH)
     /* A block in a hole needs its header there too (free_space_at_end()
-     * takes it off). With Bluetooth's pinned blocks at the heap's top the
-     * largest space is a hole, and core_alloc_maximum() failed. */
+     * takes it off). With Bluetooth's pinned blocks at the heap's top (or,
+     * without HAVE_CORE_ALLOC_TOP, anywhere: the TS28) the largest space
+     * can be a hole, and core_alloc_maximum() failed: playback's buffer,
+     * a panic. */
     max_free_space = max_free_space > BUFLIB_NUM_FIELDS ?
                      max_free_space - BUFLIB_NUM_FIELDS : 0;
 #endif

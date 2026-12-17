@@ -98,6 +98,15 @@ static int button_read(int *data);
 #ifdef HAVE_TOUCHSCREEN
 static long last_touchscreen_touch;
 #endif
+#ifdef HAVE_TOUCH_FLING
+/* A touch that moved goes at the next tick, so that lists track the finger
+ * and see a flick whole; a still one keeps REPEAT_INTERVAL_TOUCH. A touch
+ * alone: a key held with it keeps its own repeat (Power's would reach
+ * POWEROFF_COUNT in 0.3 s) */
+#define TOUCH_MOVED(btn, data) ((btn) == BUTTON_TOUCHSCREEN && (data) != lastdata)
+#else
+#define TOUCH_MOVED(btn, data) false
+#endif
 
 static void button_remote_post(void)
 {
@@ -285,6 +294,8 @@ static void button_tick(void)
 
                 if ( repeat )
                 {
+                    if (TOUCH_MOVED(btn, data))
+                        count = 1;
                     if (!post)
                         count--;
                     if (count == 0) {
@@ -339,6 +350,7 @@ static void button_tick(void)
                          * the coordinates can change */
                         || ((btn & BUTTON_TOUCHSCREEN) &&
                             count > REPEAT_INTERVAL_TOUCH)
+                        || TOUCH_MOVED(btn, data)
 #endif
                         )
                     {
@@ -401,6 +413,12 @@ static void button_tick(void)
 #endif
                     {
                         skip_release = keypress_filter_fn(btn, data);
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+                        /* Power on a dark screen only lights it: its
+                         * release would lock the keys (action.c) */
+                        if (btn == BUTTON_POWER && !is_backlight_on(false))
+                            skip_release = true;
+#endif
                         backlight_on();
                         buttonlight_on();
                     }

@@ -24,6 +24,9 @@
 #include "button-sdl.h"
 #include "lcd-sdl.h"
 #include "screendump.h"
+#ifdef HAVE_UI_TRANSITIONS
+#include "kernel.h"
+#endif
 
 SDL_Surface* lcd_surface;
 
@@ -132,6 +135,10 @@ void lcd_update(void)
 
 void lcd_update_rect(int x_start, int y_start, int width, int height)
 {
+#ifdef HAVE_UI_TRANSITIONS
+    if (lcd_held())     /* the window keeps what it shows (lcd.h) */
+        return;
+#endif
 #ifdef HAVE_LCD_FLIP
     if (sim_lcd_flipped)
     {
@@ -248,3 +255,72 @@ void sim_lcd_ex_update_rect(int x_start, int y_start, int width, int height)
     }
 }
 #endif
+
+#if defined(HAVE_TOUCH_FLING) || defined(HAVE_UI_TRANSITIONS)
+/* The touch's reports, a list's coast and transitions' frames are timed by
+ * this (lcd.h) */
+unsigned long lcd_usec(void)
+{
+    const Uint64 c = SDL_GetPerformanceCounter();
+    const Uint64 f = SDL_GetPerformanceFrequency();
+    return c / f * 1000000 + c % f * 1000000 / f;
+}
+#endif
+
+#ifdef HAVE_UI_TRANSITIONS
+/* Transitions' frames (lcd.h), each shown at its time on a refresh clock
+ * of SIM_REFRESH_US, as a panel's TE paces them on the player */
+#define SIM_REFRESH_US 20408            /* the TS28's 49 Hz */
+#if LCD_DEPTH != 16 || LCD_PIXELFORMAT != RGB565
+#error "a transition's frame is blitted as plain RGB565"
+#endif
+static long hold_until;
+static bool holding;
+
+void lcd_hold(long ticks)
+{
+    hold_until = current_tick + ticks;
+    holding = ticks > 0;
+}
+
+bool lcd_held(void)
+{
+    return holding && TIME_BEFORE(current_tick, hold_until);
+}
+
+bool lcd_frames_begin(void)
+{
+    return lcd_active();
+}
+
+void lcd_frame_show(const fb_data *frame, unsigned long not_before)
+{
+    long wait;
+    while ((wait = (long)(not_before - lcd_usec())) > 0) {
+        if (wait > 1000000 / HZ)
+            sleep(wait / (1000000 / HZ));
+        else
+            yield();
+    }
+    SDL_Surface *s = SDL_CreateRGBSurfaceFrom((void *)frame, LCD_WIDTH, LCD_HEIGHT,
+                                              LCD_DEPTH, LCD_WIDTH * sizeof(fb_data),
+                                              0, 0, 0, 0);
+    SDL_BlitSurface(s, NULL, lcd_surface, NULL);
+    SDL_FreeSurface(s);
+    sdl_gui_update(lcd_surface, 0, 0, LCD_WIDTH, LCD_HEIGHT + LCD_SPLIT_LINES,
+                   SIM_LCD_WIDTH, SIM_LCD_HEIGHT,
+                   background ? UI_LCD_POSX : 0, background ? UI_LCD_POSY : 0);
+}
+
+void lcd_te_phase(unsigned long *last, unsigned long *period)
+{
+    const unsigned long now = lcd_usec();
+    *last = now - now % SIM_REFRESH_US;
+    *period = SIM_REFRESH_US;
+}
+
+int lcd_frames_end(void)
+{
+    return 0;                           /* no refresh a frame outlasted */
+}
+#endif /* HAVE_UI_TRANSITIONS */

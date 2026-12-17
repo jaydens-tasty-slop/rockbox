@@ -123,7 +123,8 @@ static int battery_capacity = BATTERY_CAPACITY_DEFAULT;
 unsigned short power_history[POWER_HISTORY_LEN] = {0};
 
 #if (CONFIG_CPU == JZ4732) || (CONFIG_CPU == JZ4760B) || \
-    (CONFIG_CPU == X1000) || (CONFIG_PLATFORM & PLATFORM_HOSTED) || \
+    (CONFIG_CPU == X1000) || (CONFIG_CPU == X1600) || \
+    (CONFIG_PLATFORM & PLATFORM_HOSTED) || \
     defined(HAVE_DEVLOG) /* dev_log() lines from power thread code (charger,
                           * RTC alarm): its line buffer and vsnprintf */
 static long power_stack[DEFAULT_STACK_SIZE/sizeof(long)];
@@ -183,6 +184,47 @@ int battery_level(void)
 
     return percent_now;
 }
+
+#ifdef HAVE_CHARGE_LIMIT
+/* Charge Limit (Settings > General Settings > System > Battery). The
+ * target's charger code asks with each battery reading and keeps the
+ * charger off while the answer is yes. The limit applies to
+ * battery_level(), the level the user sees: from the charge curve while
+ * charging, the discharge (or rest) curve when stopped. Charging stops at
+ * the limit and resumes CHARGE_LIMIT_BAND below it; plugged in at or above
+ * the limit, it does not start. */
+#define CHARGE_LIMIT_BAND 10        /* % below the limit before it resumes */
+
+static int charge_limit = 100;
+static bool limit_reached;
+
+void set_charge_limit(int percent)
+{
+    if (percent != charge_limit) {
+        charge_limit = percent;
+        limit_reached = false;      /* decide afresh against the new limit */
+    }
+}
+
+int get_charge_limit(void)
+{
+    return charge_limit;
+}
+
+/* Called every time, also unplugged: an unplug clears the state */
+bool charge_limit_reached(bool present, bool charging)
+{
+    int level = battery_level();
+    if (!present || charge_limit >= 100 || level < 0)
+        limit_reached = false;
+    else if (charging)
+        limit_reached = level >= charge_limit;
+    else
+        limit_reached = level >= charge_limit -
+                                 (limit_reached ? CHARGE_LIMIT_BAND : 0);
+    return limit_reached;
+}
+#endif /* HAVE_CHARGE_LIMIT */
 
 /* The time remaining to full charge/discharge can be provided by the
  * target if it has an accurate way of doing this. Otherwise, if the
@@ -788,7 +830,8 @@ static void power_thread(void)
 #elif defined(DX50) || defined(DX90)
     while (_battery_voltage() < 1) /* can give false readings initially */
     {
-#elif defined(EROS_QN) || defined(FIIO_M3K) || defined(SHANLING_Q1)
+#elif defined(EROS_QN) || defined(FIIO_M3K) || defined(SHANLING_Q1) || \
+      defined(AGPTEK_ROCKER_NATIVE)
 
     /* wait until the first battery read is ready */
     while (_battery_voltage() <= 0)

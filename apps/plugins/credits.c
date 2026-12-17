@@ -38,6 +38,36 @@ static const char* const credits[] = {
 #include "credits.raw" /* generated list of names from docs/CREDITS */
 };
 
+#ifdef HAVE_TOUCH_GESTURES
+static bool home;   /* Back held: Home, as from any screen a menu opens */
+#endif
+
+static int credits_action(int timeout)
+{
+    int action = rb->get_action(CONTEXT_LIST, timeout);
+#ifdef HAVE_TOUCH_GESTURES
+    if (action == ACTION_STD_MENU) {
+        home = true;
+        action = ACTION_STD_CANCEL;     /* out, as by Back */
+    }
+#endif
+    return action;
+}
+
+#ifdef HAVE_TOUCH_GESTURES
+/* The logo's wait, as action_userabort() but in the roll's context: a key
+ * held across a change of context is eaten (action.c), Back held for Home
+ * with it */
+static bool logo_abort(int timeout)
+{
+    int action = credits_action(timeout);
+    if (action == ACTION_STD_CANCEL)
+        return true;
+    rb->default_event_handler(action);
+    return false;
+}
+#endif
+
 static bool stop_autoscroll(int action)
 {
     switch (action)
@@ -154,7 +184,7 @@ static void roll_credits(void)
             rb->lcd_update_rect(0, font_h*(i+1), LCD_WIDTH, font_h);
 
             /* exit on abort, switch to manual on up/down */
-            action = rb->get_action(CONTEXT_LIST, HZ/ANIM_SPEED);
+            action = credits_action(HZ/ANIM_SPEED);
             if(stop_autoscroll(action))
                 break;
         }
@@ -173,7 +203,7 @@ static void roll_credits(void)
         j+= i;
 
         /* pause for a bit if needed */
-        action = rb->get_action(CONTEXT_LIST, HZ*PAUSE_TIME);
+        action = credits_action(HZ*PAUSE_TIME);
         if(ACTION_STD_CANCEL == action)
             return;
         if(stop_autoscroll(action))
@@ -206,7 +236,7 @@ static void roll_credits(void)
                     rb->lcd_update_rect(0, font_h*(i+1), LCD_WIDTH, font_h);
 
                     /* exit on keypress, react to scrolling */
-                    action = rb->get_action(CONTEXT_LIST, HZ/ANIM_SPEED);
+                    action = credits_action(HZ/ANIM_SPEED);
                     if(stop_autoscroll(action))
                         break;
 
@@ -237,7 +267,7 @@ static void roll_credits(void)
                     rb->lcd_update_rect(CREDITS_TARGETPOS, 0, credits_w,font_h);
 
                     /* stop on keypress */
-                    action = rb->get_action(CONTEXT_LIST, HZ/ANIM_SPEED);
+                    action = credits_action(HZ/ANIM_SPEED);
                     if(stop_autoscroll(action))
                         break;
                 }
@@ -248,7 +278,7 @@ static void roll_credits(void)
             if(stop_autoscroll(action))
                 break;
 
-            action = rb->get_action(CONTEXT_LIST, HZ*PAUSE_TIME);
+            action = credits_action(HZ*PAUSE_TIME);
             if(stop_autoscroll(action))
                 break;
 
@@ -283,7 +313,7 @@ static void roll_credits(void)
             rb->yield();
 
             /* wait for user action */
-            action = rb->get_action(CONTEXT_LIST, TIMEOUT_BLOCK);
+            action = credits_action(TIMEOUT_BLOCK);
             if(ACTION_STD_CANCEL == action)
                 return;
             j = update_rowpos(action, j, NUM_VISIBLE_LINES, numnames);
@@ -291,7 +321,7 @@ static void roll_credits(void)
         return; /* exit without animation */
     }
 
-    action = rb->get_action(CONTEXT_LIST, HZ*3);
+    action = credits_action(HZ*3);
     if(ACTION_STD_CANCEL == action)
         return;
 
@@ -369,7 +399,11 @@ enum plugin_status plugin_start(const void* parameter)
     show_logo();
 
     /* Show the logo for about 5 secs allowing the user to stop */
+#ifdef HAVE_TOUCH_GESTURES
+    if(!logo_abort(5*HZ))
+#else
     if(!rb->action_userabort(5*HZ))
+#endif
     {
         rb->lcd_scroll_stop();
         roll_credits();
@@ -382,6 +416,9 @@ enum plugin_status plugin_start(const void* parameter)
     /* Turn on backlight timeout (revert to settings) */
     backlight_use_settings();
 
-
+#ifdef HAVE_TOUCH_GESTURES
+    if (home)
+        return PLUGIN_GOTO_ROOT;
+#endif
     return PLUGIN_OK;
 }

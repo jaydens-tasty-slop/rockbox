@@ -125,6 +125,9 @@ recording_linein
 #if defined(HAVE_MIC_IN)
 recording_mic
 #endif
+#ifdef HAVE_REMOTE_LCD
+recording_remote
+#endif
 #endif
 
 #if defined(HAVE_HISTOGRAM)
@@ -188,6 +191,10 @@ lineout_poweroff
 touchscreen
 #endif
 
+#if defined(HAVE_UI_TRANSITIONS)
+ui_transitions
+#endif
+
 #if defined(HAVE_TOUCHPAD_DEADZONE)
 touchpad_deadzone
 #endif
@@ -197,7 +204,7 @@ depth_3d
 #endif
 
 /* This should be AUDIOHW_HAVE_FILTER_ROLL_OFF but that is only defined later */
-#if defined(DX50) || defined(HAVE_DF1704_CODEC) || defined(HAVE_PCM1792_CODEC) || defined(HAVE_CS4398) || defined(HAVE_WM8740) || defined(HAVE_ES9018)|| defined(HAVE_EROS_QN_CODEC) || defined(HAVE_XDUOO_LINUX_CODEC) || defined(HAVE_FIIO_LINUX_CODEC) || defined(HAVE_AK4376) || defined(HAVE_ES9218) || defined(HAVE_SURFANS_LINUX_CODEC) || defined(HAVE_HIBY_LINUX_CODEC)
+#if defined(DX50) || defined(HAVE_DF1704_CODEC) || defined(HAVE_PCM1792_CODEC) || defined(HAVE_CS4398) || defined(HAVE_WM8740) || defined(HAVE_ES9018)|| defined(HAVE_EROS_QN_CODEC) || defined(HAVE_XDUOO_LINUX_CODEC) || defined(HAVE_AK4376) || defined(HAVE_ES9218) || defined(HAVE_SURFANS_LINUX_CODEC) || defined(HAVE_HIBY_LINUX_CODEC)
 filter_roll_off
 #endif
 

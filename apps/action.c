@@ -45,6 +45,7 @@
 
 #ifdef HAVE_TOUCHSCREEN
 #include "statusbar-skinned.h"
+#include "gui/transition.h"
 #include "viewport.h"
 #endif
 
@@ -327,6 +328,9 @@ static inline bool action_poll_button(action_last_t *last, action_cur_t *cur)
     bool ret = true;
     int *button = &cur->button;
 
+#ifdef HAVE_UI_TRANSITIONS
+    transition_commit();    /* the screen is drawn: a change prepared runs */
+#endif
     *button = button_get_w_tmo(cur->timeout);
 
    /* ********************************************************
@@ -907,7 +911,11 @@ static inline void do_softlock(action_last_t *last, action_cur_t *cur)
 
     /* Lock/Unlock toggled by ACTION_STD_KEYLOCK presses*/
     if ((action == ACTION_STD_KEYLOCK)
-         || (last->keys_locked && last->unlock_combo == cur->button))
+         || (last->keys_locked && last->unlock_combo == cur->button)
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+         || (last->keys_locked && cur->button == BUTTON_POWER)
+#endif
+       )
     {
 #ifdef HAVE_BACKLIGHT
 	// if backlight is off and keys are unlocked, do nothing and exit.
@@ -919,7 +927,27 @@ static inline void do_softlock(action_last_t *last, action_cur_t *cur)
 #endif
         last->unlock_combo = cur->button;
         do_key_lock(!last->keys_locked);
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+        /* Power as a phone's: locking puts the screen out, and Power's
+         * press unlocks and lights it, neither with a splash. The last
+         * button is a bare release: the unlocking press's own release
+         * then follows no Power to lock again, and a screen change while
+         * locked eats no press (action_poll_button()). On a dark screen
+         * Power only lights it (button.c) */
+#ifndef BOOTLOADER
+        skin_request_update_locked(last->keys_locked);
+#endif
+        if (last->keys_locked)
+            backlight_off();
+        else
+            action_handle_backlight(true, false);
+        cur->button = BUTTON_REL;
+        cur->action = ACTION_REDRAW;
+        button_clear_queue();
+        return;
+#else
         notify_user = true;
+#endif
     }
 #if (BUTTON_REMOTE != 0)/* Allow remote actions through */
     else if (has_flag(cur->button, BUTTON_REMOTE))
@@ -1291,6 +1319,9 @@ int get_action(int context, int timeout)
 {
     action_cur_t current;
     init_act_cur(&current, context, timeout, NULL);
+#ifdef HAVE_TOUCH_GESTURES
+    transition_unpull();        /* a pull the last action gave is past */
+#endif
 
     int action = get_action_worker(&action_last, &current);
 
@@ -1299,6 +1330,11 @@ int get_action(int context, int timeout)
     {
         action = sb_touch_to_button(context);
     }
+#endif
+#ifdef HAVE_TOUCH_GESTURES
+    /* input: a Home or Now Playing asked for that none took is moot */
+    if (action != ACTION_NONE && action != ACTION_REDRAW && !IS_SYSEVENT(action))
+        transition_ask_done();
 #endif
 
     action = do_backlight(&action_last, &current, action);

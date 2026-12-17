@@ -66,7 +66,7 @@ static sbr_info s_sbr[MAX_SYNTAX_ELEMENTS];
 #else /* FAAD_SBR_LOWMEM */
 /* MAX_SYNTAX_ELEMENTS is 1 */
 static sbr_info *s_sbr;
-static qmfs_info *s_qmfs;
+static real_t *s_qmfs_v; /* both channels' synthesis history */
 #endif
 #ifdef SBR_LOW_POWER
 static real_t deg[64] MEM_ALIGN_ATTR;
@@ -82,13 +82,19 @@ static void sbr_save_matrix(sbr_info *sbr, uint8_t ch);
 uint8_t sbr_reserve(uint8_t sbr)
 {
     s_sbr = NULL;
-    s_qmfs = NULL;
+    s_qmfs_v = NULL;
     if (!sbr)
         return 0;
     s_sbr = (sbr_info*)faad_malloc(sizeof(sbr_info));
-    s_qmfs = (qmfs_info*)faad_malloc(2*sizeof(qmfs_info));
-    return s_sbr == NULL || s_qmfs == NULL;
+    /* apart from sbr_info: smaller blocks fit the heaps */
+    s_qmfs_v = (real_t*)faad_malloc(2*QMFS_V_SIZE*sizeof(real_t));
+    return s_sbr == NULL || s_qmfs_v == NULL;
 }
+
+/* the QMF matrix of the channel being processed (sbr_channel()) */
+#define SBR_XSBR(sbr, ch) sbr_frame_matrix()
+#else
+#define SBR_XSBR(sbr, ch) ((sbr)->Xsbr[ch])
 #endif
 
 
@@ -104,12 +110,12 @@ sbr_info *sbrDecodeInit(uint16_t framelength, uint8_t id_aac, uint8_t id_ele,
     /* Allocate sbr_info. */
 #if defined(FAAD_SBR_LOWMEM)
     (void)id_ele;
-    if ((s_sbr == NULL || s_qmfs == NULL) && sbr_reserve(1))
+    if ((s_sbr == NULL || s_qmfs_v == NULL) && sbr_reserve(1))
         return NULL;
     sbr_info *sbr = s_sbr;
-    qmfs_info *qmfs = s_qmfs;
+    real_t *qmfs_v = s_qmfs_v;
     s_sbr = NULL;   /* used: a later init allocates anew */
-    s_qmfs = NULL;
+    s_qmfs_v = NULL;
 #elif defined(FAAD_STATIC_ALLOC)
     sbr_info *sbr = &s_sbr[id_ele];
 #else
@@ -130,9 +136,8 @@ sbr_info *sbrDecodeInit(uint16_t framelength, uint8_t id_aac, uint8_t id_ele,
     
     /* Allocate XLR temporary variable. Use static allocation if either 
      * FAAD_STATIC_ALLOC is set or XLR fits to IRAM. */
-#if defined(FAAD_SBR_LOWMEM)
-    sbr->qmfs = qmfs;
-#elif defined(FAAD_STATIC_ALLOC) || defined(HAVE_FAAD_XLR_IN_IRAM)
+#ifndef FAAD_SBR_LOWMEM /* no XLR: synthesis reads the QMF matrix */
+#if defined(FAAD_STATIC_ALLOC) || defined(HAVE_FAAD_XLR_IN_IRAM)
     p_XLR  = &s_XLR;
 #else
     p_XLR  = (XLR_t*)faad_malloc(sizeof(XLR_t));
@@ -142,7 +147,6 @@ sbr_info *sbrDecodeInit(uint16_t framelength, uint8_t id_aac, uint8_t id_ele,
         return NULL;
     }
 #endif
-#ifndef FAAD_SBR_LOWMEM
     memset(p_XLR, 0, sizeof(XLR_t));
 #endif
 
@@ -193,6 +197,16 @@ sbr_info *sbrDecodeInit(uint16_t framelength, uint8_t id_aac, uint8_t id_ele,
 
     memset(sbr->qmfa, 0, 2*sizeof(qmfa_info));
     memset(sbr->qmfs, 0, 2*sizeof(qmfs_info));
+#ifdef FAAD_SBR_LOWMEM
+    sbr->qmfs[0].v = qmfs_v;
+    sbr->qmfs[1].v = qmfs_v + QMFS_V_SIZE;
+    memset(qmfs_v, 0, 2*QMFS_V_SIZE*sizeof(real_t));
+#else
+    sbr->qmfs[0].v = faad_qmfs_v[0];
+    sbr->qmfs[1].v = faad_qmfs_v[1];
+    memset(faad_qmfs_v[0], 0, QMFS_V_SIZE*sizeof(real_t));
+    memset(faad_qmfs_v[1], 0, QMFS_V_SIZE*sizeof(real_t));
+#endif
 
 #ifdef FAAD_SBR_LOWMEM
     /* Xsbr_prev cleared with sbr */
@@ -255,24 +269,31 @@ static void sbr_save_matrix(sbr_info *sbr, uint8_t ch)
     {
         memmove(sbr->Xsbr[ch][i], sbr->Xsbr[ch][i+sbr->numTimeSlotsRate], 64 * sizeof(qmf_t));
     }
-    for (i = sbr->tHFGen; i < MAX_NTSRHFG; i++)
+    /* bands 0-31 of the next numTimeSlotsRate slots are written by the
+     * next frame's analysis before anything reads them */
+    for (i = sbr->tHFGen; i < sbr->tHFGen + sbr->numTimeSlotsRate; i++)
+    {
+        memset(sbr->Xsbr[ch][i] + 32, 0, 32 * sizeof(qmf_t));
+    }
+    for (; i < MAX_NTSRHFG; i++)
     {
         memset(sbr->Xsbr[ch][i], 0, 64 * sizeof(qmf_t));
     }
 #endif
 }
 
+/* Analysis, HF generation and adjustment for one channel.  The slots'
+ * subbands for synthesis are left in sbr->Xsbr[ch] from row tHFAdj, with
+ * nb[l] (if nb is not NULL) the number of bands of slot l synthesis is to
+ * take, the rest being zero.  If X is not NULL they are also copied there,
+ * with the bands above nb[l] cleared (FAAD_SBR_LOWMEM: X is that matrix
+ * from row tHFAdj, the bands are cleared in place). */
 static void sbr_process_channel(sbr_info *sbr, real_t *channel_buf, qmf_t X[MAX_NTSR][64],
-                                uint8_t ch, uint8_t dont_process,
+                                uint8_t *nb, uint8_t ch, uint8_t dont_process,
                                 const uint8_t downSampledSBR)
 {
     int16_t k, l;
-#ifdef FAAD_SBR_LOWMEM
-    /* X is Xsbr + tHFAdj: the band limits below are applied in place */
-    qmf_t (*Xsbr)[64] = sbr_frame_matrix();
-#else
-    qmf_t (*Xsbr)[64] = sbr->Xsbr[ch];
-#endif
+    qmf_t (*Xsbr)[64] = SBR_XSBR(sbr, ch);
 
     (void)downSampledSBR;
 #ifdef DRM
@@ -337,25 +358,40 @@ static void sbr_process_channel(sbr_info *sbr, real_t *channel_buf, qmf_t X[MAX_
 #endif
     }
 
+#ifndef SBR_LOW_POWER
+    for (l = 0; l < sbr->numTimeSlotsRate; l++)
+    {
+        if ((sbr->just_seeked != 0) || dont_process)
+            k = 32;
+        else if (l < sbr->t_E[ch][0])
+            k = sbr->kx_prev + max(sbr->bsco_prev, sbr->M_prev);
+        else
+            k = sbr->kx + max(sbr->bsco, sbr->M);
+        if (k > 64)
+            k = 64;
+        if (nb)
+            nb[l] = k;
+        if (X)
+        {
+#ifndef FAAD_SBR_LOWMEM
+            memcpy(X[l], Xsbr[l + sbr->tHFAdj], k * sizeof(qmf_t));
+#endif
+            memset(X[l] + k, 0, (64 - k) * sizeof(qmf_t));
+        }
+    }
+#else
+    (void)nb;
     if ((sbr->just_seeked != 0) || dont_process)
     {
         for (l = 0; l < sbr->numTimeSlotsRate; l++)
         {
-#ifndef FAAD_SBR_LOWMEM
             for (k = 0; k < 32; k++)
             {
                 QMF_RE(X[l][k]) = QMF_RE(Xsbr[l + sbr->tHFAdj][k]);
-#ifndef SBR_LOW_POWER
-                QMF_IM(X[l][k]) = QMF_IM(Xsbr[l + sbr->tHFAdj][k]);
-#endif
             }
-#endif
             for (k = 32; k < 64; k++)
             {
                 QMF_RE(X[l][k]) = 0;
-#ifndef SBR_LOW_POWER
-                QMF_IM(X[l][k]) = 0;
-#endif
             }
         }
     } else {
@@ -374,30 +410,6 @@ static void sbr_process_channel(sbr_info *sbr, real_t *channel_buf, qmf_t X[MAX_
                 bsco_band = sbr->bsco;
             }
 
-#if defined(FAAD_SBR_LOWMEM)
-            (void)Xsbr;
-            for (k = max(kx_band + bsco_band, kx_band + M_band); k < 64; k++)
-            {
-                QMF_RE(X[l][k]) = 0;
-                QMF_IM(X[l][k]) = 0;
-            }
-#elif !defined(SBR_LOW_POWER)
-            for (k = 0; k < kx_band + bsco_band; k++)
-            {
-                QMF_RE(X[l][k]) = QMF_RE(Xsbr[l + sbr->tHFAdj][k]);
-                QMF_IM(X[l][k]) = QMF_IM(Xsbr[l + sbr->tHFAdj][k]);
-            }
-            for (k = kx_band + bsco_band; k < kx_band + M_band; k++)
-            {
-                QMF_RE(X[l][k]) = QMF_RE(Xsbr[l + sbr->tHFAdj][k]);
-                QMF_IM(X[l][k]) = QMF_IM(Xsbr[l + sbr->tHFAdj][k]);
-            }
-            for (k = max(kx_band + bsco_band, kx_band + M_band); k < 64; k++)
-            {
-                QMF_RE(X[l][k]) = 0;
-                QMF_IM(X[l][k]) = 0;
-            }
-#else
             for (k = 0; k < kx_band + bsco_band; k++)
             {
                 QMF_RE(X[l][k]) = QMF_RE(Xsbr[l + sbr->tHFAdj][k]);
@@ -412,14 +424,43 @@ static void sbr_process_channel(sbr_info *sbr, real_t *channel_buf, qmf_t X[MAX_
             }
             QMF_RE(X[l][kx_band - 1 + bsco_band]) +=
                 QMF_RE(Xsbr[l + sbr->tHFAdj][kx_band - 1 + bsco_band]);
-#endif
         }
     }
+#endif
+}
+
+/* One channel's SBR, from analysis to synthesis.  The full-rate
+ * synthesis reads the subbands from sbr->Xsbr itself; otherwise they are
+ * copied to X first. */
+static void sbr_process_and_synthesise(sbr_info *sbr, real_t *channel_buf,
+                                       qmf_t X[MAX_NTSR][64], uint8_t ch,
+                                       uint8_t dont_process,
+                                       const uint8_t downSampledSBR)
+{
+#ifndef SBR_LOW_POWER
+    if (!downSampledSBR)
+    {
+        uint8_t nb[MAX_NTSR];
+
+        sbr_process_channel(sbr, channel_buf, NULL, nb, ch, dont_process,
+                            downSampledSBR);
+        sbr_qmf_synthesis_64(sbr, &sbr->qmfs[ch],
+                             SBR_XSBR(sbr, ch) + sbr->tHFAdj, nb, channel_buf);
+        return;
+    }
+#endif
+    sbr_process_channel(sbr, channel_buf, X, NULL, ch, dont_process,
+                        downSampledSBR);
+    if (downSampledSBR)
+        sbr_qmf_synthesis_32(sbr, &sbr->qmfs[ch], X, channel_buf);
+    else
+        sbr_qmf_synthesis_64(sbr, &sbr->qmfs[ch], X, NULL, channel_buf);
 }
 
 #ifdef FAAD_SBR_LOWMEM
 /* One channel of a frame in the shared matrix: its last slots from the
- * previous frame, analysis, HF generation and adjustment, synthesis */
+ * previous frame, analysis to synthesis (all of which read the matrix in
+ * place: X is the matrix itself), its last slots kept */
 static void sbr_channel(sbr_info *sbr, real_t *channel_buf, uint8_t ch,
                         uint8_t dont_process, const uint8_t downSampledSBR)
 {
@@ -428,12 +469,8 @@ static void sbr_channel(sbr_info *sbr, real_t *channel_buf, uint8_t ch,
     memcpy(Xsbr, sbr->Xsbr_prev[ch], sizeof(sbr->Xsbr_prev[ch]));
     memset(Xsbr[sbr->tHFGen], 0, (MAX_NTSRHFG - sbr->tHFGen) * sizeof(*Xsbr));
 
-    sbr_process_channel(sbr, channel_buf, Xsbr + sbr->tHFAdj, ch,
-                        dont_process, downSampledSBR);
-    if (downSampledSBR)
-        sbr_qmf_synthesis_32(sbr, &sbr->qmfs[ch], Xsbr + sbr->tHFAdj, channel_buf);
-    else
-        sbr_qmf_synthesis_64(sbr, &sbr->qmfs[ch], Xsbr + sbr->tHFAdj, channel_buf);
+    sbr_process_and_synthesise(sbr, channel_buf, Xsbr + sbr->tHFAdj, ch,
+                               dont_process, downSampledSBR);
 
     sbr_save_matrix(sbr, ch);
 }
@@ -473,23 +510,10 @@ uint8_t sbrDecodeCoupleFrame(sbr_info *sbr, real_t *left_chan, real_t *right_cha
     sbr_channel(sbr, left_chan, 0, dont_process, downSampledSBR);
     sbr_channel(sbr, right_chan, 1, dont_process, downSampledSBR);
 #else
-    sbr_process_channel(sbr, left_chan, p_XLR->X_L, 0, dont_process, downSampledSBR);
-    /* subband synthesis */
-    if (downSampledSBR)
-    {
-        sbr_qmf_synthesis_32(sbr, &sbr->qmfs[0], p_XLR->X_L, left_chan);
-    } else {
-        sbr_qmf_synthesis_64(sbr, &sbr->qmfs[0], p_XLR->X_L, left_chan);
-    }
-
-    sbr_process_channel(sbr, right_chan, p_XLR->X_R, 1, dont_process, downSampledSBR);
-    /* subband synthesis */
-    if (downSampledSBR)
-    {
-        sbr_qmf_synthesis_32(sbr, &sbr->qmfs[1], p_XLR->X_R, right_chan);
-    } else {
-        sbr_qmf_synthesis_64(sbr, &sbr->qmfs[1], p_XLR->X_R, right_chan);
-    }
+    sbr_process_and_synthesise(sbr, left_chan, p_XLR->X_L, 0, dont_process,
+                               downSampledSBR);
+    sbr_process_and_synthesise(sbr, right_chan, p_XLR->X_R, 1, dont_process,
+                               downSampledSBR);
 #endif
 
     if (sbr->bs_header_flag)
@@ -561,14 +585,8 @@ uint8_t sbrDecodeSingleFrame(sbr_info *sbr, real_t *channel,
 #ifdef FAAD_SBR_LOWMEM
     sbr_channel(sbr, channel, 0, dont_process, downSampledSBR);
 #else
-    sbr_process_channel(sbr, channel, p_XLR->X_L, 0, dont_process, downSampledSBR);
-    /* subband synthesis */
-    if (downSampledSBR)
-    {
-        sbr_qmf_synthesis_32(sbr, &sbr->qmfs[0], p_XLR->X_L, channel);
-    } else {
-        sbr_qmf_synthesis_64(sbr, &sbr->qmfs[0], p_XLR->X_L, channel);
-    }
+    sbr_process_and_synthesise(sbr, channel, p_XLR->X_L, 0, dont_process,
+                               downSampledSBR);
 #endif
 
     if (sbr->bs_header_flag)
@@ -635,7 +653,8 @@ uint8_t sbrDecodeSingleFramePS(sbr_info *sbr, real_t *left_channel, real_t *righ
         sbr->just_seeked = 0;
     }
 
-    sbr_process_channel(sbr, left_channel, p_XLR->X_L, 0, dont_process, downSampledSBR);
+    sbr_process_channel(sbr, left_channel, p_XLR->X_L, NULL, 0, dont_process,
+                        downSampledSBR);
 
     /* copy some extra data for PS */
     for (l = 32; l < 38; l++)
@@ -667,8 +686,10 @@ uint8_t sbrDecodeSingleFramePS(sbr_info *sbr, real_t *left_channel, real_t *righ
         sbr_qmf_synthesis_32(sbr, &sbr->qmfs[0], p_XLR->X_L, left_channel);
         sbr_qmf_synthesis_32(sbr, &sbr->qmfs[1], p_XLR->X_R, right_channel);
     } else {
-        sbr_qmf_synthesis_64(sbr, &sbr->qmfs[0], p_XLR->X_L, left_channel);
-        sbr_qmf_synthesis_64(sbr, &sbr->qmfs[1], p_XLR->X_R, right_channel);
+        sbr_qmf_synthesis_64(sbr, &sbr->qmfs[0], p_XLR->X_L, NULL,
+                             left_channel);
+        sbr_qmf_synthesis_64(sbr, &sbr->qmfs[1], p_XLR->X_R, NULL,
+                             right_channel);
     }
 
     if (sbr->bs_header_flag)

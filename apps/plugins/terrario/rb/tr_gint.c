@@ -345,6 +345,13 @@ void dsubimage(int x, int y, bopti_image_t *img, int left, int top, int w, int h
 /* ------------------------------------------------------------- keys -- */
 
 #define DIRS (BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)
+#ifdef TS17_LARK
+/* The TS17 can't hold SELECT with a direction (one ladder reads one key):
+ * vol+, which it can, makes SELECT's chords there */
+#define SEL_KEYS (BUTTON_SELECT | BUTTON_VOL_UP)
+#else
+#define SEL_KEYS BUTTON_SELECT
+#endif
 
 bool tr_usb;
 
@@ -394,7 +401,8 @@ void tr_input_reset(void)
 /* Gameplay events. Called once per frame: LEFT/RIGHT walk, UP jumps, a DOWN
  * tap opens the game menu (inventory, crafting) and a held DOWN drops through platforms; SELECT
  * uses the held item (and interacts on press), SELECT+direction moves the
- * cursor. Holding SELECT+UP for 1000 ms opens the pause menu. */
+ * cursor. Holding SELECT+UP for 1000 ms opens the pause menu (on the TS17
+ * vol+ makes the chords and a tap of on/off opens it). */
 void tr_input_frame(void)
 {
   int ev;
@@ -426,18 +434,18 @@ void tr_input_frame(void)
       {
         if (rel)
         {
-          if (!in.down_rep && !in.down_chord && !(in.held & BUTTON_SELECT))
+          if (!in.down_rep && !in.down_chord && !(in.held & SEL_KEYS))
             post(KEYEV_DOWN, KEY_OPTN);
           in.down_rep = in.down_chord = false;
         }
         else if (rep)
           in.down_rep = true;
-        else if (in.held & BUTTON_SELECT)
+        else if (in.held & SEL_KEYS)
           in.down_chord = true;
       }
       if (!rel && !rep)
       {
-        if (b == BUTTON_UP && !(in.held & BUTTON_SELECT))
+        if (b == BUTTON_UP && !(in.held & SEL_KEYS))
           post(KEYEV_DOWN, KEY_8);
         if (b == BUTTON_SELECT)
           post(KEYEV_DOWN, KEY_9);
@@ -450,15 +458,25 @@ void tr_input_frame(void)
     if (rb->default_event_handler(ev) == SYS_USB_CONNECTED)
       tr_usb = true;
   }
-  in.held = rb->button_status() & (DIRS | BUTTON_SELECT);
+  in.held = rb->button_status() & (DIRS | SEL_KEYS);
 #ifdef HAVE_BLUETOOTH_HID
   in.pad = rb->button_status() & BUTTON_PAD_ALL;
 #endif
-  if ((in.held & (BUTTON_SELECT | BUTTON_UP)) == (BUTTON_SELECT | BUTTON_UP))
+#ifdef TS17_LARK
+  /* Ring chords can't be pressed on the TS17: a tap of on/off opens the
+   * menu */
+#define MENU_KEYS BUTTON_POWER
+#define MENU_TICKS 0
+  in.held |= rb->button_status() & BUTTON_POWER;
+#else
+#define MENU_KEYS (BUTTON_SELECT | BUTTON_UP)
+#define MENU_TICKS PAUSE_TICKS
+#endif
+  if ((in.held & MENU_KEYS) == MENU_KEYS)
   {
     if (!in.pause_start)
       in.pause_start = *rb->current_tick;
-    else if (TIME_AFTER(*rb->current_tick, in.pause_start + PAUSE_TICKS))
+    else if (TIME_AFTER(*rb->current_tick, in.pause_start + MENU_TICKS))
     {
       in.pause_start = 0;
       post(KEYEV_DOWN, KEY_MENU);
@@ -482,7 +500,7 @@ key_event_t pollevent(void)
 
 bool keydown(int key)
 {
-  bool sel = in.held & BUTTON_SELECT;
+  bool sel = in.held & SEL_KEYS;
 #ifdef HAVE_BLUETOOTH_HID
   /* L1 is SELECT's chord: the d-pad aims the cursor; A holds the item, B jumps */
   if (in.pad & BUTTON_PAD_L1)
@@ -528,7 +546,8 @@ bool keydown_all(int key, ...)
 }
 
 /* Blocking UI input: arrows move, SELECT tap = EXE, SELECT+UP = F2,
- * SELECT+LEFT/RIGHT = F5/F6 (previous/next tab), SELECT+DOWN = EXIT. */
+ * SELECT+LEFT/RIGHT = F5/F6 (previous/next tab), SELECT+DOWN = EXIT (on the
+ * TS17 vol+ makes the chords and a tap of on/off is EXIT). */
 key_event_t getkey_opt(int opts, volatile int *timeout)
 {
   static bool sel;
@@ -565,6 +584,21 @@ key_event_t getkey_opt(int opts, volatile int *timeout)
     unsigned dir = b & DIRS;
     bool one_dir = dir == BUTTON_UP || dir == BUTTON_DOWN
                    || dir == BUTTON_LEFT || dir == BUTTON_RIGHT;
+#ifdef TS17_LARK
+    /* a tap of on/off leaves, on its release (held into play, it would open
+     * the pause menu there); vol+ with a direction is SELECT's chord */
+    if (b == BUTTON_POWER && rel)
+    {
+      k.key = KEY_EXIT;
+      return k;
+    }
+    if (b == (BUTTON_VOL_UP | dir) && one_dir && !rel && !rep)
+    {
+      k.key = dir == BUTTON_UP ? KEY_F2 : dir == BUTTON_DOWN ? KEY_EXIT
+              : dir == BUTTON_LEFT ? KEY_F5 : KEY_F6;
+      return k;
+    }
+#endif
     if ((b & BUTTON_SELECT) && !(b & ~(BUTTON_SELECT | DIRS)))
     {
       if (rel)

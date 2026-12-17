@@ -368,10 +368,13 @@
 #   define HK_CUR2STACK      "PLAY..."
 #   define HK_REM2STACK      "RIGHT"
 
-#elif (CONFIG_KEYPAD == ONDAVX747_PAD) || \
-(CONFIG_KEYPAD == ONDAVX777_PAD) || \
+#elif CONFIG_KEYPAD == ONDAVX747_PAD || \
+CONFIG_KEYPAD == ONDAVX777_PAD || \
 CONFIG_KEYPAD == MROBE500_PAD
 #   define SOL_QUIT          BUTTON_POWER
+
+#elif CONFIG_KEYPAD == TS28_PAD
+#   define SOL_QUIT          BUTTON_BACK
 
 #elif CONFIG_KEYPAD == SAMSUNG_YH820_PAD
 #   define SOL_QUIT          BUTTON_REW
@@ -646,25 +649,6 @@ CONFIG_KEYPAD == MROBE500_PAD
 #   define HK_CUR2STACK      "DBL PLAY"
 #   define HK_REM2STACK      "NEXT"
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#   define SOL_QUIT          BUTTON_POWER
-#   define SOL_UP            BUTTON_HOME
-#   define SOL_DOWN          BUTTON_OPTION
-#   define SOL_LEFT          BUTTON_PREV
-#   define SOL_RIGHT         BUTTON_NEXT
-#   define SOL_MOVE_PRE      BUTTON_PLAY
-#   define SOL_MOVE          (BUTTON_PLAY | BUTTON_REL)
-#   define SOL_DRAW          (BUTTON_POWER | BUTTON_REPEAT)
-#   define SOL_REM2CUR       BUTTON_VOL_DOWN
-#   define SOL_CUR2STACK_PRE BUTTON_PLAY
-#   define SOL_CUR2STACK     (BUTTON_PLAY | BUTTON_REPEAT)
-#   define SOL_REM2STACK     BUTTON_VOL_UP
-#   define HK_MOVE           "PLAY"
-#   define HK_DRAW           "DBL HOME"
-#   define HK_REM2CUR        "PREV"
-#   define HK_CUR2STACK      "DBL PLAY"
-#   define HK_REM2STACK      "NEXT"
-
 #elif CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD
 #   define SOL_QUIT          BUTTON_POWER
 #   define SOL_UP            BUTTON_PREV
@@ -806,15 +790,43 @@ CONFIG_KEYPAD == MROBE500_PAD
 #   define SOL_RIGHT        BUTTON_RIGHT
 #   define SOL_MOVE_PRE     BUTTON_SELECT
 #   define SOL_MOVE         (BUTTON_SELECT | BUTTON_REL)
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so no ring chord can be
+ * pressed there: vol+ (which can be held with a ring key) takes SELECT's
+ * place in chords and a tap of on/off is pause/menu. */
+#   define SOL_DRAW         (BUTTON_VOL_UP | BUTTON_DOWN)
+#   define SOL_REM2CUR      (BUTTON_VOL_UP | BUTTON_LEFT)
+#   define SOL_CUR2STACK    (BUTTON_VOL_UP | BUTTON_UP)
+#   define SOL_REM2STACK    (BUTTON_VOL_UP | BUTTON_RIGHT)
+#else
 #   define SOL_DRAW         (BUTTON_SELECT | BUTTON_DOWN)
 #   define SOL_REM2CUR      (BUTTON_SELECT | BUTTON_LEFT)
 #   define SOL_CUR2STACK    (BUTTON_SELECT | BUTTON_UP)
 #   define SOL_REM2STACK    (BUTTON_SELECT | BUTTON_RIGHT)
+#endif
 #   define HK_MOVE          "SELECT release"
 #   define HK_DRAW          "SELECT+DOWN"
 #   define HK_REM2CUR       "SELECT+LEFT"
 #   define HK_CUR2STACK     "SELECT+UP"
 #   define HK_REM2STACK     "SELECT+RIGHT"
+
+#elif (CONFIG_KEYPAD == PSP_PAD)
+#   define SOL_QUIT         BUTTON_BACK
+#   define SOL_UP           BUTTON_UP
+#   define SOL_DOWN         BUTTON_DOWN
+#   define SOL_LEFT         BUTTON_LEFT
+#   define SOL_RIGHT        BUTTON_RIGHT
+#   define SOL_MOVE_PRE     BUTTON_SELECT
+#   define SOL_MOVE         (BUTTON_SELECT | BUTTON_REL)
+#   define SOL_DRAW         BUTTON_MENU
+#   define SOL_REM2CUR      (BUTTON_USER | BUTTON_REPEAT)
+#   define SOL_CUR2STACK    (BUTTON_SELECT | BUTTON_REPEAT)
+#   define SOL_REM2STACK    BUTTON_POWER
+#   define HK_MOVE         "Cross"
+#   define HK_DRAW         "Square"
+#   define HK_REM2CUR      "Long Triangle"
+#   define HK_CUR2STACK    "Long Cross.."
+#   define HK_REM2STACK    "Start"
 
 #else
 #error No keymap defined!
@@ -1750,7 +1762,7 @@ static int solitaire( int skipmenu )
     int c,h,prevcard;
     int biggest_col_length;
 
-    rb->srand( *rb->current_tick );
+
     if( skipmenu != SOLITAIRE_QUIT )
     {
         switch( solitaire_menu(false) )

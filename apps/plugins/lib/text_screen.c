@@ -21,8 +21,17 @@
 #include "lib/display_text.h"
 #include "lib/text_screen.h"
 
+#if CONFIG_KEYPAD == TS28_PAD
+/* 240x320 at ~160 dpi: the system font is too small to read, and the
+ * touch players' texts are longer */
+#define TEXT_SCREEN_FONT  FONT_UI
+#define TEXT_SCREEN_CHARS 512
+#define TEXT_SCREEN_WORDS 128
+#else
+#define TEXT_SCREEN_FONT  FONT_SYSFIXED  /* a full screen of text fits */
 #define TEXT_SCREEN_CHARS 256
 #define TEXT_SCREEN_WORDS 64
+#endif
 
 /* Draws TEXT; with WAIT_ANY, waits for a key. True if USB was connected */
 static bool show(const char *text, bool wait_any)
@@ -48,7 +57,7 @@ static bool show(const char *text, bool wait_any)
         }
     }
 
-    rb->lcd_setfont(FONT_SYSFIXED);   /* a full screen of text fits */
+    rb->lcd_setfont(TEXT_SCREEN_FONT);
     usb = display_text(n, words, NULL, NULL, wait_any);
     rb->lcd_setfont(FONT_UI);
     return usb;

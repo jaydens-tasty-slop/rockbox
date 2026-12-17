@@ -338,12 +338,20 @@ static unsigned phys_keys(void)
  * also the power key (held ~1 s powers off), hence a chord and not a hold. */
 static unsigned menu_want(void)
 {
+#ifdef TS17_LARK
+    return BUTTON_POWER;
+#else
     return ab_game.menu_keys ? ab_game.menu_keys : AB_P_SELECT | AB_P_UP;
+#endif
 }
 
 static unsigned menu_time(void)
 {
+#ifdef TS17_LARK
+    return 0;
+#else
     return ab_game.menu_ms ? ab_game.menu_ms : 500;
+#endif
 }
 
 static void menu_check(unsigned s)
@@ -375,6 +383,18 @@ uint8_t ab_buttons(void)
     unsigned s = phys_keys();
     uint8_t out = 0;
     unsigned used = 0;
+#ifdef TS17_LARK
+    /* The TS17's ring and centre share one ladder, so no chord of them can
+     * be pressed: A is vol+ (it can be held with a ring key), B is the
+     * centre, and a tap of on/off opens the menu. The game's rules see the
+     * ring alone. */
+    unsigned raw = rb->button_status();
+    s &= ~(BUTTON_SELECT | AB_P_LONG | AB_P_TAP);
+    if (raw & BUTTON_VOL_UP)
+        out |= AB_B_A;
+    if (raw & BUTTON_SELECT)
+        out |= AB_B_B;
+#endif
     const struct ab_rule *keys = ab_game.keys ? ab_game.keys : default_keys;
     const struct ab_rule *r;
     /* A rule on SELECT alone that is a prefix of a SELECT chord waits a
@@ -431,7 +451,12 @@ next:   ;
 
 static void draw_background(void)
 {
+#ifdef TS17_LARK
+    /* The per-game hints name Select chords the TS17 can't press. */
+    hint_strip_draw("Vol+=A  Ctr=B|On/off=menu", OFFSET_Y + SCREEN_H);
+#else
     hint_strip_draw(ab_game.hint, OFFSET_Y + SCREEN_H);
+#endif
     rb->lcd_update();
 }
 
@@ -560,6 +585,15 @@ static const char *const layer_credits[] = {
     NULL
 };
 
+#ifdef TS17_LARK
+/* The game's help below names Select chords the TS17 can't press. */
+static const char *const ts17_help[] = {
+    "On the TS17: Vol+ is A,", "the centre key is B.",
+    "A tap of on/off opens", "the menu. Ignore the", "Select chords below.", "",
+    NULL
+};
+#endif
+
 static bool show_text(const char *title, const char *const *a,
                       const char *const *b)
 {
@@ -659,7 +693,11 @@ static void game_menu(bool resume)
             settings_menu();
             break;
         case 2:
+#ifdef TS17_LARK
+            if (show_text("Help", ts17_help, ab_game.help))
+#else
             if (show_text("Help", ab_game.help, NULL))
+#endif
                 exit(PLUGIN_USB_CONNECTED);
             break;
         case 3:

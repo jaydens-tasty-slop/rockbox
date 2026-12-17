@@ -44,6 +44,8 @@
 #endif
 #endif
 
+/* Built for a player with inputs or a speaker (SOURCES): the inputs */
+#if INPUT_SRC_CAPS != 0
 #if ((CONFIG_PLATFORM & PLATFORM_NATIVE) || defined(SAMSUNG_YPR0) || defined(SAMSUNG_YPR1) \
     || (defined(SONY_NWZ_LINUX) && !defined(SIMULATOR)))
 
@@ -164,6 +166,7 @@ int audio_get_spdif_sample_rate(void)
 #endif /* HAVE_SPDIF_IN */
 
 #endif /* PLATFORM_NATIVE */
+#endif /* INPUT_SRC_CAPS != 0 */
 
 #ifdef HAVE_SPEAKER
 void audio_enable_speaker(int mode)

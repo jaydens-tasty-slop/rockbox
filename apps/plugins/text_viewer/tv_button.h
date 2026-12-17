@@ -287,6 +287,15 @@
 #define TV_MENU BUTTON_MENU
 #define TV_BOOKMARK (BUTTON_RIGHT|BUTTON_POWER)
 
+/* TS28 keys: Back as in the menus, its release leaves, held it is Home
+ * (the TS28 has HAVE_TOUCH_GESTURES) */
+#elif CONFIG_KEYPAD == TS28_PAD
+#define TV_QUIT         (BUTTON_BACK|BUTTON_REL)
+#define TV_HOME         (BUTTON_BACK|BUTTON_REPEAT)
+#define TV_HOME_PRE     BUTTON_BACK
+#define TV_MENU BUTTON_MENU
+#define TV_BOOKMARK (BUTTON_RIGHT|BUTTON_BACK)
+
 /* Onda VX777 keys */
 #elif CONFIG_KEYPAD == ONDAVX777_PAD
 #define TV_QUIT BUTTON_POWER
@@ -498,18 +507,6 @@
 #define TV_LINE_DOWN    BUTTON_OPTION
 #define TV_BOOKMARK     (BUTTON_OPTION | BUTTON_PLAY)
 
-#elif CONFIG_KEYPAD == FIIO_M3K_LINUX_PAD
-#define TV_QUIT         BUTTON_POWER
-#define TV_SCROLL_UP    BUTTON_VOL_UP
-#define TV_SCROLL_DOWN  BUTTON_VOL_DOWN
-#define TV_SCREEN_LEFT  BUTTON_PREV
-#define TV_SCREEN_RIGHT BUTTON_NEXT
-#define TV_MENU         BUTTON_PLAY
-#define TV_AUTOSCROLL   (BUTTON_POWER | BUTTON_HOME)
-#define TV_LINE_UP      BUTTON_HOME
-#define TV_LINE_DOWN    BUTTON_OPTION
-#define TV_BOOKMARK     (BUTTON_OPTION | BUTTON_PLAY)
-
 #elif CONFIG_KEYPAD == EROSQ_PAD
 #define TV_MENU         BUTTON_MENU
 #define TV_SCROLL_UP    BUTTON_SCROLL_BACK
@@ -615,8 +612,26 @@
 #define TV_SCREEN_RIGHT BUTTON_RIGHT
 #define TV_MENU_PRE     BUTTON_SELECT
 #define TV_MENU         (BUTTON_SELECT | BUTTON_REL)
+#ifdef TS17_LARK
+/* The TS17's ring and centre share one ladder, so no ring chord can be
+ * pressed there: vol+ (which can be held with a ring key) takes SELECT's
+ * place in chords and a tap of on/off is pause/menu. */
+#define TV_AUTOSCROLL   (BUTTON_VOL_UP | BUTTON_DOWN)
+#define TV_BOOKMARK     (BUTTON_VOL_UP | BUTTON_UP)
+#else
 #define TV_AUTOSCROLL   (BUTTON_SELECT | BUTTON_DOWN)
 #define TV_BOOKMARK     (BUTTON_SELECT | BUTTON_UP)
+#endif
+
+#elif CONFIG_KEYPAD == PSP_PAD
+#define TV_QUIT         BUTTON_BACK
+#define TV_SCROLL_UP    BUTTON_UP
+#define TV_SCROLL_DOWN  BUTTON_DOWN
+#define TV_SCREEN_LEFT  BUTTON_LEFT
+#define TV_SCREEN_RIGHT BUTTON_RIGHT
+#define TV_MENU         BUTTON_MENU
+#define TV_AUTOSCROLL   BUTTON_USER
+#define TV_BOOKMARK     BUTTON_SELECT
 
 #else
 #error No keymap defined!

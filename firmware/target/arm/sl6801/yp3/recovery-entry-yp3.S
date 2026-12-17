@@ -113,13 +113,20 @@ yp3_early_recovery_entry:
  b.w yp3_stock_stub_xip_setup
 early_arm_refused:
  /* Arming failed. If no PMU write can have landed, return 0 to the loader
-  * like the context checks do; otherwise the reason flags may be half set,
-  * so reset instead. */
+  * like the context checks do (release builds boot instead, below);
+  * otherwise the reason flags may be half set, so reset instead. */
  ldr r0,[sp,#OUT_WRITE_TRIED]
  cbnz r0,early_partial_restart
  add sp,#OUT_SIZE
  pop {r0,r1,r4-r11,r12,lr}
  mov sp,r0
+#ifdef YP3_WATCHDOG_POWEROFF
+ /* Returned a 0, the stock loader drops into ROM USB, where a release
+  * player must never end up (a PMU state arming doesn't know, e.g. the
+  * RESET one before 403010c6, kept a player there). Boot without the
+  * early watchdog: this run has no hang reset, the next boot arms again. */
+ b.w yp3_stock_stub_xip_setup
+#endif
  movs r0,#0
  msr apsr_nzcvq,r12
  /* Return 0 with IRQs enabled, as the ordinary (non-recovery) refusal
