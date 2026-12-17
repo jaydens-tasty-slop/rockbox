@@ -100,6 +100,10 @@ struct tagcache_stat {
     int  processed_entries;  /* Scanned disk entries so far */
     int  total_entries;      /* Total entries in tagcache */
     int  queue_length;       /* Command queue length */
+#ifdef TAGCACHE_LOWMEM
+    int  commit_found;       /* Entries the last commit had to add */
+    int  commit_kept;        /* Of those, the ones that fit the RAM */
+#endif
 
     //const char *uimessage;   /* Pending error message. Implement soon. */
 };

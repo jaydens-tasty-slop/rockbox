@@ -17793,3 +17793,20 @@
     ui_transitions: "Tiles"
   </voice>
 </phrase>
+<phrase>
+  id: LANG_DATABASE_FULL
+  desc: after a database build that had no RAM for every track: tracks kept, tracks found
+  user: core
+  <source>
+    *: none
+    yp3: "Database full: %d of %d tracks"
+  </source>
+  <dest>
+    *: none
+    yp3: "Database full: %d of %d tracks"
+  </dest>
+  <voice>
+    *: none
+    yp3: "Database full"
+  </voice>
+</phrase>
