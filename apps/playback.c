@@ -1450,6 +1450,10 @@ static void audio_reset_buffer(void)
         if (audiobuf_handle <= 0)
         {
             audiobuf_handle = 0;
+            /* The refusal then stops playback with no buffer, and
+             * pcmbuf_play_stop() wrote through the last ring's pointer
+             * into memory freed or given back since */
+            pcmbuf_forget();
             return;
         }
     }

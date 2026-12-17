@@ -34,6 +34,9 @@ size_t pcmbuf_heap_allocation_size(void);
 #endif
 size_t pcmbuf_allocation_size_reqd(void);
 size_t pcmbuf_init(void *bufend);
+#ifdef TARGET_AUDIO_BUFFER_CAP
+void pcmbuf_forget(void);
+#endif
 
 /* Playback */
 void pcmbuf_play_start(void);

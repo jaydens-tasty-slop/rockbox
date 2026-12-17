@@ -675,6 +675,15 @@ size_t pcmbuf_heap_allocation_size(void)
 }
 #endif
 
+#ifdef TARGET_AUDIO_BUFFER_CAP
+/* The ring's memory is gone (its block freed, no new one): a stop before
+ * the next pcmbuf_init() must not write the first descriptor there */
+void pcmbuf_forget(void)
+{
+    pcmbuf_descriptors = NULL;
+}
+#endif
+
 /* Initialize the PCM buffer. The structure looks like this:
  * ...|---------PCMBUF---------|GUARDBUF|DESCS| */
 size_t pcmbuf_init(void *bufend)
