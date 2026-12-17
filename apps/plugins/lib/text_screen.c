@@ -29,8 +29,9 @@
 #define TEXT_SCREEN_WORDS 128
 #else
 #define TEXT_SCREEN_FONT  FONT_SYSFIXED  /* a full screen of text fits */
-#define TEXT_SCREEN_CHARS 256
-#define TEXT_SCREEN_WORDS 64
+/* a screenful: the YP3-V's welcome is ~260 characters in ~60 words */
+#define TEXT_SCREEN_CHARS 320
+#define TEXT_SCREEN_WORDS 80
 #endif
 
 /* Draws TEXT; with WAIT_ANY, waits for a key. True if USB was connected */
