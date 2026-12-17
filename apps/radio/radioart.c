@@ -175,8 +175,16 @@ static int shrink_callback(int handle, unsigned hints, void* start, size_t old_s
 
     if (wanted_size <= 0)
     {
+#ifdef TARGET_AUDIO_BUFFER_CAP
+        /* buffering's handle list lives in this block: closing its handles
+         * writes their links, so that goes before the block is freed, not
+         * into freed memory after it */
+        buffering_reset(NULL, 0);
+        core_free(handle);
+#else
         core_free(handle);
         buffering_reset(NULL, 0);
+#endif
     }
     else
     {
