@@ -162,8 +162,8 @@ PKG=rockbox-$PLAYER-$VERSION.tar.xz
 if [ "$PLAYER" = yp3 ]; then
     python3 "$MKPKG" yp3 --placer "$SRC/tools/yp3/package.py" --elf "$B/rockbox.elf" \
         --codecs "$B/lib/rbcodec/codecs/xip/codecs.flash" --card "$C" \
-        --version "$VERSION" --title "Rockbox for the YP3, YP3-S and YP3-A" \
-        --boards yp3,yp3-s,yp3-a -o "$OUT/$PKG"
+        --version "$VERSION" --title "Rockbox for the YP3, YP3-S, YP3-A and YP3-V" \
+        --boards yp3,yp3-s,yp3-a,yp3-v -o "$OUT/$PKG"
 else
     # mkpkg checks the image starts with the pinned rescue stub and leaves
     # it out: rockslop writes its own copy once
