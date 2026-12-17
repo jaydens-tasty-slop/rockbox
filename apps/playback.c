@@ -1393,6 +1393,7 @@ static void audio_release_buffer(void)
         buffering_reset(NULL, 0);
     buffer_state = AUDIOBUF_STATE_TRASHED;
     audiobuf_handle = core_free(audiobuf_handle);
+    pcmbuf_forget();
 #ifdef TARGET_ARENA_PCM_SIZE
     arena_ring_place(false);
     codec_extra = NULL;
