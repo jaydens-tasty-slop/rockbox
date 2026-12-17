@@ -2971,6 +2971,18 @@ static int build_index(int index_type, struct tagcache_header *h, int tmpfd)
      */
     lookup = (struct tempbuf_searchidx **)&tempbuf[tempbuf_pos];
     tempbuf_pos += lookup_buffer_depth * sizeof(void **);
+#ifdef TAGCACHE_LOWMEM
+    /* With many entries the index and lookup arrays alone outgrow a small
+     * tempbuf: check before clearing the lookup, which would write past
+     * the buffer's end (the check below comes too late for that) */
+    if ((long)tempbuf_pos + 8 + TAGFILE_ENTRY_AVG_LENGTH * commit_entry_count
+        > (long)tempbuf_size)
+    {
+        logf("Buffer way too small!");
+        close(fd);
+        return 0;
+    }
+#endif
     memset(lookup, 0, lookup_buffer_depth * sizeof(void **));
 
     /* And calculate the remaining data space used mainly for storing
