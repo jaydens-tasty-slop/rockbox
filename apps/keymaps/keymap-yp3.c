@@ -46,10 +46,11 @@ static const struct button_mapping lists[] = {
 #endif
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 };
-/* Now Playing: Up acts on release, so that Select joining it makes a chord
- * (on the TS17, so that holding it can stop). Select + Up goes back to the
- * files and Select + Down stops; a chord ends no tap or hold of Select, whose
- * entries need Select alone before. */
+/* Now Playing: Up acts on release, so that Select joining it makes a chord,
+ * and held it repeats the volume. Select + Up goes back to the files and
+ * Select + Down stops; a chord ends no tap or hold of Select, whose entries
+ * need Select alone before. The TS17's ladder reads one key at a time, so it
+ * has neither chord, and no Stop. */
 static const struct button_mapping wps[] = {
     { ACTION_WPS_PLAY, BUTTON_SELECT|BUTTON_REL, BUTTON_SELECT },
     { ACTION_WPS_CONTEXT, BUTTON_SELECT|BUTTON_REPEAT, BUTTON_SELECT },
@@ -61,11 +62,8 @@ static const struct button_mapping wps[] = {
     { ACTION_WPS_STOPSEEK, BUTTON_RIGHT|BUTTON_REL,
                            BUTTON_RIGHT|BUTTON_REPEAT },
     { ACTION_WPS_VOLUP, BUTTON_UP|BUTTON_REL, BUTTON_UP },
-#ifdef TS17_LARK
-    /* its ladder reads one key at a time: no Select chords */
-    { ACTION_WPS_STOP, BUTTON_UP|BUTTON_REPEAT, BUTTON_UP },
-#else
     { ACTION_WPS_VOLUP, BUTTON_UP|BUTTON_REPEAT, BUTTON_NONE },
+#ifndef TS17_LARK
     { ACTION_WPS_BROWSE, BUTTON_SELECT|BUTTON_UP, BUTTON_NONE },
     { ACTION_WPS_STOP, BUTTON_SELECT|BUTTON_DOWN, BUTTON_NONE },
 #endif
