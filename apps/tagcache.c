@@ -81,6 +81,7 @@
 #include "splash.h"
 #include "action.h"
 #include "audio.h"
+#include "devlog.h"
 #endif
 #include "core_alloc.h"
 #include "crc32.h"
@@ -100,6 +101,13 @@
 #else/*!defined(PLUGIN)*/
 #define USR_CANCEL (tc_stat.commit_delayed == true)
 #endif /*!defined(PLUGIN)*/
+
+/* the commit's sizes and failures, in a dev build's log */
+#if defined(TAGCACHE_LOWMEM) && !defined(PLUGIN)
+#define tc_devlog(...) dev_log(__VA_ARGS__)
+#else
+#define tc_devlog(...) do { } while (0)
+#endif
 /*
  * Define this to support non-native endian tagcache files.
  * Databases are always written in native endian so this is
@@ -2979,6 +2987,11 @@ static int build_index(int index_type, struct tagcache_header *h, int tmpfd)
         > (long)tempbuf_size)
     {
         logf("Buffer way too small!");
+        tc_devlog("db commit: tag %d: %ld entries need %ld B, tempbuf %ld B",
+                  index_type, commit_entry_count,
+                  (long)(tempbuf_pos + 8 +
+                         TAGFILE_ENTRY_AVG_LENGTH * commit_entry_count),
+                  (long)tempbuf_size);
         close(fd);
         return 0;
     }
@@ -3193,6 +3206,9 @@ static int build_index(int index_type, struct tagcache_header *h, int tmpfd)
                 if (error)
                 {
                     logf("insert error");
+                    tc_devlog("db commit: tag %d: tempbuf %ld B full at "
+                            "entry %d of %ld", index_type,
+                            (long)tempbuf_size, i, (long)h->entry_count);
                     goto error_exit;
                 }
             }
@@ -3214,7 +3230,15 @@ static int build_index(int index_type, struct tagcache_header *h, int tmpfd)
 
         i = tempbuf_sort(fd);
         if (i < 0)
+        {
+#ifdef TAGCACHE_LOWMEM
+            /* the tag file was truncated above: this tag failed */
+            tc_devlog("db commit: tag %d: sort out of tempbuf (%ld B)",
+                    index_type, (long)tempbuf_size);
+            error = true;
+#endif
             goto error_exit;
+        }
         logf("sorted %d tags", i);
 
         /**
@@ -3524,6 +3548,8 @@ static bool commit(void)
     }
 
     logf("commit %" PRId32 " entries...", tch.entry_count);
+    tc_devlog("db commit: %ld new entries, tempbuf %ld B",
+            (long)tch.entry_count, (long)tempbuf_size);
 
     /* Mark DB dirty so it will stay disabled if commit fails. */
     current_tcmh.dirty = true;
@@ -3547,6 +3573,7 @@ static bool commit(void)
         {
             close(tmpfd);
             logf("tagcache failed init");
+            tc_devlog("db commit: failed at tag %d (%d)", i, ret);
             if (ret == 0)
                 tc_stat.commit_delayed = true;
 
@@ -3588,6 +3615,7 @@ static bool commit(void)
         close(masterfd);
 
         logf("tagcache committed");
+        tc_devlog("db commit: done, %ld entries", (long)tcmh.tch.entry_count);
         tagcache_commit_finalize();
 
 #if defined(HAVE_TC_RAMCACHE)
