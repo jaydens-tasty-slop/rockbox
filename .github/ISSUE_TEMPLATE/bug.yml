@@ -1,0 +1,52 @@
+name: Bug report
+description: Rockbox misbehaves on a player that is already supported.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Is the installer failing? That goes to [rockslop's issues](https://github.com/jaydens-tasty-slop/rockslop/issues).
+        Is your player not supported yet? Use the [new player form](https://github.com/jaydens-tasty-slop/rockbox/issues/new?template=new-player.yml).
+
+  - type: input
+    id: version
+    attributes:
+      label: Rockbox version
+      description: On the player, open the main menu, then System, then Rockbox Info. Copy the Version line exactly.
+      placeholder: "e.g. 5306a79df3-261217"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: player
+    attributes:
+      label: Player
+      options:
+        - YP3
+        - YP3-S
+        - YP3-A
+        - YP3-V
+        - YP3-T28M
+        - TS17
+        - TS28
+        - YP4
+        - M7
+        - D30
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Does it happen every time, or only sometimes?
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Photos or videos of the screen, and logs. If the player crashed, the text on the crash screen, or a photo of it.

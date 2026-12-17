@@ -8,7 +8,7 @@ body:
       value: |
         Thanks! The steps are explained on [Triage a new player](https://rockslop.jayd.ml/development/triage/).
 
-        Is your player already supported, and Rockbox misbehaves on it? Open a blank issue instead.
+        Is your player already supported, and Rockbox misbehaves on it? Use the [bug report form](https://github.com/jaydens-tasty-slop/rockbox/issues/new?template=bug.yml) instead.
         Is the installer failing on a supported player? That goes to [rockslop's issues](https://github.com/jaydens-tasty-slop/rockslop/issues).
 
   - type: checkboxes
