@@ -36,7 +36,11 @@ static inline enum yp3_board yp3_board(void)
 #elif defined(SIMULATOR)
 static inline enum yp3_board yp3_board(void)
 {
+#ifdef YP3_SIM_BOARD
+    return YP3_SIM_BOARD;               /* e.g. -DYP3_SIM_BOARD=YP3_BOARD_YP3V */
+#else
     return YP3_BOARD_YP3;               /* nothing to detect */
+#endif
 }
 #else
 extern enum yp3_board yp3_board_id;     /* lcd-yp3.c; YP3 until detected */
