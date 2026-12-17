@@ -26,6 +26,13 @@
 #define RFA_CSTM_DIR ROCKBOX_DIR "/folder_advance_dir.txt"  /* Custom dirs  */
 #define MAX_IGNORED_DIRS 10 /* Maximum number of folders that are skipped   */
 
+/* Small-RAM players (a few hundred KiB): a big card's list can outgrow the
+ * buffer it is loaded into, and the scan can run out of open folders or
+ * card space. Then the plugin says so, and works on what fits. */
+#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#define RFA_CHECKED
+#endif
+
 struct rfa_dirs /* File format for folder data */
 {
     int count;
@@ -43,9 +50,30 @@ struct rfa_scan /* Context for single run */
     int num_dirs;
     int num_err;
     int fd; /* writes to RFA_LIST_DAT */
+#ifdef RFA_CHECKED
+    int num_unopened;  /* folders the scan could not open */
+    int file_count;    /* folders in the list file (count holds those loaded) */
+    bool write_error;
+#endif
     bool cancel;
     bool dirty;
 };
+
+#ifdef RFA_CHECKED
+/* write one entry of the list; a failed write ends the scan */
+static void write_entry(struct rfa_scan *scan, const void *data, size_t size)
+{
+    if (scan->write_error)
+        return;
+    if (rb->write(scan->fd, data, size) != (ssize_t)size)
+    {
+        scan->write_error = true;
+        scan->cancel = true;
+    }
+}
+#else
+#define write_entry(scan, data, size) rb->write((scan)->fd, (data), (size))
+#endif
 
 static void update_screen(struct rfa_scan *scan)
 {
@@ -93,7 +121,12 @@ static void traverse_path(struct rfa_scan *scan)
         dirlen = rb->strlen(scan->path);
 
     if (!dir)
+    {
+#ifdef RFA_CHECKED
+        scan->num_unopened++;
+#endif
         return;
+    }
 
     while ((entry = rb->readdir(dir)))
     {
@@ -130,7 +163,7 @@ static void traverse_path(struct rfa_scan *scan)
             /* Write full path to file (erase end of buffer) */
             p = &scan->path[rb->strlen(scan->path)];
             rb->memset(p, 0, &scan->path[sizeof(scan->path) - 1] - p);
-            rb->write(scan->fd, scan->path, sizeof scan->path);
+            write_entry(scan, scan->path, sizeof scan->path);
 
             /* Recursion */
             traverse_path(scan);
@@ -201,7 +234,7 @@ static bool custom_paths(struct rfa_scan *scan)
             if(write_line)
             {
                 scan->num_dirs++;
-                rb->write(scan->fd, scan->path, sizeof scan->path);
+                write_entry(scan, scan->path, sizeof scan->path);
             }
 
             traverse_path(scan);
@@ -242,7 +275,12 @@ static void generate(struct rfa_scan *scan)
     rb->dircache_wait();
 #endif
 
+#ifdef RFA_CHECKED
+    /* no old list past this one's end */
+    scan->fd = rb->open(RFA_LIST_DAT, O_CREAT|O_WRONLY|O_TRUNC, 0666);
+#else
     scan->fd = rb->open(RFA_LIST_DAT, O_CREAT|O_WRONLY, 0666);
+#endif
     if (scan->fd < 0)
     {
         rb->splashf(HZ, "Couldnt open %s", RFA_LIST_DAT);
@@ -261,9 +299,34 @@ static void generate(struct rfa_scan *scan)
         update_screen(scan);
     }
     rb->lseek(scan->fd, 0, SEEK_SET);
+#ifdef RFA_CHECKED
+    if (scan->write_error)
+    {
+        /* keep the folders written in full */
+        scan->num_dirs = (rb->lseek(scan->fd, 0, SEEK_END) - (off_t)sizeof(int)) /
+                         sizeof scan->path;
+        if (scan->num_dirs < 0)
+            scan->num_dirs = 0;
+    }
+    if (rb->write(scan->fd, &scan->num_dirs, sizeof(int)) != sizeof(int))
+        scan->write_error = true;
+    if (rb->close(scan->fd) < 0)
+        scan->write_error = true;
+    if (scan->write_error)
+        rb->splashf(HZ*3, "Could not write the folder list (card full?): "
+                    "%d folders kept", scan->num_dirs);
+    else if (scan->cancel)
+        rb->splashf(HZ*2, "Scan stopped: %d folders", scan->num_dirs);
+    else if (scan->num_unopened)
+        rb->splashf(HZ*3, "%d folders, %d not scanned (too deep)",
+                    scan->num_dirs, scan->num_unopened);
+    else
+        rb->splashf(HZ, "Done: %d folders", scan->num_dirs);
+#else
     rb->write(scan->fd, &scan->num_dirs, sizeof(int));
     rb->close(scan->fd);
     rb->splash(HZ, "Done");
+#endif
 }
 
 static const char* list_get_name_cb(int selected_item, void* data,
@@ -287,12 +350,42 @@ static int load_dirs(struct rfa_scan *scan)
     if (!buf)
         return -2;
 
+#ifdef RFA_CHECKED
+    ssize_t got = rb->read(fd, buf, buf_sz);
+    rb->close(fd);
+    scan->dirs = (struct rfa_dirs *) buf;
+    if (got < (ssize_t)sizeof(int))
+    {
+        scan->dirs->count = scan->file_count = 0;
+        return 0;
+    }
+    /* the folders read in full, at most the file's count */
+    int fit = (got - sizeof(int)) / sizeof(*scan->dirs->dir);
+    scan->file_count = scan->dirs->count;
+    if (scan->dirs->count > fit)
+        scan->dirs->count = fit;
+    if (scan->dirs->count < 0)
+        scan->dirs->count = 0;
+#else
     rb->read(fd, buf, buf_sz);
     rb->close(fd);
     scan->dirs = (struct rfa_dirs *) buf;
+#endif
 
     return 0;
 }
+
+#ifdef RFA_CHECKED
+/* true when the whole list is in memory; else says how much fits */
+static bool all_loaded(struct rfa_scan *scan)
+{
+    if (scan->dirs->count >= scan->file_count)
+        return true;
+    rb->splashf(HZ*3, "Too many folders: %d (room for %d)",
+                scan->file_count, scan->dirs->count);
+    return false;
+}
+#endif
 
 static int save_dirs(struct rfa_scan *scan)
 {
@@ -367,6 +460,14 @@ static int edit(struct rfa_scan *scan)
             return -1;
         }
     }
+#ifdef RFA_CHECKED
+    /* saving a part would drop the rest */
+    if (!all_loaded(scan))
+    {
+        scan->dirs = NULL;
+        return -1;
+    }
+#endif
     scan->dirty = false;
     rb->gui_synclist_init(&lists, list_get_name_cb, (void *) scan,
                           false, 1, NULL);
@@ -440,6 +541,46 @@ static int edit(struct rfa_scan *scan)
     return 0;
 }
 
+#ifdef RFA_CHECKED
+static int export(struct rfa_scan *scan)
+{
+    int i, count = 0, in, fd;
+
+    in = rb->open(RFA_LIST_DAT, O_RDONLY);
+    if (in < 0 || rb->read(in, &count, sizeof(int)) != sizeof(int) ||
+        count <= 0)
+    {
+        if (in >= 0)
+            rb->close(in);
+        rb->splashf(HZ*2, "no dirs in list file: %s", RFA_LIST_DAT);
+        return 0;
+    }
+    fd = rb->creat(RFA_LIST_TXT, 0666);
+    if (fd < 0)
+    {
+        rb->close(in);
+        rb->splashf(HZ*4, "failed to open: fd %d, file %s",
+                    fd, RFA_LIST_TXT);
+        return -1;
+    }
+    rb->splash_progress_set_delay(HZ/2);
+    for (i = 0; i < count; i++)
+    {
+        /* (voiced) */
+        rb->splash_progress(i, count, "%s", rb->str(LANG_WAIT));
+        if (rb->read(in, scan->path, sizeof scan->path) !=
+            (ssize_t)sizeof scan->path)
+            break;
+        scan->path[sizeof scan->path - 1] = '\0';
+        if (scan->path[0] != ' ')
+            rb->fdprintf(fd, "%s\n", scan->path);
+    }
+    rb->close(in);
+    rb->close(fd);
+    rb->splash(HZ, "Done");
+    return 1;
+}
+#else
 static int export(struct rfa_scan *scan)
 {
     int i, fd;
@@ -482,6 +623,7 @@ static int export(struct rfa_scan *scan)
     rb->splash(HZ, "Done");
     return 1;
 }
+#endif /* RFA_CHECKED */
 
 static int import(struct rfa_scan *scan)
 {
@@ -537,12 +679,42 @@ static int import(struct rfa_scan *scan)
     return scan->dirs->count;
 }
 
+#ifdef RFA_CHECKED
+/* folder I of the list file FD (read as it is needed: a big card's list
+ * does not fit in memory) */
+static const char *dir_at(struct rfa_scan *scan, int fd, int i)
+{
+    rb->lseek(fd, sizeof(int) + (off_t)i * sizeof scan->path, SEEK_SET);
+    if (rb->read(fd, scan->path, sizeof scan->path) != (ssize_t)sizeof scan->path)
+        return " ";
+    scan->path[sizeof scan->path - 1] = '\0';
+    return scan->path;
+}
+#endif
+
 static int play_shuffled(struct rfa_scan *scan)
 {
     struct playlist_insert_context pl_context;
-    int *order, i = 0, ret = -1;
+    int *order, i = 0, count, ret = -1;
     size_t max_shuffle_size;
+    const char *dir;
 
+#ifdef RFA_CHECKED
+    int fd;
+
+    if (!rb->file_exists(RFA_LIST_DAT))
+        generate(scan);
+    fd = rb->open(RFA_LIST_DAT, O_RDONLY);
+    if (fd < 0 || rb->read(fd, &count, sizeof(int)) != sizeof(int))
+        count = 0;
+    if (count <= 0)
+    {
+        if (fd >= 0)
+            rb->close(fd);
+        rb->splashf(HZ*2, "No dirs in list file: %s", RFA_LIST_DAT);
+        return ret;
+    }
+#else
     /* load the dat file if not already done */
     if (!scan->dirs || !scan->dirs->count)
     {
@@ -556,11 +728,13 @@ static int play_shuffled(struct rfa_scan *scan)
         }
     }
 
-    if (scan->dirs->count <= 0)
+    count = scan->dirs->count;
+    if (count <= 0)
     {
         rb->splashf(HZ*2, "No dirs in list file: %s", RFA_LIST_DAT);
         return ret;
     }
+#endif
 
      /* get memory for shuffling */
     order = rb->plugin_get_buffer(&max_shuffle_size);
@@ -568,21 +742,21 @@ static int play_shuffled(struct rfa_scan *scan)
     if (!order || !max_shuffle_size)
     {
         rb->splashf(HZ*2, "Not enough memory for shuffling");
-        return ret;
+        goto out;
     }
 
     /* shuffle the thing */
 
-    if(scan->dirs->count > (int) max_shuffle_size)
+    if(count > (int) max_shuffle_size)
     {
         rb->splashf(HZ*2, "Too many folders: %d (room for %d)",
-                    scan->dirs->count, (int) max_shuffle_size);
-        return ret;
+                    count, (int) max_shuffle_size);
+        goto out;
     }
-    for(i = 0; i < scan->dirs->count; i++)
+    for(i = 0; i < count; i++)
         order[i] = i;
 
-    for(i = scan->dirs->count - 1; i >= 0; i--)
+    for(i = count - 1; i >= 0; i--)
     {
         /* the rand is from 0 to RAND_MAX, so adjust to our value range */
         int candidate = rb->rand() % (i + 1);
@@ -597,7 +771,7 @@ static int play_shuffled(struct rfa_scan *scan)
           && rb->playlist_create(NULL, NULL) == 0))
     {
         rb->splashf(HZ*2, "Could not clear playlist");
-        return ret;
+        goto out;
     }
 
     rb->splash_progress_set_delay(HZ/2);
@@ -608,13 +782,13 @@ static int play_shuffled(struct rfa_scan *scan)
     {
         rb->playlist_insert_context_release(&pl_context);
         rb->splashf(HZ*2, "Could not insert directories");
-        return ret;
+        goto out;
     }
 
-    for (i = 0; i < scan->dirs->count; i++)
+    for (i = 0; i < count; i++)
     {
         /* (voiced) */
-        rb->splash_progress(i, scan->dirs->count, "%s (%s)",
+        rb->splash_progress(i, count, "%s (%s)",
                             rb->str(LANG_WAIT), rb->str(LANG_OFF_ABORT));
         if (rb->action_userabort(TIMEOUT_NOBLOCK))
         {
@@ -622,9 +796,14 @@ static int play_shuffled(struct rfa_scan *scan)
             break;
         }
 
-        if (scan->dirs->dir[order[i]][0] != ' ')
+#ifdef RFA_CHECKED
+        dir = dir_at(scan, fd, order[i]);
+#else
+        dir = scan->dirs->dir[order[i]];
+#endif
+        if (dir[0] != ' ')
         {
-            ret = rb->playlist_insert_directory(NULL, scan->dirs->dir[order[i]],
+            ret = rb->playlist_insert_directory(NULL, dir,
                                                 PLAYLIST_INSERT_LAST, false,
                                                 false, &pl_context);
             if (ret < 0)
@@ -640,7 +819,7 @@ static int play_shuffled(struct rfa_scan *scan)
                     break;
                 }
                 else
-                    rb->splashf(HZ, "Error inserting: %s", scan->dirs->dir[order[i]]);
+                    rb->splashf(HZ, "Error inserting: %s", dir);
             }
             ret = 1;
         }
@@ -655,6 +834,10 @@ static int play_shuffled(struct rfa_scan *scan)
         rb->playlist_set_modified(NULL, true);
         rb->playlist_start(0, 0, 0);
     }
+out:
+#ifdef RFA_CHECKED
+    rb->close(fd);
+#endif
     return ret;
 }
 
