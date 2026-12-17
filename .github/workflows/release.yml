@@ -5,14 +5,17 @@
 # players' boot screens show, the commit's hash and date (tools/version.sh
 # with the commit's time as SOURCE_DATE_EPOCH, as release.sh builds it),
 # with a package for each player, and only when every player built; a push
-# that only changes the issue forms doesn't. Pull requests build and keep
-# the packages as workflow artifacts only.
+# that only changes the issue forms doesn't. A push to a branch pre/NAME
+# publishes a pre-release instead (never latest; rockslop lists it but
+# never picks it by itself): a test build of the YP3 family's package
+# only. Pull requests build and keep the packages as workflow artifacts
+# only.
 
 name: release
 
 on:
   push:
-    branches: [master]
+    branches: [master, 'pre/**']
     paths-ignore: ['.github/ISSUE_TEMPLATE/**']
   pull_request:
   workflow_dispatch:
@@ -41,7 +44,7 @@ jobs:
       # still needs them all
       fail-fast: false
       matrix:
-        player: [yp3, ts17]
+        player: ${{ fromJSON(startsWith(github.ref, 'refs/heads/pre/') && '["yp3"]' || '["yp3", "ts17"]') }}
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -93,7 +96,9 @@ jobs:
           if-no-files-found: ignore
 
   release:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/pre/'))
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -110,8 +115,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.build.outputs.version }}
         run: |
+          name="Rockbox $VERSION"
+          kind=(--latest)
+          if [[ $GITHUB_REF == refs/heads/pre/* ]]; then
+            name="$name (pre-release)"
+            kind=(--prerelease --latest=false)
+          fi
           {
             echo "Rockbox $VERSION, built from $GITHUB_SHA."
+            if [[ $GITHUB_REF == refs/heads/pre/* ]]; then
+              echo
+              echo "A pre-release: a test build from the branch $GITHUB_REF_NAME, not the"
+              echo "regular release. rockslop lists it (PRE) but never picks it by itself."
+            fi
             echo
             echo "Flash your player's package with rockslop:"
             echo "https://github.com/jaydens-tasty-slop/rockslop/releases"
@@ -124,4 +140,4 @@ jobs:
           cat notes.md
           ls -l dist
           gh release create "$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "Rockbox $VERSION" --notes-file notes.md --latest
+              --title "$name" --notes-file notes.md "${kind[@]}"
