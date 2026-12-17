@@ -205,12 +205,14 @@
 #define DATA_POLL_LIMIT 4194304u
 #define PHASE_LIMIT(op) ((op)->limit / 4u)
 
-/* Cold-path loop budgets: register reads (or ACMD41 tries), not time; only
- * a guard against a dead controller or card. */
+/* Cold-path loop budgets: register reads, not time; only a guard against a
+ * dead controller or card. */
 #define RST_BUDGET        1024u
 #define CMD_BUDGET        1024u
-#define OCR_BUDGET        1000u     /* CMD55+ACMD41 rounds until power-up */
 #define CLOCK_DELAY_BUDGET 65536u
+/* CMD55+ACMD41 until power-up: the SD spec gives a card up to 1 s, and a
+ * round takes ~0.7 ms at the cold clock, so this is time, not rounds. */
+#define OCR_TIMEOUT_US    1500000u
 
 /* Times in counter ticks (1 us). */
 #define GATE_OFF_US          5000u
@@ -738,7 +740,7 @@ static int csd_capacity(const uint32_t csd[4], uint32_t *sectors)
  * CMD13. Fills the card info; performs no data transfer. */
 static int cold_prepare(void)
 {
-    uint32_t response = 0, ocrtry, i, rca, ccs, ocr = 0, csd[4], cid[4], sectors;
+    uint32_t response = 0, ocrstart, i, rca, ccs, ocr = 0, csd[4], cid[4], sectors;
     int status;
 
     setup_clock_and_pins();
@@ -753,7 +755,7 @@ static int cold_prepare(void)
     if (status) return status;
     if ((response & CMD8_ECHO_MASK) != CMD8_ARG)
         return SD_E_RESPONSE;
-    for (ocrtry = 0; ocrtry < OCR_BUDGET; ocrtry++) {
+    for (ocrstart = sl6801_us(); ; ) {
         status = cold_command(55, 0, true, &response);
         if (status) return status;
         status = cold_command(41, ACMD41_ARG, true, &response);
@@ -761,9 +763,9 @@ static int cold_prepare(void)
         ocr = response;
         if (response & OCR_READY)
             break;
+        if ((uint32_t)(sl6801_us() - ocrstart) >= OCR_TIMEOUT_US)
+            return SD_E_TIMEOUT;
     }
-    if (ocrtry == OCR_BUDGET)
-        return SD_E_TIMEOUT;
     ccs = (response >> OCR_CCS_SHIFT) & 1u;
     status = cold_command(2, 0, true, &response);
     if (status) return status;
