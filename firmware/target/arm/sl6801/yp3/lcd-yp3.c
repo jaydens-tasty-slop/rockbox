@@ -632,6 +632,7 @@ static void controller_config(void)
 static const struct { uint32_t len; enum yp3_board board; } stock_firm[] = {
     { 0x192b18u, YP3_BOARD_YP3 },
     { 0x192570u, YP3_BOARD_YP3 },      /* the Genai GN-408's stock */
+    { 0x178418u, YP3_BOARD_YP3 },      /* a third YP3 stock build */
     { 0x174190u, YP3_BOARD_YP3S },
     { 0x174270u, YP3_BOARD_YP3S },     /* the black YP3-S's stock */
     { 0x1713a8u, YP3_BOARD_YP3S },     /* a third YP3-S stock build */
