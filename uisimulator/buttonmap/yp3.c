@@ -11,6 +11,9 @@ int key_to_button(int key)
     case SDLK_RIGHT: return BUTTON_RIGHT;
     case SDLK_RETURN:
     case SDLK_SPACE: return BUTTON_SELECT;
+#ifdef BUTTON_POWER
+    case SDLK_INSERT: return BUTTON_POWER;     /* the YP3-V's; a tap is Home */
+#endif
     default: return BUTTON_NONE;
     }
 }
@@ -20,5 +23,8 @@ struct button_map bm[] = {
     { SDLK_LEFT, 25, 80, 10, "Left" },
     { SDLK_RIGHT, 103, 80, 10, "Right" },
     { SDLK_RETURN, 64, 80, 10, "Center" },
+#ifdef BUTTON_POWER
+    { SDLK_INSERT, 120, 10, 10, "Power" },
+#endif
     { 0, 0, 0, 0, "None" }
 };
