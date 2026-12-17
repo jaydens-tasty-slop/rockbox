@@ -914,6 +914,20 @@ static void scratch_mem_init(void *mem)
 #endif
 }
 
+#ifdef TARGET_AUDIO_BUFFER_CAP
+/* The scratch memory is in the playback block, which a stopped player
+ * frees: forget it first. A stop with no block (a refused start) then
+ * wiped the unbuffered metadata inside freed heap, and get_temp_mp3entry()
+ * handed it out to be filled. The lock keeps a temporary entry's user
+ * from seeing it change between its get and its free. */
+static void scratch_mem_forget(void)
+{
+    id3_mutex_lock();
+    audio_scratch_memory = NULL;
+    id3_mutex_unlock();
+}
+#endif
+
 static int audiobuf_handle;
 #ifdef TARGET_AUDIO_BUFFER_CAP
 static size_t audiobuf_alloc_size;  /* the handle's size now */
@@ -1280,6 +1294,9 @@ static int shrink_callback(int handle, unsigned hints, void* start, size_t old_s
     if (give_up)
     {
         buffer_state = AUDIOBUF_STATE_TRASHED;
+#ifdef TARGET_AUDIO_BUFFER_CAP
+        scratch_mem_forget();
+#endif
         audiobuf_handle = core_free(audiobuf_handle);
 #ifdef TARGET_ARENA_PCM_SIZE
         arena_ring_place(false);
@@ -1392,6 +1409,7 @@ static void audio_release_buffer(void)
     if (buffer_state != AUDIOBUF_STATE_TRASHED)
         buffering_reset(NULL, 0);
     buffer_state = AUDIOBUF_STATE_TRASHED;
+    scratch_mem_forget();
     audiobuf_handle = core_free(audiobuf_handle);
     pcmbuf_forget();
 #ifdef TARGET_ARENA_PCM_SIZE
@@ -1413,6 +1431,9 @@ static void audio_reset_buffer(void)
          * (audio thread hung in buffering_reset/bufclose). */
         if (buffer_state != AUDIOBUF_STATE_TRASHED)
             buffering_reset(NULL, 0);
+#endif
+#ifdef TARGET_AUDIO_BUFFER_CAP
+        scratch_mem_forget();
 #endif
         core_free(audiobuf_handle);
         audiobuf_handle = 0;
@@ -1877,6 +1898,9 @@ static void wipe_track_metadata(bool current)
         id3_write(PLAYING_ID3, NULL);
 
     id3_write(NEXTTRACK_ID3, NULL);
+#ifdef TARGET_AUDIO_BUFFER_CAP
+    if (audio_scratch_memory)   /* none before the first buffer or after a free */
+#endif
     id3_write(UNBUFFERED_ID3, NULL);
 
     id3_mutex_unlock();
@@ -4573,6 +4597,9 @@ void audio_hard_stop(void)
     /* A plugin may reuse this storage. Rebuild all playback pointers before
      * the next track, even when the PCM configuration has not changed. */
     buffer_state = AUDIOBUF_STATE_TRASHED;
+#ifdef TARGET_AUDIO_BUFFER_CAP
+    scratch_mem_forget();
+#endif
     audiobuf_handle = core_free(audiobuf_handle);
 #ifdef TARGET_ARENA_PCM_SIZE
     arena_ring_place(false);
