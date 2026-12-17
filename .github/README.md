@@ -42,7 +42,7 @@ Rockslop adds player support, as well as a collection of themes for each player.
     <td align="center" width="20%"><a href="https://rockslop.jayd.ml/players/yp3/"><img src="https://rockslop.jayd.ml/assets/images/yp3/yp3_marketing.jpg" height="150" alt="YP3"><br><b>YP3</b></a><br>🟢 Released</td>
     <td align="center" width="20%"><a href="https://rockslop.jayd.ml/players/yp3-s/"><img src="https://rockslop.jayd.ml/assets/images/yp3-s/yp3-s_marketing.jpg" height="150" alt="YP3-S"><br><b>YP3-S</b></a><br>🟢 Released</td>
     <td align="center" width="20%"><a href="https://rockslop.jayd.ml/players/yp3-a/"><img src="https://rockslop.jayd.ml/assets/images/yp3-a/yp3-a_marketing.jpg" height="150" alt="YP3-A"><br><b>YP3-A</b></a><br>🟢 Released</td>
-    <td align="center" width="20%"><a href="https://rockslop.jayd.ml/players/ts17/"><img src="https://rockslop.jayd.ml/assets/images/ts17/ts17_marketing.jpg" height="150" alt="TS17"><br><b>TS17</b></a><br>🟡 In development</td>
+    <td align="center" width="20%"><a href="https://rockslop.jayd.ml/players/ts17/"><img src="https://rockslop.jayd.ml/assets/images/ts17/ts17_marketing.jpg" height="150" alt="TS17"><br><b>TS17</b></a><br>🟢 Released</td>
     <td align="center" width="20%"><a href="https://rockslop.jayd.ml/players/ts28/"><img src="https://rockslop.jayd.ml/assets/images/ts28/ts28_marketing.jpg" height="150" alt="TS28"><br><b>TS28</b></a><br>🟡 In development</td>
   </tr>
 </table>
