@@ -31,8 +31,8 @@ env:
   # What is not built from source: the staged themes (the YP3's and the
   # TS17's) and RockGPT's models (release.sh, YP3_ASSETS), a release asset
   # of this repository
-  YP3_ASSETS: ${{ github.server_url }}/${{ github.repository }}/releases/download/yp3-assets-2/yp3-assets-2.tar.xz
-  YP3_ASSETS_SHA256: df35fd206afddffad66ec6e85c801113f858ac8f4d7bfccdb5c333dd68c49757
+  YP3_ASSETS: ${{ github.server_url }}/${{ github.repository }}/releases/download/yp3-assets-3/yp3-assets-3.tar.xz
+  YP3_ASSETS_SHA256: 754769b1e55ab2464cfb5ac922581f63dc90a964a6338b7b17585fefb325723d
 
 jobs:
   build:
