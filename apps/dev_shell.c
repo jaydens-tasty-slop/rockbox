@@ -2179,7 +2179,6 @@ static void health_thread(void)
     long stuck_since = 0, ping_tick = 0, post_tick = 0;
     bool stall_logged = false, stall_again = false, ui_logged = false;
     bool waited = false;
-    int usb_setting_seen = -1;      /* "USB Mode" as the loop last saw it */
     struct dev_sd_stats last_sd = dev_sd_stats;
     health.ui_pong_tick = current_tick;
     for (;;) {
@@ -2191,13 +2190,19 @@ static void health_thread(void)
         /* the usb= config wins over the "USB Mode" setting, which monkey
          * and crawl runs change through the menus: its callback switched
          * USB, and a USB cycle came back as mass storage, out of reach of
-         * the shell. The setting itself stays the user's: it is saved to
-         * the card, where a release build booted later reads it (one
-         * saved as charge only hid the card from the installer) */
-        if (dev_usb_mode >= 0 && global_settings.usb_mode != usb_setting_seen) {
-            usb_setting_seen = global_settings.usb_mode;
+         * the shell. The option screen calls it on each move and again as
+         * the choice is taken, the setting unchanged by then, so the mode
+         * goes back on every pass, not on a change of the setting; only
+         * `usbstorage` puts the card on USB meanwhile. The setting itself
+         * stays the user's: it is saved to the card, where a release build
+         * booted later reads it (one saved as charge only hid the card
+         * from the installer) */
+        if (dev_usb_mode >= 0
+#if defined(HAVE_USB_SETTINGS_RELOAD) && defined(HAVE_USB_POWER)
+            && !usbstorage_on
+#endif
+            )
             usb_set_mode(dev_usb_mode);
-        }
         struct mp3entry *id3 = audio_current_track();
         bool playing = audio_status() == AUDIO_STATUS_PLAY && id3;
         /* underruns since last time: count those mid-track while playing */
