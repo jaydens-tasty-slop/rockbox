@@ -52,7 +52,8 @@ static const struct button_mapping lists[] = {
  * and held it repeats the volume. Select + Up goes back to the files and
  * Select + Down stops; a chord ends no tap or hold of Select, whose entries
  * need Select alone before. The TS17's ladder reads one key at a time, so it
- * has neither chord, and no Stop. */
+ * has neither chord, and no Stop. The YP3-V's Select and Up share a ladder
+ * too, so its Power key makes both chords (and a chord ends no tap of it). */
 static const struct button_mapping wps[] = {
     { ACTION_WPS_PLAY, BUTTON_SELECT|BUTTON_REL, BUTTON_SELECT },
     { ACTION_WPS_CONTEXT, BUTTON_SELECT|BUTTON_REPEAT, BUTTON_SELECT },
@@ -68,6 +69,10 @@ static const struct button_mapping wps[] = {
 #ifndef TS17_LARK
     { ACTION_WPS_BROWSE, BUTTON_SELECT|BUTTON_UP, BUTTON_NONE },
     { ACTION_WPS_STOP, BUTTON_SELECT|BUTTON_DOWN, BUTTON_NONE },
+#ifdef BUTTON_POWER
+    { ACTION_WPS_BROWSE, BUTTON_POWER|BUTTON_UP, BUTTON_NONE },
+    { ACTION_WPS_STOP, BUTTON_POWER|BUTTON_DOWN, BUTTON_NONE },
+#endif
 #endif
     { ACTION_WPS_VOLDOWN, BUTTON_DOWN, BUTTON_NONE },
     { ACTION_WPS_VOLDOWN, BUTTON_DOWN|BUTTON_REPEAT, BUTTON_NONE },
@@ -247,14 +252,16 @@ const char *key_text(enum key_text what)
      * powers off (Up + Left works there too) */
     bool yp3s = yp3_board() == YP3_BOARD_YP3S;
     /* wps[]'s ACTION_WPS_BROWSE, in lines that fit 128 pixels */
-#define FILES_CHORD_TEXT "In Now Playing,\nSelect + Up goes back\nto your files."
+#define FILES_CHORD_TEXT(key) \
+    "In Now Playing,\n" key " + Up goes back\nto your files."
 
     if (yp3_board() == YP3_BOARD_YP3V) {
         switch (what) {
         case KEY_TEXT_HOME:
             return "Power (a short tap)";
         case KEY_TEXT_WELCOME:
-            return "Home is a tap of the Power key (held, it powers off).";
+            return "Home is a tap of the Power key (held, it powers off).\n"
+                   FILES_CHORD_TEXT("Power");
         }
         return "";
     }
@@ -262,8 +269,8 @@ const char *key_text(enum key_text what)
     case KEY_TEXT_HOME:
         return yp3s ? "Up + Right" : "Up + Left";
     case KEY_TEXT_WELCOME:
-        return yp3s ? "Home is Up + Right.\n" FILES_CHORD_TEXT
-                    : "Home is Up + Left.\n" FILES_CHORD_TEXT;
+        return yp3s ? "Home is Up + Right.\n" FILES_CHORD_TEXT("Select")
+                    : "Home is Up + Left.\n" FILES_CHORD_TEXT("Select");
     }
 #endif
     return "";
