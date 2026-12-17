@@ -489,6 +489,32 @@ static inline struct mp3entry * id3_get(enum audio_id3_types id3_num)
 
 struct mp3entry* get_temp_mp3entry(struct mp3entry *free)
 {
+#ifdef TARGET_AUDIO_BUFFER_CAP
+    /* scratch_mem_forget() can clear the scratch memory while a caller
+     * waits for the lock, or under the holder itself (a shrink callback):
+     * pick the entry under the lock, and unlock for the entry handed out.
+     * A nested get (a playlist-percent token inside an id3 token) gets the
+     * same entry, as before. */
+    static struct mp3entry *temp_held;  /* both under id3_mutex */
+    static int temp_depth;
+
+    if (free)
+    {
+        if (temp_depth > 0 && free == temp_held)
+        {
+            if (--temp_depth == 0)
+                temp_held = NULL;
+            id3_mutex_unlock();
+        }
+        return NULL;
+    }
+    id3_mutex_lock();
+    if (temp_depth++ == 0)
+        temp_held = id3_get(audio_scratch_memory ? UNBUFFERED_ID3
+                                                 : NEXTTRACK_ID3);
+    wipe_mp3entry(temp_held);
+    return temp_held;
+#else
     /* free should be NULL on first call pass back the returned mp3entry to unlock */
     enum audio_id3_types id3_num = UNBUFFERED_ID3;
     /* playback hasn't started return NEXTTRACK_ID3 (statically allocated) */
@@ -509,6 +535,7 @@ struct mp3entry* get_temp_mp3entry(struct mp3entry *free)
     struct mp3entry *temp_id3 = id3_get(id3_num);
     wipe_mp3entry(temp_id3);
     return temp_id3;
+#endif
 }
 
 /* Copy an mp3entry into one of the mp3 entries */
