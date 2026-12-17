@@ -44,6 +44,7 @@ bool touch_edges_feed(struct touch_edges *te, long button,
     {
         if (!te->down)
             return false;
+        te->down = false;       /* up, whatever gesture the finger made */
         ev.type = TOUCHEVENT_RELEASE;
         ev.x = te->x;
         ev.y = te->y;
@@ -66,7 +67,13 @@ bool touch_edges_feed(struct touch_edges *te, long button,
     te->y = ev.y;
     rb->gesture_process(&te->g, &ev);
     rb->gesture_vel_process(&te->v, &ev);
-    return rb->gesture_get_event_in_vp(&te->g, g, NULL);
+    if (!rb->gesture_get_event_in_vp(&te->g, g, NULL))
+        return false;
+    /* lifted straight after a long press, before any hold: the core leaves
+     * it a long press, and a caller waiting for the release never sees one */
+    if (ev.type == TOUCHEVENT_RELEASE && g->id == GESTURE_LONG_PRESS)
+        g->id = GESTURE_RELEASE;
+    return true;
 }
 
 #ifdef HAVE_TOUCH_GESTURES
