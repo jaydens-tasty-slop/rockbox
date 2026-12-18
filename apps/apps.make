@@ -30,15 +30,8 @@ $(BUILDDIR)/apps/features: $(APPSDIR)/features.txt  $(BUILDDIR)/firmware/common/
                  -E -P -imacros "config.h" -imacros "button.h" -x c $< | \
 		grep -v "^#" | grep -v "^ *$$" > $(BUILDDIR)/apps/features; \
 
-# genlang keeps the English IDs it gives .lng files in english.list and
-# reuses them while that is newer than english.lang: other features need
-# new IDs (the YP3 and the Lark players only; other targets build as
-# upstream's).
 $(BUILDDIR)/apps/genlang-features:  $(BUILDDIR)/apps/features
 	$(call PRINTS,GEN $(subst $(BUILDDIR)/,,$@))tr \\n : < $< > $@
-ifneq ($(filter yp3 ts17 ts28,$(MODELNAME)),)
-	$(SILENT)rm -f $(BUILDDIR)/apps/lang/english.list
-endif
 
 ifneq ($(filter yp3 ts17 ts28,$(MODELNAME)),)
 # Modules reach core structs (mp3entry, user_settings, ...) by pointer, so a
