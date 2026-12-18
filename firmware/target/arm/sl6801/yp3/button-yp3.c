@@ -1,7 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Buttons: Up/Down on the ADC ladder, Left/Right on GPIO3.12 (probed with
  * two pin configurations), centre key via a PMU event signalled on GPIO2.2
- * (IRQ3). The scan runs from the kernel tick, one bounded phase per tick. */
+ * (IRQ3). The YP3-V: Up, centre and the volume keys on channel 1, Down,
+ * Left and Right on channel 0, the PMU key its side Power. The scan runs
+ * from the kernel tick, one bounded phase per tick. */
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -20,7 +22,7 @@
 
 #define SETTLE_TICKS      1000u   /* 1 ms of the 1 MHz counter */
 
-/* Key ladder on ADC channel 1 (12-bit sample; idle reads high): a sample
+/* A key ladder on an ADC channel (12-bit sample; idle reads high): a sample
  * below `below` and at or above the previous band's gives `buttons`. */
 struct ladder_band {
     uint16_t below;
@@ -289,7 +291,10 @@ static bool power_hold_enabled = true;
 
 void button_set_power_hold(bool enable)
 {
-    power_hold_enabled = enable;
+    /* The YP3-V's PMU key is a side Power key no game holds: its hold stays
+     * on in plugins, a way out of those whose exit chord (Select+Up) its
+     * keys can't press, Select and Up sharing one ladder there */
+    power_hold_enabled = enable || yp3_board() == YP3_BOARD_YP3V;
 }
 
 /* Called from button_read_device() on the tick: service a PMU key event

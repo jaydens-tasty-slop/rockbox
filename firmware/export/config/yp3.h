@@ -46,9 +46,10 @@
 /* key_text(): the keymap's words for Home, for the first-boot welcome and
  * plugins' start screens (the one image names the YP3-S's own chord) */
 #define HAVE_KEY_TEXT
-/* The centre key's long press powers off (button-yp3.c). Plugins get it as
- * a plain key (button_set_power_hold()), and the main menu offers Shut
- * down instead. */
+/* The PMU key's long press powers off (button-yp3.c): the centre key, or
+ * the YP3-V's side Power key. Plugins get the centre as a plain key
+ * (button_set_power_hold(); the V's Power keeps its hold), and the main
+ * menu offers Shut down instead. */
 #define HAVE_SELECT_POWER_KEY
 /* system_reboot_recovery(): into ROM USB (recovery reason 7); also on the
  * host's USB request (usb_core.c). The player only: the simulator has no
@@ -91,7 +92,7 @@
 #define HAVE_SW_VOLUME_CONTROL
 /* Software-volume chunks match the 256-sample mixer frame (saves 6 KiB). */
 #define PCM_PLAY_DBL_BUF_SAMPLES 256
-/* Amplifier on GPIO1.30; no headphone detect. */
+/* Amplifier on GPIO1.30 (the YP3-V's on GPIO1.6); no headphone detect. */
 #define HAVE_SPEAKER
 /* On: the headphone jack cuts the speaker in hardware (user test
  * 2026-10-20) */

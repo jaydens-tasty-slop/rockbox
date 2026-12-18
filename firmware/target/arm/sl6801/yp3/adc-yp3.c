@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
-/* ADC controller 0x40096000: only channel 1 (button ladder) is used
- * (F-0018). */
+/* ADC controller 0x40096000: channel 1, the button ladder (F-0018), and on
+ * the YP3-V channel 0, its second ladder. */
 #include <stdbool.h>
 #include <stdint.h>
 

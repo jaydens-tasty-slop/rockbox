@@ -37,6 +37,9 @@
 #define RT_LEAVE    BUTTON_POWER
 #else
 #define RT_LEAVE    (BUTTON_UP | BUTTON_LEFT)
+/* The YP3-V's side Power key, the keymap's Home (the exit hint names it):
+ * a press leaves too. The YP3, YP3-S and YP3-A never send it. */
+#define RT_LEAVE_TAP BUTTON_POWER
 #endif
 
 #elif CONFIG_KEYPAD == IPOD_4G_PAD || CONFIG_KEYPAD == IPOD_3G_PAD || \
@@ -118,6 +121,14 @@
 #undef KEYS
 #define KEYS    (ARROWS | RT_SEL | RT_PLAY | RT_BACK | RT_MENU | RT_MARK | \
                  RT_LEAVE | PAD_KEYS)
+#endif
+#ifdef RT_LEAVE_TAP
+#ifndef PAD_KEYS
+#define PAD_KEYS 0
+#endif
+#undef KEYS
+#define KEYS    (ARROWS | RT_SEL | RT_PLAY | RT_BACK | RT_MENU | RT_MARK | \
+                 RT_LEAVE_TAP | PAD_KEYS)
 #endif
 
 /* timings in ticks */
@@ -204,6 +215,15 @@ static void press(int keys, long now)
         push(EV_MARK, 0, false);
     if (keys & BUTTON_PAD_MENU)
         push(EV_MENU, 0, false);
+#endif
+#ifdef RT_LEAVE_TAP
+    if ((keys & RT_LEAVE_TAP) && !sel_down) {
+        while (rb->button_status() & RT_LEAVE_TAP)
+            rb->sleep(HZ / 50);
+        input_reset();
+        push(EV_LEAVE, 0, false);
+        return;
+    }
 #endif
     if (RT_LEAVE && (keys & RT_LEAVE) && (held & RT_LEAVE) == RT_LEAVE &&
         !sel_down) {

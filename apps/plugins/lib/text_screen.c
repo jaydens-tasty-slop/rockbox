@@ -93,7 +93,7 @@ enum text_screen_result text_screen_keys(const char *text, int keys, int alt,
         if (rb->default_event_handler(button) == SYS_USB_CONNECTED)
             res = TEXT_SCREEN_USB;
         else if (button != BUTTON_NONE && !IS_SYSEVENT(button)
-                 && !(button & BUTTON_REL)
+                 && !(button & (BUTTON_REL | BUTTON_MULTIMEDIA))
                  && ((button & keys) == keys || (button & alt)))
             res = TEXT_SCREEN_KEYS;
     }
