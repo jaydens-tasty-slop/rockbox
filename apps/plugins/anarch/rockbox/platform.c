@@ -5,6 +5,7 @@
 #include "lib/pluginlib_actions.h"
 #if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
+#include "lib/key_words.h"
 #endif
 
 /* Use the shared Rockbox maps for physical keys, wheel and touchscreen.
@@ -342,10 +343,13 @@ static int native_menu(void)
             anarch_set_setting(1,v==2?3:v);
             break;
         }
-        case 7:
-            rb->splash(0,"Hold Up/Down: move. Hold Left/Right: turn. Double Up: jump. "
-                "Double Left/Right: change weapon. Double Down or hold Select+Up: menu. Centre click: fire on/off.");
+        case 7: {
+            static char keys[192];
+            rb->splash(0, menu_key_words("Hold Up/Down: move. Hold Left/Right: turn. Double Up: jump. "
+                "Double Left/Right: change weapon. Double Down or hold Select+Up: menu. Centre click: fire on/off.",
+                keys, sizeof(keys)));
             break;
+        }
         case 8:playback_control(NULL);break;
         case MENU_ATTACHED_USB:usb=true;break;
         case 9:result=-1;break;

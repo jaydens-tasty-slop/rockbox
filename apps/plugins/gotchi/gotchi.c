@@ -176,7 +176,8 @@ static void redraw(void)
     rb->lcd_putsxy(2, y, "Left=A  select");
     rb->lcd_putsxy(2, y + HINT_STRIP_LINE, "Sel=B  confirm");
     rb->lcd_putsxy(2, y + 2 * HINT_STRIP_LINE, "Right=C  cancel");
-    rb->lcd_putsxy(2, y + 3 * HINT_STRIP_LINE, "Hold Sel+Up=menu");
+    char keys[24];
+    rb->lcd_putsxy(2, y + 3 * HINT_STRIP_LINE, menu_key_words("Hold Sel+Up=menu", keys, sizeof(keys)));
     rb->lcd_update();
     dirty = false;
 }

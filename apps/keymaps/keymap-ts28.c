@@ -184,6 +184,8 @@ const char *key_text(enum key_text what)
     case KEY_TEXT_WELCOME:
         return "Home: hold Back.";
 #endif
+    case KEY_TEXT_MENU:     /* no stand-in */
+        break;
     }
     return "";
 }

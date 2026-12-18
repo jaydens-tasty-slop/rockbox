@@ -3,6 +3,7 @@
  * SAFRB_HELP (help text words, "" = newline) and SAFRB_HINT (short key hint
  * for the status strip) defined. Released under CC0. */
 #include "lib/display_text.h"
+#include "lib/key_words.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
 #include "lib/hint_strip.h"
@@ -120,6 +121,9 @@ static bool _rb_menu(bool started)
     "", "Frontend: SAF for", "Rockbox, YP3 port", "(CC0).",
     "", "SAF by drummyfish,", "CC0. Rockbox is", "GPLv2+." };
   int sel = 0;
+  /* the keys named as this board presses them (once: no-op after) */
+  static char help_keys[256];
+  menu_key_words_list(help, ARRAYLEN(help), help_keys, sizeof(help_keys));
 
   _rb_store_save();
   rb->lcd_set_viewport(NULL);

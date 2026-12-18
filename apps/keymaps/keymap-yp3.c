@@ -245,6 +245,8 @@ const char *key_text(enum key_text what)
         return "on/off (a short tap)";
     case KEY_TEXT_WELCOME:
         return "Home is a tap of the on/off button (held, it powers off).";
+    case KEY_TEXT_MENU:     /* its plugins have their own chords */
+        break;
     }
 #else
     /* the YP3-S's Up + Right reaches us as Up + Left (button-yp3.c); the
@@ -262,6 +264,8 @@ const char *key_text(enum key_text what)
         case KEY_TEXT_WELCOME:
             return "Home is a tap of the Power key (held, it powers off).\n"
                    FILES_CHORD_TEXT("Power");
+        case KEY_TEXT_MENU:     /* button-yp3.c, while a plugin runs */
+            return "Vol+";
         }
         return "";
     }
@@ -271,6 +275,8 @@ const char *key_text(enum key_text what)
     case KEY_TEXT_WELCOME:
         return yp3s ? "Home is Up + Right.\n" FILES_CHORD_TEXT("Select")
                     : "Home is Up + Left.\n" FILES_CHORD_TEXT("Select");
+    case KEY_TEXT_MENU:
+        break;
     }
 #endif
     return "";

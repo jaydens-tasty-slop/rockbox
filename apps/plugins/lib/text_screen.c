@@ -19,6 +19,7 @@
  ****************************************************************************/
 #include "plugin.h"
 #include "lib/display_text.h"
+#include "lib/key_words.h"
 #include "lib/text_screen.h"
 
 #if CONFIG_KEYPAD == TS28_PAD
@@ -44,7 +45,8 @@ static bool show(const char *text, bool wait_any)
     char *p = buf;
     bool usb;
 
-    rb->strlcpy(buf, text, sizeof(buf));
+    if (menu_key_words(text, buf, sizeof(buf)) != buf)
+        rb->strlcpy(buf, text, sizeof(buf));
     while (*p && n < TEXT_SCREEN_WORDS) {
         if (*p == ' ') {
             *p++ = '\0';

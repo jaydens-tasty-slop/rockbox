@@ -297,7 +297,8 @@ static void show_help(int game)
 #ifdef TS17_LARK
     add_line("On/off (tap): menu");
 #else
-    add_line("SELECT+UP (hold): menu");
+    static char keys[32];
+    add_line(menu_key_words("SELECT+UP (hold): menu", keys, sizeof(keys)));
 #endif
 #ifdef HAVE_BLUETOOTH_HID
     add_line("Pad: A/B, Options=menu");

@@ -596,6 +596,7 @@ static bool show_text(const char *title, const char *const *a,
                       const char *const *b)
 {
     static char text[TEXT_BYTES];
+    static char line[256];      /* a line, its keys as this board's */
     static char *words[MAX_WORDS];
     static struct style_text style[] = {
         {0, TEXT_CENTER | TEXT_UNDERLINE}, LAST_STYLE_ITEM};
@@ -606,7 +607,7 @@ static bool show_text(const char *title, const char *const *a,
     words[nw++] = (char *)"";
     for (int l = 0; l < 2; l++) {
         for (const char *const *ln = lists[l]; ln && *ln; ln++) {
-            const char *s = *ln;
+            const char *s = menu_key_words(*ln, line, sizeof(line));
             if (!*s && nw < MAX_WORDS)
                 words[nw++] = (char *)"";
             while (*s && nw < MAX_WORDS) {

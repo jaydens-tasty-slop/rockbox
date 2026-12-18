@@ -26,6 +26,7 @@ struct pr_tri
 #include "pr_data.h"
 #if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
+#include "lib/key_words.h"
 #endif
 
 typedef int32_t fx;
@@ -809,10 +810,14 @@ static bool menu(bool started)
       case 1:
         settings();
         break;
-      case 2:
+      case 2: {
+        static char keys[64];
+
+        menu_key_words_list(help, ARRAYLEN(help), keys, sizeof(keys));
         if (show_text(help, ARRAYLEN(help)))
           return false;
         break;
+      }
       case 3:
         if (show_text(about, ARRAYLEN(about)))
           return false;

@@ -31,6 +31,7 @@
 #ifndef FX_HOST
 
 #include "lib/display_text.h"
+#include "lib/key_words.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
 #if CONFIG_KEYPAD == YP3_PAD
@@ -96,6 +97,9 @@ static bool fx_menu(bool started)
   static char *help[] = { FX_HELP };
   static char *about[] = { FX_ABOUT, "", "Rockbox port: YP3." };
   int sel = 0;
+  /* the keys named as this board presses them (once: no-op after) */
+  static char help_keys[256];
+  menu_key_words_list(help, ARRAYLEN(help), help_keys, sizeof(help_keys));
 
   fx_boost(false);
   rb->lcd_set_viewport(NULL);

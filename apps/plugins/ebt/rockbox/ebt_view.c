@@ -1,6 +1,7 @@
 /* EBT player screen: song header, a pattern view of the four channels around
  * the playing row, level bars, and the channel mute markers. */
 #include "ebt_view.h"
+#include "lib/key_words.h"
 
 #define COL_BG    0x101018
 #define COL_TEXT  0xc8c8d0
@@ -102,5 +103,7 @@ void ebt_view_draw(const struct ebt_status *st, int sel_ch, unsigned mute,
         if (h)
             view_fill(X_CH0 + ch * CH_W, 147 - h, 18, h, COL_BAR);
     }
-    view_text(2, 150, COL_DIM, "Sel=mute  Hold Sel+Up=menu");
+    char keys[32];
+    view_text(2, 150, COL_DIM,
+              menu_key_words("Sel=mute  Hold Sel+Up=menu", keys, sizeof(keys)));
 }

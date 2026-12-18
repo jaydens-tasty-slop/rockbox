@@ -23,6 +23,7 @@
 #define HINT_STRIP_H
 
 #include "plugin.h"
+#include "key_words.h"
 
 #define HINT_STRIP_FG    LCD_RGBPACK(150, 146, 136)
 #define HINT_STRIP_LINE  9      /* FONT_SYSFIXED height + 1 */
@@ -33,6 +34,9 @@
  * selected; the caller updates the LCD. */
 static inline void hint_strip_draw(const char *hint, int y_min)
 {
+    char words[128];
+
+    hint = menu_key_words(hint, words, sizeof(words));
     rb->lcd_set_viewport(NULL);
     rb->lcd_set_background(LCD_BLACK);
     rb->lcd_clear_display();

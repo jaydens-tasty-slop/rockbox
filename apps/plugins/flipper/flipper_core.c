@@ -7,6 +7,7 @@
  * Other threads created with furi_thread_* are real Rockbox threads. */
 #include "plugin.h"
 #include "lib/display_text.h"
+#include "lib/key_words.h"
 #include "lib/playback_control.h"
 #include "lib/plugin_fpu.h"
 #include <setjmp.h>
@@ -1052,12 +1053,13 @@ static void show_text(const char *const *lines)
 {
     static char *words[220];
     static char buf[1200];
+    static char line[256];      /* a line, its keys as this board's */
     static struct style_text style[] = {{0, TEXT_CENTER | TEXT_UNDERLINE}, LAST_STYLE_ITEM};
     unsigned n = 0, used = 0;
     const char *const *l;
 
     for (l = lines; *l; l++) {
-        const char *p = *l;
+        const char *p = menu_key_words(*l, line, sizeof(line));
         while (*p) {
             unsigned len = 0;
             while (*p == ' ') p++;

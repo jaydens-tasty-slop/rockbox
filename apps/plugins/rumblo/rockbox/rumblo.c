@@ -104,7 +104,8 @@ static void hud(void)
     rb->lcd_set_foreground(HINT_STRIP_FG);
     rb->lcd_putsxy(2, LCD_HEIGHT - 3 * HINT_STRIP_LINE, "L/R=move  Up=jump");
     rb->lcd_putsxy(2, LCD_HEIGHT - 2 * HINT_STRIP_LINE, "Down=shield  Sel=hit");
-    rb->lcd_putsxy(2, LCD_HEIGHT - HINT_STRIP_LINE, "Hold Sel+Up=menu");
+    char keys[24];
+    rb->lcd_putsxy(2, LCD_HEIGHT - HINT_STRIP_LINE, menu_key_words("Hold Sel+Up=menu", keys, sizeof(keys)));
     rb->lcd_setfont(FONT_UI);
 }
 

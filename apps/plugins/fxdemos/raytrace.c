@@ -673,7 +673,9 @@ static void render_rows(int grain, int y, int rows, bool dither)
 static void draw_hud(void)
 {
   fx_text_shadow(2, FX_H - 9, move_light ? "LIGHT" : "CAMERA", fx_rgb(255, 255, 255));
-  fx_text_shadow(2, FX_H - 18, "Hold SELECT+UP: menu", fx_rgb(255, 255, 255));
+  char keys[24];
+  fx_text_shadow(2, FX_H - 18, menu_key_words("Hold SELECT+UP: menu", keys, sizeof(keys)),
+                 fx_rgb(255, 255, 255));
 }
 
 static void ensure_lit(void)

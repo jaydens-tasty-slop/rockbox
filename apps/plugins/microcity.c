@@ -62,6 +62,7 @@
 #include "lib/playback_control.h"
 #if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
+#include "lib/key_words.h"
 #endif
 
 /* The Pokitto color artwork is used on color LCDs; define MICROCITY_MONO to
@@ -4272,11 +4273,14 @@ static int PauseMenu(void)
             UIState.autoBudget = b;
             break;
         }
-        case 7:
-            rb->splash(0, "Hold directions: move. Select: build/confirm. Double Left: tools. "
-                       "Double Right or hold Select+Up: menu. Build a power plant, put roads beside zones, "
-                       "balance homes and jobs. Budget sets the tax rate.");
+        case 7: {
+            static char keys[256];
+            rb->splash(0, menu_key_words(
+                "Hold directions: move. Select: build/confirm. Double Left: tools. "
+                "Double Right or hold Select+Up: menu. Build a power plant, put roads beside zones, "
+                "balance homes and jobs. Budget sets the tax rate.", keys, sizeof(keys)));
             break;
+        }
         case 8: playback_control(NULL); break;
         case 9: if (SaveToDisk()) result = 1; break;
         case 10:

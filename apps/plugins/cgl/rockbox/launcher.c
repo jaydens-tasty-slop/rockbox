@@ -5,6 +5,7 @@
  * Games and library: MIT, (c) 2022 ABA Games.
  ***************************************************************************/
 #include "plugin.h"
+#include "../../lib/key_words.h"
 
 static const struct {
     const char *title;
@@ -55,7 +56,7 @@ static const char *get_name(int item, void *data, char *buf, size_t len)
 {
     (void)data; (void)buf; (void)len;
     if (about_mode)
-        return about_lines[item];
+        return menu_key_words(about_lines[item], buf, len);
     return item == ABOUT_ITEM ? "About" : games[item].title;
 }
 

@@ -463,6 +463,9 @@ enum key_text {
     KEY_TEXT_HOME,      /* the keys for Home, after "press": "Up + Left" */
     KEY_TEXT_WELCOME,   /* the welcome's lines on Home (and the strokes
                          * beside it), each of 34 characters at most */
+    KEY_TEXT_MENU,      /* the key that stands for the keypad's Select + Up
+                         * in plugins ("Vol+"), or "" where that chord is
+                         * pressed as it is */
 };
 const char *key_text(enum key_text what);
 #endif

@@ -71,7 +71,8 @@ static void draw_chrome(void)
     rb->lcd_set_foreground(HINT_STRIP_FG);
     rb->lcd_putsxy(2, LCD_HEIGHT - 3 * HINT_STRIP_LINE, "Sel=A (act/OK)");
     rb->lcd_putsxy(2, LCD_HEIGHT - 2 * HINT_STRIP_LINE, "Hold Sel or Sel+Left=B");
-    rb->lcd_putsxy(2, LCD_HEIGHT - HINT_STRIP_LINE, "Hold Sel+Up=menu");
+    char keys[24];
+    rb->lcd_putsxy(2, LCD_HEIGHT - HINT_STRIP_LINE, menu_key_words("Hold Sel+Up=menu", keys, sizeof(keys)));
     rb->lcd_setfont(FONT_UI);
 }
 
@@ -144,9 +145,12 @@ static void help(void)
     rb->splash(0, "Move with the D-pad (bumping attacks). SELECT = A: "
         "repeat last action, confirm. Hold SELECT or SELECT+LEFT = B: "
         "action menu (use, drop, throw, shoot, wait, save), cancel.");
-    rb->splash(0, "Hold SELECT+UP for 0.5 s: this menu. Save and Quit keeps your run; it is "
+    static char keys2[192];
+    rb->splash(0, menu_key_words(
+        "Hold SELECT+UP for 0.5 s: this menu. Save and Quit keeps your run; it is "
         "deleted when loaded, so save again before leaving. Descend the "
-        "stairs, find the Amulet of Yendor, return to the surface.");
+        "stairs, find the Amulet of Yendor, return to the surface.",
+        keys2, sizeof(keys2)));
 }
 
 static void about(void)

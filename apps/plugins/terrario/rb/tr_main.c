@@ -20,6 +20,7 @@
 #include "tr_game.h"
 #if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
+#include "lib/key_words.h"
 #endif
 
 /* Globals upstream defines in main.c */
@@ -73,6 +74,9 @@ static bool help(void)
 		"= change tab, SELECT+", "DOWN = back.", "", "Playing stops music: the",
 		"world uses the audio", "buffer."
 	};
+	static char keys[128];
+
+	menu_key_words_list(words, ARRAYLEN(words), keys, sizeof(keys));
 	return show_text(words, ARRAYLEN(words));
 }
 

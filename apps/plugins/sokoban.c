@@ -37,6 +37,7 @@
 #endif
 
 #include "pluginbitmaps/sokoban_tiles.h"
+#include "lib/key_words.h"
 #define SOKOBAN_TILESIZE BMPWIDTH_sokoban_tiles
 
 /* If tilesize is 0 (which it is during dependency generation) gcc will abort
@@ -1754,7 +1755,11 @@ static int sokoban_menu(void)
                 rb->lcd_putsxy(3, 26, "[REC] Redo");
                 rb->lcd_putsxy(3, 36, "[SELECT+DOWN] Previous Level");
                 rb->lcd_putsxy(3, 46, "[SELECT+RIGHT] Restart Level");
-                rb->lcd_putsxy(3, 56, "[SELECT+UP] Next Level");
+                {
+                    char keys[24];
+                    rb->lcd_putsxy(3, 56, menu_key_words("[SELECT+UP] Next Level",
+                                                         keys, sizeof(keys)));
+                }
 #elif CONFIG_KEYPAD == GIGABEAT_S_PAD
                 rb->lcd_putsxy(3,  6, "[MENU] Menu");
                 rb->lcd_putsxy(3, 16, "[VOL+] Undo");

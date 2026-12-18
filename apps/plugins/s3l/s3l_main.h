@@ -14,6 +14,7 @@
  * from demo_frame. */
 #include "plugin.h"
 #include "lib/display_text.h"
+#include "lib/key_words.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
 #include "lib/hint_strip.h"
@@ -114,6 +115,9 @@ static bool s3lrb_menu(bool started)
   static char *about[] = { S3LRB_ABOUT,
     "", "Rockbox port: YP3.", "small3dlib and", "tinyphysicsengine by", "drummyfish, CC0." };
   int sel = 0;
+  /* the keys named as this board presses them (once: no-op after) */
+  static char help_keys[256];
+  menu_key_words_list(help, ARRAYLEN(help), help_keys, sizeof(help_keys));
 
   rb->lcd_set_viewport(NULL);
   rb->lcd_set_background(LCD_BLACK);

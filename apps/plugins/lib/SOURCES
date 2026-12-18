@@ -17,6 +17,9 @@ display_text.c
 #if CONFIG_KEYPAD == YP3_PAD || CONFIG_KEYPAD == TS28_PAD
 text_screen.c
 #endif
+#ifdef HAVE_KEY_TEXT
+key_words.c
+#endif
 printcell_helper.c
 stdio_compat.c
 
