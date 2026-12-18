@@ -40,6 +40,10 @@
  * full. The DAC's output stage, connected (audiohw-lark.c): */
 #define LARK_DAC_A0_CONNECTED 0x00e78fdfu
 #define LARK_DAC_A1_CONNECTED 0x00030000u
+/* With headphones in, boots with the plain power-up give seconds of noise
+ * from power-on through the boot logo: the first power-up of a boot ramps
+ * the stage up through FIFO0 before connecting it */
+#define LARK_DAC_QUIET_POWER_UP
 /* Recording and the radio's audio: the ADC at 44.1 kHz (capture-lark.c),
  * the mic and the tuner's inputs in audio-tengsen.c */
 #define INPUT_SRC_CAPS (SRC_CAP_MIC | SRC_CAP_FMRADIO)
