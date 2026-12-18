@@ -60,9 +60,9 @@
 #include "lib/pluginlib_actions.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
+#include "lib/key_words.h"
 #if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
-#include "lib/key_words.h"
 #endif
 
 /* The Pokitto color artwork is used on color LCDs; define MICROCITY_MONO to
