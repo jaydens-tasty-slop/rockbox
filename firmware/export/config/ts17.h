@@ -34,6 +34,10 @@
 #define HAVE_BMP_SCALING
 #define HAVE_JPEG
 
+/* printf's %n (vuprintf.c), left out below MEMORYSIZE 8: without it, View
+ * OS stacks prints a literal "%n" and the wrong figures after it */
+#define HAVE_PRINTF_N
+
 /* Audio: stock's speaker-amplifier pin, GPIO54, does not affect the
  * headphone output and is left alone. No headphone detect: GPIO63, the only
  * candidate input (from stock firmware), stays high with the jack empty or

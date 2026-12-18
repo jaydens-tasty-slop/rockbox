@@ -33,6 +33,12 @@
 #if MEMORYSIZE >= 8
 # define FMT_LENMOD (0xffffffff)
 # define FMT_RADIX  (0xffffffff)
+#elif defined(HAVE_PRINTF_N)
+/* The defaults below plus %n, which the debug menu's thread list and
+   cue_playlist use to count what they have printed */
+# define FMT_RADIX  (FMT_RADIX_c | FMT_RADIX_d | FMT_RADIX_n | \
+                     FMT_RADIX_p | FMT_RADIX_s | FMT_RADIX_u | \
+                     FMT_RADIX_x)
 #endif
 
 #endif
