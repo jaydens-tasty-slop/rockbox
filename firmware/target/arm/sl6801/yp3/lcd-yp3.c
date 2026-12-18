@@ -629,11 +629,12 @@ static void controller_config(void)
  * then the stock firmware's length, which differs per board. */
 #define STOCK_FIRM_ENTRY    ((const volatile uint32_t *)0xc0d010u)  /* XIP */
 #define STOCK_FIRM_TAG      0x4d524946u                             /* "FIRM" */
-#define STOCK_YP3_OR_A      (-2)    /* a build both boards shipped: measured */
-static const struct { uint32_t len; int board; } stock_firm[] = {
+/* Not listed: 0x178418, a later YP3 build that has also been found on a
+ * YP3-A (the table keeps the length of the stock last installed): it is
+ * measured. */
+static const struct { uint32_t len; enum yp3_board board; } stock_firm[] = {
     { 0x192b18u, YP3_BOARD_YP3 },
     { 0x192570u, YP3_BOARD_YP3 },      /* the Genai GN-408's stock */
-    { 0x178418u, STOCK_YP3_OR_A },     /* on a YP3 and on YP3-As */
     { 0x174190u, YP3_BOARD_YP3S },
     { 0x174270u, YP3_BOARD_YP3S },     /* the black YP3-S's stock */
     { 0x1713a8u, YP3_BOARD_YP3S },     /* a third YP3-S stock build */
@@ -682,30 +683,13 @@ static void board_from_flash(void)
  *    board; wait for idle, and take the YP3 if it never comes.
  *  - on a switch board, the panel's tearing-effect output: the YP3-A's
  *    module wires it (to GPIO1.19), a pulse a frame. So does the YP3's
- *    (2026-12-18: 6 edges in 50 ms), so a table that is the YP3's or the
- *    YP3-A's also needs the YP3-A's card detect:
- *  - GPIO3.12: the YP3-A's card detect, low with a card in under either
- *    pull; the YP3's Left/Right keys, which leave it to the pull at rest
- *    (F-0297). */
+ *    (2026-12-18: 6 edges in 50 ms), which is why a YP3 without a card
+ *    comes up as a YP3-A here. */
 #define LADDER_IDLE_MIN     0xd00u  /* below: a key is held */
 #define LADDER_SWITCH_IDLE  0xfa0u  /* at or above: a switch board */
 #define LADDER_WAIT_MS      1000u
 #define TE_WATCH_US         50000u  /* the YP3-A's panel: 12 edges in 50 ms */
 #define TE_EDGES            2u
-
-/* GPIO3.12 low under the pull-up and the pull-down. Leaves the pull-down,
- * which a card in on the YP3-A draws nothing against; the YP3's key scan
- * sets its own pulls. */
-static bool card_detect_low(void)
-{
-    bool low;
-    yp3_pin_config(PIN_OWNER_KEYS, PIN_KEY_LR_PULLUP);
-    sl6801_udelay(1000);
-    low = !(REG(PIN_KEY_LR_INPUT) & PIN_KEY_LR_BIT);
-    yp3_pin_config(PIN_OWNER_KEYS, PIN_KEY_LR_PULLDOWN);
-    sl6801_udelay(1000);
-    return low && !(REG(PIN_KEY_LR_INPUT) & PIN_KEY_LR_BIT);
-}
 
 static uint32_t ladder_idle(void)
 {
@@ -745,7 +729,6 @@ static int detect_board(struct cold_ctx *c, bool *started)
 {
     uint32_t raw = 0;
     unsigned edges = 0;
-    int card = -1;
 
     *started = false;
     if (flash_board < 0 && (raw = ladder_idle()) >= LADDER_SWITCH_IDLE) {
@@ -754,21 +737,17 @@ static int detect_board(struct cold_ctx *c, bool *started)
         if (panel_restart(c) || lcd_command_raw(DCS_TEAR_ON) || lcd_data_raw(0))
             return 1;
         edges = te_edges();
-        if (edges >= TE_EDGES && flash_board == STOCK_YP3_OR_A)
-            card = card_detect_low();
-        if (edges >= TE_EDGES && card)
+        if (edges >= TE_EDGES)
             yp3_board_id = YP3_BOARD_YP3A;
-        else if (flash_board == STOCK_YP3_OR_A)
-            yp3_board_id = YP3_BOARD_YP3;
         else
             *started = true;
     }
 #ifdef YP3_DEV
     static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V" };
     dev_log("board: %s (stock firmware %06lx, boot header %03lx, key ladder "
-            "%03lx, TE edges %u, card detect %d)", names[yp3_board_id],
+            "%03lx, TE edges %u)", names[yp3_board_id],
             (unsigned long)flash_len, (unsigned long)BOOT_HEADER_1C,
-            (unsigned long)raw, edges, card);
+            (unsigned long)raw, edges);
 #endif
     return 0;
 }
