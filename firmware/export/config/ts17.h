@@ -28,6 +28,9 @@
 #define LCD_HEIGHT      160
 #define LCD_DPI         100
 #define IRAM_LCDFRAMEBUFFER __attribute__((section(".framebuffer"))) /* SRAM */
+/* Yes/no prompts wrap at spaces instead of scrolling: 128 pixels is narrow
+ * (yesno.c, as the YP3's) */
+#define HAVE_YESNO_WORDWRAP
 
 /* Album art, JPEG or BMP, scaled to the theme's box */
 #define HAVE_ALBUMART
@@ -40,6 +43,17 @@
  * and commit at once, and a folder holding a database.ignore is skipped
  * whole (tagcache.c) */
 #define TAGCACHE_LOWMEM
+/* Threads are not preempted: directory scans and sorts, whole-FAT counts
+ * and MP3 sync searches yield as they go rather than hold the CPU longer
+ * than the PCM ring (about a second) lasts */
+#define HAVE_FS_SCAN_YIELD
+/* Rockbox Info's OK redraws with the free count kept since mount: a recount
+ * reads the whole FAT, which on a large card freezes the UI and starves
+ * playback buffering */
+#define HAVE_NO_FREE_RECOUNT
+/* playback.c: a seek on a track not loaded yet ends seek mode, or PCM stays
+ * paused for good (as the YP3's) */
+#define PLAYBACK_SEEK_UNLOADED_ENDS_FFRW
 
 /* Audio: stock's speaker-amplifier pin, GPIO54, does not affect the
  * headphone output and is left alone. No headphone detect: GPIO63, the only
