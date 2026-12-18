@@ -629,10 +629,11 @@ static void controller_config(void)
  * then the stock firmware's length, which differs per board. */
 #define STOCK_FIRM_ENTRY    ((const volatile uint32_t *)0xc0d010u)  /* XIP */
 #define STOCK_FIRM_TAG      0x4d524946u                             /* "FIRM" */
-static const struct { uint32_t len; enum yp3_board board; } stock_firm[] = {
+#define STOCK_YP3_OR_A      (-2)    /* a build both boards shipped: measured */
+static const struct { uint32_t len; int board; } stock_firm[] = {
     { 0x192b18u, YP3_BOARD_YP3 },
     { 0x192570u, YP3_BOARD_YP3 },      /* the Genai GN-408's stock */
-    { 0x178418u, YP3_BOARD_YP3 },      /* a third YP3 stock build */
+    { 0x178418u, STOCK_YP3_OR_A },     /* on a YP3 and on YP3-As */
     { 0x174190u, YP3_BOARD_YP3S },
     { 0x174270u, YP3_BOARD_YP3S },     /* the black YP3-S's stock */
     { 0x1713a8u, YP3_BOARD_YP3S },     /* a third YP3-S stock build */
@@ -675,7 +676,8 @@ static void board_from_flash(void)
 
 /* An unknown table (another stock version) falls back to measurements
  * (2026-12-11), which a YP3 without a card defeats (its idle ladder then
- * reads as a switch board's):
+ * reads as a switch board's; a table that is the YP3's or the YP3-A's
+ * takes the YP3 for a switch board without the YP3-A's pulses):
  *  - the key ladder at idle: the YP3's sits at ~0xe74, the switch boards'
  *    near full scale (0xfe9..0xfff). A held key reads lower on every
  *    board; wait for idle, and take the YP3 if it never comes.
@@ -735,6 +737,8 @@ static int detect_board(struct cold_ctx *c, bool *started)
         edges = te_edges();
         if (edges >= TE_EDGES)
             yp3_board_id = YP3_BOARD_YP3A;
+        else if (flash_board == STOCK_YP3_OR_A)
+            yp3_board_id = YP3_BOARD_YP3;
         else
             *started = true;
     }
