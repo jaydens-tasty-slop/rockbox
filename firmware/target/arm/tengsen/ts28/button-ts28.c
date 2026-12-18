@@ -223,6 +223,7 @@ static void touch_int(void)
 
 void button_init_device(void)
 {
+    tengsen_ladder_init();
     tengsen_i2c_init();
     lark_gpio_input(LARK_PAD_KEYS, PIN_TOUCH_INT);
     lark_pin_mode(LARK_PAD_KEYS, PIN_TOUCH_INT, TOUCH_INT_PAD);

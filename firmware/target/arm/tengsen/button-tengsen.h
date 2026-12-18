@@ -16,6 +16,9 @@ struct tengsen_ladder_step
 extern const struct tengsen_ladder_step tengsen_ladder[];
 extern const unsigned tengsen_ladder_steps;
 
+/* Connects the key ladder to the ADC, for the player's button_init_device() */
+void tengsen_ladder_init(void);
+
 /* The player's keys beyond the ladder and the on/off key (0 if none) */
 int tengsen_board_keys(void);
 

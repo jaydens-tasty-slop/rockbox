@@ -437,6 +437,14 @@
 #define LARK_PIN_OUT_EN     (1u << 6)
 #define LARK_PIN_IN_EN      (1u << 7)
 #define LARK_PIN_PAD_MASK   (0x7fu << 8)
+/* Four always-on pads apart from GPIOA..C, with the pin-control layout
+ * above (and an interrupt-pending bit 24). They keep their setting while
+ * the player is off; the two that stock never writes read 0x10 (TS17).
+ * The key ladder reaches the PMU ADC only with pad 1 at function 1
+ * (L-F-0065; measured on the TS17: at 0x10 no ladder key moves it). */
+#define LARK_AON_PIN_CTL(n) LARK_REG(0x40068300 + 4 * (n))
+#define LARK_AON_PIN_LADDER 1
+#define LARK_AON_LADDER_FUNC 1u
 #define LARK_GPIO_OUT(p)    LARK_REG(0x40068200 + 4 * (p))
 #define LARK_GPIO_SET(p)    LARK_REG(0x40068210 + 4 * (p))
 #define LARK_GPIO_CLR(p)    LARK_REG(0x40068220 + 4 * (p))

@@ -10,6 +10,15 @@
 #include "devlog.h"
 #include "button-tengsen.h"
 
+/* The always-on pad keeps its function while the player is off, and
+ * nothing else sets it: a TS17 whose pad had been reset lost every ladder
+ * key until stock firmware ran again. Stock sets it at every start; so
+ * do we. */
+void tengsen_ladder_init(void)
+{
+    LARK_AON_PIN_CTL(LARK_AON_PIN_LADDER) = LARK_AON_LADDER_FUNC;
+}
+
 static int read_keys(void)
 {
     int buttons = 0;

@@ -26,6 +26,7 @@ const unsigned tengsen_ladder_steps = ARRAYLEN(tengsen_ladder);
 
 void button_init_device(void)
 {
+    tengsen_ladder_init();
     lark_pin_mode(LARK_PAD_KEYS, PIN_KEY, PIN_KEY_PAD);
     lark_gpio_input(LARK_PAD_KEYS, PIN_KEY);
 }
