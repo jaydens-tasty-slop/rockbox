@@ -841,12 +841,16 @@ static uint32_t invert_command(bool inverted)
  * asleep; on (backlight on): awake with the current frame, then the
  * backlight (the caller) comes on.
  *
- * Sleep and wake send `fe ef 10` / `fe ef 11`, then `fe ff`, as the init
- * table does before its own sleep-out: without the `fe ff`,
- * pixel pushes that raced the sleep
- * (lcd_on was checked outside the lock) could land in configuration
+ * Sleep sends `fe ef 10`, then `fe ff`, as the init table does before
+ * its own sleep-out: without the `fe ff`, pixel pushes that raced the
+ * sleep (lcd_on was checked outside the lock) could land in configuration
  * registers and leave the panel white until a reset. The panel needs
- * 120 ms between sleep-in and sleep-out, and 120 ms after sleep-out. */
+ * 120 ms between sleep-in and the wake.
+ *
+ * Wake is a reset pulse and the whole init list (panel_restart), not a
+ * sleep-out: a YP3 whose panel came back white from a sleep-out (rockbox
+ * issue 14) gets every register set again, whatever the module kept. The
+ * controller's clock stays on while the panel sleeps. */
 static bool lcd_on = true;
 static long lcd_slept_tick;
 
@@ -871,16 +875,17 @@ void lcd_enable(bool on)
         long since = current_tick - lcd_slept_tick;
         if (since < PANEL_SLEEP_SETTLE)
             sleep(PANEL_SLEEP_SETTLE - since + 1);
+        struct cold_ctx c = {0};
         err = !sl6801_clock_gate_enable(CLK_GATE_ID_LCD);
         if (!err) {
-            /* The gate loses the controller's setup (white panel without) */
             controller_config();
             err = dma_setup();
         }
-        err = err || panel_page_command(DCS_SLEEP_OUT) ||
+        /* The init list leaves the panel awake (its 120 ms after sleep-out
+         * included) with inversion as the board shows RGB565 unchanged. */
+        err = err || panel_restart(&c) ||
               push_command(invert_command(lcd_inverted));
         if (!err) {
-            sleep(PANEL_SLEEP_SETTLE + 1);
             err = push_rows((const fb_data *)lcd_framebuffer_default.fb_ptr,
                             0, LCD_HEIGHT) ||
                   push_command(DCS_DISPLAY_ON);
@@ -895,10 +900,6 @@ void lcd_enable(bool on)
         err = push_command(DCS_DISPLAY_OFF) ||
               panel_page_command(DCS_SLEEP_IN);
         lcd_slept_tick = current_tick;
-        /* Nothing reaches the controller until the wake above re-enables
-         * its clock and re-applies its setup (lost across the gate). */
-        if (!err)
-            sl6801_clock_gate_disable(CLK_GATE_ID_LCD);
     }
     if (err)
         lcd_state = LCD_FAILED;
