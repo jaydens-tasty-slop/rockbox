@@ -119,6 +119,9 @@
 #define SD_EVENT_BIT9       (1u << 9)   /* error; DW: data read
                                            timeout */
 #define SD_EVENT_AUTOSTOP_DONE (1u << 14) /* auto-stop CMD12 done */
+#define SD_EVENT_BIT16      (1u << 16)  /* DW: SDIO interrupt (DAT1 low
+                                           outside a data phase); seen
+                                           after a read was stopped */
 #define SD_EVENT_BIT31      (1u << 31)  /* role unknown; see below */
 #define EVENT_ERROR    (SD_EVENT_BIT8 | SD_EVENT_BIT9)
 /* Acknowledge-everything value: bits 1, 2, 6-13 and 15. */
@@ -275,7 +278,7 @@ static int wait_response(struct op *op, uint32_t expected_index,
         uint32_t event = read_op(op, SD_EVENT);
         if (op->polls > op->limit)
             return SD_E_TIMEOUT;
-        if (event & EVENT_ERROR)
+        if (event & SD_EVENT_ERRORS)
             return SD_E_STATUS;
         if (event & SD_EVENT_CMD_DONE) {
             uint32_t status = read_op(op, SD_STATUS);
@@ -350,6 +353,19 @@ static inline __attribute__((always_inline)) bool controller_idle(void)
                                    non-yielding wait is bounded by polls */
 
 static uint32_t dma_desc[MAX_DESCS][4] __attribute__((aligned(16)));
+
+#ifdef YP3_DEV
+/* Injected transfer errors, for the recovery below (dev shell: poke this
+ * word). Bits 7:0: transfers left to fail. Bit 8 clear: the transfer is
+ * given up as an error once under way; set: reads only, run with the host
+ * on a 1-bit bus while the card sends on four lines (the card drives the
+ * lines on a read, so nothing contends), for the controller to catch.
+ * Bit 9 (with bit 8 clear): writes only. */
+#define DEV_SD_FAULT_COUNT  0xffu
+#define DEV_SD_FAULT_NARROW (1u << 8)
+#define DEV_SD_FAULT_WRITES (1u << 9)
+volatile uint32_t dev_sd_fault;
+#endif
 
 /* The DMA moves whole words, so a buffer that is not word-aligned (file
  * data after an odd-sized header, e.g. AIFF's 54 bytes) is copied through
@@ -433,8 +449,26 @@ static int dma_transfer(uint32_t lba, uint8_t *buf, unsigned n, bool write)
         dma_desc[k][2] = (uint32_t)(buf + k * DESC_BLOCKS * SD_BLOCK_SIZE);
         dma_desc[k][3] = (uint32_t)dma_desc[k + 1 < ndesc ? k + 1 : k];
     }
+#ifdef YP3_DEV
+    bool fault = false, narrow = false;
+    if (dev_sd_fault & DEV_SD_FAULT_COUNT) {
+        if (dev_sd_fault & DEV_SD_FAULT_NARROW) {
+            if (!write) {
+                narrow = true;
+                REG(SD_WIDTH) &= ~SD_WIDTH_4BIT;
+            }
+        } else if (write || !(dev_sd_fault & DEV_SD_FAULT_WRITES))
+            fault = true;
+        if (fault || narrow)
+            dev_sd_fault--;
+    }
+#endif
     sd_dma_program(write, n);
     rc = send_command(&op, command, argument, index, false, &response);
+#ifdef YP3_DEV
+    if (rc && narrow)
+        REG(SD_WIDTH) |= SD_WIDTH_4BIT;
+#endif
     if (rc) {
         dma_stop();
         REG(SD_REG_100) &= ~SD_REG_100_BIT1;
@@ -464,10 +498,16 @@ static int dma_transfer(uint32_t lba, uint8_t *buf, unsigned n, bool write)
             yield();
         }
         uint32_t event = REG(SD_EVENT);
-        if (event & EVENT_ERROR) {
+        if (event & SD_EVENT_ERRORS) {
             rc = SD_E_STATUS;
             break;
         }
+#ifdef YP3_DEV
+        if (fault && op.polls) {    /* injected: give up mid-transfer */
+            rc = SD_E_STATUS;
+            break;
+        }
+#endif
         seen |= event & done;
         uint32_t status = REG(SD_DMA_STATUS);
         if (status)
@@ -479,6 +519,15 @@ static int dma_transfer(uint32_t lba, uint8_t *buf, unsigned n, bool write)
     }
     if (!rc && !(moved && seen == done))
         rc = SD_E_TIMEOUT;
+    if (!rc && (REG(SD_EVENT) & SD_EVENT_ERRORS))
+        rc = SD_E_STATUS;   /* an error raised with the last done bit */
+#ifdef YP3_DEV
+    if (narrow) {
+        REG(SD_WIDTH) |= SD_WIDTH_4BIT;
+        dev_log("sd fault: 1-bit read lba %lu n %u: rc %d event %08lx",
+                (unsigned long)lba, n, rc, (unsigned long)REG(SD_EVENT));
+    }
+#endif
     dma_stop();
     REG(SD_REG_100) &= ~SD_REG_100_BIT1;
     if (rc)
@@ -830,6 +879,10 @@ static int bind_card(void)
     REG(SD_REG_100) = 0u;
     if (REG(SD_REG_100) != 0u)
         return SD_E_STATE;
+    /* A card stopped in the middle of a read (a failed transfer, a reset)
+     * sends the rest of its block as the cold setup clocks it, until CMD0:
+     * DAT1 low then latches bit 16. Not an error. */
+    REG(SD_EVENT) = SD_EVENT_BIT16;
     if (!controller_idle() || (REG(SD_CTRL) & SD_CTRL_DMA) != 0u)
         return SD_E_STATE;
     rc = select_data_clock();
@@ -844,6 +897,56 @@ static int bind_card(void)
 
 /* ------------------------------------------------------------------ */
 /* Rockbox storage API.                                                */
+
+static int card_init(void);
+
+/* A failed transfer (a CRC error, a timeout) leaves the card and the
+ * controller in an unknown state: the controller may still be in the data
+ * phase, raising events, and the card still sending or waiting for data.
+ * Start both again as at boot and repeat the transfer. A card that still
+ * fails gets -EIO for this request only; the next request starts the card
+ * again first. */
+#define TRANSFER_TRIES 3u
+
+static bool card_restart_due;
+
+static int card_restart(void)
+{
+    /* The reset stops the controller's side of a data phase still under
+     * way; then everything it raised is acknowledged (but bit 31, which no
+     * transfer acknowledges either), as card_init() expects a quiet
+     * controller. */
+    dma_stop();
+    REG(SD_CTRL) = REG(SD_CTRL) | SD_CTRL_RESET_ALL;
+    for (unsigned n = 0; n < RST_BUDGET; n++)
+        if ((REG(SD_CTRL) & SD_CTRL_BIT2) == 0u)
+            break;
+    REG(SD_EVENT) = REG(SD_EVENT) & ~SD_EVENT_BIT31;
+    return card_init();
+}
+
+static int transfer(uint32_t lba, uint8_t *buf, unsigned n, bool write)
+{
+    int rc = 0;
+    for (unsigned t = 0; t < TRANSFER_TRIES; t++) {
+        if (card_restart_due) {
+            rc = card_restart();
+            if (rc)
+                continue;
+            card_restart_due = false;
+        }
+        rc = dma_transfer(lba, buf, n, write);
+        if (rc == 0)
+            break;
+        card_restart_due = true;
+#ifdef YP3_DEV
+        dev_log("sd %s lba %lu n %u: rc %d event %08lx (try %u)",
+                write ? "write" : "read", (unsigned long)lba, n, rc,
+                (unsigned long)REG(SD_EVENT), t + 1);
+#endif
+    }
+    return rc;
+}
 
 static int card_init(void)
 {
@@ -964,13 +1067,12 @@ int sd_read_sectors(IF_MD(int drive,) sector_t start, int count, void *buffer)
         unsigned n;
         if ((uintptr_t)out & 3u) {
             n = MIN((unsigned)(count - i), BOUNCE_BLOCKS);
-            rc = dma_transfer((uint32_t)start + i, (uint8_t *)bounce, n,
-                              false);
+            rc = transfer((uint32_t)start + i, (uint8_t *)bounce, n, false);
             if (rc == 0)
                 memcpy(out, bounce, n * SD_BLOCK_SIZE);
         } else {
             n = MIN((unsigned)(count - i), DMA_MAX_BLOCKS);
-            rc = dma_transfer((uint32_t)start + i, out, n, false);
+            rc = transfer((uint32_t)start + i, out, n, false);
         }
 #ifdef YP3_DEV
         if (rc)
@@ -991,11 +1093,6 @@ int sd_read_sectors(IF_MD(int drive,) sector_t start, int count, void *buffer)
     if (rc == 0)
         last_activity = current_tick;
     sd_busy = false;
-    if (rc) {
-        /* A failed transfer leaves the controller in an unknown state. */
-        sd_state = STATE_FAILED;
-        card_info.initialized = 0;
-    }
     mutex_unlock(&sd_mutex);
     return rc ? -EIO : 0;
 }
@@ -1026,10 +1123,10 @@ int sd_write_sectors(IF_MD(int drive,) sector_t start, int count,
         if ((uintptr_t)in & 3u) {
             n = MIN((unsigned)(count - i), BOUNCE_BLOCKS);
             memcpy(bounce, in, n * SD_BLOCK_SIZE);
-            rc = dma_transfer((uint32_t)start + i, (uint8_t *)bounce, n, true);
+            rc = transfer((uint32_t)start + i, (uint8_t *)bounce, n, true);
         } else {
             n = MIN((unsigned)(count - i), DMA_MAX_BLOCKS);
-            rc = dma_transfer((uint32_t)start + i, (uint8_t *)in, n, true);
+            rc = transfer((uint32_t)start + i, (uint8_t *)in, n, true);
         }
 #ifdef YP3_DEV
         if (rc)
@@ -1048,10 +1145,6 @@ int sd_write_sectors(IF_MD(int drive,) sector_t start, int count,
     if (rc == 0)
         last_activity = current_tick;
     sd_busy = false;
-    if (rc) {
-        sd_state = STATE_FAILED;
-        card_info.initialized = 0;
-    }
     mutex_unlock(&sd_mutex);
     return rc ? -EIO : 0;
 }
