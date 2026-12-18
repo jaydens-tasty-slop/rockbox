@@ -22,6 +22,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
+#include "crc32.h"
 
 /* ---- LCD controller (0x40095000) ----------------------------------------
  * Register roles from stock firmware's controller init and transfer
@@ -624,7 +625,8 @@ static void controller_config(void)
 /* Board detection, before the panel's first start. The panels' ID
  * registers read nothing back on these boards (no read strobe).
  *
- * First the stock partition table at flash 0xd000, which Rockbox never
+ * First the board flag an installer wrote (board_flag()), then the stock
+ * partition table at flash 0xd000, which Rockbox never
  * writes: its firmware entry (from stock firmware) gives "FIRM", 0xe000,
  * then the stock firmware's length, which differs per board. */
 #define STOCK_FIRM_ENTRY    ((const volatile uint32_t *)0xc0d010u)  /* XIP */
@@ -663,14 +665,69 @@ static int stock_board(uint32_t *len)
     return -1;
 }
 
+/* The board flag an installer (rockslop) writes when the stock firmware
+ * names one model or its user picked one: flash 0x1FB000, outside every
+ * image, 0x24 bytes, little-endian: "RSLPFLAG", u16 version 1, u8 how the
+ * model was chosen, a spare byte, u32 the partition table's FIRM length
+ * when it was written, the board id (16 bytes ASCII, NUL-padded), then the
+ * CRC-32 of the 0x20 bytes before it. It names the board before anything
+ * else does: the table names the stock build last installed, which can be
+ * another board's. Ignored when the table's FIRM length has changed since
+ * (stock reinstalled) or the id isn't one this image runs. */
+#define BOARD_FLAG          ((const volatile uint8_t *)0xdfb000u)   /* XIP */
+#define BOARD_FLAG_SIZE     0x24u
+#define BOARD_FLAG_VERSION  1u
+static const struct { char id[16]; enum yp3_board board; } flag_ids[] = {
+    { "yp3",   YP3_BOARD_YP3 },
+    { "yp3-s", YP3_BOARD_YP3S },
+    { "yp3-a", YP3_BOARD_YP3A },
+    { "yp3-v", YP3_BOARD_YP3V },
+};
+
+static uint32_t le32(const uint8_t *p)
+{
+    return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24;
+}
+
+/* The flag's board for a table holding FIRM length LEN, or -1. */
+static int board_flag(uint32_t len)
+{
+    uint8_t f[BOARD_FLAG_SIZE];
+    for (unsigned i = 0; i < BOARD_FLAG_SIZE; i++)
+        f[i] = BOARD_FLAG[i];
+    if (memcmp(f, "RSLPFLAG", 8))
+        return -1;
+    const char *why = NULL;
+    if ((f[8] | f[9] << 8) != BOARD_FLAG_VERSION)
+        why = "version";
+    else if (le32(f + 0x20) != ~crc_32r(f, 0x20, ~0u))
+        why = "CRC";
+    else if (le32(f + 0x0c) != len)
+        why = "FIRM length";
+    else {
+        for (unsigned i = 0; i < ARRAYLEN(flag_ids); i++)
+            if (!memcmp(f + 0x10, flag_ids[i].id, sizeof flag_ids[i].id))
+                return flag_ids[i].board;
+        why = "id";
+    }
+    dev_log("board flag ignored: %s (version %u, FIRM length %06lx, id %.16s)",
+            why, f[8] | f[9] << 8, (unsigned long)le32(f + 0x0c),
+            (const char *)f + 0x10);
+    return -1;
+}
+
 /* From the flash alone, before the panel's first start (so a refused cold
  * start still knows the board). */
 static int flash_board = -1;
 static uint32_t flash_len;
+static bool flash_flag;
 
 static void board_from_flash(void)
 {
     flash_board = stock_board(&flash_len);
+    int flag = board_flag(flash_len);
+    if ((flash_flag = flag >= 0))
+        flash_board = flag;
     if (flash_board >= 0)
         yp3_board_id = flash_board;
 }
@@ -744,10 +801,10 @@ static int detect_board(struct cold_ctx *c, bool *started)
     }
 #ifdef YP3_DEV
     static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V" };
-    dev_log("board: %s (stock firmware %06lx, boot header %03lx, key ladder "
-            "%03lx, TE edges %u)", names[yp3_board_id],
-            (unsigned long)flash_len, (unsigned long)BOOT_HEADER_1C,
-            (unsigned long)raw, edges);
+    dev_log("board: %s (%s, stock firmware %06lx, boot header %03lx, key "
+            "ladder %03lx, TE edges %u)", names[yp3_board_id],
+            flash_flag ? "flag" : "no flag", (unsigned long)flash_len,
+            (unsigned long)BOOT_HEADER_1C, (unsigned long)raw, edges);
 #endif
     return 0;
 }
