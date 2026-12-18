@@ -202,6 +202,22 @@ sub file_is_newer {
     return 0;
 }
 
+# english.list keeps the English ID numbers between -b runs. They depend on
+# the target as well as on the english file: a phrase that is "none" for the
+# target gets no number. So the list starts with the target it was made for,
+# and is only used again for that same target.
+sub english_list_usable {
+    my $list = "$binpath/english.list";
+    my $first = "";
+
+    return 0 if (!file_is_newer($list, $english));
+    if (open(LIST, "<$list")) {
+        $first = <LIST>;
+        close LIST;
+    }
+    return ($first eq "target: $target\n");
+}
+
 my %idmap;
 my %english;
 if($english) {
@@ -215,9 +231,10 @@ sub readenglish {
     my @idnum = ((0));       # start with a true number
     my @vidnum = ((0x8001)); # first voice id
 
-    if ($binary and file_is_newer("$binpath/english.list", $english)) {
+    if ($binary and english_list_usable()) {
         open(ENG, "<$binpath/english.list") ||
             die "Error: can't open $binpath/english.list";
+        <ENG>; # the target line
         while (<ENG>) {
             my ($user, $id, $value) = split ':', $_;
             $idmap[$user]{$id} = $value;
@@ -743,13 +760,20 @@ if($verbose) {
     }
 }
 
-if ($binary and !file_is_newer("$binpath/english.list", $english)) {
-    open(ENGLIST, ">$binpath/english.list") ||
-        die "Failed creating $binpath/english.list";
+if ($binary and !english_list_usable()) {
+    # make runs one genlang per language in parallel, so write the list under
+    # a name of our own and rename it into place: the others then never read
+    # a list that is only half written.
+    my $list = "$binpath/english.list";
+    open(ENGLIST, ">$list.$$") ||
+        die "Failed creating $list.$$";
+    print ENGLIST "target: $target\n";
     for my $user (keys %users) {
         for my $id (sort { $idmap[$user]{$a} <=> $idmap[$user]{$b} } keys %{$idmap[$user]}) {
             print ENGLIST "$user:$id:$idmap[$user]{$id}\n";
         }
     }
     close ENGLIST;
+    # only a cache: when the rename fails, a later run tries again
+    rename("$list.$$", $list) || unlink("$list.$$");
 }
