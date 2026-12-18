@@ -6,6 +6,7 @@
 #include "usb.h"
 #include "usb_core.h"
 #include "usb_drv.h"
+#include "usb-target.h"
 #include "dev-yp3.h"
 
 /* Fills the endpoint type table; without it usb_core cannot allocate bulk
@@ -15,17 +16,17 @@ void usb_init_device(void)
     usb_drv_startup();
 }
 
-/* Called from the USB tick: external power (PMU[0x2a] bit 2, cached by the
- * power thread) is the only cable indication; it cannot tell a PC from a
- * charger. Dev builds keep USB off unless the dev config asks for it, so the
- * permanently attached dev cable does not start mass storage. */
+/* Called from the USB tick: external power (yp3_usb_board_vbus_valid()) is
+ * the only cable indication; it cannot tell a PC from a charger. Dev builds
+ * keep USB off unless the dev config asks for it, so the permanently
+ * attached dev cable does not start mass storage. */
 int usb_detect(void)
 {
 #ifdef YP3_DEV
     if (!dev_usb_enabled)
         return USB_EXTRACTED;
 #endif
-    return power_input_present() ? USB_INSERTED : USB_EXTRACTED;
+    return yp3_usb_board_vbus_valid() ? USB_INSERTED : USB_EXTRACTED;
 }
 
 void usb_enable(bool on)

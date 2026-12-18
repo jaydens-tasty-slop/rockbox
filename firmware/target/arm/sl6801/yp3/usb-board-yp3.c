@@ -142,9 +142,23 @@ bool yp3_usb_board_controller_stage(enum yp3_usb_controller_stage stage)
     return true;
 }
 
+/* External power (PMU[0x2a] bit 2, cached by the power thread) is the only
+ * cable indication. Near full charge it reads absent for a moment (the
+ * YP3-S at 4188 mV, 2026-12-18: one reading, under 0.7 s), which ended mass
+ * storage mid-transfer and lost the host's mount: once seen, the cable
+ * counts as out only after VBUS_OUT_TICKS without power. */
+#define VBUS_OUT_TICKS  (2 * HZ)
+
 bool yp3_usb_board_vbus_valid(void)
 {
-    return power_input_present();
+    static bool valid;
+    static long last_present;
+    if (power_input_present()) {
+        valid = true;
+        last_present = current_tick;
+    } else if (valid && TIME_AFTER(current_tick, last_present + VBUS_OUT_TICKS))
+        valid = false;
+    return valid;
 }
 
 void yp3_usb_board_irq_enable(bool enable)
