@@ -17799,14 +17799,14 @@
   user: core
   <source>
     *: none
-    yp3: "Database full: %d of %d tracks"
+    yp3,ts17: "Database full: %d of %d tracks"
   </source>
   <dest>
     *: none
-    yp3: "Database full: %d of %d tracks"
+    yp3,ts17: "Database full: %d of %d tracks"
   </dest>
   <voice>
     *: none
-    yp3: "Database full"
+    yp3,ts17: "Database full"
   </voice>
 </phrase>

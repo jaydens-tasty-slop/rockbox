@@ -34,6 +34,13 @@
 #define HAVE_BMP_SCALING
 #define HAVE_JPEG
 
+/* Database: at 4 MiB there is no dircache nor RAM database for the commit
+ * to borrow, so without this it waits for the next boot. As on the YP3,
+ * Initialize Now and Update Now build in the foreground (playback stops)
+ * and commit at once, and a folder holding a database.ignore is skipped
+ * whole (tagcache.c) */
+#define TAGCACHE_LOWMEM
+
 /* Audio: stock's speaker-amplifier pin, GPIO54, does not affect the
  * headphone output and is left alone. No headphone detect: GPIO63, the only
  * candidate input (from stock firmware), stays high with the jack empty or
