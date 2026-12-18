@@ -587,6 +587,14 @@ static void create_dos_name(unsigned char *basisname,
             basisname[i++] = c;
     }
 
+#ifdef HAVE_FAT_CUT_NAME_TAIL
+    /* a name part cut to 8 characters doesn't fit 8.3, which the spec
+       treats as lossy too: without a "~n" tail the short name may equal
+       a later file's long name, and hosts match a name against both */
+    if (*name && (!ext || name < ext))
+        *np = 0;
+#endif
+
     /* pad both name and extension */
     while (i < 11)
         basisname[i++] = ' ';

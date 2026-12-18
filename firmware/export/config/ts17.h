@@ -71,6 +71,11 @@
 
 #define USB_PRODUCT_ID 0x0002   /* pid.codes test ID */
 
+/* A long name cut to 8 characters gets a "~n" short name (fat.c):
+ * "13-Fixed-Bold.fnt" took 13-FIXED.FNT, and Windows, over USB, then
+ * opened it when asked for "13-Fixed.fnt" */
+#define HAVE_FAT_CUT_NAME_TAIL
+
 /* This player's pads, beside the family's (config/tengsen.h has the rules) */
 #define TS17_PADS(X) \
     X(PIN_KEY,         27, KEYS)        /* low: Vol+ held (the one GPIO key): L-F-0031, measured */
