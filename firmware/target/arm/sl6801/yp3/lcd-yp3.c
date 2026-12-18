@@ -846,9 +846,18 @@ static uint32_t invert_command(bool inverted)
  * pixel pushes that raced the sleep
  * (lcd_on was checked outside the lock) could land in configuration
  * registers and leave the panel white until a reset. The panel needs
- * 120 ms between sleep-in and sleep-out, and 120 ms after sleep-out. */
+ * 120 ms between sleep-in and sleep-out, and 120 ms after sleep-out.
+ *
+ * Test build (rockbox issue 14, a YP3 whose panel comes back white): the
+ * plain YP3 sleeps and wakes as its stock firmware does. Sleep is
+ * `fe ef 10` alone; wake is `fe ef 11`, 10 ms, `11`, 150 ms, the frame,
+ * and the backlight (the caller) 250 ms later. No display off/on, no
+ * `fe ff`, no inversion unless it changed while asleep, and the
+ * controller's clock and setup stay as they are. The switch boards keep
+ * the sequence above. */
 static bool lcd_on = true;
 static long lcd_slept_tick;
+static bool invert_pending;     /* changed while asleep: sent at the wake */
 
 /* Sleep in/out. GC9106: one command after `fe ef` (inter register enable
  * 1/2), then `fe ff`; the switch boards' panels take it plainly. */
@@ -871,6 +880,28 @@ void lcd_enable(bool on)
         long since = current_tick - lcd_slept_tick;
         if (since < PANEL_SLEEP_SETTLE)
             sleep(PANEL_SLEEP_SETTLE - since + 1);
+        if (!yp3_board_switch()) {
+            err = push_command(GC_INTER_REG_EN1) ||
+                  push_command(GC_INTER_REG_EN2) ||
+                  push_command(DCS_SLEEP_OUT);
+            if (!err) {
+                sleep(HZ / 100 + 1);            /* 10 ms */
+                err = push_command(DCS_SLEEP_OUT);
+            }
+            if (!err) {
+                sleep(HZ * 15 / 100 + 1);       /* 150 ms */
+                if (invert_pending)
+                    err = push_command(invert_command(lcd_inverted));
+            }
+            invert_pending = false;
+            err = err ||
+                  push_rows((const fb_data *)lcd_framebuffer_default.fb_ptr,
+                            0, LCD_HEIGHT);
+            if (!err)
+                sleep(HZ / 4);                  /* then the backlight */
+            lcd_on = true;
+            goto out;
+        }
         err = !sl6801_clock_gate_enable(CLK_GATE_ID_LCD);
         if (!err) {
             /* The gate loses the controller's setup (white panel without) */
@@ -892,6 +923,13 @@ void lcd_enable(bool on)
         lcd_on = true;
     } else {
         lcd_on = false;         /* no pushes from here (checked in the lock) */
+        if (!yp3_board_switch()) {
+            err = push_command(GC_INTER_REG_EN1) ||
+                  push_command(GC_INTER_REG_EN2) ||
+                  push_command(DCS_SLEEP_IN);
+            lcd_slept_tick = current_tick;
+            goto out;
+        }
         err = push_command(DCS_DISPLAY_OFF) ||
               panel_page_command(DCS_SLEEP_IN);
         lcd_slept_tick = current_tick;
@@ -900,6 +938,7 @@ void lcd_enable(bool on)
         if (!err)
             sl6801_clock_gate_disable(CLK_GATE_ID_LCD);
     }
+out:
     if (err)
         lcd_state = LCD_FAILED;
     mutex_unlock(&lcd_mtx);
@@ -978,6 +1017,10 @@ void lcd_set_invert_display(bool yesno)
     if (lock)
         mutex_lock(&lcd_mtx);
     lcd_inverted = yesno;
+#ifdef HAVE_LCD_ENABLE
+    if (!lcd_on)
+        invert_pending = true;
+#endif
     if (lcd_state == LCD_READY &&
 #ifdef HAVE_LCD_ENABLE
         lcd_on &&
