@@ -667,6 +667,9 @@ int presets_scan(void *viewports)
     bool do_scan = true;
     int curr_freq = radio_get_current_frequency();
     long talked_tick = 0;
+#ifdef HAVE_FM_SCAN_BACKLIGHT
+    long lit_tick = 0;
+#endif
     struct viewport *vp = (struct viewport *)viewports;
 
     FOR_NB_SCREENS(i)
@@ -718,6 +721,17 @@ int presets_scan(void *viewports)
             }
             /* (voiced above) */
             splashf(0, str(LANG_FM_SCANNING), freq, frac);
+#ifdef HAVE_FM_SCAN_BACKLIGHT
+            /* Only keys restart the backlight timeout, and the scan runs
+             * for many seconds without one: keep its progress lit. Twice
+             * a second, as the shortest timeout is one second. */
+            if (TIME_AFTER(current_tick, lit_tick + HZ/2))
+            {
+                lit_tick = current_tick;
+                FOR_NB_SCREENS(i)
+                    screens[i].backlight_on();
+            }
+#endif
 
             if(tuner_set(RADIO_SCAN_FREQUENCY, curr_freq))
             {

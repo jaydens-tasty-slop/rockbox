@@ -51,6 +51,10 @@
 /* FM (config/tengsen.h): the antenna is on LNAP (RSSI 24 there against
  * 1-2 on LNAN or none, 2026-11-05) */
 #define RDA5802_SYSCONFIG2_INIT 0x868F
+/* Auto-Scan Presets runs for many seconds with no key pressed, and the
+ * backlight timed out partway through it: the scan keeps the screen lit
+ * (radio/presets.c) */
+#define HAVE_FM_SCAN_BACKLIGHT
 
 /* Bluetooth: the SoC's controller (bt-lark.c) under Rockbox's host stack.
  * Its patch is a file in stock's file store, its address a stock setting;
