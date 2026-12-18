@@ -1102,7 +1102,9 @@ int plugin_load(const char* plugin, const void* parameter)
 
     plugin_check_open_close__enter();
 
-#if defined(HAVE_SELECT_POWER_KEY) && !defined(SIMULATOR)
+/* the YP3 pad's simulator keeps it too (buttonmap/yp3.c) */
+#if defined(HAVE_SELECT_POWER_KEY) && \
+    (!defined(SIMULATOR) || CONFIG_KEYPAD == YP3_PAD)
     /* games hold Select: no power-off hold while a plugin runs */
     button_set_power_hold(false);
 #endif
@@ -1113,7 +1115,8 @@ int plugin_load(const char* plugin, const void* parameter)
 #ifdef HAVE_DEVLOG
     plugin_running--;
 #endif
-#if defined(HAVE_SELECT_POWER_KEY) && !defined(SIMULATOR)
+#if defined(HAVE_SELECT_POWER_KEY) && \
+    (!defined(SIMULATOR) || CONFIG_KEYPAD == YP3_PAD)
     button_set_power_hold(true);
 #endif
 

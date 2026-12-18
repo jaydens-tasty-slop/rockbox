@@ -288,9 +288,11 @@ static void center_decode(void)
  * default_event_handler() in the UI thread. Off while a plugin runs. */
 #define POWER_HOLD_TICKS  (3 * HZ)
 static bool power_hold_enabled = true;
+static bool in_plugin;      /* plugin.c: the hold is off while one runs */
 
 void button_set_power_hold(bool enable)
 {
+    in_plugin = !enable;
     /* The YP3-V's PMU key is a side Power key no game holds: its hold stays
      * on in plugins, a way out of those whose exit chord (Select+Up) its
      * keys can't press, Select and Up sharing one ladder there */
@@ -543,9 +545,12 @@ KEYS_ICODE int button_read_device(void)
             dev_log("keys: no scan for 2 s (ready %d adc %d phase %d)",
                         buttons_ready, yp3_adc_ready(), scan_phase);
     }
-    return (int)(published_buttons | center_buttons) | dev_held_buttons();
+    int btn = (int)(published_buttons | center_buttons) | dev_held_buttons();
 #else
-    return (int)(published_buttons | center_buttons);
+    int btn = (int)(published_buttons | center_buttons);
 #endif
+    if (in_plugin && yp3_board() == YP3_BOARD_YP3V)
+        btn = yp3_plugin_keys(btn);
+    return btn;
 }
 

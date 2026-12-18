@@ -14,6 +14,15 @@
 #define BUTTON_POWER 0x80
 #define BUTTON_MAIN 0xff
 /* The PMU key (the centre, or the YP3-V's Power) held 3 s powers off;
- * plugins turn that off while they run. */
+ * plugins turn that off while they run, which also tells the button
+ * driver that a plugin runs. */
 void button_set_power_hold(bool enable);
+/* Games built for this keypad open their menu with Select+Up, a chord the
+ * YP3-V can't press (Up, the centre and its volume keys share one ladder):
+ * while a plugin runs there, Vol+ reports as that chord. */
+static inline int yp3_plugin_keys(int btn)
+{
+    return (btn & BUTTON_VOL_UP) ?
+           (btn & ~BUTTON_VOL_UP) | BUTTON_SELECT | BUTTON_UP : btn;
+}
 #endif
