@@ -35,11 +35,16 @@
 #define HAVE_JPEG
 
 /* Audio: stock's speaker-amplifier pin, GPIO54, does not affect the
- * headphone output and is left alone. No headphone detect: GPIO63, the only
- * candidate input (from stock firmware), stays high with the jack empty or
- * full. The DAC's output stage, connected (audiohw-lark.c): */
+ * headphone output and is left alone. The DAC's output stage, connected
+ * (audiohw-lark.c): */
 #define LARK_DAC_A0_CONNECTED 0x00e78fdfu
 #define LARK_DAC_A1_CONNECTED 0x00030000u
+/* Headphone detect: GPIO63 (button-ts17.c) reads low with a plug in once
+ * bits 11:8 of its pad are clear; as the boot chain leaves them it reads
+ * high with the jack empty or full (measured 2026-12-15) */
+#ifndef SIMULATOR
+#define HAVE_HEADPHONE_DETECTION
+#endif
 /* Recording and the radio's audio: the ADC at 44.1 kHz (capture-lark.c),
  * the mic and the tuner's inputs in audio-tengsen.c */
 #define INPUT_SRC_CAPS (SRC_CAP_MIC | SRC_CAP_FMRADIO)
@@ -73,7 +78,8 @@
 
 /* This player's pads, beside the family's (config/tengsen.h has the rules) */
 #define TS17_PADS(X) \
-    X(PIN_KEY,         27, KEYS)        /* low: Vol+ held (the one GPIO key): L-F-0031, measured */
+    X(PIN_KEY,         27, KEYS)        /* low: Vol+ held (the one GPIO key): L-F-0031, measured */ \
+    X(PIN_PHONES,      63, KEYS)        /* low: a plug in the jack, high without (its pad's bits 11:8 clear): measured 2026-12-15 */
 #define LARK_BOARD_PADS(X) TENGSEN_PADS(X) TS17_PADS(X)
 
 /* The Lark chip code's switches, from this player's build switches */
