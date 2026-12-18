@@ -17,6 +17,8 @@
 #ifndef BOARD_YP3_H
 #define BOARD_YP3_H
 
+#include <stdbool.h>
+
 enum yp3_board {
     YP3_BOARD_YP3,
     YP3_BOARD_YP3S,
@@ -24,6 +26,9 @@ enum yp3_board {
     YP3_BOARD_YP3V,
 };
 
+/* yp3_board_is_known(): whether a known stock build names the board (not
+ * a pick or a measurement, which may be wrong); only then does it charge
+ * at its own current. */
 #if defined(YP3_VARIANT_A) || defined(YP3_VARIANT_S)
 static inline enum yp3_board yp3_board(void)
 {
@@ -33,6 +38,7 @@ static inline enum yp3_board yp3_board(void)
     return YP3_BOARD_YP3S;
 #endif
 }
+static inline bool yp3_board_is_known(void) { return true; }
 #elif defined(SIMULATOR)
 static inline enum yp3_board yp3_board(void)
 {
@@ -42,11 +48,17 @@ static inline enum yp3_board yp3_board(void)
     return YP3_BOARD_YP3;               /* nothing to detect */
 #endif
 }
+static inline bool yp3_board_is_known(void) { return true; }
 #else
 extern enum yp3_board yp3_board_id;     /* lcd-yp3.c; YP3 until detected */
+extern bool yp3_board_known;            /* lcd-yp3.c */
 static inline enum yp3_board yp3_board(void)
 {
     return yp3_board_id;
+}
+static inline bool yp3_board_is_known(void)
+{
+    return yp3_board_known;
 }
 #endif
 

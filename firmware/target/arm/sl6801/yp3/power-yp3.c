@@ -519,10 +519,11 @@ static int battery_sample(int mv)
 }
 
 /* Charge current per board, mA (stock firmware's settings; the cells'
- * ratings are not known). */
+ * ratings are not known). A board no known stock build names may be
+ * another model: it charges at the YP3's, the family's lowest. */
 static unsigned charge_current_ma(void)
 {
-    switch (yp3_board()) {
+    switch (yp3_board_is_known() ? yp3_board() : YP3_BOARD_YP3) {
     case YP3_BOARD_YP3S: return 200;
     case YP3_BOARD_YP3A: return 300;
     default:             return 150;

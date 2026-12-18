@@ -651,7 +651,9 @@ static const struct { uint32_t len; enum yp3_board board; } stock_firm[] = {
 #define BOOT_HEADER_1C      (*(const volatile uint32_t *)0xc0001cu) /* XIP */
 #define BOOT_HEADER_1C_YP3V 0x500u
 
-static int stock_board(uint32_t *len)
+/* The board stock_firm[] lists for the table's FIRM length (*LEN, 0
+ * without a FIRM entry), or -1. */
+static int listed_board(uint32_t *len)
 {
     *len = 0;
     if (STOCK_FIRM_ENTRY[0] == STOCK_FIRM_TAG && STOCK_FIRM_ENTRY[1] == 0xe000u) {
@@ -660,8 +662,6 @@ static int stock_board(uint32_t *len)
             if (stock_firm[i].len == *len)
                 return stock_firm[i].board;
     }
-    if (BOOT_HEADER_1C == BOOT_HEADER_1C_YP3V)
-        return YP3_BOARD_YP3V;
     return -1;
 }
 
@@ -677,6 +677,7 @@ static int stock_board(uint32_t *len)
 #define BOARD_FLAG          ((const volatile uint8_t *)0xdfb000u)   /* XIP */
 #define BOARD_FLAG_SIZE     0x24u
 #define BOARD_FLAG_VERSION  1u
+#define BOARD_FLAG_HOW_STOCK 1u     /* "how": a stock build it knows names it */
 static const struct { char id[16]; enum yp3_board board; } flag_ids[] = {
     { "yp3",   YP3_BOARD_YP3 },
     { "yp3-s", YP3_BOARD_YP3S },
@@ -689,8 +690,9 @@ static uint32_t le32(const uint8_t *p)
     return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24;
 }
 
-/* The flag's board for a table holding FIRM length LEN, or -1. */
-static int board_flag(uint32_t len)
+/* The flag's board for a table holding FIRM length LEN, or -1; *HOW says
+ * how it was chosen. */
+static int board_flag(uint32_t len, unsigned *how)
 {
     uint8_t f[BOARD_FLAG_SIZE];
     for (unsigned i = 0; i < BOARD_FLAG_SIZE; i++)
@@ -706,8 +708,10 @@ static int board_flag(uint32_t len)
         why = "FIRM length";
     else {
         for (unsigned i = 0; i < ARRAYLEN(flag_ids); i++)
-            if (!memcmp(f + 0x10, flag_ids[i].id, sizeof flag_ids[i].id))
+            if (!memcmp(f + 0x10, flag_ids[i].id, sizeof flag_ids[i].id)) {
+                *how = f[0x0a];
                 return flag_ids[i].board;
+            }
         why = "id";
     }
     dev_log("board flag ignored: %s (version %u, FIRM length %06lx, id %.16s)",
@@ -717,17 +721,28 @@ static int board_flag(uint32_t len)
 }
 
 /* From the flash alone, before the panel's first start (so a refused cold
- * start still knows the board). */
+ * start still knows the board): the flag, else the list, else the YP3-V's
+ * boot loader. A known stock build names the board when the list does
+ * (the flag agreeing) or the flag was written from one; any other board
+ * may be another model, so it charges at the family's lowest current
+ * (power-yp3.c). */
 static int flash_board = -1;
 static uint32_t flash_len;
 static bool flash_flag;
+static unsigned flash_how;
+bool yp3_board_known;
 
 static void board_from_flash(void)
 {
-    flash_board = stock_board(&flash_len);
-    int flag = board_flag(flash_len);
-    if ((flash_flag = flag >= 0))
-        flash_board = flag;
+    int listed = listed_board(&flash_len);
+    int flag = board_flag(flash_len, &flash_how);
+
+    flash_flag = flag >= 0;
+    flash_board = flash_flag ? flag : listed;
+    yp3_board_known = flash_flag ? flash_how == BOARD_FLAG_HOW_STOCK || flag == listed
+                                 : listed >= 0;
+    if (flash_board < 0 && BOOT_HEADER_1C == BOOT_HEADER_1C_YP3V)
+        flash_board = YP3_BOARD_YP3V;
     if (flash_board >= 0)
         yp3_board_id = flash_board;
 }
@@ -801,9 +816,10 @@ static int detect_board(struct cold_ctx *c, bool *started)
     }
 #ifdef YP3_DEV
     static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V" };
-    dev_log("board: %s (%s, stock firmware %06lx, boot header %03lx, key "
-            "ladder %03lx, TE edges %u)", names[yp3_board_id],
-            flash_flag ? "flag" : "no flag", (unsigned long)flash_len,
+    dev_log("board: %s (%s, how %u, %s by stock, stock firmware %06lx, boot "
+            "header %03lx, key ladder %03lx, TE edges %u)", names[yp3_board_id],
+            flash_flag ? "flag" : "no flag", flash_how,
+            yp3_board_known ? "named" : "not named", (unsigned long)flash_len,
             (unsigned long)BOOT_HEADER_1C, (unsigned long)raw, edges);
 #endif
     return 0;
