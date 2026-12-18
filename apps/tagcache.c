@@ -3427,12 +3427,13 @@ static int build_index(int index_type, struct tagcache_header *h, int tmpfd)
 
 #ifdef TAGCACHE_LOWMEM
 /* How many of the temp file's entries (header H) one commit with this
- * tempbuf takes. build_index() holds a sorted tag's every entry at once:
- * an index and lookup slot each (old entries too), the title's string, and
+ * tempbuf takes, and in *OLD_OUT the entries the database already holds.
+ * build_index() holds a sorted tag's every entry at once: an index and
+ * lookup slot each (old entries too), the title's string, and
  * lookup slots for the old tag file's data; every tag checks a 16-byte
  * reserve per entry first. The unique tags' strings, mostly shared, get the
  * 1/16 kept spare. Reads the entries' headers only. */
-static long commit_fits(int tmpfd, const struct tagcache_header *h)
+static long commit_fits(int tmpfd, const struct tagcache_header *h, long *old_out)
 {
     struct master_header tcmh;
     struct tagcache_header tch;
@@ -3453,6 +3454,7 @@ static long commit_fits(int tmpfd, const struct tagcache_header *h)
             close(fd);
         }
     }
+    *old_out = old;
     const long per = sizeof(struct tempbuf_searchidx) + sizeof(void *);
     const long budget = tempbuf_size - tempbuf_size / 16 - 8 - 4;
     lseek(tmpfd, sizeof(struct tagcache_header), SEEK_SET);
@@ -3607,13 +3609,17 @@ static bool commit(void)
 #ifdef TAGCACHE_LOWMEM
     /* Past the RAM's limit, commit the entries that fit (the scan's first)
      * instead of failing at every boot; the build says how many */
-    tc_stat.commit_found = tch.entry_count;
-    tch.entry_count = commit_fits(tmpfd, &tch);
-    tc_stat.commit_kept = tch.entry_count;
-    if (tc_stat.commit_kept < tc_stat.commit_found)
-        tc_devlog("db commit: %d of %d entries fit", tc_stat.commit_kept,
-                  tc_stat.commit_found);
-    if (tch.entry_count == 0 && tc_stat.commit_found > 0)
+    long old, fit = commit_fits(tmpfd, &tch, &old);
+    /* what the build shows counts the whole database, old entries too: an
+     * update over a full one says "N of M", not "0 of the new ones" */
+    tc_stat.commit_found = old + tch.entry_count;
+    tc_stat.commit_kept = old + fit;
+    if (fit < tch.entry_count)
+        tc_devlog("db commit: %ld of %ld new entries fit (%ld held)", fit,
+                  (long)tch.entry_count, old);
+    bool none_fit = fit == 0 && tch.entry_count > 0;
+    tch.entry_count = fit;
+    if (none_fit)
     {
         /* nothing more fits: the database stays as it is */
         close(tmpfd);
