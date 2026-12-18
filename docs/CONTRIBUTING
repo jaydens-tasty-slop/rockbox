@@ -1,4 +1,26 @@
-               __________               __   ___.
+These are the contributing rules for Jayden's rockbox fork:
+
+This repo exists to:
+
+- add support for new players 
+- fix bugs for those players
+- Prototype new features specifically meant for those targets (bluetooth, touch, etc).
+
+Patches here will eventually make it upstream, so this isn't a place for
+generic changes to rockbox core. Those should be sent to rockbox.org
+
+This is not a hard fork and I am trying to not diverge too much from upstream.
+
+Please:
+
+- Write PR descriptions yourself (no LLMs)
+- Write issues yourself (no LLMs)
+- Don't let your agent send PRs unattended. I expect explicit human intention behind every contribution
+
+Issues and PR descriptions are for human to human interaction; I don't want to read your claudespam.
+
+
+__________               __   ___.
      Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
      Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
      Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
