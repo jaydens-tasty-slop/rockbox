@@ -690,34 +690,39 @@ static uint32_t le32(const uint8_t *p)
     return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24;
 }
 
-/* The flag's board for a table holding FIRM length LEN, or -1; *HOW says
- * how it was chosen. */
-static int board_flag(uint32_t len, unsigned *how)
+/* The flag as the flash holds it (*F), and its board for a table holding
+ * FIRM length LEN, or -1. */
+static int board_flag(uint32_t len, struct yp3_board_flag *f)
 {
-    uint8_t f[BOARD_FLAG_SIZE];
+    uint8_t b[BOARD_FLAG_SIZE];
+    int board = -1;
     for (unsigned i = 0; i < BOARD_FLAG_SIZE; i++)
-        f[i] = BOARD_FLAG[i];
-    if (memcmp(f, "RSLPFLAG", 8))
+        b[i] = BOARD_FLAG[i];
+    memset(f, 0, sizeof *f);
+    if (memcmp(b, "RSLPFLAG", 8)) {
+        f->ignored = "none";
         return -1;
-    const char *why = NULL;
-    if ((f[8] | f[9] << 8) != BOARD_FLAG_VERSION)
-        why = "version";
-    else if (le32(f + 0x20) != ~crc_32r(f, 0x20, ~0u))
-        why = "CRC";
-    else if (le32(f + 0x0c) != len)
-        why = "FIRM length";
-    else {
-        for (unsigned i = 0; i < ARRAYLEN(flag_ids); i++)
-            if (!memcmp(f + 0x10, flag_ids[i].id, sizeof flag_ids[i].id)) {
-                *how = f[0x0a];
-                return flag_ids[i].board;
-            }
-        why = "id";
     }
-    dev_log("board flag ignored: %s (version %u, FIRM length %06lx, id %.16s)",
-            why, f[8] | f[9] << 8, (unsigned long)le32(f + 0x0c),
-            (const char *)f + 0x10);
-    return -1;
+    f->version = b[8] | b[9] << 8;
+    f->how = b[0x0a];
+    f->firm_len = le32(b + 0x0c);
+    if (f->version != BOARD_FLAG_VERSION)
+        f->ignored = "version";
+    else if (le32(b + 0x20) != ~crc_32r(b, 0x20, ~0u))
+        f->ignored = "CRC";
+    else if (f->firm_len != len)
+        f->ignored = "FIRM length";
+    else {
+        f->ignored = "id";
+        for (unsigned i = 0; i < ARRAYLEN(flag_ids); i++)
+            if (!memcmp(b + 0x10, flag_ids[i].id, sizeof flag_ids[i].id)) {
+                f->ignored = NULL;
+                board = flag_ids[i].board;
+            }
+    }
+    for (unsigned i = 0; i < sizeof f->id - 1 && b[0x10 + i]; i++)
+        f->id[i] = b[0x10 + i] >= 0x20 && b[0x10 + i] < 0x7f ? b[0x10 + i] : '?';
+    return board;
 }
 
 /* From the flash alone, before the panel's first start (so a refused cold
@@ -730,21 +735,40 @@ static int flash_board = -1;
 static uint32_t flash_len;
 static bool flash_flag;
 static unsigned flash_how;
+static enum yp3_board_source board_source = YP3_SOURCE_MEASURED;
 bool yp3_board_known;
 
 static void board_from_flash(void)
 {
+    struct yp3_board_flag f;
     int listed = listed_board(&flash_len);
-    int flag = board_flag(flash_len, &flash_how);
+    int flag = board_flag(flash_len, &f);
 
+    if (f.ignored && strcmp(f.ignored, "none"))
+        dev_log("board flag ignored: %s (version %u, FIRM length %06lx, id %s)",
+                f.ignored, f.version, (unsigned long)f.firm_len, f.id);
     flash_flag = flag >= 0;
+    flash_how = flash_flag ? f.how : 0;
     flash_board = flash_flag ? flag : listed;
+    board_source = flash_flag ? YP3_SOURCE_FLAG : YP3_SOURCE_STOCK;
     yp3_board_known = flash_flag ? flash_how == BOARD_FLAG_HOW_STOCK || flag == listed
                                  : listed >= 0;
-    if (flash_board < 0 && BOOT_HEADER_1C == BOOT_HEADER_1C_YP3V)
-        flash_board = YP3_BOARD_YP3V;
+    if (flash_board < 0) {
+        board_source = YP3_SOURCE_MEASURED;
+        if (BOOT_HEADER_1C == BOOT_HEADER_1C_YP3V) {
+            flash_board = YP3_BOARD_YP3V;
+            board_source = YP3_SOURCE_BOOT;
+        }
+    }
     if (flash_board >= 0)
         yp3_board_id = flash_board;
+}
+
+void yp3_board_info(struct yp3_board_info *info)
+{
+    info->source = board_source;
+    info->listed = listed_board(&info->table_len);
+    board_flag(info->table_len, &info->flag);
 }
 
 /* An unknown table (another stock version) falls back to measurements

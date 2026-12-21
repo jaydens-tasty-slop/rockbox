@@ -18,6 +18,7 @@
 #define BOARD_YP3_H
 
 #include <stdbool.h>
+#include <stdint.h>
 
 enum yp3_board {
     YP3_BOARD_YP3,
@@ -60,7 +61,33 @@ static inline bool yp3_board_is_known(void)
 {
     return yp3_board_known;
 }
+
+/* What told the board at start, and what the flash holds now, for
+ * System > Debug > View HW info (lcd-yp3.c). */
+enum yp3_board_source {
+    YP3_SOURCE_FLAG,        /* the installer's board flag */
+    YP3_SOURCE_STOCK,       /* a stock build the list knows */
+    YP3_SOURCE_BOOT,        /* the YP3-V's boot loader */
+    YP3_SOURCE_MEASURED,    /* the key ladder and the panel's TE */
+};
+struct yp3_board_flag {
+    const char *ignored;    /* NULL: in use; else why not ("none": no flag) */
+    unsigned version;
+    unsigned how;           /* 1 stock build, 2 key test, 3 app pick, 4 CLI */
+    uint32_t firm_len;      /* the table's FIRM length when written */
+    char id[17];
+};
+struct yp3_board_info {
+    enum yp3_board_source source;
+    int listed;             /* the board the list names for the table, or -1 */
+    uint32_t table_len;     /* the table's FIRM length, 0 without one */
+    struct yp3_board_flag flag;
+};
+void yp3_board_info(struct yp3_board_info *info);
 #endif
+
+/* The charge current the board gets, mA (power-yp3.c). */
+unsigned yp3_charge_current_ma(void);
 
 /* The two power-switch boards (ST7735-type panel, four-way key ladder). */
 static inline int yp3_board_switch(void)
