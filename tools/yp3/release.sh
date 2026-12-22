@@ -140,12 +140,18 @@ if [ "$PLAYER" = yp3 ]; then
 else
     mk -j"$JOBS" >> "$LOG" 2>&1 || { tail -30 "$LOG"; die "build failed (log: $LOG)"; }
 fi
+# rockbox-info.txt, which fulltar puts in the card's .rockbox (with the
+# language slot's ids for the flasher): its rule wants the scrambled image,
+# which the YP3 build never makes
+mk -o "$B/$(sed -n 's/^export BINARY=//p' Makefile)" "$B/rockbox-info.txt" >> "$LOG" 2>&1 ||
+    { tail -30 "$LOG"; die "rockbox-info.txt failed"; }
 mk NODEPS=1 fulltar >> "$LOG" 2>&1 || { tail -30 "$LOG"; die "fulltar failed"; }
 
 rm -rf "$C"
 mkdir -p "$C"
 tar -xf rockbox-full.tar -C "$C"
 rm -f "$C/.rockbox/rockbox.$PLAYER"   # the firmware goes to flash, not the card
+[ -f "$C/.rockbox/rockbox-info.txt" ] || die "the card tree has no .rockbox/rockbox-info.txt"
 "$SRC/tools/yp3/rocks.sh" "$B" "$C"
 # rocks.sh lays .rockbox/rocks out afresh: the plugin data Rockbox's own
 # packaging adds (disktidy.config, Lua libraries, Picross puzzles...) again
