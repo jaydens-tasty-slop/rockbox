@@ -199,7 +199,11 @@ static const struct plugin_api rockbox_api = {
     rbversion,
     &global_settings,
     &global_status,
+#ifdef HAVE_FLASH_LANGUAGE
+    &language_strings,
+#else
     (unsigned char **)language_strings,
+#endif
     &core_bitmaps[0],
     /* lcd */
     splashf,

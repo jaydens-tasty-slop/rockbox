@@ -214,7 +214,13 @@ struct plugin_api {
     const char *rbversion;
     struct user_settings* global_settings;
     struct system_status *global_status;
+#ifdef HAVE_FLASH_LANGUAGE
+    /* the core's pointer: the table it points to changes with the language.
+     * Plugins' language_strings reads through it (below) */
+    unsigned char * const * const *language_table;
+#else
     unsigned char **language_strings;
+#endif
     const struct cbmp_bitmap_info_entry *core_bitmaps;
 
     /* lcd */
@@ -1114,6 +1120,10 @@ extern unsigned char plugin_end_addr[];
  * returned!
  */
 #define str(x) language_strings[x]
+#if defined(PLUGIN) && defined(HAVE_FLASH_LANGUAGE)
+/* rb->str(x) and rb->language_strings[x]: the table the core points to now */
+#define language_strings language_table[0]
+#endif
 
 int plugin_load(const char* plugin, const void* parameter);
 #ifdef HAVE_DEVLOG

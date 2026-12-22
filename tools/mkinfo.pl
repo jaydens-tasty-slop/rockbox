@@ -113,6 +113,14 @@ if ($ENV{'APPSDIR'} =~ /\/apps$/) {
     }
   printf O ("RAM usage: %s\n", mapscan("rockbox.map"));
   printf O ("Features: %s\n", features("apps/features"));
+  # the language slot (apps/language.c), for the flasher
+  if (features("apps/features") =~ /(^|:)flash_language(:|$)/) {
+      printf O ("Language IDs: %s\n", definescan("lang/lang.h", "LANG_ID_HASH"));
+      open(L, "<apps/flash-language");
+      my @slot = map { sprintf("0x%x", oct($_)) } split(' ', scalar(<L>));
+      close(L);
+      printf O ("Language slot: %s\n", join(",", @slot));
+  }
 } elsif ($ENV{'APPSDIR'} =~ /\/bootloader$/) {
     if (-f "bootloader.bin") {
         printf O ("Actual size: %s\n", filesize("bootloader.bin"));

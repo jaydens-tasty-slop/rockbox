@@ -60,6 +60,11 @@
 #ifdef HAVE_TOUCH_GESTURES
 #include "transition.h"
 #endif
+#ifdef HAVE_FLASH_LANGUAGE
+#include "language.h"
+#include "viewport.h"
+#include "string-extra.h"
+#endif
 
 #if !defined(SIMULATOR) && !defined(USB_NONE) && (defined(HAVE_USB_ADB) || defined(HAVE_USB_POWER))
 #define HAVE_USB_MODE
@@ -863,7 +868,49 @@ MAKE_MENU(wps_settings, ID2P(LANG_WHILE_PLAYING), 0, Icon_Playback_menu
 /***********************************/
 /*    SETTINGS MENU                */
 
-#ifndef HAVE_BUILTIN_LANGUAGE_ONLY
+#if defined(HAVE_FLASH_LANGUAGE)
+/* English or the language in the flash slot; hidden when there's no slot
+ * language (one choice is no choice) */
+static int flash_language_callback(int action, const struct menu_item_ex *item,
+                                   struct gui_synclist *list)
+{
+    (void)item;
+    (void)list;
+    if (action == ACTION_REQUEST_MENUITEM && !lang_flash_name())
+        return ACTION_EXIT_MENUITEM;
+    return action;
+}
+
+static int flash_language(void)
+{
+    const char *name = lang_flash_name();
+    if (!name)
+        return 0;
+    /* the option screen lists the higher value first: English */
+    const struct opt_items names[2] = {
+        { (const unsigned char *)name, -1 },
+        { (const unsigned char *)"English", -1 },
+    };
+    int english = !strcmp((char *)global_settings.lang_file, "english");
+    int was = english;
+
+    set_option(str(LANG_LANGUAGE), &english, RB_INT, names, 2, NULL);
+    if (english != was)
+    {
+        strmemccpy((char *)global_settings.lang_file, english ? "english" : name,
+                   sizeof global_settings.lang_file);
+        lang_flash_apply();
+        talk_init();
+        viewportmanager_theme_changed(THEME_LANGUAGE);
+        settings_apply_skins();
+        settings_save();
+    }
+    return 0;
+}
+
+MENUITEM_FUNCTION(browse_langs, 0, ID2P(LANG_LANGUAGE), flash_language,
+                  flash_language_callback, Icon_Language);
+#elif !defined(HAVE_BUILTIN_LANGUAGE_ONLY)
 static struct browse_folder_info langs = { LANG_DIR, SHOW_LNG };
 
 MENUITEM_FUNCTION_W_PARAM(browse_langs, BROWSE_FOLDER_FLAGS, ID2P(LANG_LANGUAGE),

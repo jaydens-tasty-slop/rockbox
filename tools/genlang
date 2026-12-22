@@ -137,6 +137,19 @@ my $input = $ARGV[0];
 my @m;
 my $m="blank";
 
+# zlib's CRC-32 (reflected 0xEDB88320, init and final xor 0xFFFFFFFF)
+sub crc32_zlib {
+    my ($data) = @_;
+    my $crc = 0xFFFFFFFF;
+    foreach my $byte (unpack("C*", $data)) {
+        $crc ^= $byte;
+        for (1 .. 8) {
+            $crc = ($crc & 1) ? (($crc >> 1) ^ 0xEDB88320) : ($crc >> 1);
+        }
+    }
+    return $crc ^ 0xFFFFFFFF;
+}
+
 sub trim {
     my ($string) = @_;
     $string =~ s/^\s+//;
@@ -482,6 +495,16 @@ if($prefix) {
     open(CFILE_CORE, ">$prefix/lang_core.c") ||
         die "Error: couldn't create file $prefix/lang_core.c\n";
 
+   # the ID hash for lang.h: zlib's CRC-32 of the target string and each
+   # core ID name, each followed by a newline
+   my $idtext = "$target\n";
+   for my $n (0 .. $idcount[$users{"core"}]-1) {
+       my $name = $idnum[$users{"core"}][$n];
+       $name =~ tr/\"//d;
+       $idtext .= "$name\n";
+   }
+   my $idhash = sprintf("%08x", crc32_zlib($idtext));
+
    # get header file name
    $headername = "$prefix/lang.h";
    $headername =~ s/(.*\/)*//;
@@ -495,7 +518,18 @@ if($prefix) {
  */
 #define str(x) language_strings[x]
 
-#ifdef HAVE_BUILTIN_LANGUAGE_ONLY
+/* CRC-32 of the target string and the ordered string IDs: a language
+ * compiled for another build (other IDs) doesn't match it */
+#define LANG_ID_HASH 0x$idhash
+
+#if defined(HAVE_FLASH_LANGUAGE)
+#ifndef PLUGIN /* plugins read the pointer through the plugin API */
+/* the string pointers: the built-in table, constant (in ROM), or a
+ * language's in flash (language.c) */
+extern unsigned char * const *language_strings;
+extern unsigned char * const language_builtin_strings[];
+#endif
+#elif defined(HAVE_BUILTIN_LANGUAGE_ONLY)
 /* the string pointers, constant (in ROM) since nothing can be loaded */
 extern unsigned char * const language_strings[];
 #else
@@ -575,7 +609,16 @@ MOO
     # Output the target phrases for the source file: a constant pointer
     # table when only the built-in language exists, else one string blob
     # that lang_init() indexes at runtime.
-    print CFILE_CORE "#ifdef HAVE_BUILTIN_LANGUAGE_ONLY\n";
+    print CFILE_CORE "#if defined(HAVE_FLASH_LANGUAGE)\n";
+    print CFILE_CORE "unsigned char * const language_builtin_strings[LANG_LAST_INDEX_IN_ARRAY] = {\n";
+    for $i (0 .. $idcount[$users{"core"}]-1) {
+        my $dest = $dest{$idnum[$users{"core"}][$i]};
+        $dest = '""' if(!$dest);
+        printf CFILE_CORE ("    (unsigned char *)%s,\n", $dest);
+    }
+    print CFILE_CORE "};\n";
+    print CFILE_CORE "unsigned char * const *language_strings = language_builtin_strings;\n";
+    print CFILE_CORE "#elif defined(HAVE_BUILTIN_LANGUAGE_ONLY)\n";
     print CFILE_CORE "unsigned char * const language_strings[LANG_LAST_INDEX_IN_ARRAY] = {\n";
     for $i (0 .. $idcount[$users{"core"}]-1) {
         my $dest = $dest{$idnum[$users{"core"}][$i]};
@@ -602,7 +645,7 @@ MOO
 # Output end of string chunk
     print CFILE_CORE <<MOO
 ;
-#endif /* HAVE_BUILTIN_LANGUAGE_ONLY */
+#endif /* HAVE_FLASH_LANGUAGE, HAVE_BUILTIN_LANGUAGE_ONLY */
 /* end of generated string list */
 MOO
 ;

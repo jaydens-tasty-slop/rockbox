@@ -172,7 +172,11 @@ static struct gui_synclist lists;
 static void menu_useract_set_positions(void);
 static size_t lang_strlcpy(char * dst, const char *src, size_t len)
 {
+#ifdef HAVE_FLASH_LANGUAGE
+    unsigned char * const * const *language_table = rb->language_table;
+#else
     unsigned char **language_strings = rb->language_strings;
+#endif
     return rb->strlcpy(dst, P2STR((unsigned char*)src), len);
 }
 

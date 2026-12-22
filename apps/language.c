@@ -43,10 +43,169 @@
 #define HEADER_SIZE 4
 #define SUBHEADER_SIZE 6
 
-#ifndef HAVE_BUILTIN_LANGUAGE_ONLY
+#if !defined(HAVE_BUILTIN_LANGUAGE_ONLY) && !defined(HAVE_FLASH_LANGUAGE)
 static unsigned char language_buffer[MAX_LANGUAGE_SIZE];
 #endif
 static unsigned char lang_options = 0;
+
+#ifdef HAVE_FLASH_LANGUAGE
+#include <stddef.h>
+#include "crc32.h"
+#include "string-extra.h"
+#include "settings.h"
+#ifdef HAVE_DEVLOG
+#include "devlog.h"
+#endif
+
+/* One language compiled into a flash slot by the flasher and read in place
+ * (FLASH_LANGUAGE_ADDR, FLASH_LANGUAGE_SIZE): this header, the address of
+ * each string in ID order, then the strings. A slot that doesn't match
+ * this build in every check is ignored, and the UI stays English: erased,
+ * half written, or compiled for another build or player. */
+struct lang_slot
+{
+    unsigned char magic[4];     /* "RBLS" */
+    uint16_t format;            /* 1 */
+    uint8_t flags;              /* the .lng's LANGUAGE_FLAG_* */
+    uint8_t pad0;
+    uint32_t ids;               /* the LANG_ID_HASH it was compiled for */
+    uint16_t count;             /* LANG_LAST_INDEX_IN_ARRAY */
+    uint16_t pad1;
+    uint32_t length;            /* header, table and strings */
+    uint32_t crc;               /* zlib's CRC-32 of [0, length), this as 0 */
+    uint32_t base;              /* the address the table points from */
+    char name[36];              /* the .lng's name, NUL-terminated */
+};
+
+#define LANG_SLOT_TABLE_END \
+    (sizeof(struct lang_slot) + 4 * LANG_LAST_INDEX_IN_ARRAY)
+
+#ifdef SIMULATOR
+/* the simulator reads the slot from a file and points its own table into
+ * it (its pointers aren't 32 bits) */
+static unsigned char sim_slot[FLASH_LANGUAGE_SIZE] __attribute__((aligned(4)));
+static unsigned char *sim_table[LANG_LAST_INDEX_IN_ARRAY];
+
+static const unsigned char *lang_slot_bytes(void)
+{
+    static bool loaded;
+    if (!loaded)
+    {
+        loaded = true;
+        memset(sim_slot, 0xff, sizeof sim_slot);
+        int fd = open(ROCKBOX_DIR "/langslot.bin", O_RDONLY);
+        if (fd >= 0)
+        {
+            read(fd, sim_slot, sizeof sim_slot);
+            close(fd);
+        }
+    }
+    return sim_slot;
+}
+#else
+#define lang_slot_bytes() ((const unsigned char *)FLASH_LANGUAGE_ADDR)
+#endif
+
+/* why the slot isn't used, or NULL when it can be */
+static const char *lang_slot_check(const struct lang_slot *h)
+{
+    const unsigned char *p = (const unsigned char *)h;
+    const size_t crc_at = offsetof(struct lang_slot, crc);
+    const uint32_t zero = 0;
+
+    if (memcmp(h->magic, "RBLS", 4))
+        return "none";
+    if (h->format != 1)
+        return "format";
+    if (h->ids != LANG_ID_HASH)
+        return "ids";
+    if (h->count != LANG_LAST_INDEX_IN_ARRAY)
+        return "count";
+    if (h->base != FLASH_LANGUAGE_ADDR)
+        return "base";
+    if (h->length <= LANG_SLOT_TABLE_END || h->length > FLASH_LANGUAGE_SIZE ||
+        p[h->length - 1] != '\0' || !memchr(h->name, '\0', sizeof h->name))
+        return "length";
+
+    uint32_t crc = crc_32r(p, crc_at, 0xffffffff);
+    crc = crc_32r(&zero, sizeof zero, crc);
+    crc = crc_32r(p + crc_at + 4, h->length - crc_at - 4, crc);
+    if ((crc ^ 0xffffffff) != h->crc)
+        return "crc";
+
+    /* every string inside the slot: with the NUL at its end, each ends
+     * there or before */
+    const uint32_t *table = (const uint32_t *)(p + sizeof *h);
+    for (int i = 0; i < LANG_LAST_INDEX_IN_ARRAY; i++)
+        if (table[i] < h->base + LANG_SLOT_TABLE_END ||
+            table[i] >= h->base + h->length)
+            return "table";
+    return NULL;
+}
+
+/* the slot's header if it can be used, else NULL; checked once (the flash
+ * only changes in download mode) */
+static const struct lang_slot *lang_slot_valid(void)
+{
+    static signed char valid = -1;
+    const struct lang_slot *h = (const struct lang_slot *)lang_slot_bytes();
+
+    if (valid < 0)
+    {
+        const char *why = lang_slot_check(h);
+        valid = !why;
+#ifdef HAVE_DEVLOG
+        if (why)
+            dev_log("lang: no slot language (%s)", why);
+        else
+            dev_log("lang: slot holds %s", h->name);
+#endif
+#ifdef SIMULATOR
+        if (valid)
+        {
+            const uint32_t *table = (const uint32_t *)(h + 1);
+            for (int i = 0; i < LANG_LAST_INDEX_IN_ARRAY; i++)
+                sim_table[i] = sim_slot + (table[i] - h->base);
+        }
+#endif
+    }
+    return valid ? h : NULL;
+}
+
+const char *lang_flash_name(void)
+{
+    const struct lang_slot *h = lang_slot_valid();
+    return h ? h->name : NULL;
+}
+
+void lang_flash_apply(void)
+{
+    const struct lang_slot *h = lang_slot_valid();
+
+    /* the slot's language unless English was picked on the player. Its
+     * name goes in the setting, which picks the voice file */
+    if (h && strcmp((char *)global_settings.lang_file, "english"))
+    {
+#ifdef SIMULATOR
+        language_strings = sim_table;
+#else
+        language_strings = (unsigned char * const *)(h + 1);
+#endif
+        lang_options = h->flags;
+        strmemccpy((char *)global_settings.lang_file, h->name,
+                   sizeof global_settings.lang_file);
+    }
+    else
+    {
+        language_strings = language_builtin_strings;
+        lang_options = 0;
+    }
+#ifdef HAVE_DEVLOG
+    dev_log("lang: showing %s", h && language_strings != language_builtin_strings
+            ? h->name : "english");
+#endif
+}
+#endif /* HAVE_FLASH_LANGUAGE */
 
 void lang_init(const unsigned char *builtin, unsigned char **dest, int count)
 {
@@ -129,7 +288,7 @@ int lang_load(const char *filename, const unsigned char *builtin,
 
 int lang_core_load(const char *filename)
 {
-#ifdef HAVE_BUILTIN_LANGUAGE_ONLY
+#if defined(HAVE_BUILTIN_LANGUAGE_ONLY) || defined(HAVE_FLASH_LANGUAGE)
     (void)filename;
     return 1;
 #else
@@ -139,11 +298,16 @@ int lang_core_load(const char *filename)
 #endif
 }
 
-#ifdef HAVE_BUILTIN_LANGUAGE_ONLY
+#if defined(HAVE_FLASH_LANGUAGE)
+#define LANG_ENGLISH language_builtin_strings
+#elif defined(HAVE_BUILTIN_LANGUAGE_ONLY)
+#define LANG_ENGLISH language_strings
+#endif
+#ifdef LANG_ENGLISH
 int lang_english_to_id(const char *english)
 {
     for (int i = 0; i < LANG_LAST_INDEX_IN_ARRAY; i++)
-        if (!strcmp((const char *)language_strings[i], english))
+        if (!strcmp((const char *)LANG_ENGLISH[i], english))
             return i;
     return -1;
 }
@@ -151,7 +315,7 @@ int lang_english_to_id(const char *english)
 const char * lang_id_to_english(int lang_id)
 {
     if (lang_id >= 0 && lang_id < LANG_LAST_INDEX_IN_ARRAY)
-        return str(lang_id);
+        return (const char *)LANG_ENGLISH[lang_id];
     return ""; /* Not found */
 }
 #else
@@ -187,7 +351,7 @@ const char * lang_id_to_english(int lang_id)
     }
     return ""; /* Not found */
 }
-#endif /* HAVE_BUILTIN_LANGUAGE_ONLY */
+#endif /* LANG_ENGLISH */
 
 int lang_is_rtl(void)
 {

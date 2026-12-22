@@ -261,8 +261,18 @@ static int open_voicefile(void)
         p_lang = (char *)global_settings.lang_file;
     }
 
+#ifdef HAVE_FLASH_LANGUAGE
+    /* the language in flash may have no voice on the card: speak English */
+    int fd = open_pathfmt(fname, sizeof(fname),
+                          O_RDONLY, LANG_DIR "/%s.voice", p_lang);
+    if (fd < 0 && strcmp(p_lang, DEFAULT_VOICE_LANG))
+        fd = open_pathfmt(fname, sizeof(fname),
+                          O_RDONLY, LANG_DIR "/%s.voice", DEFAULT_VOICE_LANG);
+    return fd;
+#else
     return open_pathfmt(fname, sizeof(fname),
                         O_RDONLY, LANG_DIR "/%s.voice", p_lang);
+#endif
 }
 
 

@@ -36,6 +36,13 @@ int lang_english_to_id(const char *english);
 /* get the english string of a given id */
 const char * lang_id_to_english(int lang_id);
 
+#ifdef HAVE_FLASH_LANGUAGE
+/* the language in the flash slot, if it can be used: its name, else NULL */
+const char *lang_flash_name(void);
+/* show the slot's language, or English if there's none or it was picked */
+void lang_flash_apply(void);
+#endif
+
 /* returns whether the loaded language is a right-to-left language */
 int lang_is_rtl(void);
 /* returns whether the loaded language needs units spoken before the value */

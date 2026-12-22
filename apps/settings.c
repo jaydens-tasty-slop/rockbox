@@ -1168,6 +1168,9 @@ void settings_apply(bool read_disk)
         }
         else
             load_kbd(NULL);
+#ifdef HAVE_FLASH_LANGUAGE
+        lang_flash_apply();
+#else
         if ( global_settings.lang_file[0]) {
             snprintf(buf, sizeof buf, LANG_DIR "/%s.lng",
                      global_settings.lang_file);
@@ -1175,6 +1178,7 @@ void settings_apply(bool read_disk)
             lang_core_load(buf);
             CHART("<lang_core_load");
         }
+#endif
         CHART(">talk_init");
         talk_init(); /* use voice of same language */
         CHART("<talk_init");

@@ -29,6 +29,9 @@ $(BUILDDIR)/apps/features: $(APPSDIR)/features.txt  $(BUILDDIR)/firmware/common/
 	$(SILENT)$(CC) $(PPCFLAGS) \
                  -E -P -imacros "config.h" -imacros "button.h" -x c $< | \
 		grep -v "^#" | grep -v "^ *$$" > $(BUILDDIR)/apps/features; \
+	echo "FLASH_LANGUAGE_OFFSET FLASH_LANGUAGE_SIZE FLASH_LANGUAGE_ADDR" | \
+	$(CC) $(PPCFLAGS) -E -P -imacros "config.h" -x c - | \
+		grep -v "^ *$$" > $(BUILDDIR)/apps/flash-language; \
 
 # genlang keeps the English IDs it gives .lng files in english.list and
 # reuses them while that is newer than english.lang: other features need
