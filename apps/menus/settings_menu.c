@@ -910,7 +910,7 @@ static int flash_language(void)
 
 MENUITEM_FUNCTION(browse_langs, 0, ID2P(LANG_LANGUAGE), flash_language,
                   flash_language_callback, Icon_Language);
-#elif !defined(HAVE_BUILTIN_LANGUAGE_ONLY)
+#else
 static struct browse_folder_info langs = { LANG_DIR, SHOW_LNG };
 
 MENUITEM_FUNCTION_W_PARAM(browse_langs, BROWSE_FOLDER_FLAGS, ID2P(LANG_LANGUAGE),
@@ -930,9 +930,7 @@ MAKE_MENU(settings_menu_item, ID2P(LANG_GENERAL_SETTINGS), 0,
 #if defined(HAVE_TAGCACHE) && !defined(TAGCACHE_LOWMEM)
           &autoresume_menu,
 #endif
-#ifndef HAVE_BUILTIN_LANGUAGE_ONLY
           &browse_langs,
-#endif
 #ifndef HAVE_NO_VOICE
           &voice_settings_menu,
 #endif

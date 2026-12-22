@@ -13,7 +13,8 @@
 #include <stdint.h>
 
 /* Flash areas written by yp3dev (offsets; XIP at 0xC00000 + offset). */
-#define YP3_DEV_BUNDLE_OFFSET 0x150000  /* sdpush file bundle, to CONFIG */
+#define YP3_DEV_BUNDLE_OFFSET 0x150000  /* sdpush file bundle, to the */
+#define YP3_DEV_BUNDLE_END FLASH_LANGUAGE_OFFSET /* language slot (yp3.h) */
 #define YP3_DEV_CONFIG_OFFSET 0x1F3000  /* "key=value\n" text, 4 KiB */
 #define YP3_DEV_XIP(off) ((const void *)(uintptr_t)(0xC00000u + (off)))
 /* Code for the stack scans: the first MiB of the XIP window (flash offset 0

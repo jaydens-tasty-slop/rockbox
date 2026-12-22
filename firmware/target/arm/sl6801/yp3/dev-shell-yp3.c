@@ -80,7 +80,7 @@ static void make_parents(char *path)
 static void sdpush(void)
 {
     const char *p = YP3_DEV_XIP(YP3_DEV_BUNDLE_OFFSET);
-    const char *end = YP3_DEV_XIP(YP3_DEV_CONFIG_OFFSET);
+    const char *end = YP3_DEV_XIP(YP3_DEV_BUNDLE_END);
     while (p + sizeof(struct bundle_entry) <= end) {
         dev_feed();
         const struct bundle_entry *e = (const void *)p;

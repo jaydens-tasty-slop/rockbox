@@ -529,9 +529,6 @@ if($prefix) {
 extern unsigned char * const *language_strings;
 extern unsigned char * const language_builtin_strings[];
 #endif
-#elif defined(HAVE_BUILTIN_LANGUAGE_ONLY)
-/* the string pointers, constant (in ROM) since nothing can be loaded */
-extern unsigned char * const language_strings[];
 #else
 /* this is the array for holding the string pointers.
    It will be initialized at runtime. */
@@ -607,8 +604,8 @@ MOO
     ;
 
     # Output the target phrases for the source file: a constant pointer
-    # table when only the built-in language exists, else one string blob
-    # that lang_init() indexes at runtime.
+    # table when other languages come from a flash slot (language.c), else
+    # one string blob that lang_init() indexes at runtime.
     print CFILE_CORE "#if defined(HAVE_FLASH_LANGUAGE)\n";
     print CFILE_CORE "unsigned char * const language_builtin_strings[LANG_LAST_INDEX_IN_ARRAY] = {\n";
     for $i (0 .. $idcount[$users{"core"}]-1) {
@@ -618,14 +615,7 @@ MOO
     }
     print CFILE_CORE "};\n";
     print CFILE_CORE "unsigned char * const *language_strings = language_builtin_strings;\n";
-    print CFILE_CORE "#elif defined(HAVE_BUILTIN_LANGUAGE_ONLY)\n";
-    print CFILE_CORE "unsigned char * const language_strings[LANG_LAST_INDEX_IN_ARRAY] = {\n";
-    for $i (0 .. $idcount[$users{"core"}]-1) {
-        my $dest = $dest{$idnum[$users{"core"}][$i]};
-        $dest = '""' if(!$dest);
-        printf CFILE_CORE ("    (unsigned char *)%s,\n", $dest);
-    }
-    print CFILE_CORE "};\n#else\n";
+    print CFILE_CORE "#else\n";
     print CFILE_CORE "unsigned char *language_strings[LANG_LAST_INDEX_IN_ARRAY];\n";
     print CFILE_CORE "const unsigned char core_language_builtin[] =\n";
     for $i (0 .. $idcount[$users{"core"}]-1) {
@@ -645,7 +635,7 @@ MOO
 # Output end of string chunk
     print CFILE_CORE <<MOO
 ;
-#endif /* HAVE_FLASH_LANGUAGE, HAVE_BUILTIN_LANGUAGE_ONLY */
+#endif /* HAVE_FLASH_LANGUAGE */
 /* end of generated string list */
 MOO
 ;

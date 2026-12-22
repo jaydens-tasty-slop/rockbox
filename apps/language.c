@@ -43,7 +43,7 @@
 #define HEADER_SIZE 4
 #define SUBHEADER_SIZE 6
 
-#if !defined(HAVE_BUILTIN_LANGUAGE_ONLY) && !defined(HAVE_FLASH_LANGUAGE)
+#ifndef HAVE_FLASH_LANGUAGE
 static unsigned char language_buffer[MAX_LANGUAGE_SIZE];
 #endif
 static unsigned char lang_options = 0;
@@ -288,7 +288,7 @@ int lang_load(const char *filename, const unsigned char *builtin,
 
 int lang_core_load(const char *filename)
 {
-#if defined(HAVE_BUILTIN_LANGUAGE_ONLY) || defined(HAVE_FLASH_LANGUAGE)
+#ifdef HAVE_FLASH_LANGUAGE
     (void)filename;
     return 1;
 #else
@@ -298,16 +298,11 @@ int lang_core_load(const char *filename)
 #endif
 }
 
-#if defined(HAVE_FLASH_LANGUAGE)
-#define LANG_ENGLISH language_builtin_strings
-#elif defined(HAVE_BUILTIN_LANGUAGE_ONLY)
-#define LANG_ENGLISH language_strings
-#endif
-#ifdef LANG_ENGLISH
+#ifdef HAVE_FLASH_LANGUAGE
 int lang_english_to_id(const char *english)
 {
     for (int i = 0; i < LANG_LAST_INDEX_IN_ARRAY; i++)
-        if (!strcmp((const char *)LANG_ENGLISH[i], english))
+        if (!strcmp((const char *)language_builtin_strings[i], english))
             return i;
     return -1;
 }
@@ -315,7 +310,7 @@ int lang_english_to_id(const char *english)
 const char * lang_id_to_english(int lang_id)
 {
     if (lang_id >= 0 && lang_id < LANG_LAST_INDEX_IN_ARRAY)
-        return (const char *)LANG_ENGLISH[lang_id];
+        return (const char *)language_builtin_strings[lang_id];
     return ""; /* Not found */
 }
 #else
@@ -351,7 +346,7 @@ const char * lang_id_to_english(int lang_id)
     }
     return ""; /* Not found */
 }
-#endif /* LANG_ENGLISH */
+#endif /* HAVE_FLASH_LANGUAGE */
 
 int lang_is_rtl(void)
 {

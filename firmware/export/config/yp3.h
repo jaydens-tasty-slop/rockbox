@@ -246,8 +246,13 @@
 #define TARGET_AUDIO_STACK_SIZE (3 * 1024)
 #define TARGET_SCROLL_STACK_SIZE (2 * 1024)
 #define HAVE_XIP_CODEPAGE_TABLES
-/* English UI for the first build; metadata keeps all codepage conversions. */
-#define HAVE_BUILTIN_LANGUAGE_ONLY
+/* The UI language: one the flasher compiled into this NOR slot, read in
+ * place (apps/language.c), else the built-in English. Between the dev
+ * builds' file bundle and their run config (dev-yp3.h). */
+#define HAVE_FLASH_LANGUAGE
+#define FLASH_LANGUAGE_OFFSET 0x1e3000
+#define FLASH_LANGUAGE_SIZE   0x10000
+#define FLASH_LANGUAGE_ADDR   0x00de3000 /* XIP address of the offset */
 /* Disk-only database with reduced buffers. */
 #define HAVE_TAGCACHE
 #define TAGCACHE_LOWMEM
