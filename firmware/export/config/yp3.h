@@ -253,6 +253,10 @@
 #define FLASH_LANGUAGE_OFFSET 0x1e3000
 #define FLASH_LANGUAGE_SIZE   0x10000
 #define FLASH_LANGUAGE_ADDR   0x00de3000 /* XIP address of the offset */
+/* config.cfg changed over USB loads at once (settings.c): the flasher drops
+ * lang: after it writes the slot, through the Rockbox that loaded the old
+ * line; else that stays in memory and the next save writes it back */
+#define HAVE_USB_SETTINGS_RELOAD
 /* Disk-only database with reduced buffers. */
 #define HAVE_TAGCACHE
 #define TAGCACHE_LOWMEM
