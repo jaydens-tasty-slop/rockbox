@@ -303,6 +303,9 @@
  * upstream leaves ff_rw_mode set, so PCM stays paused for good (torture
  * shuffle: a hold-seek then a skip, playing at 3801 ms with ff_rw 1) */
 #define PLAYBACK_SEEK_UNLOADED_ENDS_FFRW
+/* A seek the codec never took is dropped as it exits (codec_thread.c): run
+ * again, it could deadlock with the next seek */
+#define CODEC_DROP_UNTAKEN_SEEK
 /* speex.c: seek by bisection; upstream's failed whenever its first guess
  * overshot, and elapsed then ran past the length (torture shuffle stuck) */
 #define SPEEX_SEEK_BISECT

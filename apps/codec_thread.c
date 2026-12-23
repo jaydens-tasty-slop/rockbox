@@ -658,6 +658,15 @@ static void seek_codec(unsigned long time)
 
     /* Have to run it again */
     run_codec();
+
+#ifdef CODEC_DROP_UNTAKEN_SEEK
+    /* The codec left before it took the seek (a halt failed its first reads):
+     * a second run for it would start beside audio's next message, and wait
+     * for buffer space that only the audio thread, blocked in its send, can
+     * free. Audio sends its own seek only after a halt, so one at the head
+     * here is always the one posted above. */
+    queue_remove_from_head(&codec_queue, Q_CODEC_SEEK);
+#endif
 }
 
 /* Handle Q_CODEC_UNLOAD */
