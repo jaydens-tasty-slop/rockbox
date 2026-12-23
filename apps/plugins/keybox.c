@@ -180,6 +180,15 @@ static void delete_entry(int selected_item)
     data_changed = true;
 }
 
+#ifdef HAVE_PLUGIN_REPAIRS
+/* An empty title ends the list in the file: what is behind it would be lost */
+static void fill_empty_title(struct pw_entry *entry)
+{
+    if (!entry->title[0])
+        rb->strlcpy(entry->title, "-", FIELD_LEN);
+}
+#endif
+
 static void add_entry(int selected_item)
 {
     int i, j;
@@ -197,6 +206,9 @@ static void add_entry(int selected_item)
     pw_list.entries[i].title[0] = '\0';
     if (rb->kbd_input(pw_list.entries[i].title, FIELD_LEN, NULL) < 0)
         return;
+#ifdef HAVE_PLUGIN_REPAIRS
+    fill_empty_title(&pw_list.entries[i]);
+#endif
 
     rb->splash(HZ, "Enter name");
     pw_list.entries[i].name[0] = '\0';
@@ -245,6 +257,9 @@ static void edit_title(int selected_item)
     }
     if (rb->kbd_input(entry->title, FIELD_LEN, NULL) == 0)
         data_changed = true;
+#ifdef HAVE_PLUGIN_REPAIRS
+    fill_empty_title(entry);
+#endif
 }
 
 static void edit_name(int selected_item)
@@ -423,12 +438,22 @@ static int parse_buffer(void)
     {
         end = rb->strchr(start, '\0'); /* find eol */
         len = end - &buffer[HEADER_LEN];
+#ifdef HAVE_PLUGIN_REPAIRS
+        /* The list's end is in the last block. An empty title before that is
+         * an entry's. */
+        if ((len > bytes_read + HEADER_LEN) ||
+            (start == end && start >= &buffer[bytes_read - BLOCK_SIZE]))
+#else
         if ((len > bytes_read + HEADER_LEN) || start == end)
+#endif
         {
             break;
         }
 
         rb->strlcpy(entry->title, start, FIELD_LEN);
+#ifdef HAVE_PLUGIN_REPAIRS
+        fill_empty_title(entry);
+#endif
         start = end + 1;
 
         end = rb->strchr(start, '\0'); /* find eol */
@@ -450,6 +475,15 @@ static int parse_buffer(void)
         rb->strlcpy(entry->password, start, FIELD_LEN);
         start = end + 1;
         entry->used = true;
+#ifdef HAVE_PLUGIN_REPAIRS
+        if (i + 1 == MAX_ENTRIES)       /* it counts too */
+        {
+            i++;
+            break;
+        }
+        entry->next = &pw_list.entries[i+1];
+        entry = entry->next;
+#else
         if (i + 1 < MAX_ENTRIES - 1)
         {
             entry->next = &pw_list.entries[i+1];
@@ -459,6 +493,7 @@ static int parse_buffer(void)
         {
             break;
         }
+#endif
     }
     entry->next = NULL;
     pw_list.num_entries = i;
@@ -544,6 +579,16 @@ static int keybox(void)
     int button, fd;
     bool new_file = !rb->file_exists(KEYBOX_FILE);
     bool done = false;
+
+#ifdef HAVE_PLUGIN_REPAIRS
+    /* What was changed is saved and is read again. Reading needs an empty
+     * list: with its first entry deleted it wrote one entry over another. */
+    rb->memset(&pw_list, 0, sizeof(pw_list));
+    init_ll();
+    data_changed = false;
+    rb->gui_synclist_set_nb_items(&kb_list, 0);
+    rb->gui_synclist_select_item(&kb_list, 0);
+#endif
 
     if (enter_pw(master_pw, sizeof (master_pw), new_file))
         return 0;
