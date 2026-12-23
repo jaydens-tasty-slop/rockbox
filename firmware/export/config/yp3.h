@@ -313,6 +313,9 @@
 /* playback.c: a song waiting for room keeps the codec it has buffered, it was
  * opened again at each try and the one before stayed open */
 #define BUFFERED_CODEC_ONCE
+/* file.c: a read or write of exactly one whole sector that is in the file's
+ * cache returns its size, not 0 (a 512 byte playlist opened empty) */
+#define FILE_CACHED_SECTOR_COUNTS
 /* metadata/ogg.c: find the last page backwards from the end; upstream reads
  * the last 64 kB a sector at a time, ~600 ms per Ogg track start */
 #define OGG_METADATA_SCAN_BACK

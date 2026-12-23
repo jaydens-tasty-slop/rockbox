@@ -776,6 +776,9 @@ static ssize_t readwrite(struct filestr_desc *file, void *buf, size_t nbyte,
         {
             /* do this one sector with the cache */
             readwrite_cache(cachep, buf, 0, sector_size, write);
+#ifdef FILE_CACHED_SECTOR_COUNTS
+            rc = 1; /* 0 would say end of file if this is all there is */
+#endif
             buf += sector_size;
             nbyte -= sector_size;
             sector++;
