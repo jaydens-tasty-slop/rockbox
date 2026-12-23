@@ -914,7 +914,11 @@ static int wave_open(void)
 
 static int read_samples(uint16_t *buffer, int num_samples)
 {
+#ifdef HAVE_PLUGIN_REPAIRS
+  static uint16_t tmpbuf[MAX_SAMP_PER_FRAME*2]; /* most of a small main stack */
+#else
   uint16_t tmpbuf[MAX_SAMP_PER_FRAME*2]; /*  SAMP_PER_FRAME*MAX_CHANNELS */
+#endif
   int byte_per_sample = cfg.channels * 2; /* requires bits_per_sample==16 */
   int s, samples = rb->read(wavfile, tmpbuf, byte_per_sample * num_samples) / byte_per_sample;
   /* Pad last sample with zeros */
