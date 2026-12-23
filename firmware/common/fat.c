@@ -2676,7 +2676,12 @@ long fat_readwrite(struct fat_filestr *filestr, unsigned long sectorcount,
             if (fat_bpb->is_fat16 && file->firstcluster < 0)
             {
                 sector += fat_bpb->rootdirsectornum;
+            #ifdef HAVE_FAT_REPAIRS
+                /* the loop below adds one before the first sector */
+                sectornum = fat_bpb->rootdirsectornum - 1;
+            #else
                 sectornum = fat_bpb->rootdirsectornum;
+            #endif
             }
         #endif /* HAVE_FAT16SUPPORT */
         }

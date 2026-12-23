@@ -190,6 +190,7 @@
 #define HAVE_FLASH_STORAGE
 #define HAVE_FAT16SUPPORT
 #define HAVE_PLUGIN_REPAIRS     /* faults of the common plugins */
+#define HAVE_FAT_REPAIRS        /* faults of the common FAT code (fat.c) */
 #define HAVE_SEMAPHORE_OBJECTS
 #define INCLUDE_TIMEOUT_API
 #ifdef YP3_DEV
