@@ -23,6 +23,9 @@
 
 #include "ivorbiscodec.h"
 #include "ivorbisfile.h"
+#ifdef OGG_SKIP_LARGE_COMMENTS
+#include "lib/ogg_skip.h"
+#endif
 
 #include "os.h"
 #include "misc.h"
@@ -151,6 +154,19 @@ static int ogg_stream_discard_packet(OggVorbis_File *vf,ogg_page *og,
   for(i=os->lacing_packet;i<os->lacing_fill;i++)
     os->body_fill-=os->lacing_vals[i]&0xff;
   os->lacing_fill=os->lacing_packet;
+
+#ifdef OGG_SKIP_LARGE_COMMENTS
+  /* go straight to the setup header's page, as if the stream began there */
+  if(ogg_skip_packet(vf->offset-og->header_len-og->body_len,"\5vorbis")){
+    ogg_sync_reset(&vf->oy);
+    vf->offset=ci->curpos;
+    os->pageno=-1;
+    if(_get_next_page(vf,og,boundary)<0)return -1;
+    ogg_stream_pagein(os,og,true);
+    os->packetno++;
+    return 1;
+  }
+#endif
 
   /* read pages until one holds the end of the packet: every lacing value
      of a page that only continues it is 255 */

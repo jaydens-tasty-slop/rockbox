@@ -1,5 +1,8 @@
 codeclib.c
 ffmpeg_bitstream.c
+#ifdef OGG_SKIP_LARGE_COMMENTS
+ogg_skip.c
+#endif
 
 mdct_lookup.c
 fft-ffmpeg.c

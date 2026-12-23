@@ -27,6 +27,9 @@
 #include "libspeex/speex/speex_stereo.h"
 #include "libspeex/speex/speex_config_types.h"
 #include "codeclib.h"
+#ifdef OGG_SKIP_LARGE_COMMENTS
+#include "lib/ogg_skip.h"
+#endif
 
 /* Room for one stereo frame of max size, 2*640 */
 #define MAX_FRAME_SIZE 1280
@@ -440,6 +443,9 @@ enum codec_status codec_run(void)
     int packet_count = 0;
     int lookahead;
     int headerssize = 0;
+#ifdef OGG_SKIP_LARGE_COMMENTS
+    bool skip_tried = false;
+#endif
     unsigned long strtoffset;
     void *st = NULL;
     int j = 0;
@@ -508,6 +514,18 @@ enum codec_status codec_run(void)
         }
 
 next_page:
+#ifdef OGG_SKIP_LARGE_COMMENTS
+        /* The comments, on the second page, aren't all in the first read */
+        if (packet_count == 1 && !skip_tried) {
+            skip_tried = true;
+            if (ogg_skip_packet(headerssize, NULL)) {
+                spx_ogg_sync_reset(&oy);
+                spx_ogg_stream_reset(&os);
+                packet_count++;
+                headerssize = ci->curpos;
+            }
+        }
+#endif
         /*Get the ogg buffer for writing*/
         if(get_more_data(&oy)<1){/*read error*/
             goto done;

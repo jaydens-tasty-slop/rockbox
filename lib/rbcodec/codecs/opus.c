@@ -29,6 +29,9 @@
 
 
 #include "libopus/ogg/ogg.h"
+#ifdef OGG_SKIP_LARGE_COMMENTS
+#include "lib/ogg_skip.h"
+#endif
 #ifdef SIMULATOR
 #include <tlsf.h>
 #endif
@@ -140,6 +143,43 @@ static bool alloc_ogg_buffers(ogg_sync_state *oy, ogg_stream_state *os,
 }
 
 /* seek to ogg page after given file position */
+#ifdef OGG_SKIP_LARGE_COMMENTS
+/* seek to the next len bytes that are the pattern's: in blocks, and other
+   threads run between them (a byte at a time took 15 s for 100 KB) */
+static int seek_pattern(const char *pattern, int len)
+{
+    char buf[256];
+    off_t pos = ci->curpos;
+    int have = 0, n, i;
+
+    while ((n = ci->read_filebuf(&buf[have], sizeof(buf) - have)) > 0) {
+        have += n;
+        for (i = 0; i <= have - len; i++) {
+            if (memcmp(&buf[i], pattern, len) == 0)
+                return ci->seek_buffer(pos + i);
+        }
+        /* the last bytes can be the pattern's first */
+        have -= i;
+        memmove(buf, &buf[i], have);
+        pos += i;
+        ci->yield();
+    }
+    return 0;
+}
+
+static int seek_ogg_page(uint64_t filepos)
+{
+    ci->seek_buffer(filepos);
+    return seek_pattern("OggS\0", 6); /* Note: there are two nulls here */
+}
+
+/* seek to comment header */
+static int seek_opus_tags(void)
+{
+    ci->seek_buffer(0);
+    return seek_pattern("OpusTags", 8);
+}
+#else
 static int seek_ogg_page(uint64_t filepos)
 {
     const char synccode[] = "OggS\0"; /* Note: there are two nulls here */
@@ -181,6 +221,7 @@ static int seek_opus_tags(void)
     /* comment header not found probably invalid file */
     return 0;
 }
+#endif
 
 /* The read/seek functions track absolute position within the stream */
 static int64_t get_next_page(ogg_sync_state *oy, ogg_page *og,
@@ -587,12 +628,21 @@ enum codec_status codec_run(void)
                     ci->configure(DSP_SET_STEREO_MODE, (header->channels == 2) ?
                         STEREO_INTERLEAVED : STEREO_MONO);
 
+#ifdef OGG_SKIP_LARGE_COMMENTS
+                    /* its page is the file's first */
+                    bool skipped = !strtoffset &&
+                        ogg_skip_packet(og.header_len + og.body_len, NULL);
+                    if (skipped)
+                        ogg_sync_reset(oy);
+#else
+                    const bool skipped = false;
+#endif
                     if (strtoffset)
                         seek_ogg_page(strtoffset);
                     else if (param) {
                         action = CODEC_ACTION_SEEK_TIME;
                         goto process_action;
-                    } else {
+                    } else if (!skipped) {
                     /* seek buffer directly to the first audio packet to avoid
                        allocating space for huge comment packets
                        (embedded Album Art) */

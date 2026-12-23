@@ -320,6 +320,10 @@
 /* file.c: a read or write of exactly one whole sector that is in the file's
  * cache returns its size, not 0 (a 512 byte playlist opened empty) */
 #define FILE_CACHED_SECTOR_COUNTS
+/* lib/ogg_skip.c: Opus, Speex and Vorbis step over comments of more than a page
+ * (a cover) by the Ogg page headers. Read through, a 100 KB cover kept Opus
+ * silent for 15 s */
+#define OGG_SKIP_LARGE_COMMENTS
 /* metadata/ogg.c: find the last page backwards from the end; upstream reads
  * the last 64 kB a sector at a time, ~600 ms per Ogg track start */
 #define OGG_METADATA_SCAN_BACK
