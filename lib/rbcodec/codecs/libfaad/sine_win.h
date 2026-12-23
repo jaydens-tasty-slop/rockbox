@@ -36,6 +36,7 @@ extern "C" {
 #pragma warning(disable:4244)
 #endif
 
+#ifndef FAAD_SHARED_SINE_WINDOW /* else filtbank.c has it from the MDCT */
 static const real_t sine_long_1024[] ICONST_ATTR MEM_ALIGN_ATTR =
 {
     FRAC_CONST(0.00076699031874270449),
@@ -1063,6 +1064,7 @@ static const real_t sine_long_1024[] ICONST_ATTR MEM_ALIGN_ATTR =
     FRAC_CONST(0.99999735276697821),
     FRAC_CONST(0.99999970586288223)
 };
+#endif
 
 #ifdef ALLOW_SMALL_FRAMELENGTH
 static const real_t sine_long_960[] MEM_ALIGN_ATTR =

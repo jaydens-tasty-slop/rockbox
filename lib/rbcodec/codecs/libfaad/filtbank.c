@@ -174,6 +174,50 @@ static inline void vector_fmul_reverse(real_t *dst, const real_t *src0, const re
 }
 #endif
 
+#ifdef FAAD_SHARED_SINE_WINDOW
+/* The long sine window is the N=2048 post-rotation's twiddle table in another
+ * order: its first half, ascending, are the even entries, its second half,
+ * descending, the odd ones. One copy (4 KiB) serves both. */
+#include "mdct_lookup.h"
+#define sine_long_1024 sincos_lookup1
+
+static inline int32_t window_mul(int32_t x, int32_t w)
+{
+    return (int32_t)(((int64_t)x * w) >> 32) << 1; /* as the loops above */
+}
+
+static void window_long_add(real_t *dst, const real_t *src0, const real_t *win,
+                            const real_t *src2, int len)
+{
+    if (win != sine_long_1024) {
+        vector_fmul_add_add(dst, src0, win, src2, len);
+        return;
+    }
+    const real_t *half = dst + len / 2, *end = dst + len;
+    for (; dst < half; win += 2)
+        *dst++ = window_mul(*src0++, *win) + *src2++;
+    for (win--; dst < end; win -= 2)
+        *dst++ = window_mul(*src0++, *win) + *src2++;
+}
+
+static void window_long_reverse(real_t *dst, const real_t *src0,
+                                const real_t *win, int len)
+{
+    if (win != sine_long_1024) {
+        vector_fmul_reverse(dst, src0, win, len);
+        return;
+    }
+    const real_t *half = dst + len / 2, *end = dst + len;
+    for (win++; dst < half; win += 2)
+        *dst++ = window_mul(*src0++, *win);
+    for (win -= 3; dst < end; win -= 2)
+        *dst++ = window_mul(*src0++, *win);
+}
+#else
+#define window_long_add     vector_fmul_add_add
+#define window_long_reverse vector_fmul_reverse
+#endif
+
 #ifdef LTP_DEC
 static INLINE void mdct(fb_info *fb, real_t *in_data, real_t *out_data, uint16_t len)
 {
@@ -272,10 +316,10 @@ void ifilter_bank(uint8_t window_sequence, uint8_t window_shape,
         ff_imdct_calc(11, transf_buf, freq_in);
 
         /* add second half output of previous frame to windowed output of current frame */
-        vector_fmul_add_add(time_out, transf_buf, window_long_prev, overlap,  nlong);
+        window_long_add(time_out, transf_buf, window_long_prev, overlap,  nlong);
 
         /* window the second half and save as overlap for next frame */
-        vector_fmul_reverse(overlap, transf_buf+nlong, window_long, nlong);
+        window_long_reverse(overlap, transf_buf+nlong, window_long, nlong);
 
         break;
 
@@ -284,7 +328,7 @@ void ifilter_bank(uint8_t window_sequence, uint8_t window_shape,
         ff_imdct_calc(11, transf_buf, freq_in);
 
         /* add second half output of previous frame to windowed output of current frame */
-        vector_fmul_add_add(time_out, transf_buf, window_long_prev, overlap,  nlong);
+        window_long_add(time_out, transf_buf, window_long_prev, overlap,  nlong);
 
         /* window the second half and save as overlap for next frame */
         /* construct second half window using padding with 1's and 0's */
@@ -385,7 +429,7 @@ void ifilter_bank(uint8_t window_sequence, uint8_t window_shape,
         }
 
         /* window the second half and save as overlap for next frame */
-        vector_fmul_reverse(overlap, transf_buf+nlong, window_long, nlong);
+        window_long_reverse(overlap, transf_buf+nlong, window_long, nlong);
         break;
     }
 

@@ -22,13 +22,25 @@
     *(.text.ms_decode*) \
     *(.text.tns_decode_frame*) \
     *(.text.ifilter_bank*) \
+    *(.text.window_long_*) \
     *(.text.ff_imdct_*) \
     *(.text.ff_fft_calc_c*) \
     *(.text.fft*) \
     *(.text.pass*) \
     *(.text.TRANSFORM*) \
     *(.rodata.sincos_lookup*) \
+    NOISE_HOT_SECTIONS \
     SBR_HOT_SECTIONS
+
+/* Noise filling (PNS) and intensity stereo work on each coefficient of the
+ * bands that use them: half of the samples taken at the underruns of AAC-LC
+ * files (2026-12-22). */
+#define NOISE_HOT_SECTIONS \
+    *(.text.pns_decode*) \
+    *(.text.random_int*) \
+    *(.text.fp_sqrt*) \
+    *(.text.is_decode*) \
+    *(.rodata.Parity*)
 
 /* HE-AAC (SBR, libfaad FAAD_SBR_LOWMEM): its per-slot loops (QMF banks, HF
  * generation and adjustment with their fixed-point helpers and 64-bit

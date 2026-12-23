@@ -234,6 +234,8 @@
  * HE-AAC v2 plays as mono. */
 #define CODEC_AAC_SBR_DEC
 #define FAAD_SBR_LOWMEM
+/* one table for the long sine window and the MDCT: 4 KiB of the arena */
+#define FAAD_SHARED_SINE_WINDOW
 /* More codec memory trimmed for the arena, each explained where it is used:
  * Tremor's packed codebooks and small stream pages; Opus's byte-wise CRC
  * and one-page buffers; WMA's buffers on the heap and its integer LSP
