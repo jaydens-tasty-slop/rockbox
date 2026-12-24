@@ -50,6 +50,21 @@
 /* mpa.c: a start skip of exactly one frame (encoder delay + decoder latency
  * = 576 or 1152) is used up; upstream keeps it and plays nothing */
 #define HAVE_MPA_WHOLE_FRAME_SKIP
+/* playback.c: a song waiting for room keeps the codec it has buffered, it was
+ * opened again at each try and the one before stayed open */
+#define BUFFERED_CODEC_ONCE
+/* A seek the codec never took is dropped as it exits (codec_thread.c): run
+ * again, it could deadlock with the next seek */
+#define CODEC_DROP_UNTAKEN_SEEK
+/* file.c: a read or write of exactly one whole sector that is in the file's
+ * cache returns its size, not 0 (a 512 byte playlist opened empty) */
+#define FILE_CACHED_SECTOR_COUNTS
+#define HAVE_FAT_REPAIRS        /* faults of the common FAT code (fat.c) */
+#define HAVE_PLUGIN_REPAIRS     /* faults of the common plugins */
+/* lib/ogg_skip.c: Opus, Speex and Vorbis step over comments of more than a page
+ * (a cover) by the Ogg page headers. Read through, a 100 KB cover kept Opus
+ * silent for 15 s */
+#define OGG_SKIP_LARGE_COMMENTS
 
 /* FM (config/tengsen.h): the antenna is on LNAP (RSSI 24 there against
  * 1-2 on LNAN or none, 2026-11-05) */
