@@ -8,6 +8,11 @@ static inline void ogg_malloc_init(void)
 {
     size_t bufsize;
     void* buf = ci->codec_get_buffer(&bufsize);
+#if CONFIG_CPU == SL6801
+    /* RAM survives a reset, and with it the pool of a track that one cut
+     * off: init_memory_pool() would take it for initialised */
+    destroy_memory_pool(buf);
+#endif
     init_memory_pool(bufsize, buf);
 #ifdef HAVE_CODEC_EXTRA_BUFFER
     size_t extra_size;
