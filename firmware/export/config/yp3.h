@@ -306,6 +306,9 @@
 /* speex.c: seek by bisection; upstream's failed whenever its first guess
  * overshot, and elapsed then ran past the length (torture shuffle stuck) */
 #define SPEEX_SEEK_BISECT
+/* playback.c: a song waiting for room keeps the codec it has buffered, it was
+ * opened again at each try and the one before stayed open */
+#define BUFFERED_CODEC_ONCE
 /* metadata/ogg.c: find the last page backwards from the end; upstream reads
  * the last 64 kB a sector at a time, ~600 ms per Ogg track start */
 #define OGG_METADATA_SCAN_BACK

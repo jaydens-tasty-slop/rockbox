@@ -2482,6 +2482,12 @@ static int audio_load_albumart(struct track_info *infop,
 static bool audio_buffer_codec(struct track_info *track_infop,
                                struct mp3entry *track_id3)
 {
+#ifdef BUFFERED_CODEC_ONCE
+    /* From a try before, after which there was no room for the audio */
+    if (track_infop->codec_hid > 0)
+        return true;
+#endif
+
     /* This will not be the current track -> it cannot be the first and the
        current track cannot be ahead of buffering -> there is a previous
        track entry which is either current or ahead of the current */
