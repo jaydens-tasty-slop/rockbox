@@ -68,6 +68,11 @@
 /* buffering.c: no new handle where a running read still writes, though the
  * codec has cut the file's tag off meanwhile */
 #define BUFFERING_RESERVES_RUNNING_READ
+/* playback.c: a song that finds no room because the cover kept from the songs
+ * before it lies in the way is loaded to its end without that cover. It was
+ * skipped (a WMA after an MP3 of the same folder; more rarely without a change
+ * of codec), or if it was its cuesheet that found none, playback stood still */
+#define KEPT_COVER_MAKES_ROOM
 
 /* FM (config/tengsen.h): the antenna is on LNAP (RSSI 24 there against
  * 1-2 on LNAN or none, 2026-11-05) */
