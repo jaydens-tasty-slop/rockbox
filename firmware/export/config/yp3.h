@@ -277,6 +277,9 @@
 /* No pitch or speed control: the time-stretch stage and its buffers are
  * left out of the low-memory profile */
 #define HAVE_NO_PITCHCONTROL
+/* mpa.c: a start skip of exactly one frame (encoder delay + decoder latency
+ * = 576 or 1152) is used up; upstream keeps it and plays nothing */
+#define HAVE_MPA_WHOLE_FRAME_SKIP
 /* Backdrop images are not loaded (skins and the backdrop setting): each is
  * a whole 40 KiB frame of heap, and cabbiev2's two left playback without
  * its buffer (OOM panic). Skins keep their colours, fonts and icons. */

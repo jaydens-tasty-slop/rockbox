@@ -628,7 +628,13 @@ enum codec_status codec_run(void)
         file_end = 0;
 
         framelength = synth.pcm.length - samples_to_skip;
+#ifdef HAVE_MPA_WHOLE_FRAME_SKIP
+        /* a skip of exactly one frame is used up too: else the skip stays
+         * and every frame after it yields no samples */
+        if (framelength <= 0) {
+#else
         if (framelength < 0) {
+#endif
             framelength = 0;
             samples_to_skip -= synth.pcm.length;
         }
