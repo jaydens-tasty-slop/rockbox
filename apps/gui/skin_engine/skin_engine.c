@@ -170,6 +170,20 @@ static void skin_reset_buffers(int item, int screen)
 #endif
 }
 
+#ifdef HAVE_SKIN_UNLOAD_FMS
+/* Free one skin on every screen; skin_get_gwps() loads it again on use.
+ * Fonts are reference counted by path: those another skin uses stay. */
+void skin_unload(enum skinnable_screens skin)
+{
+    FOR_NB_SCREENS(i)
+    {
+        skin_reset_buffers(skin, i);
+        gui_skin_reset(&skins[skin][i]);
+        skins[skin][i].gui_wps.display = &screens[i];
+    }
+}
+#endif
+
 void settings_apply_skins(void)
 {
     int i;

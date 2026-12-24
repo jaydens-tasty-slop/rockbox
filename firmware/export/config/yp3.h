@@ -136,6 +136,9 @@
 #define CONFIG_RTC RTC_SL6801
 /* RDA5807 (0x5808) on I2C (fmradio-i2c-yp3.c) */
 #define CONFIG_TUNER RDA5802
+/* Free the FM screen's skin when the radio screen closes: its parse tree,
+ * images and fonts would stay on the heap that songs need */
+#define HAVE_SKIN_UNLOAD_FMS
 /* 12 MHz reference (CLK_MODE 001): fmradio-i2c-yp3.c */
 #define RDA5802_POWERCFG_INIT   0xC411
 /* Antenna on LNAP (LNA_PORT_SEL 10, LNA_ICSEL 10), keeping Rockbox's seek threshold and full volume. */

@@ -85,6 +85,9 @@ bool skin_has_file(enum skinnable_screens skin, enum screen_type screen);
 struct viewport *skin_get_info_vp(enum skinnable_screens skin,
                                   enum screen_type screen);
 void gui_sync_skin_init(void);
+#ifdef HAVE_SKIN_UNLOAD_FMS
+void skin_unload(enum skinnable_screens skin);
+#endif
 
 bool skin_do_full_update(enum skinnable_screens skin, enum screen_type screen);
 void skin_request_full_update(enum skinnable_screens skin);

@@ -737,6 +737,9 @@ void radio_screen(void)
     cpu_idle_mode(false);
 #endif
     fms_fix_displays(FMS_EXIT);
+#ifdef HAVE_SKIN_UNLOAD_FMS
+    skin_unload(FM_SCREEN);
+#endif
     pop_current_activity();
     in_screen = false;
 } /* radio_screen */
