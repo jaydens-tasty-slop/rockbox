@@ -3365,6 +3365,14 @@ static bool audio_can_change_track(int *trackstat, enum pcm_track_change_type *t
     struct track_info info;
     bool have_track = track_list_advance_current(1, &info);
 
+#ifdef PLAYED_TRACKS_FREED_AT_CHANGE
+    /* The codec is done with the tracks before this one. A song that needs
+       their space would wait for it for good: the buffer-low event that
+       would free them comes once, and is ignored while a track is read */
+    if (have_track && info.audio_hid >= 0)
+        track_list_clear(TRACK_LIST_KEEP_NEW);
+#endif
+
     pause_on_track_change = have_track && single_mode_do_pause(info.id3_hid);
     *type = pause_on_track_change
                 ? TRACK_CHANGE_END_OF_DATA

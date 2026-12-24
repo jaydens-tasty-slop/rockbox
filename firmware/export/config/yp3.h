@@ -356,6 +356,10 @@
  * also caps codec requests: a 24-bit stereo FLAC/ALAC frame of 4096 samples
  * fits; larger requests used to wait forever. */
 #define TARGET_AUDIO_BUFFER_CAP (64 * 1024)
+/* playback.c: the played tracks' handles go at the change. A song behind one
+ * that fits in the buffer whole is loaded before it, and stood still, silent,
+ * when it needed their room */
+#define PLAYED_TRACKS_FREED_AT_CHANGE
 #define TARGET_GUARD_BUFSIZE (24 * 1024)
 /* Smallest buffering size the playback buffer may shrink to when another
  * allocation needs heap (upstream 256 KiB, more than our whole buffer, so
