@@ -232,7 +232,6 @@ Ardutan, yamasakihiromi (github.com/yamasakihiromi/ardutan @ e475f36), MIT
 Quadfall, stonedev-app (github.com/stonedev-app/Quadfall @ 1f81cb7), MIT
 LATE, Vladimir Borisov (github.com/core1024/LATE @ 643440b), MIT
 TechnoMonkey, Zachariah Falgout (github.com/RetrobitCoder/TechnoMonkey @ 266686b), MIT
-Flappy Halloween, Andrew Low (github.com/andrewlow/flappyhalloween @ 94f926c), EPL-1.0
 Battle for Zuthsrah, Mre64 (github.com/Mre64/BattleForZuthsrah @ 4433a4e), MIT
 Row Farm, Glitsch3n (github.com/Glitsch3n/arduboy-game-collection @ b1ffab7), MIT
 Snack, Shane Powell (github.com/shane-powell/ArduboyGames @ 23ad3fe), MIT
