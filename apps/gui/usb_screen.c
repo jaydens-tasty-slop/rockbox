@@ -309,8 +309,10 @@ void gui_usb_screen_run(bool early_usb, intptr_t seqnum)
         settings_apply(true);
 #ifdef YP3_SL6801
         /* and the theme's skins: a first install boots once before the card
-         * is written over USB, so they fell back to the built-in ones */
-        settings_apply_skins();
+         * is written over USB, so they fell back to the built-in ones. Not
+         * in a plugin: skins are parsed in the memory it uses */
+        if (!in_plugin_activity())
+            settings_apply_skins();
 #endif
         /* Reload playlist */
         playlist_resume();
