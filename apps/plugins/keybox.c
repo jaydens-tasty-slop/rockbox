@@ -474,6 +474,10 @@ static int parse_buffer(void)
         }
         rb->strlcpy(entry->password, start, FIELD_LEN);
         start = end + 1;
+#ifdef HAVE_PLUGIN_REPAIRS
+        if (end >= &buffer[bytes_read])     /* the file is cut off in it */
+            break;
+#endif
         entry->used = true;
 #ifdef HAVE_PLUGIN_REPAIRS
         if (i + 1 == MAX_ENTRIES)       /* it counts too */
@@ -495,6 +499,10 @@ static int parse_buffer(void)
         }
 #endif
     }
+#ifdef HAVE_PLUGIN_REPAIRS
+    if (start >= &buffer[bytes_read])       /* no end of the list */
+        rb->splash(HZ*2, "The file is damaged");
+#endif
     entry->next = NULL;
     pw_list.num_entries = i;
     rb->gui_synclist_set_nb_items(&kb_list, pw_list.num_entries);
@@ -588,6 +596,28 @@ static int keybox(void)
     data_changed = false;
     rb->gui_synclist_set_nb_items(&kb_list, 0);
     rb->gui_synclist_select_item(&kb_list, 0);
+
+    if (!new_file)
+    {
+        /* Whole blocks, and zeroes behind them, end every string */
+        const int max_size = sizeof(buffer) - BLOCK_SIZE;
+
+        fd = rb->open(KEYBOX_FILE, O_RDONLY);
+        if (fd < 0)
+            return FILE_OPEN_ERROR;
+        bytes_read = rb->read(fd, &buffer, max_size);
+        rb->close(fd);
+        if (bytes_read < 0)
+            return FILE_OPEN_ERROR;
+        if (bytes_read > 0 && bytes_read < HEADER_LEN)
+        {
+            rb->splash(HZ*2, "The file is damaged");
+            return 0;
+        }
+        new_file = bytes_read == 0;         /* nothing in it to lose */
+        bytes_read -= bytes_read % BLOCK_SIZE;
+        rb->memset(&buffer[bytes_read], 0, sizeof(buffer) - bytes_read);
+    }
 #endif
 
     if (enter_pw(master_pw, sizeof (master_pw), new_file))
@@ -596,6 +626,7 @@ static int keybox(void)
     /* Read the existing file */
     if (!new_file)
     {
+#ifndef HAVE_PLUGIN_REPAIRS
         fd = rb->open(KEYBOX_FILE, O_RDONLY);
         if (fd < 0)
             return FILE_OPEN_ERROR;
@@ -603,6 +634,7 @@ static int keybox(void)
 
         rb->close(fd);
 
+#endif
         if (parse_buffer())
             return 0;
     }
