@@ -152,6 +152,18 @@ mkdir -p "$C"
 tar -xf rockbox-full.tar -C "$C"
 rm -f "$C/.rockbox/rockbox.$PLAYER"   # the firmware goes to flash, not the card
 [ -f "$C/.rockbox/rockbox-info.txt" ] || die "the card tree has no .rockbox/rockbox-info.txt"
+# A language file whose strings got lost in the build raises no error. Each has
+# as many (bytes 4 and 5) as English, chinese-trad 15 more: it has some twice
+python3 - "$C/.rockbox/langs" <<'EOF' || die "a language is not whole"
+import pathlib, sys
+n = {f.stem: int.from_bytes(f.read_bytes()[4:6], "big")
+     for f in pathlib.Path(sys.argv[1]).glob("*.lng")}
+want = n.get("english", 0)
+bad = [f"{lang}.lng: {k} strings, not {want}" for lang, k in sorted(n.items())
+       if k != want + 15 * (lang == "chinese-trad")]
+print("\n".join(bad) or f"{len(n)} languages with {want} strings each")
+sys.exit(bool(bad) or not want)
+EOF
 "$SRC/tools/yp3/rocks.sh" "$B" "$C"
 # rocks.sh lays .rockbox/rocks out afresh: the plugin data Rockbox's own
 # packaging adds (disktidy.config, Lua libraries, Picross puzzles...) again
