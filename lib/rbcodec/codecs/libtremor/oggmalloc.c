@@ -15,7 +15,7 @@ void ogg_malloc_init(void)
 {
     size_t bufsize;
     void* buf = ci->codec_get_buffer(&bufsize);
-#if CONFIG_CPU == SL6801
+#if CONFIG_CPU == SL6801 || CONFIG_CPU == LARK
     /* RAM survives a reset, and with it the pool of a track that one cut
      * off: init_memory_pool() would take it for initialised */
     destroy_memory_pool(buf);
