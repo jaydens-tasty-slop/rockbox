@@ -777,12 +777,16 @@ if($verbose) {
 }
 
 if ($binary and !file_is_newer("$binpath/english.list", $english)) {
-    open(ENGLIST, ">$binpath/english.list") ||
-        die "Failed creating $binpath/english.list";
+    # Others that run at the same time read the list: it must never be there
+    # empty or half written, or their languages lack texts.
+    my $new_list = "$binpath/english.list.$$";
+    open(ENGLIST, ">$new_list") || die "Failed creating $new_list";
     for my $user (keys %users) {
         for my $id (sort { $idmap[$user]{$a} <=> $idmap[$user]{$b} } keys %{$idmap[$user]}) {
             print ENGLIST "$user:$id:$idmap[$user]{$id}\n";
         }
     }
-    close ENGLIST;
+    close(ENGLIST) || die "Failed writing $new_list";
+    rename($new_list, "$binpath/english.list") ||
+        die "Failed creating $binpath/english.list";
 }
