@@ -342,6 +342,40 @@ static char *titlebar = NULL;
  * Solo for now) */
 static int thread = -1;
 
+static void exit_handler(void);
+
+#ifdef PUZZLES_THREAD_EXIT
+/* exit() jumps to the main thread's stack: called in the game's own thread, it
+ * left that one running there as the UI, its stack in memory the next plugin
+ * or song uses. End the thread instead; plugin_start() leaves with the status. */
+static enum plugin_status thread_status = PLUGIN_OK;
+
+static void thread_cleanup(void *param)
+{
+    (void)param;
+    exit_handler();
+}
+
+static void game_exit_on_usb(int button)
+{
+    if (rb->thread_self() != thread)
+    {
+        exit_on_usb(button);
+        return;
+    }
+
+    long result = rb->default_event_handler_ex(button, thread_cleanup, NULL);
+    if (result == SYS_USB_CONNECTED)
+        thread_status = PLUGIN_USB_CONNECTED;
+    else if (result == SYS_POWEROFF || result == SYS_REBOOT)
+        thread_status = PLUGIN_POWEROFF;
+    else
+        return;
+    rb->thread_exit();
+}
+#define exit_on_usb game_exit_on_usb
+#endif
+
 /* how to process the input (custom, per-game) */
 static struct {
     bool want_spacebar; /* send spacebar event on long-press of select */
@@ -3664,6 +3698,10 @@ enum plugin_status plugin_start(const void *param)
         thread = rb->create_thread(puzzles_main, stack, stack_sz, 0, "puzzles"
                                    IF_PRIO(, PRIORITY_USER_INTERFACE) IF_COP(, CPU));
         rb->thread_wait(thread);
+#ifdef PUZZLES_THREAD_EXIT
+        if (thread_status != PLUGIN_OK)
+            _exit(thread_status);   /* exit_handler() has run */
+#endif
     }
     else
         puzzles_main();

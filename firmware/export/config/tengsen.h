@@ -178,6 +178,9 @@
  * the lock is held. While that was waited for they could move, and the song
  * then had audio data for a title, a length and a cuesheet pointer */
 #define ID3_TAKEN_UNDER_LOCK
+/* puzzles/rockbox.c: Solo ends its thread when it leaves on USB. It ran on as
+ * the UI, on a stack that the next plugin writes over */
+#define PUZZLES_THREAD_EXIT
 
 /* Dev builds (LARK_DEV, set from the player's own build switch) */
 #ifdef LARK_DEV
