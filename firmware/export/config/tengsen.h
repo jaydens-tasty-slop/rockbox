@@ -174,6 +174,10 @@
  * around -9 dBFS on both players, at +12 dB it clips the ADC (measured on
  * the TS28 2026-11-19, on the TS17 2026-11-22) */
 #define LARK_LINE_GAIN_DEFAULT (-60)
+/* playback.c: at a change of song its details are taken from the buffer once
+ * the lock is held. While that was waited for they could move, and the song
+ * then had audio data for a title, a length and a cuesheet pointer */
+#define ID3_TAKEN_UNDER_LOCK
 
 /* Dev builds (LARK_DEV, set from the player's own build switch) */
 #ifdef LARK_DEV

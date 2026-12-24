@@ -3326,6 +3326,9 @@ static void audio_finalise_track_change(void)
     struct track_info info;
     bool have_info = track_list_current(0, &info);
     struct mp3entry *track_id3 = NULL;
+#ifdef ID3_TAKEN_UNDER_LOCK
+    const int playing_hid = have_info ? info.id3_hid : -1;
+#endif
 
     /* Update the current cuesheet if any and enabled */
     if (have_info)
@@ -3349,7 +3352,16 @@ static void audio_finalise_track_change(void)
 
     id3_mutex_lock();
 
+#ifdef ID3_TAKEN_UNDER_LOCK
+    /* The wait for the lock lets the buffering thread move the metadata */
+    if (track_id3)
+        track_id3 = bufgetid3(playing_hid);
+#endif
     id3_write(PLAYING_ID3, track_id3);
+#ifdef ID3_TAKEN_UNDER_LOCK
+    if (track_id3)
+        track_id3 = id3_get(PLAYING_ID3);   /* this one stays where it is */
+#endif
 
     /* The skip is technically over */
     skip_pending = TRACK_SKIP_NONE;

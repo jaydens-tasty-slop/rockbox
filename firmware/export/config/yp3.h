@@ -334,6 +334,10 @@
  * one runs out restarts the PCM; upstream's stops under it (a playback
  * stall at 0 ms that never ends, seen in torture runs) */
 #define MIXER_IDLE_RESTART
+/* playback.c: at a change of song its details are taken from the buffer once
+ * the lock is held. While that was waited for they could move, and the song
+ * then had audio data for a title, a length and a cuesheet pointer */
+#define ID3_TAKEN_UNDER_LOCK
 #define MAX_FONT_SIZE 4000
 /* font.c refuses a font whose glyphs don't fit that limit */
 #define HAVE_FONT_MIN_CACHE
