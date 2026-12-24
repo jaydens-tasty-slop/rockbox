@@ -517,6 +517,14 @@ static void start_receiving_commands(void)
 #ifdef USB_STORAGE_ALLOC_HARD
     if (usb_handle < 0)
         usb_handle = alloc_hard(ALLOCATE_BUFFER_SIZE + MAX_CBW_SIZE + 31);
+    if (usb_handle < 0)
+    {
+        /* A plugin holds all of it, and the USB screen runs inside that
+         * plugin. The host's first command goes on waiting: no disk this
+         * time, but the plugin can still save as it leaves. */
+        usb_handle = 0;
+        return;
+    }
 #endif
     if (usb_handle < 0)
         panicf("%s(): OOM", __func__);
