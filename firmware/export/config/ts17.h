@@ -47,6 +47,9 @@
 #define REC_SAMPR_CAPS SAMPR_CAP_44
 #define REC_FREQ_DEFAULT REC_FREQ_44
 #define REC_SAMPR_DEFAULT SAMPR_44
+/* mpa.c: a start skip of exactly one frame (encoder delay + decoder latency
+ * = 576 or 1152) is used up; upstream keeps it and plays nothing */
+#define HAVE_MPA_WHOLE_FRAME_SKIP
 
 /* FM (config/tengsen.h): the antenna is on LNAP (RSSI 24 there against
  * 1-2 on LNAN or none, 2026-11-05) */
