@@ -511,6 +511,16 @@ int font_load_ex( const char *path, size_t buf_size, int glyphs )
     else
         bufsize = file_size;
 
+#ifdef HAVE_FONT_MIN_CACHE
+    /* Glyphs so large that the limit leaves no room for one beside the blank
+     * one: cache_create() would clear memory behind the buffer */
+    if ( cached && bufsize < font_glyphs_to_bufsize( &f, 2 ) )
+    {
+        close(fd);
+        return -1;
+    }
+#endif
+
     /* check already loaded */
     int font_id = find_font_index(path);
 

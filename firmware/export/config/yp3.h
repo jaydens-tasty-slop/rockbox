@@ -323,6 +323,8 @@
  * stall at 0 ms that never ends, seen in torture runs) */
 #define MIXER_IDLE_RESTART
 #define MAX_FONT_SIZE 4000
+/* font.c refuses a font whose glyphs don't fit that limit */
+#define HAVE_FONT_MIN_CACHE
 /* Decoded PCM ring in 4 KiB chunks: with 8 KiB chunks a 32 KiB ring
  * dropped whole mixer frames (the codec may only write when a chunk plus its
  * request is free). Measured stalls it must ride out:
