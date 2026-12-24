@@ -110,6 +110,9 @@ struct memory_handle {
     off_t   start;          /* Offset at which we started reading the file */
     off_t   pos;            /* Read position in file */
     off_t volatile end;     /* Offset at which we stopped reading the file */
+#ifdef BUFFERING_RESERVES_RUNNING_READ
+    size_t  reading;        /* Bytes a running read() writes from end on, or 0 */
+#endif
     char    path[];         /* Path if data originated in a file */
 };
 
@@ -379,7 +382,16 @@ add_handle(unsigned int flags, size_t data_size, const char *path,
         struct memory_handle *last = HLIST_LAST;
         ridx = ringbuf_offset(first);
         widx = last->data;
+#ifdef BUFFERING_RESERVES_RUNNING_READ
+        /* bufstripsize() can shorten the file under a read() that began with
+           the old length and still writes all of it */
+        off_t last_end = last->filesize;
+        if (last->reading)
+            last_end = MAX(last_end, last->end + (off_t)last->reading);
+        cur_total = last_end - last->start;
+#else
         cur_total = last->filesize - last->start;
+#endif
     }
 
     if (cur_total > 0) {
@@ -433,6 +445,9 @@ add_handle(unsigned int flags, size_t data_size, const char *path,
     h->flags    = flags;
     h->pinned   = 0; /* Can be moved */
     h->signaled = 0; /* Data can be waited for */
+#ifdef BUFFERING_RESERVES_RUNNING_READ
+    h->reading  = 0;
+#endif
 
     /* Save the provided path */
     if (path)
@@ -689,13 +704,25 @@ static bool buffer_handle(int handle_id, size_t to_buffer)
     bool stop = false;
     while (h->end < h->filesize && !stop)
     {
+#ifdef BUFFERING_RESERVES_RUNNING_READ
+        /* Lock first: the file can be shortened while this waits for it */
+        mutex_lock(&llist_mutex);
+
+        if (h->end >= h->filesize) {
+            mutex_unlock(&llist_mutex);
+            break;
+        }
+#endif
+
         /* max amount to copy */
         size_t widx = h->widx;
         ssize_t copy_n = h->filesize - h->end;
         copy_n = MIN(copy_n, BUFFERING_DEFAULT_FILECHUNK);
         copy_n = MIN(copy_n, (off_t)(buffer_len - widx));
 
+#ifndef BUFFERING_RESERVES_RUNNING_READ
         mutex_lock(&llist_mutex);
+#endif
 
         /* read only up to available space and stop if it would overwrite
            the next handle; stop one byte early to avoid empty/full alias
@@ -703,18 +730,34 @@ static bool buffer_handle(int handle_id, size_t to_buffer)
         size_t next = ringbuf_offset(HLIST_NEXT(h) ?: HLIST_FIRST);
         ssize_t overlap = ringbuf_add_cross_full(widx, copy_n, next);
 
+#ifdef BUFFERING_RESERVES_RUNNING_READ
+        if (overlap > 0) {
+            stop = true;
+            copy_n -= overlap;
+        }
+
+        /* Before the unlock, which can switch to a thread adding a handle */
+        h->reading = MAX(copy_n, 0);
+
+        mutex_unlock(&llist_mutex);
+#else
         mutex_unlock(&llist_mutex);
 
         if (overlap > 0) {
             stop = true;
             copy_n -= overlap;
         }
+#endif
 
         if (copy_n <= 0)
             return false; /* no space for read */
 
         /* rc is the actual amount read */
         ssize_t rc = read(h->fd, ringbuf_ptr(widx), copy_n);
+
+#ifdef BUFFERING_RESERVES_RUNNING_READ
+        h->reading = 0;
+#endif
 
         if (rc <= 0) {
             /* Some kind of filesystem error, maybe recoverable if not codec */

@@ -65,6 +65,9 @@
  * (a cover) by the Ogg page headers. Read through, a 100 KB cover kept Opus
  * silent for 15 s */
 #define OGG_SKIP_LARGE_COMMENTS
+/* buffering.c: no new handle where a running read still writes, though the
+ * codec has cut the file's tag off meanwhile */
+#define BUFFERING_RESERVES_RUNNING_READ
 
 /* FM (config/tengsen.h): the antenna is on LNAP (RSSI 24 there against
  * 1-2 on LNAN or none, 2026-11-05) */
