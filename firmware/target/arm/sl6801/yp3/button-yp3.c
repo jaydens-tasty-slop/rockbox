@@ -64,6 +64,15 @@ static const struct ladder_band ladder_yp3v_ch0[] = {
     {0x590, BUTTON_DOWN}, {0x690, 0}, {0x900, BUTTON_RIGHT},
     {0xc90, BUTTON_LEFT},
 };
+/* YP3-C, a clip player without Up and Down (F-0318; levels: M 0x037, Vol+
+ * 0x516, Vol- 0x810, Left 0xabb, Right 0xd74, idle 0xfff). M reports as
+ * BUTTON_POWER, which the keymap's screens cancel on. Stock firmware's band
+ * for Right ends at 0xd90, 27 counts above its level: wider here, nothing
+ * else is up there. */
+static const struct ladder_band ladder_yp3c[] = {
+    {0x250, BUTTON_POWER}, {0x380, 0}, {0x700, BUTTON_VOL_UP},
+    {0x900, BUTTON_VOL_DOWN}, {0xb90, BUTTON_LEFT}, {0xe00, BUTTON_RIGHT},
+};
 
 /* Left/Right on GPIO3.12 (YP3 only): */
 #define GPIO_LR_NONE      0x00u
@@ -126,6 +135,7 @@ KEYS_ICODE static uint32_t ladder_decode(uint32_t raw)
         return ladder_band_buttons(raw, LADDER(ladder_yp3v)) |
                ladder_band_buttons(REG(ADC_KEY2_SAMPLE) & 0xfffu,
                                    LADDER(ladder_yp3v_ch0));
+    case YP3_BOARD_YP3C: return ladder_band_buttons(raw, LADDER(ladder_yp3c));
     default:             return ladder_band_buttons(raw, LADDER(ladder_yp3));
     }
 }
@@ -298,6 +308,38 @@ void button_set_power_hold(bool enable)
      * keys can't press, Select and Up sharing one ladder there */
     power_hold_enabled = enable || yp3_board() == YP3_BOARD_YP3V;
 }
+
+#ifndef YP3_VARIANT_T28M
+/* The YP3-C while a plugin runs: Vol+ and Vol- are the Up and Down it lacks;
+ * M is Select+Up, the chord that opens the games' menus, some after half a
+ * second, and held for longer it is Up+Left, Home. A key held from before the
+ * plugin stays what it was; one held past its end is let go there. */
+#define M_HOME_TICKS      (3 * HZ / 2)
+static __attribute__((noinline)) int yp3c_plugin_keys(int btn) /* in flash */
+{
+    static unsigned m_ticks;
+    static bool as_plugin;
+    const int own = BUTTON_VOL_UP | BUTTON_VOL_DOWN | BUTTON_POWER;
+
+    if (!(btn & own)) {
+        as_plugin = in_plugin;
+        m_ticks = 0;
+        return btn;
+    }
+    if (!as_plugin)
+        return btn;
+    if (!in_plugin)
+        return btn & ~own;
+    if (btn & BUTTON_VOL_UP)
+        btn |= BUTTON_UP;
+    if (btn & BUTTON_VOL_DOWN)
+        btn |= BUTTON_DOWN;
+    if (btn & BUTTON_POWER)
+        btn |= m_ticks < M_HOME_TICKS ? (m_ticks++, BUTTON_SELECT | BUTTON_UP)
+                                      : BUTTON_UP | BUTTON_LEFT;
+    return btn & ~own;
+}
+#endif
 
 /* Called from button_read_device() on the tick: service a PMU key event
  * flagged by the IRQ over the next ticks. A PMU lock held elsewhere
@@ -551,6 +593,8 @@ KEYS_ICODE int button_read_device(void)
 #endif
     if (in_plugin && yp3_board() == YP3_BOARD_YP3V)
         btn = yp3_plugin_keys(btn);
+    else if (yp3_board() == YP3_BOARD_YP3C)
+        btn = yp3c_plugin_keys(btn);
     return btn;
 }
 

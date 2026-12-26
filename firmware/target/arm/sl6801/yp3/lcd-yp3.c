@@ -644,6 +644,7 @@ static const struct { uint32_t len; enum yp3_board board; } stock_firm[] = {
     { 0x1b9550u, YP3_BOARD_YP3A },
     { 0x1b1a00u, YP3_BOARD_YP3A },     /* a YP3-A board in a YP3-S case */
     { 0x17b6f8u, YP3_BOARD_YP3V },
+    { 0x192868u, YP3_BOARD_YP3C },     /* rockbox issue 60's (F-0317) */
 };
 
 /* Then, for a table not listed, the boot loader's header word at flash 0x1c
@@ -684,6 +685,7 @@ static const struct { char id[16]; enum yp3_board board; } flag_ids[] = {
     { "yp3-s", YP3_BOARD_YP3S },
     { "yp3-a", YP3_BOARD_YP3A },
     { "yp3-v", YP3_BOARD_YP3V },
+    { "yp3-c", YP3_BOARD_YP3C },
 };
 
 static uint32_t le32(const uint8_t *p)
@@ -840,7 +842,8 @@ static int detect_board(struct cold_ctx *c, bool *started)
             *started = true;
     }
 #ifdef YP3_DEV
-    static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V" };
+    static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V",
+                                        "YP3-C" };
     dev_log("board: %s (%s, how %u, %s by stock, stock firmware %06lx, boot "
             "header %03lx, key ladder %03lx, TE edges %u)", names[yp3_board_id],
             flash_flag ? "flag" : "no flag", flash_how,

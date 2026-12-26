@@ -25,6 +25,7 @@ enum yp3_board {
     YP3_BOARD_YP3S,
     YP3_BOARD_YP3A,
     YP3_BOARD_YP3V,
+    YP3_BOARD_YP3C,
 };
 
 /* yp3_board_is_known(): whether a known stock build names the board (not

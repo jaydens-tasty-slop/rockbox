@@ -6,7 +6,8 @@
  * Left back where Left already acts.
  * The TS17 and the YP3-V use it too: their volume keys (BUTTON_VOL_UP/DOWN)
  * change the volume in lists, Now Playing and FM radio, and a tap of their
- * on/off key (BUTTON_POWER) is Home as well. */
+ * on/off key (BUTTON_POWER) is Home as well.
+ * The YP3-C has no Up and Down: its own short tables come first (below). */
 #include "config.h"
 #include "action.h"
 #include "button.h"
@@ -208,8 +209,130 @@ static const struct button_mapping pitchscreen[] = {
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 };
 #endif
+#if defined(HAVE_KEY_TEXT) && !defined(TS17_LARK)
+/* YP3-C (board-yp3.h): Left, Right, Vol+, Vol-, the centre and M, which
+ * reports as BUTTON_POWER. Left and Right move in lists, M goes back, held
+ * it goes home. Where a screen has four directions Vol+ and Vol- are up and
+ * down. Each table holds what differs and goes on in the common one, whose
+ * number here is CONTEXT_CUSTOM with the context's. In plugins the driver
+ * turns the volume keys into Up and Down and M into Select+Up (held: Up+Left).
+ * Swap these two to turn the lists around: */
+#define YP3C_PREV   BUTTON_LEFT
+#define YP3C_NEXT   BUTTON_RIGHT
+#define YP3C_M      BUTTON_POWER
+#define COMMON(context) LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_CUSTOM|(context))
+#define PREV_KEY(key) \
+    { ACTION_STD_PREV, key, BUTTON_NONE }, \
+    { ACTION_STD_PREVREPEAT, (key)|BUTTON_REPEAT, BUTTON_NONE }
+#define NEXT_KEY(key) \
+    { ACTION_STD_NEXT, key, BUTTON_NONE }, \
+    { ACTION_STD_NEXTREPEAT, (key)|BUTTON_REPEAT, BUTTON_NONE }
+
+static const struct button_mapping yp3c_standard[] = {
+    PREV_KEY(YP3C_PREV),
+    NEXT_KEY(YP3C_NEXT),
+    PREV_KEY(BUTTON_VOL_UP),
+    NEXT_KEY(BUTTON_VOL_DOWN),
+    PREV_KEY(BUTTON_UP),            /* Vol+ and Vol- in plugins */
+    NEXT_KEY(BUTTON_DOWN),
+    { ACTION_STD_CANCEL, YP3C_M|BUTTON_REL, YP3C_M },
+    { ACTION_STD_CANCEL, BUTTON_SELECT|BUTTON_UP, BUTTON_NONE },
+    { ACTION_STD_OK, BUTTON_SELECT|BUTTON_REL, BUTTON_SELECT },
+    { ACTION_STD_CONTEXT, BUTTON_SELECT|BUTTON_REPEAT, BUTTON_SELECT },
+    LAST_ITEM_IN_LIST
+};
+static const struct button_mapping yp3c_lists[] = {
+    { ACTION_STD_CANCEL, YP3C_M|BUTTON_REL, YP3C_M },
+    { ACTION_STD_MENU, YP3C_M|BUTTON_REPEAT, YP3C_M },
+    COMMON(CONTEXT_LIST)
+};
+static const struct button_mapping yp3c_wps[] = {
+    { ACTION_WPS_BROWSE, YP3C_M|BUTTON_REL, YP3C_M },
+    { ACTION_WPS_MENU, YP3C_M|BUTTON_REPEAT, YP3C_M },
+    { ACTION_WPS_STOP, BUTTON_SELECT|BUTTON_VOL_DOWN, BUTTON_NONE },
+    COMMON(CONTEXT_WPS)
+};
+#if CONFIG_TUNER
+static const struct button_mapping yp3c_fm[] = {
+    { ACTION_FM_EXIT, YP3C_M|BUTTON_REPEAT, YP3C_M },
+    COMMON(CONTEXT_FM)
+};
+#endif
+#ifdef HAVE_RECORDING
+static const struct button_mapping yp3c_recscreen[] = {
+    { ACTION_STD_PREV, BUTTON_VOL_UP|BUTTON_REL, BUTTON_VOL_UP },
+    { ACTION_REC_NEWFILE, BUTTON_VOL_UP|BUTTON_REPEAT, BUTTON_VOL_UP },
+    { ACTION_NONE, BUTTON_VOL_UP, BUTTON_NONE },
+    COMMON(CONTEXT_RECSCREEN)
+};
+#endif
+static const struct button_mapping yp3c_settime[] = {
+    { ACTION_SETTINGS_INC, BUTTON_VOL_UP, BUTTON_NONE },
+    { ACTION_SETTINGS_INCREPEAT, BUTTON_VOL_UP|BUTTON_REPEAT, BUTTON_NONE },
+    { ACTION_SETTINGS_DEC, BUTTON_VOL_DOWN, BUTTON_NONE },
+    { ACTION_SETTINGS_DECREPEAT, BUTTON_VOL_DOWN|BUTTON_REPEAT, BUTTON_NONE },
+    COMMON(CONTEXT_SETTINGS_TIME)
+};
+static const struct button_mapping yp3c_keyboard[] = {
+    { ACTION_KBD_UP, BUTTON_VOL_UP|BUTTON_REL, BUTTON_VOL_UP },
+    { ACTION_KBD_PAGE_FLIP, BUTTON_VOL_UP|BUTTON_REPEAT, BUTTON_VOL_UP },
+    { ACTION_KBD_DOWN, BUTTON_VOL_DOWN, BUTTON_NONE },
+    { ACTION_KBD_DOWN, BUTTON_VOL_DOWN|BUTTON_REPEAT, BUTTON_NONE },
+    { ACTION_KBD_ABORT, BUTTON_SELECT|BUTTON_UP, BUTTON_NONE },
+    COMMON(CONTEXT_KEYBOARD)
+};
+#ifdef HAVE_PITCHCONTROL
+static const struct button_mapping yp3c_pitchscreen[] = {
+    { ACTION_PS_INC_SMALL, BUTTON_VOL_UP, BUTTON_NONE },
+    { ACTION_PS_INC_BIG, BUTTON_VOL_UP|BUTTON_REPEAT, BUTTON_NONE },
+    { ACTION_PS_DEC_SMALL, BUTTON_VOL_DOWN, BUTTON_NONE },
+    { ACTION_PS_DEC_BIG, BUTTON_VOL_DOWN|BUTTON_REPEAT, BUTTON_NONE },
+    COMMON(CONTEXT_PITCHSCREEN)
+};
+#endif
+
+/* The YP3-C's table for the context, or NULL for the common one */
+static const struct button_mapping *yp3c_mapping(int context)
+{
+    switch (context) {
+    case CONTEXT_WPS: return yp3c_wps;
+    case CONTEXT_TREE:
+    case CONTEXT_LIST:
+    case CONTEXT_MAINMENU: return yp3c_lists;
+    case CONTEXT_KEYBOARD: return yp3c_keyboard;
+    case CONTEXT_SETTINGS_TIME: return yp3c_settime;
+#ifdef HAVE_PITCHCONTROL
+    case CONTEXT_PITCHSCREEN: return yp3c_pitchscreen;
+#endif
+#if CONFIG_TUNER
+    case CONTEXT_FM: return yp3c_fm;
+#endif
+#ifdef HAVE_RECORDING
+    case CONTEXT_RECSCREEN: return yp3c_recscreen;
+#endif
+    case CONTEXT_SETTINGS:
+    case CONTEXT_YESNOSCREEN:
+    case CONTEXT_SETTINGS_EQ:
+    case CONTEXT_SETTINGS_COLOURCHOOSER:
+    case CONTEXT_SETTINGS_RECTRIGGER: return NULL;
+    default: return yp3c_standard;
+    }
+}
+#endif
+
 const struct button_mapping *get_context_mapping(int context)
 {
+#if defined(HAVE_KEY_TEXT) && !defined(TS17_LARK)
+    if (yp3_board() == YP3_BOARD_YP3C) {
+        if (!(context & CONTEXT_CUSTOM)) {
+            const struct button_mapping *own =
+                yp3c_mapping(context & ~CONTEXT_LOCKED);
+            if (own)
+                return own;
+        }
+        context &= ~CONTEXT_CUSTOM;
+    }
+#endif
     switch (context & ~CONTEXT_LOCKED) {
     case CONTEXT_WPS: return wps;
     case CONTEXT_SETTINGS: return settings;
@@ -266,6 +389,18 @@ const char *key_text(enum key_text what)
                    FILES_CHORD_TEXT("Power");
         case KEY_TEXT_MENU:     /* button-yp3.c, while a plugin runs */
             return "Vol+";
+        }
+        return "";
+    }
+    if (yp3_board() == YP3_BOARD_YP3C) {
+        switch (what) {
+        case KEY_TEXT_HOME:
+            return "M (held)";
+        case KEY_TEXT_WELCOME:
+            return "Home is M, held. A tap goes back.\n"
+                   "In apps and games, Vol+ and Vol- are up and down.";
+        case KEY_TEXT_MENU:     /* button-yp3.c, while a plugin runs */
+            return "M";
         }
         return "";
     }

@@ -19,7 +19,8 @@
  * 0x1FB000) field by field. */
 static int board_lines(int line)
 {
-    static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V" };
+    static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V",
+                                        "YP3-C" };
 #if defined(YP3_VARIANT_A) || defined(YP3_VARIANT_S)
     lcd_putsf(0, line++, "Board %s by build", names[yp3_board()]);
 #else
