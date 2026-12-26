@@ -61,7 +61,11 @@ void lark_dac_init(void)
 {
     lark_module_start(LARK_MODULE_DAC);
     lark_module_start(LARK_MODULE_ADC);     /* holds the reference */
+    /* The reference on. The quiet power-up brings it up itself, with a
+     * charge step if it is off, so there it stays as found until then. */
+#ifndef LARK_DAC_QUIET_POWER_UP
     LARK_REF_LDO_CTL = (LARK_REF_LDO_CTL & ~REF_FIELDS) | REF_RUN;
+#endif
     lark_dac_set_rate(44100);
     /* PCM buffer thresholds */
     LARK_DAC_PCMCTL = (LARK_DAC_PCMCTL & ~LARK_DAC_PCMCTL_CFG_MASK) |
@@ -96,15 +100,236 @@ static void apply_volume(void)
         LARK_DAC_ANALOG0 &= ~LARK_DAC_A0_MUTE;
 }
 
+#ifdef LARK_DAC_QUIET_POWER_UP
+/* The quiet power-up, for a player where boots with the plain one are heard
+ * noisy in headphones (LARK_DAC_QUIET_POWER_UP in its config). Once per
+ * boot, before the stage is first connected, the reference comes up and the
+ * output stage is stepped up while FIFO0 plays full-scale ramps from the CPU
+ * at 48 kHz; then the plain power-up connects it with the driver's own
+ * values. The values, order and waits are the clean room's facts. The
+ * analog bits are not decoded beyond LARK_DAC_A0_MUTE, REF_ON and ANALOG1's
+ * connect bits (16 and 17), so they stay plain hex. Each set or clear is
+ * its own write, as the sequence was tested; whether that matters is not
+ * known. */
+
+#define REF_ON              0x00001u    /* LARK_REF_LDO_CTL: the reference on */
+
+/* Full scale in FIFO0's 32-bit MSB-aligned words */
+#define FULL_POS            0x7fffff00u
+#define FULL_NEG            0x80000100u
+
+/* None of the waits was timed. FIFO0 should empty at the 48 kHz frame rate;
+ * its depth is not known, but its count field is 12 bits, and even 4095
+ * frames take only 85 ms. A FIFO wait past 100 ms means it has stalled: the
+ * ramps stop there and the plain power-up follows. */
+#define FIFO_TIMEOUT_US     100000u
+/* A level written with the fade off should arrive soon: 20 ms is ~1000
+ * samples at 48 kHz. The sequence was tested with bounded level waits that
+ * went on at the bound, so these do too. */
+#define VOL_TIMEOUT_US      20000u
+
+static bool quiet_done;
+
+static bool fifo_room(void)    /* for a frame */
+{
+    return (LARK_DAC_PCMSTAT & LARK_DAC_PCM_ROOM) &&
+           (LARK_DAC_STAT & LARK_DAC_STAT_ROOM);
+}
+
+static bool fifo_drained(void)
+{
+    return (LARK_DAC_PCMSTAT & LARK_DAC_PCM_COUNT) == LARK_DAC_PCM_EMPTY;
+}
+
+static bool fifo_wait(bool (*ready)(void))
+{
+    uint32_t start = lark_usec();
+    while (!ready())
+        if (lark_usec() - start >= FIFO_TIMEOUT_US)
+            return false;
+    return true;
+}
+
+/* A short burst of COUNT words, no room test */
+static void fifo_fill(uint32_t word, int count)
+{
+    while (count--)
+        LARK_DAC_FIFO0 = word;
+}
+
+/* FRAMES frames from 0 by STEP, the same word left and right, each after a
+ * room test */
+static bool fifo_ramp(int32_t step, int frames)
+{
+    uint32_t word = 0;
+    while (frames--) {
+        if (!fifo_wait(fifo_room))
+            return false;
+        LARK_DAC_FIFO0 = word;
+        LARK_DAC_FIFO0 = word;
+        word += (uint32_t)step;
+    }
+    return true;
+}
+
+/* VOL (LARK_DAC_VOL_L or _R) to 0 dB, its other fields kept. DONE reads 1
+ * once a written level has been reached and is cleared by writing it back
+ * as 1, as any read-modify-write of the register does. A stale DONE goes
+ * first; a level already at 0 dB is not rewritten, as whether DONE follows
+ * a write that changes nothing is not known. */
+static void vol_set_0db(volatile unsigned long *vol)
+{
+    uint32_t start = lark_usec();
+    while ((*vol & LARK_DAC_VOL_DONE) && lark_usec() - start < VOL_TIMEOUT_US)
+        *vol |= LARK_DAC_VOL_DONE;
+    if ((*vol & LARK_DAC_VOL_LEVEL) == LARK_DAC_VOL_0DB)
+        return;
+    *vol = (*vol & ~LARK_DAC_VOL_LEVEL) | LARK_DAC_VOL_0DB;
+    start = lark_usec();
+    while (!(*vol & LARK_DAC_VOL_DONE))
+        if (lark_usec() - start >= VOL_TIMEOUT_US)
+            return;
+    *vol |= LARK_DAC_VOL_DONE;
+}
+
+/* The reference up from whatever the boot left. Bit 19 is set only while it
+ * comes up; bit 1 is pulsed for 10 ms only if it was off (a fast charge, the
+ * facts call it; not decoded). Bits 11:10 stay as found: REF_RUN sets them
+ * afterwards. */
+static void ref_power_up(void)
+{
+    bool was_on = LARK_REF_LDO_CTL & REF_ON;
+
+    /* bits 3:2 = 0, 9:6 = 0xf, 18 = 0, 19 = 1 */
+    LARK_REF_LDO_CTL = (LARK_REF_LDO_CTL & ~0xc03ccu) | 0x803c0u;
+    LARK_REF_LDO_CTL |= REF_ON;
+    if (!was_on) {
+        LARK_REF_LDO_CTL |= 0x2u;
+        udelay(10000);
+        LARK_REF_LDO_CTL &= ~0x2u;
+    }
+    udelay(1000);
+    /* bits 3:2 = 3, 18 = 0, 19 = 0 */
+    LARK_REF_LDO_CTL = (LARK_REF_LDO_CTL & ~0xc000cu) | 0xcu;
+}
+
+/* The ramps through FIFO0, with the stage's bits stepped between them: full
+ * scale held, down to negative full scale, up at half the step to positive
+ * full scale, then silence. False if FIFO0 stalled. */
+static bool ramp_output(void)
+{
+    LARK_DAC_FIFOCTL = LARK_DAC_FIFO0_CPU;  /* the whole register */
+    LARK_DAC_ANALOG1 |= 0x00400000u;
+    LARK_DAC_ANALOG1 |= 0x00800000u;
+    fifo_fill(FULL_POS, 8);
+    udelay(2000);
+    LARK_DAC_ANALOG1 |= 0x00000005u;
+    LARK_DAC_ANALOG1 |= 0x00005000u;
+    fifo_fill(FULL_POS, 8);
+    udelay(2000);
+    LARK_DAC_ANALOG1 |= 0x00000028u;
+    LARK_DAC_ANALOG1 |= 0x00000140u;
+
+    /* 1049 frames, 0 to -0x7fee0000: one step more would pass -2^31 */
+    if (!fifo_ramp(-0x1f4000, 1049) || !fifo_wait(fifo_drained))
+        return false;
+    fifo_fill(FULL_NEG, 4);
+    udelay(2000);
+    LARK_DAC_ANALOG0 |= 0x000a0000u;
+    LARK_DAC_ANALOG0 |= 0x00000880u;
+    LARK_DAC_ANALOG1 &= ~0x00005000u;
+
+    /* 2098 frames, 0 to 0x7ffda000: one step more would pass 2^31 - 1 */
+    if (!fifo_ramp(0xfa000, 2098) || !fifo_wait(fifo_drained))
+        return false;
+    fifo_fill(FULL_POS, 4);
+    udelay(2000);
+    /* every ANALOG1 bit set above cleared again; 0x5000 is already clear,
+     * but its write is kept, as tested */
+    LARK_DAC_ANALOG1 &= ~0x00000005u;
+    LARK_DAC_ANALOG1 &= ~0x00005000u;
+    LARK_DAC_ANALOG1 &= ~0x00000140u;
+    LARK_DAC_ANALOG1 &= ~0x00000028u;
+    LARK_DAC_ANALOG1 &= ~0x00400000u;
+    LARK_DAC_ANALOG1 &= ~0x00800000u;
+    fifo_fill(0, 4);
+    udelay(2000);
+    return true;
+}
+
+static void quiet_power_up(void)
+{
+    uint32_t fifoctl;
+    bool ramped;
+
+    /* 48 kHz for the ramps: lark_dac_set_rate(48000)'s writes, with the
+     * reference brought up between the clock's and the digital path's */
+    audio_pll_set(48000);
+    LARK_CLK_DAC = (LARK_CLK_DAC & ~LARK_CLK_DAC_DIV_MASK) | LARK_CLK_DAC_DIV_OSR2;
+    ref_power_up();
+    fifoctl = LARK_DAC_FIFOCTL;
+    LARK_DAC_DIGCTL = (LARK_DAC_DIGCTL & ~LARK_DAC_DIGCTL_CFG_MASK) |
+                      LARK_DAC_DIGCTL_OSR2 | LARK_DAC_DIGCTL_RUN;
+    /* (the levels' fade is off since lark_dac_init()) */
+
+    /* The stage's first part. FIFO0 is clocked and fed to the digital path
+     * among these writes, and left and right are disconnected. */
+    LARK_DAC_ANALOG0 &= ~0x08000000u;
+    LARK_DAC_ANALOG0 &= ~0x06000000u;
+    LARK_CLK_DAC |= LARK_CLK_DAC_FIFO;
+    LARK_DAC_DIGCTL |= LARK_DAC_DIGCTL_FIFO0;
+    LARK_DAC_DIGCTL &= ~LARK_DAC_DIGCTL_FIFO1;
+    LARK_DAC_ANALOG0 |= 0x00010000u;
+    LARK_DAC_ANALOG0 |= 0x00000001u;
+    LARK_DAC_ANALOG1 &= ~0x00030000u;
+    LARK_DAC_ANALOG1 &= ~0x00040000u;
+    LARK_DAC_ANALOG0 |= 0x00004000u;
+    LARK_DAC_ANALOG0 |= 0x00000006u;
+    LARK_DAC_ANALOG0 |= 0x00000140u;
+    LARK_DAC_ANALOG0 |= 0x00001400u;
+    LARK_DAC_ANALOG0 |= 0x00002200u;
+    LARK_DAC_ANALOG0 |= 0x00140000u;
+    LARK_DAC_ANALOG0 |= 0x00e00000u;
+
+    /* the digital level at 0 dB for the ramps, left first */
+    vol_set_0db(&LARK_DAC_VOL_L);
+    vol_set_0db(&LARK_DAC_VOL_R);
+
+    ramped = ramp_output();
+    LARK_DAC_FIFOCTL = fifoctl;
+    if (ramped) {
+        /* one of the bits set above cleared again, muted around it */
+        LARK_DAC_ANALOG0 |= LARK_DAC_A0_MUTE;
+        LARK_DAC_ANALOG0 &= ~0x00400000u;
+        udelay(2000);
+        LARK_DAC_ANALOG0 &= ~LARK_DAC_A0_MUTE;
+    }
+    dev_log("dac: quiet power-up %s", ramped ? "done" : "stopped: FIFO0 stalled");
+
+    /* Back to the driver's own state: the reference's running value and the
+     * PLL at the driver's rate. The plain power-up's connected values
+     * follow. */
+    LARK_REF_LDO_CTL = (LARK_REF_LDO_CTL & ~REF_FIELDS) | REF_RUN;
+    audio_pll_set(dac_rate);
+}
+#endif /* LARK_DAC_QUIET_POWER_UP */
+
 /* Output stage power-up: the analog supply's bit 4 cleared (no sound with
  * it set), FIFO0 clocked and feeding the digital path, and the stage put
  * straight into its connected state. A cold power-up thumps (about -11 dBFS
  * peak at Line In, settling over seconds; stock's boot measures the same).
  * Connecting at power-up rather than at the first stream keeps a 3.4 kHz
- * idle tone off the output (measured). */
+ * idle tone off the output (measured). With LARK_DAC_QUIET_POWER_UP, the
+ * first power-up of a boot runs the quiet one before connecting. */
 void lark_dac_power_up(void)
 {
     LARK_AVDDLDO_CTL &= ~LARK_AVDDLDO_BIT4;
+#ifdef LARK_DAC_QUIET_POWER_UP
+    if (!quiet_done) {
+        quiet_done = true;
+        quiet_power_up();
+    }
+#endif
     LARK_CLK_DAC |= LARK_CLK_DAC_FIFO;
     LARK_DAC_DIGCTL = (LARK_DAC_DIGCTL | LARK_DAC_DIGCTL_FIFO0) &
                       ~LARK_DAC_DIGCTL_FIFO1;
