@@ -637,6 +637,7 @@ static void controller_config(void)
 static const struct { uint32_t len; enum yp3_board board; } stock_firm[] = {
     { 0x192b18u, YP3_BOARD_YP3 },
     { 0x192570u, YP3_BOARD_YP3 },      /* the Genai GN-408's stock */
+    { 0x194880u, YP3_BOARD_YP3 },      /* 2.0.46, with a 0x500 boot header (below) */
     { 0x174190u, YP3_BOARD_YP3S },
     { 0x174270u, YP3_BOARD_YP3S },     /* the black YP3-S's stock */
     { 0x1713a8u, YP3_BOARD_YP3S },     /* a third YP3-S stock build */
@@ -647,7 +648,7 @@ static const struct { uint32_t len; enum yp3_board board; } stock_firm[] = {
 
 /* Then, for a table not listed, the boot loader's header word at flash 0x1c
  * (from stock firmware, F-0257): 0x500 on the YP3-V, 0x400 on the other
- * boards. */
+ * boards. Not proof: a YP3 has come with 0x500 too (F-0316; listed above). */
 #define BOOT_HEADER_1C      (*(const volatile uint32_t *)0xc0001cu) /* XIP */
 #define BOOT_HEADER_1C_YP3V 0x500u
 
