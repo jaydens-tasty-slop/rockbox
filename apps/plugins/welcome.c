@@ -36,9 +36,12 @@
 #else
 /* Home (keymap-yp3.c), and only Home, to teach it: Up + Left (the YP3-S's
  * Up + Right reads as it too), or a tap of on/off where a board has that key
- * (the TS17, which can't press the chord, and the YP3-V) */
+ * (the TS17, which can't press the chord, and the YP3-V), or the YP3-M800's
+ * Menu key, which plugins get as a game controller's */
 #define CONTINUE_KEYS    (BUTTON_UP | BUTTON_LEFT)
-#ifdef BUTTON_POWER
+#if defined(YP3_SL6801) && defined(HAVE_BLUETOOTH_HID)
+#define CONTINUE_ALT     (BUTTON_POWER | BUTTON_PAD_MENU)
+#elif defined(BUTTON_POWER)
 #define CONTINUE_ALT     BUTTON_POWER
 #else
 #define CONTINUE_ALT     0

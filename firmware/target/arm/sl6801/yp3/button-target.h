@@ -7,8 +7,9 @@
 #define BUTTON_LEFT 0x04
 #define BUTTON_RIGHT 0x08
 #define BUTTON_SELECT 0x10
-/* The YP3-V's volume keys and side Power key; no other board has them
- * (their PMU key is the centre, BUTTON_SELECT). */
+/* The volume keys and side Power key of the YP3-V and YP3-M800; no other board
+ * has them (their PMU key is the centre, BUTTON_SELECT). The YP3-M800's Menu
+ * and Back are BUTTON_PAD_* (touchkeys-yp3.c). */
 #define BUTTON_VOL_UP 0x20
 #define BUTTON_VOL_DOWN 0x40
 #define BUTTON_POWER 0x80

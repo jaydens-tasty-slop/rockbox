@@ -9,6 +9,7 @@
 #include "backlight.h"
 #include "lcd-yp3.h"
 #include "gpio-yp3.h"
+#include "board-yp3.h"
 #include "mmio-sl6801.h"
 
 /* PWM block channel 3 (PWM_BASE, sl6801.h). */
@@ -94,6 +95,15 @@ static int backlight_set_checked(int brightness)
 static int duty_pct = DEFAULT_BRIGHTNESS_SETTING * 10;
 static bool lit = true;
 
+/* The YP3-M800's touch keys are lit as long as the screen is: in the dark they
+ * can't be found by feel */
+static void key_light(bool on)
+{
+    if (yp3_board() == YP3_BOARD_M800)
+        yp3_pin_config(PIN_OWNER_BACKLIGHT,
+                       on ? PIN_KEY_LIGHT_ON : PIN_KEY_LIGHT_OFF);
+}
+
 bool backlight_hw_init(void)
 {
     return yp3_lcd_ready();     /* PWM3 is set up by lcd_init_device() */
@@ -105,12 +115,14 @@ void backlight_hw_on(void)
     lcd_enable(true);   /* wakes the panel if lcd_sleep() put it to sleep */
 #endif
     lit = true;
+    key_light(true);
     (void)backlight_set_checked(duty_pct);
 }
 
 void backlight_hw_off(void)
 {
     lit = false;
+    key_light(false);
     (void)backlight_set_checked(0);
 }
 

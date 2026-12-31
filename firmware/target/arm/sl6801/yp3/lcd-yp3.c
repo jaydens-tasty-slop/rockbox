@@ -16,6 +16,7 @@
 #include "dev-yp3.h"
 #include "gpio-yp3.h"
 #include "board-yp3.h"
+#include "i2c-yp3.h"
 #include "adc.h"
 #include "adc-yp3.h"
 
@@ -140,10 +141,11 @@
 #define COUNTER_TICKS_PER_MS 1000u
 #define PUSH_POLLS      10000u   /* status polls in the pixel push */
 
-/* On the YP3 the 128x160 image sits at column 2, row 1 of the panel's
- * memory, so window coordinates are shifted by these. */
-#define COLUMN_OFFSET   (yp3_board_st7735() ? 0u : 2u)
-#define ROW_OFFSET      (yp3_board_st7735() ? 0u : 1u)
+/* On the YP3 and YP3-M800 the 128x160 image sits at column 2, row 1 of the
+ * panel's memory, so window coordinates are shifted by these. */
+#define PANEL_AT_0      (yp3_board_st7735() && yp3_board() != YP3_BOARD_M800)
+#define COLUMN_OFFSET   (PANEL_AT_0 ? 0u : 2u)
+#define ROW_OFFSET      (PANEL_AT_0 ? 0u : 1u)
 
 /* Panel timing (Rockbox ticks). */
 #define PANEL_SLEEP_SETTLE (HZ * 12 / 100) /* 120 ms around sleep in/out */
@@ -433,6 +435,31 @@ static const struct command_data init_yp3a2[] = {
     {DCS_MEMORY_WRITE, 0, {0}, 0},
     {DCS_MADCTL, 1, {0xc0}, 0},
 };
+/* YP3-M800, from stock firmware (F-0361): no inversion command, RGB order */
+static const struct command_data init_m800[] = {
+    {DCS_SLEEP_OUT, 0, {0}, 120},
+    {0xb1, 3, {0x01, 0x08, 0x05}, 0},
+    {0xb2, 3, {0x01, 0x08, 0x05}, 0},
+    {0xb3, 6, {0x01, 0x08, 0x05, 0x05, 0x08, 0x05}, 0},
+    {0xb4, 1, {0x03}, 0},
+    {0xc0, 3, {0x28, 0x08, 0x04}, 0},
+    {0xc1, 1, {0xc0}, 0},
+    {0xc2, 2, {0x0d, 0x00}, 0},
+    {0xc3, 2, {0x8d, 0x2a}, 0},
+    {0xc4, 2, {0x8d, 0xee}, 0},
+    {0xc5, 1, {0x1d}, 0},
+    {DCS_MADCTL, 1, {0xc0}, 0},
+    {0xe0, 16, {0x07,0x17,0x0c,0x15,0x2e,0x2a,0x23,0x28,
+                0x28,0x28,0x2e,0x39,0x00,0x03,0x02,0x10}, 0},
+    {0xe1, 16, {0x06,0x21,0x0d,0x17,0x35,0x30,0x2a,0x2d,
+                0x2c,0x29,0x31,0x3b,0x00,0x02,0x03,0x12}, 0},
+    {DCS_PIXEL_FORMAT, 1, {0x05}, 0},
+    {DCS_DISPLAY_ON, 0, {0}, 0},
+    {DCS_COLUMN_SET, 4, {0x00, 0x00, 0x00, LCD_WIDTH - 1}, 0},
+    {DCS_ROW_SET, 4, {0x00, 0x00, 0x00, LCD_HEIGHT - 1}, 0},
+    {DCS_MEMORY_WRITE, 0, {0}, 0},
+    {DCS_MADCTL, 1, {0xc0}, 0},
+};
 
 /* Progress of the tail reordering in lcd_command()/lcd_data(). */
 enum {
@@ -635,6 +662,7 @@ static int panel_restart(struct cold_ctx *c)
     if (yp3_board() == YP3_BOARD_YP3A) return send_table(TABLE(init_yp3a));
     if (yp3_board() == YP3_BOARD_YP3S) return send_table(TABLE(init_yp3s));
     if (yp3_board() == YP3_BOARD_YP3A2) return send_table(TABLE(init_yp3a2));
+    if (yp3_board() == YP3_BOARD_M800) return send_table(TABLE(init_m800));
     if (panel_init(c)) return 1;
     /* Final standalone 36=c0 orientation. */
     if (lcd_command_raw(DCS_MADCTL) || lcd_data_raw(MADCTL_FINAL)) return 1;
@@ -686,9 +714,11 @@ static const struct stock_firm {
     { 0x194b40u, YP3_BOARD_YP3C, true },   /* a second YP3-C stock build */
     { 0x1cb8c0u, YP3_BOARD_YP3A2, true },   /* rockbox issue 65's (F-0324): its
                                             * stock charges at 200 */
+    { 0x1cd140u, YP3_BOARD_M800 },     /* rockbox issue 72's (F-0360) */
 };
 
-/* Then, for a table not listed, the boot loader's header word at flash 0x1c
+/* Then, for a table not listed, the touch key chip that only the YP3-M800 has
+ * (yp3_i2c_keys_answer()), then the boot loader's header word at flash 0x1c
  * (from stock firmware, F-0257): 0x500 on the YP3-V, 0x400 on the other
  * boards. Not proof: a YP3 has come with 0x500 too (F-0316; listed above). */
 #define BOOT_HEADER_1C      (*(const volatile uint32_t *)0xc0001cu) /* XIP */
@@ -728,6 +758,7 @@ static const struct { char id[16]; enum yp3_board board; } flag_ids[] = {
     { "yp3-v", YP3_BOARD_YP3V },
     { "yp3-c", YP3_BOARD_YP3C },
     { "yp3-a2", YP3_BOARD_YP3A2 },
+    { "yp3-m800", YP3_BOARD_M800 },
 };
 
 static uint32_t le32(const uint8_t *p)
@@ -770,8 +801,8 @@ static int board_flag(uint32_t len, struct yp3_board_flag *f)
     return board;
 }
 
-/* From the flash alone, before the panel's first start (so a refused cold
- * start still knows the board): the flag, else the list, else the YP3-V's
+/* Before the panel's first start (so a refused cold start still knows the
+ * board): the flag, else the list, else the touch key chip, else the YP3-V's
  * boot loader. A known stock build names the board when the list does
  * (the flag agreeing) or the flag was written from one; any other board
  * may be another model, so it charges at the family's lowest current
@@ -803,7 +834,10 @@ static void board_from_flash(void)
         yp3_board_known = false;
     if (flash_board < 0) {
         board_source = YP3_SOURCE_MEASURED;
-        if (BOOT_HEADER_1C == BOOT_HEADER_1C_YP3V) {
+        if (yp3_i2c_keys_answer()) {
+            flash_board = YP3_BOARD_M800;
+            board_source = YP3_SOURCE_KEYS;
+        } else if (BOOT_HEADER_1C == BOOT_HEADER_1C_YP3V) {
             flash_board = YP3_BOARD_YP3V;
             board_source = YP3_SOURCE_BOOT;
         }
@@ -889,7 +923,7 @@ static int detect_board(struct cold_ctx *c, bool *started)
     }
 #ifdef YP3_DEV
     static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V",
-                                        "YP3-C", "YP3-A2" };
+                                        "YP3-C", "YP3-A2", "YP3-M800" };
     dev_log("board: %s (%s, how %u, %s by stock, stock firmware %06lx, boot "
             "header %03lx, key ladder %03lx, TE edges %u)", names[yp3_board_id],
             flash_flag ? "flag" : "no flag", flash_how,
@@ -985,10 +1019,11 @@ void lcd_init_device(void)
 static bool lcd_inverted;       /* lcd_set_invert_display, kept for wakes */
 
 /* The YP3's panel shows RGB565 values as themselves with inversion on, the
- * switch boards' panels with it off. */
+ * switch boards' and the YP3-M800's with it off. */
 static uint32_t invert_command(bool inverted)
 {
-    return inverted == yp3_board_switch() ? DCS_INVERT_ON : DCS_INVERT_OFF;
+    const bool plain = yp3_board_switch() || yp3_board() == YP3_BOARD_M800;
+    return inverted == plain ? DCS_INVERT_ON : DCS_INVERT_OFF;
 }
 
 #ifdef HAVE_LCD_ENABLE

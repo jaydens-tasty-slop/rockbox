@@ -20,11 +20,12 @@
 static int board_lines(int line)
 {
     static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V",
-                                        "YP3-C", "YP3-A2" };
+                                        "YP3-C", "YP3-A2", "YP3-M800" };
 #if defined(YP3_VARIANT_A) || defined(YP3_VARIANT_S)
     lcd_putsf(0, line++, "Board %s by build", names[yp3_board()]);
 #else
-    static const char *const sources[] = { "by flag", "by stock", "by boot", "measured" };
+    static const char *const sources[] = { "by flag", "by stock", "by keys",
+                                          "by boot", "measured" };
     static const char *const hows[] = { "?", "stock build", "key test", "app pick", "CLI pick" };
     struct yp3_board_info b;
     yp3_board_info(&b);

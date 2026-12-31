@@ -7,6 +7,8 @@
  * The TS17 and the YP3-V use it too: their volume keys (BUTTON_VOL_UP/DOWN)
  * change the volume in lists, Now Playing and FM radio, and a tap of their
  * on/off key (BUTTON_POWER) is Home as well.
+ * The YP3-M800 has those three keys, and Menu and Back, which are a
+ * controller's PS and B (keymap-pad.c): Home and back.
  * The YP3-C has no Up and Down: its own short tables come first (below). */
 #include "config.h"
 #include "action.h"
@@ -389,6 +391,18 @@ const char *key_text(enum key_text what)
                    FILES_CHORD_TEXT("Power");
         case KEY_TEXT_MENU:     /* button-yp3.c, while a plugin runs */
             return "Vol+";
+        }
+        return "";
+    }
+    if (yp3_board() == YP3_BOARD_M800) {
+        switch (what) {
+        case KEY_TEXT_HOME:     /* in plugins Menu is their menu */
+            return "Power (a short tap)";
+        case KEY_TEXT_WELCOME:
+            return "Home is Menu, or a tap of the Power key (held, it powers off)."
+                   "\nIn apps, Menu opens their menu.";
+        case KEY_TEXT_MENU:
+            return "Menu";
         }
         return "";
     }

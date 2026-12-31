@@ -2,8 +2,10 @@
 /* Buttons: Up/Down on the ADC ladder, Left/Right on GPIO3.12 (probed with
  * two pin configurations), centre key via a PMU event signalled on GPIO2.2
  * (IRQ3). The YP3-V: Up, centre and the volume keys on channel 1, Down,
- * Left and Right on channel 0, the PMU key its side Power. The scan runs
- * from the kernel tick, one bounded phase per tick. */
+ * Left and Right on channel 0, the PMU key its side Power. The YP3-M800: the
+ * volume keys on channel 1, the PMU key its Power, the front keys on a touch
+ * chip (touchkeys-yp3.c). The scan runs from the kernel tick, one bounded phase
+ * per tick. */
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -19,6 +21,7 @@
 #include "dev-yp3.h"
 #include "mmio-sl6801.h"
 #include "board-yp3.h"
+#include "touchkeys-yp3.h"
 
 #define SETTLE_TICKS      1000u   /* 1 ms of the 1 MHz counter */
 
@@ -81,6 +84,11 @@ static const struct ladder_band ladder_yp3c[] = {
 static const struct ladder_band ladder_yp3a2[] = {
     {0x200, BUTTON_RIGHT}, {0x300, BUTTON_LEFT}, {0x3b8, BUTTON_UP | BUTTON_LEFT},
     {0x5a0, BUTTON_LEFT}, {0xb00, BUTTON_UP}, {0xd00, BUTTON_DOWN},
+};
+/* YP3-M800, stock firmware's bands (F-0362; measured: Vol+ 0x02a, Vol- 0x207,
+ * neither 0xd8a). 0xd00..0xf00 is a card in, as on the YP3. */
+static const struct ladder_band ladder_m800[] = {
+    {0x150, BUTTON_VOL_UP}, {0x490, BUTTON_VOL_DOWN},
 };
 
 /* Left/Right on GPIO3.12 (YP3 only): */
@@ -146,6 +154,7 @@ KEYS_ICODE static uint32_t ladder_decode(uint32_t raw)
                                    LADDER(ladder_yp3v_ch0));
     case YP3_BOARD_YP3C: return ladder_band_buttons(raw, LADDER(ladder_yp3c));
     case YP3_BOARD_YP3A2: return ladder_band_buttons(raw, LADDER(ladder_yp3a2));
+    case YP3_BOARD_M800: return ladder_band_buttons(raw, LADDER(ladder_m800));
     default:             return ladder_band_buttons(raw, LADDER(ladder_yp3));
     }
 }
@@ -269,8 +278,7 @@ static int event_advance(void)
  * and the key level from the power status. */
 static void center_decode(void)
 {
-    /* The YP3-V's PMU key is a side Power key: its centre is on the ladder */
-    int pmu_key = yp3_board() == YP3_BOARD_YP3V ? BUTTON_POWER : BUTTON_SELECT;
+    int pmu_key = yp3_board_power_key() ? BUTTON_POWER : BUTTON_SELECT;
     uint8_t keys = event_values[EVENT_KEYS];
     yp3_pmu_events30 |= event_values[EVENT_CHARGER];
 #ifdef YP3_DEV
@@ -313,10 +321,10 @@ static bool in_plugin;      /* plugin.c: the hold is off while one runs */
 void button_set_power_hold(bool enable)
 {
     in_plugin = !enable;
-    /* The YP3-V's PMU key is a side Power key no game holds: its hold stays
-     * on in plugins, a way out of those whose exit chord (Select+Up) its
-     * keys can't press, Select and Up sharing one ladder there */
-    power_hold_enabled = enable || yp3_board() == YP3_BOARD_YP3V;
+    /* A side Power key is one no game holds: its hold stays on in plugins, a
+     * way out of those whose exit chord (Select+Up) the YP3-V's and YP3-M800's
+     * keys can't press, one key at a time as they are read */
+    power_hold_enabled = enable || yp3_board_power_key();
 }
 
 #ifndef YP3_VARIANT_T28M
@@ -350,6 +358,13 @@ static __attribute__((noinline)) int yp3c_plugin_keys(int btn) /* in flash */
     return btn & ~own;
 }
 #endif
+
+/* The YP3-M800's Menu goes home; in a plugin it opens the plugin's menu */
+static __attribute__((noinline)) int m800_front_keys(void)  /* in flash */
+{
+    uint32_t key = touchkeys_read();
+    return in_plugin && key == BUTTON_PAD_HOME ? BUTTON_PAD_MENU : key;
+}
 
 /* Called from button_read_device() on the tick: service a PMU key event
  * flagged by the IRQ over the next ticks. A PMU lock held elsewhere
@@ -549,6 +564,8 @@ KEYS_ICODE static void scan_tick(void)
 
 void button_init_device(void)
 {
+    if (yp3_board() == YP3_BOARD_M800)
+        touchkeys_init();
     adc_init();
     if (!yp3_adc_ready())
         return;
@@ -605,6 +622,8 @@ KEYS_ICODE int button_read_device(void)
         btn = yp3_plugin_keys(btn);
     else if (yp3_board() == YP3_BOARD_YP3C)
         btn = yp3c_plugin_keys(btn);
+    else if (yp3_board() == YP3_BOARD_M800)
+        btn |= m800_front_keys();
     return btn;
 }
 
