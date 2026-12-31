@@ -128,6 +128,9 @@
 
 #define PIN_TUNER_SDA       YP3_PIN(1, 11, MUX_I2C, 0, DIR_0, PULL_8)
 #define PIN_TUNER_SCL       YP3_PIN(1, 13, MUX_I2C, 0, DIR_0, PULL_8)
+/* The YP3-M800's, for its touch keys too (F-0334) */
+#define PIN_TUNER_SDA_M800  YP3_PIN(1, 11, MUX_I2C, 0, DIR_1, PULL_8)
+#define PIN_TUNER_SCL_M800  YP3_PIN(1, 13, MUX_I2C, 0, DIR_1, PULL_8)
 /* 12 MHz reference out (fmradio-i2c-yp3.c) */
 #define PIN_TUNER_REFCLK    YP3_PIN(3, 11, MUX_ALT5, 0, DIR_3, PULL_NONE)
 /* Tuner audio reaches the codec ADC through GPIO1.20/1.21 (which is left
@@ -141,6 +144,10 @@
 #define PIN_MIC_1_15        YP3_PIN(1, 15, MUX_ANALOG, 0, DIR_0, PULL_NONE)
 
 #define PIN_BACKLIGHT_PWM   YP3_PIN(1, 17, MUX_ALT5, 0, DIR_0, PULL_NONE)
+/* The YP3-M800's light behind its touch keys, on while the pad is low
+ * (F-0334); the YP3-V has its amplifier there. */
+#define PIN_KEY_LIGHT_ON    YP3_PIN(1, 6, MUX_1, 0, DIR_0, PULL_NONE)
+#define PIN_KEY_LIGHT_OFF   YP3_PIN(1, 6, MUX_1, 1, DIR_0, PULL_NONE)
 /* Speaker amplifier enable (observed: pull code 0xb = speaker on, no pull
  * = off; mux 0, latch low). */
 #define PIN_AMP_ON          YP3_PIN(1, 30, MUX_GPIO, 0, DIR_0, PULL_UP)

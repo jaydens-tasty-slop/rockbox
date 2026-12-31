@@ -2141,6 +2141,7 @@ target/arm/sl6801/yp3/gpio-yp3.c
 target/arm/sl6801/yp3/pmu-yp3.c
 target/arm/sl6801/yp3/rtc-yp3.c
 target/arm/sl6801/yp3/fmradio-i2c-yp3.c
+target/arm/sl6801/yp3/touchkeys-yp3.c
 target/arm/sl6801/yp3/capture-yp3.c
 #ifdef YP3_DEV
 target/arm/sl6801/yp3/dev-yp3.c
