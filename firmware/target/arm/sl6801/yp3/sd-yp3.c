@@ -260,8 +260,14 @@ uint32_t read_op(struct op *op, uint32_t address)
     return REG(address);
 }
 
-/* The YP3-A2's stock firmware uses the card on one line (F-0326); whether the
- * other three are wired is not known, so card_first_start() tries them. */
+/* The YP3-A2's stock firmware uses the card on one line (F-0326), the YP3-A3's
+ * too (F-0302, F-0353); whether the other three are wired is not known, so
+ * card_first_start() tries them. */
+#ifdef YP3_LAYOUT_12000     /* runs on the YP3-A3 alone */
+#define CARD_LINES_UNKNOWN  true
+#else
+#define CARD_LINES_UNKNOWN  (yp3_board() == YP3_BOARD_YP3A2)
+#endif
 static bool one_bit_bus;
 
 static int wait_command(struct op *op)
@@ -976,7 +982,7 @@ static int card_init(void)
 static int card_first_start(void)
 {
     int rc = card_init();
-    if (rc == 0 && yp3_board() == YP3_BOARD_YP3A2 && !one_bit_bus &&
+    if (rc == 0 && CARD_LINES_UNKNOWN && !one_bit_bus &&
         dma_transfer(0, (uint8_t *)bounce, 1, false) != 0) {
         one_bit_bus = true;
         controller_quiet();
