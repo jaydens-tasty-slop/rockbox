@@ -6,8 +6,9 @@ static const char *const help[] = {
     "Pyoro the bird catches the falling beans with his tongue before they "
     "eat the floor.", "",
     "Left/Right: walk.", "",
-    "Select: stick out the tongue; start the game.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: stick out the tongue; start the game.",
+            "A: stick out the tongue; start the game."), "",
+    AB_HELP_MENU,
     NULL
 };
 

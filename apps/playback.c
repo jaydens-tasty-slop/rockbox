@@ -36,6 +36,15 @@
 #include "buffering.h"
 #include "talk.h"
 #include "playlist.h"
+#ifdef HAVE_BACKDROP_YIELD
+#include "skin_engine/skin_engine.h"
+#endif
+#ifdef HAVE_SKIN_UNLOAD
+#include "skin_engine/skin_engine.h"
+#if CONFIG_TUNER
+#include "presets.h"
+#endif
+#endif
 #include "abrepeat.h"
 #ifdef HAVE_PLAY_FREQ
 #include "pcm_mixer.h"
@@ -44,6 +53,7 @@
 #include "audio_thread.h"
 #include "playback.h"
 #include "devlog.h"
+#include "playback_diag.h"
 #ifdef HAVE_DEVLOG
 #include "pcm_mixer.h"  /* audio_dev_state() */
 #include "dev_shell.h"  /* dev_log_heap() */
@@ -60,7 +70,10 @@
 #include "tagcache.h"
 #endif
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_ALBUMART_CACHE
+#include "recorder/albumart_cache.h"
+#endif
+#ifdef HAVE_BUFFERED_ALBUMART
 #include "albumart.h"
 #endif
 
@@ -81,6 +94,11 @@
 #include "lang.h"
 #endif
 #ifdef TARGET_AUDIO_BUFFER_CAP
+#include "splash.h"
+#include "lang.h"
+#endif
+#ifdef HAVE_LOAD_MESSAGES
+#include <errno.h>
 #include "splash.h"
 #include "lang.h"
 #endif
@@ -199,7 +217,7 @@ static struct mutex id3_mutex SHAREDBSS_ATTR; /* (A,O)*/
 #else
 #define MAX_MULTIPLE_AA SKINNABLE_SCREENS_COUNT
 #endif
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
 
 static int albumart_mode = -1;
 
@@ -213,7 +231,8 @@ static char last_folder_aa_path[MAX_PATH] = "\0";
 static int last_folder_aa_hid[MAX_MULTIPLE_AA] = {0};
 
 #define FOREACH_ALBUMART(i) for (int i = 0; i < MAX_MULTIPLE_AA; i++)
-#endif /* HAVE_ALBUMART */
+
+#endif /* HAVE_BUFFERED_ALBUMART */
 
 
 /** Information used for tracking buffer fills **/
@@ -232,7 +251,7 @@ static enum filling_state
 } filling = STATE_IDLE;
 
 /* Track info - holds information about each track in the buffer */
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
 #define TRACK_INFO_AA       MAX_MULTIPLE_AA
 #else
 #define TRACK_INFO_AA       0
@@ -256,7 +275,7 @@ struct track_info
     struct {
     int id3_hid;                    /* Metadata handle ID */
     int cuesheet_hid;               /* Parsed cuesheet handle ID */
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
     int aa_hid[MAX_MULTIPLE_AA];    /* Album art handle IDs */
 #endif
 #ifdef HAVE_CODEC_BUFFERING
@@ -369,7 +388,7 @@ static struct
    there looking stupid and comatose until the user does something */
 static bool codec_skip_pending = false;
 static int  codec_skip_status;
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
 /* Tracks that failed in a row before they played: a codec that would not
  * start, or one that stopped with an error at 0 s (an ALAC file it could
  * not open). A failure is an auto skip, and under repeat one that comes
@@ -394,6 +413,35 @@ static bool audio_failure_stops(void)
     return true;
 }
 #endif
+#ifdef HAVE_LOAD_MESSAGES
+static volatile bool no_file_slot;  /* a song's or codec's file wasn't opened */
+static bool failure_said;           /* for the songs that fail in a row */
+
+/* Any thread: a file playback needs wasn't opened, as too many are */
+void audio_no_file_slot(void)
+{
+    no_file_slot = true;
+}
+
+/* A song can't be played: say why, if there is something to say. A playlist
+ * where nothing plays says it once */
+static void audio_say_failure(int status)
+{
+    long id;
+    if (no_file_slot)
+        id = LANG_SONG_NOT_OPENED;
+    else if (status == CODEC_PAGE_TOO_LARGE)
+        id = LANG_OGG_PAGES_TOO_LARGE;
+    else
+        return;
+    dev_log("song not played: %s%s", no_file_slot ? "no file slot (EMFILE)" :
+            "Ogg page too large", failure_said ? ", said" : "");
+    no_file_slot = false;
+    if (!failure_said)
+        splash(HZ*2, ID2P(id));
+    failure_said = true;
+}
+#endif /* HAVE_LOAD_MESSAGES */
 static bool codec_seeking = false;          /* Codec seeking ack expected? */
 static unsigned int position_key = 0;
 
@@ -701,7 +749,7 @@ static bool track_list_commit_buf_info(struct track_buf_info *tbip,
     return true;
 }
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
 static inline void clear_cached_aa_handles(int* aa_handles)
 {
     if (last_folder_aa_path[0] == 0)
@@ -713,7 +761,7 @@ static inline void clear_cached_aa_handles(int* aa_handles)
             aa_handles[i] = 0;
     }
 }
-#endif //HAVE_ALBUMART
+#endif //HAVE_BUFFERED_ALBUMART
 
 /* Free the track buffer entry and possibly remove it from the list if it
    was succesfully added at some point */
@@ -756,7 +804,7 @@ static void track_list_free_buf_info(struct track_buf_info *tbip)
     /* No movement allowed during bufclose calls */
     buf_pin_handle(hid, true);
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
     clear_cached_aa_handles(tbip->info.aa_hid);
 #endif
     FOR_EACH_TRACK_INFO_HANDLE(i)
@@ -877,7 +925,7 @@ static void track_list_clear(unsigned int action)
         struct track_buf_info *tbip = track_buf_info_get(hid);
         if (!tbip)
         {
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
             /* The links to the rest went with it. A list kept here hangs
              * every later play (the load finish finds no last track):
              * forget it, and remake the buffer at the next fill, which
@@ -983,9 +1031,18 @@ static size_t filebuflen;
 struct pb_carving {
     bool arena_ring;                /* the PCM ring in the arena's top */
     bool lend;                      /* TARGET_CODEC_EXTRA_SIZE for the codec */
+#ifdef TARGET_CODEC_EXTRA_SIZE_WMA
+    bool lend_wma;                  /* WMA's smaller lent block instead */
+#endif
 };
-static const struct pb_carving pb_cold = { true, false };
-static struct pb_carving pb_want = { true, false }; /* for the next remake */
+#ifdef TARGET_CODEC_EXTRA_SIZE_WMA
+#define PB_LEND_SIZE(c) \
+    ((c).lend_wma ? TARGET_CODEC_EXTRA_SIZE_WMA : TARGET_CODEC_EXTRA_SIZE)
+#else
+#define PB_LEND_SIZE(c) TARGET_CODEC_EXTRA_SIZE
+#endif
+static const struct pb_carving pb_cold = { .arena_ring = true, .lend = false };
+static struct pb_carving pb_want = { .arena_ring = true, .lend = false }; /* for the next remake */
 static struct pb_carving pb_made;   /* what the last remake was asked for */
 static bool arena_ring_on;          /* the ring is in the arena now */
 static size_t arena_ring_bytes;     /* reserved at the arena's top */
@@ -996,8 +1053,18 @@ static void *arena_ring_end;
 /* File data in the playback block. With a lent block it is what is left of
  * ~92 KB; below the minimum a start fails ("not enough memory") */
 #define FULL_FILE_DATA (TARGET_AUDIO_BUFFER_CAP - TARGET_GUARD_BUFSIZE)
+#ifdef TARGET_LEND_FILE_DATA
+#define LEND_FILE_DATA TARGET_LEND_FILE_DATA
+#else
 #define LEND_FILE_DATA (16 * 1024)
+#endif
 #define MIN_FILE_DATA  (8 * 1024)
+/* What a block smaller than its full size leaves of the heap */
+#ifdef TARGET_AUDIO_BUFFER_HEADROOM
+#define PB_HEADROOM TARGET_AUDIO_BUFFER_HEADROOM
+#else
+#define PB_HEADROOM (8 * 1024)
+#endif
 /* buffering.c, for playback only: not in buffering.h, which plugin.h
  * includes (the module build ID hashes it) */
 void buffering_set_guard(size_t size);
@@ -1070,15 +1137,18 @@ static bool codec_wants_extra(int afmt)
 
 void *audio_codec_extra_buffer(size_t *size)
 {
-    *size = codec_extra ? TARGET_CODEC_EXTRA_SIZE : 0;
+    *size = codec_extra ? PB_LEND_SIZE(pb_made) : 0;
     return codec_extra;
 }
 
 /* The carving the codec for AFMT wants */
 static struct pb_carving pb_carving_for(int afmt)
 {
-    struct pb_carving c = { arena_ring_fits_codec(afmt), false };
+    struct pb_carving c = { .arena_ring = arena_ring_fits_codec(afmt), .lend = false };
     c.lend = !c.arena_ring && codec_wants_extra(afmt);
+#ifdef TARGET_CODEC_EXTRA_SIZE_WMA
+    c.lend_wma = c.lend && get_audio_base_codec_type(afmt) == AFMT_WMA;
+#endif
     return c;
 }
 
@@ -1091,7 +1161,11 @@ static bool audio_arena_ring_change(struct mp3entry *id3, bool play)
     if (!valid_mp3entry(id3))
         return false;
     struct pb_carving c = pb_carving_for(id3->codectype);
-    if (c.arena_ring == pb_want.arena_ring && c.lend == pb_want.lend)
+    if (c.arena_ring == pb_want.arena_ring && c.lend == pb_want.lend
+#ifdef TARGET_CODEC_EXTRA_SIZE_WMA
+        && c.lend_wma == pb_want.lend_wma
+#endif
+        )
         return false;
     if (!play)
         return true;
@@ -1121,7 +1195,7 @@ size_t audio_buffer_available(void)
     return MAX(core_size, size);
 }
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
 static void clear_last_folder_album_art(void)
 {
     if(last_folder_aa_path[0] == 0)
@@ -1176,12 +1250,12 @@ static void audio_reset_buffer_noalloc(
     /* The lent block only if the file buffer keeps its guard and some data:
      * a codec without it fails cleanly, a buffer below the guard did not */
     if (pb_want.lend && !arena_ring_on &&
-        filebuflen >= TARGET_CODEC_EXTRA_SIZE + scratch_mem_size() +
+        filebuflen >= PB_LEND_SIZE(pb_want) + scratch_mem_size() +
                       HEAP_RING_GUARD_BUFSIZE + MIN_FILE_DATA)
     {
         codec_extra = filebuf;
-        filebuf += TARGET_CODEC_EXTRA_SIZE;
-        filebuflen -= TARGET_CODEC_EXTRA_SIZE;
+        filebuf += PB_LEND_SIZE(pb_want);
+        filebuflen -= PB_LEND_SIZE(pb_want);
     }
 #endif
 
@@ -1194,7 +1268,7 @@ static void audio_reset_buffer_noalloc(
     filebuf += allocsize;
     filebuflen -= allocsize;
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
     clear_last_folder_album_art();
 #endif
 
@@ -1245,6 +1319,13 @@ static int shrink_callback(int handle, unsigned hints, void* start, size_t old_s
     };
 
     static struct audio_resume_info resume;
+
+#ifdef HAVE_ALBUMART_CACHE
+    /* A cover's decode gives way first: buflib tries again, and comes back
+     * if that was not enough */
+    if (albumart_cache_release())
+        return BUFLIB_CB_OK;
+#endif
 
     bool give_up = false;
     /* filebuflen is, at this point, the buffering.c buffer size,
@@ -1365,6 +1446,7 @@ static struct buflib_callbacks ops = {
 };
 
 #ifdef TARGET_AUDIO_BUFFER_CAP
+
 /* Playback block for carving C: its rings, lent block, guard, scratch and
  * FILEDATA bytes of file data (MIN_FILE_DATA: the smallest that plays) */
 static size_t pb_block_size(struct pb_carving c, bool minimal)
@@ -1376,7 +1458,7 @@ static size_t pb_block_size(struct pb_carving c, bool minimal)
     {
         size += pcmbuf_heap_allocation_size() + HEAP_RING_GUARD_BUFSIZE;
         if (c.lend)
-            size += TARGET_CODEC_EXTRA_SIZE;
+            size += PB_LEND_SIZE(c);
         size += minimal ? MIN_FILE_DATA : c.lend ? LEND_FILE_DATA : FULL_FILE_DATA;
     }
     return ALIGN_UP(size, 16);
@@ -1386,21 +1468,36 @@ static size_t pb_block_size(struct pb_carving c, bool minimal)
 static size_t audio_buffer_fallback_size(void)
 {
     size_t avail = core_allocatable();
-    return (avail > 8 * 1024 ? avail - 8 * 1024 : 0) & ~(size_t)15;
+    return (avail > PB_HEADROOM ? avail - PB_HEADROOM : 0) & ~(size_t)15;
 }
+
+/* The heap the playback block can have: the largest free block, and with
+ * HAVE_BACKDROP_YIELD what the image backdrops give back to it */
+#ifdef HAVE_BACKDROP_YIELD
+#define audio_heap_allocatable() \
+    (core_allocatable() + skin_backdrops_yieldable())
+#else
+#define audio_heap_allocatable() core_allocatable()
+#endif
 
 /* Whether audio_reset_buffer() can succeed. An existing buffer is freed
  * and allocated again, so count it as available. */
 static bool audio_buffer_fits(void)
 {
+#ifdef HAVE_ALBUMART_CACHE
+    albumart_cache_release();
+#endif
     return audiobuf_handle > 0 ||
-           core_allocatable() >= pb_block_size(pb_want, true);
+           audio_heap_allocatable() >= pb_block_size(pb_want, true);
 }
 
 bool audio_low_memory(void)
 {
+#ifdef HAVE_ALBUMART_CACHE
+    albumart_cache_release();
+#endif
     return audiobuf_handle <= 0 &&
-           core_allocatable() < pb_block_size(pb_want, false);
+           audio_heap_allocatable() < pb_block_size(pb_want, false);
 }
 
 /* A block shrunk by another allocation, or allocated small while the heap
@@ -1419,6 +1516,8 @@ static void audio_no_memory(void)
 #ifdef HAVE_DEVLOG
     dev_log_heap(true);
 #endif
+    playback_diag_failed("-", "no memory for the playback buffer");
+    playback_diag_stopped();
     splash(HZ*2, ID2P(LANG_AUDIO_NO_MEMORY));
 }
 #endif
@@ -1448,6 +1547,9 @@ static void audio_release_buffer(void)
 
 static void audio_reset_buffer(void)
 {
+#ifdef HAVE_ALBUMART_CACHE
+    albumart_cache_release();
+#endif
     if (audiobuf_handle > 0)
     {
 #if defined(TARGET_AUDIO_BUFFER_CAP) || (CONFIG_CPU == LARK)
@@ -1471,7 +1573,11 @@ static void audio_reset_buffer(void)
     if (pb_want.arena_ring && !arena_ring_on)
         codec_unload();
     arena_ring_place(pb_want.arena_ring);
-    struct pb_carving have = { arena_ring_on, pb_want.lend && !arena_ring_on };
+    struct pb_carving have = { .arena_ring = arena_ring_on,
+                               .lend = pb_want.lend && !arena_ring_on };
+#ifdef TARGET_CODEC_EXTRA_SIZE_WMA
+    have.lend_wma = have.lend && pb_want.lend_wma;
+#endif
     pb_made = pb_want;
 #endif
     if (core_allocatable() < pcmbuf_size_reqd())
@@ -1483,6 +1589,10 @@ static void audio_reset_buffer(void)
      * multiple of the word size or its handles become unaligned after a wrap. */
     filebuflen = pb_block_size(have, false);
     audiobuf_handle = core_alloc_ex(filebuflen, &ops);
+#ifdef HAVE_BACKDROP_YIELD
+    if (audiobuf_handle <= 0 && skin_backdrops_wait_loaded())
+        audiobuf_handle = core_alloc_ex(filebuflen, &ops);
+#endif
     if (audiobuf_handle <= 0)
     {
         dev_log("audio buffer: cap %lu does not fit, largest %lu",
@@ -1508,6 +1618,9 @@ static void audio_reset_buffer(void)
     }
     audiobuf_alloc_size = filebuflen;
 #else
+#ifdef ALBUMART_CACHE_OWN_MEMORY
+    albumart_cache_reserve(true);
+#endif
     audiobuf_handle = core_alloc_maximum(&filebuflen, &ops);
 #endif
 
@@ -1850,6 +1963,7 @@ static void audio_playlist_track_finish(void)
     if (id3)
     {
         add_playbacklog(id3);
+        playback_diag_track_end(id3);
         send_track_event(PLAYBACK_EVENT_TRACK_FINISH,
                          track_event_flags, id3);
     }
@@ -1864,6 +1978,11 @@ static void audio_playlist_track_change(void)
     {
         /* Soak checks tell a skipped file from the next one by this */
         dev_log("track: %s", id3->path);
+#ifdef HAVE_PLAYBACK_DIAG
+        struct track_info info;
+        playback_diag_track_start(id3, track_list_user_current(0, &info) ?
+                                       buf_filesize(info.audio_hid) : -1);
+#endif
         send_track_event(PLAYBACK_EVENT_TRACK_CHANGE,
                          track_event_flags, id3);
         iap_on_track_playback_index(playlist_get_display_index() - 1, false);
@@ -2216,6 +2335,18 @@ static bool audio_start_codec(bool auto_skip)
 
     if (!audio_init_codec(&info, cur_id3))
     {
+        playback_diag_failed(cur_id3->path, "codec not loaded");
+#ifdef HAVE_LOAD_MESSAGES
+        if (no_file_slot)   /* the codec isn't missing */
+            auto_skip = true;
+        audio_say_failure(CODEC_ERROR);
+#endif
+#ifdef XIP_CODECS_ALSO_ON_CARD
+        /* neither the flash nor the card has this core's: say so, once for
+         * what the user started */
+        if (!auto_skip)
+            splash(HZ*2, ID2P(LANG_CODECS_MISSING));
+#endif
         buf_pin_handle(info.id3_hid, false);
         return false;
     }
@@ -2312,7 +2443,7 @@ static bool audio_load_cuesheet(struct track_info *infop,
     struct cuesheet *cue = get_current_cuesheet();
     track_id3->cuesheet = NULL;
 
-#ifdef KEPT_COVER_MAKES_ROOM
+#ifdef CUESHEET_STAYS_ON_RETRY
     if (cue && infop->cuesheet_hid >= 0)
         track_id3->cuesheet = cue;      /* loaded before, but not all else */
 #endif
@@ -2364,7 +2495,7 @@ static bool audio_load_cuesheet(struct track_info *infop,
     return true;
 }
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
 
 void set_albumart_mode(int setting)
 {
@@ -2373,6 +2504,7 @@ void set_albumart_mode(int setting)
         playback_update_aa_dims();
     albumart_mode = setting;
 }
+
 
 static int load_album_art_from_path(char *path, struct bufopen_bitmap_data *user_data, bool is_current_track, int i)
 {
@@ -2479,7 +2611,8 @@ static int audio_load_albumart(struct track_info *infop,
 
     return true;
 }
-#endif /* HAVE_ALBUMART */
+
+#endif /* HAVE_BUFFERED_ALBUMART */
 
 #ifdef HAVE_CODEC_BUFFERING
 /* Load a codec for the file onto the buffer - assumes we're working from the
@@ -2554,6 +2687,11 @@ static bool audio_buffer_codec(struct track_info *track_infop,
    full at the time. To put any metadata after audio would make those handles
    unmovable.
 */
+#ifdef TARGET_BUFFERING_KEEP_FD
+#define LOAD_FD(x) (x)      /* one open for the test, metadata and audio */
+#else
+#define LOAD_FD(x) NULL
+#endif
 static int audio_load_track(void)
 {
     struct track_info info;
@@ -2625,7 +2763,15 @@ static int audio_load_track(void)
         fd = open(path, O_RDONLY);
         if (fd >= 0)
             break;
+#ifdef HAVE_LOAD_MESSAGES
+        if (errno == EMFILE)
+        {
+            audio_no_file_slot();
+            audio_say_failure(CODEC_ERROR);
+        }
+#endif
         logf("Open failed %s", path);
+        playback_diag_failed(path, "not opened");
 
         /* only skip if failed track has a successor in playlist */
         if (!playlist_peek(playlist_peek_offset + 1, NULL, 0))
@@ -2639,7 +2785,7 @@ static int audio_load_track(void)
             playlist_next(0);
     }
 
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
     /* The last entry did not open either (deleted, a bad path): end here
      * as at the playlist's end. Its id3 handle would never finish, as the
      * buffering thread cannot open the file either, and playback would sit
@@ -2675,7 +2821,7 @@ static int audio_load_track(void)
 
     /* Successfully opened the file - get track metadata */
     if (filling == STATE_FULL ||
-        (info.id3_hid = bufopen(path, 0, TYPE_ID3, NULL)) < 0)
+        (info.id3_hid = bufopen(path, 0, TYPE_ID3, LOAD_FD(&fd))) < 0)
     {
         /* Buffer or track list is full */
         struct mp3entry *ub_id3;
@@ -2724,45 +2870,19 @@ static int audio_load_track(void)
 static bool audio_auto_change_frequency(struct mp3entry *id3, bool play);
 #endif
 
-#ifdef KEPT_COVER_MAKES_ROOM
-/* INFOP, the only song left in the list, is short of space. If a cover kept
- * from the songs before it may be why, close that and have the rest of the
- * song loaded: all else of theirs is closed by now, but lies behind the cover,
- * and this song's first handles right in front of it. Handle numbers only grow
- * (they start again after 2^31), so one lower than the song's was there before
- * it, and the cover the song then opens has a higher one: it happens once for
- * a song. */
-static bool audio_retry_without_kept_cover(struct track_info *infop)
+#ifdef HAVE_PLAYBACK_DIAG
+/* The track being loaded has no usable metadata, which has its path too */
+static void NO_INLINE audio_diag_no_metadata(void)
 {
-    bool is_older = false;
-
-    FOREACH_ALBUMART(i)
-    {
-        if (last_folder_aa_hid[i] > 0 &&
-            last_folder_aa_hid[i] < infop->self_hid)
-            is_older = true;
-    }
-
-    if (!is_older || last_folder_aa_path[0] == 0 || track_list_count() != 1)
-        return false;
-
-    /* the song opens its cover again */
-    FOREACH_ALBUMART(i)
-    {
-        if (infop->aa_hid[i] == last_folder_aa_hid[i])
-            infop->aa_hid[i] = ERR_HANDLE_NOT_FOUND;
-    }
-
-    if (!track_info_sync(infop))
-        return false;
-
-    dev_log("playback: a kept cover was in the way");
-    clear_last_folder_album_art();
-    filling = STATE_FILLING;
-    buffer_event_finished_callback(BUFFER_EVENT_FINISHED, &infop->id3_hid);
-    return true;
+    char path[MAX_PATH + 1];
+    if (
+#ifndef HAVE_DEVLOG
+        playback_diag_on &&
+#endif
+        playlist_peek(playlist_peek_offset, path, sizeof (path)))
+        playback_diag_failed(path, "format not understood");
 }
-#endif /* KEPT_COVER_MAKES_ROOM */
+#endif
 
 /* Second part of the track loading: We now have the metadata available, so we
    can load the codec, the album art and finally the audio data.
@@ -2792,6 +2912,9 @@ static int audio_finish_load_track(struct track_info *infop)
         /* This is an error condition. Track cannot be played without valid
            metadata; skip the track. */
         logf("No metadata");
+#ifdef HAVE_PLAYBACK_DIAG
+        audio_diag_no_metadata();
+#endif
         trackstat = LOAD_TRACK_ERR_FINISH_FAILED;
         goto audio_finish_load_track_exit;
     }
@@ -2829,7 +2952,7 @@ static int audio_finish_load_track(struct track_info *infop)
         goto audio_finish_load_track_exit;
     }
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
     /* Try to load album art for the track */
     int retval = audio_load_albumart(infop, track_id3, infop->self_hid == cur_info.self_hid);
     if (retval == ERR_BITMAP_TOO_LARGE)
@@ -2876,6 +2999,7 @@ static int audio_finish_load_track(struct track_info *infop)
                reading the codec file failed part way through, either way,
                skip the track */
             logf("No codec for: %s", track_id3->path);
+            playback_diag_failed(track_id3->path, "no codec");
             trackstat = LOAD_TRACK_ERR_FINISH_FAILED;
         }
 
@@ -2917,11 +3041,19 @@ static int audio_finish_load_track(struct track_info *infop)
         file_offset = track_id3->first_frame_offset;
     }
 
-    int hid = bufopen(track_id3->path, file_offset, audiotype, NULL);
+#ifdef HAVE_LOAD_MESSAGES
+    errno = 0;
+#endif
+    int hid = bufopen(track_id3->path, file_offset, audiotype,
+                      LOAD_FD(&infop->id3_hid));
 
     if (hid >= 0)
     {
         infop->audio_hid = hid;
+#ifdef HAVE_PLAYBACK_DIAG
+        if (infop->self_hid == user_cur.self_hid)
+            playback_diag_track_loaded(buf_filesize(hid));
+#endif
 
         /*
          * Fix up elapsed time and offset if past the end
@@ -2950,30 +3082,35 @@ static int audio_finish_load_track(struct track_info *infop)
             filling = STATE_FULL;
             logf("Buffer is full for now (%s)", __func__);
         }
-#ifdef KEPT_COVER_MAKES_ROOM
-        else if (hid == ERR_BUFFER_FULL &&
-                 audio_retry_without_kept_cover(infop))
-        {
-            return LOAD_TRACK_ERR_FINISH_FULL;
-        }
-#endif
         else
         {
             /* Nothing to play if no audio handle - skip this */
+#ifdef HAVE_LOAD_MESSAGES
+            if (hid == ERR_FILE_ERROR && errno == EMFILE)
+            {
+                audio_no_file_slot();
+                audio_say_failure(CODEC_ERROR);
+            }
+#endif
             logf("Could not add audio data handle");
+            playback_diag_failed(track_id3->path, hid == ERR_BUFFER_FULL ?
+                                 "too big for the playback buffer" :
+                                 "audio not opened");
             trackstat = LOAD_TRACK_ERR_FINISH_FAILED;
         }
     }
 
 audio_finish_load_track_exit:
-#ifdef KEPT_COVER_MAKES_ROOM
-    if (filling == STATE_FULL && infop->audio_hid < 0 &&
-        audio_retry_without_kept_cover(infop))
-        return LOAD_TRACK_ERR_FINISH_FULL;
-#endif
+#ifdef FAILED_TRACK_CLOSES_ALL
+    /* After a failure too: track_list_free_info() closes what the buffer's
+       copy names, and this pass may have opened a cuesheet or a cover */
+    if (!track_info_sync(infop) && trackstat >= LOAD_TRACK_OK)
+#else
     if (trackstat >= LOAD_TRACK_OK && !track_info_sync(infop))
+#endif
     {
         logf("Track info sync failed");
+        dev_log("track FAILED, its entry left the buffer");
         trackstat = LOAD_TRACK_ERR_FINISH_FAILED;
     }
 
@@ -3020,10 +3157,13 @@ static int audio_fill_file_buffer(void)
 #ifdef TARGET_ARENA_PCM_SIZE
         || pb_want.arena_ring != pb_made.arena_ring
         || pb_want.lend != pb_made.lend
+#ifdef TARGET_CODEC_EXTRA_SIZE_WMA
+        || pb_want.lend_wma != pb_made.lend_wma
+#endif
 #endif
         )
     {
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
         /* Tracks still loaded: a remake here closes their handles under
          * the track list and the codec. A sink switch changes the rate,
          * and with it the size of a rate-sized PCM ring, without asking
@@ -3117,7 +3257,31 @@ static void audio_on_buffering(int event)
             struct track_info last;
             if (track_list_last(0, &last) &&
                 buf_handle_remaining(last.audio_hid) > 0)
+            {
+#ifdef TARGET_AUDIO_BUFFER_CAP_LOAD_AHEAD
+                /* The event is one-shot and only a clear rearms it: free
+                   the tracks the codec has finished, whose space the last
+                   one (loaded ahead) fills, or ask again. Without that the
+                   next track waited for the change. */
+                if (track_list.first_hid != track_list.current_hid)
+                    track_list_clear(TRACK_LIST_KEEP_NEW);
+                else
+                    buf_set_watermark(0);
+#endif
                 return;
+            }
+#ifdef TARGET_AUDIO_BUFFER_CAP_LOAD_AHEAD
+            /* An MP4 with its tables at the end: the codec reads them and
+               then seeks back to the first frame. A track loaded now would
+               only make it wait: ask again */
+            if (last.audio_hid >= 0 &&
+                track_list.last_hid == track_list.current_hid &&
+                id3_get(CODEC_ID3)->elapsed == 0)
+            {
+                buf_set_watermark(0);
+                return;
+            }
+#endif
         }
 #endif
 
@@ -3234,6 +3398,17 @@ static void audio_on_handle_finished(int hid)
             filling_is_finished();
         }
     }
+#ifdef TARGET_AUDIO_BUFFER_CAP_LOAD_AHEAD
+    else if (filling == STATE_FULL)
+    {
+        /* The last track is in: load the next one now, not at the next
+           buffer-low event (HZ/2 apart), so a codec with a slow start has
+           its data before the change */
+        struct track_info info;
+        if (track_list_last(0, &info) && info.audio_hid == hid)
+            audio_on_buffering(BUFFER_EVENT_BUFFER_LOW);
+    }
+#endif
 }
 
 static inline char* single_mode_get_id3_tag(struct mp3entry *id3)
@@ -3440,10 +3615,11 @@ static bool audio_can_change_track(int *trackstat, enum pcm_track_change_type *t
     struct track_info info;
     bool have_track = track_list_advance_current(1, &info);
 
-#ifdef PLAYED_TRACKS_FREED_AT_CHANGE
-    /* The codec is done with the tracks before this one. A song that needs
-       their space would wait for it for good: the buffer-low event that
-       would free them comes once, and is ignored while a track is read */
+#if defined(TARGET_AUDIO_BUFFER_CAP_LOAD_AHEAD) || \
+    defined(PLAYED_TRACKS_FREED_AT_CHANGE)
+    /* The codec is done with the tracks before this one. One loaded ahead
+       fills their space, and the buffer-low event that would free them
+       stops while its handle waits for that space: free them now */
     if (have_track && info.audio_hid >= 0)
         track_list_clear(TRACK_LIST_KEEP_NEW);
 #endif
@@ -3558,6 +3734,13 @@ static void audio_on_codec_complete(int status)
     }
 
     codec_skip_pending = false;
+    playback_diag_ending(status >= CODEC_OK ? DIAG_END_PLAYED :
+                                              DIAG_END_CODEC_ERROR);
+#ifdef HAVE_LOAD_MESSAGES
+    if (status >= CODEC_OK && !no_file_slot)
+        failure_said = false;
+    audio_say_failure(status);
+#endif
 
 #ifdef PLAYBACK_FAILURE_STOP
     /* A track that played, even partly, ends the run of failures. A codec
@@ -3690,6 +3873,7 @@ static void audio_start_playback(const struct audio_resume_info *resume_info,
 #endif
             /* This is more-or-less treated as manual track transition */
             /* Save resume information for current track */
+            playback_diag_ending(DIAG_END_REPLACED);
             audio_playlist_track_finish();
             track_list_clear(TRACK_LIST_CLEAR_ALL);
 
@@ -3805,6 +3989,9 @@ static void audio_stop_playback(void)
     codec_start_failures = 0;
     codec_failure_counted = false;
 #endif
+#ifdef HAVE_LOAD_MESSAGES
+    failure_said = no_file_slot = false;
+#endif
 
     if (play_status == PLAY_STOPPED)
         return;
@@ -3823,6 +4010,8 @@ static void audio_stop_playback(void)
 
     /* Save resume information  - "filling" might have been set to
        "STATE_ENDED" by caller in order to facilitate end of playlist */
+    if (filling != STATE_ENDED)
+        playback_diag_ending(DIAG_END_STOPPED);
     audio_playlist_track_finish();
 
     skip_pending = TRACK_SKIP_NONE;
@@ -3842,13 +4031,14 @@ static void audio_stop_playback(void)
     iap_on_play_status(play_status);
 
     wipe_track_metadata(true);
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
     clear_last_folder_album_art();
 #endif
     /* Go idle */
     filling = STATE_IDLE;
     cancel_cpu_boost();
     add_playbacklog(NULL); /* flush playback log */
+    playback_diag_stopped();
 }
 
 /* Pause the playback of the current track
@@ -3905,6 +4095,13 @@ static void audio_on_skip(void)
 
     /* Manual skip */
     track_event_flags = TEF_NONE;
+#ifdef PLAYBACK_FAILURE_STOP
+    codec_start_failures = 0;   /* a row of failures is one of auto skips */
+    codec_failure_counted = false;
+#endif
+#ifdef HAVE_LOAD_MESSAGES
+    failure_said = no_file_slot = false;
+#endif
 
     if (toskip == 1 && global_settings.repeat_mode == REPEAT_ONE)
     {
@@ -3926,6 +4123,7 @@ static void audio_on_skip(void)
             playlist_delta--;
     }
 
+    playback_diag_ending(DIAG_END_SKIPPED);
     audio_playlist_track_finish();
     skip_pending = TRACK_SKIP_NONE;
 
@@ -3999,7 +4197,15 @@ static void audio_on_dir_skip(int direction)
 
     /* Manual skip */
     track_event_flags = TEF_NONE;
+#ifdef PLAYBACK_FAILURE_STOP
+    codec_start_failures = 0;   /* a row of failures is one of auto skips */
+    codec_failure_counted = false;
+#endif
+#ifdef HAVE_LOAD_MESSAGES
+    failure_said = no_file_slot = false;
+#endif
 
+    playback_diag_ending(DIAG_END_SKIPPED);
     audio_playlist_track_finish();
 
     /* Unless automatic and gapless, skips do not pend */
@@ -4289,7 +4495,7 @@ void audio_playback_handler(struct queue_event *ev)
         case Q_AUDIO_SKIP:
             LOGFQUEUE("playback < Q_AUDIO_SKIP");
             audio_on_skip();
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
             if (play_status == PLAY_STOPPED)
                 return; /* just zeroed skip_offset (audio_thread.c) */
 #endif
@@ -4298,7 +4504,7 @@ void audio_playback_handler(struct queue_event *ev)
         case Q_AUDIO_DIR_SKIP:
             LOGFQUEUE("playback < Q_AUDIO_DIR_SKIP");
             audio_on_dir_skip(ev->data);
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
             if (play_status == PLAY_STOPPED)
                 return;
 #endif
@@ -4561,6 +4767,41 @@ bool audio_pcmbuf_may_play(void)
 }
 
 #ifdef HAVE_DEVLOG
+static bool dev_knows_handle(int handle_id)
+{
+#ifdef HAVE_BUFFERED_ALBUMART
+    FOREACH_ALBUMART(i)
+    {
+        if (last_folder_aa_hid[i] == handle_id)
+            return true;
+    }
+#endif
+
+    struct track_buf_info *tbip;
+    for (int hid = track_list.first_hid;
+         hid > 0 && (tbip = track_buf_info_get(hid)); hid = tbip->link[1])
+    {
+        if (hid == handle_id)
+            return true;
+
+        FOR_EACH_TRACK_INFO_HANDLE(i)
+        {
+            if (tbip->info.handle[i] == handle_id)
+                return true;
+        }
+    }
+
+    return false;
+}
+
+/* The buffer's handles in no song of the list (dev_shell.c): nothing closes
+ * them until the next boot. While a song loads it can have some for a moment */
+void audio_dev_lost(void)
+{
+    extern void buffering_dev_lost(bool (*knows)(int handle_id));
+    buffering_dev_lost(dev_knows_handle);
+}
+
 /* The state machine for a dev stall dump (dev_shell.c): where a play that
  * never starts stopped */
 void audio_dev_state(void)
@@ -4672,14 +4913,33 @@ void audio_play(unsigned long elapsed, unsigned long offset)
     talk_force_shutup();
 #endif
 
+#ifdef HAVE_SKIN_UNLOAD
+    /* the song needs its memory; here, not in the audio thread, as this one
+     * draws with it */
+    skin_unload_visited();
+#if CONFIG_TUNER
+    presets_unload();
+#endif
+#endif
+
     LOGFQUEUE("audio >| audio Q_AUDIO_PLAY: %lu %lX", elapsed, offset);
     audio_queue_send(Q_AUDIO_PLAY,
                      (intptr_t)&(struct audio_resume_info){ elapsed, offset });
 }
 
 /* Stop playback if playing */
+#if defined(HAVE_DEVLOG) && defined(SL6801_CHIP) && SL6801_CHIP == 6806
+/* Who stopped playback: a stop that released the buffer at a track's
+   start left nothing else in the log */
+#define DEV_LOG_STOP(what) \
+    dev_log(what " from %p", __builtin_return_address(0))
+#else
+#define DEV_LOG_STOP(what) do {} while (0)
+#endif
+
 void audio_stop(void)
 {
+    DEV_LOG_STOP("audio_stop");
     LOGFQUEUE("audio >| audio Q_AUDIO_STOP");
     audio_queue_send(Q_AUDIO_STOP, 0);
 }
@@ -4695,6 +4955,7 @@ void audio_pause(void)
    subsequent messages */
 void audio_hard_stop(void)
 {
+    DEV_LOG_STOP("audio_hard_stop");
     /* Stop playback */
     LOGFQUEUE("audio >| audio Q_AUDIO_STOP: 1");
     audio_queue_send(Q_AUDIO_STOP, 1);
@@ -4711,6 +4972,9 @@ void audio_hard_stop(void)
     scratch_mem_forget();
 #endif
     audiobuf_handle = core_free(audiobuf_handle);
+#ifdef ALBUMART_CACHE_OWN_MEMORY
+    albumart_cache_reserve(false);
+#endif
 #ifdef TARGET_ARENA_PCM_SIZE
     arena_ring_place(false);
     codec_extra = NULL;
@@ -4826,7 +5090,7 @@ void audio_flush_and_reload_tracks(void)
 
 /** --- Miscellaneous public interfaces --- **/
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
 /* Return which album art handle is current for the user in the given slot */
 int playback_current_aa_hid(int slot)
 {
@@ -4898,7 +5162,7 @@ void playback_update_aa_dims(void)
     LOGFQUEUE("audio >| audio Q_AUDIO_REMAKE_AUDIO_BUFFER");
     audio_queue_send(Q_AUDIO_REMAKE_AUDIO_BUFFER, 0);
 }
-#endif /* HAVE_ALBUMART */
+#endif /* HAVE_BUFFERED_ALBUMART */
 
 /* Return file byte offset */
 int audio_get_file_pos(void)

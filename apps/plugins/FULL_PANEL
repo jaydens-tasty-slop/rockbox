@@ -1,0 +1,57 @@
+/* The plugins that have the whole panel where the others get the canvas inside
+ * its round corners (HAVE_PLUGIN_CANVAS, config.h). They keep what matters
+ * out of the corners themselves. The name of a folder, or of a .c file
+ * without the .c. The pluginbitmaps chosen by LCD size are the canvas's:
+ * one of these that needs the panel's says so in bitmaps/native/SOURCES. */
+
+/* the UI library's screens know the corners (lib/ui/ui_corners.h) */
+ambient
+authenticator
+beat
+bluetooth
+calc
+calendarapp
+camera
+cards
+chess_games
+clockapp
+covers
+filetools
+game_records       /* no plugin: chess_games and go_games link its files */
+go_games
+keybox
+lyrics
+notes
+periodic_table
+pitch
+playerinfo
+reader
+say_again
+tabletop
+tuner
+tunes
+ui_gallery
+visualizer
+waveview
+
+/* pictures and light */
+imageviewer
+lamp
+mpegplayer
+videoplayer
+h264_player
+
+/* they fill the screen with one picture, straight in the framebuffer */
+fxdemos
+xworld
+
+/* its board of 240x168 fits between the corners */
+snake2
+
+/* 220 pixels wide and 176 high, and 240 by 192: in the middle they are clear
+ * of the corners. Taller ones lay themselves out for the panel. */
+pokitto
+gamebuino
+
+/* it lays itself out for the panel */
+spout

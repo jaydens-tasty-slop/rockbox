@@ -155,6 +155,7 @@ int playlist_insert_context_create(struct playlist_info* playlist,
 int playlist_insert_context_add(struct playlist_insert_context *context,
                                 const char *filename);
 void playlist_insert_context_release(struct playlist_insert_context *context);
+bool playlist_insert_context_userabort(struct playlist_insert_context *context);
 int playlist_insert_directory(struct playlist_info* playlist,
                               const char *dirname, int position, bool queue,
                               bool recurse, struct playlist_insert_context *context);

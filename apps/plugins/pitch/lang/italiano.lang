@@ -1,0 +1,726 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Italian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PITCH_NAME
+  desc: the app: header of its first screen and title of its menu. One line; if it is wider than 100 px, the header has PITCH_PITCH with a large font.
+  user: core
+  <source>
+    *: "Pitch and Speed"
+  </source>
+  <dest>
+    *: "Tonalità e velocità"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_PITCH
+  desc: how high the music sounds: name over a number, and title of a list. Short.
+  user: core
+  <source>
+    *: "Pitch"
+  </source>
+  <dest>
+    *: "Tonalità"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SPEED
+  desc: how fast the music plays: name over a number, and title of a list. Short.
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "Velocità"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SPEED_COSTS
+  desc: in place of PITCH_SPEED where there is room, when time stretch works; beside it stands '1.25x'. Up to 150 px on a player 240 px wide.
+  user: core
+  <source>
+    *: "Speed, more battery"
+  </source>
+  <dest>
+    *: "Velocità, più batteria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SEMITONES
+  desc: beside the name 'Pitch'; %s is a number such as +2 or -0.50. Up to 100 px.
+  user: core
+  <source>
+    *: "%s semitones"
+  </source>
+  <dest>
+    *: "%s semitoni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SEMITONES_SHORT
+  desc: the same where there is little room. Short.
+  user: core
+  <source>
+    *: "%s st"
+  </source>
+  <dest>
+    *: "~%s st"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_AT_THE_LIMIT
+  desc: beside the name of a value: it can't go further. Short.
+  user: core
+  <source>
+    *: "At the limit"
+  </source>
+  <dest>
+    *: "Al limite"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_OCTAVE_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "Octave up"
+  </source>
+  <dest>
+    *: "Un'ottava più su"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_2_SEMITONES_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "2 semitones up"
+  </source>
+  <dest>
+    *: "2 semitoni più su"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_1_SEMITONE_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "1 semitone up"
+  </source>
+  <dest>
+    *: "1 semitono più su"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_1_SEMITONE_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "1 semitone down"
+  </source>
+  <dest>
+    *: "1 semitono più giù"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_2_SEMITONES_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "2 semitones down"
+  </source>
+  <dest>
+    *: "2 semitoni più giù"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_OCTAVE_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "Octave down"
+  </source>
+  <dest>
+    *: "Un'ottava più giù"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_ALLOW_STRETCH
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Turn on time stretch? It uses more battery."
+  </source>
+  <dest>
+    *: "Attivare la dilatazione temporale? Consuma più batteria."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_MEMORY
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Memoria insufficiente"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NOW_APART
+  desc: a short notice at the bottom: speed and pitch are set apart now; may take two lines
+  user: core
+  <source>
+    *: "Apart: more battery use"
+  </source>
+  <dest>
+    *: "Separati: più batteria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NOW_TOGETHER
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Pitch follows speed"
+  </source>
+  <dest>
+    *: "La tonalità segue la velocità"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_APART
+  desc: button on small players: speed and pitch are set apart. Short.
+  user: core
+  <source>
+    *: "Apart"
+  </source>
+  <dest>
+    *: "Separati"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_TOGETHER
+  desc: button on small players: the pitch follows the speed. Short.
+  user: core
+  <source>
+    *: "Together"
+  </source>
+  <dest>
+    *: "Insieme"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_A_B_REPEAT
+  desc: header and menu entry: a part of the song plays over and over; and a button, which says A-B if this doesn't fit. One line.
+  user: core
+  <source>
+    *: "A-B repeat"
+  </source>
+  <dest>
+    *: "Ripetizione A-B"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_A_B_IS_ON
+  desc: the same button while a part is repeated. Up to 50 px.
+  user: core
+  <source>
+    *: "A-B is on"
+  </source>
+  <dest>
+    *: "A-B attivo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LIST
+  desc: key hint: Select opens a list of values. Short.
+  user: core
+  <source>
+    *: "List"
+  </source>
+  <dest>
+    *: "Elenco"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LOCK
+  desc: key hint: put speed and pitch together. Short.
+  user: core
+  <source>
+    *: "Lock"
+  </source>
+  <dest>
+    *: "Unisci"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_UNLOCK
+  desc: key hint: set speed and pitch apart. Short.
+  user: core
+  <source>
+    *: "Unlock"
+  </source>
+  <dest>
+    *: "Separa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_RESET
+  desc: key hint: speed and pitch back to normal. Short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "Azzera"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HOLD
+  desc: key hint: Select is to be held. Short.
+  user: core
+  <source>
+    *: "Hold"
+  </source>
+  <dest>
+    *: "Tieni prem."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET
+  desc: key hint: use this value. Short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Imposta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_IN_PERCENT
+  desc: menu entry. One line on a player 240 px wide.
+  user: core
+  <source>
+    *: "Show pitch in percent"
+  </source>
+  <dest>
+    *: "Tonalità in percentuale"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_IN_SEMITONES
+  desc: menu entry. One line on a player 240 px wide.
+  user: core
+  <source>
+    *: "Show pitch in semitones"
+  </source>
+  <dest>
+    *: "Tonalità in semitoni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LARGE_STEPS
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Large steps"
+  </source>
+  <dest>
+    *: "Passi grandi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_FINE_STEPS
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Fine steps"
+  </source>
+  <dest>
+    *: "Passi piccoli"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HOLD_TO_NUDGE
+  desc: a short notice at the bottom: the button -2% or +2% was only pressed; may take two lines
+  user: core
+  <source>
+    *: "Hold it to nudge"
+  </source>
+  <dest>
+    *: "Tieni premuto per spingere"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_END
+  desc: after the letter B, in place of a time: the end of the song. Very short.
+  user: core
+  <source>
+    *: "end"
+  </source>
+  <dest>
+    *: "fine"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A_THEN_B
+  desc: under the song's bar where there is little room. One line.
+  user: core
+  <source>
+    *: "Set A, then B"
+  </source>
+  <dest>
+    *: "Imposta A, poi B"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A_THEN_B_LONG
+  desc: the same with more room; two lines
+  user: core
+  <source>
+    *: "Set A, then B. It repeats until you leave."
+  </source>
+  <dest>
+    *: "Imposta A, poi B. Si ripete finché non esci."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A
+  desc: button: the part begins here. Up to 35 px.
+  user: core
+  <source>
+    *: "Set A"
+  </source>
+  <dest>
+    *: "A qui"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_B
+  desc: button: the part ends here. Up to 35 px.
+  user: core
+  <source>
+    *: "Set B"
+  </source>
+  <dest>
+    *: "B qui"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_CLEAR
+  desc: button and key hint: no part any more. Up to 35 px.
+  user: core
+  <source>
+    *: "Clear"
+  </source>
+  <dest>
+    *: "Togli"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_PLAY_PAUSE
+  desc: key hint. One line.
+  user: core
+  <source>
+    *: "Play, pause"
+  </source>
+  <dest>
+    *: "Suona, pausa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SKIP
+  desc: key hint: go 5 seconds back or on. One line.
+  user: core
+  <source>
+    *: "Skip"
+  </source>
+  <dest>
+    *: "Salta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_MARK
+  desc: key hint: set the mark A or B to this moment. One line.
+  user: core
+  <source>
+    *: "Mark"
+  </source>
+  <dest>
+    *: "Segna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_MARK_OR_MOVE
+  desc: key hint: Select sets the mark anew, Up and Down move it. If it doesn't fit there is PITCH_SET_OR_MOVE.
+  user: core
+  <source>
+    *: "Mark, or Up/Down"
+  </source>
+  <dest>
+    *: "Segna, o Su/Giù"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_OR_MOVE
+  desc: the same, shorter. One line.
+  user: core
+  <source>
+    *: "Set, Up/Down"
+  </source>
+  <dest>
+    *: "Segna, Su/Giù"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_SONG
+  desc: title of a message; several lines
+  user: core
+  <source>
+    *: "No song is playing"
+  </source>
+  <dest>
+    *: "Nessun brano in corso"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_SONG_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Start one, then come back here."
+  </source>
+  <dest>
+    *: "Avviane uno, poi torna qui."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_STRETCH_IS_ON
+  desc: a short notice before the app opens, for a shortcut; may take two lines
+  user: core
+  <source>
+    *: "Time stretch is on"
+  </source>
+  <dest>
+    *: "Dilatazione temporale attiva"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_STRETCH_IS_OFF
+  desc: a short notice before the app opens, for a shortcut; may take two lines
+  user: core
+  <source>
+    *: "Time stretch is off"
+  </source>
+  <dest>
+    *: "Dilatazione temporale disattivata"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_UNKNOWN_SWITCH
+  desc: a short notice: a shortcut has a letter that means nothing; may take two lines
+  user: core
+  <source>
+    *: "Unknown switch '%c'"
+  </source>
+  <dest>
+    *: "Opzione sconosciuta '%c'"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HELP
+  desc: help; | starts a new paragraph; {1} is where PITCH_KEYS_HELP goes. 'Together' and 'Apart' are what the lock or a button says.
+  user: core
+  <source>
+    *: "Together, a faster song is also higher, as on a turntable. This costs nothing.|Apart, time stretch keeps the pitch when you change the speed. It works the processor harder: the battery lasts less long, and large files may stutter on small players.|{1}|A-B repeat plays a part of the song over and over, for as long as this app is open."
+  </source>
+  <dest>
+    *: "Insieme, un brano più veloce è anche più acuto, come su un giradischi. Non costa nulla.|Separati, la dilatazione temporale mantiene la tonalità quando cambi la velocità. Impegna di più il processore: la batteria dura meno e i file grandi possono andare a scatti sui lettori piccoli.|{1}|Ripetizione A-B suona una parte del brano di continuo finché questa app è aperta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_KEYS_HELP
+  desc: the middle of the help; | starts a new paragraph
+  user: core
+  <source>
+    *: "Up and Down change the number with the frame. Select lists common values. Right goes on to the next thing, Left back, and out from the first.|Hold Select on -2% or +2% to bring the song in step with another."
+    touchscreen: "Drag a ruler, or tap - and +. Tap a number to choose from a list. The lock puts the two together or apart.|Hold -2% or +2% to bring the song in step with another.|The arrow that appears at the top sets all back to normal."
+  </source>
+  <dest>
+    *: "Su e Giù cambiano il numero nella cornice. Seleziona elenca i valori comuni. Destra passa al prossimo, Sinistra torna indietro, e dal primo esce.|Tieni premuto Seleziona su -2% o +2% per mettere il brano a tempo con un altro."
+    touchscreen: "Trascina un righello, o tocca - e +. Tocca un numero per scegliere da un elenco. Il lucchetto unisce o separa i due.|Tieni premuto -2% o +2% per mettere il brano a tempo con un altro.|La freccia che appare in alto riporta tutto alla normalità."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_ABOUT
+  desc: credits and licence; | starts a new paragraph
+  user: core
+  <source>
+    *: "Pitch and Speed is part of Rockbox, after its pitch screen by Bjorn Stenberg and others.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Tonalità e velocità fa parte di Rockbox, sul modello della sua schermata di Bjorn Stenberg e altri.|Software libero: la GNU General Public License, versione 2 o successiva."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

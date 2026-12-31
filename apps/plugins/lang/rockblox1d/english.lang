@@ -1,0 +1,79 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# The texts of 1D Rockblox in English. "desc" is for translators: what the text is for, and how much
+# room it has. A translation is another file here, named like the core's.
+<phrase>
+  id: ROCKBLOX1D_SCORE
+  desc: label beside or over the number of points. Very short.
+  user: core
+  <source>
+    *: "Score"
+  </source>
+  <dest>
+    *: "Score"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_NEXT
+  desc: label over the next brick, in a third of the screen's width. Very short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "Next"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_TAP_TO_DROP
+  desc: at the left below the score, on up to three lines, in a third of the screen's width
+  user: core
+  <source>
+    *: "Tap to drop"
+  </source>
+  <dest>
+    *: "Tap to drop"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "New game"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_HELP
+  desc: help and credits; '|' starts a paragraph. At most 1000 characters. Names stay as they are.
+  user: core
+  <source>
+    *: "Falling blocks in one dimension. Tap anywhere to drop the brick. Every brick fills its line, so you can't lose.|By Alexander Papst. Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Falling blocks in one dimension. Tap anywhere to drop the brick. Every brick fills its line, so you can't lose.|By Alexander Papst. Free software: GNU GPL version 2 or later."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

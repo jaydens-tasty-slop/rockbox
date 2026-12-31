@@ -236,6 +236,7 @@ unsigned long random_bits(random_state *state, int bits)
     unsigned long ret = 0;
     int n;
 
+    let_time_pass();
     for (n = 0; n < bits; n += 8) {
 	if (state->pos >= 20) {
 	    int i;

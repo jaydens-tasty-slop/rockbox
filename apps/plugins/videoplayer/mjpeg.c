@@ -206,55 +206,57 @@ static inline int huff_decode(const struct huff *h)
 
 /* ---- tables ---- */
 
-/* Make h the table of these code counts and symbols (unless it is) */
-static bool huff_build(struct huff *h, const uint8_t *count, const uint8_t *vals)
+/* Make table the one of these code counts and symbols (unless it is) */
+static bool huff_build(struct huff *table, const uint8_t *count,
+                       const uint8_t *vals)
 {
     int32_t code = 0;
-    int k = 0, n = 0;
+    int symbol = 0, symbols = 0;
 
     for (int len = 0; len < 16; len++)
-        n += count[len];
-    if (n > 256)
+        symbols += count[len];
+    if (symbols > 256)
         return false;
     /* MJPEG repeats the same tables in every frame */
-    if (h->spec_len == 16 + n && !rb->memcmp(h->spec, count, 16) &&
-        !rb->memcmp(h->spec + 16, vals, n))
+    if (table->spec_len == 16 + symbols &&
+        !rb->memcmp(table->spec, count, 16) &&
+        !rb->memcmp(table->spec + 16, vals, symbols))
         return true;
-    h->spec_len = 0;
-    rb->memcpy(h->spec, count, 16);
-    rb->memcpy(h->spec + 16, vals, n);
-    rb->memset(h->lut, 0, sizeof(h->lut));
+    table->spec_len = 0;
+    rb->memcpy(table->spec, count, 16);
+    rb->memcpy(table->spec + 16, vals, symbols);
+    rb->memset(table->lut, 0, sizeof(table->lut));
     for (int len = 1; len <= 16; len++)
     {
-        int c = count[len - 1];
-        h->valoff[len] = k - code;
-        h->maxcode[len] = c ? code + c - 1 : -1;
+        int codes = count[len - 1];
+        table->valoff[len] = symbol - code;
+        table->maxcode[len] = codes ? code + codes - 1 : -1;
         /* more codes than the length has: a bad table */
-        if (code + c > (1 << len))
+        if (code + codes > (1 << len))
             return false;
-        for (int i = 0; i < c; i++, code++, k++)
+        for (int i = 0; i < codes; i++, code++, symbol++)
         {
             if (len <= LUT_BITS)
             {
                 int shift = LUT_BITS - len;
-                for (int j = code << shift; j < (code + 1) << shift; j++)
-                    h->lut[j] = (len << 8) | vals[k];
+                for (int i = code << shift; i < (code + 1) << shift; i++)
+                    table->lut[i] = (len << 8) | vals[symbol];
             }
         }
         code <<= 1;
     }
-    h->spec_len = 16 + n;
+    table->spec_len = 16 + symbols;
     return true;
 }
 
-static void set_qt(int t)
+static void set_qt(int table)
 {
-    for (int k = 0; k < 64; k++)
+    for (int i = 0; i < 64; i++)
     {
-        int n = zigzag[k];
-        uint32_t scale = (aan[n >> 3] * aan[n & 7] + (1 << 13)) >> 14;
+        int place = zigzag[i];
+        uint32_t scale = (aan[place >> 3] * aan[place & 7] + (1 << 13)) >> 14;
         /* scaled by 1 << 2 for the IDCT's first pass */
-        tab->qt[t][k] = (tab->qt_raw[t][k] * scale + (1 << 11)) >> 12;
+        tab->qt[table][i] = (tab->qt_raw[table][i] * scale + (1 << 11)) >> 12;
     }
 }
 
@@ -268,13 +270,14 @@ bool mjpeg_init(void)
     rb->memset(qt_set, 0, sizeof(qt_set));
     for (int i = 0; i < 256; i++)
     {
-        int c = i - 128;
-        int r = (91881 * c + 32768) >> 16;              /* 1.402 */
-        int b = (116130 * c + 32768) >> 16;             /* 1.772 */
-        int rg = (-46802 * c) >> 8;                     /* 0.714136 << 8 */
-        int bg = (-22554 * c + 32768) >> 8;             /* 0.344136 << 8 */
-        tab->cr_tab[i] = (int32_t)((uint32_t)rg << 16) | (uint16_t)r;
-        tab->cb_tab[i] = (int32_t)((uint32_t)bg << 16) | (uint16_t)b;
+        int chroma = i - 128;
+        /* 1.402, 1.772, 0.714136 << 8, 0.344136 << 8 */
+        int red = (91881 * chroma + 32768) >> 16;
+        int blue = (116130 * chroma + 32768) >> 16;
+        int red_green = (-46802 * chroma) >> 8;
+        int blue_green = (-22554 * chroma + 32768) >> 8;
+        tab->cr_tab[i] = (int32_t)((uint32_t)red_green << 16) | (uint16_t)red;
+        tab->cb_tab[i] = (int32_t)((uint32_t)blue_green << 16) | (uint16_t)blue;
     }
     return true;
 }
@@ -286,11 +289,6 @@ bool mjpeg_init(void)
 #define FIX_1_847759065 473
 #define FIX_2_613125930 669
 #define MUL(v, c)       (((v) * (c)) >> 8)
-
-static inline uint8_t clamp8(int v)
-{
-    return v < 0 ? 0 : v > 255 ? 255 : v;
-}
 
 /* Far above what valid data dequantizes to, low enough that the IDCT of
  * any data cannot overflow */
@@ -343,14 +341,14 @@ static void idct8(int32_t *in, uint8_t *out, int stride)
         int32_t dc = in[0] + (128 << 5) + 16;
         IDCT_1D(dc, in[1], in[2], in[3], in[4], in[5], in[6], in[7],
                 o0, o1, o2, o3, o4, o5, o6, o7);
-        out[0] = clamp8(o0 >> 5);
-        out[1] = clamp8(o1 >> 5);
-        out[2] = clamp8(o2 >> 5);
-        out[3] = clamp8(o3 >> 5);
-        out[4] = clamp8(o4 >> 5);
-        out[5] = clamp8(o5 >> 5);
-        out[6] = clamp8(o6 >> 5);
-        out[7] = clamp8(o7 >> 5);
+        out[0] = CLIP8(o0, 5);
+        out[1] = CLIP8(o1, 5);
+        out[2] = CLIP8(o2, 5);
+        out[3] = CLIP8(o3, 5);
+        out[4] = CLIP8(o4, 5);
+        out[5] = CLIP8(o5, 5);
+        out[6] = CLIP8(o6, 5);
+        out[7] = CLIP8(o7, 5);
     }
 }
 
@@ -363,7 +361,7 @@ static void put_block(int32_t *coef, bool ac, int dx, int dy, uint8_t *out,
     if (!ac || (dx == 3 && dy == 3))
     {
         /* flat: what the IDCT gives a lone DC (the average of the block) */
-        uint8_t v = clamp8((coef[0] + (128 << 5) + 16) >> 5);
+        uint8_t v = CLIP8(coef[0] + (128 << 5) + 16, 5);
         for (int y = 0; y < h; y++, out += stride)
             for (int x = 0; x < w; x++)
                 out[x] = v;
@@ -391,40 +389,40 @@ static void put_block(int32_t *coef, bool ac, int dx, int dy, uint8_t *out,
 
 /* Entropy-decode one block into coef (natural order, zeroed before).
  * Returns 1 with AC coefficients, 0 without, -1 on bad data. */
-static int decode_block(struct comp *c, int32_t *coef)
+static int decode_block(struct comp *component, int32_t *coef)
 {
-    const int32_t *q = tab->qt[c->tq];
-    int s = huff_decode(c->dc);
+    const int32_t *table = tab->qt[component->tq];
+    int size = huff_decode(component->dc);
     bool ac = false;
 
     /* 8-bit samples: DC differences take 11 bits at most, DC values and
      * AC coefficients 10 */
-    if (s < 0 || s > 11)
+    if (size < 0 || size > 11)
         return -1;
-    if (s)
+    if (size)
     {
         fill();
-        c->pred += extend(get_bits(s), s);
-        if (c->pred < -2047 || c->pred > 2047)
+        component->pred += extend(get_bits(size), size);
+        if (component->pred < -2047 || component->pred > 2047)
             return -1;
     }
-    coef[0] = clamp16(c->pred * q[0]);
+    coef[0] = clamp16(component->pred * table[0]);
     for (int k = 1; k < 64; k++)
     {
-        int rs = huff_decode(c->ac);
-        if (rs < 0)
+        int run_size = huff_decode(component->ac);
+        if (run_size < 0)
             return -1;
-        s = rs & 15;
-        k += rs >> 4;
-        if (s)
+        size = run_size & 15;
+        k += run_size >> 4;
+        if (size)
         {
-            if (k > 63 || s > 10)
+            if (k > 63 || size > 10)
                 return -1;
             fill();
-            coef[zigzag[k]] = clamp16(extend(get_bits(s), s) * q[k]);
+            coef[zigzag[k]] = clamp16(extend(get_bits(size), size) * table[k]);
             ac = true;
         }
-        else if (rs != 0xf0)
+        else if (run_size != 0xf0)
             break;
     }
     return ac;
@@ -438,10 +436,12 @@ static int width, height;
 static int restart_interval;
 
 /* One row of an MCU's colour pixels, samples x to end, each component's
- * samples repeated 2^u times. Inlined, so constant u's make fast loops. */
+ * samples repeated 2^u times. Inlined, so constant u's and line == 0 make
+ * fast loops. */
 static inline __attribute__((always_inline))
 void put_row(fb_data *p, int step, const uint8_t *yr, const uint8_t *cbr,
-             const uint8_t *crr, int x, int end, int yu, int cbu, int cru)
+             const uint8_t *crr, int x, int end, int yu, int cbu, int cru,
+             int line)
 {
     const int32_t *cb_tab = tab->cb_tab, *cr_tab = tab->cr_tab;
 
@@ -449,9 +449,9 @@ void put_row(fb_data *p, int step, const uint8_t *yr, const uint8_t *cbr,
     {
         int l = yr[x >> yu];
         int32_t cb = cb_tab[cbr[x >> cbu]], cr = cr_tab[crr[x >> cru]];
-        *p = FB_RGBPACK(clamp8(l + (int16_t)cr),
-                        clamp8(l + (((cb >> 16) + (cr >> 16)) >> 8)),
-                        clamp8(l + (int16_t)cb));
+        put_pixel(p, FB_RGBPACK(CLIP8(l + (int16_t)cr, 0),
+                                CLIP8(l + (((cb >> 16) + (cr >> 16)) >> 8), 0),
+                                CLIP8(l + (int16_t)cb, 0)), line);
     }
 }
 
@@ -472,8 +472,9 @@ static void NO_INLINE put_mcu(const struct video_target *t, int x0, int y0,
             for (int x = xa - x0; x < xb - x0; x++, p += t->dx)
             {
                 int l = yr[x >> comps[0].ux];
-                *p = FB_RGBPACK(l, l, l);
+                put_pixel(p, FB_RGBPACK(l, l, l), t->pair);
             }
+            video_put_row(xa - t->crop_x, y - t->crop_y, xb - xa);
             continue;
         }
         const uint8_t *cbr = comps[1].plane + (my >> comps[1].uy) * comps[1].stride;
@@ -481,11 +482,15 @@ static void NO_INLINE put_mcu(const struct video_target *t, int x0, int y0,
         int yu = comps[0].ux, cbu = comps[1].ux, cru = comps[2].ux;
         /* 4:4:4 (and scaled 4:2:x), 4:2:x, then anything else */
         if (yu == 0 && cbu == 0 && cru == 0)
-            put_row(p, t->dx, yr, cbr, crr, xa - x0, xb - x0, 0, 0, 0);
+            put_row(p, t->dx, yr, cbr, crr, xa - x0, xb - x0, 0, 0, 0, t->pair);
+        else if (yu == 0 && cbu == 1 && cru == 1 && t->pair)
+            put_row(p, t->dx, yr, cbr, crr, xa - x0, xb - x0, 0, 1, 1, t->pair);
         else if (yu == 0 && cbu == 1 && cru == 1)
-            put_row(p, t->dx, yr, cbr, crr, xa - x0, xb - x0, 0, 1, 1);
+            put_row(p, t->dx, yr, cbr, crr, xa - x0, xb - x0, 0, 1, 1, 0);
         else
-            put_row(p, t->dx, yr, cbr, crr, xa - x0, xb - x0, yu, cbu, cru);
+            put_row(p, t->dx, yr, cbr, crr, xa - x0, xb - x0, yu, cbu, cru,
+                    t->pair);
+        video_put_row(xa - t->crop_x, y - t->crop_y, xb - xa);
     }
 }
 
@@ -504,10 +509,10 @@ static void restart(void)
         comps[i].pred = 0;
 }
 
-static bool decode_scan(const struct video_target *t)
+static bool decode_scan(const struct video_target *target)
 {
     int hmax = 1, vmax = 1;
-    int shift = t->shift;
+    int shift = target->shift;
     int32_t coef[64];
 
     for (int i = 0; i < ncomps; i++)
@@ -519,20 +524,20 @@ static bool decode_scan(const struct video_target *t)
         hmax = vmax = comps[0].h = comps[0].v = 1;
     for (int i = 0; i < ncomps; i++)
     {
-        struct comp *c = &comps[i];
-        if (hmax % c->h || vmax % c->v)
+        struct comp *component = &comps[i];
+        if (hmax % component->h || vmax % component->v)
             return false;
         /* subsampled 1 or 2 times: the subsampling takes the frame's
          * scaling first (as libjpeg does), then upsampling makes up for
          * what is left */
-        int sx = hmax / c->h - 1, sy = vmax / c->v - 1;
-        c->dx = shift - MIN(shift, sx);
-        c->dy = shift - MIN(shift, sy);
-        c->ux = sx - MIN(shift, sx);
-        c->uy = sy - MIN(shift, sy);
-        c->stride = (c->h * 8) >> c->dx;
-        c->plane = tab->planes[i];
-        c->pred = 0;
+        int sub_x = hmax / component->h - 1, sub_y = vmax / component->v - 1;
+        component->dx = shift - MIN(shift, sub_x);
+        component->dy = shift - MIN(shift, sub_y);
+        component->ux = sub_x - MIN(shift, sub_x);
+        component->uy = sub_y - MIN(shift, sub_y);
+        component->stride = (component->h * 8) >> component->dx;
+        component->plane = tab->planes[i];
+        component->pred = 0;
     }
 
     int mcu_w = (hmax * 8) >> shift, mcu_h = (vmax * 8) >> shift;
@@ -544,15 +549,16 @@ static bool decode_scan(const struct video_target *t)
     bits = 0;
     at_marker = false;
     padding = 0;
-    for (int my = 0; my < mcus_y; my++)
+    for (int mcu_y = 0; mcu_y < mcus_y; mcu_y++)
     {
-        int y0 = my * mcu_h;
-        bool row_shown = y0 < t->crop_y + t->disp_h && y0 + mcu_h > t->crop_y;
-        for (int mx = 0; mx < mcus_x; mx++)
+        int y0 = mcu_y * mcu_h;
+        bool row_shown = y0 < target->crop_y + target->disp_h &&
+                         y0 + mcu_h > target->crop_y;
+        for (int mcu_x = 0; mcu_x < mcus_x; mcu_x++)
         {
-            int x0 = mx * mcu_w;
-            bool shown = row_shown &&
-                x0 < t->crop_x + t->disp_w && x0 + mcu_w > t->crop_x;
+            int x0 = mcu_x * mcu_w;
+            bool shown = row_shown && x0 < target->crop_x + target->disp_w &&
+                         x0 + mcu_w > target->crop_x;
             if (restart_interval)
             {
                 if (left == 0)
@@ -564,183 +570,197 @@ static bool decode_scan(const struct video_target *t)
             }
             for (int i = 0; i < ncomps; i++)
             {
-                struct comp *c = &comps[i];
-                for (int by = 0; by < c->v; by++)
-                    for (int bx = 0; bx < c->h; bx++)
+                struct comp *component = &comps[i];
+                for (int block_y = 0; block_y < component->v; block_y++)
+                    for (int block_x = 0; block_x < component->h; block_x++)
                     {
                         rb->memset(coef, 0, sizeof(coef));
-                        int ac = decode_block(c, coef);
+                        int ac = decode_block(component, coef);
                         if (ac < 0)
                             return false;
                         if (shown)
-                            put_block(coef, ac, c->dx, c->dy,
-                                      c->plane + by * (8 >> c->dy) * c->stride +
-                                      bx * (8 >> c->dx),
-                                      c->stride);
+                            put_block(coef, ac, component->dx, component->dy,
+                                      component->plane +
+                                      block_y * (8 >> component->dy) *
+                                      component->stride +
+                                      block_x * (8 >> component->dx),
+                                      component->stride);
                     }
             }
             if (shown)
-                put_mcu(t, x0, y0, mcu_w, mcu_h);
+                put_mcu(target, x0, y0, mcu_w, mcu_h);
             /* the data ran out (the reader looks 4 bytes ahead at most):
              * a cut frame, or a header with a huge size */
             if (padding > 8)
                 return false;
         }
-        if (y0 + mcu_h >= t->crop_y + t->disp_h)
+        if (y0 + mcu_h >= target->crop_y + target->disp_h)
             break;      /* the rest is cropped off */
         rb->yield();
     }
     return true;
 }
 
-static inline unsigned be16(const uint8_t *p)
+static inline unsigned be16(const uint8_t *data)
 {
-    return (p[0] << 8) | p[1];
+    return (data[0] << 8) | data[1];
 }
 
-static bool read_dht(const uint8_t *p, const uint8_t *end)
+static bool read_dht(const uint8_t *data, const uint8_t *end)
 {
-    while (p + 17 <= end)
+    while (data + 17 <= end)
     {
-        int tc = p[0] >> 4, th = p[0] & 15;
-        int n = 0;
+        int kind = data[0] >> 4, id = data[0] & 15;
+        int symbols = 0;
         for (int i = 1; i <= 16; i++)
-            n += p[i];
-        if (tc > 1 || th > 1 || n > 256 || p + 17 + n > end ||
-            !huff_build(&tab->huff[tc][th], p + 1, p + 17))
+            symbols += data[i];
+        if (kind > 1 || id > 1 || symbols > 256 || data + 17 + symbols > end ||
+            !huff_build(&tab->huff[kind][id], data + 1, data + 17))
             return false;
-        huff_set[tc][th] = true;
-        p += 17 + n;
+        huff_set[kind][id] = true;
+        data += 17 + symbols;
     }
     return true;
 }
 
-static bool read_dqt(const uint8_t *p, const uint8_t *end)
+static bool read_dqt(const uint8_t *data, const uint8_t *end)
 {
-    while (p < end)
+    while (data < end)
     {
-        int pq = p[0] >> 4, tq = p[0] & 15;
-        int len = pq ? 128 : 64;
-        if (tq > 3 || p + 1 + len > end)
+        int wide = data[0] >> 4, id = data[0] & 15;
+        int len = wide ? 128 : 64;
+        if (id > 3 || data + 1 + len > end)
             return false;
-        bool changed = !qt_set[tq];
+        bool changed = !qt_set[id];
         for (int k = 0; k < 64; k++)
         {
-            unsigned v = pq ? be16(p + 1 + 2 * k) : p[1 + k];
-            changed |= v != tab->qt_raw[tq][k];
-            tab->qt_raw[tq][k] = v;
+            unsigned value = wide ? be16(data + 1 + 2 * k) : data[1 + k];
+            changed |= value != tab->qt_raw[id][k];
+            tab->qt_raw[id][k] = value;
         }
         if (changed)
-            set_qt(tq);
-        qt_set[tq] = true;
-        p += 1 + len;
+            set_qt(id);
+        qt_set[id] = true;
+        data += 1 + len;
+    }
+    return true;
+}
+
+/* The frame header: the picture's size, its components */
+static bool read_sof(const uint8_t *segment, unsigned len)
+{
+    if (len < 8 || segment[0] != 8)
+        return false;
+    height = be16(segment + 1);
+    width = be16(segment + 3);
+    ncomps = segment[5];
+    if ((ncomps != 1 && ncomps != 3) || len < 8u + 3 * ncomps ||
+        !width || !height)
+        return false;
+    for (int i = 0; i < ncomps; i++)
+    {
+        const uint8_t *fields = segment + 6 + 3 * i;
+        comps[i].id = fields[0];
+        comps[i].h = fields[1] >> 4;
+        comps[i].v = fields[1] & 15;
+        comps[i].tq = fields[2] & 3;
+        if (comps[i].h < 1 || comps[i].h > 2 ||
+            comps[i].v < 1 || comps[i].v > 2)
+            return false;
+    }
+    return true;
+}
+
+/* The scan header: the components' Huffman tables. One scan with every
+ * component (no non-interleaved ones). */
+static bool read_sos(const uint8_t *segment, unsigned len)
+{
+    if (len < 6 || segment[0] != ncomps || len < 6u + 2 * ncomps)
+        return false;
+    for (int i = 0; i < ncomps; i++)
+    {
+        const uint8_t *fields = segment + 1 + 2 * i;
+        struct comp *component = &comps[i];
+        int dc = fields[1] >> 4, ac = fields[1] & 15;
+        if (fields[0] != component->id || !qt_set[component->tq] ||
+            dc > 1 || ac > 1)
+            return false;
+        /* no DHT: the standard tables */
+        if (!huff_set[0][dc] && !huff_build(&tab->huff[0][dc],
+                                            std_dc_bits[dc], std_dc_vals))
+            return false;
+        if (!huff_set[1][ac] && !huff_build(&tab->huff[1][ac],
+                                            std_ac_bits[ac], std_ac_vals[ac]))
+            return false;
+        component->dc = &tab->huff[0][dc];
+        component->ac = &tab->huff[1][ac];
     }
     return true;
 }
 
 bool mjpeg_decode(const uint8_t *data, uint32_t size, video_layout_fn *layout)
 {
-    const uint8_t *p = data, *end = data + size;
-    const struct video_target *t = NULL;
+    const uint8_t *next = data, *end = data + size;
+    const struct video_target *target = NULL;
 
-    if (size < 4 || p[0] != 0xff || p[1] != 0xd8)
+    if (size < 4 || next[0] != 0xff || next[1] != 0xd8)
         return false;
-    p += 2;
+    next += 2;
     rb->memset(huff_set, 0, sizeof(huff_set));
     restart_interval = 0;
     ncomps = 0;
 
-    while (p + 4 <= end)
+    while (next + 4 <= end)
     {
-        if (p[0] != 0xff)
+        int marker = next[1];
+        /* no marker, or one without a segment */
+        if (next[0] != 0xff || marker == 0xff || marker == 0x01 ||
+            (marker >= 0xd0 && marker <= 0xd7))
         {
-            p++;
+            next++;
             continue;
         }
-        int m = p[1];
-        if (m == 0xff || m == 0x01 || (m >= 0xd0 && m <= 0xd7))
-        {
-            p++;
-            continue;
-        }
-        if (m == 0xd9)
+        if (marker == 0xd9)
             break;
-        unsigned len = be16(p + 2);
-        const uint8_t *seg = p + 4, *seg_end = p + 2 + len;
-        if (len < 2 || seg_end > end)
+        unsigned len = be16(next + 2);
+        const uint8_t *segment = next + 4, *segment_end = next + 2 + len;
+        if (len < 2 || segment_end > end)
             return false;
 
-        switch (m)
+        switch (marker)
         {
         case 0xc0:      /* baseline */
         case 0xc1:      /* extended sequential, Huffman */
-            if (len < 8 || seg[0] != 8)
+            if (!read_sof(segment, len))
                 return false;
-            height = be16(seg + 1);
-            width = be16(seg + 3);
-            ncomps = seg[5];
-            if ((ncomps != 1 && ncomps != 3) || len < 8u + 3 * ncomps ||
-                !width || !height)
-                return false;
-            for (int i = 0; i < ncomps; i++)
-            {
-                const uint8_t *s = seg + 6 + 3 * i;
-                comps[i].id = s[0];
-                comps[i].h = s[1] >> 4;
-                comps[i].v = s[1] & 15;
-                comps[i].tq = s[2] & 3;
-                if (comps[i].h < 1 || comps[i].h > 2 ||
-                    comps[i].v < 1 || comps[i].v > 2)
-                    return false;
-            }
-            t = layout(width, height);
-            if (!t)
+            target = layout(width, height);
+            if (!target)
                 return false;
             break;
         case 0xc4:
-            if (!read_dht(seg, seg_end))
+            if (!read_dht(segment, segment_end))
                 return false;
             break;
         case 0xdb:
-            if (!read_dqt(seg, seg_end))
+            if (!read_dqt(segment, segment_end))
                 return false;
             break;
         case 0xdd:
             if (len >= 4)
-                restart_interval = be16(seg);
+                restart_interval = be16(segment);
             break;
         case 0xda:
-        {
-            /* one scan with every component (no non-interleaved ones) */
-            if (!t || len < 6 || seg[0] != ncomps || len < 6u + 2 * ncomps)
+            if (!target || !read_sos(segment, len))
                 return false;
-            for (int i = 0; i < ncomps; i++)
-            {
-                const uint8_t *s = seg + 1 + 2 * i;
-                struct comp *c = &comps[i];
-                int td = s[1] >> 4, ta = s[1] & 15;
-                if (s[0] != c->id || !qt_set[c->tq] || td > 1 || ta > 1)
-                    return false;
-                /* no DHT: the standard tables */
-                if (!huff_set[0][td] &&
-                    !huff_build(&tab->huff[0][td], std_dc_bits[td], std_dc_vals))
-                    return false;
-                if (!huff_set[1][ta] &&
-                    !huff_build(&tab->huff[1][ta], std_ac_bits[ta], std_ac_vals[ta]))
-                    return false;
-                c->dc = &tab->huff[0][td];
-                c->ac = &tab->huff[1][ta];
-            }
-            src = seg_end;
+            src = segment_end;
             src_end = end;
-            return decode_scan(t);
-        }
+            return decode_scan(target);
         default:
-            if ((m & 0xf0) == 0xc0 && m != 0xc8 && m != 0xcc)
+            if ((marker & 0xf0) == 0xc0 && marker != 0xc8 && marker != 0xcc)
                 return false;   /* progressive, lossless, arithmetic */
             break;
         }
-        p = seg_end;
+        next = segment_end;
     }
     return false;
 }

@@ -16,9 +16,9 @@ static const char *const help[] = {
     "of Super Mario Kart. Made for the Unofficial Arduboy game jam of "
     "September 2018.", "",
     "Left/Right: steer.", "",
-    "Select: accelerate / start (B).", "",
-    "Select + Down: A button.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: accelerate / start (B).", "B: accelerate / start."), "",
+    AB_HELP("Select + Down: A button.", ""), "",
+    AB_HELP_MENU,
     NULL
 };
 

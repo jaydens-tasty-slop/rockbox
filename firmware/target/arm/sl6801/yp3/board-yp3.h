@@ -15,13 +15,18 @@
  *    its key ladder are its own (F-0324 to F-0326). No unit has run Rockbox
  *    yet. Only the flash names it: the installer's flag or its stock build,
  *    never a measurement.
- * One image runs on all of them: the panel driver detects the board before
- * its first start (lcd-yp3.c), before anything else asks. -DYP3_VARIANT_S or
- * -DYP3_VARIANT_A fixes the board at build time instead (bring-up), and
- * keeps only that board's code and tables. */
+ *  - YP3-T28M: 240x320 touch panel; Power, Vol+ and Vol- keys; no power
+ *    switch.
+ * One image runs on the first four: the panel driver detects the board
+ * before its first start (lcd-yp3.c), before anything else asks.
+ * -DYP3_VARIANT_S or -DYP3_VARIANT_A fixes the board at build time instead
+ * (bring-up), and keeps only that board's code and tables. The T28M has
+ * its own build (configure's yp3t28m; YP3_VARIANT_T28M): its LCD size and
+ * memory layout differ. */
 #ifndef BOARD_YP3_H
 #define BOARD_YP3_H
 
+#include "board-flag-yp3.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -32,21 +37,46 @@ enum yp3_board {
     YP3_BOARD_YP3V,
     YP3_BOARD_YP3C,
     YP3_BOARD_YP3A2,
+    YP3_BOARD_T28M,
 };
+
+#ifndef SIMULATOR
+/* The stock firmware's length in the partition table at flash 0xd000, which
+ * Rockbox never writes (from stock firmware: "FIRM", 0xe000, the length),
+ * or 0 without that entry. It names the stock last installed. */
+static inline uint32_t yp3_stock_firm_len(void)
+{
+    const volatile uint32_t *entry = (const volatile uint32_t *)0xc0d010u;  /* XIP */
+    return entry[0] == 0x4d524946u && entry[1] == 0xe000u ? entry[2] : 0;
+}
+#endif
 
 /* yp3_board_is_known(): whether a known stock build names the board (not
  * a pick or a measurement, which may be wrong) and its cell is no unknown
  * one; only then does it charge at its own current. */
-#if defined(YP3_VARIANT_A) || defined(YP3_VARIANT_S)
+#if defined(YP3_VARIANT_A) || defined(YP3_VARIANT_S) || \
+    defined(YP3_VARIANT_T28M)
 static inline enum yp3_board yp3_board(void)
 {
-#if defined(YP3_VARIANT_A)
+#if defined(YP3_VARIANT_T28M)
+    return YP3_BOARD_T28M;
+#elif defined(YP3_VARIANT_A)
     return YP3_BOARD_YP3A;
 #else
     return YP3_BOARD_YP3S;
 #endif
 }
+#ifdef YP3_VARIANT_T28M
+/* The YP3-T24M can be taken for this board and run its image: its stock
+ * charges at 200 mA. Only the T28M's own stock length says it is one. */
+#define STOCK_FIRM_LEN_T28M 0x1c7450u
+static inline bool yp3_board_is_known(void)
+{
+    return yp3_stock_firm_len() == STOCK_FIRM_LEN_T28M;
+}
+#else
 static inline bool yp3_board_is_known(void) { return true; }
+#endif
 #elif defined(SIMULATOR)
 static inline enum yp3_board yp3_board(void)
 {
@@ -77,21 +107,25 @@ enum yp3_board_source {
     YP3_SOURCE_BOOT,        /* the YP3-V's boot loader */
     YP3_SOURCE_MEASURED,    /* the key ladder and the panel's TE */
 };
-struct yp3_board_flag {
-    const char *ignored;    /* NULL: in use; else why not ("none": no flag) */
-    unsigned version;
-    unsigned how;           /* 1 stock build, 2 key test, 3 app pick, 4 CLI */
-    uint32_t firm_len;      /* the table's FIRM length when written */
-    char id[17];
-};
 struct yp3_board_info {
     enum yp3_board_source source;
     int listed;             /* the board the list names for the table, or -1 */
     uint32_t table_len;     /* the table's FIRM length, 0 without one */
-    struct yp3_board_flag flag;
+    struct board_flag flag;
 };
 void yp3_board_info(struct yp3_board_info *info);
 #endif
+
+static inline const char *yp3_board_name(enum yp3_board board)
+{
+    static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V",
+        "YP3-C", "YP3-A2",
+#ifdef YP3_VARIANT_T28M
+        "YP3-T28M"
+#endif
+    };
+    return names[board];
+}
 
 /* The charge current the board gets, mA (power-yp3.c). */
 unsigned yp3_charge_current_ma(void);

@@ -15,8 +15,8 @@ static const char *const help[] = {
     "A tiny 3D flight simulator demo: fly over textured terrain.", "",
     "Up / Down: pitch.", "",
     "Left / Right: roll.", "",
-    "Select: cycle the draw method (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: cycle the draw method (B).", "B: cycle the draw method."), "",
+    AB_HELP_MENU,
     NULL
 };
 

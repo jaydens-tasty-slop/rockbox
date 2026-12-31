@@ -4,6 +4,7 @@
 #include <gui/gui.h>
 #include <input/input.h>
 #include <stdlib.h>
+#include "flipper_game.h"
 
 // Define screen dimensions
 #define SCREEN_WIDTH 128
@@ -71,8 +72,8 @@ static void app_draw_callback(Canvas* canvas, void* ctx) {
     canvas_set_bitmap_mode(canvas, true);
     canvas_draw_xbm(canvas, player_x, player_y, PLAYER_WIDTH, PLAYER_HEIGHT, player_bitmap);
 
-    // Draw enemies
-    for (int i = 0; i < enemy_count; ++i) {
+    // Draw enemies (Rockbox: not over the message of a game that ended)
+    for (int i = 0; i < enemy_count && player_lives > 0; ++i) {
         canvas_set_bitmap_mode(canvas, true);
         canvas_draw_xbm(canvas, enemy_x[i], enemy_y[i], 9, 8, enemy_bitmap);  
         canvas_set_bitmap_mode(canvas, false);
@@ -114,6 +115,7 @@ static void app_draw_callback(Canvas* canvas, void* ctx) {
     // Draw game over message if necessary
     if (player_lives <= 0) {
         canvas_draw_str(canvas, 30, 30, "Game Over");
+        canvas_draw_str(canvas, 30, 40, FLIPPER_HELP("OK: play again", "A: play again")); /* Rockbox */
     }
 }
 
@@ -175,23 +177,9 @@ void check_shield_powerup() {
     }
 }
 
-int32_t flight_assault(void* p) {
-    UNUSED(p);
-    FuriMessageQueue* event_queue = furi_message_queue_alloc(8, sizeof(InputEvent));
-
-    ViewPort* view_port = view_port_alloc();
-    view_port_draw_callback_set(view_port, app_draw_callback, view_port);
-    view_port_input_callback_set(view_port, app_input_callback, event_queue);
-
-    Gui* gui = furi_record_open(RECORD_GUI);
-    gui_add_view_port(gui, view_port, GuiLayerFullscreen);
-
-    InputEvent event;
-    srand(furi_get_tick());
-
-    /* Rockbox: the game state is static; reset it so the game can be
-     * started again after it ended. */
-    running = true;
+/* Rockbox: the game state is static; reset it so the game can be started
+ * again after it ended. */
+static void new_game(void) {
     player_x = 16;
     player_y = SCREEN_HEIGHT / 2 - PLAYER_HEIGHT / 2;
     player_lives = MAX_LIVES;
@@ -208,9 +196,38 @@ int32_t flight_assault(void* p) {
         enemy_y[i] = rand() % (SCREEN_HEIGHT - 6);
         enemy_speed[i] = rand() % 1 + 1; 
     }
+}
+
+int32_t flight_assault(void* p) {
+    UNUSED(p);
+    FuriMessageQueue* event_queue = furi_message_queue_alloc(8, sizeof(InputEvent));
+
+    ViewPort* view_port = view_port_alloc();
+    view_port_draw_callback_set(view_port, app_draw_callback, view_port);
+    view_port_input_callback_set(view_port, app_input_callback, event_queue);
+
+    Gui* gui = furi_record_open(RECORD_GUI);
+    gui_add_view_port(gui, view_port, GuiLayerFullscreen);
+
+    InputEvent event;
+    srand(furi_get_tick());
+
+    running = true;
+    new_game();
+    uint32_t over_since = 0;
 
     while (running) {
         FuriStatus status = furi_message_queue_get(event_queue, &event, 50);
+        if (player_lives <= 0) {
+            /* Rockbox: the score stays until OK starts a new game. Not in the
+             * first moment: it may be a shot that came too late. */
+            if (status == FuriStatusOk && event.type == InputTypePress &&
+                event.key == InputKeyOk && furi_get_tick() - over_since > 700) {
+                new_game();
+            }
+            view_port_update(view_port);
+            continue;
+        }
         if (status == FuriStatusOk) {
             if (event.type == InputTypePress || event.type == InputTypeRepeat) {
                 if (event.key == InputKeyUp && player_y > 0) player_y -= PLAYER_SPEED;
@@ -266,7 +283,7 @@ int32_t flight_assault(void* p) {
                 } else {
                     player_lives--;
                     if (player_lives <= 0) {
-                        running = false;
+                        over_since = furi_get_tick();
                     }
                 }
                 enemy_x[i] = SCREEN_WIDTH;

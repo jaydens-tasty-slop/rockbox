@@ -225,7 +225,11 @@ void PlayerNamesState::getPlayerName(StateMachine & machine) {
 void PlayerNamesState::updatePlayerName(StateMachine & machine) {
 		
 	auto & gameStats = machine.getContext().gameStats;
-	strcpy(gameStats.players[gameStats.playerBeingEdited - 1]->name, this->name.getString());
+	auto & name = gameStats.players[gameStats.playerBeingEdited - 1]->name;
+
+	// The edited name has no terminator.
+	strncpy(name, this->name.getString(), NAME_LENGTH);
+	name[NAME_LENGTH] = 0;
 
 }
 
@@ -235,7 +239,7 @@ void PlayerNamesState::setNumberOfPlayers(StateMachine & machine, uint8_t number
 
 	if (gameStats.numberOfPlayers >= numberOfPlayers) {
 
-		gameStats.players[gameStats.numberOfPlayers]->setIcon(0);
+		gameStats.players[gameStats.numberOfPlayers - 1]->setIcon(0);
 
 	}
 

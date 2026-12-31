@@ -17,6 +17,7 @@ static bool acquire(unsigned int bit, unsigned int blockers)
     return true;
 }
 
+#ifdef HAVE_SHARED_CODEC_PLUGIN_BUFFER
 unsigned int module_arena_state(void)
 {
     return __atomic_load_n(&state, __ATOMIC_ACQUIRE);
@@ -48,6 +49,7 @@ void module_arena_release_plugin(void)
 {
     __atomic_fetch_and(&state, ~(PLUGIN | PLUGIN_PENDING), __ATOMIC_RELEASE);
 }
+#endif
 #ifdef TARGET_ARENA_PCM_SIZE
 bool module_arena_acquire_ring(void)
 {

@@ -23,7 +23,12 @@
  *
  * CONTROLLER SLEEP is not implemented (status bits 2/12, register
  * 0x40020030). The scheduler always runs from the spare NVIC line while the
- * controller is up; this is simpler and fine for an always-on A2DP source. */
+ * controller is up; this is simpler and fine for an always-on A2DP source.
+ *
+ * Addresses are the SL6801 ROM's; on the SL6806 they map by class
+ * (bt-yp3.h). Names used directly (REG(), pointers) map in their define;
+ * hook slots (HOOK_*, KE_EVT_CB(), the hook tables) and the slot stores
+ * W8/W16/W32 take SL6801 addresses and map them when written. */
 
 #include "config.h"
 #include "system.h"
@@ -38,12 +43,13 @@
 #include "panic.h"
 #include "crc32.h"
 #include "sdmmc.h"
+#include <stdlib.h>
 #include <string.h>
 #ifdef YP3_DEV
 #include <stdio.h>
 #endif
 
-#define SLOT(a)  REG(a)
+#define SLOT(a)  REG(BT_RAM_Z(a))   /* hook slot, SL6801 address */
 
 /* ======================================================================
  * ROM kernel ABI (Thumb; call via pointer with bit0 set). Typedef names give
@@ -91,15 +97,17 @@ typedef uint16_t (*rom_h_u)(uint32_t);
 /* Kernel env. The task table holds a u8 count, then one 8-byte entry per
  * task: u8 type at +0, descriptor pointer at +4. Each co_list is {head,
  * tail}. */
-#define KE_ENV            0x0080415c   /* task table */
+#define KE_ENV            BT_RAM_Z(0x0080415c)   /* task table */
 #define KE_ENV_TASK_TYPE(i) (KE_ENV + 4 + 8 * (i))
 #define KE_ENV_TASK_DESC(i) (KE_ENV + 8 + 8 * (i))
-#define KE_MSG_QUEUE      0x008041b4   /* co_list: ke_msg_send target */
-#define KE_MSG_SAVED_LIST 0x008041bc   /* co_list for KE_MSG_SAVED */
-#define KE_EVT_FIELD      0x008041e4   /* u32 pending event bitfield */
-#define KE_EVT_CB(bit)    (0x008041e8 + 4 * (bit))  /* per-bit callback */
-/* Hook slots. The ROM's kernel API functions are trampolines that jump
- * through these (e.g. ke_msg_alloc 0x309ec reads HOOK_KE_MSG_ALLOC). */
+#define KE_MSG_QUEUE      BT_RAM_Z(0x008041b4)   /* co_list: ke_msg_send */
+#define KE_MSG_SAVED_LIST BT_RAM_Z(0x008041bc)   /* co_list: KE_MSG_SAVED */
+#define KE_EVT_FIELD      BT_RAM_Z(0x008041e4)   /* u32 pending event bits */
+/* Per-bit callback: a hook slot (SL6801 address, SLOT()) */
+#define KE_EVT_CB(bit)    (0x008041e8 + 4 * (bit))
+/* Hook slots, SL6801 addresses (SLOT()). The ROM's kernel API functions are
+ * trampolines that jump through these (e.g. ke_msg_alloc 0x309ec reads
+ * HOOK_KE_MSG_ALLOC). */
 #define HOOK_CRIT_ENTER   0x00803c1c
 #define HOOK_CRIT_EXIT    0x00803c20
 #define HOOK_RANDOM       0x00803c24
@@ -129,13 +137,13 @@ typedef uint16_t (*rom_h_u)(uint32_t);
 #define ROM_POOL1_ALLOC_IMPL  0x305d9  /* block from pool 1, + 4 */
 
 /* Packet pool free-list heads (see struct pool_blk). */
-#define POOL_HEAD_0       0x0080296c
+#define POOL_HEAD_0       BT_RAM_Z(0x0080296c)
 #define POOL_HEAD(n)      (POOL_HEAD_0 + 4 * (n))
 /* Link envs, one per link-manager task instance. */
 #define LINK_COUNT        7
 /* LT_ADDRs of the links we are master of, bits 1..7: ROM 0x3b9ec takes the
  * lowest free one (0 if none), 0x3ba14 frees one. */
-#define LT_ADDR_MAP       0x00802c21
+#define LT_ADDR_MAP       BT_RAM_Z(0x00802c21)
 
 /* BT core registers (0x40020000). The layout matches the
  * RivieraWaves BT core: control, interrupt control, status, ack. */
@@ -258,7 +266,8 @@ static void ICODE_ATTR ke_sched_dispatch(void)
     restore_irq(primask);
     for (int bit = KE_EVT_MAX; bit >= 0; bit--)
         if (field & (1u << bit)) {
-            void (*cb)(void) = *(void (**)(void))(uintptr_t)KE_EVT_CB(bit);
+            void (*cb)(void) =
+                *(void (**)(void))(uintptr_t)BT_RAM_Z(KE_EVT_CB(bit));
             if (cb) {
                 cb();
             } else {
@@ -646,13 +655,21 @@ static void ICODE_ATTR bt_irq_handler(void)
 }
 
 /* ======================================================================
- * Hook slots: {slot, value}. A value is one of our functions or a ROM
- * routine (ROM_HOOK, Thumb). The HCI command-interface callbacks are owned
+ * Hook slots: {slot, value}, the slot by its SL6801 address (SLOT()). A
+ * value is one of our functions or a ROM routine (ROM_HOOK, Thumb; a
+ * host-side one HOST_HOOK). The HCI command-interface callbacks are owned
  * by bt-hci (bt_hci_install_cmd_hooks).
  * ====================================================================== */
 struct hook { uint32_t slot; uintptr_t fn; };
 #define OUR_HOOK(f) ((uintptr_t)(f))
-#define ROM_HOOK(a) ((uintptr_t)(a) | 1u)
+#define ROM_HOOK(a) ((uintptr_t)BT_ROM(a) | 1u)
+#define HOST_HOOK(a) ((uintptr_t)(a) | 1u)
+/* Host-side routines the link hooks and patch_acl_drained() use (SL6806:
+ * Y4-F-0173) */
+#define ROM_HOST_290C3      BT_ROM_HOST(0x290c3, 0x1b0c7)
+#define ROM_HOST_2154D      BT_ROM_HOST(0x2154d, 0x1354d)
+#define ROM_HOST_29891      BT_ROM_HOST(0x29891, 0x1b895)
+#define ROM_HOST_215D0      BT_ROM_HOST(0x215d0, 0x135d0)
 
 static void install_hooks(const struct hook *h, size_t n)
 {
@@ -687,9 +704,11 @@ static const struct hook kernel_hooks[] = {
 
 /* Link-layer slots that take ROM routines, by slot address. */
 static const struct hook rom_link_hooks[] = {
-    { 0x008021c0, ROM_HOOK(0x290c3) }, { 0x008021c4, ROM_HOOK(0x2154d) },
+    { 0x008021c0, HOST_HOOK(ROM_HOST_290C3) },
+    { 0x008021c4, HOST_HOOK(ROM_HOST_2154D) },
     { 0x008021c8, ROM_HOOK(0x2d7c1) }, { 0x008021cc, ROM_HOOK(0x2aa6d) },
-    { 0x008021d0, ROM_HOOK(0x2b701) }, { 0x008021d4, ROM_HOOK(0x29891) },
+    { 0x008021d0, ROM_HOOK(0x2b701) },
+    { 0x008021d4, HOST_HOOK(ROM_HOST_29891) },
     { 0x008021d8, ROM_HOOK(0x336e9) }, { 0x008021ec, ROM_HOOK(0x3381d) },
     { 0x008021f0, ROM_HOOK(0x338d9) },
     { 0x00802914, ROM_HOOK(0x2e649) }, { 0x0080291c, ROM_HOOK(0x3a7ed) },
@@ -711,6 +730,7 @@ static const struct hook rom_link_hooks[] = {
 typedef uint32_t (*rom_fn3)(uint32_t, uint32_t, uint32_t);
 #define ROM_CALL(addr, a, b, c) (((rom_fn3)BT_THUMB(addr))((a), (b), (c)))
 #define ROM_CALL0(addr)         ROM_CALL(addr, 0, 0, 0)
+#define HOST_CALL(addr, a, b, c) (((rom_fn3)HOST_HOOK(addr))((a), (b), (c)))
 
 /* ======================================================================
  * Link-controller hooks (F-0094..F-0110, F-0129). CS(ld) is a link's
@@ -723,9 +743,9 @@ typedef uint32_t (*rom_fn7)(uint32_t, uint32_t, uint32_t, uint32_t,
     (((rom_fn7)BT_THUMB(addr))((a), (b), (c), (d), (e), (f), (g)))
 
 #define CS(ld)              (BT_EM_CS_BASE + (ld) * 0x5cu)
-#define LE(i)               (0x00801384u + (i) * LE_BYTES)
+#define LE(i)               (BT_RAM_Z(0x00801384u) + (i) * LE_BYTES)
 #define LE_BYTES            0x208u
-#define LD                  0x0080296cu
+#define LD                  BT_RAM_Z(0x0080296cu)
 #define LD_COUNT            10          /* link drivers (ROM link-init loop) */
 #define LD_STATE(ld)        (LD + 0x14 + 4 * (ld))  /* u32 */
 #define LD_ROLE(ld)         (LD + 0x110 + (ld))     /* 0 master, 1 slave */
@@ -733,8 +753,16 @@ typedef uint32_t (*rom_fn7)(uint32_t, uint32_t, uint32_t, uint32_t,
 #define LD_STATE_MASK       0x3f00000u
 #define LD_STATE_PRE_FHS    0x0400000u
 #define LD_STATE_FHS        0x1000000u
-#define TX_POWER_DEFAULT    0x00802cf0u /* u8, set-up writes 0x12 */
+#define TX_POWER_DEFAULT    BT_RAM_Z(0x00802cf0u) /* u8, set-up: 0x12 */
+#ifdef YP3_DEV
+/* "bt ctrl txmax N": a weak link for the bench, whatever the peer asks for */
+static uint8_t tx_power_max = 0x13;
+#define TX_POWER_MAX        tx_power_max
+#define TX_POWER_SETUP      MIN(REG8(TX_POWER_DEFAULT), tx_power_max)
+#else
 #define TX_POWER_MAX        0x13
+#define TX_POWER_SETUP      REG8(TX_POWER_DEFAULT)
+#endif
 #define TX_POWER_FLOOR      2
 #define CS_FORMAT           0x0a
 #define CS_AFH              0x0d        /* bit 6: the link hops with AFH */
@@ -744,20 +772,19 @@ typedef uint32_t (*rom_fn7)(uint32_t, uint32_t, uint32_t, uint32_t,
 /* +0x4d reads 0xff in nearly every packet slot near or far: not a valid
  * RSSI at hook time (F-0215); no valid RSSI location is known yet */
 #define CS_RSSI             0x4d
-#define PEER_FLOW(ld)       (0x008031f9u + (ld))
-#define ACL_TX_ON(ld)       (0x008031f0u + (ld))
-#define AFH_COUNT_A         0x008026a8u /* u32[79] good samples */
-#define AFH_COUNT_B         0x00802568u
+#define PEER_FLOW(ld)       (BT_RAM_Z(0x008031f9u) + (ld))
+#define ACL_TX_ON(ld)       (BT_RAM_Z(0x008031f0u) + (ld))
+#define AFH_COUNT_A         BT_RAM_Z(0x008026a8u) /* u32[79] good samples */
+#define AFH_COUNT_B         BT_RAM_Z(0x00802568u)
 #define AFH_CHANNELS        79
-#define AFH_STATE(ld)       (0x00802224u + (ld))
+#define AFH_STATE(ld)       (BT_RAM_Z(0x00802224u) + (ld))
 #define FLOW_LIMIT_US       200000u     /* our choice (F-0108) */
-#define US_COUNTER          0x40082104u
 
 /* CS TX set-up (F-0097): format bits 7:2, TX power index, timing bits 30:27 */
 static inline void cs_tx_setup(uint32_t cs, uint8_t format)
 {
     REG8(cs + CS_FORMAT) = (REG8(cs + CS_FORMAT) & 3) | format;
-    REG8(cs + CS_TX_POWER) = REG8(TX_POWER_DEFAULT);
+    REG8(cs + CS_TX_POWER) = TX_POWER_SETUP;
     REG(cs + CS_TIMING) = (REG(cs + CS_TIMING) & ~0x78000000u) |
                             0x10000000u;
 }
@@ -765,7 +792,7 @@ static void ICODE_ATTR cs_tx_40(uint32_t cs) { cs_tx_setup(cs, 0x40); }
 static void ICODE_ATTR cs_tx_58(uint32_t cs) { cs_tx_setup(cs, 0x58); }
 static void ICODE_ATTR cs_tx_power(uint32_t cs)
 {
-    REG8(cs + CS_TX_POWER) = REG8(TX_POWER_DEFAULT);
+    REG8(cs + CS_TX_POWER) = TX_POWER_SETUP;
 }
 
 /* Role switch in progress (F-0107): set at the switch FHS, used once by
@@ -831,7 +858,7 @@ static void ICODE_ATTR rx_slot_hook(uint32_t cs, uint32_t ld)
     /* A STOP from a peer that sends few payloads would hold the link
      * silent: release it after FLOW_LIMIT_US; baseband ARQ still holds
      * back what the peer does not take. */
-    uint32_t now = REG(US_COUNTER) | 1;
+    uint32_t now = REG(SL6801_COUNTER_LO) | 1;
     if (REG8(PEER_FLOW(ld))) {
         flow_zero_since[ld] = 0;
     } else if (!flow_zero_since[ld]) {
@@ -970,7 +997,7 @@ static int8_t rssi_dbm(uint8_t raw)
 }
 static uint32_t rssi_convert(uint32_t raw) { return (uint8_t)rssi_dbm(raw); }
 
-#define RF_API_OFFSET       0x00803c12u /* u16 slot offset */
+#define RF_API_OFFSET       BT_RAM_Z(0x00803c12u) /* u16 slot offset */
 #define RF_API_OFFSET_VALUE 0x14
 
 /* LMP TX (slot 0x80295c): ROM 0x366e8, counted and traced in dev builds */
@@ -1021,9 +1048,10 @@ static const struct hook board_link_hooks[] = {
 /* ---- Message-handler patches (F-0104..F-0106): the dispatcher runs ours
  * in place of a ROM handler it resolved ---- */
 #define LM_STATE(task)      ((uint8_t)ROM_CALL(0x309b0, (task), 0, 0))
-#define ROM_AUTH_REQ        0x201c5
-#define ROM_PREFERRED_RATE  0x25439
-#define ROM_ACL_DRAINED     0x2290d
+/* Host-side handlers: SL6806 addresses Y4-F-0167 */
+#define ROM_AUTH_REQ        BT_ROM_HOST(0x201c5, 0x121c5)
+#define ROM_PREFERRED_RATE  BT_ROM_HOST(0x25439, 0x17e65)
+#define ROM_ACL_DRAINED     BT_ROM_HOST(0x2290d, 0x14d3d)
 #define ROM_HANDLER(a)      ((ke_msg_func)(uintptr_t)(a))
 
 /* Authentication started in state 0x59 drops the EDR-table answers: wait */
@@ -1050,7 +1078,7 @@ static int patch_acl_drained(uint16_t id, void *p, uint16_t dest,
     if (LM_STATE(dest) == 0x8a && REG8(LE(i) + 0x3d) == 1) {
         REG8(LE(i) + 0x41) = ((uint8_t *)p)[0];
         ROM_CALL(0x2ab44, dest, 0, 0);
-        ROM_CALL(0x215d0, i, 0, 0);
+        HOST_CALL(ROM_HOST_215D0, i, 0, 0);
         ROM_CALL(0x3092c, dest, 0x39, 0);
         return KE_MSG_CONSUMED;
     }
@@ -1071,7 +1099,8 @@ static ke_msg_func link_patch(ke_msg_func h)
 static void link_hooks_install(void)
 {
     INSTALL_HOOKS(board_link_hooks);
-    REG8(0x00803c0d) = REG8(0x00803c0e) = REG8(0x00803c0f) = 0;
+    REG8(BT_RAM_Z(0x00803c0d)) = REG8(BT_RAM_Z(0x00803c0e)) =
+        REG8(BT_RAM_Z(0x00803c0f)) = 0;
     REG16(RF_API_OFFSET) = RF_API_OFFSET_VALUE;
     role_switching = false;
     memset(flow_zero_since, 0, sizeof flow_zero_since);
@@ -1121,6 +1150,10 @@ static void program_bdaddr(void)
                 "%02x:%02x:%02x:%02x:%02x:%02x",
                 a[5], a[4], a[3], a[2], a[1], a[0]);
     }
+#if SL6801_CHIP == 6806
+    dev_log("bt ctrl: address %02x:%02x:%02x:%02x:%02x:%02x",
+            a[5], a[4], a[3], a[2], a[1], a[0]);
+#endif
     struct { uint32_t lo; uint16_t hi; } bd;
     bd.lo = a[0] | (a[1] << 8) | (a[2] << 16) | ((uint32_t)a[3] << 24);
     bd.hi = a[4] | (a[5] << 8);
@@ -1147,13 +1180,13 @@ static void em_header_fill(void)
 #define ROM_LINK_INIT      0x3a42c  /* per-link loop: needed (F-0121) */
 #define ROM_MEM_ALLOC      0x3062c
 #define ROM_FREE           0x3deb0
-#define KE_TIMER_QUEUE     0x008041c4
+#define KE_TIMER_QUEUE     BT_RAM_Z(0x008041c4)
 #define KE_ENV_BYTES       0x4c
-#define DESC_LM            0x008005f8
-#define DESC_LC            0x00800660
-#define DESC_LINK          0x00800608
-#define LM_TX_PTRS         0x008021dcu
-#define LM_TX_PTRS_END     0x008021ecu
+#define DESC_LM            BT_RAM_I(0x008005f8)
+#define DESC_LC            BT_RAM_I(0x00800660)
+#define DESC_LINK          BT_RAM_I(0x00800608)
+#define LM_TX_PTRS         BT_RAM_Z(0x008021dcu)
+#define LM_TX_PTRS_END     BT_RAM_Z(0x008021ecu)
 #define EM_WIN_BYTES       0xf0u
 #define EM_WIN_VALUE       0x014313a8u
 #define CORE_CTRL_CLEAR    0x01407000u
@@ -1161,16 +1194,17 @@ static void em_header_fill(void)
 #define CORE_INTCNTL_INIT  0xffff0003u
 #define CORE_1E4_INIT      0x1590u
 
-#define W8(a, v)  (REG8(a) = (uint8_t)(v))
-#define W16(a, v) (REG16(a) = (uint16_t)(v))
-#define W32(a, v) (REG(a) = (uint32_t)(v))
+/* Stores to controller RAM slots by their SL6801 address */
+#define W8(a, v)  (REG8(BT_RAM_Z(a)) = (uint8_t)(v))
+#define W16(a, v) (REG16(BT_RAM_Z(a)) = (uint16_t)(v))
+#define W32(a, v) (REG(BT_RAM_Z(a)) = (uint32_t)(v))
 
 static void zero(uint32_t addr, uint32_t len)
 {
     memset((void *)(uintptr_t)addr, 0, len);
 }
 
-/* F-0059: configuration bytes. */
+/* F-0059: configuration bytes (SL6801 addresses, as W8 takes them). */
 static const struct { uint32_t a; uint8_t v; } config_bytes[] = {
     {0x802b46, 0x1c}, {0x802b44, 100}, {0x802964, 0x32}, {0x803c17, 6},
     {0x803c16, 0x27}, {0x803c15, 0x0f}, {0x803c14, 0}, {0x802b42, 0x1e},
@@ -1184,7 +1218,7 @@ static const struct { uint32_t a; uint8_t v; } config_bytes[] = {
     {0x804208, 2},
 };
 
-/* F-0070: ranges zeroed before the set-up. */
+/* F-0070: ranges zeroed before the set-up (SL6801 addresses). */
 static const struct { uint32_t a, len; } zero_ranges[] = {
     {0x80296c, 0x1c4}, {0x802c04, 0x28}, {0x802cf4, 0x374}, {0x8030d8, 0x148},
     {0x803220, 0x6c}, {0x802b48, 0x68}, {0x802208, 0x614}, {0x802c2c, 0xc0},
@@ -1196,8 +1230,8 @@ static const struct { uint32_t a, len; } zero_ranges[] = {
 static const uint8_t local_features[8] = {
     0x7f, 0xfe, 0xcd, 0xfa, 0xdb, 0xfd, 0x7b, 0x87,
 };
-#define FILTER_A      0x00802cf4u
-#define FILTER_B      0x00802d3au
+#define FILTER_A      BT_RAM_Z(0x00802cf4u)
+#define FILTER_B      BT_RAM_Z(0x00802d3au)
 #define FILTER_BYTES  0x46u
 static const uint8_t filter_a[] = {
     0x1e, 0, 0x3c, 0, 0x1d, 0, 0x3c, 0, 0, 1,
@@ -1219,11 +1253,11 @@ static void group_a(void)
 {
     W8(0x802c1f, 0xfa);
     W8(0x802c20, 10);
-    W16(0x802b04, REG8(0x803c0d) << 7);
-    W16(0x802b06, REG8(0x803c0e) << 7);
-    W8(0x802b08, REG8(0x803c0f));
+    W16(0x802b04, REG8(BT_RAM_Z(0x803c0d)) << 7);
+    W16(0x802b06, REG8(BT_RAM_Z(0x803c0e)) << 7);
+    W8(0x802b08, REG8(BT_RAM_Z(0x803c0f)));
     W8(0x802b34, 1);
-    W16(RF_API_OFFSET, RF_API_OFFSET_VALUE);
+    REG16(RF_API_OFFSET) = RF_API_OFFSET_VALUE;
 }
 
 static void group_b(void)
@@ -1250,7 +1284,7 @@ static void group_c(void)
     W32(0x802c24, 0);
     W8(0x8031eb, 1);
     W8(0x802c1e, 0);
-    W8(LT_ADDR_MAP, 0);
+    REG8(LT_ADDR_MAP) = 0;
     W32(0x802c0c, 0);
     W32(0x802c10, 0);
 }
@@ -1262,15 +1296,15 @@ static void group_c(void)
 static void link_controller_block(void)
 {
     ROM_CALL0(ROM_LT_ADDR_FREE);
-    zero(0x8038f4, 0x220);
-    zero(0x8032f0, 0x54);
+    zero(BT_RAM_Z(0x8038f4), 0x220);
+    zero(BT_RAM_Z(0x8032f0), 0x54);
     W8(0x803b0c, 1);
     W8(0x803b0e, 1);
     W16(0x8032f6, 0x1fa0);
     W16(0x8032f8, 0);
     W8(0x803340, 5);
     W8(0x8032f4, 0);
-    zero(0x803911, 0xf8);
+    zero(BT_RAM_Z(0x803911), 0xf8);
     W8(0x803910, 0);
     W8(0x8032f0, 0);
     W8(0x8032f2, 7);
@@ -1287,7 +1321,7 @@ static void link_controller_block(void)
     W32(0x8038f4, ROM_CALL(ROM_MEM_ALLOC, 0x400, 0, 0));
     W16(0x803b02, 0x8b33);
     W8(0x803b04, 0x9e);
-    ROM_CALL(0x31464, 0x8032fa, 0, 0);
+    ROM_CALL(0x31464, BT_RAM_Z(0x8032fa), 0, 0);
     ROM_CALL0(0x38d18);
     ROM_CALL0(0x328f8);
     ROM_CALL0(0x31188);
@@ -1310,7 +1344,7 @@ static void controller_setup(void)
     /* (6) */
     ROM_CALL0(0x3d23c);     /* needed: without it the peer drops the link (F-0173) */
     for (uint32_t i = 0; i < 10; i++)
-        ROM_CALL(ROM_LINK_INIT, i, 0x802c14, 0x802beb);
+        ROM_CALL(ROM_LINK_INIT, i, BT_RAM_Z(0x802c14), BT_RAM_Z(0x802beb));
     /* (7) */
     group_b();
     /* (8) */
@@ -1325,12 +1359,12 @@ static void controller_setup(void)
     filter_fill(FILTER_A, filter_a, sizeof filter_a);
     filter_fill(FILTER_B, filter_b, sizeof filter_b);
     /* (12) */
-    memset((void *)0x802af3, 0xff, 0x10);
-    memcpy((void *)0x802c04, local_features, sizeof local_features);
+    memset((void *)BT_RAM_Z(0x802af3), 0xff, 0x10);
+    memcpy((void *)BT_RAM_Z(0x802c04), local_features, sizeof local_features);
     /* (13) */
     REG(BT_CORE_1E4) = CORE_1E4_INIT;
     REG(BT_CORE_INTCNTL) = CORE_INTCNTL_INIT;
-    REG(BT_CORE_1B0) = REG8(0x802b42) | 0x8000u;
+    REG(BT_CORE_1B0) = REG8(BT_RAM_Z(0x802b42)) | 0x8000u;
     REG(BT_CORE_118) |= 1u << 3;
     REG(BT_CORE_CTRL) = (REG(BT_CORE_CTRL) & ~CORE_CTRL_CLEAR) |
                           CORE_CTRL_SET;
@@ -1351,11 +1385,11 @@ static void controller_init(void)
     bt_ctrl_enter_critical();
     /* (1) */
     ROM_CALL0(ROM_LT_ADDR_FREE);
-    W16(RF_API_OFFSET, RF_API_OFFSET_VALUE);
+    REG16(RF_API_OFFSET) = RF_API_OFFSET_VALUE;
     bt_hci_task_desc_init();
     /* (2) */
     for (unsigned i = 0; i < ARRAYLEN(zero_ranges); i++)
-        zero(zero_ranges[i].a, zero_ranges[i].len);
+        zero(BT_RAM_Z(zero_ranges[i].a), zero_ranges[i].len);
     for (unsigned i = 0; i < ARRAYLEN(config_bytes); i++)
         W8(config_bytes[i].a, config_bytes[i].v);
     controller_setup();
@@ -1406,7 +1440,7 @@ static void controller_reset(void)
         zero(LE(i), LE_BYTES);
     }
     W8(0x802200, 0);
-    for (uint32_t a = LM_TX_PTRS; a <= 0x8021e8; a += 4)
+    for (uint32_t a = LM_TX_PTRS; a <= BT_RAM_Z(0x8021e8); a += 4)
         if (REG(a)) {
             ROM_CALL(ROM_FREE, REG(a), 0, 0);
             REG(a) = 0;
@@ -1529,13 +1563,22 @@ void bt_ctrl_yp3_dev_status(struct bt_ctrl_dev_status *out)
 }
 
 /* "bt ctrl link": per in-use link driver, RSSI, TX power, AFH and flow
- * (F-0110); "bt ctrl lmp on|off": the LMP TX trace. CRC/HEC/FEC error
+ * (F-0110); "bt ctrl lmp on|off": the LMP TX trace; "bt ctrl txmax N": the
+ * highest TX power index, 2 to 19. CRC/HEC/FEC error
  * counters are not located (F-0110). */
 static bool link_dev_cmd(char *arg)
 {
     if (!strncmp(arg, "lmp ", 4)) {
         lmp_trace = !strcmp(arg + 4, "on");
         dev_log("bt ctrl lmp trace %s", lmp_trace ? "on" : "off");
+        return true;
+    }
+    if (!strncmp(arg, "txmax ", 6)) {
+        tx_power_max = MIN(MAX(atoi(arg + 6), TX_POWER_FLOOR), 0x13);
+        for (unsigned ld = 0; ld < LINK_COUNT; ld++)
+            if (REG8(LD_ROLE(ld)) != 0xff)
+                REG8(CS(ld) + CS_TX_POWER) = tx_power_max;
+        dev_log("bt ctrl txmax %u", tx_power_max);
         return true;
     }
     if (strcmp(arg, "link"))
@@ -1555,7 +1598,7 @@ static bool link_dev_cmd(char *arg)
                 REG8(AFH_STATE(ld)));
         dev_log("  flow %u acl_tx %u queue %08lx stops %lu forced %lu",
                 REG8(PEER_FLOW(ld)), REG8(ACL_TX_ON(ld)),
-                (unsigned long)REG(0x00803038u + 4 * ld),
+                (unsigned long)REG(BT_RAM_Z(0x00803038u) + 4 * ld),
                 (unsigned long)flow_stops[ld],
                 (unsigned long)flow_forced[ld]);
         dev_log("  rx packets %lu (bit 8: %lu) none %lu suspect %lu (last %04x)",
@@ -1613,4 +1656,86 @@ bool bt_ctrl_yp3_dev(char *arg)
     }
     return true;
 }
+#endif
+
+/* ======================================================================
+ * Build-time checks. On the SL6806: the addresses Y4-F-0167 lists, against the mapping of the names above (bt-hci's and
+ * bt-sbc's by their SL6801 address); the driver does not use the others
+ * it lists (event callback set, LMP handler table and TX packer slots,
+ * ROM data image). The SBC routines carry their pair (bt-sbc-yp3.c).
+ * ====================================================================== */
+#if SL6801_CHIP == 6806
+#define FACT(x, sl6806) _Static_assert((uintptr_t)(x) == (sl6806), #x)
+/* kernel */
+FACT(BT_ROM(ROM_KE_INIT), 0x22da8);
+FACT(ROM_KE_MSG_ALLOC, 0x229f0 | 1);
+FACT(ROM_KE_MSG_SEND, 0x22a34 | 1);
+FACT(ROM_HOOK(ROM_KE_MSG_FWD_IMPL), 0x22a81);
+FACT(ROM_KE_MSG_FREE, 0x22aa2 | 1);
+FACT(ROM_KE_TASK_CREATE, 0x228a0 | 1);
+FACT(ROM_KE_STATE_SET, 0x22930 | 1);
+FACT(ROM_HOOK(ROM_KE_TIMER_HW_IMPL), 0x22b5d);
+FACT(ROM_HOOK(ROM_KE_TIMER_SET_IMPL), 0x22bfd);
+FACT(ROM_HOOK(ROM_KE_TIMER_CLR_IMPL), 0x22cad);
+FACT(ROM_HOOK(ROM_KE_TIMER_ACT_IMPL), 0x22d1d);
+FACT(ROM_HOOK(ROM_KE_TIMER_EXPIRE), 0x22b91);
+FACT(KE_ENV, 0x80407c);
+FACT(KE_MSG_QUEUE, 0x8040d4);
+FACT(KE_MSG_SAVED_LIST, 0x8040dc);
+FACT(KE_TIMER_QUEUE, 0x8040e4);
+FACT(KE_EVT_FIELD, 0x804104);
+FACT(BT_RAM_Z(HOOK_SCHED), 0x804120);
+FACT(BT_RAM_Z(HOOK_EVT_SET), 0x804124);
+/* memory */
+FACT(BT_ROM(ROM_POOL_INIT), 0x2252e);
+FACT(ROM_KE_ACL_ALLOC, 0x225bc | 1);
+FACT(BT_ROM(0x305ec), 0x225f0);                 /* ACL release, bt-hci */
+FACT(ROM_HOOK(ROM_POOL1_ALLOC_IMPL), 0x225dd);
+FACT(BT_ROM(ROM_MEM_ALLOC), 0x22630);
+FACT(BT_ROM(ROM_FREE), 0x2feb4);
+FACT(BT_ROM(ROM_LT_ADDR_FREE), 0x2265a);
+FACT(POOL_HEAD_0, 0x80288c);
+FACT(BT_HOOK(0x008009ac), 0x8009b0);            /* ROM malloc hook, bt-sbc */
+FACT(BT_HOOK(0x008009b8), 0x8009bc);            /* ROM free hook, bt-sbc */
+/* hook slots */
+FACT(BT_RAM_Z(HOOK_CRIT_ENTER), 0x803b3c);
+FACT(BT_RAM_Z(HOOK_CRIT_EXIT), 0x803b40);
+FACT(BT_RAM_Z(HOOK_RANDOM), 0x803b44);
+FACT(BT_RAM_Z(HOOK_POOL_ALLOC), 0x803ff0);
+FACT(BT_RAM_Z(HOOK_POOL_FREE), 0x803ff4);
+FACT(BT_RAM_Z(HOOK_POOL1_ALLOC), 0x804044);
+FACT(BT_RAM_Z(HOOK_KE_MSG_ALLOC), 0x8040c8);
+FACT(BT_RAM_Z(HOOK_KE_MSG_SEND), 0x8040cc);
+FACT(BT_RAM_Z(HOOK_KE_MSG_FWD), 0x8040d0);
+FACT(BT_RAM_Z(HOOK_KE_MALLOC), 0x8040ec);
+FACT(BT_RAM_Z(HOOK_KE_FREE), 0x8040f0);
+FACT(BT_RAM_Z(HOOK_KE_TIMER_HW), 0x8040f4);
+FACT(BT_RAM_Z(HOOK_KE_TIMER_SET), 0x8040f8);
+FACT(BT_RAM_Z(HOOK_KE_TIMER_CLR), 0x8040fc);
+FACT(BT_RAM_Z(HOOK_KE_TIMER_ACT), 0x804100);
+FACT(BT_RAM_Z(0x00802904), 0x802824);           /* link controller: first */
+FACT(BT_RAM_Z(0x00802bcc), 0x802aec);           /* and last */
+/* controller */
+FACT(BT_ROM(ROM_LINK_INIT), 0x2c430);
+FACT(ROM_SET_BDADDR, 0x2da34 | 1);
+FACT(ROM_LC_CLK_ISR, 0x213a8 | 1);
+FACT(ROM_LC_RX_ISR, 0x2138c | 1);
+FACT(ROM_LL_DATA_STATE, 0x22760 | 1);
+FACT(ROM_LL_DATA_TASK, 0x22770 | 1);
+FACT(DESC_LM, 0x800620);
+FACT(DESC_LINK, 0x800630);
+FACT(DESC_LC, 0x800688);
+FACT(BT_RAM_Z(0x00803c28), 0x803b48);           /* HCI command env, bt-hci */
+FACT(LE(0), 0x8012a4);
+FACT(BT_RAM_Z(0x00802c04), 0x802b24);           /* local LMP features */
+FACT(TX_POWER_DEFAULT, 0x802c10);
+/* routines the driver wraps */
+FACT(ROM_PREFERRED_RATE, 0x17e65);
+FACT(ROM_AUTH_REQ, 0x121c5);
+FACT(ROM_ACL_DRAINED, 0x14d3d);
+/* the host-side link hooks' slots (Y4-F-0173) */
+FACT(BT_RAM_Z(0x008021c0), 0x8020e0);
+FACT(BT_RAM_Z(0x008021c4), 0x8020e4);
+FACT(BT_RAM_Z(0x008021d4), 0x8020f4);
+#undef FACT
 #endif

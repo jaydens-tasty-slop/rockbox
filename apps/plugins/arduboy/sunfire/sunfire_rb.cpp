@@ -15,9 +15,10 @@ static const char *const help[] = {
     "A first-person space flight shooter: pilot your ship through the "
     "waves of enemies.", "",
     "Directions: steer and roll.", "",
-    "Select: fire the guns (B, hold). Confirms in menus.", "",
-    "Select + Down: fire plasma (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire the guns (B, hold). ", "B: fire the guns (hold). ")
+    "Confirms in menus.", "",
+    AB_HELP("Select + Down: fire plasma (A).", "A: fire plasma."), "",
+    AB_HELP_MENU,
     NULL
 };
 

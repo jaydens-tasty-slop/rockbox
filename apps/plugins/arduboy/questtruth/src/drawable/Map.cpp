@@ -154,15 +154,15 @@ void Map::drawSnowflakes(short scrollX, short scrollY, Arduboy2 * arduboy)
                 snowflakes[i].pos.x++;
             }
 
-            if(getTile(current_level, snowflakes[i].pos.y / TILE_LENGTH, snowflakes[i].pos.x / TILE_LENGTH) != levels::Tile::VOID)
-            {
-                snowflakes[i].visible = false;
-            }
-            else if(snowflakes[i].pos.y >= LEVEL_HEIGHT_PIXELS)
+            if(snowflakes[i].pos.y >= LEVEL_HEIGHT_PIXELS)
             {
                 snowflakes[i].pos.x = random(0, level_width * TILE_LENGTH);
                 snowflakes[i].pos.y = 0;
                 snowflakes[i].visible = true;
+            }
+            else if(getTile(current_level, snowflakes[i].pos.y / TILE_LENGTH, snowflakes[i].pos.x / TILE_LENGTH) != levels::Tile::VOID)
+            {
+                snowflakes[i].visible = false;
             }
         }
     }

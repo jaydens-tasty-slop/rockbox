@@ -1735,8 +1735,16 @@ static void draw_title(Canvas* canvas, Game* g) {
         canvas_draw_str(canvas, 22, 52, "New walk");
         canvas_draw_str(canvas, 14, g->title_new ? 52 : 43, ">");
     } else {
+#ifdef HAVE_GAME_KEYS
+        canvas_draw_str_aligned(canvas, 64, 35, AlignCenter, AlignTop, "Menu: start / coffee");
+#else
         canvas_draw_str_aligned(canvas, 64, 35, AlignCenter, AlignTop, "Sel: start / coffee");
+#endif
+#ifdef HAVE_GAME_KEYS
+        canvas_draw_str_aligned(canvas, 64, 44, AlignCenter, AlignTop, "Hold Menu: aim / map");
+#else
         canvas_draw_str_aligned(canvas, 64, 44, AlignCenter, AlignTop, "Hold Sel: aim / map");
+#endif
     }
 
     const Records* r = &g->records;

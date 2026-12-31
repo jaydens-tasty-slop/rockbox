@@ -86,6 +86,8 @@ static unsigned int voice_thread_id = 0;
 #elif (CONFIG_PLATFORM & PLATFORM_HOSTED)
 /* Needed at least on the Sony NWZ hosted targets, but probably a good idea on all of them */
 #define VOICE_STACK_EXTRA   0x500
+#elif defined(TARGET_VOICE_STACK_EXTRA)
+#define VOICE_STACK_EXTRA   TARGET_VOICE_STACK_EXTRA
 #else
 #define VOICE_STACK_EXTRA   0x3c0
 #endif

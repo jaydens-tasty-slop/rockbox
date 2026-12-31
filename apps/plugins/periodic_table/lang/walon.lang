@@ -1,0 +1,2335 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Walloon. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PERIODIC_NAME
+  desc: the app's name, title of its menu. One line.
+  user: core
+  <source>
+    *: "Periodic Table"
+  </source>
+  <dest>
+    *: "Tåvlea periodike"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_FIND_ELEMENT
+  desc: menu entry: opens the list with a search. One line.
+  user: core
+  <source>
+    *: "Find an element"
+  </source>
+  <dest>
+    *: "Trover èn elemint"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_COLOURS
+  desc: menu entry and title: what each colour in the table means. One line.
+  user: core
+  <source>
+    *: "Colours"
+  </source>
+  <dest>
+    *: "Coleurs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_ELEMENTS
+  desc: title above the table, on players with a touchscreen. One line.
+  user: core
+  <source>
+    *: "Elements"
+  </source>
+  <dest>
+    *: "Elemints"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_FIND
+  desc: title of the list with the search. One line.
+  user: core
+  <source>
+    *: "Find"
+  </source>
+  <dest>
+    *: "Trover"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_NEXT_LETTER
+  desc: key hint: Right skips to the names with the next letter (in Chinese: the symbols). It shares the line with 'Open'. Very short.
+  user: core
+  <source>
+    *: "Next letter"
+  </source>
+  <dest>
+    *: "Lete shuvante"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_TYPE
+  desc: in the empty search field of a small screen. At most 16 letters.
+  user: core
+  <source>
+    *: "Type to search"
+  </source>
+  <dest>
+    *: "Tapez po cweri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_TYPE_WHAT
+  desc: in the empty search field of a larger screen: what can be typed. At most 26 letters.
+  user: core
+  <source>
+    *: "Name, symbol, number"
+  </source>
+  <dest>
+    *: "No, simbole, limero"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_NOTHING_FOUND
+  desc: headline when the search finds no element. One line.
+  user: core
+  <source>
+    *: "Nothing found"
+  </source>
+  <dest>
+    *: "Rén d' trové"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_TRY_PART
+  desc: under that headline.
+  user: core
+  <source>
+    *: "Try part of a name, a symbol or a number"
+  </source>
+  <dest>
+    *: "Sayîz on boket d' no, on simbole ou on limero"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_NONMETAL
+  desc: a kind of element, in the singular; in the list of colours and on the card beside "Kind". One line, about 18 letters.
+  user: core
+  <source>
+    *: "Nonmetal"
+  </source>
+  <dest>
+    *: "Nén metå"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_NOBLE_GAS
+  desc: a kind of element, in the singular; in the list of colours and on the card beside "Kind". One line, about 18 letters.
+  user: core
+  <source>
+    *: "Noble gas"
+  </source>
+  <dest>
+    *: "Gåz nôbe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_ALKALI
+  desc: a kind of element, in the singular; in the list of colours and on the card beside "Kind". One line, about 18 letters.
+  user: core
+  <source>
+    *: "Alkali metal"
+  </source>
+  <dest>
+    *: "Metå alcalin"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_ALKALINE_EARTH
+  desc: a kind of element, in the singular; in the list of colours and on the card beside "Kind". One line, about 18 letters.
+  user: core
+  <source>
+    *: "Alkaline earth"
+  </source>
+  <dest>
+    *: "Alcalino-teresse"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_METALLOID
+  desc: a kind of element, in the singular; in the list of colours and on the card beside "Kind". One line, about 18 letters.
+  user: core
+  <source>
+    *: "Metalloid"
+  </source>
+  <dest>
+    *: "Metalloyide"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_HALOGEN
+  desc: a kind of element, in the singular; in the list of colours and on the card beside "Kind". One line, about 18 letters.
+  user: core
+  <source>
+    *: "Halogen"
+  </source>
+  <dest>
+    *: "Halodjinne"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_POST_TRANSITION
+  desc: a kind of element, in the singular; in the list of colours and on the card beside "Kind". One line, about 18 letters.
+  user: core
+  <source>
+    *: "Post-transition"
+  </source>
+  <dest>
+    *: "Post-transicion"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_TRANSITION
+  desc: a kind of element, in the singular; in the list of colours and on the card beside "Kind". One line, about 18 letters.
+  user: core
+  <source>
+    *: "Transition metal"
+  </source>
+  <dest>
+    *: "Metå d' transicion"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_LANTHANIDE
+  desc: a kind of element, in the singular; in the list of colours and on the card beside "Kind". One line, about 18 letters.
+  user: core
+  <source>
+    *: "Lanthanide"
+  </source>
+  <dest>
+    *: "Lantanide"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_ACTINIDE
+  desc: a kind of element, in the singular; in the list of colours and on the card beside "Kind". One line, about 18 letters.
+  user: core
+  <source>
+    *: "Actinide"
+  </source>
+  <dest>
+    *: "~Actinide"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_NOT_KNOWN
+  desc: in the list of colours for elements whose kind is not known, and on the card in place of any fact. One line.
+  user: core
+  <source>
+    *: "Not known"
+  </source>
+  <dest>
+    *: "Nén cnoxhou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_KIND
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. What kind of element it is: Noble gas.
+  user: core
+  <source>
+    *: "Kind"
+  </source>
+  <dest>
+    *: "Sôre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_MASS
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. 
+  user: core
+  <source>
+    *: "Atomic mass"
+  </source>
+  <dest>
+    *: "Masse atomike"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_GROUP
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. The column of the table, 1 to 18.
+  user: core
+  <source>
+    *: "Group"
+  </source>
+  <dest>
+    *: "Groupe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_NO_GROUP
+  desc: on the card, in place of the group of an element that is in none.
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Nouk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_PERIOD
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. The row of the table, 1 to 7.
+  user: core
+  <source>
+    *: "Period"
+  </source>
+  <dest>
+    *: "Periôde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_BLOCK
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. The value is s, p, d or f.
+  user: core
+  <source>
+    *: "Block"
+  </source>
+  <dest>
+    *: "Bloc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_AT_ROOM_TEMPERATURE
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. The value: Solid, Liquid or Gas.
+  user: core
+  <source>
+    *: "At 25 °C"
+  </source>
+  <dest>
+    *: "A 25 °C"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_SOLID
+  desc: on the card, beside "At 25 °C".
+  user: core
+  <source>
+    *: "Solid"
+  </source>
+  <dest>
+    *: "Solide"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_LIQUID
+  desc: on the card, beside "At 25 °C".
+  user: core
+  <source>
+    *: "Liquid"
+  </source>
+  <dest>
+    *: "Licide"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_GAS
+  desc: on the card, beside "At 25 °C".
+  user: core
+  <source>
+    *: "Gas"
+  </source>
+  <dest>
+    *: "Gåz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_MELTS
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. The value: -259.2 °C.
+  user: core
+  <source>
+    *: "Melts at"
+  </source>
+  <dest>
+    *: "Fond a"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_NOT_AT_1_ATM
+  desc: on the card, beside "Melts at": at normal pressure it does not melt.
+  user: core
+  <source>
+    *: "Not at 1 atm"
+  </source>
+  <dest>
+    *: "Nén a 1 atm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_BOILS
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. 
+  user: core
+  <source>
+    *: "Boils at"
+  </source>
+  <dest>
+    *: "Bout a"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_SUBLIMES
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. In place of "Boils at" where the solid turns to gas at once.
+  user: core
+  <source>
+    *: "Sublimes at"
+  </source>
+  <dest>
+    *: "Sublime a"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_DENSITY
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. 
+  user: core
+  <source>
+    *: "Density"
+  </source>
+  <dest>
+    *: "Spexheur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_ELECTRONS
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. The value is how they are arranged: [He] 2s2 2p2.
+  user: core
+  <source>
+    *: "Electrons"
+  </source>
+  <dest>
+    *: "~Electrons"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_ELECTRONEGATIVITY
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. 
+  user: core
+  <source>
+    *: "Electronegativity"
+  </source>
+  <dest>
+    *: "Electronegativité"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_DISCOVERED
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. The value is a year, or one of the next three texts.
+  user: core
+  <source>
+    *: "Discovered"
+  </source>
+  <dest>
+    *: "Discovri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_ANTIQUITY
+  desc: on the card, beside "Discovered". Known since ancient times.
+  user: core
+  <source>
+    *: "Antiquity"
+  </source>
+  <dest>
+    *: "Antikité"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_ABOUT_YEAR
+  desc: on the card, beside "Discovered". %s is a year.
+  user: core
+  <source>
+    *: "About %s"
+  </source>
+  <dest>
+    *: "Viè %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_BEFORE_YEAR
+  desc: on the card, beside "Discovered". %s is a year.
+  user: core
+  <source>
+    *: "Before %s"
+  </source>
+  <dest>
+    *: "Divant %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_ALSO_CALLED
+  desc: on the card, the label of a row; the value stands beside it, or below if both are too wide. The value is another name of the element, often the Latin one its symbol comes from.
+  user: core
+  <source>
+    *: "Also called"
+  </source>
+  <dest>
+    *: "Houkî eto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_HELP
+  desc: the help: paragraphs, | between them. The first is for players with keys, the second for those with a touchscreen; the last paragraph is the same.
+  user: core
+  <source>
+    *: "Left and Right follow the numbers, Up and Down stay in the column. Select opens an element. Hold Left to go back or leave, and hold Select for the menu.|On an element, Left and Right go to the one before and after, and Up and Down scroll.|Find lists all by name: Right skips to the next letter, and the top row searches by name, symbol or number.|A mass in [ ] is that of the longest-lived isotope. Melting and boiling are at normal pressure. Densities are of graphite, white tin and white phosphorus. What is not known, or not agreed on, is left out."
+    touchscreen: "The small table at the top shows where you are: tap it or drag on it to go somewhere. Drag the large one to move it, and tap an element to read about it.|On an element, swipe left or right for the one after or before.|The magnifying glass finds an element by its name, symbol or number.|A mass in [ ] is that of the longest-lived isotope. Melting and boiling are at normal pressure. Densities are of graphite, white tin and white phosphorus. What is not known, or not agreed on, is left out."
+  </source>
+  <dest>
+    *: "Left et Right shuvèt les limeros, Up et Down dimorèt el colonne. Select drouve èn elemint. Tinoz Left po raler ou moussî foû, et tinoz Select pol menu.|So èn elemint, Left et Right vont a ç' ti di dvant et d' après, et Up et Down fjhèt disrôler.|Trover mostere tos les elemints pa no: Right potche al lete shuvante, et l' roye do hôt cwirt pa no, simbole ou limero.|Ene masse dins [ ] est l' cene di l' isotope ki vike li pus longtins. Fondaedje et bolaedje sont a pression normåle. Les spexheurs sont les cenes do grafite, do blanc stin et do blanc fosfôre. Çou k' n' est nén cnoxhou, ou ki fwait disputes, n' est nén mostré."
+    touchscreen: "Li ptite tåvlea å hôt mostere ewou k' vos estoz: tokez dsu ou saetchîz dsu po-z aler aute på. Saetchîz li grande pol bodjî, et tokez so èn elemint po lére dissu.|So èn elemint, fjhoz rider a hintche ou a droete po l' ci d' après ou di dvant.|Li lope trouve èn elemint pa s' no, s' simbole ou s' limero.|Ene masse dins [ ] est l' cene di l' isotope ki vike li pus longtins. Fondaedje et bolaedje sont a pression normåle. Les spexheurs sont les cenes do grafite, do blanc stin et do blanc fosfôre. Çou k' n' est nén cnoxhou, ou ki fwait disputes, n' est nén mostré."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PERIODIC_ABOUT
+  desc: credits. The names of people, works and licences stay.
+  user: core
+  <source>
+    *: "Periodic Table|Names and atomic masses: IUPAC (CIAAW), 2024. Electrons: NIST. Melting, boiling and density: CRC Handbook, from mendeleev (MIT license). Years: Royal Society of Chemistry. The rest: PubChem.|The first Periodic Table for Rockbox was by Jonathan Bettencourt and Yifu Huang.|GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Tåvlea periodike|Nos et masses atomikes: IUPAC (CIAAW), 2024. Electrons: NIST. Fondaedje, bolaedje et spexheur: CRC Handbook, pa mendeleev (licince MIT). Anêyes: Royal Society of Chemistry. Li rexhe: PubChem.|Li prumire Tåvlea periodike po Rockbox a stî fwaite pa Jonathan Bettencourt et Yifu Huang.|Licince publike djeneråle GNU, modêye 2 ou pus noûve."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_HYDROGEN
+  desc: element 1, H. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Hydrogen"
+  </source>
+  <dest>
+    *: "Idrodjinne"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_HELIUM
+  desc: element 2, He. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Helium"
+  </source>
+  <dest>
+    *: "Eliom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_LITHIUM
+  desc: element 3, Li. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Lithium"
+  </source>
+  <dest>
+    *: "Litiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_BERYLLIUM
+  desc: element 4, Be. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Beryllium"
+  </source>
+  <dest>
+    *: "Beriliom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_BORON
+  desc: element 5, B. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Boron"
+  </source>
+  <dest>
+    *: "Bôre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_CARBON
+  desc: element 6, C. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Carbon"
+  </source>
+  <dest>
+    *: "Carbone"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_NITROGEN
+  desc: element 7, N. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Nitrogen"
+  </source>
+  <dest>
+    *: "Azote"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_OXYGEN
+  desc: element 8, O. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Oxygen"
+  </source>
+  <dest>
+    *: "Ocsidjinne"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_FLUORINE
+  desc: element 9, F. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Fluorine"
+  </source>
+  <dest>
+    *: "Fluwôr"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_NEON
+  desc: element 10, Ne. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Neon"
+  </source>
+  <dest>
+    *: "Neyon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_SODIUM
+  desc: element 11, Na. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Sodium"
+  </source>
+  <dest>
+    *: "Sodiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_MAGNESIUM
+  desc: element 12, Mg. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Magnesium"
+  </source>
+  <dest>
+    *: "Magnesiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ALUMINIUM
+  desc: element 13, Al. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Aluminium"
+  </source>
+  <dest>
+    *: "Aluminiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_SILICON
+  desc: element 14, Si. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Silicon"
+  </source>
+  <dest>
+    *: "Siliciom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_PHOSPHORUS
+  desc: element 15, P. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Phosphorus"
+  </source>
+  <dest>
+    *: "Fosfôre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_SULFUR
+  desc: element 16, S. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Sulfur"
+  </source>
+  <dest>
+    *: "Sofe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_CHLORINE
+  desc: element 17, Cl. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Chlorine"
+  </source>
+  <dest>
+    *: "Clôre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ARGON
+  desc: element 18, Ar. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Argon"
+  </source>
+  <dest>
+    *: "~Argon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_POTASSIUM
+  desc: element 19, K. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Potassium"
+  </source>
+  <dest>
+    *: "Potassiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_CALCIUM
+  desc: element 20, Ca. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Calcium"
+  </source>
+  <dest>
+    *: "Calciom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_SCANDIUM
+  desc: element 21, Sc. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Scandium"
+  </source>
+  <dest>
+    *: "Scandiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_TITANIUM
+  desc: element 22, Ti. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Titanium"
+  </source>
+  <dest>
+    *: "Titane"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_VANADIUM
+  desc: element 23, V. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Vanadium"
+  </source>
+  <dest>
+    *: "Vanadiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_CHROMIUM
+  desc: element 24, Cr. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Chromium"
+  </source>
+  <dest>
+    *: "Crôme"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_MANGANESE
+  desc: element 25, Mn. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Manganese"
+  </source>
+  <dest>
+    *: "~Manganese"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_IRON
+  desc: element 26, Fe. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Iron"
+  </source>
+  <dest>
+    *: "Fier"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_COBALT
+  desc: element 27, Co. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Cobalt"
+  </source>
+  <dest>
+    *: "~Cobalt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_NICKEL
+  desc: element 28, Ni. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Nickel"
+  </source>
+  <dest>
+    *: "Nikel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_COPPER
+  desc: element 29, Cu. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Copper"
+  </source>
+  <dest>
+    *: "Keuve"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ZINC
+  desc: element 30, Zn. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Zinc"
+  </source>
+  <dest>
+    *: "Zink"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_GALLIUM
+  desc: element 31, Ga. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Gallium"
+  </source>
+  <dest>
+    *: "Galiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_GERMANIUM
+  desc: element 32, Ge. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Germanium"
+  </source>
+  <dest>
+    *: "Djermaniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ARSENIC
+  desc: element 33, As. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Arsenic"
+  </source>
+  <dest>
+    *: "Årsinike"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_SELENIUM
+  desc: element 34, Se. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Selenium"
+  </source>
+  <dest>
+    *: "Seleniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_BROMINE
+  desc: element 35, Br. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Bromine"
+  </source>
+  <dest>
+    *: "Brôme"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_KRYPTON
+  desc: element 36, Kr. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Krypton"
+  </source>
+  <dest>
+    *: "Kripton"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_RUBIDIUM
+  desc: element 37, Rb. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Rubidium"
+  </source>
+  <dest>
+    *: "Rubidiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_STRONTIUM
+  desc: element 38, Sr. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Strontium"
+  </source>
+  <dest>
+    *: "Stronciom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_YTTRIUM
+  desc: element 39, Y. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Yttrium"
+  </source>
+  <dest>
+    *: "Itriom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ZIRCONIUM
+  desc: element 40, Zr. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Zirconium"
+  </source>
+  <dest>
+    *: "Zirconiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_NIOBIUM
+  desc: element 41, Nb. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Niobium"
+  </source>
+  <dest>
+    *: "Niobiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_MOLYBDENUM
+  desc: element 42, Mo. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Molybdenum"
+  </source>
+  <dest>
+    *: "Molibdene"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_TECHNETIUM
+  desc: element 43, Tc. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Technetium"
+  </source>
+  <dest>
+    *: "Teknetiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_RUTHENIUM
+  desc: element 44, Ru. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Ruthenium"
+  </source>
+  <dest>
+    *: "Ruteniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_RHODIUM
+  desc: element 45, Rh. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Rhodium"
+  </source>
+  <dest>
+    *: "Rodiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_PALLADIUM
+  desc: element 46, Pd. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Palladium"
+  </source>
+  <dest>
+    *: "Paladiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_SILVER
+  desc: element 47, Ag. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Silver"
+  </source>
+  <dest>
+    *: "Årdjint"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_CADMIUM
+  desc: element 48, Cd. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Cadmium"
+  </source>
+  <dest>
+    *: "Cadmiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_INDIUM
+  desc: element 49, In. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Indium"
+  </source>
+  <dest>
+    *: "Indiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_TIN
+  desc: element 50, Sn. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Tin"
+  </source>
+  <dest>
+    *: "Stin"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ANTIMONY
+  desc: element 51, Sb. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Antimony"
+  </source>
+  <dest>
+    *: "Antimwinne"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_TELLURIUM
+  desc: element 52, Te. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Tellurium"
+  </source>
+  <dest>
+    *: "Teluriom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_IODINE
+  desc: element 53, I. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Iodine"
+  </source>
+  <dest>
+    *: "Iôde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_XENON
+  desc: element 54, Xe. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Xenon"
+  </source>
+  <dest>
+    *: "~Xenon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_CAESIUM
+  desc: element 55, Cs. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Caesium"
+  </source>
+  <dest>
+    *: "Ceziom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_BARIUM
+  desc: element 56, Ba. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Barium"
+  </source>
+  <dest>
+    *: "Bariom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_LANTHANUM
+  desc: element 57, La. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Lanthanum"
+  </source>
+  <dest>
+    *: "Lantane"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_CERIUM
+  desc: element 58, Ce. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Cerium"
+  </source>
+  <dest>
+    *: "Ceriom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_PRASEODYMIUM
+  desc: element 59, Pr. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Praseodymium"
+  </source>
+  <dest>
+    *: "Prazeyodime"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_NEODYMIUM
+  desc: element 60, Nd. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Neodymium"
+  </source>
+  <dest>
+    *: "Neyodime"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_PROMETHIUM
+  desc: element 61, Pm. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Promethium"
+  </source>
+  <dest>
+    *: "Prometiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_SAMARIUM
+  desc: element 62, Sm. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Samarium"
+  </source>
+  <dest>
+    *: "Samariom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_EUROPIUM
+  desc: element 63, Eu. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Europium"
+  </source>
+  <dest>
+    *: "Europiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_GADOLINIUM
+  desc: element 64, Gd. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Gadolinium"
+  </source>
+  <dest>
+    *: "Gadoliniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_TERBIUM
+  desc: element 65, Tb. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Terbium"
+  </source>
+  <dest>
+    *: "Terbiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_DYSPROSIUM
+  desc: element 66, Dy. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Dysprosium"
+  </source>
+  <dest>
+    *: "Disproziom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_HOLMIUM
+  desc: element 67, Ho. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Holmium"
+  </source>
+  <dest>
+    *: "Olmiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ERBIUM
+  desc: element 68, Er. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Erbium"
+  </source>
+  <dest>
+    *: "Erbiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_THULIUM
+  desc: element 69, Tm. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Thulium"
+  </source>
+  <dest>
+    *: "Tuliom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_YTTERBIUM
+  desc: element 70, Yb. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Ytterbium"
+  </source>
+  <dest>
+    *: "Iterbiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_LUTETIUM
+  desc: element 71, Lu. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Lutetium"
+  </source>
+  <dest>
+    *: "Lutetiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_HAFNIUM
+  desc: element 72, Hf. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Hafnium"
+  </source>
+  <dest>
+    *: "Hafniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_TANTALUM
+  desc: element 73, Ta. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Tantalum"
+  </source>
+  <dest>
+    *: "Tantale"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_TUNGSTEN
+  desc: element 74, W. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Tungsten"
+  </source>
+  <dest>
+    *: "Tungstene"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_RHENIUM
+  desc: element 75, Re. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Rhenium"
+  </source>
+  <dest>
+    *: "Reniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_OSMIUM
+  desc: element 76, Os. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Osmium"
+  </source>
+  <dest>
+    *: "Osmiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_IRIDIUM
+  desc: element 77, Ir. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Iridium"
+  </source>
+  <dest>
+    *: "Iridiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_PLATINUM
+  desc: element 78, Pt. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Platinum"
+  </source>
+  <dest>
+    *: "Platene"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_GOLD
+  desc: element 79, Au. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Gold"
+  </source>
+  <dest>
+    *: "Ôr"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_MERCURY
+  desc: element 80, Hg. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Mercury"
+  </source>
+  <dest>
+    *: "Mercure"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_THALLIUM
+  desc: element 81, Tl. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Thallium"
+  </source>
+  <dest>
+    *: "Taliom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_LEAD
+  desc: element 82, Pb. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Lead"
+  </source>
+  <dest>
+    *: "Plonk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_BISMUTH
+  desc: element 83, Bi. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Bismuth"
+  </source>
+  <dest>
+    *: "Bismut"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_POLONIUM
+  desc: element 84, Po. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Polonium"
+  </source>
+  <dest>
+    *: "Poloniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ASTATINE
+  desc: element 85, At. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Astatine"
+  </source>
+  <dest>
+    *: "Astate"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_RADON
+  desc: element 86, Rn. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Radon"
+  </source>
+  <dest>
+    *: "~Radon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_FRANCIUM
+  desc: element 87, Fr. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Francium"
+  </source>
+  <dest>
+    *: "Franciom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_RADIUM
+  desc: element 88, Ra. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Radium"
+  </source>
+  <dest>
+    *: "Radiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ACTINIUM
+  desc: element 89, Ac. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Actinium"
+  </source>
+  <dest>
+    *: "Actiniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_THORIUM
+  desc: element 90, Th. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Thorium"
+  </source>
+  <dest>
+    *: "Toriom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_PROTACTINIUM
+  desc: element 91, Pa. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Protactinium"
+  </source>
+  <dest>
+    *: "Protactiniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_URANIUM
+  desc: element 92, U. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Uranium"
+  </source>
+  <dest>
+    *: "Uraniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_NEPTUNIUM
+  desc: element 93, Np. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Neptunium"
+  </source>
+  <dest>
+    *: "Neptuniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_PLUTONIUM
+  desc: element 94, Pu. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Plutonium"
+  </source>
+  <dest>
+    *: "Plutoniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_AMERICIUM
+  desc: element 95, Am. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Americium"
+  </source>
+  <dest>
+    *: "Americiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_CURIUM
+  desc: element 96, Cm. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Curium"
+  </source>
+  <dest>
+    *: "Curiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_BERKELIUM
+  desc: element 97, Bk. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Berkelium"
+  </source>
+  <dest>
+    *: "Berkeliom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_CALIFORNIUM
+  desc: element 98, Cf. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Californium"
+  </source>
+  <dest>
+    *: "Californiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_EINSTEINIUM
+  desc: element 99, Es. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Einsteinium"
+  </source>
+  <dest>
+    *: "Einsteiniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_FERMIUM
+  desc: element 100, Fm. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Fermium"
+  </source>
+  <dest>
+    *: "Fermiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_MENDELEVIUM
+  desc: element 101, Md. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Mendelevium"
+  </source>
+  <dest>
+    *: "Mendeleviom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_NOBELIUM
+  desc: element 102, No. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Nobelium"
+  </source>
+  <dest>
+    *: "Nobeliom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_LAWRENCIUM
+  desc: element 103, Lr. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Lawrencium"
+  </source>
+  <dest>
+    *: "Lawrenciom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_RUTHERFORDIUM
+  desc: element 104, Rf. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Rutherfordium"
+  </source>
+  <dest>
+    *: "Rutherfordiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_DUBNIUM
+  desc: element 105, Db. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Dubnium"
+  </source>
+  <dest>
+    *: "Dubniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_SEABORGIUM
+  desc: element 106, Sg. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Seaborgium"
+  </source>
+  <dest>
+    *: "Seaborgiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_BOHRIUM
+  desc: element 107, Bh. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Bohrium"
+  </source>
+  <dest>
+    *: "Bohriom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_HASSIUM
+  desc: element 108, Hs. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Hassium"
+  </source>
+  <dest>
+    *: "Hassiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_MEITNERIUM
+  desc: element 109, Mt. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Meitnerium"
+  </source>
+  <dest>
+    *: "Meitneriom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_DARMSTADTIUM
+  desc: element 110, Ds. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Darmstadtium"
+  </source>
+  <dest>
+    *: "Darmstadtiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ROENTGENIUM
+  desc: element 111, Rg. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Roentgenium"
+  </source>
+  <dest>
+    *: "Roentgeniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_COPERNICIUM
+  desc: element 112, Cn. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Copernicium"
+  </source>
+  <dest>
+    *: "Coperniciom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_NIHONIUM
+  desc: element 113, Nh. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Nihonium"
+  </source>
+  <dest>
+    *: "Nihoniom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_FLEROVIUM
+  desc: element 114, Fl. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Flerovium"
+  </source>
+  <dest>
+    *: "Fleroviom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_MOSCOVIUM
+  desc: element 115, Mc. With a capital letter where the language has them; the list is sorted by it. One line.
+  user: core
+  <source>
+    *: "Moscovium"
+  </source>
+  <dest>
+    *: "Moscoviom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_LIVERMORIUM
+  desc: element 116, Lv. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Livermorium"
+  </source>
+  <dest>
+    *: "Livermoriom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_TENNESSINE
+  desc: element 117, Ts. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Tennessine"
+  </source>
+  <dest>
+    *: "Tennessinne"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_OGANESSON
+  desc: element 118, Og. With a capital letter where the language has them; the list is sorted by it. In Chinese the symbol: the fonts lack the character. One line.
+  user: core
+  <source>
+    *: "Oganesson"
+  </source>
+  <dest>
+    *: "~Oganesson"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ALSO_ALUMINIUM
+  desc: another name of element Al in this language, on the card beside "Also called" and found by a search. If there is none: its name again, then nothing is shown.
+  user: core
+  <source>
+    *: "Aluminum"
+  </source>
+  <dest>
+    *: "Aluminiom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ALSO_SULFUR
+  desc: another name of element S in this language, on the card beside "Also called" and found by a search. If there is none: its name again, then nothing is shown.
+  user: core
+  <source>
+    *: "Sulphur"
+  </source>
+  <dest>
+    *: "Sofe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ELEMENT_ALSO_CAESIUM
+  desc: another name of element Cs in this language, on the card beside "Also called" and found by a search. If there is none: its name again, then nothing is shown.
+  user: core
+  <source>
+    *: "Cesium"
+  </source>
+  <dest>
+    *: "Ceziom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

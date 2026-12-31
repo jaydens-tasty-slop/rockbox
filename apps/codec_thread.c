@@ -297,7 +297,12 @@ static void codec_pcmbuf_insert_callback(
 {
     struct dsp_buffer src;
 #ifdef HAVE_DEVLOG
-    dev_hash_add(ch1, ch2, count);
+    /* With a stop or a seek waiting, the read of these samples may have been
+     * broken off, and the loop below doesn't play them */
+    if (queue_empty(&codec_queue) || codec_check_queue__have_msg() >= 0)
+        dev_hash_add(ch1, ch2, count);
+    else
+        dev_hash_log();
 #endif
     src.remcount  = count;
     src.pin[0]    = ch1;

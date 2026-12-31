@@ -48,6 +48,10 @@ yp3_fault_divzero_entry:
     ldr     r12, =__yp3_fault_emergency_stack_end
     mov     sp, r12
     bl      yp3_fault_record
+#if SL6801_CHIP == 6806
+    movs    r0, #1
+    bl      sl6806_charger_end
+#endif
     bl      yp3_usb_drop_softconn
     yp3_recovery_wait
     .ltorg

@@ -42,6 +42,13 @@ extern void splashf(int ticks, const char *fmt, ...) ATTRIBUTE_PRINTF(2, 3);
  */
 #define splash(__ticks, __str) splashf(__ticks, __str)
 
+#ifdef HAVE_SPLASH_ON_UI_THREAD
+/* For a thread that can't draw: the UI thread shows this lang ID soon */
+extern void splash_leave(int ticks, long id);
+/* Shows the message that such a thread left (SYS_SPLASH) */
+extern void splash_show_left(void);
+#endif
+
 /* set a delay before displaying the progress meter the first time */
 extern void splash_progress_set_delay(long delay_ticks);
 /*

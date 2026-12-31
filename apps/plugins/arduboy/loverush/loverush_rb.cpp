@@ -1,5 +1,6 @@
 /* Rockbox game description for LoveRush. Select = A (shoot), Select+Down = B (pause). */
 #include <Arduino.h>
+#include "lib/licenses.h"
 
 static const struct ab_rule keys[] = {
     {AB_P_SELECT | AB_P_DOWN, AB_B_B},
@@ -14,9 +15,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "An endless shoot-em-up: catch hearts, dodge the angry faces.", "",
     "Directions: fly.", "",
-    "Select: shoot (A).", "",
-    "Select + Down: pause (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: shoot (A).", "A: shoot."), "",
+    AB_HELP("Select + Down: pause (B).", "B: pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 
@@ -28,7 +29,7 @@ static const char *const credits[] = {
     "https://github.com/vampirics/LoveRush @ 993a2db",
     "",
     "Code: MIT. Graphics: CC BY-NC-SA 4.0 (non-commercial use only); "
-    "both licence texts are on the card. Effects through ArduboyTones.",
+    "both license texts are in " LICENSES_DIR " games/arduboy/ loverush/. Effects through ArduboyTones.",
     NULL
 };
 

@@ -49,6 +49,14 @@ bool tagtree_current_playlist_insert(int position, bool queue);
 int tagtree_add_to_playlist(const char* playlist, bool new_playlist);
 char *tagtree_get_title(struct tree_context* c);
 int tagtree_get_attr(struct tree_context* c);
+#ifdef HAVE_COVERS_SHORTCUTS
+/* An album or a song of one is selected, not a line for several or a menu */
+bool tagtree_is_at_album(struct tree_context *c);
+#endif
+#ifdef HAVE_PLUGIN_REPAIRS
+/* The selected row leads to songs, not to a menu or an app */
+bool tagtree_has_songs(struct tree_context *c);
+#endif
 int tagtree_get_icon(struct tree_context* c);
 int tagtree_get_filename(struct tree_context* c, char *buf, int buflen);
 int tagtree_get_custom_action(struct tree_context* c);

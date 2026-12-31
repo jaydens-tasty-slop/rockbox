@@ -14,9 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Collect the targets with your square before time runs out.", "",
     "Directions: move.", "",
-    "Select: start the game (A).", "",
-    "Select + Down: sound options on the title, pause in the game (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start the game (A).", "A: start the game."), "",
+    AB_HELP("Select + Down: sound options on the title, pause in the game (B).",
+            "B: sound options on the title, pause in the game."), "",
+    AB_HELP_MENU,
     NULL
 };
 

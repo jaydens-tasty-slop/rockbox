@@ -167,6 +167,13 @@ extern int _mm_FileExists(const CHAR *fname);
 
 #define _mm_eof(x)              x->Eof(x)
 
+/* A damaged block's size, from which a loader would go back in the file */
+#ifdef HAVE_MODERN_PLUGINS
+#define LEADS_BACK(size)        ((size)>0x7fffffff)
+#else
+#define LEADS_BACK(size)        0
+#endif
+
 extern void _mm_iobase_setcur(MREADER*);
 extern void _mm_iobase_revert(MREADER*);
 extern int _mm_fopen(const CHAR *, const CHAR *);

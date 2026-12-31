@@ -12,9 +12,9 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "Climb the tower to the 30th floor.", "",
-    "Select or Left: jump (A).", "",
+    AB_HELP("Select or Left: jump (A).", "A or Left: jump."), "",
     "Up: reset.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 
@@ -24,6 +24,9 @@ static const char *const credits[] = {
     "akkera102 (2017).",
     "",
     "https://github.com/akkera102/04_tiny_ns_tower @ 0ee5827",
+    "",
+    "Random numbers: TinyMT by Mutsuo Saito and Makoto Matsumoto, "
+    "BSD-3-Clause.",
     "",
     "License: GPL 2 (the repository carries the GPL text). Effects "
     "through ArduboyTones.",

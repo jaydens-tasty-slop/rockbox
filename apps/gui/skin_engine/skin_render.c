@@ -30,6 +30,9 @@
 #include "appevents.h"
 #ifdef HAVE_ALBUMART
 #include "albumart.h"
+#ifdef HAVE_ALBUMART_CACHE
+#include "albumart_cache.h"
+#endif
 #endif
 #include "settings.h"
 #include "skin_display.h"
@@ -314,6 +317,10 @@ static bool do_non_text_tags(struct gui_wps *gwps, struct skin_draw_info *info,
                 struct skin_albumart *aa = SKINOFFSETTOPTR(skin_buffer, data->albumart);
                 if (aa)
                 {
+#ifdef HAVE_ALBUMART_CACHE
+                    struct dim size = {aa->width, aa->height};
+                    aa->draw_handle = albumart_cache_found(&size) ? 0 : -1;
+#else
                     int handle = playback_current_aa_hid(data->playback_aa_slot);
 #if CONFIG_TUNER
                     if (in_radio_screen() || (get_radio_status() != FMRADIO_OFF))
@@ -323,6 +330,7 @@ static bool do_non_text_tags(struct gui_wps *gwps, struct skin_draw_info *info,
                     }
 #endif
                     aa->draw_handle = handle;
+#endif
                 }
             }
             break;
@@ -474,8 +482,12 @@ static void do_tags_in_hidden_conditional(struct skin_element* branch,
 #ifdef HAVE_ALBUMART
             else if (token->type == SKIN_TOKEN_ALBUMART_DISPLAY && data->albumart)
             {
+#ifdef HAVE_ALBUMART_CACHE
+                draw_album_art(gwps, 0, true);
+#else
                 draw_album_art(gwps,
                         playback_current_aa_hid(data->playback_aa_slot), true);
+#endif
             }
 #endif
         skip:
@@ -760,6 +772,18 @@ bool skin_render_alternator(struct skin_element* element, struct skin_draw_info 
     return changed_lines || ret;
 }
 
+#ifdef HAVE_SKIN_RENDER_YIELD
+/* A full redraw takes longer than a track's first PCM lasts: the codec gets
+ * its turns in between. skin_render() pins the skin meanwhile. */
+static void render_yield(unsigned long refresh_type)
+{
+    if ((refresh_type & SKIN_REFRESH_ALL) == SKIN_REFRESH_ALL)
+        yield();
+}
+#else
+#define render_yield(refresh_type)
+#endif
+
 void skin_render_viewport(struct skin_element* viewport, struct gui_wps *gwps,
                         struct skin_viewport* skin_viewport, unsigned long refresh_type)
 {
@@ -855,11 +879,12 @@ void skin_render_viewport(struct skin_element* viewport, struct gui_wps *gwps,
         if (!info.no_line_break)
             info.line_number++;
         line = SKINOFFSETTOPTR(skin_buffer, line->next);
+        render_yield(refresh_type);
     }
     wps_display_images(gwps, &skin_viewport->vp);
 }
 
-void skin_render(struct gui_wps *gwps, unsigned refresh_mode)
+static void render_skin(struct gui_wps *gwps, unsigned refresh_mode)
 {
     const int vp_is_appearing = (VP_DRAW_WASHIDDEN|VP_DRAW_HIDEABLE);
     struct wps_data *data = gwps->data;
@@ -943,6 +968,7 @@ void skin_render(struct gui_wps *gwps, unsigned refresh_mode)
         if (viewport->children_count)
             skin_render_viewport(get_child(viewport->children, 0), gwps,
                                  skin_viewport, vp_refresh_mode);
+        render_yield(vp_refresh_mode);
         refresh_mode = old_refresh_mode;
     }
 #if (LCD_DEPTH > 1) || (defined(HAVE_REMOTE_LCD) && (LCD_REMOTE_DEPTH > 1))
@@ -958,6 +984,13 @@ void skin_render(struct gui_wps *gwps, unsigned refresh_mode)
     }
     /* Restore the default viewport */
     display->set_viewport_ex(NULL, VP_FLAG_VP_SET_CLEAN);
+}
+
+void skin_render(struct gui_wps *gwps, unsigned refresh_mode)
+{
+    const int handle = skin_pin(gwps->data);
+    render_skin(gwps, refresh_mode);
+    skin_unpin(handle);
 }
 
 static __attribute__((noinline))

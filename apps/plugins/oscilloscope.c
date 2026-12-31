@@ -27,6 +27,7 @@
 #include "lib/xlcd.h"
 #include "lib/configfile.h"
 #include "lib/osd.h"
+#include "lib/swipe_leave.h"
 
 /* variable button definitions */
 #if (CONFIG_KEYPAD == IRIVER_H100_PAD) || (CONFIG_KEYPAD == IRIVER_H300_PAD)
@@ -628,7 +629,8 @@
 #define OSCILLOSCOPE_ORIENTATION_PRE BUTTON_BOTTOMLEFT
 #define OSCILLOSCOPE_ORIENTATION     (BUTTON_BOTTOMLEFT|BUTTON_REL)
 #endif
-#ifndef OSCILLOSCOPE_GRAPHMODE
+#if !defined(OSCILLOSCOPE_GRAPHMODE) && \
+    !defined(D30_SL6806) /* its 184 KB waveform buffer: over the 128 KB arena */
 #define OSCILLOSCOPE_GRAPHMODE_PRE   BUTTON_BOTTOMLEFT
 #define OSCILLOSCOPE_GRAPHMODE       (BUTTON_BOTTOMLEFT|BUTTON_REPEAT)
 #endif
@@ -2101,7 +2103,7 @@ enum plugin_status plugin_start(const void* parameter)
 #ifdef OSCILLOSCOPE_RC_QUIT
             case OSCILLOSCOPE_RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
 #endif
@@ -2109,7 +2111,7 @@ enum plugin_status plugin_start(const void* parameter)
                 exit = true;
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B:
 #endif
             case OSCILLOSCOPE_ADVMODE:
@@ -2173,7 +2175,7 @@ enum plugin_status plugin_start(const void* parameter)
                 osc_popupmsg(OSC_MSG_PAUSED, paused ? 1 : 0);
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
             case BUTTON_PAD_R1 | BUTTON_REPEAT:
 #endif
@@ -2190,7 +2192,7 @@ enum plugin_status plugin_start(const void* parameter)
                 break;
             }
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L1:
             case BUTTON_PAD_L1 | BUTTON_REPEAT:
 #endif
@@ -2207,7 +2209,7 @@ enum plugin_status plugin_start(const void* parameter)
                 break;
             }
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R2:
             case BUTTON_PAD_R2 | BUTTON_REPEAT:
 #endif
@@ -2226,7 +2228,7 @@ enum plugin_status plugin_start(const void* parameter)
                 break;
             }
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L2:
             case BUTTON_PAD_L2 | BUTTON_REPEAT:
 #endif
@@ -2245,7 +2247,7 @@ enum plugin_status plugin_start(const void* parameter)
                 break;
             }
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
                 if (++osc.draw >= MAX_DRAW)
                     osc.draw = 0;

@@ -19,6 +19,11 @@ OTHER_SRC += $(PACBOX_SRC)
 
 PACBOXFLAGS = $(filter-out -O%,$(PLUGINFLAGS)) -O2
 
+# The Z80's instructions are most of the game: 14 KiB less, or it doesn't fit
+ifneq ($(findstring YP3_SL6801,$(TARGET)),)
+$(PACBOXBUILDDIR)/z80.o: PACBOXFLAGS += -Os
+endif
+
 $(PACBOXBUILDDIR)/pacbox.rock: $(PACBOX_OBJ)
 
 $(PACBOXBUILDDIR)/%.o: $(PACBOXSRCDIR)/%.c $(PACBOXSRCDIR)/pacbox.make

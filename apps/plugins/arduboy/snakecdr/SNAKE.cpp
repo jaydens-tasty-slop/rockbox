@@ -26,7 +26,7 @@ void enterInitials();
 void resetGame();
 void food();
 
-int8_t snakeLength = 3;
+int16_t snakeLength = 3;
 int8_t SnakeBody[256][2];
 bool released = true;
 char initials[3];
@@ -174,7 +174,7 @@ void enterInitials() {
 }
 void resetGame() {
   Direction = lastDirection = 3;
-  for (byte i = 0; i < snakeLength; i ++) {
+  for (short i = 0; i < snakeLength; i ++) {
     SnakeBody[i][0] = 0;
     SnakeBody[i][1] = 0;
   }

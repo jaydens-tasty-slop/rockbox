@@ -1,0 +1,275 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# French. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PEGBOX_LEVEL_AND_LEFT
+  desc: title: the level's number, then how many pegs are left in it. One line, beside two buttons.
+  user: core
+  <source>
+    *: "Level %d   %d left"
+  </source>
+  <dest>
+    *: "Niv. %d, reste %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_LEVEL
+  desc: list of levels to choose from
+  user: core
+  <source>
+    *: "Level %d"
+  </source>
+  <dest>
+    *: "Niveau %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_START_AGAIN
+  desc: button below the board, between two arrows, and menu entry: the same level from its start. Short.
+  user: core
+  <source>
+    *: "Start again"
+  </source>
+  <dest>
+    *: "Réessayer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_PLAY_AGAIN
+  desc: the same button once all levels are solved. Short.
+  user: core
+  <source>
+    *: "Play again"
+  </source>
+  <dest>
+    *: "Rejouer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_ALL_SOLVED
+  desc: line below that button
+  user: core
+  <source>
+    *: "All levels are solved"
+  </source>
+  <dest>
+    *: "Tous les niveaux sont résolus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_SWIPE
+  desc: line below the button, during a level
+  user: core
+  <source>
+    *: "Swipe to push the pegs"
+  </source>
+  <dest>
+    *: "Glissez pour pousser"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_CHOOSE_PIECE
+  desc: over four pieces: two crosses became one, and the player chooses which. One line.
+  user: core
+  <source>
+    *: "Choose the new piece"
+  </source>
+  <dest>
+    *: "Choisissez la pièce"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_TRIANGLE
+  desc: spoken name of a piece to choose; a player for the blind says it
+  user: core
+  <source>
+    *: "Triangle"
+  </source>
+  <dest>
+    *: "~Triangle"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_CROSS
+  desc: spoken name of a piece to choose; a player for the blind says it
+  user: core
+  <source>
+    *: "Cross"
+  </source>
+  <dest>
+    *: "Croix"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_SQUARE
+  desc: spoken name of a piece to choose; a player for the blind says it
+  user: core
+  <source>
+    *: "Square"
+  </source>
+  <dest>
+    *: "Carré"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_CIRCLE
+  desc: spoken name of a piece to choose; a player for the blind says it
+  user: core
+  <source>
+    *: "Circle"
+  </source>
+  <dest>
+    *: "Cercle"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_FELL
+  desc: message: the player walked into a hole, and the level starts again. Two lines at most.
+  user: core
+  <source>
+    *: "You fell down a hole!"
+  </source>
+  <dest>
+    *: "Vous êtes tombé dans un trou !"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_ILLEGAL
+  desc: message: two unlike pieces were pushed together, and the level starts again. Two lines at most.
+  user: core
+  <source>
+    *: "Illegal Move!"
+  </source>
+  <dest>
+    *: "Coup interdit !"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_CONGRATULATIONS
+  desc: message after the last level. Short.
+  user: core
+  <source>
+    *: "Congratulations!"
+  </source>
+  <dest>
+    *: "Félicitations !"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_NICE
+  desc: message when a level is solved: praise. Short.
+  user: core
+  <source>
+    *: "Nice Pegging!"
+  </source>
+  <dest>
+    *: "Bien joué !"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_SELECT_LEVEL
+  desc: menu entry, and title of the list of levels. One line.
+  user: core
+  <source>
+    *: "Select level"
+  </source>
+  <dest>
+    *: "Choisir un niveau"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_RESUME_GAME
+  desc: menu entry: go on with the game. One line.
+  user: core
+  <source>
+    *: "Resume game"
+  </source>
+  <dest>
+    *: "Reprendre la partie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_HELP
+  desc: help; | starts a paragraph. At most 1000 characters. "The player" is the round face on the board, "the arrows" are the buttons below it.
+  user: core
+  <source>
+    *: "Destroy all the pegs of a level: push two like pegs into each other.|Triangles become a wall. Crosses become a piece of your choice. Squares and circles are gone.|Holes swallow pegs too, and a square fills the hole. If you fall in, or push two unlike pegs together, the level starts again.|Swipe to move, and go on for more than one step. Or tap beside the player.|The arrows go to the levels that you have reached. The game is kept when you leave."
+  </source>
+  <dest>
+    *: "Détruisez toutes les pièces d'un niveau : poussez deux pièces pareilles l'une contre l'autre.|Les triangles deviennent un mur. Les croix deviennent une pièce de votre choix. Les carrés et les cercles disparaissent.|Les trous avalent aussi les pièces, et un carré bouche le trou. Si vous y tombez, ou poussez ensemble deux pièces différentes, le niveau recommence.|Glissez le doigt pour avancer, et continuez pour plus d'un pas. Ou touchez à côté du personnage.|Les flèches mènent aux niveaux que vous avez atteints. La partie est conservée quand vous quittez."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PEGBOX_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Pegbox for Rockbox. Copyright 2007 Tom Ross.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Pegbox pour Rockbox. Copyright 2007 Tom Ross.|Logiciel libre : GNU GPL version 2 ou ultérieure."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

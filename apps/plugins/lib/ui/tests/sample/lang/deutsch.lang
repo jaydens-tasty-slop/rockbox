@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Texts for the tests of the library
+<phrase>
+  id: SAMPLE_PLAIN
+  desc: for the tests
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "Los"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_SAME
+  desc: for the tests
+  user: core
+  <source>
+    *: "Radio"
+  </source>
+  <dest>
+    *: "~Radio"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_FORMAT
+  desc: for the tests
+  user: core
+  <source>
+    *: "%d of %s"
+  </source>
+  <dest>
+    *: "%d von %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_PERCENT
+  desc: for the tests
+  user: core
+  <source>
+    *: "%d%% of 100"
+  </source>
+  <dest>
+    *: "%d%% von 100"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_VALUES
+  desc: for the tests
+  user: core
+  <source>
+    *: "{1} of {2}"
+  </source>
+  <dest>
+    *: "Von {2} das {1}."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_UMLAUT
+  desc: for the tests
+  user: core
+  <source>
+    *: "Above"
+  </source>
+  <dest>
+    *: "Über"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_LAPS_ONE
+  desc: for the tests
+  user: core
+  <source>
+    *: "%d lap"
+  </source>
+  <dest>
+    *: "%d Runde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_LAPS_OTHER
+  desc: for the tests
+  user: core
+  <source>
+    *: "%d laps"
+  </source>
+  <dest>
+    *: "%d Runden"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

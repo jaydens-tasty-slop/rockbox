@@ -345,6 +345,8 @@ static int solver_common(struct latin_solver *solver, void *vctx, int diff)
 	long value = ctx->clues[box] & ~CMASK;
 	long op = ctx->clues[box] & CMASK;
 
+        let_time_pass();
+
         /*
          * Initialise ctx->iscratch for this clue box. At different
          * difficulty levels we must initialise a different amount of

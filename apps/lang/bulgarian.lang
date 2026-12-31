@@ -19,6 +19,39 @@
 # - Hristo Kovachev
 # - Vencislav Atanasov
 # - Zahari Yurukov <zahari.yurukov@gmail.com>
+#
+# Machine translations (Claude, 2026-12), not checked by a speaker.
+# Correct any of them freely, and take the ID off this list once a
+# person has checked it. Everything else in this file is people's work.
+# LANG_CONFIRM_WITH_BUTTON LANG_BUILDING_DATABASE LANG_MAKE_ALL_COVERS
+# LANG_ABOUT_MINUTES LANG_OFF_ABORT LANG_SHOW_IN_COVERS LANG_ALBUMS_BY_COVER
+# LANG_COVERS_STOPS_MUSIC LANG_TAGCACHE_NO_MEMORY LANG_BLUETOOTH
+# LANG_BLUETOOTH_AUTOCONNECT LANG_BLUETOOTH_SCAN LANG_BLUETOOTH_SCANNING
+# LANG_BLUETOOTH_PAIRED LANG_BLUETOOTH_CONNECT LANG_BLUETOOTH_FORGET
+# LANG_BLUETOOTH_DISCONNECT LANG_BLUETOOTH_CONNECTING
+# LANG_BLUETOOTH_NOT_CONNECTED LANG_BLUETOOTH_CONNECTED
+# LANG_BLUETOOTH_STREAMING LANG_BLUETOOTH_TURNING_ON
+# LANG_BLUETOOTH_UNAVAILABLE LANG_BLUETOOTH_NO_DEVICES
+# LANG_BLUETOOTH_CONNECT_FAILED LANG_AUDIO_NO_MEMORY
+# LANG_TAGCACHE_STOP_PLAYBACK LANG_SHUTDOWN_ITEM LANG_THEME_LOW_MEMORY
+# LANG_KBD_HINT LANG_BLUETOOTH_BATTERY LANG_CHARGE_LIMIT
+# LANG_BLUETOOTH_TYPE_CODE LANG_REC_NO_MEMORY LANG_UI_TRANSITIONS
+# LANG_UI_TRANSITION_SLIDE LANG_UI_TRANSITION_CUBE LANG_UI_TRANSITION_TILES
+# LANG_DATABASE_FULL LANG_KEYBOARD_LAYOUT LANG_KEYBOARD_CLASSIC
+# LANG_KEYBOARD_FILE LANG_PLAYBACK_DIAG LANG_LYRICS LANG_CODECS_MISSING
+# LANG_HOLD_MIDDLE_FOR_MENU LANG_SONG_NOT_OPENED LANG_OGG_PAGES_TOO_LARGE
+# LANG_QUIT_FOR_USB LANG_BLUETOOTH_DISCOVERABLE
+# LANG_BLUETOOTH_DISCOVERABLE_FOR LANG_BLUETOOTH_FILE_ACCEPT
+# LANG_BLUETOOTH_FILE_FROM LANG_BLUETOOTH_FILE_RATE LANG_BLUETOOTH_FILE_SAVED
+# LANG_BLUETOOTH_FILE_UNCHECKED LANG_BLUETOOTH_AUTO_ACCEPT
+# LANG_BLUETOOTH_FILE_STOPS LANG_BLUETOOTH_SEND LANG_BLUETOOTH_SEND_TO
+# LANG_BLUETOOTH_SEND_WAITING LANG_BLUETOOTH_SEND_DONE
+# LANG_BLUETOOTH_SEND_UNCHECKED LANG_BLUETOOTH_SEND_FILES_DONE
+# LANG_BLUETOOTH_SEND_SOME_DONE LANG_BLUETOOTH_SEND_DECLINED
+# LANG_BLUETOOTH_SEND_LOST LANG_BLUETOOTH_SEND_NO_SERVICE
+# LANG_BLUETOOTH_SEND_NO_MEMORY LANG_BLUETOOTH_SEND_EMPTY
+# LANG_BLUETOOTH_SEND_BUSY LANG_SHUTDOWN_UNPLUG
+# (end of machine translations)
 <phrase>
   id: LANG_SET_BOOL_YES
   desc: bool true representation
@@ -250,7 +283,7 @@
   <source>
     *: "PLAY = Yes"
     cowond2*: "MENU, or top-right = Yes"
-    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Yes"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Yes"
     iriverh100,iriverh120,iriverh300: "NAVI = Yes"
     mrobe500: "PLAY, POWER, or top-right = Yes"
     vibe500: "OK = Yes"
@@ -258,7 +291,7 @@
   <dest>
     *: "PLAY = Да"
     cowond2*: "MENU или горе ляво = Да"
-    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Да"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Да"
     iriverh100,iriverh120,iriverh300: "NAVI = Да"
     mrobe500: "PLAY, POWER или горе дясно = Да"
     vibe500: "OK = Да"
@@ -367,7 +400,7 @@
 </phrase>
 <phrase>
   id: LANG_SETTINGS
-  desc:  in main menu and visual confirmation after settings reset
+  desc: in main menu and visual confirmation after settings reset
   user: core
   <source>
     *: "Settings"
@@ -1951,17 +1984,22 @@
   user: core
   <source>
     *: "Building database... %d found (OFF to return)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Building database... %d found (LEFT to return)"
+    d30,yp3t28m: "Building database... %d found (POWER to return)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "Building database... %d found (LEFT to return)"
     gogearsa9200: "Building database... %d found (REW to return)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Building database... %d found (PREV to return)"
     iriverh100,iriverh120,iriverh300: "Building database... %d found (STOP to return)"
+    ts28: "Building database... %d found (BACK to return)"
   </source>
   <dest>
     *: "Изграждане на базата данни...  намерени %d (OFF за връщане)"
+    d30,yp3t28m: "Изграждане на базата данни...  намерени %d (POWER за връщане)"
     gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Изграждане на базата данни...  намерени %d (LEFT за връщане)"
     gogearsa9200: "Изграждане на базата данни...  намерени %d (REW за връщане)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Изграждане на базата данни...  намерени %d (PREV за връщане)"
     iriverh100,iriverh120,iriverh300: "Изграждане на базата данни...  намерени %d (STOP за връщане)"
+    m7,ts17,yp3,yp3access,yp4: "Изграждане на базата данни... намерени %d (LEFT за връщане)"
+    ts28: "Изграждане на базата данни...  намерени %d (BACK за връщане)"
   </dest>
   <voice>
     *: "намерени записи за базата данни"
@@ -2024,6 +2062,40 @@
   </dest>
   <voice>
     *: "Обновяване сега"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MAKE_ALL_COVERS
+  desc: question after a database update that added albums; above LANG_ABOUT_MINUTES. Short.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "Make all covers now?"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "Всички обложки сега?"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: "Всички обложки сега?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ABOUT_MINUTES
+  desc: how long it takes, under LANG_MAKE_ALL_COVERS. %d is 1 or more; no plural forms.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "About %d min"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "Около %d мин"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: ""
   </voice>
 </phrase>
 <phrase>
@@ -3488,23 +3560,25 @@
   user: core
   <source>
     *: none
-    rtc: "ON = Set"
-    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*: "PLAY = Set"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Set"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Set"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Set"
     iriverh100,iriverh120,iriverh300: "NAVI = Set"
     mpiohd300: "ENTER = Set"
     mrobe500: "HEART = Set"
+    rtc: "ON = Set"
     vibe500: "OK = Set"
+    yp3t28m,d30: "[Set]"
   </source>
   <dest>
     *: none
-    rtc: "ON = Запази"
-    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*: "PLAY = Запази"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Запази"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Запази"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Запази"
     iriverh100,iriverh120,iriverh300: "NAVI = Запази"
     mpiohd300: "ENTER = Запази"
     mrobe500: "HEART = Запази"
+    rtc: "ON = Запази"
     vibe500: "OK = Запази"
+    yp3t28m,d30: "[Запази]"
   </dest>
   <voice>
     *: none
@@ -3516,31 +3590,35 @@
   user: core
   <source>
     *: none
-    rtc: "OFF = Revert"
-    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*: "BACK = Revert"
-    gigabeatfx,mrobe500: "POWER = Revert"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = Revert"
+    gigabeatfx,mrobe500,ts17: "POWER = Revert"
     gogearsa9200: "LEFT = Revert"
     iaudiom5,iaudiox5: "RECORD = Revert"
     ipod*,mpiohd300,sansac200*: "MENU = Revert"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = Revert"
     iriverh100,iriverh120,iriverh300: "STOP = Revert"
     mrobe100: "DISPLAY = Revert"
+    rtc: "OFF = Revert"
     samsungyh*: "REW = Revert"
     vibe500: "CANCEL = Revert"
+    yp3,yp3access: "Long LEFT = Revert"
+    yp3t28m,d30: "[Revert]"
   </source>
   <dest>
     *: none
-    rtc: "OFF = отказ"
-    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*: "BACK = отказ"
-    gigabeatfx,mrobe500: "POWER = отказ"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = отказ"
+    gigabeatfx,mrobe500,ts17: "POWER = отказ"
     gogearsa9200: "LEFT = отказ"
     iaudiom5,iaudiox5: "RECORD = отказ"
     ipod*,mpiohd300,sansac200*: "MENU = отказ"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = отказ"
     iriverh100,iriverh120,iriverh300: "STOP = отказ"
     mrobe100: "DISPLAY = отказ"
+    rtc: "OFF = отказ"
     samsungyh*: "REW = отказ"
     vibe500: "CANCEL = отказ"
+    yp3,yp3access: "Long LEFT = отказ"
+    yp3t28m,d30: "[отказ]"
   </dest>
   <voice>
     *: none
@@ -7057,19 +7135,21 @@
   user: core
   <source>
     *: none
-    iaudiom5,iaudiox5: "The disk is full. Press POWER to continue."
+    d30,iaudiom5,iaudiox5,yp3t28m: "The disk is full. Press POWER to continue."
     iriverh100,iriverh120,iriverh300: "The disk is full. Press STOP to continue."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "Disk full. Press LEFT to continue."
     recording: "The disk is full. Press OFF to continue."
-    samsungyh*: "Disk full. Press LEFT to continue."
     sansac200*,sansae200*,vibe500: "The disk is full. Press PREV to continue."
+    ts28: "The disk is full. Press BACK to continue."
   </source>
   <dest>
     *: none
-    iaudiom5,iaudiox5: "Дискът е пълен. Натиснете Power за да продължите."
+    d30,iaudiom5,iaudiox5,yp3t28m: "Дискът е пълен. Натиснете Power за да продължите."
     iriverh100,iriverh120,iriverh300: "Дискът е пълен. Натиснете stop за да продължите."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "Дискът е пълен. Натиснете LEFT за да продължите."
     recording: "Дискът е пълен. Натиснете OFF за да продължите."
-    samsungyh*: "Дискът е пълен. Натиснете LEFT за да продължите."
     sansac200*,sansae200*,vibe500: "Дискът е пълен. Натиснете PREV за да продължите."
+    ts28: "Дискът е пълен. Натиснете BACK за да продължите."
   </dest>
   <voice>
     *: none
@@ -7110,21 +7190,23 @@
   user: core
   <source>
     *: "OFF to abort"
-    gigabeatfx: "POWER to abort"
-    gigabeats,sansafuzeplus: "BACK to abort"
+    d30,gigabeatfx,yp3t28m: "POWER to abort"
+    gigabeats,sansafuzeplus,ts28: "BACK to abort"
     iaudiom5,iaudiox5: "Long PLAY to abort"
     ipod*: "PLAY/PAUSE to abort"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV to abort"
     iriverh100,iriverh120,iriverh300: "STOP to abort"
+    m7,ts17,yp3,yp3access,yp4: "LEFT to abort"
   </source>
   <dest>
     *: "OFF за отказ"
-    gigabeatfx: "POWER за отказ"
-    gigabeats,sansafuzeplus: "BACK за отказ"
+    d30,gigabeatfx,yp3t28m: "POWER за отказ"
+    gigabeats,sansafuzeplus,ts28: "BACK за отказ"
     iaudiom5,iaudiox5: "Long PLAY за отказ"
     ipod*: "PLAY/PAUSE за отказ"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV за отказ"
     iriverh100,iriverh120,iriverh300: "STOP за отказ"
+    m7,ts17,yp3,yp3access,yp4: "LEFT за отказ"
   </dest>
   <voice>
     *: ""
@@ -11005,6 +11087,57 @@
   </dest>
   <voice>
     *: "Отваря рамка за снимки"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_IN_COVERS
+  desc: in the menus of a song or an album: opens the Covers app at the album. Covers is the app's name.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Show in Covers"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Покажи в Covers"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Покажи в Covers"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_COVER
+  desc: in the database's first menu, below Album: opens the Covers app
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Albums by Cover"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Албуми по обложка"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Албуми по обложка"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COVERS_STOPS_MUSIC
+  desc: question before the Covers app is opened, on players where an app stops the music. Short.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Stop the music and open Covers?"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Спиране на музиката и отваряне на Covers?"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Спиране на музиката и отваряне на Covers?"
   </voice>
 </phrase>
 <phrase>
@@ -15776,20 +15909,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_WPS
-  desc: in Settings
-  user: core
-  <source>
-    *: "What's Playing Screen"
-  </source>
-  <dest>
-    *: "Екран по време на просвирване"
-  </dest>
-  <voice>
-    *: "Екран по време на просвирване"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_DEFAULT_BROWSER
   desc: deprecated
   user: core
@@ -17229,5 +17348,1090 @@
   <voice>
     *: none
     recording_remote: "кожа за екрана на дистанционното за запис"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_NO_MEMORY
+  desc: database menus do not fit in free memory (low-memory targets, usually while playing)
+  user: core
+  <source>
+    *: "Not enough memory for the database menus. Stop playback and try again."
+    d30,m7,yp3*,yp4: "Not enough memory for the database menus. Try a lighter theme."
+  </source>
+  <dest>
+    *: "Няма достатъчно памет за менютата на базата данни. Спрете възпроизвеждането и опитайте отново."
+    d30,m7,yp3*,yp4: "Няма достатъчно памет за менютата на базата данни. Опитайте с по-лека тема."
+  </dest>
+  <voice>
+    *: "Няма достатъчно памет"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH
+  desc: Bluetooth setting and menu
+  user: core
+  <source>
+    *: none
+    bluetooth,d30,m7,yp4: "Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTOCONNECT
+  desc: Bluetooth: connect to the most recent paired device at power-on
+  user: core
+  <source>
+    *: none
+    bluetooth: "Auto-Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Автосвързване"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Автоматично свързване"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCAN
+  desc: Bluetooth menu: search for devices and connect to one
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scan and Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Търсене и свързване"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Търсене и свързване"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCANNING
+  desc: Bluetooth: title while searching for devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scanning..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Търсене..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Търсене"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_PAIRED
+  desc: Bluetooth menu: list of paired devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Сдвоени устройства"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Сдвоени устройства"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT
+  desc: Bluetooth: connect to the selected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Свързване"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Свързване"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FORGET
+  desc: Bluetooth: remove the selected paired device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Forget"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Забравяне"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Забравяне"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCONNECT
+  desc: Bluetooth menu: disconnect the connected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Disconnect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Прекъсване"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Прекъсване"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTING
+  desc: Bluetooth: splash and status while connecting
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connecting..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Свързване..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Свързване"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NOT_CONNECTED
+  desc: Bluetooth menu: status line, no device connected
+  user: core
+  <source>
+    *: none
+    bluetooth: "Not Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Няма връзка"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Няма връзка"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTED
+  desc: Bluetooth menu: status line, followed by the device name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Свързано"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Свързано"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_STREAMING
+  desc: Bluetooth menu: status line, playing to the device; followed by its name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Streaming"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Възпроизвеждане"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Възпроизвеждане"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TURNING_ON
+  desc: Bluetooth: splash while the radio starts
+  user: core
+  <source>
+    *: none
+    bluetooth: "Turning on Bluetooth..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Включване на Bluetooth..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Включване на Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_UNAVAILABLE
+  desc: Bluetooth: power-on failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Bluetooth not available"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Bluetooth не е достъпен"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Bluetooth не е достъпен"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NO_DEVICES
+  desc: Bluetooth: scan found nothing
+  user: core
+  <source>
+    *: none
+    bluetooth: "No devices found"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Няма намерени устройства"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Няма намерени устройства"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT_FAILED
+  desc: Bluetooth: connecting to a device failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Could not connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Неуспешно свързване"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Неуспешно свързване"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUDIO_NO_MEMORY
+  desc: the playback buffer does not fit in free memory (low-memory targets, e.g. a theme with large fonts)
+  user: core
+  <source>
+    *: "Not enough memory to play. Try a lighter theme."
+  </source>
+  <dest>
+    *: "Няма достатъчно памет за възпроизвеждане. Опитайте с по-лека тема."
+  </dest>
+  <voice>
+    *: "Няма достатъчно памет"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_STOP_PLAYBACK
+  desc: database menus do not fit while playing: stop playback to free its buffer?
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Not enough memory for the database while music plays. Stop playback? A lighter theme also helps."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Няма достатъчно памет за базата данни при възпроизвеждане. Да се спре ли то? По-лека тема също помага."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Да се спре ли възпроизвеждането?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_ITEM
+  desc: main menu entry: power the player off
+  user: core
+  <source>
+    *: none
+    m7,yp3,yp3access,yp4: "Shut Down"
+  </source>
+  <dest>
+    *: none
+    m7,yp3,yp3access,yp4: "Изключване"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3,yp3access,yp4: "Изключване"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_THEME_LOW_MEMORY
+  desc: after loading a theme: it leaves too little memory for playback or the database
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "This theme leaves little memory: playback or the database may fail. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Тази тема оставя малко памет: възпроизвеждането или базата данни може да не работят. Опитайте с по-лека тема."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Малко памет"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KBD_HINT
+  desc: virtual keyboard footer on five-key players: hold Select = done, hold Right = delete, hold Left = cancel
+  user: core
+  <source>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "Hold: Sel=OK R=Del L=Quit"
+  </source>
+  <dest>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "~Hold: Sel=OK R=Del L=Quit"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3access,yp4: "Задръжте избор за потвърждение, надясно за изтриване, наляво за изход"
+    ts17,yp3: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_BATTERY
+  desc: Bluetooth menu: the connected headset's battery level; followed by a percentage
+  user: core
+  <source>
+    *: none
+    bluetooth: "Headset battery"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Батерия на слушалките"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Батерия на слушалките"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHARGE_LIMIT
+  desc: in battery settings: charging stops at this battery level
+  user: core
+  <source>
+    *: none
+    charge_limit: "Charge Limit"
+  </source>
+  <dest>
+    *: none
+    charge_limit: "Лимит на зареждане"
+  </dest>
+  <voice>
+    *: none
+    charge_limit: "Лимит на зареждане"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TYPE_CODE
+  desc: Bluetooth: pairing a keyboard; %s is the code to type on it
+  user: core
+  <source>
+    *: none
+    bluetooth: "Type %s and Enter on the keyboard"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Въведете %s и Enter на клавиатурата"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REC_NO_MEMORY
+  desc: the recording buffer does not fit in free memory (yp3, ts17, ts28: a theme or Bluetooth holds too much)
+  user: core
+  <source>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Not enough memory to record. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Няма достатъчно памет за запис. Опитайте с по-лека тема."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Няма достатъчно памет"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITIONS
+  desc: in display settings: how one screen changes to the next
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Screen Transitions"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Преходи между екрани"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Преходи между екрани"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_SLIDE
+  desc: screen transitions: the new screen slides over
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Slide"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Плъзгане"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Плъзгане"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_CUBE
+  desc: screen transitions: the screens turn as a cube's faces
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Cube"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Куб"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Куб"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_TILES
+  desc: screen transitions: tiles flip over from the touch
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Tiles"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Плочки"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Плочки"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_FULL
+  desc: after a database build that had no RAM for every track: tracks kept, tracks found
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Database full: %d of %d tracks"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Базата данни е пълна: %d от %d записа"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Базата данни е пълна"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_LAYOUT
+  desc: in the system menu: the on-screen keyboard's layout
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Keyboard Layout"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Клавиатурна подредба"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Клавиатурна подредба"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_CLASSIC
+  desc: keyboard layout setting: the classic on-screen keyboard (a grid of characters)
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Classic Grid"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Класическа решетка"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Класическа решетка"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_FILE
+  desc: keyboard layout setting: the layout of the .kbd file last opened
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "From File"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "От файл"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "От файл"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_DIAG
+  desc: in playback settings: log of formats, errors and stutters for bug reports
+  user: core
+  <source>
+    *: none
+    playback_diag: "Diagnostic Log"
+  </source>
+  <dest>
+    *: none
+    playback_diag: "Диагностичен дневник"
+  </dest>
+  <voice>
+    *: none
+    playback_diag: "Диагностичен дневник"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LYRICS
+  desc: in the context menu of Now Playing: opens the Lyrics app with the song's words
+  user: core
+  <source>
+    *: none
+    modern_plugins: "Lyrics"
+  </source>
+  <dest>
+    *: none
+    modern_plugins: "Текст на песента"
+  </dest>
+  <voice>
+    *: none
+    modern_plugins: "Текст на песента"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CODECS_MISSING
+  desc: playback refused: neither the flash nor the card has this build's codec for the file
+  user: core
+  <source>
+    *: none
+    d30,m7,yp4: "Codecs missing: install Rockbox again"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp4: "Липсват кодеци: инсталирайте Rockbox отново"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp4: "Липсват кодеци инсталирайте Rockbox отново"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_MIDDLE_FOR_MENU
+  desc: the image viewer opened for the first time on a touchscreen
+  user: core
+  <source>
+    *: none
+    yp3t28m: "Hold the middle for the menu"
+  </source>
+  <dest>
+    *: none
+    yp3t28m: "Задръжте в средата за менюто"
+  </dest>
+  <voice>
+    *: none
+    yp3t28m: "Задръжте в средата за менюто"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SONG_NOT_OPENED
+  desc: a song isn't played, as too many files are open at the moment; it may play later
+  user: core
+  <source>
+    *: none
+    load_messages: "Can't open this song right now"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Тази песен не може да се отвори сега"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Тази песен не може да се отвори сега"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OGG_PAGES_TOO_LARGE
+  desc: an Ogg Vorbis or Opus song can't be played: its pages (blocks of the file) need too much memory
+  user: core
+  <source>
+    *: none
+    load_messages: "Ogg pages too large"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Страниците на Ogg са твърде големи"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Страниците на Ogg са твърде големи"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_FOR_USB
+  desc: the USB cable was plugged in, but the open plugin needs all the memory: it has to be left first
+  user: core
+  <source>
+    *: none
+    usb_after_plugin: "Quit this to connect USB"
+  </source>
+  <dest>
+    *: none
+    usb_after_plugin: "Излезте оттук, за да свържете USB"
+  </dest>
+  <voice>
+    *: none
+    usb_after_plugin: "Излезте оттук, за да свържете USB"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE
+  desc: Bluetooth menu: let devices that search find the player for a while
+  user: core
+  <source>
+    *: none
+    bt_files: "Make Discoverable"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Направи откриваем"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Направи откриваем"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE_FOR
+  desc: Bluetooth: the player is discoverable; %d is the time in minutes
+  user: core
+  <source>
+    *: none
+    bt_files: "Discoverable for %d minutes"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Откриваем за %d мин"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_ACCEPT
+  desc: Bluetooth: a file is offered; %s is its name
+  user: core
+  <source>
+    *: none
+    bt_files: "Accept %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Приемане на %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_FROM
+  desc: Bluetooth: a file is offered; %s is the device sending it
+  user: core
+  <source>
+    *: none
+    bt_files: "from %s?"
+  </source>
+  <dest>
+    *: none
+    bt_files: "от %s?"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_RATE
+  desc: Bluetooth: a file arriving or sent; %s is the rate (e.g. 60 KiB), then minutes and seconds left
+  user: core
+  <source>
+    *: none
+    bt_files,bt_send: "%s/s, %d:%02d left"
+  </source>
+  <dest>
+    *: none
+    bt_files,bt_send: "%s/s, остават %d:%02d"
+  </dest>
+  <voice>
+    *: none
+    bt_files,bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_SAVED
+  desc: Bluetooth: a file arrived; %s is where it was saved
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved to %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Записано в %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_UNCHECKED
+  desc: Bluetooth: a file arrived from a sender that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Записано, но без проверка за грешки"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTO_ACCEPT
+  desc: Bluetooth setting: take files from paired devices without asking
+  user: core
+  <source>
+    *: none
+    bt_files: "Auto-Accept Files from Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Авт. приемане от сдвоени устройства"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Автоматично приемане на файлове от сдвоени устройства"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_STOPS
+  desc: Bluetooth file transfer: in the question whether to accept a file, while a song plays
+  user: core
+  <source>
+    *: none
+    bt_files: "Playback will stop."
+  </source>
+  <dest>
+    *: none
+    bt_files: "Възпроизвеждането ще спре."
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND
+  desc: Bluetooth: file browser context menu, send the file or folder to a device
+  user: core
+  <source>
+    *: none
+    bt_send: "Send via Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Изпращане по Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "Изпращане по Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_TO
+  desc: Bluetooth: title of the list of devices to send files to
+  user: core
+  <source>
+    *: none
+    bt_send: "Send to"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Изпращане до"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "Изпращане до"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_WAITING
+  desc: Bluetooth: a file is sent, the receiver has not taken it yet; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Waiting for %s to accept"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Чака се %s да приеме"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DONE
+  desc: Bluetooth: the file was sent; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Изпратено до %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_UNCHECKED
+  desc: Bluetooth: files were sent to a device that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Изпратено, но без проверка за грешки"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_FILES_DONE
+  desc: Bluetooth: files were sent; %d is how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Изпратени файлове: %d (%s)"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_SOME_DONE
+  desc: Bluetooth: files were sent, others refused; %d are how many, of how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d of %d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Изпратени файлове: %d от %d (%s)"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DECLINED
+  desc: Bluetooth: the receiving device refused the file; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Declined by %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Отказано от %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_LOST
+  desc: Bluetooth: the connection to the receiving device was lost
+  user: core
+  <source>
+    *: none
+    bt_send: "Connection lost"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Връзката е прекъсната"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_SERVICE
+  desc: Bluetooth: the device does not take files; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%s does not take files"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%s не приема файлове"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_MEMORY
+  desc: Bluetooth: too little memory to send a file
+  user: core
+  <source>
+    *: none
+    bt_send: "Not enough memory"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Няма достатъчно памет"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_EMPTY
+  desc: Bluetooth: the folder to send has no files
+  user: core
+  <source>
+    *: none
+    bt_send: "No files to send"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Няма файлове за изпращане"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_BUSY
+  desc: Bluetooth: files are being sent or received already
+  user: core
+  <source>
+    *: none
+    bt_send: "Bluetooth is busy"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Bluetooth е зает"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_UNPLUG
+  desc: Shut Down was chosen with a charger or the USB cable in: the player can't switch off then
+  user: core
+  <source>
+    *: none
+    shutdown_unplug: "Unplug the cable to shut down"
+  </source>
+  <dest>
+    *: none
+    shutdown_unplug: "Извадете кабела, за да изключите"
+  </dest>
+  <voice>
+    *: none
+    shutdown_unplug: "Извадете кабела, за да изключите"
   </voice>
 </phrase>

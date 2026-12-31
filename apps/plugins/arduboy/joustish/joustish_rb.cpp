@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A Joust-style arena: flap to stay aloft and land on enemy riders "
     "from above.", "",
     "Left/Right: steer.", "",
-    "Select: flap (A).", "",
-    "Select + Down: flap (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: flap (A).", "A: flap."), "",
+    AB_HELP("Select + Down: flap (B).", "B: flap."), "",
+    AB_HELP_MENU,
     NULL
 };
 

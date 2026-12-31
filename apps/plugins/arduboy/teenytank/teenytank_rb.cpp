@@ -1,5 +1,6 @@
 /* Rockbox game description for TeenyTank. B fires, A (held) gives fine aim/power: tap SELECT = B, hold SELECT = A. */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 static const struct ab_rule keys[] = {
     {AB_P_SELECT | AB_P_LONG, AB_B_A},
@@ -15,10 +16,10 @@ static const char *const help[] = {
     "A two-player artillery duel on randomly generated hills: take "
     "turns to aim and fire.", "",
     "Left/Right: aim. Up/Down: set the power.", "",
-    "Tap Select: fire (B).", "",
-    "Hold Select (0.3 s): fine aim and power (A) together with the "
-    "directions.", "",
-    "Hold Select + Up for 1 s: pause menu (the 0.3 s hold is the A button plus Up).",
+    AB_HELP("Tap Select: fire (B).", "B: fire."), "",
+    AB_HELP("Hold Select (0.3 s): fine aim and power (A) together with the directions.",
+            "A: fine aim and power together with the directions."), "",
+    AB_HELP_LONG_MENU("the 0.3 s hold is the A button plus Up"),
     NULL
 };
 
@@ -37,5 +38,6 @@ static const char *const credits[] = {
 extern "C" const struct ab_game ab_game = {
     "teenytank", "TeenyTank", help, credits, keys,
     AB_P_SELECT | AB_P_UP, 1000, 300, 0, 0, NULL, 0,
-    "Tap=fire  Hold=fine aim|Hold Sel+Up=menu"
+    AB_KEYS_TEXT("Tap=fire  Hold=fine aim",
+                 "Back=fire Menu=fine") "|Hold Sel+Up=menu"
 };

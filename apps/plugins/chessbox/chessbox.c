@@ -228,7 +228,7 @@ static void cb_wt_callback ( void ) {
             wt_command = COMMAND_QUIT;
             timeout = true;
             break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_HOME:
             wt_command = COMMAND_QUIT;
             timeout = true;
@@ -546,7 +546,7 @@ static struct pgn_game_node* cb_restoreposition ( void ) {
 /* ---- show menu in viewer mode---- */
 static int cb_menu_viewer(void)
 {
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
     int selection = 0;  /* do_menu opens on it: not on a stray item */
 #else
     int selection;
@@ -590,7 +590,7 @@ static struct cb_command cb_get_viewer_command (void) {
 #endif
                 result.type = COMMAND_QUIT;
                 return result;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_HOME:
                 result.type = COMMAND_QUIT;
                 return result;
@@ -600,19 +600,19 @@ static struct cb_command cb_get_viewer_command (void) {
                 result.type = COMMAND_RESTART;
                 return result;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
 #endif
             case CB_MENU:
                 result.type = cb_menu_viewer();
                 return result;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L1:
 #endif
             case CB_LEFT:
                 result.type = COMMAND_PREV;
                 return result;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
 #endif
             case CB_RIGHT:
@@ -639,7 +639,15 @@ static bool cb_start_viewer(const char* filename){
     }
 
     do {
+#ifdef HAVE_TOUCH_FLING
+        /* the list by taps, the board by the button grid */
+        enum touchscreen_mode old_mode = rb->touchscreen_get_mode();
+        rb->touchscreen_set_mode(rb->global_settings->touch_mode);
+#endif
         selected_game = pgn_show_game_list(first_game);
+#ifdef HAVE_TOUCH_FLING
+        rb->touchscreen_set_mode(old_mode);
+#endif
         if (selected_game == NULL){
             break;
         }
@@ -809,7 +817,7 @@ static bool cb_start_viewer(const char* filename){
 /* ---- show menu ---- */
 static int cb_menu(void)
 {
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
     int selection = 0;  /* do_menu opens on it: not on a stray item */
 #else
     int selection;
@@ -872,7 +880,7 @@ static struct cb_command cb_getcommand (void) {
 #endif
                 result.type = COMMAND_QUIT;
                 return result;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_HOME:
                 result.type = COMMAND_QUIT;
                 return result;
@@ -882,24 +890,24 @@ static struct cb_command cb_getcommand (void) {
                 result.type = COMMAND_RESTART;
                 return result;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
 #endif
             case CB_MENU:
                 result.type = cb_menu();
                 return result;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_Y:
 #endif
             case CB_LEVEL:
                 result.type = COMMAND_LEVEL;
                 return result;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_X:
 #endif
             case CB_PLAY:
 #ifdef CB_PLAY_PRE
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 if (button != BUTTON_PAD_X && lastbutton != CB_PLAY_PRE)
 #else
                 if (lastbutton != CB_PLAY_PRE)
@@ -1000,12 +1008,12 @@ static struct cb_command cb_getcommand (void) {
                     cb_switch ( x , y );
                 }
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case CB_SELECT:
 #ifdef CB_SELECT_PRE
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 if (button != BUTTON_PAD_A && lastbutton != CB_SELECT_PRE)
 #else
                 if (lastbutton != CB_SELECT_PRE)
@@ -1232,7 +1240,7 @@ enum plugin_status plugin_start(const void* parameter) {
 #endif
     cb_sysevent = 0;
 
-#ifdef YP3_SL6801
+#ifdef SL6801_FAMILY
     if (!GNUChess_Alloc()) {
         rb->splash(HZ*2, "Out of memory");
         return PLUGIN_ERROR;

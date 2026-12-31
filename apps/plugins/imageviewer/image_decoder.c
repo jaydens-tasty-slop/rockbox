@@ -24,13 +24,20 @@
 
 static const char *decoder_names[MAX_IMAGE_TYPES] = {
     "bmp",
+#ifdef HAVE_MODERN_IMAGEVIEWER
+    "jpegsmall",
+#else
     "jpeg", // Default decoder for jpeg: Use jpeg for old decoder, jpegp for new
+#endif
     "png",
 #ifdef HAVE_LCD_COLOR
     "ppm",
 #endif
     "gif",
     "jpegp",
+#ifdef HAVE_SMALL_PICTURES
+    "jpegsmall",
+#endif
 };
 
 /* Check file type by magic number or file extension

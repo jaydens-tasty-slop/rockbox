@@ -15,7 +15,8 @@ CS = {{
 static int charactersCount = 1;
 
 static Options options = {
-    .viewSizeX = 100, .viewSizeY = 100, .soundSeed = 9, .isDarkColor = false};
+    .viewSizeX = 100, .viewSizeY = 100, .soundSeed = 9, .isDarkColor = false,
+    .usesDirections = true};
 
 #define HEXMIN_LANE_COUNT 6
 static int lanes[HEXMIN_LANE_COUNT];

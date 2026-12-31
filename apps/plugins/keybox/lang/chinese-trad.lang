@@ -1,0 +1,1034 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Chinese (traditional). Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: KEYBOX_HELP
+  desc: help; | starts a new paragraph. "Show" is KEYBOX_SHOW, "Other characters" is KEYBOX_OTHER_CHARACTERS.
+  user: core
+  <source>
+    *: "Keybox keeps your passwords in a file that only the master password opens.|If you forget the master password, nobody can bring the list back.|Select opens an entry and presses buttons. Hold Select for the menu. Left goes back; on the keyboard, hold it.|Letters that the keyboard doesn't have are in the menu, under Other characters.|It locks when you leave, and when the display has been dark for a minute. A change that you haven't saved is kept then, unless you plug in a cable.|The protection is simple: it stops someone who picks up the player, not an expert who has the file. Keep a copy of the list somewhere safe."
+    touchscreen: "Keybox keeps your passwords in a file that only the master password opens.|If you forget the master password, nobody can bring the list back.|Tap an entry to see it, and Show for its password. To leave, tap the arrow at the top or swipe up from the bottom.|Letters that the keyboard doesn't have are in the menu, under Other characters.|It locks when you leave, and when the display has been dark for a minute. A change that you haven't saved is kept then, unless you plug in a cable.|The protection is simple: it stops someone who picks up the player, not an expert who has the file. Keep a copy of the list somewhere safe."
+  </source>
+  <dest>
+    *: "密碼箱把密碼存在一個只有主密碼能開啟的檔案中。|如果忘了主密碼，沒有人能找回清單。|選擇鍵開啟項目和按下按鈕。按住選擇鍵開啟選單。左鍵返回；在鍵盤上請按住左鍵。|鍵盤上沒有的字元在選單的「其他字元」中。|離開時會鎖定，螢幕熄滅一分鐘後也會鎖定。這時尚未儲存的變更會保留，除非你插上傳輸線。|保護方式很簡單：能擋住拿起播放器的人，但擋不住取得檔案的高手。請把清單另存一份在安全的地方。"
+    touchscreen: "密碼箱把密碼存在一個只有主密碼能開啟的檔案中。|如果忘了主密碼，沒有人能找回清單。|點一下項目即可查看，點「顯示」看密碼。要離開時，點上方的箭頭，或從底部向上滑動。|鍵盤上沒有的字元在選單的「其他字元」中。|離開時會鎖定，螢幕熄滅一分鐘後也會鎖定。這時尚未儲存的變更會保留，除非你插上傳輸線。|保護方式很簡單：能擋住拿起播放器的人，但擋不住取得檔案的高手。請把清單另存一份在安全的地方。"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ABOUT
+  desc: about page; | starts a new paragraph. The names, keybox.dat and the folder stay as they are.
+  user: core
+  <source>
+    *: "The list is the file keybox.dat in the folder /.rockbox/rocks/apps. The Keybox of earlier versions opens it too.|It is encrypted with the Tiny Encryption Algorithm of David Wheeler and Roger Needham, with an MD5 key. That is old and simple.|From Keybox by Nils Wallménius. MD5 by the VideoLAN team. GPL."
+  </source>
+  <dest>
+    *: "清單是 /.rockbox/rocks/apps 資料夾中的 keybox.dat 檔案。舊版密碼箱也能開啟。|它以 David Wheeler 和 Roger Needham 的 Tiny Encryption Algorithm 加密，金鑰為 MD5。這方法老舊而簡單。|源自 Nils Wallménius 的 Keybox。MD5 來自 VideoLAN 團隊。GPL。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET_ASK
+  desc: question above KEYBOX_KEEP and KEYBOX_DELETE_ALL
+  user: core
+  <source>
+    *: "Delete all passwords?"
+  </source>
+  <dest>
+    *: "要刪除所有密碼嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_KEEP
+  desc: its first answer. Short.
+  user: core
+  <source>
+    *: "No, keep them"
+  </source>
+  <dest>
+    *: "不，保留"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DELETE_ALL
+  desc: its other answer. Short.
+  user: core
+  <source>
+    *: "Delete all"
+  </source>
+  <dest>
+    *: "全部刪除"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ALL_DELETED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "All deleted"
+  </source>
+  <dest>
+    *: "已全部刪除"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_DELETED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Not deleted: the card has a fault"
+  </source>
+  <dest>
+    *: "未刪除：記憶卡有故障"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_DELETED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Card fault: not deleted"
+  </source>
+  <dest>
+    *: "卡片故障：未刪除"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SAVE_DAMAGED
+  desc: question: the end of the file on the card is damaged, and saving writes the file without it
+  user: core
+  <source>
+    *: "Save without the damaged part?"
+  </source>
+  <dest>
+    *: "要捨棄損毀部分後儲存嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_SAVED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "未儲存。記憶卡是否已滿？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_SAVED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Not saved: card full?"
+  </source>
+  <dest>
+    *: "未儲存：卡已滿？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HALF_SAVED
+  desc: message for a moment: whether the change was saved is seen at the next start. One line.
+  user: core
+  <source>
+    *: "The card failed: look at the next start"
+  </source>
+  <dest>
+    *: "記憶卡錯誤：下次啟動時檢查"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HALF_SAVED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Card failed: look again"
+  </source>
+  <dest>
+    *: "卡片錯誤：請再檢查"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "The card has a fault: nothing is saved"
+  </source>
+  <dest>
+    *: "記憶卡有故障：不會儲存任何內容"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY_SHORT
+  desc: the same on a small screen, and above the list there: at most 25 letters
+  user: core
+  <source>
+    *: "Card fault: no changes"
+  </source>
+  <dest>
+    *: "卡片故障：無法變更"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY_LIST
+  desc: above the list of entries; several lines
+  user: core
+  <source>
+    *: "The card has a fault. Nothing can be changed"
+  </source>
+  <dest>
+    *: "記憶卡有故障。無法變更任何內容"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_CHANGED
+  desc: message for a moment: a computer has changed the file meanwhile. One line.
+  user: core
+  <source>
+    *: "Not saved: the file has changed"
+  </source>
+  <dest>
+    *: "未儲存：檔案已被變更"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_CHANGED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "File changed: not saved"
+  </source>
+  <dest>
+    *: "檔案已變更：未儲存"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DISCARD_ASK
+  desc: question when an entry that was changed is left without saving
+  user: core
+  <source>
+    *: "Discard the changes?"
+  </source>
+  <dest>
+    *: "要放棄變更嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_USER_NAME
+  desc: label of a field, and of a row with the name at its end
+  user: core
+  <source>
+    *: "User name"
+  </source>
+  <dest>
+    *: "使用者名稱"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_USER_NAME_SHORT
+  desc: the same on a small screen: at most 9 letters
+  user: core
+  <source>
+    *: "User"
+  </source>
+  <dest>
+    *: "使用者"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_PASSWORD
+  desc: label of a field; also a title where KEYBOX_MASTER_PASSWORD doesn't fit
+  user: core
+  <source>
+    *: "Password"
+  </source>
+  <dest>
+    *: "密碼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOTHING
+  desc: in place of a user name or password that is empty
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "無"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_ENTRY
+  desc: title. Short.
+  user: core
+  <source>
+    *: "New entry"
+  </source>
+  <dest>
+    *: "新增項目"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_GIVE_TITLE
+  desc: message for a moment: an entry needs a title before it is saved. One line.
+  user: core
+  <source>
+    *: "Give it a title"
+  </source>
+  <dest>
+    *: "請先輸入標題"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NO_TITLE
+  desc: in the list, in place of a title that is empty
+  user: core
+  <source>
+    *: "No title"
+  </source>
+  <dest>
+    *: "無標題"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HIDE_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Hide password"
+  </source>
+  <dest>
+    *: "隱藏密碼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HIDE
+  desc: button beside the password that is typed, and KEYBOX_HIDE_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Hide"
+  </source>
+  <dest>
+    *: "隱藏"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SHOW_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Show password"
+  </source>
+  <dest>
+    *: "顯示密碼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SHOW
+  desc: button beside the password that is typed, and KEYBOX_SHOW_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Show"
+  </source>
+  <dest>
+    *: "顯示"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DELETE_ASK
+  desc: question; %s is the title of the entry
+  user: core
+  <source>
+    *: "Delete %s?"
+  </source>
+  <dest>
+    *: "要刪除 %s 嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CUT_OFF
+  desc: above the list of entries; several lines
+  user: core
+  <source>
+    *: "The file is damaged. Its last entries are lost"
+  </source>
+  <dest>
+    *: "檔案已損毀。最後幾個項目已遺失"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CUT_OFF_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Damaged: some are lost"
+  </source>
+  <dest>
+    *: "已損毀：部分遺失"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_EMPTY
+  desc: in place of the list; title
+  user: core
+  <source>
+    *: "No passwords yet"
+  </source>
+  <dest>
+    *: "還沒有密碼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ADD_FIRST
+  desc: below KEYBOX_EMPTY; the button Add is at the bottom
+  user: core
+  <source>
+    *: "Add the first one"
+  </source>
+  <dest>
+    *: "新增第一個"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHANGE_MASTER
+  desc: menu entry
+  user: core
+  <source>
+    *: "Change master password"
+  </source>
+  <dest>
+    *: "變更主密碼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LOCK
+  desc: menu entry: the list closes until the master password is typed
+  user: core
+  <source>
+    *: "Lock"
+  </source>
+  <dest>
+    *: "鎖定"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET
+  desc: menu entry: deletes all entries and the master password, after a question
+  user: core
+  <source>
+    *: "Reset Keybox"
+  </source>
+  <dest>
+    *: "重設密碼箱"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FULL
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Keybox is full"
+  </source>
+  <dest>
+    *: "密碼箱已滿"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NO_MATCH
+  desc: KEYBOX_DIFFERENT where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "No match"
+  </source>
+  <dest>
+    *: "不一致"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_WRONG
+  desc: KEYBOX_WRONG_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Wrong"
+  </source>
+  <dest>
+    *: "錯誤"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_MASTER_PASSWORD
+  desc: title of the screen where it is typed. Short.
+  user: core
+  <source>
+    *: "Master password"
+  </source>
+  <dest>
+    *: "主密碼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OLD_PASSWORD
+  desc: title: the master password until now. Short.
+  user: core
+  <source>
+    *: "Old password"
+  </source>
+  <dest>
+    *: "舊密碼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OLD_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Old one"
+  </source>
+  <dest>
+    *: "舊"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_PASSWORD
+  desc: title: a new master password is chosen. Short.
+  user: core
+  <source>
+    *: "New password"
+  </source>
+  <dest>
+    *: "新密碼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "New one"
+  </source>
+  <dest>
+    *: "新"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_REPEAT_PASSWORD
+  desc: title: the new password is typed once more. Short.
+  user: core
+  <source>
+    *: "Repeat it"
+  </source>
+  <dest>
+    *: "再輸入一次"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_REPEAT_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Repeat"
+  </source>
+  <dest>
+    *: "重複"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TOO_LONG
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "No longer than 31 letters"
+  </source>
+  <dest>
+    *: "最多 31 個字元"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_WRONG_PASSWORD
+  desc: in the field, in place of what was typed. Short.
+  user: core
+  <source>
+    *: "Wrong password"
+  </source>
+  <dest>
+    *: "密碼錯誤"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_UNREADABLE
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "The file can't be read. Try again"
+  </source>
+  <dest>
+    *: "無法讀取檔案。請重試"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_UNREADABLE_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Can't read the file"
+  </source>
+  <dest>
+    *: "無法讀取檔案"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TYPE_FIRST
+  desc: message for a moment: OK was pressed with nothing typed. One line.
+  user: core
+  <source>
+    *: "Type a password first"
+  </source>
+  <dest>
+    *: "請先輸入密碼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DIFFERENT
+  desc: in the field: the second password isn't as the first; both are to be typed again
+  user: core
+  <source>
+    *: "They don't match. Again"
+  </source>
+  <dest>
+    *: "兩次不一致。請重新輸入"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DIFFERENT_SHORT
+  desc: the same on a small screen: at most 20 letters
+  user: core
+  <source>
+    *: "They don't match"
+  </source>
+  <dest>
+    *: "兩次不一致"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHANGED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Password changed"
+  </source>
+  <dest>
+    *: "密碼已變更"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SAVED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Password saved"
+  </source>
+  <dest>
+    *: "密碼已儲存"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OTHER_ASK
+  desc: question before Rockbox's own keyboard opens, which doesn't hide what is typed
+  user: core
+  <source>
+    *: "The next keyboard shows the password. Open it?"
+  </source>
+  <dest>
+    *: "下一個鍵盤會顯示密碼。要開啟嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OTHER_CHARACTERS
+  desc: menu entry: opens a keyboard with more characters. The help names it.
+  user: core
+  <source>
+    *: "Other characters"
+  </source>
+  <dest>
+    *: "其他字元"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LOCK_ASK
+  desc: question: Keybox asks for the password again over an entry that is being changed, and Back was pressed
+  user: core
+  <source>
+    *: "Your unsaved change will be lost. Lock?"
+  </source>
+  <dest>
+    *: "未儲存的變更將會遺失。要鎖定嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_START
+  desc: first screen, before there is a list; title
+  user: core
+  <source>
+    *: "Keep your passwords here"
+  </source>
+  <dest>
+    *: "在這裡保存密碼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ONE_OPENS_ALL
+  desc: below KEYBOX_START
+  user: core
+  <source>
+    *: "One master password opens them all"
+  </source>
+  <dest>
+    *: "一個主密碼開啟全部"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ONE_OPENS_ALL_SHORT
+  desc: the same on a small screen: at most two lines
+  user: core
+  <source>
+    *: "One password opens all"
+  </source>
+  <dest>
+    *: "一組密碼開啟全部"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHOOSE_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Choose a password"
+  </source>
+  <dest>
+    *: "設定密碼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHOOSE
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "設定"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_DAMAGED
+  desc: first screen; title
+  user: core
+  <source>
+    *: "The file is damaged"
+  </source>
+  <dest>
+    *: "檔案已損毀"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOTHING_READ
+  desc: below KEYBOX_FILE_DAMAGED
+  user: core
+  <source>
+    *: "Nothing in it can be read"
+  </source>
+  <dest>
+    *: "其中內容完全無法讀取"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET_BUTTON
+  desc: button beside Back: starts anew with an empty list, after a question. Very short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "重設"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CARD_FAULT
+  desc: first screen; title
+  user: core
+  <source>
+    *: "The card has a fault"
+  </source>
+  <dest>
+    *: "記憶卡有故障"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LIST_UNREADABLE
+  desc: below KEYBOX_CARD_FAULT
+  user: core
+  <source>
+    *: "The list can't be read. A computer can repair the card"
+  </source>
+  <dest>
+    *: "無法讀取清單。可用電腦修復記憶卡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TRY_AGAIN
+  desc: button beside Back
+  user: core
+  <source>
+    *: "Try again"
+  </source>
+  <dest>
+    *: "重試"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_AGAIN
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Again"
+  </source>
+  <dest>
+    *: "重試"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SPACE
+  desc: the space bar of the keyboard. Very short.
+  user: core
+  <source>
+    *: "Space"
+  </source>
+  <dest>
+    *: "空格"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

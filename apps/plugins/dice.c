@@ -180,7 +180,7 @@ static void dice_print(struct dices* dice, struct screen* display){
 }
 
 static bool dice_menu(struct dices * dice) {
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
     int selection = 0;  /* do_menu opens on it: not on a stray item */
 #else
     int selection;

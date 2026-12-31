@@ -1,0 +1,39 @@
+camera.c
+arena.c
+
+/* the files: these know nothing of the screen */
+avi_format.c
+avi_repair.c
+avi_writer.c
+block_file.c
+exif.c
+photo.c
+picture_file.c
+recorder.c
+roll.c
+/* also on the player: it makes the thumbnails */
+sim/jpeg_encoder.c
+sim/jpeg_tables.c
+thumbnail.c
+
+/* what the app knows */
+gallery_pictures.c
+live.c
+memory.c
+saved.c
+status_text.c
+
+/* what is drawn */
+controls.c
+last_picture.c
+layout.c
+screen_gallery.c
+screen_repair.c
+screen_settings.c
+screen_viewfinder.c
+
+/* the camera: device.h */
+#ifndef HAVE_CAMERA
+sim/device.c
+sim/scene.c
+#endif

@@ -13,10 +13,6 @@
  * geometry with scanline ripples instead of Jet's previous-field sampling.
  * The scene is silent. No external art, C++ runtime, heap, FPU or CPU1 needed.
  *
- * INSTALL: copy jetisland.c to apps/plugins; add jetisland.c to SOURCES under
- * #if LCD_WIDTH >= 96 && LCD_HEIGHT >= 64
- * and optionally add jetisland,demos to CATEGORIES. Build normally.
- *
  * DISPLAY: native color, grayscale, or ordered-dither monochrome. Render size
  * scales down on larger LCDs, then expands by integer pixels. A 128x160 YP3
  * renders at full resolution. Default maximum logical dimension is 192.
@@ -29,7 +25,6 @@
  * transformed vertices 2,784, sort state 2,216, geometry 7,216, plus palette,
  * wave tables, a display row, code and stack. No second image or Z-buffer.
  * Const geometry/code occupy plugin RAM on non-XIP targets. Only CPU0 is used.
- * No assumption about the SL6801's actual Rockbox clock or FPU handoff is made.
  *
  * CONTROLS: Left/Right tap or hold orbits; Up/Down zooms. Manual movement
  * pauses the camera tour at its current pose. Short Select resumes/pauses
@@ -45,6 +40,8 @@
  * YP3_PAD has an explicit five-button mapping. PORT_CENTER_BUTTON can override
  * its center mask. Other devices use Rockbox's standard pluginlib mappings,
  * including remote controls and touchscreen 3x3 zones (restored on exit).
+ * With the plugin UI library's touch: drag to look around, tap to start or
+ * stop the tour, buttons for zoom, the tour and the menu.
  *
  * MENU: camera tour, three palettes, reflection on/off, wireframe,
  * camera reset, HUD/performance overlay, help, quit. Settings are session-only.
@@ -52,12 +49,18 @@
  * FPS is measured end-to-end, including LCD updates and frame pacing.
  * Painter sorting has the usual limitations for intersecting triangles;
  * wireframe intentionally shows every triangle, including hidden edges.
- * Exact YP3 RAM use and frame rate require your ARM build and real hardware.
  */
 #include "plugin.h"
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define NATIVE_TOUCH
+#include "lib/ui/ui.h"
+#include "plugintexts/jetisland.h"
+#include "plugintexts/jetisland_english.h"
+#else
 #include "lib/pluginlib_actions.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
+#endif
 #if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
 #endif
@@ -1120,8 +1123,10 @@ static const int16_t sin_quarter[257]={
 0,101,201,302,402,503,603,704,804,904,1005,1105,1205,1306,1406,1506,1606,1706,1806,1906,2006,2105,2205,2305,2404,2503,2603,2702,2801,2900,2999,3098,3196,3295,3393,3492,3590,3688,3786,3883,3981,4078,4176,4273,4370,4467,4563,4660,4756,4852,4948,5044,5139,5235,5330,5425,5520,5614,5708,5803,5897,5990,6084,6177,6270,6363,6455,6547,6639,6731,6823,6914,7005,7096,7186,7276,7366,7456,7545,7635,7723,7812,7900,7988,8076,8163,8250,8337,8423,8509,8595,8680,8765,8850,8935,9019,9102,9186,9269,9352,9434,9516,9598,9679,9760,9841,9921,10001,10080,10159,10238,10316,10394,10471,10549,10625,10702,10778,10853,10928,11003,11077,11151,11224,11297,11370,11442,11514,11585,11656,11727,11797,11866,11935,12004,12072,12140,12207,12274,12340,12406,12472,12537,12601,12665,12729,12792,12854,12916,12978,13039,13100,13160,13219,13279,13337,13395,13453,13510,13567,13623,13678,13733,13788,13842,13896,13949,14001,14053,14104,14155,14206,14256,14305,14354,14402,14449,14497,14543,14589,14635,14680,14724,14768,14811,14854,14896,14937,14978,15019,15059,15098,15137,15175,15213,15250,15286,15322,15357,15392,15426,15460,15493,15525,15557,15588,15619,15649,15679,15707,15736,15763,15791,15817,15843,15868,15893,15917,15941,15964,15986,16008,16029,16049,16069,16088,16107,16125,16143,16160,16176,16192,16207,16221,16235,16248,16261,16273,16284,16295,16305,16315,16324,16332,16340,16347,16353,16359,16364,16369,16373,16376,16379,16381,16383,16384,16384
 };
 
+#ifndef NATIVE_TOUCH
 static const char glyph_chars[]="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.:/>+-; ";
 static const uint16_t glyph_bits[]={0x2bed,0x6bae,0x3923,0x6b6e,0x79a7,0x79a4,0x396b,0x5bed,0x7497,0x126a,0x5bad,0x4927,0x5fed,0x5ffd,0x2b6a,0x6ba4,0x2b59,0x6bad,0x388e,0x7492,0x5b6f,0x5b6a,0x5bfd,0x5aad,0x5a92,0x72a7,0x7b6f,0x2c97,0x62a7,0x628e,0x5bc9,0x798e,0x39aa,0x7292,0x2aaa,0x2ace,0x2,0x410,0x12a4,0x4454,0x5d0,0x1c0,0x414,0x0,0};
+#endif
 
 
 /* RGB565 is an internal arithmetic format; scanout uses Rockbox's native
@@ -1150,7 +1155,7 @@ static struct { uint16_t index,depth; } sorted[FACE_COUNT];
 static uint16_t palette[PALETTE_COUNT];
 static int8_t ripple[IH];
 static int orbit, radius=1800, elevation, theme;
-static bool automatic=true, reflections=true, wireframe, hud=true, usb;
+static bool automatic=true, reflections=true, wireframe, hud=true;
 static uint32_t animation_ms, tour_ms;
 static unsigned resume_ms;
 static int resume_orbit,resume_radius,resume_elevation;
@@ -1379,6 +1384,36 @@ static void render(void)
     }
 }
 
+static void reset_camera(void)
+{
+    tour_ms=resume_ms=0;automatic=true;
+    prepare_camera();
+}
+static void toggle_camera(void)
+{
+    if(!automatic) {
+        resume_orbit=orbit;resume_radius=radius;resume_elevation=elevation;
+        resume_ms=1600;
+    }
+    automatic=!automatic;
+}
+#ifdef HAVE_LCD_COLOR
+/* A row of the picture as the LCD's pixels, JETISLAND_SCALE times as wide */
+static void expand_row(int y,fb_data *row)
+{
+    for(int x=0;x<IW;++x) {
+#if JETISLAND_COLOR
+        uint16_t c=frame[y][x];int r=red(c),g=green(c),b=blue(c);
+#else
+        int r=frame[y][x],g=r,b=r;
+#endif
+        fb_data c_out=FB_RGBPACK(r,g,b);
+        for(int i=0;i<JETISLAND_SCALE;++i)row[x*JETISLAND_SCALE+i]=c_out;
+    }
+}
+#endif
+
+#ifndef NATIVE_TOUCH
 /* YP3: only four directions and center. Long-center is device-reserved.
  * Override PORT_CENTER_BUTTON if the board header uses a different name. */
 #if defined(YP3_PAD) && CONFIG_KEYPAD == YP3_PAD
@@ -1418,7 +1453,7 @@ static const struct button_mapping yp3_context[]={
 #define PORT_MAIN_CONTEXT pla_main_ctx
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* Game controller: A toggles the camera, B, Options and PS leave. */
 static const struct button_mapping pad_context[]={
     {PLA_SELECT,BUTTON_PAD_A,BUTTON_NONE},
@@ -1456,19 +1491,12 @@ static void present(void)
 #endif
     const int ox=(LCD_WIDTH-IW*JETISLAND_SCALE)/2,oy=(LCD_HEIGHT-IH*JETISLAND_SCALE)/2;
     for(int y=0;y<IH;++y) {
-        for(int x=0;x<IW;++x) {
-#if JETISLAND_COLOR
-            uint16_t c=frame[y][x];int r=red(c),g=green(c),b=blue(c);
+#ifdef HAVE_LCD_COLOR
+        expand_row(y,row);
 #else
+        for(int x=0;x<IW;++x) {
             int r=frame[y][x];
-#ifdef HAVE_LCD_COLOR
-            int g=r,b=r;
-#endif
-#endif
-#ifdef HAVE_LCD_COLOR
-            fb_data c_out=FB_RGBPACK(r,g,b);
-            for(int i=0;i<JETISLAND_SCALE;++i)row[x*JETISLAND_SCALE+i]=c_out;
-#elif LCD_DEPTH == 1
+#if LCD_DEPTH == 1
             uint8_t c_out=r>(bayer[y&3][x&3]*16+8)?0:1;
             for(int i=0;i<JETISLAND_SCALE;++i)row[x*JETISLAND_SCALE+i]=c_out;
 #else
@@ -1476,6 +1504,7 @@ static void present(void)
             rb->lcd_fillrect(ox+x*JETISLAND_SCALE,oy+y*JETISLAND_SCALE,JETISLAND_SCALE,JETISLAND_SCALE);
 #endif
         }
+#endif
         for(int j=0;j<JETISLAND_SCALE;++j) {
 #ifdef HAVE_LCD_COLOR
             rb->lcd_bitmap(row,ox,oy+y*JETISLAND_SCALE+j,IW*JETISLAND_SCALE,1);
@@ -1499,7 +1528,7 @@ static void overlay(void)
 }
 
 /* YP3 context is supplied just above this platform layer. */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 static const struct button_mapping *contexts[]={pad_context, PORT_MAIN_CONTEXT,
 #else
 static const struct button_mapping *contexts[]={PORT_MAIN_CONTEXT,
@@ -1508,6 +1537,7 @@ static const struct button_mapping *contexts[]={PORT_MAIN_CONTEXT,
     pla_remote_ctx,
 #endif
 };
+static bool usb;
 enum { I_NONE, I_UP,I_DOWN,I_LEFT,I_RIGHT,I_SELECT,I_MENU,
        I_DOUBLE_UP,I_DOUBLE_DOWN,I_DOUBLE_LEFT,I_DOUBLE_RIGHT,I_REPEAT=256 };
 static bool select_armed,select_long;
@@ -1576,19 +1606,6 @@ static int gesture_action(int a)
     gesture.orbit=orbit;gesture.radius=radius;gesture.elevation=elevation;gesture.automatic=automatic;
     return d;
 }
-static void reset_camera(void)
-{
-    tour_ms=resume_ms=0;automatic=true;gesture.phase=0;
-    prepare_camera();
-}
-static void toggle_camera(void)
-{
-    if(!automatic) {
-        resume_orbit=orbit;resume_radius=radius;resume_elevation=elevation;
-        resume_ms=1600;
-    }
-    automatic=!automatic;
-}
 static bool apply_action(int a)
 {
     switch(a) {
@@ -1611,8 +1628,19 @@ static bool menu(void)
         "Reflections","Wireframe","Reset Camera","Show FPS","Playback Control","Quit");
     int sel=0,th=theme;
     bool quit=false,go=false;
+#ifdef PLUGIN_MENU_BACK
+    static bool shown;  /* the first menu is the start menu */
+    bool in_play=shown;
+    shown=true;
+#endif
     while(!go&&!quit) {
-        switch(rb->do_menu(&m,&sel,NULL,false)) {
+        int result=plugin_do_menu(&m,&sel,NULL,false);
+#ifdef PLUGIN_MENU_BACK
+        /* Back (the key, the theme's, the swipe): as Resume in the flight,
+         * else as Quit */
+        if(result==GO_TO_PREVIOUS)result=in_play?0:8;
+#endif
+        switch(result) {
         case 0:go=true;break;
         case 1:{bool t=automatic;rb->set_bool("Camera Tour",&t);if(t!=automatic)toggle_camera();break;}
         case 2:rb->set_option("Palette",&th,RB_INT,themes,3,NULL);theme=th;break;
@@ -1702,6 +1730,365 @@ done:
 #endif
     return usb?PLUGIN_USB_CONNECTED:PLUGIN_OK;
 }
+
+#else /* NATIVE_TOUCH */
+
+enum {
+    ID_TOUR = 1, ID_ZOOM_IN, ID_ZOOM_OUT,
+};
+
+enum {
+    FRAME_HZ = 25,
+    CONTROLS_TICKS = 3 * HZ,        /* shown for so long after a touch */
+    ORBIT_PER_PIXEL = 2,            /* 1024: all the way round */
+    HEIGHT_PER_PIXEL = 8,
+    LOWEST = -90, HIGHEST = 2050,
+    NEAREST = 1000, FARTHEST = 3200, ZOOM_STEP = 250,
+};
+
+static bool started;                /* past the start menu */
+static long last_frame, last_touch;
+static struct ui_anim controls_away;    /* pixels they are off the screen */
+static struct ui_anim zoom;         /* the radius, while the tour is off */
+static struct {
+    bool dragging;
+    int orbit, elevation;           /* where the drag began */
+} grab;
+
+/* ---- drawing ---- */
+
+static void draw_scene(void)
+{
+    static fb_data row[IW*JETISLAND_SCALE];
+    struct rect line = {
+        (LCD_WIDTH - IW*JETISLAND_SCALE) / 2,
+        (LCD_HEIGHT - IH*JETISLAND_SCALE) / 2,
+        IW*JETISLAND_SCALE, JETISLAND_SCALE
+    };
+
+    for (int y = 0; y < IH; y++, line.y += JETISLAND_SCALE) {
+        if (!ui_visible(line))
+            continue;
+        expand_row(y, row);
+        for (int i = 0; i < JETISLAND_SCALE; i++)
+            ui_image((struct rect){ line.x, line.y + i, line.w, 1 }, row,
+                     line.w);
+        if ((y & 15) == 0)
+            rb->yield();
+    }
+}
+
+static void draw_controls(void)
+{
+    int size = ui_metrics.button, gap = ui_metrics.gap;
+    int away = ui_anim_value(&controls_away);
+    struct rect area = ui_screen_area();
+    bool mirrored = ui_mirror_pause();  /* they slide out at the right */
+    struct rect column = rect_cut_right(&area, size);
+
+    ui_mirror_resume(mirrored);
+    if (away >= size + ui_metrics.margin)
+        return;
+    column = rect_offset(column, away, gap);
+    ui_icon_button((struct rect){ area.x - away, gap, size, size },
+                   UI_ICON_BACK, UI_SECONDARY, UI_ID_BACK);
+    ui_icon_button((struct rect){ column.x, column.y, size, size },
+                   UI_ICON_MORE, UI_SECONDARY, UI_ID_MENU);
+
+    column = rect_centered(column, size, 3 * size + 2 * gap);
+    ui_icon_button(rect_row(column, 0, 3, gap),
+                   automatic ? UI_ICON_PAUSE : UI_ICON_PLAY,
+                   UI_SECONDARY, ID_TOUR);
+    ui_icon_button(rect_row(column, 1, 3, gap), UI_ICON_PLUS, UI_SECONDARY,
+                   ID_ZOOM_IN);
+    ui_icon_button(rect_row(column, 2, 3, gap), UI_ICON_MINUS, UI_SECONDARY,
+                   ID_ZOOM_OUT);
+}
+
+static void island_draw(void)
+{
+    draw_scene();
+    draw_controls();
+    if (hud) {
+        struct rect area = ui_screen_area();
+        char text[16];
+
+        rb->snprintf(text, sizeof(text), "%u.%u FPS", fps_tenths / 10,
+                     fps_tenths % 10);
+        ui_text(rect_cut_top(&area, 2 * ui_metrics.text), text, 0xFFFFFF,
+                UI_CENTER);
+    }
+}
+
+/* ---- the scene's time ---- */
+
+static void count_frame(long now)
+{
+    static long counted_from;
+    long ticks = now - counted_from;
+
+    ++frames;
+    if (ticks < HZ)
+        return;
+    fps_tenths = frames * 10 * HZ / ticks;
+    counted_from = now;
+    frames = 0;
+}
+
+static void slide_controls(int away)
+{
+    if (controls_away.to != away)
+        ui_anim_retarget(&controls_away, away, HZ / 4);
+}
+
+static void island_tick(void)
+{
+    long now = *rb->current_tick;
+    /* a menu or a slow frame doesn't make the scene jump */
+    unsigned elapsed = MIN((now - last_frame) * 1000 / HZ, 200);
+
+    last_frame = now;
+    animation_ms += elapsed;
+    if (automatic) {
+        tour_ms = (tour_ms + elapsed) % 24000u;
+        resume_ms = resume_ms > elapsed ? resume_ms - elapsed : 0;
+    } else
+        radius = ui_anim_value(&zoom);
+    if (TIME_AFTER(now, last_touch + CONTROLS_TICKS))
+        slide_controls(ui_metrics.button + ui_metrics.margin);
+    count_frame(now);
+    render();
+    ui_redraw();
+}
+
+/* ---- the camera ---- */
+
+/* The tour stops where it is */
+static void take_camera(void)
+{
+    if (!automatic)
+        return;
+    toggle_camera();
+    ui_anim_start(&zoom, radius, radius, 0, UI_EASE_LINEAR);
+}
+
+static void start_or_stop_tour(void)
+{
+    if (automatic)
+        take_camera();
+    else
+        toggle_camera();
+}
+
+static void zoom_by(int step)
+{
+    take_camera();
+    ui_anim_retarget(&zoom, clampi(zoom.to + step, NEAREST, FARTHEST), HZ / 4);
+}
+
+static void drag_camera(const struct ui_event *event)
+{
+    if (!grab.dragging) {
+        take_camera();
+        grab.dragging = true;
+        grab.orbit = orbit;
+        grab.elevation = elevation;
+    }
+
+    int right = event->x - event->start_x, down = event->y - event->start_y;
+    orbit = (grab.orbit - right * ORBIT_PER_PIXEL) & 1023;
+    elevation = clampi(grab.elevation + down * HEIGHT_PER_PIXEL,
+                       LOWEST, HIGHEST);
+}
+
+/* ---- the menu ---- */
+
+static void about_draw(void)
+{
+    struct rect area = ui_screen_area();
+
+    ui_header(&area, ui_tr(UI_ABOUT), false);
+    rect_cut_top(&area, ui_metrics.gap);
+    ui_text_wrapped(area, ui_tr(JETISLAND_ABOUT_TEXT), ui_colors.text,
+                    UI_LEFT);
+}
+
+static const struct ui_screen about_screen = {
+    .name = "about", .draw = about_draw,
+};
+
+static void choose_time_of_day(void)
+{
+    const char *const times[] = {
+        ui_tr(JETISLAND_DAY), ui_tr(JETISLAND_SUNSET), ui_tr(JETISLAND_NIGHT),
+    };
+    int chosen = ui_choose(ui_tr(JETISLAND_TIME_OF_DAY), times,
+                           ARRAYLEN(times), theme);
+
+    if (chosen >= 0)
+        theme = chosen;
+}
+
+/* false: the menu is done */
+static bool run_menu(void)
+{
+    static int selected;
+    const char *entries[] = {
+        ui_tr(started ? JETISLAND_RESUME : JETISLAND_START),
+        ui_tr(JETISLAND_TIME_OF_DAY),
+        ui_tr(reflections ? JETISLAND_REFLECTIONS_ON
+                          : JETISLAND_REFLECTIONS_OFF),
+        ui_tr(wireframe ? JETISLAND_WIREFRAME_ON : JETISLAND_WIREFRAME_OFF),
+        ui_tr(hud ? JETISLAND_FRAME_RATE_ON : JETISLAND_FRAME_RATE_OFF),
+        ui_tr(JETISLAND_RESTART_TOUR),
+        ui_tr(UI_ABOUT),
+    };
+    const struct ui_app_menu menu = {
+        .title = "Jet Island", .entries = entries,
+        .count = ARRAYLEN(entries), .selected = &selected,
+        .help = ui_tr(JETISLAND_HELP),
+    };
+
+    switch (ui_app_menu(&menu)) {
+    case 1:
+        choose_time_of_day();
+        return true;
+    case 2:
+        reflections = !reflections;
+        return true;
+    case 3:
+        wireframe = !wireframe;
+        return true;
+    case 4:
+        hud = !hud;
+        return true;
+    case 6:
+        ui_push(&about_screen);
+        return false;
+    case 5:
+        reset_camera();
+        /* fall through */
+    case 0:
+        started = true;
+        return false;
+    default:
+        if (!started)
+            ui_quit();              /* back from the start menu */
+        return false;
+    }
+}
+
+static void show_controls(void)
+{
+    last_touch = *rb->current_tick;
+    slide_controls(0);
+}
+
+static void open_menu(void)
+{
+    while (run_menu())
+        ;
+    show_controls();
+}
+
+/* ---- the screen ---- */
+
+static void island_enter(void)
+{
+    if (!started) {
+        open_menu();
+        if (started)
+            ui_toast(ui_tr(JETISLAND_DRAG_TO_LOOK));
+    }
+}
+
+static void press_button(int id)
+{
+    switch (id) {
+    case ID_TOUR:
+        start_or_stop_tour();
+        break;
+    case ID_ZOOM_IN:
+        zoom_by(-ZOOM_STEP);
+        break;
+    case ID_ZOOM_OUT:
+        zoom_by(ZOOM_STEP);
+        break;
+    }
+}
+
+/* A game controller's direction keys and A */
+static bool controller_event(const struct ui_event *event)
+{
+    int step = 5;
+
+    switch (event->type) {
+    case UI_KEY_LEFT:
+    case UI_KEY_RIGHT:
+        take_camera();
+        orbit += event->type == UI_KEY_LEFT ? -2 * step : 2 * step;
+        break;
+    case UI_KEY_UP:
+    case UI_KEY_DOWN:
+        take_camera();
+        elevation = clampi(elevation + (event->type == UI_KEY_UP ? 8 : -8) *
+                           step, LOWEST, HIGHEST);
+        break;
+    case UI_KEY_SELECT:
+        start_or_stop_tour();
+        break;
+    default:
+        return false;
+    }
+    return true;
+}
+
+static bool island_event(const struct ui_event *event)
+{
+    switch (event->type) {
+    case UI_TOUCH_DOWN:
+        grab.dragging = false;
+        show_controls();
+        return false;               /* the next tick draws it all */
+    case UI_TOUCH_DRAG:
+        show_controls();
+        drag_camera(event);
+        return false;
+    case UI_TOUCH_TAP:
+        start_or_stop_tour();
+        return false;
+    case UI_ACTIVATE:
+        press_button(event->target);
+        return false;
+    case UI_KEY_MENU:
+        open_menu();
+        return true;
+    default:
+        return controller_event(event);
+    }
+}
+
+static const struct ui_screen island_screen = {
+    .name = "island", .enter = island_enter, .draw = island_draw,
+    .event = island_event, .tick = island_tick, .tick_hz = FRAME_HZ,
+    .keep_awake = true, UI_PAUSES_LOCKED(ui_always, NULL)
+};
+
+enum plugin_status plugin_start(const void *parameter)
+{
+    static const struct ui_app jetisland = {
+        .name = "jetisland", .first = &island_screen,
+        .texts = &jetisland_texts,
+    };
+
+    (void)parameter;
+    hud = false;
+    reset_camera();
+    render();
+    return ui_run(&jetisland);
+}
+
+#endif /* NATIVE_TOUCH */
 
 /* Pinned source revisions:
 jet-upstream: c56dfc0c012ba7a09a6e49b4123340ec24981441

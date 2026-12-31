@@ -7,6 +7,9 @@
  * done in progressively finer passes so it can be watched and interrupted. */
 #include "plugin.h"
 
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define FX_SCALE 1 /* the finest pass is worth the wait */
+#endif
 #include "fx_common.h"
 
 #define FX_NAME "Raytracer"
@@ -19,6 +22,17 @@
   "camera / light.", "Hold SELECT+UP", "1 s: menu.", "", "A full render takes", "a while; a light move", "recomputes radiosity."
 #define FX_ABOUT "Raytracer", "after TI-84 CE", "Raytracing by", "TheScienceElf", \
   "github.com/TheScienceElf/", "TI-84-CE-Raytracing", "MIT licence."
+
+#define TEXTS_FOR_raytrace /* for touch players */
+#define FX_TOUCH_DEMO .tap = rt_tap, .drag = rt_drag, .draw_over = rt_draw_over, \
+  .entries = rt_entries, .chosen = rt_chosen
+#ifdef FX_TOUCH
+static void rt_tap(void);
+static void rt_drag(int dx, int dy);
+static void rt_draw_over(void);
+static int rt_entries(const char **labels);
+static void rt_chosen(int entry);
+#endif
 
 #include "fx_main.h"
 
@@ -629,14 +643,20 @@ static fb_data pack5(int r, int g, int b)
   return fx_rgb(r & 0xf8, g & 0xf8, b & 0xf8);
 }
 
-enum state { PREVIEW_DUE, IDLE, RENDERING };
+enum state { PREVIEW_DUE, IDLE, RENDERING,
+             PREVIEW_COARSE /* a finer one is due once the finger is up */ };
 
 static enum state state = PREVIEW_DUE;
 static bool lit;               /* radiosity matches the light position */
 static bool move_light;
 static int grain_final = 1;
+#ifndef FX_TOUCH
 static fb_data *saved;         /* copy of the last finished render, if memory allows */
+#endif
 static bool have_img;
+#ifdef FX_TOUCH
+static bool computing;         /* the light */
+#endif
 static int pass_grain, pass_row;
 static int err_r, err_g, err_b;  /* dither error carried along a row */
 
@@ -670,12 +690,30 @@ static void render_rows(int grain, int y, int rows, bool dither)
   }
 }
 
+#ifndef FX_TOUCH
 static void draw_hud(void)
 {
-  fx_text_shadow(2, FX_H - 9, move_light ? "LIGHT" : "CAMERA", fx_rgb(255, 255, 255));
+  fx_text_shadow(FX_LABEL_X, FX_H - 7 - FX_LABEL_Y,
+                 move_light ? "LIGHT" : "CAMERA", fx_rgb(255, 255, 255));
   char keys[24];
-  fx_text_shadow(2, FX_H - 18, menu_key_words("Hold SELECT+UP: menu", keys, sizeof(keys)),
+  fx_text_shadow(FX_LABEL_X, FX_H - 16 - FX_LABEL_Y,
+                 menu_key_words("Hold SELECT+UP: menu", keys, sizeof(keys)),
                  fx_rgb(255, 255, 255));
+}
+#endif
+
+static void show_computing(void)
+{
+  fx_clear(fx_rgb(0, 0, 0));
+#ifdef FX_TOUCH
+  computing = true;             /* rt_draw_over() says so */
+  ui_redraw();
+  ui_draw_now();
+  computing = false;
+#else
+  fx_text_center(FX_H / 2 - 3, "Computing light...", fx_rgb(255, 255, 255));
+  rb->lcd_update();
+#endif
 }
 
 static void ensure_lit(void)
@@ -683,9 +721,7 @@ static void ensure_lit(void)
   if (!lit)
   {
     fx_boost(true);
-    fx_clear(fx_rgb(0, 0, 0));
-    fx_text_center(FX_H / 2 - 3, "Computing light...", fx_rgb(255, 255, 255));
-    rb->lcd_update();
+    show_computing();
     compute_lighting();
     lit = true;
   }
@@ -701,6 +737,7 @@ static void start_render(void)
   state = RENDERING;
 }
 
+#ifndef FX_TOUCH
 static void rt_settings(void)
 {
   MENUITEM_STRINGLIST(menu, "Settings", NULL, "Move", "Detail", "Reset scene");
@@ -735,20 +772,26 @@ static void rt_settings(void)
     }
   }
 }
+#endif
 
 static bool demo_init(void)
 {
+#ifndef FX_TOUCH                /* there the canvas keeps the picture */
   size_t size;
-  void *buf = rb->plugin_get_buffer(&size);
+  void *buf = fx_get_buffer(&size);
 
   if (buf && size >= sizeof(fb_data) * FX_W * FX_H)
     saved = buf;
+#endif
   scene_reset();
   return true;
 }
 
 static void demo_start(void)
 {
+#ifdef FX_TOUCH
+  ensure_lit();
+#else
   rb->lcd_set_viewport(NULL);
   ensure_lit();
   if (have_img)
@@ -758,49 +801,172 @@ static void demo_start(void)
   }
   else
     state = PREVIEW_DUE;
+#endif
 }
 
 #define MOVE_STEP FXC(0.1f)
 
-static void move(unsigned dirs, bool depth)
+static void moved(Vec3 *v)
 {
-  Vec3 *v = move_light ? &light : &cam;
   fx lim = FXC(.8f);
 
-  if (depth)
-  {
-    if (dirs & BUTTON_UP) v->z += MOVE_STEP;
-    if (dirs & BUTTON_DOWN) v->z -= MOVE_STEP;
-  }
-  else
-  {
-    if (dirs & BUTTON_LEFT) v->x -= MOVE_STEP;
-    if (dirs & BUTTON_RIGHT) v->x += MOVE_STEP;
-    if (dirs & BUTTON_UP) v->y += MOVE_STEP;
-    if (dirs & BUTTON_DOWN) v->y -= MOVE_STEP;
-  }
   v->x = v->x < -lim ? -lim : v->x > lim ? lim : v->x;
   v->y = v->y < -lim ? -lim : v->y > lim ? lim : v->y;
   v->z = v->z < FXC(-.8f) ? FXC(-.8f) : v->z > FXC(3.4f) ? FXC(3.4f) : v->z;
-  if (move_light)
+  if (v == &light)
     lit = false;
   have_img = false;
   state = PREVIEW_DUE;
 }
 
-static bool demo_frame(unsigned keys, unsigned edge, int dt_ms)
+#ifdef FX_TOUCH
+
+static void rt_tap(void)
 {
-  (void)dt_ms;
-  bool sel = keys & BUTTON_SELECT;
+  if (state == RENDERING)
+    state = IDLE;
+  else
+    start_render();
+  ui_set_tick_rate(DEMO_HZ);
+}
+
+/* The light follows the finger. So does the scene, when the camera moves. */
+static void rt_drag(int dx, int dy)
+{
+  const fx step = FXC(1.6f) / LCD_WIDTH;
+  Vec3 *v = move_light ? &light : &cam;
+
+  v->x += move_light ? dx * step : -dx * step;
+  v->y += move_light ? -dy * step : dy * step;
+  moved(v);
+  ui_set_tick_rate(DEMO_HZ);
+}
+
+static void rt_label(int y, const char *text)
+{
+  int width = ui_text_width(text) + 2 * ui_metrics.gap;
+  struct rect pill = { (LCD_WIDTH - width) / 2, y, width,
+                       ui_metrics.text + ui_metrics.gap };
+
+  ui_fill_alpha(pill, 0x000000, 130);
+  ui_text(pill, text, 0xffffff, UI_CENTER);
+}
+
+static void rt_draw_over(void)
+{
+  if (computing)
+    rt_label(LCD_HEIGHT / 2, ui_tr(RAYTRACE_COMPUTING));
+  else if (state != RENDERING && !have_img && !demo_finger_down)
+    rt_label(LCD_HEIGHT - 3 * ui_metrics.text,
+             ui_tr(move_light ? RAYTRACE_DRAG_LIGHT : RAYTRACE_DRAG_CAMERA));
+}
+
+enum { DRAG_MOVES, DISTANCE, DETAIL, RESET };
+
+static int rt_entries(const char **labels)
+{
+  labels[DRAG_MOVES] = ui_tr(move_light ? RAYTRACE_MOVES_LIGHT
+                                        : RAYTRACE_MOVES_CAMERA);
+  labels[DISTANCE] = ui_tr(RAYTRACE_DISTANCE);
+  labels[DETAIL] = ui_tr(RAYTRACE_DETAIL);
+  labels[RESET] = ui_tr(RAYTRACE_RESET);
+  return 4;
+}
+
+static void rt_choose_distance(void)
+{
+  const char *const names[] = {
+    ui_tr(RAYTRACE_NEAR), ui_tr(RAYTRACE_MIDDLE), ui_tr(RAYTRACE_FAR)
+  };
+  static const fx z[] = { FXC(.6f), 0, FXC(-.6f) };
+  int now = cam.z > 0 ? 0 : cam.z == 0 ? 1 : 2;
+  int chosen = ui_choose(ui_tr(RAYTRACE_DISTANCE), names, ARRAYLEN(names), now);
+
+  if (chosen < 0 || chosen == now)
+    return;
+  cam.z = z[chosen];
+  moved(&cam);
+}
+
+static void rt_choose_detail(void)
+{
+  const char *const names[] = {
+    ui_tr(RAYTRACE_FULL), ui_tr(RAYTRACE_MEDIUM), ui_tr(RAYTRACE_DRAFT)
+  };
+  int now = grain_final == 1 ? 0 : grain_final == 2 ? 1 : 2;
+  int chosen = ui_choose(ui_tr(RAYTRACE_DETAIL), names, ARRAYLEN(names), now);
+
+  if (chosen < 0 || chosen == now)
+    return;
+  grain_final = 1 << chosen;
+  have_img = false;
+}
+
+static void rt_chosen(int entry)
+{
+  switch (entry)
+  {
+    case DRAG_MOVES:
+      move_light = !move_light;
+      break;
+    case DISTANCE:
+      rt_choose_distance();
+      break;
+    case DETAIL:
+      rt_choose_detail();
+      break;
+    case RESET:
+      scene_reset();
+      lit = false;
+      have_img = false;
+      state = PREVIEW_DUE;
+      break;
+  }
+}
+
+/* While the finger moves, only as fine as can follow it */
+static void preview(void)
+{
+  int finest = demo_finger_down ? 8 : 4;
+
+  register_camera();
+  render_rows(finest, 0, FX_H, false);
+  state = demo_finger_down ? PREVIEW_COARSE : IDLE;
+}
+
+#else
+
+static void move(unsigned dirs, bool depth)
+{
+  Vec3 *v = move_light ? &light : &cam;
+
+  if (depth)
+  {
+    if (dirs & FX_UP) v->z += MOVE_STEP;
+    if (dirs & FX_DOWN) v->z -= MOVE_STEP;
+  }
+  else
+  {
+    if (dirs & FX_LEFT) v->x -= MOVE_STEP;
+    if (dirs & FX_RIGHT) v->x += MOVE_STEP;
+    if (dirs & FX_UP) v->y += MOVE_STEP;
+    if (dirs & FX_DOWN) v->y -= MOVE_STEP;
+  }
+  moved(v);
+}
+
+static void use_keys(unsigned keys, unsigned edge)
+{
+  bool sel = keys & FX_SELECT;
 
   if (sel)
   {
-    if (edge & BUTTON_LEFT)
+    if (edge & FX_LEFT)
     {
       move_light = !move_light;
       state = PREVIEW_DUE;
     }
-    if (edge & (BUTTON_UP | BUTTON_DOWN))
+    if (edge & (FX_UP | FX_DOWN))
       move(edge, true);
   }
   else if (edge & FX_DIRS)
@@ -808,20 +974,39 @@ static bool demo_frame(unsigned keys, unsigned edge, int dt_ms)
   else if (state == IDLE)
     fx_boost(false);
 
-  if ((edge & BUTTON_SELECT) && state != RENDERING)
+  if ((edge & FX_SELECT) && state != RENDERING)
     start_render();
-  else if (edge & BUTTON_SELECT)
+  else if (edge & FX_SELECT)
     state = IDLE;
+}
+
+static void preview(void)
+{
+  fx_boost(true);
+  register_camera();
+  for (int g = 16; g >= 4; g /= 2)
+    render_rows(g, 0, FX_H, false);
+  draw_hud();
+  state = IDLE;
+}
+#endif
+
+static bool demo_frame(unsigned keys, unsigned edge, int dt_ms)
+{
+  (void)dt_ms;
+#ifdef FX_TOUCH
+  (void)keys;                   /* the finger: rt_tap(), rt_drag() */
+  (void)edge;
+  if (state == PREVIEW_COARSE && !demo_finger_down)
+    state = PREVIEW_DUE;
+#else
+  use_keys(keys, edge);
+#endif
 
   fx_y0 = fx_y1 = 0;
   if (state == PREVIEW_DUE)
   {
-    fx_boost(true);
-    register_camera();
-    for (int g = 16; g >= 4; g /= 2)
-      render_rows(g, 0, FX_H, false);
-    draw_hud();
-    state = IDLE;
+    preview();
     fx_y1 = FX_H;
   }
   else if (state == RENDERING)
@@ -844,11 +1029,15 @@ static bool demo_frame(unsigned keys, unsigned edge, int dt_ms)
         if (pass_grain < grain_final)
         {
           state = IDLE;
+#ifdef FX_TOUCH
+          have_img = true;
+#else
           if (saved)
           {
             memcpy(saved, fx_fb, sizeof(fb_data) * FX_W * FX_H);
             have_img = true;
           }
+#endif
         }
         break;
       }
@@ -857,5 +1046,9 @@ static bool demo_frame(unsigned keys, unsigned edge, int dt_ms)
     fx_y0 = wrapped ? 0 : lo;
     fx_y1 = wrapped || hi > FX_H ? FX_H : hi;
   }
+#ifdef FX_TOUCH
+  if (state == IDLE)
+    ui_set_tick_rate(0);        /* and the CPU rests */
+#endif
   return false;
 }

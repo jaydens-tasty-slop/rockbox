@@ -19,9 +19,9 @@ static const char *const help[] = {
     "Noughts and crosses for two players taking turns on the same device: "
     "get three of your marks in a row.", "",
     "Directions: move the cursor.", "",
-    "Select: place a mark.", "",
-    "Select+Down (hold): start a new game once one has finished.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP("Select", "A") ": place a mark.", "",
+    PK_HELP("Select+Down", "B") " (hold): start a new game once one has finished.", "",
+    PK_HELP_MENU,
     NULL
 };
 

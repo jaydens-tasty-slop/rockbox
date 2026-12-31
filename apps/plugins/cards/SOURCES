@@ -1,0 +1,23 @@
+/* Both games. solitaire*.c and blackjack*.c are for one of them only
+ * (cards.make). */
+card.c
+card_art.c
+card_options.c
+card_pixels.c
+card_records.c
+card_save.c
+card_shapes.c
+card_table.c
+solitaire.c
+solitaire_advice.c
+solitaire_board.c
+solitaire_deals.c
+solitaire_menus.c
+solitaire_rules.c
+solitaire_table.c
+solitaire_win.c
+blackjack.c
+blackjack_menus.c
+blackjack_rules.c
+blackjack_strategy.c
+blackjack_table.c

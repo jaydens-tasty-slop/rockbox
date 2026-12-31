@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A Boulder Dash clone: dig through the cave and collect all "
     "diamonds; 18 levels.", "",
     "Directions: walk.", "",
-    "Select: continue / retry the level (A).", "",
-    "Select + Down: info, new game from level 1 (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: continue / retry the level (A).", "A: continue / retry the level."), "",
+    AB_HELP("Select + Down: info, new game from level 1 (B).", "B: info, new game from level 1."), "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -55,6 +55,7 @@ enum {
     PLUGIN_ABORT,
     PLUGIN_OUTOFMEM,
     PLUGIN_JPEG_PROGRESSIVE,
+    PLUGIN_TOO_LARGE,           /* for any memory */
 
     ZOOM_IN,
     ZOOM_OUT,
@@ -102,6 +103,9 @@ struct imgdec_api {
 
     /* callback updating a progress meter while image decoding */
     void (*cb_progress)(int current, int total);
+#ifdef HAVE_SMALL_PICTURES
+    bool stop;      /* set by cb_progress: give up, with PLUGIN_ABORT */
+#endif
 
 #ifdef USEGSLIB
     void (*gray_bitmap_part)(const unsigned char *src, int src_x, int src_y,
@@ -174,6 +178,31 @@ extern const struct image_decoder image_decoder;
           &image_decoder, &rb, PLUGIN_API_VERSION, sizeof(struct plugin_api), \
           &iv, sizeof(struct imgdec_api), };
 #endif /* CONFIG_PLATFORM */
+#endif
+
+/* Asked after cb_progress, where a decoder can end early. */
+#ifdef HAVE_SMALL_PICTURES
+#define MUST_STOP() (iv->stop)
+#else
+#define MUST_STOP() 0
+#endif
+
+/* A check that a decoder lacks. Other targets keep the decoders as they were:
+ * there it is false and compiles to nothing. */
+#ifdef HAVE_PICTURE_CHECKS
+#define BAD_FILE(condition) (condition)
+#else
+#define BAD_FILE(condition) 0
+#endif
+
+/* The decoders' own error messages. The modern viewer tells about a picture
+ * that failed on its screen, so there they stay silent. */
+#ifdef HAVE_MODERN_IMAGEVIEWER
+#define decoder_splash(...)  do { if (0) rb->splash(__VA_ARGS__); } while (0)
+#define decoder_splashf(...) do { if (0) rb->splashf(__VA_ARGS__); } while (0)
+#else
+#define decoder_splash(...)  rb->splash(__VA_ARGS__)
+#define decoder_splashf(...) rb->splashf(__VA_ARGS__)
 #endif
 
 #endif /* _IMAGE_VIEWER_H */

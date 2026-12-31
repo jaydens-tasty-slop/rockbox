@@ -5,7 +5,7 @@
 
 void game(uint8_t *state)
 {
-    uint16_t roomdata[26][35];
+    static uint16_t roomdata[26][35]; /* off the stack: files are opened above it */
     struct roomnums room = {5, 5}; /* Room, previous room */
     uint8_t exit = 0;
     uint8_t changeflag = 1;			/* Screen change */

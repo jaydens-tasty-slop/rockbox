@@ -1,0 +1,34 @@
+# What tools/ui_speech_walk.py may hear letter by letter; any other word of two
+# letters or more is a finding. Try a word that has a clip before adding one.
+#
+# Names, codes and signs, and what the test card's files hold
+acoustic ahhqq anna ar at bank ben bird book books caf camping canyon club cm
+copper cos disktidy evening friends garden gifts grand groceries he heading
+hne ideas junk kites li ller lossless lund mail mc md mid midi mira mr my na
+nal northern ondine orchestra paper paragraph piano quartet real rockblox
+rockbox rocktochat sam sci socks story such tacvba tent things txt utc vale
+wav went winds
+
+# Words of the apps that have no clip
+accent accents account accounts actually adds advice after agenda agree alarms
+alignment alkali along an any apps as atomic average bars basic beat beats
+belongs bet big block board boils broadside built bytes calibrate cant castles
+centre changed channel charge checkers checksum chess chips chiptune clock
+close code codes coin colour coloured colours come config configure counting
+cubed darts day deal decibels decks degrees density details dew dice digits do
+duel echo edges electronegativity electrons embers encoding ends enter equals
+event events everything extensive face fill find fine finish flash fleet fonts
+free freeze from goes group half halves heads held hidden highest hint how
+hydrogen items kind kings kite komi lamp lap large last leg levels light
+lights line linear lines list little lock long look looking lyrics marble
+marks mass match metal meter metronome mix module moves night note notes now
+number older opening options or other out part peak pencil period pick picked
+pictures pitch place players playing points pong potassium power practice
+present presets previous puzzle quality quick radio reading report resign
+rhythm ribbons rocks roll same sand scenes scoreboard screen secret see self
+semitones show side signal silence since small smooth snooze soft solo solve
+something sooner sounds spectrum spirit split stands stays step steps
+stopwatch straight style sum swap tags tails tap target test that themes then
+thirds ticked tidy tilt timed timing tools toss tray tune two type unchanged
+unit untick video wave week what where with words zone
+calculator follow plain swing theme

@@ -6,7 +6,11 @@
  * USB in dev builds) and arms the ~16 s watchdog (recovery-hw-yp3.S), then
  * continues to the XIP setup in crt0.S. All code
  * here must stay inside the copied prefix, below the temporary stack (app.lds
- * asserts this); calls and branches are PC-relative. */
+ * asserts this); calls and branches are PC-relative.
+ * SL6806: the same, with its boot loader's call (Y4-F-0008) checked by
+ * ranges, and reason 7 and the watchdog armed by yp4_early_recovery_arm()
+ * (yp4/recovery-flags-yp4.c). If that fails, nothing is armed and the entry
+ * returns: the boot loader then enters download mode itself (Y4-F-0008). */
 #include "config.h"
 #include "cpu.h"
 #include "pmu-yp3.h"
@@ -15,15 +19,30 @@
 .cpu cortex-m4
 .thumb
 /* Temporary stack: its top is 16 bytes below the end of the 4 KiB copied
- * prefix; app.lds keeps code below loadaddress + 0xbf0, leaving it ~1 KiB. */
+ * prefix; app.lds keeps code below loadaddress + 0xbf0, leaving it ~1 KiB.
+ * (SL6806: the prefix lands at the same address, Y4-F-0008.) */
 #define YP3_EARLY_STACK (SL6801_CORE_RAM_BASE + 0x1000 - 0x10)
+#if SL6801_CHIP == 6806
+/* The SL6806 boot loader's call: LR returns into its code, 0x820000 (after
+ * its 0x400-byte vector table at 0x81fc00) up to 0x82eb6b (Y4-F-0008,
+ * Y4-F-0051), and MSP is on its stack, which differs by board: the player
+ * config's SL6806_LOADER_STACK..SL6806_LOADER_STACK_TOP. */
+#define YP4_EARLY_LOADER_CODE 0x820000
+#define YP4_EARLY_LOADER_CODE_END 0x82eb6c
+#ifndef SL6806_LOADER_STACK
+#error "the SL6806 player config sets its boot loader's SL6806_LOADER_STACK"
+#endif
+#else
 /* Stock loader entry context:
  * LoadFirmwareFromFlash calls the copied prefix with this MSP and LR. */
 #define YP3_EARLY_LOADER_MSP 0x83be58
 #define YP3_EARLY_LOADER_LR 0x8204d3
-/* SCB CPUID of this core: ARM Cortex-M4 r0p1. */
+#endif
+/* SCB CPUID of this core: ARM Cortex-M4 r0p1 (the SL6806's too). */
 #define YP3_EARLY_CPUID 0x410fc241
-/* VTOR as left by the ROM (SRAM base, ROM vector template). */
+/* VTOR as left by the ROM (SRAM base, ROM vector template). SL6806: the
+ * ROM sets 0x800000 and its boot loader never writes VTOR (Y4-F-0038,
+ * Y4-F-0052). */
 #define YP3_EARLY_VTOR 0x800000
 
 /* Cortex-M4 system control registers (ARMv7-M architecture); SCB_CPUID,
@@ -51,9 +70,20 @@ yp3_early_recovery_entry:
   * masked by PRIMASK only, its stack, our core type, ROM VTOR, no live FP
   * state and CPU0. APSR is saved in r12 for the refusal return. */
  mrs r12,apsr
+#if SL6801_CHIP == 6806
+ tst lr,#1
+ beq early_invalid
+ ldr r0,=YP4_EARLY_LOADER_CODE
+ cmp lr,r0
+ blo early_invalid
+ ldr r0,=YP4_EARLY_LOADER_CODE_END
+ cmp lr,r0
+ bhs early_invalid
+#else
  ldr r0,=YP3_EARLY_LOADER_LR
  cmp lr,r0
  bne early_invalid
+#endif
  mrs r0,ipsr
  cmp r0,#0
  bne early_invalid
@@ -70,9 +100,18 @@ yp3_early_recovery_entry:
  cmp r0,#0
  bne early_invalid
  mrs r0,msp
+#if SL6801_CHIP == 6806
+ ldr r1,=SL6806_LOADER_STACK
+ cmp r0,r1
+ blo early_invalid
+ ldr r1,=SL6806_LOADER_STACK_TOP
+ cmp r0,r1
+ bhi early_invalid
+#else
  ldr r1,=YP3_EARLY_LOADER_MSP
  cmp r0,r1
  bne early_invalid
+#endif
  ldr r0,=SCB_CPUID
  ldr r0,[r0]
  ldr r1,=YP3_EARLY_CPUID
@@ -97,6 +136,10 @@ yp3_early_recovery_entry:
  ldr r1,=YP3_EARLY_STACK
  mov sp,r1
  push {r0,r1,r4-r11,r12,lr}
+#if SL6801_CHIP == 6806
+ bl yp4_early_recovery_arm
+ cbz r0,early_arm_refused
+#else
  sub sp,#OUT_SIZE
  mov r0,sp
  bl yp3_early_recovery_arm_flags
@@ -105,19 +148,26 @@ yp3_early_recovery_entry:
  ldr r1,[sp,#OUT_EMERGENCY_CMD]
  ldr r2,[sp,#OUT_PMU_D8]
  bl yp3_recovery_watchdog_prepare
+ add sp,#OUT_SIZE
+#endif
  /* Armed. Restore the loader's registers and stack, then do the XIP setup
   * (crt0.S) without checking anything further. */
- add sp,#OUT_SIZE
  pop {r0,r1,r4-r11,r12,lr}
  mov sp,r0
  b.w yp3_stock_stub_xip_setup
 early_arm_refused:
+#if SL6801_CHIP == 6806
+ /* Reason 7 not set, the watchdog not started: return 0 to the boot
+  * loader, which then enters download mode (Y4-F-0008). A half-set reason
+  * is never 6 (yp4/recovery-flags-yp4.c). */
+#else
  /* Arming failed. If no PMU write can have landed, return 0 to the loader
   * like the context checks do (release builds boot instead, below);
   * otherwise the reason flags may be half set, so reset instead. */
  ldr r0,[sp,#OUT_WRITE_TRIED]
  cbnz r0,early_partial_restart
  add sp,#OUT_SIZE
+#endif
  pop {r0,r1,r4-r11,r12,lr}
  mov sp,r0
 #ifdef YP3_WATCHDOG_POWEROFF
@@ -130,9 +180,12 @@ early_arm_refused:
  movs r0,#0
  msr apsr_nzcvq,r12
  /* Return 0 with IRQs enabled, as the ordinary (non-recovery) refusal
-  * did; why it enables IRQs is not documented. */
+  * did; why it enables IRQs is not documented. (SL6806: the boot loader
+  * masked them for the call; its download mode runs from the ROM's USB
+  * interrupts, Y4-F-0033.) */
  cpsie i
  bx lr
+#if SL6801_CHIP != 6806
 early_partial_restart:
  /* PMU software reset after a possibly partial flag write: write
   * PMU[PMU_REG_RESET] | PMU20_RESET_REQUEST (pmu-yp3.h) through the
@@ -155,7 +208,20 @@ early_partial_restart:
 early_restart_wait:
  ldr r1,[r0]
  b early_restart_wait
+#endif
 early_invalid:
+#if SL6801_CHIP == 6806
+ /* Not the call the checks expect. Arm anyway, on the caller's stack (the
+  * sequence also works inside the ROM's USB interrupt), and wait for the
+  * watchdog's return to download mode; return to the boot loader only if
+  * reason 7 could not be set. */
+ push {r12,lr}
+ bl yp4_early_recovery_arm
+ pop {r12,lr}
+ cbz r0,1f
+ yp3_recovery_wait
+1:
+#endif
  /* Not entered by the stock loader: return 0 with the caller's flags. */
  movs r0,#0
  msr apsr_nzcvq,r12

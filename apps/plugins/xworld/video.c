@@ -48,7 +48,11 @@ void video_create(struct Video* v, struct Resource* res, struct System* sys)
 
 void video_init(struct Video* v) {
     v->paletteIdRequested = NO_PALETTE_CHANGE_REQUESTED;
+#ifdef HAVE_MODERN_PLUGINS
+    v->page_data = v->sys->pages;
+#else
     v->page_data = v->res->_memPtrStart + MEM_BLOCK_SIZE;
+#endif
 
     rb->memset(v->page_data, 0, 4 * VID_PAGE_SIZE);
 

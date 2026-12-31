@@ -1,0 +1,6 @@
+multiplayer/mp_session.c
+multiplayer/mp_lobby.c
+multiplayer/mp_name.c
+multiplayer/mp_board.c
+multiplayer/mp_saved.c
+multiplayer/mp_record.c

@@ -1,0 +1,1149 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Czech. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CARDS_SOLITAIRE
+  desc: the game, in its header while time and moves aren't shown
+  user: core
+  <source>
+    *: "Solitaire"
+  </source>
+  <dest>
+    *: "Pasiáns"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BLACKJACK
+  desc: the game: title of its menu
+  user: core
+  <source>
+    *: "Blackjack"
+  </source>
+  <dest>
+    *: "~Blackjack"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_OPTIONS
+  desc: entry of the menu, and title of the list of options
+  user: core
+  <source>
+    *: "Options"
+  </source>
+  <dest>
+    *: "Volby"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_RECORDS
+  desc: entry of the menu, title of the statistics, and a button. Short.
+  user: core
+  <source>
+    *: "Records"
+  </source>
+  <dest>
+    *: "Rekordy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NOT_SAVED
+  desc: message while leaving
+  user: core
+  <source>
+    *: "The game may not be saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Hra se nemusela uložit. Není karta plná?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_UNREAD
+  desc: message at the start: the file with the last game can't be opened
+  user: core
+  <source>
+    *: "The last game can't be read now. This one won't be saved"
+  </source>
+  <dest>
+    *: "Poslední hru teď nelze načíst. Tato se neuloží"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_WON_SHARE
+  desc: label of a tile in the statistics, over a percentage: of the games played. Very short.
+  user: core
+  <source>
+    *: "Won"
+  </source>
+  <dest>
+    *: "Výhry"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DEAL_NUMBER
+  desc: title of solitaire's menu: which of the numbered deals this is
+  user: core
+  <source>
+    *: "Deal %lu"
+  </source>
+  <dest>
+    *: "Rozdání %lu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEW_DEAL
+  desc: entry of the menu, and a button: shuffle and deal a new game of solitaire. Short.
+  user: core
+  <source>
+    *: "New deal"
+  </source>
+  <dest>
+    *: "Nová hra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEW_DEAL_SHORT
+  desc: the same button where "New deal" has no room. Very short.
+  user: core
+  <source>
+    *: "Deal"
+  </source>
+  <dest>
+    *: "Rozdat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SAME_DEAL
+  desc: entry of the menu: the same cards from the beginning
+  user: core
+  <source>
+    *: "The same deal again"
+  </source>
+  <dest>
+    *: "Stejné rozdání znovu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_GIVE_UP
+  desc: question before another deal
+  user: core
+  <source>
+    *: "Give up this game?"
+  </source>
+  <dest>
+    *: "Vzdát tuto hru?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_TO_DRAW
+  desc: option of solitaire: how many cards the stock gives at a time; the value is "One" or "Three"
+  user: core
+  <source>
+    *: "Cards to draw"
+  </source>
+  <dest>
+    *: "Líznout karet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ONE_CARD
+  desc: value of "Cards to draw". Very short.
+  user: core
+  <source>
+    *: "One"
+  </source>
+  <dest>
+    *: "Jedna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_THREE_CARDS
+  desc: value of "Cards to draw". Very short.
+  user: core
+  <source>
+    *: "Three"
+  </source>
+  <dest>
+    *: "Tři"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_WINNABLE
+  desc: option, on or off: only deals that can be won
+  user: core
+  <source>
+    *: "Winnable deals"
+  </source>
+  <dest>
+    *: "Jen řešitelné"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_AUTOMATIC
+  desc: option, on or off: cards that nothing needs any more go to the foundations by themselves
+  user: core
+  <source>
+    *: "Put safe cards up"
+  </source>
+  <dest>
+    *: "Jisté karty nahoru"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SHOW_STATUS
+  desc: option, on or off: show the time and the number of moves at the top
+  user: core
+  <source>
+    *: "Time and moves"
+  </source>
+  <dest>
+    *: "Čas a tahy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_FOUR_COLOURS
+  desc: option, on or off: a colour of its own for each suit
+  user: core
+  <source>
+    *: "Four suit colours"
+  </source>
+  <dest>
+    *: "Čtyři barvy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEXT_DEAL
+  desc: message: an option changes from the next deal on
+  user: core
+  <source>
+    *: "From the next deal"
+  </source>
+  <dest>
+    *: "Od příštího rozdání"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_1
+  desc: one of two tabs over the statistics: games with one card at a time. Very short.
+  user: core
+  <source>
+    *: "Draw one"
+  </source>
+  <dest>
+    *: "Po jedné"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_3
+  desc: the other tab: three cards at a time. Very short.
+  user: core
+  <source>
+    *: "Draw three"
+  </source>
+  <dest>
+    *: "Po třech"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_1_SHORT
+  desc: CARDS_DRAW_1 where that is too wide. For a large font: as short as can be.
+  user: core
+  <source>
+    *: "One"
+  </source>
+  <dest>
+    *: "1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_3_SHORT
+  desc: CARDS_DRAW_3 where that is too wide. For a large font: as short as can be.
+  user: core
+  <source>
+    *: "Three"
+  </source>
+  <dest>
+    *: "3"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_PLAYED
+  desc: label of a tile in the statistics: how many games. Very short.
+  user: core
+  <source>
+    *: "Played"
+  </source>
+  <dest>
+    *: "Hrané"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STREAK
+  desc: label of a tile: games won in a row until now. Very short.
+  user: core
+  <source>
+    *: "Streak"
+  </source>
+  <dest>
+    *: "Série"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_LONGEST
+  desc: label of a tile: the longest such streak. Very short.
+  user: core
+  <source>
+    *: "Longest"
+  </source>
+  <dest>
+    *: "Nejdelší"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BEST_TIME
+  desc: label of a tile. Very short.
+  user: core
+  <source>
+    *: "Best time"
+  </source>
+  <dest>
+    *: "Nej. čas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BEST_MOVES
+  desc: label of a tile: the fewest moves of a game won. Very short.
+  user: core
+  <source>
+    *: "Min moves"
+  </source>
+  <dest>
+    *: "Min. tahů"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STATUS_ONE
+  desc: solitaire's header: {1} is the time, {2} the moves; three spaces between. Short.
+  user: core
+  <source>
+    *: "{1}   {2} move"
+  </source>
+  <dest>
+    *: "{1}   {2} tah"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STATUS_FEW
+  desc: solitaire's header: {1} is the time, {2} the moves; three spaces between. Short.
+  user: core
+  <source>
+    *: "{1}   {2} moves"
+  </source>
+  <dest>
+    *: "{1}   {2} tahy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STATUS_OTHER
+  desc: solitaire's header: {1} is the time, {2} the moves; three spaces between. Short.
+  user: core
+  <source>
+    *: "{1}   {2} moves"
+  </source>
+  <dest>
+    *: "{1}   {2} tahů"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MOVES_ONE
+  desc: after a game won. Short.
+  user: core
+  <source>
+    *: "%d move"
+  </source>
+  <dest>
+    *: "%d tah"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MOVES_FEW
+  desc: after a game won. Short.
+  user: core
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d tahy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MOVES_OTHER
+  desc: after a game won. Short.
+  user: core
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d tahů"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MOVES_BEST
+  desc: after a game won: {1} is the number of moves, {2} the shortest time so far. One line.
+  user: core
+  <source>
+    *: "{1} moves, best {2}"
+  </source>
+  <dest>
+    *: "Tahy: {1}, nejlepší čas {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_YOU_WON
+  desc: title of the screen after a game won
+  user: core
+  <source>
+    *: "You won"
+  </source>
+  <dest>
+    *: "Vyhráli jste"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HINT
+  desc: button: show a good move. Short.
+  user: core
+  <source>
+    *: "Hint"
+  </source>
+  <dest>
+    *: "Rada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_UNDO
+  desc: button: take the last move back. Short.
+  user: core
+  <source>
+    *: "Undo"
+  </source>
+  <dest>
+    *: "Zpět"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NOTHING_TO_UNDO
+  desc: message
+  user: core
+  <source>
+    *: "Nothing to undo"
+  </source>
+  <dest>
+    *: "Není co vrátit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HINT_DRAW
+  desc: message, the hint: take a card from the stock
+  user: core
+  <source>
+    *: "Draw a card"
+  </source>
+  <dest>
+    *: "Lízněte kartu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HINT_NONE
+  desc: message instead of a hint
+  user: core
+  <source>
+    *: "No useful move left"
+  </source>
+  <dest>
+    *: "Žádný užitečný tah"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SOLITAIRE_HELP
+  desc: help of solitaire; '|' starts a paragraph. With touch and with keys. At most 1000 characters. The board isn't mirrored: the suits are at the top right in every language.
+  user: core
+  <source>
+    *: "Build each suit up from the ace to the king at the top right. In the columns, cards go down in turns of red and black, and a king may start an empty column.|Select picks up the cards in the frame and shows where they would go. Press it again to move them. Left and Right choose another place, Up puts them back.|Down from the columns goes to Hint and Undo. Hold Select for the menu, hold Left to leave. Your game is kept.|Winnable deals were all won by a computer, drawing three. That doesn't make them easy."
+    touchscreen: "Build each suit up from the ace to the king at the top right. In the columns, cards go down in turns of red and black, and a king may start an empty column.|Drag cards, or tap one to see where it would go and tap it again to move it there. Two quick taps send a card up. Tap the stock to draw.|Winnable deals were all won by a computer, drawing three. That doesn't make them easy."
+  </source>
+  <dest>
+    *: "Vpravo nahoře postavte každou barvu od esa po krále. Ve sloupcích se karty kladou sestupně se střídáním červené a černé a prázdný sloupec smí začít král.|Select zvedne karty v rámečku a ukáže, kam by šly. Dalším stiskem je přesunete. Left a Right vyberou jiné místo, Up je vrátí.|Dolů ze sloupců se dostanete na Rada a Zpět. Podržený Select otevře menu, podržený Left ukončí. Hra zůstane uložena.|Řešitelná rozdání všechna vyhrál počítač při lízání po třech. To neznamená, že jsou lehká."
+    touchscreen: "Vpravo nahoře postavte každou barvu od esa po krále. Ve sloupcích se karty kladou sestupně se střídáním červené a černé a prázdný sloupec smí začít král.|Karty přetahujte, nebo na kartu klepněte, ukáže se, kam by šla, a dalším klepnutím ji tam přesuňte. Dvojí rychlé klepnutí pošle kartu nahoru. Klepnutím na balíček líznete.|Řešitelná rozdání všechna vyhrál počítač při lízání po třech. To neznamená, že jsou lehká."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HIT
+  desc: button: take another card. Very short: half of a small screen.
+  user: core
+  <source>
+    *: "Hit"
+  </source>
+  <dest>
+    *: "Další"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STAND
+  desc: button: take no more cards. Very short.
+  user: core
+  <source>
+    *: "Stand"
+  </source>
+  <dest>
+    *: "Stát"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DOUBLE
+  desc: button: twice the bet for one more card. Very short.
+  user: core
+  <source>
+    *: "Double"
+  </source>
+  <dest>
+    *: "Dvojit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SPLIT
+  desc: button: make two hands of a pair. Very short.
+  user: core
+  <source>
+    *: "Split"
+  </source>
+  <dest>
+    *: "Dělit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SHUFFLED
+  desc: message: the cards have been mixed
+  user: core
+  <source>
+    *: "Shuffled"
+  </source>
+  <dest>
+    *: "Zamícháno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BETTER
+  desc: message after a mistake: %s is Hit, Stand, Double or Split
+  user: core
+  <source>
+    *: "Better: %s"
+  </source>
+  <dest>
+    *: "Lépe: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HAND_ENDED
+  desc: message after a split: {1} is which hand, {2} what it counts
+  user: core
+  <source>
+    *: "Hand {1}: {2}"
+  </source>
+  <dest>
+    *: "Ruka {1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HAND_BUST
+  desc: the same for a hand that went over 21
+  user: core
+  <source>
+    *: "Hand {1}: {2}, bust"
+  </source>
+  <dest>
+    *: "Ruka {1}: {2}, přes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DEALER
+  desc: label over what the dealer's cards count, in 34 pixels; left out if it doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Dealer"
+  </source>
+  <dest>
+    *: "Bank"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BET
+  desc: label over what one's cards count, and the button that deals; with the chips one bets. Very short.
+  user: core
+  <source>
+    *: "Bet %ld"
+  </source>
+  <dest>
+    *: "Sázka %ld"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_INSURANCE
+  desc: question when the dealer shows an ace, with buttons No and Yes: %ld chips. One line.
+  user: core
+  <source>
+    *: "Insurance for %ld?"
+  </source>
+  <dest>
+    *: "Pojistka za %ld?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DEALER_WINS
+  desc: how the round went. Short: the chips lost follow.
+  user: core
+  <source>
+    *: "Dealer wins"
+  </source>
+  <dest>
+    *: "Vyhrál bank"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BUST
+  desc: how the round went: over 21. Short.
+  user: core
+  <source>
+    *: "Bust"
+  </source>
+  <dest>
+    *: "Přes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_PUSH
+  desc: how the round went: as many as the dealer, nobody wins. Short.
+  user: core
+  <source>
+    *: "Push"
+  </source>
+  <dest>
+    *: "Shoda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_YOU_WIN
+  desc: how the round went. Short: the chips won follow.
+  user: core
+  <source>
+    *: "You win"
+  </source>
+  <dest>
+    *: "Vyhráváte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_A_BLACKJACK
+  desc: how the round went: won with an ace and a ten. Short.
+  user: core
+  <source>
+    *: "Blackjack!"
+  </source>
+  <dest>
+    *: "~Blackjack!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_PLACE_BET
+  desc: in place of the result before the first round. One line.
+  user: core
+  <source>
+    *: "Place your bet"
+  </source>
+  <dest>
+    *: "Vsaďte si"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_IN_ALL
+  desc: how a round with several hands went: the chips won or lost, "+20 in all". One line.
+  user: core
+  <source>
+    *: "%+ld in all"
+  </source>
+  <dest>
+    *: "celkem %+ld"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEW_CHIPS
+  desc: button when there are none left
+  user: core
+  <source>
+    *: "Get new chips"
+  </source>
+  <dest>
+    *: "Nové žetony"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_CHIPS_ONE
+  desc: blackjack's header: how many chips one has. Short.
+  user: core
+  <source>
+    *: "%ld chip"
+  </source>
+  <dest>
+    *: "%ld žeton"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_CHIPS_FEW
+  desc: blackjack's header: how many chips one has. Short.
+  user: core
+  <source>
+    *: "%ld chips"
+  </source>
+  <dest>
+    *: "%ld žetony"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_CHIPS_OTHER
+  desc: blackjack's header: how many chips one has. Short.
+  user: core
+  <source>
+    *: "%ld chips"
+  </source>
+  <dest>
+    *: "%ld žetonů"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE
+  desc: option of blackjack: whether the best play is shown; the value is "Off", "Shown" or "Mistakes"
+  user: core
+  <source>
+    *: "Advice"
+  </source>
+  <dest>
+    *: "Rady"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE_OFF
+  desc: value of "Advice". Very short.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "Vypnuto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE_SHOWN
+  desc: value of "Advice": always shown. Very short.
+  user: core
+  <source>
+    *: "Shown"
+  </source>
+  <dest>
+    *: "Vždy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE_MISTAKES
+  desc: value of "Advice": only after a mistake. Very short.
+  user: core
+  <source>
+    *: "Mistakes"
+  </source>
+  <dest>
+    *: "Po chybě"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DECKS
+  desc: option: how many decks are played with; the value is a number
+  user: core
+  <source>
+    *: "Decks"
+  </source>
+  <dest>
+    *: "Balíčky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SOFT_17
+  desc: option: what the dealer does with 17 when an ace counts 11; the value is "Stands" or "Hits"
+  user: core
+  <source>
+    *: "Soft 17: dealer"
+  </source>
+  <dest>
+    *: "Měkkých 17: bank"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STANDS
+  desc: value of "Soft 17: dealer". Very short.
+  user: core
+  <source>
+    *: "Stands"
+  </source>
+  <dest>
+    *: "Stojí"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HITS
+  desc: value of "Soft 17: dealer". Very short.
+  user: core
+  <source>
+    *: "Hits"
+  </source>
+  <dest>
+    *: "Bere"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DOUBLE_AFTER_SPLIT
+  desc: option, on or off
+  user: core
+  <source>
+    *: "Double after split"
+  </source>
+  <dest>
+    *: "Dvojit po dělení"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEXT_ROUND
+  desc: message: an option changes from the next round on
+  user: core
+  <source>
+    *: "From the next round"
+  </source>
+  <dest>
+    *: "Od příštího kola"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HANDS
+  desc: label of a tile in the statistics: how many hands were played. Very short.
+  user: core
+  <source>
+    *: "Hands"
+  </source>
+  <dest>
+    *: "Ruce"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BLACKJACKS
+  desc: label of a tile: how many blackjacks. Very short.
+  user: core
+  <source>
+    *: "Blackjacks"
+  </source>
+  <dest>
+    *: "Blackjacky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MAX_CHIPS
+  desc: label of a tile: the most chips one ever had. Very short.
+  user: core
+  <source>
+    *: "Max chips"
+  </source>
+  <dest>
+    *: "Max. žet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BEST_WIN
+  desc: label of a tile: the most chips won in a round. Very short.
+  user: core
+  <source>
+    *: "Best win"
+  </source>
+  <dest>
+    *: "Nej. zisk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STRATEGY
+  desc: label of a tile, over a percentage: how often one played what the advice says. Very short.
+  user: core
+  <source>
+    *: "Strategy"
+  </source>
+  <dest>
+    *: "Strategie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BLACKJACK_HELP
+  desc: help of blackjack; '|' starts a paragraph. With keys and with touch. At most 1000 characters.
+  user: core
+  <source>
+    *: "Get closer to 21 than the dealer without going over. Pictures count 10, an ace 1 or 11. The dealer draws up to 16.|A blackjack, an ace with a ten, pays 3 to 2. Double takes one more card for twice the bet. Split makes two hands of a pair. Insurance pays 2 to 1 if the dealer has a blackjack.|Before a round Up and Down change the bet. Hold Select for the menu, hold Left to leave. Your game is kept.|Advice is basic strategy, for four decks or more: the play that loses the least in the long run.|The chips are only for play. When they run out you get new ones."
+    touchscreen: "Get closer to 21 than the dealer without going over. Pictures count 10, an ace 1 or 11. The dealer draws up to 16.|A blackjack, an ace with a ten, pays 3 to 2. Double takes one more card for twice the bet. Split makes two hands of a pair. Insurance pays 2 to 1 if the dealer has a blackjack.|Advice is basic strategy, for four decks or more: the play that loses the least in the long run.|The chips are only for play. When they run out you get new ones."
+  </source>
+  <dest>
+    *: "Dostaňte se k 21 blíž než bank, ale nepřetáhněte. Obrázky jsou za 10, eso za 1 nebo 11. Bank bere do 16.|Blackjack, eso s desítkou, platí 3 ku 2. Dvojit přidá jednu kartu za dvojnásobnou sázku. Dělit udělá z páru dvě ruce. Pojistka platí 2 ku 1, má-li bank blackjack.|Před kolem mění Up a Down sázku. Podržený Select otevře menu, podržený Left ukončí. Hra zůstane uložena.|Rady jsou základní strategie pro čtyři a více balíčků: hra, která dlouhodobě prodělá nejméně.|Žetony jsou jen na hraní. Když dojdou, dostanete nové."
+    touchscreen: "Dostaňte se k 21 blíž než bank, ale nepřetáhněte. Obrázky jsou za 10, eso za 1 nebo 11. Bank bere do 16.|Blackjack, eso s desítkou, platí 3 ku 2. Dvojit přidá jednu kartu za dvojnásobnou sázku. Dělit udělá z páru dvě ruce. Pojistka platí 2 ku 1, má-li bank blackjack.|Rady jsou základní strategie pro čtyři a více balíčků: hra, která dlouhodobě prodělá nejméně.|Žetony jsou jen na hraní. Když dojdou, dostanete nové."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>

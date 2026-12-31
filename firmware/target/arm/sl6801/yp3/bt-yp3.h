@@ -9,7 +9,9 @@
  *                  kernel scheduling in interrupt context
  *   bt-hci-yp3.c   H4 packets <-> ROM kernel messages; implements bt_drv_*
  *                  (firmware/export/bt_drv.h)
- *   bt-sbc-yp3.c   bt_sbc_* (firmware/export/bt_sbc.h) on the ROM encoder */
+ *   bt-sbc-yp3.c   bt_sbc_* (firmware/export/bt_sbc.h) on the ROM encoder
+ *
+ * Not from a datasheet (there is none): the warning in sl6801.h holds here. */
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -26,7 +28,7 @@ void bt_rf_yp3_off(void);
  * exchange memory. False if a gate did not acknowledge. */
 bool bt_yp3_clocks_on(void);
 
-/* Settings store (PSMP, flash 0x1fc000, read through XIP): copy the
+/* Settings store (PSMP, the flash's last 16 KiB, through XIP): copy the
  * value of setting `name` (e.g. "freq_drift", "bt_addr", "bt_name") into
  * buf. Returns its length, or -1 if absent, longer than size or corrupt. */
 int bt_yp3_psmp_read(const char *name, void *buf, size_t size);
@@ -68,7 +70,7 @@ void bt_ctrl_yp3_stop(void);
  * 0x38 / 0x39 as their message ids say, and replies come back as messages
  * to BT_KE_TASK_HCI whose id (task 0x38 or 0x39 range) selects the event. */
 
-#define BT_THUMB(addr)   ((addr) | 1u)  /* ROM function pointer */
+#define BT_THUMB(addr)   (BT_ROM(addr) | 1u)  /* ROM routine, BT_ROM() */
 
 /* ROM kernel task types. Roles follow this driver's traced call sites (the
  * ROM has no symbols): 0x38 takes the controller-wide HCI commands (message
@@ -204,6 +206,37 @@ bool bt_rf_yp3_dev(char *arg);
 bool bt_sbc_yp3_dev(char *arg);
 bool bt_ctrl_yp3_dev(char *arg);
 bool bt_hci_yp3_dev(char *arg);
+#endif
+
+/* ---- ROM addresses on the SL6801 and the SL6806 ----
+ * The driver spells the ROM controller's routines and RAM by their SL6801
+ * addresses (its comments too). The SL6806 ROM holds the same controller
+ * build, displaced (Y4-F-0165, Y4-F-0167), so each address maps by its
+ * class; all of these are the identity on the SL6801:
+ *   BT_ROM(a)    a controller routine, SL6801 BT_ROM_FIRST..BT_ROM_END
+ *                (an address outside fails the build): -0xdffc
+ *   BT_RAM_Z(a)  a slot in the controller's zeroed data: -0xe0
+ *   BT_RAM_I(a)  one in its initialized data (SL6801 0x8005ac..0x800670):
+ *                +0x28
+ *   BT_HOOK(a)   a slot of the ROM's C-library hook block: +4
+ * Routines outside that range (the host side, the SBC codec) have no
+ * single displacement: BT_ROM_HOST(sl6801, sl6806) names both addresses
+ * (Y4-F-0167, Y4-F-0173). */
+#if defined(SL6801_CHIP) && SL6801_CHIP == 6806
+#define BT_ROM_FIRST        0x29b60
+#define BT_ROM_END          0x45080
+#define BT_ROM(a)           ((a) - 0xdffcu + 0 * sizeof(char[ \
+                             (a) >= BT_ROM_FIRST && (a) < BT_ROM_END ? 1 : -1]))
+#define BT_RAM_Z(a)         ((a) - 0xe0u)
+#define BT_RAM_I(a)         ((a) + 0x28u)
+#define BT_HOOK(a)          ((a) + 4u)
+#define BT_ROM_HOST(sl6801, sl6806) (sl6806)
+#else
+#define BT_ROM(a)           (a)
+#define BT_RAM_Z(a)         (a)
+#define BT_RAM_I(a)         (a)
+#define BT_HOOK(a)          (a)
+#define BT_ROM_HOST(sl6801, sl6806) (sl6801)
 #endif
 
 #endif /* BT_YP3_H */

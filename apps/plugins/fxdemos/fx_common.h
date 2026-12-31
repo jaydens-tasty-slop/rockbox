@@ -2,7 +2,8 @@
  * integer trigonometry, 5x7 text. Rockbox port code, released under CC0.
  *
  * Everything draws into fx_fb, the LCD framebuffer itself (set by fx_main.h,
- * or by a host test harness). Colours are packed with FB_RGBPACK so the
+ * or by a host test harness), or on touch players a canvas that fx_main.h
+ * enlarges FX_SCALE times. Colours are packed with FB_RGBPACK so the
  * LCD byte order is hidden. */
 #ifndef FX_COMMON_H
 #define FX_COMMON_H
@@ -10,10 +11,39 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define FX_DIRS (BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define FX_TOUCH                /* lib/demo_touch.h, on lib/ui */
+#endif
 
-#define FX_W LCD_WIDTH
-#define FX_H LCD_HEIGHT
+/* A demo's input: the keys, or on touch players taps and swipes */
+#ifdef FX_TOUCH
+enum { FX_UP = 1, FX_DOWN = 2, FX_LEFT = 4, FX_RIGHT = 8, FX_SELECT = 16 };
+#else
+#define FX_UP BUTTON_UP
+#define FX_DOWN BUTTON_DOWN
+#define FX_LEFT BUTTON_LEFT
+#define FX_RIGHT BUTTON_RIGHT
+#define FX_SELECT BUTTON_SELECT
+#endif
+#define FX_DIRS (FX_UP | FX_DOWN | FX_LEFT | FX_RIGHT)
+
+#ifndef FX_SCALE
+#ifdef FX_TOUCH
+#define FX_SCALE 2
+#else
+#define FX_SCALE 1
+#endif
+#endif
+#define FX_W (LCD_WIDTH / FX_SCALE)
+#define FX_H (LCD_HEIGHT / FX_SCALE)
+/* where labels start, and how far from the top and bottom they stay */
+#ifdef PLUGIN_FULL_PANEL
+#define FX_LABEL_X (PLUGIN_CANVAS_X / FX_SCALE)
+#define FX_LABEL_Y (PLUGIN_CANVAS_Y / FX_SCALE)
+#else
+#define FX_LABEL_X 2
+#define FX_LABEL_Y 2
+#endif
 
 static fb_data *fx_fb;
 

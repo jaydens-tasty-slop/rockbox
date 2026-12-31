@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A puzzle by Pharap for Arduboy game jam 2: program the little "
     "character's moves, then run them.", "",
     "Directions: move the cursor.", "",
-    "Select: confirm / pick (A).", "",
-    "Select + Down: options / back (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: confirm / pick (A).", "A: confirm / pick."), "",
+    AB_HELP("Select + Down: options / back (B).", "B: options / back."), "",
+    AB_HELP_MENU,
     NULL
 };
 

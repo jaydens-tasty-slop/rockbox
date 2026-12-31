@@ -14,9 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "A fire sandbox: drop objects and set them alight.", "",
     "Up / Down: choose object.  Left / Right: move it.", "",
-    "Select (B): drop the object.", "",
-    "Select + Down (A): hold to increase fire.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select (B): drop the object.", "B: drop the object."), "",
+    AB_HELP("Select + Down (A): hold to increase fire.", "A: hold to increase fire."), "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -1,0 +1,726 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Turkish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: COVERS_NAME
+  desc: the app: title of its screens and its menu. Short.
+  user: core
+  <source>
+    *: "Covers"
+  </source>
+  <dest>
+    *: "Albüm Kapakları"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_HELP
+  desc: help; | starts a new paragraph. "Covers" and "Rockbox" are names. cover.jpg and folder.jpg are file names. "Make all pictures" is the menu entry of that name. {1} is where COVERS_HELP_THEME goes, or nothing.
+  user: core
+  <source>
+    *: "Your albums by their pictures. Open one to see and play its songs.|Left and Right move, and a held Right goes faster. On the shelf, Up opens the page of letters, and Down shows many small pictures. Hold Select for the menu, and hold Left to leave.|The albums come from Rockbox's database. After copying music to the card, update the database and open Covers again.|The first time, small pictures are made of all covers. Until then an album shows its initials on a colour. Make all pictures does it in one go.{1}|Pictures can be in the songs' tags or beside them as cover.jpg or folder.jpg: JPEG or BMP, not PNG."
+    touchscreen: "Your albums by their pictures. Open one to see and play its songs.|Flick through them or drag the bar below. A-Z goes to a letter.|The albums come from Rockbox's database. After copying music to the card, update the database and open Covers again.|The first time, small pictures are made of all covers. Until then an album shows its initials on a colour. Make all pictures does it in one go.{1}|Pictures can be in the songs' tags or beside them as cover.jpg or folder.jpg: JPEG or BMP, not PNG."
+  </source>
+  <dest>
+    *: "Albümlerin resimleriyle. Şarkılarını görmek ve çalmak için birini aç.|Sol ve Sağ gezinir, Sağ tutulursa hızlanır. Rafta Yukarı harf sayfasını açar, Aşağı birçok küçük resim gösterir. Menü için Select’i, çıkmak için Sol’u tut.|Albümler Rockbox veritabanından gelir. Karta müzik kopyaladıktan sonra veritabanını güncelle ve Albüm Kapakları’nı yeniden aç.|İlk seferde tüm kapakların küçük resimleri yapılır. O zamana dek albüm, renk üstünde baş harflerini gösterir. Tüm resimleri yap hepsini bir kerede yapar.{1}|Resimler şarkı etiketlerinde ya da yanlarında cover.jpg veya folder.jpg olabilir: JPEG veya BMP, PNG değil."
+    touchscreen: "Albümlerin resimleriyle. Şarkılarını görmek ve çalmak için birini aç.|Aralarında parmağınla gez ya da alttaki çubuğu sürükle. A-Z bir harfe gider.|Albümler Rockbox veritabanından gelir. Karta müzik kopyaladıktan sonra veritabanını güncelle ve Albüm Kapakları’nı yeniden aç.|İlk seferde tüm kapakların küçük resimleri yapılır. O zamana dek albüm, renk üstünde baş harflerini gösterir. Tüm resimleri yap hepsini bir kerede yapar.{1}|Resimler şarkı etiketlerinde ya da yanlarında cover.jpg veya folder.jpg olabilir: JPEG veya BMP, PNG değil."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_HELP_THEME
+  desc: help, where {1} stands in COVERS_HELP, only on players that keep the covers of Now Playing on the card. 'It' is the menu entry Make all pictures. It begins with | for a new paragraph.
+  user: core
+  <source>
+    *: "|It also makes the covers for Now Playing. Run it again after changing the theme."
+  </source>
+  <dest>
+    *: "|Şimdi Çalınan için kapakları da yapar. Temayı değiştirdikten sonra yeniden çalıştır."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NO_MEMORY
+  desc: title of a message. One line.
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Bellek yetersiz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_FREE_MEMORY
+  desc: under COVERS_NO_MEMORY: what to do about it. It can take several lines.
+  user: core
+  <source>
+    *: "Stop the music or choose a lighter theme."
+  </source>
+  <dest>
+    *: "Müziği durdur veya daha hafif bir tema seç."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SORT_BY
+  desc: menu entry and title: the order of the albums
+  user: core
+  <source>
+    *: "Sort by"
+  </source>
+  <dest>
+    *: "Sıralama"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SHELF_OR_GRID
+  desc: menu entry: switches between one large cover in front and many small ones
+  user: core
+  <source>
+    *: "Shelf or grid"
+  </source>
+  <dest>
+    *: "Raf veya ızgara"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_MAKE_ALL
+  desc: menu entry: make the small pictures of all albums now
+  user: core
+  <source>
+    *: "Make all pictures"
+  </source>
+  <dest>
+    *: "Tüm resimleri yap"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ALBUMS_FOUND_ONE
+  desc: how many albums were found so far. One line.
+  user: core
+  <source>
+    *: "%d album"
+  </source>
+  <dest>
+    *: "%d albüm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ALBUMS_FOUND_OTHER
+  desc: how many albums were found so far. One line.
+  user: core
+  <source>
+    *: "%d albums"
+  </source>
+  <dest>
+    *: "%d albüm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_READING_MUSIC
+  desc: title of a waiting screen. One line.
+  user: core
+  <source>
+    *: "Reading your music"
+  </source>
+  <dest>
+    *: "Müziğin okunuyor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SONGS_SO_FAR_ONE
+  desc: while the database is built. One line.
+  user: core
+  <source>
+    *: "%d song so far"
+  </source>
+  <dest>
+    *: "Şimdilik %d şarkı"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SONGS_SO_FAR_OTHER
+  desc: while the database is built. One line.
+  user: core
+  <source>
+    *: "%d songs so far"
+  </source>
+  <dest>
+    *: "Şimdilik %d şarkı"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_BUILDING
+  desc: title of a waiting screen. One line.
+  user: core
+  <source>
+    *: "Building the database"
+  </source>
+  <dest>
+    *: "Veritabanı oluşturuluyor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_CANNOT_LIST
+  desc: title: the list of albums couldn't be made
+  user: core
+  <source>
+    *: "The albums can't be listed"
+  </source>
+  <dest>
+    *: "Albümler listelenemiyor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_CARD_PROTECTED
+  desc: under the title above
+  user: core
+  <source>
+    *: "The card may be full or write-protected."
+  </source>
+  <dest>
+    *: "Kart dolu veya yazmaya karşı korumalı olabilir."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NO_MUSIC
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No music yet"
+  </source>
+  <dest>
+    *: "Henüz müzik yok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_COPY_MUSIC
+  desc: under the title above
+  user: core
+  <source>
+    *: "Copy some to the card, then update the database."
+  </source>
+  <dest>
+    *: "Karta müzik kopyala, sonra veritabanını güncelle."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NO_DATABASE
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No database yet"
+  </source>
+  <dest>
+    *: "Henüz veritabanı yok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_OPEN_DATABASE
+  desc: under the title above. "Database" and "Initialize Now" as Rockbox's menu has them.
+  user: core
+  <source>
+    *: "Covers finds your albums in it. In the main menu: Database, then Initialize Now."
+  </source>
+  <dest>
+    *: "Albüm Kapakları albümlerini orada bulur. Ana menüde: Veritabanı, sonra Şimdi Başlat."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_OPEN_DATABASE_SHORT
+  desc: COVERS_OPEN_DATABASE for large fonts, a few words
+  user: core
+  <source>
+    *: "Open Database in the main menu"
+  </source>
+  <dest>
+    *: "Ana menüde Veritabanı’nı aç"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SONGS_ONE
+  desc: how many songs an album has
+  user: core
+  <source>
+    *: "%d song"
+  </source>
+  <dest>
+    *: "%d şarkı"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SONGS_OTHER
+  desc: how many songs an album has
+  user: core
+  <source>
+    *: "%d songs"
+  </source>
+  <dest>
+    *: "%d şarkı"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ARTIST_AND_YEAR
+  desc: {1} the artist, {2} the year
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_YEAR_AND_SONGS
+  desc: {1} the year, {2} how many songs
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_READING
+  desc: while an album's songs are read. One line.
+  user: core
+  <source>
+    *: "Reading..."
+  </source>
+  <dest>
+    *: "Okunuyor..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NO_SONGS
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No songs found"
+  </source>
+  <dest>
+    *: "Şarkı bulunamadı"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_DATABASE_CHANGED
+  desc: under the title above. "Covers" is the app.
+  user: core
+  <source>
+    *: "The database was changed. Open Covers again."
+  </source>
+  <dest>
+    *: "Veritabanı değişti. Albüm Kapakları’nı yeniden aç."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NOT_IN_DATABASE
+  desc: a short message: Covers was opened for a song, and that has no album there
+  user: core
+  <source>
+    *: "Its album isn't in the database"
+  </source>
+  <dest>
+    *: "Albümü veritabanında yok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_CANNOT_PLAY
+  desc: a short message. One line.
+  user: core
+  <source>
+    *: "It can't be played"
+  </source>
+  <dest>
+    *: "Çalınamıyor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SONGS_ADDED_ONE
+  desc: a short message
+  user: core
+  <source>
+    *: "%d song added"
+  </source>
+  <dest>
+    *: "%d şarkı eklendi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SONGS_ADDED_OTHER
+  desc: a short message
+  user: core
+  <source>
+    *: "%d songs added"
+  </source>
+  <dest>
+    *: "%d şarkı eklendi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NOT_ADDED
+  desc: a short message. One line.
+  user: core
+  <source>
+    *: "Not added"
+  </source>
+  <dest>
+    *: "Eklenmedi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_PLAY_AFTER_SONG
+  desc: menu entry: the album plays after the song that plays
+  user: core
+  <source>
+    *: "Play after this song"
+  </source>
+  <dest>
+    *: "Bu şarkıdan sonra çal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ADD_AT_END
+  desc: menu entry: the album goes to the end of the playlist
+  user: core
+  <source>
+    *: "Add at the end"
+  </source>
+  <dest>
+    *: "Sona ekle"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ADD_TO_PLAYLIST
+  desc: title of that menu
+  user: core
+  <source>
+    *: "Add to the playlist"
+  </source>
+  <dest>
+    *: "Oynatma listesine ekle"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ALL_PICTURES
+  desc: title of the screen that makes all small pictures. One line.
+  user: core
+  <source>
+    *: "All pictures"
+  </source>
+  <dest>
+    *: "Tüm resimler"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_CARD_FULL
+  desc: title. One line.
+  user: core
+  <source>
+    *: "The card is full"
+  </source>
+  <dest>
+    *: "Kart dolu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_OTHERS_COLOURED
+  desc: under the title above
+  user: core
+  <source>
+    *: "The other albums keep their coloured covers."
+  </source>
+  <dest>
+    *: "Diğer albümlerin renkli kapakları kalır."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ALL_READY
+  desc: title: every album has its picture. One line.
+  user: core
+  <source>
+    *: "All albums are ready"
+  </source>
+  <dest>
+    *: "Tüm albümler hazır"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_YOU_CAN_LEAVE
+  desc: under the progress bar. "Covers" is the app.
+  user: core
+  <source>
+    *: "You can leave this page, but keep Covers open."
+  </source>
+  <dest>
+    *: "Bu sayfadan çıkabilirsin ama Albüm Kapakları açık kalsın."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_BY_ARTIST
+  desc: title of the grid of covers: their order. One line.
+  user: core
+  <source>
+    *: "By artist"
+  </source>
+  <dest>
+    *: "Sanatçıya göre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_BY_ALBUM
+  desc: the same
+  user: core
+  <source>
+    *: "By album"
+  </source>
+  <dest>
+    *: "Albüme göre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_BY_YEAR
+  desc: the same
+  user: core
+  <source>
+    *: "By year"
+  </source>
+  <dest>
+    *: "Yıla göre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_LETTER
+  desc: title of the page of first letters. One line.
+  user: core
+  <source>
+    *: "Letter"
+  </source>
+  <dest>
+    *: "Harf"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_GO_THERE
+  desc: what Select does on that page. Short.
+  user: core
+  <source>
+    *: "Go there"
+  </source>
+  <dest>
+    *: "Git"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_GRID
+  desc: button and hint: the view with many small covers. Very short.
+  user: core
+  <source>
+    *: "Grid"
+  </source>
+  <dest>
+    *: "Izgara"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_PLAY
+  desc: a button in a row of three: plays the album. Short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Çal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_VARIOUS_ARTISTS
+  desc: in place of an artist, for an album with songs by several
+  user: core
+  <source>
+    *: "Various artists"
+  </source>
+  <dest>
+    *: "Çeşitli sanatçılar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NO_ALBUM
+  desc: in place of an album's title, for the songs that have none
+  user: core
+  <source>
+    *: "No album"
+  </source>
+  <dest>
+    *: "Albüm yok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_OTHER_LETTERS
+  desc: in place of a first letter that the font lacks. Very short.
+  user: core
+  <source>
+    *: "Other"
+  </source>
+  <dest>
+    *: "Diğer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

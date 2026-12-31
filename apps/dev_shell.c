@@ -14,7 +14,8 @@
  *   poweroff=real|dry  a clean Rockbox shutdown after 3 s; dry: power_off()
  *                      returns to the host instead (dev_poweroff_dry)
  *   monitor=N          log playback state every 2 s for N s
- *   crash=udf|panic    exercise the fault / panic paths after boot
+ *   crash=udf|panic    exercise the fault / panic paths after boot;
+ *                      hang, hangirq, hanglock: the dev shell's hang
  *   usb=1|storage      attach USB after these tasks: charge-only mode with
  *                      the serial dev shell (below), or mass storage
  *   unplug=N           with usb=: detach it again after N s, as if unplugged;
@@ -53,18 +54,26 @@
 #include "fat.h"
 #include "ata_idle_notify.h"
 #include "file.h"
+#include "file_internal.h"  /* MAX_OPEN_FILES */
 #include "playlist.h"
 #include "pathfuncs.h"
 #include "panic.h"
 #include "audio.h"
 #include "tree.h"
+#include "talk.h"
 #include "root_menu.h"
 #include "menu.h"
+#include "keyboard.h"
+#ifdef HAVE_LCD_PHOTO
+#include "recorder/albumart_cache.h"
+#endif
 #include "lang.h"
 #include "settings.h"
 #include "sound.h"
 #include "usb.h"
 #include "core_alloc.h"
+#include "crc32.h"
+#include "core_alloc_top.h"
 #include "buffering.h"
 #include "lcd.h"
 #include "storage.h"
@@ -75,6 +84,7 @@
 #include "pcmbuf.h"
 #ifdef HAVE_BLUETOOTH
 #include "bluetooth.h"
+#include "bluetooth_transfer.h"
 #endif
 #if CONFIG_TUNER
 #include "tuner.h"
@@ -193,7 +203,24 @@ static void sdlog_flush(void)
     close(fd);
 }
 
-static long monitor_stack[DEFAULT_STACK_SIZE / sizeof(long)];
+/* The stack of a thread that only some run configs or commands start */
+#ifdef DEV_STACKS_FROM_HEAP
+static long *stack_from_heap(size_t size)
+{
+    int h = core_alloc_top(size);       /* kept: the thread may start again */
+    return h > 0 ? core_get_data_pinned(h) : NULL;
+}
+#define DEV_STACK(name, size) \
+    static long *name; enum { name##_size = (size) }
+#define DEV_STACK_READY(name) \
+    (name || (name = stack_from_heap(name##_size)))
+#else
+#define DEV_STACK(name, size) \
+    static long name[(size) / sizeof(long)]; enum { name##_size = (size) }
+#define DEV_STACK_READY(name) true
+#endif
+
+DEV_STACK(monitor_stack, DEFAULT_STACK_SIZE);
 static int monitor_seconds;
 
 static void monitor_thread(void)
@@ -352,6 +379,8 @@ void dev_yesno(const char **lines, int count)
 static struct {
     unsigned draws;
     int selected, count;
+    int at;             /* its scroll: the first row's (px on a touchscreen) */
+    bool hidden;        /* no row shows selected (a touch scroll left so) */
     const struct gui_synclist *list;
     char title[32], item[48];
 } drawn_list;
@@ -364,6 +393,8 @@ void dev_list_drawn(struct gui_synclist *list)
         list->selected_item < list->nb_items)
         item = list->callback_get_item_name(list->selected_item, list->data,
                                             buf, sizeof buf);
+    if (item && P2ID((const unsigned char *)item) > VOICEONLY_DELIMITER)
+        item = NULL;                    /* an empty row, as the list draws it */
     strlcpy(drawn_list.item, item ? P2STR((const unsigned char *)item) : "",
             sizeof drawn_list.item);
     strlcpy(drawn_list.title,
@@ -371,6 +402,14 @@ void dev_list_drawn(struct gui_synclist *list)
             sizeof drawn_list.title);
     drawn_list.selected = list->selected_item;
     drawn_list.count = list->nb_items;
+#ifdef HAVE_TOUCHSCREEN
+    drawn_list.at = list->y_pos;
+#else
+    drawn_list.at = list->start_item[SCREEN_MAIN];
+#endif
+#ifdef HAVE_TOUCH_FLING
+    drawn_list.hidden = _gui_synclist_selection_hidden(list);
+#endif
     drawn_list.list = list;
     drawn_list.draws++;
 }
@@ -380,10 +419,12 @@ static bool sh_sel(char *arg)
     /* sel: the list drawn last: its selected item (from 0) of how many, how
      * many lists were drawn so far, the list's address (a screen opened over
      * a list draws its own: an option screen titled as its menu is not the
-     * menu changed in place), its title and the selected item's text */
+     * menu changed in place), its scroll ("hidden": no row shows selected),
+     * its title and the selected item's text */
     (void)arg;
-    dev_log("sel %d/%d draw %u list %08lx | %s | %s", drawn_list.selected,
+    dev_log("sel %d/%d draw %u list %08lx at %d%s | %s | %s", drawn_list.selected,
             drawn_list.count, drawn_list.draws, (unsigned long)drawn_list.list,
+            drawn_list.at, drawn_list.hidden ? " hidden" : "",
             drawn_list.title, drawn_list.item);
     return true;
 }
@@ -430,9 +471,16 @@ static const char *health_plugin(void)
     return name ? name + 1 : path;
 }
 
+#ifdef HAVE_BT_SEND
+/* `bt stack send` (below): the device, and whether the UI thread still has
+ * the request */
+static struct bt_device bt_send_dev;
+static volatile bool bt_sending;
+#endif
+
 static bool dev_db_busy(void)
 {
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
     return tagcache_build_now_busy();
 #else
     return false;
@@ -449,13 +497,16 @@ static void ui_run_request(char *path)
 {
     if (dev_db_busy()) {    /* in the build's splash: the commit holds the heap */
         dev_log("%s: busy (database update)", path);
+#ifdef HAVE_BT_SEND
+        bt_sending = false;
+#endif
         return;
     }
 #ifdef HAVE_TAGCACHE
     if (!strcmp(path, "@dbrebuild") || !strcmp(path, "@dbupdate")) {
         bool rebuild = !strcmp(path, "@dbrebuild");
         /* as the Database menu does */
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
         tagcache_build_now(rebuild);
 #else
         if (rebuild)
@@ -466,6 +517,18 @@ static void ui_run_request(char *path)
         return;
     }
 #endif
+    if (!strncmp(path, "@hold:", 6)) {
+        sleep(atoi(path + 6) * HZ / 1000);
+        return;
+    }
+    if (!strncmp(path, "@kbd:", 5)) {
+        static char text[MAX_PATH];
+        strmemccpy(text, path + 5, sizeof text);
+        dev_log("kbd: open");
+        int rc = kbd_input(text, sizeof text, NULL);
+        dev_log("kbd: rc %d \"%s\"", rc, text);
+        return;
+    }
     if (!strncmp(path, "@cfg:", 5)) {
         /* as loading a theme or .cfg from the file browser */
         bool ok = settings_load_config(path + 5, true);
@@ -478,6 +541,15 @@ static void ui_run_request(char *path)
         play(path + 6);
         return;
     }
+#ifdef HAVE_BT_SEND
+    if (!strncmp(path, "@btsend:", 8)) {
+        dev_log("bt send %s: started", path + 8);
+        bluetooth_send_to(&bt_send_dev, path + 8);
+        dev_log("bt send: ended");
+        bt_sending = false;
+        return;
+    }
+#endif
     if (!strncmp(path, "@playlist:", 10)) {
         play_playlist(path + 10);
         return;
@@ -540,6 +612,17 @@ static void ui_run_request(char *path)
     dev_log("run %s%s%s", path, param ? " " : "", param ? param : "");
     strlcpy(running_plugin, strrchr(path, '/') ? strrchr(path, '/') + 1 : path,
             sizeof running_plugin);
+#ifdef HAVE_UI_TRANSITIONS
+    transition_list_action(ACTION_STD_OK);  /* as when a list opens it */
+#endif
+    if (!strcmp(path, "@lock")) {
+        static struct event_queue never;    /* nobody posts to it */
+        struct queue_event ev;
+        queue_init(&never, false);
+        dev_log("hang lock: the UI thread waits for good");
+        queue_wait(&never, &ev);
+        return;
+    }
     int rc = plugin_load(path, param);
     running_plugin[0] = '\0';
     dev_log("run %s: rc %d", path, rc);
@@ -562,9 +645,12 @@ static char keys_script[256];
 #if defined(USB_ENABLE_SERIAL) && CONFIG_CPU == LARK
 /* then= runs shell commands here, as the shell thread does (sh_stack):
  * `set` (settings_save()) took 1128 bytes, past the default 1 KiB (TS28) */
-static long keys_stack[4 * DEFAULT_STACK_SIZE / sizeof(long)];
+DEV_STACK(keys_stack, 4 * DEFAULT_STACK_SIZE);
+#elif defined(USB_ENABLE_SERIAL)
+/* the same `set` took 1144 bytes on the YP3-T28M; dev RAM is the heap's */
+DEV_STACK(keys_stack, 2 * DEFAULT_STACK_SIZE);
 #else
-static long keys_stack[DEFAULT_STACK_SIZE / sizeof(long)];
+DEV_STACK(keys_stack, DEFAULT_STACK_SIZE);
 #endif
 
 #ifdef USB_ENABLE_SERIAL
@@ -591,6 +677,9 @@ static void keys_thread(void)
  * answers through dev_log (ring + serial), ending each reply with "ok" or
  * "err" (serial only). */
 static char sh_rx[128], sh_line[128];
+#ifdef DEV_SHELL_SILENCE
+extern volatile long yp3_dev_heard_tick;    /* the last command's */
+#endif
 /* 4 KiB scratch for the SD commands, taken from the heap only while one
  * runs (dev RAM comes out of the heap the release build has). */
 #define DEV_BUF_BYTES 4096
@@ -616,11 +705,14 @@ static void dev_buf_free(void)
 static size_t sh_rx_len;
 static struct semaphore sh_sem;
 static bool sh_busy;
+static bool sh_deaf;            /* `hang deaf`: not even !rom is heard */
 static long sh_stack[4 * DEFAULT_STACK_SIZE / sizeof(long)]; /* `meta` runs the metadata
                                                                parsers (~3 KiB) */
 
 void dev_serial_rx(const unsigned char *data, int length)
 {
+    if (sh_deaf)
+        return;
     dev_serial_heard();
     for (int i = 0; i < length; i++) {
         char c = data[i];
@@ -633,7 +725,7 @@ void dev_serial_rx(const unsigned char *data, int length)
                 /* Out of band, also while a command blocks the shell: back
                  * to the loader, as `rom` does. An unattended run with a
                  * wedged shell had no other way back. */
-                char state[120];    /* TODO(cleanup): lost shell replies */
+                char state[160];    /* TODO(cleanup): lost shell replies */
                 dev_serial_state(state, sizeof state);
                 dev_log("!rom: shell %s; %s", sh_busy ? "busy" : "idle", state);
                 dev_return();
@@ -706,8 +798,9 @@ static void menutree_walk(const struct menu_item_ex *menu, char *path,
         } else
             n = P2STR(m->callback_and_desc->desc);
         size_t l = len + snprintf(path + len, 48 - len, "%s%d", len ? "." : "", shown);
+        /* a list's own names can be language ids too */
         dev_log("mt %s %c %s%s%s", path, t < (int)sizeof types - 1 ? types[t] : '?',
-                    n ? n : "", *cfg ? " " : "", cfg);
+                    n ? P2STR((const unsigned char *)n) : "", *cfg ? " " : "", cfg);
         const struct menu_item_ex *sub = !m ? NULL : t == MT_MENU ? m :
             (depth == 0 && t == MT_RETURN_VALUE) ? root_menu_item_menu(m->value) : NULL;
         if (sub && depth < 8 && l < 40)
@@ -778,6 +871,7 @@ static bool sh_ls(char *arg)
 /* The playback, PCM buffer and buffering state (playback.c, pcmbuf.c,
  * buffering.c) */
 extern void audio_dev_state(void);
+extern void audio_dev_lost(void);
 extern void pcmbuf_dev_state(void);
 extern unsigned long pcmbuf_dev_chunks_played(void);
 extern void buffering_dev_state(void);
@@ -795,6 +889,7 @@ static bool sh_status(char *arg)
         audio_dev_state();
         pcmbuf_dev_state();
         buffering_dev_state();
+        audio_dev_lost();
         dev_files_open(true);
     }
     return true;
@@ -819,6 +914,51 @@ static bool sh_playlist(char *arg)
     return true;
 }
 
+static bool sh_seek(char *arg)
+{
+    /* seek MS [N GAP]: N seeks GAP ms apart, 500 ms further each, faster
+     * than any key (a seek during the codec's start by the last) */
+    char *end;
+    long ms = strtol(arg, &end, 10);
+    int n = strtol(end, &end, 10);
+    int gap = strtol(end, &end, 10);
+    if (end == arg || ms < 0 || !(audio_status() & AUDIO_STATUS_PLAY))
+        return false;
+    for (int i = 0; i < MAX(n, 1); i++) {
+        if (i)
+            sleep(MAX(gap * HZ / 1000, 1));
+        audio_ff_rewind(ms + 500 * i);
+    }
+    return true;
+}
+
+/* seekrace N: N times, a seek to the track's last moments, then two more a
+ * few ms apart once its codec has finished and the output still plays: the
+ * second halts a codec that is only starting for the first. The gap goes
+ * through 0 to 4 ticks. Playback must go on (`health`: stalls). */
+static bool sh_seekrace(char *arg)
+{
+    int n = atoi(arg);
+    for (int i = 0; i < n; i++) {
+        struct mp3entry *id3 = audio_current_track();
+        if (audio_status() != AUDIO_STATUS_PLAY || !id3 || id3->length < 5000) {
+            dev_log("seekrace: not playing after %d", i);
+            return false;
+        }
+        audio_pre_ff_rewind();
+        audio_ff_rewind(id3->length - 300);
+        sleep(HZ / 4 + i % 7 * (HZ / 50));
+        audio_pre_ff_rewind();
+        audio_ff_rewind(1000);
+        sleep(i % 5);
+        audio_pre_ff_rewind();
+        audio_ff_rewind(3000);
+        sleep(HZ);
+    }
+    dev_log("seekrace: %d done", n);
+    return true;
+}
+
 static bool sh_repeat(char *arg)
 {
     /* as the setting's callback does: playback drops what it buffered for
@@ -839,10 +979,80 @@ static bool sh_rm(char *arg)
     return true;
 }
 
+static bool sh_panic(char *arg)
+{
+    /* panic: from this thread, while the UI's may be sending a frame */
+    (void)arg;
+    panicf("dev shell panic %ld", current_tick);
+    return true;
+}
+
+/* In RAM, with its table on the caller's stack: from flash without a cache
+ * 5 MB took a minute */
+static NO_INLINE uint32_t ICODE_ATTR crc_piece(const uint32_t *table, const uint8_t *p,
+                                     size_t n, uint32_t crc)
+{
+    while (n--) {
+        crc ^= *p++;
+        crc = crc >> 4 ^ table[crc & 15];
+        crc = crc >> 4 ^ table[crc & 15];
+    }
+    return crc;
+}
+
+static bool sh_crc(char *arg)
+{
+    /* crc FILE: its length and CRC-32 (as zlib's), read from the card */
+    const size_t size = 32 << 10;
+    uint32_t crc = 0xffffffff;
+    unsigned long total = 0;
+    ssize_t n;
+    int fd = open(arg, O_RDONLY);
+    if (fd < 0)
+        return false;
+    int handle = core_alloc(size);
+    if (handle < 0) {
+        close(fd);
+        return false;
+    }
+    core_pin(handle);
+    uint8_t *buf = core_get_data(handle);
+    uint32_t table[16];
+    for (unsigned i = 0; i < 16; i++) {
+        table[i] = i;
+        for (int b = 0; b < 4; b++)
+            table[i] = table[i] >> 1 ^ (table[i] & 1 ? 0xedb88320 : 0);
+    }
+    while ((n = read(fd, buf, size)) > 0) {
+        crc = crc_piece(table, buf, n, crc);
+        total += n;
+        yield();
+    }
+    core_unpin(handle);
+    core_free(handle);
+    close(fd);
+    dev_log("crc %s: %lu bytes, %08lx%s", arg, total, (unsigned long)~crc,
+            n < 0 ? ", read error" : "");
+    return true;
+}
+
 static bool sh_hang(char *arg)
 {
-    /* hang [irq]: spin forever (IRQs off with "irq") to exercise the
-     * recovery watchdog and the retained tick trace */
+    /* hang [irq|lock]: spin forever (IRQs off with "irq") to exercise the
+     * recovery watchdog and the retained tick trace; "lock" blocks the UI
+     * thread for good instead, the heartbeat running: a deadlock */
+    if (!strcmp(arg, "lock")) {
+        ui_run_post("%s", "@lock");
+        return true;
+    }
+    /* "shell": only this thread stops, the player runs on, so no watchdog sees
+     * it; "deaf": and nothing the host sends is heard any more (!rom) */
+    if (!strcmp(arg, "shell") || !strcmp(arg, "deaf")) {
+        dev_log("hang %s: the shell stops", arg);
+        sh_deaf = arg[0] == 'd';
+        while (1)
+            sleep(HZ);
+    }
     dev_log("hang%s: spinning", arg[0] ? " (IRQs off)" : "");
     if (!strcmp(arg, "irq"))
         disable_irq();
@@ -870,13 +1080,40 @@ static bool sh_health(char *arg)
         health.max_stall_ms = 0;
     }
     struct mp3entry *id3 = audio_current_track();
-    /* abuf: the playback buffer, while playback holds it; it takes nearly
+    /* abuf: the playback buffer less the reserve it keeps (playback.c,
+     * AUDIO_BUFFER_RESERVE), while playback holds it; it takes nearly
      * all free memory, and on targets that keep it after a stop, free alone
      * says whether it is held, not whether memory leaked. skins: loads since
      * the boot, each a new level for free memory */
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+    /* Power's lock (arb's powerlock): the keys locked, the light itself on
+     * (is_backlight_on() is true under a plugin's "always on" timeout) */
+#define HEALTH_LOCK_FMT " locked %d lit %d"
+#define HEALTH_LOCK_ARGS , (int)is_keys_locked(), (int)backlight_is_shown()
+#elif defined(HAVE_WAKING_TOUCH)
+#define HEALTH_LOCK_FMT " lit %d"       /* the light itself, for waketap */
+#define HEALTH_LOCK_ARGS , (int)backlight_is_shown()
+#else
+#define HEALTH_LOCK_FMT ""
+#define HEALTH_LOCK_ARGS
+#endif
+#define HEALTH_AA_FMT ""
+#define HEALTH_AA_ARGS
+#ifdef STUCK_UI_LOG
+    /* key presses the UI left unserved past the stuck-UI limit, and the
+     * longest any waited, in s (button_queue.c) */
+    unsigned stuck;
+    long keywait;
+    button_stuck_stats(&stuck, &keywait, !strcmp(arg, "reset"));
+#define HEALTH_STUCK_FMT " stuck %u keywait %ld"
+#define HEALTH_STUCK_ARGS , stuck, keywait
+#else
+#define HEALTH_STUCK_FMT ""
+#define HEALTH_STUCK_ARGS
+#endif
     dev_log("health up %lu s audio %d elapsed %lu/%lu underruns %u/%u stalls %u "
                 "maxstall %lu ui_late %u ui_age %ld free %lu cpu %ld act %d plugin %s db %d "
-                "abuf %lu skins %u arena %x",
+                "abuf %lu skins %u arena %x" HEALTH_AA_FMT HEALTH_LOCK_FMT HEALTH_STUCK_FMT,
                 (unsigned long)(current_tick / HZ), audio_status(),
                 id3 ? (unsigned long)id3->elapsed : 0, id3 ? (unsigned long)id3->length : 0,
                 health.starved_playing, health.starved - health.starved_seen,
@@ -887,7 +1124,7 @@ static bool sh_health(char *arg)
                 (int)get_current_activity(),   /* enum current_activity, misc.h */
                 health_plugin(), (int)dev_db_busy(),
                 (unsigned long)audio_buffer_size(), skin_loads(),
-                module_arena_state());
+                module_arena_state() HEALTH_AA_ARGS HEALTH_LOCK_ARGS HEALTH_STUCK_ARGS);
     return true;
 }
 
@@ -914,6 +1151,12 @@ static bool sh_play(char *arg)
 
 static bool sh_vol(char *arg)
 {
+    if (!*arg) {    /* no number: only say it */
+        int v = sound_val2phys(SOUND_VOLUME, global_status.volume);
+        int d = sound_numdecimals(SOUND_VOLUME);
+        dev_log("vol %d %s", d ? v / 10 : v, sound_unit(SOUND_VOLUME));
+        return true;
+    }
     global_status.volume = volume_from_db(arg);
     sound_set_volume(global_status.volume);
     return true;
@@ -1098,6 +1341,9 @@ static bool sh_rec(char *arg)
     audio_stop_recording();
     sleep(HZ);
     audio_close_recording();
+    /* the input off, as the recording screen leaves it: fm would find a
+     * capture running, and start no monitor */
+    rec_set_source(AUDIO_SRC_PLAYBACK, SRCF_PLAYBACK);
     return true;
 }
 #endif
@@ -1115,6 +1361,7 @@ static bool sh_fmmute(char *arg)
 }
 #endif /* CONFIG_TUNER */
 
+#ifdef HAVE_ADJUSTABLE_CPU_FREQ
 static bool sh_cpu(char *arg)
 {
     /* cpu max: hold a boost; cpu normal: drop to the normal clock until the
@@ -1134,6 +1381,26 @@ static bool sh_cpu(char *arg)
     dev_log("cpu %ld MHz", cpu_frequency / 1000000);
     return true;
 }
+#endif
+
+/* The whole screen in one colour, drawn on the UI's viewport: its foreground
+ * is put back at once (left changed, the UI drew its text in it) */
+static void fill_screen(int r, int g, int b)
+{
+#ifdef HAVE_LCD_COLOR
+    unsigned fg = lcd_get_foreground();
+    lcd_set_foreground(LCD_RGBPACK(r, g, b));
+    lcd_fillrect(0, 0, LCD_WIDTH, LCD_HEIGHT);
+    lcd_set_foreground(fg);
+#else
+    int mode = lcd_get_drawmode();
+    lcd_set_drawmode(r + g + b > 3 * 127 ? DRMODE_SOLID
+                                         : DRMODE_SOLID | DRMODE_INVERSEVID);
+    lcd_fillrect(0, 0, LCD_WIDTH, LCD_HEIGHT);
+    lcd_set_drawmode(mode);
+#endif
+    lcd_update();
+}
 
 #ifdef HAVE_BACKLIGHT_BRIGHTNESS
 /* The backlight test, on the UI thread: a white screen with the backlight
@@ -1147,15 +1414,12 @@ static void backlight_steps(int secs)
     FOR_NB_SCREENS(i)
         viewportmanager_theme_enable(i, false, NULL);
     lcd_set_viewport(NULL);
-    unsigned fg = lcd_get_foreground();
     backlight_set_timeout(0);               /* always on meanwhile (-1: always off) */
 #if CONFIG_CHARGING
     backlight_set_timeout_plugged(0);
 #endif
-    lcd_set_foreground(LCD_WHITE);
     for (int level = MIN_BRIGHTNESS_SETTING - 1; level <= MAX_BRIGHTNESS_SETTING; level++) {
-        lcd_fillrect(0, 0, LCD_WIDTH, LCD_HEIGHT);
-        lcd_update();
+        fill_screen(255, 255, 255);
         if (level < MIN_BRIGHTNESS_SETTING) {
             backlight_off();
         } else {
@@ -1166,7 +1430,6 @@ static void backlight_steps(int secs)
                 current_tick);
         sleep(secs * HZ);
     }
-    lcd_set_foreground(fg);
     backlight_set_brightness(global_settings.brightness);
     backlight_set_timeout(global_settings.backlight_timeout);
 #if CONFIG_CHARGING
@@ -1333,6 +1596,14 @@ static bool sh_wps(char *arg)
     return true;
 }
 
+static bool sh_kbd(char *arg)
+{
+    /* kbd [TEXT]: edit TEXT on the on-screen keyboard (UI thread), then log
+     * what it returned */
+    ui_run_post("@kbd:%s", arg);
+    return true;
+}
+
 static bool sh_run_plugin(char *arg)
 {
     /* run PATH: the UI thread loads the plugin (default event handler) */
@@ -1351,7 +1622,7 @@ static bool sh_db(char *arg)
         bool ok = tagtree_ready();
         dev_log("db menus %d: %lu bytes", ok,
                     (unsigned long)(before - core_available()));
-        tagtree_release(NULL);
+        tagtree_release(tree_get_context());
     }
 #endif
     if (!strcmp(arg, "rebuild") || !strcmp(arg, "update")) {
@@ -1509,7 +1780,7 @@ static bool sh_usbcycle(char *arg)
  * picks the disk, not the serial port). Its own thread: the reply goes out
  * before the switch, and the shell takes `usbstorage end` meanwhile. For the
  * check that a config.cfg changed over USB loads at once (settings.c) */
-static long usbstorage_stack[2 * DEFAULT_STACK_SIZE / sizeof(long)];
+DEV_STACK(usbstorage_stack, 2 * DEFAULT_STACK_SIZE);
 static struct semaphore usbstorage_ended;
 static long usbstorage_ticks;
 static bool usbstorage_on;      /* from the command to the shell's mode again */
@@ -1572,7 +1843,8 @@ static bool sh_usbstorage(char *arg)
     semaphore_init(&usbstorage_ended, 1, 0);
     usbstorage_ticks = secs * HZ;
     usbstorage_on = true;
-    if (!create_thread(usbstorage_thread, usbstorage_stack, sizeof usbstorage_stack, 0,
+    if (!DEV_STACK_READY(usbstorage_stack) ||
+        !create_thread(usbstorage_thread, usbstorage_stack, usbstorage_stack_size, 0,
                        "dev usbstorage" IF_PRIO(, PRIORITY_USER_INTERFACE) IF_COP(, CPU))) {
         usbstorage_on = false;
         return false;
@@ -1582,13 +1854,27 @@ static bool sh_usbstorage(char *arg)
 }
 #endif
 
-static bool sh_keylog(char *arg)
+/* keylog in the boot script: sh= runs before keys= starts, so it only sets
+ * the end here, and dev_boot() logs once the key script is pressing */
+static bool in_boot_script;
+static long boot_keylog_end;
+
+static void keylog(long end)
 {
-    /* keylog SECONDS: log button state changes (arb TARGET checks keys) */
-    long end = current_tick + atoi(arg) * HZ;
     int last = button_status();
     dev_log("keylog: buttons now %x; press keys now", last);
+#ifdef M7_SL6806
+    uint8_t last_raw = m7_touchkeys_raw();
+#endif
     while (TIME_BEFORE(current_tick, end)) {
+#ifdef M7_SL6806
+        /* the touch channels, mapped to a button or not */
+        uint8_t raw = m7_touchkeys_raw();
+        if (raw != last_raw) {
+            dev_log("touch channels %02x", raw);
+            last_raw = raw;
+        }
+#endif
         int b = button_status();
         if (b != last) {
 #ifdef ADC_BUTTONS
@@ -1600,6 +1886,16 @@ static bool sh_keylog(char *arg)
         }
         sleep(HZ / 50);
     }
+}
+
+static bool sh_keylog(char *arg)
+{
+    /* keylog SECONDS: log button state changes (arb TARGET checks keys) */
+    long end = current_tick + atoi(arg) * HZ;
+    if (in_boot_script)
+        boot_keylog_end = end;
+    else
+        keylog(end);
     return true;
 }
 
@@ -1616,6 +1912,73 @@ static bool sh_hog(char *arg)
                 handle > 0 ? (unsigned)kb : 0u, (unsigned long)core_available());
     return true;
 }
+
+static bool sh_hogfiles(char *arg)
+{
+    /* hogfiles LEFT: hold files open until only LEFT more can be; alone, it
+     * closes them */
+    static int fds[MAX_OPEN_FILES], held;
+    while (held > 0)
+        close(fds[--held]);
+    if (*arg)
+    {
+        while (held < MAX_OPEN_FILES &&
+               (fds[held] = open(ROCKBOX_DIR, O_RDONLY)) >= 0)
+            held++;
+        for (int left = atoi(arg); left > 0 && held > 0; left--)
+            close(fds[--held]);
+    }
+    dev_log("hogfiles: holding %d", held);
+    return true;
+}
+
+static long uihold_at;
+static void uihold_tick(void)
+{
+    if (uihold_at && TIME_AFTER(current_tick, uihold_at)) {
+        uihold_at = 0;
+        button_queue_post(SYS_DEV_RUN, 0);
+    }
+}
+
+static bool sh_uihold(char *arg)
+{
+    /* uihold MS AFTER KEYS: plays KEYS; AFTER ms into them the UI thread
+     * takes no events for MS, as in a long redraw. What was pressed meanwhile
+     * must keep its meaning (a tap is no long press) */
+    char *after = strchr(arg, ' '), *keys = after ? strchr(after + 1, ' ') : NULL;
+    if (!keys || ui_run_path[0])
+        return false;
+    snprintf(ui_run_path, sizeof ui_run_path, "@hold:%d", atoi(arg));
+    tick_add_task(uihold_tick);
+    uihold_at = current_tick + atoi(after + 1) * HZ / 1000;
+    dev_keys(keys + 1);
+    tick_remove_task(uihold_tick);
+    return true;
+}
+
+#ifdef HAVE_TOUCH_FLING
+static int burn_us;
+static void burn_tick(void)
+{
+    const unsigned long t0 = lcd_usec();
+    while (lcd_usec() - t0 < (unsigned long)burn_us)
+        ;
+}
+
+static bool sh_burn(char *arg)
+{
+    /* burn PERCENT: CPU time taken in the tick, as the Bluetooth encoder
+     * takes it; burn 0 ends it */
+    const int was = burn_us;
+    burn_us = MIN(MAX(0, atoi(arg)), 60) * (1000000 / HZ) / 100;
+    if (!was && burn_us)
+        tick_add_task(burn_tick);
+    else if (was && !burn_us)
+        tick_remove_task(burn_tick);
+    return true;
+}
+#endif
 
 void dev_log_heap(bool blocks)
 {
@@ -1646,56 +2009,117 @@ static bool sh_mem(char *arg)
 static bool sh_fill(char *arg)
 {
     /* fill R G B: whole screen one colour, from this thread: the UI may
-     * draw over it (torture's lcdfill allows for that). The foreground is
-     * the UI's viewport's, put back at once: left changed, the UI drew its
-     * text in the fill colour afterwards. */
+     * draw over it (torture's lcdfill allows for that) */
     char *save, *r = strtok_r(arg, " ", &save), *g = strtok_r(NULL, " ", &save),
          *b = strtok_r(NULL, " ", &save);
     if (!r || !g || !b)
         return false;
-    unsigned fg = lcd_get_foreground();
-    lcd_set_foreground(LCD_RGBPACK(atoi(r), atoi(g), atoi(b)));
-    lcd_fillrect(0, 0, LCD_WIDTH, LCD_HEIGHT);
-    lcd_set_foreground(fg);
-    lcd_update();
+    fill_screen(atoi(r), atoi(g), atoi(b));
     backlight_on();
     return true;
 }
 
-#if LCD_PIXELFORMAT == RGB565SWAPPED
-#define FB_RGB565(p) swap16(p)
+/* Row Y of the framebuffer as RGB565, all at once: the UI may draw
+ * meanwhile */
+static void shot_row(int y, unsigned short *out)
+{
+#if LCD_DEPTH == 1
+    for (int x = 0; x < LCD_WIDTH; x++)
+        out[x] = (*FBADDR(x, y >> 3) >> (y & 7)) & 1 ? 0xffff : 0;
 #else
-#define FB_RGB565(p) (p)
+#ifdef HAVE_LCD_PALETTE
+    lcd_read_row(0, y, LCD_WIDTH, out);
+#ifdef HAVE_LCD_PHOTO
+    /* what the panel shows: the cover's own colours, not those in the
+     * framebuffer */
+    albumart_cache_photo_row(y, out);
 #endif
+#else
+    for (int x = 0; x < LCD_WIDTH; x++)
+        out[x] = *FBADDR_PANEL(x, y);
+#endif
+#if LCD_PIXELFORMAT == RGB565SWAPPED
+    for (int x = 0; x < LCD_WIDTH; x++)
+        out[x] = swap16(out[x]);
+#endif
+#endif
+}
+
+/* LINE, N bytes, to the serial port: paced like `log`, so the 512 B serial
+ * send buffer never overflows */
+static void shot_send(const char *line, int n)
+{
+    for (int i = 0; i < n; i += 128)
+        dev_serial_write(line + i, MIN(128, n - i)), sleep(1);
+}
 
 static bool sh_shot(char *arg)
 {
-    /* Framebuffer as hex RGB565 rows "fb Y HEX" (`arb TARGET shot`); paced
-     * like `log` so the 512 B serial send buffer never overflows. "shot Y0
-     * Y1": rows Y0..Y1 only (yp3.py fetches rows a slow host lost again). */
+    /* Framebuffer as hex RGB565 rows "fb Y HEX" (`arb TARGET shot`).
+     * "shot Y0 Y1": rows Y0..Y1 only (yp3.py fetches rows a slow host lost
+     * again). "shot Y0 Y1 z": a row with few changes as "fz Y RUNS", 6 digits
+     * a run, its pixel and its length: most of a screen in a tenth of the
+     * time. */
     static const char hex[] = "0123456789abcdef";
     char line[16 + LCD_WIDTH * 4 + 1];
     char *end, *end2;
     int first = strtol(arg, &end, 10), last = LCD_HEIGHT - 1;
+    bool runs = false;
     if (end != arg) {
         last = strtol(end, &end2, 10);
         if (end2 == end)
             last = first;
+        else
+            runs = !strcmp(skip_whitespace(end2), "z");
     }
     if (first < 0 || last >= LCD_HEIGHT || first > last)
         return false;
+    unsigned short row[LCD_WIDTH];
+    int n = 0;                          /* in LINE: short rows go together */
     for (int y = first; y <= last; y++) {
-        const fb_data *row = FBADDR(0, y);
-        int n = snprintf(line, sizeof line, "fb %d ", y);
-        for (int x = 0; x < LCD_WIDTH; x++)
-            for (int k = 12; k >= 0; k -= 4)
-                line[n++] = hex[(FB_RGB565(row[x]) >> k) & 15];
+        int count = LCD_WIDTH;
+        shot_row(y, row);
+        if (runs) {
+            count = 1;
+            for (int x = 1, start = 0; x < LCD_WIDTH; x++)
+                if (row[x] != row[start] || x - start == 255)
+                    count++, start = x;
+        }
+        const bool short_row = runs && count * 6 < LCD_WIDTH * 4;
+        const int digits = short_row ? 6 : 4;
+        if (n + 16 + (short_row ? count * 6 : LCD_WIDTH * 4) > (int)sizeof line)
+            shot_send(line, n), n = 0;
+        n += snprintf(line + n, sizeof line - n, "f%c %d ", short_row ? 'z' : 'b', y);
+        for (int x = 0, next; x < LCD_WIDTH; x = next) {
+            unsigned pixel = row[x];
+            next = x + 1;
+            if (short_row) {
+                while (next < LCD_WIDTH && next - x < 255 && row[next] == pixel)
+                    next++;
+                pixel = pixel << 8 | (next - x);
+            }
+            for (int k = 4 * (digits - 1); k >= 0; k -= 4)
+                line[n++] = hex[(pixel >> k) & 15];
+        }
         line[n++] = '\n';
-        for (int i = 0; i < n; i += 128)
-            dev_serial_write(line + i, MIN(128, n - i)), sleep(1);
+        yield();        /* many short rows are one send: the codec runs dry */
     }
+    shot_send(line, n);
     return true;
 }
+
+#ifndef HAVE_NO_VOICE
+static bool sh_voice(char *arg)
+{
+    /* clips: how many were looked up to be spoken (cached or not) */
+    struct talk_debug_data data;
+    (void)arg;
+    talk_get_debug_data(&data);
+    dev_log("voice %s status %d clips %d", data.voicefile, data.status,
+            data.cache_hits + data.cache_misses);
+    return true;
+}
+#endif
 
 static bool sh_cfgsave(char *arg)
 {
@@ -1789,32 +2213,61 @@ static bool sh_uptime(char *arg)
     return true;
 }
 
+static bool sh_frames(char *arg)
+{
+    /* frames [S [KEYS]]: a plugin's screen updates a second, over S seconds
+     * (5), or for as long as the key script takes: a finger that drags */
+    int seconds = MAX(1, *arg ? atoi(arg) : 5);
+    char *keys = strchr(arg, ' ');
+    unsigned long whole = plugin_updates, part = plugin_part_updates;
+    long start = current_tick;
+
+    if (keys)
+        dev_keys(keys);
+    else
+        sleep(seconds * HZ);
+    unsigned long ticks = current_tick - start;
+    whole = (plugin_updates - whole) * 10 * HZ / ticks;
+    part = (plugin_part_updates - part) * 10 * HZ / ticks;
+    dev_log("frames: %lu.%lu/s whole, %lu.%lu/s part, over %lu s, cpu %ld MHz",
+            whole / 10, whole % 10, part / 10, part % 10, ticks / HZ,
+            cpu_frequency / 1000000);
+    return true;
+}
+
 static bool sh_meta(char *arg)
 {
     /* meta PATH: time get_metadata (as a database scan reads a file) */
-    static struct mp3entry id3;
-    int fd = open(arg, O_RDONLY);
-    if (fd < 0)
+    int h = core_alloc(sizeof (struct mp3entry));
+    if (h <= 0)
         return false;
+    int fd = open(arg, O_RDONLY);
+    if (fd < 0) {
+        core_free(h);
+        return false;
+    }
+    struct mp3entry *id3 = core_get_data_pinned(h);
     struct dev_sd_stats st0 = dev_sd_stats;
     uint32_t t0 = dev_usec();
-    bool ok = get_metadata(&id3, fd, arg);
+    bool ok = get_metadata(id3, fd, arg);
     unsigned long us = dev_usec() - t0;
     unsigned char head[16] = {0};
     lseek(fd, 0, SEEK_SET);
     read(fd, head, sizeof head);
     close(fd);
     dev_log("meta: id3v2 %lu, id3v1 %lu, head %02x%02x%02x%02x %02x%02x%02x%02x "
-                "%02x%02x%02x%02x %02x%02x%02x%02x", (unsigned long)id3.id3v2len,
-                (unsigned long)id3.id3v1len, head[0], head[1], head[2], head[3],
+                "%02x%02x%02x%02x %02x%02x%02x%02x", (unsigned long)id3->id3v2len,
+                (unsigned long)id3->id3v1len, head[0], head[1], head[2], head[3],
                 head[4], head[5], head[6], head[7], head[8], head[9], head[10],
                 head[11], head[12], head[13], head[14], head[15]);
     dev_log("meta: %d in %lu ms: length %lu ms, first frame %lu, bitrate %u%s, "
                 "sd reads %lu sectors in %lu calls", ok, us / 1000,
-                (unsigned long)id3.length, (unsigned long)id3.first_frame_offset,
-                id3.bitrate, id3.vbr ? " vbr" : "",
+                (unsigned long)id3->length, (unsigned long)id3->first_frame_offset,
+                id3->bitrate, id3->vbr ? " vbr" : "",
                 (unsigned long)(dev_sd_stats.read_sectors - st0.read_sectors),
                 (unsigned long)(dev_sd_stats.read_calls - st0.read_calls));
+    core_put_data_pinned(id3);
+    core_free(h);
     return true;
 }
 
@@ -1844,8 +2297,42 @@ static void bt_log_devices(const char *what, const struct bt_device *devs, int n
     }
 }
 
+#ifdef HAVE_BT_LINK
+/* The link and remote tests take a while: in a thread, one at a time */
+static long bt_test_stack[DEFAULT_STACK_SIZE / sizeof(long)];
+static enum bt_test {
+    BT_TEST_NONE, BT_TEST_CALL, BT_TEST_WAIT, BT_TEST_REMOTE,
+    BT_TEST_REMOTE_CALL
+} bt_test;
+
+static void bt_test_thread(void)
+{
+#ifdef HAVE_BT_REMOTE
+    if (bt_test >= BT_TEST_REMOTE)
+        bt_remote_test(bt_test == BT_TEST_REMOTE_CALL);
+    else
+#endif
+        bt_link_test(bt_test == BT_TEST_CALL);
+    bt_test = BT_TEST_NONE;
+}
+
+static bool bt_test_start(enum bt_test test)
+{
+    if (bt_test != BT_TEST_NONE)
+        return false;
+    bt_test = test;
+    create_thread(bt_test_thread, bt_test_stack, sizeof bt_test_stack, 0,
+                  "dev bt test" IF_PRIO(, PRIORITY_USER_INTERFACE) IF_COP(, CPU));
+    return true;
+}
+#endif
+
 /* bt stack on|off|scan|list|connect ADDR|disconnect|forget ADDR|status|
- *          sink bt|builtin: the host stack through its public API */
+ *          sink bt|builtin|link call|wait|remote [call] (dev_linktest.c,
+ *          dev_remotetest.c)|send ADDR PATH|push: the host stack through
+ *          its public API. send: the UI thread sends PATH as Send via
+ *          Bluetooth does; push: "bt push STATE RESULT FILES DONE/SIZE",
+ *          " sending" while that send is under way. */
 static bool bt_stack(char *arg)
 {
     static struct bt_device devs[BT_LIST_MAX];
@@ -1879,9 +2366,45 @@ static bool bt_stack(char *arg)
             bt_log_devices("connected", devs, 1);
         if (bt_pairing_code(code))
             dev_log("bt stack: pairing code %s", code);
+#ifdef HAVE_BT_FILES
+    } else if (!strcmp(arg, "discoverable")) {
+        int s = val ? atoi(val) : BT_DISCOVERABLE_TIME;
+        dev_log("bt stack discoverable %d: %d", s, bt_discoverable(s));
+#endif
+#ifdef HAVE_BT_SEND
+    } else if (!strcmp(arg, "send") && val && strchr(val, ' ') && !bt_sending) {
+        char *path = strchr(val, ' ');
+        *path++ = '\0';
+        memset(&bt_send_dev, 0, sizeof bt_send_dev);
+        if (!bt_addr_parse(val, &bt_send_dev.addr))
+            return false;
+        bt_sending = true;
+        ui_run_post("@btsend:%s", path);
+    } else if (!strcmp(arg, "push")) {
+        static const char *const states[] = {
+            "connecting", "ready", "offered", "sending", "ending", "none"
+        };
+        static const char *const results[] = {
+            "ok", "declined", "cancelled", "failed", "lost", "unreachable",
+            "noservice", "nomemory"
+        };
+        struct bt_push s;
+        bt_push_status(&s);
+        dev_log("bt push %s %s %u %lu/%lu%s", states[s.state],
+                results[s.result], s.files, (unsigned long)s.done,
+                (unsigned long)s.size, bt_sending ? " sending" : "");
+#endif
     } else if (!strcmp(arg, "sink") && val) {
         enum pcm_sink_ids id = !strcmp(val, "bt") ? PCM_SINK_BT : PCM_SINK_BUILTIN;
         dev_log("bt stack sink %s: %d", val, mixer_switch_sink(id));
+#ifdef HAVE_BT_LINK
+    } else if (!strcmp(arg, "link") && val) {
+        return bt_test_start(strcmp(val, "call") ? BT_TEST_WAIT : BT_TEST_CALL);
+#ifdef HAVE_BT_REMOTE
+    } else if (!strcmp(arg, "remote")) {
+        return bt_test_start(val ? BT_TEST_REMOTE_CALL : BT_TEST_REMOTE);
+#endif
+#endif
     } else {
         return false;
     }
@@ -1958,97 +2481,124 @@ static bool sh_rom(char *arg)
     return true;
 }
 
+#ifdef HAVE_BT_SEND
+#define BT_SEND_USAGE "|send ADDR PATH|push"
+#else
+#define BT_SEND_USAGE ""
+#endif
+#ifdef HAVE_BT_LINK
+#define BT_LINK_USAGE "|link call|wait|remote [call]"
+#else
+#define BT_LINK_USAGE ""
+#endif
+
 static const struct dev_cmd sh_cmds[] = {
     { "help",      sh_help,       NULL },
-    { "log",       sh_log,        "log" },
-    { "msgs",      sh_msgs,       "msgs [AFTER]" },
-    { "keys",      sh_keys,       "keys SCRIPT" },
-    { "r32",       sh_r32,        "r32 ADDR [N]" },
-    { "w32",       sh_w32,        "w32 ADDR VAL" },
-    { "bat",       sh_bat,        "bat" },
-    { "ls",        sh_ls,         "ls DIR" },
-    { "status",    sh_status,     "status [full]" },
-    { "playlist",  sh_playlist,   "playlist M3U [shuffle]" },
-    { "repeat",    sh_repeat,     "repeat [N]" },
-    { "rm",        sh_rm,         "rm FILE" },
-    { "hang",      sh_hang,       "hang [irq]" },
-    { "health",    sh_health,     "health [reset]" },
-    { "sdlog",     sh_sdlog,      "sdlog on|off" },
-    { "stop",      sh_stop,       "stop" },
-    { "play",      sh_play,       "play FILE" },
-    { "vol",       sh_vol,        "vol DB" },
+    { "log",       sh_log,        DEV_USAGE("log") },
+    { "msgs",      sh_msgs,       DEV_USAGE("msgs [AFTER]") },
+    { "keys",      sh_keys,       DEV_USAGE("keys SCRIPT") },
+    { "r32",       sh_r32,        DEV_USAGE("r32 ADDR [N]") },
+    { "w32",       sh_w32,        DEV_USAGE("w32 ADDR VAL") },
+    { "bat",       sh_bat,        DEV_USAGE("bat") },
+    { "ls",        sh_ls,         DEV_USAGE("ls DIR") },
+    { "status",    sh_status,     DEV_USAGE("status [full]") },
+    { "playlist",  sh_playlist,   DEV_USAGE("playlist M3U [shuffle]") },
+    { "seek",      sh_seek,       DEV_USAGE("seek MS [N GAP_MS]") },
+    { "seekrace",  sh_seekrace,   DEV_USAGE("seekrace N") },
+    { "repeat",    sh_repeat,     DEV_USAGE("repeat [N]") },
+    { "rm",        sh_rm,         DEV_USAGE("rm FILE") },
+    { "crc",       sh_crc,        DEV_USAGE("crc FILE") },
+    { "hang",      sh_hang,       DEV_USAGE("hang [irq|lock|shell|deaf]") },
+    { "panic",     sh_panic,      DEV_USAGE("panic") },
+    { "health",    sh_health,     DEV_USAGE("health [reset]") },
+    { "sdlog",     sh_sdlog,      DEV_USAGE("sdlog on|off") },
+    { "stop",      sh_stop,       DEV_USAGE("stop") },
+    { "play",      sh_play,       DEV_USAGE("play FILE") },
+    { "vol",       sh_vol,        DEV_USAGE("vol [DB]") },
 #if CONFIG_RTC
-    { "date",      sh_date,       "date [Y-M-D H:M:S]" },
+    { "date",      sh_date,       DEV_USAGE("date [Y-M-D H:M:S]") },
 #endif
 #if CONFIG_TUNER
-    { "radio",     sh_radio,      "radio [KHZ] (FM screen)" },
-    { "fmstat",    sh_fmstat,     "fmstat" },
-    { "fmscan",    sh_fmscan,     "fmscan" },
+    { "radio",     sh_radio,      DEV_USAGE("radio [KHZ] (FM screen)") },
+    { "fmstat",    sh_fmstat,     DEV_USAGE("fmstat") },
+    { "fmscan",    sh_fmscan,     DEV_USAGE("fmscan") },
 #ifdef HAVE_RDS_EXTENDED
-    { "rds",       sh_rds,        "rds" },
+    { "rds",       sh_rds,        DEV_USAGE("rds") },
 #endif
 #ifdef HAVE_RECORDING
-    { "rec",       sh_rec,        "rec SECONDS [NAME [mic|fm [mono|stereo [wav|aiff|wv|mp3 [PRE]]]]]" },
+    { "rec",       sh_rec,        DEV_USAGE("rec SECONDS [NAME [mic|fm [mono|stereo [wav|aiff|wv|mp3 [PRE]]]]]") },
 #endif
-    { "fmmono",    sh_fmmono,     "fmmono 0|1" },
-    { "fmmute",    sh_fmmute,     "fmmute 0|1" },
+    { "fmmono",    sh_fmmono,     DEV_USAGE("fmmono 0|1") },
+    { "fmmute",    sh_fmmute,     DEV_USAGE("fmmute 0|1") },
 #endif
-    { "cpu",       sh_cpu,        "cpu max|normal|auto" },
-    { "sdtest",    sh_sdtest,     "sdtest KB [BUFKB [odd]]" },
+#ifdef HAVE_ADJUSTABLE_CPU_FREQ
+    { "cpu",       sh_cpu,        DEV_USAGE("cpu max|normal|auto") },
+#endif
+    { "sdtest",    sh_sdtest,     DEV_USAGE("sdtest KB [BUFKB [odd]]") },
 #if CONFIG_CPU == LARK  /* the Lark's udelay() (system-target.h) */
-    { "udelay",    sh_udelay,     "udelay [US]" },
+    { "udelay",    sh_udelay,     DEV_USAGE("udelay [US]") },
 #endif
 #ifdef HAVE_BACKLIGHT_BRIGHTNESS
-    { "backlight", sh_backlight,  "backlight [S]" },
+    { "backlight", sh_backlight,  DEV_USAGE("backlight [S]") },
 #endif
-    { "cfg",       sh_cfg,        "cfg PATH" },
-    { "browse",    sh_browse,     "browse PATH" },
+    { "cfg",       sh_cfg,        DEV_USAGE("cfg PATH") },
+    { "browse",    sh_browse,     DEV_USAGE("browse PATH") },
 #ifdef HAVE_RECORDING
-    { "recscreen", sh_recscreen,  "recscreen" },
+    { "recscreen", sh_recscreen,  DEV_USAGE("recscreen") },
 #endif
-    { "wps",       sh_wps,        "wps" },
-    { "run",       sh_run_plugin, "run PLUGIN [PARAMETER]" },
+    { "wps",       sh_wps,        DEV_USAGE("wps") },
+    { "run",       sh_run_plugin, DEV_USAGE("run PLUGIN [PARAMETER]") },
+    { "kbd",       sh_kbd,        DEV_USAGE("kbd [TEXT]") },
 #ifdef HAVE_TAGCACHE
-    { "db",        sh_db,         "db [rebuild|update|menus]" },
+    { "db",        sh_db,         DEV_USAGE("db [rebuild|update|menus]") },
 #endif
     { "delfiles",  sh_delfiles,   NULL },
     { "count",     sh_count,      NULL },
     { "set",       sh_set,        NULL },
     { "mkcheck",   sh_mkcheck,    NULL },
     { "mkfiles",   sh_mkfiles,    NULL },
-    { "usbcycle",  sh_usbcycle,   "usbcycle" },
+    { "usbcycle",  sh_usbcycle,   DEV_USAGE("usbcycle") },
 #if defined(HAVE_USB_SETTINGS_RELOAD) && defined(HAVE_USB_POWER)
-    { "usbstorage", sh_usbstorage, "usbstorage [S|end]" },
+    { "usbstorage", sh_usbstorage, DEV_USAGE("usbstorage [S|end]") },
 #endif
-    { "keylog",    sh_keylog,     "keylog S" },
-    { "hog",       sh_hog,        "hog KB" },
-    { "mem",       sh_mem,        "mem [blocks]" },
-    { "fill",      sh_fill,       "fill R G B" },
-    { "shot",      sh_shot,       "shot" },
-    { "cfgsave",   sh_cfgsave,    "cfgsave PATH" },
-    { "menutree",  sh_menutree,   "menutree" },
-    { "sel",       sh_sel,        "sel" },
+    { "keylog",    sh_keylog,     DEV_USAGE("keylog S") },
+    { "hog",       sh_hog,        DEV_USAGE("hog KB") },
+    { "hogfiles",  sh_hogfiles,   DEV_USAGE("hogfiles [LEFT]") },
+    { "uihold",    sh_uihold,     DEV_USAGE("uihold MS AFTER KEYS") },
+#ifdef HAVE_TOUCH_FLING
+    { "burn",      sh_burn,       DEV_USAGE("burn PERCENT") },
+#endif
+    { "mem",       sh_mem,        DEV_USAGE("mem [blocks]") },
+    { "fill",      sh_fill,       DEV_USAGE("fill R G B") },
+    { "shot",      sh_shot,       DEV_USAGE("shot") },
+    { "cfgsave",   sh_cfgsave,    DEV_USAGE("cfgsave PATH") },
+#ifndef HAVE_NO_VOICE
+    { "voice",     sh_voice,      DEV_USAGE("voice") },
+#endif
+    { "menutree",  sh_menutree,   DEV_USAGE("menutree") },
+    { "sel",       sh_sel,        DEV_USAGE("sel") },
 #ifdef CPU_ARM_MICRO
-    { "tickprio",  sh_tickprio,   "tickprio N" },
+    { "tickprio",  sh_tickprio,   DEV_USAGE("tickprio N") },
 #endif
-    { "dryoff",    sh_dryoff,     "dryoff [0|now]" },
-    { "uptime",    sh_uptime,     "uptime" },
-    { "peek",      sh_peek,       "peek ADDR [WORDS]" },
-    { "poke",      sh_poke,       "poke ADDR VALUE" },
-    { "threads",   sh_threads,    "threads" },
-    { "meta",      sh_meta,       "meta PATH" },
+    { "dryoff",    sh_dryoff,     DEV_USAGE("dryoff [0|now]") },
+    { "uptime",    sh_uptime,     DEV_USAGE("uptime") },
+    { "frames",    sh_frames,     DEV_USAGE("frames [S [KEYS]] (a plugin's updates a second)") },
+    { "peek",      sh_peek,       DEV_USAGE("peek ADDR [WORDS]") },
+    { "poke",      sh_poke,       DEV_USAGE("poke ADDR VALUE") },
+    { "threads",   sh_threads,    DEV_USAGE("threads") },
+    { "meta",      sh_meta,       DEV_USAGE("meta PATH") },
 #ifdef HAVE_BLUETOOTH
-    { "bt",        sh_bt,         "bt stack on|off|scan|list|connect ADDR|disconnect|"
-                                  "forget ADDR|status|sink bt|builtin" },
+    { "bt",        sh_bt,         DEV_USAGE("bt stack on|off|scan|list|connect ADDR|disconnect|"
+                                  "forget ADDR|status|sink bt|builtin" BT_SEND_USAGE BT_LINK_USAGE) },
 #endif
-    { "reboot",    sh_reboot,     "reboot" },
-    { "poweroff",  sh_poweroff,   "poweroff" },
+    { "reboot",    sh_reboot,     DEV_USAGE("reboot") },
+    { "poweroff",  sh_poweroff,   DEV_USAGE("poweroff") },
 #ifdef HAVE_RTC_ALARM
-    { "alarm",     sh_alarm,      "alarm MIN" },
+    { "alarm",     sh_alarm,      DEV_USAGE("alarm MIN") },
 #endif
-    { "rom",       sh_rom,        "rom" },
+    { "rom",       sh_rom,        DEV_USAGE("rom") },
 #ifdef HAVE_UI_TRANSITIONS
-    { "anim",      sh_anim,       "anim off|push|cube|tiles [SLOWDOWN]" },
+    { "anim",      sh_anim,       DEV_USAGE("anim off|push|cube|tiles [SLOWDOWN]") },
 #endif
 };
 
@@ -2071,14 +2621,22 @@ static bool sh_help(char *arg)
     for (size_t i = 0; (c = sh_cmd_at(i)); i++) {
         if (!c->usage)
             continue;
-        if (n && n + 3 + strlen(c->usage) >= sizeof line) {
+#ifdef DEV_HELP_NAMES
+        const char *text = c->name;
+#else
+        const char *text = c->usage;
+#endif
+        if (n && n + 3 + strlen(text) >= sizeof line) {
             dev_log("%s", line);
             n = 0;
         }
-        n += snprintf(line + n, sizeof line - n, "%s%s", n ? " | " : "", c->usage);
+        n += snprintf(line + n, sizeof line - n, "%s%s", n ? " | " : "", text);
     }
     if (n)
         dev_log("%s", line);
+#ifdef DEV_HELP_NAMES
+    dev_log("(usages: apps/dev_shell.c)");
+#endif
     return true;
 }
 
@@ -2095,18 +2653,22 @@ static bool sh_run(char *cmd, char *arg)
 }
 
 /* sh= and then=: shell commands, as if typed, for a player whose shell the
- * host cannot reach */
+ * host cannot reach; "wait N" waits N seconds */
 static void run_script(char *script)
 {
     char *save;
     for (char *l = strtok_r(script, ";", &save); l; l = strtok_r(NULL, ";", &save)) {
+        while (*l == ' ')
+            l++;
         char *arg = strchr(l, ' ');
         if (arg)
             *arg++ = '\0';
         else
             arg = l + strlen(l);
         dev_log("sh: %s %s", l, arg);
-        if (!sh_run(l, arg))
+        if (!strcmp(l, "wait"))
+            sleep(atoi(arg) * HZ);
+        else if (!sh_run(l, arg))
             dev_log("sh: %s: err", l);
         dev_buf_free();
     }
@@ -2116,6 +2678,9 @@ static void sh_thread(void)
 {
     for (;;) {
         semaphore_wait(&sh_sem, TIMEOUT_BLOCK);
+#ifdef DEV_SHELL_SILENCE
+        yp3_dev_heard_tick = current_tick;
+#endif
         char *arg = strchr(sh_line, ' ');
         if (arg)
             *arg++ = '\0';
@@ -2213,6 +2778,9 @@ static void health_thread(void)
         if (ended != health.end_seen && current_tick - health.end_tick >= HZ / 2) {
             if (health.pcm_stops == health.end_stops)
                 late = ended - health.end_seen;
+            else if (starved == seen_starved)
+                starve_trace_new = false;   /* an ordinary end's: not kept
+                                             * for the next underrun */
             health.end_seen = ended;
         }
         struct dev_sd_stats sd = dev_sd_stats;
@@ -2297,14 +2865,14 @@ static void health_thread(void)
              current_tick - ping_tick >= 10 * HZ) || !ping_tick) {
             ping_tick = post_tick = current_tick;
             ui_logged = false;
-            if (!ui_run_path[0])
-                button_queue_post(SYS_DEV_RUN, 0);
+            button_queue_post(SYS_DEV_RUN, 0);
         } else if (health.ui_pong_tick - ping_tick < 0 &&
                    current_tick - post_tick >= 10 * HZ) {
-            /* a screen that ignores system events drops the ping: resend */
+            /* a screen that ignores system events drops the ping, and a
+             * request's (ui_run_post) with it: resend, or the request
+             * waits unrun for the next and no ping is answered meanwhile */
             post_tick = current_tick;
-            if (!ui_run_path[0])
-                button_queue_post(SYS_DEV_RUN, 0);
+            button_queue_post(SYS_DEV_RUN, 0);
         }
         if (health.ui_pong_tick - ping_tick < 0 &&
             current_tick - ping_tick > 20 * HZ && !ui_logged) {
@@ -2320,7 +2888,7 @@ static void health_thread(void)
 /* Run config unplug=N: the cable comes out N s after USB attached (usb_detect()
  * sees none, the USB screen leaves as for a real unplug); play= plays after
  * that instead of at boot */
-static long unplug_stack[DEFAULT_STACK_SIZE / sizeof(long)];
+DEV_STACK(unplug_stack, DEFAULT_STACK_SIZE);
 static int unplug_seconds;
 
 static void unplug_thread(void)
@@ -2359,12 +2927,23 @@ static void dev_usb(void)
 #endif
     dev_usb_enabled = true;
     dev_log("usb: %s", storage ? "mass storage" : "charge only + serial shell");
-    if (dev_config("unplug", v, sizeof v)) {
+    if (dev_config("unplug", v, sizeof v) && DEV_STACK_READY(unplug_stack)) {
         unplug_seconds = atoi(v);
-        create_thread(unplug_thread, unplug_stack, sizeof unplug_stack, 0,
+        create_thread(unplug_thread, unplug_stack, unplug_stack_size, 0,
                       "dev unplug" IF_PRIO(, PRIORITY_USER_INTERFACE) IF_COP(, CPU));
     }
 }
+
+#ifdef HAVE_BLUETOOTH
+static bool bluetooth_held_off;
+
+bool dev_bluetooth_held_off(void)
+{
+    if (bluetooth_held_off)
+        dev_log("bluetooth stays off for this run");
+    return bluetooth_held_off;
+}
+#endif
 
 void dev_settings_loaded(void)
 {
@@ -2372,6 +2951,7 @@ void dev_settings_loaded(void)
     char v[8];
     /* wired tests: a player that pairs at boot sends its audio elsewhere */
     if (dev_config("bluetooth", v, sizeof v) && !strcmp(v, "off")) {
+        bluetooth_held_off = true;
         global_settings.bt_enabled = false;
         dev_log("bluetooth off for this run");
     }
@@ -2438,21 +3018,13 @@ void dev_boot(void)
             list_dir(d);
     if (dev_config("sdtest", v, sizeof v))
         sh_sdtest(v);
-    if (dev_config("sh", v, sizeof v))
-        for (char *c = strtok_r(v, ";", &save); c; c = strtok_r(NULL, ";", &save)) {
-            while (*c == ' ')
-                c++;
-            char *arg = strchr(c, ' ');
-            if (arg)
-                *arg++ = '\0';
-            else
-                arg = c + strlen(c);
-            dev_log("sh: %s %s", c, arg);
-            if (!strcmp(c, "wait"))
-                sleep(atoi(arg) * HZ);
-            else if (!sh_run(c, arg))
-                dev_log("sh: err %s", c);
-        }
+#ifdef USB_ENABLE_SERIAL
+    if (dev_config("sh", v, sizeof v)) {
+        in_boot_script = true;
+        run_script(v);
+        in_boot_script = false;
+    }
+#endif
     if (dev_config("poweroff", v, sizeof v)) {
         dev_poweroff_dry = strcmp(v, "real") != 0;
         sleep(3 * HZ);
@@ -2463,7 +3035,10 @@ void dev_boot(void)
         dev_log("crash test: %s", v);
         if (!strcmp(v, "panic"))
             panicf("dev crash test %d", 42);
-        __asm__ volatile("udf #0");
+        if (!strncmp(v, "hang", 4))     /* hang, hangirq: no shell needed */
+            sh_hang(v + 4);             /* hanglock returns: the UI blocks */
+        if (strcmp(v, "hanglock"))
+            __asm__ volatile("udf #0");
     }
     if (dev_config("volume", v, sizeof v)) {
         global_status.volume = volume_from_db(v);
@@ -2473,17 +3048,16 @@ void dev_boot(void)
     char unplug[8];
     if (dev_config("play", v, sizeof v) && !dev_config("unplug", unplug, sizeof unplug))
         play(v);
-    if (dev_config("monitor", v, sizeof v)) {
+    if (dev_config("monitor", v, sizeof v) && DEV_STACK_READY(monitor_stack)) {
         monitor_seconds = atoi(v);
-        create_thread(monitor_thread, monitor_stack, sizeof monitor_stack, 0,
+        create_thread(monitor_thread, monitor_stack, monitor_stack_size, 0,
                       "dev mon" IF_PRIO(, PRIORITY_USER_INTERFACE) IF_COP(, CPU));
     }
-    if (dev_config("keys", keys_script, sizeof keys_script))
-        create_thread(keys_thread, keys_stack, sizeof keys_stack, 0,
+    if (dev_config("keys", keys_script, sizeof keys_script) &&
+        DEV_STACK_READY(keys_stack))
+        create_thread(keys_thread, keys_stack, keys_stack_size, 0,
                       "dev keys" IF_PRIO(, PRIORITY_USER_INTERFACE) IF_COP(, CPU));
-#ifdef USB_ENABLE_SERIAL
-    if (dev_config("sh", v, sizeof v))
-        run_script(v);
-#endif
+    if (boot_keylog_end)
+        keylog(boot_keylog_end);
     dev_usb();
 }

@@ -55,6 +55,11 @@ void set_comment_display (bool new_val);
    we're zoomed in (otherwise does nothing) */
 void move_display (unsigned short pos);
 
+#ifdef GBN_TOUCH
+/* The intersection at this pixel, INVALID_POS beside the board */
+unsigned short pos_at_pixel (int x, int y);
+#endif
+
 /* These should all be obvious.  Zoom levels start at 1. set_zoom_display
    will set the default zoom level if called with zoom_level == 0 */
 void set_zoom_display (unsigned int zoom_level);

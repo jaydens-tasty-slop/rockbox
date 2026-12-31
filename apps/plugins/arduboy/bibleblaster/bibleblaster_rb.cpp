@@ -14,9 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Lob bibles at the targets before they reach you.", "",
     "Left / Right: aim.  Up / Down: lob farther or nearer.", "",
-    "Select: throw the bible in your hand.", "",
-    "Select + Down: reload (six bibles).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: throw the bible in your hand.", "B: throw the bible in your hand."), "",
+    AB_HELP("Select + Down: reload (six bibles).", "A: reload (six bibles)."), "",
+    AB_HELP_MENU,
     NULL
 };
 

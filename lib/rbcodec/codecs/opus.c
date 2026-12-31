@@ -57,7 +57,7 @@ extern char *global_stack;
 /* The Ogg buffers are allocated once, so that they never grow and the heap
    use doesn't depend on the file (see alloc_ogg_buffers()):
    - the sync buffer holds what has arrived of an unfinished page, and one
-     more read;
+     more read; with OPUS_LOWMEM a read ends where the buffer does;
    - the stream buffer holds what has arrived of an unfinished packet, and
      one more page;
    - the lacing arrays hold the lacing values of both: one for each 255
@@ -72,17 +72,40 @@ extern char *global_stack;
    skipped (get_more_data()), and larger packets dropped (make_room()). */
 #define OGG_MAX_PAGE    (27 + 255 + 255*255)
 #define OPUS_MAX_PACKET 61440
-#define MIN_PAGE        8192
-#define SMALL_CHUNK     (4*1024)
-#ifdef OGG_READ_TO_FIT
-#define SMALL_PACKET    2048    /* 60 ms at 270 kbps */
+#ifdef OPUS_LOWMEM
+#ifdef OPUS_SMALL_PACKET
+#define SMALL_PACKET    OPUS_SMALL_PACKET
+#else
+#define SMALL_PACKET    3840    /* 60 ms at 510 kbps: 3 * 1275 + 2 */
+#endif
 #define PAGE_STEP       256
 #else
 #define SMALL_PACKET    4096
 #define PAGE_STEP       1024
 #endif
+#define MIN_PAGE        8192
+#define SMALL_CHUNK     (4*1024)
 
-static long read_size;          /* bytes read at a time */
+static long read_size;          /* bytes read at a time, at most */
+#ifdef HAVE_LOAD_MESSAGES
+static bool page_skipped;       /* one larger than the sync buffer takes */
+static long skipped_bytes;      /* with nothing decoded yet */
+#define GIVE_UP_BYTES   (256*1024)
+#endif
+
+#ifdef OPUS_LOWMEM
+#define SYNC_SIZE(page)     (page)
+/* bytes to read next, none if an unfinished page fills the sync buffer */
+static long next_read(const ogg_sync_state *oy)
+{
+    return MIN(read_size, oy->storage - (oy->fill - oy->returned));
+}
+#define NO_ROOM(oy)         (next_read(oy) <= 0)
+#else
+#define SYNC_SIZE(page)     ((page) - 1 + read_size)
+#define next_read(oy)       read_size
+#define NO_ROOM(oy)         ((oy)->fill - (oy)->returned + read_size > (oy)->storage)
+#endif
 
 static int get_more_data(ogg_sync_state *oy)
 {
@@ -91,23 +114,19 @@ static int get_more_data(ogg_sync_state *oy)
 
     /* If what is left of the page leaves no room for another read, the
        page is larger than the sync buffer takes: skip it */
-#ifdef OGG_READ_TO_FIT
-    /* the last read of a page takes what still fits */
-    long size = MIN(read_size, oy->storage - (oy->fill - oy->returned));
-    if (size <= 0) {
-        size = read_size;
-#else
-    const long size = read_size;
-    if (oy->fill - oy->returned + size > oy->storage) {
-#endif
+    if (NO_ROOM(oy)) {
         LOGF("Page too large, skipped");
+#ifdef HAVE_LOAD_MESSAGES
+        page_skipped = true;
+        skipped_bytes += oy->fill - oy->returned;
+#endif
         ogg_sync_reset(oy);
     }
 
-    buffer = (char *)ogg_sync_buffer(oy, size);
+    buffer = (char *)ogg_sync_buffer(oy, next_read(oy));
     if (buffer == NULL)
         return -1;
-    bytes = ci->read_filebuf(buffer, size);
+    bytes = ci->read_filebuf(buffer, next_read(oy));
     ogg_sync_wrote(oy,bytes);
 
     return bytes;
@@ -138,11 +157,7 @@ static bool alloc_ogg_buffers(ogg_sync_state *oy, ogg_stream_state *os,
 {
     long lacing = packet/255 + 255 + 2;
 
-#ifdef OGG_READ_TO_FIT
-    oy->storage = MAX(page, read_size);
-#else
-    oy->storage = page - 1 + read_size;
-#endif
+    oy->storage = SYNC_SIZE(page);
     oy->data = _ogg_malloc(oy->storage);
     os->body_storage = packet + page;
     os->body_data = _ogg_malloc(os->body_storage);
@@ -173,7 +188,8 @@ static int seek_pattern(const char *pattern, int len)
     while ((n = ci->read_filebuf(&buf[have], sizeof(buf) - have)) > 0) {
         have += n;
         for (i = 0; i <= have - len; i++) {
-            if (memcmp(&buf[i], pattern, len) == 0)
+            /* a call for each byte took 0.4 s of a seek */
+            if (buf[i] == pattern[0] && memcmp(&buf[i], pattern, len) == 0)
                 return ci->seek_buffer(pos + i);
         }
         /* the last bytes can be the pattern's first */
@@ -196,6 +212,36 @@ static int seek_opus_tags(void)
 {
     ci->seek_buffer(0);
     return seek_pattern("OpusTags", 8);
+}
+
+/* Where the comments start, on the page after the header's, and the audio
+   after them; 0 while they aren't known.  A seek never goes before the audio:
+   from the file's start the search backwards found no page and gave up, and
+   from amid a cover the decoder would read the rest of it first. */
+static off_t comments_start, audio_start;
+
+static bool find_audio_start(void)
+{
+    unsigned char h[27 + 255];
+    long len = 27;
+    bool ends = false;
+
+    if (audio_start != 0)
+        return true;
+    /* most often they end on their first page */
+    if (!ci->seek_buffer(comments_start) ||
+        ci->read_filebuf(h, 27) != 27 || memcmp(h, "OggS", 4) != 0 ||
+        ci->read_filebuf(&h[27], h[26]) != h[26])
+        return false;
+    for (int i = 27; i < 27 + h[26]; i++) {
+        len += 1 + h[i];
+        ends = ends || h[i] < 255;
+    }
+    if (ends)
+        audio_start = comments_start + len;
+    else if (ogg_skip_packet(comments_start, NULL))
+        audio_start = ci->curpos;
+    return audio_start != 0;
 }
 #else
 static int seek_ogg_page(uint64_t filepos)
@@ -238,6 +284,64 @@ static int seek_opus_tags(void)
     }
     /* comment header not found probably invalid file */
     return 0;
+}
+#endif
+
+#ifdef OGG_SKIP_LARGE_COMMENTS
+#define NEAR_BYTES 32768
+#define WALK_BYTES 524288
+/* Go to a page not far before granule pos, or to the first one.  Reading every
+   page up to it took 20 s in a song of an hour.  curpos is the time here: a
+   place shortly after it is reached faster by reading on. */
+static void seek_near(int64_t pos, int64_t curpos)
+{
+    off_t low = audio_start, high = ci->filesize;
+    int64_t low_time = 0, high_time = 48LL * ci->id3->length;
+
+    if (ci->curpos > low && curpos > 0) {
+        if (curpos > pos) {
+            high = ci->curpos;
+            high_time = curpos;
+        } else {
+            low = ci->curpos;
+            low_time = curpos;
+            if (pos < high_time && (int64_t)(high - low) * (pos - curpos) /
+                                   (high_time - curpos) < WALK_BYTES)
+                return;
+        }
+    }
+
+    for (int i = 0; i < 32 && high - low > NEAR_BYTES; i++) {
+        unsigned char h[14];
+        int64_t granule = 0;
+        off_t at = low + (high - low) / 2;
+
+        /* where it should be, a little before that; by halves if that
+           doesn't get there */
+        if (i < 16 && low_time < pos && pos < high_time)
+            at = low + (int64_t)(high - low) * (pos - low_time) /
+                       (high_time - low_time) - NEAR_BYTES / 2;
+        if (at <= low)
+            break;
+
+        if (seek_ogg_page(at) && ci->curpos < high) {
+            off_t page = ci->curpos;
+
+            if (ci->read_filebuf(h, sizeof(h)) == sizeof(h)) {
+                for (int b = 13; b >= 6; b--)
+                    granule = (int64_t)((uint64_t)granule << 8 | h[b]);
+                if (granule >= 0 && granule < pos) {
+                    low = page;
+                    low_time = granule;
+                    continue;
+                }
+                if (granule >= 0)
+                    high_time = granule;
+            }
+        }
+        high = at;
+    }
+    ci->seek_buffer(low);
 }
 #endif
 
@@ -296,14 +400,19 @@ static int64_t seek_backwards(ogg_sync_state *oy, ogg_page *og,
     int64_t lastgranule=-1;
 
     short time = -1;
+#ifdef OGG_SKIP_LARGE_COMMENTS
+    const int64_t first = audio_start;
+#else
+    const int64_t first = 0;
+#endif
 
     while (offset == -1) {
 
         begin -= SEEK_CHUNKSIZE;
 
-        if (begin < 0) {
+        if (begin < first) {
             if (time < 0) {
-                begin = 0;
+                begin = first;
                 time++;
             } else {
                 LOGF("Can't seek that early:%lld\n",(long long int)begin);
@@ -437,6 +546,26 @@ static int opus_seek_page_granule(int64_t pos, int64_t curpos,
         }
     }
 #endif
+#ifdef OGG_SKIP_LARGE_COMMENTS
+    if (find_audio_start()) {
+        /* the stream isn't reset: its packet 0 is the header */
+        if (pos == 0)
+            ci->seek_buffer(audio_start);
+        else {
+            /* curpos is the time of the page read last.  A seek can come while
+               the pages after it wait in the buffer, and the reset drops them:
+               a short jump forward has to look through them too */
+            ci->seek_buffer(ci->curpos - (oy->fill - oy->returned));
+            seek_near(pos, curpos);
+        }
+        *curbyteoffset = ci->curpos;
+        ogg_sync_reset(oy);
+        if (pos == 0)
+            return 0;
+        curpos = 0;                     /* forwards from there */
+    } else if (ci->curpos != *curbyteoffset)
+        ci->seek_buffer(*curbyteoffset);
+#endif
     /* which way do we want to seek? */
     if (pos == 0) {  /* start */
         *curbyteoffset = 0;
@@ -514,8 +643,19 @@ enum codec_status codec_run(void)
     int skip = 0;
     int64_t seek_target;
     uint64_t granule_pos;
+#ifdef OGG_SKIP_LARGE_COMMENTS
+    bool ended;
+#endif
+#ifdef HAVE_LOAD_MESSAGES
+    bool decoded = false;
+    page_skipped = false;
+    skipped_bytes = 0;
+#endif
 
     ogg_malloc_init();
+#ifdef OGG_SKIP_LARGE_COMMENTS
+    comments_start = audio_start = 0;
+#endif
 
     action = CODEC_ACTION_NULL;
     param = ci->id3->elapsed;
@@ -590,12 +730,26 @@ enum codec_status codec_run(void)
 
     next_page:
         /*Get the ogg buffer for writing*/
+#ifdef OGG_SKIP_LARGE_COMMENTS
+        /* a seek can have read to the file's end, with the last pages still in
+           the buffer */
+        ended = get_more_data(oy) < 1;
+#else
         if (get_more_data(oy) < 1) {
             goto done;
         }
+#endif
+#ifdef HAVE_LOAD_MESSAGES
+        /* every page is too large: don't read the whole song first */
+        if (!decoded && skipped_bytes > GIVE_UP_BYTES)
+            goto done;
+#endif
 
         /* Loop for all complete pages we got (most likely only one) */
         while (ogg_sync_pageout(oy, &og) == 1) {
+#ifdef OGG_SKIP_LARGE_COMMENTS
+            ended = false;
+#endif
             if (stream_init != 0) {
                 stream_init = ogg_stream_reset_serialno(os,
                                                 ogg_page_serialno(&og));
@@ -648,10 +802,12 @@ enum codec_status codec_run(void)
 
 #ifdef OGG_SKIP_LARGE_COMMENTS
                     /* its page is the file's first */
-                    bool skipped = !strtoffset &&
-                        ogg_skip_packet(og.header_len + og.body_len, NULL);
-                    if (skipped)
+                    comments_start = og.header_len + og.body_len;
+                    bool skipped = !strtoffset && find_audio_start();
+                    if (skipped) {
+                        ci->seek_buffer(audio_start);
                         ogg_sync_reset(oy);
+                    }
 #else
                     const bool skipped = false;
 #endif
@@ -675,6 +831,16 @@ enum codec_status codec_run(void)
                     ogg_sync_reset(oy); /* next page */
                     break;
                 } else {
+#ifdef OPUS_SEEK_IN_PAGE
+                    /* a seek doesn't wait for the page's other packets: a page
+                       of 1 s takes longer to decode than the PCM buffer lasts */
+                    action = ci->get_command(&param);
+                    if (action != CODEC_ACTION_NULL) {
+                        /* they are not the new place's: taken, not decoded */
+                        while (ogg_stream_packetout(os, &op) != 0);
+                        goto process_action;
+                    }
+#endif
                     /* report progress */
                     ci->set_offset((size_t) ci->curpos);
                     ci->set_elapsed((granule_pos - header->preskip) / 48);
@@ -683,6 +849,9 @@ enum codec_status codec_run(void)
                     ret = opus_decode(st, op.packet, op.bytes, output,
                                       OUTPUT_SAMPLES / header->channels, 0);
 
+#ifdef HAVE_LOAD_MESSAGES
+                    decoded = decoded || ret > 0;
+#endif
                     if (ret > skip) {
                         /* part of or entire output buffer is played */
                         ret -= skip;
@@ -703,10 +872,18 @@ enum codec_status codec_run(void)
                 }
             }
         }
+#ifdef OGG_SKIP_LARGE_COMMENTS
+        if (ended)
+            goto done;
+#endif
     }
     LOGF("Returned OK");
     error = CODEC_OK;
 done:
     ogg_malloc_destroy();
+#ifdef HAVE_LOAD_MESSAGES
+    if (page_skipped && !decoded)
+        error = CODEC_PAGE_TOO_LARGE;
+#endif
     return error;
 }

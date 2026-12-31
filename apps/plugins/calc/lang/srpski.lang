@@ -1,0 +1,3375 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Serbian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CALC_NAME
+  desc: title of the app's menu
+  user: core
+  <source>
+    *: "Calculator"
+  </source>
+  <dest>
+    *: "Калкулатор"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HELP
+  desc: help; | starts a new paragraph. Basic and Sci are CALC_TAB_BASIC and CALC_TAB_SCIENTIFIC; 2nd and Var are keys and stay.
+  user: core
+  <source>
+    *: "Basic has the four operations, a percent key and a memory. 200 + 10% is 220.|Hold Select for = from any key. Hold it on the backspace key to clear. Go up to the display to move the cursor with Left and Right, or press Select there for the history. Hold Left to leave.|In the history a row gives its result. Hold it to change the whole sum.|In Sci, 2nd and Var give the function keys other uses for one press. To store a number: Var, the arrow, then a letter. 1/2x means 1/(2x). Brackets left open are closed for you."
+    touchscreen: "Basic has the four operations, a percent key and a memory. 200 + 10% is 220.|Tap the expression to put the cursor there. Tap the result for the history. Hold the backspace key to clear. Swipe across the keys to change the tab.|In the history a row gives its result. Hold it to change the whole sum.|In Sci, 2nd and Var give the function keys other uses for one press. To store a number: Var, the arrow, then a letter. 1/2x means 1/(2x). Brackets left open are closed for you."
+  </source>
+  <dest>
+    *: "Основни има четири операције, тастер за проценат и меморију. 200 + 10% је 220.|Држите Select за = са било ког тастера. На тастеру за брисање држите га да обришете све. Идите горе на екран да курсор померате са Left и Right, или тамо притисните Select за историју. Држите Left за излаз.|У историји ред даје свој резултат. Држите га да измените цео израз.|У Научном 2nd и Var за један притисак мењају улогу функцијских тастера. Да сачувате број: Var, стрелица, па слово. 1/2x значи 1/(2x). Отворене заграде се саме затварају."
+    touchscreen: "Основни има четири операције, тастер за проценат и меморију. 200 + 10% је 220.|Додирните израз да тамо ставите курсор. Додирните резултат за историју. Држите тастер за брисање да обришете све. Превуците преко тастера да промените картицу.|У историји ред даје свој резултат. Држите га да измените цео израз.|У Научном 2nd и Var за један додир мењају улогу функцијских тастера. Да сачувате број: Var, стрелица, па слово. 1/2x значи 1/(2x). Отворене заграде се саме затварају."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HELP_PAGES
+  desc: help on a small touch screen without tabs; | starts a new paragraph. f(x), ..., 2nd and Var are keys and stay.
+  user: core
+  <source>
+    *: "200 + 10% is 220.|Tap the expression to put the cursor there. Tap the result for the history. Hold the backspace key to clear. f(x) or a swipe across the keys shows the functions; there ... leads to the memory and the tools.|In the history a row gives its result. Hold it to change the whole sum.|2nd and Var give the function keys other uses for one press. To store a number: Var, the arrow, then a letter. 1/2x means 1/(2x). Brackets left open are closed for you."
+  </source>
+  <dest>
+    *: "200 + 10% је 220.|Додирните израз да тамо ставите курсор. Додирните резултат за историју. Држите тастер за брисање да обришете све. f(x) или превлачење преко тастера показује функције; тамо ... води до меморије и алата.|У историји ред даје свој резултат. Држите га да измените цео израз.|2nd и Var за један додир мењају улогу функцијских тастера. Да сачувате број: Var, стрелица, па слово. 1/2x значи 1/(2x). Отворене заграде се саме затварају."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_EVERYTHING
+  desc: menu entry: numbers, history and settings of the app
+  user: core
+  <source>
+    *: "Clear everything"
+  </source>
+  <dest>
+    *: "Обриши све"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_EVERYTHING_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Clear everything?"
+  </source>
+  <dest>
+    *: "Да обришем све?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_MEMORY
+  desc: menu entry: the calculator's memory, as its key MC
+  user: core
+  <source>
+    *: "Clear memory"
+  </source>
+  <dest>
+    *: "Обриши меморију"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RECALL_MEMORY
+  desc: menu entry: its number goes into the expression, as with the key MR
+  user: core
+  <source>
+    *: "Recall memory"
+  </source>
+  <dest>
+    *: "Позови из меморије"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ADD_TO_MEMORY
+  desc: menu entry: the result is added to it, as with the key M+
+  user: core
+  <source>
+    *: "Add to memory"
+  </source>
+  <dest>
+    *: "Додај у меморију"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SUBTRACT_FROM_MEMORY
+  desc: menu entry: the result is taken off it, as with the key M-
+  user: core
+  <source>
+    *: "Subtract from memory"
+  </source>
+  <dest>
+    *: "Одузми од меморије"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TAB_BASIC
+  desc: tab: the simple calculator. Very short.
+  user: core
+  <source>
+    *: "Basic"
+  </source>
+  <dest>
+    *: "Основни"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TAB_SCIENTIFIC
+  desc: tab: the scientific calculator. Very short.
+  user: core
+  <source>
+    *: "Sci"
+  </source>
+  <dest>
+    *: "Научни"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TAB_TOOLS
+  desc: tab: graph, equations, units... Very short.
+  user: core
+  <source>
+    *: "Tools"
+  </source>
+  <dest>
+    *: "Алати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_INCOMPLETE
+  desc: in place of a result: the sum ends too early. At most 20 letters.
+  user: core
+  <source>
+    *: "Not finished"
+  </source>
+  <dest>
+    *: "Није довршено"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_MISSING_BRACKET
+  desc: in place of a result: ) without (. At most 20 letters.
+  user: core
+  <source>
+    *: "Missing bracket"
+  </source>
+  <dest>
+    *: "Фали заграда"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_MISPLACED
+  desc: in place of a result: something is where it can't be. At most 20 letters.
+  user: core
+  <source>
+    *: "Can't work this out"
+  </source>
+  <dest>
+    *: "Не може да се реши"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_BAD_NUMBER
+  desc: in place of a result: such as 1.2.3. At most 20 letters.
+  user: core
+  <source>
+    *: "Not a number"
+  </source>
+  <dest>
+    *: "Није број"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_TOO_LONG
+  desc: in place of a result: the sum is. At most 20 letters.
+  user: core
+  <source>
+    *: "Too long"
+  </source>
+  <dest>
+    *: "Предугачко"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_DIVIDE_BY_ZERO
+  desc: in place of a result. At most 20 letters.
+  user: core
+  <source>
+    *: "Divide by zero"
+  </source>
+  <dest>
+    *: "Дељење нулом"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_TOO_LARGE
+  desc: in place of a result: the number is. At most 20 letters.
+  user: core
+  <source>
+    *: "Too large"
+  </source>
+  <dest>
+    *: "Превелико"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_NOT_REAL
+  desc: in place of a result: such as the root of -1. At most 20 letters.
+  user: core
+  <source>
+    *: "No real answer"
+  </source>
+  <dest>
+    *: "Нема реалног реш."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_UNDEFINED
+  desc: in place of a result: such as the tangent of 90 degrees. At most 20 letters.
+  user: core
+  <source>
+    *: "Not defined"
+  </source>
+  <dest>
+    *: "Није дефинисано"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_WHOLE_ONLY
+  desc: in place of a result: such as the factorial of 1.5. At most 20 letters.
+  user: core
+  <source>
+    *: "Whole numbers only"
+  </source>
+  <dest>
+    *: "Само цели бројеви"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUNCTION_OF_X
+  desc: in place of a result, where a function is typed. At most 20 letters.
+  user: core
+  <source>
+    *: "A function of x"
+  </source>
+  <dest>
+    *: "Функција од x"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TIP_EQUALS
+  desc: tip: Select held means =
+  user: core
+  <source>
+    *: "Hold Select: ="
+  </source>
+  <dest>
+    *: "Држите Select: ="
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HISTORY
+  desc: row and title: what was worked out before
+  user: core
+  <source>
+    *: "History"
+  </source>
+  <dest>
+    *: "Историја"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_HISTORY
+  desc: row
+  user: core
+  <source>
+    *: "Clear history"
+  </source>
+  <dest>
+    *: "Обриши историју"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_HISTORY_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Clear the history?"
+  </source>
+  <dest>
+    *: "Да обришем историју?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_SUMS
+  desc: in the empty history
+  user: core
+  <source>
+    *: "No sums yet"
+  </source>
+  <dest>
+    *: "Још нема рачуна"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PRESS_EQUALS
+  desc: under that
+  user: core
+  <source>
+    *: "Press = and they are kept here"
+  </source>
+  <dest>
+    *: "Притисните = и чуваће се овде"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_USE_RESULT
+  desc: bottom row: what Select does with a row of the history
+  user: core
+  <source>
+    *: "Use the result"
+  </source>
+  <dest>
+    *: "Узми резултат"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GRAPH
+  desc: row and title: draws functions
+  user: core
+  <source>
+    *: "Graph"
+  </source>
+  <dest>
+    *: "График"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_QUADRATIC
+  desc: row and title: solves a quadratic equation
+  user: core
+  <source>
+    *: "Quadratic"
+  </source>
+  <dest>
+    *: "Квадратна једн."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TWO_EQUATIONS
+  desc: row and title: solves two equations with x and y
+  user: core
+  <source>
+    *: "Two equations"
+  </source>
+  <dest>
+    *: "Две једначине"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SOLVE
+  desc: row and title: finds where a function is 0
+  user: core
+  <source>
+    *: "Solve for x"
+  </source>
+  <dest>
+    *: "Реши по x"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PROGRAMMER
+  desc: row: numbers in base 16, 10, 8 and 2
+  user: core
+  <source>
+    *: "Programmer"
+  </source>
+  <dest>
+    *: "Програмерски"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UNITS
+  desc: row and title: converts units
+  user: core
+  <source>
+    *: "Units"
+  </source>
+  <dest>
+    *: "Јединице"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RESISTOR_COLORS
+  desc: row: the colour code
+  user: core
+  <source>
+    *: "Resistor colours"
+  </source>
+  <dest>
+    *: "Боје отпорника"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SERIES_PARALLEL
+  desc: row and title: several resistors together
+  user: core
+  <source>
+    *: "Series, parallel"
+  </source>
+  <dest>
+    *: "Редно, паралелно"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_RESISTOR
+  desc: row and title: the resistor that an LED needs
+  user: core
+  <source>
+    *: "LED resistor"
+  </source>
+  <dest>
+    *: "Отпорник за LED"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SETTINGS_HELP
+  desc: row: opens the app's menu
+  user: core
+  <source>
+    *: "Settings and help"
+  </source>
+  <dest>
+    *: "Подешавања и помоћ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_REAL_ROOTS
+  desc: under "x = 1.5 ± 2i"
+  user: core
+  <source>
+    *: "No real answer: these two are complex"
+  </source>
+  <dest>
+    *: "Нема реалних решења: комплексна су"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_X
+  desc: the equation has no answer
+  user: core
+  <source>
+    *: "No x does this"
+  </source>
+  <dest>
+    *: "Ниједно x не одговара"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ANY_X
+  desc: the equation is always true
+  user: core
+  <source>
+    *: "Any x does this"
+  </source>
+  <dest>
+    *: "Одговара свако x"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_PAIR
+  desc: the two equations have no answer
+  user: core
+  <source>
+    *: "No x and y do both"
+  </source>
+  <dest>
+    *: "Нема x и y за обе"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MANY_PAIRS
+  desc: the two equations are the same
+  user: core
+  <source>
+    *: "More than one x and y do both"
+  </source>
+  <dest>
+    *: "Више парова x и y одговара обема"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LOOK_NEAR
+  desc: field: where the search for x starts
+  user: core
+  <source>
+    *: "Look near x ="
+  </source>
+  <dest>
+    *: "Тражи близу x ="
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TYPE_FUNCTION
+  desc: where the answer will be
+  user: core
+  <source>
+    *: "Type a function of x that is to be 0, such as x^3-2"
+  </source>
+  <dest>
+    *: "Унесите функцију од x која треба да буде 0, нпр. x^3-2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NOT_FOUND
+  desc: no x was found: change CALC_LOOK_NEAR
+  user: core
+  <source>
+    *: "Nothing found. Try another place to look near."
+  </source>
+  <dest>
+    *: "Ништа није нађено. Тражите близу другог места."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TRACE_AT
+  desc: graph: the point on the curve; {1} and {2} are numbers, or {2} is the next text
+  user: core
+  <source>
+    *: "x {1}  y {2}"
+  </source>
+  <dest>
+    *: "~x {1}  y {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_VALUE
+  desc: graph: the function has no value there
+  user: core
+  <source>
+    *: "none"
+  </source>
+  <dest>
+    *: "нема"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FIT
+  desc: button: the graph's height to fit the curve. Very short.
+  user: core
+  <source>
+    *: "Fit"
+  </source>
+  <dest>
+    *: "Уклопи"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TRACE
+  desc: button and way of use: a point moves along the curve. Very short.
+  user: core
+  <source>
+    *: "Trace"
+  </source>
+  <dest>
+    *: "Траг"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MOVE
+  desc: only spoken and short: the graph moves with the keys
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "Помери"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ZOOM_GRAPH
+  desc: title: what the direction keys do
+  user: core
+  <source>
+    *: "Graph: zoom"
+  </source>
+  <dest>
+    *: "График: зум"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MOVE_GRAPH
+  desc: title: what the direction keys do
+  user: core
+  <source>
+    *: "Graph: move"
+  </source>
+  <dest>
+    *: "График: померање"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TRACE_GRAPH
+  desc: title: what the direction keys do
+  user: core
+  <source>
+    *: "Graph: trace"
+  </source>
+  <dest>
+    *: "График: траг"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HINT_ZOOM
+  desc: bottom row: Select goes on to zoom, held it opens the menu
+  user: core
+  <source>
+    *: "Zoom, hold: menu"
+  </source>
+  <dest>
+    *: "Зум, држ.: мени"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HINT_TRACE
+  desc: bottom row, the same for trace
+  user: core
+  <source>
+    *: "Trace, hold: menu"
+  </source>
+  <dest>
+    *: "Траг, држ.: мени"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HINT_MOVE
+  desc: bottom row, the same for move
+  user: core
+  <source>
+    *: "Move, hold: menu"
+  </source>
+  <dest>
+    *: "Помак, држ.: мени"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUNCTIONS
+  desc: menu entry: the list of functions that are drawn
+  user: core
+  <source>
+    *: "Functions"
+  </source>
+  <dest>
+    *: "Функције"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FIT_HEIGHT
+  desc: menu entry: the graph's height to fit the curve
+  user: core
+  <source>
+    *: "Fit the height"
+  </source>
+  <dest>
+    *: "Уклопи по висини"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_START_VIEW
+  desc: menu entry: the graph as at first
+  user: core
+  <source>
+    *: "Start view"
+  </source>
+  <dest>
+    *: "Почетни приказ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LEAVE_GRAPH
+  desc: menu entry
+  user: core
+  <source>
+    *: "Leave the graph"
+  </source>
+  <dest>
+    *: "Напусти график"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HOLD_SELECT
+  desc: on players with keys: a message when the graph opens. The key Select, held, is the way out there. One line.
+  user: core
+  <source>
+    *: "Hold Select to leave"
+  </source>
+  <dest>
+    *: "Излаз: држите Select"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ADD_FUNCTION
+  desc: in an empty row of the list of functions
+  user: core
+  <source>
+    *: "Add a function"
+  </source>
+  <dest>
+    *: "Додај функцију"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUNCTIONS_OF_X
+  desc: title of that list
+  user: core
+  <source>
+    *: "Functions of x"
+  </source>
+  <dest>
+    *: "Функције од x"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BLACK
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "Црна"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BROWN
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Brown"
+  </source>
+  <dest>
+    *: "Браон"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RED
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Red"
+  </source>
+  <dest>
+    *: "Црвена"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ORANGE
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Orange"
+  </source>
+  <dest>
+    *: "Наранџаста"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_YELLOW
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Yellow"
+  </source>
+  <dest>
+    *: "Жута"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GREEN
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Green"
+  </source>
+  <dest>
+    *: "Зелена"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BLUE
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Blue"
+  </source>
+  <dest>
+    *: "Плава"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_VIOLET
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Violet"
+  </source>
+  <dest>
+    *: "Љубичаста"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GREY
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Grey"
+  </source>
+  <dest>
+    *: "Сива"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WHITE
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "Бела"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GOLD
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Gold"
+  </source>
+  <dest>
+    *: "Златна"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SILVER
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Silver"
+  </source>
+  <dest>
+    *: "Сребрна"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_BAND
+  desc: no band where a colour could be
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Нема"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DIGIT_1
+  desc: what a band stands for
+  user: core
+  <source>
+    *: "1st digit"
+  </source>
+  <dest>
+    *: "1. цифра"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DIGIT_2
+  desc: what a band stands for
+  user: core
+  <source>
+    *: "2nd digit"
+  </source>
+  <dest>
+    *: "2. цифра"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DIGIT_3
+  desc: what a band stands for
+  user: core
+  <source>
+    *: "3rd digit"
+  </source>
+  <dest>
+    *: "3. цифра"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TIMES
+  desc: what a band stands for: the digits are multiplied by it
+  user: core
+  <source>
+    *: "Times"
+  </source>
+  <dest>
+    *: "Множилац"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TOLERANCE
+  desc: what a band stands for: how exact the resistor is
+  user: core
+  <source>
+    *: "Tolerance"
+  </source>
+  <dest>
+    *: "Толеранција"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BAND
+  desc: {1} is one of the five texts before this one, {2} is a colour
+  user: core
+  <source>
+    *: "{1}: {2}"
+  </source>
+  <dest>
+    *: "~{1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RESISTOR
+  desc: title
+  user: core
+  <source>
+    *: "Resistor"
+  </source>
+  <dest>
+    *: "Отпорник"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BANDS_ONE
+  desc: button: how many bands the resistor has, 4 or 5. Short.
+  user: core
+  <source>
+    *: "%d band"
+  </source>
+  <dest>
+    *: "%d прстен"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BANDS_FEW
+  desc: the same
+  user: core
+  <source>
+    *: "%d bands"
+  </source>
+  <dest>
+    *: "%d прстена"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BANDS_MANY
+  desc: the same
+  user: core
+  <source>
+    *: "%d bands"
+  </source>
+  <dest>
+    *: "%d прстенова"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BANDS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%d bands"
+  </source>
+  <dest>
+    *: "%d прстена"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_BANDS
+  desc: a resistor of that many ohms can't be shown in bands
+  user: core
+  <source>
+    *: "No bands for this"
+  </source>
+  <dest>
+    *: "Не може прстеновима"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_OHMS
+  desc: title: type a number of ohms
+  user: core
+  <source>
+    *: "Ohms"
+  </source>
+  <dest>
+    *: "Оми"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TYPE_RESISTORS
+  desc: where the answer will be
+  user: core
+  <source>
+    *: "Type two or more; one that is 0 is left out"
+  </source>
+  <dest>
+    *: "Унесите две или више; 0 се изоставља"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_IN_SERIES
+  desc: result: the resistors one after the other
+  user: core
+  <source>
+    *: "In series"
+  </source>
+  <dest>
+    *: "Редно"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PARALLEL
+  desc: result: the resistors side by side
+  user: core
+  <source>
+    *: "Parallel"
+  </source>
+  <dest>
+    *: "Паралелно"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SUPPLY_VOLTS
+  desc: field: volts of the supply. Short.
+  user: core
+  <source>
+    *: "Supply V"
+  </source>
+  <dest>
+    *: "Напон, В"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_VOLTS
+  desc: field: volts of the LED. Short.
+  user: core
+  <source>
+    *: "LED V"
+  </source>
+  <dest>
+    *: "LED, В"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_OVER_50_W
+  desc: result: watts the resistor must stand
+  user: core
+  <source>
+    *: "over 50 W"
+  </source>
+  <dest>
+    *: "преко 50 W"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TYPE_CURRENT
+  desc: where the answer will be
+  user: core
+  <source>
+    *: "Type the current: 20 mA suits most LEDs"
+  </source>
+  <dest>
+    *: "Унесите струју: 20 mA одговара већини LED диода"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TOO_FEW_VOLTS
+  desc: no answer
+  user: core
+  <source>
+    *: "The supply has too few volts for this LED"
+  </source>
+  <dest>
+    *: "Напон је премали за ову LED диоду"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_EXACTLY
+  desc: result: the resistor as worked out
+  user: core
+  <source>
+    *: "Exactly"
+  </source>
+  <dest>
+    *: "Тачно"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_USE
+  desc: result: the next resistor that is made
+  user: core
+  <source>
+    *: "Use"
+  </source>
+  <dest>
+    *: "Узми"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RATED
+  desc: result: watts the resistor must stand
+  user: core
+  <source>
+    *: "Rated"
+  </source>
+  <dest>
+    *: "Снага"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED
+  desc: title: which kind of LED
+  user: core
+  <source>
+    *: "LED"
+  </source>
+  <dest>
+    *: "LED диода"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_INFRARED
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Infrared, 1.5 V"
+  </source>
+  <dest>
+    *: "Инфрацрвена, 1,5 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_RED
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Red or orange, 2 V"
+  </source>
+  <dest>
+    *: "Црвена, наранџ., 2 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_YELLOW
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Yellow, 2.1 V"
+  </source>
+  <dest>
+    *: "Жута, 2,1 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_GREEN
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Green, 2.2 V"
+  </source>
+  <dest>
+    *: "Зелена, 2,2 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_WHITE
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "White or blue, 3.3 V"
+  </source>
+  <dest>
+    *: "Бела, плава, 3,3 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_DEEP_BLUE
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Deep blue, 4.6 V"
+  </source>
+  <dest>
+    *: "Тамноплава, 4,6 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_ANOTHER
+  desc: the LED isn't one of these: its volts are typed
+  user: core
+  <source>
+    *: "Another"
+  </source>
+  <dest>
+    *: "Друга"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WIDTH
+  desc: button: how many bits the numbers have. Very short.
+  user: core
+  <source>
+    *: "%db"
+    touchscreen: "%d bit"
+  </source>
+  <dest>
+    *: "%dб"
+    touchscreen: "%d бит"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SIGN
+  desc: button: numbers can be negative. Very short.
+  user: core
+  <source>
+    *: "Sign"
+  </source>
+  <dest>
+    *: "Знак"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KEYS
+  desc: button: show the keys and not the bits. Very short.
+  user: core
+  <source>
+    *: "Keys"
+  </source>
+  <dest>
+    *: "Тастери"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BITS_BUTTON
+  desc: button: show the bits and not the keys. Very short.
+  user: core
+  <source>
+    *: "Bits"
+  </source>
+  <dest>
+    *: "Битови"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SWAP
+  desc: button: the two units change places. Short.
+  user: core
+  <source>
+    *: "Swap"
+  </source>
+  <dest>
+    *: "Замени"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UNITS_OF
+  desc: title of a list: length, mass, temperature...
+  user: core
+  <source>
+    *: "Units of"
+  </source>
+  <dest>
+    *: "Јединице за"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FROM
+  desc: title of a list: the unit to convert from
+  user: core
+  <source>
+    *: "From"
+  </source>
+  <dest>
+    *: "Из"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TO
+  desc: title of a list: the unit to convert to
+  user: core
+  <source>
+    *: "To"
+  </source>
+  <dest>
+    *: "У"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLIMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Millimetres"
+  </source>
+  <dest>
+    *: "Милиметри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CENTIMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Centimetres"
+  </source>
+  <dest>
+    *: "Центиметри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_METRES
+  desc: unit
+  user: core
+  <source>
+    *: "Metres"
+  </source>
+  <dest>
+    *: "Метри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilometres"
+  </source>
+  <dest>
+    *: "Километри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_INCHES
+  desc: unit
+  user: core
+  <source>
+    *: "Inches"
+  </source>
+  <dest>
+    *: "Инчи"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FEET
+  desc: unit
+  user: core
+  <source>
+    *: "Feet"
+  </source>
+  <dest>
+    *: "Стопе"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_YARDS
+  desc: unit
+  user: core
+  <source>
+    *: "Yards"
+  </source>
+  <dest>
+    *: "Јарди"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILES
+  desc: unit
+  user: core
+  <source>
+    *: "Miles"
+  </source>
+  <dest>
+    *: "Миље"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NAUTICAL_MILES
+  desc: unit
+  user: core
+  <source>
+    *: "Nautical miles"
+  </source>
+  <dest>
+    *: "Наутичке миље"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLIGRAMS
+  desc: unit
+  user: core
+  <source>
+    *: "Milligrams"
+  </source>
+  <dest>
+    *: "Милиграми"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GRAMS
+  desc: unit
+  user: core
+  <source>
+    *: "Grams"
+  </source>
+  <dest>
+    *: "Грами"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOGRAMS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilograms"
+  </source>
+  <dest>
+    *: "Килограми"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TONNES
+  desc: unit
+  user: core
+  <source>
+    *: "Tonnes"
+  </source>
+  <dest>
+    *: "Тоне"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_OUNCES
+  desc: unit
+  user: core
+  <source>
+    *: "Ounces"
+  </source>
+  <dest>
+    *: "Унце"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_POUNDS
+  desc: unit
+  user: core
+  <source>
+    *: "Pounds"
+  </source>
+  <dest>
+    *: "Фунте"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_STONES
+  desc: unit
+  user: core
+  <source>
+    *: "Stones"
+  </source>
+  <dest>
+    *: "Стоуни"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_TONS
+  desc: unit
+  user: core
+  <source>
+    *: "US tons"
+  </source>
+  <dest>
+    *: "Америчке тоне"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CELSIUS
+  desc: unit
+  user: core
+  <source>
+    *: "Celsius"
+  </source>
+  <dest>
+    *: "Целзијус"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FAHRENHEIT
+  desc: unit
+  user: core
+  <source>
+    *: "Fahrenheit"
+  </source>
+  <dest>
+    *: "Фаренхајт"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KELVIN
+  desc: unit
+  user: core
+  <source>
+    *: "Kelvin"
+  </source>
+  <dest>
+    *: "Келвин"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_CENTIMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Square centimetres"
+  </source>
+  <dest>
+    *: "Кв. центиметри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_METRES
+  desc: unit
+  user: core
+  <source>
+    *: "Square metres"
+  </source>
+  <dest>
+    *: "Кв. метри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HECTARES
+  desc: unit
+  user: core
+  <source>
+    *: "Hectares"
+  </source>
+  <dest>
+    *: "Хектари"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_KILOMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Square kilometres"
+  </source>
+  <dest>
+    *: "Кв. километри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_INCHES
+  desc: unit
+  user: core
+  <source>
+    *: "Square inches"
+  </source>
+  <dest>
+    *: "Кв. инчи"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_FEET
+  desc: unit
+  user: core
+  <source>
+    *: "Square feet"
+  </source>
+  <dest>
+    *: "Кв. стопе"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ACRES
+  desc: unit
+  user: core
+  <source>
+    *: "Acres"
+  </source>
+  <dest>
+    *: "Акри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_MILES
+  desc: unit
+  user: core
+  <source>
+    *: "Square miles"
+  </source>
+  <dest>
+    *: "Кв. миље"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLILITRES
+  desc: unit
+  user: core
+  <source>
+    *: "Millilitres"
+  </source>
+  <dest>
+    *: "Милилитри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LITRES
+  desc: unit
+  user: core
+  <source>
+    *: "Litres"
+  </source>
+  <dest>
+    *: "Литри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CUBIC_METRES
+  desc: unit
+  user: core
+  <source>
+    *: "Cubic metres"
+  </source>
+  <dest>
+    *: "Куб. метри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TEASPOONS
+  desc: unit
+  user: core
+  <source>
+    *: "Teaspoons"
+  </source>
+  <dest>
+    *: "Кафене кашичице"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TABLESPOONS
+  desc: unit
+  user: core
+  <source>
+    *: "Tablespoons"
+  </source>
+  <dest>
+    *: "Супене кашике"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_FLUID_OUNCES
+  desc: unit
+  user: core
+  <source>
+    *: "US fluid ounces"
+  </source>
+  <dest>
+    *: "Амер. течне унце"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_CUPS
+  desc: unit
+  user: core
+  <source>
+    *: "US cups"
+  </source>
+  <dest>
+    *: "Америчке шоље"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_PINTS
+  desc: unit
+  user: core
+  <source>
+    *: "US pints"
+  </source>
+  <dest>
+    *: "Америчке пинте"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_GALLONS
+  desc: unit
+  user: core
+  <source>
+    *: "US gallons"
+  </source>
+  <dest>
+    *: "Амерички галони"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UK_PINTS
+  desc: unit
+  user: core
+  <source>
+    *: "UK pints"
+  </source>
+  <dest>
+    *: "Британске пинте"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UK_GALLONS
+  desc: unit
+  user: core
+  <source>
+    *: "UK gallons"
+  </source>
+  <dest>
+    *: "Британски галони"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_METRES_A_SECOND
+  desc: unit
+  user: core
+  <source>
+    *: "Metres a second"
+  </source>
+  <dest>
+    *: "Метри у секунди"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOMETRES_AN_HOUR
+  desc: unit
+  user: core
+  <source>
+    *: "Kilometres an hour"
+  </source>
+  <dest>
+    *: "Километри на сат"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILES_AN_HOUR
+  desc: unit
+  user: core
+  <source>
+    *: "Miles an hour"
+  </source>
+  <dest>
+    *: "Миље на сат"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FEET_A_SECOND
+  desc: unit
+  user: core
+  <source>
+    *: "Feet a second"
+  </source>
+  <dest>
+    *: "Стопе у секунди"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KNOTS
+  desc: unit
+  user: core
+  <source>
+    *: "Knots"
+  </source>
+  <dest>
+    *: "Чворови"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLISECONDS
+  desc: unit
+  user: core
+  <source>
+    *: "Milliseconds"
+  </source>
+  <dest>
+    *: "Милисекунде"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SECONDS
+  desc: unit
+  user: core
+  <source>
+    *: "Seconds"
+  </source>
+  <dest>
+    *: "Секунде"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MINUTES
+  desc: unit
+  user: core
+  <source>
+    *: "Minutes"
+  </source>
+  <dest>
+    *: "Минути"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HOURS
+  desc: unit
+  user: core
+  <source>
+    *: "Hours"
+  </source>
+  <dest>
+    *: "Сати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DAYS
+  desc: unit
+  user: core
+  <source>
+    *: "Days"
+  </source>
+  <dest>
+    *: "Дани"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WEEKS
+  desc: unit
+  user: core
+  <source>
+    *: "Weeks"
+  </source>
+  <dest>
+    *: "Недеље"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_YEARS
+  desc: unit
+  user: core
+  <source>
+    *: "Years"
+  </source>
+  <dest>
+    *: "Године"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BITS
+  desc: unit
+  user: core
+  <source>
+    *: "Bits"
+  </source>
+  <dest>
+    *: "Битови"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Bytes"
+  </source>
+  <dest>
+    *: "Бајтови"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilobytes"
+  </source>
+  <dest>
+    *: "Килобајти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MEGABYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Megabytes"
+  </source>
+  <dest>
+    *: "Мегабајти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GIGABYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Gigabytes"
+  </source>
+  <dest>
+    *: "Гигабајти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TERABYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Terabytes"
+  </source>
+  <dest>
+    *: "Терабајти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KIBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Kibibytes"
+  </source>
+  <dest>
+    *: "Кибибајти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MEBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Mebibytes"
+  </source>
+  <dest>
+    *: "Мебибајти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GIBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Gibibytes"
+  </source>
+  <dest>
+    *: "Гибибајти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TEBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Tebibytes"
+  </source>
+  <dest>
+    *: "Тебибајти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_JOULES
+  desc: unit
+  user: core
+  <source>
+    *: "Joules"
+  </source>
+  <dest>
+    *: "Џули"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOJOULES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilojoules"
+  </source>
+  <dest>
+    *: "Килоџули"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CALORIES
+  desc: unit
+  user: core
+  <source>
+    *: "Calories"
+  </source>
+  <dest>
+    *: "Калорије"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOCALORIES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilocalories"
+  </source>
+  <dest>
+    *: "Килокалорије"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WATT_HOURS
+  desc: unit
+  user: core
+  <source>
+    *: "Watt hours"
+  </source>
+  <dest>
+    *: "Ват-сати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOWATT_HOURS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilowatt hours"
+  </source>
+  <dest>
+    *: "Киловат-сати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BRITISH_THERMAL_UNITS
+  desc: unit
+  user: core
+  <source>
+    *: "British thermal units"
+  </source>
+  <dest>
+    *: "Брит. топл. јединице"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WATTS
+  desc: unit
+  user: core
+  <source>
+    *: "Watts"
+  </source>
+  <dest>
+    *: "Вати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOWATTS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilowatts"
+  </source>
+  <dest>
+    *: "Киловати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_METRIC_HORSEPOWER
+  desc: unit
+  user: core
+  <source>
+    *: "Metric horsepower"
+  </source>
+  <dest>
+    *: "Метричке КС"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HORSEPOWER
+  desc: unit
+  user: core
+  <source>
+    *: "Horsepower"
+  </source>
+  <dest>
+    *: "Коњске снаге"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PASCALS
+  desc: unit
+  user: core
+  <source>
+    *: "Pascals"
+  </source>
+  <dest>
+    *: "Паскали"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HECTOPASCALS
+  desc: unit
+  user: core
+  <source>
+    *: "Hectopascals"
+  </source>
+  <dest>
+    *: "Хектопаскали"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOPASCALS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilopascals"
+  </source>
+  <dest>
+    *: "Килопаскали"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BAR
+  desc: unit
+  user: core
+  <source>
+    *: "Bar"
+  </source>
+  <dest>
+    *: "Бари"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ATMOSPHERES
+  desc: unit
+  user: core
+  <source>
+    *: "Atmospheres"
+  </source>
+  <dest>
+    *: "Атмосфере"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_POUNDS_A_SQUARE_INCH
+  desc: unit
+  user: core
+  <source>
+    *: "Pounds a square inch"
+  </source>
+  <dest>
+    *: "Фунте по кв. инчу"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLIMETRES_OF_MERCURY
+  desc: unit
+  user: core
+  <source>
+    *: "Millimetres of mercury"
+  </source>
+  <dest>
+    *: "Милиметри живиног стуба"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LITRES_PER_100_KM
+  desc: unit
+  user: core
+  <source>
+    *: "Litres per 100 km"
+  </source>
+  <dest>
+    *: "Литри на 100 км"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOMETRES_A_LITRE
+  desc: unit
+  user: core
+  <source>
+    *: "Kilometres a litre"
+  </source>
+  <dest>
+    *: "Километри по литру"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_MILES_A_GALLON
+  desc: unit
+  user: core
+  <source>
+    *: "US miles a gallon"
+  </source>
+  <dest>
+    *: "Миље по амер. галону"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UK_MILES_A_GALLON
+  desc: unit
+  user: core
+  <source>
+    *: "UK miles a gallon"
+  </source>
+  <dest>
+    *: "Миље по брит. галону"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DEGREES
+  desc: unit
+  user: core
+  <source>
+    *: "Degrees"
+  </source>
+  <dest>
+    *: "Степени"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RADIANS
+  desc: unit
+  user: core
+  <source>
+    *: "Radians"
+  </source>
+  <dest>
+    *: "Радијани"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GRADIANS
+  desc: unit
+  user: core
+  <source>
+    *: "Gradians"
+  </source>
+  <dest>
+    *: "Градијани"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TURNS
+  desc: unit
+  user: core
+  <source>
+    *: "Turns"
+  </source>
+  <dest>
+    *: "Обртаји"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LENGTH
+  desc: kind of units
+  user: core
+  <source>
+    *: "Length"
+  </source>
+  <dest>
+    *: "Дужина"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MASS
+  desc: kind of units
+  user: core
+  <source>
+    *: "Mass"
+  </source>
+  <dest>
+    *: "Маса"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TEMPERATURE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Temperature"
+  </source>
+  <dest>
+    *: "Температура"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_AREA
+  desc: kind of units
+  user: core
+  <source>
+    *: "Area"
+  </source>
+  <dest>
+    *: "Површина"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_VOLUME
+  desc: kind of units
+  user: core
+  <source>
+    *: "Volume"
+  </source>
+  <dest>
+    *: "Запремина"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DATA
+  desc: kind of units
+  user: core
+  <source>
+    *: "Data"
+  </source>
+  <dest>
+    *: "Подаци"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ENERGY
+  desc: kind of units
+  user: core
+  <source>
+    *: "Energy"
+  </source>
+  <dest>
+    *: "Енергија"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_POWER
+  desc: kind of units
+  user: core
+  <source>
+    *: "Power"
+  </source>
+  <dest>
+    *: "Снага"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PRESSURE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Pressure"
+  </source>
+  <dest>
+    *: "Притисак"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUEL_USE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Fuel use"
+  </source>
+  <dest>
+    *: "Потрошња горива"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ANGLE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Angle"
+  </source>
+  <dest>
+    *: "Угао"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_TON
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US ton"
+  </source>
+  <dest>
+    *: "ам. т"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_CM
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq cm"
+  </source>
+  <dest>
+    *: "кв. цм"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_M
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq m"
+  </source>
+  <dest>
+    *: "кв. м"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_KM
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq km"
+  </source>
+  <dest>
+    *: "кв. км"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_IN
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq in"
+  </source>
+  <dest>
+    *: "кв. инч"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_FT
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq ft"
+  </source>
+  <dest>
+    *: "кв. ст."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_MI
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq mi"
+  </source>
+  <dest>
+    *: "кв. миља"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_CU_M
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "cu m"
+  </source>
+  <dest>
+    *: "куб. м"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_TSP
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "tsp"
+  </source>
+  <dest>
+    *: "каф. каш."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_TBSP
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "tbsp"
+  </source>
+  <dest>
+    *: "суп. каш."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_FL_OZ
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US fl oz"
+  </source>
+  <dest>
+    *: "ам. унц."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_CUP
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US cup"
+  </source>
+  <dest>
+    *: "ам. шоља"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_PT
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US pt"
+  </source>
+  <dest>
+    *: "ам. пт"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_GAL
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US gal"
+  </source>
+  <dest>
+    *: "ам. гал."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_UK_PT
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "UK pt"
+  </source>
+  <dest>
+    *: "брит. пт"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_UK_GAL
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "UK gal"
+  </source>
+  <dest>
+    *: "брит. гал."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_D
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "d"
+  </source>
+  <dest>
+    *: "д"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_WK
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "wk"
+  </source>
+  <dest>
+    *: "нед."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_YR
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "yr"
+  </source>
+  <dest>
+    *: "год."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_MPG
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US mpg"
+  </source>
+  <dest>
+    *: "миљ/гал ам."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_UK_MPG
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "UK mpg"
+  </source>
+  <dest>
+    *: "миљ/гал бр."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_DEG
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "deg"
+  </source>
+  <dest>
+    *: "степ."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_TURN
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "turn"
+  </source>
+  <dest>
+    *: "обрт."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

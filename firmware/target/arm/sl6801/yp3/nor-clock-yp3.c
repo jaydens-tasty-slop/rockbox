@@ -20,11 +20,22 @@
  * as found. */
 #define NOR_CLK_FIELDS      (CLK_SEL_2B_DIV_MASK | CLK_SEL_2B_SOURCE_MASK | \
                              CLK_SEL_2B_GATE)
+#if SL6801_CHIP == 6806
+/* The SL6806's boot loader leaves 0x301: /4 from source 0, the 24 MHz
+ * crystal (Y4-F-0033), so 6 MHz. Stock's 384/6 = 64 MHz (Y4-F-0147), with
+ * the controller's +0x00 = 0x41 set first: on the YP4 that read 400 MiB
+ * of XIP with no error (12/16). */
+#define NOR_CLK_COLD        (CLK_SEL_2B_DIV(4) | CLK_SEL_2B_GATE)
+#define NOR_CLOCK           (CLK_SEL_2B_DIV(6) | CLK_SEL_2B_SOURCE_PLL2 | \
+                             CLK_SEL_2B_GATE)
+extern void yp4_nor_control_64(void);
+#else
 /* Bootloader value 0x801: divisor field 8 (/9), source 0, gate on. What
  * source 0 is has not been established. */
 #define NOR_CLK_COLD        (CLK_SEL_2B_DIV(9) | CLK_SEL_2B_GATE)
 #define NOR_CLOCK           (CLK_SEL_2B_DIV(7) | CLK_SEL_2B_SOURCE_PLL2 | \
                              CLK_SEL_2B_GATE)
+#endif
 
 #define CLOCK_CODE \
     __attribute__((section(".yp3_hal_provider_extra"), noinline))
@@ -47,9 +58,22 @@ CLOCK_CODE void yp3_nor_clock_init(void)
     /* Expected state: IRQs masked, bootloader clock, controller enabled and
      * XIP mapped by crt0. Anything else: park rather than guess. */
     if (mask != 1u || (clock & NOR_CLK_FIELDS) != NOR_CLK_COLD ||
-        REG(SPI_NOR_BASE + SPI_NOR_CONTROL) != 1u ||
-        REG(SPI_NOR_BASE + SPI_NOR_XIP_MAP) != SPI_NOR_XIP_MAP_ON)
+        REG(SPI_NOR_BASE + SPI_NOR_CONTROL) != 1u)
         clock_refused();
+#if SL6801_CHIP == 6806
+    /* The stub keeps the boot loader's window or single-line reads when
+     * the faster ones fail: they stay on its clock (0x03 is not proven at
+     * this rate). */
+    if (REG(SPI_NOR_BASE + SPI_NOR_XIP_READ) != XIP_READ_QUAD ||
+        REG(SPI_NOR_BASE + SPI_NOR_XIP_MAP) != SPI_NOR_XIP_MAP_ON)
+        return;
+#else
+    if (REG(SPI_NOR_BASE + SPI_NOR_XIP_MAP) != SPI_NOR_XIP_MAP_ON)
+        clock_refused();
+#endif
+#if SL6801_CHIP == 6806
+    yp4_nor_control_64();
+#endif
     /* Only the NOR clock changes: the XIP read mode and mapping, flash
      * status (QE) and pads set up by crt0 stay as they are. */
     if ((yp3_nor_clock32_set((clock & ~NOR_CLK_FIELDS) | NOR_CLOCK) &

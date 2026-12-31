@@ -1,0 +1,726 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PITCH_NAME
+  desc: the app: header of its first screen and title of its menu. One line; if it is wider than 100 px, the header has PITCH_PITCH with a large font.
+  user: core
+  <source>
+    *: "Pitch and Speed"
+  </source>
+  <dest>
+    *: "음높이와 속도"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_PITCH
+  desc: how high the music sounds: name over a number, and title of a list. Short.
+  user: core
+  <source>
+    *: "Pitch"
+  </source>
+  <dest>
+    *: "음높이"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SPEED
+  desc: how fast the music plays: name over a number, and title of a list. Short.
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "속도"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SPEED_COSTS
+  desc: in place of PITCH_SPEED where there is room, when time stretch works; beside it stands '1.25x'. Up to 150 px on a player 240 px wide.
+  user: core
+  <source>
+    *: "Speed, more battery"
+  </source>
+  <dest>
+    *: "속도, 배터리 더 씀"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SEMITONES
+  desc: beside the name 'Pitch'; %s is a number such as +2 or -0.50. Up to 100 px.
+  user: core
+  <source>
+    *: "%s semitones"
+  </source>
+  <dest>
+    *: "%s 반음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SEMITONES_SHORT
+  desc: the same where there is little room. Short.
+  user: core
+  <source>
+    *: "%s st"
+  </source>
+  <dest>
+    *: "%s 반음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_AT_THE_LIMIT
+  desc: beside the name of a value: it can't go further. Short.
+  user: core
+  <source>
+    *: "At the limit"
+  </source>
+  <dest>
+    *: "한계"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_OCTAVE_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "Octave up"
+  </source>
+  <dest>
+    *: "한 옥타브 위"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_2_SEMITONES_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "2 semitones up"
+  </source>
+  <dest>
+    *: "반음 2개 위"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_1_SEMITONE_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "1 semitone up"
+  </source>
+  <dest>
+    *: "반음 1개 위"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_1_SEMITONE_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "1 semitone down"
+  </source>
+  <dest>
+    *: "반음 1개 아래"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_2_SEMITONES_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "2 semitones down"
+  </source>
+  <dest>
+    *: "반음 2개 아래"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_OCTAVE_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "Octave down"
+  </source>
+  <dest>
+    *: "한 옥타브 아래"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_ALLOW_STRETCH
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Turn on time stretch? It uses more battery."
+  </source>
+  <dest>
+    *: "타임스트레치를 켤까요? 배터리를 더 씁니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_MEMORY
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "메모리 부족"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NOW_APART
+  desc: a short notice at the bottom: speed and pitch are set apart now; may take two lines
+  user: core
+  <source>
+    *: "Apart: more battery use"
+  </source>
+  <dest>
+    *: "따로: 배터리를 더 씀"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NOW_TOGETHER
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Pitch follows speed"
+  </source>
+  <dest>
+    *: "음높이가 속도를 따름"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_APART
+  desc: button on small players: speed and pitch are set apart. Short.
+  user: core
+  <source>
+    *: "Apart"
+  </source>
+  <dest>
+    *: "따로"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_TOGETHER
+  desc: button on small players: the pitch follows the speed. Short.
+  user: core
+  <source>
+    *: "Together"
+  </source>
+  <dest>
+    *: "함께"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_A_B_REPEAT
+  desc: header and menu entry: a part of the song plays over and over; and a button, which says A-B if this doesn't fit. One line.
+  user: core
+  <source>
+    *: "A-B repeat"
+  </source>
+  <dest>
+    *: "A-B 반복"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_A_B_IS_ON
+  desc: the same button while a part is repeated. Up to 50 px.
+  user: core
+  <source>
+    *: "A-B is on"
+  </source>
+  <dest>
+    *: "A-B 켬"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LIST
+  desc: key hint: Select opens a list of values. Short.
+  user: core
+  <source>
+    *: "List"
+  </source>
+  <dest>
+    *: "목록"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LOCK
+  desc: key hint: put speed and pitch together. Short.
+  user: core
+  <source>
+    *: "Lock"
+  </source>
+  <dest>
+    *: "잠금"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_UNLOCK
+  desc: key hint: set speed and pitch apart. Short.
+  user: core
+  <source>
+    *: "Unlock"
+  </source>
+  <dest>
+    *: "풀기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_RESET
+  desc: key hint: speed and pitch back to normal. Short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "초기화"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HOLD
+  desc: key hint: Select is to be held. Short.
+  user: core
+  <source>
+    *: "Hold"
+  </source>
+  <dest>
+    *: "길게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET
+  desc: key hint: use this value. Short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "설정"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_IN_PERCENT
+  desc: menu entry. One line on a player 240 px wide.
+  user: core
+  <source>
+    *: "Show pitch in percent"
+  </source>
+  <dest>
+    *: "음높이를 퍼센트로 표시"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_IN_SEMITONES
+  desc: menu entry. One line on a player 240 px wide.
+  user: core
+  <source>
+    *: "Show pitch in semitones"
+  </source>
+  <dest>
+    *: "음높이를 반음으로 표시"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LARGE_STEPS
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Large steps"
+  </source>
+  <dest>
+    *: "큰 단계"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_FINE_STEPS
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Fine steps"
+  </source>
+  <dest>
+    *: "미세 단계"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HOLD_TO_NUDGE
+  desc: a short notice at the bottom: the button -2% or +2% was only pressed; may take two lines
+  user: core
+  <source>
+    *: "Hold it to nudge"
+  </source>
+  <dest>
+    *: "길게 눌러 살짝 밀기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_END
+  desc: after the letter B, in place of a time: the end of the song. Very short.
+  user: core
+  <source>
+    *: "end"
+  </source>
+  <dest>
+    *: "끝"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A_THEN_B
+  desc: under the song's bar where there is little room. One line.
+  user: core
+  <source>
+    *: "Set A, then B"
+  </source>
+  <dest>
+    *: "A, B 순서로 지정"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A_THEN_B_LONG
+  desc: the same with more room; two lines
+  user: core
+  <source>
+    *: "Set A, then B. It repeats until you leave."
+  </source>
+  <dest>
+    *: "A를 정한 뒤 B를 정하세요. 나갈 때까지 반복합니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A
+  desc: button: the part begins here. Up to 35 px.
+  user: core
+  <source>
+    *: "Set A"
+  </source>
+  <dest>
+    *: "A 지정"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_B
+  desc: button: the part ends here. Up to 35 px.
+  user: core
+  <source>
+    *: "Set B"
+  </source>
+  <dest>
+    *: "B 지정"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_CLEAR
+  desc: button and key hint: no part any more. Up to 35 px.
+  user: core
+  <source>
+    *: "Clear"
+  </source>
+  <dest>
+    *: "지움"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_PLAY_PAUSE
+  desc: key hint. One line.
+  user: core
+  <source>
+    *: "Play, pause"
+  </source>
+  <dest>
+    *: "재생, 일시 정지"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SKIP
+  desc: key hint: go 5 seconds back or on. One line.
+  user: core
+  <source>
+    *: "Skip"
+  </source>
+  <dest>
+    *: "건너뛰기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_MARK
+  desc: key hint: set the mark A or B to this moment. One line.
+  user: core
+  <source>
+    *: "Mark"
+  </source>
+  <dest>
+    *: "표시"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_MARK_OR_MOVE
+  desc: key hint: Select sets the mark anew, Up and Down move it. If it doesn't fit there is PITCH_SET_OR_MOVE.
+  user: core
+  <source>
+    *: "Mark, or Up/Down"
+  </source>
+  <dest>
+    *: "표시, 위/아래"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_OR_MOVE
+  desc: the same, shorter. One line.
+  user: core
+  <source>
+    *: "Set, Up/Down"
+  </source>
+  <dest>
+    *: "지정, 위/아래"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_SONG
+  desc: title of a message; several lines
+  user: core
+  <source>
+    *: "No song is playing"
+  </source>
+  <dest>
+    *: "재생 중인 노래 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_SONG_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Start one, then come back here."
+  </source>
+  <dest>
+    *: "노래를 재생한 뒤 다시 오세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_STRETCH_IS_ON
+  desc: a short notice before the app opens, for a shortcut; may take two lines
+  user: core
+  <source>
+    *: "Time stretch is on"
+  </source>
+  <dest>
+    *: "타임스트레치 켜짐"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_STRETCH_IS_OFF
+  desc: a short notice before the app opens, for a shortcut; may take two lines
+  user: core
+  <source>
+    *: "Time stretch is off"
+  </source>
+  <dest>
+    *: "타임스트레치 꺼짐"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_UNKNOWN_SWITCH
+  desc: a short notice: a shortcut has a letter that means nothing; may take two lines
+  user: core
+  <source>
+    *: "Unknown switch '%c'"
+  </source>
+  <dest>
+    *: "알 수 없는 스위치 ‘%c’"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HELP
+  desc: help; | starts a new paragraph; {1} is where PITCH_KEYS_HELP goes. 'Together' and 'Apart' are what the lock or a button says.
+  user: core
+  <source>
+    *: "Together, a faster song is also higher, as on a turntable. This costs nothing.|Apart, time stretch keeps the pitch when you change the speed. It works the processor harder: the battery lasts less long, and large files may stutter on small players.|{1}|A-B repeat plays a part of the song over and over, for as long as this app is open."
+  </source>
+  <dest>
+    *: "함께로 두면 턴테이블처럼 빠른 노래는 음도 높아집니다. 추가 부담은 없습니다.|따로로 두면 타임스트레치가 속도를 바꿔도 음높이를 유지합니다. 프로세서를 더 써서 배터리가 빨리 닳고, 작은 기기에서는 큰 파일이 끊길 수 있습니다.|{1}|A-B 반복은 이 앱이 열려 있는 동안 노래의 한 부분을 계속 재생합니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_KEYS_HELP
+  desc: the middle of the help; | starts a new paragraph
+  user: core
+  <source>
+    *: "Up and Down change the number with the frame. Select lists common values. Right goes on to the next thing, Left back, and out from the first.|Hold Select on -2% or +2% to bring the song in step with another."
+    touchscreen: "Drag a ruler, or tap - and +. Tap a number to choose from a list. The lock puts the two together or apart.|Hold -2% or +2% to bring the song in step with another.|The arrow that appears at the top sets all back to normal."
+  </source>
+  <dest>
+    *: "위아래는 테두리가 있는 숫자를 바꿉니다. 선택은 자주 쓰는 값 목록을 엽니다. 오른쪽은 다음 항목으로, 왼쪽은 뒤로 가며 첫 항목에서는 나갑니다.|-2%나 +2%에서 선택을 길게 눌러 다른 노래와 박자를 맞추세요."
+    touchscreen: "눈금을 끌거나 -와 +를 누르세요. 숫자를 누르면 목록에서 고릅니다. 자물쇠는 둘을 묶거나 풉니다.|-2%나 +2%를 길게 눌러 다른 노래와 박자를 맞추세요.|위에 나타나는 화살표는 모두 원래대로 돌립니다."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_ABOUT
+  desc: credits and licence; | starts a new paragraph
+  user: core
+  <source>
+    *: "Pitch and Speed is part of Rockbox, after its pitch screen by Bjorn Stenberg and others.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "음높이와 속도는 록박스의 일부이며, Bjorn Stenberg 등이 만든 음높이 화면을 바탕으로 합니다.|자유 소프트웨어: GNU General Public License, 버전 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

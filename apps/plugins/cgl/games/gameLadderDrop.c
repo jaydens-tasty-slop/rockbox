@@ -179,6 +179,14 @@ static bool *drawPanel(Panel *p) {
   return cl;
 }
 
+// The characters that the one drawn here touches. Kept in one place: a
+// Collision for every call in update() took 2.5 KB of stack.
+static bool *touched(char *ch, float x, float y) {
+  static Collision collision;
+  collision = character(ch, x, y);
+  return collision.isColliding.character;
+}
+
 static void update(void) {
   if (!ticks) {
     INIT_UNALIVED_ARRAY(panels);
@@ -283,7 +291,7 @@ static void update(void) {
     player.pos.x += player.vx * sqrt(difficulty) * 0.4;
     char pc[2] = {'a' + (int)(ticks / 30) % 2, '\0'};
     characterOptions.isMirrorX = player.vx < 0;
-    bool *c = character(pc, VEC_XY(player.pos)).isColliding.character;
+    bool *c = touched(pc, VEC_XY(player.pos));
     characterOptions.isMirrorX = false;
     if (c['h']) {
       play(EXPLOSION);
@@ -310,8 +318,7 @@ static void update(void) {
     } else {
       player.state = 0;
       color = TRANSPARENT;
-      bool *c =
-          character("a", player.pos.x, player.pos.y + 6).isColliding.character;
+      bool *c = touched("a", player.pos.x, player.pos.y + 6);
       if (!(c['e'] || c['f'])) {
         player.state = 4;
       }
@@ -320,14 +327,14 @@ static void update(void) {
     play(HIT);
     player.pos.y -= sqrt(difficulty) * 0.3;
     color = TRANSPARENT;
-    bool *c = character("c", VEC_XY(player.pos)).isColliding.character;
+    bool *c = touched("c", VEC_XY(player.pos));
     if (!c['e'] && c['f']) {
       player.state = 2;
     } else if (!c['e']) {
       float py = player.pos.y;
       while (c['e']) {
         py++;
-        c = character("c", player.pos.x, py).isColliding.character;
+        c = touched("c", player.pos.x, py);
       }
       player.pos.y = floorf(py) + fmodf(totalScr, 1);
       player.pos.x += player.vx * sqrt(difficulty) * 0.5;
@@ -340,13 +347,12 @@ static void update(void) {
     play(HIT);
     player.pos.y += sqrt(difficulty) * 0.4;
     color = TRANSPARENT;
-    bool *c =
-        character("c", player.pos.x, player.pos.y + 6).isColliding.character;
+    bool *c = touched("c", player.pos.x, player.pos.y + 6);
     if (!c['e'] && c['f']) {
       float py = player.pos.y + 6;
       while (c['f']) {
         py--;
-        c = character("c", player.pos.x, py).isColliding.character;
+        c = touched("c", player.pos.x, py);
       }
       player.pos.y = floorf(py) + fmodf(totalScr, 1);
       player.state = 3;
@@ -357,12 +363,12 @@ static void update(void) {
   } else {
     player.pos.y += sqrt(difficulty) * 0.5;
     color = TRANSPARENT;
-    bool *c = character("a", VEC_XY(player.pos)).isColliding.character;
+    bool *c = touched("a", VEC_XY(player.pos));
     if (c['e'] || c['f']) {
       float py = player.pos.y;
       while (!(c['e'] || c['f'])) {
         py--;
-        c = character("a", VEC_XY(player.pos)).isColliding.character;
+        c = touched("a", VEC_XY(player.pos));
       }
       player.pos.y = floorf(py - 1) + fmodf(totalScr, 1);
       player.state = 0;
@@ -381,7 +387,7 @@ static void update(void) {
     ASSIGN_ARRAY_ITEM(coins, i, Coin, c);
     SKIP_IS_NOT_ALIVE(c);
     c->pos.y += scr;
-    bool *cl = character("i", VEC_XY(c->pos)).isColliding.character;
+    bool *cl = touched("i", VEC_XY(c->pos));
     if (cl['a'] || cl['b']) {
       play(COIN);
       addScore(multiplier, VEC_XY(c->pos));

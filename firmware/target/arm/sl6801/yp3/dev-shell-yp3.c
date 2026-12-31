@@ -12,16 +12,16 @@
 #include "dir.h"
 #include "crc32.h"
 #include "core_alloc.h"
+#include "core_alloc_top.h"
 #include "pcm.h"
 #include "pcm-internal.h"
 #include "pcm_mixer.h"
 #include "powermgmt.h"
 #include "tuner.h"
-#include "fmradio_i2c.h"
 #include "dev-yp3.h"
 #include "pcm-yp3.h"
 #include "pmu-yp3.h"
-#include "capture-yp3.h"
+#include "dev-fm-yp3.h"
 #include "lcd-yp3.h"
 #ifdef HAVE_BLUETOOTH
 #include "bt-yp3.h"
@@ -29,6 +29,13 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+
+/* TODO(cleanup): the YP3-T28M's dev build is full. It goes without the
+ * profiler and `norscan stress` until something else makes room. */
+#ifndef YP3_VARIANT_T28M
+#define HAVE_PROFILER
+#define HAVE_NORSCAN
+#endif
 
 #define PROF_MAX_BYTES 4096     /* `prof` sample buffer, at most */
 
@@ -156,6 +163,7 @@ static void sdpush(void)
     }
 }
 
+#ifdef HAVE_NORSCAN
 /* dev `norscan stress`: XIP reads at another NOR clock. The switch, the
  * checksums and the switch back run from SRAM with IRQs masked, so a clock
  * the flash or controller can't take gives a wrong checksum instead of
@@ -209,6 +217,7 @@ static void norscan_stress(unsigned div, unsigned n)
             div, 384ul / div, n, bad, (unsigned long)n * NORSCAN_BLOCKS,
             bad_runs);
 }
+#endif
 
 static bool sh_pmu(char *arg)
 {
@@ -244,80 +253,6 @@ static bool sh_lcdrd(char *arg)
     return rc == 0;
 }
 
-static bool sh_fm(char *arg)
-{
-    /* fm KHZ: tune and unmute; fm off: sleep the tuner */
-    if (!strcmp(arg, "off")) {
-        yp3_capture_stop();
-        tuner_set(RADIO_MUTE, 1);
-        tuner_set(RADIO_SLEEP, 1);
-        return true;
-    }
-    tuner_set(RADIO_SLEEP, 0);
-    tuner_set(RADIO_FREQUENCY, atoi(arg) * 1000);
-    tuner_set(RADIO_MUTE, 0);
-    yp3_capture_start();
-    backlight_on();
-    sleep(HZ / 5);
-    dev_log("fm present=%d tuned=%d stereo=%d rssi=%d",
-            tuner_get(RADIO_PRESENT), tuner_get(RADIO_TUNED),
-            tuner_get(RADIO_STEREO), tuner_get(RADIO_RSSI));
-    return true;
-}
-
-static bool sh_fmregs(char *arg)
-{
-    /* RDA sequential read starts at 0x0A: STC/SF/ST/READCHAN, RSSI/FM_TRUE */
-    (void)arg;
-    unsigned char rx[4] = { 0 };
-    int r = fmradio_i2c_read(0x20, rx, 4);
-    unsigned a = rx[0] << 8 | rx[1], b = rx[2] << 8 | rx[3];
-    dev_log("fmregs r=%d 0A=%04x (stc=%u sf=%u st=%u chan=%u) 0B=%04x "
-            "(rssi=%u true=%u)",
-            r, a, a >> 14 & 1, a >> 13 & 1, a >> 10 & 1, a & 0x3ff, b,
-            b >> 9, b >> 8 & 1);
-    return true;
-}
-
-static bool sh_fmgain(char *arg)
-{
-    /* fmgain N: line-in (aux) gain code 0..31 for both channels */
-    yp3_capture_set_gain(atoi(arg), atoi(arg));
-    return true;
-}
-
-static bool sh_micgain(char *arg)
-{
-    /* micgain N: mic gain code 0..127 for the next captures */
-    yp3_capture_set_mic_gain(atoi(arg));
-    return true;
-}
-
-static bool sh_fmmon(char *arg)
-{
-    (void)arg;
-    int pl, pr, al, ar;
-    yp3_capture_levels(&pl, &pr, &al, &ar);
-    dev_log("capture periods=%lu consumed=%lu over=%lu under=%lu peak %d/%d "
-            "avg %d/%d",
-            yp3_capture_stats.periods, yp3_capture_stats.consumed,
-            yp3_capture_stats.overruns, yp3_capture_stats.underruns,
-            pl, pr, al, ar);
-    dev_log("mixer chan=%d pcm playing=%d dac periods=%lu",
-            (int)mixer_channel_status(PCM_MIXER_CHAN_PLAYBACK),
-            pcm_is_playing(), (unsigned long)yp3_pcm_completed_periods());
-    /* since the last fmmon */
-    unsigned long last = yp3_capture_stats.last_us;
-    dev_log("mixer gaps: longest %lu ms, %lu over two periods, last call "
-            "%lu ms ago",
-            yp3_capture_stats.gap_max_us / 1000, yp3_capture_stats.late,
-            last ? (*(volatile unsigned long *)SL6801_COUNTER_LO - last) /
-                   1000 : 0);
-    yp3_capture_stats.gap_max_us = 0;
-    yp3_capture_stats.late = 0;
-    return true;
-}
-
 #ifdef HAVE_BLUETOOTH
 static bool sh_bt(char *arg)
 {
@@ -335,6 +270,16 @@ static bool sh_vcore(char *arg)
     return true;
 }
 
+#if !defined(HAVE_PROFILER) || !defined(HAVE_NORSCAN)
+static bool sh_left_out(char *arg)
+{
+    (void)arg;
+    dev_log("not in this build");
+    return true;
+}
+#endif
+
+#ifdef HAVE_PROFILER
 static bool sh_prof(char *arg)
 {
     /* prof start [callers] [irq N [late [US]]]: sample PCs (and stack
@@ -393,6 +338,9 @@ static bool sh_prof(char *arg)
     }
     return true;
 }
+#else
+#define sh_prof sh_left_out
+#endif
 
 static bool sh_watch(char *arg)
 {
@@ -429,6 +377,7 @@ static bool sh_load(char *arg)
     return true;
 }
 
+#ifdef HAVE_NORSCAN
 static bool sh_norscan(char *arg)
 {
     if (strncmp(arg, "stress ", 7))
@@ -441,9 +390,12 @@ static bool sh_norscan(char *arg)
     norscan_stress(div, n ? atoi(n) : 100);
     return true;
 }
+#else
+#define sh_norscan sh_left_out
+#endif
 
+#ifdef HAVE_PROFILER
 static int profat_seconds;   /* config prof= */
-static long profat_stack[DEFAULT_STACK_SIZE / sizeof(long)];
 
 static void profat_thread(void)
 {
@@ -461,36 +413,42 @@ static void profat_thread(void)
     }
     thread_exit();
 }
+#endif
 
 void dev_target_boot(void)
 {
-    char v[16];
     sdpush();
+#ifdef HAVE_PROFILER
+    char v[16];
     if (dev_config("prof", v, sizeof v)) {
         profat_seconds = atoi(v);
-        create_thread(profat_thread, profat_stack, sizeof profat_stack, 0,
-                      "yp3 prof" IF_PRIO(, PRIORITY_USER_INTERFACE)
-                      IF_COP(, CPU));
+        int h = core_alloc_top(DEFAULT_STACK_SIZE);     /* its stack, kept */
+        if (h > 0)
+            create_thread(profat_thread, core_get_data_pinned(h),
+                          DEFAULT_STACK_SIZE, 0,
+                          "yp3 prof" IF_PRIO(, PRIORITY_USER_INTERFACE)
+                          IF_COP(, CPU));
     }
+#endif
 }
 
 static const struct dev_cmd cmds[] = {
-    { "pmu",       sh_pmu,        "pmu IDX [VAL]" },
-    { "lcdrd",     sh_lcdrd,      "lcdrd CMD [BYTES]" },
-    { "fm",        sh_fm,         "fm KHZ|off" },
-    { "fmregs",    sh_fmregs,     "fmregs" },
-    { "fmgain",    sh_fmgain,     "fmgain N" },
-    { "micgain",   sh_micgain,    NULL },
-    { "fmmon",     sh_fmmon,      "fmmon" },
+    { "pmu",       sh_pmu,        DEV_USAGE("pmu IDX [VAL]") },
+    { "lcdrd",     sh_lcdrd,      DEV_USAGE("lcdrd CMD [BYTES]") },
+    { "fm",        yp3_dev_fm,         DEV_USAGE("fm KHZ|off") },
+    { "fmregs",    yp3_dev_fmregs,     DEV_USAGE("fmregs") },
+    { "fmgain",    yp3_dev_fmgain,     DEV_USAGE("fmgain N") },
+    { "micgain",   yp3_dev_micgain,    NULL },
+    { "fmmon",     yp3_dev_fmmon,      DEV_USAGE("fmmon") },
 #ifdef HAVE_BLUETOOTH
-    { "bt",        sh_bt,         "bt rf|sbc|ctrl|hci ..." },
+    { "bt",        sh_bt,         DEV_USAGE("bt rf|sbc|ctrl|hci ...") },
 #endif
-    { "vcore",     sh_vcore,      "vcore [MV64 [MV192]]" },
-    { "prof",      sh_prof,       "prof start [callers]|dump" },
-    { "watch",     sh_watch,      "watch [HEXADDR|sp SLOT]" },
-    { "amp",       sh_amp,        "amp 0|1" },
-    { "load",      sh_load,       "load [S]" },
-    { "norscan",   sh_norscan,    "norscan stress DIV [N]" },
+    { "vcore",     sh_vcore,      DEV_USAGE("vcore [MV64 [MV192]]") },
+    { "prof",      sh_prof,       DEV_USAGE("prof start [callers]|dump") },
+    { "watch",     sh_watch,      DEV_USAGE("watch [HEXADDR|sp SLOT]") },
+    { "amp",       sh_amp,        DEV_USAGE("amp 0|1") },
+    { "load",      sh_load,       DEV_USAGE("load [S]") },
+    { "norscan",   sh_norscan,    DEV_USAGE("norscan stress DIV [N]") },
 };
 
 const struct dev_cmd *dev_target_cmd(size_t i)

@@ -14,9 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Whack-a-mole: smash every mole that pops up, but spare the bad "
     "ones, for the highest score.", "",
-    "D-pad: move the hammer. Select: smash. The start menu has PLAY, "
-    "SOUND and INFO.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "D-pad: move the hammer. "
+    AB_HELP("Select: smash. ", "A: smash. ")
+    "The start menu has PLAY, SOUND and INFO.", "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -15,10 +15,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Run through the shadows: jump the obstacles and duck under the "
     "birds for as long as you can.", "",
-    "Select: jump (B); confirms in menus.", "",
-    "Left or Select + Down: duck.", "",
+    AB_HELP("Select: jump (B); confirms in menus.", "B: jump; confirms in menus."), "",
+    AB_HELP("Left or Select + Down: duck.", "Left or A: duck."), "",
     "Right or Down: pause the game.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -1,5 +1,6 @@
 /* Rockbox game description for Randocity. Select = B (accelerate), Select+Down = A (brake), Select+Right = Down+A (pause). */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 static const struct ab_rule keys[] = {
     {AB_P_SELECT | AB_P_RIGHT, AB_B_A | AB_B_DOWN},
@@ -16,10 +17,11 @@ static const char *const help[] = {
     "Ride a motorbike through a huge random city: free play, race to "
     "the edge, or crazy courier.", "",
     "Left/Right: turn.", "",
-    "Select: accelerate (B, press repeatedly).", "",
-    "Select + Down: brake (A).", "",
-    "Select + Right: pause (Down+A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: accelerate (B, press repeatedly).", "B: accelerate (press repeatedly)."), "",
+    AB_HELP("Select + Down: brake (A).", "A: brake."), "",
+    AB_HELP(AB_KEYS_TEXT("Select + Right: pause (Down+A).", "Down + Menu: pause."),
+            "A + Down: pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 
@@ -37,5 +39,6 @@ static const char *const credits[] = {
 extern "C" const struct ab_game ab_game = {
     "randocity", "Randocity", help, credits, keys,
     AB_P_SELECT | AB_P_UP, 500, 0, 0, 0, NULL, 0,
-    "Sel=gas  Sel+Down=brake|Sel+Right=pause|Hold Sel+Up=menu"
+    "Sel=gas  Sel+Down=brake|" AB_KEYS_TEXT("Sel+Right=pause",
+                 "Down+Menu=pause") "|Hold Sel+Up=menu"
 };

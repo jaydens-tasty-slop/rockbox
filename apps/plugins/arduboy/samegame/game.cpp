@@ -299,7 +299,7 @@ static void checkLinkedObjects(void)
 
 static void checkLinkedObjectsInColumn(int8_t x, int8_t y1, int8_t y2)
 {
-    if (x < 0 || x > FIELD_W) return;
+    if (x < 0 || x >= FIELD_W) return;
     while (y1 >= 0 && !getLinkedFlag(x, y1) && getField(x, y1) == linkedTarget) y1--;
     y1++;
     while (y1 < y2) {

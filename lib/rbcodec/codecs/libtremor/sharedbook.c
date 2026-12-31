@@ -143,6 +143,12 @@ static BOOK_INIT_ATTR ogg_uint32_t *_make_words(book_length_t *l,long n,long spa
       }
   }
 
+#ifdef HAVE_QUICK_VORBIS_OPEN
+  /* vorbis_book_init_decode(), the only caller, wants them from the top bit */
+  for(i=0,count=0;i<n;i++)
+    if(l[i])
+      r[count++]<<=32-l[i];
+#else
   /* bitreverse the words because our bitwise packer/unpacker is LSb
      endian */
   for(i=0,count=0;i<n;i++){
@@ -158,6 +164,7 @@ static BOOK_INIT_ATTR ogg_uint32_t *_make_words(book_length_t *l,long n,long spa
     }else
       r[count++]=temp;
   }
+#endif
 
   return(r);
 }
@@ -198,6 +205,103 @@ long _book_maptype1_quantvals(const static_codebook *b){
    generated algorithmically (each column of the vector counts through
    the values in the quant vector). in map type 2, all the values came
    in in an explicit list.  Both value lists must be unpacked */
+
+#ifdef HAVE_QUICK_VORBIS_OPEN
+/* map type 1 without q_sequencep, as nearly all books are: a value depends only
+   on its place in the quant vector, so each of those few is worked out once.
+   The same numbers as _book_unquantize()'s, without its second array */
+static BOOK_INIT_ATTR ogg_int32_t *_book_unquantize_lattice(
+                                     const static_codebook *b,int n,
+                                     const int *sortindex,int *maxpoint){
+  int quantvals=_book_maptype1_quantvals(b);
+  int minpoint,delpoint;
+  ogg_int32_t mindel=_float32_unpack(b->q_min,&minpoint);
+  ogg_int32_t delta=_float32_unpack(b->q_delta,&delpoint);
+  ogg_int32_t *r=(ogg_int32_t *)_ogg_calloc(n*b->dim,sizeof(*r));
+  ogg_int32_t *vals=(ogg_int32_t *)_ogg_calloc(quantvals*2,sizeof(*vals));
+  ogg_int32_t *points=vals+quantvals;
+  int top=minpoint;
+  long i,j,k,count=0;
+
+  for(i=0;i<quantvals;i++){
+    ogg_int32_t point=0;
+    ogg_int32_t val=VFLOAT_MULTI(delta,delpoint,abs(b->quantlist[i]),&point);
+
+    vals[i]=VFLOAT_ADD(mindel,minpoint,val,point,&point);
+    points[i]=point;
+    if(top<point)top=point;
+  }
+
+  /* the largest point counts only if a used entry has it */
+  *maxpoint=minpoint;
+  for(j=0;j<b->entries && *maxpoint<top;j++)
+    if(b->lengthlist[j]){
+      long rest=j;
+      for(k=0;k<b->dim;k++){
+        int point=points[rest%quantvals];
+        if(*maxpoint<point)*maxpoint=point;
+        rest/=quantvals;
+      }
+    }
+
+  for(i=0;i<quantvals;i++)
+    if(points[i]<*maxpoint)
+      vals[i]>>=*maxpoint-points[i];
+
+  for(j=0;j<b->entries;j++)
+    if(b->lengthlist[j]){
+      ogg_int32_t *to=r+sortindex[count++]*b->dim;
+      long rest=j;
+      for(k=0;k<b->dim;k++){
+        to[k]=vals[rest%quantvals];
+        rest/=quantvals;
+      }
+    }
+
+  _ogg_free(vals);
+  return(r);
+}
+
+/* Where each of the n codewords comes in their order: for each length they are
+   in order already (_make_words() takes the lowest free node), so the lengths'
+   rows are merged */
+static BOOK_INIT_ATTR void _sort_words(const static_codebook *s,
+                                       const ogg_uint32_t *codes,int n,
+                                       int *row,int *sortindex){
+  int next[33],end[33],lengths[32];
+  int i,j,count=0,used=0;
+
+  memset(end,0,sizeof(end));
+  for(i=0;i<s->entries;i++)
+    if(s->lengthlist[i]>0)
+      end[(int)s->lengthlist[i]]++;
+  for(i=1,j=0;i<33;i++){
+    next[i]=j;
+    if(end[i])lengths[used++]=i;
+    j+=end[i];
+    end[i]=next[i];
+  }
+  for(i=0;i<s->entries;i++)
+    if(s->lengthlist[i]>0)
+      row[end[(int)s->lengthlist[i]]++]=count++;
+
+  for(i=0;i<n;i++){
+    int best=0;
+    ogg_uint32_t code=codes[row[next[lengths[0]]]];
+
+    for(j=1;j<used;j++){
+      ogg_uint32_t other=codes[row[next[lengths[j]]]];
+      if(other<code){
+        code=other;
+        best=j;
+      }
+    }
+    j=lengths[best];
+    sortindex[row[next[j]++]]=i;
+    if(next[j]==end[j])lengths[best]=lengths[--used];
+  }
+}
+#endif
 
 static BOOK_INIT_ATTR ogg_int32_t *_book_unquantize(const static_codebook *b,int n,
                                      int *sparsemap,int *maxpoint){
@@ -330,10 +434,12 @@ static ogg_uint32_t bitreverse(ogg_uint32_t x){
   return((x>> 1)&0x55555555UL) | ((x<< 1)&0xaaaaaaaaUL);
 }
 
+#ifndef HAVE_QUICK_VORBIS_OPEN
 static int sort32a(const void *a,const void *b){
   return (**(ogg_uint32_t **)a>**(ogg_uint32_t **)b)-
     (**(ogg_uint32_t **)a<**(ogg_uint32_t **)b);
 }
+#endif
 
 /* decode codebook arrangement is more heavily optimized than encode */
 int BOOK_INIT_ATTR vorbis_book_init_decode(codebook *c,const static_codebook *s){
@@ -363,7 +469,11 @@ int BOOK_INIT_ATTR vorbis_book_init_decode(codebook *c,const static_codebook *s)
     
     /* perform sort */
     ogg_uint32_t *codes=_make_words(s->lengthlist,s->entries,c->used_entries);
+#ifdef HAVE_QUICK_VORBIS_OPEN
+    int *codep=(int *)_ogg_malloc(sizeof(*codep)*n);
+#else
     ogg_uint32_t **codep=(ogg_uint32_t **)_ogg_malloc(sizeof(*codep)*n);
+#endif
     
     if(codes==NULL||codep==NULL){
         _ogg_free(codep);
@@ -371,6 +481,11 @@ int BOOK_INIT_ATTR vorbis_book_init_decode(codebook *c,const static_codebook *s)
         goto err_out;
     }
 
+#ifdef HAVE_QUICK_VORBIS_OPEN
+    sortindex=(int *)_ogg_malloc(n*sizeof(*sortindex));
+    c->codelist=(ogg_uint32_t *)_ogg_malloc(n*sizeof(*c->codelist));
+    _sort_words(s,codes,n,codep,sortindex);
+#else
     for(i=0;i<n;i++){
       codes[i]=bitreverse(codes[i]);
       codep[i]=codes+i;
@@ -385,6 +500,7 @@ int BOOK_INIT_ATTR vorbis_book_init_decode(codebook *c,const static_codebook *s)
       int position=codep[i]-codes;
       sortindex[position]=i;
     }
+#endif
 
     for(i=0;i<n;i++)
       c->codelist[sortindex[i]]=codes[i];
@@ -393,6 +509,11 @@ int BOOK_INIT_ATTR vorbis_book_init_decode(codebook *c,const static_codebook *s)
     
     
     
+#ifdef HAVE_QUICK_VORBIS_OPEN
+    if(s->maptype==1 && !s->q_sequencep && s->dim>0)
+      c->valuelist=_book_unquantize_lattice(s,n,sortindex,&c->binarypoint);
+    else
+#endif
     c->valuelist=_book_unquantize(s,n,sortindex,&c->binarypoint);
 #ifdef TREMOR_LOWMEM
     if(s->entries>65535)goto err_out;

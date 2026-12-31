@@ -14,9 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Fly the trench and shoot the TIE fighters before they hit you.", "",
     "Directions: move the crosshair.", "",
-    "Select: fire (B); advances the screens.", "",
-    "Select + Down: pause the game (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire (B); advances the screens.", "B: fire; advances the screens."), "",
+    AB_HELP("Select + Down: pause the game (A).", "A: pause the game."), "",
+    AB_HELP_MENU,
     NULL
 };
 

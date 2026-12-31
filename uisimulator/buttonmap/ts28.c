@@ -30,6 +30,19 @@ int key_to_button(int keyboard_button)
         case SDLK_p:
         case SDLK_END:
             return BUTTON_POWER;
+#ifdef HAVE_PAD_BUTTONS
+        /* a game controller's */
+        case SDLK_F6:
+            return BUTTON_PAD_UP;
+        case SDLK_F7:
+            return BUTTON_PAD_DOWN;
+        case SDLK_F8:
+            return BUTTON_PAD_LEFT;
+        case SDLK_F9:
+            return BUTTON_PAD_RIGHT;
+        case SDLK_F10:
+            return BUTTON_PAD_A;
+#endif
         default:
             return BUTTON_NONE;
     }

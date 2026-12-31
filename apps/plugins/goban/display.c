@@ -23,6 +23,7 @@
 #include "display.h"
 #include "game.h"
 #include "sgf.h"
+#include "touch.h"
 
 /* for xlcd_filltriangle */
 #include "lib/xlcd.h"
@@ -424,6 +425,9 @@ draw_screen_display (void)
     draw_all_marks ();
 
     draw_footer ();
+#ifdef GBN_TOUCH
+    draw_touch_keys ();
+#endif
     rb->lcd_update ();
 
 #if LCD_DEPTH > 1
@@ -535,7 +539,7 @@ draw_footer (void)
 
     rb->lcd_getstringsize (captures_buffer, &size_x, &size_y);
 #if defined(GBN_TALL_SCREEN)
-    rb->lcd_putsxy (size_y + 2, LCD_HEIGHT - size_y, captures_buffer);
+    rb->lcd_putsxy (size_y + 2, FOOTER_BOTTOM - size_y, captures_buffer);
 #else
     vert_string_size (captures_buffer, &vert_x, &vert_y);
     if (board_pixel_width + size_x <= LCD_WIDTH)
@@ -555,12 +559,12 @@ draw_footer (void)
 
 #if defined(GBN_TALL_SCREEN)
     draw_circle (size_y / 2,
-                 LCD_HEIGHT - (size_y / 2), (size_y - 1) / 2, true);
+                 FOOTER_BOTTOM - (size_y / 2), (size_y - 1) / 2, true);
 
 #if LCD_DEPTH == 1
     rb->lcd_set_drawmode (DRMODE_SOLID + DRMODE_INVERSEVID);
     draw_circle (size_y / 2,
-                 LCD_HEIGHT - (size_y / 2), (size_y - 1) / 2, false);
+                 FOOTER_BOTTOM - (size_y / 2), (size_y - 1) / 2, false);
 #endif /* LCD_DEPTH */
 
 #else /* !GBN_TALL_SCREEN */
@@ -585,10 +589,10 @@ draw_footer (void)
     rb->lcd_getstringsize (captures_buffer, &size_x, &size_y);
 #if defined(GBN_TALL_SCREEN)
     rb->lcd_putsxy (LCD_WIDTH - (size_y + 1) - size_x,
-                    LCD_HEIGHT - size_y, captures_buffer);
+                    FOOTER_BOTTOM - size_y, captures_buffer);
 
     draw_circle (LCD_WIDTH - (size_y / 2),
-                 LCD_HEIGHT - (size_y / 2), (size_y - 1) / 2, true);
+                 FOOTER_BOTTOM - (size_y / 2), (size_y - 1) / 2, true);
 #else
     vert_string_size (captures_buffer, &vert_x, &vert_y);
     if (board_pixel_width + size_x <= LCD_WIDTH)
@@ -635,12 +639,12 @@ draw_footer (void)
     rb->lcd_getstringsize (captures_buffer, &size_x, &size_y);
 #if defined(GBN_TALL_SCREEN)
     rb->lcd_putsxy ((LCD_WIDTH - size_x) / 2,
-                    LCD_HEIGHT - size_y, captures_buffer);
+                    FOOTER_BOTTOM - size_y, captures_buffer);
 #else
     if (board_pixel_width + size_x <= LCD_WIDTH)
     {
         rb->lcd_putsxy (LCD_WIDTH - size_x - 1,
-                        (LCD_HEIGHT - size_y) / 2, captures_buffer);
+                        (FOOTER_BOTTOM - size_y) / 2, captures_buffer);
     }
     else
     {
@@ -671,6 +675,21 @@ pixel_y (unsigned short pos)
 {
     return board_y + (J (pos) - min_y_int) * intersection_size;
 }
+
+#ifdef GBN_TOUCH
+unsigned short
+pos_at_pixel (int x, int y)
+{
+    x -= pixel_x (POS (MIN_X, MIN_Y));
+    y -= pixel_y (POS (MIN_X, MIN_Y));
+    if (x < 0 || x >= (int) ((MAX_X - MIN_X) * intersection_size) ||
+        y < 0 || y >= (int) ((MAX_Y - MIN_Y) * intersection_size))
+    {
+        return INVALID_POS;
+    }
+    return POS (MIN_X + x / intersection_size, MIN_Y + y / intersection_size);
+}
+#endif
 
 
 

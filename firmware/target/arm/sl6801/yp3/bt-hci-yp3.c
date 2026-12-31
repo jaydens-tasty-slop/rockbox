@@ -46,8 +46,8 @@
 #define ID_ACL_RX           0xe47d   /* received ACL data to the host */
 #define ID_ACL_TX           0xe426   /* ACL data to a link task */
 
-/* Glue command env (ROM BSS 0x803c28). */
-#define GLUE_CMD_ENV        0x00803c28
+/* Glue command env (ROM BSS 0x803c28; bt-yp3.h maps it). */
+#define GLUE_CMD_ENV        BT_RAM_Z(0x00803c28)
 #define GLUE_CMD_CREDIT     (GLUE_CMD_ENV + 0x07)  /* HCI command credits */
 
 /* HCI event codes and status. */
@@ -762,9 +762,10 @@ void bt_hci_task_desc_init(void)
     bt_ke_state_set(BT_KE_TASK_HCI, 0);
 }
 
-/* Hook slots 0x803bbc..0x803bd8: the controller's HCI command-interface
- * callbacks. The shim builds kernel messages itself, so these are not on
- * its path; install a stub that logs any call. */
+/* Hook slots 0x803bbc..0x803bd8 (SL6801 addresses, mapped when written):
+ * the controller's HCI command-interface callbacks. The shim builds kernel
+ * messages itself, so these are not on its path; install a stub that logs
+ * any call. */
 static int hci_cmd_hook_stub(uint16_t id, void *param, uint16_t d, uint16_t s)
 {
     (void)id; (void)param; (void)d; (void)s;   /* id unused without YP3_DEV */
@@ -779,7 +780,7 @@ void bt_hci_install_cmd_hooks(void)
         0x00803bcc, 0x00803bd0, 0x00803bd4, 0x00803bd8,
     };
     for (unsigned i = 0; i < ARRAYLEN(slots); i++)
-        *(volatile uint32_t *)(uintptr_t)slots[i] =
+        *(volatile uint32_t *)(uintptr_t)BT_RAM_Z(slots[i]) =
             (uint32_t)(uintptr_t)hci_cmd_hook_stub;
 }
 

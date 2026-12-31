@@ -31,7 +31,8 @@ CS = {{
 static int charactersCount = 3;
 
 static Options options = {
-    .viewSizeX = 100, .viewSizeY = 100, .soundSeed = 9, .isDarkColor = true};
+    .viewSizeX = 100, .viewSizeY = 100, .soundSeed = 9, .isDarkColor = true,
+    .usesDirections = true};
 
 typedef struct _Line {
   Vector from;

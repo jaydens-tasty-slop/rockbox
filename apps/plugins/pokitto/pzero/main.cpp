@@ -145,7 +145,8 @@ int main () {
         // Read and verify track
         char trackName[TrackImporter::maxTrackOrAuthorNameLen+2] = "Pokitto";
         char authorName[TrackImporter::maxTrackOrAuthorNameLen+2] = "Hanski";
-        char myTrack2[TrackImporter::mapTotalSizeinFile] = {0};
+        static char myTrack2[TrackImporter::mapTotalSizeinFile]; // not on the small stack
+        memset(myTrack2, 0, sizeof(myTrack2));
         bool isTrackOk = TrackImporter::ReadFromROMAndValidateTrack(
             /*OUT*/myTrack2, /*OUT*/trackName, /*OUT*/authorName );
 

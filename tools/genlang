@@ -505,12 +505,29 @@ if($prefix) {
    }
    my $idhash = sprintf("%08x", crc32_zlib($idtext));
 
+   # and that of all core ID names alone, voice-only ones too: a voice file
+   # has it at its end (tools/voice_ids.py)
+   my $voicehash = "";
+   if ($target =~ /:spoken_words(:|$)/) {
+       my $names = "";
+       for my $n (0 .. $idcount[$users{"core"}]-1,
+                  0x8001 .. $voiceid[$users{"core"}]-1) {
+           $names .= "$idnum[$users{\"core\"}][$n]\n";
+       }
+       $voicehash = sprintf("\n\n/* The same of the IDs a voice file has to have"
+                            . " */\n#define VOICE_ID_HASH 0x%08x",
+                            crc32_zlib($names));
+   }
+
    # get header file name
    $headername = "$prefix/lang.h";
    $headername =~ s/(.*\/)*//;
 
     print HFILE_CORE <<MOO
 /* This file was automatically generated using genlang */
+#ifndef __CONFIG_H__ /* it says what language_strings is */
+#error "include config.h before lang.h"
+#endif
 /*
  * The str() macro/functions is how to access strings that might be
  * translated. Use it like str(MACRO) and expect a string to be
@@ -520,7 +537,7 @@ if($prefix) {
 
 /* CRC-32 of the target string and the ordered string IDs: a language
  * compiled for another build (other IDs) doesn't match it */
-#define LANG_ID_HASH 0x$idhash
+#define LANG_ID_HASH 0x$idhash$voicehash
 
 #if defined(HAVE_FLASH_LANGUAGE)
 #ifndef PLUGIN /* plugins read the pointer through the plugin API */

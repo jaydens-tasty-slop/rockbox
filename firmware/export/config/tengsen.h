@@ -12,6 +12,7 @@
  * misleading. A fact for one player is not a fact for the other unless it
  * says so.
  */
+#include "ourplayers.h"
 #ifndef BOOTFILE_EXT
 #error "a Tengsen player's config sets its own settings before tengsen.h"
 #endif
@@ -24,12 +25,16 @@
 #define HAVE_ADJUSTABLE_CPU_FREQ
 #define CPUFREQ_NORMAL  96000000
 #define CPUFREQ_MAX    128000000
-#define HAVE_GPL3_COMPATIBLE_LIBC /* libc parts whose licence combines with GPLv3 plugins */
 #define CPUFREQ_DEFAULT CPUFREQ_NORMAL
 
 /* A colour panel on the SoC's LCD controller (lcd-tengsen.c); it sleeps a
  * while after the backlight goes off (setting "Sleep (after backlight off)") */
 #define CONFIG_LCD      LCD_TENGSEN
+#ifndef SIMULATOR
+/* An LCD update yields until the panel has it: the scroll thread pushes its
+ * line only after restoring the UI thread's viewport (lcd-scroll.c) */
+#define HAVE_LCD_UPDATE_SLEEPS
+#endif
 #define HAVE_LCD_ENABLE
 #define HAVE_LCD_SLEEP
 #define HAVE_LCD_SLEEP_SETTING
@@ -37,8 +42,6 @@
 #define LCD_PIXELFORMAT RGB565
 #define HAVE_LCD_COLOR
 #define HAVE_LCD_BITMAP
-/* Boot logo: this note under it, in red (apps/main.c) */
-#define BOOT_LOGO_NOTE "Unofficial Build"
 
 /* The backlight on a PWM pin (backlight-lark.c, PIN_BACKLIGHT) */
 #define HAVE_BACKLIGHT
@@ -73,12 +76,16 @@
  * is the DC5V input, so a charger and a host look the same until the host's
  * first request. USB_PRODUCT_ID is the player's. */
 #define HAVE_USBSTACK
+#define USB_RELEASE_BEFORE_MOUNT    /* sd-lark.c: a card that was out */
 #define USB_HAS_BULK
 #define USB_NUM_ENDPOINTS 5
 #define USB_DEVBSS_ATTR __attribute__((aligned(32)))
 #define USB_VENDOR_ID  0x1209   /* pid.codes test ID */
 #define HAVE_USB_POWER          /* "USB mode": mass storage or charge only */
 #define USB_DETECT_BY_REQUEST
+#ifndef SIMULATOR
+#define HAVE_USB_AFTER_PLUGIN   /* a plugin that holds the heap leaves first */
+#endif
 
 /* Bluetooth (ts17.h, ts28.h): the controller completes Write_Scan_Enable
  * as a link goes down, or as it starts, and can still drop the page scan;
@@ -88,6 +95,8 @@
 /* The on/off key held: power-off, also while charging */
 #define HAVE_SW_POWEROFF
 #define HAVE_POWEROFF_WHILE_CHARGING
+/* and timed in the tick, so that a stuck UI can't stop it (button.c) */
+#define HAVE_POWEROFF_HOLD_TIMED
 
 #define HAVE_SEMAPHORE_OBJECTS
 #define INCLUDE_TIMEOUT_API
@@ -98,26 +107,34 @@
 #define CODEC_SIZE         0x80000
 #define PLUGIN_BUFFER_SIZE 0x80000
 /* The MPEG player's libmpeg2 share (mpegplayer.h): its chunk buffer
- * (mpeg2dec_config.h) and three frames up to 320x240; the disk buffer gets
- * the rest. Here, not on CONFIG_CPU, so the simulator, whose heap is the
+ * (mpeg2dec_config.h, 64 KB) and three frames up to 352x288; the disk buffer
+ * gets the rest. Here, not on CONFIG_CPU, so the simulator, whose heap is the
  * player's, runs out where the player does. */
-#define LIBMPEG2_ALLOC_SIZE (768*1024)
+#define LIBMPEG2_ALLOC_SIZE (576*1024)
 /* The PCM ring: about a second, as upstream's players up to 2 MiB have, not
  * the three seconds (526 KB) MEMORYSIZE 4 gives. The heap holds ~1.26 MB:
  * a 240x320 theme's fonts and images (~815 KB) left less than the ring, and
  * the next play panicked (EOM in audio_reset_buffer_noalloc). */
 #define TARGET_PCM_BUFFER_SIZE (22 * 8192)
-/* buffering.c: a song is only added where the bytes that align its data fit too.
- * With less room its data began behind the first handle's start, and the file
- * was read over every song in the buffer */
-#define BUFFERING_RESERVES_ALIGN_PAD
 /* MAD's largest decode frame is over 7 KiB, before its callers: the
  * default 9 KiB left ~1.3 KiB at a pcmbuf wait (the YP3 has 12 too). */
 #define TARGET_CODEC_STACK_SIZE (12 * 1024)
+/* The 11 files that MEMORYSIZE 4 gives are all in use with a song and a theme
+ * of several fonts. An app keeps files open too (Covers two), and then no song
+ * could start. Every open file and directory holds a buffer of the disk cache,
+ * and the FAT code needs ~10 more at once. */
+#define MAX_OPEN_FILES     16
+#define MAX_OPEN_DIRS      12
+#define DC_NUM_ENTRIES     (MAX_OPEN_FILES + MAX_OPEN_DIRS + 10)
+#define DC_MAP_NUM_ENTRIES 128
 
 #define HAVE_TAGCACHE
-#define HAVE_EXACT_MODULE_API   /* codecs/plugins must match the core's build */
-#define MIXER_IDLE_RESTART      /* pcm_mixer.c: no stall when the idle silence runs out */
+/* No dircache or RAM database to lend the commit a buffer: Initialize Now
+ * and Update Now stop playback and commit from the free RAM (tagcache.h),
+ * not at the next boot */
+#define TAGCACHE_BUILD_NOW
+#define HAVE_VIDEOPLAYER_MPG    /* MPEG files in the Video Player, without mpegplayer,
+                                   which needs more memory than most themes leave */
 
 /* Pads: every GPIO pad the family's drivers use, X(name, GPIO, owner),
  * the owner the one driver that may set it up (gpio-lark.h); each player
@@ -178,13 +195,22 @@
  * around -9 dBFS on both players, at +12 dB it clips the ADC (measured on
  * the TS28 2026-11-19, on the TS17 2026-11-22) */
 #define LARK_LINE_GAIN_DEFAULT (-60)
-/* playback.c: at a change of song its details are taken from the buffer once
- * the lock is held. While that was waited for they could move, and the song
- * then had audio data for a title, a length and a cuesheet pointer */
-#define ID3_TAKEN_UNDER_LOCK
-/* puzzles/rockbox.c: Solo ends its thread when it leaves on USB. It ran on as
- * the UI, on a stack that the next plugin writes over */
-#define PUZZLES_THREAD_EXIT
+
+/* Album art without a cover in the playback buffer: decoded once into a file
+ * on the card, beside the music, and drawn from it (recorder/albumart_cache.h).
+ * In the buffer it came before its song, which started 10 s late with a 5 MB
+ * cover. The buffer takes the whole heap, so the decoder has a block of its
+ * own; the radio's station pictures go the same way. */
+#define HAVE_ALBUMART_CACHE
+#define ALBUMART_CACHE_OWN_MEMORY
+#define HAVE_RADIO_COVERS
+
+#ifndef BOOTLOADER
+/* A key press nobody serves for 10 min stops the watchdog's feeds, as a
+ * hang does (button_queue.c, system-lark.c); dev builds log it from 120 s */
+#define HAVE_STUCK_UI_WATCH
+#define HAVE_STUCK_UI_TRIP
+#endif
 
 /* Dev builds (LARK_DEV, set from the player's own build switch) */
 #ifdef LARK_DEV

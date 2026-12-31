@@ -1,0 +1,34 @@
+calendar.c
+
+/* what Calendar knows: no drawing, tested on a PC (tests/) */
+dates.c
+item.c
+repeat.c
+zone.c
+
+/* the files */
+card.c
+ics.c
+ics_rule.c
+memo.c
+store_files.c
+store_load.c
+store_query.c
+store_table.c
+store_write.c
+
+/* what several screens use */
+event_row.c
+month_grid.c
+picker.c
+state.c
+texts.c
+
+/* a file for each screen */
+screen_agenda.c
+screen_day.c
+screen_edit.c
+screen_event.c
+screen_files.c
+screen_month.c
+screen_settings.c

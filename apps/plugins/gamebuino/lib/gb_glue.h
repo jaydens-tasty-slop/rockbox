@@ -4,6 +4,8 @@
  * code stays free of Rockbox macro collisions. */
 #ifndef GB_GLUE_H
 #define GB_GLUE_H
+#include "config.h"
+#include <stdbool.h>
 #include <stdint.h>
 #include <stddef.h>
 #include <stdarg.h>
@@ -31,6 +33,17 @@ extern "C" {
 #define GB_B_MENU   (1 << 6)
 #define GB_B_HOME   (1 << 7)
 
+/* Words of a game's help: KEYS where five keys and their chords stand in for
+ * the console's, PAD where the on-screen pad has those (Select is MENU). */
+#ifdef HAVE_ONSCREEN_PAD
+#define GB_HELP(keys, pad) pad
+#else
+#define GB_HELP(keys, pad) keys
+#endif
+/* the pad's own help has its menu key; its pictures are upright */
+#define GB_HELP_MENU GB_HELP("Hold SELECT+UP for 0.5 s for this pause menu.", "")
+#define GB_HELP_TURNED GB_HELP("Hold the player turned clockwise: ", "")
+
 /* One mapping rule: when every key in `phys` is held (and not already
  * used by an earlier rule) the buttons `out` read as pressed. Rules are
  * evaluated in order; the table ends with phys == 0. */
@@ -39,11 +52,27 @@ struct gb_rule {
     uint8_t out;
 };
 
-/* How the game screen is put on the 128x160 portrait LCD. */
+/* The room for a game's screen, for one that lays itself out. A width that
+ * divides LCD_WIDTH shows in whole pixels. */
+#ifdef HAVE_ONSCREEN_PAD
+#define GB_ROOM_H ONSCREEN_PAD_CANVAS_H     /* above the pad */
+#else
+#define GB_ROOM_H LCD_HEIGHT
+#endif
+
+/* How the game screen is put on the 128x160 portrait LCD. Above the on-screen
+ * pad and on a wider LCD every game is upright, scaled to fit. */
 enum gb_view {
     GB_VIEW_FIT,    /* nearest-neighbour scale to 128 px wide, centred */
     GB_VIEW_ROT90   /* 160x128 turned to 128x160 (player holds it sideways) */
 };
+
+#if defined(HAVE_ONSCREEN_PAD) || LCD_WIDTH >= 160
+#define GB_ALWAYS_UPRIGHT
+#define GB_SIDEWAYS_HINT ""
+#else
+#define GB_SIDEWAYS_HINT "Hold turned clockwise|"
+#endif
 
 enum gb_pixels {
     GB_RGB565,      /* uint16_t per pixel */
@@ -67,6 +96,10 @@ struct gb_game {
     uint8_t *fb;                /* width*height pixels, owned by the game; NULL
                                    when the game draws straight to the panel */
     const char *hint;           /* controls hint shown below the screen */
+    bool touch;                 /* played by touch where there is a touchscreen
+                                   (gb_touch()): the whole panel, no pad */
+    int (*synth)(int16_t *buf, int frames, int rate);   /* NULL, or the game's
+                                   own sound: as gb_sound_fill(), but adds */
 };
 
 void setup(void);
@@ -82,6 +115,13 @@ void gb_save_dirty(void);
 unsigned long gb_millis(void);      /* game time: excludes pause time */
 uint32_t gb_rand(void);
 void gb_srand(uint32_t seed);
+/* The finger, for a gb_game.touch game: where on the game's screen it is or
+ * was. GB_TOUCH_UP comes once, not for a finger that opened the menu. */
+enum gb_finger { GB_TOUCH_NONE, GB_TOUCH_DOWN, GB_TOUCH_UP };
+#ifdef HAVE_ONSCREEN_PAD
+enum gb_finger gb_touch(int *x, int *y);
+#endif
+void gb_open_menu(void);            /* the pause menu, at the next frame */
 void gb_idle(void);                 /* yield; handles events and menu */
 uint8_t gb_buttons(void);           /* Gamebuino button mask */
 /* indexed: fb holds 4-bit palette indices (else RGB565) */
@@ -90,6 +130,7 @@ void gb_present(const uint8_t *fb, const uint16_t *palette, int indexed);
 void gb_blit_rect(int x, int y, int w, int h, const uint16_t *swapped565);
 void gb_pump(void);                 /* events, pause menu, quit */
 int gb_audio_enabled(void);
+int gb_player_playing(void);        /* Rockbox plays: a game's music gives way */
 
 /* Sound hooks (gb.cpp): fill mono 16-bit samples, return 0 when finished. */
 int gb_sound_fill(int16_t *buf, int frames, int rate);

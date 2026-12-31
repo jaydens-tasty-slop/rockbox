@@ -21,6 +21,10 @@
 
 #ifdef HAVE_TOUCHSCREEN
 
+/* The longest a finger on the glass goes between events: the button
+ * driver's first repeat comes this long after the press */
+#define TOUCH_GAP_MAX (HZ * 3 / 10)
+
 void touch_edges_reset(struct touch_edges *te)
 {
     rb->gesture_reset(&te->g);
@@ -55,17 +59,31 @@ bool touch_edges_feed(struct touch_edges *te, long button,
         ev.x = (data >> 16) & 0xffff;
         ev.y = data & 0xffff;
     }
-    ev.tick = *rb->current_tick;
+    long now = *rb->current_tick;
     *press = ev.type == TOUCHEVENT_PRESS;
     if (*press)
     {
         rb->gesture_vel_reset(&te->v);
         te->down = true;
         te->edge = TOUCH_EDGE_NONE;
+        te->gtick = now;
     }
+    else
+    {
+        /* An event read late waited in the queue while the plugin drew:
+         * the gesture counts no more than a held finger's longest gap for
+         * it, so a slow redraw does not age a tap into a long press. One
+         * that waited behind the last event has had its wait counted. */
+        if (!te->more_waited)
+            te->gtick += MIN(now - te->read_tick, TOUCH_GAP_MAX);
+    }
+    te->read_tick = now;
+    te->more_waited = rb->button_queue_count() > 0;
     te->x = ev.x;
     te->y = ev.y;
+    ev.tick = te->gtick;
     rb->gesture_process(&te->g, &ev);
+    ev.tick = now;              /* speeds from the real time */
     rb->gesture_vel_process(&te->v, &ev);
     if (!rb->gesture_get_event_in_vp(&te->g, g, NULL))
         return false;
@@ -80,13 +98,14 @@ bool touch_edges_feed(struct touch_edges *te, long button,
 enum touch_edge touch_edges_drag_start(struct touch_edges *te,
                                        const struct gesture_event *g)
 {
-    const bool bottom = g->oy >= LCD_HEIGHT - rb->transition_edge_zone();
+    const int zone = rb->transition_edge_zone();
+    const bool bottom = g->oy >= LCD_HEIGHT - zone;
 
     te->edge = TOUCH_EDGE_NONE;
-    if (abs(g->y - g->oy) > abs(g->x - g->ox) && bottom && g->y < g->oy &&
-        rb->transition_arrived_moving(g))
+    if (abs(g->y - g->oy) > abs(g->x - g->ox) && g->y < g->oy &&
+        gesture_from_bottom(g, zone) && rb->transition_arrived_moving(g))
         te->edge = TOUCH_EDGE_HOME;
-    else if (g->ox < rb->transition_back_zone() && !bottom &&
+    else if (gesture_from_left(g, rb->transition_back_zone()) && !bottom &&
              g->x - g->ox > abs(g->y - g->oy))
         te->edge = TOUCH_EDGE_BACK;
     return te->edge;

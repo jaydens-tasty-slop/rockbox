@@ -68,6 +68,15 @@ static int compare(const void* p1, const void* p2)
 {
     char *s1 = *(char **)p1;
     char *s2 = *(char **)p2;
+#ifdef HAVE_PLUGIN_REPAIRS
+    /* a long file takes seconds, in which the other threads run as well */
+    static long yielded;
+
+    if (*rb->current_tick != yielded) {
+        yielded = *rb->current_tick;
+        rb->yield();
+    }
+#endif
 
     return rb->strcasecmp(s2, s1);
 }
@@ -106,6 +115,15 @@ static int read_buffer(int offset)
     buf_ptr = stringbuffer;
     num_entries = 0;
 
+#ifdef HAVE_PLUGIN_REPAIRS
+    /* What lies behind the file isn't its last line's. There is room: a file
+     * that fills the buffer was turned away. */
+    if(readsize == 0)
+        return 0;
+    if(stringbuffer[readsize - 1] != '\n')
+        stringbuffer[readsize++] = '\n';
+#endif
+
     do {
         tmp_ptr = buf_ptr;
         while(*buf_ptr != '\n' && buf_ptr < (char *)pointers) {
@@ -122,6 +140,10 @@ static int read_buffer(int offset)
                                               the point to resume at */
         }
 
+#ifdef HAVE_PLUGIN_REPAIRS
+        if((char *)(pointers - 1) <= buf_ptr)   /* it would go over the text */
+            return buf_size;
+#endif
         pointers--;
         *pointers = tmp_ptr;
         num_entries++;
@@ -131,11 +153,30 @@ static int read_buffer(int offset)
     return 0;
 }
 
+#ifdef HAVE_PLUGIN_REPAIRS
+/* The old file goes only once all of the new one is written */
+static bool write_lines(int fd)
+{
+    int i;
+
+    for(i = num_entries-1;i >= 0;i--) {
+        const ssize_t length = rb->strlen(pointers[i]);
+
+        if(rb->write(fd, pointers[i], length) != length ||
+           rb->write(fd, crlf, 2) != 2)
+            return false;
+    }
+    return true;
+}
+#endif
+
 static int write_file(void)
 {
     char tmpfilename[MAX_PATH+1];
     int fd;
+#ifndef HAVE_PLUGIN_REPAIRS
     int i;
+#endif
     int rc;
 
     /* Create a temporary file */
@@ -150,6 +191,13 @@ static int write_file(void)
 
     /* Write the sorted strings, with appended CR/LF, to the temp file,
        in reverse order */
+#ifdef HAVE_PLUGIN_REPAIRS
+    rc = write_lines(fd) ? 0 : -2;
+    if(rb->close(fd) < 0 || rc < 0) {
+        rb->remove(tmpfilename);
+        return -2;
+    }
+#else
     for(i = num_entries-1;i >= 0;i--) {
         rc = rb->write(fd, pointers[i], rb->strlen(pointers[i]));
         if(rc < 0) {
@@ -165,6 +213,7 @@ static int write_file(void)
     }
 
     rb->close(fd);
+#endif
 
     /* Remove the original file */
     rc = rb->remove(filename);
@@ -193,6 +242,13 @@ enum plugin_status plugin_start(const void* parameter)
     filename = (char *)parameter;
 
     buf = rb->plugin_get_audio_buffer(&buf_size); /* start munching memory */
+#ifdef HAVE_PLUGIN_REPAIRS
+    /* with none the file would be taken for an empty one, and written so */
+    if (!buf || buf_size < 1024) {
+        rb->splash(HZ*2, "Not enough memory");
+        return PLUGIN_ERROR;
+    }
+#endif
 
     stringbuffer = buf;
     pointers = (char **)(buf + buf_size - sizeof(int));

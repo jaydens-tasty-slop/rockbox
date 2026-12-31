@@ -21,9 +21,15 @@
 static volatile int held_buttons;   /* a key script's press (dev_keys)... */
 static volatile long held_until;    /* ...until this tick */
 #ifdef HAVE_TOUCHSCREEN
+#define HELD_POINTS 4
 static volatile bool held_touch;    /* ...or its touch, from held_pos[0..1] at */
-static volatile long held_from;     /* this tick to held_pos[2..3] at held_until */
-static volatile int held_pos[4];
+static volatile long held_from;     /* this tick through each held_pos[] point */
+static volatile int held_pos[2 * HELD_POINTS];  /* in turn, to the last at */
+static volatile int held_points;                /* held_until */
+#if defined(TOUCHSCREEN_POINTS) && TOUCHSCREEN_POINTS > 1
+static volatile bool held_second;   /* and a second finger, still, at */
+static volatile int held_pos2[2];   /* this point (touchscreen_read_points()) */
+#endif
 #endif
 bool dev_usb_enabled;
 bool dev_poweroff_dry;
@@ -132,6 +138,10 @@ void dev_serial_owner(unsigned int thread)
  * queued before the host set it raw came back as a command (the shell's
  * "err bt:" in place of the reply). */
 static bool serial_heard;
+/* TODO(cleanup): lost shell replies. A configuration mid-session (no new
+ * ttyACM on the host) would leave the shell silent until the host writes */
+static unsigned serial_connections;
+static long serial_connected_tick;
 
 void dev_serial_heard(void)
 {
@@ -141,11 +151,14 @@ void dev_serial_heard(void)
 void dev_serial_connected(void)
 {
     serial_heard = false;
+    serial_connections++;
+    serial_connected_tick = current_tick;
 }
 
 static bool serial_mid_line;        /* the last byte queued was no newline */
 /* TODO(cleanup): lost shell replies. */
 static unsigned serial_reply_drops; /* shell output dropped after waiting */
+static long serial_drop_tick;
 static unsigned serial_end_newlines;/* reply ends that needed a newline */
 
 /* Queue data for the shell, waiting (up to tries x 10 ms per chunk) for
@@ -171,8 +184,10 @@ static void serial_send(const char *data, size_t length, int wait_tries)
                             tries < wait_tries; tries++)
             sleep(HZ / 100 ? HZ / 100 : 1);
         if (usb_serial_send_space() < (int)n) {
-            if (can_wait)
+            if (can_wait) {
                 serial_reply_drops++;
+                serial_drop_tick = current_tick;
+            }
             return;     /* host not reading */
         }
         usb_serial_send((const unsigned char *)data, (int)n);
@@ -202,8 +217,10 @@ void dev_serial_state(char *buf, size_t size)
     unsigned refused;
     usb_serial_dev_state(&queued, &in_transit, &refused);
     snprintf(buf, size, "serial %d B queued, %d in transit, %u refused, "
-             "%u reply drops, %u end newlines", queued, in_transit, refused,
-             serial_reply_drops, serial_end_newlines);
+             "%u reply drops (last tick %ld), %u end newlines, "
+             "%u connections (last tick %ld)", queued, in_transit, refused,
+             serial_reply_drops, serial_drop_tick, serial_end_newlines,
+             serial_connections, serial_connected_tick);
 }
 #endif /* USB_ENABLE_SERIAL */
 
@@ -336,16 +353,21 @@ static const struct { char letter; int button; } key_letters[] = {
 #ifdef BUTTON_UP
     { 'U', BUTTON_UP }, { 'D', BUTTON_DOWN }, { 'L', BUTTON_LEFT },
     { 'R', BUTTON_RIGHT },
+#elif defined(HAVE_GAMEPAD_GAMES)
+    /* a gamepad's: d-pad, A, B, Options and PS */
+    { 'U', BUTTON_PAD_UP }, { 'D', BUTTON_PAD_DOWN }, { 'L', BUTTON_PAD_LEFT },
+    { 'R', BUTTON_PAD_RIGHT }, { 'A', BUTTON_PAD_A }, { 'b', BUTTON_PAD_B },
+    { 'O', BUTTON_PAD_MENU }, { 'H', BUTTON_PAD_HOME },
 #endif
 #if defined(BUTTON_SELECT)
     { 'S', BUTTON_SELECT },
 #elif defined(BUTTON_PLAY)
     { 'S', BUTTON_PLAY },
 #endif
-#if defined(BUTTON_BACK) && !defined(BUTTON_UP)
+#ifdef BUTTON_BACK
     { 'B', BUTTON_BACK },
 #endif
-#if defined(BUTTON_MENU) && !defined(BUTTON_UP)
+#ifdef BUTTON_MENU
     { 'M', BUTTON_MENU },
 #endif
 #ifdef BUTTON_VOL_UP
@@ -378,10 +400,26 @@ bool dev_held_touch(int *x, int *y)
     /* the first report the driver takes (a tick after the script's) is the
      * start point, as a finger's first report is where it came down */
     long span = MAX(until - from - 2, 1), t = MAX(0, MIN(now - from - 1, span));
-    *x = held_pos[0] + (held_pos[2] - held_pos[0]) * t / span;
-    *y = held_pos[1] + (held_pos[3] - held_pos[1]) * t / span;
+    int legs = MAX(held_points - 1, 1);
+    long u = t * legs;
+    int i = MIN(u / span, legs - 1);
+    long f = u - i * span;
+    const volatile int *a = &held_pos[2 * i], *b = held_points > 1 ? a + 2 : a;
+    *x = a[0] + (b[0] - a[0]) * f / span;
+    *y = a[1] + (b[1] - a[1]) * f / span;
     return true;
 }
+
+#if defined(TOUCHSCREEN_POINTS) && TOUCHSCREEN_POINTS > 1
+bool dev_held_touch2(int *x, int *y)
+{
+    if (!held_touch || !held_second || !TIME_BEFORE(current_tick, held_until))
+        return false;
+    *x = held_pos2[0];
+    *y = held_pos2[1];
+    return true;
+}
+#endif
 #endif
 
 static const char *parse_number(const char *s, long *n)
@@ -420,15 +458,24 @@ void dev_keys(const char *script)
         int buttons = 0;
         bool touch = false;
 #ifdef HAVE_TOUCHSCREEN
-        int pos[4];
+        int pos[2 * HELD_POINTS], points = 1;
+#if defined(TOUCHSCREEN_POINTS) && TOUCHSCREEN_POINTS > 1
+        int pos2[2];
+        bool second = false;
+#endif
         if (*c == '@') {
+            /* a tap, or a stroke through up to HELD_POINTS points in
+             * turn, each leg an equal share of its time */
             c = parse_point(c + 1, &pos[0]);
-            if (c && *c == '>') {
-                c = parse_point(c + 1, &pos[2]);
-            } else if (c) {
-                pos[2] = pos[0];
-                pos[3] = pos[1];
+            while (c && *c == '>' && points < HELD_POINTS)
+                c = parse_point(c + 1, &pos[2 * points++]);
+#if defined(TOUCHSCREEN_POINTS) && TOUCHSCREEN_POINTS > 1
+            /* "&X2:Y2": a second finger down at X2:Y2 all along */
+            if (c && *c == '&') {
+                c = parse_point(c + 1, pos2);
+                second = true;
             }
+#endif
             touch = c != NULL;
             if (!c)
                 c = p;          /* reported below */
@@ -460,9 +507,15 @@ void dev_keys(const char *script)
             long now = current_tick;
 #ifdef HAVE_TOUCHSCREEN
             if (touch) {
-                for (int i = 0; i < 4; i++)
+                for (int i = 0; i < 2 * points; i++)
                     held_pos[i] = pos[i];
+                held_points = points;
                 held_from = now;
+#if defined(TOUCHSCREEN_POINTS) && TOUCHSCREEN_POINTS > 1
+                held_pos2[0] = second ? pos2[0] : 0;
+                held_pos2[1] = second ? pos2[1] : 0;
+                held_second = second;
+#endif
             }
             held_touch = touch;
 #endif

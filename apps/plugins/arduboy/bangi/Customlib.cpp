@@ -160,10 +160,10 @@ void Customlib::drawMaskedBitmap(int8_t x, int8_t y, const uint8_t *bitmap, cons
         sBuffer[ofs] = data;
       }
       if (yOffset != 0 && sRow < 7) {
-        data = sBuffer[ofs + WIDTH];
+        data = sBuffer[(uint16_t)(ofs + WIDTH)];
         data &= (*((unsigned char *) (&mask_data) + 1));
         data |= (*((unsigned char *) (&bitmap_data) + 1));
-        sBuffer[ofs + WIDTH] = data;
+        sBuffer[(uint16_t)(ofs + WIDTH)] = data;
       }
       if (mirror) {
         ofs--;

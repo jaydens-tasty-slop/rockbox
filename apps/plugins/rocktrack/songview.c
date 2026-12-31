@@ -51,50 +51,6 @@ static void field_text(int f, char *label, char *value, size_t len)
     }
 }
 
-static void note_range(int *lo, int *hi)
-{
-    *lo = 96;
-    *hi = 1;
-    for (int p = 0; p < MAX_PAT; p++) {
-        const struct pattern *pt = &song.pat[p];
-        if (!pt->c)
-            continue;
-        for (int i = 0; i < pt->rows * song.nch; i++) {
-            int n = pt->c[i].note;
-            if (n >= 1 && n <= 96) {
-                *lo = MIN(*lo, n);
-                *hi = MAX(*hi, n);
-            }
-        }
-    }
-    if (*hi < *lo) {
-        *lo = 37;
-        *hi = 61;
-    }
-    if (*hi - *lo < 12)
-        *hi = *lo + 12;
-}
-
-static void sparkline(int pat, int x, int y, int w, int h, int ch, int lo,
-                      int hi)
-{
-    const struct pattern *pt = &song.pat[pat];
-    fill(x, y, w, h, colour[C_PANEL]);
-    if (!pt->c || w < 2)
-        return;
-    int rows = pt->rows;
-    for (int r = 0; r < rows; r++) {
-        const struct cell *c = &pt->c[r * song.nch + ch];
-        if (c->note < 1 || c->note > 96)
-            continue;
-        int px = x + r * w / rows;
-        int py = y + h - 1 - (c->note - lo) * (h - 1) / (hi - lo);
-        int len = MAX(1, w / rows);
-        fill(px, CLAMP(py, y, y + h - 1), len, 1,
-             eng_mute[ch] ? colour[C_DIM] : ins_colour(c->ins));
-    }
-}
-
 void songview_draw(void)
 {
     int line = fnt.line, head_h = line + 1;
@@ -117,7 +73,7 @@ void songview_draw(void)
     if (eng_mode() != PLAY_STOP)
         eng_pos(&play_ord, &play_row);
     int lo, hi;
-    note_range(&lo, &hi);
+    song_note_range(&lo, &hi);
     int ty = (line - fnt.h) / 2;
     int lane_x = 4 * fnt.w + 6;
     int lanes_w = LCD_WIDTH - lane_x - 1;
@@ -167,8 +123,8 @@ void songview_draw(void)
                                                    : colour[C_TEXT]);
         }
         for (int c = 0; c < song.nch && c * lane_w < lanes_w; c++)
-            sparkline(pat, lane_x + c * lane_w, y + 1, lane_w - 1, line - 2,
-                      c, lo, hi);
+            pattern_sketch(pat, lane_x + c * lane_w, y + 1, lane_w - 1,
+                           line - 2, c, lo, hi);
     }
 
     char hint[48];
@@ -188,15 +144,6 @@ void songview_draw(void)
                   app.sline >= 0 ? "-16" : "-10", "-1", "+1");
 }
 
-static bool channels_used(int ch)
-{
-    for (int p = 0; p < MAX_PAT; p++)
-        for (int r = 0; r < song.pat[p].rows; r++)
-            if (!cell_empty(cell_at(p, r, ch)))
-                return true;
-    return false;
-}
-
 static void edit(int dir)
 {
     static const int big[4] = { 1, -1, 0, 0 }, small[4] = { 0, 0, -1, 1 };
@@ -210,30 +157,18 @@ static void edit(int dir)
     case S_SPEED:
         song.speed = CLAMP(song.speed + CLAMP(d, -1, 1), 1, 31);
         break;
-    case S_CHANNELS: {
-        int n = CLAMP(song.nch + CLAMP(d, -1, 1), 1, MAX_CH);
-        if (n < song.nch && channels_used(song.nch - 1)) {
-            app_message("Channel %d has notes: clear it first", song.nch);
+    case S_CHANNELS:
+        if (!song_change_channels(CLAMP(song.nch + CLAMP(d, -1, 1), 1,
+                                        MAX_CH)))
             return;
-        }
-        if (!song_set_channels(n))
-            app_message("Out of memory");
-        undo_clear();   /* cell undo entries refer to the old layout */
         break;
-    }
     case S_LOOP:
         song.restart = CLAMP(song.restart + CLAMP(d, -1, 1), 0,
                              song.nord - 1);
         break;
-    default: {
-        int old = song.ord[app.sline];
-        int v = CLAMP(old + d, 0, MAX_PAT - 1);
-        undo_order(U_ORDER, app.sline, old, v);
-        eng_lock();
-        song.ord[app.sline] = v;
-        eng_unlock();
+    default:
+        order_set_pattern(app.sline, song.ord[app.sline] + d);
         break;
-    }
     }
     app_changed();
 }
@@ -247,56 +182,6 @@ static void open_pattern(void)
         app.row = 0;
     }
     app_set_view(VIEW_PATTERN);
-}
-
-void songview_op(int op)
-{
-    int pos = MAX(app.sline, 0);
-    undo_begin();
-    switch (op) {
-    case 0:                                     /* insert: same pattern */
-        if (order_insert(pos + 1, song.ord[pos])) {
-            undo_order(U_ORDINS, pos + 1, 0, song.ord[pos + 1]);
-            app.sline = pos + 1;
-        }
-        break;
-    case 1:                                     /* delete */
-        if (song.nord > 1) {
-            undo_order(U_ORDDEL, pos, song.ord[pos], 0);
-            order_delete(pos);
-            app.sline = MIN(pos, song.nord - 1);
-        }
-        break;
-    case 2:                                     /* clone */
-    case 3: {                                   /* new empty */
-        int p = pattern_unused();
-        if (p < 0) {
-            app_message("No free pattern");
-            break;
-        }
-        int src = song.ord[pos];
-        song.pat[p].rows = op == 2 ? song.pat[src].rows : cfg.newrows;
-        if (op == 2 && song.pat[src].c) {
-            if (!pattern_alloc(p)) {
-                app_message("Out of memory");
-                break;
-            }
-            rb->memcpy(song.pat[p].c, song.pat[src].c,
-                       song.pat[src].rows * song.nch * sizeof(struct cell));
-        }
-        if (order_insert(pos + 1, p)) {
-            undo_order(U_ORDINS, pos + 1, 0, p);
-            app.sline = pos + 1;
-            if (op == 2)
-                app_message("Pattern %02X copied to %02X", src, p);
-            else
-                app_message("New pattern %02X", p);
-        }
-        break;
-    }
-    }
-    undo_begin();
-    app_changed();
 }
 
 void songview_event(const struct ev *ev)

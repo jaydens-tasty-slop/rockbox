@@ -13,6 +13,8 @@
  *                500; use 1000 where the chord is a normal gameplay input)
  *   FX_STOP      name of a void function(void) called when play ends (menu,
  *                USB, exit), to stop sound started in demo_start
+ *   FX_DONE      name of a void function(void) called once before the plugin
+ *                ends, to close files
  *   FX_MIN_TICKS minimum ticks per frame (default 3 = ~30 fps)
  * and implements
  *   static bool demo_init(void);   once, false = cannot run
@@ -23,12 +25,101 @@
  * bits held, edge the direction presses (including key repeat) since the
  * last frame plus BUTTON_SELECT for a SELECT tap that was not part of a
  * SELECT+direction chord. demo_frame returns true to open the menu anyway.
- * SELECT is also the power key, so a demo must never need it held. Before returning, a demo may narrow fx_y0..fx_y1, the
+ * SELECT is also the power key, so a demo must never need it held.
+ *
+ * On touch players (FX_TOUCH) the demo also defines TEXTS_FOR_ and its name in
+ * s3l/lang, and FX_TOUCH_DEMO, further members of struct touch_demo. With
+ * fx_next() and fx_swipe() there a tap and a swipe to the left are an edge of
+ * FX_RIGHT, a swipe to the right FX_LEFT. keys is 0.
+ *
+ * Before returning, a demo may narrow fx_y0..fx_y1, the
  * rows pushed to the LCD (default: all), and call fx_boost(false) while it
  * is idle.
  *
  * Not built for the host test harnesses (FX_HOST). */
 #ifndef FX_HOST
+
+static int fx_y0, fx_y1;
+
+static bool demo_init(void);
+static void demo_start(void);
+static bool demo_frame(unsigned keys, unsigned edge, int dt_ms);
+
+#ifdef FX_TOUCH
+
+#include "lib/demo_touch.h"
+
+static unsigned fx_edge;
+static size_t fx_buffer_size;           /* after the canvas */
+
+static inline void *fx_get_buffer(size_t *size)
+{
+  *size = fx_buffer_size;
+  return fx_fb + FX_W * FX_H;
+}
+
+/* lib/ui boosts while there are frames to draw: raytrace.c stops them */
+static inline void fx_boost(bool on)
+{
+  (void)on;
+}
+
+static inline void fx_next(void)
+{
+  fx_edge |= FX_RIGHT;
+}
+
+static inline void fx_swipe(int step)
+{
+  fx_edge |= step > 0 ? FX_RIGHT : FX_LEFT;
+}
+
+static void fx_frame(int dt_ms)
+{
+  unsigned edge = fx_edge;
+
+  fx_edge = 0;
+  fx_y0 = 0;
+  fx_y1 = FX_H;
+  demo_frame(0, edge, dt_ms);
+  demo_redraw(fx_y0, fx_y1 - fx_y0);
+}
+
+enum plugin_status plugin_start(const void *parameter)
+{
+  static char *const about[] = { FX_ABOUT };
+  static struct touch_demo touch = {
+    .about = about, .about_count = ARRAYLEN(about),
+    .width = FX_W, .height = FX_H,
+    .start = demo_start, .frame = fx_frame,
+#ifdef FX_STOP
+    .stop = FX_STOP,
+#endif
+    FX_TOUCH_DEMO
+  };
+  const size_t canvas = FX_W * FX_H * sizeof(fb_data);
+  size_t size;
+
+  (void)parameter;
+  ui_texts_load(&s3l_texts);
+  fx_fb = ui_plugin_memory(&size);
+  if (!fx_fb || size < canvas)
+  {
+    ui_splash(HZ * 2, ui_tr(DEMO_NO_MEMORY));
+    return PLUGIN_ERROR;
+  }
+  fx_buffer_size = size - canvas;
+  touch.canvas = fx_fb;
+  if (!demo_init())
+    return PLUGIN_ERROR;
+  enum plugin_status status = demo_run(&touch);
+#ifdef FX_DONE
+  FX_DONE();
+#endif
+  return status;
+}
+
+#else /* the keys */
 
 #include "lib/display_text.h"
 #include "lib/key_words.h"
@@ -46,7 +137,6 @@
 #define FX_MIN_TICKS 3
 #endif
 
-static int fx_y0, fx_y1;
 static bool fx_usb;
 static bool fx_boosted;
 
@@ -61,9 +151,11 @@ static void fx_boost(bool on)
   }
 }
 
-static bool demo_init(void);
-static void demo_start(void);
-static bool demo_frame(unsigned keys, unsigned edge, int dt_ms);
+static inline void *fx_get_buffer(size_t *size)
+{
+  return rb->plugin_get_buffer(size);
+}
+
 #ifdef FX_SETTINGS
 static void FX_SETTINGS(void);
 #endif
@@ -109,13 +201,15 @@ static bool fx_menu(bool started)
 
   while (true)
   {
-    int r = rb->do_menu(started ? &pause_menu : &start_menu, &sel, NULL, false);
+    int r = plugin_do_menu(started ? &pause_menu : &start_menu, &sel, NULL, false);
 
     if (r == MENU_ATTACHED_USB)
     {
       fx_usb = true;
       return false;
     }
+    if (r == GO_TO_PREVIOUS) /* Back: to the game, or out if none runs */
+      return started;
     if (r < 0)
       return false;
     if (r > 0)
@@ -151,7 +245,7 @@ static bool fx_play(void)
 {
   unsigned latched = 0;
   bool sel_prev = false, combo = false;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
   bool pad_quit = false;
 #endif
   unsigned long last = *rb->current_tick, hold_start = 0;
@@ -175,7 +269,7 @@ static bool fx_play(void)
       break;
 
     unsigned keys = rb->button_status() | latched;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* Options opens the menu, PS leaves the plugin */
     if (keys & BUTTON_PAD_HOME)
     {
@@ -203,6 +297,10 @@ static bool fx_play(void)
     }
     else
       hold_start = 0;
+#ifdef HAVE_GAME_KEYS   /* Menu can be held, the centre can't */
+    if (keys & BUTTON_PAD_A)
+      keys |= BUTTON_SELECT;
+#endif
     bool sel = keys & BUTTON_SELECT;
     bool tap = false;
 
@@ -238,7 +336,7 @@ static bool fx_play(void)
   FX_STOP();
 #endif
   fx_boost(false);
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
   return !fx_usb && !pad_quit;
 #else
   return !fx_usb;
@@ -269,9 +367,14 @@ enum plugin_status plugin_start(const void *parameter)
         break;
     }
   }
+#ifdef FX_DONE
+  FX_DONE();
+#endif
 
   backlight_use_settings();
   return fx_usb ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
 }
+
+#endif /* FX_TOUCH */
 
 #endif /* FX_HOST */

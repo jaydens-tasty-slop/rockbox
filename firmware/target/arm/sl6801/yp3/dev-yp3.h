@@ -12,17 +12,33 @@
 #include <stddef.h>
 #include <stdint.h>
 
-/* Flash areas written by yp3dev (offsets; XIP at 0xC00000 + offset). */
-#define YP3_DEV_BUNDLE_OFFSET 0x150000  /* sdpush file bundle, to the */
-#define YP3_DEV_BUNDLE_END FLASH_LANGUAGE_OFFSET /* language slot (yp3.h) */
+/* Flash areas written by yp3dev (offsets; XIP at 0xC00000 + offset). The
+ * SL6806 board's config sets its own run config (YP3_DEV_CONFIG_OFFSET);
+ * it has no sdpush bundle. (Only an SL6806 config sets SL6801_CHIP before
+ * sl6801.h.) */
+#if !defined(SL6801_CHIP) || SL6801_CHIP != 6806
+/* sdpush file bundle, from the XIP codecs' end to the language slot (yp3.h) */
+#define YP3_DEV_BUNDLE_OFFSET \
+    (XIP_CODEC_AREA_START + XIP_CODEC_AREA_SIZE - SL6801_XIP_BASE)
+#define YP3_DEV_BUNDLE_END FLASH_LANGUAGE_OFFSET
 #define YP3_DEV_CONFIG_OFFSET 0x1F3000  /* "key=value\n" text, 4 KiB */
-#define YP3_DEV_XIP(off) ((const void *)(uintptr_t)(0xC00000u + (off)))
+#endif
+#define YP3_DEV_XIP(off) ((const void *)(uintptr_t)(SL6801_XIP_BASE + (off)))
 /* Code for the stack scans: the first MiB of the XIP window (flash offset 0
  * maps to 0xc00000), which holds the Rockbox image (SL6801_FLASH_BASE up to
- * _flashend, which app.lds keeps below the XIP codecs at 0xce0000) and the
- * XIP codecs' first slots. */
-#define YP3_DEV_CODE_BEGIN 0x00c00000u
+ * _flashend, which app.lds keeps below the XIP codecs) and the
+ * XIP codecs' first slots. SL6806: up to the run config, past the image
+ * (app.lds), or with XIP codecs to the end of their area past it. */
+#define YP3_DEV_CODE_BEGIN SL6801_XIP_BASE
+#if defined(SL6801_CHIP) && SL6801_CHIP == 6806
+#ifdef HAVE_XIP_CODECS
+#define YP3_DEV_CODE_END   (XIP_CODEC_AREA_START + XIP_CODEC_AREA_SIZE)
+#else
+#define YP3_DEV_CODE_END   (SL6801_XIP_BASE + YP3_DEV_CONFIG_OFFSET)
+#endif
+#else
 #define YP3_DEV_CODE_END   0x00d00000u
+#endif
 
 void yp3_dev_init(void);
 /* Tick hook: record the interrupted PC in the retained trace ring. */
@@ -30,7 +46,7 @@ void yp3_dev_trace_tick(uint32_t pc);
 /* Retained area for the scheduler snapshot (kernel-sl6801.c; yp3.py
  * threads): the ROM reuses the scheduler's own SRAM after a watchdog
  * return. Its first two words (magic, size) belong to dev-yp3.c. */
-#define YP3_DEV_SNAP_BYTES 640
+#define YP3_DEV_SNAP_BYTES (64 + 32 * MAXTHREADS)
 void *yp3_dev_snap_area(void);
 struct yp3_watch_hit { uint32_t pc, lr, value; unsigned thread; };
 extern struct yp3_watch_hit yp3_watch_hits[];
@@ -49,6 +65,10 @@ extern struct yp3_usb_stats {
 } yp3_usb_stats;
 /* Seconds after boot to stop watchdog feeds (0 = never). */
 extern unsigned yp3_dev_return_seconds;
+#ifdef DEV_SHELL_SILENCE
+extern unsigned yp3_dev_silence_seconds;
+extern volatile long yp3_dev_heard_tick;
+#endif
 /* Time spent in core_sleep WFI (system-arm-micro.h). */
 extern unsigned long yp3_idle_us;
 /* Power-off parks and returns to ROM USB instead (power-yp3.c) */

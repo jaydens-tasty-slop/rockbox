@@ -616,6 +616,12 @@ static void set_peg(const game_params *params, game_ui *ui, int peg, int col)
 {
     ui->curr_pegs->pegs[peg] = col;
     ui->markable = is_markable(params, ui->curr_pegs);
+#ifdef HAVE_MODERN_PLUGINS
+    /* There is nothing to submit any more: Select there would make a move
+     * that execute_move() refuses, which the midend asserts against */
+    if (!ui->markable && ui->peg_cur == params->npegs)
+        ui->peg_cur = 0;
+#endif
 }
 
 static int mark_pegs(pegrow guess, const pegrow solution, int ncols)
@@ -948,6 +954,10 @@ static char *interpret_move(const game_state *from, game_ui *ui,
             ui->peg_cur++;
         ret = MOVE_UI_UPDATE;
     } else if (button == 'D' || button == 'd' || button == '\b') {
+#ifdef HAVE_MODERN_PLUGINS
+        if (ui->peg_cur == from->params.npegs)
+            return MOVE_NO_EFFECT;      /* no peg here: to submit */
+#endif
         if (!ui->display_cur || ui->curr_pegs->pegs[ui->peg_cur] != 0) {
             ui->display_cur = true;
             set_peg(&from->params, ui, ui->peg_cur, 0);

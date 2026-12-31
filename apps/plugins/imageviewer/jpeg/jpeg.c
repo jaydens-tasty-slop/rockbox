@@ -285,6 +285,11 @@ static int get_image(struct image_info *info, int frame, int ds)
 #else
     status = jpeg_decode(p_jpg, p_disp->bitmap, ds, iv->cb_progress);
 #endif
+    if (MUST_STOP())
+    {
+        p_disp->bitmap[0] = NULL;       /* not a picture to keep */
+        return PLUGIN_ABORT;
+    }
     if (status)
     {
         rb->splashf(HZ, "decode error %d", status);

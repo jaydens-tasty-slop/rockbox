@@ -48,9 +48,64 @@ yp3_stock_stub_entry:
 yp3_stock_stub_xip_setup:
 #endif
     cpsid   i
+#if SL6801_CHIP == 6806
+    /* SL6806: the boot loader leaves single-line reads (0x03) from the
+     * 24 MHz crystal / 4 and +0x24 = 0x30, a 1 MiB window (Y4-F-0043,
+     * Y4-F-0086). Refuse unless the window shows this image at its link
+     * address: the word at 1: read through XIP must match this copy's.
+     * Then stock's window (+0x24 = 0x50, Y4-F-0087) and quad I/O reads
+     * (the NOR pads, then 0xeb; Y4-F-0019), each checked by that read and
+     * undone if it fails, so the boot goes on slower (quad needs the
+     * flash's QE bit: crt0 sets it when clear, yp4/nor-yp4.c). crt0 then
+     * moves the NOR clock to the PLL. */
+    ldr     r0, 2f
+    ldr     r0, [r0]
+    ldr     r1, 1f
+    cmp     r0, r1
+    bne     yp3_stock_stub_refused
+    ldr     r3, =SPI_NOR_BASE
+    ldr     r2, [r3, #SPI_NOR_XIP_MAP]
+    movs    r0, #SPI_NOR_XIP_MAP_ON
+    str     r0, [r3, #SPI_NOR_XIP_MAP]
+    dsb
+    isb
+    ldr     r0, 2f
+    ldr     r0, [r0]
+    cmp     r0, r1
+    it      ne
+    strne   r2, [r3, #SPI_NOR_XIP_MAP]
+    /* NOR pads 0-5 to function 2 (pads 6-7 kept), then quad reads */
+    ldr     r3, =GPIO_BASE
+    ldr     r2, [r3]
+    and     r0, r2, #NOR_PAD_MUX_KEEP
+    ldr     r12, =NOR_PAD_MUX_FUNC2
+    orr     r0, r0, r12
+    str     r0, [r3]
+    ldr     r3, =SPI_NOR_BASE
+    ldr     r0, =XIP_READ_QUAD
+    str     r0, [r3, #SPI_NOR_XIP_READ]
+    dsb
+    isb
+    ldr     r0, 2f
+    ldr     r0, [r0]
+    cmp     r0, r1
+    beq     3f
+    ldr     r0, =XIP_READ_SINGLE
+    str     r0, [r3, #SPI_NOR_XIP_READ]
+    ldr     r3, =GPIO_BASE
+    str     r2, [r3]
+    dsb
+    isb
+3:  ldr     r0, 2f
+    ldr     r0, [r0]
+    ldr     r1, 1f
+    cmp     r0, r1
+    bne     yp3_stock_stub_refused
+#else
     /* Stock loader setup alone does not establish the high-flash aperture.
      * This must run in the copied SRAM bytes, before the first XIP fetch. */
     yp3_prepare_xip yp3_stock_stub_refused
+#endif
     ldr     r0, 1f
     bx      r0
     .global yp3_stock_stub_refused
@@ -65,6 +120,9 @@ yp3_stock_stub_refused:
 #endif
     .balign 4
 1:  .word   yp3_native_xip_entry + 1
+#if SL6801_CHIP == 6806
+2:  .word   1b                  /* the XIP address of the word at 1: */
+#endif
     .ltorg
     .size yp3_stock_stub_entry, .-yp3_stock_stub_entry
 #ifdef YP3_RECOVERY_WATCHDOG
@@ -82,7 +140,8 @@ reset_handler:
     .thumb_func
 yp3_native_xip_entry:
     cpsid   i
-    /* Only CPU0 runs Rockbox. */
+    /* Only CPU0 runs Rockbox. (SL6806: the same register, its bit 0 taken
+     * to be the core number, Y4-F-0028.) */
     ldr     r1, =SYS_CPU_SELECT
     ldr     r1, [r1]
     tst     r1, #SYS_CPU_SELECT_SECONDARY
@@ -145,6 +204,10 @@ yp3_native_xip_entry:
     ldr     r1, =__framebuffer_end
     bl      zero_words
 
+#if SL6801_CHIP == 6806
+    /* quad reads if the stub could not (the flash's QE bit), from SRAM */
+    bl      yp4_nor_quad_init
+#endif
     /* Full-speed NOR/XIP clock; its SRAM leaf is in the .data just copied. */
     bl      yp3_nor_clock_init
 

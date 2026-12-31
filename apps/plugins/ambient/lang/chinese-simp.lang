@@ -1,0 +1,1556 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Simplified Chinese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: AMBIENT_LAMP
+  desc: the app: title of its menu; and the name of its first light, a plain coloured screen. Short.
+  user: core
+  <source>
+    *: "Lamp"
+  </source>
+  <dest>
+    *: "氛围灯"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_READING_LIGHT
+  desc: name of a light: white, to read by. One line.
+  user: core
+  <source>
+    *: "Reading light"
+  </source>
+  <dest>
+    *: "阅读灯"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_NIGHT_LIGHT
+  desc: name of a light: dim and red. One line.
+  user: core
+  <source>
+    *: "Night light"
+  </source>
+  <dest>
+    *: "夜灯"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SIGNAL_LIGHT
+  desc: name of a light that flashes, to be seen by others. One line.
+  user: core
+  <source>
+    *: "Signal light"
+  </source>
+  <dest>
+    *: "信号灯"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_CANDLE
+  desc: a colour of light: that of a candle flame. Short.
+  user: core
+  <source>
+    *: "Candle"
+  </source>
+  <dest>
+    *: "烛光"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WARM_WHITE
+  desc: a colour of light. Short.
+  user: core
+  <source>
+    *: "Warm white"
+  </source>
+  <dest>
+    *: "暖白"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SOFT_WHITE
+  desc: a colour of light. Short.
+  user: core
+  <source>
+    *: "Soft white"
+  </source>
+  <dest>
+    *: "柔白"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WHITE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "白色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COOL_WHITE
+  desc: a colour of light, a bluish white. Short.
+  user: core
+  <source>
+    *: "Cool white"
+  </source>
+  <dest>
+    *: "冷白"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PAPER_WHITE
+  desc: a colour of light, the white of paper. Short.
+  user: core
+  <source>
+    *: "Paper white"
+  </source>
+  <dest>
+    *: "纸白"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SKY_BLUE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Sky blue"
+  </source>
+  <dest>
+    *: "天蓝"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_BLUE
+  desc: a colour, also of northern lights. Short.
+  user: core
+  <source>
+    *: "Blue"
+  </source>
+  <dest>
+    *: "蓝色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_VIOLET
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Violet"
+  </source>
+  <dest>
+    *: "紫色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PINK
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Pink"
+  </source>
+  <dest>
+    *: "粉色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_RED
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Red"
+  </source>
+  <dest>
+    *: "红色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DEEP_RED
+  desc: a colour of light. Short.
+  user: core
+  <source>
+    *: "Deep red"
+  </source>
+  <dest>
+    *: "深红"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ORANGE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Orange"
+  </source>
+  <dest>
+    *: "橙色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_AMBER
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Amber"
+  </source>
+  <dest>
+    *: "琥珀色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GREEN
+  desc: a colour, also of northern lights. Short.
+  user: core
+  <source>
+    *: "Green"
+  </source>
+  <dest>
+    *: "绿色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TURQUOISE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Turquoise"
+  </source>
+  <dest>
+    *: "青绿"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FLASH
+  desc: how the signal light goes on and off: flashes. Short.
+  user: core
+  <source>
+    *: "Flash"
+  </source>
+  <dest>
+    *: "闪烁"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_QUICK
+  desc: how the signal light goes on and off: fast. Short.
+  user: core
+  <source>
+    *: "Quick"
+  </source>
+  <dest>
+    *: "快闪"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SOS
+  desc: the signal light gives the distress signal. Short.
+  user: core
+  <source>
+    *: "SOS"
+  </source>
+  <dest>
+    *: "~SOS"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_EMBERS
+  desc: name of a moving picture: glowing embers; also one of its looks. Short.
+  user: core
+  <source>
+    *: "Embers"
+  </source>
+  <dest>
+    *: "余烬"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OPEN_FIRE
+  desc: a look of the embers: a fire in a fireplace. Short.
+  user: core
+  <source>
+    *: "Open fire"
+  </source>
+  <dest>
+    *: "炉火"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRIFTWOOD
+  desc: a look of the embers: a fire of driftwood. Short.
+  user: core
+  <source>
+    *: "Driftwood"
+  </source>
+  <dest>
+    *: "浮木"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_RAIN
+  desc: name of a moving picture: rain on a window. Short.
+  user: core
+  <source>
+    *: "Rain"
+  </source>
+  <dest>
+    *: "雨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_CITY
+  desc: name of a moving picture of a city at night; and a look of the rain. Short.
+  user: core
+  <source>
+    *: "City"
+  </source>
+  <dest>
+    *: "城市"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DUSK
+  desc: a look of the city and of the rain: the evening sky. Short.
+  user: core
+  <source>
+    *: "Dusk"
+  </source>
+  <dest>
+    *: "黄昏"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GARDEN
+  desc: a look of the rain. Short.
+  user: core
+  <source>
+    *: "Garden"
+  </source>
+  <dest>
+    *: "花园"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_NIGHT_SKY
+  desc: name of a moving picture: stars. Short.
+  user: core
+  <source>
+    *: "Night sky"
+  </source>
+  <dest>
+    *: "夜空"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WINTER
+  desc: a look of the night sky: the winter sky. Short.
+  user: core
+  <source>
+    *: "Winter"
+  </source>
+  <dest>
+    *: "冬季"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SUMMER
+  desc: a look of the night sky. Short.
+  user: core
+  <source>
+    *: "Summer"
+  </source>
+  <dest>
+    *: "夏季"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_NORTH
+  desc: a look of the night sky: the northern sky. Short.
+  user: core
+  <source>
+    *: "North"
+  </source>
+  <dest>
+    *: "北天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_AURORA
+  desc: name of a moving picture: northern lights. Short.
+  user: core
+  <source>
+    *: "Aurora"
+  </source>
+  <dest>
+    *: "极光"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ROSE
+  desc: a look: rose colours. Short.
+  user: core
+  <source>
+    *: "Rose"
+  </source>
+  <dest>
+    *: "玫红"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAVA_LAMP
+  desc: name of a moving picture: a lava lamp. Short.
+  user: core
+  <source>
+    *: "Lava lamp"
+  </source>
+  <dest>
+    *: "熔岩灯"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SUNSET
+  desc: a look of the lava lamp and of the sea. Short.
+  user: core
+  <source>
+    *: "Sunset"
+  </source>
+  <dest>
+    *: "日落"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAGOON
+  desc: a look of the lava lamp: greens and blues. Short.
+  user: core
+  <source>
+    *: "Lagoon"
+  </source>
+  <dest>
+    *: "泻湖"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ORCHID
+  desc: a look of the lava lamp: purples. Short.
+  user: core
+  <source>
+    *: "Orchid"
+  </source>
+  <dest>
+    *: "兰花"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SEA
+  desc: name of a moving picture: the sea. Short.
+  user: core
+  <source>
+    *: "Sea"
+  </source>
+  <dest>
+    *: "大海"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MOONLIGHT
+  desc: a look of the sea. Short.
+  user: core
+  <source>
+    *: "Moonlight"
+  </source>
+  <dest>
+    *: "月光"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MORNING
+  desc: a look of the sea. Short.
+  user: core
+  <source>
+    *: "Morning"
+  </source>
+  <dest>
+    *: "清晨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRIFT
+  desc: name of a moving picture: things that float down in the wind. Short.
+  user: core
+  <source>
+    *: "Drift"
+  </source>
+  <dest>
+    *: "飘落"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LEAVES
+  desc: a look of Drift: falling leaves. Short.
+  user: core
+  <source>
+    *: "Leaves"
+  </source>
+  <dest>
+    *: "落叶"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_BLOSSOM
+  desc: a look of Drift: petals of blossom. Short.
+  user: core
+  <source>
+    *: "Blossom"
+  </source>
+  <dest>
+    *: "花瓣"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SNOW
+  desc: a look of Drift. Short.
+  user: core
+  <source>
+    *: "Snow"
+  </source>
+  <dest>
+    *: "飞雪"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MIDNIGHT
+  desc: a look of the city. Short.
+  user: core
+  <source>
+    *: "Midnight"
+  </source>
+  <dest>
+    *: "午夜"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MIST
+  desc: a look of the city. Short.
+  user: core
+  <source>
+    *: "Mist"
+  </source>
+  <dest>
+    *: "薄雾"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FIREWORKS
+  desc: name of a moving picture. Short.
+  user: core
+  <source>
+    *: "Fireworks"
+  </source>
+  <dest>
+    *: "烟花"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COLOURFUL
+  desc: a look of the fireworks: all colours. Short.
+  user: core
+  <source>
+    *: "Colours"
+  </source>
+  <dest>
+    *: "彩色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GOLD
+  desc: a look of the fireworks. Short.
+  user: core
+  <source>
+    *: "Gold"
+  </source>
+  <dest>
+    *: "金色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PASTEL
+  desc: a look of the fireworks. Short.
+  user: core
+  <source>
+    *: "Pastel"
+  </source>
+  <dest>
+    *: "粉彩"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SILK
+  desc: name of a moving picture: waving silk. Short.
+  user: core
+  <source>
+    *: "Silk"
+  </source>
+  <dest>
+    *: "丝绸"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OCEAN
+  desc: a look of the silk: blues. Short.
+  user: core
+  <source>
+    *: "Ocean"
+  </source>
+  <dest>
+    *: "海洋"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COPPER
+  desc: a look of the silk. Short.
+  user: core
+  <source>
+    *: "Copper"
+  </source>
+  <dest>
+    *: "古铜"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_STIR
+  desc: bottom row, what a key does with the embers: stir them. Very short.
+  user: core
+  <source>
+    *: "Stir"
+  </source>
+  <dest>
+    *: "拨火"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DROP
+  desc: bottom row, what a key does with the rain: let a drop fall. Very short.
+  user: core
+  <source>
+    *: "Drop"
+  </source>
+  <dest>
+    *: "落雨滴"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WISH
+  desc: bottom row, what a key does with the stars: make a wish on a shooting star. Very short.
+  user: core
+  <source>
+    *: "Wish"
+  </source>
+  <dest>
+    *: "许愿"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WAVE
+  desc: bottom row, what a key does with the northern lights: send a wave through them. Very short.
+  user: core
+  <source>
+    *: "Wave"
+  </source>
+  <dest>
+    *: "波动"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WARM
+  desc: bottom row, what a key does with the lava lamp: heat it. Very short.
+  user: core
+  <source>
+    *: "Warm"
+  </source>
+  <dest>
+    *: "加热"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_RIPPLE
+  desc: bottom row, what a key does with the sea: make ripples. Very short.
+  user: core
+  <source>
+    *: "Ripple"
+  </source>
+  <dest>
+    *: "涟漪"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GUST
+  desc: bottom row, what a key does with Drift: a gust of wind. Very short.
+  user: core
+  <source>
+    *: "Gust"
+  </source>
+  <dest>
+    *: "阵风"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WINDOW
+  desc: bottom row, what a key does with the city: switch a window on or off. Very short.
+  user: core
+  <source>
+    *: "Window"
+  </source>
+  <dest>
+    *: "窗灯"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAUNCH
+  desc: bottom row, what a key does with the fireworks: send one up. Very short.
+  user: core
+  <source>
+    *: "Launch"
+  </source>
+  <dest>
+    *: "发射"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PUSH
+  desc: bottom row, what a key does with the silk: push it. Very short.
+  user: core
+  <source>
+    *: "Push"
+  </source>
+  <dest>
+    *: "轻推"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SCENES
+  desc: button and bottom row: opens the list of lights and moving pictures. Very short.
+  user: core
+  <source>
+    *: "Scenes"
+  </source>
+  <dest>
+    *: "场景"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COLOUR
+  desc: bottom row: Left and Right change the colour of the light. Very short.
+  user: core
+  <source>
+    *: "Colour"
+  </source>
+  <dest>
+    *: "颜色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SHOW
+  desc: bottom row of the list: Select shows the light or picture. Very short.
+  user: core
+  <source>
+    *: "Show"
+  </source>
+  <dest>
+    *: "显示"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LIGHTS_AND_SCENES
+  desc: title of the list, and menu entry. One line.
+  user: core
+  <source>
+    *: "Lights and scenes"
+  </source>
+  <dest>
+    *: "灯光与场景"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OFF_IN
+  desc: under the colour's name: the sleep timer's minutes left. One line.
+  user: core
+  <source>
+    *: "Off in %d min"
+  </source>
+  <dest>
+    *: "%d 分钟后关闭"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRAG_HINT
+  desc: touchscreen only: a line of help under a light. One line.
+  user: core
+  <source>
+    *: "Drag anywhere to change it"
+  </source>
+  <dest>
+    *: "拖动即可调节"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRAG_HINT_SHORT
+  desc: touchscreen only: AMBIENT_DRAG_HINT where that is too wide.
+  user: core
+  <source>
+    *: "Drag to change it"
+  </source>
+  <dest>
+    *: "拖动调节"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TOUCH_HINT
+  desc: touchscreen only: a line of help under a moving picture. One line.
+  user: core
+  <source>
+    *: "Touch it to play with it"
+  </source>
+  <dest>
+    *: "触摸即可互动"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LEAVE_HINT
+  desc: keys: a line under a light: holding the key back leaves. One line.
+  user: core
+  <source>
+    *: "Hold Left: leave"
+  </source>
+  <dest>
+    *: "长按左键：退出"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LOOK_HINT
+  desc: keys: a line under a moving picture: the key back changes its look, held it leaves. One line.
+  user: core
+  <source>
+    *: "Left: look, held: leave"
+  </source>
+  <dest>
+    *: "左键换样式，长按退出"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TIMER_RESTARTED
+  desc: shows for a moment: the sleep timer counts from the start again. One line.
+  user: core
+  <source>
+    *: "Timer started again"
+  </source>
+  <dest>
+    *: "定时已重新开始"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TAP_FOR_CONTROLS
+  desc: touchscreen: shows for a moment when the app opens. One line.
+  user: core
+  <source>
+    *: "Tap for the controls"
+  </source>
+  <dest>
+    *: "点按显示控制项"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FULL
+  desc: value of the menu entry Colours: strong colours. Short.
+  user: core
+  <source>
+    *: "Full"
+  </source>
+  <dest>
+    *: "浓郁"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SOFT
+  desc: value of Colours: less strong. Short.
+  user: core
+  <source>
+    *: "Soft"
+  </source>
+  <dest>
+    *: "柔和"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PALE
+  desc: value of Colours: pale. Short.
+  user: core
+  <source>
+    *: "Pale"
+  </source>
+  <dest>
+    *: "淡雅"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_THE_LAMP
+  desc: value of 'Opens with': the app starts with the plain lamp. Short.
+  user: core
+  <source>
+    *: "The lamp"
+  </source>
+  <dest>
+    *: "氛围灯"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAST_SCENE
+  desc: value of 'Opens with': the app starts with what was shown last. Short.
+  user: core
+  <source>
+    *: "The last scene"
+  </source>
+  <dest>
+    *: "上次场景"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SCREEN_OFF
+  desc: value of the menu entry Timer: at its end the screen goes off. Short.
+  user: core
+  <source>
+    *: "Screen off"
+  </source>
+  <dest>
+    *: "关闭屏幕"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PLAYER_OFF
+  desc: value of the menu entry Timer: at its end the player switches off. Short.
+  user: core
+  <source>
+    *: "Player off"
+  </source>
+  <dest>
+    *: "关机"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SMALL_CLOCK
+  desc: menu entry, followed by On or Off. Short.
+  user: core
+  <source>
+    *: "Small clock"
+  </source>
+  <dest>
+    *: "小时钟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FOLLOWS_MUSIC
+  desc: menu entry, followed by On or Off: the pictures move with the music. One line.
+  user: core
+  <source>
+    *: "Moves with music"
+  </source>
+  <dest>
+    *: "随音乐律动"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LOOK
+  desc: setting: how the scenes are painted, AMBIENT_SMOOTH or AMBIENT_DITHERED; the line is 'Look: Dithered'. Not the verb, and not a scene's own look.
+  user: core
+  <source>
+    *: "Look"
+  </source>
+  <dest>
+    *: "画面"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SMOOTH
+  desc: a value of AMBIENT_LOOK: soft colour gradients
+  user: core
+  <source>
+    *: "Smooth"
+  </source>
+  <dest>
+    *: "平滑"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DITHERED
+  desc: a value of AMBIENT_LOOK: 16 colours, mixed as a pattern of dots, like old computer pictures; 'dotted' will do
+  user: core
+  <source>
+    *: "Dithered"
+  </source>
+  <dest>
+    *: "网点"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COLOURS
+  desc: menu entry: how strong the colours of the lights are. Short.
+  user: core
+  <source>
+    *: "Colours"
+  </source>
+  <dest>
+    *: "色彩"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SIGNAL
+  desc: menu entry: how the signal light flashes. Short.
+  user: core
+  <source>
+    *: "Signal"
+  </source>
+  <dest>
+    *: "信号"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OPENS_WITH
+  desc: menu entry: what the app shows when it starts. Short.
+  user: core
+  <source>
+    *: "Opens with"
+  </source>
+  <dest>
+    *: "启动时显示"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TIMER
+  desc: menu entry: what the sleep timer does at its end. Short.
+  user: core
+  <source>
+    *: "Timer"
+  </source>
+  <dest>
+    *: "定时结束"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SLEEP_TIMER
+  desc: title of the list of times. One line.
+  user: core
+  <source>
+    *: "Sleep timer"
+  </source>
+  <dest>
+    *: "睡眠定时"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SLEEP_TIMER_LEFT
+  desc: menu entry: the sleep timer and its minutes left
+  user: core
+  <source>
+    *: "Sleep timer: %d min"
+  </source>
+  <dest>
+    *: "睡眠定时：%d 分钟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SLEEP_TIMER_OFF
+  desc: menu entry: there is no sleep timer
+  user: core
+  <source>
+    *: "Sleep timer: Off"
+  </source>
+  <dest>
+    *: "睡眠定时：关闭"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_5_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "5 minutes"
+  </source>
+  <dest>
+    *: "5 分钟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_10_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "10 minutes"
+  </source>
+  <dest>
+    *: "10 分钟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_15_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "15 minutes"
+  </source>
+  <dest>
+    *: "15 分钟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_30_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "30 minutes"
+  </source>
+  <dest>
+    *: "30 分钟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_45_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "45 minutes"
+  </source>
+  <dest>
+    *: "45 分钟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_1_HOUR
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "1 hour"
+  </source>
+  <dest>
+    *: "1 小时"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_90_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "1 hour and a half"
+  </source>
+  <dest>
+    *: "1 个半小时"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_2_HOURS
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "2 hours"
+  </source>
+  <dest>
+    *: "2 小时"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP
+  desc: help; | starts a new paragraph. 'Lamp' is the app's name. {1} is AMBIENT_HELP_SWIPE or AMBIENT_HELP_QUIT, and AMBIENT_HELP_LOOK, on the players they are for. At most about 900 letters.
+  user: core
+  <source>
+    *: "Up and Down: brightness. Left and Right: colour. Select: other lights and scenes. Hold Select: this menu. Hold Left: leave.|In a scene Left changes its look, and Right stirs it.|{1}Sleep timer: the light gets dimmer over the last minutes, 10 at most, and then the screen or the player goes off. Touch a key while it dims to start the time again.|The signal light never flashes three times a second or more, because that can bring on seizures. Even so, don't look into it.|A lit screen uses the battery fast: a bright one can empty it in a few hours. Dimmer lasts longer."
+    touchscreen: "Drag up and down for brightness, sideways for colour. Tap for the controls, and again to hide them.|Touch a scene to play with it: stir the embers, let a drop fall.|{1}Sleep timer: the light gets dimmer over the last minutes, 10 at most, and then the screen or the player goes off. Touch a key while it dims to start the time again.|The signal light never flashes three times a second or more, because that can bring on seizures. Even so, don't look into it.|A lit screen uses the battery fast: a bright one can empty it in a few hours. Dimmer lasts longer."
+  </source>
+  <dest>
+    *: "上下键：亮度。左右键：颜色。选择键：其他灯光和场景。长按选择键：本菜单。长按左键：退出。|在场景中，左键更换样式，右键与场景互动。|{1}睡眠定时：最后几分钟（最多 10 分钟）灯光逐渐变暗，然后关闭屏幕或关机。变暗时按任意键可重新计时。|信号灯每秒闪烁始终少于三次，因为达到或超过三次可能诱发癫痫。即便如此，也不要直视。|亮屏很耗电：高亮度几个小时就能耗尽电池。调暗可以用得更久。"
+    touchscreen: "上下拖动调亮度，左右拖动调颜色。点按显示控制项，再点按隐藏。|触摸场景即可互动：拨动余烬，落下雨滴。|{1}睡眠定时：最后几分钟（最多 10 分钟）灯光逐渐变暗，然后关闭屏幕或关机。变暗时按任意键可重新计时。|信号灯每秒闪烁始终少于三次，因为达到或超过三次可能诱发癫痫。即便如此，也不要直视。|亮屏很耗电：高亮度几个小时就能耗尽电池。调暗可以用得更久。"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP_LOOK
+  desc: players with full colour: stands in AMBIENT_HELP; keep the | at its end. 'Look: Dithered' as in the menu.
+  user: core
+  <source>
+    *: "Look: Dithered paints the scenes in 16 colours, mixed as a pattern of dots.|"
+  </source>
+  <dest>
+    *: "“画面: 网点”用 16 种颜色绘制场景，并混合成点阵图案。|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP_SWIPE
+  desc: touchscreen with swipes from its edges: stands in AMBIENT_HELP; keep the | at its end. 'Lamp' is not named.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Swipe up from the bottom edge to leave.|"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "从底部边缘向上滑动即可退出。|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP_QUIT
+  desc: other touchscreens: stands in AMBIENT_HELP; keep the | at its end. 'Quit' is the menu entry, 'Lamp' the app.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Quit in this menu leaves Lamp.|"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "本菜单中的'退出'可离开氛围灯。|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ABOUT
+  desc: about text; | starts a new paragraph. 'Lamp' is the app's name.
+  user: core
+  <source>
+    *: "Lamp, for Rockbox. Free software under the GNU GPL, version 2 or later.|All the scenes are drawn as they move: there are no pictures."
+  </source>
+  <dest>
+    *: "Rockbox 的氛围灯。自由软件，依据 GNU GPL 第 2 版或更高版本发布。|所有场景都是实时绘制的，没有任何图片。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -14,6 +14,11 @@ ROCKS += $(REVERSIBUILDDIR)/reversi.rock
 REVERSI_SRC := $(call preprocess, $(REVERSISRCDIR)/SOURCES)
 REVERSI_OBJ := $(call c2obj, $(REVERSI_SRC))
 
+# by touch its board is the one of the games for two (bluetooth.make)
+ifneq (,$(findstring reversi-touch,$(REVERSI_SRC)))
+REVERSI_OBJ += $(BUILDDIR)/apps/plugins/bluetooth/multiplayer/mp_board.o
+endif
+
 # add source files to OTHER_SRC to get automatic dependencies
 OTHER_SRC += $(REVERSI_SRC)
 

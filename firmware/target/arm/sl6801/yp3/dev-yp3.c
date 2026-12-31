@@ -11,6 +11,10 @@
 #include <stdlib.h>
 
 unsigned yp3_dev_return_seconds;
+#ifdef DEV_SHELL_SILENCE
+unsigned yp3_dev_silence_seconds;
+volatile long yp3_dev_heard_tick;
+#endif
 unsigned long yp3_idle_us;
 
 /* Retained log layout, read by yp3dev/yp3.py log. */
@@ -51,6 +55,16 @@ void *yp3_dev_snap_area(void)
 {
     return retained.snap;
 }
+
+#if SL6801_CHIP == 6806
+/* TODO(cleanup): the header's spare word, kept by resets that keep SRAM:
+ * the dev warm-restart test's one-shot mark (dev-shell-yp4.c) and the
+ * power-off's progress mark (poweroff-yp4.h) */
+volatile uint32_t *yp4_dev_warm_mark(void)
+{
+    return &retained.reserved;
+}
+#endif
 
 /* Copy of the trace ring, newest first (n <= TRACE_PCS). */
 unsigned dev_trace_copy(uint32_t *out, unsigned n)
@@ -135,6 +149,20 @@ void yp3_dev_init(void)
 #endif
     if (dev_config("return", v, sizeof v))
         yp3_dev_return_seconds = atoi(v);
+#ifdef DEV_SHELL_SILENCE
+    if (dev_config("silence", v, sizeof v))
+        yp3_dev_silence_seconds = atoi(v);
+#endif
+#if SL6801_CHIP == 6806
+    /* TODO(cleanup): until the timed return is proven on this chip */
+    dev_log("dev: return %lu s (config %s)",
+            (unsigned long)yp3_dev_return_seconds,
+            dev_config("return", v, sizeof v) ? "read" : "not found");
+    dev_log("dev: nor read %08lx map %08lx clock %08lx",
+            (unsigned long)REG(SPI_NOR_BASE + SPI_NOR_XIP_READ),
+            (unsigned long)REG(SPI_NOR_BASE + SPI_NOR_XIP_MAP),
+            (unsigned long)REG(CLK_SEL_2B));
+#endif
 }
 
 #ifdef YP3_DEV

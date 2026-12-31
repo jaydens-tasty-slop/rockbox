@@ -1,0 +1,205 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Croatian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: SLIDING_PUZZLE_NAME
+  desc: the game, in its header and as title of its menu
+  user: core
+  <source>
+    *: "Sliding Puzzle"
+  </source>
+  <dest>
+    *: "Klizna slagalica"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_MOVES
+  desc: below the board: how many moves so far. A third of a line.
+  user: core
+  <source>
+    *: "Moves: %d"
+  </source>
+  <dest>
+    *: "Potezi: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_START
+  desc: below the board before a game. One line.
+  user: core
+  <source>
+    *: "Tap to shuffle and start"
+  </source>
+  <dest>
+    *: "Dodirnite za miješanje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_SOLVED
+  desc: below the board after a game, beside "Moves: 123". Two thirds of a line.
+  user: core
+  <source>
+    *: "Solved! Tap to shuffle"
+  </source>
+  <dest>
+    *: "Riješeno! Dodirnite za novo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_SHUFFLE
+  desc: button, and entry of the menu: mix the pieces and begin anew. Short.
+  user: core
+  <source>
+    *: "Shuffle"
+  </source>
+  <dest>
+    *: "Izmiješaj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_PICTURE
+  desc: entry of the menu, and title of the choice of what is on the tiles
+  user: core
+  <source>
+    *: "Picture"
+  </source>
+  <dest>
+    *: "Slika"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_NUMERALS
+  desc: one of those choices: a number on each tile
+  user: core
+  <source>
+    *: "Numerals"
+  </source>
+  <dest>
+    *: "Brojevi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_VIEWER_PICTURE
+  desc: one of those choices: the picture from the card that the game was opened with
+  user: core
+  <source>
+    *: "Viewer Picture"
+  </source>
+  <dest>
+    *: "Slika iz preglednika"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_DEFAULT_PICTURE
+  desc: one of those choices: the game's own picture
+  user: core
+  <source>
+    *: "Default Picture"
+  </source>
+  <dest>
+    *: "Zadana slika"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_ALBUM_ART
+  desc: one of those choices: the cover of the album that is playing
+  user: core
+  <source>
+    *: "Album Art"
+  </source>
+  <dest>
+    *: "Omot albuma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_NO_PICTURE
+  desc: message: the chosen picture isn't there
+  user: core
+  <source>
+    *: "No picture there"
+  </source>
+  <dest>
+    *: "Tamo nema slike"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_LOAD_FAILED
+  desc: message at the start: the picture can't be read, and the game doesn't open
+  user: core
+  <source>
+    *: "Failed to load bitmap!"
+  </source>
+  <dest>
+    *: "Slika se ne može učitati!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. "Picture" is the entry of the menu.
+  user: core
+  <source>
+    *: "Put the picture together again. Tap a tile in line with the gap: it slides there, and pushes the ones between.|With Picture in the menu you can choose numerals, the picture or the album art of what is playing.|When you leave, the game waits for you."
+  </source>
+  <dest>
+    *: "Ponovno složite sliku. Dodirnite pločicu u ravnini s prazninom: klizne u nju i gura one između.|Uz Slika u izborniku možete odabrati brojeve, sliku ili omot albuma koji svira.|Kad izađete, igra vas čeka."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SLIDING_PUZZLE_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Sliding Puzzle for Rockbox. Copyright 2002 Vicentini Martin.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Klizna slagalica za Rockbox. Copyright 2002 Vicentini Martin.|Slobodan softver: GNU GPL inačica 2 ili novija."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

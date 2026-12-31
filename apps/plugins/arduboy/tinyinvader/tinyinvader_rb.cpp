@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A clone of the Casio MG-880 calculator game, drawn on eight "
     "7-segment digits; 18 stages.", "",
     "Left: select / move.", "",
-    "Select: fire (B).", "",
-    "Select + Down: restart after game over (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire (B).", "B: fire."), "",
+    AB_HELP("Select + Down: restart after game over (A).", "A: restart after game over."), "",
+    AB_HELP_MENU,
     NULL
 };
 
@@ -27,6 +27,9 @@ static const char *const credits[] = {
     "akkera102 (2020).",
     "",
     "https://github.com/akkera102/10_tiny_invader @ 1abefdb",
+    "",
+    "Random numbers: TinyMT by Mutsuo Saito and Makoto Matsumoto, "
+    "BSD-3-Clause.",
     "",
     "License: GPL 2 (the repository carries the GPL text). No sound "
     "upstream.",

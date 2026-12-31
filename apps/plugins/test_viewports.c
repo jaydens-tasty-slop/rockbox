@@ -128,6 +128,10 @@ static void *test_address_fn(int x, int y)
  * and handles subsequent address based on stride */
 
     struct frame_buffer_t *fb = vp0.buffer;
+#ifdef HAVE_LCD_PALETTE
+    /* packed pixels, a stride in bytes */
+    return fb->ch_ptr + y * fb->stride + x * LCD_PALETTE_BPP / 8;
+#else
 /* LCD_STRIDEFORMAT & LCD_NATIVE_STRIDE macros allow Horiz screens to work with RB */
 #if LCD_STRIDEFORMAT == VERTICAL_STRIDE
     size_t element = (x * LCD_NATIVE_STRIDE(fb->stride)) + y;
@@ -136,6 +140,7 @@ static void *test_address_fn(int x, int y)
 #endif
     /* use mod fb->elems to protect from buffer ovfl */
     return fb->fb_ptr + (element % fb->elems);
+#endif
 }
 
 enum plugin_status plugin_start(const void* parameter)
@@ -154,7 +159,11 @@ enum plugin_status plugin_start(const void* parameter)
     fb.elems = LCD_NBELEMS(vp0.width, vp0.height);
 
     /* set stride based on the with or height of our buffer (macro picks the proper one) */
+#ifdef HAVE_LCD_PALETTE
+    fb.stride = (vp0.width * LCD_PALETTE_BPP + 7) / 8;
+#else
     fb.stride = STRIDE_MAIN(vp0.width, vp0.height);
+#endif
 
     /*set the framebuffer pointer to our buffer (union - pick appropriate data type) */
     fb.data = plugin_buf;

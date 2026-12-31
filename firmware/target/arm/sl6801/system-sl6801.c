@@ -8,6 +8,14 @@
 #include "recovery-yp3.h"
 #include "fmradio_i2c.h"
 #include "mmio-sl6801.h"
+#if SL6801_CHIP == 6806
+#include "pmu-setup-yp4.h"
+#include "board-sl6806.h"
+#include "model-yp4.h"
+#ifdef HAVE_USBSTACK
+#include "usb-target.h"
+#endif
+#endif
 
 #define STR_(x) #x
 #define STR(x) STR_(x)
@@ -25,12 +33,24 @@
 void system_init(void)
 {
     yp3_dev_init();
+#if SL6801_CHIP == 6806
+    sl6806_model_read();    /* before the check: it may switch pads off */
+#endif
 #ifdef YP3_WATCHDOG_POWEROFF
     /* before anything touches storage or the LCD */
     yp3_recovery_check_watchdog_reset();
 #endif
 #ifdef YP3_RECOVERY_WATCHDOG
     yp3_recovery_watchdog_start();
+#endif
+#if SL6801_CHIP == 6806
+    if (sl6806_other_model())
+        return;             /* nothing of this board's own */
+    /* the PMU outputs, then the board's start pads, before the panel or
+     * any other driver */
+    yp4_pmu_setup();
+    for (unsigned i = 0; i < sl6806_board.n_start_pins; i++)
+        ((void (*)(uint32_t))ROM_PIN_CONFIG)(sl6806_board.start_pins[i]);
 #endif
 #if CONFIG_TUNER
     fmradio_i2c_init();
@@ -105,6 +125,11 @@ void yp3_usb_drop_softconn(void)
         *(volatile uint8_t *)USB_POWER &= ~USB_POWER_SOFTCONN;
         yp3_usb_softconn = 0;
     }
+#if SL6801_CHIP == 6806 && defined(HAVE_USBSTACK)
+    /* The watchdog's reset keeps the USB words outside the controller as
+     * well, and the ROM's USB does not come up through them */
+    yp3_usb_board_restore_boot();
+#endif
 }
 
 /* Park with IRQs masked, executing from SRAM and keeping bus traffic going,
@@ -124,6 +149,10 @@ void yp3_recovery_park(void)
 
 #define UDELAY_POLL_LIMIT 10000000u
 
+/* SL6806: from SRAM, for the PMU accessors in its power-off (pmu-yp3.c) */
+#if SL6801_CHIP == 6806
+ICODE_ATTR
+#endif
 void sl6801_udelay(uint32_t us)
 {
     uint32_t start = sl6801_us();
@@ -151,17 +180,6 @@ void discard_dcache_range(const void *p, unsigned int n)
 
 bool dbg_ports(void) { return false; }
 void i2c_init(void) {}
-
-/* No user timer: timer_set() returns false, so plugins that use the user
- * timer do not get it. */
-bool timer_set(long cycles, bool start)
-{
-    (void)cycles;
-    (void)start;
-    return false;
-}
-bool timer_start(void) { return false; }
-void timer_stop(void) {}
 
 /* Turn on clock gate `id` (CLK_GATE_ID_* / the ids in sl6801.h) unless it
  * is already on: query the request and ack bits; if not both set, set the

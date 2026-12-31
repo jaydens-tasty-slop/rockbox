@@ -172,14 +172,17 @@ static const char default_game[9][9] =
 #else /* Vertical layout, scratchpad at the bottom */
 #define VERTICAL_LAYOUT
 
-#if ((LCD_HEIGHT==220) && (LCD_WIDTH==176))
-/* e200, 9 cells @ 16x16 with 14 border lines */
+#if ((LCD_HEIGHT==220) && (LCD_WIDTH==176)) \
+   || ((LCD_HEIGHT==256) && (LCD_WIDTH==208))
+/* e200 and a canvas (HAVE_PLUGIN_CANVAS), 9 cells @ 16x16 with 14 border lines */
 #define MARK_OFFS   1   /* Pixels between border and mark */
 #define MARK_SPACE  1   /* Pixels between two marks */
 #define MARK_SIZE   4   /* Mark width and height */
 
-#elif (LCD_HEIGHT>=320) && (LCD_WIDTH>=240)
+#elif (LCD_HEIGHT>=320) && (LCD_WIDTH>=240) \
+   || (LCD_HEIGHT==296) && (LCD_WIDTH==240)
 /* Gigabeat - 240x320, 9 cells @ 24x24 with 14 border lines */
+/* 240x296: the same (board and scratchpad 280 high) */
 #define MARK_OFFS   1   /* Pixels between border and mark */
 #define MARK_SPACE  2   /* Pixels between two marks */
 #define MARK_SIZE   6   /* Mark width and height */
@@ -1087,7 +1090,7 @@ enum plugin_status plugin_start(const void* parameter)
         button = rb->button_get(true);
 
         switch(button){
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             /* Exit game */
             case BUTTON_PAD_HOME:
                 if (check_status(&state)) {
@@ -1118,7 +1121,7 @@ enum plugin_status plugin_start(const void* parameter)
 #ifdef SUDOKU_BUTTON_ALTTOGGLE
             case SUDOKU_BUTTON_ALTTOGGLE | BUTTON_REPEAT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A | BUTTON_REPEAT:
 #endif
             case SUDOKU_BUTTON_TOGGLE | BUTTON_REPEAT:
@@ -1130,7 +1133,7 @@ enum plugin_status plugin_start(const void* parameter)
 #ifdef SUDOKU_BUTTON_ALTTOGGLE
             case SUDOKU_BUTTON_ALTTOGGLE:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case SUDOKU_BUTTON_TOGGLE:
@@ -1162,7 +1165,7 @@ enum plugin_status plugin_start(const void* parameter)
                 break;
 
 #ifdef SUDOKU_BUTTON_TOGGLEBACK
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B | BUTTON_REPEAT:
 #endif
             case SUDOKU_BUTTON_TOGGLEBACK | BUTTON_REPEAT:
@@ -1171,7 +1174,7 @@ enum plugin_status plugin_start(const void* parameter)
                     break;
                 }
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B:
 #endif
             case SUDOKU_BUTTON_TOGGLEBACK:
@@ -1279,7 +1282,7 @@ enum plugin_status plugin_start(const void* parameter)
                 if (lastbutton != SUDOKU_BUTTON_MENU_PRE)
                     break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
 #endif
                 /* Don't let the user leave a game in a bad state */
@@ -1308,7 +1311,7 @@ enum plugin_status plugin_start(const void* parameter)
                 }
                 break;
 #ifdef SUDOKU_BUTTON_POSSIBLE
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_Y:
 #endif
             case SUDOKU_BUTTON_POSSIBLE:

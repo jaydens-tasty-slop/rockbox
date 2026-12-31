@@ -5,10 +5,12 @@
 static const char *const help[] = {
     "Collect the crates for new weapons and shoot the enemies; do not let "
     "them reach the lava at the bottom.", "",
-    "LEFT and RIGHT run. UP jumps (B in the original; press again in the "
-    "air for the double jump). SELECT (A) fires, hold it to keep firing "
+    "LEFT and RIGHT run. "
+    GB_HELP("UP jumps (B in the original; press", "B jumps (press")
+    " again in the air for the double jump). "
+    GB_HELP("SELECT (A)", "A") " fires, hold it to keep firing "
     "and to pick menu entries. The weapon and map unlocks are saved.", "",
-    "Hold SELECT+UP for 0.5 s for this pause menu.",
+    GB_HELP_MENU,
     NULL
 };
 
@@ -16,8 +18,7 @@ static const char *const credits[] = {
     "Super Crate Box", "",
     "Game by Aurelien Rodot, after Super Crate Box by Vlambeer.",
     "github.com/Rodot/SuperCrateMETA",
-    "License: LGPL-3.0; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/supercrate/.",
+    "License: LGPL-3.0.",
     NULL
 };
 

@@ -129,6 +129,11 @@ static int read_ppm_init_rest(int fd, struct ppm_info *ppm)
     ppm->x = ppm_getuint(fd);
     ppm->y = ppm_getuint(fd);
 
+    if (BAD_FILE(ppm->x <= 0 || ppm->y <= 0))
+        return PLUGIN_ERROR;
+    if (BAD_FILE((int64_t)ppm->x * ppm->y > (int64_t)ppm->buf_size / FB_DATA_SZ))
+        return PLUGIN_OUTOFMEM;
+
 #ifdef HAVE_LCD_COLOR
     ppm->native_img_size = ppm->x * ppm->y * FB_DATA_SZ;
 #endif

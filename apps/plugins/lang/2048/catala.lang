@@ -1,0 +1,233 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Catalan. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: P2048_SCORE
+  desc: label beside or over the number of points. Very short.
+  user: core
+  <source>
+    *: "Score"
+  </source>
+  <dest>
+    *: "Punts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_BEST
+  desc: label beside the best score so far. Very short.
+  user: core
+  <source>
+    *: "Best"
+  </source>
+  <dest>
+    *: "Rècord"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NO_MORE_MOVES
+  desc: why the game has ended. One line in a card.
+  user: core
+  <source>
+    *: "No more moves"
+  </source>
+  <dest>
+    *: "No queden jugades"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NEW_RECORD
+  desc: after a game: the most points so far. One line in a card.
+  user: core
+  <source>
+    *: "A new high score!"
+  </source>
+  <dest>
+    *: "Nou rècord!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_GAME_OVER
+  desc: the game has ended. One line in a card.
+  user: core
+  <source>
+    *: "Game over"
+  </source>
+  <dest>
+    *: "Fi de la partida"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Partida nova"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_YOU_WIN
+  desc: message: a tile with 2048 is there, and the game goes on
+  user: core
+  <source>
+    *: "You win! Go on if you like"
+  </source>
+  <dest>
+    *: "Heu guanyat! Continueu si voleu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_HIGH_SCORES
+  desc: entry of the menu, and title of the list
+  user: core
+  <source>
+    *: "High scores"
+  </source>
+  <dest>
+    *: "Rècords"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NO_SCORES
+  desc: instead of the list of high scores while it is empty. One line.
+  user: core
+  <source>
+    *: "No scores yet"
+  </source>
+  <dest>
+    *: "Encara no hi ha punts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_PLAY_A_GAME
+  desc: below "No scores yet": what to do about it
+  user: core
+  <source>
+    *: "Play a game"
+  </source>
+  <dest>
+    *: "Jugueu una partida"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_TILE
+  desc: in the list of high scores, at the end of a row: the largest tile of that game. Short.
+  user: core
+  <source>
+    *: "Tile %d"
+  </source>
+  <dest>
+    *: "Fitxa %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_RESUME_GAME
+  desc: entry of the menu: go on with the game that was kept
+  user: core
+  <source>
+    *: "Resume game"
+  </source>
+  <dest>
+    *: "Reprèn la partida"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_START_NEW_GAME
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Start new game"
+  </source>
+  <dest>
+    *: "Comença una partida nova"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_GIVE_UP
+  desc: question before a new game, or before leaving without saving
+  user: core
+  <source>
+    *: "Give up the current game?"
+  </source>
+  <dest>
+    *: "Deixar la partida actual?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters.
+  user: core
+  <source>
+    *: "Swipe on the board to slide all the tiles that way. Two tiles with the same number become one when they meet.|Join them until you have a 2048.|A game is kept when you leave."
+  </source>
+  <dest>
+    *: "Llisqueu pel tauler per moure totes les fitxes cap allà. Dues fitxes amb el mateix número se sumen en una quan es troben.|Uniu-les fins a tenir un 2048.|La partida es conserva en sortir."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "2048 for Rockbox. Copyright 2014 Franklin Wei. After the game by Gabriele Cirulli.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "2048 per a Rockbox. Copyright 2014 Franklin Wei. Basat en el joc de Gabriele Cirulli.|Programari lliure: GNU GPL versió 2 o posterior."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

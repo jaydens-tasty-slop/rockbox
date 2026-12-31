@@ -14,8 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "The offline dinosaur runner: jump over the cacti and run as far as "
     "you can.", "",
-    "Select: start, jump, and restart after a tumble.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start, jump, and restart after a tumble.",
+            "A: start, jump, and restart after a tumble."), "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -1,0 +1,1264 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: TILT_STEER_WITH
+  desc: menu entry, and title of the list of TILT_BY_TILT and TILT_BY_KEYS
+  user: core
+  <source>
+    *: "Steer with"
+  </source>
+  <dest>
+    *: "조종 방식"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_BY_TILT
+  desc: in the list TILT_STEER_WITH: by tilting the player
+  user: core
+  <source>
+    *: "Tilt"
+  </source>
+  <dest>
+    *: "기울기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_BY_KEYS
+  desc: in the list TILT_STEER_WITH: not by tilting
+  user: core
+  <source>
+    *: "Direction keys"
+    touchscreen: "Keys or a finger"
+  </source>
+  <dest>
+    *: "방향 키"
+    touchscreen: "키나 손가락"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEVEL_NOW
+  desc: menu entry and button: as the player is held now is level from here on
+  user: core
+  <source>
+    *: "Level now"
+  </source>
+  <dest>
+    *: "지금을 수평으로"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_IS_LEVEL_NOW
+  desc: short message after TILT_LEVEL_NOW
+  user: core
+  <source>
+    *: "This is level now"
+  </source>
+  <dest>
+    *: "이제 이 자세가 수평"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SET_UP
+  desc: menu entry: find out how the motion sensor sits in the case
+  user: core
+  <source>
+    *: "Set up tilt"
+  </source>
+  <dest>
+    *: "기울기 설정"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NO_SENSOR_STEER
+  desc: line on the first screen of a game
+  user: core
+  <source>
+    *: "No sensor: use the keys"
+    touchscreen: "No motion sensor: drag to steer"
+  </source>
+  <dest>
+    *: "센서 없음: 키 사용"
+    touchscreen: "동작 센서 없음: 끌어서 조종"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEVELS
+  desc: button of the first screen, and header of the list of a game's levels
+  user: core
+  <source>
+    *: "Levels"
+  </source>
+  <dest>
+    *: "레벨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_START
+  desc: button of the first screen, half the screen wide: to a toy that isn't won or lost
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "시작"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_PLAY
+  desc: button of the first screen: begin a game
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "플레이"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_FOR_MENU
+  desc: key hint: Select, held, opens the menu
+  user: core
+  <source>
+    *: "Hold for the menu"
+  </source>
+  <dest>
+    *: "길게 눌러 메뉴"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_MENU
+  desc: the same as TILT_HOLD_FOR_MENU on a small screen: very short
+  user: core
+  <source>
+    *: "Hold: menu"
+  </source>
+  <dest>
+    *: "길게: 메뉴"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_LEVEL
+  desc: on a card before a game begins: hold the player level
+  user: core
+  <source>
+    *: "Hold it level"
+  </source>
+  <dest>
+    *: "수평으로 드세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_READY
+  desc: on a card before a game begins or goes on
+  user: core
+  <source>
+    *: "Ready"
+  </source>
+  <dest>
+    *: "준비"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOW_TO_PAUSE
+  desc: on a card before a game begins, under TILT_READY
+  user: core
+  <source>
+    *: "Select: pause"
+    touchscreen: "Tap to pause"
+  </source>
+  <dest>
+    *: "선택: 일시 정지"
+    touchscreen: "눌러 일시 정지"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_PAUSED
+  desc: header of the screen with a paused game
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "일시 정지됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_GO_ON
+  desc: button and key hint: out of the pause
+  user: core
+  <source>
+    *: "Go on"
+  </source>
+  <dest>
+    *: "계속"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_START_AGAIN
+  desc: button of a paused game: a new one
+  user: core
+  <source>
+    *: "Start again"
+  </source>
+  <dest>
+    *: "다시 시작"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MENU
+  desc: button of a paused game
+  user: core
+  <source>
+    *: "Menu"
+  </source>
+  <dest>
+    *: "메뉴"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEAVE
+  desc: button, half the screen wide: to the game's first screen
+  user: core
+  <source>
+    *: "Leave"
+  </source>
+  <dest>
+    *: "나가기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_AGAIN
+  desc: button, half the screen wide: the same once more
+  user: core
+  <source>
+    *: "Again"
+  </source>
+  <dest>
+    *: "다시"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NEXT
+  desc: button, half the screen wide: the next level
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "다음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NEW_BEST
+  desc: above the result of a game that is better than any before
+  user: core
+  <source>
+    *: "A new best"
+  </source>
+  <dest>
+    *: "새 최고 기록"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_STILL_TITLE
+  desc: setting up the sensor, 1st step: header
+  user: core
+  <source>
+    *: "Hold still"
+  </source>
+  <dest>
+    *: "가만히 드세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_STILL
+  desc: setting up the sensor, 1st step: what to do
+  user: core
+  <source>
+    *: "Hold the player as you like to play."
+  </source>
+  <dest>
+    *: "플레이할 때처럼 플레이어를 드세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_RIGHT_TITLE
+  desc: setting up the sensor, 2nd step: header
+  user: core
+  <source>
+    *: "Tilt right"
+  </source>
+  <dest>
+    *: "오른쪽 기울이기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_RIGHT_SIDE
+  desc: setting up the sensor, 2nd step: what to do
+  user: core
+  <source>
+    *: "Lower the right side."
+  </source>
+  <dest>
+    *: "오른쪽을 낮추세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_AWAY_TITLE
+  desc: setting up the sensor, 3rd step: header
+  user: core
+  <source>
+    *: "Tilt away"
+  </source>
+  <dest>
+    *: "멀리 기울이기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TOP_EDGE
+  desc: setting up the sensor, 3rd step: what to do
+  user: core
+  <source>
+    *: "Lower the top edge."
+  </source>
+  <dest>
+    *: "위쪽 끝을 낮추세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TRY_TITLE
+  desc: setting up the sensor, last step: header
+  user: core
+  <source>
+    *: "Try it"
+  </source>
+  <dest>
+    *: "시험해 보기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TRY
+  desc: setting up the sensor, last step: a ball rolls about under this
+  user: core
+  <source>
+    *: "Does the ball roll the right way?"
+  </source>
+  <dest>
+    *: "공이 맞는 방향으로 구르나요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NO_SENSOR_TITLE
+  desc: header when the sensor doesn't answer
+  user: core
+  <source>
+    *: "No motion sensor"
+  </source>
+  <dest>
+    *: "동작 센서 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NO_SENSOR
+  desc: under TILT_NO_SENSOR_TITLE
+  user: core
+  <source>
+    *: "It does not answer. The direction keys steer."
+  </source>
+  <dest>
+    *: "센서가 응답하지 않습니다. 방향 키로 조종합니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_POINTS_OTHER
+  desc: how many points a level gave, 1 to 3; for other numbers
+  user: core
+  <source>
+    *: "%d points"
+  </source>
+  <dest>
+    *: "%d점"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_FALLS_OTHER
+  desc: how often the marble fell into a hole; for other numbers
+  user: core
+  <source>
+    *: "%d falls"
+  </source>
+  <dest>
+    *: "%d번 빠짐"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_RINGS_OTHER
+  desc: Canyon Kite: under a large number: rings the kite flew through; the number isn't in it; for other numbers
+  user: core
+  <source>
+    *: "rings"
+  </source>
+  <dest>
+    *: "고리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_BEST_OTHER
+  desc: Canyon Kite: line on the first screen; for other numbers
+  user: core
+  <source>
+    *: "Best: %d rings"
+  </source>
+  <dest>
+    *: "최고: 고리 %d개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_NAME
+  desc: a game's name, header and title: a drop of dew bounces up from leaf to leaf. May be translated.
+  user: dewpoint
+  <source>
+    *: "Dew Point"
+  </source>
+  <dest>
+    *: "이슬점"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_HOW
+  desc: how to play, on the first screen: two lines
+  user: dewpoint
+  <source>
+    *: "Tilt left and right. Bounce as high as you can."
+  </source>
+  <dest>
+    *: "좌우로 기울여 되도록 높이 튀세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters.
+  user: dewpoint
+  <source>
+    *: "A drop of dew bounces by itself. Tilt the player to the left or right to steer it to the next leaf. The sides of the garden meet: leave at one, come in at the other.|Brown leaves break after one bounce. A closed bud opens and throws you up. Beetles walk.|Rain makes the drop larger, thorns make it smaller. Without water it is over. A dandelion seed carries you for a while.|Without tilt the direction keys steer, or a finger that drags.|Pause with Select or a tap; leave from there."
+  </source>
+  <dest>
+    *: "이슬방울이 저절로 튑니다. 플레이어를 좌우로 기울여 다음 잎으로 이끄세요. 정원 양옆은 이어져 있어 한쪽으로 나가면 반대쪽에서 들어옵니다.|갈색 잎은 한 번 튀면 부서집니다. 닫힌 꽃봉오리는 열리며 위로 던집니다. 딱정벌레는 걸어 다닙니다.|비는 방울을 키우고 가시는 작게 합니다. 물이 없으면 끝입니다. 민들레 씨앗은 잠시 데려다줍니다.|기울기가 없으면 방향 키나 끄는 손가락으로 조종합니다.|선택이나 누르기로 일시 정지하고, 거기서 나갑니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_ABOUT
+  desc: about text; | starts a new paragraph
+  user: dewpoint
+  <source>
+    *: "Dew Point, a game for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "록박스용 게임 이슬점.|GPL 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_FELL
+  desc: header of the result: the game is over
+  user: dewpoint
+  <source>
+    *: "The drop fell"
+  </source>
+  <dest>
+    *: "방울이 떨어짐"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_DRIED
+  desc: header of the result: the game is over, for the drop has no water left
+  user: dewpoint
+  <source>
+    *: "All dried up"
+  </source>
+  <dest>
+    *: "모두 말라 버림"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_METRES
+  desc: under a large number, how high the drop came: 12.34
+  user: dewpoint
+  <source>
+    *: "metres"
+  </source>
+  <dest>
+    *: "미터"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_METRES_BEST
+  desc: the same with the best before it; {1}: 23.45
+  user: dewpoint
+  <source>
+    *: "metres, best {1}"
+  </source>
+  <dest>
+    *: "미터, 최고 {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_BEST_METRES
+  desc: line on the first screen; {1}: 23.45
+  user: dewpoint
+  <source>
+    *: "Best: {1} m"
+  </source>
+  <dest>
+    *: "최고: {1} m"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_NAME
+  desc: a game's name, header and title: roll a marble past the holes of a wooden tray. May be translated.
+  user: marbletray
+  <source>
+    *: "Marble Tray"
+  </source>
+  <dest>
+    *: "구슬 판"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_HOW
+  desc: how to play, on the first screen: two lines
+  user: marbletray
+  <source>
+    *: "Tilt the tray. Roll the marble to the green ring."
+  </source>
+  <dest>
+    *: "판을 기울여 구슬을 초록 고리로 굴리세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters.
+  user: marbletray
+  <source>
+    *: "Tilt the player and the marble rolls. Bring it to the green ring, past the holes: one that falls in starts again, and the clock goes on.|Where a hole takes up half the way, keep the marble against the wall across from it.|Every level can be solved, and all are open from the start. They get longer and have more holes. Three points are for the time a careful player takes.|Without tilt the direction keys lean the tray, or a finger that drags.|Pause with Select or a tap."
+  </source>
+  <dest>
+    *: "플레이어를 기울이면 구슬이 구릅니다. 구멍을 피해 초록 고리까지 가져가세요. 빠지면 다시 시작하며 시계는 계속 갑니다.|구멍이 길을 반쯤 막으면 맞은편 벽에 구슬을 붙이세요.|모든 레벨은 풀 수 있고 처음부터 열려 있습니다. 갈수록 길어지고 구멍이 많아집니다. 별점 3점은 조심스러운 사람의 시간 기준입니다.|기울기가 없으면 방향 키나 끄는 손가락으로 판을 기울입니다.|선택이나 누르기로 일시 정지합니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_ABOUT
+  desc: about text; | starts a new paragraph
+  user: marbletray
+  <source>
+    *: "Marble Tray, a game for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "록박스용 게임 구슬 판.|GPL 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SOLVED
+  desc: line on the first screen: how many of a game's levels are solved
+  user: marbletray
+  <source>
+    *: "{1} of {2} solved"
+  </source>
+  <dest>
+    *: "{2}개 중 {1}개 해결"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEVEL
+  desc: a level of a game; {1} is its number. Beside the time and in a list: short.
+  user: marbletray
+  <source>
+    *: "Level {1}"
+  </source>
+  <dest>
+    *: "레벨 {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_POINTS_AND_FALLS
+  desc: under the time a level took: {1} is TILT_POINTS with its number, {2} TILT_FALLS
+  user: marbletray
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_NAME
+  desc: a game's name, header and title: a kite flies through rings in a canyon. May be translated.
+  user: canyonkite
+  <source>
+    *: "Canyon Kite"
+  </source>
+  <dest>
+    *: "협곡 연"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_HOW
+  desc: how to play, on the first screen: two lines
+  user: canyonkite
+  <source>
+    *: "Tilt to steer. Fly through the rings."
+  </source>
+  <dest>
+    *: "기울여 조종해 고리를 통과하세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. Timed and Free are TILT_KITE_TIMED and TILT_KITE_FREE.
+  user: canyonkite
+  <source>
+    *: "The kite flies by itself. Tilt the player left or right to steer, towards you to climb and away from you to dive.|Each ring winds up the clock. The yellow one is next. A wall costs a second. The kite gets faster with every ring.|Timed or Free, on the first screen: Free has no clock, to fly for the view.|Without tilt the direction keys steer, or a finger that drags.|Pause with Select or a tap; leave from there."
+  </source>
+  <dest>
+    *: "연은 저절로 납니다. 좌우로 기울여 조종하고, 몸 쪽으로 기울이면 오르고 반대로 기울이면 내려갑니다.|고리를 지날 때마다 시간이 늘어납니다. 노란 고리가 다음입니다. 벽에 부딪히면 1초를 잃습니다. 고리를 지날수록 연이 빨라집니다.|첫 화면의 시간제 또는 자유: 자유는 시계 없이 경치를 보며 납니다.|기울기가 없으면 방향 키나 끄는 손가락으로 조종합니다.|선택이나 누르기로 일시 정지하고, 거기서 나갑니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_ABOUT
+  desc: about text; | starts a new paragraph. Names and licences stay.
+  user: canyonkite
+  <source>
+    *: "Canyon Kite, a game for Rockbox.|GPL 2 or later.|Its 3D is drawn by small3dlib by Miloslav Ciz (drummyfish), CC0 1.0."
+  </source>
+  <dest>
+    *: "록박스용 게임 협곡 연.|GPL 2 이상.|3D는 Miloslav Ciz (drummyfish)의 small3dlib이 그립니다, CC0 1.0."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_OVER
+  desc: header of the result: the game is over
+  user: canyonkite
+  <source>
+    *: "Time is up"
+  </source>
+  <dest>
+    *: "시간 종료"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_RINGS_BEST
+  desc: the same with the best before it: {1} is TILT_KITE_RINGS, {2} a number
+  user: canyonkite
+  <source>
+    *: "{1}, best {2}"
+  </source>
+  <dest>
+    *: "{1}, 최고 {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_TIMED
+  desc: button of the first screen, half the screen wide: flying against the clock
+  user: canyonkite
+  <source>
+    *: "Timed"
+  </source>
+  <dest>
+    *: "시간제"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_FREE
+  desc: button of the first screen, half the screen wide: flying without a clock
+  user: canyonkite
+  <source>
+    *: "Free"
+  </source>
+  <dest>
+    *: "자유"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_NAME
+  desc: a toy's name, header and title: coloured sand runs between two panes of glass. May be translated.
+  user: sandpicture
+  <source>
+    *: "Sand Picture"
+  </source>
+  <dest>
+    *: "모래 그림"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_HOW
+  desc: what to do, on the first screen: two lines
+  user: sandpicture
+  <source>
+    *: "Tilt it and the sand runs. Shake it to mix."
+  </source>
+  <dest>
+    *: "기울이면 모래가 흐르고, 흔들면 섞입니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters.
+  user: sandpicture
+  <source>
+    *: "Coloured sand between two panes of glass. Tilt the player any way, or turn it upside down, and the sand runs there. Lay it flat and the sand rests.|Shake the player to mix the colours.|The first button on the first screen changes what is in the frame.|Without tilt the direction keys, or a finger that drags, say which way is down.|Pause with Select or a tap."
+  </source>
+  <dest>
+    *: "두 유리판 사이의 색 모래입니다. 플레이어를 어느 쪽으로 기울이거나 뒤집으면 모래가 그쪽으로 흐릅니다. 눕히면 멈춥니다.|흔들면 색이 섞입니다.|첫 화면의 첫 버튼은 틀 안의 내용을 바꿉니다.|기울기가 없으면 방향 키나 끄는 손가락이 아래 방향을 정합니다.|선택이나 누르기로 일시 정지합니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_ABOUT
+  desc: about text; | starts a new paragraph
+  user: sandpicture
+  <source>
+    *: "Sand Picture, a toy for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "록박스용 장난감 모래 그림.|GPL 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_FRAME
+  desc: button of the first screen, half the screen wide: an empty frame with sand
+  user: sandpicture
+  <source>
+    *: "Frame"
+  </source>
+  <dest>
+    *: "틀"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_HOURGLASS
+  desc: button of the first screen, half the screen wide: sand in an hourglass
+  user: sandpicture
+  <source>
+    *: "Hourglass"
+  </source>
+  <dest>
+    *: "모래시계"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_SHELVES
+  desc: button of the first screen, half the screen wide: sand falls over shelves
+  user: sandpicture
+  <source>
+    *: "Shelves"
+  </source>
+  <dest>
+    *: "선반"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_PEGS
+  desc: button of the first screen, half the screen wide: sand falls between pegs
+  user: sandpicture
+  <source>
+    *: "Pegs"
+  </source>
+  <dest>
+    *: "핀"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_NAME
+  desc: an app's name, header and title: the tool with a bubble
+  user: spiritlevel
+  <source>
+    *: "Spirit Level"
+  </source>
+  <dest>
+    *: "수평계"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. Calibrate is TILT_CALIBRATE.
+  user: spiritlevel
+  <source>
+    *: "Lay the player on its back and the round glass shows which way is up: the bubble floats there. Stand it on an edge and a vial shows whether that edge is level.|Select, or a tap, holds the reading.|Calibrate once: two readings on a table, the second with the player turned half round, tell the sensor's own error from the table's slope. It is for the player on its back.|A hundred percent are 45 degrees."
+  </source>
+  <dest>
+    *: "플레이어를 눕히면 둥근 유리에 어느 쪽이 높은지 거품이 보여 줍니다. 모서리로 세우면 유리관이 그 모서리의 수평 여부를 보여 줍니다.|선택이나 누르기로 값을 고정합니다.|보정은 한 번: 탁자에서 두 번 재되 두 번째는 반 바퀴 돌려, 센서 오차와 탁자 기울기를 구분합니다. 눕힌 상태용입니다.|100퍼센트는 45도입니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_ABOUT
+  desc: about text; | starts a new paragraph
+  user: spiritlevel
+  <source>
+    *: "Spirit Level for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "록박스용 수평계.|GPL 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_UNIT
+  desc: menu entry, and title of the list of the three units
+  user: spiritlevel
+  <source>
+    *: "Unit"
+  </source>
+  <dest>
+    *: "단위"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEGREES
+  desc: unit, in a list and under a large number: 1.5
+  user: spiritlevel
+  <source>
+    *: "degrees"
+  </source>
+  <dest>
+    *: "도"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_PERCENT
+  desc: unit, in a list and under a large number: 2.6
+  user: spiritlevel
+  <source>
+    *: "percent"
+  </source>
+  <dest>
+    *: "퍼센트"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MM_PER_METRE
+  desc: unit, in a list and under a large number: 26
+  user: spiritlevel
+  <source>
+    *: "mm per metre"
+  </source>
+  <dest>
+    *: "미터당 mm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HELD
+  desc: under a large number, in place of the unit: the reading is held
+  user: spiritlevel
+  <source>
+    *: "Held"
+  </source>
+  <dest>
+    *: "고정됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_IS_LEVEL
+  desc: under a large number, in place of the unit: it lies level
+  user: spiritlevel
+  <source>
+    *: "Level"
+  </source>
+  <dest>
+    *: "수평"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_READING
+  desc: key hint: Select holds the reading. Short.
+  user: spiritlevel
+  <source>
+    *: "Hold"
+  </source>
+  <dest>
+    *: "고정"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_NO_SENSOR
+  desc: title in the middle of the screen
+  user: spiritlevel
+  <source>
+    *: "No sensor"
+  </source>
+  <dest>
+    *: "센서 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_NO_ANSWER
+  desc: under TILT_SPIRIT_NO_SENSOR
+  user: spiritlevel
+  <source>
+    *: "This player's motion sensor doesn't answer."
+  </source>
+  <dest>
+    *: "이 플레이어의 동작 센서가 응답하지 않습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATE
+  desc: menu entry, and header of the screen that does it
+  user: spiritlevel
+  <source>
+    *: "Calibrate"
+  </source>
+  <dest>
+    *: "보정"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATE_FIRST
+  desc: calibrating, 1st step: what to do
+  user: spiritlevel
+  <source>
+    *: "Lay the player on a table, on its back."
+  </source>
+  <dest>
+    *: "플레이어를 탁자에 눕혀 놓으세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATE_SECOND
+  desc: calibrating, 2nd step: what to do
+  user: spiritlevel
+  <source>
+    *: "Turn it half round on the same spot, top to where the bottom was."
+  </source>
+  <dest>
+    *: "같은 자리에서 위쪽이 아래로 가게 반 바퀴 돌리세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TURN_ROUND
+  desc: spoken after the 1st step
+  user: spiritlevel
+  <source>
+    *: "Turn it half round"
+  </source>
+  <dest>
+    *: "반 바퀴 돌리세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MEASURE
+  desc: button: begin to measure
+  user: spiritlevel
+  <source>
+    *: "Measure"
+  </source>
+  <dest>
+    *: "측정"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KEEP_STILL
+  desc: in the place of TILT_MEASURE while it measures
+  user: spiritlevel
+  <source>
+    *: "Keep still..."
+  </source>
+  <dest>
+    *: "가만히..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATED
+  desc: short message at the end
+  user: spiritlevel
+  <source>
+    *: "Calibrated"
+  </source>
+  <dest>
+    *: "보정됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_ON_ITS_BACK
+  desc: short message: the player wasn't on its back while measuring
+  user: spiritlevel
+  <source>
+    *: "Lay it on its back"
+  </source>
+  <dest>
+    *: "눕혀 놓으세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

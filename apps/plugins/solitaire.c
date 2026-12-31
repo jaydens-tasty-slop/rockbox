@@ -1614,7 +1614,7 @@ static int bouncing_cards( void )
                     return SOLITAIRE_USB;
                 if( button == SOL_QUIT || button == SOL_MOVE )
                     return SOLITAIRE_WIN;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 if( button == BUTTON_PAD_A || button == BUTTON_PAD_MENU )
                     return SOLITAIRE_WIN;
 #endif
@@ -2068,7 +2068,7 @@ static int solitaire( int skipmenu )
                 if( lastbutton != SOL_CUR2STACK_PRE )
                     break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_Y:
 #endif
                 move_card( deck[cur_card].suit + STACKS_COL, cur_card );
@@ -2080,7 +2080,7 @@ static int solitaire( int skipmenu )
                 if( lastbutton != SOL_MOVE_PRE )
                     break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
 
@@ -2143,7 +2143,7 @@ static int solitaire( int skipmenu )
                 if( lastbutton != SOL_REM2CUR_PRE )
                     break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_X:
 #endif
                 move_card( cur_col, cur_rem );
@@ -2156,7 +2156,7 @@ static int solitaire( int skipmenu )
                 if( lastbutton != SOL_REM2STACK_PRE )
                     break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R2:
 #endif
                 move_card( deck[cur_rem].suit + COL_NUM, cur_rem );
@@ -2185,7 +2185,7 @@ static int solitaire( int skipmenu )
                 if( lastbutton != SOL_DRAW_PRE )
                     break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B:
 #endif
                 if( sel_card != NOT_A_CARD )
@@ -2239,7 +2239,7 @@ static int solitaire( int skipmenu )
             case SOL_RC_QUIT:
 #endif
             case SOL_QUIT:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
 #endif
                 switch( solitaire_menu(true) )
@@ -2257,7 +2257,7 @@ static int solitaire( int skipmenu )
 
             case SYS_POWEROFF:
             case SYS_REBOOT:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_HOME:
 #endif
                 return SOLITAIRE_SAVE_AND_QUIT;

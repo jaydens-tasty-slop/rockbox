@@ -18,12 +18,30 @@
  *
  ****************************************************************************/
 
+#include <string.h>
 #include "config.h"
 #include "system.h"
 #include "kernel.h"
 #include "file.h"
 #include "debug.h"
 #include "load_code.h"
+
+/* The bytes at the file's end that aren't part of the image: a plugin's name
+ * and icons, which end in their size and "RBPI" (tools/pluginfo.pl) */
+static off_t lc_info_size(int fd)
+{
+#ifdef HAVE_PLUGIN_INFO
+    struct { uint16_t size; char magic[4]; } end;
+
+    if (lseek(fd, -(off_t)sizeof(end), SEEK_END) >= 0 &&
+        read(fd, &end, sizeof(end)) == (ssize_t)sizeof(end) &&
+        !memcmp(end.magic, "RBPI", 4))
+        return end.size;
+#else
+    (void)fd;
+#endif
+    return 0;
+}
 
 /* load binary blob from disk to memory, returning a handle */
 void * lc_open(const char *filename, unsigned char *buf, size_t buf_size)
@@ -60,7 +78,8 @@ void * lc_open(const char *filename, unsigned char *buf, size_t buf_size)
     /* hdr.end_addr points to the end of the bss section,
      * but there might be idata/icode behind that so the bytes to copy
      * can be larger */
-    copy_size = MAX(ffilesize(fd), hdr.end_addr - hdr.load_addr);
+    copy_size = MAX(ffilesize(fd) - lc_info_size(fd),
+                    hdr.end_addr - hdr.load_addr);
 
     if (hdr.load_addr < buf || (hdr.load_addr+copy_size) > buf_end)
     {

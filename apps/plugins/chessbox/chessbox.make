@@ -14,10 +14,11 @@ CHESSBOX_OBJ := $(call c2obj, $(CHESSBOX_SRC))
 
 OTHER_SRC += $(CHESSBOX_SRC)
 
-# yp3: plugin buffer is not at a fixed address; the big engine tables come
-# from the audio buffer instead, so build a normal .rock
+# the SL6801 family (yp3, yp4, m7, d30): plugin buffer is not at a fixed address;
+# the big engine tables come from the audio buffer instead, so build a
+# normal .rock
 CHESSBOX_OVERLAY := $(findstring YES, $(call preprocess, $(APPSDIR)/plugins/BUILD_OVERLAY))
-ifeq ($(MODELNAME), yp3)
+ifneq (,$(filter yp4 m7 d30,$(MODELNAME))$(findstring YP3_SL6801,$(TARGET)))
     CHESSBOX_OVERLAY :=
 endif
 

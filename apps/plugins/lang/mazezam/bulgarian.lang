@@ -1,0 +1,205 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Bulgarian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: MAZEZAM_LABEL_LEVEL
+  desc: label over the number of the level, in a narrow column of 48 pixels. Very short.
+  user: core
+  <source>
+    *: "Level"
+  </source>
+  <dest>
+    *: "Ниво"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_LABEL_LIVES
+  desc: label over the number of tries left, in the same column. Very short.
+  user: core
+  <source>
+    *: "Lives"
+  </source>
+  <dest>
+    *: "Животи"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_RETRY
+  desc: button in the same column, 48 pixels wide: begin the level again. Very short.
+  user: core
+  <source>
+    *: "Retry"
+  </source>
+  <dest>
+    *: "Пак"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_GAME_OVER
+  desc: title when no life is left. Short.
+  user: core
+  <source>
+    *: "Game Over"
+  </source>
+  <dest>
+    *: "Край на играта"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_FROM_CHECKPOINT
+  desc: below "Game Over"
+  user: core
+  <source>
+    *: "Tap to play from the checkpoint."
+  </source>
+  <dest>
+    *: "Докоснете за игра от контролната точка."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_PLAY_AGAIN
+  desc: below "Game Over"
+  user: core
+  <source>
+    *: "Tap to play again."
+  </source>
+  <dest>
+    *: "Докоснете за нова игра."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_ESCAPED
+  desc: title after the last level. Short.
+  user: core
+  <source>
+    *: "You have escaped!"
+  </source>
+  <dest>
+    *: "Измъкнахте се!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_LAST_LEVEL
+  desc: below "You have escaped!"
+  user: core
+  <source>
+    *: "That was the last level. Tap to play again."
+  </source>
+  <dest>
+    *: "Това беше последното ниво. Докоснете за нова игра."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_CHECKPOINT
+  desc: message: from here a new game can start
+  user: core
+  <source>
+    *: "Checkpoint reached"
+  </source>
+  <dest>
+    *: "Достигната контролна точка"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_RETRY_LEVEL
+  desc: question after a press on "Retry"
+  user: core
+  <source>
+    *: "Retry this level? It costs a life."
+  </source>
+  <dest>
+    *: "Да опитате ли нивото пак? Струва живот."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_START_NEW_GAME
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Start New Game"
+  </source>
+  <dest>
+    *: "Нова игра"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_CONTINUE
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Play from checkpoint"
+  </source>
+  <dest>
+    *: "Игра от контролната точка"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. "Retry" is the button.
+  user: core
+  <source>
+    *: "Cross each room to the arrow.|Tap a free square to walk there. Swipe to take a step, and hold to go on. A step against a block pushes all the blocks in its row, if they have room.|Retry starts the level again and costs a life. Some levels are checkpoints: a new game can start there."
+  </source>
+  <dest>
+    *: "Пресечете всяка стая до стрелката.|Докоснете свободно поле, за да отидете там. Плъзнете за една стъпка и задръжте, за да продължите. Стъпка към блок бута всички блокове в реда му, ако имат място.|„Пак“ започва нивото отначало и струва живот. Някои нива са контролни точки: нова игра може да започне оттам."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "MazezaM|By Malcolm Tyrrell, after the ZX Spectrum game of 2002.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "MazezaM|От Malcolm Tyrrell, по играта за ZX Spectrum от 2002.|Свободен софтуер: GNU GPL версия 2 или по-нова."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

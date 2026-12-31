@@ -128,6 +128,7 @@
 #define SENSE_ILLEGAL_REQUEST       0x05
 #define SENSE_UNIT_ATTENTION        0x06
 #define SENSE_DATA_PROTECT          0x07
+#define SENSE_ABORTED_COMMAND       0x0b
 
 #define ASC_MEDIUM_NOT_PRESENT      0x3a
 #define ASC_INVALID_FIELD_IN_CBD    0x24
@@ -320,6 +321,7 @@ static void handle_scsi(struct command_block_wrapper* cbw);
 static void send_csw(int status);
 static void reject_command(const struct command_block_wrapper *cbw);
 static void account_data_transfer(int dir, int status, int length);
+static void fail_write_transfer(void);
 static void send_command_result(void *data,int size);
 static void send_command_failed_result(void);
 static void send_block_data(void *data,int size);
@@ -606,10 +608,15 @@ static void usb_storage_transfer_complete(int ep,int dir,int status,int length)
                                     cur_cmd.block_size * cur_cmd.count);
                 if((unsigned int)length != expected) {
                     logf("unexpected length: %d != %u", length, expected);
+#ifdef USB_STORAGE_FAILED_WRITE_IN_STEP
+                    cur_sense_data.sense_key = SENSE_ABORTED_COMMAND;
+                    cur_sense_data.asc = 0;
+#else
                     cur_sense_data.sense_key = SENSE_MEDIUM_ERROR;
                     cur_sense_data.asc = ASC_WRITE_ERROR;
+#endif
                     cur_sense_data.ascq = 0;
-                    send_csw(UMS_STATUS_FAIL);
+                    fail_write_transfer();
                     break;
                 }
 
@@ -634,6 +641,10 @@ static void usb_storage_transfer_complete(int ep,int dir,int status,int length)
 #else
                 int result = USBSTOR_WRITE_SECTORS_FILTER();
 
+#ifdef USB_STORAGE_FAILED_WRITE_IN_STEP
+                if (cur_cmd.last_result != 0)
+                    result = cur_cmd.last_result;
+#endif
                 if (result == 0) {
                     result = storage_write_sectors(IF_MD(cur_cmd.lun,)
                         cur_cmd.sector,
@@ -641,7 +652,14 @@ static void usb_storage_transfer_complete(int ep,int dir,int status,int length)
                         cur_cmd.data[cur_cmd.data_select]);
                 }
 
+#ifdef USB_STORAGE_FAILED_WRITE_IN_STEP
+                /* The host sends the rest all the same, and it mustn't be read
+                 * as a command: take it, write nothing, then report. */
+                cur_cmd.last_result = result;
+                if(result != 0 && next_count == 0) {
+#else
                 if(result != 0) {
+#endif
                     send_csw(UMS_STATUS_FAIL);
                     cur_sense_data.sense_key=SENSE_MEDIUM_ERROR;
                     cur_sense_data.asc=ASC_WRITE_ERROR;
@@ -661,9 +679,14 @@ static void usb_storage_transfer_complete(int ep,int dir,int status,int length)
             }
             else {
                 logf("Transfer failed %X",status);
-                send_csw(UMS_STATUS_FAIL);
+                fail_write_transfer();
+#ifdef USB_STORAGE_FAILED_WRITE_IN_STEP
+                /* Nothing wrong with the disk: the host tries again. */
+                cur_sense_data.sense_key=SENSE_ABORTED_COMMAND;
+#else
                 /* TODO fill in cur_sense_data */
                 cur_sense_data.sense_key=0;
+#endif
                 cur_sense_data.information=0;
                 cur_sense_data.asc=0;
                 cur_sense_data.ascq=0;
@@ -934,6 +957,9 @@ static void handle_scsi_ready(struct command_block_wrapper* cbw)
     cur_cmd.tag = cbw->tag;
     cur_cmd.lun = lun;
     cur_cmd.cur_cmd = cbw->command_block[0];
+#ifdef USB_STORAGE_FAILED_WRITE_IN_STEP
+    cur_cmd.last_result = 0;
+#endif
 
     switch (cbw->command_block[0]) {
         case SCSI_TEST_UNIT_READY:
@@ -1342,14 +1368,14 @@ static void handle_scsi_ready(struct command_block_wrapper* cbw)
         case SCSI_WRITE_10:
             logf("scsi write10 %d",lun);
             if(!lun_present) {
-                send_csw(UMS_STATUS_FAIL);
+                fail_write_transfer();
                 cur_sense_data.sense_key=SENSE_NOT_READY;
                 cur_sense_data.asc=ASC_MEDIUM_NOT_PRESENT;
                 cur_sense_data.ascq=0;
                 break;
             }
             if(LUN_READONLY(lun)) {
-                send_csw(UMS_STATUS_FAIL);
+                fail_write_transfer();
                 cur_sense_data.sense_key=SENSE_DATA_PROTECT;
                 cur_sense_data.asc=ASC_WRITE_PROTECTED;
                 cur_sense_data.ascq=0;
@@ -1377,14 +1403,14 @@ static void handle_scsi_ready(struct command_block_wrapper* cbw)
         case SCSI_WRITE_16:
             logf("scsi write16 %d",lun);
             if(!lun_present) {
-                send_csw(UMS_STATUS_FAIL);
+                fail_write_transfer();
                 cur_sense_data.sense_key=SENSE_NOT_READY;
                 cur_sense_data.asc=ASC_MEDIUM_NOT_PRESENT;
                 cur_sense_data.ascq=0;
                 break;
             }
             if(LUN_READONLY(lun)) {
-                send_csw(UMS_STATUS_FAIL);
+                fail_write_transfer();
                 cur_sense_data.sense_key=SENSE_DATA_PROTECT;
                 cur_sense_data.asc=ASC_WRITE_PROTECTED;
                 cur_sense_data.ascq=0;
@@ -1535,6 +1561,15 @@ static void reject_command(const struct command_block_wrapper *cbw)
          * (BOT 6.7.2 case 4 / 6.7.3 case 9). Queue CSW behind that halt. */
         usb_drv_stall(in ? EP_IN : EP_OUT, true, in);
     }
+    send_csw(UMS_STATUS_FAIL);
+}
+
+/* No use for the data the host still sends. It mustn't be read as a command. */
+static void fail_write_transfer(void)
+{
+#ifdef USB_STORAGE_FAILED_WRITE_IN_STEP
+    usb_drv_drop_out(cur_cmd.data_residue);
+#endif
     send_csw(UMS_STATUS_FAIL);
 }
 

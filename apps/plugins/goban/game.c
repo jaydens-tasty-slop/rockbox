@@ -27,6 +27,9 @@
 #include "sgf_parse.h"
 #include "sgf_storage.h"
 #include "display.h"
+#ifdef HAVE_PLUGIN_REPAIRS
+#include "lib/ui/ui_files.h"
+#endif
 
 static void pre_game_setup (void);
 
@@ -58,6 +61,15 @@ load_game (const char *filename)
         DEBUGF ("file name too long\n");
         return false;
     }
+
+#ifdef HAVE_PLUGIN_REPAIRS
+    /* a save that was cut off is completed or forgotten first */
+    if (ui_file_try_recover (filename) == UI_FILE_INCOMPLETE)
+    {
+        rb->splash (3 * HZ, "Card fault: check it on a computer");
+        return false;
+    }
+#endif
 
     if (!rb->file_exists (filename))
     {
@@ -108,6 +120,16 @@ load_game (const char *filename)
     return true;
 }
 
+
+#ifdef HAVE_PLUGIN_REPAIRS
+void
+forget_autosave (void)
+{
+    /* or an unfinished copy would bring it back */
+    ui_file_recover (DEFAULT_SAVE);
+    rb->remove (DEFAULT_SAVE);
+}
+#endif
 
 bool
 save_game (const char *filename)
@@ -161,7 +183,11 @@ save_game (const char *filename)
          */
         if (rb->strcmp (filename, DEFAULT_SAVE))
         {
+#ifdef HAVE_PLUGIN_REPAIRS
+            forget_autosave ();
+#else
             rb->remove(DEFAULT_SAVE);
+#endif
         }
 
         return true;
@@ -170,6 +196,13 @@ save_game (const char *filename)
     {
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
         rb->cpu_boost (false);
+#endif
+#ifdef HAVE_PLUGIN_REPAIRS
+        /* of the others the menu tells */
+        if (rb->strcmp (filename, DEFAULT_SAVE) == 0)
+        {
+            rb->splash (2 * HZ, "Save Failed!");
+        }
 #endif
         return false;
     }

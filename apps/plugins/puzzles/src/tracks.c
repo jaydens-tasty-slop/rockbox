@@ -2282,6 +2282,13 @@ static char *interpret_move(const game_state *state, game_ui *ui,
         return MOVE_UI_UPDATE;
     }
 
+#ifdef HAVE_MODERN_PLUGINS
+    /* it began off the grid: there is no square to draw from */
+    if ((IS_MOUSE_DRAG(button) || IS_MOUSE_RELEASE(button)) &&
+        ui->drag_sx < 0)
+        return NULL;
+#endif
+
     if (IS_MOUSE_DRAG(button)) {
         ui->cursor_active = false;
         update_ui_drag(state, ui, gx, gy);

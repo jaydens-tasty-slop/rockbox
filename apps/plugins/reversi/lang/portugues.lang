@@ -1,0 +1,303 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Portuguese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: REVERSI_NAME
+  desc: the game's name; as it is, or your language's usual name
+  user: core
+  <source>
+    *: "Reversi"
+  </source>
+  <dest>
+    *: "~Reversi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_YOU
+  desc: who plays a side, beside its disc. Short
+  user: core
+  <source>
+    *: "You"
+  </source>
+  <dest>
+    *: "Eu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_EASY_ROBOT
+  desc: who plays a side: a computer that plays badly
+  user: core
+  <source>
+    *: "Easy robot"
+  </source>
+  <dest>
+    *: "Robô fácil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_ROBOT
+  desc: who plays a side: the computer. Short
+  user: core
+  <source>
+    *: "Robot"
+  </source>
+  <dest>
+    *: "Robô"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK
+  desc: title of the list who plays the black side
+  user: core
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "Pretas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE
+  desc: title of the list who plays the white side
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "Brancas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_PASSES
+  desc: short message
+  user: core
+  <source>
+    *: "Black can't move and passes"
+  </source>
+  <dest>
+    *: "As pretas não podem jogar e passam"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_PASSES
+  desc: short message
+  user: core
+  <source>
+    *: "White can't move and passes"
+  </source>
+  <dest>
+    *: "As brancas não podem jogar e passam"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_NOT_THERE
+  desc: short message: only squares with a dot are allowed
+  user: core
+  <source>
+    *: "Tap a square with a dot"
+  </source>
+  <dest>
+    *: "Toque numa casa com ponto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_DRAW
+  desc: the line under the board: nobody won. Short
+  user: core
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "Empate"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_WON
+  desc: the line under the board, beside a button. Short
+  user: core
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "Pretas ganham"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_WON
+  desc: the line under the board, beside a button. Short
+  user: core
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "Brancas ganham"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_THINKS
+  desc: the line under the board: the computer has black
+  user: core
+  <source>
+    *: "Black is thinking"
+  </source>
+  <dest>
+    *: "As pretas pensam"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_THINKS
+  desc: the line under the board: the computer has white
+  user: core
+  <source>
+    *: "White is thinking"
+  </source>
+  <dest>
+    *: "As brancas pensam"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_TAP
+  desc: the line under the board: black's turn
+  user: core
+  <source>
+    *: "Black: tap a dot"
+  </source>
+  <dest>
+    *: "Pretas: toque num ponto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_TAP
+  desc: the line under the board: white's turn
+  user: core
+  <source>
+    *: "White: tap a dot"
+  </source>
+  <dest>
+    *: "Brancas: toque num ponto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_NEW_GAME
+  desc: button and menu entry
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Novo jogo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHO_BLACK
+  desc: menu entry: who plays the black side
+  user: core
+  <source>
+    *: "Who plays black"
+  </source>
+  <dest>
+    *: "Quem joga com as pretas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHO_WHITE
+  desc: menu entry: who plays the white side
+  user: core
+  <source>
+    *: "Who plays white"
+  </source>
+  <dest>
+    *: "Quem joga com as brancas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_HELP
+  desc: the help
+  user: core
+  <source>
+    *: "Tap a square with a dot to place a disc. It turns all discs of the other colour that are in a line between it and another of yours.|Who can't turn any passes. The game ends when nobody can; the most discs win.|The menu sets who plays: you, two people in turn, or a robot."
+  </source>
+  <dest>
+    *: "Toque numa casa com ponto para pôr uma peça. Ela vira todas as da outra cor que ficam em linha entre ela e outra sua.|Quem não pode virar nenhuma passa. O jogo acaba quando ninguém pode; ganha quem tiver mais peças.|No menu escolhe-se quem joga: uma pessoa, duas à vez ou um robô."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_ABOUT
+  desc: credits
+  user: core
+  <source>
+    *: "By Alexander Levin, with the robots by Antoine Cellerier.|GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "De Alexander Levin, com os robôs de Antoine Cellerier.|GNU General Public License, versão 2 ou posterior."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

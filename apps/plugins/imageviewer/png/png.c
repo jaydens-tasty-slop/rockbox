@@ -110,7 +110,7 @@ static int load_image(char *filename, struct image_info *info,
     fd = rb->open(filename, O_RDONLY);
     if (fd < 0)
     {
-        rb->splashf(HZ, "err opening %s: %d", filename, fd);
+        decoder_splashf(HZ, "err opening %s: %d", filename, fd);
         return PLUGIN_ERROR;
     }
 
@@ -218,15 +218,15 @@ static int load_image(char *filename, struct image_info *info,
 
         if (LodePNG_perror(p_decoder) != NULL)
         {
-            rb->splash(HZ, LodePNG_perror(p_decoder));
+            decoder_splash(HZ, LodePNG_perror(p_decoder));
         }
         else if (p_decoder->error == TINF_DATA_ERROR)
         {
-            rb->splash(HZ, "Zlib decompressor error");
+            decoder_splash(HZ, "Zlib decompressor error");
         }
         else
         {
-            rb->splashf(HZ, "other error : %ld", p_decoder->error);
+            decoder_splashf(HZ, "other error : %ld", p_decoder->error);
         }
 
         return PLUGIN_ERROR;

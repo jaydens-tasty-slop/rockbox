@@ -1,5 +1,6 @@
 /* Rockbox game description for Night Raid. A fires the left battery, B the right: tap SELECT = A, hold SELECT = B. */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 static const struct ab_rule keys[] = {
     {AB_P_SELECT | AB_P_LONG, AB_B_B},
@@ -15,9 +16,11 @@ static const char *const help[] = {
     "A Missile Command style game: defend your cities from the incoming "
     "missiles by exploding them with your own.", "",
     "Directions: move the crosshair.", "",
-    "Tap Select: fire a missile from the left battery (A).", "",
-    "Hold Select (0.3 s): fire from the right battery (B).", "",
-    "Hold Select + Up for 1 s: pause menu (the 0.3 s hold is the B button plus Up).",
+    AB_HELP("Tap Select: fire a missile from the left battery (A).",
+            "A: fire a missile from the left battery."), "",
+    AB_HELP("Hold Select (0.3 s): fire from the right battery (B).",
+            "B: fire from the right battery."), "",
+    AB_HELP_LONG_MENU("the 0.3 s hold is the B button plus Up"),
     NULL
 };
 
@@ -35,5 +38,6 @@ static const char *const credits[] = {
 extern "C" const struct ab_game ab_game = {
     "nightraid", "Night Raid", help, credits, keys,
     AB_P_SELECT | AB_P_UP, 1000, 300, 0, 0, NULL, 0,
-    "Tap=left  Hold=right|Hold Sel+Up=menu"
+    AB_KEYS_TEXT("Tap=left  Hold=right",
+                 "Menu=left Back=right") "|Hold Sel+Up=menu"
 };

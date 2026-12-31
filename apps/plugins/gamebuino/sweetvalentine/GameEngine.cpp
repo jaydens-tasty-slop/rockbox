@@ -220,11 +220,12 @@ void GameEngine::resume() {
 }
 
 void GameEngine::movePaddleLeft() {
-    paddle->left();
+    // (upstream moves a null paddle on the splash screens)
+    if (paddle) paddle->left();
 }
 
 void GameEngine::movePaddleRight() {
-    paddle->right();
+    if (paddle) paddle->right();
 }
 
 void GameEngine::destroyWall() {

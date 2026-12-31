@@ -125,7 +125,7 @@ static int load_image(char *filename, struct image_info *info,
     fd = rb->open(filename, O_RDONLY);
     if (fd < 0)
     {
-        rb->splashf(HZ, "err opening %s: %d", filename, fd);
+        decoder_splashf(HZ, "err opening %s: %d", filename, fd);
         return PLUGIN_ERROR;
     }
     if (offset)
@@ -165,7 +165,7 @@ static int load_image(char *filename, struct image_info *info,
     if (size <= 0)
     {
         rb->close(fd);
-        rb->splashf(HZ, "read error %d", size);
+        decoder_splashf(HZ, "read error %d", size);
         return PLUGIN_ERROR;
     }
 
@@ -202,7 +202,7 @@ static int load_image(char *filename, struct image_info *info,
 
     if (size <= 0)
     {
-        rb->splashf(HZ, "load error %d", size);
+        decoder_splashf(HZ, "load error %d", size);
         return PLUGIN_ERROR;
     }
 

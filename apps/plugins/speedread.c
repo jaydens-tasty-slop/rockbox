@@ -531,6 +531,10 @@ static int config_menu(void)
     {
         switch(rb->do_menu(&menu, &sel, NULL, false))
         {
+#ifdef HAVE_TOUCH_GESTURES
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Resume Reading */
+#endif
         case 0:
             rc = 1;
             break;

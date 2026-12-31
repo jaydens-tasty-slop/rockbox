@@ -1,0 +1,205 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Esperanto. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: MAZEZAM_LABEL_LEVEL
+  desc: label over the number of the level, in a narrow column of 48 pixels. Very short.
+  user: core
+  <source>
+    *: "Level"
+  </source>
+  <dest>
+    *: "Nivelo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_LABEL_LIVES
+  desc: label over the number of tries left, in the same column. Very short.
+  user: core
+  <source>
+    *: "Lives"
+  </source>
+  <dest>
+    *: "Vivoj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_RETRY
+  desc: button in the same column, 48 pixels wide: begin the level again. Very short.
+  user: core
+  <source>
+    *: "Retry"
+  </source>
+  <dest>
+    *: "Reprovi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_GAME_OVER
+  desc: title when no life is left. Short.
+  user: core
+  <source>
+    *: "Game Over"
+  </source>
+  <dest>
+    *: "Ludo finita"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_FROM_CHECKPOINT
+  desc: below "Game Over"
+  user: core
+  <source>
+    *: "Tap to play from the checkpoint."
+  </source>
+  <dest>
+    *: "Tuŝetu por ludi de la konservopunkto."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_PLAY_AGAIN
+  desc: below "Game Over"
+  user: core
+  <source>
+    *: "Tap to play again."
+  </source>
+  <dest>
+    *: "Tuŝetu por ludi denove."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_ESCAPED
+  desc: title after the last level. Short.
+  user: core
+  <source>
+    *: "You have escaped!"
+  </source>
+  <dest>
+    *: "Vi eskapis!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_LAST_LEVEL
+  desc: below "You have escaped!"
+  user: core
+  <source>
+    *: "That was the last level. Tap to play again."
+  </source>
+  <dest>
+    *: "Tio estis la lasta nivelo. Tuŝetu por ludi denove."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_CHECKPOINT
+  desc: message: from here a new game can start
+  user: core
+  <source>
+    *: "Checkpoint reached"
+  </source>
+  <dest>
+    *: "Konservopunkto atingita"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_RETRY_LEVEL
+  desc: question after a press on "Retry"
+  user: core
+  <source>
+    *: "Retry this level? It costs a life."
+  </source>
+  <dest>
+    *: "Ĉu reprovi la nivelon? Ĝi kostas vivon."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_START_NEW_GAME
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Start New Game"
+  </source>
+  <dest>
+    *: "Komenci novan ludon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_CONTINUE
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Play from checkpoint"
+  </source>
+  <dest>
+    *: "Ludi de la konservopunkto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. "Retry" is the button.
+  user: core
+  <source>
+    *: "Cross each room to the arrow.|Tap a free square to walk there. Swipe to take a step, and hold to go on. A step against a block pushes all the blocks in its row, if they have room.|Retry starts the level again and costs a life. Some levels are checkpoints: a new game can start there."
+  </source>
+  <dest>
+    *: "Transiru ĉiun ĉambron al la sago.|Tuŝetu liberan kvadraton por iri tien. Ŝovu por fari paŝon, kaj tenu por daŭrigi. Paŝo kontraŭ bloko puŝas ĉiujn blokojn en ĝia vico, se estas loko.|Reprovi rekomencas la nivelon kaj kostas vivon. Iuj niveloj estas konservopunktoj: nova ludo povas komenciĝi tie."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "MazezaM|By Malcolm Tyrrell, after the ZX Spectrum game of 2002.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "MazezaM|De Malcolm Tyrrell, laŭ la ludo por ZX Spectrum de 2002.|Libera programaro: GNU GPL versio 2 aŭ pli nova."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

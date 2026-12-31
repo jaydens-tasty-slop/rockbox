@@ -44,6 +44,9 @@
 #include "splash.h"
 /* Image stuff */
 #include "albumart.h"
+#ifdef HAVE_ALBUMART_CACHE
+#include "albumart_cache.h"
+#endif
 #include "playlist.h"
 #include "playback.h"
 #include "metadata.h"
@@ -66,6 +69,9 @@
 #include "usb.h"
 #ifdef HAVE_BLUETOOTH
 #include "bluetooth.h"
+#elif defined(HAVE_BLUETOOTH_TAGS)
+#define bt_status()  0      /* off */
+#define bt_battery() (-1)   /* unknown */
 #endif
 #if CONFIG_TUNER
 #include "radio.h"
@@ -222,9 +228,28 @@ static struct {
     int amount;
     bool nomem;             /* allocation failed -> position fallback */
     bool enabled;           /* tag was parsed */
+#ifdef PLPCT_ON_HEAP
+    int handle;             /* the minutes, from a theme's first use on */
+#else
     uint16_t track_mins[PLPCT_MAX_TRACKS];
+#endif
     unsigned long total_min;
 } plpct = { .amount = -1, .enabled = false };
+
+#ifdef PLPCT_ON_HEAP
+/* Minutes of each track in display order, or NULL without the memory. The
+ * heap's blocks move: ask again after anything that may allocate. */
+static uint16_t *plpct_mins(void)
+{
+    size_t size = PLPCT_MAX_TRACKS * sizeof (uint16_t);
+    /* only what is free: playback doesn't give up its buffer for it */
+    if (plpct.handle <= 0 && core_allocatable() >= size)
+        plpct.handle = core_alloc(size);
+    return plpct.handle > 0 ? core_get_data(plpct.handle) : NULL;
+}
+#else
+#define plpct_mins() plpct.track_mins
+#endif
 
 static uint32_t plpct_sig(void)
 {
@@ -266,6 +291,10 @@ void wps_playlist_percent_prepare(void)
     {
         return;
     }
+#ifdef PLPCT_ON_HEAP
+    if (!plpct_mins())
+        return;
+#endif
 
     struct playlist_track_info info;
 
@@ -325,12 +354,12 @@ void wps_playlist_percent_prepare(void)
         }
 #endif
         /* unreadable tracks count as zero length */
-        plpct.track_mins[slot] = mins;
+        plpct_mins()[slot] = mins;
     }
 
     plpct.total_min = 0;
     for (int t = 0; t < plpct.amount; t++)
-        plpct.total_min += plpct.track_mins[t];
+        plpct.total_min += plpct_mins()[t];
     plpct.nomem = false;
 abort:
     get_temp_mp3entry(tmp); /* release scratch */
@@ -362,7 +391,7 @@ bool wps_get_playlist_percent(struct mp3entry *id3, unsigned long elapsed_ms,
 
     unsigned long before_min = 0;
     for (int t = 0; t < index - 1; t++)
-        before_min += plpct.track_mins[t];
+        before_min += plpct_mins()[t];
 
     *elapsed_s = before_min * 60 + elapsed_ms / 1000;
     *total_s = plpct.total_min * 60;
@@ -1431,6 +1460,16 @@ const char *get_token_value(struct gui_wps *gwps,
         case SKIN_TOKEN_ALBUMART_FOUND:
             if (SKINOFFSETTOPTR(get_skin_buffer(data), data->albumart))
             {
+#ifdef HAVE_ALBUMART_CACHE
+                struct skin_albumart *aa = SKINOFFSETTOPTR(get_skin_buffer(data), data->albumart);
+                struct dim size = {aa->width, aa->height};
+#if CONFIG_TUNER && !defined(HAVE_RADIO_COVERS)
+                if (in_radio_screen())
+                    return NULL;
+#endif
+                if (albumart_cache_found(&size))
+                    return "C";
+#else
                 int handle = -1;
                 handle = playback_current_aa_hid(data->playback_aa_slot);
 #if CONFIG_TUNER
@@ -1444,6 +1483,7 @@ const char *get_token_value(struct gui_wps *gwps,
 #endif
                 if (handle >= 0)
                     return "C";
+#endif
             }
             return NULL;
 #endif /* def HAVE_ALBUMART */
@@ -1526,7 +1566,7 @@ const char *get_token_value(struct gui_wps *gwps,
             if (usb_inserted())
                 return "u";
             return NULL;
-#ifdef HAVE_BLUETOOTH
+#if defined(HAVE_BLUETOOTH) || defined(HAVE_BLUETOOTH_TAGS)
         case SKIN_TOKEN_BLUETOOTH_STATUS:
             /* %?Bt<off|on|connected|streaming> */
             numeric_ret = bt_status() + 1;

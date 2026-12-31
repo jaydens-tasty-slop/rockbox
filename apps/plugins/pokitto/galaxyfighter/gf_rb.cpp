@@ -37,11 +37,11 @@ static const char *const help[] = {
     "Defend the galaxy from waves of attacking aliens; rescue captured "
     "fighters and clear the bonus stages.", "",
     "Left/Right: move the fighter.", "",
-    "Select: fire.", "",
-    "Title screen: Select+Left starts the game, Select+Down shows the "
-    "high scores. High score entry: Up/Down change a letter, Select "
-    "confirms.", "",
-    "Hold Select+Up for 0.5 s: pause menu.", "",
+    PK_HELP("Select", "A") ": fire.", "",
+    "Title screen: " PK_HELP("Select+Left", "Select") " starts the game, "
+    PK_HELP("Select+Down", "B") " shows the high scores. High score entry: "
+    "Up/Down change a letter, " PK_HELP("Select", "A") " confirms.", "",
+    PK_HELP_MENU, "",
     "The images load into the music buffer, so the music player stops "
     "while it runs.",
     NULL

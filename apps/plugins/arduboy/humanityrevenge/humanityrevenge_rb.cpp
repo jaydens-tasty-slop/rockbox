@@ -16,10 +16,10 @@ static const char *const help[] = {
     "A vertical space shooter: choose a ship, collect power-ups, beat "
     "the bosses.", "",
     "Directions: fly.", "",
-    "Select: fire (A).", "",
-    "Select + Down: switch weapon (B).", "",
-    "Select + Left: bomb (A+B); this also moves left.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire (A).", "A: fire."), "",
+    AB_HELP("Select + Down: switch weapon (B).", "B: switch weapon."), "",
+    AB_HELP("Select + Left: bomb (A+B); this also moves left.", "A + B: bomb."), "",
+    AB_HELP_MENU,
     NULL
 };
 

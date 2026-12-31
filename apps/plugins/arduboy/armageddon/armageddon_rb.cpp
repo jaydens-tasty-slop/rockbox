@@ -14,9 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Defend your cities from the incoming missiles: launch counter- "
     "missiles and detonate them in the enemies' path.", "",
-    "Directions: move the crosshair. Select (A) / Sel+Down (B): launch "
-    "from a silo.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Directions: move the crosshair. "
+    AB_HELP("Select (A) / Sel+Down (B): launch from a silo.", "A / B: launch from a silo."), "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -183,7 +183,7 @@ void hfp_timer(void)
     if (!bt->hfp.tried) {
         if (!r->l2) {
             bt->hfp.tried = true;
-            sdp_find_hf();
+            sdp_find_channel();
             bt_timer(T_HFP, HFP_SETUP);
         }
     } else if (bt->sdp_query) {

@@ -43,6 +43,15 @@ void viewport_set_defaults(struct viewport *vp,
 void viewport_set_fullscreen(struct viewport *vp,
                               const enum screen_type screen);
 
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+/* How far rows y..y+height-1 of the main screen must keep from its left and
+ * right edges to clear the panel's rounded corners */
+void viewport_corner_insets(int y, int height, int *left, int *right);
+/* Trims a main-screen viewport's top and bottom to the rows on which the
+ * corners leave its whole width visible */
+void viewport_trim_corners(struct viewport *vp);
+#endif
+
 #ifndef __PCTOOL__
 
 /*
@@ -57,7 +66,7 @@ void viewportmanager_theme_enable(enum screen_type screen, bool enable,
  * currently enabled (i,e the undo doing nothing).
  * Should almost always be set to false except coming out of fully skinned screens */
 void viewportmanager_theme_undo(enum screen_type screen, bool force_redraw);
-#ifdef HAVE_TOUCH_GESTURES
+#if defined(HAVE_TOUCH_GESTURES) || defined(HAVE_LCD_PALETTE)
 /* The screen in front draws the theme's bars (not one that hides them) */
 bool viewportmanager_theme_enabled(enum screen_type screen);
 #endif

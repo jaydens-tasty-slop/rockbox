@@ -1,0 +1,869 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Thai. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: LYRICS_NAME
+  desc: the app: header of its screens and title of its menu
+  user: core
+  <source>
+    *: "Lyrics"
+  </source>
+  <dest>
+    *: "เนื้อเพลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAY
+  desc: button: play the song that was played last; and a key hint: go on after a pause. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "เล่น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_BACK_TO_SONG
+  desc: button and key hint: leave the app, the song goes on. Up to 100 px on the smallest player. One line.
+  user: core
+  <source>
+    *: "Back to the song"
+  </source>
+  <dest>
+    *: "กลับไปที่เพลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_MUSIC_STOPS
+  desc: under 'Lyrics to read', the first time, on players that can't play while an app is open; several lines
+  user: core
+  <source>
+    *: "Music stops while an app is open. It goes on where it was."
+  </source>
+  <dest>
+    *: "เพลงจะหยุดขณะเปิดแอป และเล่นต่อจากจุดเดิม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TO_READ
+  desc: title over LYRICS_MUSIC_STOPS: here one reads the words without the music. One line.
+  user: core
+  <source>
+    *: "Lyrics to read"
+  </source>
+  <dest>
+    *: "เนื้อเพลงให้อ่าน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_FOUND
+  desc: under a song's title and artist; several lines
+  user: core
+  <source>
+    *: "No lyrics. Put a .lrc file with the song's name beside it"
+  </source>
+  <dest>
+    *: "ไม่มีเนื้อเพลง ใส่ไฟล์ .lrc ชื่อเดียวกับเพลง ไว้ข้างกัน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_FOUND_FOLDER
+  desc: the same; %s is the path of the lyrics folder, such as /Lyrics
+  user: core
+  <source>
+    *: "No lyrics. Put a .lrc file with the song's name beside it or in %s"
+  </source>
+  <dest>
+    *: "ไม่มีเนื้อเพลง ใส่ไฟล์ .lrc ชื่อเดียวกับเพลง ไว้ข้างกัน หรือใน %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LOOKING
+  desc: while the song's lyrics are looked for; may take two lines
+  user: core
+  <source>
+    *: "Looking for lyrics"
+  </source>
+  <dest>
+    *: "กำลังหาเนื้อเพลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_SONG
+  desc: title of a message: no song was played yet; may take two lines
+  user: core
+  <source>
+    *: "No song yet"
+  </source>
+  <dest>
+    *: "ยังไม่มีเพลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_SONG_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Play one, and its lyrics show here"
+  </source>
+  <dest>
+    *: "เล่นสักเพลง แล้วเนื้อเพลงจะแสดงที่นี่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_MEMORY
+  desc: the app can't start; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "หน่วยความจำไม่พอ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_SMALL
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Small"
+  </source>
+  <dest>
+    *: "เล็ก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_MEDIUM
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "กลาง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_LARGE
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Large"
+  </source>
+  <dest>
+    *: "ใหญ่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_CENTRE
+  desc: lines in the middle of the screen, beside Rockbox's own 'Left' and 'Right'; after 'Alignment:'
+  user: core
+  <source>
+    *: "Centre"
+  </source>
+  <dest>
+    *: "กึ่งกลาง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_WORDS
+  desc: in a list and after 'Fill:': only lines whose words have times are filled with colour as they are sung
+  user: core
+  <source>
+    *: "Timed words"
+  </source>
+  <dest>
+    *: "คำที่จับเวลา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_LINES
+  desc: in a list and after 'Fill:': every line is filled with colour as it is sung
+  user: core
+  <source>
+    *: "Every line"
+  </source>
+  <dest>
+    *: "ทุกบรรทัด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_WITH_COLOUR
+  desc: title of the list with Rockbox's 'Off', 'Timed words' and 'Every line'. One line.
+  user: core
+  <source>
+    *: "Fill with colour"
+  </source>
+  <dest>
+    *: "เติมสี"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL
+  desc: the same as a menu entry; a value follows, 'Fill: Every line'
+  user: core
+  <source>
+    *: "Fill"
+  </source>
+  <dest>
+    *: "เติมสี"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAYERS_ENCODING
+  desc: in a list and after 'Encoding:': the one that is set for the player
+  user: core
+  <source>
+    *: "The player's"
+  </source>
+  <dest>
+    *: "ตามเครื่อง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ENCODING
+  desc: a setting: the code page of text files; title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Encoding"
+  </source>
+  <dest>
+    *: "การเข้ารหัส"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TEXT_SIZE
+  desc: a setting: title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Text size"
+  </source>
+  <dest>
+    *: "ขนาดตัวอักษร"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ALIGNMENT
+  desc: a setting: lines at the left, in the middle or at the right; title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Alignment"
+  </source>
+  <dest>
+    *: "การจัดวาง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SCREEN_STAYS_ON
+  desc: a setting: title of a yes/no question, and a menu entry with yes or no behind it. One line.
+  user: core
+  <source>
+    *: "Screen stays on"
+  </source>
+  <dest>
+    *: "หน้าจอติดค้าง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FOLDER
+  desc: a setting: the folder with lyrics; a menu entry with a path behind it
+  user: core
+  <source>
+    *: "Folder"
+  </source>
+  <dest>
+    *: "โฟลเดอร์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_IN_TAGS
+  desc: a setting: read the lyrics that are in a song's tag; title of a yes/no question, and a menu entry with yes or no behind it. One line.
+  user: core
+  <source>
+    *: "Lyrics in tags"
+  </source>
+  <dest>
+    *: "เนื้อเพลงในแท็ก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HELP
+  desc: help; | starts a new paragraph; {1} is where LYRICS_FOLLOW_HELP or LYRICS_ONLY_READ_HELP goes. The words with a full stop before them are file endings.
+  user: core
+  <source>
+    *: "{1}|Files are .lrc, .lrc8, .snc or .txt with the name of the song's file or its title. They can be beside the song, in a folder above it, or in the lyrics folder. Lyrics in an MP3's tag work too."
+  </source>
+  <dest>
+    *: "{1}|ไฟล์เป็น .lrc, .lrc8, .snc หรือ .txt ใช้ชื่อไฟล์เพลงหรือชื่อเพลง วางไว้ข้างเพลง ในโฟลเดอร์ชั้นบน หรือในโฟลเดอร์เนื้อเพลง เนื้อเพลงในแท็กของ MP3 ก็ใช้ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FOLLOW_HELP
+  desc: the first paragraphs of the help, on players that play music beside an app; | starts a new paragraph. 'Timing' and 'Tap along' are entries of the menu.
+  user: core
+  <source>
+    *: "Up and Down: look around; Select plays from there, Left goes back to the song. Select: pause. Right: the controls, where Up and Down change the volume. Select held: this menu.|Timing moves the lyrics of this song, or one line. Tap along gives each line its time while you listen. Both write a .lrc file."
+    touchscreen: "Tap for the controls. Drag to look around, then tap a line to play from there. The arrow goes back to the song.|Timing moves the lyrics of this song, or one line. Tap along gives each line its time while you listen. Both write a .lrc file."
+  </source>
+  <dest>
+    *: "Up และ Down: เลื่อนดู Select เล่นจากตรงนั้น Left กลับไปที่เพลง Select: หยุด Right: ปุ่มควบคุม ซึ่ง Up และ Down ปรับความดัง กด Select ค้าง: เมนูนี้|จังหวะเวลา เลื่อนเนื้อเพลงของเพลงนี้ หรือหนึ่งบรรทัด เคาะตาม ให้เวลาแต่ละบรรทัดขณะที่คุณฟัง ทั้งสองอย่างเขียนไฟล์ .lrc"
+    touchscreen: "แตะเพื่อดูปุ่มควบคุม ลากเพื่อเลื่อนดู แล้วแตะบรรทัดเพื่อเล่นจากตรงนั้น ลูกศรกลับไปที่เพลง|จังหวะเวลา เลื่อนเนื้อเพลงของเพลงนี้ หรือหนึ่งบรรทัด เคาะตาม ให้เวลาแต่ละบรรทัดขณะที่คุณฟัง ทั้งสองอย่างเขียนไฟล์ .lrc"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ONLY_READ_HELP
+  desc: the first paragraph of the help, on players that can't play while an app is open
+  user: core
+  <source>
+    *: "This player can't play music while an app is open, so Lyrics is for reading. The song goes on where it was when you go back to it."
+  </source>
+  <dest>
+    *: "เครื่องนี้เล่นเพลง ขณะเปิดแอปไม่ได้ เนื้อเพลงจึงมีไว้อ่าน เพลงจะเล่นต่อจากจุดเดิม เมื่อคุณกลับไป"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_VOLUME
+  desc: over the song's bar while the volume is changed; %d is 0 to 100. One line.
+  user: core
+  <source>
+    *: "Volume %d%%"
+  </source>
+  <dest>
+    *: "ความดัง %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HINT_CONTROLS
+  desc: over the song's bar, the first time the controls are shown. One line; with a touchscreen it can be half as long again.
+  user: core
+  <source>
+    *: "Up, Down: volume"
+    touchscreen: "Drag the words to look around"
+  </source>
+  <dest>
+    *: "Up, Down: ความดัง"
+    touchscreen: "ลากคำเพื่อเลื่อนดู"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HINT_DRAG
+  desc: touchscreen only: LYRICS_HINT_CONTROLS with a large font. Short.
+  user: core
+  <source>
+    *: "Drag to look around"
+  </source>
+  <dest>
+    *: "ลากเพื่อเลื่อนดู"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_CUT_OFF
+  desc: a short notice at the bottom: the lyrics are longer than the memory; may take two lines
+  user: core
+  <source>
+    *: "Too long: the end is missing"
+  </source>
+  <dest>
+    *: "ยาวเกินไป: ตอนท้ายขาด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAY_FROM
+  desc: key hint: Select plays from the marked line; %s is a time, 1:23. One line.
+  user: core
+  <source>
+    *: "Play from %s"
+  </source>
+  <dest>
+    *: "เล่นจาก %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TIMING
+  desc: menu entry and header: show the lyrics earlier or later. One line.
+  user: core
+  <source>
+    *: "Timing"
+  </source>
+  <dest>
+    *: "จังหวะเวลา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SPEED
+  desc: menu entry and header: how fast lyrics without times scroll. One line.
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "ความเร็ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TAP_ALONG
+  desc: menu entry and header: tap as each line starts, and it gets that time. One line.
+  user: core
+  <source>
+    *: "Tap along"
+  </source>
+  <dest>
+    *: "เคาะตาม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SAVE_TIMES
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Save these times?"
+  </source>
+  <dest>
+    *: "บันทึกเวลาเหล่านี้หรือไม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PAUSED
+  desc: under the lyrics in 'Tap along': the song is paused. One line.
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "หยุดอยู่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TAP_AS_IT_STARTS
+  desc: under the lyrics in 'Tap along': tap when the marked line begins. One line.
+  user: core
+  <source>
+    *: "Tap as it starts"
+  </source>
+  <dest>
+    *: "เคาะเมื่อเริ่ม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOW
+  desc: button and key hint in 'Tap along': the line begins now. Very short.
+  user: core
+  <source>
+    *: "Now"
+  </source>
+  <dest>
+    *: "ตอนนี้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FROM_BEGINNING
+  desc: in the list 'Tap along': start with the first line. One line.
+  user: core
+  <source>
+    *: "From the beginning"
+  </source>
+  <dest>
+    *: "ตั้งแต่ต้น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FROM_HERE
+  desc: in the list 'Tap along': start where the song is now. One line.
+  user: core
+  <source>
+    *: "From here"
+  </source>
+  <dest>
+    *: "จากตรงนี้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TOO_LONG_TO_TIME
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Too long to give it times"
+  </source>
+  <dest>
+    *: "ยาวเกินจะใส่เวลา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_WHOLE_SONG
+  desc: in 'Timing', button and key hint: all lines are moved. Short.
+  user: core
+  <source>
+    *: "Whole song"
+  </source>
+  <dest>
+    *: "ทั้งเพลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_THIS_LINE
+  desc: in 'Timing', button and key hint: only one line is moved. Short.
+  user: core
+  <source>
+    *: "This line"
+  </source>
+  <dest>
+    *: "บรรทัดนี้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_UNCHANGED
+  desc: under the lyrics in 'Timing': the song's lyrics were not moved. One line.
+  user: core
+  <source>
+    *: "Song: unchanged"
+  </source>
+  <dest>
+    *: "เพลง: ไม่เปลี่ยน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_LATER
+  desc: the same: the song's lyrics come %s seconds later, such as 1.5. One line.
+  user: core
+  <source>
+    *: "Song: %s s later"
+  </source>
+  <dest>
+    *: "เพลง: ช้าลง %s วิ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_SOONER
+  desc: the same: the song's lyrics come %s seconds sooner. One line.
+  user: core
+  <source>
+    *: "Song: %s s sooner"
+  </source>
+  <dest>
+    *: "เพลง: เร็วขึ้น %s วิ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_UNCHANGED
+  desc: the same for one line. One line.
+  user: core
+  <source>
+    *: "Line: unchanged"
+  </source>
+  <dest>
+    *: "บรรทัด: ไม่เปลี่ยน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_LATER
+  desc: the same: the line comes %s seconds later. One line.
+  user: core
+  <source>
+    *: "Line: %s s later"
+  </source>
+  <dest>
+    *: "บรรทัด: ช้าลง %s วิ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_SOONER
+  desc: the same: the line comes %s seconds sooner. One line.
+  user: core
+  <source>
+    *: "Line: %s s sooner"
+  </source>
+  <dest>
+    *: "บรรทัด: เร็วขึ้น %s วิ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_MOVED_BY
+  desc: with a large font, all that is said of how far the words were moved. %s is a number with its sign; s for seconds. Very short.
+  user: core
+  <source>
+    *: "%s s"
+  </source>
+  <dest>
+    *: "%s วิ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SPEED_IS
+  desc: under the lyrics in 'Speed'; %d is 25 to 400. One line.
+  user: core
+  <source>
+    *: "Speed %d%%"
+  </source>
+  <dest>
+    *: "ความเร็ว %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SOONER
+  desc: button in 'Timing': the words come sooner. Short.
+  user: core
+  <source>
+    *: "Sooner"
+  </source>
+  <dest>
+    *: "เร็วขึ้น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LATER
+  desc: button in 'Timing': the words come later. Short.
+  user: core
+  <source>
+    *: "Later"
+  </source>
+  <dest>
+    *: "ช้าลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SLOWER
+  desc: button in 'Speed'. Short.
+  user: core
+  <source>
+    *: "Slower"
+  </source>
+  <dest>
+    *: "ช้าลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FASTER
+  desc: button in 'Speed'. Short.
+  user: core
+  <source>
+    *: "Faster"
+  </source>
+  <dest>
+    *: "เร็วขึ้น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_REPLACE
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Replace the .lrc file that is there?"
+  </source>
+  <dest>
+    *: "แทนที่ไฟล์ .lrc ที่มีอยู่หรือไม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SAVED
+  desc: a short notice at the bottom. One line.
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "บันทึกแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_SAVED
+  desc: a short notice at the bottom. One line.
+  user: core
+  <source>
+    *: "Couldn't save"
+  </source>
+  <dest>
+    *: "บันทึกไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

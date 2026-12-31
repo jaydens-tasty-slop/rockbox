@@ -1,0 +1,2090 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Greek. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CALENDAR_NAME
+  desc: the app: title of its menu; and beside an event the name of the calendar file it is from. Short.
+  user: core
+  <source>
+    *: "Calendar"
+  </source>
+  <dest>
+    *: "Ημερολόγιο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HELP
+  desc: help; | starts a new paragraph. "Calendar", "Clock" and "Settings" are names used elsewhere. /Calendar is a folder and stays.
+  user: core
+  <source>
+    *: "Left and Right go by days, Up and Down by weeks and, held, by months. Hold Left to leave, and Select for the menu.|Nothing rings: Calendar only shows events. Clock has alarms.|An event on the 29th, 30th or 31st is on the last day of a shorter month, and one on 29 February on the 28th in other years.|Files (.ics) in the folder /Calendar are shown too, but never changed. They follow their own rules: a day that a month hasn't is left out. Times in UTC need your time zone, in Settings; others stay as written.|Past events are dim. Dots have the colour of their calendar."
+    touchscreen: "Tap a day to see what is on it, and again to open it. Swipe the month left or right; hold it to go to a date.|Nothing rings: Calendar only shows events. Clock has alarms.|An event on the 29th, 30th or 31st is on the last day of a shorter month, and one on 29 February on the 28th in other years.|Files (.ics) in the folder /Calendar are shown too, but never changed. They follow their own rules: a day that a month hasn't is left out. Times in UTC need your time zone, in Settings; others stay as written.|Past events are dim. Dots have the colour of their calendar."
+  </source>
+  <dest>
+    *: "Αριστερά και Δεξιά ανά ημέρα, Πάνω και Κάτω ανά εβδομάδα και, με κράτημα, ανά μήνα. Κρατήστε Αριστερά για έξοδο και Select για το μενού.|Τίποτα δεν χτυπά: το Ημερολόγιο μόνο δείχνει συμβάντα. Ξυπνητήρια έχει το Ρολόι.|Συμβάν της 29, 30 ή 31 μπαίνει την τελευταία ημέρα ενός μικρότερου μήνα, και της 29 Φεβρουαρίου στις 28 τις άλλες χρονιές.|Δείχνονται και αρχεία (.ics) του φακέλου /Calendar, αλλά δεν αλλάζουν ποτέ. Ακολουθούν δικούς τους κανόνες: ημέρα που ο μήνας δεν έχει παραλείπεται. Οι ώρες σε UTC θέλουν τη ζώνη ώρας σας, στις Ρυθμίσεις, οι άλλες μένουν όπως γράφτηκαν.|Τα περασμένα συμβάντα είναι αχνά. Οι κουκκίδες έχουν το χρώμα του ημερολογίου τους."
+    touchscreen: "Πατήστε μια ημέρα για να δείτε τι έχει και ξανά για να την ανοίξετε. Σύρετε τον μήνα αριστερά ή δεξιά, κρατήστε τον για μετάβαση σε ημερομηνία.|Τίποτα δεν χτυπά: το Ημερολόγιο μόνο δείχνει συμβάντα. Ξυπνητήρια έχει το Ρολόι.|Συμβάν της 29, 30 ή 31 μπαίνει την τελευταία ημέρα ενός μικρότερου μήνα, και της 29 Φεβρουαρίου στις 28 τις άλλες χρονιές.|Δείχνονται και αρχεία (.ics) του φακέλου /Calendar, αλλά δεν αλλάζουν ποτέ. Ακολουθούν δικούς τους κανόνες: ημέρα που ο μήνας δεν έχει παραλείπεται. Οι ώρες σε UTC θέλουν τη ζώνη ώρας σας, στις Ρυθμίσεις, οι άλλες μένουν όπως γράφτηκαν.|Τα περασμένα συμβάντα είναι αχνά. Οι κουκκίδες έχουν το χρώμα του ημερολογίου τους."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TODAY
+  desc: menu entry: go to today; and before a date: "Today, 22 Dec"
+  user: core
+  <source>
+    *: "Today"
+  </source>
+  <dest>
+    *: "Σήμερα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_GO_TO_DATE
+  desc: menu entry and title
+  user: core
+  <source>
+    *: "Go to a date"
+  </source>
+  <dest>
+    *: "Μετάβαση σε ημερομηνία"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AGENDA
+  desc: menu entry and title: a list of the events to come
+  user: core
+  <source>
+    *: "Agenda"
+  </source>
+  <dest>
+    *: "Ατζέντα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NEW_EVENT
+  desc: menu entry and title
+  user: core
+  <source>
+    *: "New event"
+  </source>
+  <dest>
+    *: "Νέο συμβάν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FILES
+  desc: menu entry and title: the files the events are from
+  user: core
+  <source>
+    *: "Calendar files"
+  </source>
+  <dest>
+    *: "Αρχεία ημερολογίου"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SET_CLOCK
+  desc: menu entry: the player doesn't know the time
+  user: core
+  <source>
+    *: "Set the clock"
+  </source>
+  <dest>
+    *: "Ρύθμιση ρολογιού"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HALF_SAVED
+  desc: the card failed while an event was saved: it may be there or not
+  user: core
+  <source>
+    *: "The card failed: look if it is saved"
+  </source>
+  <dest>
+    *: "Βλάβη κάρτας: δείτε αν σώθηκε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HALF_SAVED_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Card failed: look again"
+  </source>
+  <dest>
+    *: "Σφάλμα κάρτας: ξαναδείτε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SAVED
+  desc: an event couldn't be saved. One line.
+  user: core
+  <source>
+    *: "The card can't be written"
+  </source>
+  <dest>
+    *: "Δεν γίνεται εγγραφή στην κάρτα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PROBLEMS
+  desc: some of the files couldn't be read, and CALENDAR_FILES tells which
+  user: core
+  <source>
+    *: "Something is wrong: see Calendar files"
+  </source>
+  <dest>
+    *: "Πρόβλημα: βλ. Αρχεία ημερολογίου"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PROBLEMS_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "See Calendar files"
+  </source>
+  <dest>
+    *: "Δείτε Αρχεία ημερολογίου"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_READING
+  desc: over a bar that fills, when the app opens. One line.
+  user: core
+  <source>
+    *: "Reading the files..."
+  </source>
+  <dest>
+    *: "Ανάγνωση αρχείων..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONDAY
+  desc: the names of the weekdays: in a list, and before a week number or a year
+  user: core
+  <source>
+    *: "Monday"
+  </source>
+  <dest>
+    *: "Δευτέρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TUESDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Tuesday"
+  </source>
+  <dest>
+    *: "Τρίτη"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEDNESDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Wednesday"
+  </source>
+  <dest>
+    *: "Τετάρτη"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THURSDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Thursday"
+  </source>
+  <dest>
+    *: "Πέμπτη"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FRIDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Friday"
+  </source>
+  <dest>
+    *: "Παρασκευή"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SATURDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Saturday"
+  </source>
+  <dest>
+    *: "Σάββατο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUNDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Sunday"
+  </source>
+  <dest>
+    *: "Κυριακή"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKDAY_LETTERS
+  desc: over the columns of a month: one letter for each weekday, Monday first. Exactly seven letters.
+  user: core
+  <source>
+    *: "MTWTFSS"
+  </source>
+  <dest>
+    *: "ΔΤΤΠΠΣΚ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JANUARY
+  desc: the names of the months: title "January 2026", and "22 January"
+  user: core
+  <source>
+    *: "January"
+  </source>
+  <dest>
+    *: "Ιανουάριος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FEBRUARY
+  desc: month
+  user: core
+  <source>
+    *: "February"
+  </source>
+  <dest>
+    *: "Φεβρουάριος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MARCH
+  desc: month
+  user: core
+  <source>
+    *: "March"
+  </source>
+  <dest>
+    *: "Μάρτιος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_APRIL
+  desc: month
+  user: core
+  <source>
+    *: "April"
+  </source>
+  <dest>
+    *: "Απρίλιος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MAY
+  desc: month
+  user: core
+  <source>
+    *: "May"
+  </source>
+  <dest>
+    *: "Μάιος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JUNE
+  desc: month
+  user: core
+  <source>
+    *: "June"
+  </source>
+  <dest>
+    *: "Ιούνιος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JULY
+  desc: month
+  user: core
+  <source>
+    *: "July"
+  </source>
+  <dest>
+    *: "Ιούλιος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AUGUST
+  desc: month
+  user: core
+  <source>
+    *: "August"
+  </source>
+  <dest>
+    *: "Αύγουστος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SEPTEMBER
+  desc: month
+  user: core
+  <source>
+    *: "September"
+  </source>
+  <dest>
+    *: "Σεπτέμβριος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_OCTOBER
+  desc: month
+  user: core
+  <source>
+    *: "October"
+  </source>
+  <dest>
+    *: "Οκτώβριος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOVEMBER
+  desc: month
+  user: core
+  <source>
+    *: "November"
+  </source>
+  <dest>
+    *: "Νοέμβριος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DECEMBER
+  desc: month
+  user: core
+  <source>
+    *: "December"
+  </source>
+  <dest>
+    *: "Δεκέμβριος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONTH_YEAR
+  desc: title: {1} is a month, long or short, {2} the year
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY_MONTH
+  desc: {1} is the day of the month, {2} the short name of the month
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY_LONG_MONTH
+  desc: {1} is the day of the month, {2} the whole name of the month
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AND_PART
+  desc: parts of a line one after the other: "Today, 22 Dec", "All day, Room 2"
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AND
+  desc: the last of a list: "2nd and last"
+  user: core
+  <source>
+    *: "{1} and {2}"
+  </source>
+  <dest>
+    *: "{1} και {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YESTERDAY
+  desc: before a date
+  user: core
+  <source>
+    *: "Yesterday"
+  </source>
+  <dest>
+    *: "Χθες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TOMORROW
+  desc: before a date
+  user: core
+  <source>
+    *: "Tomorrow"
+  </source>
+  <dest>
+    *: "Αύριο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEK
+  desc: beside a day: the number of its week in the year. Short.
+  user: core
+  <source>
+    *: "Week %d"
+  </source>
+  <dest>
+    *: "Εβδ. %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKDAY_AND_WEEK
+  desc: under the wheels that set a date: {1} its weekday, {2} the number of its week in the year. One line.
+  user: core
+  <source>
+    *: "{1}, week {2}"
+  </source>
+  <dest>
+    *: "{1}, εβδομάδα {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NO_TITLE
+  desc: in the place of an event's title
+  user: core
+  <source>
+    *: "No title"
+  </source>
+  <dest>
+    *: "Χωρίς τίτλο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREADABLE
+  desc: in the place of an event's title, and beside a file. One line.
+  user: core
+  <source>
+    *: "Can't be read"
+  </source>
+  <dest>
+    *: "Δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_ALL_DAY
+  desc: an event without a time; and the switch that makes it one
+  user: core
+  <source>
+    *: "All day"
+  </source>
+  <dest>
+    *: "Ολοήμερο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_BIRTHDAY
+  desc: kind of an event, and the name of a field with the date
+  user: core
+  <source>
+    *: "Birthday"
+  </source>
+  <dest>
+    *: "Γενέθλια"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_ONE
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d day"
+  </source>
+  <dest>
+    *: "%d ημέρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_OTHER
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d ημέρες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FROM_TO
+  desc: {1} is "All day" or a time, {2} the last day: "All day to Thu 24 Dec"
+  user: core
+  <source>
+    *: "{1} to {2}"
+  </source>
+  <dest>
+    *: "{1} έως {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_ONE
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d year"
+  </source>
+  <dest>
+    *: "%d χρόνος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OTHER
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d χρόνια"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_ONE
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d year old"
+  </source>
+  <dest>
+    *: "%d έτους"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_OTHER
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "%d ετών"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_ONCE
+  desc: how often an event is: it doesn't repeat
+  user: core
+  <source>
+    *: "Once"
+  </source>
+  <dest>
+    *: "Μία φορά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAY
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every day"
+  </source>
+  <dest>
+    *: "Κάθε ημέρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEK
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every week"
+  </source>
+  <dest>
+    *: "Κάθε εβδομάδα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_TWO_WEEKS
+  desc: how often an event is: a choice in a list
+  user: core
+  <source>
+    *: "Every 2 weeks"
+  </source>
+  <dest>
+    *: "Κάθε 2 εβδομάδες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTH
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every month"
+  </source>
+  <dest>
+    *: "Κάθε μήνα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEAR
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every year"
+  </source>
+  <dest>
+    *: "Κάθε χρόνο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "Κάθε %d ημέρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "Κάθε %d ημέρες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "Κάθε %d εβδομάδα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "Κάθε %d εβδομάδες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "Κάθε %d μήνα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "Κάθε %d μήνες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "Κάθε %d χρόνο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "Κάθε %d χρόνια"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_WEEKDAYS
+  desc: {1} is one of those above, {2} short names of weekdays: "Every week on Mon, Wed"
+  user: core
+  <source>
+    *: "{1} on {2}"
+  </source>
+  <dest>
+    *: "{1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_ORDINALS
+  desc: {1} is one of those above, {2} one or more from CALENDAR_FIRST on, {3} short names of weekdays: "Every month on the 2nd and last Mon"
+  user: core
+  <source>
+    *: "{1} on the {2} {3}"
+  </source>
+  <dest>
+    *: "{1}, {2} {3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_UNTIL
+  desc: {1} says how often an event is, {2} is the last day of it
+  user: core
+  <source>
+    *: "{1} until {2}"
+  </source>
+  <dest>
+    *: "{1} έως {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIRST
+  desc: which weekday of a month, in CALENDAR_REPEAT_ORDINALS
+  user: core
+  <source>
+    *: "1st"
+  </source>
+  <dest>
+    *: "1η"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SECOND
+  desc: the same
+  user: core
+  <source>
+    *: "2nd"
+  </source>
+  <dest>
+    *: "2η"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THIRD
+  desc: the same
+  user: core
+  <source>
+    *: "3rd"
+  </source>
+  <dest>
+    *: "3η"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FOURTH
+  desc: the same
+  user: core
+  <source>
+    *: "4th"
+  </source>
+  <dest>
+    *: "4η"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIFTH
+  desc: the same
+  user: core
+  <source>
+    *: "5th"
+  </source>
+  <dest>
+    *: "5η"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "last"
+  </source>
+  <dest>
+    *: "τελευταία"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SECOND_LAST
+  desc: the same, counted from the end of the month
+  user: core
+  <source>
+    *: "2nd last"
+  </source>
+  <dest>
+    *: "προτελευταία"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THIRD_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "3rd last"
+  </source>
+  <dest>
+    *: "3η από το τέλος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FOURTH_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "4th last"
+  </source>
+  <dest>
+    *: "4η από το τέλος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIFTH_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "5th last"
+  </source>
+  <dest>
+    *: "5η από το τέλος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOUR
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Hour"
+  </source>
+  <dest>
+    *: "Ώρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MINUTE
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Minute"
+  </source>
+  <dest>
+    *: "Λεπτό"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Day"
+  </source>
+  <dest>
+    *: "Ημέρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONTH
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Month"
+  </source>
+  <dest>
+    *: "Μήνας"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR
+  desc: a wheel, only spoken; and the field that tells if the year of a birthday is known
+  user: core
+  <source>
+    *: "Year"
+  </source>
+  <dest>
+    *: "Έτος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EARLIER
+  desc: row at the top of the agenda. One line.
+  user: core
+  <source>
+    *: "Earlier events"
+  </source>
+  <dest>
+    *: "Παλαιότερα συμβάντα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LATER
+  desc: row at the end of the agenda. One line.
+  user: core
+  <source>
+    *: "Later events"
+  </source>
+  <dest>
+    *: "Μεταγενέστερα συμβάντα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_KEY_NEW
+  desc: bottom row: what the Right key does: a new event. Very short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "Νέο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NO_EVENTS
+  desc: on an empty screen, and beside a file
+  user: core
+  <source>
+    *: "No events"
+  </source>
+  <dest>
+    *: "Κανένα συμβάν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOW_TO_ADD
+  desc: under that; + is a button at the top. Where Arabic and Hebrew are read it is the Left key.
+  user: core
+  <source>
+    *: "Right adds one"
+    touchscreen: "Tap + to add one"
+  </source>
+  <dest>
+    *: "Δεξιά για προσθήκη"
+    touchscreen: "Πατήστε + για προσθήκη"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING
+  desc: no event on that day. One line.
+  user: core
+  <source>
+    *: "Nothing on this day"
+  </source>
+  <dest>
+    *: "Τίποτα αυτή την ημέρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOW_TO_ADD_HERE
+  desc: under CALENDAR_NOTHING; + is a button at the top. Where Arabic and Hebrew are read it is the Left key.
+  user: core
+  <source>
+    *: "Right adds an event"
+    touchscreen: "Tap + to add an event"
+  </source>
+  <dest>
+    *: "Δεξιά: προσθήκη συμβάντος"
+    touchscreen: "Πατήστε + για νέο συμβάν"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TIME
+  desc: a field of an event: when it begins, and perhaps when it ends
+  user: core
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "Ώρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING_RINGS
+  desc: note where the time of an event is set. "Calendar" and "Clock" are the names of the apps.
+  user: core
+  <source>
+    *: "Nothing will ring: Calendar only shows events. Clock has alarms."
+  </source>
+  <dest>
+    *: "Τίποτα δεν θα χτυπήσει: το Ημερολόγιο μόνο δείχνει συμβάντα. Ξυπνητήρια έχει το Ρολόι."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING_RINGS_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Nothing rings"
+  </source>
+  <dest>
+    *: "Δεν χτυπά τίποτα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NEEDS_TITLE
+  desc: an event can't be saved without one
+  user: core
+  <source>
+    *: "It needs a title"
+  </source>
+  <dest>
+    *: "Χρειάζεται τίτλο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SAVED
+  desc: the event is
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "Αποθηκεύτηκε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_BORN
+  desc: field: the date of a birthday
+  user: core
+  <source>
+    *: "Born"
+  </source>
+  <dest>
+    *: "Γέννηση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR_KNOWN
+  desc: value of CALENDAR_YEAR
+  user: core
+  <source>
+    *: "Known"
+  </source>
+  <dest>
+    *: "Γνωστό"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR_NOT_KNOWN
+  desc: value of CALENDAR_YEAR
+  user: core
+  <source>
+    *: "Not known"
+  </source>
+  <dest>
+    *: "Άγνωστο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EDIT_EVENT
+  desc: title
+  user: core
+  <source>
+    *: "Edit event"
+  </source>
+  <dest>
+    *: "Επεξεργασία συμβάντος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEAVE
+  desc: question; what was changed is lost then
+  user: core
+  <source>
+    *: "Leave without saving?"
+  </source>
+  <dest>
+    *: "Έξοδος χωρίς αποθήκευση;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CANT_EDIT
+  desc: the event is from another program and has more to it than can be set here
+  user: core
+  <source>
+    *: "It has parts that can't be edited"
+  </source>
+  <dest>
+    *: "Έχει μέρη που δεν αλλάζουν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TIME_ZONE
+  desc: field and setting
+  user: core
+  <source>
+    *: "Time zone"
+  </source>
+  <dest>
+    *: "Ζώνη ώρας"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_UTC
+  desc: beside CALENDAR_TIME_ZONE: the event's time is in UTC, as the user's zone isn't set. One line.
+  user: core
+  <source>
+    *: "UTC: set yours in Settings"
+  </source>
+  <dest>
+    *: "UTC: ορίστε τη δική σας στις Ρυθμίσεις"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_UTC_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "UTC, see Settings"
+  </source>
+  <dest>
+    *: "UTC, δείτε Ρυθμίσεις"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEATS
+  desc: field: how often the event is
+  user: core
+  <source>
+    *: "Repeats"
+  </source>
+  <dest>
+    *: "Επανάληψη"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_RULE_NOT_KNOWN
+  desc: beside CALENDAR_REPEATS: the file has a rule that this app doesn't know. One line.
+  user: core
+  <source>
+    *: "In a way not known here"
+  </source>
+  <dest>
+    *: "Με τρόπο άγνωστο εδώ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SHOWN
+  desc: field: something of the event is missing
+  user: core
+  <source>
+    *: "Not shown"
+  </source>
+  <dest>
+    *: "Δεν φαίνονται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SOME_DATES
+  desc: beside CALENDAR_NOT_SHOWN: some days of a repeated event were changed. One line.
+  user: core
+  <source>
+    *: "Some changed dates"
+  </source>
+  <dest>
+    *: "Μερικές αλλαγμένες ημερομηνίες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AGE
+  desc: field of a birthday
+  user: core
+  <source>
+    *: "Age"
+  </source>
+  <dest>
+    *: "Ηλικία"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SINCE_THEN
+  desc: field of an event of every year: how many years ago it was
+  user: core
+  <source>
+    *: "Since then"
+  </source>
+  <dest>
+    *: "Πριν από"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LAST_DAY
+  desc: field of an event of several days
+  user: core
+  <source>
+    *: "Last day"
+  </source>
+  <dest>
+    *: "Τελευταία ημέρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PLACE
+  desc: field: where the event is
+  user: core
+  <source>
+    *: "Place"
+  </source>
+  <dest>
+    *: "Τόπος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENT
+  desc: title of the screen that shows one
+  user: core
+  <source>
+    *: "Event"
+  </source>
+  <dest>
+    *: "Συμβάν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DELETE_ALL_DAYS
+  desc: question, for an event that repeats
+  user: core
+  <source>
+    *: "Delete it on all days?"
+  </source>
+  <dest>
+    *: "Διαγραφή σε όλες τις ημέρες;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DELETE_EVENT
+  desc: question
+  user: core
+  <source>
+    *: "Delete this event?"
+  </source>
+  <dest>
+    *: "Διαγραφή συμβάντος;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_UNREADABLE
+  desc: beside a file. One line.
+  user: core
+  <source>
+    *: "Can't be read: a computer can repair the card"
+  </source>
+  <dest>
+    *: "Δεν διαβάζεται: ένας υπολογιστής μπορεί να διορθώσει την κάρτα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_UNREADABLE_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "Card fault: can't be read"
+  </source>
+  <dest>
+    *: "Βλάβη κάρτας: δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_READ_ONLY
+  desc: beside a file: events can be seen but not changed. One line.
+  user: core
+  <source>
+    *: "The card has a fault: read only"
+  </source>
+  <dest>
+    *: "Η κάρτα έχει βλάβη: μόνο ανάγνωση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_READ_ONLY_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "Card fault: read only"
+  </source>
+  <dest>
+    *: "Βλάβη κάρτας: μόνο ανάγνωση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_ONE
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeat"
+  </source>
+  <dest>
+    *: "%d άγνωστη επανάληψη"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_OTHER
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d άγνωστες επαναλήψεις"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_ONE
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden change"
+  </source>
+  <dest>
+    *: "%d κρυφή αλλαγή"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_OTHER
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d κρυφές αλλαγές"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_ONE
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread event"
+  </source>
+  <dest>
+    *: "%d αδιάβαστο συμβάν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_OTHER
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d αδιάβαστα συμβάντα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_ONE
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old event"
+  </source>
+  <dest>
+    *: "%d παλιό συμβάν εκτός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_OTHER
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "%d παλιά συμβάντα εκτός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_ONE
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d event"
+  </source>
+  <dest>
+    *: "%d συμβάν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_OTHER
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d συμβάντα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MEMOS
+  desc: a source of events: the dates in the memos of the app Reader
+  user: core
+  <source>
+    *: "Memos"
+  </source>
+  <dest>
+    *: "Σημειώματα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MY_EVENTS
+  desc: a source of events: those made here
+  user: core
+  <source>
+    *: "My events"
+  </source>
+  <dest>
+    *: "Τα συμβάντα μου"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MORE_FILES
+  desc: so many files more aren't read
+  user: core
+  <source>
+    *: "%d more"
+  </source>
+  <dest>
+    *: "%d ακόμα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SKIPPED_FILES
+  desc: under that: why. One line.
+  user: core
+  <source>
+    *: "Too many, or their names are too long"
+  </source>
+  <dest>
+    *: "Πάρα πολλά ή με πολύ μακριά ονόματα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_COPY_FILES
+  desc: under the list of files; /Calendar is a folder and stays
+  user: core
+  <source>
+    *: "Copy .ics files to /Calendar on the card"
+  </source>
+  <dest>
+    *: "Αντιγράψτε αρχεία .ics στο /Calendar της κάρτας"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CLOCK_NOT_SET
+  desc: in the place of today's events. One line.
+  user: core
+  <source>
+    *: "The clock isn't set: see the menu"
+  </source>
+  <dest>
+    *: "Το ρολόι δεν ρυθμίστηκε: δείτε το μενού"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CLOCK_NOT_SET_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "The clock isn't set"
+  </source>
+  <dest>
+    *: "Ρυθμίστε το ρολόι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_NONE
+  desc: value of CALENDAR_SUMMER_TIME
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Καμία"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_EUROPE
+  desc: value of CALENDAR_SUMMER_TIME: as in Europe
+  user: core
+  <source>
+    *: "Europe"
+  </source>
+  <dest>
+    *: "Ευρώπη"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_NORTH_AMERICA
+  desc: value of CALENDAR_SUMMER_TIME. Short.
+  user: core
+  <source>
+    *: "North America"
+  </source>
+  <dest>
+    *: "Β. Αμερική"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKS_BEGIN
+  desc: setting: the first weekday; the value is beside it. Short.
+  user: core
+  <source>
+    *: "Weeks begin on"
+  </source>
+  <dest>
+    *: "Αρχή εβδομάδας"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEK_NUMBERS
+  desc: setting, On or Off
+  user: core
+  <source>
+    *: "Week numbers"
+  </source>
+  <dest>
+    *: "Αριθμοί εβδομάδων"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEAVE_IN_UTC
+  desc: switch: no time zone. Short.
+  user: core
+  <source>
+    *: "Leave in UTC"
+  </source>
+  <dest>
+    *: "Μένει σε UTC"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_WINTER
+  desc: note where the time zone is set: the offset without summer time. One line.
+  user: core
+  <source>
+    *: "The offset in winter"
+  </source>
+  <dest>
+    *: "Η διαφορά τον χειμώνα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_TIME
+  desc: setting
+  user: core
+  <source>
+    *: "Summer time"
+  </source>
+  <dest>
+    *: "Θερινή ώρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SET
+  desc: value of CALENDAR_TIME_ZONE
+  user: core
+  <source>
+    *: "Not set"
+  </source>
+  <dest>
+    *: "Δεν ορίστηκε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

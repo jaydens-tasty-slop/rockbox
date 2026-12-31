@@ -399,6 +399,10 @@ const struct button_mapping* get_context_mapping(int context)
     {
         case CONTEXT_STD:
             return button_context_standard;
+#ifdef HAVE_CONTEXT_JOB
+        case CONTEXT_JOB:       /* the target's keys, then CONTEXT_STD's */
+            return target_get_context_mapping(context);
+#endif
         case CONTEXT_WPS:
             return button_context_wps;
 

@@ -26,6 +26,7 @@
 
 #include "gif_lib.h"
 #include "gif_decoder.h"
+#include "../imageviewer.h"
 
 #ifndef resize_bitmap
 #if defined(HAVE_LCD_COLOR)
@@ -38,7 +39,11 @@
 #if defined(HAVE_LCD_COLOR)
 typedef struct uint8_rgb pixel_t;
 #define NATIVE_SZ (GifFile->SWidth*GifFile->SHeight*FB_DATA_SZ)
+#ifdef HAVE_SMALL_PICTURES
+#define PIXEL_TRANSPARENT 0xff      /* white, as a PNG's clear parts */
+#else
 #define PIXEL_TRANSPARENT 0x00
+#endif
 #else
 typedef unsigned char pixel_t;
 #define NATIVE_SZ (GifFile->SWidth*GifFile->SHeight)
@@ -68,6 +73,9 @@ static void gif2pixels(GifPixelType *Line, pixel_t *out,
 
     for (x = 0; x < Width; x++, pixel++)
     {
+        if (BAD_FILE(Line[x] >= ColorMap->ColorCount))
+            continue;
+
         ColorMapEntry = &ColorMap->Colors[Line[x]];
 
         if (GifFile->Image.GCB &&
@@ -123,11 +131,23 @@ void gif_decoder_destroy_memory_pool(struct gif_decoder *d)
 void gif_open(char *filename, struct gif_decoder *d)
 {
     if ((GifFile = DGifOpenFileName(filename, &d->error)) == NULL)
+    {
+        if (BAD_FILE(!d->error))
+            d->error = D_GIF_ERR_NOT_ENOUGH_MEM;
         return;
+    }
 
     d->width = GifFile->SWidth;
     d->height = GifFile->SHeight;
     d->frames_count = 0;
+
+    /* the canvas takes 3 bytes a pixel, a frame 2 */
+    if (BAD_FILE(!d->width || !d->height ||
+                 (int64_t)d->width * d->height > (int64_t)d->mem_size / 5))
+    {
+        DGifCloseFile(GifFile);
+        d->error = D_GIF_ERR_NOT_ENOUGH_MEM;
+    }
 }
 
 static void set_canvas_background(pixel_t *out, GifFileType *GifFile)
@@ -267,6 +287,12 @@ void gif_decode(struct gif_decoder *d,
 
                      if (pixels_buffer[buf_idx] == NULL)
                          pixels_buffer[buf_idx] = (pixel_t *)malloc(PIXELS_SZ);
+
+                     if (BAD_FILE(pixels_buffer[buf_idx] == NULL))
+                     {
+                         d->error = D_GIF_ERR_NOT_ENOUGH_MEM;
+                         goto free_and_return;
+                     }
                 }
 
                 if (GifFile->Image.Interlace)
@@ -284,12 +310,15 @@ void gif_decode(struct gif_decoder *d,
                                 goto free_and_return;
                             }
 
+                            /* j has Row in it already */
                             gif2pixels(Line, pixels_buffer[buf_idx],
-                                       Row + j, Col, Width);
+                                       BAD_FILE(Row) ? j : Row + j, Col, Width);
                         }
 
                         if (pf_progress != NULL)
                             pf_progress(25*(i+1), 100);
+                        if (MUST_STOP())
+                            goto free_and_return;
                     }
                 }
                 else
@@ -308,6 +337,8 @@ void gif_decode(struct gif_decoder *d,
 
                         if (pf_progress != NULL)
                             pf_progress((i+1), Height);
+                        if (MUST_STOP())
+                            goto free_and_return;
                     }
                 }
 
@@ -365,6 +396,12 @@ void gif_decode(struct gif_decoder *d,
                         GifFile->Image.GCB = (GraphicsControlBlock *)
                             malloc(sizeof(GraphicsControlBlock));
 
+                    if (BAD_FILE(!Extension || !GifFile->Image.GCB))
+                    {
+                        d->error = D_GIF_ERR_NOT_ENOUGH_MEM;
+                        goto free_and_return;
+                    }
+
                     if (DGifExtensionToGCB(Extension[0],
                                            Extension + 1,
                                            GifFile->Image.GCB) == GIF_ERROR)
@@ -392,6 +429,12 @@ void gif_decode(struct gif_decoder *d,
         }
 
     } while (RecordType != TERMINATE_RECORD_TYPE);
+
+    if (BAD_FILE(!out))
+    {
+        d->error = D_GIF_ERR_NO_IMAG_DSCR;
+        goto free_and_return;
+    }
 
     /* free all internal allocated data */
     if (DGifCloseFile(GifFile) == GIF_ERROR)

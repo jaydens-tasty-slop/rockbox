@@ -94,6 +94,12 @@ char* wps_default_skin(enum screen_type screen)
 #if LCD_DEPTH > 1
             "%X(d)\n"
 #endif
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+#if LCD_CORNER_RADIUS > 66
+#error the margins are for a radius of up to 66
+#endif
+            "%V(16,-,-16,-24,-)\n"     /* the lists' top, clear of the corners */
+#endif
             "%s%?it<%?in<%in. |>%it|%fn>\n"
             "%s%?ia<%ia|%?d(2)<%d(2)|%(root%)>>\n"
             "%s%?id<%id|%?d(1)<%d(1)|%(root%)>> %?iy<%(%iy%)|>\n\n"
@@ -710,6 +716,31 @@ static inline int action_wpsab_single(long button)
     return button;
 }
 
+#ifdef WPS_UPDATE_BY_SECOND
+/* Whether a timeout's partial update has something to show: another second
+ * played or another play state; else once a second, for what else a skin may
+ * show. A skin's peak meter moves all the time. */
+static bool timeout_update_due(const struct wps_state *state)
+{
+    static unsigned long shown_second;
+    static int shown_status;
+    static long next_tick;
+    const unsigned long second = state->id3 ? state->id3->elapsed / 1000 : 0;
+    const int status = audio_status();
+    bool due = second != shown_second || status != shown_status ||
+               TIME_AFTER(current_tick, next_tick);
+    FOR_NB_SCREENS(i)
+        due |= skin_get_gwps(WPS, i)->data->peak_meter_enabled;
+    if (due)
+    {
+        shown_second = second;
+        shown_status = status;
+        next_tick = current_tick + HZ;
+    }
+    return due;
+}
+#endif
+
 /* The WPS can be left in two ways:
  *      a)  call a function, which draws over the wps. In this case, the wps
  *          will be still active (i.e. the below function didn't return)
@@ -758,6 +789,19 @@ long gui_wps_show(void)
             }
         }
 
+#ifdef HAVE_BACKDROP_YIELD
+        /* a backdrop gave its memory back or loaded again: clear the whole
+         * screen as entering the WPS does, or the old backdrop stays
+         * outside the viewports (skin_backdrops.c) */
+        if (!restore && skin_backdrops_take_change())
+        {
+            FOR_NB_SCREENS(i)
+                skin_get_gwps(WPS, i)->display->clear_display();
+            skin_request_full_update(WPS);
+            update = true;
+            send_event(GUI_EVENT_ACTIONUPDATE, (void*)1);
+        }
+#endif
         if (restore)
         {
             restore = false;
@@ -876,6 +920,11 @@ long gui_wps_show(void)
                 gwps_leave_wps(true);
                 int retval = onplay(state->id3->path,
                        FILE_ATTR_AUDIO, CONTEXT_WPS, hotkey, ONPLAY_NO_CUSTOMACTION);
+#ifdef HAVE_MODERN_PLUGINS
+                /* back from an app that stopped the music: resume it */
+                if (retval == ONPLAY_START_PLAY && !audio_status())
+                    return GO_TO_WPS;
+#endif
                 /* if music is stopped in the context menu we want to exit the wps */
                 if (retval == ONPLAY_MAINMENU
                     || !audio_status())
@@ -1114,7 +1163,11 @@ long gui_wps_show(void)
                 skin_request_full_update(CUSTOM_STATUSBAR); /* if SBS is used */
                 break;
             case ACTION_NONE: /* Timeout, do a partial update */
+#ifdef WPS_UPDATE_BY_SECOND
+                update = timeout_update_due(state);
+#else
                 update = true;
+#endif
                 ffwd_rew(button, false); /* hopefully fix the ffw/rwd bug */
                 break;
 #ifdef HAVE_RECORDING

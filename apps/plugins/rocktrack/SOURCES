@@ -6,9 +6,23 @@ xm.c
 midi.c
 wav.c
 draw.c
-input.c
 undo.c
+edit.c
+order.c
+params.c
+pictures.c
+#ifndef HAVE_MODERN_PLUGINS
+english.c
+#endif
+#ifdef HAVE_TOUCHSCREEN
+touch.c
+touch_notes.c
+touch_song.c
+touch_sound.c
+#else
+input.c
 pattern.c
 songview.c
 instr.c
 ui.c
+#endif

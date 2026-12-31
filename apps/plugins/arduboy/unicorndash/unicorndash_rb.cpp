@@ -15,9 +15,10 @@ static const char *const help[] = {
     "A tiny endless runner: dash as a unicorn, jump over the obstacles "
     "and go as far as you can.", "",
     "Left/Right: nudge the unicorn.", "",
-    "Select: jump (B).", "",
-    "Select + Down: pause (A); on the title, credits.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: jump (B).", "B: jump."), "",
+    AB_HELP("Select + Down: pause (A); on the title, credits.",
+            "A: pause; on the title, credits."), "",
+    AB_HELP_MENU,
     NULL
 };
 

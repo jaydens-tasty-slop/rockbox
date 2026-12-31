@@ -104,6 +104,9 @@ enum codec_entry_call_reason {
 enum codec_status {
     CODEC_OK = 0,
     CODEC_ERROR = -1,
+#ifdef HAVE_LOAD_MESSAGES
+    CODEC_PAGE_TOO_LARGE = -2,  /* an Ogg page over the codec's memory */
+#endif
 };
 
 /* codec command action codes */

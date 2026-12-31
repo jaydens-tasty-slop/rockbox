@@ -82,11 +82,13 @@
  */
 #ifdef PCMREC_LOWMEM
 /* e.g. 512 KiB SRAM (YP3): 48 KiB PCM ring and a small stream buffer; the rest of the
- * allocation buffers encoded chunks. The DMA side keeps chunks in hand, so
+ * allocation buffers encoded chunks. The ring grows by what is left above
+ * ENC_BUFFER_MIN, up to PCM_MAX_CHUNKS. The DMA side keeps chunks in hand, so at least
  * about 40 KiB (~230 ms at 44.1 kHz stereo) can wait for the encoder:
  * WavPack takes 5000-sample (20 KB) blocks, and with 8 chunks it overflowed
  * once per file. */
 #define PCM_NUM_CHUNKS         12
+#define PCM_MAX_CHUNKS         32 /* 0.74 s; the rest is for pre-recording */
 /* Smallest encoded-data buffer recording starts with (upstream: 64 KiB of
  * a multi-MB audio buffer). Here the whole recording allocation is the free
  * heap, ~120 KiB at best and ~40 KiB less with a theme like cabbiev2; the
@@ -94,8 +96,15 @@
 #define ENC_BUFFER_MIN     (32*1024)
 #define PCM_CHUNK_SAMP       1024
 #define PCM_BOOST_SECONDS       1/8
+#if MEMORYSIZE > 1
+/* megabytes of encoded data: start early enough to sit out a card that
+ * stalls, which the PCM ring can't */
+#define PANIC_SECONDS           5
+#define FLUSH_SECONDS           7
+#else
 #define PANIC_SECONDS           1/8
 #define FLUSH_SECONDS           1/4
+#endif
 #define FLUSH_MON_INTERVAL      1/16
 #define STREAM_BUF_SIZE      8192
 #elif MEMORYSIZE <= 2
@@ -226,7 +235,13 @@ static unsigned int  pre_record_seconds; /* Pre-record time in seconds     */
 #define PCM_DEPTH_BYTES (sizeof (int16_t))
 #define PCM_SAMP_SIZE   (2*PCM_DEPTH_BYTES)
 #define PCM_CHUNK_SIZE  (PCM_CHUNK_SAMP*PCM_SAMP_SIZE)
-#define PCM_BUF_SIZE    (PCM_NUM_CHUNKS*PCM_CHUNK_SIZE)
+#define PCM_BUF_MIN     (PCM_NUM_CHUNKS*PCM_CHUNK_SIZE)
+#ifdef PCMREC_LOWMEM
+static size_t           pcm_buf_size;   /* Whole chunks, PCM_BUF_MIN or more */
+#define PCM_BUF_SIZE    pcm_buf_size
+#else
+#define PCM_BUF_SIZE    PCM_BUF_MIN
+#endif
 
 /* Convert byte sizes into buffer slot counts */
 #define CHUNK_SIZE_COUNT(size) \
@@ -551,7 +566,7 @@ static void pcm_start_recording(void)
 }
 
 /* Smallest recording allocation init_rec_buffers() accepts */
-#define REC_BUFFER_MIN (PCM_BUF_SIZE + STREAM_BUF_SIZE + \
+#define REC_BUFFER_MIN (PCM_BUF_MIN + STREAM_BUF_SIZE + \
                         CHUNK_FILE_COUNT(MAX_PATH)*ENC_HDR_SIZE + ENC_BUFFER_MIN)
 
 /* Initialize the various recording buffers */
@@ -565,6 +580,14 @@ static void init_rec_buffers(void)
     if (size < REC_BUFFER_MIN)
         panicf("rec buffer too small: %lu", (unsigned long)size);
     pcm_buffer = CACHEALIGN_UP(buf); /* Line align */
+#ifdef PCMREC_LOWMEM
+    /* All that the encoder's minimum leaves: creating a file in a folder of
+     * some 140 takes 300-600 ms, and the encoder stands still meanwhile */
+    size_t spare = size - REC_BUFFER_MIN;
+    spare -= MIN(spare, (size_t)(pcm_buffer - buf));
+    pcm_buf_size = MIN(PCM_NUM_CHUNKS + spare / PCM_CHUNK_SIZE,
+                       PCM_MAX_CHUNKS) * PCM_CHUNK_SIZE;
+#endif
     size -= pcm_buffer + PCM_BUF_SIZE - buf;
     buf = pcm_buffer + PCM_BUF_SIZE;
 

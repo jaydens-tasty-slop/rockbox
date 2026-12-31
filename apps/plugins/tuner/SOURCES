@@ -1,0 +1,14 @@
+tuner.c
+pitch.c
+notes.c
+follower.c
+listener.c
+tone.c
+letters.c
+gauge.c
+saved.c
+scr_tuner.c
+scr_options.c
+#ifdef SIMULATOR
+test_sound.c
+#endif

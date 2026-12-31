@@ -6,8 +6,9 @@ int32_t paperplane_app(void);
 static const char *const help[] = {
     "Steer a paper plane down a scrolling canyon without hitting the walls.",
     "",
-    "LEFT / RIGHT turns the plane. After a crash, SELECT starts again.",
-    "Hold SELECT+UP for half a second to open this menu (Quit is here).",
+    "LEFT / RIGHT turns the plane. "
+    FLIPPER_HELP("After a crash, SELECT starts again.", "After a crash, A starts again."),
+    FLIPPER_HELP_MENU,
     NULL,
 };
 
@@ -16,7 +17,6 @@ static const char *const credits[] = {
     "Copyright (C) @Larry-the-Pig",
     "github.com/Larry-the-Pig/flipper-plane",
     "License: GPL v3.",
-    "Full text: rocks/games/paperplane/LICENSE.txt on the card.",
     NULL,
 };
 

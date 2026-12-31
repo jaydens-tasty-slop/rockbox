@@ -13,9 +13,9 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "A Geometry Dash style runner: jump over spikes and blocks.", "",
-    "Select, A, B or Up: jump. Down: pause.", "",
+    AB_HELP("Select, A, B or Up: jump. Down: pause.", "A, B or Up: jump. Down: pause."), "",
     "Up+Down on the title screen resets the best score.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

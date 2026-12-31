@@ -16,9 +16,9 @@ static const char *const help[] = {
     "rows to clear them before the field fills.", "",
     "Up / Down: move the cursor.", "",
     "Left: accelerate.", "",
-    "Select: cycle the symbol position (A).", "",
-    "Select + Down: pause menu (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: cycle the symbol position (A).", "A: cycle the symbol position."), "",
+    AB_HELP("Select + Down: pause menu (B).", "B: pause menu."), "",
+    AB_HELP_MENU,
     NULL
 };
 

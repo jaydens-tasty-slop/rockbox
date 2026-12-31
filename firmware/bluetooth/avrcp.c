@@ -107,6 +107,7 @@
 
 #define CMD_TIMEOUT         (2 * HZ)    /* our command unanswered */
 #define CMD_RETRIES         2           /* ...then sent this often again */
+#define REOPEN_WAIT         (3 * HZ)    /* the channel closed: connect again */
 
 /* The Rockbox volume, from bt_volume() also while Bluetooth is off */
 static int vol_cb, vol_min, vol_max, vol_step;
@@ -464,7 +465,9 @@ static void avctp_rx(struct l2cap_chan *c, const uint8_t *p, size_t len)
 static void controller_start(void)
 {
     struct avrcp *r = &bt->avrcp;
+    bool reopened = r->reopened;    /* once for each stream, not each channel */
     memset(r, 0, sizeof *r);
+    r->reopened = reopened;
     r->nlabel = LABELS - 1;
     r->abs = ABS_ASKED;
     params()[0] = CAP_EVENTS;
@@ -492,8 +495,11 @@ void avrcp_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len)
             bt->avctp = NULL;
             abs_off();
             bt->avrcp.play_reg = false;
-            bt_timer(T_AVRCP, 0);
             bt_timer(T_PLAY, 0);
+            /* Both sides connecting at once can end with neither channel:
+             * once more, if the stream is still there then */
+            bt_timer(T_AVRCP, bt->avrcp.reopened ? 0 : REOPEN_WAIT);
+            bt->avrcp.reopened = true;
         }
         break;
     }

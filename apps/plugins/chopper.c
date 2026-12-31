@@ -23,6 +23,8 @@
 #include "lib/xlcd.h"
 #include "lib/configfile.h"
 #include "lib/helper.h"
+#include "lib/game_touch.h"
+#include "lib/display_text.h"
 #include "lib/playback_control.h"
 
 
@@ -217,13 +219,20 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define QUIT        (BUTTON_SELECT|BUTTON_REPEAT)
 #define ACTION      BUTTON_SELECT
 #define ACTION2     BUTTON_UP
+#ifdef HAVE_GAME_KEYS
+#define ACTIONTEXT  "MENU"
+#else
 #define ACTIONTEXT  "SELECT"
+#endif
 
 #elif CONFIG_KEYPAD == PSP_PAD
 #define QUIT        BUTTON_BACK
 #define ACTION      BUTTON_SELECT
 #define ACTION2     BUTTON_MENU
 #define ACTIONTEXT  "Cross"
+
+#elif (CONFIG_KEYPAD == TS28_PAD) && defined(HAVE_MODERN_PLUGINS)
+#define QUIT        BUTTON_BACK
 
 #elif !defined(HAVE_TOUCHSCREEN)
 #error No keymap defined!
@@ -739,6 +748,11 @@ static void chopDrawScene(void)
 #endif
     rb->lcd_getstringsize(s, &w, NULL);
     rb->lcd_putsxy(2, 2, s);
+#ifdef USE_GAME_TOUCH
+    const int right = LCD_WIDTH - GAME_TOUCH_BUTTON;
+#else
+    const int right = LCD_WIDTH;
+#endif
     if (score < highscore)
     {
         int w2;
@@ -748,10 +762,13 @@ static void chopDrawScene(void)
         rb->snprintf(s, sizeof(s), "Best: %d", highscore);
 #endif
         rb->lcd_getstringsize(s, &w2, NULL);
-        if (LCD_WIDTH - 2 - w2 > w + 2)
-            rb->lcd_putsxy(LCD_WIDTH - 2 - w2, 2, s);
+        if (right - 2 - w2 > w + 2)
+            rb->lcd_putsxy(right - 2 - w2, 2, s);
     }
     rb->lcd_set_drawmode(DRMODE_SOLID);
+#ifdef USE_GAME_TOUCH
+    game_touch_draw_button();
+#endif
 
     rb->lcd_update();
 }
@@ -767,6 +784,40 @@ static int chopMenuCb(int action,
         return ACTION_EXIT_MENUITEM;
     return action;
 }
+
+#ifdef USE_GAME_TOUCH
+/* true: USB */
+static bool chopHelp(void)
+{
+    static char *text[] = {
+        "Chopper", "",
+        "Fly", "through", "the", "cave", "as", "far", "as", "you", "can.", "",
+        "Hold", "a", "finger", "anywhere", "to", "rise,", "and", "lift", "it",
+        "to", "sink.", "", GAME_TOUCH_MENU_WORDS
+    };
+    static struct style_text style[] = {
+        { 0, TEXT_CENTER|TEXT_UNDERLINE },
+        LAST_STYLE_ITEM
+    };
+
+    rb->lcd_setfont(FONT_UI);
+    bool usb = display_text(ARRAYLEN(text), text, style, NULL, true);
+    rb->lcd_setfont(FONT_SYSFIXED);
+    return usb;
+}
+#define HELP_ENTRY  "Help",
+#else
+#define HELP_ENTRY
+#endif
+
+enum {
+    MENU_RESUME, MENU_NEW, MENU_LEVEL,
+#ifdef USE_GAME_TOUCH
+    MENU_HELP,
+#endif
+    MENU_PLAYBACK, MENU_LEAVE
+};
+
 static int chopMenu(int menunum)
 {
     int result = 0;
@@ -780,7 +831,7 @@ static int chopMenu(int menunum)
 
     MENUITEM_STRINGLIST(menu,"Chopper",chopMenuCb,
                         "Resume Game","Start New Game",
-                        "Level","Playback Control","Quit");
+                        "Level",HELP_ENTRY "Playback Control","Quit");
     _ingame = (menunum!=0);
 
 #ifdef HAVE_LCD_COLOR
@@ -795,27 +846,48 @@ static int chopMenu(int menunum)
     rb->button_clear_queue();
 
     while (!menu_quit) {
-        switch(rb->do_menu(&menu, &result, NULL, false))
+        switch(plugin_do_menu_home(&menu, &result, NULL, false))
         {
-            case 0:     /* Resume Game */
+            case MENU_RESUME:
                 menu_quit=true;
                 res = -1;
                 break;
-            case 1:     /* Start New Game */
+            case MENU_NEW:
                 menu_quit=true;
                 chopper_load(true);
                 res = -1;
                 break;
-            case 2:
+            case MENU_LEVEL:
                 rb->set_option("Level", &iLevelMode, RB_INT, levels, 2, NULL);
                 break;
-            case 3:
+#ifdef USE_GAME_TOUCH
+            case MENU_HELP:
+                if (chopHelp()) {
+                    menu_quit=true;
+                    res = PLUGIN_USB_CONNECTED;
+                }
+                break;
+#endif
+            case MENU_PLAYBACK:
                 playback_control(NULL);
                 break;
-            case 4:
+            case MENU_LEAVE:
                 menu_quit=true;
                 res = PLUGIN_OK;
                 break;
+#ifdef HAVE_TOUCH_GESTURES
+            case GO_TO_ROOT:        /* Home: the same, but to the main menu */
+                menu_quit=true;
+                res = _ingame ? -1 : PLUGIN_GOTO_ROOT;
+                break;
+#endif
+#ifdef PLUGIN_MENU_BACK
+            case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the
+                                     * swipe): the game resumed, or left */
+                menu_quit=true;
+                res = _ingame ? -1 : PLUGIN_OK;
+                break;
+#endif
             case MENU_ATTACHED_USB:
                 menu_quit=true;
                 res = PLUGIN_USB_CONNECTED;
@@ -823,8 +895,68 @@ static int chopMenu(int menunum)
         }
     }
     rb->lcd_clear_display();
+#ifdef USE_GAME_TOUCH
+    game_touch_begin();
+#endif
     return res;
 }
+
+#ifdef USE_GAME_TOUCH
+#define GET_READY   "Hold a finger anywhere to rise"
+
+enum chopInput { CHOP_PLAY, CHOP_MENU, CHOP_LEAVE, CHOP_USB };
+
+/* A key, or a game controller's button */
+static enum chopInput chopKey(int button)
+{
+#ifdef HAVE_PAD_BUTTONS
+    /* a press carries the held directions too */
+    if (!(button & (BUTTON_REL|BUTTON_REPEAT))) {
+        if (button & BUTTON_PAD_HOME)
+            return CHOP_LEAVE;
+        if (button & BUTTON_PAD_MENU)
+            return CHOP_MENU;
+    }
+#endif
+    return button == QUIT ? CHOP_MENU : CHOP_PLAY;
+}
+
+/* All that has come since the last frame. *rises: a finger is down anywhere,
+ * or was for a moment, or A or B is held. */
+static enum chopInput chopReadTouch(bool *rises)
+{
+    int button;
+
+    *rises = false;
+    while ((button = rb->button_get(false)) != BUTTON_NONE) {
+        enum chopInput input = CHOP_PLAY;
+
+        if (IS_SYSEVENT(button)) {
+            if (rb->default_event_handler(button) == SYS_USB_CONNECTED)
+                return CHOP_USB;
+        } else if (button & BUTTON_TOUCHSCREEN) {
+            switch (game_touch_event(button)) {
+                case GAME_TOUCH_MENU:
+                case GAME_TOUCH_HOME:   /* a flight left is lost: ask */
+                    return CHOP_MENU;
+                default:
+                    *rises |= game_touch.held;
+                    break;
+            }
+        } else
+            input = chopKey(button);
+        if (input != CHOP_PLAY)
+            return input;
+    }
+    *rises |= game_touch.held;
+#ifdef HAVE_PAD_BUTTONS
+    *rises |= rb->button_status() & (BUTTON_PAD_A|BUTTON_PAD_B);
+#endif
+    return CHOP_PLAY;
+}
+#else
+#define GET_READY   "Get Ready!"
+#endif
 
 static int chopGameLoop(void)
 {
@@ -840,6 +972,9 @@ static int chopGameLoop(void)
     ret = chopMenu(0);
     if (ret != -1)
         return PLUGIN_OK;
+#ifdef USE_GAME_TOUCH
+    bool rises;
+#endif
 
     while (!exit) {
 
@@ -877,12 +1012,22 @@ static int chopGameLoop(void)
 
         if (showsplash) {
             chopDrawScene();
-            rb->splash(HZ, "Get Ready!");
+            rb->splash(HZ, GET_READY);
             showsplash = false;
         }
 
+#ifdef USE_GAME_TOUCH
+        enum chopInput input = chopReadTouch(&rises);
+
+        move_button = rises ? ACTION : BUTTON_NONE;
+        if (input == CHOP_USB)
+            return PLUGIN_USB_CONNECTED;
+        if (input == CHOP_LEAVE)
+            return PLUGIN_OK;
+        if (input == CHOP_MENU) {
+#else
         move_button=rb->button_status();
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         {
             /* A or B: thrust like ACTION; PS: quit */
             int pad_btn = rb->button_get(false);
@@ -899,6 +1044,7 @@ static int chopGameLoop(void)
 #else
         if (rb->button_get(false) == QUIT) {
 #endif
+#endif /* USE_GAME_TOUCH */
             ret = chopMenu(1);
             if (ret != -1)
                 return PLUGIN_OK;
@@ -907,7 +1053,7 @@ static int chopGameLoop(void)
             last_button = BUTTON_NONE;
             move_button = BUTTON_NONE;
         }
-#ifdef HAVE_BLUETOOTH_HID
+#if defined(HAVE_PAD_BUTTONS) && !defined(USE_GAME_TOUCH)
         }
 #endif
 

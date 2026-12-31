@@ -23,11 +23,33 @@
 /* key_text(): the keymap's words for Home, for the first-boot welcome and
  * plugins' start screens */
 #define HAVE_KEY_TEXT
+/* The first-boot welcome (apps/plugins/welcome.c): Home is no key of its own,
+ * but a tap of the power key */
+#define HAVE_WELCOME
+/* font.c: characters the current font lacks come from /.rockbox/fallback.fnt
+ * (buildzip.pl puts it there), in 16 KB of heap from the boot on */
+#define HAVE_FONT_FALLBACK
+#define FONT_FALLBACK_KEEP
+/* its glyphs are read from the card, which sleeps: text output from the UI
+ * and scroll threads takes a lock (font.h) */
+#define HAVE_FONT_TEXT_LOCK
+/* the touch-first rewrites of stock plugins (apps/plugins/clockapp, ...)
+ * replace the stock ones */
+#define HAVE_MODERN_PLUGINS
+/* The YP3's keymap has no key-lock action: hide the lock settings */
+#define HAVE_NO_SOFTLOCK
+/* On-screen keyboard: the YP3's one-page layout for five keys (keyboard.c) */
+#define HAVE_KBD_COMPACT_LAYOUT
 
 #define LCD_WIDTH       128     /* ST7735-type panel */
 #define LCD_HEIGHT      160
+#define HAVE_MODERN_KEYBOARD    /* a phone's keyboard (keyboard_modern.c) */
 #define LCD_DPI         100
 #define IRAM_LCDFRAMEBUFFER __attribute__((section(".framebuffer"))) /* SRAM */
+/* Yes/no prompts wrap at spaces rather than scroll (yesno.c) */
+#define HAVE_YESNO_WORDWRAP
+/* Settings' Invert: the panel inverts itself (lcd-tengsen.c) */
+#define HAVE_LCD_INVERT
 
 /* Album art, JPEG or BMP, scaled to the theme's box */
 #define HAVE_ALBUMART
@@ -47,43 +69,34 @@
 #define REC_SAMPR_CAPS SAMPR_CAP_44
 #define REC_FREQ_DEFAULT REC_FREQ_44
 #define REC_SAMPR_DEFAULT SAMPR_44
-/* mpa.c: a start skip of exactly one frame (encoder delay + decoder latency
- * = 576 or 1152) is used up; upstream keeps it and plays nothing */
-#define HAVE_MPA_WHOLE_FRAME_SKIP
-/* playback.c: a song waiting for room keeps the codec it has buffered, it was
- * opened again at each try and the one before stayed open */
-#define BUFFERED_CODEC_ONCE
-/* A seek the codec never took is dropped as it exits (codec_thread.c): run
- * again, it could deadlock with the next seek */
-#define CODEC_DROP_UNTAKEN_SEEK
-/* file.c: a read or write of exactly one whole sector that is in the file's
- * cache returns its size, not 0 (a 512 byte playlist opened empty) */
-#define FILE_CACHED_SECTOR_COUNTS
-#define HAVE_FAT_REPAIRS        /* faults of the common FAT code (fat.c) */
-/* metadata/mp4.c, libm4a: play fragmented MP4 (DASH and HLS downloads),
- * whose frame tables are spread through the file */
-#define HAVE_MP4_FRAGMENTS
-/* the same: an audiobook opens without its tables being read through */
-#define HAVE_MP4_LONG_FILES
-/* fat.c: a seek takes the disk cache once for each sector of the FAT */
-#define HAVE_FAT_CHAIN_RUNS
-#define HAVE_PLUGIN_REPAIRS     /* faults of the common plugins */
-/* lib/ogg_skip.c: Opus, Speex and Vorbis step over comments of more than a page
- * (a cover) by the Ogg page headers. Read through, a 100 KB cover kept Opus
- * silent for 15 s */
-#define OGG_SKIP_LARGE_COMMENTS
-/* buffering.c: no new handle where a running read still writes, though the
- * codec has cut the file's tag off meanwhile */
-#define BUFFERING_RESERVES_RUNNING_READ
-/* playback.c: a song that finds no room because the cover kept from the songs
- * before it lies in the way is loaded to its end without that cover. It was
- * skipped (a WMA after an MP3 of the same folder; more rarely without a change
- * of codec), or if it was its cuesheet that found none, playback stood still */
-#define KEPT_COVER_MAKES_ROOM
+/* A theme with large fonts leaves less heap than the 2.2 MB of upstream's
+ * buffers at this memory size: small PCM and stream buffers, the rest for
+ * encoded data, and recording refused when that is too little
+ * (recorder/pcm_record.c) */
+#define PCMREC_LOWMEM
+
+/* Fixes in shared code that the YP3's torture runs found (config/yp3.h has
+ * each one's story). Threads are not preempted: directory scans, whole-FAT
+ * counts and MP3 sync searches yield as they go. */
+#define HAVE_FS_SCAN_YIELD
+/* Rockbox Info's OK redraws with the free count kept since mount: a recount
+ * reads the whole FAT (~35 s on a 32 GB card) and starves playback */
+#define HAVE_NO_FREE_RECOUNT
+/* metadata/ogg.c: the last page found backwards from the end, not by
+ * reading the last 64 kB a sector at a time at every Ogg track start */
+#define OGG_METADATA_SCAN_BACK
+/* plugins/lib/mul_id3.c: the folder walk is not capped at 6 levels */
+#define PLUGIN_DIRWALK_REOPEN
+/* A codec that finds the ring full re-checks every tick, not every 50 ms,
+ * so UI work that doesn't yield can start right after */
+#define CODEC_PCMBUF_FULL_WAIT 1
 
 /* FM (config/tengsen.h): the antenna is on LNAP (RSSI 24 there against
  * 1-2 on LNAN or none, 2026-11-05) */
 #define RDA5802_SYSCONFIG2_INIT 0x868F
+/* The radio screen's RDS extras: programme type, call letters, RadioText+
+ * artist and title (rds.c, radio_skin.c) */
+#define HAVE_RDS_EXTENDED
 
 /* Bluetooth: the SoC's controller (bt-lark.c) under Rockbox's host stack.
  * Its patch is a file in stock's file store, its address a stock setting;
@@ -91,6 +104,10 @@
  * window onto LARK_WINDOW_NOR. */
 #define HAVE_BLUETOOTH
 #define BT_LOCAL_NAME "Rockbox TS17"
+/* A game controller or keyboard as buttons (firmware/bluetooth/hid.c): the
+ * pad's buttons (BUTTON_PAD_*) sit above the player's, and the YP3's keymap
+ * and plugin layouts, which this player uses, already map them */
+#define HAVE_BLUETOOTH_HID
 #define LARK_WINDOW_NOR         0x1bb000    /* to 0x3bb000 */
 #define LARK_STOCK_SDFS         0x1bb000    /* fw0_sdfs */
 #define LARK_STOCK_NVRAM_USER   0x335000    /* 0x2000; searched first */
@@ -103,6 +120,8 @@
 #define BATTERY_CAPACITY_INC     0
 
 #define USB_PRODUCT_ID 0x0002   /* pid.codes test ID */
+/* USB Remote Control: a keyboard and mouse for the computer while it is open */
+#define HAVE_USB_REMOTE
 
 /* This player's pads, beside the family's (config/tengsen.h has the rules) */
 #define TS17_PADS(X) \
@@ -113,7 +132,7 @@
 /* main.c's boot hook runs the first-boot welcome plugin, which returns at
  * once when it has been shown for this release; not in dev builds nor the
  * simulator (as the YP3's) */
-#if !defined(TS17_DEV) && !defined(SIMULATOR)
+#if defined(HAVE_WELCOME) && !defined(TS17_DEV) && !defined(SIMULATOR)
 #define AUTOROCK     PLUGIN_APPS_DIR "/welcome.rock"
 #define AUTOROCK_ARG "boot"
 #endif
@@ -121,6 +140,12 @@
 #ifdef TS17_DEV
 #define LARK_DEV
 #define DEV_CARD_DIR "/ts17test"    /* the dev shell's files on the card */
+#endif
+/* system_reboot_recovery(): into USB download mode, also on the host's USB
+ * request (usb_core.c), so a flasher needs no key chord. The player only:
+ * the simulator has no download mode. */
+#ifndef SIMULATOR
+#define HAVE_REBOOT_RECOVERY
 #endif
 #ifdef TS17_RECOVERY_WATCHDOG
 #define LARK_RECOVERY_WATCHDOG
@@ -130,5 +155,9 @@
 #define LARK_FAILSAFE
 #endif
 #endif
+
+/* plugins listed by name, with their own icons, and the ones opened last
+ * (apps/plugin_list.h) */
+#define HAVE_PLUGIN_INFO
 
 #include "tengsen.h"

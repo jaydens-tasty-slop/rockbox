@@ -16,26 +16,6 @@
 #include "devlog.h"
 #endif
 
-/* Registers (F-0019). Field meanings are unknown; the values are those
- * shown to convert the key channel. */
-#define ADC_CTRL        (ADC_BASE + 0x00u)  /* bit n: channel n enabled */
-#define ADC_CTRL_INIT   0x80180000u
-#define ADC_RUN         (ADC_BASE + 0x04u)  /* 0 while set up */
-#define ADC_RUN_VALUE   0xa800u             /* then converts continuously */
-#define ADC_REG_0C      (ADC_BASE + 0x0cu)
-#define ADC_MODE0       (ADC_BASE + 0x10u)  /* 4-bit mode, channels 0..7 */
-#define ADC_MODE1       (ADC_BASE + 0x18u)  /* channels 8..9 */
-#define ADC_CH_CONFIG(ch) (ADC_BASE + 0x20u + (ch) * 0x10u)
-#define ADC_KEY_CONFIG  0x0fff0030u         /* channel 1 (F-0036) */
-#define ADC_CHANNELS    10u
-#define ADC_GATE_SETTLE_US 50u              /* F-0020 step 1 */
-#define ADC_SETTLE_US   5000u               /* F-0020 step 4 */
-
-/* Interrupt status words; writing back what was read retires the
- * interrupt (F-0019, measured). */
-#define ADC_STATUS0     (ADC_BASE + 0x14u)
-#define ADC_STATUS1     (ADC_BASE + 0x1cu)
-
 static bool adc_ok;
 
 /* The key ladder pads (GPIO3.0; the YP3-V's GPIO1.30 too) as analog inputs

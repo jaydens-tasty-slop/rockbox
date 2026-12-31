@@ -30,4 +30,9 @@ void bluetooth_volume_event(int cb);
 /* SYS_BT_PLAY: the headset's Play (play) or Pause (!play) */
 void bluetooth_play_event(bool play);
 
+/* Around sending files (bluetooth_transfer.c): stop playback; then let it go
+ * on once the headset is back, if it played there */
+void bluetooth_send_begin(void);
+void bluetooth_send_end(void);
+
 #endif /* BLUETOOTH_POLICY_H */

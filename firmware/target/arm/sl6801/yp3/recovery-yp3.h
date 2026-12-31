@@ -31,19 +31,27 @@
     b .Lyp3_recovery_wait\@
     .endm
 #else
+#include <stdbool.h>
 #include <stdint.h>
 
+#if SL6801_CHIP == 6806
+/* Set boot reason 7, then start the ~16 s watchdog in reset mode through
+ * the ROM (yp4/recovery-flags-yp4.c). 0 if the reason was not set: nothing
+ * is armed then. Called from the copied SRAM early entry only. */
+int yp4_early_recovery_arm(void);
+#else
 /* Program the watchdog (mode 0x2001, selector 0x71, calibration word
  * 0x7fff00: ~16 s) and the PMU emergency command (recovery-hw-yp3.S).
  * Called from the copied SRAM early entry only. */
 void yp3_recovery_watchdog_prepare(uint32_t calibration,
                                   uint32_t emergency_command, uint32_t pmu_d8);
+#endif
 /* Start the 1 Hz kernel-tick feed (recovery-watchdog-yp3.c). */
 void yp3_recovery_watchdog_start(void);
 /* Watchdog feeds also require this thread to run (power_init). */
 void yp3_recovery_heartbeat_start(void);
 /* One feed: write the refresh key 0x28000001 to watchdog register
- * 0x40083010 (recovery-hw-yp3.S). */
+ * 0x40083010 (recovery-hw-yp3.S; the SL6806's feed too, Y4-F-0041). */
 void yp3_recovery_watchdog_refresh(void);
 /* Stop the watchdog (selector 0): power-off only. */
 void yp3_recovery_watchdog_stop(void);
@@ -53,6 +61,10 @@ void yp3_recovery_watchdog_stop(void);
 void yp3_recovery_check_watchdog_reset(void);
 /* Deliberate exit (reboot, power-off): the next boot is not a hang. */
 void yp3_recovery_clear_run_marker(void);
+#if SL6801_CHIP == 6806
+bool yp3_recovery_off_fails(void);
+void yp3_recovery_clear_off_tries(void);
+#endif
 /* Power-off after a watchdog reset (power-yp3.c). */
 void yp3_power_off_after_hang(void) __attribute__((noreturn));
 #endif
@@ -70,5 +82,11 @@ void yp3_recovery_wait(void)
         __asm__ volatile("ldr r1, [%0]" :: "l"((uintptr_t)SL6801_COUNTER_LO)
                          : "r1", "memory");
 }
+
+#if SL6801_CHIP == 6806
+/* The light off at its pin (yp4/backlight-yp4.c) */
+void sl6806_backlight_dark(void);
+bool sl6806_charger_end(bool force);    /* power-yp4.c */
+#endif
 #endif
 #endif

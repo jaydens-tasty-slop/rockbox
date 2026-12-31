@@ -1,2 +1,12 @@
+#ifdef HAVE_MODERN_IMAGEVIEWER
+viewer.c
+viewer_settings.c
+folder.c
+picture.c
+picture_draw.c
+picture_screen.c
+settings_screen.c
+#else
 imageviewer.c
+#endif
 image_decoder.c

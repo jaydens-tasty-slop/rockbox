@@ -4,11 +4,12 @@
 
 static const char *const help[] = {
     "Turn-based tactics for two players or against the computer.", "",
-    "Move the cursor with the arrows. SELECT (A) picks a unit or a tile "
-    "and confirms; SELECT+DOWN (B) cancels; SELECT+LEFT (MENU) opens the "
+    "Move the cursor with the arrows. " GB_HELP("SELECT (A)", "A") " picks "
+    "a unit or a tile and confirms; " GB_HELP("SELECT+DOWN (B)", "B")
+    " cancels; " GB_HELP("SELECT+LEFT (MENU)", "Select") " opens the "
     "game menu (resume, end turn, save, quit).", "",
     "Capture buildings for funds, build units in your bases and destroy the "
-    "enemy. Hold SELECT+UP for 0.5 s for this pause menu.",
+    "enemy. " GB_HELP_MENU,
     NULL
 };
 
@@ -16,8 +17,7 @@ static const char *const credits[] = {
     "Meta Warfare", "",
     "Game by sentinel87.",
     "github.com/sentinel87/MetaWarfare",
-    "License: MIT (c) 2019 sentinel87; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/metawarfare/.",
+    "License: MIT (c) 2019 sentinel87.",
     NULL
 };
 

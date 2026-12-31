@@ -1,0 +1,2392 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Vietnamese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: AUTHENTICATOR_NAME
+  desc: the app's name: the title of its menu, and of its screen while there is no account
+  user: core
+  <source>
+    *: "Authenticator"
+  </source>
+  <dest>
+    *: "Trình xác thực"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HELP
+  desc: help; | starts a new paragraph. "Add an account" is AUTHENTICATOR_ADD, "Next code" is AUTHENTICATOR_NEXT_CODE. {1} is AUTHENTICATOR_HELP_VOICE or nothing: it stays between the same two paragraphs, without a | after it.
+  user: core
+  <source>
+    *: "Each account shows the code to type in after your password.|Anyone who has the player or its card can read the codes and the secret keys.|Select shows a code large, Up and Down the next one. Hold Select for the menu.|To add accounts, copy a text file to the player. Its lines are the text in the sites' QR codes; Add an account shows how one looks. Or copy a picture of a QR code, as JPEG or BMP. Both keep the secrets: delete them when the player offers to. Deleting only takes the name off the card: with the right program the rest may still be found.|Keep a copy of the text file somewhere safe, not on the player: it can add the accounts again.|If the power fails while saving, open this app once before you use the older One-Time Passwords again.|{1}Codes need the right time zone, and the clock right to 20 seconds. Change the zone for summer time.|An account with a counter makes a code when you choose Next code."
+    touchscreen: "Each account shows the code to type in after your password.|Anyone who has the player or its card can read the codes and the secret keys.|Tap an account to see its code large. Swipe there for the next one.|To add accounts, copy a text file to the player. Its lines are the text in the sites' QR codes; Add an account shows how one looks. Or copy a picture of a QR code, as JPEG or BMP. Both keep the secrets: delete them when the player offers to. Deleting only takes the name off the card: with the right program the rest may still be found.|Keep a copy of the text file somewhere safe, not on the player: it can add the accounts again.|If the power fails while saving, open this app once before you use the older One-Time Passwords again.|{1}Codes need the right time zone, and the clock right to 20 seconds. Change the zone for summer time.|An account with a counter makes a code when you choose Next code."
+  </source>
+  <dest>
+    *: "Mỗi tài khoản hiện mã cần nhập sau mật khẩu của bạn.|Bất cứ ai có máy nghe nhạc hoặc thẻ của máy đều đọc được các mã và khóa bí mật.|Select hiện một mã cỡ lớn, Lên và Xuống để xem mã kế. Giữ Select để mở menu.|Để thêm tài khoản, hãy chép một tệp văn bản vào máy. Các dòng của tệp là nội dung trong mã QR của các trang; mục Thêm tài khoản cho xem một dòng trông thế nào. Hoặc chép ảnh một mã QR, dạng JPEG hay BMP. Cả hai đều chứa bí mật: hãy xóa chúng khi máy đề nghị. Xóa chỉ gỡ tên khỏi thẻ: bằng chương trình phù hợp, phần còn lại vẫn có thể bị tìm thấy.|Giữ một bản sao của tệp văn bản ở nơi an toàn, không để trên máy: tệp có thể thêm lại các tài khoản.|Nếu mất điện khi đang lưu, hãy mở ứng dụng này một lần trước khi dùng lại One-Time Passwords cũ.|{1}Mã cần đúng múi giờ, và đồng hồ đúng trong khoảng 20 giây. Đổi múi giờ khi theo giờ mùa hè.|Tài khoản dùng bộ đếm tạo mã khi bạn chọn Mã tiếp theo."
+    touchscreen: "Mỗi tài khoản hiện mã cần nhập sau mật khẩu của bạn.|Bất cứ ai có máy nghe nhạc hoặc thẻ của máy đều đọc được các mã và khóa bí mật.|Chạm một tài khoản để xem mã cỡ lớn. Vuốt ở đó để xem mã kế.|Để thêm tài khoản, hãy chép một tệp văn bản vào máy. Các dòng của tệp là nội dung trong mã QR của các trang; mục Thêm tài khoản cho xem một dòng trông thế nào. Hoặc chép ảnh một mã QR, dạng JPEG hay BMP. Cả hai đều chứa bí mật: hãy xóa chúng khi máy đề nghị. Xóa chỉ gỡ tên khỏi thẻ: bằng chương trình phù hợp, phần còn lại vẫn có thể bị tìm thấy.|Giữ một bản sao của tệp văn bản ở nơi an toàn, không để trên máy: tệp có thể thêm lại các tài khoản.|Nếu mất điện khi đang lưu, hãy mở ứng dụng này một lần trước khi dùng lại One-Time Passwords cũ.|{1}Mã cần đúng múi giờ, và đồng hồ đúng trong khoảng 20 giây. Đổi múi giờ khi theo giờ mùa hè.|Tài khoản dùng bộ đếm tạo mã khi bạn chọn Mã tiếp theo."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HELP_VOICE
+  desc: the paragraph of the help for players with voice menus. It ends with its own |.
+  user: core
+  <source>
+    *: "With voice menus the player says a secret key aloud when you open it to change it.|"
+  </source>
+  <dest>
+    *: "Với menu giọng nói, máy đọc to khóa bí mật khi bạn mở nó để sửa.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ABOUT
+  desc: about page; | starts a new paragraph. Names, files, the folder and the licences stay as they are. "Delete all accounts" is AUTHENTICATOR_DELETE_ALL.
+  user: core
+  <source>
+    *: "Anyone who has the player or its card can read the codes and the secret keys: they are on the card as they are, not encrypted.|They are in the file otp.dat in the folder /.rockbox/rocks/apps. Keep a copy somewhere safe. A damaged file that was set aside is there too, as otp-damaged-1.dat, and has keys in it. Delete all accounts deletes both.|Codes as in RFC 4226 and RFC 6238, with SHA-1.|From One-Time Passwords by Franklin Wei. SHA-1 by Scott G. Miller and HMAC by Simon Josefsson, from GNU gnulib, GPL. Base32 by Markus Gutschke, Google Inc., Apache License 2.0. QR codes are read with parts of quirc by Daniel Beer, ISC licence."
+  </source>
+  <dest>
+    *: "Bất cứ ai có máy nghe nhạc hoặc thẻ của máy đều đọc được các mã và khóa bí mật: chúng nằm trên thẻ nguyên như vậy, không được mã hóa.|Chúng ở trong tệp otp.dat trong thư mục /.rockbox/rocks/apps. Giữ một bản sao ở nơi an toàn. Tệp bị hỏng đã để riêng cũng ở đó, tên otp-damaged-1.dat, và có khóa bên trong. Xóa mọi tài khoản sẽ xóa cả hai.|Mã theo RFC 4226 và RFC 6238, với SHA-1.|Từ One-Time Passwords của Franklin Wei. SHA-1 của Scott G. Miller và HMAC của Simon Josefsson, từ GNU gnulib, GPL. Base32 của Markus Gutschke, Google Inc., Apache License 2.0. Mã QR được đọc bằng các phần của quirc của Daniel Beer, giấy phép ISC."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SAVED
+  desc: message for a moment: a change was not saved
+  user: core
+  <source>
+    *: "Not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Chưa lưu. Thẻ đầy chăng?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SAVED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Not saved: card full?"
+  </source>
+  <dest>
+    *: "Chưa lưu: thẻ đầy?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HALF_SAVED
+  desc: message for a moment: the card failed during a save, and what is in the file is only known when the app is opened again
+  user: core
+  <source>
+    *: "The card failed: look at the next start"
+  </source>
+  <dest>
+    *: "Thẻ bị lỗi: xem lại ở lần mở sau"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HALF_SAVED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Card failed: look again"
+  </source>
+  <dest>
+    *: "Thẻ lỗi: xem lại sau"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_READ_ONLY
+  desc: message for a moment: the accounts can't be changed
+  user: core
+  <source>
+    *: "Can't be changed now"
+  </source>
+  <dest>
+    *: "Giờ chưa thể đổi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_CHANGED
+  desc: message for a moment: another program had changed the accounts file, which was read again; nothing was saved
+  user: core
+  <source>
+    *: "The file had changed: look again"
+  </source>
+  <dest>
+    *: "Tệp đã thay đổi: hãy xem lại"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_CHANGED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "File changed: look again"
+  </source>
+  <dest>
+    *: "Tệp đã đổi: xem lại"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FULL
+  desc: message for a moment: there are as many accounts as the memory holds
+  user: core
+  <source>
+    *: "No room for another"
+  </source>
+  <dest>
+    *: "Hết chỗ cho thêm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CODES
+  desc: title of the list of accounts with their codes. Very short.
+  user: core
+  <source>
+    *: "Codes"
+  </source>
+  <dest>
+    *: "Mã"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SECONDS
+  desc: a number of seconds beside a bar, and a period. Very short.
+  user: core
+  <source>
+    *: "%u s"
+  </source>
+  <dest>
+    *: "%u giây"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SECONDS_LEFT
+  desc: under a code: how long it is still good. Short.
+  user: core
+  <source>
+    *: "%d s left"
+  </source>
+  <dest>
+    *: "còn %d giây"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COMING_CODE
+  desc: under a code: the one that follows it, digits
+  user: core
+  <source>
+    *: "Next: %s"
+  </source>
+  <dest>
+    *: "Kế: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ONCE_HOW
+  desc: of an account with a counter, before its first code
+  user: core
+  <source>
+    *: "Each code works once. Make one when a site asks for it."
+  </source>
+  <dest>
+    *: "Mỗi mã dùng một lần. Tạo mã khi trang web yêu cầu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ONCE
+  desc: the same, where there is no room for it
+  user: core
+  <source>
+    *: "Each code works once"
+  </source>
+  <dest>
+    *: "Mỗi mã dùng một lần"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ONCE_SHORT
+  desc: the same, shorter still
+  user: core
+  <source>
+    *: "Works once"
+  </source>
+  <dest>
+    *: "Dùng một lần"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CODE_NUMBER
+  desc: under a code of an account with a counter: how far it has counted
+  user: core
+  <source>
+    *: "Code number %s"
+  </source>
+  <dest>
+    *: "Mã số %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEXT_CODE
+  desc: button: an account with a counter makes its next code
+  user: core
+  <source>
+    *: "Next code"
+  </source>
+  <dest>
+    *: "Mã tiếp theo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEXT_CODE_SHORT
+  desc: the same on a narrow button. Very short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "Tiếp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_CODE
+  desc: in place of the code in the list: an account with a counter has not made one
+  user: core
+  <source>
+    *: "No code yet"
+  </source>
+  <dest>
+    *: "Chưa có mã"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_MISSING
+  desc: in place of the code: the account's name, secret key or a number is missing or can't be used
+  user: core
+  <source>
+    *: "Something is missing: edit it"
+  </source>
+  <dest>
+    *: "Còn thiếu: hãy sửa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CLOCK_NOT_SET
+  desc: in place of the code or the time
+  user: core
+  <source>
+    *: "The clock isn't set"
+  </source>
+  <dest>
+    *: "Chưa đặt đồng hồ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD
+  desc: title of a menu, an entry in it and a button
+  user: core
+  <source>
+    *: "Add an account"
+  </source>
+  <dest>
+    *: "Thêm tài khoản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD_SHORT
+  desc: the last row but one of the list. Short.
+  user: core
+  <source>
+    *: "Add account"
+  </source>
+  <dest>
+    *: "Thêm tài khoản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN
+  desc: button and title: read a QR code with the camera. In Arabic and Hebrew without Latin letters: the scanner can't put them in order.
+  user: core
+  <source>
+    *: "Scan QR code"
+  </source>
+  <dest>
+    *: "Quét mã QR"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FROM_FILE
+  desc: button and title: add accounts from a text file on the card
+  user: core
+  <source>
+    *: "From a text file"
+  </source>
+  <dest>
+    *: "Từ tệp văn bản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FROM_PICTURE
+  desc: button and title: add an account from a picture of a QR code
+  user: core
+  <source>
+    *: "From a picture"
+  </source>
+  <dest>
+    *: "Từ ảnh"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TYPE_IN
+  desc: button: add an account with the keyboard
+  user: core
+  <source>
+    *: "Type it in"
+  </source>
+  <dest>
+    *: "Gõ vào"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LINE_LOOK
+  desc: above an example of a line of the text file
+  user: core
+  <source>
+    *: "One line for each account, like this:"
+  </source>
+  <dest>
+    *: "Mỗi tài khoản một dòng, như sau:"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LINE_LOOK_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Each line:"
+  </source>
+  <dest>
+    *: "Mỗi dòng:"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEW
+  desc: title: an account that is being typed in
+  user: core
+  <source>
+    *: "New account"
+  </source>
+  <dest>
+    *: "Tài khoản mới"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_EDIT
+  desc: title of the menu while an account is changed
+  user: core
+  <source>
+    *: "Edit account"
+  </source>
+  <dest>
+    *: "Sửa tài khoản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SECRET
+  desc: row: the account's secret key. Very short.
+  user: core
+  <source>
+    *: "Secret"
+  </source>
+  <dest>
+    *: "Bí mật"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TYPE
+  desc: row and title: whether an account's codes go by the time or by a counter. Very short.
+  user: core
+  <source>
+    *: "Type"
+  </source>
+  <dest>
+    *: "Loại"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PERIOD
+  desc: row and title: how many seconds a code is good. Very short.
+  user: core
+  <source>
+    *: "Period"
+  </source>
+  <dest>
+    *: "Chu kỳ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DIGITS
+  desc: row and title: how many digits a code has. Very short.
+  user: core
+  <source>
+    *: "Digits"
+  </source>
+  <dest>
+    *: "Chữ số"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NONE_YET
+  desc: value in the row of the name and in that of the secret key: it was not typed in yet. Very short.
+  user: core
+  <source>
+    *: "None yet"
+  </source>
+  <dest>
+    *: "Chưa có"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HIDDEN
+  desc: value in the row of the secret key: there is one, and it isn't shown. Very short.
+  user: core
+  <source>
+    *: "Hidden"
+  </source>
+  <dest>
+    *: "Ẩn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIMED
+  desc: type of an account: its codes go by the time. Very short.
+  user: core
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "Giờ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COUNTED
+  desc: type of an account: its codes go by a counter. Very short.
+  user: core
+  <source>
+    *: "Counter"
+  </source>
+  <dest>
+    *: "Bộ đếm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEXT_COUNTER
+  desc: row: the number that the next code is made with. Short.
+  user: core
+  <source>
+    *: "Next counter"
+  </source>
+  <dest>
+    *: "Số đếm kế"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NAME_TAKEN
+  desc: message for a moment: another account has this name
+  user: core
+  <source>
+    *: "That name is taken"
+  </source>
+  <dest>
+    *: "Tên này đã dùng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_A_KEY
+  desc: message for a moment: what was typed in is no secret key. Its characters are the letters A to Z and the digits 2 to 7.
+  user: core
+  <source>
+    *: "Not a whole key of A to Z and 2 to 7"
+  </source>
+  <dest>
+    *: "Không phải khóa đủ gồm A–Z và 2–7"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_A_KEY_SHORT
+  desc: the same on a small screen: part of it is missing or wrong
+  user: core
+  <source>
+    *: "Not a whole key"
+  </source>
+  <dest>
+    *: "Khóa không đủ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOSE_COUNTER
+  desc: question, before the type is changed: the number that the account has counted to is lost
+  user: core
+  <source>
+    *: "Lose the counter?"
+  </source>
+  <dest>
+    *: "Mất số đếm?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NUMBER_WRONG
+  desc: message for a moment: a number that was typed in
+  user: core
+  <source>
+    *: "That number can't be used"
+  </source>
+  <dest>
+    *: "Không dùng được số này"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_30_SECONDS
+  desc: choice of a period
+  user: core
+  <source>
+    *: "30 seconds"
+  </source>
+  <dest>
+    *: "30 giây"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_60_SECONDS
+  desc: choice of a period
+  user: core
+  <source>
+    *: "60 seconds"
+  </source>
+  <dest>
+    *: "60 giây"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_NUMBER
+  desc: choice below AUTHENTICATOR_60_SECONDS: type one in
+  user: core
+  <source>
+    *: "Another number"
+  </source>
+  <dest>
+    *: "Số khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COUNT_DIGITS_OTHER
+  desc: choice of how long a code is, 1 to 9
+  user: core
+  <source>
+    *: "%d digits"
+  </source>
+  <dest>
+    *: "%d chữ số"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_MOVE_UP
+  desc: row: the account goes one place up in the list
+  user: core
+  <source>
+    *: "Move up"
+  </source>
+  <dest>
+    *: "Lên trên"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_MOVE_DOWN
+  desc: row: the account goes one place down in the list
+  user: core
+  <source>
+    *: "Move down"
+  </source>
+  <dest>
+    *: "Xuống dưới"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FIRST
+  desc: message for a moment: the account can't move up
+  user: core
+  <source>
+    *: "It is the first one"
+  </source>
+  <dest>
+    *: "Đây là mục đầu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LAST
+  desc: message for a moment: the account can't move down
+  user: core
+  <source>
+    *: "It is the last one"
+  </source>
+  <dest>
+    *: "Đây là mục cuối"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PLACE
+  desc: message for a moment: the account was moved; {1} is its place in the list, {2} how many there are
+  user: core
+  <source>
+    *: "Now {1} of {2}"
+  </source>
+  <dest>
+    *: "Giờ ở vị trí {1}/{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_ASK
+  desc: question; %s is the account's name
+  user: core
+  <source>
+    *: "Delete %s?"
+  </source>
+  <dest>
+    *: "Xóa %s?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETED
+  desc: message for a moment: one account was deleted
+  user: core
+  <source>
+    *: "Deleted"
+  </source>
+  <dest>
+    *: "Đã xóa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD_IT
+  desc: button: save the new account
+  user: core
+  <source>
+    *: "Add it"
+  </source>
+  <dest>
+    *: "Thêm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NAME_FIRST
+  desc: message for a moment: a new account can't be saved without a name
+  user: core
+  <source>
+    *: "Give it a name first"
+  </source>
+  <dest>
+    *: "Hãy đặt tên trước"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEEDS_KEY
+  desc: message for a moment: a new account can't be saved without its secret key
+  user: core
+  <source>
+    *: "It needs its secret key"
+  </source>
+  <dest>
+    *: "Cần có khóa bí mật"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DISCARD_ASK
+  desc: question, on leaving an account that was typed in and not saved
+  user: core
+  <source>
+    *: "Throw it away?"
+  </source>
+  <dest>
+    *: "Bỏ đi?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD_ASK
+  desc: title above an account read from a QR code
+  user: core
+  <source>
+    *: "Add this account?"
+  </source>
+  <dest>
+    *: "Thêm tài khoản này?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DONT_ADD
+  desc: button: its other answer. Short.
+  user: core
+  <source>
+    *: "Don't add"
+  </source>
+  <dest>
+    *: "Không thêm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KIND_TIMED
+  desc: what kind of account it is; {1} is a number from 1 to 9, {2} a number of seconds
+  user: core
+  <source>
+    *: "{1} digits, a new code every {2} seconds"
+  </source>
+  <dest>
+    *: "{1} chữ số, mã mới mỗi {2} giây"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KIND_COUNTED
+  desc: what kind of account it is; {1} is a number from 1 to 9
+  user: core
+  <source>
+    *: "{1} digits, with a counter"
+  </source>
+  <dest>
+    *: "{1} chữ số, có bộ đếm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_PICTURE
+  desc: title: a question about the picture that the account was read from
+  user: core
+  <source>
+    *: "Delete the picture?"
+  </source>
+  <dest>
+    *: "Xóa ảnh?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_HAS_KEY
+  desc: the text under it: why to delete the picture
+  user: core
+  <source>
+    *: "The account is saved. The picture still has its secret key."
+  </source>
+  <dest>
+    *: "Đã lưu tài khoản. Ảnh vẫn còn khóa bí mật của nó."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KEEP_IT
+  desc: button: the picture stays on the card. Short.
+  user: core
+  <source>
+    *: "Keep it"
+  </source>
+  <dest>
+    *: "Giữ lại"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_IT
+  desc: button: the picture is deleted. Short.
+  user: core
+  <source>
+    *: "Delete it"
+  </source>
+  <dest>
+    *: "Xóa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_DELETED
+  desc: message for a moment: the picture or the text file was deleted
+  user: core
+  <source>
+    *: "File deleted"
+  </source>
+  <dest>
+    *: "Đã xóa tệp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_NOT_DELETED
+  desc: message for a moment: the picture or the text file is still there
+  user: core
+  <source>
+    *: "The file can't be deleted"
+  </source>
+  <dest>
+    *: "Không xóa được tệp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_NO_ACCOUNT
+  desc: a QR code was read, and it is something else
+  user: core
+  <source>
+    *: "This QR code has no account"
+  </source>
+  <dest>
+    *: "Mã QR này không có tài khoản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_KIND
+  desc: a QR code was read: its account has a type that the app doesn't know
+  user: core
+  <source>
+    *: "This kind of account isn't supported"
+  </source>
+  <dest>
+    *: "Loại tài khoản này không được hỗ trợ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_NO_NAME
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "The account in this QR code has no name"
+  </source>
+  <dest>
+    *: "Tài khoản trong mã QR này không có tên"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_BAD_KEY
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "The secret key in this QR code is damaged"
+  </source>
+  <dest>
+    *: "Khóa bí mật trong mã QR này bị hỏng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_BAD_NUMBER
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "A number in this QR code can't be used"
+  </source>
+  <dest>
+    *: "Một số trong mã QR này không dùng được"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_TWO
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "This QR code has two accounts"
+  </source>
+  <dest>
+    *: "Mã QR này có hai tài khoản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_NOT_SHA1
+  desc: a QR code was read and can't be used: the account needs another method than SHA-1
+  user: core
+  <source>
+    *: "Only SHA-1 is supported, and this account needs another"
+  </source>
+  <dest>
+    *: "Chỉ hỗ trợ SHA-1, mà tài khoản này cần loại khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_OTHER_TYPE
+  desc: an account from a QR code is in the list already, but not the same: "type" is AUTHENTICATOR_TYPE
+  user: core
+  <source>
+    *: "This account is here with another type"
+  </source>
+  <dest>
+    *: "Tài khoản này đã có, với loại khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_OTHER_DIGITS
+  desc: the same: "digits" is AUTHENTICATOR_DIGITS
+  user: core
+  <source>
+    *: "This account is here with other digits"
+  </source>
+  <dest>
+    *: "Tài khoản này đã có, với số chữ số khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_OTHER_PERIOD
+  desc: the same: "period" is AUTHENTICATOR_PERIOD
+  user: core
+  <source>
+    *: "This account is here with another period"
+  </source>
+  <dest>
+    *: "Tài khoản này đã có, với chu kỳ khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_LOWER_COUNTER
+  desc: the same: the account in the list has not counted as far as the one in the QR code
+  user: core
+  <source>
+    *: "This account is here with a lower counter"
+  </source>
+  <dest>
+    *: "Tài khoản này đã có, với số đếm thấp hơn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_HERE
+  desc: an account from a QR code is in the list already
+  user: core
+  <source>
+    *: "This account is here already"
+  </source>
+  <dest>
+    *: "Tài khoản này đã có rồi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_MOVES
+  desc: a QR code was read that authenticator apps on phones show to move all accounts to another phone
+  user: core
+  <source>
+    *: "This QR code moves accounts between phone apps, which isn't supported here. Use the sites' own QR codes"
+  </source>
+  <dest>
+    *: "Mã QR này dùng để chuyển tài khoản giữa các ứng dụng điện thoại, ở đây không hỗ trợ. Hãy dùng mã QR riêng của các trang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_UNKNOWN_TYPE
+  desc: row about a line of the text file that was left out: why. Beside "Line 12": short.
+  user: core
+  <source>
+    *: "Unknown type"
+  </source>
+  <dest>
+    *: "Loại lạ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_NAME
+  desc: the same
+  user: core
+  <source>
+    *: "No name"
+  </source>
+  <dest>
+    *: "Không có tên"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_BAD_KEY
+  desc: the same
+  user: core
+  <source>
+    *: "Bad secret key"
+  </source>
+  <dest>
+    *: "Khóa bí mật sai"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_BAD_NUMBER
+  desc: the same
+  user: core
+  <source>
+    *: "Bad number"
+  </source>
+  <dest>
+    *: "Số sai"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TWO_IN_LINE
+  desc: the same: there are two accounts in the line
+  user: core
+  <source>
+    *: "Two in a line"
+  </source>
+  <dest>
+    *: "Hai trong một dòng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SHA1
+  desc: the same: the account needs another method than SHA-1
+  user: core
+  <source>
+    *: "Not SHA-1"
+  </source>
+  <dest>
+    *: "Không phải SHA-1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TOO_LONG
+  desc: the same
+  user: core
+  <source>
+    *: "Too long"
+  </source>
+  <dest>
+    *: "Quá dài"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_TEXT
+  desc: the same: there are characters in the line that no text has
+  user: core
+  <source>
+    *: "Not plain text"
+  </source>
+  <dest>
+    *: "Không phải chữ thuần"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_ROOM
+  desc: the same: there are as many accounts as the memory holds
+  user: core
+  <source>
+    *: "No room"
+  </source>
+  <dest>
+    *: "Hết chỗ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_TYPE
+  desc: the same: this account is in the list with another type
+  user: core
+  <source>
+    *: "Other type"
+  </source>
+  <dest>
+    *: "Loại khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_DIGITS
+  desc: the same: this account is in the list with another number of digits
+  user: core
+  <source>
+    *: "Other digits"
+  </source>
+  <dest>
+    *: "Chữ số khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_PERIOD
+  desc: the same: this account is in the list with another period
+  user: core
+  <source>
+    *: "Other period"
+  </source>
+  <dest>
+    *: "Chu kỳ khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HIGHER_COUNTER
+  desc: the same: this account is in the list, and the line has a higher counter
+  user: core
+  <source>
+    *: "Higher counter"
+  </source>
+  <dest>
+    *: "Số đếm cao hơn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_OTHER_TYPE
+  desc: AUTHENTICATOR_OTHER_TYPE where there is room for more
+  user: core
+  <source>
+    *: "Here with another type"
+  </source>
+  <dest>
+    *: "Đã có, với loại khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_OTHER_DIGITS
+  desc: AUTHENTICATOR_OTHER_DIGITS where there is room for more
+  user: core
+  <source>
+    *: "Here with other digits"
+  </source>
+  <dest>
+    *: "Đã có, với số chữ số khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_OTHER_PERIOD
+  desc: AUTHENTICATOR_OTHER_PERIOD where there is room for more
+  user: core
+  <source>
+    *: "Here with another period"
+  </source>
+  <dest>
+    *: "Đã có, với chu kỳ khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_LOWER_COUNTER
+  desc: AUTHENTICATOR_HIGHER_COUNTER where there is room for more: seen from the account in the list
+  user: core
+  <source>
+    *: "Here with a lower counter"
+  </source>
+  <dest>
+    *: "Đã có, với số đếm thấp hơn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LINE
+  desc: row: the number of a line of the text file. Very short.
+  user: core
+  <source>
+    *: "Line %d"
+  </source>
+  <dest>
+    *: "Dòng %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE
+  desc: row: how many accounts of the text file were in the list already; the number is at its end
+  user: core
+  <source>
+    *: "Here already"
+  </source>
+  <dest>
+    *: "Đã có"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_UNREADABLE
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "The file can't be read"
+  </source>
+  <dest>
+    *: "Không đọc được tệp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_IMPORT_HALF_SAVED
+  desc: after reading a text file: the card failed while the accounts were saved
+  user: core
+  <source>
+    *: "The card failed. Start the app again and look which accounts are here"
+  </source>
+  <dest>
+    *: "Thẻ bị lỗi. Mở lại ứng dụng và xem những tài khoản nào đã có"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_IMPORT_NOT_SAVED
+  desc: after reading a text file: the accounts could not be saved
+  user: core
+  <source>
+    *: "Nothing was added: the card may be full"
+  </source>
+  <dest>
+    *: "Chưa thêm gì: thẻ có thể đã đầy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_IMPORT_NOTHING
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "No new accounts in this file"
+  </source>
+  <dest>
+    *: "Tệp này không có tài khoản mới"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADDED_OTHER
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "%d accounts added"
+  </source>
+  <dest>
+    *: "Đã thêm %d tài khoản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LEFT_OUT
+  desc: under it, where there is no room for the lines themselves: how many lines could not be used
+  user: core
+  <source>
+    *: "Lines left out: %d"
+  </source>
+  <dest>
+    *: "Dòng bị bỏ: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_HAS_KEYS
+  desc: question above AUTHENTICATOR_KEEP and AUTHENTICATOR_DELETE_FILE: all accounts of the text file are in the app now
+  user: core
+  <source>
+    *: "The text file still has the secrets. Delete it?"
+  </source>
+  <dest>
+    *: "Tệp văn bản vẫn còn các bí mật. Xóa tệp?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_NEEDED
+  desc: instead of it: some accounts of the text file were not added
+  user: core
+  <source>
+    *: "The text file is still needed: keep it."
+  </source>
+  <dest>
+    *: "Vẫn cần tệp văn bản: hãy giữ lại."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_FILE
+  desc: button: the text file is deleted. Short.
+  user: core
+  <source>
+    *: "Delete"
+  </source>
+  <dest>
+    *: "Xóa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KEEP
+  desc: button: the text file stays on the card; also: the time zone stays as it is. Short.
+  user: core
+  <source>
+    *: "Keep"
+  </source>
+  <dest>
+    *: "Giữ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_DAMAGED
+  desc: at the top of the list. Set aside: the file gets another name, and the app starts with a new one.
+  user: core
+  <source>
+    *: "The accounts file is damaged. Set it aside?"
+  </source>
+  <dest>
+    *: "Tệp tài khoản bị hỏng. Để riêng ra?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_ASIDE_ASK
+  desc: question after a press on AUTHENTICATOR_FILE_DAMAGED
+  user: core
+  <source>
+    *: "Set the file aside?"
+  </source>
+  <dest>
+    *: "Để riêng tệp này?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ACCOUNTS_UNREADABLE
+  desc: at the top of the list: the card has a fault
+  user: core
+  <source>
+    *: "The accounts file can't be read. A computer can repair the card"
+  </source>
+  <dest>
+    *: "Không đọc được tệp tài khoản. Máy tính có thể sửa thẻ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TOO_MANY
+  desc: at the top of the list: more accounts are in the file than the memory holds
+  user: core
+  <source>
+    *: "Too many accounts: they can't be changed"
+  </source>
+  <dest>
+    *: "Quá nhiều tài khoản: không thể đổi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CARD_FAULT
+  desc: at the top of the list
+  user: core
+  <source>
+    *: "The card has a fault. Codes may be wrong, and nothing can be changed"
+  </source>
+  <dest>
+    *: "Thẻ bị lỗi. Mã có thể sai, và không đổi được gì"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CARD_FAULT_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Card fault: codes may be wrong"
+  </source>
+  <dest>
+    *: "Lỗi thẻ: mã có thể sai"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_CLOCK_FIRST
+  desc: at the top of the list
+  user: core
+  <source>
+    *: "The clock isn't set. Set it to see codes"
+  </source>
+  <dest>
+    *: "Chưa đặt đồng hồ. Đặt để xem mã"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CHOOSE_ZONE
+  desc: at the top of the list
+  user: core
+  <source>
+    *: "Choose your time zone, or codes are wrong"
+  </source>
+  <dest>
+    *: "Chọn múi giờ của bạn, nếu không mã sẽ sai"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_EMPTY
+  desc: the list, before the first account
+  user: core
+  <source>
+    *: "No accounts yet"
+  </source>
+  <dest>
+    *: "Chưa có tài khoản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_EMPTY_HOW
+  desc: under it: them is the accounts
+  user: core
+  <source>
+    *: "Add them from a QR code or a text file, or type one in"
+  </source>
+  <dest>
+    *: "Thêm từ mã QR hay tệp văn bản, hoặc gõ vào"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIME
+  desc: the last row of the list, with the time at its end, and the title of the screen that it opens. Very short.
+  user: core
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "Giờ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SET
+  desc: in that row in place of the time: the clock. Very short.
+  user: core
+  <source>
+    *: "Not set"
+  </source>
+  <dest>
+    *: "Chưa đặt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIME_AND_ZONE
+  desc: entry of the menu, and the title of that screen's menu
+  user: core
+  <source>
+    *: "Time and zone"
+  </source>
+  <dest>
+    *: "Giờ và múi giờ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_ALL
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Delete all accounts"
+  </source>
+  <dest>
+    *: "Xóa mọi tài khoản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_ALL_ASK
+  desc: question; %s is the number of accounts
+  user: core
+  <source>
+    *: "Delete all %s?"
+  </source>
+  <dest>
+    *: "Xóa cả %s?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_DAMAGED_ASK
+  desc: question, when there are no accounts but files that were set aside
+  user: core
+  <source>
+    *: "Delete damaged files?"
+  </source>
+  <dest>
+    *: "Xóa các tệp hỏng?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOSE_ALL_ASK
+  desc: question after either of them: secrets are the secret keys of all accounts
+  user: core
+  <source>
+    *: "Lose all secrets?"
+  </source>
+  <dest>
+    *: "Mất hết bí mật?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ALL_DELETED
+  desc: message for a moment: all accounts and the files that were set aside
+  user: core
+  <source>
+    *: "All deleted"
+  </source>
+  <dest>
+    *: "Đã xóa hết"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DAMAGED_LEFT
+  desc: message for a moment: the accounts were deleted, but not every file that was set aside
+  user: core
+  <source>
+    *: "A damaged file is left"
+  </source>
+  <dest>
+    *: "Còn lại một tệp hỏng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIME_ZONE
+  desc: title
+  user: core
+  <source>
+    *: "Time zone"
+  </source>
+  <dest>
+    *: "Múi giờ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ZONE
+  desc: row: the time zone, whose name is at its end. Very short.
+  user: core
+  <source>
+    *: "Zone"
+  </source>
+  <dest>
+    *: "Múi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ZONE_ASK
+  desc: question; %s is a time zone, such as UTC+1:00
+  user: core
+  <source>
+    *: "Is your time zone %s?"
+  </source>
+  <dest>
+    *: "Múi giờ của bạn là %s?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ZONE_REASON
+  desc: the text under it; %s is a time zone
+  user: core
+  <source>
+    *: "An older version may have saved %s wrongly."
+  </source>
+  <dest>
+    *: "Bản cũ có thể đã lưu sai %s."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CHOOSE
+  desc: button: choose the time zone in a list. Short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Chọn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_WORLD_TIME
+  desc: on the screen with the time; %s is a time. The same in every time zone.
+  user: core
+  <source>
+    *: "World time (UTC): %s"
+  </source>
+  <dest>
+    *: "Giờ thế giới (UTC): %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SUMMER_TIME
+  desc: advice on the screen with the time
+  user: core
+  <source>
+    *: "Change the zone when summer time begins or ends."
+  </source>
+  <dest>
+    *: "Đổi múi giờ khi bắt đầu hoặc hết giờ mùa hè."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_CLOCK
+  desc: row and title of a menu
+  user: core
+  <source>
+    *: "Set the clock"
+  </source>
+  <dest>
+    *: "Đặt đồng hồ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_CLOCK_SHORT
+  desc: title on the screen. Short.
+  user: core
+  <source>
+    *: "Set clock"
+  </source>
+  <dest>
+    *: "Đặt đồng hồ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET
+  desc: button there: the clock starts with the time shown. Very short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Đặt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_NOTE
+  desc: note there: on a press of the button "Set" the clock starts at the full minute
+  user: core
+  <source>
+    *: "Set starts the minute at 0 seconds"
+  </source>
+  <dest>
+    *: "Đặt: phút bắt đầu từ giây 0"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_NOTE_SHORT
+  desc: the same with large letters
+  user: core
+  <source>
+    *: "Set: at 0 seconds"
+  </source>
+  <dest>
+    *: "Đặt: ở giây 0"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CLOCK_FAILED
+  desc: message for a moment
+  user: core
+  <source>
+    *: "Could not set the time"
+  </source>
+  <dest>
+    *: "Không đặt được giờ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOOKING
+  desc: while a picture is searched
+  user: core
+  <source>
+    *: "Looking for a QR code..."
+  </source>
+  <dest>
+    *: "Đang tìm mã QR..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOOKING_STOPS_MUSIC
+  desc: question before a picture is searched
+  user: core
+  <source>
+    *: "Looking for a QR code stops the music. Go on?"
+  </source>
+  <dest>
+    *: "Tìm mã QR sẽ dừng nhạc. Tiếp tục?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_PICTURE
+  desc: button, after AUTHENTICATOR_NO_QR and the like
+  user: core
+  <source>
+    *: "Another picture"
+  </source>
+  <dest>
+    *: "Ảnh khác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_QR
+  desc: after a picture was searched; it is the QR code
+  user: core
+  <source>
+    *: "No QR code found. It should fill much of the picture, and be sharp"
+  </source>
+  <dest>
+    *: "Không thấy mã QR. Mã nên chiếm phần lớn ảnh và rõ nét"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_QR_COARSE
+  desc: after a picture was searched: a progressive JPEG shows few details here
+  user: core
+  <source>
+    *: "No QR code found. This is a progressive JPEG, which is read coarsely: save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "Không thấy mã QR. Đây là JPEG lũy tiến, chỉ đọc được thô: hãy lưu thành JPEG thường hoặc BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_UNREADABLE
+  desc: the card can't read the file
+  user: core
+  <source>
+    *: "This picture can't be read"
+  </source>
+  <dest>
+    *: "Không đọc được ảnh này"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_PNG
+  desc: the file is a PNG picture
+  user: core
+  <source>
+    *: "PNG pictures can't be read. Save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "Không đọc được ảnh PNG. Hãy lưu thành JPEG thường hoặc BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_SAVE_PLAIN
+  desc: a JPEG or BMP picture of a kind that the player can't read
+  user: core
+  <source>
+    *: "This picture can't be read. Save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "Không đọc được ảnh này. Hãy lưu thành JPEG thường hoặc BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_PICTURE
+  desc: the file is something else
+  user: core
+  <source>
+    *: "This is no picture that can be read. Save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "Đây không phải ảnh đọc được. Hãy lưu thành JPEG thường hoặc BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_MEMORY
+  desc: instead of the search
+  user: core
+  <source>
+    *: "Not enough memory for a picture"
+  </source>
+  <dest>
+    *: "Không đủ bộ nhớ cho ảnh"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_STARTS
+  desc: before the camera's picture is there
+  user: core
+  <source>
+    *: "Starting the camera..."
+  </source>
+  <dest>
+    *: "Đang mở camera..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCANNING_STOPS_MUSIC
+  desc: question before the camera starts
+  user: core
+  <source>
+    *: "Scanning stops the music. Go on?"
+  </source>
+  <dest>
+    *: "Quét sẽ dừng nhạc. Tiếp tục?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_HINT
+  desc: one line under the camera's picture: hold the QR code so that it fills the frame. Very short. In Arabic and Hebrew only their own letters.
+  user: core
+  <source>
+    *: "Fill the frame"
+  </source>
+  <dest>
+    *: "Lấp đầy khung"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_CLOSER
+  desc: the same place: the QR code is too small. Very short.
+  user: core
+  <source>
+    *: "Come closer"
+  </source>
+  <dest>
+    *: "Lại gần hơn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_STILL
+  desc: the same place: the picture is shaken. Very short.
+  user: core
+  <source>
+    *: "Hold still"
+  </source>
+  <dest>
+    *: "Giữ yên"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_OTHER_CODE
+  desc: the same place: a QR code was read, and it is something else. Very short.
+  user: core
+  <source>
+    *: "Not an account code"
+  </source>
+  <dest>
+    *: "Không phải mã tài khoản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_AGAIN
+  desc: button after AUTHENTICATOR_SCAN_NO_QR and the like
+  user: core
+  <source>
+    *: "Scan again"
+  </source>
+  <dest>
+    *: "Quét lại"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_NO_QR
+  desc: the camera was on for a while; it is the QR code
+  user: core
+  <source>
+    *: "No QR code found. Hold it so that it fills the frame, in good light"
+  </source>
+  <dest>
+    *: "Không thấy mã QR. Giữ sao cho mã lấp đầy khung, đủ sáng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_SILENT
+  desc: after the scan
+  user: core
+  <source>
+    *: "The camera doesn't answer"
+  </source>
+  <dest>
+    *: "Camera không phản hồi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_MEMORY
+  desc: after the scan
+  user: core
+  <source>
+    *: "Not enough memory for the camera"
+  </source>
+  <dest>
+    *: "Không đủ bộ nhớ cho camera"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_STOPPED
+  desc: after the scan
+  user: core
+  <source>
+    *: "The camera stopped"
+  </source>
+  <dest>
+    *: "Camera đã dừng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCANNER_MISSING
+  desc: after the scan: a file of Rockbox is missing on the card or from another version
+  user: core
+  <source>
+    *: "The scanner didn't start. Copy Rockbox to the card again"
+  </source>
+  <dest>
+    *: "Trình quét không chạy. Hãy chép lại Rockbox vào thẻ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

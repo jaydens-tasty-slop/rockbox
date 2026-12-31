@@ -1,0 +1,15 @@
+periodic_table.c
+
+/* what it knows */
+elements.c
+search.c
+
+/* what several screens draw */
+colors.c
+large_text.c
+
+/* a file for each screen */
+screen_card.c
+screen_colors.c
+screen_find.c
+screen_table.c

@@ -15,10 +15,11 @@ static const char *const help[] = {
     "Fight through the infected laboratory: shoot the zombies, collect "
     "pickups and open the doors.", "",
     "Left/Right: walk. Up/Down: look up/down.", "",
-    "Select: stand and shoot (B, hold). Confirms in menus.", "",
-    "Select + Down: run and gun (A, hold). Careful, the gun "
-    "overheats.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: stand and shoot (B, hold). ", "B: stand and shoot (hold). ")
+    "Confirms in menus.", "",
+    AB_HELP("Select + Down: run and gun (A, hold). ", "A: run and gun (hold). ")
+    "Careful, the gun overheats.", "",
+    AB_HELP_MENU,
     NULL
 };
 

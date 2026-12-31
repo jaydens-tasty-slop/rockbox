@@ -16,9 +16,9 @@ static const char *const help[] = {
     "your dinosaur as it grows.", "",
     "Up: open the menu.", "",
     "Left/Right: move in the menu.", "",
-    "Select: confirm (A).", "",
-    "Select + Down: back (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: confirm (A).", "A: confirm."), "",
+    AB_HELP("Select + Down: back (B).", "B: back."), "",
+    AB_HELP_MENU,
     NULL
 };
 

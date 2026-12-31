@@ -1,0 +1,41 @@
+/* Find Files (search.rock) */
+find_files.c
+screen_pick_folder.c
+screen_results.c
+finder.c
+folder_names.c
+results.c
+save_results.c
+text_match.c
+open_file.c
+
+/* Properties (properties.rock) */
+#ifndef HAVE_SPOKEN_PROPERTIES
+properties.c
+screen_file.c
+screen_folder.c
+screen_checksum.c
+screen_check_list.c
+folder_count.c
+largest.c
+hash.c
+hash_list.c
+tag_summary.c
+cover.c
+
+/* Playing Time (playing_time.rock), which Properties shows too */
+playing_time.c
+screen_play_time.c
+play_time.c
+song.c
+facts.c
+#endif
+
+/* in more than one */
+core_ui.c
+file_kind.c
+numbers.c
+paths.c
+playlist_file.c
+rows.c
+work.c

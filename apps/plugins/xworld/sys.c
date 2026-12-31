@@ -38,6 +38,19 @@
 #include "parts.h"
 #include "engine.h"
 
+#ifdef HAVE_ONSCREEN_PAD
+/* The 320x200 picture is 240x150 in the middle of the rows above the pad;
+ * lcd_fb begins there. */
+#include "lib/pad_game.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT 150
+#define PICTURE_Y ((ONSCREEN_PAD_CANVAS_H - LCD_HEIGHT) / 2)
+#undef BTN_FIRE
+#define BTN_FIRE BUTTON_PAD_B
+#undef BTN_PAUSE
+#define BTN_PAUSE BUTTON_PAD_MENU
+#endif
+
 static struct System* save_sys;
 static fb_data *lcd_fb = NULL;
 
@@ -109,6 +122,9 @@ static bool sys_load_settings(struct System* sys)
     }
     file_read(&f, &sys->settings, sizeof(sys->settings));
     file_close(&f);
+#ifdef HAVE_ONSCREEN_PAD
+    sys->settings.rotation_option = 0;
+#endif
     sys_rotate_keymap(sys);
     return true;
 }
@@ -123,6 +139,9 @@ void exit_handler(void)
 #endif
 
     backlight_use_settings();
+#ifdef HAVE_ONSCREEN_PAD
+    pad_game_end();
+#endif
 }
 
 static bool sys_do_help(void)
@@ -223,6 +242,10 @@ static void do_video_settings(struct System* sys)
         case 2:
 #else
         case 3:
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+            rb->splash(HZ*2, "Not with the on-screen pad");
+            break;
 #endif
             rb->set_option("Rotation", &sys->settings.rotation_option, RB_INT, rotation_settings, 3, NULL);
             if(sys->settings.rotation_option &&
@@ -334,6 +357,9 @@ static struct System* audio_sys;
 void sys_menu(struct System* sys)
 {
     sys_stopAudio(sys);
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_begin();
+#endif
 
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     /* boost for load */
@@ -365,7 +391,7 @@ void sys_menu(struct System* sys)
     bool quit = false;
     while(!quit)
     {
-        switch(rb->do_menu(&menu, NULL, NULL, false))
+        switch(plugin_do_menu(&menu, NULL, NULL, false))
         {
         case 0:
             quit = true;
@@ -406,6 +432,12 @@ void sys_menu(struct System* sys)
             engine_deleteGameState(sys->e, 0);
             exit(PLUGIN_OK);
             break;
+#ifdef PLUGIN_MENU_BACK
+        case GO_TO_ROOT:        /* Home, and */
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * leaves as Save and Quit (a saved game
+                                 * is kept) */
+#endif
         case 10:
             /* saves are NOT deleted on loading */
             exit(PLUGIN_OK);
@@ -415,6 +447,9 @@ void sys_menu(struct System* sys)
         }
     }
 
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_end();
+#endif
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     /* boost for game */
     rb->cpu_boost(true);
@@ -436,8 +471,15 @@ void sys_init(struct System* sys, const char* title)
     {
         sys_reset_settings(sys);
     }
+#ifdef HAVE_ONSCREEN_PAD
+    if (!pad_game_begin(ONSCREEN_PAD_CANVAS_H))
+        exit(PLUGIN_ERROR);
+#endif
     struct viewport *vp_main = rb->lcd_set_viewport(NULL);
     lcd_fb = vp_main->buffer->fb_ptr;
+#ifdef HAVE_ONSCREEN_PAD
+    lcd_fb += PICTURE_Y * LCD_WIDTH;
+#endif
 }
 
 void sys_destroy(struct System* sys)
@@ -478,7 +520,11 @@ void sys_copyRect(struct System* sys, uint16_t x, uint16_t y, uint16_t w, uint16
     static int last_timestamp = 1;
 
     /* get the address of the temporary framebuffer that has been allocated in the audiobuf */
+#ifdef HAVE_MODERN_PLUGINS
+    fb_data* framebuffer = sys->picture;
+#else
     fb_data* framebuffer = (fb_data*) sys->e->res._memPtrStart + MEM_BLOCK_SIZE + (4 * VID_PAGE_SIZE);
+#endif
     buf += y * pitch + x;
 
     /************************ BLIT THE TEMPORARY FRAMEBUFFER ***********************/
@@ -723,6 +769,9 @@ void sys_copyRect(struct System* sys, uint16_t x, uint16_t y, uint16_t w, uint16
 static void do_pause_menu(struct System* sys)
 {
     sys_stopAudio(sys);
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_begin();
+#endif
 
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(false);
@@ -745,8 +794,12 @@ static void do_pause_menu(struct System* sys)
     bool quit = false;
     while(!quit)
     {
-        switch(rb->do_menu(&menu, &sel, NULL, false))
+        switch(plugin_do_menu(&menu, &sel, NULL, false))
         {
+#ifdef PLUGIN_MENU_BACK
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Resume Game */
+#endif
         case 0:
             quit = true;
             break;
@@ -793,6 +846,9 @@ static void do_pause_menu(struct System* sys)
         }
     }
 
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_end();
+#endif
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(true);
 #endif
@@ -800,10 +856,31 @@ static void do_pause_menu(struct System* sys)
     sys_startAudio(sys, audio_callback, audio_param);
 }
 
+#ifdef HAVE_MODERN_PLUGINS
+/* The disk's buffers come from the heap, all of which the game holds */
+static void leave_on_usb(long button)
+{
+    if (button == SYS_USB_CONNECTED)
+    {
+        sys_stopAudio(save_sys);        /* it plays from there */
+        rb->plugin_release_audio_buffer();
+    }
+    exit_on_usb(button);
+}
+#endif
+
 void sys_processEvents(struct System* sys)
 {
     int btn = rb->button_status();
+#ifdef HAVE_MODERN_PLUGINS
+    do
+        leave_on_usb(rb->button_get(false));    /* this redraws the pad, too */
+    while (rb->button_queue_count());
+#elif defined(HAVE_ONSCREEN_PAD)
+    exit_on_usb(rb->button_get(false));     /* this redraws the pad, too */
+#else
     rb->button_clear_queue();
+#endif
 
     static int oldbuttonstate = 0;
 
@@ -815,7 +892,7 @@ void sys_processEvents(struct System* sys)
         return;
     }
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* game controller: PS quits, Options is the pause menu, A fires */
     if(btn & BUTTON_PAD_HOME)
         exit(PLUGIN_OK);
@@ -865,7 +942,7 @@ void sys_processEvents(struct System* sys)
 
     if(released)
     {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         if(released & (BTN_FIRE | BUTTON_PAD_A))
 #else
         if(released & BTN_FIRE)
@@ -899,7 +976,7 @@ void sys_processEvents(struct System* sys)
 
     if(pressed)
     {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         if(pressed & (BTN_FIRE | BUTTON_PAD_A))
 #else
         if(pressed & BTN_FIRE)

@@ -170,6 +170,9 @@ static inline void setTile(int x, int y, enum Tiles tile)
 	int tileWanted = y * game.WORLD_WIDTH + x;
 	uint32_t *nearest;
 
+	/* world generation digs past the edges */
+	if((unsigned)x >= (unsigned)game.WORLD_WIDTH || (unsigned)y >= (unsigned)game.WORLD_HEIGHT) return;
+
 	if(game.HWMODE == MODE_RAM)
 	{
 		world.tiles[tileWanted] = (Tile){tile};

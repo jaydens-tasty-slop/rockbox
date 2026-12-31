@@ -143,6 +143,10 @@ enum codec_status codec_run(void)
 
         /* Request the required number of bytes from the input buffer */
         buffer=ci->request_buffer(&n, ALAC_BYTE_BUFFER_SIZE);
+#ifdef ALAC_STREAM_END_CHECKED
+        if (n == 0) /* End of Stream */
+            break;
+#endif
 
         /* Decode one block - returned samples will be host-endian */
         samplesdecoded=alac_decode_frame(&alac, buffer, outputbuffer, ci->yield);

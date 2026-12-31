@@ -63,6 +63,12 @@ enum themable_icons {
     Icon_EQ,
     Icon_Rockbox,
     Icon_Last_Themeable,
+#ifdef HAVE_PLUGIN_INFO
+    /* a plugin's own icon, plus its index in the tree cache; drawn as
+     * Icon_Plugin if it has none (plugin_list.h). The viewers' icons count
+     * up from Icon_Last_Themeable. */
+    Icon_Plugin_Item = 0x4000,
+#endif
 };
 
 /*
@@ -100,6 +106,12 @@ extern void screen_put_icon_with_offset(struct screen * display,
                        enum themable_icons icon);
 void icons_init(void);
 
+
+#ifdef HAVE_PLUGIN_INFO
+/* the middle of an icon's picture in its cell, on the main screen: a theme
+ * may set it in from the list's edge */
+int get_icon_centre(enum themable_icons icon);
+#endif
 
 int get_icon_width(enum screen_type screen_type);
 int get_icon_height(enum screen_type screen_type);

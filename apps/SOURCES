@@ -16,11 +16,17 @@ gesture.c
 #endif
 language.c
 main.c
-#ifdef HAVE_SHARED_CODEC_PLUGIN_BUFFER
+#if defined(HAVE_SHARED_CODEC_PLUGIN_BUFFER) || defined(TARGET_ARENA_PCM_SIZE)
 module_arena.c
 #endif
 #ifdef HAVE_DEVLOG
 dev_shell.c
+#endif
+#if defined(HAVE_BT_LINK) && (defined(HAVE_DEVLOG) || defined(SIMULATOR))
+dev_linktest.c
+#endif
+#if defined(HAVE_BT_REMOTE) && (defined(HAVE_DEVLOG) || defined(SIMULATOR))
+dev_remotetest.c
 #endif
 #ifdef HAVE_BATTLOG
 battlog.c
@@ -53,17 +59,26 @@ menus/settings_menu.c
 menus/bluetooth_menu.c
 bluetooth_policy.c
 #endif
+#ifdef HAVE_BT_TRANSFER
+bluetooth_transfer.c
+#endif
 menus/sound_menu.c
 #if CONFIG_RTC
 menus/time_menu.c
 #endif
 misc.c
 open_plugin.c
+#ifdef HAVE_PLUGIN_CANVAS
+plugin_canvas.c
+#endif
 onplay.c
 playlist.c
 playlist_catalog.c
 playlist_viewer.c
 plugin.c
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+plugin_lock.c
+#endif
 root_menu.c
 screens.c
 settings.c
@@ -79,6 +94,10 @@ tree.c
 tagtree.c
 #endif
 filetree.c
+#ifdef HAVE_PLUGIN_INFO
+plugin_info.c
+plugin_list.c
+#endif
 #ifdef IPOD_ACCESSORY_PROTOCOL
 iap/iap-core.c
 iap/iap-lingo0.c
@@ -151,6 +170,9 @@ hosted/android/keyboard.c
 hosted/3ds/keyboard.c
 #else
 recorder/keyboard.c
+#ifdef HAVE_MODERN_KEYBOARD
+recorder/keyboard_modern.c
+#endif
 #endif
 recorder/peakmeter.c
 #if defined(HAVE_ALBUMART) || defined(HAVE_JPEG)
@@ -164,6 +186,9 @@ recorder/jpeg_idct_arm.S
 #endif
 #ifdef HAVE_ALBUMART
 recorder/albumart.c
+#ifdef HAVE_ALBUMART_CACHE
+recorder/albumart_cache.c
+#endif
 #endif
 #ifdef HAVE_LCD_COLOR
 gui/color_picker.c
@@ -177,7 +202,7 @@ recorder/recording.c
 radio/radio.c
 radio/presets.c
 radio/radio_skin.c
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
 radio/radioart.c
 #endif
 #endif
@@ -189,6 +214,9 @@ audio_thread.c
 pcmbuf.c
 codec_thread.c
 playback.c
+#ifdef HAVE_PLAYBACK_DIAG
+playback_diag.c
+#endif
 codecs.c
 #ifndef HAVE_HARDWARE_BEEP
 beep.c
@@ -209,7 +237,7 @@ tagcache.c
 #ifdef HAVE_TOUCHSCREEN
 keymaps/keymap-touchscreen.c
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 keymaps/keymap-pad.c
 #endif
 #if (CONFIG_KEYPAD == IRIVER_H100_PAD) \

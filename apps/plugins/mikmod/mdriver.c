@@ -279,7 +279,12 @@ SWORD MD_SampleLoad(SAMPLOAD* s, int type)
 	else if(type==MD_SNDFX)
 		type=(md_mode & DMODE_SOFT_SNDFX)?MD_SOFTWARE:MD_HARDWARE;
 
+#ifdef HAVE_MODERN_PLUGINS
+	/* no memory for its buffer: MikMod_errno says so */
+	if(!SL_Init(s)) return -1;
+#else
 	SL_Init(s);
+#endif
 	result=md_driver->SampleLoad(s,type);
 	SL_Exit(s);
 
@@ -713,7 +718,15 @@ int MikMod_EnableOutput_internal(void)
 {
 	_mm_critical = 1;
 	if(!isplaying) {
+#ifdef HAVE_MODERN_PLUGINS
+		if(md_driver->PlayStart()) {
+			/* gives back what it got before the memory ran out */
+			md_driver->PlayStop();
+			return 1;
+		}
+#else
 		if(md_driver->PlayStart()) return 1;
+#endif
 		isplaying = 1;
 	}
 	_mm_critical = 0;

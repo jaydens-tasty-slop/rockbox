@@ -7,9 +7,11 @@ int32_t ironwyrm_app(void *p);
 static const char *const help[] = {
     "A turn-based mech fighting game: attach modular plates to your WYRM and survive as long as you can.",
     "",
-    "Arrow keys choose, SELECT confirms.",
-    "Hold SELECT for half a second to cancel or go back; on the main screen it quits the game.",
-    "Hold SELECT+UP for half a second to open this menu.",
+    FLIPPER_HELP("Arrow keys choose, SELECT confirms.", "Arrow keys choose, A confirms."),
+    FLIPPER_HELP("Hold SELECT for half a second to cancel or go back; on the main screen it "
+                 "quits the game.",
+                 "Press B to cancel or go back; on the main screen it quits the game."),
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open this menu.", ""),
     NULL,
 };
 
@@ -18,7 +20,6 @@ static const char *const credits[] = {
     "Copyright (c) 2026 Henry Gurney",
     "github.com/Atompunk78/IRONWYRM",
     "License: MIT.",
-    "Full text: rocks/games/ironwyrm/LICENSE.txt on the card.",
     NULL,
 };
 

@@ -1,0 +1,4459 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: ROCKTRACK_RESUME
+  desc: start menu: go on with the song last worked on
+  user: core
+  <source>
+    *: "Resume"
+  </source>
+  <dest>
+    *: "이어하기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NEW_SONG
+  desc: menu entry, and title of the menu with the kinds of song
+  user: core
+  <source>
+    *: "New song"
+  </source>
+  <dest>
+    *: "새 곡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_OPEN_SONG
+  desc: menu entry
+  user: core
+  <source>
+    *: "Open..."
+    touchscreen: "Open a song"
+  </source>
+  <dest>
+    *: "열기..."
+    touchscreen: "곡 열기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_DEMO_SONGS
+  desc: menu entry, and title of the list of songs that come with the app
+  user: core
+  <source>
+    *: "Demo songs"
+  </source>
+  <dest>
+    *: "데모 곡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SETUP
+  desc: menu entry and title: the settings of the app
+  user: core
+  <source>
+    *: "Setup"
+  </source>
+  <dest>
+    *: "설정"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NOTHING_TO_RESUME
+  desc: message: Resume was chosen, but there is no song from before
+  user: core
+  <source>
+    *: "Nothing to resume yet"
+    touchscreen: none
+  </source>
+  <dest>
+    *: "이어할 곡이 아직 없습니다"
+    touchscreen: none
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NOTHING_YET
+  desc: at the right of Resume: there is no song from before. Short.
+  user: core
+  <source>
+    *: none
+    touchscreen: "nothing yet"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "아직 없음"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CHIP_4
+  desc: a kind of new song: with chip sounds, as of old game consoles
+  user: core
+  <source>
+    *: "Chip, 4 channels"
+  </source>
+  <dest>
+    *: "칩, 4채널"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CHIP_8
+  desc: a kind of new song: with chip sounds, as of old game consoles
+  user: core
+  <source>
+    *: "Chip, 8 channels"
+  </source>
+  <dest>
+    *: "칩, 8채널"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EMPTY_SONG
+  desc: a kind of new song: without sounds
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "빈 곡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CHOOSE_SONG
+  desc: title of the file browser
+  user: core
+  <source>
+    *: "Open song"
+  </source>
+  <dest>
+    *: "곡 열기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ASK_OPEN
+  desc: question, above CHANGES_LOST
+  user: core
+  <source>
+    *: "Open another song?"
+  </source>
+  <dest>
+    *: "다른 곡을 열까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ASK_NEW
+  desc: question, above CHANGES_LOST
+  user: core
+  <source>
+    *: "Start a new song?"
+  </source>
+  <dest>
+    *: "새 곡을 시작할까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ASK_DEMO
+  desc: question, above CHANGES_LOST
+  user: core
+  <source>
+    *: "Open a demo song?"
+  </source>
+  <dest>
+    *: "데모 곡을 열까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ASK_ANOTHER
+  desc: question, above CHANGES_LOST: Resume would no longer have the song from before
+  user: core
+  <source>
+    *: none
+    touchscreen: "Start another song?"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "다른 곡을 시작할까요?"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CHANGES_LOST
+  desc: second line of a question: what happens on Yes
+  user: core
+  <source>
+    *: "Unsaved changes are lost"
+  </source>
+  <dest>
+    *: "저장하지 않은 변경 사항이 사라집니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ASK_REPLACE_FILE
+  desc: question, above the file's name
+  user: core
+  <source>
+    *: "Replace the file?"
+  </source>
+  <dest>
+    *: "파일을 덮어쓸까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ASK_REPLACE_SAMPLE
+  desc: question on two lines, | is between them: the recorded sound of the instrument is to go
+  user: core
+  <source>
+    *: "Replace the sample|with a synth sound?"
+  </source>
+  <dest>
+    *: "샘플을 신스 음색으로|바꿀까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ASK_DELETE_SOUND
+  desc: question, above the sound's name
+  user: core
+  <source>
+    *: none
+    touchscreen: "Delete this sound?"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "이 음색을 삭제할까요?"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SAVING
+  desc: message while a song is saved
+  user: core
+  <source>
+    *: "Saving..."
+  </source>
+  <dest>
+    *: "저장 중..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SAVE_FAILED
+  desc: message: writing the song failed
+  user: core
+  <source>
+    *: "It may not be saved"
+  </source>
+  <dest>
+    *: "저장되지 않았을 수 있습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SAVED
+  desc: message; %s is the file's name
+  user: core
+  <source>
+    *: "Saved %s"
+    touchscreen: "Saved %s"
+  </source>
+  <dest>
+    *: "~Saved %s"
+    touchscreen: "저장됨: %s"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SAVE_AS
+  desc: menu entry: save under another name
+  user: core
+  <source>
+    *: "Save as..."
+    touchscreen: "Save as"
+  </source>
+  <dest>
+    *: "다른 이름으로 저장..."
+    touchscreen: "다른 이름으로 저장"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EXPORT_WAV
+  desc: menu entry: write the song as a sound file
+  user: core
+  <source>
+    *: "Export WAV"
+  </source>
+  <dest>
+    *: "WAV 내보내기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EXPORT_MIDI
+  desc: menu entry: write the song's notes as a MIDI file
+  user: core
+  <source>
+    *: "Export MIDI"
+  </source>
+  <dest>
+    *: "MIDI 내보내기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EXPORTING
+  desc: beside a progress bar
+  user: core
+  <source>
+    *: "Exporting... (any key stops)"
+    touchscreen: "Exporting... (touch to stop)"
+  </source>
+  <dest>
+    *: "내보내는 중... (키를 누르면 중지)"
+    touchscreen: "내보내는 중... (터치하면 중지)"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_WAV_SAVED
+  desc: message after Export WAV
+  user: core
+  <source>
+    *: "WAV saved: it plays in the music player"
+  </source>
+  <dest>
+    *: "WAV 저장됨: 음악 플레이어에서 재생됩니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EXPORT_STOPPED
+  desc: message: Export WAV was interrupted
+  user: core
+  <source>
+    *: "Export stopped"
+  </source>
+  <dest>
+    *: "내보내기를 중지했습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EXPORT_FAILED
+  desc: message
+  user: core
+  <source>
+    *: "Export failed"
+  </source>
+  <dest>
+    *: "내보내기 실패"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_MIDI_SAVED
+  desc: message after Export MIDI
+  user: core
+  <source>
+    *: "MIDI saved"
+  </source>
+  <dest>
+    *: "MIDI 저장됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_KEPT_UNREAD
+  desc: message: the song for Resume can't be read now. The app doesn't replace it, so a song worked on now isn't kept unless it is saved.
+  user: core
+  <source>
+    *: "Come back later for that song. Until then Resume keeps no other: save yours"
+  </source>
+  <dest>
+    *: "그 곡은 나중에 다시 여세요. 그때까지 이어하기는 다른 곡을 보관하지 않으니 지금 곡은 저장하세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NO_DEMOS
+  desc: message
+  user: core
+  <source>
+    *: "No demo songs installed"
+  </source>
+  <dest>
+    *: "설치된 데모 곡이 없습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CANT_LOAD
+  desc: message: opening a song failed, without a known reason
+  user: core
+  <source>
+    *: "Cannot load"
+  </source>
+  <dest>
+    *: "불러올 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CANT_OPEN_FILE
+  desc: message: opening a song failed
+  user: core
+  <source>
+    *: "Cannot open file"
+  </source>
+  <dest>
+    *: "파일을 열 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NOT_XM
+  desc: message: opening a song failed. XM is a file format.
+  user: core
+  <source>
+    *: "Not an XM file"
+  </source>
+  <dest>
+    *: "XM 파일이 아닙니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_XM_LAYOUT
+  desc: message: opening a song failed, its file has something unusual
+  user: core
+  <source>
+    *: "Unsupported XM layout"
+  </source>
+  <dest>
+    *: "지원하지 않는 XM 구조"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_XM_TRUNCATED
+  desc: message: opening a song failed, its file ends too early
+  user: core
+  <source>
+    *: "Truncated XM"
+  </source>
+  <dest>
+    *: "XM 파일이 잘렸습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_XM_SAMPLES
+  desc: message: opening a song failed
+  user: core
+  <source>
+    *: "Too many samples in an instrument"
+  </source>
+  <dest>
+    *: "음색에 샘플이 너무 많습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_LOAD_NO_MEMORY
+  desc: message: opening a song failed
+  user: core
+  <source>
+    *: "Out of memory"
+  </source>
+  <dest>
+    *: "메모리 부족"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SAMPLES_NO_MEMORY
+  desc: message: opening a song failed; there is no room for its recorded sounds
+  user: core
+  <source>
+    *: "Out of memory (samples)"
+  </source>
+  <dest>
+    *: "메모리 부족 (샘플)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PATTERNS_NO_MEMORY
+  desc: message: opening a song failed; there is no room for its notes
+  user: core
+  <source>
+    *: "Out of memory (patterns)"
+  </source>
+  <dest>
+    *: "메모리 부족 (패턴)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_INSTRUMENTS_NO_MEMORY
+  desc: message: opening a song failed; there is no room for its instruments
+  user: core
+  <source>
+    *: "Out of memory (instruments)"
+  </source>
+  <dest>
+    *: "메모리 부족 (음색)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NOT_MOD
+  desc: message: opening a song failed. MOD is a file format.
+  user: core
+  <source>
+    *: "Not a MOD file"
+  </source>
+  <dest>
+    *: "MOD 파일이 아닙니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_MOD_TYPE
+  desc: message: opening a song failed
+  user: core
+  <source>
+    *: "Unsupported MOD type"
+  </source>
+  <dest>
+    *: "지원하지 않는 MOD 형식"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_MIDI_TOO_BIG
+  desc: message: opening a MIDI file failed
+  user: core
+  <source>
+    *: "MIDI file too big"
+  </source>
+  <dest>
+    *: "MIDI 파일이 너무 큽니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NOT_MIDI
+  desc: message: opening a MIDI file failed
+  user: core
+  <source>
+    *: "Not a MIDI file"
+  </source>
+  <dest>
+    *: "MIDI 파일이 아닙니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_MIDI_TYPE_2
+  desc: message: opening a MIDI file failed
+  user: core
+  <source>
+    *: "MIDI type 2 is not supported"
+  </source>
+  <dest>
+    *: "MIDI 타입 2는 지원하지 않습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_MIDI_NO_NOTES
+  desc: message: opening a MIDI file failed
+  user: core
+  <source>
+    *: "No notes in this file"
+  </source>
+  <dest>
+    *: "이 파일에는 음표가 없습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SONG_CUT
+  desc: message after a MIDI file was opened: it is longer than what fits. At most 63 bytes.
+  user: core
+  <source>
+    *: "Out of room: the song is cut short"
+    touchscreen: "Out of room: the song is cut short"
+  </source>
+  <dest>
+    *: "~Out of room: the song is cut short"
+    touchscreen: "공간 부족: 곡이 잘렸습니다"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NOTES_DROPPED_OTHER
+  desc: message after a MIDI file was opened: {1} notes are missing, as more than {2} sounded at the same time. At most 63 bytes. (for other numbers)
+  user: core
+  <source>
+    *: "{1} notes dropped: over {2} at once"
+    touchscreen: "{1} notes dropped: over {2} at once"
+  </source>
+  <dest>
+    *: "~{1} notes dropped: over {2} at once"
+    touchscreen: "음표 {1}개 버림: 동시에 {2}개 초과"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_FOLLOW_PLAYBACK
+  desc: setting: the screen moves along with the music; on or off
+  user: core
+  <source>
+    *: "Follow playback"
+  </source>
+  <dest>
+    *: "재생 따라가기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EDIT_STEP
+  desc: setting: how many rows down the cursor goes after a note was put in
+  user: core
+  <source>
+    *: "Edit step"
+  </source>
+  <dest>
+    *: "입력 간격"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND
+  desc: setting: how the notes are played, CRISP or SMOOTH
+  user: core
+  <source>
+    *: "Sound"
+  </source>
+  <dest>
+    *: "음질"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CRISP
+  desc: choice for SOUND: like an old game console
+  user: core
+  <source>
+    *: "Crisp"
+  </source>
+  <dest>
+    *: "또렷하게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SMOOTH
+  desc: choice for SOUND: softer
+  user: core
+  <source>
+    *: "Smooth"
+  </source>
+  <dest>
+    *: "부드럽게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_BEAT_EVERY
+  desc: setting: how many rows from one marked beat to the next
+  user: core
+  <source>
+    *: "Beat every"
+  </source>
+  <dest>
+    *: "박 표시 간격"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_BAR_EVERY
+  desc: setting: how many rows from one marked bar (measure) to the next
+  user: core
+  <source>
+    *: "Bar every"
+  </source>
+  <dest>
+    *: "마디 표시 간격"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ROW_NUMBERS
+  desc: setting: HEX or DECIMAL
+  user: core
+  <source>
+    *: "Row numbers"
+  </source>
+  <dest>
+    *: "행 번호"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_HEX
+  desc: choice for ROW_NUMBERS: hexadecimal
+  user: core
+  <source>
+    *: "Hex"
+  </source>
+  <dest>
+    *: "16진수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_DECIMAL
+  desc: choice for ROW_NUMBERS
+  user: core
+  <source>
+    *: "Decimal"
+  </source>
+  <dest>
+    *: "10진수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NEW_PATTERN_ROWS
+  desc: setting: how long a new pattern is
+  user: core
+  <source>
+    *: "New pattern rows"
+  </source>
+  <dest>
+    *: "새 패턴 행 수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PATTERN_ROWS
+  desc: title where the length of the pattern is set
+  user: core
+  <source>
+    *: "Pattern rows"
+  </source>
+  <dest>
+    *: "패턴 행 수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ROWS
+  desc: after a number, where a setting's number is chosen: "16 rows"
+  user: core
+  <source>
+    *: "rows"
+  </source>
+  <dest>
+    *: "행"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PATTERN_LENGTH
+  desc: menu entry: opens PATTERN_ROWS
+  user: core
+  <source>
+    *: "Pattern length"
+  </source>
+  <dest>
+    *: "패턴 길이"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_TEXT_SIZE
+  desc: setting: AUTO, SMALL or LARGE
+  user: core
+  <source>
+    *: "Text size"
+    touchscreen: none
+  </source>
+  <dest>
+    *: "글자 크기"
+    touchscreen: none
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SMALL
+  desc: choice for TEXT_SIZE
+  user: core
+  <source>
+    *: "Small"
+    touchscreen: none
+  </source>
+  <dest>
+    *: "작게"
+    touchscreen: none
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_LARGE
+  desc: choice for TEXT_SIZE
+  user: core
+  <source>
+    *: "Large"
+    touchscreen: none
+  </source>
+  <dest>
+    *: "크게"
+    touchscreen: none
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_MORE
+  desc: title of a menu
+  user: core
+  <source>
+    *: "More"
+    touchscreen: none
+  </source>
+  <dest>
+    *: "더 보기"
+    touchscreen: none
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_MUTE_CHANNEL
+  desc: menu entry
+  user: core
+  <source>
+    *: "Mute/unmute this channel"
+    touchscreen: none
+  </source>
+  <dest>
+    *: "이 채널 음소거/해제"
+    touchscreen: none
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOLO_CHANNEL
+  desc: menu entry: only this channel is heard
+  user: core
+  <source>
+    *: "Solo this channel"
+    touchscreen: none
+  </source>
+  <dest>
+    *: "이 채널 솔로"
+    touchscreen: none
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_UNMUTE_ALL
+  desc: menu entry
+  user: core
+  <source>
+    *: "Unmute all"
+    touchscreen: none
+  </source>
+  <dest>
+    *: "모두 음소거 해제"
+    touchscreen: none
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_MARKED_BLOCK
+  desc: title of a menu: what to do with the marked notes
+  user: core
+  <source>
+    *: "Marked block"
+  </source>
+  <dest>
+    *: "선택한 블록"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CLEAR
+  desc: menu entry: remove the marked notes
+  user: core
+  <source>
+    *: "Clear"
+  </source>
+  <dest>
+    *: "지우기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SEMITONE_UP
+  desc: menu entry, for the marked notes
+  user: core
+  <source>
+    *: "Transpose +1"
+    touchscreen: "Up a semitone"
+  </source>
+  <dest>
+    *: "조옮김 +1"
+    touchscreen: "반음 올리기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SEMITONE_DOWN
+  desc: menu entry, for the marked notes
+  user: core
+  <source>
+    *: "Transpose -1"
+    touchscreen: "Down a semitone"
+  </source>
+  <dest>
+    *: "조옮김 -1"
+    touchscreen: "반음 내리기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_OCTAVE_UP
+  desc: menu entry, for the marked notes
+  user: core
+  <source>
+    *: "Transpose +12"
+    touchscreen: "Up an octave"
+  </source>
+  <dest>
+    *: "조옮김 +12"
+    touchscreen: "한 옥타브 올리기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_OCTAVE_DOWN
+  desc: menu entry, for the marked notes
+  user: core
+  <source>
+    *: "Transpose -12"
+    touchscreen: "Down an octave"
+  </source>
+  <dest>
+    *: "조옮김 -12"
+    touchscreen: "한 옥타브 내리기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_INTERPOLATE
+  desc: menu entry: volumes and effects between the first and the last marked row get even steps
+  user: core
+  <source>
+    *: "Interpolate"
+    touchscreen: "Even out the values between"
+  </source>
+  <dest>
+    *: "보간"
+    touchscreen: "사이 값 고르게 하기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_USE_SOUND
+  desc: menu entry: the marked notes get the sound that is chosen
+  user: core
+  <source>
+    *: "Set instrument"
+    touchscreen: "Use this sound"
+  </source>
+  <dest>
+    *: "음색 지정"
+    touchscreen: "이 음색 사용"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_LOAD_SAMPLE
+  desc: title of the file browser: choose a WAV file as a sound
+  user: core
+  <source>
+    *: "Load sample"
+  </source>
+  <dest>
+    *: "샘플 불러오기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_BACK_BY_CHORD
+  desc: a sentence at the end of HELP_TEXT, on players without a Back key
+  user: core
+  <source>
+    *: "Up+Left together goes back to the start menu."
+    touchscreen: none
+  </source>
+  <dest>
+    *: "위와 왼쪽을 함께 누르면 시작 메뉴로 돌아갑니다."
+    touchscreen: none
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_BACK_BY_POWER
+  desc: a sentence at the end of HELP_TEXT; on/off is a key
+  user: core
+  <source>
+    *: "A tap of on/off goes back to the start menu."
+    touchscreen: none
+  </source>
+  <dest>
+    *: "on/off를 짧게 누르면 시작 메뉴로 돌아갑니다."
+    touchscreen: none
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_HELP_CONTROLLER
+  desc: a paragraph after HELP_TEXT. A, B, X, Y, Options and PS are on the controller.
+  user: core
+  <source>
+    *: "With a game controller: A is Select, B Back, X play/stop, Y marks a block, Options opens the menu grid, PS goes back to the start menu."
+    touchscreen: none
+  </source>
+  <dest>
+    *: "게임 컨트롤러 사용 시: A는 선택, B는 뒤로, X는 재생/정지, Y는 블록 표시, Options는 메뉴 격자, PS는 시작 메뉴로 돌아갑니다."
+    touchscreen: none
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NO_MEMORY
+  desc: message. At most 63 bytes, as all these messages.
+  user: core
+  <source>
+    *: "Out of memory"
+    touchscreen: "Out of memory"
+  </source>
+  <dest>
+    *: "~Out of memory"
+    touchscreen: "메모리 부족"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CLIPBOARD_EMPTY
+  desc: message: Paste, but nothing was copied
+  user: core
+  <source>
+    *: "Clipboard is empty"
+    touchscreen: "Clipboard is empty"
+  </source>
+  <dest>
+    *: "~Clipboard is empty"
+    touchscreen: "클립보드가 비어 있음"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_COPIED
+  desc: message: {1} channels and {2} rows were copied
+  user: core
+  <source>
+    *: "Copied {1} x {2}"
+    touchscreen: "Copied {1} x {2}"
+  </source>
+  <dest>
+    *: "~Copied {1} x {2}"
+    touchscreen: "{1} x {2} 복사함"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NOTHING_TO_UNDO
+  desc: message
+  user: core
+  <source>
+    *: "Nothing to undo"
+    touchscreen: "Nothing to undo"
+  </source>
+  <dest>
+    *: "~Nothing to undo"
+    touchscreen: "실행 취소할 것 없음"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NOTHING_TO_REDO
+  desc: message: nothing was undone that could be done again
+  user: core
+  <source>
+    *: "Nothing to redo"
+    touchscreen: "Nothing to redo"
+  </source>
+  <dest>
+    *: "~Nothing to redo"
+    touchscreen: "다시 실행할 것 없음"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_TOO_LARGE_TO_UNDO
+  desc: message: the change was made, but Undo can't take it back
+  user: core
+  <source>
+    *: "Too large to undo"
+    touchscreen: "Too large to undo"
+  </source>
+  <dest>
+    *: "~Too large to undo"
+    touchscreen: "너무 커서 취소 불가"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CANT_OPEN_SAMPLE
+  desc: message: loading a WAV file as a sound failed
+  user: core
+  <source>
+    *: "Cannot open the file"
+    touchscreen: "Cannot open the file"
+  </source>
+  <dest>
+    *: "~Cannot open the file"
+    touchscreen: "파일을 열 수 없음"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_WAV_FORMAT
+  desc: message: loading a WAV file as a sound failed
+  user: core
+  <source>
+    *: "Needs 8/16-bit PCM WAV"
+    touchscreen: "Needs 8/16-bit PCM WAV"
+  </source>
+  <dest>
+    *: "~Needs 8/16-bit PCM WAV"
+    touchscreen: "8/16비트 PCM WAV 필요"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NOT_WAV
+  desc: message: loading a WAV file as a sound failed
+  user: core
+  <source>
+    *: "Not a WAV file"
+    touchscreen: "Not a WAV file"
+  </source>
+  <dest>
+    *: "~Not a WAV file"
+    touchscreen: "WAV 파일이 아닙니다"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SAMPLE_CUT
+  desc: message: only this many percent of a WAV file fit in memory
+  user: core
+  <source>
+    *: "Sample cut to %lu%%"
+    touchscreen: "Sample cut to %lu%%"
+  </source>
+  <dest>
+    *: "~Sample cut to %lu%%"
+    touchscreen: "샘플이 %lu%%로 잘림"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_LOADED
+  desc: message; %s is the file's name
+  user: core
+  <source>
+    *: "Loaded %s"
+    touchscreen: "Loaded %s"
+  </source>
+  <dest>
+    *: "~Loaded %s"
+    touchscreen: "불러옴: %s"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CHANNEL_HAS_NOTES
+  desc: message: the song was to get fewer channels. At most 63 bytes.
+  user: core
+  <source>
+    *: "Channel %d has notes: clear it first"
+    touchscreen: "Channel %d has notes: clear it first"
+  </source>
+  <dest>
+    *: "~Channel %d has notes: clear it first"
+    touchscreen: "%d번 채널에 음표: 먼저 삭제"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NO_FREE_PATTERN
+  desc: message: all numbers of patterns are in use
+  user: core
+  <source>
+    *: "No free pattern"
+    touchscreen: "No free pattern"
+  </source>
+  <dest>
+    *: "~No free pattern"
+    touchscreen: "빈 패턴이 없습니다"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PATTERN_COPIED
+  desc: message: {1} and {2} are the numbers of patterns
+  user: core
+  <source>
+    *: "Pattern {1} copied to {2}"
+    touchscreen: "Pattern {1} copied to {2}"
+  </source>
+  <dest>
+    *: "~Pattern {1} copied to {2}"
+    touchscreen: "패턴 {1} → {2} 복사"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PATTERN_ADDED
+  desc: message: %02X is the number of the new pattern
+  user: core
+  <source>
+    *: "New pattern %02X"
+    touchscreen: "New pattern %02X"
+  </source>
+  <dest>
+    *: "~New pattern %02X"
+    touchscreen: "새 패턴 %02X"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NO_FREE_INSTRUMENT
+  desc: message: there can't be more sounds
+  user: core
+  <source>
+    *: "No free instrument"
+    touchscreen: "No free instrument"
+  </source>
+  <dest>
+    *: "~No free instrument"
+    touchscreen: "빈 음색이 없습니다"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NOTHING_TO_COPY
+  desc: message: there is no sound to copy
+  user: core
+  <source>
+    *: "Nothing to copy"
+    touchscreen: "Nothing to copy"
+  </source>
+  <dest>
+    *: "~Nothing to copy"
+    touchscreen: "복사할 것이 없음"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NO_VOLUME
+  desc: a note without a volume of its own
+  user: core
+  <source>
+    *: "No volume"
+    touchscreen: "No volume"
+  </source>
+  <dest>
+    *: "~No volume"
+    touchscreen: "음량 없음"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VOLUME_OF_64
+  desc: what the note's volume says. This line and those below: about 30 letters.
+  user: core
+  <source>
+    *: "Volume %d of 64"
+    touchscreen: "Volume %d of 64"
+  </source>
+  <dest>
+    *: "~Volume %d of 64"
+    touchscreen: "음량 %d/64"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VOLUME_SLIDE_DOWN_BY
+  desc: what the volume or the effect does: gets softer
+  user: core
+  <source>
+    *: "Volume slide down %d"
+    touchscreen: "Volume slide down %d"
+  </source>
+  <dest>
+    *: "~Volume slide down %d"
+    touchscreen: "음량 슬라이드 내림 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VOLUME_SLIDE_UP_BY
+  desc: what the volume or the effect does: gets louder
+  user: core
+  <source>
+    *: "Volume slide up %d"
+    touchscreen: "Volume slide up %d"
+  </source>
+  <dest>
+    *: "~Volume slide up %d"
+    touchscreen: "음량 슬라이드 올림 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_FINE_VOLUME_DOWN_BY
+  desc: what the volume or the effect does: a little softer, once
+  user: core
+  <source>
+    *: "Fine volume down %d"
+    touchscreen: "Fine volume down %d"
+  </source>
+  <dest>
+    *: "~Fine volume down %d"
+    touchscreen: "음량 미세 내림 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_FINE_VOLUME_UP_BY
+  desc: what the volume or the effect does: a little louder, once
+  user: core
+  <source>
+    *: "Fine volume up %d"
+    touchscreen: "Fine volume up %d"
+  </source>
+  <dest>
+    *: "~Fine volume up %d"
+    touchscreen: "음량 미세 올림 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VIBRATO_SPEED_BY
+  desc: what the volume column does
+  user: core
+  <source>
+    *: "Vibrato speed %d"
+    touchscreen: "Vibrato speed %d"
+  </source>
+  <dest>
+    *: "~Vibrato speed %d"
+    touchscreen: "비브라토 속도 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VIBRATO_BY
+  desc: what the volume column does; the number is the depth
+  user: core
+  <source>
+    *: "Vibrato %d"
+    touchscreen: "Vibrato %d"
+  </source>
+  <dest>
+    *: "~Vibrato %d"
+    touchscreen: "비브라토 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PAN_BY
+  desc: what the volume column does: the place between left and right
+  user: core
+  <source>
+    *: "Pan %d"
+    touchscreen: "Pan %d"
+  </source>
+  <dest>
+    *: "~Pan %d"
+    touchscreen: "팬 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PAN_LEFT_BY
+  desc: what the volume column does: moves to the left
+  user: core
+  <source>
+    *: "Pan slide left %d"
+    touchscreen: "Pan slide left %d"
+  </source>
+  <dest>
+    *: "~Pan slide left %d"
+    touchscreen: "팬 왼쪽 이동 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PAN_RIGHT_BY
+  desc: what the volume column does: moves to the right
+  user: core
+  <source>
+    *: "Pan slide right %d"
+    touchscreen: "Pan slide right %d"
+  </source>
+  <dest>
+    *: "~Pan slide right %d"
+    touchscreen: "팬 오른쪽 이동 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_GLIDE_BY
+  desc: what the volume column does: the pitch glides to the new note
+  user: core
+  <source>
+    *: "Glide %d"
+    touchscreen: "Glide %d"
+  </source>
+  <dest>
+    *: "~Glide %d"
+    touchscreen: "글라이드 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_UNUSED_VALUE
+  desc: the volume column has a number that means nothing
+  user: core
+  <source>
+    *: "Unused value"
+    touchscreen: "Unused value"
+  </source>
+  <dest>
+    *: "~Unused value"
+    touchscreen: "쓰지 않는 값"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NO_EFFECT
+  desc: the note has no effect
+  user: core
+  <source>
+    *: "No effect"
+    touchscreen: "No effect"
+  </source>
+  <dest>
+    *: "~No effect"
+    touchscreen: "이펙트 없음"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ARPEGGIO_MAJOR
+  desc: what the effect does: a quick major chord
+  user: core
+  <source>
+    *: "Arpeggio +4 +7 major"
+    touchscreen: "Arpeggio +4 +7 major"
+  </source>
+  <dest>
+    *: "~Arpeggio +4 +7 major"
+    touchscreen: "아르페지오 +4 +7 메이저"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ARPEGGIO_MINOR
+  desc: what the effect does: a quick minor chord
+  user: core
+  <source>
+    *: "Arpeggio +3 +7 minor"
+    touchscreen: "Arpeggio +3 +7 minor"
+  </source>
+  <dest>
+    *: "~Arpeggio +3 +7 minor"
+    touchscreen: "아르페지오 +3 +7 마이너"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ARPEGGIO_BY
+  desc: what the effect does: a quick chord with the notes {1} and {2} semitones higher
+  user: core
+  <source>
+    *: "Arpeggio +{1} +{2}"
+    touchscreen: "Arpeggio +{1} +{2}"
+  </source>
+  <dest>
+    *: "~Arpeggio +{1} +{2}"
+    touchscreen: "아르페지오 +{1} +{2}"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SLIDE_UP_BY
+  desc: what the effect does: the pitch rises
+  user: core
+  <source>
+    *: "Slide up %d"
+    touchscreen: "Slide up %d"
+  </source>
+  <dest>
+    *: "~Slide up %d"
+    touchscreen: "슬라이드 업 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SLIDE_DOWN_BY
+  desc: what the effect does: the pitch falls
+  user: core
+  <source>
+    *: "Slide down %d"
+    touchscreen: "Slide down %d"
+  </source>
+  <dest>
+    *: "~Slide down %d"
+    touchscreen: "슬라이드 다운 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_GLIDE_SPEED
+  desc: what the effect does: the pitch glides to the new note
+  user: core
+  <source>
+    *: "Glide to note, speed %d"
+    touchscreen: "Glide to note, speed %d"
+  </source>
+  <dest>
+    *: "~Glide to note, speed %d"
+    touchscreen: "음표로 글라이드, 속도 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VIBRATO_BOTH
+  desc: what the effect does: {1} is the speed, {2} the depth
+  user: core
+  <source>
+    *: "Vibrato speed {1} depth {2}"
+    touchscreen: "Vibrato speed {1} depth {2}"
+  </source>
+  <dest>
+    *: "~Vibrato speed {1} depth {2}"
+    touchscreen: "비브라토 속도 {1} 깊이 {2}"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_GLIDE_AND_VOLUME
+  desc: an effect that does both
+  user: core
+  <source>
+    *: "Glide + volume slide"
+    touchscreen: "Glide + volume slide"
+  </source>
+  <dest>
+    *: "~Glide + volume slide"
+    touchscreen: "글라이드 + 음량 슬라이드"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VIBRATO_AND_VOLUME
+  desc: an effect that does both
+  user: core
+  <source>
+    *: "Vibrato + volume slide"
+    touchscreen: "Vibrato + volume slide"
+  </source>
+  <dest>
+    *: "~Vibrato + volume slide"
+    touchscreen: "비브라토 + 음량 슬라이드"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_TREMOLO_BOTH
+  desc: what the effect does: the volume trembles; {1} is the speed, {2} the depth
+  user: core
+  <source>
+    *: "Tremolo speed {1} depth {2}"
+    touchscreen: "Tremolo speed {1} depth {2}"
+  </source>
+  <dest>
+    *: "~Tremolo speed {1} depth {2}"
+    touchscreen: "트레몰로 속도 {1} 깊이 {2}"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PAN_TO
+  desc: what the effect does: the place between left and right; %s is a number with L or R before it
+  user: core
+  <source>
+    *: "Pan %s"
+    touchscreen: "Pan %s"
+  </source>
+  <dest>
+    *: "~Pan %s"
+    touchscreen: "팬 %s"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_START_SAMPLE_AT
+  desc: what the effect does: the recorded sound begins later
+  user: core
+  <source>
+    *: "Start sample at %d"
+    touchscreen: "Start sample at %d"
+  </source>
+  <dest>
+    *: "~Start sample at %d"
+    touchscreen: "샘플 %d부터 시작"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_JUMP_TO
+  desc: what the effect does: the song goes on at that position
+  user: core
+  <source>
+    *: "Jump to position %d"
+    touchscreen: "Jump to position %d"
+  </source>
+  <dest>
+    *: "~Jump to position %d"
+    touchscreen: "%d번 위치로 점프"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SET_VOLUME_TO
+  desc: what the effect does
+  user: core
+  <source>
+    *: "Set volume %d"
+    touchscreen: "Set volume %d"
+  </source>
+  <dest>
+    *: "~Set volume %d"
+    touchscreen: "음량 %d 설정"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NEXT_AT_ROW
+  desc: what the effect does: this pattern ends, the next one begins at that row
+  user: core
+  <source>
+    *: "Next pattern at row %d"
+    touchscreen: "Next pattern at row %d"
+  </source>
+  <dest>
+    *: "~Next pattern at row %d"
+    touchscreen: "다음 패턴 %d행으로"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_TEMPO_TO
+  desc: what the effect does
+  user: core
+  <source>
+    *: "Tempo %d BPM"
+    touchscreen: "Tempo %d BPM"
+  </source>
+  <dest>
+    *: "~Tempo %d BPM"
+    touchscreen: "템포 %d BPM"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SPEED_TO
+  desc: what the effect does; a tick is the shortest time of a tracker, and a row has some of them
+  user: core
+  <source>
+    *: "Speed %d ticks per row"
+    touchscreen: "Speed %d ticks per row"
+  </source>
+  <dest>
+    *: "~Speed %d ticks per row"
+    touchscreen: "속도 행당 %d틱"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_GLOBAL_VOLUME_TO
+  desc: what the effect does: the volume of the whole song
+  user: core
+  <source>
+    *: "Global volume %d"
+    touchscreen: "Global volume %d"
+  </source>
+  <dest>
+    *: "~Global volume %d"
+    touchscreen: "전체 음량 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_GLOBAL_VOLUME_SLIDE
+  desc: an effect: the volume of the whole song rises or falls
+  user: core
+  <source>
+    *: "Global volume slide"
+    touchscreen: "Global volume slide"
+  </source>
+  <dest>
+    *: "~Global volume slide"
+    touchscreen: "전체 음량 슬라이드"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_KEY_OFF_AT
+  desc: what the effect does: the key is let go within the row
+  user: core
+  <source>
+    *: "Key off at tick %d"
+    touchscreen: "Key off at tick %d"
+  </source>
+  <dest>
+    *: "~Key off at tick %d"
+    touchscreen: "%d틱에서 키 오프"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ENVELOPE_TO
+  desc: what the effect does: jumps within the sound's curve of volume
+  user: core
+  <source>
+    *: "Envelope position %d"
+    touchscreen: "Envelope position %d"
+  </source>
+  <dest>
+    *: "~Envelope position %d"
+    touchscreen: "엔벌로프 위치 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PAN_SLIDE
+  desc: an effect: moves to the left or right
+  user: core
+  <source>
+    *: "Pan slide"
+    touchscreen: "Pan slide"
+  </source>
+  <dest>
+    *: "~Pan slide"
+    touchscreen: "팬 슬라이드"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_RETRIGGER_BOTH
+  desc: what the effect does: the note starts again every {1} ticks, with a change {2} of the volume
+  user: core
+  <source>
+    *: "Retrigger every {1}, vol {2}"
+    touchscreen: "Retrigger every {1}, vol {2}"
+  </source>
+  <dest>
+    *: "~Retrigger every {1}, vol {2}"
+    touchscreen: "{1}마다 리트리거, 음량 {2}"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_TREMOR_BOTH
+  desc: what the effect does: the sound goes on and off; {1} ticks on, {2} off
+  user: core
+  <source>
+    *: "Tremor on {1} off {2}"
+    touchscreen: "Tremor on {1} off {2}"
+  </source>
+  <dest>
+    *: "~Tremor on {1} off {2}"
+    touchscreen: "트레머 켬 {1} 끔 {2}"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EXTRA_SLIDE_UP_BY
+  desc: what the effect does: the pitch rises very little, once
+  user: core
+  <source>
+    *: "Extra fine slide up %d"
+    touchscreen: "Extra fine slide up %d"
+  </source>
+  <dest>
+    *: "~Extra fine slide up %d"
+    touchscreen: "초미세 슬라이드 업 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EXTRA_SLIDE_DOWN_BY
+  desc: what the effect does: the pitch falls very little, once
+  user: core
+  <source>
+    *: "Extra fine slide down %d"
+    touchscreen: "Extra fine slide down %d"
+  </source>
+  <dest>
+    *: "~Extra fine slide down %d"
+    touchscreen: "초미세 슬라이드 다운 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_UNKNOWN_EFFECT
+  desc: the note has an effect that the app doesn't know
+  user: core
+  <source>
+    *: "Unknown effect"
+    touchscreen: "Unknown effect"
+  </source>
+  <dest>
+    *: "~Unknown effect"
+    touchscreen: "알 수 없는 이펙트"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_UNUSED
+  desc: an effect that does nothing
+  user: core
+  <source>
+    *: "Unused %d"
+    touchscreen: "Unused %d"
+  </source>
+  <dest>
+    *: "~Unused %d"
+    touchscreen: "쓰지 않음 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_FINE_SLIDE_UP_BY
+  desc: what the effect does: the pitch rises a little, once
+  user: core
+  <source>
+    *: "Fine slide up %d"
+    touchscreen: "Fine slide up %d"
+  </source>
+  <dest>
+    *: "~Fine slide up %d"
+    touchscreen: "미세 슬라이드 업 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_FINE_SLIDE_DOWN_BY
+  desc: what the effect does: the pitch falls a little, once
+  user: core
+  <source>
+    *: "Fine slide down %d"
+    touchscreen: "Fine slide down %d"
+  </source>
+  <dest>
+    *: "~Fine slide down %d"
+    touchscreen: "미세 슬라이드 다운 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_GLISSANDO
+  desc: what the effect does: slides go in semitones (1) or not (0)
+  user: core
+  <source>
+    *: "Glissando %d"
+    touchscreen: "Glissando %d"
+  </source>
+  <dest>
+    *: "~Glissando %d"
+    touchscreen: "글리산도 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VIBRATO_WAVE
+  desc: what the effect does: the shape of the vibrato
+  user: core
+  <source>
+    *: "Vibrato wave %d"
+    touchscreen: "Vibrato wave %d"
+  </source>
+  <dest>
+    *: "~Vibrato wave %d"
+    touchscreen: "비브라토 파형 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_FINETUNE
+  desc: what the effect does: the exact pitch
+  user: core
+  <source>
+    *: "Finetune %d"
+    touchscreen: "Finetune %d"
+  </source>
+  <dest>
+    *: "~Finetune %d"
+    touchscreen: "파인튠 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_LOOP_START
+  desc: what the effect does: from here on rows are repeated
+  user: core
+  <source>
+    *: "Loop start"
+    touchscreen: "Loop start"
+  </source>
+  <dest>
+    *: "~Loop start"
+    touchscreen: "루프 시작"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_LOOP_TIMES
+  desc: what the effect does: how often the rows since the start are repeated
+  user: core
+  <source>
+    *: "Loop %d"
+    touchscreen: "Loop %d"
+  </source>
+  <dest>
+    *: "~Loop %d"
+    touchscreen: "루프 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_TREMOLO_WAVE
+  desc: what the effect does: the shape of the tremolo
+  user: core
+  <source>
+    *: "Tremolo wave %d"
+    touchscreen: "Tremolo wave %d"
+  </source>
+  <dest>
+    *: "~Tremolo wave %d"
+    touchscreen: "트레몰로 파형 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_RETRIGGER_EVERY
+  desc: what the effect does: the note starts again every so many ticks
+  user: core
+  <source>
+    *: "Retrigger every %d"
+    touchscreen: "Retrigger every %d"
+  </source>
+  <dest>
+    *: "~Retrigger every %d"
+    touchscreen: "%d마다 리트리거"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CUT_NOTE_AT
+  desc: what the effect does: the note ends within the row
+  user: core
+  <source>
+    *: "Cut note at tick %d"
+    touchscreen: "Cut note at tick %d"
+  </source>
+  <dest>
+    *: "~Cut note at tick %d"
+    touchscreen: "%d틱에서 음 자르기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_DELAY_NOTE_BY
+  desc: what the effect does: the note begins later, by so many ticks
+  user: core
+  <source>
+    *: "Delay note by %d"
+    touchscreen: "Delay note by %d"
+  </source>
+  <dest>
+    *: "~Delay note by %d"
+    touchscreen: "음 %d만큼 지연"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_REPEAT_ROW
+  desc: what the effect does: the row is played again so many times
+  user: core
+  <source>
+    *: "Repeat row %d"
+    touchscreen: "Repeat row %d"
+  </source>
+  <dest>
+    *: "~Repeat row %d"
+    touchscreen: "행 %d번 반복"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_SOURCE
+  desc: help for a value of a sound, one line of about 30 letters, as all of these
+  user: core
+  <source>
+    *: "What makes the sound"
+    touchscreen: "What makes the sound"
+  </source>
+  <dest>
+    *: "~What makes the sound"
+    touchscreen: "소리를 만드는 원천"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_DRAWN
+  desc: help: the wave is drawn by hand
+  user: core
+  <source>
+    *: "A wave of 32 steps"
+    touchscreen: "A wave of 32 steps"
+  </source>
+  <dest>
+    *: "~A wave of 32 steps"
+    touchscreen: "32단계 파형"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_DUTY
+  desc: help: how wide the pulse is
+  user: core
+  <source>
+    *: "Width: 50% hollow, 12% thin"
+    touchscreen: "Width: 50% hollow, 12% thin"
+  </source>
+  <dest>
+    *: "~Width: 50% hollow, 12% thin"
+    touchscreen: "폭: 50% 텅 빈 소리, 12% 얇은 소리"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_NOISE
+  desc: help: the two kinds of noise
+  user: core
+  <source>
+    *: "White hiss or metallic buzz"
+    touchscreen: "White hiss or metallic buzz"
+  </source>
+  <dest>
+    *: "~White hiss or metallic buzz"
+    touchscreen: "화이트 노이즈 또는 금속성 잡음"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_DRUM_PITCH
+  desc: help
+  user: core
+  <source>
+    *: "Drum pitch in semitones"
+    touchscreen: "Drum pitch in semitones"
+  </source>
+  <dest>
+    *: "~Drum pitch in semitones"
+    touchscreen: "드럼 음높이(반음)"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_NO_SHAPE
+  desc: help: there is nothing to set here
+  user: core
+  <source>
+    *: "This source has no shape"
+    touchscreen: "This source has no shape"
+  </source>
+  <dest>
+    *: "~This source has no shape"
+    touchscreen: "이 음원은 모양이 없습니다"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_DRUM_LENGTH
+  desc: help
+  user: core
+  <source>
+    *: "Drum length"
+    touchscreen: "Drum length"
+  </source>
+  <dest>
+    *: "~Drum length"
+    touchscreen: "드럼 길이"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_ATTACK
+  desc: help for ATK
+  user: core
+  <source>
+    *: "Attack: fade-in time"
+    touchscreen: "Attack: fade-in time"
+  </source>
+  <dest>
+    *: "~Attack: fade-in time"
+    touchscreen: "어택: 커지는 시간"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_DECAY
+  desc: help for DEC
+  user: core
+  <source>
+    *: "Decay: time to fall to sustain"
+    touchscreen: "Decay: time to fall to sustain"
+  </source>
+  <dest>
+    *: "~Decay: time to fall to sustain"
+    touchscreen: "디케이: 서스테인까지 줄는 시간"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_SUSTAIN
+  desc: help for SUS
+  user: core
+  <source>
+    *: "Sustain: level while held"
+    touchscreen: "Sustain: level while held"
+  </source>
+  <dest>
+    *: "~Sustain: level while held"
+    touchscreen: "서스테인: 누르는 동안의 크기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_RELEASE
+  desc: help for REL
+  user: core
+  <source>
+    *: "Release: fade after note off"
+    touchscreen: "Release: fade after note off"
+  </source>
+  <dest>
+    *: "~Release: fade after note off"
+    touchscreen: "릴리스: 뗀 뒤 사라지는 시간"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_VOLUME
+  desc: help for VOL
+  user: core
+  <source>
+    *: "Default volume, 0-64"
+    touchscreen: "Default volume, 0-64"
+  </source>
+  <dest>
+    *: "~Default volume, 0-64"
+    touchscreen: "기본 음량, 0-64"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_PAN
+  desc: help for PAN: between left and right
+  user: core
+  <source>
+    *: "Stereo position"
+    touchscreen: "Stereo position"
+  </source>
+  <dest>
+    *: "~Stereo position"
+    touchscreen: "스테레오 위치"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_TRANSPOSE
+  desc: help for TRANSP
+  user: core
+  <source>
+    *: "Transpose in semitones"
+    touchscreen: "Transpose in semitones"
+  </source>
+  <dest>
+    *: "~Transpose in semitones"
+    touchscreen: "조옮김(반음)"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_FINE
+  desc: help for FINE
+  user: core
+  <source>
+    *: "Fine tune, 128 per semitone"
+    touchscreen: "Fine tune, 128 per semitone"
+  </source>
+  <dest>
+    *: "~Fine tune, 128 per semitone"
+    touchscreen: "미세 조정, 반음당 128"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_VIBRATO_DEPTH
+  desc: help for VIB
+  user: core
+  <source>
+    *: "Auto vibrato depth"
+    touchscreen: "Auto vibrato depth"
+  </source>
+  <dest>
+    *: "~Auto vibrato depth"
+    touchscreen: "자동 비브라토 깊이"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_VIBRATO_SPEED
+  desc: help for RATE
+  user: core
+  <source>
+    *: "Auto vibrato speed"
+    touchscreen: "Auto vibrato speed"
+  </source>
+  <dest>
+    *: "~Auto vibrato speed"
+    touchscreen: "자동 비브라토 속도"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUND_VIBRATO_DELAY
+  desc: help for DELAY: how long the vibrato takes to become strong
+  user: core
+  <source>
+    *: "Vibrato fades in over this"
+    touchscreen: "Vibrato fades in over this"
+  </source>
+  <dest>
+    *: "~Vibrato fades in over this"
+    touchscreen: "비브라토가 서서히 커지는 시간"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_BAR_PLAY
+  desc: small capitals under a picture: play the song. At most 6 letters, as all BAR_ texts; those with other letters than Western Europe's are in the theme's font: in small letters they fit better.
+  user: core
+  <source>
+    *: none
+    touchscreen: "PLAY"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "재생"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_BAR_STOP
+  desc: small capitals under a picture, at most 6 letters: stop the song
+  user: core
+  <source>
+    *: none
+    touchscreen: "STOP"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "정지"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_BAR_NOTES
+  desc: small capitals under a picture, at most 6 letters: the view with the notes
+  user: core
+  <source>
+    *: none
+    touchscreen: "NOTES"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음표"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_BAR_SONG
+  desc: small capitals under a picture, at most 6 letters: the view with the order of the patterns
+  user: core
+  <source>
+    *: none
+    touchscreen: "SONG"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "곡"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_BAR_SOUND
+  desc: small capitals under a picture, at most 6 letters: the view with the sounds (instruments)
+  user: core
+  <source>
+    *: none
+    touchscreen: "SOUND"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음색"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_BAR_UNDO
+  desc: small capitals under a picture, at most 6 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "UNDO"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "실행 취소"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_BAR_MENU
+  desc: small capitals under a picture, at most 6 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "MENU"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "메뉴"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_INSERT_ROW
+  desc: menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "Insert row"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "행 삽입"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_DELETE_ROW
+  desc: menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "Delete row"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "행 삭제"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_RENAME_SOUND
+  desc: menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "Rename sound"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음색 이름 바꾸기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NEW_SOUND
+  desc: menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "New sound"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "새 음색"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_COPY_SOUND
+  desc: menu entry: a second one of this sound
+  user: core
+  <source>
+    *: none
+    touchscreen: "Copy sound"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음색 복사"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_LOAD_WAV
+  desc: menu entry: a WAV file becomes a sound
+  user: core
+  <source>
+    *: none
+    touchscreen: "Load a WAV file"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "WAV 파일 불러오기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_DELETE_SOUND
+  desc: menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "Delete sound"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음색 삭제"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_REDO
+  desc: menu entry: do again what was undone
+  user: core
+  <source>
+    *: none
+    touchscreen: "Redo"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "다시 실행"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NO_SOUND
+  desc: in the place of a sound's name: this number has none
+  user: core
+  <source>
+    *: none
+    touchscreen: "(empty)"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "(비어 있음)"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOUNDS
+  desc: title of the list of sounds
+  user: core
+  <source>
+    *: none
+    touchscreen: "Sounds"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음색"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_UNTITLED
+  desc: in the place of the song's name
+  user: core
+  <source>
+    *: none
+    touchscreen: "(untitled)"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "(제목 없음)"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_POSITION_OPEN
+  desc: small capitals under a picture, at most 7 letters: show the notes of this position. Other letters than Western Europe's: in small letters, as BAR_PLAY.
+  user: core
+  <source>
+    *: none
+    touchscreen: "OPEN"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "열기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_POSITION_REPEAT
+  desc: small capitals under a picture, at most 7 letters: play the same pattern once more after this position
+  user: core
+  <source>
+    *: none
+    touchscreen: "REPEAT"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "반복"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_POSITION_CLONE
+  desc: small capitals under a picture, at most 7 letters: a copy of the pattern after this position
+  user: core
+  <source>
+    *: none
+    touchscreen: "CLONE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "복제"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_POSITION_NEW
+  desc: small capitals under a picture, at most 7 letters: a new empty pattern after this position
+  user: core
+  <source>
+    *: none
+    touchscreen: "NEW"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "새로"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_POSITION_REMOVE
+  desc: small capitals under a picture, at most 7 letters: take this position out of the song
+  user: core
+  <source>
+    *: none
+    touchscreen: "REMOVE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "제거"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PATTERN_NUMBER
+  desc: small capitals: which pattern plays here; at most 11 letters with the number. Other letters than Western Europe's: in small letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "PATTERN %02X"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "패턴 %02X"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SONG
+  desc: title of the song's settings
+  user: core
+  <source>
+    *: none
+    touchscreen: "Song"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "곡"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NAME_SONG
+  desc: button with the song's name, when it has none
+  user: core
+  <source>
+    *: none
+    touchscreen: "Name the song"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "곡 이름 입력"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SONG_TEMPO
+  desc: a setting of the song, above its slider
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tempo: %d BPM"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "템포: %d BPM"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SONG_SPEED
+  desc: a setting of the song, above its slider; a tick is the shortest time of a tracker
+  user: core
+  <source>
+    *: none
+    touchscreen: "Speed: %d ticks a row"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "속도: 행당 %d틱"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SONG_CHANNELS
+  desc: a setting of the song, above its slider
+  user: core
+  <source>
+    *: none
+    touchscreen: "Channels: %d"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "채널: %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SONG_LOOP
+  desc: a setting of the song, above its slider: where it goes on after its end
+  user: core
+  <source>
+    *: none
+    touchscreen: "Loops to position %02X"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "%02X 위치로 반복"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_DRAW_WAVE
+  desc: button, and title of the screen where a finger draws the wave
+  user: core
+  <source>
+    *: none
+    touchscreen: "Draw the wave"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "파형 그리기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CHOOSE_WAVE
+  desc: title of the list with SOURCE_PULSE and so on
+  user: core
+  <source>
+    *: none
+    touchscreen: "Wave"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "파형"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOURCE_SAMPLE
+  desc: what makes a sound: a recording
+  user: core
+  <source>
+    *: none
+    touchscreen: "SAMPLE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "샘플"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOURCE_PULSE
+  desc: what makes a sound: a wave with corners
+  user: core
+  <source>
+    *: none
+    touchscreen: "PULSE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "펄스"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOURCE_TRIANGLE
+  desc: what makes a sound
+  user: core
+  <source>
+    *: none
+    touchscreen: "TRIANGLE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "삼각파"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOURCE_SAW
+  desc: what makes a sound: a saw-tooth wave
+  user: core
+  <source>
+    *: none
+    touchscreen: "SAW"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "톱니파"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOURCE_SINE
+  desc: what makes a sound
+  user: core
+  <source>
+    *: none
+    touchscreen: "SINE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "사인파"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOURCE_NOISE
+  desc: what makes a sound
+  user: core
+  <source>
+    *: none
+    touchscreen: "NOISE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "노이즈"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOURCE_WAVE
+  desc: what makes a sound: a wave that the user draws
+  user: core
+  <source>
+    *: none
+    touchscreen: "WAVE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "그린 파형"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOURCE_KICK
+  desc: what makes a sound: the bass drum
+  user: core
+  <source>
+    *: none
+    touchscreen: "KICK"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "킥"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOURCE_SNARE
+  desc: what makes a sound: a drum
+  user: core
+  <source>
+    *: none
+    touchscreen: "SNARE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "스네어"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOURCE_HAT
+  desc: what makes a sound: the hi-hat, two small cymbals
+  user: core
+  <source>
+    *: none
+    touchscreen: "HAT"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "하이햇"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOURCE_TOM
+  desc: what makes a sound: a drum
+  user: core
+  <source>
+    *: none
+    touchscreen: "TOM"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "톰"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CHANNEL_MUTED
+  desc: small capitals beside a channel's number, at most 5 letters: it is silent. Other letters than Western Europe's: in small letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "MUTE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음소거"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_FOLLOW
+  desc: small capitals, at most 13 letters: the notes on the screen go along with the song. Other letters than Western Europe's: in small letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "FOLLOW"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "따라가기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CHANNELS_SHOWN
+  desc: small capitals under a picture, at most 6 letters with the number: how many channels are on the screen
+  user: core
+  <source>
+    *: none
+    touchscreen: "VIEW %d"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "보기 %d"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_GO_TO_START
+  desc: small capitals under a picture, at most 6 letters: to the beginning of the song
+  user: core
+  <source>
+    *: none
+    touchscreen: "START"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "처음"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_LOOP
+  desc: small capitals under a picture, at most 6 letters: repeat this pattern
+  user: core
+  <source>
+    *: none
+    touchscreen: "LOOP"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "루프"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SELECT
+  desc: small capitals under a picture, at most 6 letters: mark notes with the finger
+  user: core
+  <source>
+    *: none
+    touchscreen: "SELECT"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "선택"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SELECT_ALL
+  desc: small capitals under a picture, at most 6 letters: mark the whole pattern
+  user: core
+  <source>
+    *: none
+    touchscreen: "ALL"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "전체"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SELECT_COPY
+  desc: small capitals under a picture, at most 6 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "COPY"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "복사"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SELECT_CUT
+  desc: small capitals under a picture, at most 6 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "CUT"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "자르기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SELECT_PASTE
+  desc: small capitals under a picture, at most 6 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "PASTE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "붙여넣기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SELECT_CHANGE
+  desc: small capitals under a picture, at most 6 letters: a menu with changes to the marked notes
+  user: core
+  <source>
+    *: none
+    touchscreen: "CHANGE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "변경"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SELECT_DONE
+  desc: small capitals under a picture, at most 6 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "DONE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "완료"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_MUTE
+  desc: small capitals under a picture, at most 9 letters: silence this channel
+  user: core
+  <source>
+    *: none
+    touchscreen: "MUTE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음소거"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_UNMUTE
+  desc: small capitals under a picture, at most 9 letters: hear this channel again
+  user: core
+  <source>
+    *: none
+    touchscreen: "UNMUTE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음소거 해제"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SOLO
+  desc: small capitals under a picture, at most 9 letters: hear only this channel
+  user: core
+  <source>
+    *: none
+    touchscreen: "SOLO"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "솔로"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ALL_ON
+  desc: small capitals under a picture, at most 9 letters: hear all channels
+  user: core
+  <source>
+    *: none
+    touchscreen: "ALL ON"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "모두 켬"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CLOSE_CHANNEL
+  desc: small capitals under a picture, at most 9 letters: back to the other buttons
+  user: core
+  <source>
+    *: none
+    touchscreen: "CLOSE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "닫기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ROW_UP
+  desc: small capitals under a picture, at most 5 letters: one row up
+  user: core
+  <source>
+    *: none
+    touchscreen: "UP"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "위"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ROW_DOWN
+  desc: small capitals under a picture, at most 5 letters: one row down
+  user: core
+  <source>
+    *: none
+    touchscreen: "DOWN"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "아래"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CLOSE_EDITOR
+  desc: small capitals under a picture, at most 5 letters: put the piano away
+  user: core
+  <source>
+    *: none
+    touchscreen: "CLOSE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "닫기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NOTE_OFF
+  desc: button, about 5 letters: puts in the mark that ends the note before it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음 끝"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_NO_VALUE
+  desc: button, about 5 letters: remove the note's sound, volume or effect
+  user: core
+  <source>
+    *: none
+    touchscreen: "None"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "없음"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EDIT_SOUND
+  desc: button: opens the view with the sounds
+  user: core
+  <source>
+    *: none
+    touchscreen: "Edit this sound"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "이 음색 편집"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_OWN_VOLUME
+  desc: the note has no volume of its own
+  user: core
+  <source>
+    *: none
+    touchscreen: "The sound's own volume"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음색 자체 음량"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_CHOOSE_EFFECT
+  desc: button: the note has no effect yet; opens the list of effects
+  user: core
+  <source>
+    *: none
+    touchscreen: "No effect: choose one"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "이펙트 없음: 선택"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EFFECT
+  desc: title of the list of effects
+  user: core
+  <source>
+    *: none
+    touchscreen: "Effect"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "이펙트"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_DRAG_FIRST
+  desc: message: nothing is marked yet. At most 63 bytes.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Drag over notes first"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "먼저 음표를 끌어 선택"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_DRAG_TO_MARK
+  desc: message: how to mark notes. At most 63 bytes.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Drag over notes"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음표 위를 끌기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ARPEGGIO
+  desc: an effect in a list, as all below: a quick chord
+  user: core
+  <source>
+    *: none
+    touchscreen: "Arpeggio"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "아르페지오"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SLIDE_UP
+  desc: an effect: the pitch rises
+  user: core
+  <source>
+    *: none
+    touchscreen: "Slide up"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "슬라이드 업"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SLIDE_DOWN
+  desc: an effect: the pitch falls
+  user: core
+  <source>
+    *: none
+    touchscreen: "Slide down"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "슬라이드 다운"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_GLIDE_TO_NOTE
+  desc: an effect: the pitch glides to the new note
+  user: core
+  <source>
+    *: none
+    touchscreen: "Glide to note"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음표로 글라이드"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VIBRATO
+  desc: an effect: the pitch trembles
+  user: core
+  <source>
+    *: none
+    touchscreen: "Vibrato"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "비브라토"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_TREMOLO
+  desc: an effect: the volume trembles
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tremolo"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "트레몰로"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PAN
+  desc: an effect: the place between left and right
+  user: core
+  <source>
+    *: none
+    touchscreen: "Pan"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "팬"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_START_IN_SAMPLE
+  desc: an effect: the recorded sound begins later
+  user: core
+  <source>
+    *: none
+    touchscreen: "Start inside the sample"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "샘플 중간부터 시작"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VOLUME_SLIDE
+  desc: an effect: gets softer or louder
+  user: core
+  <source>
+    *: none
+    touchscreen: "Volume slide"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음량 슬라이드"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_JUMP
+  desc: an effect: the song goes on at another position
+  user: core
+  <source>
+    *: none
+    touchscreen: "Jump to position"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "위치로 점프"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SET_VOLUME
+  desc: an effect
+  user: core
+  <source>
+    *: none
+    touchscreen: "Set volume"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음량 설정"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PATTERN_BREAK
+  desc: an effect: this pattern ends, the next one begins at a row
+  user: core
+  <source>
+    *: none
+    touchscreen: "End pattern, go to row"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "패턴 끝, 지정 행으로"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_FINE_EFFECTS
+  desc: an effect: a group of small ones
+  user: core
+  <source>
+    *: none
+    touchscreen: "Fine effects"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "미세 이펙트"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_SPEED_OR_TEMPO
+  desc: an effect
+  user: core
+  <source>
+    *: none
+    touchscreen: "Speed or tempo"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "속도 또는 템포"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_GLOBAL_VOLUME
+  desc: an effect: the volume of the whole song
+  user: core
+  <source>
+    *: none
+    touchscreen: "Global volume"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "전체 음량"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_KEY_OFF
+  desc: an effect: the key is let go within the row
+  user: core
+  <source>
+    *: none
+    touchscreen: "Key off after"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "나중에 키 오프"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ENVELOPE_POSITION
+  desc: an effect: jumps within the sound's curve of volume
+  user: core
+  <source>
+    *: none
+    touchscreen: "Envelope position"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "엔벌로프 위치"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_RETRIGGER
+  desc: an effect: the note starts again and again
+  user: core
+  <source>
+    *: none
+    touchscreen: "Retrigger"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "리트리거"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_TREMOR
+  desc: an effect: the sound goes on and off
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tremor"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "트레머"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_EXTRA_FINE_SLIDE
+  desc: an effect: the pitch rises or falls very little
+  user: core
+  <source>
+    *: none
+    touchscreen: "Extra fine slide"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "초미세 슬라이드"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VOLUME_SLIDE_DOWN
+  desc: what a note's volume can do instead: gets softer
+  user: core
+  <source>
+    *: none
+    touchscreen: "Volume slide down"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음량 슬라이드 내림"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VOLUME_SLIDE_UP
+  desc: what a note's volume can do instead: gets louder
+  user: core
+  <source>
+    *: none
+    touchscreen: "Volume slide up"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음량 슬라이드 올림"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_FINE_VOLUME_DOWN
+  desc: what a note's volume can do instead: a little softer, once
+  user: core
+  <source>
+    *: none
+    touchscreen: "Fine volume down"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음량 미세 내림"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_FINE_VOLUME_UP
+  desc: what a note's volume can do instead: a little louder, once
+  user: core
+  <source>
+    *: none
+    touchscreen: "Fine volume up"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음량 미세 올림"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_VIBRATO_SPEED
+  desc: what a note's volume can do instead
+  user: core
+  <source>
+    *: none
+    touchscreen: "Vibrato speed"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "비브라토 속도"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PAN_SLIDE_LEFT
+  desc: what a note's volume can do instead: moves to the left
+  user: core
+  <source>
+    *: none
+    touchscreen: "Pan slide left"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "팬 왼쪽 이동"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_PAN_SLIDE_RIGHT
+  desc: what a note's volume can do instead: moves to the right
+  user: core
+  <source>
+    *: none
+    touchscreen: "Pan slide right"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "팬 오른쪽 이동"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_HELP_TEXT
+  desc: help; | starts a new line. Pattern, position, channel and tick are words of music trackers. The first text is for players with keys, whose screens stay in English: OFF, C-0. The touch one names the buttons as they are above: Notes, Song, Sound, Play, Solo, All on, View, Follow, Select, Copy, Cut, Paste. BACK_BY_CHORD or BACK_BY_POWER may follow at its end.
+  user: core
+  <source>
+    *: "RockTrack: three rules||1. Arrows move.|2. Hold Select and press arrows to change what is under the cursor: Up/Down big steps (octaves), Left/Right small steps. You hear notes as you change them.|3. Tap Select for the obvious thing. Double-tap Select to play or stop. Hold Select alone, then let go, for the menu grid.||Pattern: tap Select on an empty field to put the last value used there (the pen); tap a filled field to lift it into the pen. A stray tap is undone by tapping again. Below C-0 is OFF (note off). The column under the cursor opens to show instrument, volume and effect; the line at the bottom says what the value does. Left of the first channel are the row numbers: there Select+Up/Down moves between song positions, Select+Left/Right picks the pattern, a tap plays from that row. Hold Left or Right to jump channels.||Song: one line per position with a sketch of its notes. Right or a tap opens the pattern; Select+arrows choose which pattern plays there. The menu grid inserts, removes and clones positions.||Instrument: each sound is a synth (pulse, triangle, saw, sine, noise, a wave you draw, or drums) or a WAV sample, with attack, decay, sustain and release. Tap Select to hear it. Double-tap to hear it in the song.||Songs are FastTracker 2 XM files in /RockTrack: they open in MilkyTracker, OpenMPT and other trackers. RockTrack also opens MOD and MIDI files and exports WAV (it plays in the music player) and MIDI. The demo songs never change: saving one asks for a new name. Your work is kept when you quit: Resume picks it up again."
+    touchscreen: "RockTrack in one minute||A song is a list of patterns. A pattern is a table: time runs down, each channel is a column. The buttons at the top play and stop, go to the Notes, the Song and the Sounds, undo, and open the menu.||Notes: drag to move through the song, sideways for more channels. Tap a cell and play its note on the piano; the next note goes below it. The tabs above the piano set the cell's sound (Ins), volume and effect. Hold an arrow or a - or + button to repeat it. Tap a row number to put the cursor there without opening the piano. Play starts at the cursor, or at the top row if the cursor is out of view.||Tap a channel's number to mute it; Solo and All on are then at the bottom. View shows 2, 4 or 8 channels: with 2 you see every value, with 4 a dot marks a volume (upper) and an effect (lower). Follow keeps the playing row in view; a drag turns it off.||Select: drag over notes to mark a block, then Copy or Cut, tap where it goes and Paste. Drag the row numbers to scroll meanwhile.||Song: tap a position, then choose its pattern or add positions after it. Tap the song's name for tempo and channels.||Sound: tap a value and drag its slider; the piano plays the sound. Tap the picture of a drawn wave to draw it.||Songs are FastTracker 2 XM files in /RockTrack: they open in MilkyTracker, OpenMPT and other trackers. RockTrack also opens MOD and MIDI files and exports WAV (it plays in the music player) and MIDI. The demo songs never change: saving one asks for a new name. Your work is kept when you leave: Resume picks it up again."
+  </source>
+  <dest>
+    *: "RockTrack: 세 가지 규칙||1. 방향키로 이동합니다.|2. 선택을 누른 채 방향키를 누르면 커서 아래 내용이 바뀝니다: 위/아래는 큰 단위(옥타브), 왼쪽/오른쪽은 작은 단위. 바꾸면서 음을 들을 수 있습니다.|3. 선택을 짧게 누르면 그 자리에 맞는 동작을 합니다. 두 번 누르면 재생/정지. 선택만 길게 눌렀다 떼면 메뉴 격자가 열립니다.||패턴: 빈 칸에서 선택을 누르면 그곳에서 마지막으로 쓴 값(펜)이 들어가고, 찬 칸에서 누르면 그 값이 펜에 담깁니다. 잘못 눌렀으면 다시 눌러 되돌립니다. C-0 아래는 OFF(노트 오프)입니다. 커서가 있는 열은 펼쳐져 음색, 음량, 이펙트가 보이고, 아래 줄에 값의 뜻이 나옵니다. 첫 채널 왼쪽은 행 번호입니다: 거기서 선택+위/아래는 곡 위치를 옮기고, 선택+왼쪽/오른쪽은 패턴을 고르며, 짧게 누르면 그 행부터 재생합니다. 왼쪽이나 오른쪽을 길게 누르면 채널을 건너뜁니다.||곡: 위치마다 한 줄씩 음표의 윤곽이 보입니다. 오른쪽 또는 짧게 누르면 패턴이 열립니다. 선택+방향키로 그 위치에서 연주할 패턴을 고릅니다. 메뉴 격자에서 위치를 삽입, 제거, 복제합니다.||악기: 각 음색은 신스(펄스, 삼각, 톱니, 사인, 노이즈, 직접 그린 파형, 드럼) 또는 WAV 샘플이며 어택, 디케이, 서스테인, 릴리스가 있습니다. 선택을 짧게 누르면 들어 보고, 두 번 누르면 곡 안에서 듣습니다.||곡은 /RockTrack의 FastTracker 2 XM 파일이며 MilkyTracker, OpenMPT 등 다른 트래커에서 열립니다. RockTrack은 MOD와 MIDI 파일도 열고, WAV(음악 플레이어에서 재생)와 MIDI로 내보냅니다. 데모 곡은 바뀌지 않으며 저장하면 새 이름을 묻습니다. 끝내도 작업은 남아 있고 ‘이어하기’로 다시 이어갑니다."
+    touchscreen: "1분 만에 보는 RockTrack||곡은 패턴의 목록입니다. 패턴은 표로, 시간은 아래로 흐르고 채널은 각각 한 열입니다. 위쪽 버튼으로 재생과 정지, 음표·곡·음색 화면 이동, 실행 취소, 메뉴 열기를 합니다.||음표: 끌어서 곡을 이동하고 옆으로 끌면 다른 채널이 나옵니다. 칸을 탭하고 건반에서 음을 치면 다음 음은 그 아래에 들어갑니다. 건반 위 탭에서 칸의 음색(Ins), 음량, 이펙트를 정합니다. 화살표나 - / + 버튼은 길게 누르면 반복됩니다. 행 번호를 탭하면 건반을 열지 않고 커서를 둡니다. 재생은 커서에서, 커서가 화면 밖이면 맨 윗 행에서 시작합니다.||채널 번호를 탭하면 음소거됩니다. 그러면 아래에 ‘솔로’와 ‘모두 켬’이 나옵니다. ‘보기’는 2, 4, 8채널을 보여 줍니다: 2채널은 모든 값이 보이고, 4채널은 점이 음량(위)과 이펙트(아래)를 나타냅니다. ‘따라가기’는 재생 중인 행을 화면에 두며, 끌면 꺼집니다.||선택: 음표 위를 끌어 블록을 표시한 뒤 ‘복사’나 ‘자르기’, 넣을 곳을 탭하고 ‘붙여넣기’. 그동안 스크롤은 행 번호를 끌어서 합니다.||곡: 위치를 탭한 뒤 패턴을 고르거나 뒤에 위치를 추가합니다. 곡 이름을 탭하면 템포와 채널을 설정합니다.||음색: 값을 탭하고 슬라이더를 끕니다. 건반으로 소리를 들어 봅니다. 그린 파형의 그림을 탭하면 그릴 수 있습니다.||곡은 /RockTrack의 FastTracker 2 XM 파일이며 MilkyTracker, OpenMPT 등 다른 트래커에서 열립니다. RockTrack은 MOD와 MIDI 파일도 열고, WAV(음악 플레이어에서 재생)와 MIDI로 내보냅니다. 데모 곡은 바뀌지 않으며 저장하면 새 이름을 묻습니다. 끝내도 작업은 남아 있고 ‘이어하기’로 다시 이어갑니다."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKTRACK_ABOUT_TEXT
+  desc: about: | starts a new line. Names, licences and paths stay as they are.
+  user: core
+  <source>
+    *: "RockTrack 1.0|A pocket tracker for Rockbox.||Code: GPL v2 or later, RockTrack contributors.|Pixel font and chip synth: original, same licence.|Demo songs: compositions in the public domain; arrangements and original tracks by RockTrack contributors, CC0 1.0. Credits: /.rockbox/rocks/apps/rocktrack/README.txt|Chiptunes by Drozerix (public domain), ant512, Djego Flochs and M4kachu (CC BY 4.0), from The Mod Archive: see THIRD_PARTY.txt in the same folder.||Song format: FastTracker 2 Extended Module (XM) by Fredrik Huss (Mr.H), Triton."
+  </source>
+  <dest>
+    *: "RockTrack 1.0|Rockbox용 포켓 트래커.||코드: GPL v2 이상, RockTrack contributors.|픽셀 글꼴과 칩 신스: 자체 제작, 같은 라이선스.|데모 곡: 퍼블릭 도메인 작품. 편곡과 창작곡은 RockTrack contributors, CC0 1.0. 크레디트: /.rockbox/rocks/apps/rocktrack/README.txt|칩튠은 Drozerix(퍼블릭 도메인), ant512, Djego Flochs, M4kachu(CC BY 4.0)의 작품이며 The Mod Archive에서 가져왔습니다: 같은 폴더의 THIRD_PARTY.txt를 보세요.||곡 형식: Fredrik Huss (Mr.H), Triton의 FastTracker 2 Extended Module (XM)."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

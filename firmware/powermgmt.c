@@ -33,6 +33,7 @@
 #include "usb.h"
 #include "powermgmt.h"
 #include "backlight.h"
+#include "button.h"
 #include "lcd.h"
 #include "rtc.h"
 #if CONFIG_TUNER
@@ -41,6 +42,9 @@
 #include "sound.h"
 #include "font.h"
 #include "logf.h"
+#ifdef HAVE_DEVLOG
+#include "devlog.h"
+#endif
 #ifdef HAVE_REMOTE_LCD
 #include "lcd-remote.h"
 #endif
@@ -783,8 +787,12 @@ static inline void power_thread_step(void)
     if (shutdown_timeout) {
         shutdown_timeout -= POWER_THREAD_STEP_TICKS;
 
-        if (shutdown_timeout <= 0)
+        if (shutdown_timeout <= 0) {
+#ifdef HAVE_DEVLOG
+            dev_log("shutdown timeout: forced power off");
+#endif
             power_off();
+        }
     }
 
 #ifdef HAVE_RTC_ALARM
@@ -1180,6 +1188,14 @@ void sys_poweroff(void)
 {
 #ifndef BOOTLOADER
     logf("sys_poweroff()");
+#ifdef HAVE_SHUTDOWN_UNPLUG
+    if (charger_inserted())
+    {   /* It stays on: only the UI is asked, which says so; nothing stops
+         * for it, and no timeout runs */
+        button_queue_post(SYS_POWEROFF, 0);
+        return;
+    }
+#endif
     sys_shutdown_common();
     queue_broadcast(SYS_POWEROFF, 0);
 #endif
@@ -1206,6 +1222,9 @@ void cancel_shutdown(void)
 #endif
 
     shutdown_timeout = 0;
+#ifdef HAVE_SHUTDOWN_UNPLUG
+    backlight_shutdown_cancelled();     /* or the light stays on for good */
+#endif
 }
 
 void set_sleeptimer_duration(int minutes)

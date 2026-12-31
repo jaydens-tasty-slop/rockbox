@@ -1,0 +1,4873 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Latvian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PUZZLES_GAME_TYPE
+  desc: an entry in the menu of a logic puzzle and a list's title: the sizes and difficulties the puzzle comes in
+  user: core
+  <source>
+    *: none
+    touchscreen: "Game type"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Spēles veids"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_RESUME
+  desc: menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "Resume game"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Turpināt spēli"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_NEW
+  desc: menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "New game"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Jauna spēle"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_CUSTOM_TYPE
+  desc: menu entry and a list's title: set the size and difficulty of the puzzle oneself
+  user: core
+  <source>
+    *: none
+    touchscreen: "Custom type"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pielāgots veids"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_RESTART
+  desc: menu entry: the same puzzle from the start
+  user: core
+  <source>
+    *: none
+    touchscreen: "Restart game"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sākt no jauna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HINT
+  desc: menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "Hint"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Padoms"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_PENCIL_ALL
+  desc: menu entry: writes all numbers small into the empty squares, as candidates
+  user: core
+  <source>
+    *: none
+    touchscreen: "Fill in pencil marks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aizpildīt piezīmes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_SOLVE
+  desc: menu entry: the player shows the solution
+  user: core
+  <source>
+    *: none
+    touchscreen: "Solve"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atrisināt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_PREFERENCES
+  desc: menu entry and a list's title: how the puzzle looks and is played
+  user: core
+  <source>
+    *: none
+    touchscreen: "Preferences"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~Preferences"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_MANUAL
+  desc: menu entry: a long text about the puzzle, in English
+  user: core
+  <source>
+    *: none
+    touchscreen: "Manual"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rokasgrāmata"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_PLAY_THIS
+  desc: first entry of the list "Custom type": plays with what is set below it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Play this"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Spēlēt šo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_SOLVING
+  desc: shown while the player works out the solution
+  user: core
+  <source>
+    *: none
+    touchscreen: "Solving the puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Risina mīklu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_MAKING
+  desc: shown while the player makes a new puzzle
+  user: core
+  <source>
+    *: none
+    touchscreen: "Making a puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Veido mīklu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_BACK_STOPS
+  desc: below "Making a puzzle"
+  user: core
+  <source>
+    *: none
+    touchscreen: "Back stops it"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Back aptur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HELP
+  desc: help. {1}: what the puzzle is about, {2}: how to play it by touch, {3}: empty or the text about the button beside Redo
+  user: core
+  <source>
+    *: none
+    touchscreen: "{1}|{2}|The magnifier makes the squares larger: drag to move about, or in games where dragging does something, to the edge. Tap it again to see everything.{3}|The game is kept when you leave."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "{1}|{2}|Lupa palielina rūtiņas: velciet, lai pārvietotos, bet spēlēs, kur vilkšana ko dara, velciet līdz malai. Pieskarieties vēlreiz, lai redzētu visu.{3}|Izejot spēle tiek saglabāta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HELP_SECOND
+  desc: help: a button of the bar at the bottom, to the side of the button Redo
+  user: core
+  <source>
+    *: none
+    touchscreen: "|The button beside Redo swaps what a tap and holding do."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "|Poga blakus Redo samaina pieskāriena un turēšanas darbību."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_ABOUT
+  desc: about text. The names stay
+  user: core
+  <source>
+    *: none
+    touchscreen: "From Simon Tatham's Portable Puzzle Collection, copyright Simon Tatham and contributors, MIT licence.|Brought to Rockbox by Franklin Wei."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "No Simon Tatham's Portable Puzzle Collection, autortiesības Simon Tatham un līdzautori, MIT licence.|Uz Rockbox pārnesa Franklin Wei."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_MAY_NOT_BE_SAVED
+  desc: message on leaving: the card gave an error
+  user: core
+  <source>
+    *: none
+    touchscreen: "The puzzle may not be saved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mīkla var nesaglabāties"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_UNREAD
+  desc: message on opening: the card gave an error, and nothing will be written over the old file
+  user: core
+  <source>
+    *: none
+    touchscreen: "The saved puzzle can't be read now. This one won't be saved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Saglabāto mīklu tagad nevar nolasīt. Šī netiks saglabāta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_NO_MEMORY_FOR_SAVED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Not enough memory for the saved puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Saglabātajai mīklai nepietiek atmiņas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_NO_MEMORY_FOR_THAT
+  desc: message after a move or a menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "Not enough memory for that"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tam nepietiek atmiņas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_NO_MEMORY_FOR_SUCH
+  desc: message: no puzzle of this size could be made
+  user: core
+  <source>
+    *: none
+    touchscreen: "Not enough memory for such a puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Šādai mīklai nepietiek atmiņas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TOO_LARGE
+  desc: message: the size chosen can't be played
+  user: core
+  <source>
+    *: none
+    touchscreen: "Too large: there isn't enough memory"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pārāk liela: nepietiek atmiņas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_SOLVED
+  desc: message when the puzzle is done
+  user: core
+  <source>
+    *: none
+    touchscreen: "Solved!"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atrisināts!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_LOST
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Lost. Undo, or start again"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Zaudēts. Atsauciet vai sāciet no jauna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP_IS_NOW
+  desc: message after the button that swaps tapping and holding. %s: one of the next texts, such as "flag"
+  user: core
+  <source>
+    *: none
+    touchscreen: "A tap is now: %s"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskāriens tagad: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_AS_USUAL
+  desc: after "A tap is now:"
+  user: core
+  <source>
+    *: none
+    touchscreen: "as usual"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "kā parasti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__LOCK
+  desc: after "A tap is now:"
+  user: blackbox,net
+  <source>
+    *: none
+    touchscreen: "lock"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "slēgt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NO_BRIDGE
+  desc: after "A tap is now:": a mark that no bridge goes there
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "no bridge"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "nav tilta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__A_LINE
+  desc: after "A tap is now:": draws a line between two squares
+  user: dominosa
+  <source>
+    *: none
+    touchscreen: "a line"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "līnija"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__PENCIL
+  desc: after "A tap is now:": writes small
+  user: group,keen,map,solo,towers,undead,unequal
+  <source>
+    *: none
+    touchscreen: "pencil"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "zīmulis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__KEEP
+  desc: after "A tap is now:": keep a coloured peg for the next guess
+  user: guess
+  <source>
+    *: none
+    touchscreen: "keep"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "paturēt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__MARK
+  desc: after "A tap is now:"
+  user: lightup
+  <source>
+    *: none
+    touchscreen: "mark"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "atzīme"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NOT_A_LINE
+  desc: after "A tap is now:": a mark that no line goes there
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "not a line"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "nav līnija"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__UNSURE
+  desc: after "A tap is now:": a question mark
+  user: magnets
+  <source>
+    *: none
+    touchscreen: "unsure"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "nezinu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__FLAG
+  desc: after "A tap is now:": a flag on a mine
+  user: mines
+  <source>
+    *: none
+    touchscreen: "flag"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "karodziņš"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__WHITE
+  desc: after "A tap is now:": make a square white
+  user: mosaic,pattern,unruly
+  <source>
+    *: none
+    touchscreen: "white"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "balts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__OTHER_WAY
+  desc: after "A tap is now:": turn or slide in the other direction
+  user: netslide,sixteen,slant,twiddle
+  <source>
+    *: none
+    touchscreen: "other way"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "otrādi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NO_LINE
+  desc: after "A tap is now:": a mark that there is no line
+  user: palisade,pearl
+  <source>
+    *: none
+    touchscreen: "no line"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "bez līnijas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__DOT
+  desc: after "A tap is now:"
+  user: range
+  <source>
+    *: none
+    touchscreen: "dot"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "punkts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__ERASE
+  desc: after "A tap is now:"
+  user: rect
+  <source>
+    *: none
+    touchscreen: "erase"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "dzēst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__BACKWARDS
+  desc: after "A tap is now:": link to the square before
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "backwards"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "atpakaļ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__CIRCLE
+  desc: after "A tap is now:"
+  user: singles
+  <source>
+    *: none
+    touchscreen: "circle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "aplis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NO_TENT
+  desc: after "A tap is now:"
+  user: tents
+  <source>
+    *: none
+    touchscreen: "no tent"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "nav telts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NO_TRACK
+  desc: after "A tap is now:"
+  user: tracks
+  <source>
+    *: none
+    touchscreen: "no track"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "nav sliežu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NOTHING
+  desc: not shown: a held finger does nothing more than a tap in these
+  user: cube,fifteen,filling,flip,flood,galaxies,inertia,pegs,samegame,slide,sokoban,untangle
+  <source>
+    *: none
+    touchscreen: "-"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~-"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__NUMBERS
+  desc: help: how to play Sudoku and the like. Pencil marks: small numbers as notes
+  user: keen,solo
+  <source>
+    *: none
+    touchscreen: "Tap a square, then a number. For pencil marks hold the square, or turn on the pencil."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai, tad skaitlim. Zīmuļa atzīmēm turiet rūtiņu vai ieslēdziet zīmuli."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__BLACK_BOX
+  desc: help: how to play. "Square": a square of the board, in all of these
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "Tap the edge to fire a laser, a square to mark a ball. Hold a square to lock it. The top left corner checks your answer."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties malai, lai šautu ar lāzeru, rūtiņai, lai atzīmētu bumbu. Turiet rūtiņu, lai to slēgtu. Augšējais kreisais stūris pārbauda atbildi."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__BRIDGES
+  desc: help: how to play
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "Drag from one island to another; again for a second bridge, and once more for none. Tap an island that is done. Hold and drag to mark that no bridge goes there."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Velciet no salas uz salu; vēlreiz otram tiltam un vēlreiz, lai noņemtu. Pieskarieties gatavai salai. Turiet un velciet, lai atzīmētu, ka tilta tur nav."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__CUBE
+  desc: help: how to play. The solid: a cube or the like, that rolls on the board
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Tap on the side the solid should roll to."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties tajā pusē, uz kuru ķermenim jāveļas."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__DOMINOSA
+  desc: help: how to play
+  user: dominosa
+  <source>
+    *: none
+    touchscreen: "Tap between two numbers to lay a domino. Hold there to draw a line where none can be."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties starp diviem skaitļiem, lai liktu domino kauliņu. Turiet tur, lai novilktu līniju, kur kauliņa nevar būt."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__FIFTEEN
+  desc: help: how to play
+  user: fifteen
+  <source>
+    *: none
+    touchscreen: "Tap a tile in the row or column of the gap to slide it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties flīzei tukšuma rindā vai kolonnā, lai to pabīdītu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__FILLING
+  desc: help: how to play
+  user: filling
+  <source>
+    *: none
+    touchscreen: "Tap a square or drag over some, then tap a number."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai vai velciet pāri vairākām, tad pieskarieties skaitlim."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__FLIP
+  desc: help: how to play. Each square has a small diagram of the squares that it turns over
+  user: flip
+  <source>
+    *: none
+    touchscreen: "Tap a square to flip it and those in its diagram."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai, lai apgrieztu to un tās, kas redzamas tās shēmā."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__FLOOD
+  desc: help: how to play
+  user: flood
+  <source>
+    *: none
+    touchscreen: "Tap a square: the top left corner's region takes its colour."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai: augšējā kreisā stūra apgabals iegūst tās krāsu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__GALAXIES
+  desc: help: how to play
+  user: galaxies
+  <source>
+    *: none
+    touchscreen: "Tap an edge between squares to draw or remove it. Drag from a dot to a square to note that it belongs to the dot."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties malai starp rūtiņām, lai to novilktu vai noņemtu. Velciet no punkta uz rūtiņu, lai atzīmētu, ka tā pieder punktam."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__GROUP
+  desc: help: how to play.
+  user: group
+  <source>
+    *: none
+    touchscreen: "Tap a square, then a number. For pencil marks hold the square, or turn on the pencil. Drag a letter at the edge to move its row and column."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai, tad skaitlim. Zīmuļa atzīmēm turiet rūtiņu vai ieslēdziet zīmuli. Velciet burtu malā, lai pārvietotu tā rindu un kolonnu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__GUESS
+  desc: help: how to play. Pegs of a colour are put in a row; small dots tell how right they are
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Drag colours into the row. When it is full, tap the small dots beside it to check it. Hold a peg to keep it for the next row."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Velciet krāsas rindā. Kad tā pilna, pārbaudiet, pieskaroties mazajiem punktiem blakus. Turiet tapiņu, lai paturētu to nākamajai rindai."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__INERTIA
+  desc: help: how to play
+  user: inertia
+  <source>
+    *: none
+    touchscreen: "Tap on the side the ball should go to, also diagonally. It slides until something stops it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties tajā pusē, uz kuru bumbai jāiet, arī pa diagonāli. Tā slīd, līdz kaut kas to aptur."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__LIGHT_UP
+  desc: help: how to play
+  user: lightup
+  <source>
+    *: none
+    touchscreen: "Tap a square for a bulb, again for a mark that none goes there. Hold for the mark at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai, lai liktu spuldzi, vēlreiz, lai atzīmētu, ka tās tur nav. Turiet, lai atzīmētu uzreiz."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__LOOPY
+  desc: help: how to play
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Tap an edge for a line, again for none there, once more to clear it. Hold to rule it out at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties malai, lai vilktu līniju, vēlreiz, ja tās tur nav, un vēlreiz, lai notīrītu. Turiet, lai uzreiz izslēgtu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__MAGNETS
+  desc: help: how to play. A domino: two squares that hold a magnet, or a blank piece
+  user: magnets
+  <source>
+    *: none
+    touchscreen: "Tap a domino to turn the magnet round. Hold it for a blank one or a question mark. Tap a clue to mark it done."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties domino kauliņam, lai apgrieztu magnētu. Turiet, lai liktu tukšu vai jautājuma zīmi. Pieskarieties norādei, lai atzīmētu kā gatavu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__MAP
+  desc: help: how to play
+  user: map
+  <source>
+    *: none
+    touchscreen: "Drag a colour from one region to another, or from outside to clear one. Hold and drag to pencil it in."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Velciet krāsu no apgabala uz apgabalu vai no ārpuses, lai notīrītu. Turiet un velciet, lai iezīmētu ar zīmuli."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__MINES
+  desc: help: how to play
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Tap a square to open it, hold it to flag it. Tap a number whose mines are all flagged to open the rest around it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai, lai atvērtu, turiet, lai liktu karodziņu. Pieskarieties skaitlim, kura visas mīnas atzīmētas, lai atvērtu pārējās apkārt."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__BLACK_WHITE_ROW
+  desc: help: how to play
+  user: mosaic,pattern
+  <source>
+    *: none
+    touchscreen: "Tap a square for black, again for white, or drag along a row. Hold for white at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai melnai, vēlreiz baltai, vai velciet pa rindu. Turiet, lai uzreiz būtu balta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__NET
+  desc: help: how to play
+  user: net
+  <source>
+    *: none
+    touchscreen: "Drag a tile round or tap it to turn it left. Hold it to lock it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Velciet flīzi apkārt vai pieskarieties, lai pagrieztu pa kreisi. Turiet, lai to slēgtu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SLIDE_ROWS
+  desc: help: how to play
+  user: netslide,sixteen
+  <source>
+    *: none
+    touchscreen: "Tap an arrow to slide its row. Hold it to slide the other way."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties bultiņai, lai pabīdītu tās rindu. Turiet, lai bīdītu pretēji."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__PALISADE
+  desc: help: how to play
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Tap an edge between squares for a line. Hold to mark that there is none."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties malai starp rūtiņām, lai vilktu līniju. Turiet, lai atzīmētu, ka tās nav."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__PEARL
+  desc: help: how to play
+  user: pearl
+  <source>
+    *: none
+    touchscreen: "Drag along the squares to draw the loop, and again to remove it. Hold an edge to mark that no line crosses it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Velciet pa rūtiņām, lai zīmētu cilpu, un vēlreiz, lai noņemtu. Turiet malu, lai atzīmētu, ka līnija to nešķērso."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__PEGS
+  desc: help: how to play
+  user: pegs
+  <source>
+    *: none
+    touchscreen: "Drag a peg over its neighbour into a hole."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Velciet tapiņu pāri kaimiņam uz caurumu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__RANGE
+  desc: help: how to play
+  user: range
+  <source>
+    *: none
+    touchscreen: "Tap a square for black, again for a dot. Hold for a dot at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai melnai, vēlreiz punktam. Turiet, lai uzreiz liktu punktu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__RECTANGLES
+  desc: help: how to play
+  user: rect
+  <source>
+    *: none
+    touchscreen: "Drag from corner to corner to draw a rectangle; tap an edge to draw or remove it. Hold and drag to erase."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Velciet no stūra uz stūri, lai zīmētu taisnstūri; pieskarieties malai, lai to vilktu vai noņemtu. Turiet un velciet, lai dzēstu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SAME_GAME
+  desc: help: how to play
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Tap a group to select it, and again to remove it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties grupai, lai to atlasītu, un vēlreiz, lai noņemtu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SIGNPOST
+  desc: help: how to play
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Drag from a square to the one that comes next. Hold and drag to the one before. Drag off the grid to undo a link."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Velciet no rūtiņas uz nākamo. Turiet un velciet uz iepriekšējo. Velciet ārā no režģa, lai atsauktu saiti."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SINGLES
+  desc: help: how to play
+  user: singles
+  <source>
+    *: none
+    touchscreen: "Tap a number to black it out. Hold it to circle one that stays."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties skaitlim, lai to aizkrāsotu. Turiet, lai apvilktu to, kas paliek."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SLANT
+  desc: help: how to play. The lines go across a square from corner to corner
+  user: slant
+  <source>
+    *: none
+    touchscreen: "Tap a square to turn its line. Hold it for the other line first."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai, lai pagrieztu tās līniju. Turiet, lai vispirms būtu otra."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SLIDE
+  desc: help: how to play
+  user: slide
+  <source>
+    *: none
+    touchscreen: "Drag the blocks."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Velciet klucīšus."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SOKOBAN
+  desc: help: how to play. The player: the figure on the board
+  user: sokoban
+  <source>
+    *: none
+    touchscreen: "Tap on the side of the player to go or push to."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties spēlētāja pusē, uz kuru iet vai stumt."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__TENTS
+  desc: help: how to play
+  user: tents
+  <source>
+    *: none
+    touchscreen: "Tap a square for a tent, again for none. Drag along a row to mark all of it. Tap a number to mark it done."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai, lai liktu telti, vēlreiz, lai noņemtu. Velciet pa rindu, lai atzīmētu visu. Pieskarieties skaitlim, lai atzīmētu kā gatavu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__TOWERS
+  desc: help: how to play.
+  user: towers
+  <source>
+    *: none
+    touchscreen: "Tap a square, then a number. For pencil marks hold the square, or turn on the pencil. Tap a clue to mark it done."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai, tad skaitlim. Zīmuļa atzīmēm turiet rūtiņu vai ieslēdziet zīmuli. Pieskarieties norādei, lai atzīmētu kā gatavu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__TRACKS
+  desc: help: how to play
+  user: tracks
+  <source>
+    *: none
+    touchscreen: "Tap a square or an edge for a track, or drag along the way it goes. Hold to mark that there is none."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai vai malai sliedēm, vai velciet pa to ceļu. Turiet, lai atzīmētu, ka to nav."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__TWIDDLE
+  desc: help: how to play
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "Tap the middle of a block to turn it left. Hold it to turn it right."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties bloka vidum, lai pagrieztu pa kreisi. Turiet, lai pagrieztu pa labi."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__UNDEAD
+  desc: help: how to play. G, V and Z are keys on the screen and stay
+  user: undead
+  <source>
+    *: none
+    touchscreen: "Tap a square, then G for a ghost, V for a vampire or Z for a zombie. Hold the square for pencil marks. Tap a clue to mark it done."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai, tad G spokam, V vampīram vai Z zombijam. Turiet rūtiņu zīmuļa atzīmēm. Pieskarieties norādei, lai atzīmētu kā gatavu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__UNEQUAL
+  desc: help: how to play. A sign: "greater than" between two squares
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Tap a square, then a number. For pencil marks hold the square, or turn on the pencil. Tap a sign to mark it done."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai, tad skaitlim. Zīmuļa atzīmēm turiet rūtiņu vai ieslēdziet zīmuli. Pieskarieties zīmei, lai atzīmētu kā gatavu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__BLACK_WHITE
+  desc: help: how to play
+  user: unruly
+  <source>
+    *: none
+    touchscreen: "Tap a square for black, again for white. Hold for white at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pieskarieties rūtiņai melnai, vēlreiz baltai. Turiet, lai uzreiz būtu balta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__UNTANGLE
+  desc: help: how to play
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Drag the points until no lines cross."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Velciet punktus, līdz neviena līnija nekrustojas."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__BLACKBOX
+  desc: what the puzzle is about, first line of the help
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "Find the hidden balls in the box by bouncing laser beams off them."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atrodiet kastē paslēptās bumbas, atstarojot no tām lāzera starus."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__BRIDGES
+  desc: what the puzzle is about
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "Connect all the islands with a network of bridges."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Savienojiet visas salas ar tiltu tīklu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__CUBE
+  desc: what the puzzle is about
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Pick up all the blue squares by rolling the cube over them."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Savāciet visas zilās rūtiņas, veļot tām pāri kubu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__DOMINOSA
+  desc: what the puzzle is about
+  user: dominosa
+  <source>
+    *: none
+    touchscreen: "Tile the rectangle with a full set of dominoes."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Noklājiet taisnstūri ar pilnu domino komplektu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__FIFTEEN
+  desc: what the puzzle is about
+  user: fifteen
+  <source>
+    *: none
+    touchscreen: "Slide the tiles around to arrange them into order."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Bīdiet flīzes, līdz tās ir pareizā secībā."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__FILLING
+  desc: what the puzzle is about
+  user: filling
+  <source>
+    *: none
+    touchscreen: "Mark every square with the area of its containing region."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ierakstiet katrā rūtiņā tās apgabala laukumu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__FLIP
+  desc: what the puzzle is about
+  user: flip
+  <source>
+    *: none
+    touchscreen: "Flip groups of squares to light them all up at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Apgrieziet rūtiņu grupas, lai visas iedegtos reizē."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__FLOOD
+  desc: what the puzzle is about
+  user: flood
+  <source>
+    *: none
+    touchscreen: "Turn the grid the same colour in as few flood fills as possible."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Padariet režģi vienkrāsainu ar iespējami maz aizliešanas gājieniem."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__GALAXIES
+  desc: what the puzzle is about
+  user: galaxies
+  <source>
+    *: none
+    touchscreen: "Divide the grid into rotationally symmetric regions each centred on a dot."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sadaliet režģi rotācijas simetriskos apgabalos ar punktu centrā."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__GROUP
+  desc: what the puzzle is about. A Cayley table: the multiplication table of a mathematical group
+  user: group
+  <source>
+    *: none
+    touchscreen: "Complete the unfinished Cayley table of a group."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aizpildiet nepabeigtu grupas Keilija tabulu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__GUESS
+  desc: what the puzzle is about
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Guess the hidden combination of colours."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Uzminiet paslēpto krāsu kombināciju."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__INERTIA
+  desc: what the puzzle is about
+  user: inertia
+  <source>
+    *: none
+    touchscreen: "Collect all the gems without running into any of the mines."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Savāciet visus dārgakmeņus, neuzskrienot mīnām."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__KEEN
+  desc: what the puzzle is about. Latin square: each number once in every row and column
+  user: keen
+  <source>
+    *: none
+    touchscreen: "Complete the latin square in accordance with the arithmetic clues."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aizpildiet latīņu kvadrātu pēc aritmētiskajām norādēm."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__LIGHTUP
+  desc: what the puzzle is about
+  user: lightup
+  <source>
+    *: none
+    touchscreen: "Place bulbs to light up all the squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Izvietojiet spuldzes, lai apgaismotu visas rūtiņas."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__LOOPY
+  desc: what the puzzle is about
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Draw a single closed loop, given clues about number of adjacent edges."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Novelciet vienu noslēgtu cilpu pēc norādēm par blakus malu skaitu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__MAGNETS
+  desc: what the puzzle is about
+  user: magnets
+  <source>
+    *: none
+    touchscreen: "Place magnets to satisfy the clues and avoid like poles touching."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Izvietojiet magnētus pēc norādēm, lai vienādi poli nesaskartos."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__MAP
+  desc: what the puzzle is about
+  user: map
+  <source>
+    *: none
+    touchscreen: "Colour the map so that adjacent regions are never the same colour."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Izkrāsojiet karti tā, lai blakus apgabali nebūtu vienā krāsā."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__MINES
+  desc: what the puzzle is about
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Find all the mines without treading on any of them."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atrodiet visas mīnas, neuzkāpjot nevienai."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__MOSAIC
+  desc: what the puzzle is about
+  user: mosaic
+  <source>
+    *: none
+    touchscreen: "Fill in the grid given clues about number of nearby black squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aizpildiet režģi pēc norādēm par tuvumā esošo melno rūtiņu skaitu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__NET
+  desc: what the puzzle is about
+  user: net
+  <source>
+    *: none
+    touchscreen: "Rotate each tile to reassemble the network."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pagrieziet katru flīzi, lai atjaunotu tīklu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__NETSLIDE
+  desc: what the puzzle is about
+  user: netslide
+  <source>
+    *: none
+    touchscreen: "Slide a row at a time to reassemble the network."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Bīdiet pa rindai, lai atjaunotu tīklu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__PALISADE
+  desc: what the puzzle is about
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Divide the grid into equal-sized areas in accordance with the clues."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sadaliet režģi vienāda lieluma apgabalos pēc norādēm."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__PATTERN
+  desc: what the puzzle is about
+  user: pattern
+  <source>
+    *: none
+    touchscreen: "Fill in the pattern in the grid, given only the lengths of runs of black squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atklājiet rakstu režģī, zinot tikai melno rūtiņu virkņu garumus."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__PEARL
+  desc: what the puzzle is about
+  user: pearl
+  <source>
+    *: none
+    touchscreen: "Draw a single closed loop, given clues about corner and straight squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Novelciet vienu noslēgtu cilpu pēc norādēm par stūra un taisnām rūtiņām."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__PEGS
+  desc: what the puzzle is about
+  user: pegs
+  <source>
+    *: none
+    touchscreen: "Jump pegs over each other to remove all but one."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Lēciet ar tapiņām citai pār citu, līdz paliek viena."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__RANGE
+  desc: what the puzzle is about
+  user: range
+  <source>
+    *: none
+    touchscreen: "Place black squares to limit the visible distance from each numbered cell."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Lieciet melnas rūtiņas, lai ierobežotu redzamo attālumu no katras numurētās rūtiņas."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__RECT
+  desc: what the puzzle is about
+  user: rect
+  <source>
+    *: none
+    touchscreen: "Divide the grid into rectangles with areas equal to the numbers."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sadaliet režģi taisnstūros, kuru laukumi atbilst skaitļiem."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SAMEGAME
+  desc: what the puzzle is about
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Clear the grid by removing touching groups of the same colour squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Iztīriet režģi, noņemot vienkrāsainu blakus rūtiņu grupas."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SIGNPOST
+  desc: what the puzzle is about
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Connect the squares into a path following the arrows."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Savienojiet rūtiņas ceļā pēc bultiņām."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SINGLES
+  desc: what the puzzle is about
+  user: singles
+  <source>
+    *: none
+    touchscreen: "Black out the right set of duplicate numbers."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aizkrāsojiet pareizos atkārtotos skaitļus."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SIXTEEN
+  desc: what the puzzle is about
+  user: sixteen
+  <source>
+    *: none
+    touchscreen: "Slide a row at a time to arrange the tiles into order."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Bīdiet pa rindai, lai sakārtotu flīzes."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SLANT
+  desc: what the puzzle is about
+  user: slant
+  <source>
+    *: none
+    touchscreen: "Draw a maze of slanting lines that matches the clues."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Zīmējiet slīpu līniju labirintu atbilstoši norādēm."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SLIDE
+  desc: what the puzzle is about
+  user: slide
+  <source>
+    *: none
+    touchscreen: "Slide the blocks to let the key block out."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Bīdiet klucīšus, lai izlaistu atslēgas klucīti."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SOKOBAN
+  desc: what the puzzle is about
+  user: sokoban
+  <source>
+    *: none
+    touchscreen: "Push all the barrels into the target squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sastumiet visas mucas mērķa rūtiņās."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SOLO
+  desc: what the puzzle is about: Sudoku
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Fill in the grid so that each row, column and square block contains one of every digit."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aizpildiet režģi tā, lai katrā rindā, kolonnā un kvadrātā būtu katrs cipars pa reizei."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__TENTS
+  desc: what the puzzle is about
+  user: tents
+  <source>
+    *: none
+    touchscreen: "Place a tent next to each tree."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Novietojiet telti blakus katram kokam."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__TOWERS
+  desc: what the puzzle is about
+  user: towers
+  <source>
+    *: none
+    touchscreen: "Complete the latin square of towers in accordance with the clues."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aizpildiet torņu latīņu kvadrātu pēc norādēm."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__TRACKS
+  desc: what the puzzle is about
+  user: tracks
+  <source>
+    *: none
+    touchscreen: "Fill in the railway track according to the clues."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Izbūvējiet dzelzceļu pēc norādēm."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__TWIDDLE
+  desc: what the puzzle is about
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "Rotate the tiles around themselves to arrange them into order."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Grieziet flīzes ap to asi, lai tās sakārtotu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__UNDEAD
+  desc: what the puzzle is about
+  user: undead
+  <source>
+    *: none
+    touchscreen: "Place ghosts, vampires and zombies so that the right numbers of them can be seen in mirrors."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Izvietojiet spokus, vampīrus un zombijus tā, lai spoguļos būtu redzams pareizais skaits."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__UNEQUAL
+  desc: what the puzzle is about
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Complete the latin square in accordance with the > signs."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aizpildiet latīņu kvadrātu atbilstoši > zīmēm."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__UNRULY
+  desc: what the puzzle is about
+  user: unruly
+  <source>
+    *: none
+    touchscreen: "Fill in the black and white grid to avoid runs of three."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aizpildiet melnbalto režģi, izvairoties no trim pēc kārtas."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__UNTANGLE
+  desc: what the puzzle is about
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Reposition the points so that the lines do not cross."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pārvietojiet punktus, lai līnijas nekrustotos."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TRIVIAL
+  desc: a puzzle's difficulty, in a list
+  user: dominosa,group,guess,solo,unequal,unruly
+  <source>
+    *: none
+    touchscreen: "Trivial"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Triviāls"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_EASY
+  desc: a puzzle's difficulty, in a list
+  user: bridges,flood,keen,lightup,loopy,magnets,map,pearl,singles,slant,tents,towers,tracks,undead,unequal,unruly
+  <source>
+    *: none
+    touchscreen: "Easy"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Viegls"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BASIC
+  desc: a puzzle's difficulty, in a list
+  user: dominosa,solo
+  <source>
+    *: none
+    touchscreen: "Basic"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pamata"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NORMAL
+  desc: a puzzle's difficulty, in a list
+  user: galaxies,group,keen,loopy,map,undead,unruly
+  <source>
+    *: none
+    touchscreen: "Normal"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Normāls"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MEDIUM
+  desc: a puzzle's difficulty, in a list
+  user: bridges,flood
+  <source>
+    *: none
+    touchscreen: "Medium"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Vidējs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_INTERMEDIATE
+  desc: a puzzle's difficulty, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Intermediate"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Starpposma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TRICKY
+  desc: a puzzle's difficulty, in a list
+  user: lightup,loopy,magnets,pearl,singles,tents,tracks,undead,unequal
+  <source>
+    *: none
+    touchscreen: "Tricky"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Viltīgs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ADVANCED
+  desc: a puzzle's difficulty, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Advanced"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sarežģīts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_HARD
+  desc: a puzzle's difficulty, in a list
+  user: bridges,dominosa,flood,group,keen,lightup,loopy,map,slant,towers,tracks
+  <source>
+    *: none
+    touchscreen: "Hard"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Grūts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_EXTREME
+  desc: a puzzle's difficulty, in a list
+  user: dominosa,group,keen,solo,towers,unequal
+  <source>
+    *: none
+    touchscreen: "Extreme"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ekstrēms"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNREASONABLE
+  desc: a puzzle's difficulty, in a list
+  user: galaxies,group,keen,map,solo,towers
+  <source>
+    *: none
+    touchscreen: "Unreasonable"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pārmērīgs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_RECURSIVE
+  desc: a puzzle's difficulty, in a list
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Recursive"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rekursīvs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WIDTH
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: blackbox,bridges,cube,fifteen,filling,flip,flood,galaxies,inertia,lightup,loopy,magnets,map,mines,mosaic,net,netslide,palisade,pattern,pearl,pegs,range,rect,samegame,signpost,singles,sixteen,slant,slide,sokoban,tents,tracks,twiddle,undead,unruly
+  <source>
+    *: none
+    touchscreen: "Width"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Platums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_HEIGHT
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: blackbox,bridges,cube,fifteen,filling,flip,flood,galaxies,inertia,lightup,loopy,magnets,map,mines,mosaic,net,netslide,palisade,pattern,pearl,pegs,range,rect,samegame,signpost,singles,sixteen,slant,slide,sokoban,tents,tracks,twiddle,undead,unruly
+  <source>
+    *: none
+    touchscreen: "Height"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Augstums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WIDTH_TOP
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Width / top"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Platums / augša"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_HEIGHT_BOTTOM
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Height / bottom"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Augstums / apakša"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GRID_SIZE
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: group,keen,towers
+  <source>
+    *: none
+    touchscreen: "Grid size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Režģa izmērs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SIZE_S_S
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Size (s*s)"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Izmērs (s*s)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SIZE
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: mosaic,unequal
+  <source>
+    *: none
+    touchscreen: "Size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Izmērs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DIFFICULTY
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: bridges,dominosa,galaxies,group,keen,lightup,loopy,magnets,map,pearl,singles,slant,solo,tents,towers,tracks,undead,unequal,unruly
+  <source>
+    *: none
+    touchscreen: "Difficulty"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Grūtība"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SYMMETRY
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: lightup,solo
+  <source>
+    *: none
+    touchscreen: "Symmetry"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Simetrija"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NUMBER_OF_SHUFFLING_MOVES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: netslide,sixteen,twiddle
+  <source>
+    *: none
+    touchscreen: "Number of shuffling moves"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Jaukšanas gājienu skaits"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WALLS_WRAP_AROUND
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: net,netslide
+  <source>
+    *: none
+    touchscreen: "Walls wrap around"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sienas pāriet pāri malām"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BARRIER_PROBABILITY
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: net,netslide
+  <source>
+    *: none
+    touchscreen: "Barrier probability"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Šķēršļu varbūtība"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ENSURE_UNIQUE_SOLUTION
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: net,rect
+  <source>
+    *: none
+    touchscreen: "Ensure unique solution"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tikai viens atrisinājums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ENSURE_SOLUBILITY
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: mines,samegame
+  <source>
+    *: none
+    touchscreen: "Ensure solubility"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nodrošināt atrisināmību"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNIQUE_ROWS_AND_COLUMNS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: unruly
+  <source>
+    *: none
+    touchscreen: "Unique rows and columns"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Unikālas rindas un kolonnas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TYPE_OF_SOLID
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Type of solid"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ķermeņa veids"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_STRIP_CLUES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: magnets
+  <source>
+    *: none
+    touchscreen: "Strip clues"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Samazināt norādes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_START_AND_END_IN_CORNERS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Start and end in corners"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sākums un beigas stūros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SHAPE_TYPE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: flip
+  <source>
+    *: none
+    touchscreen: "Shape type"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Formas veids"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SCORING_SYSTEM
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Scoring system"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Punktu sistēma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ROWS_OF_SUB_BLOCKS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Rows of sub-blocks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Apakšbloku rindas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_COLUMNS_OF_SUB_BLOCKS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Columns of sub-blocks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Apakšbloku kolonnas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ROTATING_BLOCK_SIZE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "Rotating block size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rotējošā bloka izmērs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_REGIONS_SETTING
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: map
+  <source>
+    *: none
+    touchscreen: "Regions"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Apgabali"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_REGION_SIZE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Region size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Apgabala izmērs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_PEGS_PER_GUESS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Pegs per guess"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tapiņas minējumā"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ORIENTATION_MATTERS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "Orientation matters"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Virziens ir svarīgs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ONE_NUMBER_PER_ROW
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "One number per row"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Viens skaitlis rindā"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NUMBER_OF_POINTS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Number of points"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Punktu skaits"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NO_OF_COLOURS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "No. of colours"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Krāsu skaits"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NO_OF_BALLS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "No. of balls"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Bumbu skaits"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_COLOURS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: flood,guess
+  <source>
+    *: none
+    touchscreen: "Colours"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Krāsas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GUESSES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Guesses"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Minējumi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MINES_SETTING
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Mines"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mīnas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MULTIPLICATION_ONLY
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: keen
+  <source>
+    *: none
+    touchscreen: "Multiplication only"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tikai reizināšana"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MODE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Mode"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Režīms"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MAXIMUM_NUMBER_ON_DOMINOES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: dominosa
+  <source>
+    *: none
+    touchscreen: "Maximum number on dominoes"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Lielākais skaitlis uz domino"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MAX_BRIDGES_PER_DIRECTION
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "Max. bridges per direction"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Maks. tilti vienā virzienā"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_KILLER_DIGIT_SUMS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Killer (digit sums)"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Killer (ciparu summas)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_JIGSAW_IRREGULARLY_SHAPED_SUB_BLOCKS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Jigsaw (irregularly shaped sub-blocks)"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Jigsaw (neregulāri apakšbloki)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GRID_TYPE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Grid type"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Režģa veids"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_EXTRA_MOVES_PERMITTED
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: flood
+  <source>
+    *: none
+    touchscreen: "Extra moves permitted"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atļautie liekie gājieni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_EXPANSION_FACTOR
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: bridges,rect
+  <source>
+    *: none
+    touchscreen: "Expansion factor"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Paplašinājuma koeficients"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DISALLOW_CONSECUTIVE_1_CLUES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: tracks
+  <source>
+    *: none
+    touchscreen: "Disallow consecutive 1 clues"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aizliegt secīgas norādes 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BOARD_TYPE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: pegs
+  <source>
+    *: none
+    touchscreen: "Board type"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Laukuma veids"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ALLOW_UNSOLUBLE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: pearl
+  <source>
+    *: none
+    touchscreen: "Allow unsoluble"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atļaut neatrisināmas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ALLOW_LOOPS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "Allow loops"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atļaut cilpas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ALLOW_DUPLICATES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Allow duplicates"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atļaut dublikātus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ALLOW_BLANKS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Allow blanks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atļaut tukšos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AGGRESSIVE_GENERATION_LONGER
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: mosaic
+  <source>
+    *: none
+    touchscreen: "Aggressive generation (longer)"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Agresīva ģenerēšana (ilgāk)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AGE_OF_ISLAND_SQUARES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "age of island squares"
+  </source>
+  <dest>
+    *: none
+    touchscreen: " salu rūtiņu īpatsvars"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AGE_OF_BLACK_SQUARES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: lightup
+  <source>
+    *: none
+    touchscreen: "age of black squares"
+  </source>
+  <dest>
+    *: none
+    touchscreen: " melno rūtiņu īpatsvars"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_PUZZLE_APPEARANCE
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: pearl,towers
+  <source>
+    *: none
+    touchscreen: "Puzzle appearance"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mīklas izskats"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MOUSE_BUTTON_ORDER
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: range,slant
+  <source>
+    *: none
+    touchscreen: "Mouse button order"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Peles pogu secība"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_VICTORY_ROTATION_EFFECT
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Victory rotation effect"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Uzvaras rotācijas efekts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_VICTORY_FLASH_EFFECT
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Victory flash effect"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Uzvaras zibšņa efekts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SNAP_POINTS_TO_A_GRID
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Snap points to a grid"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Piesaistīt punktus režģim"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SHOW_POSSIBLE_BRIDGE_LOCATIONS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "Show possible bridge locations"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rādīt iespējamās tiltu vietas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SHOW_NUMBERS_ON_BLACK_SQUARES
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: singles
+  <source>
+    *: none
+    touchscreen: "Show numbers on black squares"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rādīt skaitļus melnajās rūtiņās"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SHOW_EDGES_THAT_CROSS_ANOTHER_EDGE
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Show edges that cross another edge"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rādīt malas, kas krusto citas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SENSE_OF_ARROW_KEYS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: fifteen
+  <source>
+    *: none
+    touchscreen: "Sense of arrow keys"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Bultiņu taustiņu virziens"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NUMBER_REGIONS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Number regions"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Numurēt apgabalus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MONSTER_REPRESENTATION
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: undead
+  <source>
+    *: none
+    touchscreen: "Monster representation"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Briesmoņu attēlojums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_LABEL_COLOURS_WITH_NUMBERS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Label colours with numbers"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Numurēt krāsas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_FADE_GROUNDED_COMPONENTS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: slant
+  <source>
+    *: none
+    touchscreen: "Fade grounded components"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Izbalināt iezemētās daļas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DRAW_NON_LIGHT_MARKS_EVEN_WHEN_LIT
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: lightup
+  <source>
+    *: none
+    touchscreen: "Draw non-light marks even when lit"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rādīt atzīmes arī apgaismotās"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DRAW_EXCLUDED_GRID_LINES_FAINTLY
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Draw excluded grid lines faintly"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rādīt izslēgtās līnijas blāvi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DISPLAY_STYLE_FOR_VERTICES
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Display style for vertices"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Virsotņu attēlošanas stils"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DISPLAY_STYLE_FOR_STIPPLE_MARKS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Display style for stipple marks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Punktējuma attēlošanas stils"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CURSOR_MODE
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Cursor mode"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Kursora režīms"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AUTO_FOLLOW_UNIQUE_PATHS_OF_EDGES
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Auto-follow unique paths of edges"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Automātiski sekot vienīgajam ceļam"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AUTOMATICALLY_CLEAR_EDGES_IN_COMPLETED_REGIO
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Automatically clear edges in completed regions"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Automātiski notīrīt malas gatavos apgabalos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_KEEP_MOUSE_HIGHLIGHT_AFTER_CHANGING_A_PENCIL
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: group,keen,solo,towers,undead,unequal
+  <source>
+    *: none
+    touchscreen: "Keep mouse highlight after changing a pencil mark"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Paturēt peles iezīmi pēc zīmuļa atzīmes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NONE
+  desc: a choice of such a setting, in a list
+  user: lightup,solo
+  <source>
+    *: none
+    touchscreen: "None"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nav"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_RANDOM
+  desc: a choice of such a setting, in a list
+  user: flip,pegs
+  <source>
+    *: none
+    touchscreen: "Random"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nejauši"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CROSSES
+  desc: a choice of such a setting, in a list
+  user: flip
+  <source>
+    *: none
+    touchscreen: "Crosses"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Krustiņi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CROSS
+  desc: a choice of such a setting, in a list
+  user: pegs
+  <source>
+    *: none
+    touchscreen: "Cross"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Krusts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_OCTAGON
+  desc: a choice of such a setting, in a list
+  user: pegs
+  <source>
+    *: none
+    touchscreen: "Octagon"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Astoņstūris"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SMALL
+  desc: a choice of such a setting, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Small"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mazs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_LARGE
+  desc: a choice of such a setting, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Large"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Liels"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CIRCLES
+  desc: a choice of such a setting, in a list
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Circles"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Apļi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NUMBERS
+  desc: a choice of such a setting, in a list
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Numbers"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Skaitļi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_PICTURES
+  desc: a choice of such a setting, in a list
+  user: undead
+  <source>
+    *: none
+    touchscreen: "Pictures"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Attēli"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_LETTERS
+  desc: a choice of such a setting, in a list
+  user: undead
+  <source>
+    *: none
+    touchscreen: "Letters"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Burti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_HALF_GRID
+  desc: a choice of such a setting, in a list
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Half-grid"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pusrežģis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_FULL_GRID
+  desc: a choice of such a setting, in a list
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Full-grid"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pilns režģis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TRADITIONAL
+  desc: a choice of such a setting, in a list
+  user: pearl
+  <source>
+    *: none
+    touchscreen: "Traditional"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tradicionāls"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_LOOPY_STYLE
+  desc: a choice of such a setting, in a list
+  user: pearl
+  <source>
+    *: none
+    touchscreen: "Loopy-style"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Loopy stilā"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNEQUAL
+  desc: a choice of such a setting, in a list
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Unequal"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nevienādi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ADJACENT
+  desc: a choice of such a setting, in a list
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Adjacent"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Blakus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TETRAHEDRON
+  desc: a choice of such a setting, in a list
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Tetrahedron"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tetraedrs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CUBE
+  desc: a choice of such a setting, in a list
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Cube"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Kubs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_OCTAHEDRON
+  desc: a choice of such a setting, in a list
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Octahedron"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Oktaedrs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ICOSAHEDRON
+  desc: a choice of such a setting, in a list
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Icosahedron"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ikosaedrs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MOVE_THE_TILE
+  desc: a choice of such a setting, in a list
+  user: fifteen
+  <source>
+    *: none
+    touchscreen: "Move the tile"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pārvietot flīzi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MOVE_THE_GAP
+  desc: a choice of such a setting, in a list
+  user: fifteen
+  <source>
+    *: none
+    touchscreen: "Move the gap"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pārvietot tukšumu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BASED_ON_GRID_ONLY
+  desc: a choice of such a setting, in a list
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Based on grid only"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tikai pēc režģa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BASED_ON_GRID_AND_GAME_STATE
+  desc: a choice of such a setting, in a list
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Based on grid and game state"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pēc režģa un spēles stāvokļa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNIDIRECTIONAL
+  desc: a choice of such a setting, in a list
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Unidirectional"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Vienvirziena"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MESHING_GEARS
+  desc: a choice of such a setting, in a list
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Meshing gears"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Zobrati sazobē"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CYCLIC
+  desc: a choice of such a setting, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Cyclic"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Cikliski"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_EACH_TO_WHITE
+  desc: a choice of such a setting, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Each to white"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Katru uz baltu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ALL_TO_WHITE
+  desc: a choice of such a setting, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "All to white"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Visus uz baltu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_2_WAY_ROTATION
+  desc: a choice of such a setting, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "2-way rotation"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "2 virzienu rotācija"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_4_WAY_ROTATION
+  desc: a choice of such a setting, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "4-way rotation"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "4 virzienu rotācija"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_2_WAY_MIRROR
+  desc: a choice of such a setting, in a list
+  user: lightup,solo
+  <source>
+    *: none
+    touchscreen: "2-way mirror"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "2 virzienu spogulis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_2_WAY_DIAGONAL_MIRROR
+  desc: a choice of such a setting, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "2-way diagonal mirror"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "2 virzienu diagonāls spogulis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_4_WAY_MIRROR
+  desc: a choice of such a setting, in a list
+  user: lightup,solo
+  <source>
+    *: none
+    touchscreen: "4-way mirror"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "4 virzienu spogulis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_4_WAY_DIAGONAL_MIRROR
+  desc: a choice of such a setting, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "4-way diagonal mirror"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "4 virzienu diagonāls spogulis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_8_WAY_MIRROR
+  desc: a choice of such a setting, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "8-way mirror"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "8 virzienu spogulis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BALLS
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "balls"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "bumbas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MINES
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: mines
+  <source>
+    *: none
+    touchscreen: "mines"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "mīnas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_REGIONS_OF_SIZE
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "regions of size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "apgabali ar izmēru"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_REGIONS
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: map,palisade,signpost
+  <source>
+    *: none
+    touchscreen: "regions"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "apgabali"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_POINTS
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: rect,slant,untangle
+  <source>
+    *: none
+    touchscreen: "points"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "punkti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WRAPPING
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: net
+  <source>
+    *: none
+    touchscreen: "wrapping"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "caurejošs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ROWS_ONLY
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "rows only"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "tikai rindas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ORIENTABLE
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "orientable"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "orientējams"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ROTATING
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "rotating"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "rotējošs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BLOCKS
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: keen,solo,twiddle
+  <source>
+    *: none
+    touchscreen: "blocks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "klucīši"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_FREE_ENDS
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "free ends"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "brīvi gali"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MORE
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: inertia,loopy,slide,sokoban
+  <source>
+    *: none
+    touchscreen: "More"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Vairāk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MOVES_SINCE_AUTO_SOLVE
+  desc: the line below a puzzle; a number stands after it
+  user: fifteen,netslide,sixteen,twiddle
+  <source>
+    *: none
+    touchscreen: "Moves since auto-solve"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Gājieni kopš risinājuma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MOVES
+  desc: the line below a puzzle; a number stands after it
+  user: fifteen,netslide,sixteen,twiddle
+  <source>
+    *: none
+    touchscreen: "Moves"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Gājieni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TARGET
+  desc: the line below a puzzle; a number stands after it
+  user: inertia,keen,magnets,netslide,sixteen,slide,tracks,twiddle
+  <source>
+    *: none
+    touchscreen: "target"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "mērķis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ACTIVE
+  desc: the line below a puzzle; a number stands after it
+  user: net,netslide
+  <source>
+    *: none
+    touchscreen: "Active"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aktīvi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MARKED
+  desc: the line below a puzzle; a number stands after it
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Marked"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atzīmēti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BALLS_MARKED
+  desc: the line below a puzzle; a number stands after it
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "Balls marked"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atzīmētas bumbas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GEMS
+  desc: the line below a puzzle; a number stands after it
+  user: inertia
+  <source>
+    *: none
+    touchscreen: "Gems"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Dārgakmeņi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DEATHS
+  desc: the line below a puzzle; a number stands after it
+  user: inertia,mines
+  <source>
+    *: none
+    touchscreen: "Deaths"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nāves"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SCORE
+  desc: the line below a puzzle; a number stands after it
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Score"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Punkti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SELECTED
+  desc: the line below a puzzle; a number stands after it
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Selected"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atlasīti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CLUES_LEFT
+  desc: the line below a puzzle; a number stands after it
+  user: mosaic
+  <source>
+    *: none
+    touchscreen: "Clues left"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atlikušas norādes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_PUZZLE_IS
+  desc: the line below a puzzle; a number stands after it
+  user: dominosa,flood,galaxies,group,keen,loopy,magnets,map,pearl,signpost,singles,slant,slide,tents,towers,tracks,undead,unruly
+  <source>
+    *: none
+    touchscreen: "Puzzle is"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mīkla ir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_COMPLETED
+  desc: the line below a puzzle when it is over
+  user: cube,fifteen,flip,flood,inertia,mines,mosaic,net,netslide,rect,sixteen,slide,twiddle
+  <source>
+    *: none
+    touchscreen: "COMPLETED"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "PABEIGTA"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_COMPLETE
+  desc: the line below a puzzle when it is over
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "COMPLETE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "PABEIGTA"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CORRECT
+  desc: the line below a puzzle when it is over
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "CORRECT"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "PAREIZI"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DEAD
+  desc: the line below a puzzle when it is over
+  user: inertia,mines
+  <source>
+    *: none
+    touchscreen: "DEAD"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "BOJĀ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AUTO_SOLVED
+  desc: the line below a puzzle when it is over
+  user: flip,flood,inertia,mines,net,rect,slide
+  <source>
+    *: none
+    touchscreen: "Auto-solved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atrisināts automātiski"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AUTO_SOLVED_TOO
+  desc: the line below a puzzle when it is over
+  user: mosaic
+  <source>
+    *: none
+    touchscreen: "Auto solved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atrisināts automātiski"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AUTO_SOLVER_USED
+  desc: the line below a puzzle when it is over
+  user: flip,flood,inertia,slide
+  <source>
+    *: none
+    touchscreen: "Auto-solver used"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Lietots risinātājs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CANNOT_MOVE
+  desc: the line below a puzzle when it is over
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Cannot move"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nevar pārvietot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SAFE_SQUARE_REMAINS
+  desc: the line below a puzzle, after a number
+  user: mines
+  <source>
+    *: none
+    touchscreen: "safe square remains"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "droša rūtiņa palikusi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SAFE_SQUARES_REMAIN
+  desc: the line below a puzzle, after a number
+  user: mines
+  <source>
+    *: none
+    touchscreen: "safe squares remain"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "drošas rūtiņas palikušas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WRONG_AND
+  desc: the line below a puzzle, after a number
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "wrong and"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "nepareizi un"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MISSED_BALLS
+  desc: the line below a puzzle, after a number
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "missed balls"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "neatrastas bumbas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TOO_MANY_BALLS_MARKED
+  desc: the line below a puzzle, after a number
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "too many balls marked"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "atzīmēts pārāk daudz bumbu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ERRORS
+  desc: the line below a puzzle, after a number
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "errors"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "kļūdas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ERROR
+  desc: the line below a puzzle, after a number
+  user: blackbox,mosaic,slant,tracks,unequal,untangle
+  <source>
+    *: none
+    touchscreen: "error"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "kļūda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WRONG_GUESS_AGAIN
+  desc: the line below a puzzle
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "Wrong! Guess again"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nepareizi! Miniet vēlreiz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CLICK_BUTTON_TO_VERIFY_GUESSES
+  desc: the line below a puzzle
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "Click button to verify guesses"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nospiediet pogu, lai pārbaudītu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NO_SOLUTION_EXISTS_FOR_THIS_PUZZLE
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: group,keen,net,solo,towers
+  <source>
+    *: none
+    touchscreen: "No solution exists for this puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Šai mīklai nav atrisinājuma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MULTIPLE_SOLUTIONS_EXIST_FOR_THIS_PUZZLE
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: group,keen,solo,towers
+  <source>
+    *: none
+    touchscreen: "Multiple solutions exist for this puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Šai mīklai ir vairāki atrisinājumi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNABLE_TO_FIND_A_UNIQUE_SOLUTION_FOR_THIS_PU
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: map,slant,tents
+  <source>
+    *: none
+    touchscreen: "Unable to find a unique solution for this puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Neizdevās atrast vienīgo atrisinājumu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SOLUTION_NOT_KNOWN_FOR_THIS_PUZZLE
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: netslide,untangle
+  <source>
+    *: none
+    touchscreen: "Solution not known for this puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Šīs mīklas atrisinājums nav zināms"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNABLE_TO_FIND_SOLUTION
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: pearl,tracks
+  <source>
+    *: none
+    touchscreen: "Unable to find solution"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Neizdevās atrast atrisinājumu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_PUZZLE_IS_ALREADY_SOLVED
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: flood,slide
+  <source>
+    *: none
+    touchscreen: "Puzzle is already solved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mīkla jau ir atrisināta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GAME_IS_ALREADY_SOLVED
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: inertia
+  <source>
+    *: none
+    touchscreen: "Game is already solved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Spēle jau ir atrisināta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GAME_HAS_NOT_BEEN_STARTED_YET
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Game has not been started yet"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Spēle vēl nav sākta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BOTH_TOO_SMALL
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: blackbox,fifteen,inertia,sixteen,slant
+  <source>
+    *: none
+    touchscreen: "Width and height must both be at least two"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Platumam un augstumam jābūt vismaz divi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WIDTH_TOO_SMALL
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: filling,palisade,signpost
+  <source>
+    *: none
+    touchscreen: "Width must be at least one"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Platumam jābūt vismaz viens"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_HEIGHT_TOO_SMALL
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: filling,palisade,signpost
+  <source>
+    *: none
+    touchscreen: "Height must be at least one"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Augstumam jābūt vismaz viens"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TOO_MANY_MINES_FOR_GRID_SIZE
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Too many mines for grid size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pārāk daudz mīnu šādam režģim"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

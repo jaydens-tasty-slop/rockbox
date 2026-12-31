@@ -1,4 +1,7 @@
 gotchi.c
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+gotchi_touch.c
+#endif
 gotchi_view.c
 tama/cpu.c
 tama/hw.c

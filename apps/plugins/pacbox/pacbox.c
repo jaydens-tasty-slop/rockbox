@@ -34,7 +34,18 @@
 #include "lib/configfile.h"
 #include "lib/playback_control.h"
 #include "lib/helper.h"
+#ifdef HAVE_MISSING_FILES_SCREEN
+#include "lib/text_screen.h"
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/pad_game.h"
+#define plugin_start game_start
+#endif
+#if defined(HAVE_LCD_PALETTE) || defined(HAVE_ONSCREEN_PAD)
+#define lcd_fb NULL     /* blit_display() draws rows */
+#else
 static fb_data *lcd_fb;
+#endif
 
 /*Allows split screen jump and makes pacman invincible if you start at 18 credits (for testing purposes)*/
 //#define CHEATS 1
@@ -167,7 +178,11 @@ static bool loadROMS( void )
 }
 
 /* A buffer to render Pacman's 244x288 screen into */
+#ifdef HAVE_LCD_PALETTE /* players with little RAM: allocated */
+static unsigned char *video_buffer;
+#else
 static unsigned char video_buffer[ScreenWidth*ScreenHeight] __attribute__ ((aligned (16)));
+#endif
 
 static long start_time;
 static long video_frames = 0;
@@ -437,7 +452,9 @@ void joystick(void)
     int status;
     /* Check the button status */
     status = rb->button_status();
+#ifndef HAVE_ONSCREEN_PAD
     rb->button_clear_queue();
+#endif
     /*handle buttons if AI is off */
 #ifdef PACMAN_HAS_REMOTE
     setDeviceMode( Joy1_Left, (status & PACMAN_LEFT || status == PACMAN_RC_LEFT) ? DeviceOn : DeviceOff);
@@ -638,14 +655,28 @@ static int gameProc( void )
 
         /* Check the button status */
         status = rb->button_status();
+#ifdef HAVE_ONSCREEN_PAD
+        /* this redraws the pad, too */
+        if (rb->default_event_handler(rb->button_get(false))
+                == SYS_USB_CONNECTED || (status & BUTTON_PAD_HOME))
+        {
+            stop_sound();
+            return 1;
+        }
+#else
         rb->button_clear_queue();
+#endif
 
 #ifdef HAS_BUTTON_HOLD
         if (rb->button_hold())
         status = PACMAN_MENU;
 #endif
 
+#ifdef HAVE_ONSCREEN_PAD
+        if (status & PACMAN_MENU
+#else
         if ((status & PACMAN_MENU) == PACMAN_MENU
+#endif
 #ifdef PACMAN_RC_MENU
             || status == PACMAN_RC_MENU
 #endif
@@ -737,9 +768,46 @@ static int gameProc( void )
     return 0;
 }
 
+#ifdef HAVE_MISSING_FILES_SCREEN
+/* The files loadROMS() reads */
+static bool roms_missing(void)
+{
+    static const char * const paths[] = {
+        ROCKBOX_DIR "/pacman/pacman.6e", ROCKBOX_DIR "/pacman/pacman.6f",
+        ROCKBOX_DIR "/pacman/pacman.6h", ROCKBOX_DIR "/pacman/pacman.6j",
+        ROCKBOX_DIR "/pacman/pacman.5e", ROCKBOX_DIR "/pacman/pacman.5f",
+    };
+
+    for (unsigned int i = 0; i < ARRAYLEN(paths); i++)
+        if (!rb->file_exists(paths[i]))
+            return true;
+    return false;
+}
+#endif
+
 enum plugin_status plugin_start(const void* parameter)
 {
     (void)parameter;
+
+#ifdef HAVE_MISSING_FILES_SCREEN
+    if (roms_missing())
+        return text_screen("Pacbox needs its game files: pacman.5e, "
+                           "pacman.5f, pacman.6e, pacman.6f, pacman.6h and "
+                           "pacman.6j.\n\nCopy them to "
+                           ROCKBOX_DIR "/pacman on the card." MISSING_FILES_END)
+               ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
+#endif
+
+#ifdef HAVE_LCD_PALETTE
+    size_t size;
+    video_buffer = rb->plugin_get_audio_buffer(&size);
+    if (!video_buffer || size < ScreenWidth*ScreenHeight + CHARMAP_SIZE)
+    {
+        rb->splash(HZ*2, "Not enough memory");
+        return PLUGIN_ERROR;
+    }
+    charmap_ = video_buffer + ScreenWidth*ScreenHeight;
+#endif
 
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(true);
@@ -750,8 +818,12 @@ enum plugin_status plugin_start(const void* parameter)
     rb->lcd_clear_display();
     rb->lcd_update();
 
+#if defined(HAVE_LCD_PALETTE) || defined(HAVE_ONSCREEN_PAD)
+    rb->lcd_set_viewport(NULL);
+#else
     struct viewport *vp_main = rb->lcd_set_viewport(NULL);
     lcd_fb = vp_main->buffer->fb_ptr;
+#endif
 
     /* Set the default settings */
     settings.difficulty = 0; /* Normal */
@@ -820,3 +892,11 @@ enum plugin_status plugin_start(const void* parameter)
 
     return PLUGIN_OK;
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, ONSCREEN_PAD_CANVAS_H);
+}
+#endif

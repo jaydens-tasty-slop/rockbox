@@ -1,0 +1,79 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Flemish, from the Dutch. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: ROCKBLOX1D_SCORE
+  desc: label beside or over the number of points. Very short.
+  user: core
+  <source>
+    *: "Score"
+  </source>
+  <dest>
+    *: "~Score"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_NEXT
+  desc: label over the next brick, in a third of the screen's width. Very short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "Volgende"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_TAP_TO_DROP
+  desc: at the left below the score, on up to three lines, in a third of the screen's width
+  user: core
+  <source>
+    *: "Tap to drop"
+  </source>
+  <dest>
+    *: "Tik om te laten vallen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Nieuw spel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_HELP
+  desc: help and credits; '|' starts a paragraph. At most 1000 characters. Names stay as they are.
+  user: core
+  <source>
+    *: "Falling blocks in one dimension. Tap anywhere to drop the brick. Every brick fills its line, so you can't lose.|By Alexander Papst. Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Vallende blokken in één dimensie. Tik ergens om de steen te laten vallen. Elke steen vult zijn rij, dus je kunt niet verliezen.|Door Alexander Papst. Vrije software: GNU GPL versie 2 of nieuwer."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

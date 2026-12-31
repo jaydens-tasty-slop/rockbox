@@ -1,0 +1,3333 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Japanese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CALC_NAME
+  desc: title of the app's menu
+  user: core
+  <source>
+    *: "Calculator"
+  </source>
+  <dest>
+    *: "電卓"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HELP
+  desc: help; | starts a new paragraph. Basic and Sci are CALC_TAB_BASIC and CALC_TAB_SCIENTIFIC; 2nd and Var are keys and stay.
+  user: core
+  <source>
+    *: "Basic has the four operations, a percent key and a memory. 200 + 10% is 220.|Hold Select for = from any key. Hold it on the backspace key to clear. Go up to the display to move the cursor with Left and Right, or press Select there for the history. Hold Left to leave.|In the history a row gives its result. Hold it to change the whole sum.|In Sci, 2nd and Var give the function keys other uses for one press. To store a number: Var, the arrow, then a letter. 1/2x means 1/(2x). Brackets left open are closed for you."
+    touchscreen: "Basic has the four operations, a percent key and a memory. 200 + 10% is 220.|Tap the expression to put the cursor there. Tap the result for the history. Hold the backspace key to clear. Swipe across the keys to change the tab.|In the history a row gives its result. Hold it to change the whole sum.|In Sci, 2nd and Var give the function keys other uses for one press. To store a number: Var, the arrow, then a letter. 1/2x means 1/(2x). Brackets left open are closed for you."
+  </source>
+  <dest>
+    *: "「基本」には四則演算、%キー、メモリがあります。200 + 10% は220です。|Select長押しはどのキーからでも = です。削除キー上の長押しで消去します。表示欄まで上に移動すると左右キーでカーソルを動かせ、そこでSelectを押すと履歴が開きます。左長押しで終了します。|履歴の行を選ぶと結果が入ります。長押しすると式全体を変更できます。|「関数」では、2ndとVarで次の1回だけ関数キーの働きが変わります。数を記憶するには、Var、矢印、文字の順です。1/2x は 1/(2x) です。閉じていないかっこは自動で閉じます。"
+    touchscreen: "「基本」には四則演算、%キー、メモリがあります。200 + 10% は220です。|式をタップするとそこにカーソルが移ります。結果をタップすると履歴が開きます。削除キー長押しで消去します。キー上をスワイプするとタブが変わります。|履歴の行を選ぶと結果が入ります。長押しすると式全体を変更できます。|「関数」では、2ndとVarで次の1回だけ関数キーの働きが変わります。数を記憶するには、Var、矢印、文字の順です。1/2x は 1/(2x) です。閉じていないかっこは自動で閉じます。"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HELP_PAGES
+  desc: help on a small touch screen without tabs; | starts a new paragraph. f(x), ..., 2nd and Var are keys and stay.
+  user: core
+  <source>
+    *: "200 + 10% is 220.|Tap the expression to put the cursor there. Tap the result for the history. Hold the backspace key to clear. f(x) or a swipe across the keys shows the functions; there ... leads to the memory and the tools.|In the history a row gives its result. Hold it to change the whole sum.|2nd and Var give the function keys other uses for one press. To store a number: Var, the arrow, then a letter. 1/2x means 1/(2x). Brackets left open are closed for you."
+  </source>
+  <dest>
+    *: "200 + 10% は220です。|式をタップするとそこにカーソルが移ります。結果をタップすると履歴が開きます。削除キー長押しで消去します。f(x)かキー上のスワイプで関数を表示し、そこの ... からメモリとツールを開きます。|履歴の行を選ぶと結果が入ります。長押しすると式全体を変更できます。|2ndとVarで次の1回だけ関数キーの働きが変わります。数を記憶するには、Var、矢印、文字の順です。1/2x は 1/(2x) です。閉じていないかっこは自動で閉じます。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_EVERYTHING
+  desc: menu entry: numbers, history and settings of the app
+  user: core
+  <source>
+    *: "Clear everything"
+  </source>
+  <dest>
+    *: "すべて消去"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_EVERYTHING_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Clear everything?"
+  </source>
+  <dest>
+    *: "すべて消去しますか?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_MEMORY
+  desc: menu entry: the calculator's memory, as its key MC
+  user: core
+  <source>
+    *: "Clear memory"
+  </source>
+  <dest>
+    *: "メモリ消去"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RECALL_MEMORY
+  desc: menu entry: its number goes into the expression, as with the key MR
+  user: core
+  <source>
+    *: "Recall memory"
+  </source>
+  <dest>
+    *: "メモリ呼び出し"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ADD_TO_MEMORY
+  desc: menu entry: the result is added to it, as with the key M+
+  user: core
+  <source>
+    *: "Add to memory"
+  </source>
+  <dest>
+    *: "メモリに加算"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SUBTRACT_FROM_MEMORY
+  desc: menu entry: the result is taken off it, as with the key M-
+  user: core
+  <source>
+    *: "Subtract from memory"
+  </source>
+  <dest>
+    *: "メモリから減算"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TAB_BASIC
+  desc: tab: the simple calculator. Very short.
+  user: core
+  <source>
+    *: "Basic"
+  </source>
+  <dest>
+    *: "基本"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TAB_SCIENTIFIC
+  desc: tab: the scientific calculator. Very short.
+  user: core
+  <source>
+    *: "Sci"
+  </source>
+  <dest>
+    *: "関数"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TAB_TOOLS
+  desc: tab: graph, equations, units... Very short.
+  user: core
+  <source>
+    *: "Tools"
+  </source>
+  <dest>
+    *: "ツール"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_INCOMPLETE
+  desc: in place of a result: the sum ends too early. At most 20 letters.
+  user: core
+  <source>
+    *: "Not finished"
+  </source>
+  <dest>
+    *: "式が未完成です"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_MISSING_BRACKET
+  desc: in place of a result: ) without (. At most 20 letters.
+  user: core
+  <source>
+    *: "Missing bracket"
+  </source>
+  <dest>
+    *: "かっこが足りません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_MISPLACED
+  desc: in place of a result: something is where it can't be. At most 20 letters.
+  user: core
+  <source>
+    *: "Can't work this out"
+  </source>
+  <dest>
+    *: "計算できません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_BAD_NUMBER
+  desc: in place of a result: such as 1.2.3. At most 20 letters.
+  user: core
+  <source>
+    *: "Not a number"
+  </source>
+  <dest>
+    *: "数ではありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_TOO_LONG
+  desc: in place of a result: the sum is. At most 20 letters.
+  user: core
+  <source>
+    *: "Too long"
+  </source>
+  <dest>
+    *: "長すぎます"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_DIVIDE_BY_ZERO
+  desc: in place of a result. At most 20 letters.
+  user: core
+  <source>
+    *: "Divide by zero"
+  </source>
+  <dest>
+    *: "0で割っています"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_TOO_LARGE
+  desc: in place of a result: the number is. At most 20 letters.
+  user: core
+  <source>
+    *: "Too large"
+  </source>
+  <dest>
+    *: "大きすぎます"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_NOT_REAL
+  desc: in place of a result: such as the root of -1. At most 20 letters.
+  user: core
+  <source>
+    *: "No real answer"
+  </source>
+  <dest>
+    *: "実数解なし"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_UNDEFINED
+  desc: in place of a result: such as the tangent of 90 degrees. At most 20 letters.
+  user: core
+  <source>
+    *: "Not defined"
+  </source>
+  <dest>
+    *: "定義されません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_WHOLE_ONLY
+  desc: in place of a result: such as the factorial of 1.5. At most 20 letters.
+  user: core
+  <source>
+    *: "Whole numbers only"
+  </source>
+  <dest>
+    *: "整数のみです"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUNCTION_OF_X
+  desc: in place of a result, where a function is typed. At most 20 letters.
+  user: core
+  <source>
+    *: "A function of x"
+  </source>
+  <dest>
+    *: "xの関数です"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TIP_EQUALS
+  desc: tip: Select held means =
+  user: core
+  <source>
+    *: "Hold Select: ="
+  </source>
+  <dest>
+    *: "Select長押し: ="
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HISTORY
+  desc: row and title: what was worked out before
+  user: core
+  <source>
+    *: "History"
+  </source>
+  <dest>
+    *: "履歴"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_HISTORY
+  desc: row
+  user: core
+  <source>
+    *: "Clear history"
+  </source>
+  <dest>
+    *: "履歴を消去"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_HISTORY_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Clear the history?"
+  </source>
+  <dest>
+    *: "履歴を消去しますか?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_SUMS
+  desc: in the empty history
+  user: core
+  <source>
+    *: "No sums yet"
+  </source>
+  <dest>
+    *: "まだ計算はありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PRESS_EQUALS
+  desc: under that
+  user: core
+  <source>
+    *: "Press = and they are kept here"
+  </source>
+  <dest>
+    *: "= を押すとここに残ります"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_USE_RESULT
+  desc: bottom row: what Select does with a row of the history
+  user: core
+  <source>
+    *: "Use the result"
+  </source>
+  <dest>
+    *: "結果を使う"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GRAPH
+  desc: row and title: draws functions
+  user: core
+  <source>
+    *: "Graph"
+  </source>
+  <dest>
+    *: "グラフ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_QUADRATIC
+  desc: row and title: solves a quadratic equation
+  user: core
+  <source>
+    *: "Quadratic"
+  </source>
+  <dest>
+    *: "2次方程式"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TWO_EQUATIONS
+  desc: row and title: solves two equations with x and y
+  user: core
+  <source>
+    *: "Two equations"
+  </source>
+  <dest>
+    *: "連立方程式"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SOLVE
+  desc: row and title: finds where a function is 0
+  user: core
+  <source>
+    *: "Solve for x"
+  </source>
+  <dest>
+    *: "xを解く"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PROGRAMMER
+  desc: row: numbers in base 16, 10, 8 and 2
+  user: core
+  <source>
+    *: "Programmer"
+  </source>
+  <dest>
+    *: "プログラマ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UNITS
+  desc: row and title: converts units
+  user: core
+  <source>
+    *: "Units"
+  </source>
+  <dest>
+    *: "単位換算"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RESISTOR_COLORS
+  desc: row: the colour code
+  user: core
+  <source>
+    *: "Resistor colours"
+  </source>
+  <dest>
+    *: "抵抗のカラーコード"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SERIES_PARALLEL
+  desc: row and title: several resistors together
+  user: core
+  <source>
+    *: "Series, parallel"
+  </source>
+  <dest>
+    *: "直列・並列"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_RESISTOR
+  desc: row and title: the resistor that an LED needs
+  user: core
+  <source>
+    *: "LED resistor"
+  </source>
+  <dest>
+    *: "LED用抵抗"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SETTINGS_HELP
+  desc: row: opens the app's menu
+  user: core
+  <source>
+    *: "Settings and help"
+  </source>
+  <dest>
+    *: "設定とヘルプ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_REAL_ROOTS
+  desc: under "x = 1.5 ± 2i"
+  user: core
+  <source>
+    *: "No real answer: these two are complex"
+  </source>
+  <dest>
+    *: "実数解なし: 2解とも複素数"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_X
+  desc: the equation has no answer
+  user: core
+  <source>
+    *: "No x does this"
+  </source>
+  <dest>
+    *: "解はありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ANY_X
+  desc: the equation is always true
+  user: core
+  <source>
+    *: "Any x does this"
+  </source>
+  <dest>
+    *: "すべてのxが解です"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_PAIR
+  desc: the two equations have no answer
+  user: core
+  <source>
+    *: "No x and y do both"
+  </source>
+  <dest>
+    *: "両方を満たすx、yはありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MANY_PAIRS
+  desc: the two equations are the same
+  user: core
+  <source>
+    *: "More than one x and y do both"
+  </source>
+  <dest>
+    *: "解は無数にあります"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LOOK_NEAR
+  desc: field: where the search for x starts
+  user: core
+  <source>
+    *: "Look near x ="
+  </source>
+  <dest>
+    *: "探す位置 x ="
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TYPE_FUNCTION
+  desc: where the answer will be
+  user: core
+  <source>
+    *: "Type a function of x that is to be 0, such as x^3-2"
+  </source>
+  <dest>
+    *: "0にしたいxの関数を入力(例: x^3-2)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NOT_FOUND
+  desc: no x was found: change CALC_LOOK_NEAR
+  user: core
+  <source>
+    *: "Nothing found. Try another place to look near."
+  </source>
+  <dest>
+    *: "見つかりません。別の位置で試してください。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TRACE_AT
+  desc: graph: the point on the curve; {1} and {2} are numbers, or {2} is the next text
+  user: core
+  <source>
+    *: "x {1}  y {2}"
+  </source>
+  <dest>
+    *: "~x {1}  y {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_VALUE
+  desc: graph: the function has no value there
+  user: core
+  <source>
+    *: "none"
+  </source>
+  <dest>
+    *: "なし"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FIT
+  desc: button: the graph's height to fit the curve. Very short.
+  user: core
+  <source>
+    *: "Fit"
+  </source>
+  <dest>
+    *: "合わせる"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TRACE
+  desc: button and way of use: a point moves along the curve. Very short.
+  user: core
+  <source>
+    *: "Trace"
+  </source>
+  <dest>
+    *: "トレース"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MOVE
+  desc: only spoken and short: the graph moves with the keys
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "移動"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ZOOM_GRAPH
+  desc: title: what the direction keys do
+  user: core
+  <source>
+    *: "Graph: zoom"
+  </source>
+  <dest>
+    *: "グラフ: ズーム"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MOVE_GRAPH
+  desc: title: what the direction keys do
+  user: core
+  <source>
+    *: "Graph: move"
+  </source>
+  <dest>
+    *: "グラフ: 移動"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TRACE_GRAPH
+  desc: title: what the direction keys do
+  user: core
+  <source>
+    *: "Graph: trace"
+  </source>
+  <dest>
+    *: "グラフ: トレース"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HINT_ZOOM
+  desc: bottom row: Select goes on to zoom, held it opens the menu
+  user: core
+  <source>
+    *: "Zoom, hold: menu"
+  </source>
+  <dest>
+    *: "ズーム、長押し: メニュー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HINT_TRACE
+  desc: bottom row, the same for trace
+  user: core
+  <source>
+    *: "Trace, hold: menu"
+  </source>
+  <dest>
+    *: "トレース、長押し: メニュー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HINT_MOVE
+  desc: bottom row, the same for move
+  user: core
+  <source>
+    *: "Move, hold: menu"
+  </source>
+  <dest>
+    *: "移動、長押し: メニュー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUNCTIONS
+  desc: menu entry: the list of functions that are drawn
+  user: core
+  <source>
+    *: "Functions"
+  </source>
+  <dest>
+    *: "関数"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FIT_HEIGHT
+  desc: menu entry: the graph's height to fit the curve
+  user: core
+  <source>
+    *: "Fit the height"
+  </source>
+  <dest>
+    *: "高さを合わせる"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_START_VIEW
+  desc: menu entry: the graph as at first
+  user: core
+  <source>
+    *: "Start view"
+  </source>
+  <dest>
+    *: "最初の表示"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LEAVE_GRAPH
+  desc: menu entry
+  user: core
+  <source>
+    *: "Leave the graph"
+  </source>
+  <dest>
+    *: "グラフを閉じる"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HOLD_SELECT
+  desc: on players with keys: a message when the graph opens. The key Select, held, is the way out there. One line.
+  user: core
+  <source>
+    *: "Hold Select to leave"
+  </source>
+  <dest>
+    *: "Select長押しで終了"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ADD_FUNCTION
+  desc: in an empty row of the list of functions
+  user: core
+  <source>
+    *: "Add a function"
+  </source>
+  <dest>
+    *: "関数を追加"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUNCTIONS_OF_X
+  desc: title of that list
+  user: core
+  <source>
+    *: "Functions of x"
+  </source>
+  <dest>
+    *: "xの関数"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BLACK
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "黒"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BROWN
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Brown"
+  </source>
+  <dest>
+    *: "茶"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RED
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Red"
+  </source>
+  <dest>
+    *: "赤"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ORANGE
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Orange"
+  </source>
+  <dest>
+    *: "橙"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_YELLOW
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Yellow"
+  </source>
+  <dest>
+    *: "黄"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GREEN
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Green"
+  </source>
+  <dest>
+    *: "緑"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BLUE
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Blue"
+  </source>
+  <dest>
+    *: "青"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_VIOLET
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Violet"
+  </source>
+  <dest>
+    *: "紫"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GREY
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Grey"
+  </source>
+  <dest>
+    *: "灰"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WHITE
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "白"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GOLD
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Gold"
+  </source>
+  <dest>
+    *: "金"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SILVER
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Silver"
+  </source>
+  <dest>
+    *: "銀"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_BAND
+  desc: no band where a colour could be
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "なし"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DIGIT_1
+  desc: what a band stands for
+  user: core
+  <source>
+    *: "1st digit"
+  </source>
+  <dest>
+    *: "第1数字"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DIGIT_2
+  desc: what a band stands for
+  user: core
+  <source>
+    *: "2nd digit"
+  </source>
+  <dest>
+    *: "第2数字"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DIGIT_3
+  desc: what a band stands for
+  user: core
+  <source>
+    *: "3rd digit"
+  </source>
+  <dest>
+    *: "第3数字"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TIMES
+  desc: what a band stands for: the digits are multiplied by it
+  user: core
+  <source>
+    *: "Times"
+  </source>
+  <dest>
+    *: "乗数"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TOLERANCE
+  desc: what a band stands for: how exact the resistor is
+  user: core
+  <source>
+    *: "Tolerance"
+  </source>
+  <dest>
+    *: "許容差"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BAND
+  desc: {1} is one of the five texts before this one, {2} is a colour
+  user: core
+  <source>
+    *: "{1}: {2}"
+  </source>
+  <dest>
+    *: "~{1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RESISTOR
+  desc: title
+  user: core
+  <source>
+    *: "Resistor"
+  </source>
+  <dest>
+    *: "抵抗器"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BANDS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%d bands"
+  </source>
+  <dest>
+    *: "%d本帯"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_BANDS
+  desc: a resistor of that many ohms can't be shown in bands
+  user: core
+  <source>
+    *: "No bands for this"
+  </source>
+  <dest>
+    *: "この値は帯で表せません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_OHMS
+  desc: title: type a number of ohms
+  user: core
+  <source>
+    *: "Ohms"
+  </source>
+  <dest>
+    *: "オーム"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TYPE_RESISTORS
+  desc: where the answer will be
+  user: core
+  <source>
+    *: "Type two or more; one that is 0 is left out"
+  </source>
+  <dest>
+    *: "2つ以上入力。0の欄は無視します"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_IN_SERIES
+  desc: result: the resistors one after the other
+  user: core
+  <source>
+    *: "In series"
+  </source>
+  <dest>
+    *: "直列"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PARALLEL
+  desc: result: the resistors side by side
+  user: core
+  <source>
+    *: "Parallel"
+  </source>
+  <dest>
+    *: "並列"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SUPPLY_VOLTS
+  desc: field: volts of the supply. Short.
+  user: core
+  <source>
+    *: "Supply V"
+  </source>
+  <dest>
+    *: "電源V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_VOLTS
+  desc: field: volts of the LED. Short.
+  user: core
+  <source>
+    *: "LED V"
+  </source>
+  <dest>
+    *: "~LED V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_OVER_50_W
+  desc: result: watts the resistor must stand
+  user: core
+  <source>
+    *: "over 50 W"
+  </source>
+  <dest>
+    *: "50 W超"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TYPE_CURRENT
+  desc: where the answer will be
+  user: core
+  <source>
+    *: "Type the current: 20 mA suits most LEDs"
+  </source>
+  <dest>
+    *: "電流を入力(多くのLEDは20 mA)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TOO_FEW_VOLTS
+  desc: no answer
+  user: core
+  <source>
+    *: "The supply has too few volts for this LED"
+  </source>
+  <dest>
+    *: "このLEDには電源電圧が足りません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_EXACTLY
+  desc: result: the resistor as worked out
+  user: core
+  <source>
+    *: "Exactly"
+  </source>
+  <dest>
+    *: "計算値"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_USE
+  desc: result: the next resistor that is made
+  user: core
+  <source>
+    *: "Use"
+  </source>
+  <dest>
+    *: "使用値"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RATED
+  desc: result: watts the resistor must stand
+  user: core
+  <source>
+    *: "Rated"
+  </source>
+  <dest>
+    *: "定格"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED
+  desc: title: which kind of LED
+  user: core
+  <source>
+    *: "LED"
+  </source>
+  <dest>
+    *: "~LED"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_INFRARED
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Infrared, 1.5 V"
+  </source>
+  <dest>
+    *: "赤外線 1.5 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_RED
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Red or orange, 2 V"
+  </source>
+  <dest>
+    *: "赤・橙 2 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_YELLOW
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Yellow, 2.1 V"
+  </source>
+  <dest>
+    *: "黄 2.1 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_GREEN
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Green, 2.2 V"
+  </source>
+  <dest>
+    *: "緑 2.2 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_WHITE
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "White or blue, 3.3 V"
+  </source>
+  <dest>
+    *: "白・青 3.3 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_DEEP_BLUE
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Deep blue, 4.6 V"
+  </source>
+  <dest>
+    *: "濃い青 4.6 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_ANOTHER
+  desc: the LED isn't one of these: its volts are typed
+  user: core
+  <source>
+    *: "Another"
+  </source>
+  <dest>
+    *: "その他"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WIDTH
+  desc: button: how many bits the numbers have. Very short.
+  user: core
+  <source>
+    *: "%db"
+    touchscreen: "%d bit"
+  </source>
+  <dest>
+    *: "%dbit"
+    touchscreen: "%dビット"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SIGN
+  desc: button: numbers can be negative. Very short.
+  user: core
+  <source>
+    *: "Sign"
+  </source>
+  <dest>
+    *: "符号"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KEYS
+  desc: button: show the keys and not the bits. Very short.
+  user: core
+  <source>
+    *: "Keys"
+  </source>
+  <dest>
+    *: "キー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BITS_BUTTON
+  desc: button: show the bits and not the keys. Very short.
+  user: core
+  <source>
+    *: "Bits"
+  </source>
+  <dest>
+    *: "ビット"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SWAP
+  desc: button: the two units change places. Short.
+  user: core
+  <source>
+    *: "Swap"
+  </source>
+  <dest>
+    *: "入替"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UNITS_OF
+  desc: title of a list: length, mass, temperature...
+  user: core
+  <source>
+    *: "Units of"
+  </source>
+  <dest>
+    *: "単位の種類"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FROM
+  desc: title of a list: the unit to convert from
+  user: core
+  <source>
+    *: "From"
+  </source>
+  <dest>
+    *: "変換元"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TO
+  desc: title of a list: the unit to convert to
+  user: core
+  <source>
+    *: "To"
+  </source>
+  <dest>
+    *: "変換先"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLIMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Millimetres"
+  </source>
+  <dest>
+    *: "ミリメートル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CENTIMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Centimetres"
+  </source>
+  <dest>
+    *: "センチメートル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_METRES
+  desc: unit
+  user: core
+  <source>
+    *: "Metres"
+  </source>
+  <dest>
+    *: "メートル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilometres"
+  </source>
+  <dest>
+    *: "キロメートル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_INCHES
+  desc: unit
+  user: core
+  <source>
+    *: "Inches"
+  </source>
+  <dest>
+    *: "インチ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FEET
+  desc: unit
+  user: core
+  <source>
+    *: "Feet"
+  </source>
+  <dest>
+    *: "フィート"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_YARDS
+  desc: unit
+  user: core
+  <source>
+    *: "Yards"
+  </source>
+  <dest>
+    *: "ヤード"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILES
+  desc: unit
+  user: core
+  <source>
+    *: "Miles"
+  </source>
+  <dest>
+    *: "マイル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NAUTICAL_MILES
+  desc: unit
+  user: core
+  <source>
+    *: "Nautical miles"
+  </source>
+  <dest>
+    *: "海里"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLIGRAMS
+  desc: unit
+  user: core
+  <source>
+    *: "Milligrams"
+  </source>
+  <dest>
+    *: "ミリグラム"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GRAMS
+  desc: unit
+  user: core
+  <source>
+    *: "Grams"
+  </source>
+  <dest>
+    *: "グラム"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOGRAMS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilograms"
+  </source>
+  <dest>
+    *: "キログラム"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TONNES
+  desc: unit
+  user: core
+  <source>
+    *: "Tonnes"
+  </source>
+  <dest>
+    *: "トン"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_OUNCES
+  desc: unit
+  user: core
+  <source>
+    *: "Ounces"
+  </source>
+  <dest>
+    *: "オンス"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_POUNDS
+  desc: unit
+  user: core
+  <source>
+    *: "Pounds"
+  </source>
+  <dest>
+    *: "ポンド"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_STONES
+  desc: unit
+  user: core
+  <source>
+    *: "Stones"
+  </source>
+  <dest>
+    *: "ストーン"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_TONS
+  desc: unit
+  user: core
+  <source>
+    *: "US tons"
+  </source>
+  <dest>
+    *: "米トン"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CELSIUS
+  desc: unit
+  user: core
+  <source>
+    *: "Celsius"
+  </source>
+  <dest>
+    *: "摂氏"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FAHRENHEIT
+  desc: unit
+  user: core
+  <source>
+    *: "Fahrenheit"
+  </source>
+  <dest>
+    *: "華氏"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KELVIN
+  desc: unit
+  user: core
+  <source>
+    *: "Kelvin"
+  </source>
+  <dest>
+    *: "ケルビン"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_CENTIMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Square centimetres"
+  </source>
+  <dest>
+    *: "平方センチメートル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_METRES
+  desc: unit
+  user: core
+  <source>
+    *: "Square metres"
+  </source>
+  <dest>
+    *: "平方メートル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HECTARES
+  desc: unit
+  user: core
+  <source>
+    *: "Hectares"
+  </source>
+  <dest>
+    *: "ヘクタール"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_KILOMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Square kilometres"
+  </source>
+  <dest>
+    *: "平方キロメートル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_INCHES
+  desc: unit
+  user: core
+  <source>
+    *: "Square inches"
+  </source>
+  <dest>
+    *: "平方インチ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_FEET
+  desc: unit
+  user: core
+  <source>
+    *: "Square feet"
+  </source>
+  <dest>
+    *: "平方フィート"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ACRES
+  desc: unit
+  user: core
+  <source>
+    *: "Acres"
+  </source>
+  <dest>
+    *: "エーカー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_MILES
+  desc: unit
+  user: core
+  <source>
+    *: "Square miles"
+  </source>
+  <dest>
+    *: "平方マイル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLILITRES
+  desc: unit
+  user: core
+  <source>
+    *: "Millilitres"
+  </source>
+  <dest>
+    *: "ミリリットル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LITRES
+  desc: unit
+  user: core
+  <source>
+    *: "Litres"
+  </source>
+  <dest>
+    *: "リットル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CUBIC_METRES
+  desc: unit
+  user: core
+  <source>
+    *: "Cubic metres"
+  </source>
+  <dest>
+    *: "立方メートル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TEASPOONS
+  desc: unit
+  user: core
+  <source>
+    *: "Teaspoons"
+  </source>
+  <dest>
+    *: "小さじ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TABLESPOONS
+  desc: unit
+  user: core
+  <source>
+    *: "Tablespoons"
+  </source>
+  <dest>
+    *: "大さじ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_FLUID_OUNCES
+  desc: unit
+  user: core
+  <source>
+    *: "US fluid ounces"
+  </source>
+  <dest>
+    *: "米液量オンス"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_CUPS
+  desc: unit
+  user: core
+  <source>
+    *: "US cups"
+  </source>
+  <dest>
+    *: "米カップ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_PINTS
+  desc: unit
+  user: core
+  <source>
+    *: "US pints"
+  </source>
+  <dest>
+    *: "米パイント"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_GALLONS
+  desc: unit
+  user: core
+  <source>
+    *: "US gallons"
+  </source>
+  <dest>
+    *: "米ガロン"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UK_PINTS
+  desc: unit
+  user: core
+  <source>
+    *: "UK pints"
+  </source>
+  <dest>
+    *: "英パイント"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UK_GALLONS
+  desc: unit
+  user: core
+  <source>
+    *: "UK gallons"
+  </source>
+  <dest>
+    *: "英ガロン"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_METRES_A_SECOND
+  desc: unit
+  user: core
+  <source>
+    *: "Metres a second"
+  </source>
+  <dest>
+    *: "メートル毎秒"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOMETRES_AN_HOUR
+  desc: unit
+  user: core
+  <source>
+    *: "Kilometres an hour"
+  </source>
+  <dest>
+    *: "キロメートル毎時"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILES_AN_HOUR
+  desc: unit
+  user: core
+  <source>
+    *: "Miles an hour"
+  </source>
+  <dest>
+    *: "マイル毎時"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FEET_A_SECOND
+  desc: unit
+  user: core
+  <source>
+    *: "Feet a second"
+  </source>
+  <dest>
+    *: "フィート毎秒"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KNOTS
+  desc: unit
+  user: core
+  <source>
+    *: "Knots"
+  </source>
+  <dest>
+    *: "ノット"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLISECONDS
+  desc: unit
+  user: core
+  <source>
+    *: "Milliseconds"
+  </source>
+  <dest>
+    *: "ミリ秒"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SECONDS
+  desc: unit
+  user: core
+  <source>
+    *: "Seconds"
+  </source>
+  <dest>
+    *: "秒"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MINUTES
+  desc: unit
+  user: core
+  <source>
+    *: "Minutes"
+  </source>
+  <dest>
+    *: "分"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HOURS
+  desc: unit
+  user: core
+  <source>
+    *: "Hours"
+  </source>
+  <dest>
+    *: "時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DAYS
+  desc: unit
+  user: core
+  <source>
+    *: "Days"
+  </source>
+  <dest>
+    *: "日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WEEKS
+  desc: unit
+  user: core
+  <source>
+    *: "Weeks"
+  </source>
+  <dest>
+    *: "週"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_YEARS
+  desc: unit
+  user: core
+  <source>
+    *: "Years"
+  </source>
+  <dest>
+    *: "年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BITS
+  desc: unit
+  user: core
+  <source>
+    *: "Bits"
+  </source>
+  <dest>
+    *: "ビット"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Bytes"
+  </source>
+  <dest>
+    *: "バイト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilobytes"
+  </source>
+  <dest>
+    *: "キロバイト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MEGABYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Megabytes"
+  </source>
+  <dest>
+    *: "メガバイト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GIGABYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Gigabytes"
+  </source>
+  <dest>
+    *: "ギガバイト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TERABYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Terabytes"
+  </source>
+  <dest>
+    *: "テラバイト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KIBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Kibibytes"
+  </source>
+  <dest>
+    *: "キビバイト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MEBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Mebibytes"
+  </source>
+  <dest>
+    *: "メビバイト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GIBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Gibibytes"
+  </source>
+  <dest>
+    *: "ギビバイト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TEBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Tebibytes"
+  </source>
+  <dest>
+    *: "テビバイト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_JOULES
+  desc: unit
+  user: core
+  <source>
+    *: "Joules"
+  </source>
+  <dest>
+    *: "ジュール"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOJOULES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilojoules"
+  </source>
+  <dest>
+    *: "キロジュール"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CALORIES
+  desc: unit
+  user: core
+  <source>
+    *: "Calories"
+  </source>
+  <dest>
+    *: "カロリー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOCALORIES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilocalories"
+  </source>
+  <dest>
+    *: "キロカロリー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WATT_HOURS
+  desc: unit
+  user: core
+  <source>
+    *: "Watt hours"
+  </source>
+  <dest>
+    *: "ワット時"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOWATT_HOURS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilowatt hours"
+  </source>
+  <dest>
+    *: "キロワット時"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BRITISH_THERMAL_UNITS
+  desc: unit
+  user: core
+  <source>
+    *: "British thermal units"
+  </source>
+  <dest>
+    *: "英熱量"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WATTS
+  desc: unit
+  user: core
+  <source>
+    *: "Watts"
+  </source>
+  <dest>
+    *: "ワット"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOWATTS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilowatts"
+  </source>
+  <dest>
+    *: "キロワット"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_METRIC_HORSEPOWER
+  desc: unit
+  user: core
+  <source>
+    *: "Metric horsepower"
+  </source>
+  <dest>
+    *: "仏馬力"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HORSEPOWER
+  desc: unit
+  user: core
+  <source>
+    *: "Horsepower"
+  </source>
+  <dest>
+    *: "英馬力"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PASCALS
+  desc: unit
+  user: core
+  <source>
+    *: "Pascals"
+  </source>
+  <dest>
+    *: "パスカル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HECTOPASCALS
+  desc: unit
+  user: core
+  <source>
+    *: "Hectopascals"
+  </source>
+  <dest>
+    *: "ヘクトパスカル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOPASCALS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilopascals"
+  </source>
+  <dest>
+    *: "キロパスカル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BAR
+  desc: unit
+  user: core
+  <source>
+    *: "Bar"
+  </source>
+  <dest>
+    *: "バール"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ATMOSPHERES
+  desc: unit
+  user: core
+  <source>
+    *: "Atmospheres"
+  </source>
+  <dest>
+    *: "気圧"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_POUNDS_A_SQUARE_INCH
+  desc: unit
+  user: core
+  <source>
+    *: "Pounds a square inch"
+  </source>
+  <dest>
+    *: "ポンド毎平方インチ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLIMETRES_OF_MERCURY
+  desc: unit
+  user: core
+  <source>
+    *: "Millimetres of mercury"
+  </source>
+  <dest>
+    *: "水銀柱ミリメートル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LITRES_PER_100_KM
+  desc: unit
+  user: core
+  <source>
+    *: "Litres per 100 km"
+  </source>
+  <dest>
+    *: "100 kmあたりリットル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOMETRES_A_LITRE
+  desc: unit
+  user: core
+  <source>
+    *: "Kilometres a litre"
+  </source>
+  <dest>
+    *: "リットルあたりkm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_MILES_A_GALLON
+  desc: unit
+  user: core
+  <source>
+    *: "US miles a gallon"
+  </source>
+  <dest>
+    *: "米マイル毎ガロン"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UK_MILES_A_GALLON
+  desc: unit
+  user: core
+  <source>
+    *: "UK miles a gallon"
+  </source>
+  <dest>
+    *: "英マイル毎ガロン"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DEGREES
+  desc: unit
+  user: core
+  <source>
+    *: "Degrees"
+  </source>
+  <dest>
+    *: "度"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RADIANS
+  desc: unit
+  user: core
+  <source>
+    *: "Radians"
+  </source>
+  <dest>
+    *: "ラジアン"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GRADIANS
+  desc: unit
+  user: core
+  <source>
+    *: "Gradians"
+  </source>
+  <dest>
+    *: "グラード"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TURNS
+  desc: unit
+  user: core
+  <source>
+    *: "Turns"
+  </source>
+  <dest>
+    *: "回転"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LENGTH
+  desc: kind of units
+  user: core
+  <source>
+    *: "Length"
+  </source>
+  <dest>
+    *: "長さ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MASS
+  desc: kind of units
+  user: core
+  <source>
+    *: "Mass"
+  </source>
+  <dest>
+    *: "質量"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TEMPERATURE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Temperature"
+  </source>
+  <dest>
+    *: "温度"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_AREA
+  desc: kind of units
+  user: core
+  <source>
+    *: "Area"
+  </source>
+  <dest>
+    *: "面積"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_VOLUME
+  desc: kind of units
+  user: core
+  <source>
+    *: "Volume"
+  </source>
+  <dest>
+    *: "体積"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DATA
+  desc: kind of units
+  user: core
+  <source>
+    *: "Data"
+  </source>
+  <dest>
+    *: "データ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ENERGY
+  desc: kind of units
+  user: core
+  <source>
+    *: "Energy"
+  </source>
+  <dest>
+    *: "エネルギー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_POWER
+  desc: kind of units
+  user: core
+  <source>
+    *: "Power"
+  </source>
+  <dest>
+    *: "仕事率"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PRESSURE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Pressure"
+  </source>
+  <dest>
+    *: "圧力"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUEL_USE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Fuel use"
+  </source>
+  <dest>
+    *: "燃費"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ANGLE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Angle"
+  </source>
+  <dest>
+    *: "角度"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_TON
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US ton"
+  </source>
+  <dest>
+    *: "米トン"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_CM
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq cm"
+  </source>
+  <dest>
+    *: "平方cm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_M
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq m"
+  </source>
+  <dest>
+    *: "平方m"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_KM
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq km"
+  </source>
+  <dest>
+    *: "平方km"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_IN
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq in"
+  </source>
+  <dest>
+    *: "平方in"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_FT
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq ft"
+  </source>
+  <dest>
+    *: "平方ft"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_MI
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq mi"
+  </source>
+  <dest>
+    *: "平方mi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_CU_M
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "cu m"
+  </source>
+  <dest>
+    *: "立方m"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_TSP
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "tsp"
+  </source>
+  <dest>
+    *: "小さじ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_TBSP
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "tbsp"
+  </source>
+  <dest>
+    *: "大さじ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_FL_OZ
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US fl oz"
+  </source>
+  <dest>
+    *: "米fl oz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_CUP
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US cup"
+  </source>
+  <dest>
+    *: "米カップ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_PT
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US pt"
+  </source>
+  <dest>
+    *: "米pt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_GAL
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US gal"
+  </source>
+  <dest>
+    *: "米gal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_UK_PT
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "UK pt"
+  </source>
+  <dest>
+    *: "英pt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_UK_GAL
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "UK gal"
+  </source>
+  <dest>
+    *: "英gal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_D
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "d"
+  </source>
+  <dest>
+    *: "日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_WK
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "wk"
+  </source>
+  <dest>
+    *: "週"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_YR
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "yr"
+  </source>
+  <dest>
+    *: "年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_MPG
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US mpg"
+  </source>
+  <dest>
+    *: "米mpg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_UK_MPG
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "UK mpg"
+  </source>
+  <dest>
+    *: "英mpg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_DEG
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "deg"
+  </source>
+  <dest>
+    *: "度"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_TURN
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "turn"
+  </source>
+  <dest>
+    *: "回転"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

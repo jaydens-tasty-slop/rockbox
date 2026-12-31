@@ -7,16 +7,17 @@ static const char *const help[] = {
     "turn by turn, find keys, potions, scrolls, shields and swords.", "",
     "Left/Right: turn. Up/Down: step forward/back; in menus move the "
     "selection.", "",
-    "Select: the A button (confirm, fight, map overview).", "",
-    "Select + Down: the B button (back, inventory).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: the A button (confirm, fight, map overview).",
+            "A: confirm, fight, map overview."), "",
+    AB_HELP("Select + Down: the B button (back, inventory).", "B: back, inventory."), "",
+    AB_HELP_MENU,
     NULL
 };
 
 static const char *const credits[] = {
     "Dark & Under", "",
-    "Simon Holmes (Filmote) and contributors (2017).", "",
-    "https://github.com/Press-Play-On-Tape/Dark-And-Under", "",
+    "Simon Holmes (Filmote), Pharap and contributors, 2017.", "",
+    "https://github.com/Garage-Collective/Dark-And-Under", "",
     "License: BSD-3-Clause (code and graphics as published in that "
     "repository).",
     NULL

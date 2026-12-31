@@ -15,11 +15,11 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "A top-down dungeon crawler prototype with generated levels.", "",
     "Directions: walk.", "",
-    "Select: slash (B) and confirm in menus.", "",
-    "Select + Down: A+B together: inventory and back.", "",
-    "Select + Left: A: skip to the next level (a developer shortcut "
-    "upstream).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: slash (B) and confirm in menus.", "B: slash and confirm in menus."), "",
+    AB_HELP("Select + Down: A+B together: inventory and back.", "A + B: inventory and back."), "",
+    AB_HELP("Select + Left: A: ", "A: ")
+    "skip to the next level (a developer shortcut upstream).", "",
+    AB_HELP_MENU,
     NULL
 };
 

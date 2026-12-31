@@ -18,6 +18,164 @@
 # - Miika Pekkarinen
 # - Jani Kinnunen
 # - Tuukka Ojala
+#
+# Machine translations (Claude, 2026-12), not checked by a speaker.
+# Correct any of them freely, and take the ID off this list once a
+# person has checked it. Everything else in this file is people's work.
+# LANG_CONFIRM_WITH_BUTTON LANG_RESET_EQUALIZER LANG_EQUALIZER_BAND_PEAK
+# LANG_SINGLE_MODE LANG_DISPLAY_TITLEALBUM_FROMTAGS
+# LANG_DISPLAY_TITLE_FROMTAGS LANG_BUILDING_DATABASE
+# LANG_RANDOM_SHUFFLE_RANDOM_SELECTIVE_SONGS_SUMMARY LANG_MAKE_ALL_COVERS
+# LANG_ABOUT_MINUTES LANG_BACKLIGHT_ON_BUTTON_HOLD
+# LANG_DISPLAY_SPECIAL_CHARACTER LANG_TIME_SET_BUTTON LANG_TIME_REVERT
+# LANG_DISK_NAME_INTERNAL LANG_DISK_NAME_MMC LANG_ID3_ALBUMARTISTS
+# LANG_ADD_CURRENT_TO_FAVES LANG_OFF_ABORT VOICE_EXT_MPA VOICE_OCLOCK
+# LANG_TALK_MIXER_LEVEL LANG_BASS_CUTOFF LANG_TREBLE_CUTOFF LANG_DEADZONE
+# LANG_USB_DAC LANG_WHILE_USB_CHARGE_ONLY LANG_WHILE_MASS_STORAGE_USB_ONLY
+# LANG_USB_DAC_ACTIVE LANG_COMPRESSOR_ATTACK LANG_DISC
+# LANG_HW_EQ_TONE_CONTROLS LANG_HW_EQ_TONE_CONTROLS_ADVANCED LANG_HW_EQ_GAIN
+# LANG_HW_EQ_FREQUENCY LANG_HW_EQ_WIDTH LANG_HW_EQ_WIDTH_NARROW
+# LANG_HW_EQ_WIDTH_WIDE LANG_DEPTH_3D LANG_SHOW_IN_COVERS LANG_ALBUMS_BY_COVER
+# LANG_COVERS_STOPS_MUSIC LANG_LIST_SEPARATOR LANG_LIST_SEPARATOR_COLOR
+# LANG_FILTER_ROLL_OFF LANG_FILTER_SHARP LANG_FILTER_SLOW
+# LANG_FILTER_SHORT_SHARP LANG_FILTER_SHORT_SLOW LANG_FILTER_SUPER_SLOW
+# LANG_FILTER_SHORT LANG_FILTER_BYPASS LANG_FILTER_LINEAR_FAST
+# LANG_FILTER_LINEAR_SLOW LANG_FILTER_MINIMUM_FAST LANG_FILTER_MINIMUM_SLOW
+# LANG_FILTER_APODIZING_1 LANG_FILTER_APODIZING_2 LANG_FILTER_HYBRID_FAST
+# LANG_FILTER_BRICK_WALL LANG_DAC_POWER_MODE LANG_DAC_POWER_HIGH
+# LANG_DAC_POWER_LOW LANG_VOLUME_LIMIT LANG_PBE LANG_AFR LANG_SURROUND
+# LANG_SURROUND_METHOD2 LANG_SURROUND_MIX LANG_IBASSO_FREQ_SCALING_GOVERNOR
+# LANG_USB_MODE LANG_USB_MODE_MASS_STORAGE LANG_USB_MODE_CHARGE
+# LANG_USB_MODE_ADB LANG_ACTION_ENABLED LANG_ACTION_PLAY LANG_ACTION_SEEK
+# LANG_ACTION_SKIP LANG_BACKLIGHT_SELECTIVE LANG_ACTION_DISABLE_EXT_POWER
+# LANG_ACTION_DISABLE_UNMAPPED LANG_SOFTLOCK_SELECTIVE LANG_ACTION_AUTOLOCK_ON
+# LANG_ACTION_AUTOLOCK_OFF LANG_ACTION_DISABLE_NOTIFY
+# LANG_ACTION_DISABLE_TOUCH LANG_BOOKMARK_SETTINGS_ONE_PER_PLAYLIST
+# LANG_BOOKMARK_SETTINGS_ONE_PER_TRACK VOICE_TRACK_TO_MOVE VOICE_QUEUED
+# VOICE_BAD_TRACK VOICE_MOVING_TRACK LANG_NEVER LANG_PLAYTIME_ELAPSED
+# LANG_PLAYTIME_TRK_ELAPSED LANG_PLAYTIME_TRK_REMAINING LANG_PLAYTIME_TRACK
+# LANG_PLAYTIME_STORAGE VOICE_PLAYTIME_DONE LANG_PLAYTIME_AVG_TRACK_SIZE
+# LANG_PLAYTIME_AVG_BITRATE LANG_PLAYING_TIME LANG_CAR_ADAPTER_MODE_DELAY
+# VOICE_PITCH_ABSOLUTE_MODE VOICE_PITCH_SEMITONE_MODE
+# VOICE_PITCH_TIMESTRETCH_MODE LANG_REMOTE_CONTROL LANG_NO_REM_CONTROL
+# LANG_OUT_OF_CONTROL LANG_2_KEY_CONTROL LANG_4_KEY_CONTROL LANG_PLAY_WORMLET
+# LANG_NUMBER_OF_WORMS LANG_WORM_GROWTH_PER_FOOD LANG_WORM_SPEED
+# LANG_ARGHS_PER_FOOD LANG_ARGH_SIZE LANG_FOOD_SIZE LANG_NUMBER_OF_PLAYERS
+# LANG_CONTROL_STYLE LANG_REVERT_TO_DEFAULT_SETTINGS LANG_MENU_QUIT
+# LANG_MENU_DISPLAY_OPTIONS LANG_PREVTRACK LANG_PLAYPAUSE LANG_STOP_PLAYBACK
+# LANG_NEXTTRACK LANG_CHANGE_VOLUME LANG_CHANGE_SHUFFLE_MODE
+# LANG_CHANGE_REPEAT_MODE LANG_PLAYBACK_CONTROL LANG_CHESSBOX_CHECKMATE
+# LANG_CHESSBOX_ILLEGAL_MOVE LANG_CHESSBOX_MENU_NEW_GAME
+# LANG_CHESSBOX_MENU_RESUME_GAME LANG_CHESSBOX_MENU_SAVE_GAME
+# LANG_CHESSBOX_MENU_RESTORE_GAME LANG_CHESSBOX_MENU_RESTART_GAME
+# LANG_CHESSBOX_MENU_SELECT_OTHER_GAME LANG_CHESSBOX_LEVEL_1
+# LANG_CHESSBOX_LEVEL_2 LANG_CHESSBOX_LEVEL_3 LANG_CHESSBOX_LEVEL_4
+# LANG_CHESSBOX_LEVEL_5 LANG_CHESSBOX_LEVEL_6 LANG_CHESSBOX_LEVEL_7
+# LANG_CHESSBOX_PGN_PARSE_ERROR LANG_CHESSBOX_NO_GAMES
+# LANG_CHESSBOX_GAME_BEGINNING LANG_CHESSBOX_GAME_END VOICE_PLAYER
+# VOICE_GNUCHESS VOICE_MARKED VOICE_UNMARKED VOICE_WHITE VOICE_BLACK
+# VOICE_CHESSBOX_CHECK VOICE_CHESSBOX_CAPTURES VOICE_CHESSBOX_CASTLE
+# VOICE_CHESSBOX_KINGSIDE VOICE_CHESSBOX_QUEENSIDE VOICE_PAWN VOICE_KNIGHT
+# VOICE_BISHOP VOICE_ROOK VOICE_QUEEN VOICE_KING LANG_CHESSBOX_GAMES
+# LANG_CHESSBOX_SAVING_POSITION LANG_CHESSBOX_LOADING_POSITION
+# LANG_CHESSBOX_THINKING VOICE_BATTERY_BENCH_IS_ALREADY_RUNNING
+# VOICE_BAT_BENCH_KEYS LANG_CANNOT_RESTART_PLAYBACK LANG_ORDERED
+# LANG_DIFFUSION LANG_GRAYSCALE LANG_SLIDESHOW_MODE LANG_SLIDESHOW_TIME
+# LANG_RETURN LANG_REC_DIR LANG_CHESSBOX_MENU_VIEW_GAMES
+# LANG_MENU_AUDIO_OPTIONS LANG_MENU_RESUME_OPTIONS LANG_MENU_PLAY_MODE
+# LANG_SINGLE LANG_USE_SOUND_SETTING LANG_RESTART_PLAYBACK
+# LANG_SET_RESUME_TIME LANG_DISPLAY_FPS LANG_LIMIT_FPS LANG_SKIP_FRAMES
+# LANG_BACKLIGHT_BRIGHTNESS LANG_USE_COMMON_SETTING LANG_TONE_CONTROLS
+# LANG_FORCE_START_MENU LANG_CONDITIONAL_START_MENU LANG_AUTO_RESUME
+# LANG_CLEAR_ALL_RESUMES LANG_UNAVAILABLE LANG_MOVE_ITEM_UP
+# LANG_MOVE_ITEM_DOWN LANG_LOAD_DEFAULT_CONFIGURATION LANG_SAVE_EXIT
+# LANG_PROPERTIES_PATH LANG_PROPERTIES_FILENAME LANG_PROPERTIES_SIZE
+# LANG_PROPERTIES_DATE LANG_PROPERTIES_TIME LANG_PROPERTIES_SUBDIRS
+# LANG_PROPERTIES_FILES LANG_PROPERTIES_DIRECTORY_PROPERTIES
+# LANG_PROPERTIES_FILE_PROPERTIES LANG_PROPERTIES_FAIL LANG_SWAP_CHANNELS
+# LANG_PANNING_SEPARATION LANG_REVERBERATION LANG_INTERPOLATION
+# LANG_MIKMOD_SURROUND LANG_MIKMOD_HQMIXER LANG_MIKMOD_SAMPLERATE
+# LANG_CPU_BOOST LANG_SPACING LANG_CENTRE_MARGIN LANG_NUMBER_OF_SLIDES
+# LANG_ZOOM LANG_SHOW_ALBUM_TITLE LANG_RESIZE_COVERS LANG_REBUILD_CACHE
+# LANG_WPS_INTEGRATION LANG_GOTO_WPS LANG_HIDE_ALBUM_TITLE
+# LANG_SHOW_AT_THE_BOTTOM LANG_SHOW_AT_THE_TOP LANG_DIRECT LANG_VIA_TRACK_LIST
+# LANG_ALWAYS_ON LANG_NO_ALBUMART_FOUND LANG_ERROR_WRITING_CONFIG
+# LANG_NOT_A_VBR_FILE LANG_FILE_ERROR LANG_UPDATE_CACHE LANG_HIDE_INFO
+# LANG_SHOW_AT_THE_BOTTOM_NEW LANG_SHOW_AT_THE_TOP_NEW
+# LANG_SHOW_ALL_AT_THE_TOP LANG_SHOW_ALL_AT_THE_BOTTOM LANG_ACTION_STD_CANCEL
+# LANG_DATE LANG_CLEAR_ALL LANG_CANCEL_0 LANG_SAVE LANG_TIMEOUT LANG_TRACK
+# LANG_ELAPSED LANG_ANNOUNCEMENT_FMT LANG_ANNOUNCE_STATUS LANG_REMAIN
+# LANG_GROUPING LANG_ANNOUNCE_ON LANG_TRACK_CHANGE LANG_HOLD_FOR_SETTINGS
+# LANG_OPEN_PLUGIN LANG_OPEN_PLUGIN_NOT_A_PLUGIN LANG_SET_CONTEXT_ITEM
+# LANG_PARAMETER LANG_NAME LANG_ADD LANG_BACK LANG_EDIT LANG_RUN LANG_EXPORT
+# LANG_BROWSE LANG_ENTER_USB_STORAGE_MODE_QUERY LANG_QUEUE_MENU
+# LANG_SHOW_QUEUE_OPTIONS LANG_SHOW_SHUFFLED_ADDING_OPTIONS LANG_IN_SUBMENU
+# LANG_SOFTLOCK_DISABLE_ALL_NOTIFY LANG_ACTION_VOLUME
+# LANG_ACTION_ALWAYSAUTOLOCK LANG_LIST_WRAPAROUND LANG_SHOW_SHUTDOWN_MESSAGE
+# LANG_LIST_ORDER LANG_ASCENDING LANG_DESCENDING LANG_ALBUM_ART
+# LANG_PREFER_EMBEDDED LANG_PREFER_IMAGE_FILE LANG_FM_SYNC_RDS_TIME
+# LANG_SORT_ALBUMS_BY LANG_ARTIST_PLUS_NAME LANG_ARTIST_PLUS_YEAR
+# LANG_YEAR_SORT_ORDER LANG_SHOW_YEAR_IN_ALBUM_TITLE LANG_WAIT_FOR_CACHE
+# LANG_TRACK_INFO LANG_PLAY LANG_PLAY_SHUFFLED
+# LANG_KEEP_CURRENT_TRACK_ON_REPLACE LANG_CLEAR_SETTINGS_ON_HOLD
+# LANG_REWIND_ACROSS_TRACKS LANG_SET_AS LANG_PLAYLIST_DIR LANG_START_DIR
+# LANG_RECORDING_DIR LANG_ADD_TO_PL LANG_ADD_TO_EXISTING_PL LANG_PLAYING_NEXT
+# LANG_PLAY_NEXT LANG_ADD_SHUFFLED LANG_PLAY_LAST LANG_PLAY_LAST_SHUFFLED
+# LANG_VOLUME_ADJUST_MODE LANG_VOLUME_ADJUST_NORM_STEPS LANG_PERCEPTUAL
+# LANG_SHOW_TRACKS_WHILE_BROWSING LANG_GOTO_LAST_ALBUM LANG_DATABASE_DIR
+# LANG_REMOVE_QUEUED_TRACKS LANG_QUICK_IGNORE_DIRACHE LANG_SET_MAZE_SIZE
+# LANG_VIEW_MAP LANG_SHOW_COMPASS LANG_SHOW_MAP LANG_REMEMBER_PATH
+# LANG_USE_LARGE_TILES LANG_SHOW_SOLUTION LANG_QUIT_WITHOUT_SAVING
+# LANG_GENERATING_MAZE LANG_YOU_WIN LANG_YOU_CHEATED LANG_DIFFICULTY_EASY
+# LANG_DIFFICULTY_MEDIUM LANG_DIFFICULTY_HARD LANG_DIFFICULTY_EXPERT
+# LANG_LEGAL_NOTICES LANG_ERROR_FORMATSTR LANG_MIKMOD_SETTINGS
+# VOICE_INVALID_VOICE_FILE VOICE_LANG_NAME LANG_CHOOSE_FILE
+# LANG_DISABLE_MAINMENU_SCROLLING LANG_REMAINING LANG_SHOW_FIRST_LETTER
+# LANG_SHOW_BY_FIRST_LETTER LANG_SHOW_ARTISTS_BY_FIRST_LETTER
+# LANG_SHOW_ALBUM_ARTISTS_BY_FIRST_LETTER LANG_SHOW_ALBUMS_BY_FIRST_LETTER
+# LANG_SHOW_TRACKS_BY_FIRST_LETTER LANG_ARTISTS LANG_ALBUMS LANG_TRACKS
+# LANG_SHUFFLE_SONGS LANG_FILENAME LANG_TITLE_WITH_DURATION LANG_USER_RATING
+# LANG_SEARCH LANG_SEARCH_BY LANG_RECENTLY_ADDED LANG_PLAYBACK_HISTORY
+# LANG_CUSTOM_MENU LANG_SAME_AS_CURRENT LANG_DIRECTORY LANG_ALBUMS_BY_YEAR
+# LANG_ALBUMS_BETWEEN_YEARS LANG_ARTISTS_BETWEEN_YEARS
+# LANG_HISTORY_MOST_PLAYED LANG_HISTORY_RECENTLY_PLAYED_TRACKS
+# LANG_HISTORY_NEVER_PLAYED_TRACKS LANG_HISTORY_FAVOURITE_ARTISTS
+# LANG_HISTORY_FAVOURITE_ALBUMS LANG_HISTORY_RECENT_FAVOURITES
+# LANG_HISTORY_NEW_FAVOURITES LANG_HISTORY_FORGOTTEN_FAVOURITES LANG_TRACKS_BY
+# LANG_VIEW_ALBUMART LANG_TAGNAVI_ALL_TRACKS_SORTED_BY_ALBUM LANG_HP_LO_SELECT
+# LANG_HEADPHONE LANG_LINEOUT LANG_FONT_LOAD_ERROR LANG_LOGGING LANG_VIEWLOG
+# LANG_REPLAY_FINISHED_PLAYLIST LANG_SORT_PLAYLISTS LANG_USE_LED_INDICATORS
+# LANG_KEEP_DIRECTORY LANG_USB_MENU LANG_FILE_NOT_FOUND LANG_SHOW_IN_FILES
+# LANG_CHANNEL_SWAP LANG_COUNTDOWN_TIMER_SET LANG_COUNTDOWN_TIMER_RUNNING
+# LANG_COUNTDOWN_TIMER_PAUSED LANG_COUNTDOWN_TIMER_OVERTIME
+# LANG_COUNTDOWN_TIMER_FINISHED LANG_EQUALIZER_BAND LANG_EQUALIZER_FILTER_TYPE
+# LANG_COMPOSITE_VIDEO_OUTPUT LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+# LANG_RECORDING_SCREEN VOICE_EXT_WRS LANG_REMOTE_RECORDING_SCREEN
+# VOICE_EXT_RWRS LANG_TAGCACHE_NO_MEMORY LANG_BLUETOOTH
+# LANG_BLUETOOTH_AUTOCONNECT LANG_BLUETOOTH_SCAN LANG_BLUETOOTH_SCANNING
+# LANG_BLUETOOTH_PAIRED LANG_BLUETOOTH_CONNECT LANG_BLUETOOTH_FORGET
+# LANG_BLUETOOTH_DISCONNECT LANG_BLUETOOTH_CONNECTING
+# LANG_BLUETOOTH_NOT_CONNECTED LANG_BLUETOOTH_CONNECTED
+# LANG_BLUETOOTH_STREAMING LANG_BLUETOOTH_TURNING_ON
+# LANG_BLUETOOTH_UNAVAILABLE LANG_BLUETOOTH_NO_DEVICES
+# LANG_BLUETOOTH_CONNECT_FAILED LANG_AUDIO_NO_MEMORY
+# LANG_TAGCACHE_STOP_PLAYBACK LANG_SHUTDOWN_ITEM LANG_THEME_LOW_MEMORY
+# LANG_KBD_HINT LANG_BLUETOOTH_BATTERY LANG_CHARGE_LIMIT
+# LANG_BLUETOOTH_TYPE_CODE LANG_REC_NO_MEMORY LANG_UI_TRANSITIONS
+# LANG_UI_TRANSITION_SLIDE LANG_UI_TRANSITION_CUBE LANG_UI_TRANSITION_TILES
+# LANG_DATABASE_FULL LANG_CODECS_MISSING LANG_HOLD_MIDDLE_FOR_MENU
+# LANG_SONG_NOT_OPENED LANG_OGG_PAGES_TOO_LARGE LANG_QUIT_FOR_USB
+# LANG_BLUETOOTH_DISCOVERABLE LANG_BLUETOOTH_DISCOVERABLE_FOR
+# LANG_BLUETOOTH_FILE_ACCEPT LANG_BLUETOOTH_FILE_FROM LANG_BLUETOOTH_FILE_RATE
+# LANG_BLUETOOTH_FILE_SAVED LANG_BLUETOOTH_FILE_UNCHECKED
+# LANG_BLUETOOTH_AUTO_ACCEPT LANG_BLUETOOTH_FILE_STOPS LANG_BLUETOOTH_SEND
+# LANG_BLUETOOTH_SEND_TO LANG_BLUETOOTH_SEND_WAITING LANG_BLUETOOTH_SEND_DONE
+# LANG_BLUETOOTH_SEND_UNCHECKED LANG_BLUETOOTH_SEND_FILES_DONE
+# LANG_BLUETOOTH_SEND_SOME_DONE LANG_BLUETOOTH_SEND_DECLINED
+# LANG_BLUETOOTH_SEND_LOST LANG_BLUETOOTH_SEND_NO_SERVICE
+# LANG_BLUETOOTH_SEND_NO_MEMORY LANG_BLUETOOTH_SEND_EMPTY
+# LANG_BLUETOOTH_SEND_BUSY LANG_SHUTDOWN_UNPLUG
+# (end of machine translations)
 <phrase>
   id: LANG_SET_BOOL_YES
   desc: bool true representation
@@ -103,23 +261,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_CONFIRM_SHUTDOWN
-  desc: in shutdown screen
-  user: core
-  <source>
-    *: none
-    soft_shutdown: "Press OFF to shut down"
-  </source>
-  <dest>
-    *: none
-    soft_shutdown: "Sammuta painamalla OFF"
-  </dest>
-  <voice>
-    *: none
-    soft_shutdown: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_SHUTTINGDOWN
   desc: in main menu
   user: core
@@ -131,23 +272,6 @@
   </dest>
   <voice>
     *: "Sammutetaan"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_REMOVE_MMC
-  desc: before acknowledging usb in case an MMC is inserted (Ondio)
-  user: core
-  <source>
-    *: none
-    archosondio*: "Please remove inserted MMC"
-  </source>
-  <dest>
-    *: none
-    archosondio*: "Poista muistikortti"
-  </dest>
-  <voice>
-    *: none
-    archosondio*: ""
   </voice>
 </phrase>
 <phrase>
@@ -283,23 +407,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SHUTDOWN
-  desc: in main menu
-  user: core
-  <source>
-    *: none
-    soft_shutdown: "Shut down"
-  </source>
-  <dest>
-    *: none
-    soft_shutdown: "Sammuta"
-  </dest>
-  <voice>
-    *: none
-    soft_shutdown: "Sammuta"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_VOLUME
   desc: in sound_settings
   user: core
@@ -357,7 +464,7 @@
 </phrase>
 <phrase>
   id: LANG_CHANNEL_STEREO
-  desc: in sound_settings
+  desc: in sound_settings and radio screen
   user: core
   <source>
     *: "Stereo"
@@ -371,7 +478,7 @@
 </phrase>
 <phrase>
   id: LANG_CHANNEL_MONO
-  desc: in sound_settings
+  desc: in sound_settings and radio screen
   user: core
   <source>
     *: "Mono"
@@ -451,159 +558,6 @@
   </dest>
   <voice>
     *: "Stereoäänen leveys"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_LOUDNESS
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "Loudness"
-  </source>
-  <dest>
-    *: none
-    masf: "Äänekkyys"
-  </dest>
-  <voice>
-    *: none
-    masf: "Äänekkyys"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_AUTOVOL
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "Auto Volume"
-  </source>
-  <dest>
-    *: none
-    masf: "Autom. äänenvoimakkuus"
-  </dest>
-  <voice>
-    *: none
-    masf: "Automaattinen äänenvoimakkuus"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_DECAY
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "AV Decay Time"
-  </source>
-  <dest>
-    *: none
-    masf: "AV-laskuaika"
-  </dest>
-  <voice>
-    *: none
-    masf: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SUPERBASS
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "Super Bass"
-  </source>
-  <dest>
-    *: none
-    masf: "Superbasso"
-  </dest>
-  <voice>
-    *: none
-    masf: "Superbasso"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_ENABLE
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Enable"
-  </source>
-  <dest>
-    *: none
-    masf: "MDB käytössä"
-  </dest>
-  <voice>
-    *: none
-    masf: "MDB käytössä"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_STRENGTH
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Strength"
-  </source>
-  <dest>
-    *: none
-    masf: "MDB-voimakkuus"
-  </dest>
-  <voice>
-    *: none
-    masf: "MDB voimakkuus"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_HARMONICS
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Harmonics"
-  </source>
-  <dest>
-    *: none
-    masf: "MDB-yläsävelet"
-  </dest>
-  <voice>
-    *: none
-    masf: "MDB yläsävelet"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_CENTER
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Centre Frequency"
-  </source>
-  <dest>
-    *: none
-    masf: "MDB-keskitaajuus"
-  </dest>
-  <voice>
-    *: none
-    masf: "MDB keskitaajuus"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_SHAPE
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Shape"
-  </source>
-  <dest>
-    *: none
-    masf: "MDB-muoto"
-  </dest>
-  <voice>
-    *: none
-    masf: "MDB muoto"
   </voice>
 </phrase>
 <phrase>
@@ -904,20 +858,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_EQUALIZER_EDIT_MODE
-  desc: in the equalizer settings menu
-  user: core
-  <source>
-    *: "Edit mode: %s"
-  </source>
-  <dest>
-    *: "Muokkaustila: %s"
-  </dest>
-  <voice>
-    *: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_EQUALIZER_GAIN_ITEM
   desc: in the equalizer settings menu
   user: core
@@ -950,10 +890,10 @@
   desc: in the equalizer settings menu
   user: core
   <source>
-    *: "Peak Filter %d"
+    *: "Peak Filter"
   </source>
   <dest>
-    *: "Huippusuodatin %d"
+    *: "Huippusuodatin"
   </dest>
   <voice>
     *: "Huippusuodatin"
@@ -1725,15 +1665,12 @@
   user: core
   <source>
     *: "Peak Meter"
-    masd: none
   </source>
   <dest>
     *: "Huippumittari"
-    masd: none
   </dest>
   <voice>
     *: "Huippumittari"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -2141,20 +2078,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BOOKMARK_SETTINGS_UNIQUE_ONLY
-  desc: Save only on bookmark for each playlist in recent bookmarks
-  user: core
-  <source>
-    *: "Unique only"
-  </source>
-  <dest>
-    *: "Yksi soittolistaa kohti"
-  </dest>
-  <voice>
-    *: "Yksi soittolistaa kohti"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_VOICE_MENU
   desc: item of voice menu, enable/disable the voice UI
   user: core
@@ -2239,23 +2162,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_RECORDING_QUALITY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Quality"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "Laatu"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "Laatu"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_FREQUENCY
   desc: in recording and playback settings
   user: core
@@ -2327,23 +2233,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_RECORDING_EDITABLE
-  desc: Editable recordings setting
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Independent Frames"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "Riippumattomat kehykset"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "Riippumattomat kehykset"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_RECORD_TIMESPLIT
   desc: Record split menu
   user: core
@@ -2375,23 +2264,6 @@
   <voice>
     *: none
     recording: "Esinauhoitusaika"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_RECORD_DIRECTORY
-  desc: in recording settings_menu
-  user: core
-  <source>
-    *: none
-    recording: "Directory"
-  </source>
-  <dest>
-    *: none
-    recording: "Hakemisto"
-  </dest>
-  <voice>
-    *: none
-    recording: "Hakemisto"
   </voice>
 </phrase>
 <phrase>
@@ -3181,23 +3053,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BUTTON_BAR
-  desc: in settings menu
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Button Bar"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "Painikepalkki"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: "Painikepalkki"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_VOLUME_DISPLAY
   desc: Volume type title
   user: core
@@ -3259,15 +3114,12 @@
   user: core
   <source>
     *: "Peak Release"
-    masd: none
   </source>
   <dest>
     *: "Huipun vapautus"
-    masd: none
   </dest>
   <voice>
     *: "Huipun vapautus"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3276,15 +3128,12 @@
   user: core
   <source>
     *: "Peak Hold Time"
-    masd: none
   </source>
   <dest>
     *: "Huipun pitoaika"
-    masd: none
   </dest>
   <voice>
     *: "Huipun pitoaika"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3293,15 +3142,12 @@
   user: core
   <source>
     *: "Clip Hold Time"
-    masd: none
   </source>
   <dest>
     *: "Leikkuun pitoaika"
-    masd: none
   </dest>
   <voice>
     *: "Leikkuun pitoaika"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3310,15 +3156,12 @@
   user: core
   <source>
     *: "Eternal"
-    masd: none
   </source>
   <dest>
     *: "Ikuinen"
-    masd: none
   </dest>
   <voice>
     *: "Ikuinen"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3327,15 +3170,12 @@
   user: core
   <source>
     *: "Scale"
-    masd: none
   </source>
   <dest>
     *: "Skaalaa"
-    masd: none
   </dest>
   <voice>
     *: "Skaalaa"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3344,15 +3184,12 @@
   user: core
   <source>
     *: "Logarithmic (dB)"
-    masd: none
   </source>
   <dest>
     *: "Logaritminen (dB)"
-    masd: none
   </dest>
   <voice>
     *: "Logaritminen desibeli"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3361,15 +3198,12 @@
   user: core
   <source>
     *: "Linear (%)"
-    masd: none
   </source>
   <dest>
     *: "Lineaarinen (%)"
-    masd: none
   </dest>
   <voice>
     *: "Lineaarinen prosentti"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3378,15 +3212,12 @@
   user: core
   <source>
     *: "Minimum of Range"
-    masd: none
   </source>
   <dest>
     *: "Minimiväli"
-    masd: none
   </dest>
   <voice>
     *: "Minimiväli"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3395,15 +3226,12 @@
   user: core
   <source>
     *: "Maximum of Range"
-    masd: none
   </source>
   <dest>
     *: "Maksimiväli"
-    masd: none
   </dest>
   <voice>
     *: "Maksimiväli"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3418,57 +3246,6 @@
   </dest>
   <voice>
     *: "Akun kapasiteetti"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TYPE
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "Battery Type"
-  </source>
-  <dest>
-    *: none
-    battery_types: "Akkutyyppi"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "Akkutyyppi"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TYPE_1
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "Alkaline"
-  </source>
-  <dest>
-    *: none
-    battery_types: "Alkaali"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "Alkaali"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TYPE_2
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "NiMH"
-  </source>
-  <dest>
-    *: none
-    battery_types: "NiMH"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "Nikkelimetallihydridi"
   </voice>
 </phrase>
 <phrase>
@@ -3862,62 +3639,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_INSERT
-  desc: in onplay menu.  insert a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert"
-  </source>
-  <dest>
-    *: "Lisää"
-  </dest>
-  <voice>
-    *: "Lisää"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_FIRST
-  desc: in onplay menu.  insert a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert Next"
-  </source>
-  <dest>
-    *: "Lisää seuraavaksi"
-  </dest>
-  <voice>
-    *: "Lisää seuraavaksi"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_LAST
-  desc: in onplay menu.  append a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert Last"
-  </source>
-  <dest>
-    *: "Lisää loppuun"
-  </dest>
-  <voice>
-    *: "Lisää loppuun"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_SHUFFLED
-  desc: in onplay menu.  insert a track/playlist randomly into dynamic playlist
-  user: core
-  <source>
-    *: "Insert Shuffled"
-  </source>
-  <dest>
-    *: "Lisää ja sekoita"
-  </dest>
-  <voice>
-    *: "Lisää ja sekoita"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_QUEUE
   desc: The verb/action Queue
   user: core
@@ -3998,7 +3719,7 @@
     *: "Etsitään... %d löytyi (%s)"
   </dest>
   <voice>
-    *: ""
+    *: "Etsitään... %d löytyi (%s)"
   </voice>
 </phrase>
 <phrase>
@@ -4061,52 +3782,16 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BATTERY_TOPOFF_CHARGE
-  desc: in info display, shows that top off charge is running Only for V1 archosrecorder
-  user: core
-  <source>
-    *: none
-    archosrecorder: "Battery: Top-Off Chg"
-  </source>
-  <dest>
-    *: none
-    archosrecorder: "Akku: huippulataus"
-  </dest>
-  <voice>
-    *: none
-    archosrecorder: "Akku täynnä"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TRICKLE_CHARGE
-  desc: in info display, shows that trickle charge is running
-  user: core
-  <source>
-    *: none
-    charging: "Battery: Trickle Chg"
-  </source>
-  <dest>
-    *: none
-    charging: "Akku: ylläpitolataus"
-  </dest>
-  <voice>
-    *: none
-    charging: "Ylläpitolataus"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_BATTERY_TIME
   desc: battery level in % and estimated time remaining
   user: core
   <source>
     *: "Battery: %d%% %dh %dm"
     ipodmini1g,ipodmini2g,iriverh10: "Batt: %d%% %dh %dm"
-    iriverifp7xx: "%d%% %dh %dm"
   </source>
   <dest>
     *: "Akku: %d%% %dt %dm"
     ipodmini1g,ipodmini2g,iriverh10: "Akku: %d%% %dt %dm"
-    iriverifp7xx: "%d%% %dt %dm"
   </dest>
   <voice>
     *: "Akun varauksen taso"
@@ -4146,38 +3831,41 @@
   user: core
   <source>
     *: "Int:"
+    hibylinux: "mSD:"
     xduoox3: "mSD1:"
   </source>
   <dest>
     *: "Sis:"
+    hibylinux: "~mSD:"
     xduoox3: "MSD1:"
   </dest>
   <voice>
     *: "Sisäinen"
+    hibylinux: "mikro S D"
     xduoox3: "micro s d muistikortti 1"
   </voice>
 </phrase>
 <phrase>
   id: LANG_DISK_NAME_MMC
-  desc: in info menu;  name for external disk with multivolume (Ondio; keep short!)
+  desc: in info menu;  name for external disk with multivolume (keep short!)
   user: core
   <source>
     *: none
-    archosondio*: "MMC:"
-    multivolume: "HD1"
+    hibylinux: "USB:"
+    multivolume: "HD1:"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "mSD:"
     xduoox3: "mSD2:"
   </source>
   <dest>
     *: none
-    archosondio*: "MMC:"
+    hibylinux: "~USB:"
     multivolume: "HD1"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "MSD:"
     xduoox3: "MSD2:"
   </dest>
   <voice>
     *: none
-    archosondio*: "m m c muistikortti"
+    hibylinux: "U S B"
     multivolume: "Kiintolevy1"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "micro s d muistikortti"
     xduoox3: "micro s d muistikortti 2"
@@ -4310,31 +3998,35 @@
   user: core
   <source>
     *: none
-    rtc: "OFF = Revert"
-    gigabeatfx,mrobe500: "POWER = Revert"
-    gigabeats,sansafuzeplus: "BACK = Revert"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = Revert"
+    gigabeatfx,mrobe500,ts17: "POWER = Revert"
     gogearsa9200: "LEFT = Revert"
     iaudiom5,iaudiox5: "RECORD = Revert"
     ipod*,mpiohd300,sansac200*: "MENU = Revert"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = Revert"
     iriverh100,iriverh120,iriverh300: "STOP = Revert"
     mrobe100: "DISPLAY = Revert"
+    rtc: "OFF = Revert"
     samsungyh*: "REW = Revert"
     vibe500: "CANCEL = Revert"
+    yp3,yp3access: "Long LEFT = Revert"
+    yp3t28m,d30: "[Revert]"
   </source>
   <dest>
     *: none
-    rtc: "OFF = Peruuta"
-    gigabeatfx,mrobe500: "POWER = Peruuta"
-    gigabeats,sansafuzeplus: "BACK = Peruuta"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = Peruuta"
+    gigabeatfx,mrobe500,ts17: "POWER = Peruuta"
     gogearsa9200: "VASEN = Peruuta"
     iaudiom5,iaudiox5: "RECORD = Peruuta"
     ipod*,mpiohd300,sansac200*: "MENU = Peruuta"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = Peruuta"
     iriverh100,iriverh120,iriverh300: "STOP = Peruuta"
     mrobe100: "DISPLAY = Peruuta"
+    rtc: "OFF = Peruuta"
     samsungyh*: "REW = Peruuta"
     vibe500: "CANCEL = Peruuta"
+    yp3,yp3access: "Long VASEN = Peruuta"
+    yp3t28m,d30: "[Peruuta]"
   </dest>
   <voice>
     *: none
@@ -4380,23 +4072,25 @@
   user: core
   <source>
     *: none
-    iaudiom5,iaudiox5: "The disk is full. Press POWER to continue."
+    d30,iaudiom5,iaudiox5,yp3t28m: "The disk is full. Press POWER to continue."
     iriverh100,iriverh120,iriverh300: "The disk is full. Press STOP to continue."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "Disk full. Press LEFT to continue."
     recording: "The disk is full. Press OFF to continue."
-    samsungyh*: "Disk full. Press LEFT to continue."
     sansac200*,sansae200*,vibe500: "The disk is full. Press PREV to continue."
+    ts28: "The disk is full. Press BACK to continue."
   </source>
   <dest>
     *: none
-    iaudiom5,iaudiox5: "Levy täynnä. Jatka painamalla POWER."
+    d30,iaudiom5,iaudiox5,yp3t28m: "Levy täynnä. Jatka painamalla POWER."
     iriverh100,iriverh120,iriverh300: "Levy täynnä. Jatka painamalla STOP."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "Levy täynnä. Jatka painamalla LEFT."
     recording: "Levy täynnä. Jatka painamalla OFF."
-    samsungyh*: "Levy täynnä. Jatka painamalla LEFT."
     sansac200*,sansae200*,vibe500: "Levy täynnä. Jatka painamalla PREV."
+    ts28: "Levy täynnä. Jatka painamalla BACK."
   </dest>
   <voice>
     *: none
-    iaudiom5,iaudiox5,iriverh100,iriverh120,iriverh300,recording,sansac200*,sansae200*: ""
+    iaudiom5,iaudiox5,iriverh100,iriverh120,iriverh300,recording,samsungyh*,sansac200*,sansae200*,vibe500: ""
   </voice>
 </phrase>
 <phrase>
@@ -4468,23 +4162,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_DB_INF
-  desc: -inf db for values below measurement
-  user: core
-  <source>
-    *: none
-    recording: "-inf"
-  </source>
-  <dest>
-    *: none
-    recording: "-inf"
-  </dest>
-  <voice>
-    *: none
-    recording: "miinus ääretön"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ALARM_MOD_TIME
   desc: The current alarm time shown in the alarm menu for the RTC alarm mod.
   user: core
@@ -4519,23 +4196,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_ALARM_MOD_SHUTDOWN
-  desc: The text that tells the user that the alarm time is ok and the device shuts off (for the RTC alarm mod).
-  user: core
-  <source>
-    *: none
-    alarm: "Alarm Set"
-  </source>
-  <dest>
-    *: none
-    alarm: "Herätys asetettu"
-  </dest>
-  <voice>
-    *: none
-    alarm: "Herätys asetettu"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ALARM_MOD_ERROR
   desc: The text that tells that the time is incorrect (for the RTC alarm mod).
   user: core
@@ -4550,35 +4210,6 @@
   <voice>
     *: none
     alarm: "Herätysaika liian pian"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_ALARM_MOD_KEYS
-  desc: Shown key functions in alarm menu (for the RTC alarm mod).
-  user: core
-  <source>
-    *: none
-    alarm: "PLAY=Set OFF=Cancel"
-    gigabeats: "SELECT=Set POWER=Cancel"
-    ipod*: "SELECT=Set MENU=Cancel"
-    iriverh10,iriverh10_5gb: "SELECT=Set PREV=Cancel"
-    mpiohd300: "ENTER=Set MENU=Cancel"
-    sansafuzeplus: "SELECT=Set  BACK=Cancel"
-    vibe500: "OK=Set C=Cancel"
-  </source>
-  <dest>
-    *: none
-    alarm: "PLAY=Aseta OFF=Peruuta"
-    gigabeats: "SELECT=Aseta POWER=Peruuta"
-    ipod*: "SELECT=Aseta MENU=Peruuta"
-    iriverh10,iriverh10_5gb: "SELECT=Aseta PREV=Peruuta"
-    mpiohd300: "ENTER=Aseta MENU=Peruuta"
-    sansafuzeplus: "SELECT=Aseta  BACK=Peruuta"
-    vibe500: "OK=Aseta C=Peruuta"
-  </dest>
-  <voice>
-    *: none
-    alarm,ipod*: ""
   </voice>
 </phrase>
 <phrase>
@@ -4815,20 +4446,6 @@
   </dest>
   <voice>
     *: "Kappalevahvistus"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_ID3_ALBUM_GAIN
-  desc: in tag viewer
-  user: core
-  <source>
-    *: "Album Gain"
-  </source>
-  <dest>
-    *: "Albumivahvistus"
-  </dest>
-  <voice>
-    *: "Albumivahvistus"
   </voice>
 </phrase>
 <phrase>
@@ -5833,48 +5450,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_KILOBYTE
-  desc: a unit postfix, also voiced
-  user: core
-  <source>
-    *: "KB"
-  </source>
-  <dest>
-    *: "Kt"
-  </dest>
-  <voice>
-    *: "kilotavua"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MEGABYTE
-  desc: a unit postfix, also voiced
-  user: core
-  <source>
-    *: "MB"
-  </source>
-  <dest>
-    *: "Mt"
-  </dest>
-  <voice>
-    *: "megatavua"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_GIGABYTE
-  desc: a unit postfix, also voiced
-  user: core
-  <source>
-    *: "GB"
-  </source>
-  <dest>
-    *: "Gt"
-  </dest>
-  <voice>
-    *: "gigatavua"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_POINT
   desc: decimal separator for composing numbers
   user: core
@@ -6319,7 +5894,7 @@
     *: ""
   </dest>
   <voice>
-    *: "audio"
+    *: "ääni"
   </voice>
 </phrase>
 <phrase>
@@ -6550,20 +6125,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_PLAYLIST_CONTROL_UPDATE_ERROR
-  desc: Playlist error
-  user: core
-  <source>
-    *: "Error updating playlist control file"
-  </source>
-  <dest>
-    *: "Virhe päivitettäessä soittolistan ohjaustiedostoa"
-  </dest>
-  <voice>
-    *: "Virhe päivitettäessä soittolistan ohjaustiedostoa"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_PLAYLIST_ACCESS_ERROR
   desc: Playlist error
   user: core
@@ -6722,91 +6283,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BUTTONBAR_MENU
-  desc: in button bar
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Menu"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Valikko"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_EXIT
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Exit"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Lopeta"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_ACTION
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Action"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Toiminto"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_ADD
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Add"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Lisää"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_RECORD
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Record"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Nauhoita"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_FM_MONO_MODE
   desc: in radio screen
   user: core
@@ -6888,7 +6364,7 @@
   </dest>
   <voice>
     *: none
-    radio: ""
+    radio: "Etsitään %d.%02d MHz"
   </voice>
 </phrase>
 <phrase>
@@ -7011,29 +6487,30 @@
 </phrase>
 <phrase>
   id: LANG_OFF_ABORT
-  desc: Used on archosrecorder models
+  desc: Used on many models
   user: core
   <source>
     *: "OFF to abort"
-    gigabeatfx: "POWER to abort"
-    gigabeats,sansafuzeplus: "BACK to abort"
+    d30,gigabeatfx,yp3t28m: "POWER to abort"
+    gigabeats,sansafuzeplus,ts28: "BACK to abort"
     iaudiom5,iaudiox5: "Long PLAY to abort"
     ipod*: "PLAY/PAUSE to abort"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV to abort"
     iriverh100,iriverh120,iriverh300: "STOP to abort"
+    m7,ts17,yp3,yp3access,yp4: "LEFT to abort"
   </source>
   <dest>
     *: "OFF keskeyttää"
-    gigabeatfx: "POWER keskeyttää"
-    gigabeats,sansafuzeplus: "BACK keskeyttää"
+    d30,gigabeatfx,yp3t28m: "POWER keskeyttää"
+    gigabeats,sansafuzeplus,ts28: "BACK keskeyttää"
     iaudiom5,iaudiox5: "Pitkä PLAY keskeyttää"
     ipod*: "PLAY/PAUSE keskeyttää"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV keskeyttää"
     iriverh100,iriverh120,iriverh300: "STOP keskeyttää"
+    m7,ts17,yp3,yp3access,yp4: "VASEN keskeyttää"
   </dest>
   <voice>
     *: ""
-    gigabeatfx,gigabeats,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh100,iriverh10_5gb,iriverh120,iriverh300,sansac200*,sansae200*: ""
   </voice>
 </phrase>
 <phrase>
@@ -7159,7 +6636,7 @@
     *: "Ei voi avata %s"
   </dest>
   <voice>
-    *: ""
+    *: "Ei voi avata %s"
   </voice>
 </phrase>
 <phrase>
@@ -7173,12 +6650,12 @@
     *: "Luku epäonnistui - %s"
   </dest>
   <voice>
-    *: ""
+    *: "Luku epäonnistui - %s"
   </voice>
 </phrase>
 <phrase>
   id: LANG_PLUGIN_WRONG_MODEL
-  desc: The plugin is not compatible with the archos model trying to run it
+  desc: The plugin is not compatible with the player model trying to run it
   user: core
   <source>
     *: "Incompatible model"
@@ -7187,7 +6664,7 @@
     *: "Yhteensopimaton malli"
   </dest>
   <voice>
-    *: ""
+    *: "Yhteensopimaton malli"
   </voice>
 </phrase>
 <phrase>
@@ -7201,7 +6678,7 @@
     *: "Yhteensopimaton versio"
   </dest>
   <voice>
-    *: ""
+    *: "Yhteensopimaton versio"
   </voice>
 </phrase>
 <phrase>
@@ -7215,7 +6692,7 @@
     *: "Lisäosa palautti virheen"
   </dest>
   <voice>
-    *: ""
+    *: "Lisäosa palautti virheen"
   </voice>
 </phrase>
 <phrase>
@@ -7384,7 +6861,7 @@
     *: "Tietokanta ei valmiina"
   </dest>
   <voice>
-    *: ""
+    *: "Tietokanta ei valmiina"
   </voice>
 </phrase>
 <phrase>
@@ -7398,7 +6875,7 @@
     *: "[Kaikki kappaleet]"
   </dest>
   <voice>
-    *: ""
+    *: "[Kaikki kappaleet]"
   </voice>
 </phrase>
 <phrase>
@@ -7412,7 +6889,7 @@
     *: "Tiedostonimi ei kelpaa!"
   </dest>
   <voice>
-    *: ""
+    *: "Tiedostonimi ei kelpaa!"
   </voice>
 </phrase>
 <phrase>
@@ -7447,6 +6924,40 @@
   </voice>
 </phrase>
 <phrase>
+  id: LANG_MAKE_ALL_COVERS
+  desc: question after a database update that added albums; above LANG_ABOUT_MINUTES. Short.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "Make all covers now?"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "Luo kaikki kansikuvat?"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: "Luo kaikki kansikuvat?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ABOUT_MINUTES
+  desc: how long it takes, under LANG_MAKE_ALL_COVERS. %d is 1 or more; no plural forms.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "About %d min"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "Noin %d min"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: ""
+  </voice>
+</phrase>
+<phrase>
   id: LANG_TAGCACHE_AUTOUPDATE
   desc: in tag cache settings
   user: core
@@ -7475,34 +6986,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_CATALOG
-  desc: in main menu and onplay menu
-  user: core
-  <source>
-    *: "Playlist Catalogue"
-  </source>
-  <dest>
-    *: "Soittolistaluettelo"
-  </dest>
-  <voice>
-    *: "Soittolistaluettelo"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CATALOG_ADD_TO
-  desc: in onplay playlist catalogue submenu
-  user: core
-  <source>
-    *: "Add to Playlist"
-  </source>
-  <dest>
-    *: "Lisää soittolistaan"
-  </dest>
-  <voice>
-    *: "Lisää soittolistaan"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_CATALOG_ADD_TO_NEW
   desc: in onplay playlist catalogue submenu
   user: core
@@ -7517,20 +7000,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_CATALOG_VIEW
-  desc: in onplay playlist catalogue submenu
-  user: core
-  <source>
-    *: "View Catalogue"
-  </source>
-  <dest>
-    *: "Näytä luettelo"
-  </dest>
-  <voice>
-    *: "Näytä luettelo"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_CATALOG_NO_DIRECTORY
   desc: error message when playlist catalogue directory doesn't exist
   user: core
@@ -7541,7 +7010,7 @@
     *: "%s ei ole olemassa"
   </dest>
   <voice>
-    *: ""
+    *: "%s ei ole olemassa"
   </voice>
 </phrase>
 <phrase>
@@ -7555,7 +7024,7 @@
     *: "Ei soittolistoja"
   </dest>
   <voice>
-    *: ""
+    *: "Ei soittolistoja"
   </voice>
 </phrase>
 <phrase>
@@ -7688,7 +7157,7 @@
   </dest>
   <voice>
     *: none
-    remote: ""
+    remote: "Kaukosäätimen näyttö pois päältä"
   </voice>
 </phrase>
 <phrase>
@@ -7705,7 +7174,7 @@
   </dest>
   <voice>
     *: none
-    remote: ""
+    remote: "(Vol- : Ota uudelleen käyttöön)"
   </voice>
 </phrase>
 <phrase>
@@ -7713,15 +7182,15 @@
   desc: in lcd settings
   user: core
   <source>
-    *: none
+    *: "Backlight on Lock"
     hold_button: "Backlight on Hold"
   </source>
   <dest>
-    *: none
+    *: "Taustavalo lukittuna"
     hold_button: "Taustavalo kun näppäinlukko käytössä"
   </dest>
   <voice>
-    *: none
+    *: "Taustavalo lukittuna"
     hold_button: "Taustavalo kun näppäinlukko käytössä"
   </voice>
 </phrase>
@@ -7730,16 +7199,13 @@
   desc: in lcd settings
   user: core
   <source>
-    *: none
-    lcd_sleep: "Never"
+    *: "Never"
   </source>
   <dest>
-    *: none
-    lcd_sleep: "Ei koskaan"
+    *: "Ei koskaan"
   </dest>
   <voice>
-    *: none
-    lcd_sleep: "Ei koskaan"
+    *: "Ei koskaan"
   </voice>
 </phrase>
 <phrase>
@@ -7757,40 +7223,6 @@
   <voice>
     *: none
     lcd_sleep: "Virransäästötila"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_CHANNEL_STEREO
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    recording: "Stereo"
-  </source>
-  <dest>
-    *: none
-    recording: "Stereo"
-  </dest>
-  <voice>
-    *: none
-    recording: "Stereo"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_CHANNEL_MONO
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    recording: "Mono"
-  </source>
-  <dest>
-    *: none
-    recording: "Mono"
-  </dest>
-  <voice>
-    *: none
-    recording: "Mono"
   </voice>
 </phrase>
 <phrase>
@@ -7822,159 +7254,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SYSFONT_RECORDING_QUALITY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Quality"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "Laatu"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "Laatu"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_FREQUENCY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Frequency"
-  </source>
-  <dest>
-    *: none
-    recording: "Taajuus"
-  </dest>
-  <voice>
-    *: none
-    recording: "Taajuus"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SOURCE
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Source"
-  </source>
-  <dest>
-    *: none
-    recording: "Lähde"
-  </dest>
-  <voice>
-    *: none
-    recording: "Lähde"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SRC_MIC
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Int. Mic"
-  </source>
-  <dest>
-    *: none
-    recording: "Sis. mikrofoni"
-  </dest>
-  <voice>
-    *: none
-    recording: "Sisäinen mikrofoni"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SRC_DIGITAL
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Digital"
-  </source>
-  <dest>
-    *: none
-    recording: "Digitaalinen"
-  </dest>
-  <voice>
-    *: none
-    recording: "Digitaalinen"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORD_TRIGGER
-  desc: in recording settings_menu
-  user: core
-  <source>
-    *: none
-    recording: "Trigger"
-  </source>
-  <dest>
-    *: none
-    recording: "Käynnistin"
-  </dest>
-  <voice>
-    *: none
-    recording: "Käynnistin"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F1
-  desc: in dir browser, F1 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Menu"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "Valikko"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F2
-  desc: in dir browser, F2 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Option"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "Valinta"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F3
-  desc: in dir browser, F3 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "LCD"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "LCD"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_LOADING_PERCENT
   desc: splash number of percents loaded
   user: core
@@ -7985,7 +7264,7 @@
     *: "Ladataan... %d%% valmiina (%s)"
   </dest>
   <voice>
-    *: ""
+    *: "Ladataan... %d%% valmiina (%s)"
   </voice>
 </phrase>
 <phrase>
@@ -8216,10 +7495,10 @@
 </phrase>
 <phrase>
   id: LANG_AUDIOSCROBBLER
-  desc: "Last.fm Log" in the playback menu
+  desc: "Last.fm Logger" in Plugin/apps/scrobbler
   user: core
   <source>
-    *: "Last.fm Log"
+    *: "Last.fm Logger"
   </source>
   <dest>
     *: "Last.fm-loki"
@@ -8244,7 +7523,7 @@
 </phrase>
 <phrase>
   id: LANG_DITHERING
-  desc: in the sound settings menu
+  desc: in the sound settings and some other menus
   user: core
   <source>
     *: "Dithering"
@@ -8352,7 +7631,7 @@
   </dest>
   <voice>
     *: none
-    recording: ""
+    recording: "(Ei asetuksia)"
   </voice>
 </phrase>
 <phrase>
@@ -8559,20 +7838,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_REPLACE
-  desc: in onplay menu.  Replace the current playlist with a new one.
-  user: core
-  <source>
-    *: "Play Next"
-  </source>
-  <dest>
-    *: "Toista seuraava"
-  </dest>
-  <voice>
-    *: "Toista seuraava"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_SAVE_THEME
   desc: save a theme file
   user: core
@@ -8659,7 +7924,7 @@
   </dest>
   <voice>
     *: none
-    radio: ""
+    radio: "FM-radiovalikko"
   </voice>
 </phrase>
 <phrase>
@@ -8729,7 +7994,7 @@
     *: "Rockbox"
   </dest>
   <voice>
-    *: ""
+    *: "Rockbox"
   </voice>
 </phrase>
 <phrase>
@@ -8783,19 +8048,21 @@
   user: core
   <source>
     *: "Building database... %d found (OFF to return)"
-    archosplayer: "Building DB %d found"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Building database... %d found (LEFT to return)"
+    d30,yp3t28m: "Building database... %d found (POWER to return)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "Building database... %d found (LEFT to return)"
     gogearsa9200: "Building database... %d found (REW to return)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Building database... %d found (PREV to return)"
     iriverh100,iriverh120,iriverh300: "Building database... %d found (STOP to return)"
+    ts28: "Building database... %d found (BACK to return)"
   </source>
   <dest>
     *: "Luodaan tietokantaa... %d löytyi (OFF = palaa)"
-    archosplayer: "Luodaan tk %d löytyi"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Luodaan tietokantaa... %d löytyi (VASEN = palaa)"
+    d30,yp3t28m: "Luodaan tietokantaa... %d löytyi (POWER = palaa)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "Luodaan tietokantaa... %d löytyi (VASEN = palaa)"
     gogearsa9200: "Luodaan tietokantaa... %d löytyi (REW = palaa)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Luodaan tietokantaa... %d löytyi (PREV = palaa)"
     iriverh100,iriverh120,iriverh300: "Luodaan tietokantaa... %d löytyi (STOP = palaa)"
+    ts28: "Luodaan tietokantaa... %d löytyi (BACK = palaa)"
   </dest>
   <voice>
     *: "tietokantaa varten löytyi merkintöjä"
@@ -8812,7 +8079,7 @@
     *: "Tilannekohtainen valikko"
   </dest>
   <voice>
-    *: ""
+    *: "Tilannekohtainen valikko"
   </voice>
 </phrase>
 <phrase>
@@ -9007,20 +8274,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BOOKMARK_CONTEXT_DELETE
-  desc: bookmark context menu, delete this bookmark
-  user: core
-  <source>
-    *: "Delete"
-  </source>
-  <dest>
-    *: "Poista"
-  </dest>
-  <voice>
-    *: "Poista"
-  </voice>
-</phrase>
-<phrase>
   id: VOICE_BOOKMARK_SELECT_INDEX_TEXT
   desc: voice only, used in the bookmark list to label index number
   user: core
@@ -9110,7 +8363,7 @@
   </dest>
   <voice>
     *: none
-    recording: ""
+    recording: "Nauhoitushakemistoon ei voi kirjoittaa"
   </voice>
 </phrase>
 <phrase>
@@ -9128,40 +8381,6 @@
   <voice>
     *: none
     recording: "Nollaa nauhoitushakemisto"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SET_AS_REC_DIR
-  desc:
-  user: core
-  <source>
-    *: none
-    recording: "Set as Recording Directory"
-  </source>
-  <dest>
-    *: none
-    recording: "Aseta nauhoitushakemistoksi"
-  </dest>
-  <voice>
-    *: none
-    recording: "Aseta nauhoitushakemistoksi"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_LINE_IN
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Line In"
-  </source>
-  <dest>
-    *: none
-    recording: "Linjatulo"
-  </dest>
-  <voice>
-    *: none
-    recording: "Linjatulo"
   </voice>
 </phrase>
 <phrase>
@@ -9246,11 +8465,9 @@
   user: core
   <source>
     *: "Buffer:"
-    archosplayer: "Buf:"
   </source>
   <dest>
     *: "Puskuri:"
-    archosplayer: "Puskuri:"
   </dest>
   <voice>
     *: "Puskurin koko"
@@ -9293,18 +8510,16 @@
   user: core
   <source>
     *: "PLAY = Yes"
-    archosplayer: "(PLAY/STOP)"
     cowond2*: "MENU, or top-right = Yes"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Yes"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Yes"
     iriverh100,iriverh120,iriverh300: "NAVI = Yes"
     mrobe500: "PLAY, POWER, or top-right = Yes"
     vibe500: "OK = Yes"
   </source>
   <dest>
     *: "PLAY = Kyllä"
-    archosplayer: "(PLAY/STOP)"
     cowond2*: "MENU tai yläoikea = Kyllä"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Kyllä"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Kyllä"
     iriverh100,iriverh120,iriverh300: "NAVI = Kyllä"
     mrobe500: "PLAY, POWER tai yläoikea = Kyllä"
     vibe500: "OK = Kyllä"
@@ -9319,23 +8534,25 @@
   user: core
   <source>
     *: none
-    rtc: "ON = Set"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Set"
-    gogearsa9200,samsungyh*: "PLAY = Set"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Set"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Set"
     iriverh100,iriverh120,iriverh300: "NAVI = Set"
     mpiohd300: "ENTER = Set"
     mrobe500: "HEART = Set"
+    rtc: "ON = Set"
     vibe500: "OK = Set"
+    yp3t28m,d30: "[Set]"
   </source>
   <dest>
     *: none
-    rtc: "ON = Aseta"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Aseta"
-    gogearsa9200,samsungyh*: "PLAY = Aseta"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Aseta"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Aseta"
     iriverh100,iriverh120,iriverh300: "NAVI = Aseta"
     mpiohd300: "ENTER = Aseta"
     mrobe500: "HEART = Aseta"
+    rtc: "ON = Aseta"
     vibe500: "OK = Aseta"
+    yp3t28m,d30: "[Aseta]"
   </dest>
   <voice>
     *: none
@@ -9347,15 +8564,12 @@
   user: core
   <source>
     *: "Any Other = No"
-    archosplayer: none
   </source>
   <dest>
     *: "Muu = Ei"
-    archosplayer: none
   </dest>
   <voice>
     *: ""
-    archosplayer: none
   </voice>
 </phrase>
 <phrase>
@@ -9409,29 +8623,12 @@
   user: core
   <source>
     *: "End of Song List"
-    archosplayer: "End of List"
   </source>
   <dest>
     *: "Kappalelistan loppu"
-    archosplayer: "Listan loppu"
   </dest>
   <voice>
     *: "Kappalelistan loppu"
-    archosplayer: "Listan loppu"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_GAIN
-  desc: in the equalizer settings menu
-  user: core
-  <source>
-    *: "Gain"
-  </source>
-  <dest>
-    *: "Vahvistus"
-  </dest>
-  <voice>
-    *: "Vahvistus"
   </voice>
 </phrase>
 <phrase>
@@ -9443,20 +8640,6 @@
   </source>
   <dest>
     *: "Näppäinten lukitus poistettu"
-  </dest>
-  <voice>
-    *: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_MODE
-  desc: in wps F2 pressed
-  user: core
-  <source>
-    *: "Mode:"
-  </source>
-  <dest>
-    *: "Tila:"
   </dest>
   <voice>
     *: ""
@@ -9601,23 +8784,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SYSFONT_CHANNELS
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Channels"
-  </source>
-  <dest>
-    *: none
-    recording: "Kanavat"
-  </dest>
-  <voice>
-    *: none
-    recording: "Kanavat"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_PLAYLISTS
   desc: in the main menu and Playlist settings menu
   user: core
@@ -9647,7 +8813,7 @@
 </phrase>
 <phrase>
   id: LANG_SETTINGS
-  desc:  in main menu and visual confirmation after settings reset
+  desc: in main menu and visual confirmation after settings reset
   user: core
   <source>
     *: "Settings"
@@ -9824,7 +8990,7 @@
     *: ""
   </dest>
   <voice>
-    *: ""
+    *: "A M"
   </voice>
 </phrase>
 <phrase>
@@ -9838,7 +9004,7 @@
     *: ""
   </dest>
   <voice>
-    *: ""
+    *: "P M"
   </voice>
 </phrase>
 <phrase>
@@ -9852,7 +9018,7 @@
     *: ""
   </dest>
   <voice>
-    *: ""
+    *: "nolla nolla"
   </voice>
 </phrase>
 <phrase>
@@ -10126,15 +9292,15 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Bass Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Bass Cutoff"
   </source>
   <dest>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Basson katkaisu"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Basson katkaisu"
   </dest>
   <voice>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Basson katkaisu"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Basson katkaisu"
   </voice>
 </phrase>
 <phrase>
@@ -10143,15 +9309,15 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Treble Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Treble Cutoff"
   </source>
   <dest>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Diskantin katkaisu"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Diskantin katkaisu"
   </dest>
   <voice>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Diskantin katkaisu"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Diskantin katkaisu"
   </voice>
 </phrase>
 <phrase>
@@ -10925,20 +10091,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SCROLLBAR_POSITION
-  desc: in Settings -> General -> Display -> Status-/Scrollbar
-  user: core
-  <source>
-    *: "Scroll Bar Position"
-  </source>
-  <dest>
-    *: "Vierityspalkin sijainti"
-  </dest>
-  <voice>
-    *: "Vierityspalkin sijainti"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_REMOTE_STATUSBAR
   desc: in Settings -> General -> Display -> statusbar
   user: core
@@ -11327,15 +10479,17 @@
   user: core
   <source>
     *: none
-    gigabeats: "Band %d Gain"
+    gigabeats,samsungypr1: "Band %d Gain"
   </source>
   <dest>
     *: none
     gigabeats: "Taajuuden %d vahvistus"
+    samsungypr1: "Kaistan %d vahvistus"
   </dest>
   <voice>
     *: none
     gigabeats: "Taajuuden vahvistus"
+    samsungypr1: "Kaistan vahvistus"
   </voice>
 </phrase>
 <phrase>
@@ -11381,23 +10535,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_LINEOUT_ONOFF
-  desc: in system settings menu
-  user: core
-  <source>
-    *: none
-    lineout_poweroff: "Line Out"
-  </source>
-  <dest>
-    *: none
-    lineout_poweroff: "Linjalähtö"
-  </dest>
-  <voice>
-    *: none
-    lineout_poweroff: "Linjalähtö"
-  </voice>
-</phrase>
-<phrase>
   id: VOICE_EXT_FMS
   desc: spoken only, for file extension
   user: core
@@ -11420,15 +10557,15 @@
   user: core
   <source>
     *: none
-    gigabeats: "Wide"
+    gigabeats,samsungypr1: "Wide"
   </source>
   <dest>
     *: none
-    gigabeats: "Leveä"
+    gigabeats,samsungypr1: "Leveä"
   </dest>
   <voice>
     *: none
-    gigabeats: "Leveä"
+    gigabeats,samsungypr1: "Leveä"
   </voice>
 </phrase>
 <phrase>
@@ -11530,20 +10667,6 @@
   </dest>
   <voice>
     *: "Jatka vaihdettaessa kappaletta automaattisesti"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_LAST_SHUFFLED
-  desc: in onplay menu.  insert a playlist randomly at end of dynamic playlist
-  user: core
-  <source>
-    *: "Insert Last Shuffled"
-  </source>
-  <dest>
-    *: "Lisää viimeksi sekoitettu"
-  </dest>
-  <voice>
-    *: "Lisää viimeksi sekoitettu"
   </voice>
 </phrase>
 <phrase>
@@ -11750,20 +10873,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SET_AS_PLAYLISTCAT_DIR
-  desc: used in the onplay menu to set a playlist catalogue dir
-  user: core
-  <source>
-    *: "Set as Playlist Catalogue Directory"
-  </source>
-  <dest>
-    *: "Aseta soittolistaluettelon hakemistoksi"
-  </dest>
-  <voice>
-    *: "Aseta soittolistaluettelon hakemistoksi"
-  </voice>
-</phrase>
-<phrase>
   id: VOICE_EXT_RFMS
   desc: spoken only, for file extension
   user: core
@@ -11803,15 +10912,15 @@
   user: core
   <source>
     *: none
-    gigabeats: "Narrow"
+    gigabeats,samsungypr1: "Narrow"
   </source>
   <dest>
     *: none
-    gigabeats: "Kapea"
+    gigabeats,samsungypr1: "Kapea"
   </dest>
   <voice>
     *: none
-    gigabeats: "Kapea"
+    gigabeats,samsungypr1: "Kapea"
   </voice>
 </phrase>
 <phrase>
@@ -11953,20 +11062,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_AUTOMATIC
-  desc: generic automatic
-  user: core
-  <source>
-    *: "Automatic"
-  </source>
-  <dest>
-    *: "Automaattinen"
-  </dest>
-  <voice>
-    *: "Automaattinen"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_COMPRESSOR_RATIO_10
   desc: in sound settings
   user: core
@@ -12003,15 +11098,17 @@
   user: core
   <source>
     *: none
-    gigabeats: "Advanced Tone Control Settings"
+    gigabeats,samsungypr1: "Advanced Tone Control Settings"
   </source>
   <dest>
     *: none
     gigabeats: "Edistynyt äänenvärin säätö"
+    samsungypr1: "Äänenvärin lisäasetukset"
   </dest>
   <voice>
     *: none
     gigabeats: "Edistynyt äänenvärin säätö"
+    samsungypr1: "Äänenvärin lisäasetukset"
   </voice>
 </phrase>
 <phrase>
@@ -12020,15 +11117,15 @@
   user: core
   <source>
     *: none
-    creativezenxfi2,creativezenxfi3,gigabeats,mpiohd200,mpiohd300,sansafuzeplus: "3-D Enhancement"
+    depth_3d: "3-D Enhancement"
   </source>
   <dest>
     *: none
-    creativezenxfi2,creativezenxfi3,gigabeats,mpiohd200,mpiohd300,sansafuzeplus: "3-D-parannus"
+    depth_3d: "3D-parannus"
   </dest>
   <voice>
     *: none
-    creativezenxfi2,creativezenxfi3,gigabeats,mpiohd200,mpiohd300,sansafuzeplus: "3D parannus"
+    depth_3d: "3D-parannus"
   </voice>
 </phrase>
 <phrase>
@@ -12138,15 +11235,17 @@
   user: core
   <source>
     *: none
-    gigabeats: "Band %d Frequency"
+    gigabeats,samsungypr1: "Band %d Frequency"
   </source>
   <dest>
     *: none
     gigabeats: "Taajuusalue %d"
+    samsungypr1: "Kaistan %d taajuus"
   </dest>
   <voice>
     *: none
     gigabeats: "Taajuusalue"
+    samsungypr1: "Kaistan taajuus"
   </voice>
 </phrase>
 <phrase>
@@ -12172,15 +11271,17 @@
   user: core
   <source>
     *: none
-    gigabeats: "Band %d Width"
+    gigabeats,samsungypr1: "Band %d Width"
   </source>
   <dest>
     *: none
     gigabeats: "Kaistanleveys %d"
+    samsungypr1: "Kaistan %d leveys"
   </dest>
   <voice>
     *: none
     gigabeats: "Kaistanleveys"
+    samsungypr1: "Kaistan leveys"
   </voice>
 </phrase>
 <phrase>
@@ -12229,20 +11330,6 @@
   <voice>
     *: none
     usb_hid: "Multimedia"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_STATUSBAR_CUSTOM
-  desc: if this translation is compatible with LANG_CHANNEL_CUSTOM, then please use the same translation. it can be combined later then
-  user: core
-  <source>
-    *: "Custom"
-  </source>
-  <dest>
-    *: "Mukautettu"
-  </dest>
-  <voice>
-    *: "Mukautettu"
   </voice>
 </phrase>
 <phrase>
@@ -12415,6 +11502,57 @@
   </voice>
 </phrase>
 <phrase>
+  id: LANG_SHOW_IN_COVERS
+  desc: in the menus of a song or an album: opens the Covers app at the album. Covers is the app's name.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Show in Covers"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Näytä Coversissa"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Näytä Coversissa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_COVER
+  desc: in the database's first menu, below Album: opens the Covers app
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Albums by Cover"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Albumit kansikuvina"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Albumit kansikuvina"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COVERS_STOPS_MUSIC
+  desc: question before the Covers app is opened, on players where an app stops the music. Short.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Stop the music and open Covers?"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Pysäytä musiikki ja avaa Covers?"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Pysäytä musiikki ja avaa Covers?"
+  </voice>
+</phrase>
+<phrase>
   id: LANG_FORCE
   desc: alternative to yes/no for tristate settings
   user: core
@@ -12462,15 +11600,15 @@
   user: core
   <source>
     *: none
-    gigabeats: "Tone Controls"
+    gigabeats,samsungypr1: "Tone Controls"
   </source>
   <dest>
     *: none
-    gigabeats: "Äänenvärin säätimet"
+    gigabeats,samsungypr1: "Äänenvärin säätimet"
   </dest>
   <voice>
     *: none
-    gigabeats: "Äänenvärin säätimet"
+    gigabeats,samsungypr1: "Äänenvärin säätimet"
   </voice>
 </phrase>
 <phrase>
@@ -12595,20 +11733,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SET_AS_START_DIR
-  desc: used in the onplay menu to set a starting browser dir
-  user: core
-  <source>
-    *: "Start File Browser Here"
-  </source>
-  <dest>
-    *: "Käynnistä tiedostoselain tähän"
-  </dest>
-  <voice>
-    *: "Käynnistä tiedostoselain tähän"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_SELECT_FOLDER
   desc: in settings_menu
   user: core
@@ -12634,5 +11758,6811 @@
   </dest>
   <voice>
     *: "Valitse tarkistettavat hakemistot"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESET_EQUALIZER
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Reset EQ"
+  </source>
+  <dest>
+    *: "Nollaa taajuuskorjain"
+  </dest>
+  <voice>
+    *: "Nollaa taajuuskorjain"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SINGLE_MODE
+  desc: single mode
+  user: core
+  <source>
+    *: "Single Mode"
+  </source>
+  <dest>
+    *: "Yksittäistoisto"
+  </dest>
+  <voice>
+    *: "Yksittäistoisto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_TITLEALBUM_FROMTAGS
+  desc: track display options
+  user: core
+  <source>
+    *: "Title & Album from ID3 tags"
+  </source>
+  <dest>
+    *: "Nimi ja albumi ID3-tunnisteista"
+  </dest>
+  <voice>
+    *: "Nimi ja albumi tunnisteista"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_TITLE_FROMTAGS
+  desc: track display options
+  user: core
+  <source>
+    *: "Title from ID3 tags"
+  </source>
+  <dest>
+    *: "Nimi ID3-tunnisteista"
+  </dest>
+  <voice>
+    *: "Nimi tunnisteista"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RANDOM_SHUFFLE_RANDOM_SELECTIVE_SONGS_SUMMARY
+  desc: a summary splash screen that appear on the database browser when you try to create a playlist from the database browser that exceeds your system limit
+  user: core
+  <source>
+    *: "Selection too big, %d random tracks will be selected"
+  </source>
+  <dest>
+    *: "Valinta on liian suuri, valitaan %d satunnaista kappaletta"
+  </dest>
+  <voice>
+    *: "Valinta on liian suuri, valitaan vähemmän satunnaisia kappaleita"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_SPECIAL_CHARACTER
+  desc: Special character (japanese, accents, etc)
+  user: core
+  <source>
+    *: "Special character"
+  </source>
+  <dest>
+    *: "Erikoismerkki"
+  </dest>
+  <voice>
+    *: "Erikoismerkki"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ID3_ALBUMARTISTS
+  desc: in tag viewer
+  user: core
+  <source>
+    *: "Album Artists"
+  </source>
+  <dest>
+    *: "Albumien esittäjät"
+  </dest>
+  <voice>
+    *: "Albumien esittäjät"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_CURRENT_TO_FAVES
+  desc:
+  user: core
+  <source>
+    *: "Add Current to Shortcuts"
+  </source>
+  <dest>
+    *: "Lisää nykyinen suosikkeihin"
+  </dest>
+  <voice>
+    *: "Lisää nykyinen suosikkeihin"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TALK_MIXER_LEVEL
+  desc: Relative volume of voice prompts
+  user: core
+  <source>
+    *: "Voice Prompt Volume"
+  </source>
+  <dest>
+    *: "Puheen voimakkuus"
+  </dest>
+  <voice>
+    *: "Puheen voimakkuus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DEADZONE
+  desc: touchpad deadzone setting
+  user: core
+  <source>
+    *: none
+    sansafuzeplus: "Touchpad Dead Zone"
+  </source>
+  <dest>
+    *: none
+    sansafuzeplus: "Kosketuslevyn kuollut alue"
+  </dest>
+  <voice>
+    *: none
+    sansafuzeplus: "Kosketuslevyn kuollut alue"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_DAC
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "USB-DAC"
+  </source>
+  <dest>
+    *: none
+    usbdac: "~USB-DAC"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "~USB-DAC"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WHILE_USB_CHARGE_ONLY
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "While In USB Charge-Only Mode"
+  </source>
+  <dest>
+    *: none
+    usbdac: "Vain USB-latauksessa"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "Vain USB-latauksessa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WHILE_MASS_STORAGE_USB_ONLY
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "While In USB Mass-Storage Mode"
+  </source>
+  <dest>
+    *: none
+    usbdac: "USB-massamuistitilassa"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "USB-massamuistitilassa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_DAC_ACTIVE
+  desc: for splash
+  user: core
+  <source>
+    *: none
+    usbdac: "USB-DAC Active"
+  </source>
+  <dest>
+    *: none
+    usbdac: "USB-DAC käytössä"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "USB-DAC käytössä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPRESSOR_ATTACK
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Attack Time"
+  </source>
+  <dest>
+    *: "Nousuaika"
+  </dest>
+  <voice>
+    *: "Nousuaika"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISC
+  desc: Shown in WPS (for multidisc albums)
+  user: core
+  <source>
+    *: "Disc"
+  </source>
+  <dest>
+    *: "Levy"
+  </dest>
+  <voice>
+    *: "Levy"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_SEPARATOR
+  desc: line between lines in lists
+  user: core
+  <source>
+    *: "Line Separator"
+  </source>
+  <dest>
+    *: "Erotinviiva"
+  </dest>
+  <voice>
+    *: "Erotinviiva"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_SEPARATOR_COLOR
+  desc: line between lines in lists
+  user: core
+  <source>
+    *: "Line Separator Colour"
+  </source>
+  <dest>
+    *: "Erotinviivan väri"
+  </dest>
+  <voice>
+    *: "Erotinviivan väri"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_ROLL_OFF
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "DAC filter roll-off"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "DAC-suodattimen jyrkkyys"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "DAC-suodattimen jyrkkyys"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHARP
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Sharp"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "Jyrkkä"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "Jyrkkä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "Loiva"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "Loiva"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT_SHARP
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Short Sharp"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "Lyhyt jyrkkä"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "Lyhyt jyrkkä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Short Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "Lyhyt loiva"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "Lyhyt loiva"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SUPER_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Super Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "Erittäin loiva"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "Erittäin loiva"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9018: "Short"
+  </source>
+  <dest>
+    *: none
+    es9018: "Lyhyt"
+  </dest>
+  <voice>
+    *: none
+    es9018: "Lyhyt"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_BYPASS
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9018: "Bypass"
+  </source>
+  <dest>
+    *: none
+    es9018: "Ohitus"
+  </dest>
+  <voice>
+    *: none
+    es9018: "Ohitus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_LINEAR_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Linear Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "Lineaarinen nopea"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Lineaarinen nopea"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_LINEAR_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Linear Slow"
+  </source>
+  <dest>
+    *: none
+    es9218: "Lineaarinen hidas"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Lineaarinen hidas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_MINIMUM_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Minimum Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "Minimi nopea"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Minimi nopea"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_MINIMUM_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Minimum Slow"
+  </source>
+  <dest>
+    *: none
+    es9218: "Minimi hidas"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Minimi hidas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_APODIZING_1
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Apodizing type 1"
+  </source>
+  <dest>
+    *: none
+    es9218: "Apodisointi, tyyppi 1"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Apodisointi, tyyppi 1"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_APODIZING_2
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Apodizing type 2"
+  </source>
+  <dest>
+    *: none
+    es9218: "Apodisointi, tyyppi 2"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Apodisointi, tyyppi 2"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_HYBRID_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Hybrid Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "Hybridi nopea"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Hybridi nopea"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_BRICK_WALL
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Brick Wall"
+  </source>
+  <dest>
+    *: none
+    es9218: "Tiiliseinä"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Tiiliseinä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_MODE
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "DAC power mode"
+    es9218: "DAC output level"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "DAC-virtatila"
+    es9218: "DAC-lähtötaso"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "DAC-virtatila"
+    es9218: "DAC-lähtötaso"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_HIGH
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "High performance"
+    es9218: "High Gain (2 Vrms)"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "Suuri suorituskyky"
+    es9218: "Suuri vahvistus (2 Vrms)"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "Suuri suorituskyky"
+    es9218: "Suuri vahvistus (2 Vrms)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_LOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "Save battery"
+    es9218: "Low Gain (1 Vrms)"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "Säästä akkua"
+    es9218: "Pieni vahvistus (1 Vrms)"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "Säästä akkua"
+    es9218: "Pieni vahvistus (1 Vrms)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_LIMIT
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Maximum Volume Limit"
+  </source>
+  <dest>
+    *: "Enimmäisvoimakkuus"
+  </dest>
+  <voice>
+    *: "Enimmäisvoimakkuus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PBE
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Perceptual Bass Enhancement"
+  </source>
+  <dest>
+    *: "Psykoakustinen bassokorostus"
+  </dest>
+  <voice>
+    *: "Psykoakustinen bassokorostus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AFR
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Auditory Fatigue Reduction"
+  </source>
+  <dest>
+    *: "Kuuloväsymyksen vähennys"
+  </dest>
+  <voice>
+    *: "Kuuloväsymyksen vähennys"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SURROUND
+  desc: in the sound settings menu
+  user: core
+  <source>
+    *: "Haas Surround"
+  </source>
+  <dest>
+    *: "Haas-tilaääni"
+  </dest>
+  <voice>
+    *: "Haas-tilaääni"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SURROUND_FX1
+  desc: in sound settings
+  user: core
+  <source>
+    *: "f(x1)"
+  </source>
+  <dest>
+    *: "f(x1)"
+  </dest>
+  <voice>
+    *: "f(x1)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SURROUND_FX2
+  desc: in sound settings
+  user: core
+  <source>
+    *: "f(x2)"
+  </source>
+  <dest>
+    *: "f(x2)"
+  </dest>
+  <voice>
+    *: "f(x2)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SURROUND_METHOD2
+  desc: in sound settings
+  user: core
+  <source>
+    *: "SIDE ONLY"
+  </source>
+  <dest>
+    *: "VAIN SIVUT"
+  </dest>
+  <voice>
+    *: "VAIN SIVUT"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SURROUND_MIX
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Dry / Wet Mix"
+  </source>
+  <dest>
+    *: "Kuiva/märkä-miksaus"
+  </dest>
+  <voice>
+    *: "Kuiva/märkä-miksaus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_IBASSO_FREQ_SCALING_GOVERNOR
+  desc: in Settings -> General -> System -> Freq Scaling Governor
+  user: core
+  <source>
+    *: none
+    ibassodx50,ibassodx90: "Freq Scaling Governor"
+  </source>
+  <dest>
+    *: none
+    ibassodx50,ibassodx90: "Suorittimen taajuussäätö"
+  </dest>
+  <voice>
+    *: none
+    ibassodx50,ibassodx90: "Suorittimen taajuussäätö"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE
+  desc: in Settings -> General -> System -> USB
+  user: core
+  <source>
+    *: "USB Mode"
+  </source>
+  <dest>
+    *: "USB-tila"
+  </dest>
+  <voice>
+    *: "USB-tila"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE_MASS_STORAGE
+  desc: in Settings -> General -> System -> USB Mode: Mass Storage
+  user: core
+  <source>
+    *: "Mass Storage"
+  </source>
+  <dest>
+    *: "Massamuisti"
+  </dest>
+  <voice>
+    *: "Massamuisti"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE_CHARGE
+  desc: in Settings -> General -> System -> USB Mode: Charge Only
+  user: core
+  <source>
+    *: "Charge Only"
+  </source>
+  <dest>
+    *: "Vain lataus"
+  </dest>
+  <voice>
+    *: "Vain lataus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE_ADB
+  desc: in Settings -> General -> System -> USB Mode: Android Debug Bridge
+  user: core
+  <source>
+    *: "Android Debug Bridge"
+  </source>
+  <dest>
+    *: "~Android Debug Bridge"
+  </dest>
+  <voice>
+    *: "~Android Debug Bridge"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_ENABLED
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Enabled"
+  </source>
+  <dest>
+    *: "Käytössä"
+  </dest>
+  <voice>
+    *: "Käytössä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_PLAY
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Play"
+  </source>
+  <dest>
+    *: "Poikkeus: toisto"
+  </dest>
+  <voice>
+    *: "Poikkeus toisto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_SEEK
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Seek"
+  </source>
+  <dest>
+    *: "Poikkeus: kelaus"
+  </dest>
+  <voice>
+    *: "Poikkeus kelaus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_SKIP
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Skip"
+  </source>
+  <dest>
+    *: "Poikkeus: ohitus"
+  </dest>
+  <voice>
+    *: "Poikkeus ohitus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACKLIGHT_SELECTIVE
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Backlight Exemptions"
+  </source>
+  <dest>
+    *: "Taustavalon poikkeukset"
+  </dest>
+  <voice>
+    *: "Taustavalon poikkeukset"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_EXT_POWER
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Disable on External Power"
+  </source>
+  <dest>
+    *: "Pois ulkoisella virralla"
+  </dest>
+  <voice>
+    *: "Pois ulkoisella virralla"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_UNMAPPED
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Disable Unmapped Keys"
+  </source>
+  <dest>
+    *: "Käyttämättömät näppäimet pois"
+  </dest>
+  <voice>
+    *: "Käyttämättömät näppäimet pois"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SOFTLOCK_SELECTIVE
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Advanced Key Lock"
+  </source>
+  <dest>
+    *: "Edistynyt näppäinlukko"
+  </dest>
+  <voice>
+    *: "Edistynyt näppäinlukko"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_AUTOLOCK_ON
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Autolock On"
+  </source>
+  <dest>
+    *: "Automaattilukitus päällä"
+  </dest>
+  <voice>
+    *: "Automaattilukitus päällä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_AUTOLOCK_OFF
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Autolock Off"
+  </source>
+  <dest>
+    *: "Automaattilukitus pois"
+  </dest>
+  <voice>
+    *: "Automaattilukitus pois"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_NOTIFY
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Disable Locked Reminders"
+  </source>
+  <dest>
+    *: "Lukitusmuistutukset pois"
+  </dest>
+  <voice>
+    *: "Lukitusmuistutukset pois"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_TOUCH
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Disable Touch"
+  </source>
+  <dest>
+    *: "Kosketus pois"
+  </dest>
+  <voice>
+    *: "Kosketus pois"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KIBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "KiB"
+  </source>
+  <dest>
+    *: "KiB"
+  </dest>
+  <voice>
+    *: "kibibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MEBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "MiB"
+  </source>
+  <dest>
+    *: "MiB"
+  </dest>
+  <voice>
+    *: "mebibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GIBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "GiB"
+  </source>
+  <dest>
+    *: "GiB"
+  </dest>
+  <voice>
+    *: "gibibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BOOKMARK_SETTINGS_ONE_PER_PLAYLIST
+  desc: Save only one bookmark for a playlist in recent bookmarks
+  user: core
+  <source>
+    *: "One per playlist"
+  </source>
+  <dest>
+    *: "Yksi soittolistaa kohti"
+  </dest>
+  <voice>
+    *: "Yksi soittolistaa kohti"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BOOKMARK_SETTINGS_ONE_PER_TRACK
+  desc: Save only one bookmark for a combination (playlist,track) in recent bookmarks
+  user: core
+  <source>
+    *: "One per track"
+  </source>
+  <dest>
+    *: "Yksi kappaletta kohti"
+  </dest>
+  <voice>
+    *: "Yksi kappaletta kohti"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_TRACK_TO_MOVE
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Siirrettävä kappale"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_QUEUED
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Jonossa"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BAD_TRACK
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Viallinen kappale"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_MOVING_TRACK
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Siirretään kappaletta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_ELAPSED
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Playlist elapsed:"
+  </source>
+  <dest>
+    *: "Soittolistaa soitettu:"
+  </dest>
+  <voice>
+    *: "Soittolistaa soitettu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRK_ELAPSED
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track elapsed:"
+  </source>
+  <dest>
+    *: "Kappaletta soitettu:"
+  </dest>
+  <voice>
+    *: "Kappaletta soitettu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRK_REMAINING
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track remaining:"
+  </source>
+  <dest>
+    *: "Kappaletta jäljellä:"
+  </dest>
+  <voice>
+    *: "Kappaletta jäljellä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRACK
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track:"
+  </source>
+  <dest>
+    *: "Kappale:"
+  </dest>
+  <voice>
+    *: "Kappale"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_STORAGE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Storage (Done / Remaining):"
+  </source>
+  <dest>
+    *: "Tallennustila (valmis / jäljellä):"
+  </dest>
+  <voice>
+    *: "Tallennustila"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PLAYTIME_DONE
+  desc: playing time screen
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Valmis"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_AVG_TRACK_SIZE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Average track size:"
+  </source>
+  <dest>
+    *: "Kappaleiden keskikoko:"
+  </dest>
+  <voice>
+    *: "Kappaleiden keskikoko"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_AVG_BITRATE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Average bitrate:"
+  </source>
+  <dest>
+    *: "Keskibittinopeus:"
+  </dest>
+  <voice>
+    *: "Keskimääräinen bittinopeus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYING_TIME
+  desc: onplay menu
+  user: core
+  <source>
+    *: "Playing time"
+  </source>
+  <dest>
+    *: "Soittoaika"
+  </dest>
+  <voice>
+    *: "Soittoaika"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CAR_ADAPTER_MODE_DELAY
+  desc: Displayed for setting car adapter mode delay
+  user: core
+  <source>
+    *: none
+    charging: "Delay Before Resume"
+  </source>
+  <dest>
+    *: none
+    charging: "Viive ennen jatkamista"
+  </dest>
+  <voice>
+    *: none
+    charging: "Viive ennen jatkamista"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_ABSOLUTE_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "Absoluuttinen tila"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_SEMITONE_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "Puolisävelaskeltila"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_TIMESTRETCH_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "Ajan venytys"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "Remote Control"
+  </source>
+  <dest>
+    *: "Kaukosäädin"
+  </dest>
+  <voice>
+    *: "Kaukosäädin"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NO_REM_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "No Rem. Control"
+  </source>
+  <dest>
+    *: "Ei kaukosäädintä"
+  </dest>
+  <voice>
+    *: "Ei kaukosäädintä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OUT_OF_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "Out of Control"
+  </source>
+  <dest>
+    *: "Hallitsematon"
+  </dest>
+  <voice>
+    *: "Hallitsematon"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_2_KEY_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "2 Key Control"
+  </source>
+  <dest>
+    *: "2 näppäimen ohjaus"
+  </dest>
+  <voice>
+    *: "2 näppäimen ohjaus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_4_KEY_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "4 Key Control"
+  </source>
+  <dest>
+    *: "4 näppäimen ohjaus"
+  </dest>
+  <voice>
+    *: "4 näppäimen ohjaus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_WORMLET
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Play Wormlet!"
+  </source>
+  <dest>
+    *: "Pelaa Wormletia!"
+  </dest>
+  <voice>
+    *: "Pelaa Wormletia!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_WORMS
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Number of Worms"
+  </source>
+  <dest>
+    *: "Matojen määrä"
+  </dest>
+  <voice>
+    *: "Matojen määrä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WORM_GROWTH_PER_FOOD
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Worm Growth Per Food"
+  </source>
+  <dest>
+    *: "Madon kasvu ruoasta"
+  </dest>
+  <voice>
+    *: "Madon kasvu ruoasta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WORM_SPEED
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Worm Speed"
+  </source>
+  <dest>
+    *: "Madon nopeus"
+  </dest>
+  <voice>
+    *: "Madon nopeus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARGHS_PER_FOOD
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Arghs Per Food"
+  </source>
+  <dest>
+    *: "Argheja ruokaa kohti"
+  </dest>
+  <voice>
+    *: "Argheja ruokaa kohti"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARGH_SIZE
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Argh Size"
+  </source>
+  <dest>
+    *: "Arghin koko"
+  </dest>
+  <voice>
+    *: "Arghin koko"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FOOD_SIZE
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Food Size"
+  </source>
+  <dest>
+    *: "Ruoan koko"
+  </dest>
+  <voice>
+    *: "Ruoan koko"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_PLAYERS
+  desc: For game menus
+  user: core
+  <source>
+    *: "Number of Players"
+  </source>
+  <dest>
+    *: "Pelaajien määrä"
+  </dest>
+  <voice>
+    *: "Pelaajien määrä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CONTROL_STYLE
+  desc: In various menus
+  user: core
+  <source>
+    *: "Control Style"
+  </source>
+  <dest>
+    *: "Ohjaustapa"
+  </dest>
+  <voice>
+    *: "Ohjaustapa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REVERT_TO_DEFAULT_SETTINGS
+  desc: In various menus
+  user: core
+  <source>
+    *: "Revert to Default Settings"
+  </source>
+  <dest>
+    *: "Palauta oletusasetukset"
+  </dest>
+  <voice>
+    *: "Palauta oletusasetukset"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_QUIT
+  desc: in various menus
+  user: core
+  <source>
+    *: "Quit"
+  </source>
+  <dest>
+    *: "Lopeta"
+  </dest>
+  <voice>
+    *: "Lopeta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_DISPLAY_OPTIONS
+  desc: in various menus
+  user: core
+  <source>
+    *: "Display Options"
+  </source>
+  <dest>
+    *: "Näyttöasetukset"
+  </dest>
+  <voice>
+    *: "Näyttöasetukset"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREVTRACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Previous Track"
+  </source>
+  <dest>
+    *: "Edellinen kappale"
+  </dest>
+  <voice>
+    *: "Edellinen kappale"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYPAUSE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Pause / Play"
+  </source>
+  <dest>
+    *: "Tauko / toisto"
+  </dest>
+  <voice>
+    *: "Tauko / toisto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_STOP_PLAYBACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Stop Playback"
+  </source>
+  <dest>
+    *: "Pysäytä toisto"
+  </dest>
+  <voice>
+    *: "Pysäytä toisto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NEXTTRACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Next Track"
+  </source>
+  <dest>
+    *: "Seuraava kappale"
+  </dest>
+  <voice>
+    *: "Seuraava kappale"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_VOLUME
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Change Volume"
+  </source>
+  <dest>
+    *: "Muuta voimakkuutta"
+  </dest>
+  <voice>
+    *: "Muuta voimakkuutta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_SHUFFLE_MODE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Shuffle Mode"
+  </source>
+  <dest>
+    *: "Sekoitustila"
+  </dest>
+  <voice>
+    *: "Sekoitustila"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_REPEAT_MODE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Change Repeat Mode"
+  </source>
+  <dest>
+    *: "Vaihda uudelleentoistoa"
+  </dest>
+  <voice>
+    *: "Vaihda uudelleentoistoa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_CONTROL
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Playback Control"
+  </source>
+  <dest>
+    *: "Toiston hallinta"
+  </dest>
+  <voice>
+    *: "Toiston hallinta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_CHECKMATE
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Checkmate!"
+  </source>
+  <dest>
+    *: "Shakkimatti!"
+  </dest>
+  <voice>
+    *: "Shakkimatti!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_ILLEGAL_MOVE
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Illegal move!"
+  </source>
+  <dest>
+    *: "Laiton siirto!"
+  </dest>
+  <voice>
+    *: "Laiton siirto!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_NEW_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "New Game"
+  </source>
+  <dest>
+    *: "Uusi peli"
+  </dest>
+  <voice>
+    *: "Uusi peli"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESUME_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Resume Game"
+  </source>
+  <dest>
+    *: "Jatka peliä"
+  </dest>
+  <voice>
+    *: "Jatka peliä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_SAVE_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Save Game"
+  </source>
+  <dest>
+    *: "Tallenna peli"
+  </dest>
+  <voice>
+    *: "Tallenna peli"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESTORE_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Restore Game"
+  </source>
+  <dest>
+    *: "Palauta peli"
+  </dest>
+  <voice>
+    *: "Palauta peli"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESTART_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Restart Game"
+  </source>
+  <dest>
+    *: "Aloita peli alusta"
+  </dest>
+  <voice>
+    *: "Aloita peli alusta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_SELECT_OTHER_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Select Other Game"
+  </source>
+  <dest>
+    *: "Valitse toinen peli"
+  </dest>
+  <voice>
+    *: "Valitse toinen peli"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_1
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 1: 60 moves / 5 min"
+  </source>
+  <dest>
+    *: "Taso 1: 60 siirtoa / 5 min"
+  </dest>
+  <voice>
+    *: "Taso 1, 60 siirtoa 5 minuutissa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_2
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 2: 60 moves / 15 min"
+  </source>
+  <dest>
+    *: "Taso 2: 60 siirtoa / 15 min"
+  </dest>
+  <voice>
+    *: "Taso 2, 60 siirtoa 15 minuutissa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_3
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 3: 60 moves / 30 min"
+  </source>
+  <dest>
+    *: "Taso 3: 60 siirtoa / 30 min"
+  </dest>
+  <voice>
+    *: "Taso 3, 60 siirtoa 30 minuutissa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_4
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 4: 40 moves / 30 min"
+  </source>
+  <dest>
+    *: "Taso 4: 40 siirtoa / 30 min"
+  </dest>
+  <voice>
+    *: "Taso 4, 40 siirtoa 30 minuutissa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_5
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 5: 40 moves / 60 min"
+  </source>
+  <dest>
+    *: "Taso 5: 40 siirtoa / 60 min"
+  </dest>
+  <voice>
+    *: "Taso 5, 40 siirtoa 60 minuutissa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_6
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 6: 40 moves / 120 min"
+  </source>
+  <dest>
+    *: "Taso 6: 40 siirtoa / 120 min"
+  </dest>
+  <voice>
+    *: "Taso 6, 40 siirtoa 120 minuutissa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_7
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 7: 40 moves / 240 min"
+  </source>
+  <dest>
+    *: "Taso 7: 40 siirtoa / 240 min"
+  </dest>
+  <voice>
+    *: "Taso 7, 40 siirtoa 240 minuutissa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_PGN_PARSE_ERROR
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "Error parsing game !"
+  </source>
+  <dest>
+    *: "Virhe pelin luvussa!"
+  </dest>
+  <voice>
+    *: "Virhe pelin luvussa!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_NO_GAMES
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "No games found !"
+  </source>
+  <dest>
+    *: "Pelejä ei löytynyt!"
+  </dest>
+  <voice>
+    *: "Pelejä ei löytynyt!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAME_BEGINNING
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "At the beginning of the game"
+  </source>
+  <dest>
+    *: "Pelin alussa"
+  </dest>
+  <voice>
+    *: "Pelin alussa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAME_END
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "At the end of the game"
+  </source>
+  <dest>
+    *: "Pelin lopussa"
+  </dest>
+  <voice>
+    *: "Pelin lopussa"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PLAYER
+  desc: spoken only, for announcing player's id
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Pelaaja"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_GNUCHESS
+  desc: spoken only, for announcing player's id
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "~GNU Chess"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_MARKED
+  desc: spoken only, for announcing chess piece marking
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Merkitty"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_UNMARKED
+  desc: spoken only, for announcing chess piece unmarking
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Merkintä poistettu"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_WHITE
+  desc: spoken only, for announcing chess piece color
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Valkoinen"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BLACK
+  desc: spoken only, for announcing chess piece color
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Musta"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CHECK
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Shakki!"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CAPTURES
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "lyö"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CASTLE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "linnoitus"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_KINGSIDE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "kuningassivu"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_QUEENSIDE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "kuningatarsivu"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PAWN
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Sotilas"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_KNIGHT
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Ratsu"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BISHOP
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Lähetti"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_ROOK
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Torni"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_QUEEN
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Kuningatar"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_KING
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Kuningas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAMES
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Games"
+  </source>
+  <dest>
+    *: "Pelit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_SAVING_POSITION
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Saving position"
+  </source>
+  <dest>
+    *: "Tallennetaan asemaa"
+  </dest>
+  <voice>
+    *: "Tallennetaan asemaa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LOADING_POSITION
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Loading position"
+  </source>
+  <dest>
+    *: "Ladataan asemaa"
+  </dest>
+  <voice>
+    *: "Ladataan asemaa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_THINKING
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Thinking..."
+  </source>
+  <dest>
+    *: "Mietitään..."
+  </dest>
+  <voice>
+    *: "Mietitään"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BATTERY_BENCH_IS_ALREADY_RUNNING
+  desc: Spoken if battery bench is already running
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Akkutesti on jo käynnissä"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BAT_BENCH_KEYS
+  desc: Battery bench start up message
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Käynnistä akkutesti painamalla play tai peruuta painamalla stop"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CANNOT_RESTART_PLAYBACK
+  desc: cannot restart playback splash in imageviewer
+  user: core
+  <source>
+    *: "Cannot restart playback"
+  </source>
+  <dest>
+    *: "Toistoa ei voi jatkaa"
+  </dest>
+  <voice>
+    *: "Toistoa ei voi jatkaa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ORDERED
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Ordered"
+  </source>
+  <dest>
+    *: "Järjestetty"
+  </dest>
+  <voice>
+    *: "Järjestetty"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFUSION
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Diffusion"
+  </source>
+  <dest>
+    *: "Diffuusio"
+  </dest>
+  <voice>
+    *: "Diffuusio"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GRAYSCALE
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Grayscale"
+  </source>
+  <dest>
+    *: "Harmaasävyt"
+  </dest>
+  <voice>
+    *: "Harmaasävyt"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLIDESHOW_MODE
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Toggle Slideshow Mode"
+  </source>
+  <dest>
+    *: "Diaesitys päälle/pois"
+  </dest>
+  <voice>
+    *: "Diaesitys päälle tai pois"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLIDESHOW_TIME
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Slideshow Time"
+  </source>
+  <dest>
+    *: "Kuvan näyttöaika"
+  </dest>
+  <voice>
+    *: "Kuvan näyttöaika"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RETURN
+  desc: in various plugin menus
+  user: core
+  <source>
+    *: "Return"
+  </source>
+  <dest>
+    *: "Takaisin"
+  </dest>
+  <voice>
+    *: "Takaisin"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REC_DIR
+  desc: used in the info screen to show a recording dir
+  user: core
+  <source>
+    *: none
+    recording: "Recording Directory"
+  </source>
+  <dest>
+    *: none
+    recording: "Nauhoitushakemisto"
+  </dest>
+  <voice>
+    *: none
+    recording: "Nauhoitushakemisto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_VIEW_GAMES
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "View Played Games"
+  </source>
+  <dest>
+    *: "Näytä pelatut pelit"
+  </dest>
+  <voice>
+    *: "Näytä pelatut pelit"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_AUDIO_OPTIONS
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Audio Options"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Ääniasetukset"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Ääniasetukset"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_RESUME_OPTIONS
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Resume Options"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Jatkamisasetukset"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Jatkamisasetukset"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_PLAY_MODE
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Play Mode"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Toistotila"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Toistotila"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SINGLE
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Single"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Yksittäinen"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Yksittäinen"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_SOUND_SETTING
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Use sound setting"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Käytä ääniasetusta"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Käytä ääniasetusta"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESTART_PLAYBACK
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Play from beginning"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Toista alusta"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Toista alusta"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_RESUME_TIME
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Set resume time (min)"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Aseta jatkamisaika (min)"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Aseta jatkamisaika"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_FPS
+  desc: in the mpegplayer and pictureflow settings menus
+  user: core
+  <source>
+    *: "Display FPS"
+  </source>
+  <dest>
+    *: "Näytä FPS"
+  </dest>
+  <voice>
+    *: "Näytä FPS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIMIT_FPS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Limit FPS"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Rajoita FPS"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Rajoita FPS"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SKIP_FRAMES
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Skip frames"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Ohita kuvia"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Ohita kuvia"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACKLIGHT_BRIGHTNESS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Backlight brightness"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Taustavalon kirkkaus"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Taustavalon kirkkaus"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_COMMON_SETTING
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Use common setting"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Käytä yhteistä asetusta"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Käytä yhteistä asetusta"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TONE_CONTROLS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Tone controls"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Äänenvärin säätimet"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Äänenvärin säätimet"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FORCE_START_MENU
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Start menu"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Aloitusvalikko"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Aloitusvalikko"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CONDITIONAL_START_MENU
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Start menu if not completed"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Aloitusvalikko, jos kesken"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Aloitusvalikko, jos kesken"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUTO_RESUME
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Resume automatically"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Jatka automaattisesti"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Jatka automaattisesti"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_ALL_RESUMES
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Clear all resumes"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Nollaa jatkamiskohdat"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Nollaa jatkamiskohdat"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UNAVAILABLE
+  desc: in mpegplayer settings
+  user: core
+  <source>
+    *: "Unavailable"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Ei käytettävissä"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Ei käytettävissä"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TOGGLE_ITEM
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MOVE_ITEM_UP
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Move Item Up"
+  </source>
+  <dest>
+    *: "Siirrä ylös"
+  </dest>
+  <voice>
+    *: "Siirrä ylös"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MOVE_ITEM_DOWN
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Move Item Down"
+  </source>
+  <dest>
+    *: "Siirrä alas"
+  </dest>
+  <voice>
+    *: "Siirrä alas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LOAD_DEFAULT_CONFIGURATION
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Load Default Configuration"
+  </source>
+  <dest>
+    *: "Lataa oletusasetukset"
+  </dest>
+  <voice>
+    *: "Lataa oletusasetukset"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAVE_EXIT
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Save and Exit"
+  </source>
+  <dest>
+    *: "Tallenna ja poistu"
+  </dest>
+  <voice>
+    *: "Tallenna ja poistu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MAIN_MENU_ORDER
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_PATH
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Path]"
+  </source>
+  <dest>
+    *: "[Polku]"
+  </dest>
+  <voice>
+    *: "Polku"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILENAME
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Filename]"
+  </source>
+  <dest>
+    *: "[Tiedostonimi]"
+  </dest>
+  <voice>
+    *: "Tiedostonimi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_SIZE
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Size]"
+  </source>
+  <dest>
+    *: "[Koko]"
+  </dest>
+  <voice>
+    *: "Koko"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_DATE
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Date]"
+  </source>
+  <dest>
+    *: "[Päiväys]"
+  </dest>
+  <voice>
+    *: "Päiväys"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_TIME
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Time]"
+  </source>
+  <dest>
+    *: "[Aika]"
+  </dest>
+  <voice>
+    *: "Aika"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_SUBDIRS
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Subdirs]"
+  </source>
+  <dest>
+    *: "[Alihakemistot]"
+  </dest>
+  <voice>
+    *: "Alihakemistot"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Files]"
+  </source>
+  <dest>
+    *: "[Tiedostot]"
+  </dest>
+  <voice>
+    *: "Tiedostot"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_DIRECTORY_PROPERTIES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "Directory properties"
+  </source>
+  <dest>
+    *: "Hakemiston ominaisuudet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILE_PROPERTIES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "File properties"
+  </source>
+  <dest>
+    *: "Tiedoston ominaisuudet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FAIL
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "Failed to gather information"
+  </source>
+  <dest>
+    *: "Tietojen keruu epäonnistui"
+  </dest>
+  <voice>
+    *: "Tietojen keruu epäonnistui"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SWAP_CHANNELS
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Swap Channels"
+  </source>
+  <dest>
+    *: "Kanavat ristiin"
+  </dest>
+  <voice>
+    *: "Kanavat ristiin"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PANNING_SEPARATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Panning Separation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Panoroinnin erottelu"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Panoroinnin erottelu"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REVERBERATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Reverberation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Kaiku"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Kaiku"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_INTERPOLATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Interpolation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Interpolointi"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Interpolointi"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SURROUND
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Surround"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Tilaääni"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Tilaääni"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_HQMIXER
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "HQ Mixer"
+    lowmem: none
+  </source>
+  <dest>
+    *: "HQ-mikseri"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Korkealaatuinen mikseri"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SAMPLERATE
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Sample Rate"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Näytteenottotaajuus"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Näytteenottotaajuus"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CPU_BOOST
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "CPU Boost"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Suorittimen tehostus"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Suorittimen tehostus"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SPACING
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Spacing"
+  </source>
+  <dest>
+    *: "Välistys"
+  </dest>
+  <voice>
+    *: "Välistys"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CENTRE_MARGIN
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Centre margin"
+  </source>
+  <dest>
+    *: "Keskimarginaali"
+  </dest>
+  <voice>
+    *: "Keskimarginaali"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_SLIDES
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Number of slides"
+  </source>
+  <dest>
+    *: "Kuvien määrä"
+  </dest>
+  <voice>
+    *: "Kuvien määrä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ZOOM
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Zoom"
+  </source>
+  <dest>
+    *: "Zoomaus"
+  </dest>
+  <voice>
+    *: "Zoomaus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUM_TITLE
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Show album title"
+  </source>
+  <dest>
+    *: "Näytä albumin nimi"
+  </dest>
+  <voice>
+    *: "Näytä albumin nimi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESIZE_COVERS
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Resize Covers"
+  </source>
+  <dest>
+    *: "Muuta kansien kokoa"
+  </dest>
+  <voice>
+    *: "Muuta kansien kokoa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REBUILD_CACHE
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Rebuild cache"
+  </source>
+  <dest>
+    *: "Luo välimuisti uudelleen"
+  </dest>
+  <voice>
+    *: "Luo välimuisti uudelleen"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WPS_INTEGRATION
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "WPS Integration"
+  </source>
+  <dest>
+    *: "WPS-integrointi"
+  </dest>
+  <voice>
+    *: "WPS-integrointi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GOTO_WPS
+  desc: in the pictureflow main menu
+  user: core
+  <source>
+    *: "Go to WPS"
+  </source>
+  <dest>
+    *: "Siirry soittonäyttöön"
+  </dest>
+  <voice>
+    *: "Siirry soittonäyttöön"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HIDE_ALBUM_TITLE
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Hide album title"
+  </source>
+  <dest>
+    *: "Piilota albumin nimi"
+  </dest>
+  <voice>
+    *: "Piilota albumin nimi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_BOTTOM
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show at the bottom"
+  </source>
+  <dest>
+    *: "Näytä alhaalla"
+  </dest>
+  <voice>
+    *: "Näytä alhaalla"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_TOP
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show at the top"
+  </source>
+  <dest>
+    *: "Näytä ylhäällä"
+  </dest>
+  <voice>
+    *: "Näytä ylhäällä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIRECT
+  desc: in the pictureflow settings, also a volume adjustment mode
+  user: core
+  <source>
+    *: "Direct"
+  </source>
+  <dest>
+    *: "Suora"
+  </dest>
+  <voice>
+    *: "Suora"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIA_TRACK_LIST
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Via Track list"
+  </source>
+  <dest>
+    *: "Kappalelistan kautta"
+  </dest>
+  <voice>
+    *: "Kappalelistan kautta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALWAYS_ON
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Always On"
+  </source>
+  <dest>
+    *: "Aina päällä"
+  </dest>
+  <voice>
+    *: "Aina päällä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NO_ALBUMART_FOUND
+  desc: in the pictureflow splash messages
+  user: core
+  <source>
+    *: "No album art found"
+  </source>
+  <dest>
+    *: "Kansikuvia ei löytynyt"
+  </dest>
+  <voice>
+    *: "Kansikuvia ei löytynyt"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ERROR_WRITING_CONFIG
+  desc: in the pictureflow splash messages
+  user: core
+  <source>
+    *: "Error writing config"
+  </source>
+  <dest>
+    *: "Asetusten tallennusvirhe"
+  </dest>
+  <voice>
+    *: "Asetusten tallennusvirhe"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NOT_A_VBR_FILE
+  desc: in vbrfix plugin
+  user: core
+  <source>
+    *: "Not a VBR file"
+  </source>
+  <dest>
+    *: "Ei ole VBR-tiedosto"
+  </dest>
+  <voice>
+    *: "Ei ole VBR-tiedosto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILE_ERROR
+  desc: in vbrfix plugin
+  user: core
+  <source>
+    *: "File error: %d"
+  </source>
+  <dest>
+    *: "Tiedostovirhe: %d"
+  </dest>
+  <voice>
+    *: "Tiedostovirhe"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UPDATE_CACHE
+  desc: in pictureflow
+  user: core
+  <source>
+    *: "Update cache"
+  </source>
+  <dest>
+    *: "Päivitä välimuisti"
+  </dest>
+  <voice>
+    *: "Päivitä välimuisti"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HIDE_INFO
+  desc: Hide Information
+  user: core
+  <source>
+    *: "Hide Information"
+  </source>
+  <dest>
+    *: "Piilota tiedot"
+  </dest>
+  <voice>
+    *: "Piilota tiedot"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_BOTTOM_NEW
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album at the bottom"
+  </source>
+  <dest>
+    *: "Näytä albumi alhaalla"
+  </dest>
+  <voice>
+    *: "Näytä albumi alhaalla"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_TOP_NEW
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album at the top"
+  </source>
+  <dest>
+    *: "Näytä albumi ylhäällä"
+  </dest>
+  <voice>
+    *: "Näytä albumi ylhäällä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALL_AT_THE_TOP
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album and artist at the top"
+  </source>
+  <dest>
+    *: "Näytä albumi ja esittäjä ylhäällä"
+  </dest>
+  <voice>
+    *: "Näytä albumi ja esittäjä ylhäällä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALL_AT_THE_BOTTOM
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album and artist at the bottom"
+  </source>
+  <dest>
+    *: "Näytä albumi ja esittäjä alhaalla"
+  </dest>
+  <voice>
+    *: "Näytä albumi ja esittäjä alhaalla"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_STD_CANCEL
+  desc: standard press x to cancel string
+  user: core
+  <source>
+    *: "Press LEFT to cancel."
+    android,hifietma*: "Press BACK to cancel."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Press POWER to cancel."
+    ihifi760,ihifi960: "Double tap RETURN to cancel."
+    ihifi770,ihifi770c,ihifi800: "Press HOME to cancel."
+    iriverh10,samsungyh*: "Double tap LEFT to cancel."
+    mpiohd200: "Double tap REC to cancel."
+    mpiohd300: "Double tap MENU to cancel."
+    rx27generic: "Press VOLUME to cancel."
+    sonynwza860: "Keymaps incomplete."
+    touchscreen: "Press Middle Left to cancel."
+    vibe500: "Press PREV to cancel."
+    xduoox20,xduoox3,xduoox3ii: "Double tap HOME to cancel."
+  </source>
+  <dest>
+    *: "Peruuta painamalla VASEN."
+    android,hifietma*: "Peruuta painamalla BACK."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Peruuta painamalla POWER."
+    ihifi760,ihifi960: "Peruuta painamalla RETURN kahdesti."
+    ihifi770,ihifi770c,ihifi800: "Peruuta painamalla HOME."
+    iriverh10,samsungyh*: "Peruuta painamalla VASEN kahdesti."
+    mpiohd200: "Peruuta painamalla REC kahdesti."
+    mpiohd300: "Peruuta painamalla MENU kahdesti."
+    rx27generic: "Peruuta painamalla VOLUME."
+    sonynwza860: "Puutteelliset näppäinkartat."
+    touchscreen: "Peruuta painamalla vasemmalta keskeltä."
+    vibe500: "Peruuta painamalla PREV."
+    xduoox20,xduoox3,xduoox3ii: "Peruuta painamalla HOME kahdesti."
+  </dest>
+  <voice>
+    *: "Peruuta painamalla VASEN."
+    android,hifietma*: "Peruuta painamalla BACK."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Peruuta painamalla POWER."
+    ihifi760,ihifi960: "Peruuta painamalla RETURN kahdesti."
+    ihifi770,ihifi770c,ihifi800: "Peruuta painamalla HOME."
+    iriverh10,samsungyh*: "Peruuta painamalla VASEN kahdesti."
+    mpiohd200: "Peruuta painamalla REC kahdesti."
+    mpiohd300: "Peruuta painamalla MENU kahdesti."
+    rx27generic: "Peruuta painamalla VOLUME."
+    touchscreen: "Peruuta painamalla vasemmalta keskeltä."
+    vibe500: "Peruuta painamalla PREV."
+    xduoox20,xduoox3,xduoox3ii: "Peruuta painamalla HOME kahdesti."
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATE
+  desc: for constructing time and date announcements
+  user: core
+  <source>
+    *: "Date"
+  </source>
+  <dest>
+    *: "Päiväys"
+  </dest>
+  <voice>
+    *: "Päiväys"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_ALL
+  desc:
+  user: core
+  <source>
+    *: "Clear all"
+  </source>
+  <dest>
+    *: "Tyhjennä kaikki"
+  </dest>
+  <voice>
+    *: "Tyhjennä kaikki"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CANCEL_0
+  desc: CANCEL.
+  user: core
+  <source>
+    *: "Cancel"
+  </source>
+  <dest>
+    *: "Peruuta"
+  </dest>
+  <voice>
+    *: "Peruuta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAVE
+  desc:
+  user: core
+  <source>
+    *: "Save"
+  </source>
+  <dest>
+    *: "Tallenna"
+  </dest>
+  <voice>
+    *: "Tallenna"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TIMEOUT
+  desc:
+  user: core
+  <source>
+    *: "Timeout"
+  </source>
+  <dest>
+    *: "Aikakatkaisu"
+  </dest>
+  <voice>
+    *: "Aikakatkaisu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK
+  desc: used in track x of y constructs
+  user: core
+  <source>
+    *: "Track"
+  </source>
+  <dest>
+    *: "Kappale"
+  </dest>
+  <voice>
+    *: "Kappale"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ELAPSED
+  desc: prefix for elapsed playtime announcement
+  user: core
+  <source>
+    *: "Elapsed"
+  </source>
+  <dest>
+    *: "Kulunut"
+  </dest>
+  <voice>
+    *: "Kulunut"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCEMENT_FMT
+  desc: format for wps hotkey announcement
+  user: core
+  <source>
+    *: none
+    hotkey: "Announcement format"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Ilmoituksen muoto"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Ilmoituksen muoto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCE_STATUS
+  desc: announnnce_status plugin
+  user: core
+  <source>
+    *: "Announce Status"
+  </source>
+  <dest>
+    *: "Ilmoita tila"
+  </dest>
+  <voice>
+    *: "Ilmoita tila"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMAIN
+  desc: for constructs such as number of tracks remaining etc
+  user: core
+  <source>
+    *: none
+    hotkey: "Remain"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Jäljellä"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Jäljellä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GROUPING
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Grouping"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Ryhmittely"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Ryhmittely"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCE_ON
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Announce on"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Ilmoita, kun"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Ilmoita, kun"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK_CHANGE
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Track change"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Kappale vaihtuu"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Kappale vaihtuu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_FOR_SETTINGS
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Hold for settings"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Paina pitkään: asetukset"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Paina pitkään asetukset"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OPEN_PLUGIN
+  desc: onplay open plugin
+  user: core
+  <source>
+    *: "Open Plugin"
+  </source>
+  <dest>
+    *: "Avaa lisäosa"
+  </dest>
+  <voice>
+    *: "Avaa lisäosa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OPEN_PLUGIN_NOT_A_PLUGIN
+  desc: open plugin module
+  user: core
+  <source>
+    *: "Not a plugin: %s"
+  </source>
+  <dest>
+    *: "Ei ole lisäosa: %s"
+  </dest>
+  <voice>
+    *: "Ei ole lisäosa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_CONTEXT_ITEM
+  desc: WPS context item
+  user: core
+  <source>
+    *: "Set Context Item"
+  </source>
+  <dest>
+    *: "Aseta valikkokohde"
+  </dest>
+  <voice>
+    *: "Aseta valikkokohde"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PARAMETER
+  desc:
+  user: core
+  <source>
+    *: "Parameter"
+  </source>
+  <dest>
+    *: "Parametri"
+  </dest>
+  <voice>
+    *: "Parametri"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NAME
+  desc:
+  user: core
+  <source>
+    *: "Name"
+  </source>
+  <dest>
+    *: "Nimi"
+  </dest>
+  <voice>
+    *: "Nimi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD
+  desc:
+  user: core
+  <source>
+    *: "Add"
+  </source>
+  <dest>
+    *: "Lisää"
+  </dest>
+  <voice>
+    *: "Lisää"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACK
+  desc:
+  user: core
+  <source>
+    *: "Back"
+  </source>
+  <dest>
+    *: "Takaisin"
+  </dest>
+  <voice>
+    *: "Takaisin"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EDIT
+  desc:
+  user: core
+  <source>
+    *: "Edit"
+  </source>
+  <dest>
+    *: "Muokkaa"
+  </dest>
+  <voice>
+    *: "Muokkaa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RUN
+  desc:
+  user: core
+  <source>
+    *: "Run"
+  </source>
+  <dest>
+    *: "Suorita"
+  </dest>
+  <voice>
+    *: "Suorita"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EXPORT
+  desc:
+  user: core
+  <source>
+    *: "Export"
+  </source>
+  <dest>
+    *: "Vie"
+  </dest>
+  <voice>
+    *: "Vie"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BROWSE
+  desc:
+  user: core
+  <source>
+    *: "Browse"
+  </source>
+  <dest>
+    *: "Selaa"
+  </dest>
+  <voice>
+    *: "Selaa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ENTER_USB_STORAGE_MODE_QUERY
+  desc: upon plugging in USB
+  user: core
+  <source>
+    *: "Enter USB mass storage mode?"
+  </source>
+  <dest>
+    *: "Siirrytäänkö USB-massamuistitilaan?"
+  </dest>
+  <voice>
+    *: "Siirrytäänkö USB-massamuistitilaan?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUEUE_MENU
+  desc: in onplay menu
+  user: core
+  <source>
+    *: "Queue..."
+  </source>
+  <dest>
+    *: "Jono..."
+  </dest>
+  <voice>
+    *: "Jono"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_QUEUE_OPTIONS
+  desc: in Current Playlist settings
+  user: core
+  <source>
+    *: "Show Queue Options"
+  </source>
+  <dest>
+    *: "Näytä jonovalinnat"
+  </dest>
+  <voice>
+    *: "Näytä jonovalinnat"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SHUFFLED_ADDING_OPTIONS
+  desc: in Current Playlist settings
+  user: core
+  <source>
+    *: "Show Shuffled Adding Options"
+  </source>
+  <dest>
+    *: "Näytä sekoitetun lisäyksen valinnat"
+  </dest>
+  <voice>
+    *: "Näytä sekoitetun lisäyksen valinnat"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_IN_SUBMENU
+  desc: in Settings
+  user: core
+  <source>
+    *: "In Submenu"
+  </source>
+  <dest>
+    *: "Alivalikossa"
+  </dest>
+  <voice>
+    *: "Alivalikossa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SOFTLOCK_DISABLE_ALL_NOTIFY
+  desc: disable all softlock notifications
+  user: core
+  <source>
+    *: "Disable All Lock Notifications"
+  </source>
+  <dest>
+    *: "Kaikki lukitusilmoitukset pois"
+  </dest>
+  <voice>
+    *: "Kaikki lukitusilmoitukset pois"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_VOLUME
+  desc: exempt volume from softlock
+  user: core
+  <source>
+    *: "Exempt Volume"
+  </source>
+  <dest>
+    *: "Poikkeus: voimakkuus"
+  </dest>
+  <voice>
+    *: "Poikkeus voimakkuus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_ALWAYSAUTOLOCK
+  desc: always prime autolock
+  user: core
+  <source>
+    *: "Always Autolock"
+  </source>
+  <dest>
+    *: "Aina automaattilukitus"
+  </dest>
+  <voice>
+    *: "Aina automaattilukitus"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_NUMERIC_TENS_SWAP_SEPARATOR
+  desc: voice only, for speaking numbers in languages that swap the tens and ones fields. Leave blank for languages that do not need it, such as English ("231" => "two hundred thirty one") but other languages may speak it as "two hundred one [AND] thirty"
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOICED_DATE_FORMAT
+  desc: format string for how dates will be read back. Y == 4-digit year (grouped), y == 4-digit year (numeric), A == month name, m == numeric month, d == numeric day. For example, for 2021-01-05, "AdY" will be voiced as "January 5 twenty twenty-one" and "dmy" will be voiced as "5 1 two thousand twenty one
+  user: core
+  <source>
+    *: "dAY"
+  </source>
+  <dest>
+    *: "dAY"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_WRAPAROUND
+  desc: in Settings
+  user: core
+  <source>
+    *: "List Wraparound"
+  </source>
+  <dest>
+    *: "Listat kiertävät ympäri"
+  </dest>
+  <voice>
+    *: "Listat kiertävät ympäri"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SHUTDOWN_MESSAGE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Show Shutdown Message"
+  </source>
+  <dest>
+    *: "Näytä sammutusviesti"
+  </dest>
+  <voice>
+    *: "Näytä sammutusviesti"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_ORDER
+  desc: in Settings
+  user: core
+  <source>
+    *: "List Order"
+  </source>
+  <dest>
+    *: "Listan järjestys"
+  </dest>
+  <voice>
+    *: "Listan järjestys"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ASCENDING
+  desc: in Settings
+  user: core
+  <source>
+    *: "Ascending"
+  </source>
+  <dest>
+    *: "Nouseva"
+  </dest>
+  <voice>
+    *: "Nouseva"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DESCENDING
+  desc: in Settings
+  user: core
+  <source>
+    *: "Descending"
+  </source>
+  <dest>
+    *: "Laskeva"
+  </dest>
+  <voice>
+    *: "Laskeva"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUM_ART
+  desc: in Settings
+  user: core
+  <source>
+    *: "Album Art"
+  </source>
+  <dest>
+    *: "Kansikuva"
+  </dest>
+  <voice>
+    *: "Kansikuva"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREFER_EMBEDDED
+  desc: in Settings
+  user: core
+  <source>
+    *: "Prefer Embedded"
+  </source>
+  <dest>
+    *: "Suosi upotettua"
+  </dest>
+  <voice>
+    *: "Suosi upotettua"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREFER_IMAGE_FILE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Prefer Image File"
+  </source>
+  <dest>
+    *: "Suosi kuvatiedostoa"
+  </dest>
+  <voice>
+    *: "Suosi kuvatiedostoa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FM_SYNC_RDS_TIME
+  desc: in radio screen and Settings
+  user: core
+  <source>
+    *: none
+    rds: "Sync RDS Time"
+  </source>
+  <dest>
+    *: none
+    rds: "Synkronoi RDS-aika"
+  </dest>
+  <voice>
+    *: none
+    rds: "Synkronoi RDS-aika"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SORT_ALBUMS_BY
+  desc: in Settings
+  user: core
+  <source>
+    *: "Sort albums by"
+  </source>
+  <dest>
+    *: "Albumien lajittelu"
+  </dest>
+  <voice>
+    *: "Albumien lajittelu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTIST_PLUS_NAME
+  desc: in Settings
+  user: core
+  <source>
+    *: "Artist + Name"
+  </source>
+  <dest>
+    *: "Esittäjä + nimi"
+  </dest>
+  <voice>
+    *: "Esittäjä ja nimi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTIST_PLUS_YEAR
+  desc: in Settings
+  user: core
+  <source>
+    *: "Artist + Year"
+  </source>
+  <dest>
+    *: "Esittäjä + vuosi"
+  </dest>
+  <voice>
+    *: "Esittäjä ja vuosi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YEAR_SORT_ORDER
+  desc: in Settings
+  user: core
+  <source>
+    *: "Year sort order"
+  </source>
+  <dest>
+    *: "Vuosien järjestys"
+  </dest>
+  <voice>
+    *: "Vuosien järjestys"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_YEAR_IN_ALBUM_TITLE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Show year in album title"
+  </source>
+  <dest>
+    *: "Näytä vuosi albumin nimessä"
+  </dest>
+  <voice>
+    *: "Näytä vuosi albumin nimessä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WAIT_FOR_CACHE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Cache needs to finish updating first!"
+  </source>
+  <dest>
+    *: "Välimuistin päivityksen on ensin valmistuttava!"
+  </dest>
+  <voice>
+    *: "Välimuistin päivityksen on ensin valmistuttava!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK_INFO
+  desc: Track Info Title
+  user: core
+  <source>
+    *: "Track Info"
+  </source>
+  <dest>
+    *: "Kappaletiedot"
+  </dest>
+  <voice>
+    *: "Kappaletiedot"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY
+  desc: play selected file/directory, in playlist context menu
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Toista"
+  </dest>
+  <voice>
+    *: "Toista"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_SHUFFLED
+  desc: play selected files in shuffled order, in playlist context menu
+  user: core
+  <source>
+    *: "Play Shuffled"
+  </source>
+  <dest>
+    *: "Toista sekoitettuna"
+  </dest>
+  <voice>
+    *: "Toista sekoitettuna"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEEP_CURRENT_TRACK_ON_REPLACE
+  desc: used in the playlist settings menu
+  user: core
+  <source>
+    *: "Keep Current Track When Replacing Playlist"
+  </source>
+  <dest>
+    *: "Säilytä nykyinen kappale soittolistaa vaihdettaessa"
+  </dest>
+  <voice>
+    *: "Säilytä nykyinen kappale soittolistaa vaihdettaessa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_SETTINGS_ON_HOLD
+  desc: in the system sub menu
+  user: core
+  <source>
+    *: none
+    clear_settings_on_hold,iriverh10: "Clear settings when reset button is held during startup"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "Clear settings when hold switch is on during startup"
+  </source>
+  <dest>
+    *: none
+    clear_settings_on_hold,iriverh10: "Nollaa asetukset, jos reset-painiketta painetaan käynnistettäessä"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "Nollaa asetukset, jos näppäinlukko on päällä käynnistettäessä"
+  </dest>
+  <voice>
+    *: none
+    clear_settings_on_hold,iriverh10: "Nollaa asetukset, jos reset-painiketta painetaan käynnistettäessä"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "Nollaa asetukset, jos näppäinlukko on päällä käynnistettäessä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REWIND_ACROSS_TRACKS
+  desc: in playback settings menu
+  user: core
+  <source>
+    *: "Rewind Across Tracks"
+  </source>
+  <dest>
+    *: "Kelaa edellisiin kappaleisiin"
+  </dest>
+  <voice>
+    *: "Kelaa edellisiin kappaleisiin"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_AS
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Set As..."
+  </source>
+  <dest>
+    *: "Käytä kohteena..."
+  </dest>
+  <voice>
+    *: "Käytä kohteena"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYLIST_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Playlist Directory"
+  </source>
+  <dest>
+    *: "Soittolistahakemisto"
+  </dest>
+  <voice>
+    *: "Soittolistahakemisto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_START_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Start Directory"
+  </source>
+  <dest>
+    *: "Aloitushakemisto"
+  </dest>
+  <voice>
+    *: "Aloitushakemisto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECORDING_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: none
+    recording: "Recording Directory"
+  </source>
+  <dest>
+    *: none
+    recording: "Nauhoitushakemisto"
+  </dest>
+  <voice>
+    *: none
+    recording: "Nauhoitushakemisto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_TO_PL
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add to Playlist..."
+  </source>
+  <dest>
+    *: "Lisää soittolistaan..."
+  </dest>
+  <voice>
+    *: "Lisää soittolistaan"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_TO_EXISTING_PL
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add to Existing Playlist"
+  </source>
+  <dest>
+    *: "Lisää vanhaan soittolistaan"
+  </dest>
+  <voice>
+    *: "Lisää vanhaan soittolistaan"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYING_NEXT
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Playing Next..."
+  </source>
+  <dest>
+    *: "Toista seuraavaksi..."
+  </dest>
+  <voice>
+    *: "Toista seuraavaksi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_NEXT
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Next"
+  </source>
+  <dest>
+    *: "Toista seuraavaksi"
+  </dest>
+  <voice>
+    *: "Toista seuraavaksi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_SHUFFLED
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add Shuffled"
+  </source>
+  <dest>
+    *: "Lisää sekoitettuna"
+  </dest>
+  <voice>
+    *: "Lisää sekoitettuna"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_LAST
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Last"
+  </source>
+  <dest>
+    *: "Toista viimeisenä"
+  </dest>
+  <voice>
+    *: "Toista viimeisenä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_LAST_SHUFFLED
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Last Shuffled"
+  </source>
+  <dest>
+    *: "Toista viimeisenä sekoitettuna"
+  </dest>
+  <voice>
+    *: "Toista viimeisenä sekoitettuna"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_ADJUST_MODE
+  desc: in system settings
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Volume Adjustment Mode"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "Voimakkuuden säätötapa"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "Voimakkuuden säätötapa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_ADJUST_NORM_STEPS
+  desc: in system settings
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Number of Volume Steps"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "Voimakkuusportaiden määrä"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "Voimakkuusportaiden määrä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PERCEPTUAL
+  desc: in system settings -> volume adjustment mode
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Perceptual"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "Kuulonmukainen"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "Kuulonmukainen"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_TRACKS_WHILE_BROWSING
+  desc: in PictureFlow Main Menu
+  user: core
+  <source>
+    *: "Show Tracks While Browsing"
+  </source>
+  <dest>
+    *: "Näytä kappaleet selattaessa"
+  </dest>
+  <voice>
+    *: "Näytä kappaleet selattaessa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GOTO_LAST_ALBUM
+  desc: in PictureFlow Main Menu
+  user: core
+  <source>
+    *: "Go to Last Album"
+  </source>
+  <dest>
+    *: "Viimeisin albumi"
+  </dest>
+  <voice>
+    *: "Viimeisin albumi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_DIR
+  desc: in database settings menu
+  user: core
+  <source>
+    *: "Database Directory"
+  </source>
+  <dest>
+    *: "Tietokantahakemisto"
+  </dest>
+  <voice>
+    *: "Tietokantahakemisto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOVE_QUEUED_TRACKS
+  desc: Confirmation dialog
+  user: core
+  <source>
+    *: "Remove Queued Tracks?"
+  </source>
+  <dest>
+    *: "Poistetaanko jonon kappaleet?"
+  </dest>
+  <voice>
+    *: "Poistetaanko jonon kappaleet?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUICK_IGNORE_DIRACHE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Quick (Ignore Directory Cache)"
+  </source>
+  <dest>
+    *: "Nopea (ohita hakemistovälimuisti)"
+  </dest>
+  <voice>
+    *: "Nopea (ohita hakemistovälimuisti)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DEFAULT_BROWSER
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_MAZE_SIZE
+  desc: Maze size in Amaze game
+  user: core
+  <source>
+    *: "Set Maze Size"
+  </source>
+  <dest>
+    *: "Aseta sokkelon koko"
+  </dest>
+  <voice>
+    *: "Aseta sokkelon koko"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEW_MAP
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "View Map"
+  </source>
+  <dest>
+    *: "Katso karttaa"
+  </dest>
+  <voice>
+    *: "Katso karttaa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_COMPASS
+  desc: Compass in Amaze game
+  user: core
+  <source>
+    *: "Show Compass"
+  </source>
+  <dest>
+    *: "Näytä kompassi"
+  </dest>
+  <voice>
+    *: "Näytä kompassi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_MAP
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Show Map"
+  </source>
+  <dest>
+    *: "Näytä kartta"
+  </dest>
+  <voice>
+    *: "Näytä kartta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMEMBER_PATH
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Remember Path"
+  </source>
+  <dest>
+    *: "Muista reitti"
+  </dest>
+  <voice>
+    *: "Muista reitti"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_LARGE_TILES
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Use Large Tiles"
+  </source>
+  <dest>
+    *: "Käytä suuria laattoja"
+  </dest>
+  <voice>
+    *: "Käytä suuria laattoja"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SOLUTION
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Show Solution"
+  </source>
+  <dest>
+    *: "Näytä ratkaisu"
+  </dest>
+  <voice>
+    *: "Näytä ratkaisu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_WITHOUT_SAVING
+  desc:
+  user: core
+  <source>
+    *: "Quit without saving"
+  </source>
+  <dest>
+    *: "Lopeta tallentamatta"
+  </dest>
+  <voice>
+    *: "Lopeta tallentamatta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GENERATING_MAZE
+  desc: Amaze game
+  user: core
+  <source>
+    *: "Generating maze..."
+  </source>
+  <dest>
+    *: "Luodaan sokkeloa..."
+  </dest>
+  <voice>
+    *: "Luodaan sokkeloa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YOU_WIN
+  desc: Success in game
+  user: core
+  <source>
+    *: "You win!"
+  </source>
+  <dest>
+    *: "Voitit!"
+  </dest>
+  <voice>
+    *: "Voitit!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YOU_CHEATED
+  desc: Cheated in game
+  user: core
+  <source>
+    *: "You cheated!"
+  </source>
+  <dest>
+    *: "Huijasit!"
+  </dest>
+  <voice>
+    *: "Huijasit!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_EASY
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Easy"
+  </source>
+  <dest>
+    *: "Helppo"
+  </dest>
+  <voice>
+    *: "Helppo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_MEDIUM
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "Keskitaso"
+  </dest>
+  <voice>
+    *: "Keskitaso"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_HARD
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Hard"
+  </source>
+  <dest>
+    *: "Vaikea"
+  </dest>
+  <voice>
+    *: "Vaikea"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_EXPERT
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Expert"
+  </source>
+  <dest>
+    *: "Mestari"
+  </dest>
+  <voice>
+    *: "Mestari"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LEGAL_NOTICES
+  desc: in system menu
+  user: core
+  <source>
+    *: "Legal Notices"
+  </source>
+  <dest>
+    *: "Oikeudelliset tiedot"
+  </dest>
+  <voice>
+    *: "Oikeudelliset tiedot"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ERROR_FORMATSTR
+  desc: for general use
+  user: core
+  <source>
+    *: "Error: %s"
+  </source>
+  <dest>
+    *: "Virhe: %s"
+  </dest>
+  <voice>
+    *: "Virhe"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SETTINGS
+  desc: mikmod plugin
+  user: core
+  <source>
+    *: "Mikmod Settings"
+  </source>
+  <dest>
+    *: "Mikmod-asetukset"
+  </dest>
+  <voice>
+    *: "Mik mod asetukset"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_INVALID_VOICE_FILE
+  desc: played if the voice file fails to load
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Virheellinen puhetiedosto"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_LANG_NAME
+  desc: Spoken name of the language
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Suomi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PERCENT_FORMAT
+  desc: percent formatting ( `10%` is default ,  for `10 %` use '%ld %%' , for `%10` use '%%%ld' and so on)
+  user: core
+  <source>
+    *: "%ld%%"
+  </source>
+  <dest>
+    *: "%ld%%"
+  </dest>
+  <voice>
+    *: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHOOSE_FILE
+  desc: file_picker plugin ask user to select a file
+  user: core
+  <source>
+    *: "Choose File"
+  </source>
+  <dest>
+    *: "Valitse tiedosto"
+  </dest>
+  <voice>
+    *: "Valitse tiedosto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISABLE_MAINMENU_SCROLLING
+  desc: Disable main menu scrolling
+  user: core
+  <source>
+    *: "Disable main menu scrolling"
+  </source>
+  <dest>
+    *: "Päävalikon vieritys pois"
+  </dest>
+  <voice>
+    *: "Päävalikon vieritys pois"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMAINING
+  desc: Playing Time
+  user: core
+  <source>
+    *: "Remaining"
+  </source>
+  <dest>
+    *: "Jäljellä"
+  </dest>
+  <voice>
+    *: "Jäljellä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "First Letter"
+  </source>
+  <dest>
+    *: "Alkukirjain"
+  </dest>
+  <voice>
+    *: "Alkukirjain"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "By First Letter..."
+  </source>
+  <dest>
+    *: "Alkukirjaimen mukaan..."
+  </dest>
+  <voice>
+    *: "Alkukirjaimen mukaan"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ARTISTS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists by First Letter"
+  </source>
+  <dest>
+    *: "Esittäjät alkukirjaimittain"
+  </dest>
+  <voice>
+    *: "Esittäjät alkukirjaimittain"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUM_ARTISTS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Album Artists by First Letter"
+  </source>
+  <dest>
+    *: "Albumien esittäjät alkukirjaimittain"
+  </dest>
+  <voice>
+    *: "Albumien esittäjät alkukirjaimittain"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUMS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums by First Letter"
+  </source>
+  <dest>
+    *: "Albumit alkukirjaimittain"
+  </dest>
+  <voice>
+    *: "Albumit alkukirjaimittain"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_TRACKS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks by First Letter"
+  </source>
+  <dest>
+    *: "Kappaleet alkukirjaimittain"
+  </dest>
+  <voice>
+    *: "Kappaleet alkukirjaimittain"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTISTS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists"
+  </source>
+  <dest>
+    *: "Esittäjät"
+  </dest>
+  <voice>
+    *: "Esittäjät"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums"
+  </source>
+  <dest>
+    *: "Albumit"
+  </dest>
+  <voice>
+    *: "Albumit"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks"
+  </source>
+  <dest>
+    *: "Kappaleet"
+  </dest>
+  <voice>
+    *: "Kappaleet"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUFFLE_SONGS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Shuffle Songs"
+  </source>
+  <dest>
+    *: "Sekoita kappaleet"
+  </dest>
+  <voice>
+    *: "Sekoita kappaleet"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILENAME
+  desc: Database and recording menus
+  user: core
+  <source>
+    *: "Filename"
+  </source>
+  <dest>
+    *: "Tiedostonimi"
+  </dest>
+  <voice>
+    *: "Tiedostonimi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TITLE_WITH_DURATION
+  desc: Database menu
+  user: core
+  <source>
+    *: "Title (with track duration)"
+  </source>
+  <dest>
+    *: "Nimi (ja kappaleen kesto)"
+  </dest>
+  <voice>
+    *: "Nimi ja kappaleen kesto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USER_RATING
+  desc: Database menu
+  user: core
+  <source>
+    *: "User Rating"
+  </source>
+  <dest>
+    *: "Käyttäjän arvio"
+  </dest>
+  <voice>
+    *: "Käyttäjän arvio"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SEARCH
+  desc: Database menu
+  user: core
+  <source>
+    *: "Search"
+  </source>
+  <dest>
+    *: "Haku"
+  </dest>
+  <voice>
+    *: "Haku"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SEARCH_BY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Search by..."
+  </source>
+  <dest>
+    *: "Hakuperuste..."
+  </dest>
+  <voice>
+    *: "Hakuperuste"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECENTLY_ADDED
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recently Added"
+  </source>
+  <dest>
+    *: "Viimeksi lisätyt"
+  </dest>
+  <voice>
+    *: "Viimeksi lisätyt"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_HISTORY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Playback History"
+  </source>
+  <dest>
+    *: "Toistohistoria"
+  </dest>
+  <voice>
+    *: "Toistohistoria"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CUSTOM_MENU
+  desc: Database menu
+  user: core
+  <source>
+    *: "Custom menu"
+  </source>
+  <dest>
+    *: "Mukautettu valikko"
+  </dest>
+  <voice>
+    *: "Mukautettu valikko"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAME_AS_CURRENT
+  desc: Database menu
+  user: core
+  <source>
+    *: "Same as currently played track"
+  </source>
+  <dest>
+    *: "Sama kuin soivassa kappaleessa"
+  </dest>
+  <voice>
+    *: "Sama kuin soivassa kappaleessa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIRECTORY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Directory"
+  </source>
+  <dest>
+    *: "Hakemisto"
+  </dest>
+  <voice>
+    *: "Hakemisto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_YEAR
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums by Year"
+  </source>
+  <dest>
+    *: "Albumit vuosittain"
+  </dest>
+  <voice>
+    *: "Albumit vuosittain"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BETWEEN_YEARS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums between Years"
+  </source>
+  <dest>
+    *: "Albumit vuosien väliltä"
+  </dest>
+  <voice>
+    *: "Albumit vuosien väliltä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTISTS_BETWEEN_YEARS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists between Years"
+  </source>
+  <dest>
+    *: "Esittäjät vuosien väliltä"
+  </dest>
+  <voice>
+    *: "Esittäjät vuosien väliltä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_MOST_PLAYED
+  desc: Database menu
+  user: core
+  <source>
+    *: "Most played (Plays|Score)"
+  </source>
+  <dest>
+    *: "Eniten soitetut (Soitot|Pisteet)"
+  </dest>
+  <voice>
+    *: "Eniten soitetut soittokertojen ja sitten pisteiden mukaan"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_RECENTLY_PLAYED_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recently played tracks"
+  </source>
+  <dest>
+    *: "Viimeksi soitetut kappaleet"
+  </dest>
+  <voice>
+    *: "Viimeksi soitetut kappaleet"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_NEVER_PLAYED_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Never played tracks"
+  </source>
+  <dest>
+    *: "Soittamattomat kappaleet"
+  </dest>
+  <voice>
+    *: "Soittamattomat kappaleet"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FAVOURITE_ARTISTS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Favourite artists"
+  </source>
+  <dest>
+    *: "Suosikkiesittäjät"
+  </dest>
+  <voice>
+    *: "Suosikkiesittäjät"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FAVOURITE_ALBUMS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Favourite albums"
+  </source>
+  <dest>
+    *: "Suosikkialbumit"
+  </dest>
+  <voice>
+    *: "Suosikkialbumit"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_RECENT_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recent favourites"
+  </source>
+  <dest>
+    *: "Viimeaikaiset suosikit"
+  </dest>
+  <voice>
+    *: "Viimeaikaiset suosikit"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_NEW_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "New favourites"
+  </source>
+  <dest>
+    *: "Uudet suosikit"
+  </dest>
+  <voice>
+    *: "Uudet suosikit"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FORGOTTEN_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "Forgotten favourites"
+  </source>
+  <dest>
+    *: "Unohdetut suosikit"
+  </dest>
+  <voice>
+    *: "Unohdetut suosikit"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACKS_BY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks by"
+  </source>
+  <dest>
+    *: "Kappaleiden lajittelu"
+  </dest>
+  <voice>
+    *: "Kappaleiden lajittelu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEW_ALBUMART
+  desc: WPS context menu
+  user: core
+  <source>
+    *: "View Album Art"
+  </source>
+  <dest>
+    *: "Näytä kansikuva"
+  </dest>
+  <voice>
+    *: "Näytä kansikuva"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGNAVI_ALL_TRACKS_SORTED_BY_ALBUM
+  desc: "[By album]" entry in tag browser
+  user: core
+  <source>
+    *: "[By album]"
+  </source>
+  <dest>
+    *: "[Albumeittain]"
+  </dest>
+  <voice>
+    *: "Kaikki kappaleet albumeittain"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HP_LO_SELECT
+  desc: Output Select
+  user: core
+  <source>
+    *: none
+    erosqnative: "Output Select"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "Lähdön valinta"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "Lähdön valinta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HEADPHONE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    erosqnative: "Headphone"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "Kuulokkeet"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "Kuulokkeet"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LINEOUT
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    erosqnative,lineout_poweroff: "Line Out"
+  </source>
+  <dest>
+    *: none
+    erosqnative,lineout_poweroff: "Linjalähtö"
+  </dest>
+  <voice>
+    *: none
+    erosqnative,lineout_poweroff: "Linjalähtö"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FONT_LOAD_ERROR
+  desc: Displayed when font loading fails
+  user: core
+  <source>
+    *: "Unable to load font: (%s)"
+  </source>
+  <dest>
+    *: "Fontin lataus epäonnistui: (%s)"
+  </dest>
+  <voice>
+    *: "Fontin lataus epäonnistui"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LOGGING
+  desc: playback logging
+  user: core
+  <source>
+    *: "Logging"
+  </source>
+  <dest>
+    *: "Lokin kirjaus"
+  </dest>
+  <voice>
+    *: "Lokin kirjaus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEWLOG
+  desc: view Log
+  user: core
+  <source>
+    *: "View log"
+  </source>
+  <dest>
+    *: "Näytä loki"
+  </dest>
+  <voice>
+    *: "Näytä loki"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REPLAY_FINISHED_PLAYLIST
+  desc: Resume playback of finished playlist
+  user: core
+  <source>
+    *: "Playlist finished. Play again?"
+  </source>
+  <dest>
+    *: "Soittolista päättyi. Toistetaanko uudelleen?"
+  </dest>
+  <voice>
+    *: "Soittolista päättyi. Toistetaanko uudelleen?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SORT_PLAYLISTS
+  desc: playlists sorting setting
+  user: core
+  <source>
+    *: "Sort Playlists"
+  </source>
+  <dest>
+    *: "Lajittele soittolistat"
+  </dest>
+  <voice>
+    *: "Lajittele soittolistat"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_LED_INDICATORS
+  desc: LED indicators setting
+  user: core
+  <source>
+    *: none
+    general_purpose_led: "Use LED indicators"
+  </source>
+  <dest>
+    *: none
+    general_purpose_led: "Käytä merkkivaloja"
+  </dest>
+  <voice>
+    *: none
+    general_purpose_led: "Käytä merkkivaloja"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEEP_DIRECTORY
+  desc: file browser setting
+  user: core
+  <source>
+    *: "Always remember last folder"
+  </source>
+  <dest>
+    *: "Muista aina viimeisin hakemisto"
+  </dest>
+  <voice>
+    *: "Muista aina viimeisin hakemisto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MENU
+  desc: in settings_menu
+  user: core
+  <source>
+    *: "USB"
+  </source>
+  <dest>
+    *: "~USB"
+  </dest>
+  <voice>
+    *: "U S B"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILE_NOT_FOUND
+  desc: When file does not exist
+  user: core
+  <source>
+    *: "File not found"
+  </source>
+  <dest>
+    *: "Tiedostoa ei löydy"
+  </dest>
+  <voice>
+    *: "Tiedostoa ei löydy"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_IN_FILES
+  desc: Reveal item in File Browser
+  user: core
+  <source>
+    *: "Show in Files"
+  </source>
+  <dest>
+    *: "Näytä tiedostoissa"
+  </dest>
+  <voice>
+    *: "Näytä tiedostoissa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANNEL_SWAP
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Swap Left & Right"
+  </source>
+  <dest>
+    *: "Vaihda vasen ja oikea"
+  </dest>
+  <voice>
+    *: "Vaihda vasen ja oikea"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_SET
+  desc: countdown_timer plugin - header shown on the setup screen where the user enters the countdown duration
+  user: core
+  <source>
+    *: "SET TIMER"
+  </source>
+  <dest>
+    *: "ASETA AJASTIN"
+  </dest>
+  <voice>
+    *: "ASETA AJASTIN"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_RUNNING
+  desc: countdown_timer plugin - status label shown while the countdown is active
+  user: core
+  <source>
+    *: "RUNNING"
+  </source>
+  <dest>
+    *: "KÄYNNISSÄ"
+  </dest>
+  <voice>
+    *: "KÄYNNISSÄ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_PAUSED
+  desc: countdown_timer plugin - status label shown while the countdown is paused
+  user: core
+  <source>
+    *: "PAUSED"
+  </source>
+  <dest>
+    *: "TAUOLLA"
+  </dest>
+  <voice>
+    *: "TAUOLLA"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_OVERTIME
+  desc: countdown_timer plugin - status label shown when the countdown has passed zero and is counting up
+  user: core
+  <source>
+    *: "OVERTIME"
+  </source>
+  <dest>
+    *: "YLIAIKA"
+  </dest>
+  <voice>
+    *: "YLIAIKA"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_FINISHED
+  desc: countdown_timer plugin - status label shown at the moment the countdown expires
+  user: core
+  <source>
+    *: "FINISHED"
+  </source>
+  <dest>
+    *: "VALMIS"
+  </dest>
+  <voice>
+    *: "VALMIS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_BAND
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter %d"
+  </source>
+  <dest>
+    *: "Suodatin %d"
+  </dest>
+  <voice>
+    *: "Suodatin"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_FILTER_TYPE
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter Type"
+  </source>
+  <dest>
+    *: "Suodattimen tyyppi"
+  </dest>
+  <voice>
+    *: "Suodattimen tyyppi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPOSITE_VIDEO_OUTPUT
+  desc: Enables composite video framebuffer mirroring on supported targets
+  user: core
+  <source>
+    *: none
+    videoout: "Composite Video Output"
+  </source>
+  <dest>
+    *: none
+    videoout: "Komposiittivideolähtö"
+  </dest>
+  <voice>
+    *: none
+    videoout: "Komposiittivideolähtö"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+  desc: in settings menu
+  user: core
+  <source>
+    *: none
+    touchscreen: "Touchscreen Flick Shortcuts"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Kosketusnäytön pyyhkäisyt"
+  </dest>
+  <voice>
+    *: none
+    touchscreen: "Kosketusnäytön pyyhkäisyt"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECORDING_SCREEN
+  desc: in the theme menu: browse recording screen skins
+  user: core
+  <source>
+    *: none
+    recording: "Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording: "Nauhoitusnäyttö"
+  </dest>
+  <voice>
+    *: none
+    recording: "Nauhoitusnäyttö"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_WRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording: ""
+  </source>
+  <dest>
+    *: none
+    recording: ""
+  </dest>
+  <voice>
+    *: none
+    recording: "nauhoitusnäyttö"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_RECORDING_SCREEN
+  desc: in the theme menu: browse remote recording screen skins
+  user: core
+  <source>
+    *: none
+    recording_remote: "Remote Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording_remote: "Kaukosäätimen nauhoitusnäyttö"
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "Kaukosäätimen nauhoitusnäyttö"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_RWRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording_remote: ""
+  </source>
+  <dest>
+    *: none
+    recording_remote: ""
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "kaukosäätimen nauhoitusnäyttö"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_NO_MEMORY
+  desc: database menus do not fit in free memory (low-memory targets, usually while playing)
+  user: core
+  <source>
+    *: "Not enough memory for the database menus. Stop playback and try again."
+    d30,m7,yp3*,yp4: "Not enough memory for the database menus. Try a lighter theme."
+  </source>
+  <dest>
+    *: "Muisti ei riitä tietokannan valikoihin. Pysäytä toisto ja yritä uudelleen."
+    d30,m7,yp3*,yp4: "Muisti ei riitä tietokannan valikoihin. Kokeile kevyempää teemaa."
+  </dest>
+  <voice>
+    *: "Muisti ei riitä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH
+  desc: Bluetooth setting and menu
+  user: core
+  <source>
+    *: none
+    bluetooth,d30,m7,yp4: "Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTOCONNECT
+  desc: Bluetooth: connect to the most recent paired device at power-on
+  user: core
+  <source>
+    *: none
+    bluetooth: "Auto-Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Yhdistä automaattisesti"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Yhdistä automaattisesti"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCAN
+  desc: Bluetooth menu: search for devices and connect to one
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scan and Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Etsi ja yhdistä"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Etsi ja yhdistä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCANNING
+  desc: Bluetooth: title while searching for devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scanning..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Etsitään..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Etsitään"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_PAIRED
+  desc: Bluetooth menu: list of paired devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Laiteparit"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Laiteparit"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT
+  desc: Bluetooth: connect to the selected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Yhdistä"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Yhdistä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FORGET
+  desc: Bluetooth: remove the selected paired device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Forget"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Unohda"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Unohda"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCONNECT
+  desc: Bluetooth menu: disconnect the connected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Disconnect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Katkaise yhteys"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Katkaise yhteys"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTING
+  desc: Bluetooth: splash and status while connecting
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connecting..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Yhdistetään..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Yhdistetään"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NOT_CONNECTED
+  desc: Bluetooth menu: status line, no device connected
+  user: core
+  <source>
+    *: none
+    bluetooth: "Not Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Ei yhteyttä"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Ei yhteyttä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTED
+  desc: Bluetooth menu: status line, followed by the device name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Yhdistetty"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Yhdistetty"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_STREAMING
+  desc: Bluetooth menu: status line, playing to the device; followed by its name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Streaming"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Toistetaan"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Toistetaan"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TURNING_ON
+  desc: Bluetooth: splash while the radio starts
+  user: core
+  <source>
+    *: none
+    bluetooth: "Turning on Bluetooth..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Käynnistetään Bluetooth..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Käynnistetään Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_UNAVAILABLE
+  desc: Bluetooth: power-on failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Bluetooth not available"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Bluetooth ei ole käytettävissä"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Bluetooth ei ole käytettävissä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NO_DEVICES
+  desc: Bluetooth: scan found nothing
+  user: core
+  <source>
+    *: none
+    bluetooth: "No devices found"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Laitteita ei löytynyt"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Laitteita ei löytynyt"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT_FAILED
+  desc: Bluetooth: connecting to a device failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Could not connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Yhdistäminen epäonnistui"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Yhdistäminen epäonnistui"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUDIO_NO_MEMORY
+  desc: the playback buffer does not fit in free memory (low-memory targets, e.g. a theme with large fonts)
+  user: core
+  <source>
+    *: "Not enough memory to play. Try a lighter theme."
+  </source>
+  <dest>
+    *: "Muisti ei riitä toistoon. Kokeile kevyempää teemaa."
+  </dest>
+  <voice>
+    *: "Muisti ei riitä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_STOP_PLAYBACK
+  desc: database menus do not fit while playing: stop playback to free its buffer?
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Not enough memory for the database while music plays. Stop playback? A lighter theme also helps."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Muisti ei riitä tietokantaan musiikin soidessa. Pysäytetäänkö toisto? Myös kevyempi teema auttaa."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Pysäytetäänkö toisto?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_ITEM
+  desc: main menu entry: power the player off
+  user: core
+  <source>
+    *: none
+    m7,yp3,yp3access,yp4: "Shut Down"
+  </source>
+  <dest>
+    *: none
+    m7,yp3,yp3access,yp4: "Sammuta"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3,yp3access,yp4: "Sammuta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_THEME_LOW_MEMORY
+  desc: after loading a theme: it leaves too little memory for playback or the database
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "This theme leaves little memory: playback or the database may fail. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Teema jättää vähän muistia: toisto tai tietokanta ei ehkä toimi. Kokeile kevyempää teemaa."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Muisti vähissä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KBD_HINT
+  desc: virtual keyboard footer on five-key players: hold Select = done, hold Right = delete, hold Left = cancel
+  user: core
+  <source>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "Hold: Sel=OK R=Del L=Quit"
+  </source>
+  <dest>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "Pidä: Sel=OK R=Poista L=Peru"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3access,yp4: "Pidä valintaa hyväksyäksesi, oikeaa poistaaksesi, vasenta poistuaksesi"
+    ts17,yp3: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_BATTERY
+  desc: Bluetooth menu: the connected headset's battery level; followed by a percentage
+  user: core
+  <source>
+    *: none
+    bluetooth: "Headset battery"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Kuulokkeiden akku"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Kuulokkeiden akku"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHARGE_LIMIT
+  desc: in battery settings: charging stops at this battery level
+  user: core
+  <source>
+    *: none
+    charge_limit: "Charge Limit"
+  </source>
+  <dest>
+    *: none
+    charge_limit: "Latausraja"
+  </dest>
+  <voice>
+    *: none
+    charge_limit: "Latausraja"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TYPE_CODE
+  desc: Bluetooth: pairing a keyboard; %s is the code to type on it
+  user: core
+  <source>
+    *: none
+    bluetooth: "Type %s and Enter on the keyboard"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Kirjoita %s ja paina Enter näppäimistöllä"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REC_NO_MEMORY
+  desc: the recording buffer does not fit in free memory (yp3, ts17, ts28: a theme or Bluetooth holds too much)
+  user: core
+  <source>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Not enough memory to record. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Muisti ei riitä nauhoitukseen. Kokeile kevyempää teemaa."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Muisti ei riitä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITIONS
+  desc: in display settings: how one screen changes to the next
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Screen Transitions"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Näytön siirtymät"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Näytön siirtymät"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_SLIDE
+  desc: screen transitions: the new screen slides over
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Slide"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Liuku"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Liuku"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_CUBE
+  desc: screen transitions: the screens turn as a cube's faces
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Cube"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Kuutio"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Kuutio"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_TILES
+  desc: screen transitions: tiles flip over from the touch
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Tiles"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Laatat"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Laatat"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_FULL
+  desc: after a database build that had no RAM for every track: tracks kept, tracks found
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Database full: %d of %d tracks"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Tietokanta täynnä: %d/%d kappaletta"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Tietokanta täynnä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LYRICS
+  desc: in the context menu of Now Playing: opens the Lyrics app with the song's words
+  user: core
+  <source>
+    *: none
+    modern_plugins: "Lyrics"
+  </source>
+  <dest>
+    *: none
+    modern_plugins: "Sanoitukset"
+  </dest>
+  <voice>
+    *: none
+    modern_plugins: "Sanoitukset"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_DIAG
+  desc: in playback settings: log of formats, errors and stutters for bug reports
+  user: core
+  <source>
+    *: none
+    playback_diag: "Diagnostic Log"
+  </source>
+  <dest>
+    *: none
+    playback_diag: "Vianmäärityksen raportti"
+  </dest>
+  <voice>
+    *: none
+    playback_diag: "Vianmäärityksen raportti"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_LAYOUT
+  desc: in the system menu: the on-screen keyboard's layout
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Keyboard Layout"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Näppäimistöasettelu"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Näppäimistöasettelu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_CLASSIC
+  desc: keyboard layout setting: the classic on-screen keyboard (a grid of characters)
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Classic Grid"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Perinteinen ruudukko"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Perinteinen ruudukko"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_FILE
+  desc: keyboard layout setting: the layout of the .kbd file last opened
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "From File"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Tiedostosta"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Tiedostosta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CODECS_MISSING
+  desc: playback refused: neither the flash nor the card has this build's codec for the file
+  user: core
+  <source>
+    *: none
+    d30,m7,yp4: "Codecs missing: install Rockbox again"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp4: "Koodekit puuttuvat: asenna Rockbox uudelleen"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp4: "Koodekit puuttuvat asenna Rockbox uudelleen"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_MIDDLE_FOR_MENU
+  desc: the image viewer opened for the first time on a touchscreen
+  user: core
+  <source>
+    *: none
+    yp3t28m: "Hold the middle for the menu"
+  </source>
+  <dest>
+    *: none
+    yp3t28m: "Avaa valikko pitämällä keskeltä"
+  </dest>
+  <voice>
+    *: none
+    yp3t28m: "Avaa valikko pitämällä keskeltä"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SONG_NOT_OPENED
+  desc: a song isn't played, as too many files are open at the moment; it may play later
+  user: core
+  <source>
+    *: none
+    load_messages: "Can't open this song right now"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Kappaletta ei voi avata juuri nyt"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Kappaletta ei voi avata juuri nyt"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OGG_PAGES_TOO_LARGE
+  desc: an Ogg Vorbis or Opus song can't be played: its pages (blocks of the file) need too much memory
+  user: core
+  <source>
+    *: none
+    load_messages: "Ogg pages too large"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Ogg-sivut ovat liian suuria"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Ogg-sivut ovat liian suuria"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_FOR_USB
+  desc: the USB cable was plugged in, but the open plugin needs all the memory: it has to be left first
+  user: core
+  <source>
+    *: none
+    usb_after_plugin: "Quit this to connect USB"
+  </source>
+  <dest>
+    *: none
+    usb_after_plugin: "Sulje tämä, niin USB yhdistyy"
+  </dest>
+  <voice>
+    *: none
+    usb_after_plugin: "Sulje tämä, niin USB yhdistyy"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE
+  desc: Bluetooth menu: let devices that search find the player for a while
+  user: core
+  <source>
+    *: none
+    bt_files: "Make Discoverable"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Aseta näkyväksi"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Aseta näkyväksi"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE_FOR
+  desc: Bluetooth: the player is discoverable; %d is the time in minutes
+  user: core
+  <source>
+    *: none
+    bt_files: "Discoverable for %d minutes"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Näkyvissä %d min"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_ACCEPT
+  desc: Bluetooth: a file is offered; %s is its name
+  user: core
+  <source>
+    *: none
+    bt_files: "Accept %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Hyväksytäänkö %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_FROM
+  desc: Bluetooth: a file is offered; %s is the device sending it
+  user: core
+  <source>
+    *: none
+    bt_files: "from %s?"
+  </source>
+  <dest>
+    *: none
+    bt_files: "lähettäjältä %s?"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_RATE
+  desc: Bluetooth: a file arriving or sent; %s is the rate (e.g. 60 KiB), then minutes and seconds left
+  user: core
+  <source>
+    *: none
+    bt_files,bt_send: "%s/s, %d:%02d left"
+  </source>
+  <dest>
+    *: none
+    bt_files,bt_send: "%s/s, %d:%02d jäljellä"
+  </dest>
+  <voice>
+    *: none
+    bt_files,bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_SAVED
+  desc: Bluetooth: a file arrived; %s is where it was saved
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved to %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Tallennettu: %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_UNCHECKED
+  desc: Bluetooth: a file arrived from a sender that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Tallennettu, virheitä ei tarkistettu"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTO_ACCEPT
+  desc: Bluetooth setting: take files from paired devices without asking
+  user: core
+  <source>
+    *: none
+    bt_files: "Auto-Accept Files from Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Hyväksy laiteparien tiedostot aina"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Hyväksy tiedostot laitepareilta automaattisesti"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_STOPS
+  desc: Bluetooth file transfer: in the question whether to accept a file, while a song plays
+  user: core
+  <source>
+    *: none
+    bt_files: "Playback will stop."
+  </source>
+  <dest>
+    *: none
+    bt_files: "Toisto pysähtyy."
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND
+  desc: Bluetooth: file browser context menu, send the file or folder to a device
+  user: core
+  <source>
+    *: none
+    bt_send: "Send via Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Lähetä Bluetoothilla"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "Lähetä Bluetoothilla"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_TO
+  desc: Bluetooth: title of the list of devices to send files to
+  user: core
+  <source>
+    *: none
+    bt_send: "Send to"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Vastaanottaja"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "Vastaanottaja"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_WAITING
+  desc: Bluetooth: a file is sent, the receiver has not taken it yet; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Waiting for %s to accept"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Odotetaan, että %s hyväksyy"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DONE
+  desc: Bluetooth: the file was sent; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Lähetetty: %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_UNCHECKED
+  desc: Bluetooth: files were sent to a device that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Lähetetty, virheitä ei tarkistettu"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_FILES_DONE
+  desc: Bluetooth: files were sent; %d is how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Lähetettyjä tiedostoja: %d (%s)"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_SOME_DONE
+  desc: Bluetooth: files were sent, others refused; %d are how many, of how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d of %d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Lähetettyjä tiedostoja: %d/%d (%s)"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DECLINED
+  desc: Bluetooth: the receiving device refused the file; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Declined by %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%s hylkäsi"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_LOST
+  desc: Bluetooth: the connection to the receiving device was lost
+  user: core
+  <source>
+    *: none
+    bt_send: "Connection lost"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Yhteys katkesi"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_SERVICE
+  desc: Bluetooth: the device does not take files; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%s does not take files"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%s ei ota vastaan tiedostoja"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_MEMORY
+  desc: Bluetooth: too little memory to send a file
+  user: core
+  <source>
+    *: none
+    bt_send: "Not enough memory"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Muisti ei riitä"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_EMPTY
+  desc: Bluetooth: the folder to send has no files
+  user: core
+  <source>
+    *: none
+    bt_send: "No files to send"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Ei lähetettäviä tiedostoja"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_BUSY
+  desc: Bluetooth: files are being sent or received already
+  user: core
+  <source>
+    *: none
+    bt_send: "Bluetooth is busy"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Bluetooth on varattu"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_UNPLUG
+  desc: Shut Down was chosen with a charger or the USB cable in: the player can't switch off then
+  user: core
+  <source>
+    *: none
+    shutdown_unplug: "Unplug the cable to shut down"
+  </source>
+  <dest>
+    *: none
+    shutdown_unplug: "Irrota kaapeli ennen sammutusta"
+  </dest>
+  <voice>
+    *: none
+    shutdown_unplug: "Irrota kaapeli ennen sammutusta"
   </voice>
 </phrase>

@@ -1,0 +1,27 @@
+visualizer.c
+options.c
+samples.c
+#ifdef SIMULATOR
+source_sim.c
+#endif
+#ifndef HAVE_SHARED_CODEC_PLUGIN_BUFFER
+source_music.c
+#endif
+sine.c
+fft.c
+level.c
+spectrum.c
+palette.c
+plot.c
+view_memory.c
+pacing.c
+controls.c
+show.c
+view_dials.c
+view_bars.c
+view_meters.c
+view_scope.c
+view_spectrum.c
+view_spectrogram.c
+view_tide.c
+view_bloom.c

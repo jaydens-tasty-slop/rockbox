@@ -26,7 +26,11 @@
 #include "logf.h"
 #include "lcd.h"
 #if defined(HAVE_TOUCH_FLING) || defined(TOUCHSCREEN_FINGER_OFFSET)
+#include <stdlib.h>
 #include "system.h"
+#endif
+#if CONFIG_KEYPAD == TS28_PAD
+#include "kernel.h"
 #endif
 
 /* Size of the 'dead zone' around each 3x3 button */
@@ -146,6 +150,26 @@ int touchscreen_finger_y(int y)
 }
 #endif
 
+#ifdef TOUCHSCREEN_POINTS
+int touchscreen_read_points(struct touch_point *pts, int max)
+{
+    if (!touch_enabled)
+        return 0;
+#ifdef HAVE_WAKING_TOUCH
+    if (button_touch_only_wakes())
+        return 0;
+#endif
+    const int n = touchscreen_read_points_device(pts, MIN(max, TOUCHSCREEN_POINTS));
+    for (int i = 0; i < n; i++) {
+        int x = pts[i].x, y = pts[i].y;
+        map_pixels(&x, &y);
+        pts[i].x = x;
+        pts[i].y = y;
+    }
+    return n;
+}
+#endif
+
 /* TODO: add jitter (and others) filter */
 int touchscreen_to_pixels(int x, int y, int *data)
 {
@@ -201,8 +225,13 @@ int touchscreen_to_pixels(int x, int y, int *data)
  * notes; the code is this port's own. */
 #define TRACK_SAMPLES   12      /* ~145 ms of reports at the TS28's ~82 a second */
 #define TRACK_WINDOW    100000  /* us: the fit is over the reports this recent */
+#ifdef TOUCH_TRACK_GAP
+#define TRACK_GAP       TOUCH_TRACK_GAP
+#else
 #define TRACK_GAP       40000   /* us: a pause this long ends the motion before it */
+#endif
 #define TRACK_STALE     80000   /* us: an older newest report means a still touch */
+#define TRACK_RECENT    30000   /* us: whether the touch goes back shows in these */
 
 static struct { short x, y; unsigned long t; } track[TRACK_SAMPLES];
 static int track_next, track_count;
@@ -254,6 +283,30 @@ void touchscreen_track_end(unsigned long usec)
     track_ended = true;
 }
 
+/* A stroke that stops makes the curve overshoot: at a touch that rests, or
+ * rolls back a pixel as it lifts, its slope was as much as 1000 px/s against
+ * the stroke, and a swipe counted as on its way back. So V against the way
+ * from FROM counts only as far as the last US bear it out, which began at
+ * RECENT (both seen from the newest report). */
+static int without_overshoot(int v, int from, int recent, long us)
+{
+    if (from == 0 || v == 0 || (v > 0) != (from > 0))
+        return v;
+    const int back = -recent * (1000000 / us);
+    if (v > 0)
+        return MAX(0, MIN(v, back));
+    return MIN(0, MAX(v, back));
+}
+
+#ifdef TOUCH_TRACK_SHORT
+/* Of a curve's slope and a line's: the line's, but for a curve that goes the
+ * same way and faster */
+static int faster(int curve, int line)
+{
+    return (curve ^ line) >= 0 && abs(curve) > abs(line) ? curve : line;
+}
+#endif
+
 void touchscreen_fling(unsigned long now, int *xv, int *yv)
 {
     typeof(track) s;
@@ -275,7 +328,8 @@ void touchscreen_fling(unsigned long now, int *xv, int *yv)
      * newest (u <= 0), positions from the newest's: within 2^63 for 12 */
     int64_t c = 0, su = 0, suu = 0, su3 = 0, su4 = 0;
     int64_t sx = 0, sux = 0, suux = 0, sy = 0, suy = 0, suuy = 0;
-    long before = 0;
+    long before = 0, recent = 0;
+    int from_x = 0, from_y = 0, recent_x = 0, recent_y = 0;
     for (int i = 0; i < n; i++) {
         const int k = (newest - i) % TRACK_SAMPLES;
         const long t = (long)(s[k].t - last);   /* <= 0 */
@@ -284,6 +338,13 @@ void touchscreen_fling(unsigned long now, int *xv, int *yv)
         before = t;
         const int64_t u = t / 500, uu = u * u;
         const int x = s[k].x - s[k0].x, y = s[k].y - s[k0].y;
+        from_x = x;
+        from_y = y;
+        if (!recent || -t <= TRACK_RECENT) {
+            recent = -t;
+            recent_x = x;
+            recent_y = y;
+        }
         c++;
         su += u; suu += uu; su3 += uu * u; su4 += uu * uu;
         sx += x; sux += u * x; suux += uu * x;
@@ -304,11 +365,45 @@ void touchscreen_fling(unsigned long now, int *xv, int *yv)
         *xv = scaled_ratio(c * sux - su * sx, d, 2000);
         *yv = scaled_ratio(c * suy - su * sy, d, 2000);
     }
+#ifdef TOUCH_TRACK_SHORT
+    /* So few reports, unevenly apart, are a stroke too short to have come to
+     * rest: a curve through them that says so is wrong */
+    if (c >= 3 && c < TOUCH_TRACK_SHORT) {
+        const int64_t d = c * suu - su * su;
+        *xv = faster(*xv, scaled_ratio(c * sux - su * sx, d, 2000));
+        *yv = faster(*yv, scaled_ratio(c * suy - su * sy, d, 2000));
+    }
+#endif
+    if (recent) {
+        *xv = without_overshoot(*xv, from_x, recent_x, recent);
+        *yv = without_overshoot(*yv, from_y, recent_y, recent);
+    }
 }
 #endif /* HAVE_TOUCH_FLING */
 
 void touchscreen_set_mode(enum touchscreen_mode mode)
 {
+    current_mode = mode;
+}
+
+void touchscreen_set_list_mode(enum touchscreen_mode mode)
+{
+#if CONFIG_KEYPAD == TS28_PAD
+    /* A list a press on a plugin's grid put up (its pause menu): read in
+     * the list's mode, the rest of that touch is a tap where it lifts (on
+     * the title: Back), and a quick tap shut the menu it opened. The list
+     * starts after the lift, its events dropped. */
+    if (current_mode == TOUCHSCREEN_BUTTON && mode != TOUCHSCREEN_BUTTON) {
+        int grid = 0;
+        for (int i = 0; i < 9; i++)
+            grid |= touchscreen_buttons[i / 3][i % 3];
+        if (button_status() & grid) {
+            while (button_status() & grid)
+                sleep(HZ / 50);
+            button_clear_queue();
+        }
+    }
+#endif
     current_mode = mode;
 }
 

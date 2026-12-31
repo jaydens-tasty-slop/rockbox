@@ -482,7 +482,7 @@ void laad_level(byte level2) {
  for (int x = 0; x < 16; x++) {
   grot[y][x] = pgm_read_byte (& game[y+((level2-1)*8)][x]);
  }}
- richting[0]=0; richting[1]=0; richting[2]=0; richting[3]=0; richting[4]=0;
+ richting[0]=0; richting[1]=0; richting[2]=0; richting[3]=0;
  startpositie();
 }
 

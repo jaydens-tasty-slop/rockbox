@@ -1,3 +1,8 @@
+# plugin,folder: where a plugin goes on the card, under .rockbox/rocks. More
+# lines for it list it in those folders, too (one file, several lists), on
+# players with HAVE_PLUGIN_INFO:
+#   btpong,bluetooth
+#   btpong,games
 2048,games
 alpine_cdc,apps
 alarmclock,apps
@@ -14,8 +19,14 @@ brickmania,games
 bubbles,games
 calculator,apps
 calendar,apps
+camera,apps
+canyonkite,games
+covers,apps
+dewpoint,games
+marbletray,games
 rockgpt,apps
 rocktrack,apps
+chess_games,games
 chessbox,games
 chessclock,apps
 chip8,viewers
@@ -43,6 +54,7 @@ fire,demos
 fireworks,demos
 firmware_flash,apps
 flipit,games
+go_games,games
 goban,games
 greyscale,demos
 helloworld,demos
@@ -53,6 +65,7 @@ iriverify,viewers
 jackpot,games
 jewels,games
 jpeg,viewers
+jpegsmall,viewers
 jpegp,viewers
 keybox,apps
 keyremap,apps
@@ -79,6 +92,7 @@ mp3_encoder,apps
 mpegplayer,viewers
 multiboot_select,apps
 nim,games
+notes,apps
 open_plugins,viewers
 oscilloscope,demos
 otp,apps
@@ -92,6 +106,7 @@ pitch_detector,apps
 pitch_screen,viewers
 pixel-painter,games
 plasma,demos
+playerinfo,apps
 playing_time,apps
 png,viewers
 gif,viewers
@@ -111,6 +126,7 @@ rockbox_flash,viewers
 rockboy,viewers
 rocklife,demos
 rockpaint,apps
+sandpicture,demos
 search,viewers
 searchengine,viewers
 settings_dumper,apps
@@ -170,7 +186,9 @@ sokoban,games
 solitaire,games
 sort,viewers
 spacerocks,games
+spiritlevel,apps
 splitedit,apps
+spout,games
 speedread,viewers
 star,games
 starfield,demos
@@ -196,10 +214,13 @@ test_greylib_bitmap_scale,viewers
 text_editor,apps
 text_viewer,viewers
 theme_remove,viewers
+tuner,apps
+ui_gallery,demos
 vbrfix,viewers
 video,viewers
 videoplayer,viewers
 viewer,viewers
+visualizer,demos
 vu_meter,demos
 wav2wv,viewers
 wavplay,viewers
@@ -267,7 +288,6 @@ pokitto_abbaye,games/pokitto
 prizmracing,games
 terrario,games
 gotchi,games
-ebt,apps
 rumblo,games
 tanks,games
 citybloxx,games/flipper
@@ -305,6 +325,7 @@ waternet,games/gamebuino
 mysticballoon,games/arduboy
 stackattack,games/flipper
 samegame,games/arduboy
+say_again,games
 nwcrawl,games/flipper
 furiousbirds,games/flipper
 nupogodi,games/flipper
@@ -559,6 +580,8 @@ gbjezzball,games/gamebuino
 mastermind,games/arduboy
 pegsolitaire,games/arduboy
 gbbangbang,games/gamebuino
+bumblebots,games/gamebuino
+repair,games/gamebuino
 pi24k,games/arduboy
 firebox,games/arduboy
 frogger,games/arduboy
@@ -566,3 +589,21 @@ bangi,games/arduboy
 fidgetspinner,games/arduboy
 gbsolitaire,games/gamebuino
 fzsudoku,games/flipper
+reader,apps
+chessbox,bluetooth
+btcheckers,bluetooth
+btgo,bluetooth
+btpong,bluetooth
+bttalkie,bluetooth
+rocktochat,bluetooth
+broadside,bluetooth
+blockduel,bluetooth
+ribbons,bluetooth
+# also played alone
+btcheckers,games
+btgo,games
+btpong,games
+broadside,games
+blockduel,games
+ribbons,games
+clicker,bluetooth

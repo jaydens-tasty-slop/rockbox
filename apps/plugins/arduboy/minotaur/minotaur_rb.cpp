@@ -16,10 +16,11 @@ static const char *const help[] = {
     "Retell the myth: Theseus must get through the labyrinth and beat "
     "the Minotaur.", "",
     "Directions: walk.", "",
-    "Select: menu choice / draw or sheathe the sword (B).", "",
-    "Select + Down: A.", "",
-    "Select + Left: back to the menu (A+B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: menu choice / draw or sheathe the sword (B).",
+            "B: menu choice / draw or sheathe the sword."), "",
+    AB_HELP("Select + Down: A.", "A: the next picture, in the title pictures."), "",
+    AB_HELP("Select + Left: back to the menu (A+B).", "A + B: back to the menu."), "",
+    AB_HELP_MENU,
     NULL
 };
 

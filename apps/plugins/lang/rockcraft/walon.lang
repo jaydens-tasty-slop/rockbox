@@ -1,0 +1,745 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Walloon. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: ROCKCRAFT_WATER
+  desc: a material for a block, title of the choice of materials; so are the 23 after it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Water"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aiwe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_STONE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Stone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pire"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GRASS
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Grass"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Yebe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DIRT
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Dirt"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tere"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_COBBLESTONE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Cobblestone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pavés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_PLANKS
+  desc: a material: wooden boards
+  user: core
+  <source>
+    *: none
+    touchscreen: "Planks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Plantches"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BRICKS
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bricks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Brikes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SLABS
+  desc: a material: slabs of stone
+  user: core
+  <source>
+    *: none
+    touchscreen: "Slabs"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Daiyes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_WOOD
+  desc: a material: a tree's trunk
+  user: core
+  <source>
+    *: none
+    touchscreen: "Wood"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Bwès"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEAVES
+  desc: a material: a tree's
+  user: core
+  <source>
+    *: none
+    touchscreen: "Leaves"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Fouyes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAND
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Sand"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Såvlon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BOOKSHELF
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bookshelf"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ståtire"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TNT
+  desc: a material: the explosive
+  user: core
+  <source>
+    *: none
+    touchscreen: "TNT"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~TNT"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_CRAFTING_TABLE
+  desc: a material: a workbench
+  user: core
+  <source>
+    *: none
+    touchscreen: "Crafting table"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Schame d' ovraedje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_FURNACE
+  desc: a material: a stove
+  user: core
+  <source>
+    *: none
+    touchscreen: "Furnace"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "For"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_JUKEBOX
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Jukebox"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~Jukebox"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SPONGE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Sponge"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sponde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GRAVEL
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Gravel"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Gravî"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_MOSS_STONE
+  desc: a material: stone with moss on it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Moss stone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pire a mosse"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_COAL_ORE
+  desc: a material: stone with coal in it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Coal ore"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Minerai d' hoye"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_IRON_ORE
+  desc: a material: stone with iron in it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Iron ore"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Minerai d' fier"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BEDROCK
+  desc: a material: the rock below everything
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bedrock"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rotche do fond"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_IRON
+  desc: a material: a block of iron
+  user: core
+  <source>
+    *: none
+    touchscreen: "Iron"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Fier"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GOLD
+  desc: a material, the last of them
+  user: core
+  <source>
+    *: none
+    touchscreen: "Gold"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ôr"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GENERATING
+  desc: message while a new world is made
+  user: core
+  <source>
+    *: none
+    touchscreen: "Generating..."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ahivaedje..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_REMOVES
+  desc: hint at the top: a second tap takes the block away. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap again: remove"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Co on tap: oister"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_PLACES
+  desc: hint at the top: a second tap puts a block there. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap again: place"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Co on tap: mete"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DRAG_ROW
+  desc: hint at the top: a drag from the outline lays a row of blocks. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Drag it for a row"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Saetchîz po ene roye"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_BLOCK
+  desc: hint at the top. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a block"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tokez on bloc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEVEL
+  desc: at the top: how high the outline is, %d from 0 to 15. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Level %d"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Livea %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEVEL_UP_DOWN
+  desc: the same while a game controller's up and down keys change the level. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Level %d, up/down"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Livea %d, hôt/bas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_NATURAL
+  desc: a kind of new world: with hills and trees
+  user: core
+  <source>
+    *: none
+    touchscreen: "Natural"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Naturel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_FLAT
+  desc: a kind of new world: a plain
+  user: core
+  <source>
+    *: none
+    touchscreen: "Flat"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Plat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DEMO
+  desc: a kind of new world: with some buildings to look at
+  user: core
+  <source>
+    *: none
+    touchscreen: "Demo structures"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mostraedjes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_WORLD
+  desc: one of the five worlds: %s is its letter, A to E
+  user: core
+  <source>
+    *: none
+    touchscreen: "World %s"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Monde %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_OPEN_WORLD
+  desc: menu entry and the title of its list
+  user: core
+  <source>
+    *: none
+    touchscreen: "Open world"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Drovi on monde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_NEW_WORLD
+  desc: menu entry and the title of its list
+  user: core
+  <source>
+    *: none
+    touchscreen: "New world"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Novea monde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_RESUME
+  desc: menu entry: play on
+  user: core
+  <source>
+    *: none
+    touchscreen: "Resume"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rataker"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_MATERIALS
+  desc: menu entry: choose what to build with
+  user: core
+  <source>
+    *: none
+    touchscreen: "Materials"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Materiås"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BLOCK_SIZE
+  desc: menu entry: draws the blocks larger or smaller
+  user: core
+  <source>
+    *: none
+    touchscreen: "Block size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Grandeu des blocs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DISCARD
+  desc: question before another world is opened
+  user: core
+  <source>
+    *: none
+    touchscreen: "Discard changes?"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Leyî toumer les candjmints ?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_REPLACE
+  desc: question before a new world takes the place of this one
+  user: core
+  <source>
+    *: none
+    touchscreen: "Replace this world?"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Replaecî ci monde ci ?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_UNREADABLE
+  desc: message: the saved world can't be read
+  user: core
+  <source>
+    *: none
+    touchscreen: "Save unreadable"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Schapaedje nén léjhåve"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAVED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Saved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Schapé"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAVE_FAILED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Save failed"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nén schapé"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_HELP
+  desc: help. '|' starts a paragraph. At most 1400 bytes. What is at the right is at the left where one reads from the right
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a block to aim: the outline shows where the next block goes. Tap the outline, or the lit + button, to place it.|To build a row, start on the outline and drag. Dragging anywhere else moves the view.|The bin button changes to removing: tap a block, then tap it again. Drag from it to clear a row. + changes back.|The arrows move the outline up and down. The block at the right is the material: tap it to choose another.|The curved arrow at the top takes back the last change.|Your world is saved when you leave."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tokez on bloc po vizer: li toûrnaedje mostere wice k' li bloc shuvant va. Tokez l' toûrnaedje, ou l' boton + alumé, pol mete.|Po fé ene roye, cmincîz sol toûrnaedje et saetchîz. Saetchî ôte pårt bodje li vuwe.|Li boton del batch passe a oister: tokez on bloc, adon retapez l'. Saetchîz dispoy lu po netyî ene roye. + rivént.|Les fletches montèt et dischindèt l' toûrnaedje. Li bloc al droete est li materiå: tokez l' po-z è tchoezi èn ôte.|Li fletche courbe å dzeu disfwait li dierin candjmint.|Vosse monde est schapé cwand vos cwitez."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

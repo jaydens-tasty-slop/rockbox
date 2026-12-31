@@ -97,6 +97,7 @@ wps.320x480x(16|24|32):  cabbiev2.320x480x16.wps
 wps.320x240x(16|24|32):  cabbiev2.320x240x16.wps
 wps.240x400x(16|24|32):  cabbiev2.240x400x16.wps
 wps.240x320x(16|24|32):  cabbiev2.240x320x16.wps
+wps.240x296x(16|24|32):  cabbiev2.240x296x16.wps
 wps.240x240x(16|24|32):  cabbiev2.240x240x16.wps
 wps.220x176x(16|24|32):  cabbiev2.220x176x16.wps
 wps.176x220x(16|24|32):  cabbiev2.176x220x16.wps
@@ -165,6 +166,7 @@ Font.320x480x(16|24|32): 27-Adobe-Helvetica.fnt
 Font.320x240x(16|24|32): 15-Adobe-Helvetica.fnt
 Font.240x400x(16|24|32): 16-Adobe-Helvetica.fnt
 Font.240x320x(16|24|32): 18-Adobe-Helvetica.fnt
+Font.240x296x(16|24|32): 18-Adobe-Helvetica.fnt
 Font.240x240x(16|24|32): 16-GNU-Unifont.fnt
 Font.220x176x(16|24|32): 12-Adobe-Helvetica.fnt
 Font.176x220x(16|24|32): 12-Adobe-Helvetica.fnt
@@ -243,6 +245,7 @@ iconset.176x132x(16|24|32):  icons/tango_icons.12x12.bmp
 iconset.176x220x(16|24|32):  icons/tango_icons.12x12.bmp
 iconset.220x176x(16|24|32):  icons/tango_icons.12x12.bmp
 iconset.240x320x(16|24|32):  icons/tango_icons.16x16.bmp
+iconset.240x296x(16|24|32):  icons/tango_icons.16x16.bmp
 iconset.240x400x(16|24|32):  icons/tango_icons.16x16.bmp
 iconset.128x96x(16|24|32):   icons/tango_icons.8x8.bmp
 iconset.96x96x(16|24|32):    icons/tango_icons.8x8.bmp
@@ -268,6 +271,7 @@ viewers iconset.176x132x(16|24|32):  icons/tango_icons_viewers.12x12.bmp
 viewers iconset.176x220x(16|24|32):  icons/tango_icons_viewers.12x12.bmp
 viewers iconset.220x176x(16|24|32):  icons/tango_icons_viewers.12x12.bmp
 viewers iconset.240x320x(16|24|32):  icons/tango_icons_viewers.16x16.bmp
+viewers iconset.240x296x(16|24|32):  icons/tango_icons_viewers.16x16.bmp
 viewers iconset.240x400x(16|24|32):  icons/tango_icons_viewers.16x16.bmp
 viewers iconset.128x96x(16|24|32):   icons/tango_icons_viewers.8x8.bmp
 viewers iconset.96x96x(16|24|32):    icons/tango_icons_viewers.8x8.bmp
@@ -280,6 +284,17 @@ ui viewport: -
 list separator height: 0
 list separator height..+&touchscreen: auto
 list separator color: 808080
+
+# The YP3-T28M: its heap holds no backdrop or image strip (its own Now
+# Playing is cabbiev2.240x320x16.yp3t28m.wps), nor a recording skin (one
+# stays loaded once the screen has opened), and the YP3's small icons: with
+# the 16x16 ones a Vorbis or Opus track may not start. Its screen shows 16 colours:
+# most of them for the selection bar's gradient
+iconset.240x320x16@yp3t28m:         icons/tango_icons.12x12.bmp
+viewers iconset.240x320x16@yp3t28m: icons/tango_icons_viewers.12x12.bmp
+backdrop.240x320x16@yp3t28m:        -
+wrs.240x320x16@yp3t28m:             -
+lcd palette.240x320x16@yp3t28m:     000000,CCCCCC,FDE89E,F1D984,E5C96A,D9BA4F,CDAB35,C19B1A,B58C00,808080,4C4C4C,D83028,3870C8,209898,FFFFFF,786011
 
 </main>
 

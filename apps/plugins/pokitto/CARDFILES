@@ -34,6 +34,7 @@ minesweeper/LICENSE games/pokitto_minesweeper/LICENSE.txt
 build/minesweeper-data games/pokitto_minesweeper
 lib/LICENSE.PokittoLib games/pokitto_lightsout/LICENSE.PokittoLib.txt
 lightsout/LICENSE games/pokitto_lightsout/LICENSE.txt
+../licenses/LICENSE.Apache-2.0 games/pokitto_lightsout/LICENSE.Apache-2.0.txt
 build/lightsout-data games/pokitto_lightsout
 lib/LICENSE.PokittoLib games/pokitto_buttonstrail/LICENSE.PokittoLib.txt
 buttonstrail/LICENSE games/pokitto_buttonstrail/LICENSE.txt
@@ -42,6 +43,7 @@ lib/LICENSE.PokittoLib games/pokitto_ballbust/LICENSE.PokittoLib.txt
 ballbust/LICENSE games/pokitto_ballbust/LICENSE.txt
 lib/LICENSE.PokittoLib games/pokitto_galaxyfighter/LICENSE.PokittoLib.txt
 galaxyfighter/LICENSE games/pokitto_galaxyfighter/LICENSE.txt
+../licenses/LICENSE.Apache-2.0 games/pokitto_galaxyfighter/LICENSE.Apache-2.0.txt
 build/galaxyfighter-data games/pokitto_galaxyfighter
 lib/LICENSE.PokittoLib games/pokitto_linez/LICENSE.PokittoLib.txt
 linez/LICENSE games/pokitto_linez/LICENSE.txt
@@ -56,6 +58,7 @@ roadtrip/LICENSE games/pokitto_roadtrip/LICENSE.txt
 build/roadtrip-data games/pokitto_roadtrip
 lib/LICENSE.PokittoLib games/pokitto_picross/LICENSE.PokittoLib.txt
 picross/LICENSE games/pokitto_picross/LICENSE.txt
+../licenses/LICENSE.Apache-2.0 games/pokitto_picross/LICENSE.Apache-2.0.txt
 lib/LICENSE.PokittoLib games/pokitto_scopa/LICENSE.PokittoLib.txt
 scopa/LICENSE games/pokitto_scopa/LICENSE.txt
 build/scopa-data games/pokitto_scopa

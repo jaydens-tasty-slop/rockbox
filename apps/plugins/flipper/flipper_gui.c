@@ -11,12 +11,20 @@
 #include "flipper_game.h"
 #include "flipper_internal.h"
 #include "lib/hint_strip.h"
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/shade_scale.h"
+#endif
 
 #define CANVAS_BYTES (128 * 64 / 8)
 
+#ifdef HAVE_ONSCREEN_PAD
+#define COL_FG_RGB 0x20, 0x10, 0x00
+#define COL_BG_RGB 0xFF, 0x8B, 0x00
+#else
 #define COL_FG  LCD_RGBPACK(0x20, 0x10, 0x00)
 #define COL_BG  LCD_RGBPACK(0xFF, 0x8B, 0x00)
 #define COL_MID LCD_RGBPACK(0x90, 0x4D, 0x00)
+#endif
 
 struct Canvas {
     uint8_t buf[CANVAS_BYTES];
@@ -431,6 +439,55 @@ void canvas_draw_str_aligned(Canvas *c, int32_t x, int32_t y, Align h, Align v, 
 /* ----------------------------------------------------------------------- */
 /* Presenting. */
 
+#ifdef HAVE_ONSCREEN_PAD
+/* the frame being drawn and, in blend mode, the one before it: a pixel lit in
+ * only one of them is half dark */
+static struct { const uint8_t *now, *before; } picture;
+
+static void picture_row(int y, uint8_t *levels)
+{
+    const int width = gui.canvas.w, first = (y >> 3) * width, bit = y & 7;
+
+    for (int x = 0; x < width; x++)
+        levels[x] = ((picture.now[first + x] >> bit & 1) +
+                     (picture.before[first + x] >> bit & 1)) * SHADE_LEVELS / 2;
+}
+
+/* An empty canvas with the picture's place in it: as large as fits above the
+ * pad, a wide game by the panel's width, an upright one by the height */
+static void place_picture(void)
+{
+    static const unsigned char fg[3] = {COL_FG_RGB}, bg[3] = {COL_BG_RGB};
+    const Canvas *c = &gui.canvas;
+    int w = LCD_WIDTH, h = w * c->h / c->w;
+
+    if (h > ONSCREEN_PAD_CANVAS_H) {
+        h = ONSCREEN_PAD_CANVAS_H;
+        w = h * c->w / c->h;
+    }
+    shade_scale_colors(fg, bg);
+    shade_scale_init(c->w, c->h, (LCD_WIDTH - w) / 2,
+                     (ONSCREEN_PAD_CANVAS_H - h) / 2, w, h);
+    rb->lcd_set_background(LCD_BLACK);
+    rb->lcd_clear_display();
+    rb->lcd_set_background(rb->global_settings->bg_color);
+    rb->lcd_update();
+}
+
+static void present(void)
+{
+    Canvas *c = &gui.canvas;
+
+    if (gui.full) {
+        place_picture();
+        gui.full = false;
+    }
+    picture.now = c->buf;
+    picture.before = flipper_game.blend ? c->prev : c->buf;
+    shade_scale_draw(picture_row);
+    if (flipper_game.blend) memcpy(c->prev, c->buf, CANVAS_BYTES);
+}
+#else
 static void present(void)
 {
     Canvas *c = &gui.canvas;
@@ -471,6 +528,7 @@ static void present(void)
         rb->lcd_update_rect(ox, oy, c->w, c->h);
     }
 }
+#endif
 
 static void set_orientation(ViewPortOrientation o)
 {

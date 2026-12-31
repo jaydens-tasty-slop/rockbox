@@ -1,0 +1,807 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Simplified Chinese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: ROCKPAINT_NAME
+  desc: the app: title of its menu
+  user: core
+  <source>
+    *: "Rockpaint"
+  </source>
+  <dest>
+    *: "~Rockpaint"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. It names tools of the screen Tools. The last paragraph is the credits: names and licence stay.
+  user: core
+  <source>
+    *: "Draw with your finger. The four squares in the bar have all tools.|The arrow slides the picture clear of the bar and the top edge, and back. A stroke can also go on under the bar.|Undo takes back the last change; again brings it back.|Fill, Text and Pick colour: touch the picture. All others: drag.|Curve: drag a line, then bend it.|Select: drag a box around something, then drag it away.|Fade and Glow go from the paper's colour to the brush's.|A quick stroke up from the bottom edge goes home, one down from the top edge opens Now Playing: start a little further in.|The picture is still here when you come back.|By Antoine Cellerier, with parts of Eli Sherer's Rockpaint. GNU GPL 2 or later."
+  </source>
+  <dest>
+    *: "用手指画画。工具栏中的四个方块里有全部工具。|箭头把图片移开，不被工具栏和顶部边缘挡住，再点一次移回。笔画也可以画到工具栏下面。|撤销会取消上一次更改，再点一次恢复。|填充、文字和取色：点按图片。其他工具：拖动。|曲线：先拖出一条线，再把它拉弯。|选择：在图形周围拖出方框，然后把它拖走。|渐变和光晕从纸张颜色过渡到画笔颜色。|从底部边缘快速向上划会回到主菜单，从顶部边缘向下划会打开正在播放：请从稍靠里的地方起笔。|离开后再回来，图片还在。|作者 Antoine Cellerier，部分代码来自 Eli Sherer 的 Rockpaint。GNU GPL 第 2 版或更高版本。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NEW
+  desc: menu entry: clears the picture and starts a new one
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "新建"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SAVE_AS
+  desc: menu entry: save the picture under another name
+  user: core
+  <source>
+    *: "Save as"
+  </source>
+  <dest>
+    *: "另存为"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID
+  desc: menu entry and title of its menu: lines over the picture that help to draw
+  user: core
+  <source>
+    *: "Grid"
+  </source>
+  <dest>
+    *: "网格"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NO_GRID
+  desc: menu entry under Grid: no lines
+  user: core
+  <source>
+    *: "No grid"
+  </source>
+  <dest>
+    *: "无网格"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID_5
+  desc: menu entry under Grid: how far apart the lines are
+  user: core
+  <source>
+    *: "5 pixels"
+  </source>
+  <dest>
+    *: "5 像素"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID_10
+  desc: menu entry under Grid: how far apart the lines are
+  user: core
+  <source>
+    *: "10 pixels"
+  </source>
+  <dest>
+    *: "10 像素"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID_20
+  desc: menu entry under Grid: how far apart the lines are
+  user: core
+  <source>
+    *: "20 pixels"
+  </source>
+  <dest>
+    *: "20 像素"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_WIDTH
+  desc: menu entry, and title of the screen that asks for a number of pixels
+  user: core
+  <source>
+    *: "Picture width"
+  </source>
+  <dest>
+    *: "图片宽度"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_HEIGHT
+  desc: menu entry, and title of the screen that asks for a number of pixels
+  user: core
+  <source>
+    *: "Picture height"
+  </source>
+  <dest>
+    *: "图片高度"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NEW_PICTURE
+  desc: in place of the file's name over a picture that has none yet
+  user: core
+  <source>
+    *: "New picture"
+  </source>
+  <dest>
+    *: "新图片"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TOOLS
+  desc: title of the screen with all tools
+  user: core
+  <source>
+    *: "Tools"
+  </source>
+  <dest>
+    *: "工具"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BRUSH
+  desc: a tool, under its picture in a grid of three columns; also a tab: the colour of the brush. Very short.
+  user: core
+  <source>
+    *: "Brush"
+  </source>
+  <dest>
+    *: "画笔"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FILL
+  desc: a tool, under its picture: fills an area with colour. Very short.
+  user: core
+  <source>
+    *: "Fill"
+  </source>
+  <dest>
+    *: "填充"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SELECT
+  desc: a tool, under its picture: a frame around a part of the picture, to move it. Very short.
+  user: core
+  <source>
+    *: "Select"
+  </source>
+  <dest>
+    *: "选择"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_PICK_COLOUR
+  desc: a tool, under its picture: takes the colour from a place in the picture. Very short.
+  user: core
+  <source>
+    *: "Pick colour"
+  </source>
+  <dest>
+    *: "取色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_LINE
+  desc: a tool, under its picture: a straight line. Very short.
+  user: core
+  <source>
+    *: "Line"
+  </source>
+  <dest>
+    *: "直线"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_CURVE
+  desc: a tool, under its picture: a line that is bent afterwards. Very short.
+  user: core
+  <source>
+    *: "Curve"
+  </source>
+  <dest>
+    *: "曲线"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TEXT
+  desc: a tool, under its picture: writes text on the picture. Very short.
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "文字"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BOX
+  desc: a tool, under its picture: the outline of a rectangle. Very short.
+  user: core
+  <source>
+    *: "Box"
+  </source>
+  <dest>
+    *: "矩形"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SOLID_BOX
+  desc: a tool, under its picture: a filled rectangle. Very short.
+  user: core
+  <source>
+    *: "Solid box"
+  </source>
+  <dest>
+    *: "实心矩形"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_OVAL
+  desc: a tool, under its picture: the outline of an ellipse. Very short.
+  user: core
+  <source>
+    *: "Oval"
+  </source>
+  <dest>
+    *: "椭圆"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SOLID_OVAL
+  desc: a tool, under its picture: a filled ellipse. Very short.
+  user: core
+  <source>
+    *: "Solid oval"
+  </source>
+  <dest>
+    *: "实心椭圆"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FADE
+  desc: a tool, under its picture: a gradient from one colour to the other along a line. Very short.
+  user: core
+  <source>
+    *: "Fade"
+  </source>
+  <dest>
+    *: "渐变"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GLOW
+  desc: a tool, under its picture: a gradient from the middle outwards. Very short.
+  user: core
+  <source>
+    *: "Glow"
+  </source>
+  <dest>
+    *: "光晕"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_ERASER
+  desc: a tool, under its picture. Very short.
+  user: core
+  <source>
+    *: "Eraser"
+  </source>
+  <dest>
+    *: "橡皮"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BRUSH_SIZE
+  desc: title of the screen with strokes of different thickness
+  user: core
+  <source>
+    *: "Brush size"
+  </source>
+  <dest>
+    *: "画笔大小"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_COLOUR
+  desc: title of the screen with all colours
+  user: core
+  <source>
+    *: "Colour"
+  </source>
+  <dest>
+    *: "颜色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_PAPER
+  desc: tab beside Brush: the colour behind the drawing. Very short.
+  user: core
+  <source>
+    *: "Paper"
+  </source>
+  <dest>
+    *: "纸张"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_MIX
+  desc: button, two colour fields wide: opens the screen where one makes a colour. Very short.
+  user: core
+  <source>
+    *: "Mix..."
+  </source>
+  <dest>
+    *: "调色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_PAPER_COLOUR
+  desc: title of the screen where one makes the colour of the paper
+  user: core
+  <source>
+    *: "Paper colour"
+  </source>
+  <dest>
+    *: "纸张颜色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BRUSH_COLOUR
+  desc: title of the screen where one makes the colour of the brush
+  user: core
+  <source>
+    *: "Brush colour"
+  </source>
+  <dest>
+    *: "画笔颜色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_USE
+  desc: button: take the colour that was made
+  user: core
+  <source>
+    *: "Use"
+  </source>
+  <dest>
+    *: "使用"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_MOVE
+  desc: button of one finger's width: the selected part is moved away from its place. At most 6 letters.
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "移动"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_COPY
+  desc: button of one finger's width: the selected part also stays in its place. At most 6 letters.
+  user: core
+  <source>
+    *: "Copy"
+  </source>
+  <dest>
+    *: "复制"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SELECTION
+  desc: title of the menu with changes to the selected part
+  user: core
+  <source>
+    *: "Selection"
+  </source>
+  <dest>
+    *: "所选部分"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_INVERT
+  desc: menu entry: each colour becomes its opposite
+  user: core
+  <source>
+    *: "Invert colours"
+  </source>
+  <dest>
+    *: "反转颜色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FLIP_ACROSS
+  desc: menu entry: mirror the selected part, left becomes right
+  user: core
+  <source>
+    *: "Flip left to right"
+  </source>
+  <dest>
+    *: "左右翻转"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FLIP_DOWN
+  desc: menu entry: mirror the selected part, top becomes bottom
+  user: core
+  <source>
+    *: "Flip upside down"
+  </source>
+  <dest>
+    *: "上下翻转"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TURN_RIGHT
+  desc: menu entry: turn the selected part a quarter to the right
+  user: core
+  <source>
+    *: "Turn right"
+  </source>
+  <dest>
+    *: "向右旋转"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TURN_LEFT
+  desc: menu entry: turn the selected part a quarter to the left
+  user: core
+  <source>
+    *: "Turn left"
+  </source>
+  <dest>
+    *: "向左旋转"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TURN_OVER
+  desc: menu entry: turn the selected part by 180 degrees
+  user: core
+  <source>
+    *: "Turn half way round"
+  </source>
+  <dest>
+    *: "旋转 180 度"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_DRAG_TEXT
+  desc: message: the text one wrote is on the picture and can be moved
+  user: core
+  <source>
+    *: "Drag it into place"
+  </source>
+  <dest>
+    *: "把它拖到合适的位置"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_DRAG_SELECTION
+  desc: message: the selected part can be moved now
+  user: core
+  <source>
+    *: "Drag it to its new place"
+  </source>
+  <dest>
+    *: "把它拖到新位置"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BEND
+  desc: message after a line was drawn with Curve
+  user: core
+  <source>
+    *: "Drag to bend the line"
+  </source>
+  <dest>
+    *: "拖动使线条弯曲"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BAD_FONT
+  desc: message: a font file is damaged or too large
+  user: core
+  <source>
+    *: "That font can't be loaded"
+  </source>
+  <dest>
+    *: "无法加载该字体"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_CLEARED
+  desc: message after New: the button Undo gets the earlier picture back
+  user: core
+  <source>
+    *: "Undo brings the last one back"
+  </source>
+  <dest>
+    *: "撤销可恢复上一张图片"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_CANT_OPEN
+  desc: message: the file isn't a picture, or it is damaged
+  user: core
+  <source>
+    *: "Can't open that picture"
+  </source>
+  <dest>
+    *: "无法打开该图片"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SAVING
+  desc: message while the picture is written to the card
+  user: core
+  <source>
+    *: "Saving..."
+  </source>
+  <dest>
+    *: "正在保存..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NOT_SAVED
+  desc: message: the card is full or can't be written
+  user: core
+  <source>
+    *: "The picture can't be saved"
+  </source>
+  <dest>
+    *: "无法保存图片"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SAVED
+  desc: message: the picture is on the card
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "已保存"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_REPLACE
+  desc: question, yes or no: a file with the name typed exists
+  user: core
+  <source>
+    *: "Replace the picture of that name?"
+  </source>
+  <dest>
+    *: "替换同名图片？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_LEAVE
+  desc: question, yes or no, when going back with a picture that isn't saved. Kept: it is there again next time.
+  user: core
+  <source>
+    *: "Leave Rockpaint? The picture is kept."
+  </source>
+  <dest>
+    *: "退出 Rockpaint？图片会保留。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NO_MEMORY
+  desc: message before the app closes again: the player's memory is too full
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "内存不足"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_DISCARD
+  desc: question, yes or no, before New or Open: the drawing isn't saved and would be gone
+  user: core
+  <source>
+    *: "Discard this drawing?"
+  </source>
+  <dest>
+    *: "放弃这幅画吗？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NOT_KEPT
+  desc: message on leaving: the drawing couldn't be written to the card, so the app stays open
+  user: core
+  <source>
+    *: "The picture can't be kept. Is the card full?"
+  </source>
+  <dest>
+    *: "无法保留图画。存储卡已满？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

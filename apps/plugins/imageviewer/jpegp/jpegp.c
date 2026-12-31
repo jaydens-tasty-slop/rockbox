@@ -133,6 +133,8 @@ static int load_image(char *filename, struct image_info *info,
     time = *rb->current_tick - time;
 
     CLOSE();
+    if (MUST_STOP())
+        return PLUGIN_ABORT;
 
     if (status < 0)
     {   /* bad format or minimum components not contained */
@@ -140,7 +142,7 @@ static int load_image(char *filename, struct image_info *info,
         {
             return PLUGIN_OUTOFMEM;
         }
-        rb->splashf(HZ, "unsupported %d", status);
+        decoder_splashf(HZ, "unsupported %d", status);
         return  PLUGIN_ERROR;
     }
 

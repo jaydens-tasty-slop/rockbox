@@ -1,10 +1,40 @@
 #include <puzzles.h>
 #include "fixedpoint.h"
 
+#ifdef HAVE_PLUGIN_REPAIRS
+/* The core's formats have no floating point, and "%g" stood in the settings
+ * and in saved games. The puzzles have it only at the end, for a time or a
+ * fraction that is never negative: three decimals do. */
+static int print_g(char *str, const char *fmt, double value)
+{
+    int length = strlen(fmt) - 2;
+    unsigned long thousandths = value * 1000 + 0.5;
+
+    memcpy(str, fmt, length);
+    length += rb->snprintf(str + length, 16, "%lu.%03lu", thousandths / 1000,
+                           thousandths % 1000);
+    while(str[length - 1] == '0')
+        length--;
+    if(str[length - 1] == '.')
+        length--;
+    str[length] = '\0';
+    return length;
+}
+#endif
+
 int sprintf_wrapper(char *str, const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
+#ifdef HAVE_PLUGIN_REPAIRS
+    int length = strlen(fmt);
+    if(length >= 2 && !strcmp(fmt + length - 2, "%g"))
+    {
+        length = print_g(str, fmt, va_arg(ap, double));
+        va_end(ap);
+        return length;
+    }
+#endif
     int ret = rb->vsnprintf(str, 9999, fmt, ap);
     va_end(ap);
     return ret;

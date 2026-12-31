@@ -32,6 +32,9 @@
 #include "plugin.h"
 #include "lib/plugin_fpu.h"
 #include "llm.h"
+#ifdef HAVE_TOUCHSCREEN
+#include "lib/touch_edges.h"
+#endif
 #if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
 #endif
@@ -395,8 +398,9 @@ static struct {
     int fh;                   /* the UI font's height (FH) */
 #endif
 #ifdef HAVE_TOUCHSCREEN
-    struct gesture g;         /* the finger: a tap or a drag (the core's slop) */
-    struct gesture_vel gv;    /* its speed, for the fling */
+    struct touch_edges edges; /* the finger: a tap, a drag (the core's slop) or
+                               * a swipe from an edge, and its speed */
+    bool home;                /* it swiped Home: to the main menu */
     int t_on, t_idx;          /* what it pressed (T_*), which one */
     int t_y;                  /* its last y while it drags */
     bool t_moved;             /* it dragged (past the core's slop) */
@@ -412,7 +416,7 @@ static struct {
 } s;
 
 enum { T_NONE, T_KEY, T_SEND, T_INPUT, T_TITLE, T_PLUS, T_CHAT, T_DRAG, T_ROW,
-       T_PAGE };
+       T_PAGE, T_EDGE };
 
 /* where a sheet, page or the keys leave the focus: the keyboard, or by
  * touch the conversation (the keyboard comes with a tap on the input) */
@@ -1872,35 +1876,69 @@ static bool chat_tap(int x, int cy)
     return true;
 }
 
+/* Back: closes what's open; false to quit, from the conversation */
+static bool go_back(void)
+{
+    if (s.focus == F_CHAT || s.focus == F_CHIPS)
+        return false;
+    s.focus = F_CHAT;
+    return true;
+}
+
+#ifdef HAVE_TOUCH_GESTURES
+/* The finger has begun an edge's swipe: what it landed on lets go */
+static bool takes_edge(const struct gesture_event *g)
+{
+    if (g->id != GESTURE_DRAGSTART ||
+        touch_edges_drag_start(&s.edges, g) == TOUCH_EDGE_NONE)
+        return false;
+    s.t_on = T_EDGE;
+    s.sel = -1;
+    if (s.focus == F_CHIPS)
+        s.focus = F_REST;
+    return true;
+}
+
+/* It lifted: false to quit */
+static bool edge_released(const struct gesture_event *g)
+{
+    s.t_on = T_NONE;
+    switch (touch_edges_release(&s.edges, g)) {
+    case TOUCH_EDGE_HOME:
+        s.home = true;
+        return false;
+    case TOUCH_EDGE_BACK:
+        return go_back();
+    default:
+        return true;
+    }
+}
+#endif
+
 /* The finger (point mode): taps, drags and flings through the core's
  * gesture recognizer; false to quit */
 static bool touch(long b)
 {
-    struct touchevent ev = {
-        .type = (b & BUTTON_REL) ? TOUCHEVENT_RELEASE :
-                (b & BUTTON_REPEAT) ? TOUCHEVENT_CONTACT : TOUCHEVENT_PRESS,
-        .x = rb->button_get_data() >> 16,
-        .y = rb->button_get_data() & 0xffff,
-        .tick = *rb->current_tick,
-    };
     struct gesture_event g = { .id = GESTURE_NONE };
-    int x = ev.x, y = ev.y, idx;
+    const bool lifts = b & BUTTON_REL, was_down = s.edges.down;
+    const long now = *rb->current_tick;
+    bool landed;
+
+    if (!touch_edges_feed(&s.edges, b, &g, &landed))
+        g.id = GESTURE_NONE;
+    if (lifts && !was_down)                   /* it landed on another screen */
+        return true;
+    int x = s.edges.x, y = s.edges.y, idx;
 
     s.keyed = false;
-    if (ev.type == TOUCHEVENT_PRESS)
-        rb->gesture_vel_reset(&s.gv);
-    rb->gesture_process(&s.g, &ev);
-    rb->gesture_vel_process(&s.gv, &ev);
-    rb->gesture_get_event_in_vp(&s.g, &g, NULL);
-
-    if (ev.type == TOUCHEVENT_PRESS) {
+    if (landed) {
         bool caught = s.fling;                /* it stops the coasting chat */
         s.fling = 0;
         s.t_on = hit(x, y, &s.t_idx);
         s.t_y = y;
         s.t_moved = caught && s.t_on == T_CHAT;
         s.t_repeated = false;
-        s.t_next = ev.tick + HZ / 2;
+        s.t_next = now + HZ / 2;
         if (s.t_on == T_KEY) {
             s.focus = F_KB;
             s.ky = s.t_idx / 10;
@@ -1918,7 +1956,14 @@ static bool touch(long b)
         return true;
     }
 
-    if (ev.type == TOUCHEVENT_CONTACT) {
+#ifdef HAVE_TOUCH_GESTURES
+    if (takes_edge(&g))
+        return true;
+    if (s.t_on == T_EDGE)
+        return lifts ? edge_released(&g) : true;
+#endif
+
+    if (!lifts) {
         if (g.id == GESTURE_DRAGSTART) {      /* from here: no jump by the slop */
             s.t_moved = true;
             s.t_y = y;
@@ -1931,10 +1976,10 @@ static bool touch(long b)
                 s.t_idx = idx;
                 s.ky = idx / 10;
                 s.kx = idx % 10;
-                s.t_next = ev.tick + HZ / 2;
-            } else if (idx == 33 && TIME_AFTER(ev.tick, s.t_next)) {
+                s.t_next = now + HZ / 2;
+            } else if (idx == 33 && TIME_AFTER(now, s.t_next)) {
                 key_press();                  /* Del held: it repeats */
-                s.t_next = ev.tick + HZ / 10;
+                s.t_next = now + HZ / 10;
                 s.t_repeated = true;
             }
             break;
@@ -1979,11 +2024,11 @@ static bool touch(long b)
         break;
     case T_DRAG: {
         int xv, yv;
-        rb->gesture_vel_get(&s.gv, &xv, &yv);
+        rb->gesture_vel_get(&s.edges.v, &xv, &yv);
         if (yv > S(60) || yv < -S(60)) {
             s.fling = MAX(-S(2500), MIN(yv, S(2500)));
             s.fling_sub = 0;
-            s.fling_t = ev.tick;
+            s.fling_t = now;
         }
         break;
     }
@@ -2067,12 +2112,8 @@ static bool handle(long b)
     s.keyed = true;
 #endif
 #ifdef CHAT_BACK
-    if (b == CHAT_BACK) {                     /* closes what's open, or quits */
-        if (s.focus == F_CHAT || s.focus == F_CHIPS)
-            return false;
-        s.focus = F_CHAT;
-        return true;
-    }
+    if (b == CHAT_BACK)
+        return go_back();
     if (b == CHAT_MENU) {
         if (s.focus != F_PAGE) {
             s.focus = s.focus == F_MENU ? F_REST : F_MENU;
@@ -2081,7 +2122,7 @@ static bool handle(long b)
         return true;
     }
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* A: key / choose, B: delete or back, Y: send, Options: menu, PS: quit */
     switch (b & ~BUTTON_REL) {
     case BUTTON_PAD_A:                    /* acts on release, like SELECT */
@@ -2306,7 +2347,7 @@ enum plugin_status plugin_start(const void *parameter)
     /* the finger where it lands; the keyboard comes with a tap on the input */
     const enum touchscreen_mode old_mode = rb->touchscreen_get_mode();
     rb->touchscreen_set_mode(TOUCHSCREEN_POINT);
-    rb->gesture_reset(&s.g);
+    touch_edges_reset(&s.edges);
     s.focus = F_CHAT;
     s.kb_h = 0;
 #endif
@@ -2388,6 +2429,8 @@ enum plugin_status plugin_start(const void *parameter)
     rb->close(s.fd);
 #ifdef HAVE_TOUCHSCREEN
     rb->touchscreen_set_mode(old_mode);
+    if (s.home)
+        return PLUGIN_GOTO_ROOT;
 #endif
     return PLUGIN_OK;
 }

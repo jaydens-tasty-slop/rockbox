@@ -317,7 +317,7 @@ static bool read_mp4_esds(int fd, struct mp3entry* id3, uint32_t* size)
         {
             id3->frequency = sample_rates[index];
         }
-#if defined(YP3_SL6801) && !defined(CODEC_AAC_SBR_DEC)
+#if defined(SL6801_FAMILY) && !defined(CODEC_AAC_SBR_DEC)
         const unsigned long core_frequency = id3->frequency;
 #endif
 
@@ -395,7 +395,7 @@ static bool read_mp4_esds(int fd, struct mp3entry* id3, uint32_t* size)
             id3->frequency *= 2;
             sbr = true;
         }
-#if defined(YP3_SL6801) && !defined(CODEC_AAC_SBR_DEC)
+#if defined(SL6801_FAMILY) && !defined(CODEC_AAC_SBR_DEC)
         /* No SBR decoder: HE-AAC plays its core at the core rate, without
          * the high band, instead of the core samples at the SBR rate
          * (twice as fast). */
@@ -1030,6 +1030,11 @@ static bool read_mp4_container(int fd, struct mp3entry* id3,
                Ignore them. */
             if(size == 0)
                 break;
+#ifdef HAVE_PLAYBACK_DIAG
+            /* what precedes the audio: the index and art, or little */
+            if (id3->filesize == 0)
+                id3->id3v2len = lseek(fd, 0, SEEK_CUR);
+#endif
             /* mdat chunks accumulate! */
             id3->filesize += size;
             if(id3->samples > 0) {

@@ -141,7 +141,7 @@ void radio_init(void)
 {
     tuner_init();
     radio_off();
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
     radioart_init(false);
 #endif
 }
@@ -357,12 +357,18 @@ void radio_screen(void)
     /* TODO: Can this be moved somewhere else? */
     get_wps_state()->id3 = NULL;
     get_wps_state()->nid3 = NULL;
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
     radioart_init(true);
 #endif    
 
     if(radio_status == FMRADIO_OFF)
+#ifdef HAVE_RADIO_COVERS
+        /* and free its buffer, as radioart_init() does elsewhere: a skin's
+         * fonts may not fit beside it */
+        audio_hard_stop();
+#else
         audio_stop();
+#endif
 
     fms_fix_displays(FMS_ENTER);
 
@@ -737,9 +743,6 @@ void radio_screen(void)
     cpu_idle_mode(false);
 #endif
     fms_fix_displays(FMS_EXIT);
-#ifdef HAVE_SKIN_UNLOAD_FMS
-    skin_unload(FM_SCREEN);
-#endif
     pop_current_activity();
     in_screen = false;
 } /* radio_screen */

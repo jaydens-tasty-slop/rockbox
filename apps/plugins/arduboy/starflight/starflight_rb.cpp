@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A side-scrolling space shooter: fly through the waves of enemies "
     "and survive.", "",
     "Up/Down: fly.", "",
-    "Select: fire (B); confirms in menus.", "",
-    "Select + Down: change weapon (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire (B); confirms in menus.", "B: fire; confirms in menus."), "",
+    AB_HELP("Select + Down: change weapon (A).", "A: change weapon."), "",
+    AB_HELP_MENU,
     NULL
 };
 

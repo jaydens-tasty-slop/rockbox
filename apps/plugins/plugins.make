@@ -49,6 +49,8 @@ ifdef USE_LTO
 # We do NOT want LTO on the GCC support file.
 $(BUILDDIR)/apps/plugins/lib/gcc-support.o: PLUGINFLAGS += -fno-lto
 $(BUILDDIR)/apps/plugins/plugin_crt0.o: PLUGINFLAGS += -fno-lto
+$(BUILDDIR)/apps/plugins/libpanel/gcc-support.o: PLUGINFLAGS += -fno-lto
+$(BUILDDIR)/apps/plugins/libpanel/plugin_crt0.o: PLUGINFLAGS += -fno-lto
 endif
 
 ### build data / rules
@@ -59,6 +61,17 @@ PLUGINLINK_LDS := $(BUILDDIR)/apps/plugins/plugin.link
 OVERLAYREF_LDS := $(BUILDDIR)/apps/plugins/overlay_ref.link
 endif
 OTHER_SRC += $(ROOTDIR)/apps/plugins/plugin_crt0.c
+
+# each plugin's name and icons, on the end of its .rock
+PLUGIN_INFO_FILES :=
+ifneq ($(shell echo HAVE_PLUGIN_INFO | \
+         $(CC) $(PPCFLAGS) -E -P -x c -include config.h -),HAVE_PLUGIN_INFO)
+PLUGIN_INFO_FILES := $(APPSDIR)/plugins/PLUGIN_INFO \
+	$(APPSDIR)/plugins/CATEGORIES $(wildcard $(APPSDIR)/plugins/icons/*.bmp) $(TOOLSDIR)/pluginfo.pl
+$(eval objcopy_rock = $(value objcopy_plugin))
+objcopy_plugin = $(objcopy_rock) && perl $(TOOLSDIR)/pluginfo.pl \
+	$(APPSDIR)/plugins $(2)
+endif
 PLUGIN_CRT0 := $(BUILDDIR)/apps/plugins/plugin_crt0.o
 # multifile plugins (subdirs):
 ifneq ($(SELECTED_PLUGINS_SUBDIRS),DEFAULT)
@@ -76,16 +89,60 @@ PLUGIN_LIBS := $(PLUGINLIB) $(PLUGINBITMAPLIB) $(SETJMPLIB) $(FIXEDPOINTLIB)
 # include <dir>.make from each subdir (yay!)
 $(foreach dir,$(PLUGINSUBDIRS),$(eval include $(dir)/$(notdir $(dir)).make))
 
+ifneq ($(shell echo HAVE_MODERN_PLUGINS | \
+         $(CC) $(PPCFLAGS) -E -P -x c -include config.h -),HAVE_MODERN_PLUGINS)
+include $(APPSDIR)/plugins/lib/ui/texts.make
+else ifneq ($(shell echo HAVE_ROCKTRACK | \
+         $(CC) $(PPCFLAGS) -E -P -x c -include config.h -),HAVE_ROCKTRACK)
+PLUGIN_TEXTS_ONLY_ENGLISH := yes
+include $(APPSDIR)/plugins/lib/ui/texts.make
+endif
+
 OTHER_INC += -I$(APPSDIR)/plugins -I$(APPSDIR)/plugins/lib
 
 # special compile flags for plugins:
 PLUGINFLAGS = -I$(APPSDIR)/plugins -DPLUGIN $(CFLAGS)
 
+# On a panel with round corners plugins have a smaller screen (config.h): those
+# in FULL_PANEL are built for the whole panel, with a libplugin.a for it too
+PANEL_ROCKS :=
+ifneq ($(shell echo HAVE_PLUGIN_CANVAS | \
+         $(CC) $(PPCFLAGS) -E -P -x c -include config.h -),HAVE_PLUGIN_CANVAS)
+PANEL_DIR := $(BUILDDIR)/apps/plugins
+PANEL_NAMES := $(notdir $(call preprocess, $(APPSDIR)/plugins/FULL_PANEL))
+PANEL_ROCKS := $(filter $(foreach n,$(PANEL_NAMES),$(PANEL_DIR)/$(n)/% \
+	$(PANEL_DIR)/$(n).rock),$(ROCKS))
+PANELLIB := $(PANEL_DIR)/libpanel/libplugin.a
+PANEL_CRT0 := $(PANEL_DIR)/libpanel/plugin_crt0.o
+# generated and assembler ones are the same for both
+PANELLIB_REST := $(filter %_helper.o,$(PLUGINLIB_OBJ)) \
+	$(filter $(PLUGINLIB_OBJ),$(call c2obj,$(filter %.S,$(PLUGINLIB_SRC))))
+PANELLIB_OBJ := $(patsubst $(PANEL_DIR)/lib/%,$(PANEL_DIR)/libpanel/%, \
+	$(filter-out $(PANELLIB_REST),$(PLUGINLIB_OBJ)))
+PANEL_LIBS := $(subst $(PLUGINLIB),$(PANELLIB),$(PLUGIN_LIBS))
+
+# private: libpanel's objects depend on lib's, which are not for the whole panel
+$(foreach n,$(PANEL_NAMES),$(PANEL_DIR)/$(n)/%.o $(PANEL_DIR)/$(n).o) \
+$(PANEL_DIR)/libpanel/%.o: private PLUGINFLAGS += -DPLUGIN_FULL_PANEL
+
+$(PANELLIB): $(PANELLIB_OBJ) $(PANELLIB_REST)
+	$(SILENT)$(shell rm -f $@)
+	$(call PRINTS,AR panel $(@F))$(AR) rcs $@ $^ >/dev/null
+
+$(PANEL_ROCKS): $(APPSDIR)/plugin.h $(PLUGINLINK_LDS) $(PANEL_LIBS) \
+	$(PANEL_CRT0) $(PLUGIN_INFO_FILES)
+
+$(PANEL_CRT0): $(APPSDIR)/plugins/plugin_crt0.c $(PLUGIN_CRT0)
+	$(SILENT)mkdir -p $(dir $@)
+	$(call PRINTS,CC panel $(subst $(ROOTDIR)/,,$<))$(CC) $(PLUGINFLAGS) -c $< -o $@
+endif
+
 # single-file plugins depend on their respective .o
 $(ROCKS1): $(BUILDDIR)/%.rock: $(BUILDDIR)/%.o
 
 # dependency for all plugins
-$(ROCKS): $(APPSDIR)/plugin.h $(PLUGINLINK_LDS) $(PLUGIN_LIBS) $(PLUGIN_CRT0)
+$(filter-out $(PANEL_ROCKS),$(ROCKS)): $(APPSDIR)/plugin.h $(PLUGINLINK_LDS) $(PLUGIN_LIBS) $(PLUGIN_CRT0) \
+	$(PLUGIN_INFO_FILES)
 
 $(PLUGINLIB): $(PLUGINLIB_OBJ)
 	$(SILENT)$(shell rm -f $@)
@@ -111,6 +168,8 @@ $(BUILDDIR)/apps/plugins/open_plugins.rock: $(BUILDDIR)/apps/plugins/open_plugin
 
 # special dependencies
 $(BUILDDIR)/apps/plugins/wav2wv.rock: $(RBCODEC_BLD)/codecs/libwavpack.a $(PLUGIN_LIBS)
+# it includes plugin.h only as a plugin, which make dep doesn't see
+$(BUILDDIR)/apps/plugins/lib/small_inflate.o: $(BUILDDIR)/sysfont.h $(BUILDDIR)/lang_enum.h
 
 # Do not use '-ffunction-sections' and '-fdata-sections' when compiling sdl-sim
 ifeq ($(findstring sdl-sim, $(APP_TYPE)), sdl-sim)
@@ -150,6 +209,11 @@ $(BUILD_PLUGINSLIB_DIR)/button_helper.o: $(BUTTON_REQ) $(ROOTDIR)/firmware/expor
 $(BUILD_PLUGINSLIB_DIR)/%.o: $(ROOT_PLUGINSLIB_DIR)/%.c
 	$(SILENT)mkdir -p $(dir $@)
 	$(call PRINTS,CC $(subst $(ROOTDIR)/,,$<))$(CC) -I$(dir $<) $(PLUGINLIBFLAGS) -c $< -o $@
+
+# the same for the whole panel; the other one's object has its dependencies
+$(BUILDDIR)/apps/plugins/libpanel/%.o: $(ROOT_PLUGINSLIB_DIR)/%.c $(BUILD_PLUGINSLIB_DIR)/%.o
+	$(SILENT)mkdir -p $(dir $@)
+	$(call PRINTS,CC panel $(subst $(ROOTDIR)/,,$<))$(CC) -I$(dir $<) $(PLUGINLIBFLAGS) -c $< -o $@
 
 # special pattern rule for compiling plugins with extra flags
 $(BUILDDIR)/apps/plugins/%.o: $(ROOTDIR)/apps/plugins/%.c

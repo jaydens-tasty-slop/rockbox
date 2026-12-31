@@ -1,0 +1,27 @@
+/* what the tilt apps share */
+common/setup.c
+common/shell.c
+
+/* Dew Point */
+dewpoint/dewpoint.c
+dewpoint/climb.c
+dewpoint/garden.c
+
+/* Marble Tray */
+marbletray/marbletray.c
+marbletray/board.c
+marbletray/levels.c
+marbletray/tray.c
+
+/* Canyon Kite */
+canyonkite/canyonkite.c
+canyonkite/canyon.c
+canyonkite/view.c
+
+/* Sand Picture */
+sandpicture/sandpicture.c
+sandpicture/sand.c
+
+/* Spirit Level */
+spiritlevel/spiritlevel.c
+spiritlevel/measure.c

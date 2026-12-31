@@ -15,8 +15,8 @@ static const char *const help[] = {
     "A parachute game: move the boat to catch the paratroopers before "
     "they land in the sea.", "",
     "Left/Right: move the boat.", "",
-    "Select: right (B); Select + Down: left (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: right (B); Select + Down: left (A).", "B: right; A: left."), "",
+    AB_HELP_MENU,
     NULL
 };
 

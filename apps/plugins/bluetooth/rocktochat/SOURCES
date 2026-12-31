@@ -1,0 +1,6 @@
+rocktochat.c
+chat_log.c
+write_screen.c
+note.c
+note_draw.c
+outbox.c

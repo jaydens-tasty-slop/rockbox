@@ -47,6 +47,9 @@
 #include "bookmark.h"
 #include "onplay.h"
 #include "core_alloc.h"
+#ifdef HAVE_PLUGIN_INFO
+#include "plugin_list.h"
+#endif
 #include "power.h"
 #include "action.h"
 #include "talk.h"
@@ -80,6 +83,13 @@
 #endif
 
 static struct gui_synclist tree_lists;
+#ifdef HAVE_TOUCH_GESTURES
+/* the list's view over a pull (Now Playing over the browser and gone) or a
+ * file run from it: the reload after it shows the list as it was
+ * (update_dir()) */
+static struct gui_synclist_view kept_view;
+static bool keep_view;
+#endif
 
 /* I put it here because other files doesn't use it yet,
  * but should be elsewhere since it will be used mostly everywhere */
@@ -168,6 +178,14 @@ static const char* tree_get_filename(int selected_item, void *data,
         struct entry *entry = get_valid_entry(__func__, local_tc, selected_item);
         name = entry->name;
         attr = entry->attr;
+#ifdef HAVE_PLUGIN_INFO
+        if (*(local_tc->dirfilter) == SHOW_PLUGINS)
+        {
+            const char *shown = plugin_list_name(local_tc, entry);
+            if (shown)
+                return shown;
+        }
+#endif
     }
 
     if(ext_stripit((attr & ATTR_DIRECTORY), attr, *(local_tc->dirfilter)))
@@ -185,6 +203,17 @@ static int tree_get_filecolor(int selected_item, void * data)
     struct tree_context * local_tc=(struct tree_context *)data;
     struct entry *entry = get_valid_entry(__func__, local_tc, selected_item);
 
+#if defined(HAVE_PLUGIN_INFO) && defined(HAVE_TOUCHSCREEN)
+    if (*tc.dirfilter == SHOW_PLUGINS &&
+        selected_item != gui_synclist_get_sel_pos(&tree_lists) &&
+        plugin_list_wants_keys(local_tc, entry))
+    {   /* halfway to the background */
+        unsigned fg = global_settings.fg_color, bg = global_settings.bg_color;
+        return LCD_RGBPACK((RGB_UNPACK_RED(fg) + RGB_UNPACK_RED(bg)) / 2,
+                           (RGB_UNPACK_GREEN(fg) + RGB_UNPACK_GREEN(bg)) / 2,
+                           (RGB_UNPACK_BLUE(fg) + RGB_UNPACK_BLUE(bg)) / 2);
+    }
+#endif
     return filetype_get_color(entry->name, entry->attr);
 }
 #endif
@@ -202,6 +231,11 @@ static enum themable_icons tree_get_fileicon(int selected_item, void * data)
     {
         struct entry *entry = get_valid_entry(__func__, local_tc, selected_item);
 
+#ifdef HAVE_PLUGIN_INFO
+        if (*(local_tc->dirfilter) == SHOW_PLUGINS &&
+            (entry->attr & FILE_ATTR_MASK) == FILE_ATTR_ROCK)
+            return Icon_Plugin_Item + selected_item;
+#endif
         return filetype_get_icon(entry->attr);
     }
 }
@@ -305,6 +339,19 @@ static int tree_voice_cb(int selected_item, void * data)
     {
         say_filetype(attr);
     }
+
+#ifdef HAVE_PLUGIN_INFO
+    if (spell_name && *local_tc->dirfilter == SHOW_PLUGINS)
+    {
+        const char *shown = plugin_list_name(local_tc,
+                    get_valid_entry(__func__, local_tc, selected_item));
+        if (shown)
+        {
+            talk_spell(shown, true);
+            spell_name = false;
+        }
+    }
+#endif
 
     /* spell name AFTER voicing filetype */
     if (spell_name) {
@@ -491,6 +538,10 @@ static int update_dir(void)
                 char *subdir = strrchr(tc.currdir, '/');
                 if (subdir != NULL)
                     title = subdir + 1; /* step past the separator */
+#ifdef HAVE_PLUGIN_INFO
+                if (plugin_list_dir_name(&tc))
+                    title = plugin_list_dir_name(&tc);
+#endif
             }
         }
         else
@@ -537,6 +588,11 @@ static int update_dir(void)
         tc.selected_item=tc.filesindir-1;
 
     gui_synclist_select_item(list, tc.selected_item);
+#ifdef HAVE_TOUCH_GESTURES
+    if (keep_view)
+        gui_synclist_set_view(list, &kept_view);
+    keep_view = false;
+#endif
     gui_synclist_draw(list);
     gui_synclist_speak_item(list);
     return tc.filesindir;
@@ -811,6 +867,12 @@ static int dirbrowse(void)
                         return exit_to_new_screen(GO_TO_PREVIOUS);
                     }
                 }
+#ifdef HAVE_TOUCH_GESTURES
+                /* where the finger left it, the row it tapped under it still */
+                gui_synclist_get_view(&tree_lists, &kept_view);
+                keep_view = !id3db && !(get_valid_entry(__func__, &tc,
+                                        tc.selected_item)->attr & ATTR_DIRECTORY);
+#endif
 #ifdef HAVE_TAGCACHE
                 switch (id3db ? tagtree_enter(&tc, true) : ft_enter(&tc))
 #else
@@ -875,8 +937,10 @@ static int dirbrowse(void)
 
             case ACTION_TREE_WPS:
 #ifdef HAVE_TOUCH_GESTURES
+                gui_synclist_get_view(&tree_lists, &kept_view);
                 if (transition_ask(button)) /* pulled down, over it, left for it */
                 {
+                    keep_view = true;
                     restore = true;
                     break;
                 }
@@ -1035,6 +1099,10 @@ static int dirbrowse(void)
                     else
                         reload_dir = true;
                 }
+#ifdef HAVE_SHUTDOWN_UNPLUG
+                else if (button == SYS_POWEROFF)
+                    restore = true;     /* remove clean_shutdown()'s splash */
+#endif
                 break;
         }
         if (start_wps)

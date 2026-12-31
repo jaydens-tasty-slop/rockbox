@@ -14,9 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "A digital dice roller: choose the dice type and how many to throw.", "",
     "Up/Down/Left/Right: choose dice and amount.", "",
-    "Select: roll the dice (B); confirms in menus.", "",
-    "Select + Down: back to the menu (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: roll the dice (B); confirms in menus.",
+            "B: roll the dice; confirms in menus."), "",
+    AB_HELP("Select + Down: back to the menu (A).", "A: back to the menu."), "",
+    AB_HELP_MENU,
     NULL
 };
 

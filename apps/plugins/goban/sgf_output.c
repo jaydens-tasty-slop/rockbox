@@ -26,6 +26,21 @@
 #include "board.h"
 #include "game.h"
 
+#ifdef HAVE_PLUGIN_REPAIRS
+#include "lib/ui/ui_files.h"
+
+/* What is written here goes beside the file, whose place it takes when all of
+ * it is there: ui_file_finish() tells. */
+static void
+write_beside (const void *data, size_t size)
+{
+    ui_file_write (data, size);
+}
+
+#define write_file(fd, data, size) write_beside (data, size)
+#define write_char(fd, c)          write_beside (&(const char){ c }, 1)
+#endif
+
 static void pos_to_sgf (unsigned short pos, char *buffer);
 
 static void output_prop (int prop_handle);
@@ -43,6 +58,17 @@ output_sgf (const char *filename)
     union prop_data_t temp_data;
     int saved = current_node;
 
+#ifdef HAVE_PLUGIN_REPAIRS
+    close_file (&sgf_fd);
+
+    if (tree_head < 0 || !ui_file_recover (filename) ||
+        !ui_file_begin (filename))
+    {
+        return false;
+    }
+
+    empty_stack (&parse_stack);
+#else
     sgf_fd = create_or_open_file (filename);
 
     if (sgf_fd < 0)
@@ -67,6 +93,7 @@ output_sgf (const char *filename)
         close_file (&sgf_fd);
         return false;
     }
+#endif
 
     push_int_stack (&parse_stack, tree_head);
 
@@ -119,9 +146,13 @@ output_sgf (const char *filename)
     }
 
     current_node = saved;
+#ifdef HAVE_PLUGIN_REPAIRS
+    return ui_file_finish (true) == UI_FILE_SAVED;
+#else
     close_file (&sgf_fd);
     DEBUGF ("done outputting, file closed\n");
     return true;
+#endif
 }
 
 static void

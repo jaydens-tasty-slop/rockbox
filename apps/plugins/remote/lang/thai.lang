@@ -1,0 +1,827 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Thai. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: REMOTE_NAME
+  desc: the app: header of its first screen and title of its menu
+  user: core
+  <source>
+    *: "Remote control"
+  </source>
+  <dest>
+    *: "รีโมทคอนโทรล"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. Mouse, More and Slides are pages of the app (REMOTE_PAGE_...). Right-to-left languages: it is the Right key that leaves.
+  user: core
+  <source>
+    *: "The player works as a keyboard, media remote and mouse.|Hold Select for the next page. Hold Left to leave, but not on the page Mouse.|Slides: Up hides the picture and brings it back. Down begins the show in PowerPoint and Impress, and the time again.|Mouse: hold a direction to move, Select clicks. The right button is on the page More.|To copy files afterwards, unplug the cable and plug it in again."
+    touchscreen: "The player works as a keyboard, media remote and mouse.|Slides: Black and White hide the picture and bring it back. Start begins the show in PowerPoint and Impress, and the time again.|Mouse: slide over the pad to move, tap to click. Tap and then slide to drag. The strip at the right scrolls.|To copy files afterwards, unplug the cable and plug it in again."
+  </source>
+  <dest>
+    *: "เครื่องเล่น ใช้เป็นคีย์บอร์ด รีโมทสื่อ และเมาส์ได้|กด Select ค้างไว้เพื่อไปหน้าถัดไป กด Left ค้างไว้เพื่อออก ยกเว้นในหน้าเมาส์|สไลด์: Up ซ่อนภาพและเรียกกลับ Down เริ่มฉายใน PowerPoint และ Impress และจับเวลาใหม่|เมาส์: กดทิศทางค้างไว้เพื่อเลื่อน Select คลิก ปุ่มขวาอยู่ในหน้าเพิ่มเติม|หากจะคัดลอกไฟล์ หลังจากนั้น ให้ถอดสาย แล้วเสียบใหม่"
+    touchscreen: "เครื่องเล่น ใช้เป็นคีย์บอร์ด รีโมทสื่อ และเมาส์ได้|สไลด์: ดำ และ ขาว ซ่อนภาพและเรียกกลับ เริ่ม ใช้เริ่มฉายใน PowerPoint และ Impress และจับเวลาใหม่|เมาส์: ลากนิ้วบนแป้นเพื่อเลื่อน แตะเพื่อคลิก แตะแล้วลากเพื่อลากวัตถุ แถบทางขวาใช้เลื่อนหน้า|หากจะคัดลอกไฟล์ หลังจากนั้น ให้ถอดสาย แล้วเสียบใหม่"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_MENU
+  desc: key hint of the first screen: what the Right key opens (the Left key in right-to-left languages). Very short.
+  user: core
+  <source>
+    *: "Menu"
+  </source>
+  <dest>
+    *: "เมนู"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PLUG_IN
+  desc: title in the middle of the first screen, before the USB cable is in
+  user: core
+  <source>
+    *: "Plug in the cable"
+  </source>
+  <dest>
+    *: "เสียบสาย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PLUG_IN_WHY
+  desc: under REMOTE_PLUG_IN, four lines on the smallest screen
+  user: core
+  <source>
+    *: "The computer gets a keyboard and a mouse. It doesn't see your files while this is open."
+  </source>
+  <dest>
+    *: "คอมพิวเตอร์จะได้ คีย์บอร์ดและเมาส์ และมองไม่เห็นไฟล์ ขณะที่เปิดอยู่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_WAITING
+  desc: title in the middle of the first screen: the cable is in, and the computer hasn't answered yet
+  user: core
+  <source>
+    *: "Waiting for the computer"
+  </source>
+  <dest>
+    *: "กำลังรอคอมพิวเตอร์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_WAITING_HELP
+  desc: under REMOTE_WAITING, three lines on the smallest screen
+  user: core
+  <source>
+    *: "If nothing happens, try another cable: some only charge."
+  </source>
+  <dest>
+    *: "ถ้าไม่มีอะไรเกิดขึ้น ลองสายอื่น บางเส้น ใช้ชาร์จได้อย่างเดียว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_COMPUTER
+  desc: header while connected, on players with a touchscreen: what is being controlled
+  user: core
+  <source>
+    *: "Computer"
+  </source>
+  <dest>
+    *: "คอมพิวเตอร์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_SLIDES
+  desc: a page: tab or header. A slide show's slides. Very short.
+  user: core
+  <source>
+    *: "Slides"
+  </source>
+  <dest>
+    *: "สไลด์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_MEDIA
+  desc: a page: tab or header. Keys for music and films. Very short.
+  user: core
+  <source>
+    *: "Media"
+  </source>
+  <dest>
+    *: "สื่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_MOUSE
+  desc: a page: tab or header. Very short.
+  user: core
+  <source>
+    *: "Mouse"
+  </source>
+  <dest>
+    *: "เมาส์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_KEYS
+  desc: a page: tab or header. Keys of a computer's keyboard. Very short.
+  user: core
+  <source>
+    *: "Keys"
+  </source>
+  <dest>
+    *: "แป้น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_MORE
+  desc: a page: header. What had no room on the other pages. Very short.
+  user: core
+  <source>
+    *: "More"
+  </source>
+  <dest>
+    *: "เพิ่มเติม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_SLIDES_TIME
+  desc: header of the page Slides on players with keys; {1}: how long the show has been going, 12:34
+  user: core
+  <source>
+    *: "Slides {1}"
+  </source>
+  <dest>
+    *: "สไลด์ {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_NEXT_PAGE
+  desc: key hint: Select, held, opens the next page
+  user: core
+  <source>
+    *: "Hold: next page"
+  </source>
+  <dest>
+    *: "กดค้าง: หน้าถัดไป"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_NEXT_SLIDE
+  desc: button, a third of the screen wide: the next slide. Very short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "ถัดไป"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PREVIOUS_SLIDE
+  desc: button, a third of the screen wide: the slide before. Very short.
+  user: core
+  <source>
+    *: "Back"
+  </source>
+  <dest>
+    *: "กลับ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_BLACK
+  desc: button, a quarter of the screen wide: make the screen black during a slide show. Very short.
+  user: core
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "ดำ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_WHITE
+  desc: button, a quarter of the screen wide: make the screen white during a slide show. Very short.
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "ขาว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_START_SHOW
+  desc: button, a quarter of the screen wide: begin the slide show. Very short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "เริ่ม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_END_SHOW
+  desc: button, a quarter of the screen wide: end the slide show. Very short.
+  user: core
+  <source>
+    *: "End"
+  </source>
+  <dest>
+    *: "จบ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PLAY
+  desc: button, a third of the screen wide: play music or a film, or pause it. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "เล่น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PREVIOUS_TRACK
+  desc: button, a third of the screen wide: the song before. Very short.
+  user: core
+  <source>
+    *: "Back"
+  </source>
+  <dest>
+    *: "ก่อนหน้า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_NEXT_TRACK
+  desc: button, a third of the screen wide: the next song. Very short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "ถัดไป"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_MUTE
+  desc: button, a quarter of the screen wide: the computer's sound off or on. Very short.
+  user: core
+  <source>
+    *: "Mute"
+  </source>
+  <dest>
+    *: "ปิดเสียง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_VOLUME_DOWN
+  desc: button, a quarter of the screen wide: the computer's volume down. Very short.
+  user: core
+  <source>
+    *: "Vol -"
+  </source>
+  <dest>
+    *: "เสียง -"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_VOLUME_UP
+  desc: button, a quarter of the screen wide: the computer's volume up. Very short.
+  user: core
+  <source>
+    *: "Vol +"
+  </source>
+  <dest>
+    *: "เสียง +"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_UP
+  desc: button, a third of the screen wide: the key Page Up, as it is written on keyboards. Very short.
+  user: core
+  <source>
+    *: "PgUp"
+  </source>
+  <dest>
+    *: "~PgUp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_DOWN
+  desc: button, a third of the screen wide: the key Page Down, as it is written on keyboards. Very short.
+  user: core
+  <source>
+    *: "PgDn"
+  </source>
+  <dest>
+    *: "~PgDn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_ESCAPE
+  desc: button, a third of the screen wide: the key Escape, as it is written on keyboards. Very short.
+  user: core
+  <source>
+    *: "Escape"
+  </source>
+  <dest>
+    *: "~Escape"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_START_MENU
+  desc: button, a third of the screen wide: the Windows key, which opens the Start menu. Very short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "~Start"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_F10
+  desc: button, a third of the screen wide: the key F10
+  user: core
+  <source>
+    *: "F10"
+  </source>
+  <dest>
+    *: "~F10"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_RIGHT_CLICK
+  desc: button, a third of the screen wide: click with the right mouse button. Very short.
+  user: core
+  <source>
+    *: "R click"
+  </source>
+  <dest>
+    *: "คลิกขวา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_CLICK
+  desc: in the middle of the page Mouse, a third of the screen wide: Select clicks. Very short.
+  user: core
+  <source>
+    *: "Click"
+  </source>
+  <dest>
+    *: "คลิก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_LEFT_BUTTON
+  desc: button, half the screen wide: the left mouse button
+  user: core
+  <source>
+    *: "Left"
+  </source>
+  <dest>
+    *: "ซ้าย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_RIGHT_BUTTON
+  desc: button, half the screen wide: the right mouse button
+  user: core
+  <source>
+    *: "Right"
+  </source>
+  <dest>
+    *: "ขวา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAD
+  desc: in the middle of the pad on the page Mouse, at most three lines
+  user: core
+  <source>
+    *: "Tap to click. Tap, then slide to drag."
+  </source>
+  <dest>
+    *: "แตะเพื่อคลิก แตะแล้วลากเพื่อลาก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_SELECT
+  desc: Clicker, the remote control over Bluetooth: what the Select key does, at the foot of the first screen. Very short.
+  user: core
+  <source>
+    *: "Select"
+  </source>
+  <dest>
+    *: "เลือก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_OFF
+  desc: Clicker, the remote control over Bluetooth: headline. One line.
+  user: core
+  <source>
+    *: "Bluetooth is off"
+  </source>
+  <dest>
+    *: "บลูทูธปิดอยู่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_TURN_ON
+  desc: Clicker, the remote control over Bluetooth: button below that headline. One line.
+  user: core
+  <source>
+    *: "Turn it on"
+  </source>
+  <dest>
+    *: "เปิด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_IN_USE
+  desc: Clicker, the remote control over Bluetooth: headline. One line.
+  user: core
+  <source>
+    *: "Bluetooth is in use"
+  </source>
+  <dest>
+    *: "บลูทูธถูกใช้อยู่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_IN_USE_BY
+  desc: Clicker, the remote control over Bluetooth: below that headline: what uses it. Two or three lines.
+  user: core
+  <source>
+    *: "By a headset, a controller or another player"
+  </source>
+  <dest>
+    *: "ใช้โดยหูฟัง จอยเกม หรือเครื่องเล่นอื่น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_DISCONNECT
+  desc: Clicker, the remote control over Bluetooth: button below that: end the connection. One line.
+  user: core
+  <source>
+    *: "Disconnect"
+  </source>
+  <dest>
+    *: "ตัดการเชื่อมต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_CONNECTING
+  desc: Clicker, the remote control over Bluetooth: headline over the name of a computer or phone. One line.
+  user: core
+  <source>
+    *: "Connecting"
+  </source>
+  <dest>
+    *: "กำลังเชื่อมต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_CONNECTED
+  desc: Clicker, the remote control over Bluetooth: in place of the name of a computer or phone that gave none. Short.
+  user: core
+  <source>
+    *: "Connected"
+  </source>
+  <dest>
+    *: "เชื่อมต่อแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_DISCONNECTED
+  desc: Clicker, the remote control over Bluetooth: how the last connection ended. One line.
+  user: core
+  <source>
+    *: "Disconnected"
+  </source>
+  <dest>
+    *: "ตัดการเชื่อมต่อแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_NO_ANSWER
+  desc: Clicker, the remote control over Bluetooth: the computer or phone that was called didn't answer. One line.
+  user: core
+  <source>
+    *: "No answer"
+  </source>
+  <dest>
+    *: "ไม่มีการตอบรับ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_UNKNOWN
+  desc: Clicker, the remote control over Bluetooth: in place of the name of a computer or phone that gave none. One line.
+  user: core
+  <source>
+    *: "Unknown device"
+  </source>
+  <dest>
+    *: "อุปกรณ์ไม่ทราบชื่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_PAIR_FIRST
+  desc: Clicker, the remote control over Bluetooth: headline: no computer or phone knows the player yet. One line.
+  user: core
+  <source>
+    *: "Pair it first"
+  </source>
+  <dest>
+    *: "จับคู่ก่อน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_PAIR_HOW
+  desc: Clicker, the remote control over Bluetooth: below that headline; %s is the player's name. At most six lines.
+  user: core
+  <source>
+    *: "On your computer or phone, open the Bluetooth settings, add a device and choose "%s"."
+  </source>
+  <dest>
+    *: "บนคอมพิวเตอร์หรือโทรศัพท์ เปิดตั้งค่าบลูทูธ เพิ่มอุปกรณ์ แล้วเลือก “%s”"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_CONNECT
+  desc: Clicker, the remote control over Bluetooth: headline over buttons with the names of computers and phones. One line.
+  user: core
+  <source>
+    *: "Connect"
+  </source>
+  <dest>
+    *: "เชื่อมต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_CONNECT_HOW
+  desc: Clicker, the remote control over Bluetooth: between that headline and the buttons; %s is the player's name. At most four lines.
+  user: core
+  <source>
+    *: "Pick one below, or add "%s" in the Bluetooth settings of another."
+  </source>
+  <dest>
+    *: "เลือกด้านล่าง หรือเพิ่ม “%s” ในตั้งค่าบลูทูธ ของเครื่องอื่น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_TURNING_ON
+  desc: Clicker, the remote control over Bluetooth: message for a second or two. One or two lines.
+  user: core
+  <source>
+    *: "Turning Bluetooth on"
+  </source>
+  <dest>
+    *: "กำลังเปิดบลูทูธ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_NOT_STARTED
+  desc: Clicker, the remote control over Bluetooth: message for two seconds. One or two lines.
+  user: core
+  <source>
+    *: "Bluetooth didn't start"
+  </source>
+  <dest>
+    *: "เปิดบลูทูธไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_YOUR_NAME
+  desc: Clicker, the remote control over Bluetooth: menu entry: change the player's name, by which others see it. One line.
+  user: core
+  <source>
+    *: "Your name"
+  </source>
+  <dest>
+    *: "ชื่อเครื่องของคุณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_FORGET
+  desc: Clicker, the remote control over Bluetooth: menu entry: remove a computer or phone. One line.
+  user: core
+  <source>
+    *: "Forget a device"
+  </source>
+  <dest>
+    *: "ลืมอุปกรณ์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_FORGET_WHICH
+  desc: Clicker, the remote control over Bluetooth: title of the list of them. One line.
+  user: core
+  <source>
+    *: "Forget which?"
+  </source>
+  <dest>
+    *: "ลืมเครื่องไหน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_HELP
+  desc: Clicker, the remote control over Bluetooth: help; | starts a paragraph. REMOTE_HELP without its last one, and Left only disconnects. At most 1000 characters.
+  user: core
+  <source>
+    *: "The player works as a keyboard, media remote and mouse.|Hold Select for the next page. Hold Left to disconnect, but not on the page Mouse.|Slides: Up hides the picture and brings it back. Down begins the show in PowerPoint and Impress, and the time again.|Mouse: hold a direction to move, Select clicks. The right button is on the page More."
+    touchscreen: "The player works as a keyboard, media remote and mouse.|Slides: Black and White hide the picture and bring it back. Start begins the show in PowerPoint and Impress, and the time again.|Mouse: slide over the pad to move, tap to click. Tap and then slide to drag. The strip at the right scrolls."
+  </source>
+  <dest>
+    *: "เครื่องเล่น ใช้เป็นคีย์บอร์ด รีโมทสื่อ และเมาส์ได้|กด Select ค้างไว้เพื่อไปหน้าถัดไป กด Left ค้างไว้เพื่อตัดการเชื่อมต่อ ยกเว้นในหน้าเมาส์|สไลด์: Up ซ่อนภาพและเรียกกลับ Down เริ่มฉายใน PowerPoint และ Impress และจับเวลาใหม่|เมาส์: กดทิศทางค้างไว้เพื่อเลื่อน Select คลิก ปุ่มขวาอยู่ในหน้าเพิ่มเติม"
+    touchscreen: "เครื่องเล่น ใช้เป็นคีย์บอร์ด รีโมทสื่อ และเมาส์ได้|สไลด์: ดำ และ ขาว ซ่อนภาพและเรียกกลับ เริ่ม ใช้เริ่มฉายใน PowerPoint และ Impress และจับเวลาใหม่|เมาส์: ลากนิ้วบนแป้นเพื่อเลื่อน แตะเพื่อคลิก แตะแล้วลากเพื่อลากวัตถุ แถบทางขวาใช้เลื่อนหน้า"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>

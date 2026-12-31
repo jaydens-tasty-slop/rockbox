@@ -8,6 +8,7 @@
 #include "usb_drv.h"
 #include "usb-target.h"
 #include "dev-yp3.h"
+#include "pmu-yp3.h"
 
 /* Fills the endpoint type table; without it usb_core cannot allocate bulk
  * endpoints and silently drops mass storage from the configuration. */

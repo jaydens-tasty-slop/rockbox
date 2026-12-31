@@ -20,8 +20,18 @@
 
 #include "plugin.h"
 
+/* Touch players with the plugin UI library (below) */
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define NATIVE_TOUCH
+#include "lib/ui/ui.h"
+#include "plugintexts/minesweeper.h"
+#include "plugintexts/minesweeper_english.h"
+#include "lib/ui/ui_saved.h"
+#else
 #include "lib/playback_control.h"
+#endif
 
+#ifndef NATIVE_TOUCH
 /* what the minesweeper() function can return */
 enum minesweeper_status {
     MINESWEEPER_WIN,
@@ -464,6 +474,20 @@ CONFIG_KEYPAD == MROBE500_PAD
 #   define MINESWP_DISCOVER     BUTTON_A
 #   define MINESWP_INFO         BUTTON_START
 
+#elif defined(HAVE_GAME_KEYS)
+/* A game for a pointer, not A and B: the centre digs, Menu flags and Back
+ * leaves, as in the apps */
+PLUGIN_OWN_KEYS
+#   define MINESWP_LEFT       BUTTON_LEFT
+#   define MINESWP_RIGHT      BUTTON_RIGHT
+#   define MINESWP_UP         BUTTON_UP
+#   define MINESWP_DOWN       BUTTON_DOWN
+#   define MINESWP_QUIT       BUTTON_BACK
+#   define MINESWP_TOGGLE     BUTTON_MENU
+#   define MINESWP_DISCOVER_PRE BUTTON_SELECT
+#   define MINESWP_DISCOVER   (BUTTON_SELECT | BUTTON_REL)
+#   define MINESWP_INFO       (BUTTON_SELECT | BUTTON_REPEAT)
+
 #elif CONFIG_KEYPAD == YP3_PAD
 #   define MINESWP_LEFT       BUTTON_LEFT
 #   define MINESWP_RIGHT      BUTTON_RIGHT
@@ -560,6 +584,7 @@ extern const fb_data minesweeper_tiles[];
     rb->lcd_set_drawmode(DRMODE_COMPLEMENT); \
     rb->lcd_fillrect( left+x*TileSize, top+y*TileSize, TileSize, TileSize ); \
     rb->lcd_set_drawmode(DRMODE_SOLID);
+#endif /* !NATIVE_TOUCH */
 
 
 /* the tile struct
@@ -577,12 +602,19 @@ typedef struct tile
 } tile;
 
 /* the height and width of the field */
+#ifdef NATIVE_TOUCH     /* it scrolls */
+#define MAX_HEIGHT 16
+#define MAX_WIDTH  16
+#else
 #define MAX_HEIGHT (LCD_HEIGHT/TileSize)
 #define MAX_WIDTH  (LCD_WIDTH/TileSize)
+#endif
 static int height = MAX_HEIGHT;
 static int width = MAX_WIDTH;
+#ifndef NATIVE_TOUCH
 static int top;
 static int left;
+#endif
 
 /* The Minefield. Caution it is defined as Y, X! Not the opposite. */
 static tile minefield[MAX_HEIGHT][MAX_WIDTH];
@@ -602,7 +634,14 @@ static bool no_mines = true;
 /* We need a stack (created on discover()) for the cascade algorithm. */
 static int stack_pos = 0;
 
-#ifdef HAVE_TOUCHSCREEN
+/* It holds a row and a column for each tile that waits there. */
+#ifdef HAVE_PLUGIN_REPAIRS
+#define STACK_SIZE (2*height*width)
+#else
+#define STACK_SIZE (height*width)
+#endif
+
+#if defined(HAVE_TOUCHSCREEN) && !defined(NATIVE_TOUCH)
 
 #include "lib/pluginlib_touchscreen.h"
 static struct ts_raster mine_raster = { 0, 0, MAX_WIDTH, MAX_HEIGHT, TileSize, TileSize };
@@ -611,7 +650,11 @@ static struct ts_raster mine_raster = { 0, 0, MAX_WIDTH, MAX_HEIGHT, TileSize, T
 
 static void push( int *stack, int y, int x )
 {
-    if( stack_pos <= height*width )
+#ifdef HAVE_PLUGIN_REPAIRS
+    if( stack_pos < STACK_SIZE )
+#else
+    if( stack_pos <= STACK_SIZE )
+#endif
     {
         stack[++stack_pos] = y;
         stack[++stack_pos] = x;
@@ -683,7 +726,11 @@ static bool discover( int y, int x, bool explore_neighbors )
     /* Exit if the tile is not empty. (no mines nearby) */
     if( minefield[y][x].neighbors ) return false;
 
-    int stack[height*width];
+#ifdef HAVE_PLUGIN_REPAIRS
+    int stack[STACK_SIZE+1];    /* the first one is not used */
+#else
+    int stack[STACK_SIZE];
+#endif
 
     push( stack, y, x );
 
@@ -784,6 +831,7 @@ static void minesweeper_putmines( int p, int x, int y )
     }
 }
 
+#ifndef NATIVE_TOUCH
 /* A function that will uncover all the board, when the user wins or loses.
    can easily be expanded, (just a call assigned to a button) as a solver. */
 static void mine_show( void )
@@ -823,6 +871,8 @@ static void mine_show( void )
 #endif
 }
 
+#endif /* !NATIVE_TOUCH */
+
 static int count_tiles_left( void )
 {
     int tiles = 0;
@@ -845,6 +895,7 @@ static int count_flags( void )
     return flags;
 }
 
+#ifndef NATIVE_TOUCH
 /* welcome screen where player can chose mine percentage */
 static enum minesweeper_status menu( void )
 {
@@ -903,7 +954,8 @@ static enum minesweeper_status minesweeper( void )
 {
     int i, j;
     int button;
-#if defined(HAVE_TOUCHSCREEN) || defined(MINESWP_TOGGLE_PRE) || defined(MINESWP_INFO_PRE)
+#if defined(HAVE_TOUCHSCREEN) || defined(MINESWP_TOGGLE_PRE) || defined(MINESWP_INFO_PRE) || \
+    defined(MINESWP_DISCOVER_PRE)
     int lastbutton = BUTTON_NONE;
 #endif
 
@@ -999,7 +1051,7 @@ static enum minesweeper_status minesweeper( void )
 #ifdef MINESWP_RC_QUIT
             case MINESWP_RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
 #endif
@@ -1058,10 +1110,14 @@ static enum minesweeper_status minesweeper( void )
 #endif
             /* discover a tile (and it's neighbors if .neighbors == 0) */
             case MINESWP_DISCOVER:
+#ifdef MINESWP_DISCOVER_PRE
+                if( lastbutton != MINESWP_DISCOVER_PRE )
+                    break;
+#endif
 #ifdef MINESWP_DISCOVER2
             case MINESWP_DISCOVER2:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
                 if( minefield[y][x].flag ) break;
@@ -1092,7 +1148,7 @@ static enum minesweeper_status minesweeper( void )
 #ifdef MINESWP_TOGGLE2
             case MINESWP_TOGGLE2:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B:
 #endif
                 if( !minefield[y][x].known )
@@ -1106,7 +1162,7 @@ static enum minesweeper_status minesweeper( void )
                 if( lastbutton != MINESWP_INFO_PRE )
                     break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_VIEW:
 #endif
                 if( no_mines )
@@ -1128,7 +1184,8 @@ static enum minesweeper_status minesweeper( void )
                     return MINESWEEPER_USB;
                 break;
         }
-#if defined(HAVE_TOUCHSCREEN) || defined(MINESWP_TOGGLE_PRE) || defined(MINESWP_INFO_PRE)
+#if defined(HAVE_TOUCHSCREEN) || defined(MINESWP_TOGGLE_PRE) || defined(MINESWP_INFO_PRE) || \
+    defined(MINESWP_DISCOVER_PRE)
         if( button != BUTTON_NONE )
             lastbutton = button;
 #endif
@@ -1176,3 +1233,609 @@ enum plugin_status plugin_start(const void* parameter)
 
     return PLUGIN_OK;
 }
+
+#else /* NATIVE_TOUCH */
+
+/* By touch: a tap opens a tile, or puts a flag there if the switch below the
+ * field says so, and a finger held on a tile always does. A field larger than
+ * the screen is dragged. */
+
+enum { ID_FIELD = 1, ID_OPEN, ID_FLAG, ID_NEW_GAME };
+
+enum game_state { UNTOUCHED, PLAYING, WON, LOST };
+
+static enum game_state state;
+static int seconds;
+static bool tap_flags;                  /* the switch */
+static int cursor_x, cursor_y;          /* a game controller's */
+static bool cursor_shown;
+
+/* ---- the choices ---- */
+
+static const ui_text_id size_names[] = {
+    MINES_SMALL, MINES_MEDIUM, MINES_LARGE,
+};
+static const unsigned char sizes[] = { 8, 12, 16 };     /* columns */
+static const ui_text_id amount_names[] = {
+    MINES_FEW, MINES_NORMAL, MINES_MANY,
+};
+static const unsigned char amounts[] = { 12, 16, 20 };  /* percent */
+
+static int choice_of( const unsigned char *values, int value )
+{
+    int choice = 0;
+
+    while( choice < 2 && values[choice] < value )
+        choice++;
+    return choice;
+}
+
+/* ---- where things are ---- */
+
+static struct rect view, switch_area;   /* the field is seen in the view */
+static int tile_size;
+static int scroll_x, scroll_y;          /* pixels */
+
+/* A small field is as wide as the screen. Of a larger one the last column in
+ * view is cut in half, to show that there is more. */
+static void lay_out( void )
+{
+    struct rect area = ui_screen_area();
+
+    rect_cut_top( &area, ui_metrics.header + ui_metrics.gap / 2 );
+    switch_area = ui_cut_buttons( &area );
+    rect_cut_bottom( &area, ui_metrics.gap );
+    view = (struct rect){ 0, area.y, LCD_WIDTH, area.h };
+    tile_size = width <= sizes[0] ? view.w / sizes[0]
+                                  : 2 * view.w / ( 2 * sizes[0] + 1 );
+}
+
+static int farthest_scroll_x( void )
+{
+    return MAX( width * tile_size - view.w, 0 );
+}
+
+static int farthest_scroll_y( void )
+{
+    return MAX( height * tile_size - view.h, 0 );
+}
+
+static struct rect tile_rect( int x, int y )
+{
+    int left = MAX( view.w - width * tile_size, 0 ) / 2 - scroll_x;
+    int top = MAX( view.h - height * tile_size, 0 ) / 2 - scroll_y;
+
+    return (struct rect){ view.x + left + x * tile_size,
+                          view.y + top + y * tile_size,
+                          tile_size, tile_size };
+}
+
+/* false: there is no tile */
+static bool find_tile( int pixel_x, int pixel_y, int *x, int *y )
+{
+    struct rect first = tile_rect( 0, 0 );
+
+    if( !rect_contains( view, pixel_x, pixel_y ) ||
+        pixel_x < first.x || pixel_y < first.y )
+        return false;
+    *x = ( pixel_x - first.x ) / tile_size;
+    *y = ( pixel_y - first.y ) / tile_size;
+    return *x < width && *y < height;
+}
+
+static void scroll_to( int x, int y )
+{
+    int old_x = scroll_x, old_y = scroll_y;
+
+    x = MIN( MAX( x, 0 ), farthest_scroll_x() );
+    y = MIN( MAX( y, 0 ), farthest_scroll_y() );
+    ui_scroll_rect( view, old_x - x, old_y - y );
+    scroll_x = x;
+    scroll_y = y;
+}
+
+/* With a part of the next tile, if there is one */
+static void show_cursor( void )
+{
+    int margin = tile_size / 2;
+    int right = ( cursor_x + 1 ) * tile_size + margin - view.w;
+    int bottom = ( cursor_y + 1 ) * tile_size + margin - view.h;
+
+    cursor_shown = true;
+    scroll_to( MAX( MIN( scroll_x, cursor_x * tile_size - margin ), right ),
+               MAX( MIN( scroll_y, cursor_y * tile_size - margin ), bottom ) );
+}
+
+/* ---- drawing ---- */
+
+static ui_color number_color( int number )
+{
+    static const ui_color hues[] = {
+        0x2F86E6, 0x3FA535, 0xE0393E, 0x6F5BE0,
+        0xE8820C, 0x14A098, 0xB44BD0, 0x808080,
+    };
+
+    return ui_mix( hues[number - 1], ui_colors.text, 15 );
+}
+
+static void share_colors( void )
+{
+    ui_color colors[8];
+
+    for( int number = 1; number <= 8; number++ )
+        colors[number - 1] = number_color( number );
+    ui_use_colors( colors, ARRAYLEN( colors ) );
+}
+
+static void draw_flag( struct rect r )
+{
+    static const struct ui_stroke pole[] = { { 34, 20, 34, 82 } };
+    static const struct ui_stroke cloth[] = {
+        { 38, 24, 70, 37 }, { 70, 37, 38, 50 }, { 38, 32, 56, 37 },
+        { 38, 42, 56, 37 },
+    };
+
+    ui_strokes( r, cloth, ARRAYLEN( cloth ), MAX( r.w / 8, 2 ),
+                ui_colors.negative );
+    ui_strokes( r, pole, ARRAYLEN( pole ), MAX( r.w / 12, 2 ),
+                ui_colors.text );
+}
+
+static void draw_mine( struct rect r, ui_color color )
+{
+    static const struct ui_stroke spikes[] = {
+        { 50, 16, 50, 84 }, { 16, 50, 84, 50 },
+        { 27, 27, 73, 73 }, { 73, 27, 27, 73 },
+    };
+
+    ui_strokes( r, spikes, ARRAYLEN( spikes ), MAX( r.w / 14, 1 ), color );
+    ui_circle( rect_mid_x( r ), rect_mid_y( r ), r.w / 4, color );
+}
+
+static void draw_number( struct rect r, int number )
+{
+    char digit[2] = { '0' + number, '\0' };
+
+    ui_digits( rect_centered( r, r.w, r.h * 55 / 100 ), digit,
+               number_color( number ), UI_CENTER );
+}
+
+static void draw_tile( struct rect r, const tile *t )
+{
+    struct rect face = rect_inset( r, 1, 1 );
+    bool is_mine_shown = state == LOST && t->mine && !t->flag;
+
+    if( t->known && t->mine )
+        ui_fill_round( face, 4, ui_colors.negative );
+    else if( !t->known )
+        ui_fill_round( face, 4, ui_colors.surface_high );
+    else
+        ui_fill( (struct rect){ face.x, face.y, face.w + 1, face.h + 1 },
+                 ui_colors.surface );
+    if( is_mine_shown )
+        draw_mine( face, t->known ? ui_colors.on_accent : ui_colors.text );
+    else if( t->flag || ( state == WON && t->mine ) )
+        draw_flag( face );
+    else if( t->known && t->neighbors )
+        draw_number( face, t->neighbors );
+    if( state == LOST && t->flag && !t->mine )      /* a wrong one */
+        ui_icon( face, UI_ICON_CLOSE, ui_colors.text );
+}
+
+/* A ring that grows from under the finger: the hold has worked */
+static struct { struct ui_anim size; int x, y; } ring;
+
+static struct rect ring_area( void )
+{
+    struct rect r = tile_rect( ring.x, ring.y );
+
+    return rect_inset( r, -r.w * 3 / 2, -r.h * 3 / 2 );
+}
+
+static void show_ring( int x, int y )
+{
+    ring.x = x;
+    ring.y = y;
+    ui_anim_start( &ring.size, tile_size / 2, tile_size * 7 / 4, HZ * 35 / 100,
+                   UI_EASE_OUT );
+}
+
+static void draw_ring( void )
+{
+    struct rect r = tile_rect( ring.x, ring.y );
+
+    if( !ui_anim_running( &ring.size ) )
+        return;
+    ui_ring( rect_mid_x( r ), rect_mid_y( r ), ui_anim_value( &ring.size ), 4,
+             minefield[ring.y][ring.x].flag ? ui_colors.negative
+                                            : ui_colors.text_dim );
+    ui_animate( rect_intersection( ring_area(), view ) );
+}
+
+static void draw_field( void )
+{
+    struct rect before = ui_clip( view );
+
+    for( int y = 0; y < height; y++ )
+        for( int x = 0; x < width; x++ )
+            if( ui_visible( tile_rect( x, y ) ) )
+                draw_tile( tile_rect( x, y ), &minefield[y][x] );
+    if( cursor_shown )
+        ui_outline_round( tile_rect( cursor_x, cursor_y ), 5, 3,
+                          ui_colors.accent );
+    draw_ring();
+    ui_clip_restore( before );
+}
+
+static void write_title( char *title, size_t size )
+{
+    int minutes = seconds / 60, rest = seconds % 60;
+
+    switch( state )
+    {
+        case UNTOUCHED:
+            rb->strlcpy( title, ui_tr( MINES_NAME ), size );
+            break;
+        case PLAYING:
+            rb->snprintf( title, size, ui_tr( MINES_LEFT ),
+                          mine_num - count_flags(), minutes, rest );
+            break;
+        case WON:
+            rb->snprintf( title, size, ui_tr( MINES_WON ), minutes, rest );
+            break;
+        case LOST:
+            rb->snprintf( title, size, ui_tr( MINES_LOST ), minutes, rest );
+            break;
+    }
+}
+
+/* "C4, Flag": where the cursor is */
+static void name_cursor_tile( void )
+{
+    const tile *t = &minefield[cursor_y][cursor_x];
+    char name[32];
+    int used = rb->snprintf( name, sizeof( name ), "%c%d", 'A' + cursor_x,
+                             cursor_y + 1 );
+
+    if( t->flag )
+        rb->snprintf( name + used, sizeof( name ) - used, ", %s",
+                      ui_tr( MINES_FLAG ) );
+    else if( t->known )
+        rb->snprintf( name + used, sizeof( name ) - used, ", %d",
+                      t->neighbors );
+    ui_name( ID_FIELD, name );
+}
+
+static void field_draw( void )
+{
+    const char *const labels[] = { ui_tr( MINES_OPEN ), ui_tr( MINES_FLAG ) };
+    struct rect area = ui_screen_area();
+    char title[48];
+
+    lay_out();
+    write_title( title, sizeof( title ) );
+    ui_header( &area, title, true );
+    ui_target( view, ID_FIELD );
+    if( ui_is_read() )
+        name_cursor_tile();
+    if( ui_visible( view ) )
+        draw_field();
+    if( state >= WON )
+        ui_button( switch_area, ui_tr( MINES_NEW_GAME ), UI_PRIMARY,
+                   ID_NEW_GAME );
+    else
+        ui_segments( switch_area, labels, 2, tap_flags, ID_OPEN );
+}
+
+/* ---- playing ---- */
+
+static void new_game( int columns, int mine_percent )
+{
+    width = columns;
+    height = columns;
+    percent = mine_percent;
+    lay_out();
+    if( columns == sizes[0] )           /* whole on the screen */
+        height = MIN( height, view.h / tile_size );
+    minesweeper_init();
+    mine_num = 0;
+    state = UNTOUCHED;
+    seconds = 0;
+    tap_flags = false;
+    cursor_x = width / 2;
+    cursor_y = height / 2;
+    scroll_x = farthest_scroll_x() / 2;
+    scroll_y = farthest_scroll_y() / 2;
+    ui_redraw();
+}
+
+/* The mines that a tap at (x, y) set off: there, or beside a number */
+static void show_exploded( int x, int y )
+{
+    for( int row = MAX( y - 1, 0 ); row <= MIN( y + 1, height - 1 ); row++ )
+        for( int col = MAX( x - 1, 0 ); col <= MIN( x + 1, width - 1 ); col++ )
+        {
+            tile *t = &minefield[row][col];
+            bool is_tapped = row == y && col == x;
+
+            if( t->mine && !t->flag && ( is_tapped || !minefield[y][x].mine ) )
+                t->known = 1;
+        }
+}
+
+static void open_tile( int x, int y )
+{
+    if( state >= WON || minefield[y][x].flag )
+        return;
+    if( no_mines )
+        minesweeper_putmines( percent, x, y );
+    state = PLAYING;
+    if( discover( y, x, true ) )
+    {
+        show_exploded( x, y );
+        state = LOST;
+        return;
+    }
+    tiles_left = count_tiles_left();
+    if( tiles_left == mine_num )
+        state = WON;
+}
+
+static void toggle_flag( int x, int y )
+{
+    if( state >= WON || minefield[y][x].known )
+        return;
+    minefield[y][x].flag = !minefield[y][x].flag;
+    show_ring( x, y );
+}
+
+/* A number's neighbours are opened in either position of the switch */
+static void tap_tile( int x, int y )
+{
+    if( tap_flags && !minefield[y][x].known )
+        toggle_flag( x, y );
+    else
+        open_tile( x, y );
+}
+
+/* ---- the menu ---- */
+
+static int choose( int title, const ui_text_id *names, int chosen )
+{
+    const char *options[3];
+
+    ui_tr_all( options, names, ARRAYLEN( options ) );
+    return ui_choose( ui_tr( title ), options, ARRAYLEN( options ), chosen );
+}
+
+/* true: a new game has begun */
+static bool choose_field( void )
+{
+    int size = choose( MINES_FIELD, size_names, choice_of( sizes, width ) );
+    if( size < 0 )
+        return false;
+    int amount = choose( MINES_MINES, amount_names,
+                         choice_of( amounts, percent ) );
+    if( amount < 0 )
+        return false;
+    new_game( sizes[size], amounts[amount] );
+    return true;
+}
+
+static void open_menu( void )
+{
+    enum { RESUME, NEW_GAME, FIELD, ENTRIES };
+    const char *const entries[ENTRIES] = {
+        ui_tr( MINES_RESUME_GAME ), ui_tr( MINES_NEW_GAME ),
+        ui_tr( MINES_FIELD_AND_MINES ),
+    };
+    int first = state == PLAYING ? RESUME : NEW_GAME, chosen;
+    const struct ui_app_menu menu = {
+        .title = ui_tr( MINES_NAME ), .entries = entries + first,
+        .count = ENTRIES - first, .help = ui_tr( MINES_HELP ),
+        .about = ui_tr( MINES_ABOUT ),
+    };
+
+    do
+    {
+        chosen = ui_app_menu( &menu );
+        if( chosen >= 0 )
+            chosen += first;
+        if( chosen == NEW_GAME )
+            new_game( width, percent );
+    } while( chosen == FIELD && !choose_field() );
+    share_colors();                     /* the appearance may have changed */
+}
+
+/* ---- events ---- */
+
+static bool drag( const struct ui_event *event )
+{
+    static int from_x, from_y;
+
+    if( event->type == UI_TOUCH_DOWN )
+    {
+        from_x = scroll_x;
+        from_y = scroll_y;
+        cursor_shown = false;
+    }
+    else if( rect_contains( view, event->start_x, event->start_y ) )
+        scroll_to( from_x + event->start_x - event->x,
+                   from_y + event->start_y - event->y );
+    return false;                       /* scroll_to() redraws */
+}
+
+static void move_cursor( int across, int down )
+{
+    if( cursor_shown )
+    {
+        cursor_x = ( cursor_x + across + width ) % width;
+        cursor_y = ( cursor_y + down + height ) % height;
+    }
+    show_cursor();
+    ui_redraw();
+}
+
+static void activate( const struct ui_event *event )
+{
+    int x, y;
+
+    if( event->target == ID_NEW_GAME )
+        new_game( width, percent );
+    else if( event->target != ID_FIELD )
+        tap_flags = event->target == ID_FLAG;
+    else if( find_tile( event->x, event->y, &x, &y ) )
+    {
+        cursor_x = x;
+        cursor_y = y;
+        if( event->type == UI_ACTIVATE_LONG )
+            toggle_flag( x, y );
+        else
+            tap_tile( x, y );
+    }
+}
+
+static bool field_event( const struct ui_event *event )
+{
+    switch( event->type )
+    {
+        case UI_TOUCH_DOWN:
+        case UI_TOUCH_DRAG:
+            return drag( event );
+        case UI_ACTIVATE:
+        case UI_ACTIVATE_LONG:
+            activate( event );
+            break;
+        case UI_KEY_LEFT:
+            move_cursor( -1, 0 );
+            break;
+        case UI_KEY_RIGHT:
+            move_cursor( 1, 0 );
+            break;
+        case UI_KEY_UP:
+            move_cursor( 0, -1 );
+            break;
+        case UI_KEY_DOWN:
+            move_cursor( 0, 1 );
+            break;
+        case UI_KEY_SELECT:
+            if( state >= WON )
+                new_game( width, percent );
+            else if( cursor_shown )
+                open_tile( cursor_x, cursor_y );
+            show_cursor();
+            break;
+        case UI_KEY_SELECT_LONG:
+            show_cursor();
+            toggle_flag( cursor_x, cursor_y );
+            break;
+        case UI_KEY_MENU:
+            open_menu();
+            break;
+        default:
+            return false;
+    }
+    return true;
+}
+
+static bool field_owns_drag( int x, int y )
+{
+    return x >= UI_BACK_EDGE && rect_contains( view, x, y ) &&
+           farthest_scroll_x() > 0;
+}
+
+/* Once a second */
+static void field_tick( void )
+{
+    if( state != PLAYING )
+        return;
+    seconds++;
+    ui_redraw_rect( (struct rect){ 0, 0, LCD_WIDTH, ui_metrics.header } );
+}
+
+/* ---- what is kept ---- */
+
+static struct { int version, width, height, percent, mines, state, seconds,
+                    tap_flags, scroll_x, scroll_y; } kept;
+
+enum { KEPT_VERSION = 1 };
+
+static struct ui_saved saved = {
+    .path = PLUGIN_GAMES_DATA_DIR "/minesweeper.sav",
+    .parts = { { &kept, sizeof( kept ) },
+               { minefield, sizeof( minefield ) } },
+};
+
+static bool kept_makes_sense( void )
+{
+    return kept.version == KEPT_VERSION &&
+           kept.width >= sizes[0] && kept.width <= MAX_WIDTH &&
+           kept.height >= 1 && kept.height <= MAX_HEIGHT &&
+           kept.percent >= amounts[0] && kept.percent <= amounts[2] &&
+           kept.state >= UNTOUCHED && kept.state <= LOST;
+}
+
+static void take_back_kept( void )
+{
+    if( !ui_saved_load( &saved ) || !kept_makes_sense() )
+    {
+        new_game( sizes[0], amounts[1] );
+        return;
+    }
+    if( kept.state != PLAYING )         /* the same field again */
+    {
+        new_game( sizes[choice_of( sizes, kept.width )], kept.percent );
+        return;
+    }
+    width = kept.width;
+    height = kept.height;
+    percent = kept.percent;
+    mine_num = kept.mines;
+    seconds = kept.seconds;
+    tap_flags = kept.tap_flags;
+    state = PLAYING;
+    no_mines = false;
+    tiles_left = count_tiles_left();
+    lay_out();
+    scroll_x = MIN( MAX( kept.scroll_x, 0 ), farthest_scroll_x() );
+    scroll_y = MIN( MAX( kept.scroll_y, 0 ), farthest_scroll_y() );
+}
+
+static void leave( enum plugin_status status )
+{
+    (void)status;
+    kept.version = KEPT_VERSION;
+    kept.width = width;
+    kept.height = height;
+    kept.percent = percent;
+    kept.mines = mine_num;
+    kept.state = state;
+    kept.seconds = seconds;
+    kept.tap_flags = tap_flags;
+    kept.scroll_x = scroll_x;
+    kept.scroll_y = scroll_y;
+    ui_saved_store( &saved );
+}
+
+static const struct ui_screen field_screen = {
+    .name = "field", .enter = share_colors, .draw = field_draw,
+    .event = field_event, .owns_drag = field_owns_drag,
+    .tick = field_tick, .tick_hz = 1, .grid = true,
+    UI_PAUSES_LOCKED(ui_always, NULL)
+};
+
+enum plugin_status plugin_start( const void *parameter )
+{
+    static const struct ui_app app = {
+        .name = "minesweeper", .first = &field_screen, .leave = leave,
+        .texts = &minesweeper_texts,
+    };
+
+    (void)parameter;
+    rb->srand( *rb->current_tick );
+    ui_theme_load();                    /* the layout needs its sizes */
+    take_back_kept();
+    return ui_run( &app );
+}
+
+#endif /* NATIVE_TOUCH */

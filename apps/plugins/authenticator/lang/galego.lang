@@ -1,0 +1,2420 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Galician. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: AUTHENTICATOR_NAME
+  desc: the app's name: the title of its menu, and of its screen while there is no account
+  user: core
+  <source>
+    *: "Authenticator"
+  </source>
+  <dest>
+    *: "Autenticador"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HELP
+  desc: help; | starts a new paragraph. "Add an account" is AUTHENTICATOR_ADD, "Next code" is AUTHENTICATOR_NEXT_CODE. {1} is AUTHENTICATOR_HELP_VOICE or nothing: it stays between the same two paragraphs, without a | after it.
+  user: core
+  <source>
+    *: "Each account shows the code to type in after your password.|Anyone who has the player or its card can read the codes and the secret keys.|Select shows a code large, Up and Down the next one. Hold Select for the menu.|To add accounts, copy a text file to the player. Its lines are the text in the sites' QR codes; Add an account shows how one looks. Or copy a picture of a QR code, as JPEG or BMP. Both keep the secrets: delete them when the player offers to. Deleting only takes the name off the card: with the right program the rest may still be found.|Keep a copy of the text file somewhere safe, not on the player: it can add the accounts again.|If the power fails while saving, open this app once before you use the older One-Time Passwords again.|{1}Codes need the right time zone, and the clock right to 20 seconds. Change the zone for summer time.|An account with a counter makes a code when you choose Next code."
+    touchscreen: "Each account shows the code to type in after your password.|Anyone who has the player or its card can read the codes and the secret keys.|Tap an account to see its code large. Swipe there for the next one.|To add accounts, copy a text file to the player. Its lines are the text in the sites' QR codes; Add an account shows how one looks. Or copy a picture of a QR code, as JPEG or BMP. Both keep the secrets: delete them when the player offers to. Deleting only takes the name off the card: with the right program the rest may still be found.|Keep a copy of the text file somewhere safe, not on the player: it can add the accounts again.|If the power fails while saving, open this app once before you use the older One-Time Passwords again.|{1}Codes need the right time zone, and the clock right to 20 seconds. Change the zone for summer time.|An account with a counter makes a code when you choose Next code."
+  </source>
+  <dest>
+    *: "Cada conta amosa o código que hai que escribir despois do contrasinal.|Quen teña o reprodutor ou a súa tarxeta pode ler os códigos e as claves secretas.|Select amosa un código en grande; Up e Down, o seguinte. Mantén Select para o menú.|Para engadir contas, copia un ficheiro de texto ao reprodutor. As súas liñas son o texto dos códigos QR dos sitios; Engadir unha conta amosa como é unha. Ou copia unha imaxe dun código QR, en JPEG ou BMP. Os dous gardan os segredos: bórraos cando o reprodutor o ofreza. Borrar só quita o nome da tarxeta: co programa axeitado aínda se pode atopar o resto.|Garda unha copia do ficheiro de texto nun lugar seguro, non no reprodutor: pode volver engadir as contas.|Se falla a corrente ao gardar, abre esta aplicación unha vez antes de volver usar o antigo One-Time Passwords.|{1}Os códigos precisan o fuso horario correcto e o reloxo en hora cunha marxe de 20 segundos. Cambia o fuso no horario de verán.|Unha conta con contador fai un código cando escolles Seguinte código."
+    touchscreen: "Cada conta amosa o código que hai que escribir despois do contrasinal.|Quen teña o reprodutor ou a súa tarxeta pode ler os códigos e as claves secretas.|Toca unha conta para ver o seu código en grande. Pasa o dedo alí para o seguinte.|Para engadir contas, copia un ficheiro de texto ao reprodutor. As súas liñas son o texto dos códigos QR dos sitios; Engadir unha conta amosa como é unha. Ou copia unha imaxe dun código QR, en JPEG ou BMP. Os dous gardan os segredos: bórraos cando o reprodutor o ofreza. Borrar só quita o nome da tarxeta: co programa axeitado aínda se pode atopar o resto.|Garda unha copia do ficheiro de texto nun lugar seguro, non no reprodutor: pode volver engadir as contas.|Se falla a corrente ao gardar, abre esta aplicación unha vez antes de volver usar o antigo One-Time Passwords.|{1}Os códigos precisan o fuso horario correcto e o reloxo en hora cunha marxe de 20 segundos. Cambia o fuso no horario de verán.|Unha conta con contador fai un código cando escolles Seguinte código."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HELP_VOICE
+  desc: the paragraph of the help for players with voice menus. It ends with its own |.
+  user: core
+  <source>
+    *: "With voice menus the player says a secret key aloud when you open it to change it.|"
+  </source>
+  <dest>
+    *: "Cos menús de voz, o reprodutor di en voz alta unha clave secreta cando a abres para cambiala.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ABOUT
+  desc: about page; | starts a new paragraph. Names, files, the folder and the licences stay as they are. "Delete all accounts" is AUTHENTICATOR_DELETE_ALL.
+  user: core
+  <source>
+    *: "Anyone who has the player or its card can read the codes and the secret keys: they are on the card as they are, not encrypted.|They are in the file otp.dat in the folder /.rockbox/rocks/apps. Keep a copy somewhere safe. A damaged file that was set aside is there too, as otp-damaged-1.dat, and has keys in it. Delete all accounts deletes both.|Codes as in RFC 4226 and RFC 6238, with SHA-1.|From One-Time Passwords by Franklin Wei. SHA-1 by Scott G. Miller and HMAC by Simon Josefsson, from GNU gnulib, GPL. Base32 by Markus Gutschke, Google Inc., Apache License 2.0. QR codes are read with parts of quirc by Daniel Beer, ISC licence."
+  </source>
+  <dest>
+    *: "Quen teña o reprodutor ou a súa tarxeta pode ler os códigos e as claves secretas: están na tarxeta tal como son, sen cifrar.|Están no ficheiro otp.dat do cartafol /.rockbox/rocks/apps. Garda unha copia nun lugar seguro. Un ficheiro danado que se apartou tamén está alí, como otp-damaged-1.dat, e ten claves dentro. Borrar todas as contas borra os dous.|Códigos segundo as RFC 4226 e RFC 6238, con SHA-1.|A partir de One-Time Passwords de Franklin Wei. SHA-1 de Scott G. Miller e HMAC de Simon Josefsson, de GNU gnulib, GPL. Base32 de Markus Gutschke, Google Inc., Apache License 2.0. Os códigos QR lense con partes de quirc de Daniel Beer, licenza ISC."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SAVED
+  desc: message for a moment: a change was not saved
+  user: core
+  <source>
+    *: "Not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Non gardado. Tarxeta chea?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SAVED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Not saved: card full?"
+  </source>
+  <dest>
+    *: "Non gardado: chea?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HALF_SAVED
+  desc: message for a moment: the card failed during a save, and what is in the file is only known when the app is opened again
+  user: core
+  <source>
+    *: "The card failed: look at the next start"
+  </source>
+  <dest>
+    *: "Fallou a tarxeta: mira ao reabrir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HALF_SAVED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Card failed: look again"
+  </source>
+  <dest>
+    *: "Fallou a tarxeta: revisa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_READ_ONLY
+  desc: message for a moment: the accounts can't be changed
+  user: core
+  <source>
+    *: "Can't be changed now"
+  </source>
+  <dest>
+    *: "Agora non se pode cambiar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_CHANGED
+  desc: message for a moment: another program had changed the accounts file, which was read again; nothing was saved
+  user: core
+  <source>
+    *: "The file had changed: look again"
+  </source>
+  <dest>
+    *: "O ficheiro cambiara: mira de novo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_CHANGED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "File changed: look again"
+  </source>
+  <dest>
+    *: "Ficheiro cambiado: revisa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FULL
+  desc: message for a moment: there are as many accounts as the memory holds
+  user: core
+  <source>
+    *: "No room for another"
+  </source>
+  <dest>
+    *: "Non cabe ningunha máis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CODES
+  desc: title of the list of accounts with their codes. Very short.
+  user: core
+  <source>
+    *: "Codes"
+  </source>
+  <dest>
+    *: "Códigos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SECONDS
+  desc: a number of seconds beside a bar, and a period. Very short.
+  user: core
+  <source>
+    *: "%u s"
+  </source>
+  <dest>
+    *: "~%u s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SECONDS_LEFT
+  desc: under a code: how long it is still good. Short.
+  user: core
+  <source>
+    *: "%d s left"
+  </source>
+  <dest>
+    *: "quedan %d s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COMING_CODE
+  desc: under a code: the one that follows it, digits
+  user: core
+  <source>
+    *: "Next: %s"
+  </source>
+  <dest>
+    *: "Seguinte: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ONCE_HOW
+  desc: of an account with a counter, before its first code
+  user: core
+  <source>
+    *: "Each code works once. Make one when a site asks for it."
+  </source>
+  <dest>
+    *: "Cada código vale unha vez. Fai un cando un sitio o pida."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ONCE
+  desc: the same, where there is no room for it
+  user: core
+  <source>
+    *: "Each code works once"
+  </source>
+  <dest>
+    *: "Cada código vale unha vez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ONCE_SHORT
+  desc: the same, shorter still
+  user: core
+  <source>
+    *: "Works once"
+  </source>
+  <dest>
+    *: "Vale unha vez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CODE_NUMBER
+  desc: under a code of an account with a counter: how far it has counted
+  user: core
+  <source>
+    *: "Code number %s"
+  </source>
+  <dest>
+    *: "Código número %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEXT_CODE
+  desc: button: an account with a counter makes its next code
+  user: core
+  <source>
+    *: "Next code"
+  </source>
+  <dest>
+    *: "Seguinte código"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEXT_CODE_SHORT
+  desc: the same on a narrow button. Very short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "Seg."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_CODE
+  desc: in place of the code in the list: an account with a counter has not made one
+  user: core
+  <source>
+    *: "No code yet"
+  </source>
+  <dest>
+    *: "Aínda sen código"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_MISSING
+  desc: in place of the code: the account's name, secret key or a number is missing or can't be used
+  user: core
+  <source>
+    *: "Something is missing: edit it"
+  </source>
+  <dest>
+    *: "Falta algo: edítaa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CLOCK_NOT_SET
+  desc: in place of the code or the time
+  user: core
+  <source>
+    *: "The clock isn't set"
+  </source>
+  <dest>
+    *: "Reloxo sen axustar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD
+  desc: title of a menu, an entry in it and a button
+  user: core
+  <source>
+    *: "Add an account"
+  </source>
+  <dest>
+    *: "Engadir unha conta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD_SHORT
+  desc: the last row but one of the list. Short.
+  user: core
+  <source>
+    *: "Add account"
+  </source>
+  <dest>
+    *: "Engadir conta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN
+  desc: button and title: read a QR code with the camera. In Arabic and Hebrew without Latin letters: the scanner can't put them in order.
+  user: core
+  <source>
+    *: "Scan QR code"
+  </source>
+  <dest>
+    *: "Escanear código QR"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FROM_FILE
+  desc: button and title: add accounts from a text file on the card
+  user: core
+  <source>
+    *: "From a text file"
+  </source>
+  <dest>
+    *: "Dun ficheiro de texto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FROM_PICTURE
+  desc: button and title: add an account from a picture of a QR code
+  user: core
+  <source>
+    *: "From a picture"
+  </source>
+  <dest>
+    *: "Dunha imaxe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TYPE_IN
+  desc: button: add an account with the keyboard
+  user: core
+  <source>
+    *: "Type it in"
+  </source>
+  <dest>
+    *: "Escribila"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LINE_LOOK
+  desc: above an example of a line of the text file
+  user: core
+  <source>
+    *: "One line for each account, like this:"
+  </source>
+  <dest>
+    *: "Unha liña por conta, así:"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LINE_LOOK_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Each line:"
+  </source>
+  <dest>
+    *: "Cada liña:"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEW
+  desc: title: an account that is being typed in
+  user: core
+  <source>
+    *: "New account"
+  </source>
+  <dest>
+    *: "Nova conta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_EDIT
+  desc: title of the menu while an account is changed
+  user: core
+  <source>
+    *: "Edit account"
+  </source>
+  <dest>
+    *: "Editar conta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SECRET
+  desc: row: the account's secret key. Very short.
+  user: core
+  <source>
+    *: "Secret"
+  </source>
+  <dest>
+    *: "Clave"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TYPE
+  desc: row and title: whether an account's codes go by the time or by a counter. Very short.
+  user: core
+  <source>
+    *: "Type"
+  </source>
+  <dest>
+    *: "Tipo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PERIOD
+  desc: row and title: how many seconds a code is good. Very short.
+  user: core
+  <source>
+    *: "Period"
+  </source>
+  <dest>
+    *: "Período"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DIGITS
+  desc: row and title: how many digits a code has. Very short.
+  user: core
+  <source>
+    *: "Digits"
+  </source>
+  <dest>
+    *: "Díxitos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NONE_YET
+  desc: value in the row of the name and in that of the secret key: it was not typed in yet. Very short.
+  user: core
+  <source>
+    *: "None yet"
+  </source>
+  <dest>
+    *: "Ningunha"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HIDDEN
+  desc: value in the row of the secret key: there is one, and it isn't shown. Very short.
+  user: core
+  <source>
+    *: "Hidden"
+  </source>
+  <dest>
+    *: "Oculta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIMED
+  desc: type of an account: its codes go by the time. Very short.
+  user: core
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "Tempo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COUNTED
+  desc: type of an account: its codes go by a counter. Very short.
+  user: core
+  <source>
+    *: "Counter"
+  </source>
+  <dest>
+    *: "Contador"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEXT_COUNTER
+  desc: row: the number that the next code is made with. Short.
+  user: core
+  <source>
+    *: "Next counter"
+  </source>
+  <dest>
+    *: "Seg. contador"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NAME_TAKEN
+  desc: message for a moment: another account has this name
+  user: core
+  <source>
+    *: "That name is taken"
+  </source>
+  <dest>
+    *: "Ese nome xa existe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_A_KEY
+  desc: message for a moment: what was typed in is no secret key. Its characters are the letters A to Z and the digits 2 to 7.
+  user: core
+  <source>
+    *: "Not a whole key of A to Z and 2 to 7"
+  </source>
+  <dest>
+    *: "Non é unha clave enteira de A a Z e 2 a 7"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_A_KEY_SHORT
+  desc: the same on a small screen: part of it is missing or wrong
+  user: core
+  <source>
+    *: "Not a whole key"
+  </source>
+  <dest>
+    *: "Clave incompleta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOSE_COUNTER
+  desc: question, before the type is changed: the number that the account has counted to is lost
+  user: core
+  <source>
+    *: "Lose the counter?"
+  </source>
+  <dest>
+    *: "Perder o contador?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NUMBER_WRONG
+  desc: message for a moment: a number that was typed in
+  user: core
+  <source>
+    *: "That number can't be used"
+  </source>
+  <dest>
+    *: "Ese número non serve"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_30_SECONDS
+  desc: choice of a period
+  user: core
+  <source>
+    *: "30 seconds"
+  </source>
+  <dest>
+    *: "30 segundos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_60_SECONDS
+  desc: choice of a period
+  user: core
+  <source>
+    *: "60 seconds"
+  </source>
+  <dest>
+    *: "60 segundos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_NUMBER
+  desc: choice below AUTHENTICATOR_60_SECONDS: type one in
+  user: core
+  <source>
+    *: "Another number"
+  </source>
+  <dest>
+    *: "Outro número"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COUNT_DIGITS_ONE
+  desc: choice of how long a code is, 1 to 9
+  user: core
+  <source>
+    *: "%d digit"
+  </source>
+  <dest>
+    *: "%d díxito"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COUNT_DIGITS_OTHER
+  desc: choice of how long a code is, 1 to 9
+  user: core
+  <source>
+    *: "%d digits"
+  </source>
+  <dest>
+    *: "%d díxitos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_MOVE_UP
+  desc: row: the account goes one place up in the list
+  user: core
+  <source>
+    *: "Move up"
+  </source>
+  <dest>
+    *: "Subir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_MOVE_DOWN
+  desc: row: the account goes one place down in the list
+  user: core
+  <source>
+    *: "Move down"
+  </source>
+  <dest>
+    *: "Baixar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FIRST
+  desc: message for a moment: the account can't move up
+  user: core
+  <source>
+    *: "It is the first one"
+  </source>
+  <dest>
+    *: "Xa é a primeira"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LAST
+  desc: message for a moment: the account can't move down
+  user: core
+  <source>
+    *: "It is the last one"
+  </source>
+  <dest>
+    *: "Xa é a última"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PLACE
+  desc: message for a moment: the account was moved; {1} is its place in the list, {2} how many there are
+  user: core
+  <source>
+    *: "Now {1} of {2}"
+  </source>
+  <dest>
+    *: "Agora {1} de {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_ASK
+  desc: question; %s is the account's name
+  user: core
+  <source>
+    *: "Delete %s?"
+  </source>
+  <dest>
+    *: "Borrar %s?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETED
+  desc: message for a moment: one account was deleted
+  user: core
+  <source>
+    *: "Deleted"
+  </source>
+  <dest>
+    *: "Borrada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD_IT
+  desc: button: save the new account
+  user: core
+  <source>
+    *: "Add it"
+  </source>
+  <dest>
+    *: "Engadir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NAME_FIRST
+  desc: message for a moment: a new account can't be saved without a name
+  user: core
+  <source>
+    *: "Give it a name first"
+  </source>
+  <dest>
+    *: "Ponlle un nome primeiro"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEEDS_KEY
+  desc: message for a moment: a new account can't be saved without its secret key
+  user: core
+  <source>
+    *: "It needs its secret key"
+  </source>
+  <dest>
+    *: "Falta a clave secreta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DISCARD_ASK
+  desc: question, on leaving an account that was typed in and not saved
+  user: core
+  <source>
+    *: "Throw it away?"
+  </source>
+  <dest>
+    *: "Descartala?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD_ASK
+  desc: title above an account read from a QR code
+  user: core
+  <source>
+    *: "Add this account?"
+  </source>
+  <dest>
+    *: "Engadir esta conta?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DONT_ADD
+  desc: button: its other answer. Short.
+  user: core
+  <source>
+    *: "Don't add"
+  </source>
+  <dest>
+    *: "Non"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KIND_TIMED
+  desc: what kind of account it is; {1} is a number from 1 to 9, {2} a number of seconds
+  user: core
+  <source>
+    *: "{1} digits, a new code every {2} seconds"
+  </source>
+  <dest>
+    *: "{1} díxitos, un código novo cada {2} segundos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KIND_COUNTED
+  desc: what kind of account it is; {1} is a number from 1 to 9
+  user: core
+  <source>
+    *: "{1} digits, with a counter"
+  </source>
+  <dest>
+    *: "{1} díxitos, con contador"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_PICTURE
+  desc: title: a question about the picture that the account was read from
+  user: core
+  <source>
+    *: "Delete the picture?"
+  </source>
+  <dest>
+    *: "Borrar a imaxe?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_HAS_KEY
+  desc: the text under it: why to delete the picture
+  user: core
+  <source>
+    *: "The account is saved. The picture still has its secret key."
+  </source>
+  <dest>
+    *: "A conta gardouse. A imaxe aínda ten a súa clave secreta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KEEP_IT
+  desc: button: the picture stays on the card. Short.
+  user: core
+  <source>
+    *: "Keep it"
+  </source>
+  <dest>
+    *: "Gardala"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_IT
+  desc: button: the picture is deleted. Short.
+  user: core
+  <source>
+    *: "Delete it"
+  </source>
+  <dest>
+    *: "Borrala"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_DELETED
+  desc: message for a moment: the picture or the text file was deleted
+  user: core
+  <source>
+    *: "File deleted"
+  </source>
+  <dest>
+    *: "Ficheiro borrado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_NOT_DELETED
+  desc: message for a moment: the picture or the text file is still there
+  user: core
+  <source>
+    *: "The file can't be deleted"
+  </source>
+  <dest>
+    *: "Non se pode borrar o ficheiro"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_NO_ACCOUNT
+  desc: a QR code was read, and it is something else
+  user: core
+  <source>
+    *: "This QR code has no account"
+  </source>
+  <dest>
+    *: "Este código QR non ten conta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_KIND
+  desc: a QR code was read: its account has a type that the app doesn't know
+  user: core
+  <source>
+    *: "This kind of account isn't supported"
+  </source>
+  <dest>
+    *: "Este tipo de conta non é compatible"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_NO_NAME
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "The account in this QR code has no name"
+  </source>
+  <dest>
+    *: "A conta deste código QR non ten nome"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_BAD_KEY
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "The secret key in this QR code is damaged"
+  </source>
+  <dest>
+    *: "A clave secreta deste código QR está danada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_BAD_NUMBER
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "A number in this QR code can't be used"
+  </source>
+  <dest>
+    *: "Un número deste código QR non serve"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_TWO
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "This QR code has two accounts"
+  </source>
+  <dest>
+    *: "Este código QR ten dúas contas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_NOT_SHA1
+  desc: a QR code was read and can't be used: the account needs another method than SHA-1
+  user: core
+  <source>
+    *: "Only SHA-1 is supported, and this account needs another"
+  </source>
+  <dest>
+    *: "Só se admite SHA-1, e esta conta precisa outro"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_OTHER_TYPE
+  desc: an account from a QR code is in the list already, but not the same: "type" is AUTHENTICATOR_TYPE
+  user: core
+  <source>
+    *: "This account is here with another type"
+  </source>
+  <dest>
+    *: "Esta conta xa está aquí con outro tipo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_OTHER_DIGITS
+  desc: the same: "digits" is AUTHENTICATOR_DIGITS
+  user: core
+  <source>
+    *: "This account is here with other digits"
+  </source>
+  <dest>
+    *: "Esta conta xa está aquí con outros díxitos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_OTHER_PERIOD
+  desc: the same: "period" is AUTHENTICATOR_PERIOD
+  user: core
+  <source>
+    *: "This account is here with another period"
+  </source>
+  <dest>
+    *: "Esta conta xa está aquí con outro período"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_LOWER_COUNTER
+  desc: the same: the account in the list has not counted as far as the one in the QR code
+  user: core
+  <source>
+    *: "This account is here with a lower counter"
+  </source>
+  <dest>
+    *: "Esta conta xa está aquí cun contador máis baixo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_HERE
+  desc: an account from a QR code is in the list already
+  user: core
+  <source>
+    *: "This account is here already"
+  </source>
+  <dest>
+    *: "Esta conta xa está aquí"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_MOVES
+  desc: a QR code was read that authenticator apps on phones show to move all accounts to another phone
+  user: core
+  <source>
+    *: "This QR code moves accounts between phone apps, which isn't supported here. Use the sites' own QR codes"
+  </source>
+  <dest>
+    *: "Este código QR move contas entre aplicacións de móbil, o que aquí non se admite. Usa os códigos QR dos propios sitios"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_UNKNOWN_TYPE
+  desc: row about a line of the text file that was left out: why. Beside "Line 12": short.
+  user: core
+  <source>
+    *: "Unknown type"
+  </source>
+  <dest>
+    *: "Tipo descoñecido"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_NAME
+  desc: the same
+  user: core
+  <source>
+    *: "No name"
+  </source>
+  <dest>
+    *: "Sen nome"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_BAD_KEY
+  desc: the same
+  user: core
+  <source>
+    *: "Bad secret key"
+  </source>
+  <dest>
+    *: "Clave errada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_BAD_NUMBER
+  desc: the same
+  user: core
+  <source>
+    *: "Bad number"
+  </source>
+  <dest>
+    *: "Número errado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TWO_IN_LINE
+  desc: the same: there are two accounts in the line
+  user: core
+  <source>
+    *: "Two in a line"
+  </source>
+  <dest>
+    *: "Dúas na liña"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SHA1
+  desc: the same: the account needs another method than SHA-1
+  user: core
+  <source>
+    *: "Not SHA-1"
+  </source>
+  <dest>
+    *: "Non é SHA-1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TOO_LONG
+  desc: the same
+  user: core
+  <source>
+    *: "Too long"
+  </source>
+  <dest>
+    *: "Longa de máis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_TEXT
+  desc: the same: there are characters in the line that no text has
+  user: core
+  <source>
+    *: "Not plain text"
+  </source>
+  <dest>
+    *: "Non é texto simple"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_ROOM
+  desc: the same: there are as many accounts as the memory holds
+  user: core
+  <source>
+    *: "No room"
+  </source>
+  <dest>
+    *: "Sen espazo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_TYPE
+  desc: the same: this account is in the list with another type
+  user: core
+  <source>
+    *: "Other type"
+  </source>
+  <dest>
+    *: "Outro tipo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_DIGITS
+  desc: the same: this account is in the list with another number of digits
+  user: core
+  <source>
+    *: "Other digits"
+  </source>
+  <dest>
+    *: "Outros díxitos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_PERIOD
+  desc: the same: this account is in the list with another period
+  user: core
+  <source>
+    *: "Other period"
+  </source>
+  <dest>
+    *: "Outro período"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HIGHER_COUNTER
+  desc: the same: this account is in the list, and the line has a higher counter
+  user: core
+  <source>
+    *: "Higher counter"
+  </source>
+  <dest>
+    *: "Contador maior"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_OTHER_TYPE
+  desc: AUTHENTICATOR_OTHER_TYPE where there is room for more
+  user: core
+  <source>
+    *: "Here with another type"
+  </source>
+  <dest>
+    *: "Aquí con outro tipo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_OTHER_DIGITS
+  desc: AUTHENTICATOR_OTHER_DIGITS where there is room for more
+  user: core
+  <source>
+    *: "Here with other digits"
+  </source>
+  <dest>
+    *: "Aquí con outros díxitos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_OTHER_PERIOD
+  desc: AUTHENTICATOR_OTHER_PERIOD where there is room for more
+  user: core
+  <source>
+    *: "Here with another period"
+  </source>
+  <dest>
+    *: "Aquí con outro período"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_LOWER_COUNTER
+  desc: AUTHENTICATOR_HIGHER_COUNTER where there is room for more: seen from the account in the list
+  user: core
+  <source>
+    *: "Here with a lower counter"
+  </source>
+  <dest>
+    *: "Aquí cun contador máis baixo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LINE
+  desc: row: the number of a line of the text file. Very short.
+  user: core
+  <source>
+    *: "Line %d"
+  </source>
+  <dest>
+    *: "Liña %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE
+  desc: row: how many accounts of the text file were in the list already; the number is at its end
+  user: core
+  <source>
+    *: "Here already"
+  </source>
+  <dest>
+    *: "Xa estaban"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_UNREADABLE
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "The file can't be read"
+  </source>
+  <dest>
+    *: "Non se pode ler o ficheiro"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_IMPORT_HALF_SAVED
+  desc: after reading a text file: the card failed while the accounts were saved
+  user: core
+  <source>
+    *: "The card failed. Start the app again and look which accounts are here"
+  </source>
+  <dest>
+    *: "Fallou a tarxeta. Abre a aplicación outra vez e mira que contas hai"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_IMPORT_NOT_SAVED
+  desc: after reading a text file: the accounts could not be saved
+  user: core
+  <source>
+    *: "Nothing was added: the card may be full"
+  </source>
+  <dest>
+    *: "Non se engadiu nada: a tarxeta pode estar chea"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_IMPORT_NOTHING
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "No new accounts in this file"
+  </source>
+  <dest>
+    *: "Ningunha conta nova neste ficheiro"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADDED_ONE
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "%d account added"
+  </source>
+  <dest>
+    *: "%d conta engadida"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADDED_OTHER
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "%d accounts added"
+  </source>
+  <dest>
+    *: "%d contas engadidas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LEFT_OUT
+  desc: under it, where there is no room for the lines themselves: how many lines could not be used
+  user: core
+  <source>
+    *: "Lines left out: %d"
+  </source>
+  <dest>
+    *: "Liñas omitidas: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_HAS_KEYS
+  desc: question above AUTHENTICATOR_KEEP and AUTHENTICATOR_DELETE_FILE: all accounts of the text file are in the app now
+  user: core
+  <source>
+    *: "The text file still has the secrets. Delete it?"
+  </source>
+  <dest>
+    *: "O ficheiro de texto aínda ten os segredos. Borralo?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_NEEDED
+  desc: instead of it: some accounts of the text file were not added
+  user: core
+  <source>
+    *: "The text file is still needed: keep it."
+  </source>
+  <dest>
+    *: "O ficheiro de texto aínda fai falta: gárdao."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_FILE
+  desc: button: the text file is deleted. Short.
+  user: core
+  <source>
+    *: "Delete"
+  </source>
+  <dest>
+    *: "Borrar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KEEP
+  desc: button: the text file stays on the card; also: the time zone stays as it is. Short.
+  user: core
+  <source>
+    *: "Keep"
+  </source>
+  <dest>
+    *: "Manter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_DAMAGED
+  desc: at the top of the list. Set aside: the file gets another name, and the app starts with a new one.
+  user: core
+  <source>
+    *: "The accounts file is damaged. Set it aside?"
+  </source>
+  <dest>
+    *: "O ficheiro de contas está danado. Apartalo?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_ASIDE_ASK
+  desc: question after a press on AUTHENTICATOR_FILE_DAMAGED
+  user: core
+  <source>
+    *: "Set the file aside?"
+  </source>
+  <dest>
+    *: "Apartar o ficheiro?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ACCOUNTS_UNREADABLE
+  desc: at the top of the list: the card has a fault
+  user: core
+  <source>
+    *: "The accounts file can't be read. A computer can repair the card"
+  </source>
+  <dest>
+    *: "Non se pode ler o ficheiro de contas. Un ordenador pode reparar a tarxeta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TOO_MANY
+  desc: at the top of the list: more accounts are in the file than the memory holds
+  user: core
+  <source>
+    *: "Too many accounts: they can't be changed"
+  </source>
+  <dest>
+    *: "Contas de máis: non se poden cambiar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CARD_FAULT
+  desc: at the top of the list
+  user: core
+  <source>
+    *: "The card has a fault. Codes may be wrong, and nothing can be changed"
+  </source>
+  <dest>
+    *: "A tarxeta ten un fallo. Os códigos poden estar mal e non se pode cambiar nada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CARD_FAULT_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Card fault: codes may be wrong"
+  </source>
+  <dest>
+    *: "Fallo da tarxeta: códigos quizais mal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_CLOCK_FIRST
+  desc: at the top of the list
+  user: core
+  <source>
+    *: "The clock isn't set. Set it to see codes"
+  </source>
+  <dest>
+    *: "O reloxo non está en hora. Axústao para ver os códigos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CHOOSE_ZONE
+  desc: at the top of the list
+  user: core
+  <source>
+    *: "Choose your time zone, or codes are wrong"
+  </source>
+  <dest>
+    *: "Escolle o teu fuso horario, ou os códigos estarán mal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_EMPTY
+  desc: the list, before the first account
+  user: core
+  <source>
+    *: "No accounts yet"
+  </source>
+  <dest>
+    *: "Aínda non hai contas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_EMPTY_HOW
+  desc: under it: them is the accounts
+  user: core
+  <source>
+    *: "Add them from a QR code or a text file, or type one in"
+  </source>
+  <dest>
+    *: "Engádeas dun código QR ou ficheiro de texto, ou escribe unha"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIME
+  desc: the last row of the list, with the time at its end, and the title of the screen that it opens. Very short.
+  user: core
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "Hora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SET
+  desc: in that row in place of the time: the clock. Very short.
+  user: core
+  <source>
+    *: "Not set"
+  </source>
+  <dest>
+    *: "Sen poñer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIME_AND_ZONE
+  desc: entry of the menu, and the title of that screen's menu
+  user: core
+  <source>
+    *: "Time and zone"
+  </source>
+  <dest>
+    *: "Hora e fuso"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_ALL
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Delete all accounts"
+  </source>
+  <dest>
+    *: "Borrar todas as contas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_ALL_ASK
+  desc: question; %s is the number of accounts
+  user: core
+  <source>
+    *: "Delete all %s?"
+  </source>
+  <dest>
+    *: "Borrar todas as %s?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_DAMAGED_ASK
+  desc: question, when there are no accounts but files that were set aside
+  user: core
+  <source>
+    *: "Delete damaged files?"
+  </source>
+  <dest>
+    *: "Borrar os ficheiros danados?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOSE_ALL_ASK
+  desc: question after either of them: secrets are the secret keys of all accounts
+  user: core
+  <source>
+    *: "Lose all secrets?"
+  </source>
+  <dest>
+    *: "Perder todos os segredos?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ALL_DELETED
+  desc: message for a moment: all accounts and the files that were set aside
+  user: core
+  <source>
+    *: "All deleted"
+  </source>
+  <dest>
+    *: "Todo borrado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DAMAGED_LEFT
+  desc: message for a moment: the accounts were deleted, but not every file that was set aside
+  user: core
+  <source>
+    *: "A damaged file is left"
+  </source>
+  <dest>
+    *: "Queda un ficheiro danado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIME_ZONE
+  desc: title
+  user: core
+  <source>
+    *: "Time zone"
+  </source>
+  <dest>
+    *: "Fuso horario"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ZONE
+  desc: row: the time zone, whose name is at its end. Very short.
+  user: core
+  <source>
+    *: "Zone"
+  </source>
+  <dest>
+    *: "Fuso"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ZONE_ASK
+  desc: question; %s is a time zone, such as UTC+1:00
+  user: core
+  <source>
+    *: "Is your time zone %s?"
+  </source>
+  <dest>
+    *: "O teu fuso horario é %s?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ZONE_REASON
+  desc: the text under it; %s is a time zone
+  user: core
+  <source>
+    *: "An older version may have saved %s wrongly."
+  </source>
+  <dest>
+    *: "Unha versión antiga puido gardar %s mal."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CHOOSE
+  desc: button: choose the time zone in a list. Short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Escoller"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_WORLD_TIME
+  desc: on the screen with the time; %s is a time. The same in every time zone.
+  user: core
+  <source>
+    *: "World time (UTC): %s"
+  </source>
+  <dest>
+    *: "Hora mundial (UTC): %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SUMMER_TIME
+  desc: advice on the screen with the time
+  user: core
+  <source>
+    *: "Change the zone when summer time begins or ends."
+  </source>
+  <dest>
+    *: "Cambia o fuso cando empece ou remate o horario de verán."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_CLOCK
+  desc: row and title of a menu
+  user: core
+  <source>
+    *: "Set the clock"
+  </source>
+  <dest>
+    *: "Axustar o reloxo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_CLOCK_SHORT
+  desc: title on the screen. Short.
+  user: core
+  <source>
+    *: "Set clock"
+  </source>
+  <dest>
+    *: "Poñer en hora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET
+  desc: button there: the clock starts with the time shown. Very short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Poñer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_NOTE
+  desc: note there: on a press of the button "Set" the clock starts at the full minute
+  user: core
+  <source>
+    *: "Set starts the minute at 0 seconds"
+  </source>
+  <dest>
+    *: "Poñer comeza o minuto en 0 segundos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_NOTE_SHORT
+  desc: the same with large letters
+  user: core
+  <source>
+    *: "Set: at 0 seconds"
+  </source>
+  <dest>
+    *: "Poñer: en 0 segundos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CLOCK_FAILED
+  desc: message for a moment
+  user: core
+  <source>
+    *: "Could not set the time"
+  </source>
+  <dest>
+    *: "Non se puido poñer a hora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOOKING
+  desc: while a picture is searched
+  user: core
+  <source>
+    *: "Looking for a QR code..."
+  </source>
+  <dest>
+    *: "Buscando un código QR..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOOKING_STOPS_MUSIC
+  desc: question before a picture is searched
+  user: core
+  <source>
+    *: "Looking for a QR code stops the music. Go on?"
+  </source>
+  <dest>
+    *: "Buscar un código QR para a música. Continuar?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_PICTURE
+  desc: button, after AUTHENTICATOR_NO_QR and the like
+  user: core
+  <source>
+    *: "Another picture"
+  </source>
+  <dest>
+    *: "Outra imaxe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_QR
+  desc: after a picture was searched; it is the QR code
+  user: core
+  <source>
+    *: "No QR code found. It should fill much of the picture, and be sharp"
+  </source>
+  <dest>
+    *: "Non se atopou ningún código QR. Debe encher boa parte da imaxe e estar nítido"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_QR_COARSE
+  desc: after a picture was searched: a progressive JPEG shows few details here
+  user: core
+  <source>
+    *: "No QR code found. This is a progressive JPEG, which is read coarsely: save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "Ningún código QR. É un JPEG progresivo, que se le sen detalle: gárdao como JPEG normal ou BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_UNREADABLE
+  desc: the card can't read the file
+  user: core
+  <source>
+    *: "This picture can't be read"
+  </source>
+  <dest>
+    *: "Non se pode ler esta imaxe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_PNG
+  desc: the file is a PNG picture
+  user: core
+  <source>
+    *: "PNG pictures can't be read. Save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "Non se poden ler imaxes PNG. Gárdaa como JPEG normal ou BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_SAVE_PLAIN
+  desc: a JPEG or BMP picture of a kind that the player can't read
+  user: core
+  <source>
+    *: "This picture can't be read. Save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "Non se pode ler esta imaxe. Gárdaa como JPEG normal ou BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_PICTURE
+  desc: the file is something else
+  user: core
+  <source>
+    *: "This is no picture that can be read. Save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "Isto non é unha imaxe lexible. Gárdaa como JPEG normal ou BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_MEMORY
+  desc: instead of the search
+  user: core
+  <source>
+    *: "Not enough memory for a picture"
+  </source>
+  <dest>
+    *: "Non hai memoria abondo para unha imaxe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_STARTS
+  desc: before the camera's picture is there
+  user: core
+  <source>
+    *: "Starting the camera..."
+  </source>
+  <dest>
+    *: "Acendendo a cámara..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCANNING_STOPS_MUSIC
+  desc: question before the camera starts
+  user: core
+  <source>
+    *: "Scanning stops the music. Go on?"
+  </source>
+  <dest>
+    *: "Escanear para a música. Continuar?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_HINT
+  desc: one line under the camera's picture: hold the QR code so that it fills the frame. Very short. In Arabic and Hebrew only their own letters.
+  user: core
+  <source>
+    *: "Fill the frame"
+  </source>
+  <dest>
+    *: "Enche o cadro"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_CLOSER
+  desc: the same place: the QR code is too small. Very short.
+  user: core
+  <source>
+    *: "Come closer"
+  </source>
+  <dest>
+    *: "Achégate"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_STILL
+  desc: the same place: the picture is shaken. Very short.
+  user: core
+  <source>
+    *: "Hold still"
+  </source>
+  <dest>
+    *: "Non te movas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_OTHER_CODE
+  desc: the same place: a QR code was read, and it is something else. Very short.
+  user: core
+  <source>
+    *: "Not an account code"
+  </source>
+  <dest>
+    *: "Non é de conta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_AGAIN
+  desc: button after AUTHENTICATOR_SCAN_NO_QR and the like
+  user: core
+  <source>
+    *: "Scan again"
+  </source>
+  <dest>
+    *: "Escanear outra vez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_NO_QR
+  desc: the camera was on for a while; it is the QR code
+  user: core
+  <source>
+    *: "No QR code found. Hold it so that it fills the frame, in good light"
+  </source>
+  <dest>
+    *: "Non se atopou ningún código QR. Fai que encha o cadro, con boa luz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_SILENT
+  desc: after the scan
+  user: core
+  <source>
+    *: "The camera doesn't answer"
+  </source>
+  <dest>
+    *: "A cámara non responde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_MEMORY
+  desc: after the scan
+  user: core
+  <source>
+    *: "Not enough memory for the camera"
+  </source>
+  <dest>
+    *: "Non hai memoria abondo para a cámara"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_STOPPED
+  desc: after the scan
+  user: core
+  <source>
+    *: "The camera stopped"
+  </source>
+  <dest>
+    *: "A cámara parou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCANNER_MISSING
+  desc: after the scan: a file of Rockbox is missing on the card or from another version
+  user: core
+  <source>
+    *: "The scanner didn't start. Copy Rockbox to the card again"
+  </source>
+  <dest>
+    *: "O escáner non arrancou. Copia Rockbox á tarxeta outra vez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -281,7 +281,16 @@ int show_logo_boot( void )
         lcd_putsxy((LCD_WIDTH/2) - (ver_w/2), 0, version);
     lcd_bmp(&bm_rockboxlogo, (LCD_WIDTH - BMPWIDTH_rockboxlogo) / 2, 16);
 #else
-    lcd_bmp(&bm_rockboxlogo, (LCD_WIDTH - BMPWIDTH_rockboxlogo) / 2, 10);
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+    /* the logo, the note and the version stack in the middle of the
+     * screen, clear of the panel's rounded corners */
+#define LOGO_Y ((LCD_HEIGHT - BMPHEIGHT_rockboxlogo) / 2)
+#define VER_Y (LOGO_Y + BMPHEIGHT_rockboxlogo + 3 * font_h)
+#else
+#define LOGO_Y 10
+#define VER_Y (LCD_HEIGHT-font_h)
+#endif
+    lcd_bmp(&bm_rockboxlogo, (LCD_WIDTH - BMPWIDTH_rockboxlogo) / 2, LOGO_Y);
 #if defined(BOOT_LOGO_NOTE) && defined(HAVE_LCD_COLOR)
     /* the target's note under the logo, in red (yp3.h: an unofficial
      * port) */
@@ -289,14 +298,16 @@ int show_logo_boot( void )
     unsigned fg = lcd_get_foreground();
     font_getstringsize(BOOT_LOGO_NOTE, &note_w, NULL, FONT_SYSFIXED);
     lcd_set_foreground(LCD_RGBPACK(230, 50, 40));
-    lcd_putsxy((LCD_WIDTH - note_w) / 2, 10 + BMPHEIGHT_rockboxlogo + font_h,
+    lcd_putsxy((LCD_WIDTH - note_w) / 2, LOGO_Y + BMPHEIGHT_rockboxlogo + font_h,
                BOOT_LOGO_NOTE);
     lcd_set_foreground(fg);
 #endif
     if (ver_w > LCD_WIDTH)
-        lcd_putsxy(0, LCD_HEIGHT-font_h, rbversion);
+        lcd_putsxy(0, VER_Y, rbversion);
     else
-        lcd_putsxy((LCD_WIDTH/2) - (ver_w/2), LCD_HEIGHT-font_h, version);
+        lcd_putsxy((LCD_WIDTH/2) - (ver_w/2), VER_Y, version);
+#undef LOGO_Y
+#undef VER_Y
 #endif
     lcd_setfont(FONT_UI);
     lcd_update();

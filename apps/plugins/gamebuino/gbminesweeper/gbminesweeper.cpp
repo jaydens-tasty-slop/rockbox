@@ -7,10 +7,11 @@ static const char *const help[] = {
     "Uncover every square that hides no mine; a number tells how many mines "
     "touch the square. Flag the mines (you have as many flags as there are "
     "mines). 999 seconds, three levels (30, 50 or 70 mines).", "",
-    "Hold the player turned clockwise: the arrows follow the screen. SELECT "
-    "(A) uncovers a square and confirms; SELECT+DOWN (B) places or removes a "
-    "flag and goes back; SELECT+LEFT (MENU) shows mines left and time.", "",
-    "Hold SELECT+UP for 0.5 s for this pause menu.",
+    GB_HELP_TURNED GB_HELP("the arrows follow the screen. SELECT (A)", "A")
+    " uncovers a square and confirms; " GB_HELP("SELECT+DOWN (B)", "B")
+    " places or removes a flag and goes back; "
+    GB_HELP("SELECT+LEFT (MENU)", "Select") " shows mines left and time.", "",
+    GB_HELP_MENU,
     NULL
 };
 
@@ -18,8 +19,7 @@ static const char *const credits[] = {
     "Minesweeper", "",
     "Game by Steph (Stephane Calderoni), gamebuino.m1cr0lab.com.",
     "github.com/m1cr0lab-gamebuino/Minesweeper",
-    "License: MIT (c) 2025 Stephane Calderoni; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/gbminesweeper/.",
+    "License: MIT (c) 2025 Stephane Calderoni.",
     NULL
 };
 

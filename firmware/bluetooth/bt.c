@@ -47,31 +47,89 @@ static volatile uint8_t cur_status = BT_STATUS_OFF;
  * of RING_WRAP means "continue at 0". head == tail is empty, and the writer
  * never lets head catch up with tail. Written by the driver's receive
  * callback (any context), read by the thread. */
+#ifdef HAVE_BT_FILES
+#define rx_base     bt->rx_buf      /* rx_ring, or lent (bt_rx_ring()) */
+#define rx_room     bt->rx_size
+#else
+#define rx_base     bt->rx_ring
+#define rx_room     BT_RX_RING
+#endif
+
 static bool ring_put(const uint8_t *p, size_t len)
 {
     size_t need = RING_ENTRY(len);
-    unsigned h = bt->rx_head, t = bt->rx_tail;
+    size_t h = bt->rx_head, t = bt->rx_tail;
 
     if (h >= t) {
-        size_t room = BT_RX_RING - h;
+        size_t room = rx_room - h;
         if (need > room || (need == room && t == 0)) {
             if (need >= t)
                 return false;
-            put_le16(bt->rx_ring + h, RING_WRAP);
+            put_le16(rx_base + h, RING_WRAP);
             h = 0;
         }
     } else if (need >= t - h) {
         return false;
     }
-    put_le16(bt->rx_ring + h, len);
-    memcpy(bt->rx_ring + h + RING_HDR, p, len);
+    put_le16(rx_base + h, len);
+    memcpy(rx_base + h + RING_HDR, p, len);
     h += need;
-    if (h == BT_RX_RING)
+    if (h == rx_room)
         h = 0;
     __asm__ volatile ("" ::: "memory");     /* entry written, then head */
     bt->rx_head = h;
     return true;
 }
+
+#ifdef HAVE_BT_FILES
+/* Move the RX ring to buf (size bytes, 2-byte aligned), or back to rx_ring
+ * (buf NULL). The entries waiting move along, but for ACL data that does
+ * not fit: obex.c lends and takes back its buffer when no more than the
+ * ring at rest holds is on its way, unless the sender breaks the rules. */
+void bt_rx_ring(uint8_t *buf, size_t size)
+{
+    if (!buf) {
+        buf = bt->rx_ring;
+        size = BT_RX_RING;
+    }
+    int irq = disable_irq_save();
+    size_t t = bt->rx_tail, h = bt->rx_head, n = 0;
+    while (t != h) {
+        size_t len = get_le16(bt->rx_buf + t);
+        if (len == RING_WRAP) {
+            t = 0;
+            continue;
+        }
+        size_t e = BT_RX_ENTRY(len);
+        bool acl = bt->rx_buf[t + RING_HDR] == BT_H4_ACL;
+        if (n + e + (acl ? BT_RX_EVENT_ROOM : 0) < size) {
+            memcpy(buf + n, bt->rx_buf + t, e);
+            n += e;
+        } else {
+            logf("bt: rx ring moved, %u bytes dropped", (unsigned)len);
+        }
+        t += e;
+        if (t == bt->rx_size)
+            t = 0;
+    }
+    bt->rx_buf = buf;
+    bt->rx_size = size;
+    bt->rx_tail = 0;
+    bt->rx_head = n;
+    restore_irq(irq);
+}
+
+/* ACL data leaves room for events, which carry the link's state, while the
+ * thread is busy with a file */
+static bool ring_low(const uint8_t *p, size_t len)
+{
+    size_t h = bt->rx_head, t = bt->rx_tail;
+    return p[0] == BT_H4_ACL && (h >= t ? bt->rx_size - h + t : t - h) <
+                                BT_RX_ENTRY(len) + BT_RX_EVENT_ROOM;
+}
+#else
+#define ring_low(p, len)    false
+#endif
 
 /* The driver's receive callback (any context): flow control at once,
  * events and ACL data to the ring for the thread. A packet bigger than
@@ -80,13 +138,13 @@ static void bt_recv(const void *pkt, size_t len)
 {
     const uint8_t *p = pkt;
 
-    if (!bt || len < 3 || len > BT_RX_RING / 2)
+    if (!bt || len < 3 || len > BT_RX_PKT_MAX)
         return;
     if (hci_rx_flow(p, len))
         return;
     if (p[0] != BT_H4_EVT && p[0] != BT_H4_ACL)
         return;
-    if (!ring_put(p, len))
+    if (ring_low(p, len) || !ring_put(p, len))
         logf("bt: rx ring full, %u bytes dropped", (unsigned)len);
     if (!bt->rx_posted) {
         bt->rx_posted = true;
@@ -99,19 +157,19 @@ static void rx_drain(void)
 {
     bt->rx_posted = false;
     while (bt->rx_tail != bt->rx_head) {
-        unsigned t = bt->rx_tail;
-        size_t len = get_le16(bt->rx_ring + t);
+        size_t t = bt->rx_tail;
+        size_t len = get_le16(rx_base + t);
         if (len == RING_WRAP) {
             bt->rx_tail = 0;
             continue;
         }
-        const uint8_t *p = bt->rx_ring + t + RING_HDR;
+        const uint8_t *p = rx_base + t + RING_HDR;
         if (p[0] == BT_H4_EVT)
             hci_event(p + H4_HDR, len - H4_HDR);
         else
             hci_acl(p + H4_HDR, len - H4_HDR);
         t += RING_ENTRY(len);
-        bt->rx_tail = t == BT_RX_RING ? 0 : t;
+        bt->rx_tail = t == rx_room ? 0 : t;
     }
 }
 
@@ -179,6 +237,34 @@ static void run_timers(void)
 #ifdef HAVE_BLUETOOTH_HID
         case T_HID:
             hid_timer();
+            break;
+#endif
+#ifdef HAVE_BT_FILES
+        case T_OBEX:
+            obex_timer();
+            break;
+        case T_DISCOVER:
+            hci_discoverable(0);
+            break;
+#endif
+#ifdef HAVE_BT_TRANSFER
+        case T_ERTM:
+            ertm_timer();
+            break;
+#endif
+#ifdef HAVE_BT_SEND
+        case T_PUSH:
+            push_timer();
+            break;
+#endif
+#ifdef HAVE_BT_LINK
+        case T_LINK:
+            link_timer();
+            break;
+#endif
+#ifdef HAVE_BT_REMOTE
+        case T_REMOTE:
+            remote_timer();
             break;
 #endif
         }
@@ -347,6 +433,19 @@ void bt_key_used(const bt_addr_t *addr)
     }
 }
 
+#ifdef HAVE_BT_TRANSFER
+/* Set or clear BT_KEY_SENDER or BT_KEY_TRUSTED; a new key has neither */
+void bt_key_mark(const bt_addr_t *addr, uint8_t mark, bool on)
+{
+    struct bt_key *k = bt_key_find(addr);
+    if (k && !(k->type & mark) == on) {
+        k->type ^= mark;
+        bt->keys_dirty = true;
+        keys_save();
+    }
+}
+#endif
+
 void bt_key_forget(const bt_addr_t *addr)
 {
     struct bt_key *k = bt_key_find(addr);
@@ -426,6 +525,12 @@ static bool handle_usb(const struct queue_event *ev)
 {
     if (ev->id == SYS_USB_CONNECTED) {
         bt->usb = true;
+#ifdef HAVE_BT_FILES
+        obex_file_stop();
+#endif
+#ifdef HAVE_BT_SEND
+        push_stop(false);
+#endif
         usb_acknowledge(SYS_USB_CONNECTED_ACK, ev->data);
     } else if (ev->id == SYS_USB_DISCONNECTED) {
         bt->usb = false;
@@ -463,6 +568,9 @@ static void wait_while(bool (*busy)(void), long ticks)
 /* Close the stream and the link so the headset knows, then power down */
 static void shutdown(void)
 {
+#ifdef HAVE_BT_SEND
+    push_stop(true);
+#endif
     if (bt->up) {
         if (avdtp_close())
             wait_while(stream_open, CLOSE_TIMEOUT);
@@ -471,6 +579,9 @@ static void shutdown(void)
         l2cap_link_down();
     }
     bt->up = false;
+#ifdef HAVE_BT_FILES
+    obex_shutdown();                /* a file cut short goes */
+#endif
     bt_update_status();
     bt_drv_close();
     cal_release();
@@ -495,21 +606,44 @@ static void bt_thread(void)
         queue_wait_w_tmo(&bt->queue, &ev, next_timeout());
         if (ev.id == BT_MSG_OFF)
             break;
+#ifdef HAVE_BT_FILES
+        if (ev.id == SYS_POWEROFF || ev.id == SYS_REBOOT)
+            obex_file_stop();       /* not left half written */
+#endif
+#ifdef HAVE_BT_SEND
+        if (ev.id == SYS_POWEROFF || ev.id == SYS_REBOOT)
+            push_stop(true);
+#endif
+#ifdef HAVE_BT_LINK
+        if (ev.id == BT_MSG_LINK_CLOSE) {   /* even during a restart */
+            link_message(ev.id);
+            if (link_mine())
+                wait_while(link_up, DISCONNECT_TIMEOUT);
+            semaphore_release(&bt->dl.closed);
+        } else
+#endif
+#ifdef HAVE_BT_REMOTE
+        if (ev.id == BT_MSG_REMOTE_CLOSE) {
+            remote_message(ev.id);
+            if (remote_mine())
+                wait_while(link_up, DISCONNECT_TIMEOUT);
+            semaphore_release(&bt->remote.closed);
+        } else
+#endif
         if (!handle_usb(&ev) && bt->up) {
             switch (ev.id) {
             case BT_MSG_SCAN:
                 hci_scan(ev.data);
                 break;
             case BT_MSG_CONNECT:
-                hci_connect(&bt->connect_addr);
+                hci_user_connect(&bt->connect_addr);
                 break;
             case BT_MSG_DISCONNECT:
-                bt->connect_pending = false;
-                hci_disconnect();
+                hci_user_disconnect();
                 break;
             case BT_MSG_FORGET:
                 if (!memcmp(&bt->link.addr, &bt->forget_addr, sizeof(bt_addr_t)))
-                    hci_disconnect();
+                    hci_user_disconnect();
                 if (!memcmp(&bt->lost_addr, &bt->forget_addr, sizeof(bt_addr_t)))
                     bt->repages = REPAGE_STOP;  /* page it no more */
                 bt_key_forget(&bt->forget_addr);
@@ -517,14 +651,44 @@ static void bt_thread(void)
             case BT_MSG_STREAM:
                 avdtp_stream_want(ev.data);
                 break;
+#ifdef HAVE_BT_FILES
+            case BT_MSG_DISCOVERABLE:
+                hci_discoverable(ev.data);
+                break;
+#endif
             case BT_MSG_VOLUME:
                 avrcp_volume();
                 break;
+#ifdef HAVE_BT_LINK
+            case BT_MSG_LINK_OPEN:
+            case BT_MSG_LINK_CALL:
+            case BT_MSG_LINK_HANG_UP:
+            case BT_MSG_LINK_KICK:
+                link_message(ev.id);
+                break;
+#endif
+#ifdef HAVE_BT_REMOTE
+            case BT_MSG_REMOTE_OPEN:
+            case BT_MSG_REMOTE_CALL:
+            case BT_MSG_REMOTE_KICK:
+                remote_message(ev.id);
+                break;
+#endif
             }
         }
         rx_drain();
         if (bt->up)
             run_timers();
+#ifdef HAVE_BT_FILES
+        obex_run();     /* BT_MSG_FILE, requests received, a connection gone
+                         * (with the controller restarting, too) or timed out */
+#endif
+#ifdef HAVE_BT_TRANSFER
+        ertm_run();
+#endif
+#ifdef HAVE_BT_SEND
+        push_run();
+#endif
         bt_update_status();
     }
     shutdown();
@@ -562,15 +726,23 @@ bool bt_power(bool on)
         return true;
 
     int h = core_alloc_top(sizeof *bt);     /* pinned while on */
-    if (h <= 0)
+    if (h <= 0) {
+        logf("bt: no memory, %u bytes", (unsigned)sizeof *bt);
         return false;
+    }
     if (!bt_sbc_reserve()) {
+        logf("bt: no memory for the encoder");
         core_free(h);
         return false;
     }
     core_pin(h);
     struct bt_state *s = core_get_data(h);
     memset(s, 0, sizeof *s);
+#ifdef HAVE_BT_FILES
+    s->rx_buf = s->rx_ring;
+    s->rx_size = BT_RX_RING;
+    s->obex.fd = -1;
+#endif
     queue_init(&s->queue, true);
     semaphore_init(&s->ready, 1, 0);
     semaphore_init(&s->credit, 1, 0);
@@ -580,6 +752,7 @@ bool bt_power(bool on)
                               "bluetooth" IF_PRIO(, PRIORITY_SYSTEM)
                               IF_COP(, CPU));
     if (!s->thread) {
+        logf("bt: no free thread");
         queue_delete(&s->queue);
         bt = NULL;
         bt_sbc_release();
@@ -588,11 +761,22 @@ bool bt_power(bool on)
     }
     semaphore_wait(&s->ready, POWER_ON_TIMEOUT);
     if (!s->up) {
+        logf("bt: the controller didn't start");
         power_off();
         return false;
     }
     return true;
 }
+
+#ifdef HAVE_BT_FILES
+bool bt_discoverable(int seconds)
+{
+    if (!bt || !bt->up)
+        return false;
+    queue_post(&bt->queue, BT_MSG_DISCOVERABLE, MAX(seconds, 0));
+    return true;
+}
+#endif
 
 bool bt_scan(bool start)
 {
@@ -650,16 +834,35 @@ bool bt_pairing_code(char *buf)
     return true;
 }
 
-int bt_paired_devices(struct bt_device *devs, int max)
+/* Paired devices whose keys have this BT_KEY_HOST bit */
+static int paired(struct bt_device *devs, int max, uint8_t host)
 {
     int n = 0;
-    for (; bt && n < bt->nkeys && n < max; n++) {
-        devs[n].addr = bt->keys[n].addr;
-        devs[n].cod = bt->keys[n].cod;
-        strcpy(devs[n].name, bt->keys[n].name);
+    for (int i = 0; bt && i < bt->nkeys && n < max; i++) {
+        const struct bt_key *k = &bt->keys[i];
+        if ((k->type & BT_KEY_HOST) != host)
+            continue;
+        devs[n].addr = k->addr;
+        devs[n].cod = k->cod;
+#ifdef HAVE_BT_TRANSFER
+        devs[n].sender = k->type & BT_KEY_SENDER;
+#endif
+        strcpy(devs[n++].name, k->name);
     }
     return n;
 }
+
+int bt_paired_devices(struct bt_device *devs, int max)
+{
+    return paired(devs, max, 0);
+}
+
+#ifdef HAVE_BT_REMOTE
+int bt_remote_hosts(struct bt_device *devs, int max)
+{
+    return paired(devs, max, BT_KEY_HOST);
+}
+#endif
 
 bool bt_forget(const bt_addr_t *addr)
 {

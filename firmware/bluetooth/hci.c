@@ -46,6 +46,7 @@
 #define OP_WRITE_COD            0x0c24
 #define OP_WRITE_SUPERVISION    0x0c37  /* Write_Link_Supervision_Timeout */
 #define OP_WRITE_INQUIRY_MODE   0x0c45
+#define OP_WRITE_EIR            0x0c52
 #define OP_WRITE_SSP_MODE       0x0c56
 /* Informational */
 #define OP_READ_BUFFER_SIZE     0x1005
@@ -100,14 +101,19 @@
 #define PIN_LEN         16              /* PIN_Code parameter */
 #define EIR_NAME_SHORT  0x08            /* EIR data types */
 #define EIR_NAME_FULL   0x09
+#define EIR_UUID16      0x03            /* complete list */
+#define EIR_UUID128     0x07            /* complete list */
+#define UUID128_LEN     16
+#define EIR_LEN         240
 
 /* Parameter values */
 #define SCAN_ENABLE_NONE        0x00
 #define SCAN_ENABLE_PAGE        0x02    /* page scan only: not discoverable */
+#define SCAN_ENABLE_BOTH        0x03    /* discoverable too */
 #define SSP_MODE_ON             0x01
 #define INQUIRY_MODE_EIR        0x02    /* EIR results: names without paging */
 #define PAGE_TIMEOUT            0x2000  /* x 0.625 ms: 5.12 s */
-#define SUPERVISION_TIMEOUT     0x1f40  /* x 0.625 ms: 5 s (stock's; default 20 s) */
+#define SUPERVISION_TIMEOUT     0x1f40  /* x 0.625 ms: 5 s (default 20 s) */
 #define LINK_POLICY             0x0005  /* role switch, sniff mode */
 #define ACL_PACKET_TYPES        0xcc18  /* DM1 DH1 DM3 DH3 DM5 DH5 */
 #define PSRM_MASK               0x03    /* page scan repetition mode */
@@ -124,6 +130,7 @@
 #define IO_CAP_DISPLAY          0x00    /* DisplayOnly */
 #define IO_CAP_NO_IO            0x03    /* NoInputNoOutput */
 #define OOB_NONE                0x00
+#define AUTH_NO_BONDING         0x00    /* Just Works, for this link only */
 #define AUTH_GENERAL_BONDING    0x04    /* no MITM protection: Just Works */
 #define AUTH_MITM_BONDING       0x05    /* with MITM: a keyboard's passkey */
 #define LEGACY_PIN              "0000"
@@ -139,7 +146,6 @@
 #define SEC_TIMEOUT     (30 * HZ)       /* authentication + encryption */
 #define SEC_RETRY       (HZ / 2)        /* after a collision */
 #define REPAGE_DELAY    (5 * HZ)        /* audio link lost: page it again */
-#define REPAGE_PERIOD   (15 * HZ)       /* ...this often */
 #define PAGE_RETRIES    3               /* a failed page: tries again */
 #define CLOSE_WAIT      (30 * HZ)       /* a Disconnect completes by then:
                                          * supervision timeouts are 5-20 s */
@@ -150,6 +156,8 @@
 #define LOCAL_NAME      "Rockbox " MODEL_NAME
 #endif
 #define LOCAL_COD       0x20041c    /* audio service; A/V, portable audio */
+#define REMOTE_COD      0x0005c0    /* peripheral: keyboard and mouse */
+#define UUID_HID        0x1124
 
 /* Driver context: credits come back without waiting for the thread.
  * p is the H4 packet: [BT_H4_EVT][code][parameter length][parameters].
@@ -168,8 +176,28 @@ bool hci_rx_flow(const uint8_t *p, size_t len)
         int irq = disable_irq_save();
         unsigned c = bt->acl_credits + add;
         bt->acl_credits = MIN(c, bt->acl_total);
+        if (add)
+            bt->link.waited = 0;
         restore_irq(irq);
         semaphore_release(&bt->credit);
+#ifdef HAVE_BT_LINK
+        if (bt->dl.waiting) {
+            bt->dl.waiting = false;
+            queue_post(&bt->queue, BT_MSG_LINK_KICK, 0);
+        }
+#endif
+#ifdef HAVE_BT_REMOTE
+        if (bt->remote.waiting) {
+            bt->remote.waiting = false;
+            queue_post(&bt->queue, BT_MSG_REMOTE_KICK, 0);
+        }
+#endif
+#ifdef HAVE_BT_SEND
+        if (bt->push.waiting) {
+            bt->push.waiting = false;
+            queue_post(&bt->queue, BT_MSG_PUSH, 0);
+        }
+#endif
         return true;
     }
     case EV_CMD_COMPLETE:           /* Num_HCI_Command_Packets first */
@@ -309,7 +337,10 @@ static bool acl_out(uint8_t *buf, uint16_t cid, size_t len, unsigned keep)
 
 /* The media path (tick task) sends only if credits are free now, leaving
  * one for signalling when the controller has more than two; the thread
- * waits a while for credits (or for room in the driver). */
+ * waits a while for credits (or for room in the driver), but not as long
+ * again for each PDU while the remote takes none: once for a packet of its
+ * own, whose answer may be the first after a silence, but at most every 2 s,
+ * or one that only asks would hold up the thread. */
 bool acl_send(uint8_t *buf, uint16_t cid, size_t len, bool media)
 {
     if (bt->link.state != LINK_UP)
@@ -317,12 +348,17 @@ bool acl_send(uint8_t *buf, uint16_t cid, size_t len, bool media)
     if (media)
         return acl_out(buf, cid, len, bt->acl_total > 2);
 
-    for (int tries = 0; tries < ACL_TRIES; tries++) {
+    for (int tries = 0; ; tries++) {
         tx_claim();
         bool ok = acl_out(buf, cid, len, 0);
         bt->tx_busy = false;
-        if (ok)
+        if (ok) {
+            bt->link.waited = 0;
             return true;
+        }
+        if (tries >= ACL_TRIES || bt->link.waited >= ACL_TRIES)
+            break;
+        bt->link.waited++;
         semaphore_wait(&bt->credit, ACL_CREDIT_WAIT);
         if (bt->link.state != LINK_UP)
             break;
@@ -343,6 +379,11 @@ void hci_acl(const uint8_t *p, size_t len)
     p += ACL_HDR;
     if (n > len - ACL_HDR)
         return;
+    if (bt->link.waited >= ACL_TRIES &&     /* it is there: see acl_send() */
+        !TIME_BEFORE(current_tick, bt->link.next_wait)) {
+        bt->link.waited = ACL_TRIES - 1;
+        bt->link.next_wait = current_tick + ACL_TRIES * ACL_CREDIT_WAIT;
+    }
     if (pb != ACL_PB_CONT) {
         bt->rx_pdu_len = 0;
         if (n < L2CAP_HDR)
@@ -371,9 +412,18 @@ void hci_acl(const uint8_t *p, size_t len)
 
 /* Page scan takes air time from the link (on the YP3, 140 ms audio gaps
  * every 0.6 s), and one link is all we take: connectable only without one */
+static uint8_t scan_mode(void)
+{
+#ifdef HAVE_BT_FILES
+    if (bt->discoverable)
+        return SCAN_ENABLE_BOTH;
+#endif
+    return link_open() || remote_open() ? SCAN_ENABLE_BOTH : SCAN_ENABLE_PAGE;
+}
+
 static void set_connectable(bool on)
 {
-    uint8_t p = on ? SCAN_ENABLE_PAGE : SCAN_ENABLE_NONE;
+    uint8_t p = on ? scan_mode() : SCAN_ENABLE_NONE;
     hci_cmd(OP_WRITE_SCAN_ENABLE, &p, 1);
 #ifdef BT_SCAN_REWRITE
     bt_timer(T_RESCAN, on ? BT_SCAN_REWRITE : 0);
@@ -385,9 +435,69 @@ static void set_connectable(bool on)
  * once it is up); a link that came up meanwhile stays the only one */
 void hci_rescan_timer(void)
 {
-    uint8_t p = SCAN_ENABLE_PAGE;
+    uint8_t p = scan_mode();
     if (bt->link.state == LINK_NONE)
         hci_cmd(OP_WRITE_SCAN_ENABLE, &p, 1);
+}
+#endif
+
+#ifdef HAVE_BT_FILES
+/* Discoverable for the given seconds while nothing is connected (a phone
+ * that searches finds us), then only connectable again; 0 ends it now */
+void hci_discoverable(int seconds)
+{
+    logf("bt: discoverable %d s", seconds);
+    bt->discoverable = seconds > 0;
+    bt_timer(T_DISCOVER, seconds * HZ);
+    if (bt->link.state == LINK_NONE)
+        set_connectable(true);
+}
+#endif
+
+#ifdef BT_ANNOUNCES
+#ifdef HAVE_BT_REMOTE
+static void write_cod(uint32_t cod)
+{
+    uint8_t p[3] = { cod & 0xff, cod >> 8 & 0xff, cod >> 16 };
+    hci_cmd(OP_WRITE_COD, p, sizeof p);
+}
+#endif
+
+/* While a player link or the remote is open, be found with its name and
+ * service in the inquiry response; or not any more */
+void hci_announce(void)
+{
+    uint8_t p[1 + EIR_LEN], *q = p + 1;     /* p[0]: no FEC */
+    memset(p, 0, sizeof p);
+    const char *name = NULL;
+#ifdef HAVE_BT_LINK
+    if (link_open()) {
+        *q++ = 1 + UUID128_LEN;
+        *q++ = EIR_UUID128;
+        memcpy(q, link_uuid(), UUID128_LEN);
+        q += UUID128_LEN;
+        name = bt->dl.name;
+    }
+#endif
+#ifdef HAVE_BT_REMOTE
+    if (remote_open()) {
+        *q++ = 1 + 2;
+        *q++ = EIR_UUID16;
+        put_le16(q, UUID_HID);
+        q += 2;
+        name = bt->remote.name;
+    }
+    write_cod(remote_open() ? REMOTE_COD : LOCAL_COD);
+#endif
+    if (name) {
+        size_t n = strlen(name);
+        *q++ = 1 + n;
+        *q++ = EIR_NAME_FULL;
+        memcpy(q, name, n);
+    }
+    hci_cmd(OP_WRITE_EIR, p, sizeof p);
+    if (bt->link.state == LINK_NONE)
+        set_connectable(true);
 }
 #endif
 
@@ -447,6 +557,10 @@ static void init_next(void)
     default:
         logf("bt: controller up, ACL %u x %u", bt->acl_total, bt->acl_mtu);
         bt_init_done(true);
+#ifdef BT_ANNOUNCES
+        if (link_open() || remote_open())   /* a restart forgot it */
+            hci_announce();
+#endif
         if (bt->connect_pending) {  /* waited for a link the restart dropped */
             bt->connect_pending = false;
             hci_connect(&bt->connect_addr);
@@ -510,6 +624,7 @@ static void link_init(const uint8_t *addr, uint8_t flags)
     memcpy(&l->addr, addr, BD_ADDR_LEN);
     l->state = LINK_PAGING;
     l->flags = flags;
+    l->next_wait = current_tick;
     const char *name = bt_name_of(&l->addr);
     if (name)
         strlcpy(l->name, name, sizeof l->name);
@@ -518,20 +633,55 @@ static void link_init(const uint8_t *addr, uint8_t flags)
     l->cod = f ? f->dev.cod : k ? k->cod : 0;
     if (k)
         l->flags |= LF_BONDED;
+#ifdef HAVE_BT_LINK
+    if (link_open())
+        link_start();
+#endif
+#ifdef HAVE_BT_REMOTE
+    if (remote_open())
+        remote_start();
+#endif
+#ifdef HAVE_BT_SEND
+    if (push_active()) {            /* nothing left of the headset's link */
+        bt->push.mine = true;
+        bt_timer(T_AVDTP, 0);
+        bt_timer(T_HFP, 0);
+#ifdef HAVE_BLUETOOTH_HID
+        bt_timer(T_HID, 0);
+#endif
+    }
+#endif
 }
 
 /* Forget the link: its channels, credits and timers */
 static void link_forget(void)
 {
+    /* first: closing the channels sends nothing on a link that is gone, least
+     * of all a Disconnect, which some controllers never answer */
+    bt->link.state = LINK_NONE;
     l2cap_link_down();
     int irq = disable_irq_save();
     bt->acl_credits = bt->acl_total;
     restore_irq(irq);
     bt->rx_pdu_len = 0;
-    bt->link.state = LINK_NONE;
     bt->code[0] = '\0';
     bt_timer(T_SEC, 0);
     bt_timer(T_RESTART, 0);
+#ifdef HAVE_BLUETOOTH_HID
+    bt_timer(T_HID, 0);             /* not for the next device */
+#endif
+#ifdef HAVE_BT_LINK
+    if (link_mine())
+        link_gone();
+#endif
+#ifdef HAVE_BT_REMOTE
+    if (remote_mine())
+        remote_gone();
+#endif
+#ifdef HAVE_BT_SEND
+    if (push_mine())
+        push_gone();
+#endif
 }
 
 /* The link is gone (or never came up): forget it, become connectable
@@ -561,6 +711,32 @@ static void link_lost(void)
     }
 }
 
+/* The remote hung up. While a lost device is paged again, one that does so
+ * before the link is encrypted is still starting (a laptop's adapter just
+ * back did, 4 s in): it is paged PAGE_RETRIES times more. Later than that it
+ * is meant, and we do not page it. */
+static void hung_up(void)
+{
+    struct bt_link *l = &bt->link;
+    if (!bt->repages || !(l->flags & LF_OUTGOING) || (l->flags & LF_ENCRYPT) ||
+        memcmp(&l->addr, &bt->lost_addr, BD_ADDR_LEN))
+        return;
+    bt->repages = MAX(bt->repages, REPAGE_STOP - PAGE_RETRIES);
+    bt_timer(T_REPAGE, REPAGE_DELAY);
+}
+
+/* The link ended for this reason; is it lost? */
+static bool link_ended(uint8_t reason)
+{
+    bool lost = reason == ERR_CONN_TIMEOUT || reason == ERR_LMP_TIMEOUT ||
+                (bt->link.flags & LF_SILENT);
+    if (lost)
+        link_lost();
+    else if (reason == ERR_USER_TERMINATED)
+        hung_up();
+    return lost;
+}
+
 /* A page failed; one to a device that the controller still has a link to
  * (ours forgotten) restarts it */
 static void page_failed(uint8_t status)
@@ -571,8 +747,10 @@ static void page_failed(uint8_t status)
      * is already paging it (one page timeout once left a headset
      * unconnected for 25 s) */
     bool retry = (l->flags & LF_OUTGOING) && status != ERR_CONN_EXISTS &&
-                 !bt->repages;
+                 !bt->repages && !link_mine() && !remote_mine() &&
+                 !push_active();
     bt_addr_t addr = l->addr;
+    retry = retry && !bt->connect_pending;      /* the user chose another */
     link_down();
     if (status == ERR_CONN_EXISTS)
         bt_timer(T_RESTART, 1);
@@ -581,6 +759,22 @@ static void page_failed(uint8_t status)
         bt->repages = REPAGE_STOP - PAGE_RETRIES;
         bt_timer(T_REPAGE, REPAGE_DELAY);
     }
+}
+
+/* The user connects to a device: that one counts now */
+void hci_user_connect(const bt_addr_t *a)
+{
+    bt->repages = 0;
+    bt_timer(T_REPAGE, 0);
+    hci_connect(a);
+}
+
+/* The user disconnects, also from one that is only being paged */
+void hci_user_disconnect(void)
+{
+    bt->connect_pending = false;
+    bt->repages = REPAGE_STOP;
+    hci_disconnect();
 }
 
 /* Page a device; a link to another device is closed first, and one that the
@@ -615,8 +809,8 @@ void hci_connect(const bt_addr_t *a)
     hci_cmd(OP_CREATE_CONN, p, sizeof p);
 }
 
-/* As central, drop a link that stopped answering after 5 s, as stock
- * does, not after the default 20 s (the stream stands still meanwhile).
+/* As central, drop a link that stopped answering after 5 s, not
+ * after the default 20 s: the stream stands still until the link is gone.
  * Only the central's setting counts. */
 static void set_supervision_timeout(void)
 {
@@ -690,10 +884,15 @@ void hci_secure(void)
 }
 
 /* Pairing asks the user nothing, so only a device that they connect to may
- * pair. The others that page us must have a key. */
+ * pair, and any while they wait for one. The others that page us must have
+ * a key. */
 static bool may_pair(void)
 {
-    return bt->link.flags & LF_OUTGOING;
+#ifdef HAVE_BT_FILES
+    if (bt->discoverable)
+        return true;
+#endif
+    return (bt->link.flags & LF_OUTGOING) || link_mine() || remote_mine();
 }
 
 /* Authentication or encryption failed: pair afresh, retry after a
@@ -714,6 +913,7 @@ static void sec_failed(uint8_t status)
         bt_timer(T_SEC, SEC_RETRY);     /* the peer is busy securing the link */
     } else {
         logf("bt: security failed: %02x", status);
+        link_ended(status);     /* it may be all that tells of the end */
         l2cap_link_secured(false);
     }
 }
@@ -721,7 +921,8 @@ static void sec_failed(uint8_t status)
 /* T_REPAGE: page the device whose link was lost while there is no link
  * or inquiry; any link that comes up ends it (EV_CONN_COMPLETE), even one
  * closed again before the next try, and EV_DISCONN_COMPLETE starts it
- * again if that device's next link is lost before its stream */
+ * again if that device's next link is lost before its stream, or hung up
+ * before its encryption */
 void hci_repage_timer(void)
 {
     if (bt->repages >= REPAGE_STOP)
@@ -756,6 +957,7 @@ void hci_sec_timer(void)
     if (bt->link.flags & LF_SEC_BUSY) {
         logf("bt: security timed out");
         bt->link.flags &= ~LF_SEC_BUSY;
+        link_ended(ERR_LMP_TIMEOUT);
         l2cap_link_secured(false);
     } else {
         hci_secure();
@@ -796,6 +998,15 @@ void hci_scan(bool start)
         GIAC_LAP & 0xff, (GIAC_LAP >> 8) & 0xff, GIAC_LAP >> 16,
         INQUIRY_LENGTH, 0
     };
+#ifdef HAVE_BT_LINK
+    static const uint8_t short_inquiry[5] = {
+        GIAC_LAP & 0xff, (GIAC_LAP >> 8) & 0xff, GIAC_LAP >> 16,
+        INQUIRY_LENGTH / 2, 0
+    };
+    const uint8_t *how = link_open() ? short_inquiry : inquiry;
+#else
+    const uint8_t *how = inquiry;
+#endif
     if (start) {
         if (bt->link.state == LINK_PAGING) {
             bt->scan = SCAN_IDLE;
@@ -803,7 +1014,7 @@ void hci_scan(bool start)
         }
         bt->nfound = 0;
         bt->scan = SCAN_INQUIRY;
-        hci_cmd(OP_INQUIRY, inquiry, sizeof inquiry);
+        hci_cmd(OP_INQUIRY, how, sizeof inquiry);
     } else if (bt->scan == SCAN_INQUIRY) {
         hci_cmd(OP_INQUIRY_CANCEL, NULL, 0);
         bt->scan = SCAN_IDLE;
@@ -839,6 +1050,19 @@ static void found_add(const uint8_t *addr, uint8_t psrm, const uint8_t *cod,
     }
 }
 
+#ifdef HAVE_BT_LINK
+/* Does the inquiry response name our service? */
+static bool eir_service(const uint8_t *eir, size_t len)
+{
+    for (size_t i = 0; i + 1 < len && eir[i]; i += eir[i] + 1)
+        if (eir[i + 1] == EIR_UUID128 && eir[i] == 1 + UUID128_LEN &&
+            i + 2 + UUID128_LEN <= len &&
+            !memcmp(eir + i + 2, link_uuid(), UUID128_LEN))
+            return true;
+    return false;
+}
+#endif
+
 /* The three inquiry result events; p and len cover the parameters */
 static void inquiry_result(uint8_t code, const uint8_t *p, size_t len)
 {
@@ -847,15 +1071,25 @@ static void inquiry_result(uint8_t code, const uint8_t *p, size_t len)
     if (code == EV_INQUIRY_RESULT_EXT) {
         /* one response: BD_ADDR, PSRM, reserved, CoD (3), clock offset
          * (2), RSSI, EIR */
-        if (len >= 15)
-            found_add(p, p[6], p + 8, get_le16(p + 11), p + 14, len - 15);
+        if (len < 15)
+            return;
+#ifdef HAVE_BT_LINK
+        if (link_open() && !eir_service(p + 14, len - 15))
+            return;
+#endif
+        found_add(p, p[6], p + 8, get_le16(p + 11), p + 14, len - 15);
+#ifdef HAVE_BT_LINK
+        struct bt_found *f = found_find(p);
+        if (f)
+            f->rssi = p[13];
+#endif
         return;
     }
     /* arrays per field: address, PSRM, reserved (1 or 2), CoD, clock
      * (and RSSI, or a second reserved byte above) */
     unsigned rsv = code == EV_INQUIRY_RESULT ? 2 : 1;
-    if (len < 1 + n * INQUIRY_RESP_LEN)
-        return;
+    if (link_open() || len < 1 + n * INQUIRY_RESP_LEN)
+        return;                 /* no service in these */
     for (unsigned i = 0; i < n; i++)
         found_add(p + 6 * i, p[6 * n + i], p + (7 + rsv) * n + 3 * i,
                   get_le16(p + (10 + rsv) * n + 2 * i), NULL, 0);
@@ -929,7 +1163,7 @@ void hci_event(const uint8_t *p, size_t len)
         break;
     case EV_INQUIRY_COMPLETE:
         if (bt->scan == SCAN_INQUIRY) {
-            bt->scan = SCAN_NAMES;
+            bt->scan = link_open() ? SCAN_IDLE : SCAN_NAMES;
             name_next();
         }
         break;
@@ -945,7 +1179,11 @@ void hci_event(const uint8_t *p, size_t len)
         if (len < 10)
             break;
         memcpy(buf, p, BD_ADDR_LEN);
-        if (p[9] == LINK_TYPE_ACL && l->state == LINK_NONE) {
+        /* with a player link open, only another player may call; between
+         * a headset's link and that of the file's receiver, none */
+        if (p[9] == LINK_TYPE_ACL && l->state == LINK_NONE &&
+            !push_active() && (!link_open() ||
+             (p[6] | p[7] << 8 | p[8] << 16) == LOCAL_COD)) {
             link_init(p, LF_PERIPHERAL);
             l->cod = p[6] | p[7] << 8 | p[8] << 16;
             buf[6] = ROLE_PERIPHERAL;
@@ -974,7 +1212,19 @@ void hci_event(const uint8_t *p, size_t len)
         logf("bt: connected, handle %u", l->handle);
         set_supervision_timeout();
         l2cap_link_up();
-        if (!l->name[0]) {
+#ifdef HAVE_BT_LINK
+        if (link_mine() && bt->dl.ended) {  /* hung up in the meantime */
+            hci_disconnect();
+            break;
+        }
+#endif
+#ifdef HAVE_BT_SEND
+        if (push_unwanted()) {
+            hci_disconnect();
+            break;
+        }
+#endif
+        if (!l->name[0] && !link_mine()) {
             struct bt_found *f = found_find(p + 3);
             name_request(&l->addr, f ? f->psrm & PSRM_MASK : PSRM_DEFAULT,
                          f ? f->clock : 0);
@@ -986,9 +1236,13 @@ void hci_event(const uint8_t *p, size_t len)
         if (len >= 4 && !p[0] && l->state >= LINK_UP &&
             (get_le16(p + 1) & HANDLE_MASK) == l->handle) {
             logf("bt: disconnected: %02x", p[3]);
-            if (p[3] == ERR_CONN_TIMEOUT || p[3] == ERR_LMP_TIMEOUT ||
-                (l->flags & LF_SILENT))
-                link_lost();
+#ifdef HAVE_BT_LINK
+            bool lost = link_ended(p[3]);
+            if (link_mine())
+                link_closed_by(lost);
+#else
+            link_ended(p[3]);
+#endif
             link_down();
         }
         break;
@@ -1011,7 +1265,8 @@ void hci_event(const uint8_t *p, size_t len)
         } else if (p[3]) {
             l->flags = (l->flags & ~LF_SEC_BUSY) | LF_AUTH | LF_ENCRYPT;
             bt_timer(T_SEC, 0);
-            bt_key_used(&l->addr);
+            if (!push_mine())   /* the headset stays the last one used */
+                bt_key_used(&l->addr);
             l2cap_link_secured(true);
         } else {
             l->flags &= ~LF_ENCRYPT;
@@ -1031,8 +1286,12 @@ void hci_event(const uint8_t *p, size_t len)
     }
     case EV_LINK_KEY_NOTIFY:        /* BD_ADDR, key, key type */
         if (len >= BD_ADDR_LEN + LINK_KEY_LEN + 1) {
-            bt_key_store((const bt_addr_t *)p, p + BD_ADDR_LEN,
-                         p[BD_ADDR_LEN + LINK_KEY_LEN]);
+            if (!link_mine())       /* players pair for one link only */
+                bt_key_store((const bt_addr_t *)p, p + BD_ADDR_LEN,
+                             p[BD_ADDR_LEN + LINK_KEY_LEN] |
+                             (remote_mine() ? BT_KEY_HOST : 0) |
+                             (push_mine() ? BT_KEY_SENDER : 0) |
+                             (l->flags & LF_OUTGOING ? BT_KEY_TRUSTED : 0));
             if (!memcmp(&l->addr, p, BD_ADDR_LEN))     /* paired on it */
                 l->flags = (l->flags | LF_AUTH) & ~LF_BONDED;
         }
@@ -1063,7 +1322,8 @@ void hci_event(const uint8_t *p, size_t len)
         }
         buf[6] = kbd ? IO_CAP_DISPLAY : IO_CAP_NO_IO;
         buf[7] = OOB_NONE;
-        buf[8] = kbd ? AUTH_MITM_BONDING : AUTH_GENERAL_BONDING;
+        buf[8] = kbd ? AUTH_MITM_BONDING :
+                 link_mine() ? AUTH_NO_BONDING : AUTH_GENERAL_BONDING;
         hci_cmd(OP_IO_CAP_REPLY, buf, 9);
         break;
     }

@@ -1,0 +1,1629 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Spanish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: NOTES_NAME
+  desc: the app: title of its first screen and of its menu. Short.
+  user: core
+  <source>
+    *: "Notes"
+  </source>
+  <dest>
+    *: "Notas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTE
+  desc: title of the menu of the open note. Short.
+  user: core
+  <source>
+    *: "Note"
+  </source>
+  <dest>
+    *: "Nota"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HELP
+  desc: help; | starts a new paragraph. "Notes" after "folder" is the folder's name; "- [ ]", "- [x]", "# Shop" and ".shopper" are file formats and stay.
+  user: core
+  <source>
+    *: "Select ticks an item or changes a text. Right has more: change, move, delete.|Hold Select for the menu. It can take back the last change.|The keyboard comes again for the next item until you leave it empty.|Notes are text files in the folder Notes. On a computer, write an item as '- [ ] milk', a ticked one as '- [x] milk' and a heading as '# Shop'.|Shopping lists (.shopper) open here too: what isn't to buy is ticked.|All is saved as you go."
+    touchscreen: "Tap an item to tick it. Hold it, or tap the lines at its right, to change it. Drag it by those lines to move it.|Tap a text to change it.|The arrow at the top right takes back the last change.|The keyboard comes again for the next item until you leave it empty.|Notes are text files in the folder Notes. On a computer, write an item as '- [ ] milk', a ticked one as '- [x] milk' and a heading as '# Shop'.|Shopping lists (.shopper) open here too: what isn't to buy is ticked.|All is saved as you go."
+  </source>
+  <dest>
+    *: "Selección marca un elemento o cambia un texto. Derecha ofrece más: cambiar, mover, borrar.|Mantén Selección para el menú. Desde él puedes deshacer el último cambio.|El teclado vuelve para el siguiente elemento hasta que lo dejes vacío.|Las notas son archivos de texto en la carpeta Notes. En un ordenador, escribe un elemento como '- [ ] milk', uno marcado como '- [x] milk' y un encabezado como '# Shop'.|Las listas de la compra (.shopper) también se abren aquí: lo que no hay que comprar está marcado.|Todo se guarda sobre la marcha."
+    touchscreen: "Toca un elemento para marcarlo. Mantenlo pulsado, o toca las rayas de su derecha, para cambiarlo. Arrástralo por esas rayas para moverlo.|Toca un texto para cambiarlo.|La flecha de arriba a la derecha deshace el último cambio.|El teclado vuelve para el siguiente elemento hasta que lo dejes vacío.|Las notas son archivos de texto en la carpeta Notes. En un ordenador, escribe un elemento como '- [ ] milk', uno marcado como '- [x] milk' y un encabezado como '# Shop'.|Las listas de la compra (.shopper) también se abren aquí: lo que no hay que comprar está marcado.|Todo se guarda sobre la marcha."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NEW_NOTE
+  desc: menu entry, title of the choice, and the last row of the list. One line.
+  user: core
+  <source>
+    *: "New note"
+  </source>
+  <dest>
+    *: "Nueva nota"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETED_NOTES
+  desc: menu entry and title of the screen with deleted notes. Short.
+  user: core
+  <source>
+    *: "Deleted notes"
+  </source>
+  <dest>
+    *: "Borradas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CHECKLIST
+  desc: kind of a new note: items to tick. One line.
+  user: core
+  <source>
+    *: "Checklist"
+  </source>
+  <dest>
+    *: "Lista de tareas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TEXT
+  desc: kind of a new note: plain text. One line.
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Texto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FIRST_TITLE
+  desc: shown briefly before the keyboard opens for a new note's title. One line.
+  user: core
+  <source>
+    *: "First its title"
+  </source>
+  <dest>
+    *: "Primero el título"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_NOTE_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete this note?"
+  </source>
+  <dest>
+    *: "¿Borrar esta nota?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_IN_DELETED
+  desc: short message after a note was deleted: it is in the folder of deleted notes. One line.
+  user: core
+  <source>
+    *: "In the Deleted folder"
+  </source>
+  <dest>
+    *: "Movida a Borradas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_MOVED
+  desc: short message: the file couldn't be moved. One line.
+  user: core
+  <source>
+    *: "It can't be moved"
+  </source>
+  <dest>
+    *: "No se puede mover"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PIN
+  desc: menu entry for a note in the list: keep it first. One line.
+  user: core
+  <source>
+    *: "Pin to the top"
+  </source>
+  <dest>
+    *: "Fijar arriba"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNPIN
+  desc: menu entry: undo the pinning. One line.
+  user: core
+  <source>
+    *: "Unpin"
+  </source>
+  <dest>
+    *: "No fijar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PIN_OR_UNPIN
+  desc: menu entry of the open note. One line.
+  user: core
+  <source>
+    *: "Pin or unpin"
+  </source>
+  <dest>
+    *: "Fijar o soltar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PINNED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Pinned to the top"
+  </source>
+  <dest>
+    *: "Fijada arriba"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNPINNED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "No longer pinned"
+  </source>
+  <dest>
+    *: "Ya no está fijada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BOOKMARK
+  desc: spoken only: the sign beside a pinned note
+  user: core
+  <source>
+    *: "Bookmark"
+  </source>
+  <dest>
+    *: "Marcador"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_NEW
+  desc: bottom row: what Select does: a new note. Very short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "Nueva"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_MORE
+  desc: bottom row: what the Right key does: more to choose from. Very short.
+  user: core
+  <source>
+    *: "More"
+  </source>
+  <dest>
+    *: "Más"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_TICK
+  desc: bottom row: what Select does: check the item off, or uncheck it. Very short.
+  user: core
+  <source>
+    *: "Tick"
+  </source>
+  <dest>
+    *: "Marcar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_CHOOSE
+  desc: bottom row: what Select does: choose the focused row. Very short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Elegir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_EMPTY
+  desc: bottom row and button: delete all the deleted notes for good. Very short.
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "Vaciar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NONE_YET
+  desc: on an empty screen, over how to add one. One line.
+  user: core
+  <source>
+    *: "No notes yet"
+  </source>
+  <dest>
+    *: "Aún no hay notas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HOW_TO_ADD
+  desc: under that; + is a button at the top. "Notes" is the folder's name.
+  user: core
+  <source>
+    *: "They are files in the folder Notes."
+    touchscreen: "Tap + for a checklist or a text. Notes are files in the folder Notes on the card."
+  </source>
+  <dest>
+    *: "Son archivos en la carpeta Notes."
+    touchscreen: "Toca + para una lista o un texto. Las notas son archivos en la carpeta Notes de la tarjeta."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTY_NOTE
+  desc: in the list, under the title of a note with nothing more in it. One line.
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "Vacía"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ALL_DONE
+  desc: every item is ticked: in the list, and beside the progress bar. Short.
+  user: core
+  <source>
+    *: "All done"
+  </source>
+  <dest>
+    *: "Todo hecho"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_ONE
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "Queda %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_TWO
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "Quedan %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_FEW
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "Quedan %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_MANY
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "Quedan %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_OTHER
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "Quedan %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TOO_MANY
+  desc: short message: the folder has more notes than the memory holds
+  user: core
+  <source>
+    *: "Too many notes to show all"
+  </source>
+  <dest>
+    *: "Demasiadas para verlas todas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_UNREADABLE
+  desc: short message: a note can't be read; the card's file system may be damaged
+  user: core
+  <source>
+    *: "It can't be read. A computer can repair the card"
+  </source>
+  <dest>
+    *: "Ilegible. Repara la tarjeta en un PC"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_UNREADABLE_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Can't be read: card fault?"
+  </source>
+  <dest>
+    *: "Ilegible: ¿falla la tarjeta?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNREADABLE
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "It can't be read"
+  </source>
+  <dest>
+    *: "No se puede leer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_SAVED
+  desc: short message and a line over the note: saving failed
+  user: core
+  <source>
+    *: "Not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Sin guardar. ¿Tarjeta llena?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_SAVED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Not saved: card full?"
+  </source>
+  <dest>
+    *: "¿Tarjeta llena?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVED_APART
+  desc: short message: something else had changed the file, so this went to a new one
+  user: core
+  <source>
+    *: "Its file has changed: saved as a new one"
+  </source>
+  <dest>
+    *: "El archivo cambió: se guardó otro"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVED_APART_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Saved as a new note"
+  </source>
+  <dest>
+    *: "Guardada como nueva"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TOO_BIG_HERE
+  desc: short message on trying to change a very large note. One line.
+  user: core
+  <source>
+    *: "Too big to change here"
+  </source>
+  <dest>
+    *: "Demasiado grande"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_PLAIN_TEXT
+  desc: short message and a line over the note. One line.
+  user: core
+  <source>
+    *: "Not plain text: read only"
+  </source>
+  <dest>
+    *: "No es texto: solo lectura"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NAME_TOO_LONG
+  desc: short message: the note can't be changed. One line.
+  user: core
+  <source>
+    *: "Its file's name is too long"
+  </source>
+  <dest>
+    *: "Nombre de archivo largo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_FAULT
+  desc: short message: the note can't be changed. One line.
+  user: core
+  <source>
+    *: "The card has a fault"
+  </source>
+  <dest>
+    *: "La tarjeta tiene un fallo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK_FIRST
+  desc: short message on trying to change a deleted note. One line.
+  user: core
+  <source>
+    *: "Put it back first"
+  </source>
+  <dest>
+    *: "Recupérala primero"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVE_AS_UTF8
+  desc: question: the file is in an old character set
+  user: core
+  <source>
+    *: "Old encoding. Save this note as UTF-8?"
+  </source>
+  <dest>
+    *: "Codificación antigua. ¿Guardar la nota como UTF-8?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BIG_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "Too big to change: read only"
+  </source>
+  <dest>
+    *: "Muy grande: solo lectura"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BIG_READ_ONLY_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Big: read only"
+  </source>
+  <dest>
+    *: "Grande: solo leer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LONG_NAME_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "Read only: long file name"
+  </source>
+  <dest>
+    *: "Solo leer: nombre largo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FAULT_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "The card has a fault: read only"
+  </source>
+  <dest>
+    *: "Fallo de tarjeta: solo leer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FAULT_READ_ONLY_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Card fault: read only"
+  </source>
+  <dest>
+    *: "Fallo: solo lectura"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETED_READ_ONLY
+  desc: line over a deleted note. One line.
+  user: core
+  <source>
+    *: "Deleted: read only"
+  </source>
+  <dest>
+    *: "Borrada: solo lectura"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_ITEMS
+  desc: button and menu entry: write new checklist items. One line.
+  user: core
+  <source>
+    *: "Add items"
+  </source>
+  <dest>
+    *: "Añadir elementos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_TEXT
+  desc: button and menu entry. One line.
+  user: core
+  <source>
+    *: "Add text"
+  </source>
+  <dest>
+    *: "Añadir texto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_HEADING
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Add a heading"
+  </source>
+  <dest>
+    *: "Añadir encabezado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTHING_HERE_YET
+  desc: on an open note with nothing in it. One line.
+  user: core
+  <source>
+    *: "Nothing here yet"
+  </source>
+  <dest>
+    *: "Aún no hay nada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEAVE_UNSAVED_ASK
+  desc: question on leaving a note that can't be saved
+  user: core
+  <source>
+    *: "It can't be saved. Leave and lose the changes?"
+  </source>
+  <dest>
+    *: "No se puede guardar. ¿Salir y perder los cambios?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FULL
+  desc: short message: no memory for more lines. One line.
+  user: core
+  <source>
+    *: "This note is full"
+  </source>
+  <dest>
+    *: "La nota está llena"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FULL_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "No room for more"
+  </source>
+  <dest>
+    *: "No cabe más"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADDING_ENDS
+  desc: shown once, before the keyboard opens for new items
+  user: core
+  <source>
+    *: "The keyboard comes again for more. Leave it empty to end."
+  </source>
+  <dest>
+    *: "El teclado volverá a salir. Déjalo vacío para terminar."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LINE_TOO_LONG
+  desc: short message: a line too long for the keyboard. One line.
+  user: core
+  <source>
+    *: "This line is too long to edit"
+  </source>
+  <dest>
+    *: "Línea muy larga para editar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LINE_TOO_LONG_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Too long to edit"
+  </source>
+  <dest>
+    *: "Muy larga para editar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ROW_DELETED
+  desc: short message after a line was deleted: how to get it back
+  user: core
+  <source>
+    *: "Deleted. Undo: menu"
+    touchscreen: "Deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "Borrado. Deshacer: menú"
+    touchscreen: "Borrado. La flecha lo deshace"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_ONE
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "%d borrado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_TWO
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "%d borrados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_FEW
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "%d borrados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_MANY
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "%d borrados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_OTHER
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "%d borrados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_ONE
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "%d borrado. Deshacer: menú"
+    touchscreen: "%d borrado. Flecha: deshacer"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_TWO
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "%d borrados. Deshacer: menú"
+    touchscreen: "%d borrados. Flecha: deshacer"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_FEW
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "%d borrados. Deshacer: menú"
+    touchscreen: "%d borrados. Flecha: deshacer"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_MANY
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "%d borrados. Deshacer: menú"
+    touchscreen: "%d borrados. Flecha: deshacer"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_OTHER
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "%d borrados. Deshacer: menú"
+    touchscreen: "%d borrados. Flecha: deshacer"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_BELOW
+  desc: menu entry for a line: write new lines under it. One line.
+  user: core
+  <source>
+    *: "Add below"
+  </source>
+  <dest>
+    *: "Añadir debajo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MAKE_TEXT
+  desc: menu entry: turn a checklist item into plain text. One line.
+  user: core
+  <source>
+    *: "Make it a text"
+  </source>
+  <dest>
+    *: "Convertir en texto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MAKE_ITEM
+  desc: menu entry: turn plain text into a checklist item. One line.
+  user: core
+  <source>
+    *: "Make it an item"
+  </source>
+  <dest>
+    *: "Convertir en elemento"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_JOIN_ABOVE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Join to the line above"
+  </source>
+  <dest>
+    *: "Unir a la de arriba"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TAKEN_BACK
+  desc: short message after Undo. One line.
+  user: core
+  <source>
+    *: "Taken back"
+  </source>
+  <dest>
+    *: "Deshecho"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DONE_AGAIN
+  desc: short message after Redo. One line.
+  user: core
+  <source>
+    *: "Done again"
+  </source>
+  <dest>
+    *: "Rehecho"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_ITEMS
+  desc: menu entry and title: what happens to checked-off items. One line.
+  user: core
+  <source>
+    *: "Ticked items"
+  </source>
+  <dest>
+    *: "Marcados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_SINK
+  desc: choice under NOTES_TICKED_ITEMS: they move to the end. One line.
+  user: core
+  <source>
+    *: "Sink to the end"
+  </source>
+  <dest>
+    *: "Bajan al final"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_STAY
+  desc: choice: they stay where they are. One line.
+  user: core
+  <source>
+    *: "Stay in place"
+  </source>
+  <dest>
+    *: "Se quedan en su sitio"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_HIDE
+  desc: choice: they are not shown. One line.
+  user: core
+  <source>
+    *: "Are hidden"
+  </source>
+  <dest>
+    *: "Se ocultan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_TICKED_ASK
+  desc: question before deleting all checked items of a shopping list
+  user: core
+  <source>
+    *: "Delete all that is ticked?"
+  </source>
+  <dest>
+    *: "¿Borrar todo lo marcado?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_FOUND
+  desc: short message: the searched words are not in the note. One line.
+  user: core
+  <source>
+    *: "Not found"
+  </source>
+  <dest>
+    *: "No encontrado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNDO
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Undo"
+  </source>
+  <dest>
+    *: "Deshacer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_REDO
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Redo"
+  </source>
+  <dest>
+    *: "Rehacer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNTICK_ALL
+  desc: menu entry: uncheck every item. One line.
+  user: core
+  <source>
+    *: "Untick all"
+  </source>
+  <dest>
+    *: "Desmarcar todo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_TICKED
+  desc: menu entry: delete the checked items. One line.
+  user: core
+  <source>
+    *: "Delete ticked"
+  </source>
+  <dest>
+    *: "Borrar marcados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICK_ALL
+  desc: menu entry: check every item. One line.
+  user: core
+  <source>
+    *: "Tick all"
+  </source>
+  <dest>
+    *: "Marcar todo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CATEGORIES
+  desc: menu entry for shopping lists: show or hide the category headings. One line.
+  user: core
+  <source>
+    *: "Categories on/off"
+  </source>
+  <dest>
+    *: "Categorías sí/no"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FIND
+  desc: menu entry: search in the note. One line.
+  user: core
+  <source>
+    *: "Find"
+  </source>
+  <dest>
+    *: "Buscar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CHANGE_TITLE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Change the title"
+  </source>
+  <dest>
+    *: "Cambiar el título"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_THE_NOTE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Delete the note"
+  </source>
+  <dest>
+    *: "Borrar la nota"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_UNSAVED_ASK
+  desc: question before deleting a note whose last changes can't be saved
+  user: core
+  <source>
+    *: "It can't be saved. Delete it without the last changes?"
+  </source>
+  <dest>
+    *: "No se puede guardar. ¿Borrar sin los últimos cambios?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_ONE
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d marcado, oculto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_TWO
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d marcados, ocultos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_FEW
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d marcados, ocultos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_MANY
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d marcados, ocultos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_OTHER
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d marcados, ocultos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDE_TICKED
+  desc: the same row while they are shown. One line.
+  user: core
+  <source>
+    *: "Hide ticked items"
+  </source>
+  <dest>
+    *: "Ocultar marcados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NEXT_PART
+  desc: row at the end of a part of a very large note. One line.
+  user: core
+  <source>
+    *: "Next part"
+  </source>
+  <dest>
+    *: "Parte siguiente"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PART_BEFORE
+  desc: row to go to the part before. One line.
+  user: core
+  <source>
+    *: "Part before"
+  </source>
+  <dest>
+    *: "Parte anterior"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PART_OF
+  desc: beside NOTES_NEXT_PART: {1} the number of the next part, {2} how many parts. Short.
+  user: core
+  <source>
+    *: "{1} of {2}"
+  </source>
+  <dest>
+    *: "{1} de {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MORE_LINES
+  desc: last row when a note has more lines than can be listed. One line.
+  user: core
+  <source>
+    *: "More lines than fit here"
+  </source>
+  <dest>
+    *: "Faltan líneas: no caben"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_FOR_GOOD_ASK
+  desc: question, for a deleted note
+  user: core
+  <source>
+    *: "Delete it for good?"
+  </source>
+  <dest>
+    *: "¿Borrarla para siempre?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_DELETED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "It can't be deleted"
+  </source>
+  <dest>
+    *: "No se puede borrar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTY_ASK
+  desc: question before deleting every deleted note
+  user: core
+  <source>
+    *: "Delete all of these for good?"
+  </source>
+  <dest>
+    *: "¿Borrar todas para siempre?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTIED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Emptied"
+  </source>
+  <dest>
+    *: "Vaciado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SOME_NOT_DELETED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Some can't be deleted"
+  </source>
+  <dest>
+    *: "Algunas no se borran"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LOOK_AT_IT
+  desc: menu entry for a deleted note: open it to read. One line.
+  user: core
+  <source>
+    *: "Look at it"
+  </source>
+  <dest>
+    *: "Ver"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK
+  desc: menu entry: restore the deleted note. One line.
+  user: core
+  <source>
+    *: "Put it back"
+  </source>
+  <dest>
+    *: "Recuperar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_FOR_GOOD
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Delete for good"
+  </source>
+  <dest>
+    *: "Borrar para siempre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK_DONE
+  desc: short message: the note is restored. One line.
+  user: core
+  <source>
+    *: "Back in your notes"
+  </source>
+  <dest>
+    *: "De nuevo en tus notas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTHING_HERE
+  desc: on the screen of deleted notes when there are none. One line.
+  user: core
+  <source>
+    *: "Nothing here"
+  </source>
+  <dest>
+    *: "No hay nada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

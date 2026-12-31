@@ -47,6 +47,37 @@
 #
 #    Refonte totale du fichier par Mustapha Senhaji en 2005 (moos) <moos75 AT gmail.com>
 #
+# Machine translations (Claude, 2026-12), not checked by a speaker.
+# Correct any of them freely, and take the ID off this list once a
+# person has checked it. Everything else in this file is people's work.
+# LANG_SHOW_IN_COVERS LANG_ALBUMS_BY_COVER
+# LANG_COVERS_STOPS_MUSIC
+# LANG_MAKE_ALL_COVERS LANG_ABOUT_MINUTES
+# LANG_QUIT_FOR_USB
+# LANG_CONFIRM_WITH_BUTTON LANG_EQUALIZER_BAND_PEAK LANG_BUILDING_DATABASE
+# LANG_OFF_ABORT LANG_BASS_CUTOFF LANG_TREBLE_CUTOFF LANG_ANNOUNCE_STATUS
+# LANG_SET_CONTEXT_ITEM LANG_USE_LED_INDICATORS LANG_KEEP_DIRECTORY
+# LANG_FILE_NOT_FOUND LANG_SHOW_IN_FILES LANG_CHANNEL_SWAP
+# LANG_COUNTDOWN_TIMER_SET LANG_COUNTDOWN_TIMER_RUNNING
+# LANG_COUNTDOWN_TIMER_PAUSED LANG_COUNTDOWN_TIMER_OVERTIME
+# LANG_COUNTDOWN_TIMER_FINISHED LANG_EQUALIZER_BAND LANG_EQUALIZER_FILTER_TYPE
+# LANG_COMPOSITE_VIDEO_OUTPUT LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+# LANG_RECORDING_SCREEN VOICE_EXT_WRS LANG_REMOTE_RECORDING_SCREEN
+# VOICE_EXT_RWRS LANG_TAGCACHE_NO_MEMORY LANG_BLUETOOTH
+# LANG_BLUETOOTH_AUTOCONNECT LANG_BLUETOOTH_SCAN LANG_BLUETOOTH_SCANNING
+# LANG_BLUETOOTH_PAIRED LANG_BLUETOOTH_CONNECT LANG_BLUETOOTH_FORGET
+# LANG_BLUETOOTH_DISCONNECT LANG_BLUETOOTH_CONNECTING
+# LANG_BLUETOOTH_NOT_CONNECTED LANG_BLUETOOTH_CONNECTED
+# LANG_BLUETOOTH_STREAMING LANG_BLUETOOTH_TURNING_ON
+# LANG_BLUETOOTH_UNAVAILABLE LANG_BLUETOOTH_NO_DEVICES
+# LANG_BLUETOOTH_CONNECT_FAILED LANG_AUDIO_NO_MEMORY
+# LANG_TAGCACHE_STOP_PLAYBACK LANG_SHUTDOWN_ITEM LANG_THEME_LOW_MEMORY
+# LANG_KBD_HINT LANG_BLUETOOTH_BATTERY LANG_CHARGE_LIMIT
+# LANG_BLUETOOTH_TYPE_CODE LANG_REC_NO_MEMORY LANG_UI_TRANSITIONS
+# LANG_UI_TRANSITION_SLIDE LANG_UI_TRANSITION_CUBE LANG_UI_TRANSITION_TILES
+# LANG_DATABASE_FULL LANG_CODECS_MISSING LANG_HOLD_MIDDLE_FOR_MENU
+# LANG_SONG_NOT_OPENED LANG_OGG_PAGES_TOO_LARGE
+# (end of machine translations)
 <phrase>
   id: LANG_SET_BOOL_YES
   desc: bool true representation
@@ -278,7 +309,7 @@
   <source>
     *: "PLAY = Yes"
     cowond2*: "MENU, or top-right = Yes"
-    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Yes"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Yes"
     iriverh100,iriverh120,iriverh300: "NAVI = Yes"
     mrobe500: "PLAY, POWER, or top-right = Yes"
     vibe500: "OK = Yes"
@@ -286,7 +317,7 @@
   <dest>
     *: "PLAY = Oui"
     cowond2*: "MENU ou en haut à gauche = Oui"
-    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Oui"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Oui"
     iriverh100,iriverh120,iriverh300: "NAVI = Oui"
     mrobe500: "PLAY, POWER, ou en haut à gauche = Oui"
     vibe500: "OK = Oui"
@@ -395,7 +426,7 @@
 </phrase>
 <phrase>
   id: LANG_SETTINGS
-  desc:  in main menu and visual confirmation after settings reset
+  desc: in main menu and visual confirmation after settings reset
   user: core
   <source>
     *: "Settings"
@@ -1037,10 +1068,10 @@
   desc: in the equalizer settings menu
   user: core
   <source>
-    *: "Peak Filter %d"
+    *: "Peak Filter"
   </source>
   <dest>
-    *: "Filtre crête %d"
+    *: "Filtre crête"
   </dest>
   <voice>
     *: "Filtre crête"
@@ -2007,17 +2038,21 @@
   user: core
   <source>
     *: "Building database... %d found (OFF to return)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Building database... %d found (LEFT to return)"
+    d30,yp3t28m: "Building database... %d found (POWER to return)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "Building database... %d found (LEFT to return)"
     gogearsa9200: "Building database... %d found (REW to return)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Building database... %d found (PREV to return)"
     iriverh100,iriverh120,iriverh300: "Building database... %d found (STOP to return)"
+    ts28: "Building database... %d found (BACK to return)"
   </source>
   <dest>
     *: "Création base de données... %d trouvés (OFF = retour)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Création base de données... %d trouvés (LEFT = retour)"
+    d30,yp3t28m: "Création base de données... %d trouvés (POWER = retour)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "Création base de données... %d trouvés (LEFT = retour)"
     gogearsa9200: "Création base de données... %d trouvés (REW = retour)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Création base de données... %d trouvés (PREV = retour)"
     iriverh100,iriverh120,iriverh300: "Création base de données... %d trouvés (STOP = retour)"
+    ts28: "Création base de données... %d trouvés (BACK = retour)"
   </dest>
   <voice>
     *: "entrées trouvées pour base de données"
@@ -2094,6 +2129,40 @@
   </dest>
   <voice>
     *: "Mise à jour immédiate"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MAKE_ALL_COVERS
+  desc: question after a database update that added albums; above LANG_ABOUT_MINUTES. Short.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "Make all covers now?"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "Créer les pochettes ?"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: "Créer les pochettes ?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ABOUT_MINUTES
+  desc: how long it takes, under LANG_MAKE_ALL_COVERS. %d is 1 or more; no plural forms.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "About %d min"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "Environ %d min"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: ""
   </voice>
 </phrase>
 <phrase>
@@ -3572,23 +3641,25 @@
   user: core
   <source>
     *: none
-    rtc: "ON = Set"
-    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*: "PLAY = Set"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Set"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Set"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Set"
     iriverh100,iriverh120,iriverh300: "NAVI = Set"
     mpiohd300: "ENTER = Set"
     mrobe500: "HEART = Set"
+    rtc: "ON = Set"
     vibe500: "OK = Set"
+    yp3t28m,d30: "[Set]"
   </source>
   <dest>
     *: none
-    rtc: "ON = Valider"
-    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*: "PLAY = Valider"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Valider"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Valider"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Valider"
     iriverh100,iriverh120,iriverh300: "NAVI = Valider"
     mpiohd300: "ENTER = Valider"
     mrobe500: "HEART = Valider"
+    rtc: "ON = Valider"
     vibe500: "OK = Valider"
+    yp3t28m,d30: "[Valider]"
   </dest>
   <voice>
     *: none
@@ -3600,31 +3671,35 @@
   user: core
   <source>
     *: none
-    rtc: "OFF = Revert"
-    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*: "BACK = Revert"
-    gigabeatfx,mrobe500: "POWER = Revert"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = Revert"
+    gigabeatfx,mrobe500,ts17: "POWER = Revert"
     gogearsa9200: "LEFT = Revert"
     iaudiom5,iaudiox5: "RECORD = Revert"
     ipod*,mpiohd300,sansac200*: "MENU = Revert"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = Revert"
     iriverh100,iriverh120,iriverh300: "STOP = Revert"
     mrobe100: "DISPLAY = Revert"
+    rtc: "OFF = Revert"
     samsungyh*: "REW = Revert"
     vibe500: "CANCEL = Revert"
+    yp3,yp3access: "Long LEFT = Revert"
+    yp3t28m,d30: "[Revert]"
   </source>
   <dest>
     *: none
-    rtc: "OFF = Annuler"
-    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*: "BACK = Annuler"
-    gigabeatfx,mrobe500: "POWER = Annuler"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = Annuler"
+    gigabeatfx,mrobe500,ts17: "POWER = Annuler"
     gogearsa9200: "LEFT = Annuler"
     iaudiom5,iaudiox5: "RECORD = Annuler"
     ipod*,mpiohd300,sansac200*: "MENU = Annuler"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = Annuler"
     iriverh100,iriverh120,iriverh300: "STOP = Annuler"
     mrobe100: "DISPLAY = Annuler"
+    rtc: "OFF = Annuler"
     samsungyh*: "REW = Annuler"
     vibe500: "C = Annuler"
+    yp3,yp3access: "Long LEFT = Annuler"
+    yp3t28m,d30: "[Annuler]"
   </dest>
   <voice>
     *: none
@@ -7153,19 +7228,21 @@
   user: core
   <source>
     *: none
-    iaudiom5,iaudiox5: "The disk is full. Press POWER to continue."
+    d30,iaudiom5,iaudiox5,yp3t28m: "The disk is full. Press POWER to continue."
     iriverh100,iriverh120,iriverh300: "The disk is full. Press STOP to continue."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "Disk full. Press LEFT to continue."
     recording: "The disk is full. Press OFF to continue."
-    samsungyh*: "Disk full. Press LEFT to continue."
     sansac200*,sansae200*,vibe500: "The disk is full. Press PREV to continue."
+    ts28: "The disk is full. Press BACK to continue."
   </source>
   <dest>
     *: none
-    iaudiom5,iaudiox5: "Disque plein. Presser POWER pour continuer."
+    d30,iaudiom5,iaudiox5,yp3t28m: "Disque plein. Presser POWER pour continuer."
     iriverh100,iriverh120,iriverh300: "Disque plein. Presser STOP pour continuer."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "Disque plein. Presser LEFT pour continuer."
     recording: "Disque plein. Presser OFF pour continuer."
-    samsungyh*: "Disque plein. Presser LEFT pour continuer."
     sansac200*,sansae200*,vibe500: "Disque plein. Presser PREV pour continuer."
+    ts28: "Disque plein. Presser BACK pour continuer."
   </dest>
   <voice>
     *: none
@@ -7206,21 +7283,23 @@
   user: core
   <source>
     *: "OFF to abort"
-    gigabeatfx: "POWER to abort"
-    gigabeats,sansafuzeplus: "BACK to abort"
+    d30,gigabeatfx,yp3t28m: "POWER to abort"
+    gigabeats,sansafuzeplus,ts28: "BACK to abort"
     iaudiom5,iaudiox5: "Long PLAY to abort"
     ipod*: "PLAY/PAUSE to abort"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV to abort"
     iriverh100,iriverh120,iriverh300: "STOP to abort"
+    m7,ts17,yp3,yp3access,yp4: "LEFT to abort"
   </source>
   <dest>
     *: "OFF pour Annuler"
-    gigabeatfx: "POWER pour Annuler"
-    gigabeats,sansafuzeplus: "BACK pour Annuler"
+    d30,gigabeatfx,yp3t28m: "POWER pour Annuler"
+    gigabeats,sansafuzeplus,ts28: "BACK pour Annuler"
     iaudiom5,iaudiox5: "Long PLAY pour Annuler"
     ipod*: "PLAY/PAUSE pour Annuler"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV pour Annuler"
     iriverh100,iriverh120,iriverh300: "STOP pour Annuler"
+    m7,ts17,yp3,yp3access,yp4: "LEFT pour Annuler"
   </dest>
   <voice>
     *: ""
@@ -9200,15 +9279,17 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Bass Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Bass Cutoff"
   </source>
   <dest>
     *: none
     gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Fréquence de coupure pour basses"
+    samsungypcp3: "Coupure des basses"
   </dest>
   <voice>
     *: none
     gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Fréquence de coupure pour les basses"
+    samsungypcp3: "Coupure des basses"
   </voice>
 </phrase>
 <phrase>
@@ -9217,15 +9298,17 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Treble Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Treble Cutoff"
   </source>
   <dest>
     *: none
     gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Fréquence de coupure pour aigus"
+    samsungypcp3: "Coupure des aigus"
   </dest>
   <voice>
     *: none
     gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Fréquence de coupure pour les aigus"
+    samsungypcp3: "Coupure des aigus"
   </voice>
 </phrase>
 <phrase>
@@ -11101,6 +11184,57 @@
   </dest>
   <voice>
     *: "Flux d'Images"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_IN_COVERS
+  desc: in the menus of a song or an album: opens the Covers app at the album. Covers is the app's name.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Show in Covers"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Voir dans Pochettes"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Voir dans Pochettes"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_COVER
+  desc: in the database's first menu, below Album: opens the Covers app
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Albums by Cover"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Albums par pochette"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Albums par pochette"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COVERS_STOPS_MUSIC
+  desc: question before the Covers app is opened, on players where an app stops the music. Short.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Stop the music and open Covers?"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Arrêter la musique et ouvrir Pochettes ?"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Arrêter la musique et ouvrir Pochettes ?"
   </voice>
 </phrase>
 <phrase>
@@ -14809,7 +14943,7 @@
   user: core
   <source>
     *: "Press LEFT to cancel."
-    android,hifietma*,zenvision: "Press BACK to cancel."
+    android,hifietma*: "Press BACK to cancel."
     cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Press POWER to cancel."
     ihifi760,ihifi960: "Double tap RETURN to cancel."
     ihifi770,ihifi770c,ihifi800: "Press HOME to cancel."
@@ -14824,7 +14958,7 @@
   </source>
   <dest>
     *: "Appuyer sur GAUCHE pour annuler."
-    android,hifietma*,vibe500,zenvision: "Appuyer sur RETOUR pour annuler."
+    android,hifietma*,vibe500: "Appuyer sur RETOUR pour annuler."
     cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Appuyer sur ETEINDRE pour annuler."
     ihifi760,ihifi960: "Double appuis sur RETOURNER pour annuler."
     ihifi770,ihifi770c,ihifi800: "Appuyer sur ACCEUIL pour annuler."
@@ -14838,7 +14972,7 @@
   </dest>
   <voice>
     *: "Appuyer sur GAUCHE pour annuler."
-    android,hifietma*,vibe500,zenvision: "Appuyer sur RETOUR pour annuler."
+    android,hifietma*,vibe500: "Appuyer sur RETOUR pour annuler."
     cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Appuyer sur ETEINDRE pour annuler."
     ihifi760,ihifi960: "Double appuis sur RETOURNER pour annuler."
     ihifi770,ihifi770c,ihifi800: "Appuyer sur ACCEUIL pour annuler."
@@ -15076,20 +15210,6 @@
   </dest>
   <voice>
     *: "N'est pas un module"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_OPEN_PLUGIN_SET_WPS_CONTEXT_PLUGIN
-  desc: open plugin module
-  user: core
-  <source>
-    *: "Set WPS Context Plugin"
-  </source>
-  <dest>
-    *: "Définir le Plugin de Contexte WPS"
-  </dest>
-  <voice>
-    *: "Définir le plugin de contexte WPS"
   </voice>
 </phrase>
 <phrase>
@@ -15332,7 +15452,7 @@
 </phrase>
 <phrase>
   id: LANG_VOICED_DATE_FORMAT
-  desc: format string for how dates will be read back. Y == 4-digit year, A == month name, m == numeric month, d == numeric day. For example, "AdY" will read "January 21 2021"
+  desc: format string for how dates will be read back. Y == 4-digit year (grouped), y == 4-digit year (numeric), A == month name, m == numeric month, d == numeric day. For example, for 2021-01-05, "AdY" will be voiced as "January 5 twenty twenty-one" and "dmy" will be voiced as "5 1 two thousand twenty one
   user: core
   <source>
     *: "dAY"
@@ -15924,31 +16044,17 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_WPS
-  desc: in Settings
-  user: core
-  <source>
-    *: "What's Playing Screen"
-  </source>
-  <dest>
-    *: "Écran En Lecture"
-  </dest>
-  <voice>
-    *: "Écran En Lecture"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_DEFAULT_BROWSER
-  desc: in Settings
+  desc: deprecated
   user: core
   <source>
-    *: "Default Browser"
+    *: ""
   </source>
   <dest>
-    *: "Navigateur par défaut"
+    *: ""
   </dest>
   <voice>
-    *: "Navigateur par défaut"
+    *: ""
   </voice>
 </phrase>
 <phrase>
@@ -16964,5 +17070,1391 @@
   </dest>
   <voice>
     *: "~U S B"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCE_STATUS
+  desc: announnnce_status plugin
+  user: core
+  <source>
+    *: "Announce Status"
+  </source>
+  <dest>
+    *: "Annoncer l'état"
+  </dest>
+  <voice>
+    *: "Annoncer l'état"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_CONTEXT_ITEM
+  desc: WPS context item
+  user: core
+  <source>
+    *: "Set Context Item"
+  </source>
+  <dest>
+    *: "Définir l'élément contextuel"
+  </dest>
+  <voice>
+    *: "Définir l'élément contextuel"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_LED_INDICATORS
+  desc: LED indicators setting
+  user: core
+  <source>
+    *: none
+    general_purpose_led: "Use LED indicators"
+  </source>
+  <dest>
+    *: none
+    general_purpose_led: "Utiliser les voyants LED"
+  </dest>
+  <voice>
+    *: none
+    general_purpose_led: "Utiliser les voyants LED"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEEP_DIRECTORY
+  desc: file browser setting
+  user: core
+  <source>
+    *: "Always remember last folder"
+  </source>
+  <dest>
+    *: "Mémoriser le dernier dossier"
+  </dest>
+  <voice>
+    *: "Mémoriser le dernier dossier"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILE_NOT_FOUND
+  desc: When file does not exist
+  user: core
+  <source>
+    *: "File not found"
+  </source>
+  <dest>
+    *: "Fichier introuvable"
+  </dest>
+  <voice>
+    *: "Fichier introuvable"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_IN_FILES
+  desc: Reveal item in File Browser
+  user: core
+  <source>
+    *: "Show in Files"
+  </source>
+  <dest>
+    *: "Voir dans les fichiers"
+  </dest>
+  <voice>
+    *: "Voir dans les fichiers"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANNEL_SWAP
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Swap Left & Right"
+  </source>
+  <dest>
+    *: "Permuter gauche et droite"
+  </dest>
+  <voice>
+    *: "Permuter gauche et droite"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_SET
+  desc: countdown_timer plugin - header shown on the setup screen where the user enters the countdown duration
+  user: core
+  <source>
+    *: "SET TIMER"
+  </source>
+  <dest>
+    *: "RÉGLER LE MINUTEUR"
+  </dest>
+  <voice>
+    *: "RÉGLER LE MINUTEUR"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_RUNNING
+  desc: countdown_timer plugin - status label shown while the countdown is active
+  user: core
+  <source>
+    *: "RUNNING"
+  </source>
+  <dest>
+    *: "EN COURS"
+  </dest>
+  <voice>
+    *: "EN COURS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_PAUSED
+  desc: countdown_timer plugin - status label shown while the countdown is paused
+  user: core
+  <source>
+    *: "PAUSED"
+  </source>
+  <dest>
+    *: "EN PAUSE"
+  </dest>
+  <voice>
+    *: "EN PAUSE"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_OVERTIME
+  desc: countdown_timer plugin - status label shown when the countdown has passed zero and is counting up
+  user: core
+  <source>
+    *: "OVERTIME"
+  </source>
+  <dest>
+    *: "DÉPASSEMENT"
+  </dest>
+  <voice>
+    *: "DÉPASSEMENT"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_FINISHED
+  desc: countdown_timer plugin - status label shown at the moment the countdown expires
+  user: core
+  <source>
+    *: "FINISHED"
+  </source>
+  <dest>
+    *: "TERMINÉ"
+  </dest>
+  <voice>
+    *: "TERMINÉ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_BAND
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter %d"
+  </source>
+  <dest>
+    *: "Filtre %d"
+  </dest>
+  <voice>
+    *: "Filtre"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_FILTER_TYPE
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter Type"
+  </source>
+  <dest>
+    *: "Type de filtre"
+  </dest>
+  <voice>
+    *: "Type de filtre"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPOSITE_VIDEO_OUTPUT
+  desc: Enables composite video framebuffer mirroring on supported targets
+  user: core
+  <source>
+    *: none
+    videoout: "Composite Video Output"
+  </source>
+  <dest>
+    *: none
+    videoout: "Sortie vidéo composite"
+  </dest>
+  <voice>
+    *: none
+    videoout: "Sortie vidéo composite"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+  desc: in settings menu
+  user: core
+  <source>
+    *: none
+    touchscreen: "Touchscreen Flick Shortcuts"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Raccourcis par glissement"
+  </dest>
+  <voice>
+    *: none
+    touchscreen: "Raccourcis par glissement"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECORDING_SCREEN
+  desc: in the theme menu: browse recording screen skins
+  user: core
+  <source>
+    *: none
+    recording: "Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording: "Écran d'enregistrement"
+  </dest>
+  <voice>
+    *: none
+    recording: "Écran d'enregistrement"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_WRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording: ""
+  </source>
+  <dest>
+    *: none
+    recording: ""
+  </dest>
+  <voice>
+    *: none
+    recording: "habillage écran d'enregistrement"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_RECORDING_SCREEN
+  desc: in the theme menu: browse remote recording screen skins
+  user: core
+  <source>
+    *: none
+    recording_remote: "Remote Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording_remote: "Écran d'enreg. télécommande"
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "Écran d'enreg. télécommande"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_RWRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording_remote: ""
+  </source>
+  <dest>
+    *: none
+    recording_remote: ""
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "habillage écran d'enregistrement télécommande"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_NO_MEMORY
+  desc: database menus do not fit in free memory (low-memory targets, usually while playing)
+  user: core
+  <source>
+    *: "Not enough memory for the database menus. Stop playback and try again."
+    d30,m7,yp3*,yp4: "Not enough memory for the database menus. Try a lighter theme."
+  </source>
+  <dest>
+    *: "Mémoire insuffisante pour les menus de la base de données. Arrêtez la lecture et réessayez."
+    d30,m7,yp3*,yp4: "Mémoire insuffisante pour les menus de la base de données. Essayez un thème plus léger."
+  </dest>
+  <voice>
+    *: "Mémoire insuffisante"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH
+  desc: Bluetooth setting and menu
+  user: core
+  <source>
+    *: none
+    bluetooth,d30,m7,yp4: "Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTOCONNECT
+  desc: Bluetooth: connect to the most recent paired device at power-on
+  user: core
+  <source>
+    *: none
+    bluetooth: "Auto-Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Connexion auto"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Connexion automatique"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCAN
+  desc: Bluetooth menu: search for devices and connect to one
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scan and Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Rechercher et connecter"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Rechercher et connecter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCANNING
+  desc: Bluetooth: title while searching for devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scanning..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Recherche..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Recherche"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_PAIRED
+  desc: Bluetooth menu: list of paired devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Appareils associés"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Appareils associés"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT
+  desc: Bluetooth: connect to the selected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Connecter"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Connecter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FORGET
+  desc: Bluetooth: remove the selected paired device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Forget"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Oublier"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Oublier"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCONNECT
+  desc: Bluetooth menu: disconnect the connected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Disconnect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Déconnecter"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Déconnecter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTING
+  desc: Bluetooth: splash and status while connecting
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connecting..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Connexion..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Connexion"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NOT_CONNECTED
+  desc: Bluetooth menu: status line, no device connected
+  user: core
+  <source>
+    *: none
+    bluetooth: "Not Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Non connecté"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Non connecté"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTED
+  desc: Bluetooth menu: status line, followed by the device name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Connecté"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Connecté"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_STREAMING
+  desc: Bluetooth menu: status line, playing to the device; followed by its name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Streaming"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Diffusion"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Diffusion"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TURNING_ON
+  desc: Bluetooth: splash while the radio starts
+  user: core
+  <source>
+    *: none
+    bluetooth: "Turning on Bluetooth..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Activation du Bluetooth..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Activation du Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_UNAVAILABLE
+  desc: Bluetooth: power-on failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Bluetooth not available"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Bluetooth indisponible"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Bluetooth indisponible"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NO_DEVICES
+  desc: Bluetooth: scan found nothing
+  user: core
+  <source>
+    *: none
+    bluetooth: "No devices found"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Aucun appareil trouvé"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Aucun appareil trouvé"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT_FAILED
+  desc: Bluetooth: connecting to a device failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Could not connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Connexion impossible"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Connexion impossible"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUDIO_NO_MEMORY
+  desc: the playback buffer does not fit in free memory (low-memory targets, e.g. a theme with large fonts)
+  user: core
+  <source>
+    *: "Not enough memory to play. Try a lighter theme."
+  </source>
+  <dest>
+    *: "Mémoire insuffisante pour la lecture. Essayez un thème plus léger."
+  </dest>
+  <voice>
+    *: "Mémoire insuffisante"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_STOP_PLAYBACK
+  desc: database menus do not fit while playing: stop playback to free its buffer?
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Not enough memory for the database while music plays. Stop playback? A lighter theme also helps."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Mémoire insuffisante pour la base de données pendant la lecture. Arrêter la lecture ? Un thème plus léger aide aussi."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Arrêter la lecture ?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_ITEM
+  desc: main menu entry: power the player off
+  user: core
+  <source>
+    *: none
+    m7,yp3,yp3access,yp4: "Shut Down"
+  </source>
+  <dest>
+    *: none
+    m7,yp3,yp3access,yp4: "Éteindre"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3,yp3access,yp4: "Éteindre"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_THEME_LOW_MEMORY
+  desc: after loading a theme: it leaves too little memory for playback or the database
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "This theme leaves little memory: playback or the database may fail. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Ce thème laisse peu de mémoire : la lecture ou la base de données peut échouer. Essayez un thème plus léger."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Mémoire faible"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KBD_HINT
+  desc: virtual keyboard footer on five-key players: hold Select = done, hold Right = delete, hold Left = cancel
+  user: core
+  <source>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "Hold: Sel=OK R=Del L=Quit"
+  </source>
+  <dest>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "Maintenir : Sel=OK R=Suppr L=Quitter"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3access,yp4: "Maintenez sélection pour valider, droite pour effacer, gauche pour quitter"
+    ts17,yp3: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_BATTERY
+  desc: Bluetooth menu: the connected headset's battery level; followed by a percentage
+  user: core
+  <source>
+    *: none
+    bluetooth: "Headset battery"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Batterie du casque"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Batterie du casque"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHARGE_LIMIT
+  desc: in battery settings: charging stops at this battery level
+  user: core
+  <source>
+    *: none
+    charge_limit: "Charge Limit"
+  </source>
+  <dest>
+    *: none
+    charge_limit: "Limite de charge"
+  </dest>
+  <voice>
+    *: none
+    charge_limit: "Limite de charge"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TYPE_CODE
+  desc: Bluetooth: pairing a keyboard; %s is the code to type on it
+  user: core
+  <source>
+    *: none
+    bluetooth: "Type %s and Enter on the keyboard"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Tapez %s puis Entrée sur le clavier"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REC_NO_MEMORY
+  desc: the recording buffer does not fit in free memory (yp3, ts17, ts28: a theme or Bluetooth holds too much)
+  user: core
+  <source>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Not enough memory to record. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Mémoire insuffisante pour enregistrer. Essayez un thème plus léger."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Mémoire insuffisante"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITIONS
+  desc: in display settings: how one screen changes to the next
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Screen Transitions"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Transitions d'écran"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Transitions d'écran"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_SLIDE
+  desc: screen transitions: the new screen slides over
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Slide"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Glissement"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Glissement"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_CUBE
+  desc: screen transitions: the screens turn as a cube's faces
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Cube"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "~Cube"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "~Cube"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_TILES
+  desc: screen transitions: tiles flip over from the touch
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Tiles"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Mosaïque"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Mosaïque"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_FULL
+  desc: after a database build that had no RAM for every track: tracks kept, tracks found
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Database full: %d of %d tracks"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Base de données pleine : %d pistes sur %d"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Base de données pleine"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LYRICS
+  desc: in the context menu of Now Playing: opens the Lyrics app with the song's words
+  user: core
+  <source>
+    *: none
+    modern_plugins: "Lyrics"
+  </source>
+  <dest>
+    *: none
+    modern_plugins: "Paroles"
+  </dest>
+  <voice>
+    *: none
+    modern_plugins: "Paroles"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_DIAG
+  desc: in playback settings: log of formats, errors and stutters for bug reports
+  user: core
+  <source>
+    *: none
+    playback_diag: "Diagnostic Log"
+  </source>
+  <dest>
+    *: none
+    playback_diag: "Journal de diagnostic"
+  </dest>
+  <voice>
+    *: none
+    playback_diag: "Journal de diagnostic"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_LAYOUT
+  desc: in the system menu: the on-screen keyboard's layout
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Keyboard Layout"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Disposition du clavier"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Disposition du clavier"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_CLASSIC
+  desc: keyboard layout setting: the classic on-screen keyboard (a grid of characters)
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Classic Grid"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Grille classique"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Grille classique"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_FILE
+  desc: keyboard layout setting: the layout of the .kbd file last opened
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "From File"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Depuis un fichier"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Depuis un fichier"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CODECS_MISSING
+  desc: playback refused: neither the flash nor the card has this build's codec for the file
+  user: core
+  <source>
+    *: none
+    d30,m7,yp4: "Codecs missing: install Rockbox again"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp4: "Codecs manquants : réinstallez Rockbox"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp4: "Codecs manquants réinstallez Rockbox"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_MIDDLE_FOR_MENU
+  desc: the image viewer opened for the first time on a touchscreen
+  user: core
+  <source>
+    *: none
+    yp3t28m: "Hold the middle for the menu"
+  </source>
+  <dest>
+    *: none
+    yp3t28m: "Maintenez le centre pour le menu"
+  </dest>
+  <voice>
+    *: none
+    yp3t28m: "Maintenez le centre pour le menu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SONG_NOT_OPENED
+  desc: a song isn't played, as too many files are open at the moment; it may play later
+  user: core
+  <source>
+    *: none
+    load_messages: "Can't open this song right now"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Impossible d'ouvrir ce morceau maintenant"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Impossible d'ouvrir ce morceau maintenant"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OGG_PAGES_TOO_LARGE
+  desc: an Ogg Vorbis or Opus song can't be played: its pages (blocks of the file) need too much memory
+  user: core
+  <source>
+    *: none
+    load_messages: "Ogg pages too large"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Pages Ogg trop grandes"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Pages Ogg trop grandes"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_FOR_USB
+  desc: the USB cable was plugged in, but the open plugin needs all the memory: it has to be left first
+  user: core
+  <source>
+    *: none
+    usb_after_plugin: "Quit this to connect USB"
+  </source>
+  <dest>
+    *: none
+    usb_after_plugin: "Quittez ceci pour connecter l'USB"
+  </dest>
+  <voice>
+    *: none
+    usb_after_plugin: "Quittez ceci pour connecter l'USB"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE
+  desc: Bluetooth menu: let devices that search find the player for a while
+  user: core
+  <source>
+    *: none
+    bt_files: "Make Discoverable"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Rendre visible"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Rendre visible"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE_FOR
+  desc: Bluetooth: the player is discoverable; %d is the time in minutes
+  user: core
+  <source>
+    *: none
+    bt_files: "Discoverable for %d minutes"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Visible pendant %d minutes"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_ACCEPT
+  desc: Bluetooth: a file is offered; %s is its name
+  user: core
+  <source>
+    *: none
+    bt_files: "Accept %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Accepter %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_FROM
+  desc: Bluetooth: a file is offered; %s is the device sending it
+  user: core
+  <source>
+    *: none
+    bt_files: "from %s?"
+  </source>
+  <dest>
+    *: none
+    bt_files: "de %s ?"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_RATE
+  desc: Bluetooth: a file arriving or sent; %s is the rate (e.g. 60 KiB), then minutes and seconds left
+  user: core
+  <source>
+    *: none
+    bt_files,bt_send: "%s/s, %d:%02d left"
+  </source>
+  <dest>
+    *: none
+    bt_files,bt_send: "%s/s, reste %d:%02d"
+  </dest>
+  <voice>
+    *: none
+    bt_files,bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_SAVED
+  desc: Bluetooth: a file arrived; %s is where it was saved
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved to %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Enregistré dans %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_UNCHECKED
+  desc: Bluetooth: a file arrived from a sender that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Enregistré, mais sans vérification des erreurs"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTO_ACCEPT
+  desc: Bluetooth setting: take files from paired devices without asking
+  user: core
+  <source>
+    *: none
+    bt_files: "Auto-Accept Files from Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Accepter d'office les fichiers des appareils jumelés"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Accepter d'office les fichiers des appareils jumelés"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_STOPS
+  desc: Bluetooth file transfer: in the question whether to accept a file, while a song plays
+  user: core
+  <source>
+    *: none
+    bt_files: "Playback will stop."
+  </source>
+  <dest>
+    *: none
+    bt_files: "La lecture va s'arrêter."
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND
+  desc: Bluetooth: file browser context menu, send the file or folder to a device
+  user: core
+  <source>
+    *: none
+    bt_send: "Send via Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Envoyer par Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "Envoyer par Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_TO
+  desc: Bluetooth: title of the list of devices to send files to
+  user: core
+  <source>
+    *: none
+    bt_send: "Send to"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Envoyer à"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "Envoyer à"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_WAITING
+  desc: Bluetooth: a file is sent, the receiver has not taken it yet; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Waiting for %s to accept"
+  </source>
+  <dest>
+    *: none
+    bt_send: "En attente de l'accord de %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DONE
+  desc: Bluetooth: the file was sent; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Envoyé à %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_UNCHECKED
+  desc: Bluetooth: files were sent to a device that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Envoyé, mais sans vérification des erreurs"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_FILES_DONE
+  desc: Bluetooth: files were sent; %d is how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%d fichiers envoyés à %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_SOME_DONE
+  desc: Bluetooth: files were sent, others refused; %d are how many, of how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d of %d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%d fichiers sur %d envoyés à %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DECLINED
+  desc: Bluetooth: the receiving device refused the file; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Declined by %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Refusé par %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_LOST
+  desc: Bluetooth: the connection to the receiving device was lost
+  user: core
+  <source>
+    *: none
+    bt_send: "Connection lost"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Connexion perdue"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_SERVICE
+  desc: Bluetooth: the device does not take files; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%s does not take files"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%s n'accepte pas de fichiers"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_MEMORY
+  desc: Bluetooth: too little memory to send a file
+  user: core
+  <source>
+    *: none
+    bt_send: "Not enough memory"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Mémoire insuffisante"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_EMPTY
+  desc: Bluetooth: the folder to send has no files
+  user: core
+  <source>
+    *: none
+    bt_send: "No files to send"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Aucun fichier à envoyer"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_BUSY
+  desc: Bluetooth: files are being sent or received already
+  user: core
+  <source>
+    *: none
+    bt_send: "Bluetooth is busy"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Le Bluetooth est occupé"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_UNPLUG
+  desc: Shut Down was chosen with a charger or the USB cable in: the player can't switch off then
+  user: core
+  <source>
+    *: none
+    shutdown_unplug: "Unplug the cable to shut down"
+  </source>
+  <dest>
+    *: none
+    shutdown_unplug: "Débranchez le câble pour éteindre"
+  </dest>
+  <voice>
+    *: none
+    shutdown_unplug: "Débranchez le câble pour éteindre"
   </voice>
 </phrase>

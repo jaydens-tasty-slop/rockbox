@@ -15,8 +15,9 @@ static const char *const help[] = {
     "Keep at least a quarter of the computers running: walk up to a "
     "broken machine and turn it off and on again.", "",
     "Directions: walk.", "",
-    "Select: toggle the machine in front of you (release to act).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: ", "B: ")
+    "toggle the machine in front of you (release to act).", "",
+    AB_HELP_MENU,
     NULL
 };
 

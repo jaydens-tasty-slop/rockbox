@@ -1,0 +1,1001 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Bulgarian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: DEMO_START
+  desc: menu entry: begin
+  user: core
+  <source>
+    *: none
+    touchscreen: "Start"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Старт"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_RESUME
+  desc: menu entry: go on
+  user: core
+  <source>
+    *: none
+    touchscreen: "Resume"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Продължи"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NO_MEMORY
+  desc: message, then the program ends
+  user: core
+  <source>
+    *: none
+    touchscreen: "Not enough memory"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Няма достатъчно памет"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__city
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: city
+  <source>
+    *: none
+    touchscreen: "City"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Град"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__level
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: level
+  <source>
+    *: none
+    touchscreen: "Level"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ниво"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__viewer
+  desc: the program's name, title of its menu: shows a house, a chest, a cat and a plant as solids to turn
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Model viewer"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Преглед на модели"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__car
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: car
+  <source>
+    *: none
+    touchscreen: "Car"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Кола"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__cubes
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: cubes
+  <source>
+    *: none
+    touchscreen: "Cubes"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Кубове"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__amiga
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: amiga
+  <source>
+    *: none
+    touchscreen: "Amiga Demo"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Amiga демо"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__effects
+  desc: the program's name, title of its menu; as in names/*.plugins
+  user: effects
+  <source>
+    *: none
+    touchscreen: "Demo Effects"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Демо ефекти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__raytrace
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Raytracer"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~Raytracer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__city
+  desc: shown for a moment at the start: push the finger up on the screen. At most 30 letters, 63 bytes
+  user: city
+  <source>
+    *: none
+    touchscreen: "Push up to drive"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Плъзнете нагоре за каране"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__level
+  desc: shown for a moment at the start: push the finger up on the screen. At most 30 letters, 63 bytes
+  user: level
+  <source>
+    *: none
+    touchscreen: "Push up to walk"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Плъзнете нагоре за ходене"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__viewer
+  desc: shown for a moment at the start: turns the solid. At most 30 letters, 63 bytes
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Drag to turn it"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Плъзнете за въртене"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__car
+  desc: shown for a moment at the start: push the finger up on the screen. At most 30 letters, 63 bytes
+  user: car
+  <source>
+    *: none
+    touchscreen: "Push up to drive"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Плъзнете нагоре за каране"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__cubes
+  desc: shown for a moment at the start: the pile of boxes flies apart. At most 30 letters, 63 bytes
+  user: cubes
+  <source>
+    *: none
+    touchscreen: "Tap to blow it up"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Докоснете за взрив"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__amiga
+  desc: shown for a moment at the start: the next scene. At most 30 letters, 63 bytes
+  user: amiga
+  <source>
+    *: none
+    touchscreen: "Tap for the next"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Докоснете за следващата"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__effects
+  desc: shown for a moment at the start: the next effect. At most 30 letters, 63 bytes
+  user: effects
+  <source>
+    *: none
+    touchscreen: "Tap for the next"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Докоснете за следващия"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__raytrace
+  desc: shown for a moment at the start. At most 30 letters, 63 bytes
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Drag to look around"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Плъзнете за оглеждане"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__city
+  desc: help. '|' starts a paragraph
+  user: city
+  <source>
+    *: none
+    touchscreen: "Drive the car round the town.|Put a finger anywhere and push it up to drive, down to brake and go back, to the sides to steer.|Driving into the coloured tiles teleports the car.|Back opens the menu."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Карайте колата из града.|Сложете пръст някъде и плъзнете нагоре за каране, надолу за спирачка и назад, встрани за завиване.|Влизането в цветните плочки телепортира колата.|Назад отваря менюто."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__level
+  desc: help. '|' starts a paragraph
+  user: level
+  <source>
+    *: none
+    touchscreen: "Walk round a textured level.|Put a finger anywhere and push it up or down to walk, to the sides to turn.|Find the red teleport marker.|Back opens the menu."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Разхождайте се из ниво с текстури.|Сложете пръст някъде и плъзнете нагоре или надолу за ходене, встрани за завиване.|Намерете червения знак за телепорт.|Назад отваря менюто."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__viewer
+  desc: help. '|' starts a paragraph
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Drag to turn the model.|Tap for the next one.|Back opens the menu, with the size, shading, fog, light and wireframe."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Плъзнете, за да въртите модела.|Докоснете за следващия.|Назад отваря менюто с размера, засенчването, мъглата, светлината и скелета."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__car
+  desc: help. '|' starts a paragraph
+  user: car
+  <source>
+    *: none
+    touchscreen: "Drive the physics car round the arena.|Put a finger anywhere and push it up to drive, down to go back, to the sides to steer.|Wheels only grip while touching the ground.|Back opens the menu."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Карайте физичната кола по арената.|Сложете пръст някъде и плъзнете нагоре за каране, надолу за назад, встрани за завиване.|Колелата захващат само когато допират земята.|Назад отваря менюто."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__cubes
+  desc: help. '|' starts a paragraph
+  user: cubes
+  <source>
+    *: none
+    touchscreen: "A wrecking ball hits a pile of boxes.|Drag to go round it. Tap to blow the boxes apart, and tap again to pile them up.|Back opens the menu."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Топка за събаряне удря куп кутии.|Плъзнете, за да го обиколите. Докоснете, за да разхвърляте кутиите, и пак, за да ги натрупате.|Назад отваря менюто."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__amiga
+  desc: help. '|' starts a paragraph. silhouette.bin is a file, rocks/demos/amiga its folder
+  user: amiga
+  <source>
+    *: none
+    touchscreen: "Twelve scenes play in a loop, from 1990 to now.|Tap for the next scene, or swipe sideways for the next and the one before.|Back pauses and opens the menu.|The silhouette scene needs silhouette.bin in rocks/demos/amiga."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Дванайсет сцени се въртят една след друга, от 1990 г. досега.|Докоснете за следващата сцена или плъзнете встрани за следващата и предишната.|Назад спира на пауза и отваря менюто.|Сцената със силуета изисква silhouette.bin в rocks/demos/amiga."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__effects
+  desc: help. '|' starts a paragraph
+  user: effects
+  <source>
+    *: none
+    touchscreen: "A sequence of classic demoscene effects.|Tap for the next effect, or swipe sideways for the next and the one before.|The time each plays is in the menu, which Back opens."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Поредица от класически демосцен ефекти.|Докоснете за следващия ефект или плъзнете встрани за следващия и предишния.|Времетраенето на всеки е в менюто, което се отваря с Назад."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__raytrace
+  desc: help. '|' starts a paragraph
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "A small scene is traced in passes, from coarse to fine.|Drag to move the camera, or the light if you choose it in the menu.|Tap to render the picture, and again to stop. A full render takes a while.|Back opens the menu."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Малка сцена се проследява на етапи, от грубо към фино.|Плъзнете, за да местите камерата, или светлината, ако я изберете в менюто.|Докоснете за изчертаване на картината и пак за спиране. Пълното изчертаване отнема време.|Назад отваря менюто."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_SIZE
+  desc: menu entry and the title of its list: how large the solid is
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Размер"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_SHADING
+  desc: menu entry and the title of its list: how the solid's sides are painted
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Shading"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Засенчване"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_LIGHT_ON
+  desc: menu entry: a lamp shines on the solid
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Light: on"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Светлина: вкл."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_LIGHT_OFF
+  desc: menu entry
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Light: off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Светлина: изкл."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_FOG_ON
+  desc: menu entry
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Fog: on"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Мъгла: вкл."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_FOG_OFF
+  desc: menu entry
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Fog: off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Мъгла: изкл."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_WIREFRAME_ON
+  desc: menu entry: only the solid's edges are drawn
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Wireframe: on"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Скелет: вкл."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_WIREFRAME_OFF
+  desc: menu entry
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Wireframe: off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Скелет: изкл."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_SMALL
+  desc: a size
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Small"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Малък"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_MEDIUM
+  desc: a size
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Medium"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Среден"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_LARGE
+  desc: a size
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Large"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Голям"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_TEXTURED
+  desc: a shading: pictures on the sides
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Textured"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "С текстури"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_FLAT
+  desc: a shading: one colour
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Flat"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Плоско"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_NORMALS
+  desc: a shading: colours show which way each side faces (normal vectors)
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Normals"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Нормали"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMIGA_NAMES_ON
+  desc: menu entry: the name of each scene is shown
+  user: amiga
+  <source>
+    *: none
+    touchscreen: "Scene names: on"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Имена на сцени: вкл."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMIGA_NAMES_OFF
+  desc: menu entry: the name of each scene isn't shown
+  user: amiga
+  <source>
+    *: none
+    touchscreen: "Scene names: off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Имена на сцени: изкл."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: EFFECTS_TIME
+  desc: menu entry and the title of its list: how long an effect plays
+  user: effects
+  <source>
+    *: none
+    touchscreen: "Time for each"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Време за всеки"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: EFFECTS_UNTIL_TAP
+  desc: in that list: the next comes only with a tap
+  user: effects
+  <source>
+    *: none
+    touchscreen: "Until a tap"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "До докосване"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: EFFECTS_10_SECONDS
+  desc: in that list
+  user: effects
+  <source>
+    *: none
+    touchscreen: "10 seconds"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "10 секунди"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: EFFECTS_20_SECONDS
+  desc: in that list
+  user: effects
+  <source>
+    *: none
+    touchscreen: "20 seconds"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "20 секунди"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: EFFECTS_40_SECONDS
+  desc: in that list
+  user: effects
+  <source>
+    *: none
+    touchscreen: "40 seconds"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "40 секунди"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_COMPUTING
+  desc: on the black screen while the light is worked out. At most 28 letters
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Computing the light..."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Изчисляване на светлината…"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_DRAG_LIGHT
+  desc: over the picture: what the finger does. At most 32 letters
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Drag the light, tap to render"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Местете светлината, докоснете"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_DRAG_CAMERA
+  desc: over the picture: what the finger does. At most 32 letters
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Drag to look, tap to render"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Оглеждайте, докоснете за кадър"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_MOVES_LIGHT
+  desc: menu entry: a drag moves the light; choosing it changes to the camera
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Drag: the light"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Плъзгане: светлината"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_MOVES_CAMERA
+  desc: menu entry: a drag moves the camera; choosing it changes to the light
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Drag: the camera"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Плъзгане: камерата"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_DISTANCE
+  desc: menu entry and the title of its list: how far the camera is
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Distance"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Разстояние"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_DETAIL
+  desc: menu entry and the title of its list: how fine the picture gets
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Detail"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Детайл"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_RESET
+  desc: menu entry: camera and light as at the start
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Reset the scene"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Нулирай сцената"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_NEAR
+  desc: a distance
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Near"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Близо"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_MIDDLE
+  desc: a distance
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Medium"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Средно"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_FAR
+  desc: a distance
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Far"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Далеч"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_FULL
+  desc: a detail: every pixel
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Full"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Пълен"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_MEDIUM
+  desc: a detail: every second pixel
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Medium"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Среден"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_DRAFT
+  desc: a detail: every fourth pixel
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Draft"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Чернови"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

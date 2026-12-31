@@ -1,0 +1,2473 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Danish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: FILES_FIND_FILES
+  desc: the Find Files app: title of its screen and menu; also a row that opens it. Short.
+  user: core
+  <source>
+    *: "Find Files"
+  </source>
+  <dest>
+    *: "Find filer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FIND_HELP
+  desc: help of Find Files; | starts a new paragraph. 'Find Files' and 'Files' are apps; the settings path is as Rockbox's menus have it.
+  user: core
+  <source>
+    *: "Type a part of a name, or a few in any order. Capitals and accents make no difference.|The search goes through the folder you choose and all folders in it. You can open what it has found while it goes on; that stops it.|Open a playlist with Find Files to look for songs in it.|The last list stays here until the next search.|Hidden files are found when Files shows them: that is Settings, General Settings, File View, Show Files, All."
+  </source>
+  <dest>
+    *: "Skriv en del af et navn, eller flere i vilkårlig rækkefølge. Store bogstaver og accenter gør ingen forskel.|Søgningen går gennem den valgte mappe og alle mapper i den. Du kan åbne det fundne, mens den kører; det stopper den.|Åbn en sætliste med Find filer for at søge sange i den.|Den sidste liste bliver her til næste søgning.|Skjulte filer findes, når Filer viser dem: det er Indstillinger, Generelt, Filbrowser, Vis filtyper, Alle."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FIND_ABOUT
+  desc: credits and licence; names stay
+  user: core
+  <source>
+    *: "Find Files is part of Rockbox. It takes the place of the playlist search by Stefan Meyer.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Find filer er en del af Rockbox. Den erstatter sætlistesøgningen af Stefan Meyer.|Fri software: GNU General Public License, version 2 eller nyere."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_EVERYTHING
+  desc: what to look for: all kinds of files. One line.
+  user: core
+  <source>
+    *: "Everything"
+  </source>
+  <dest>
+    *: "Alt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MUSIC
+  desc: a kind of file, and what to look for: music files. Short.
+  user: core
+  <source>
+    *: "Music"
+  </source>
+  <dest>
+    *: "Musik"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILTER_PICTURES
+  desc: what to look for: picture files
+  user: core
+  <source>
+    *: "Pictures"
+  </source>
+  <dest>
+    *: "Billeder"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILTER_TEXT
+  desc: what to look for: text files
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Tekst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TYPE_A_NAME
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Type a part of a name"
+  </source>
+  <dest>
+    *: "Skriv en del af et navn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLIST_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The playlist can't be read"
+  </source>
+  <dest>
+    *: "Sætlisten kan ikke læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_GONE
+  desc: short message
+  user: core
+  <source>
+    *: "The folder isn't there any more"
+  </source>
+  <dest>
+    *: "Mappen findes ikke længere"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CARD_NOT_WRITTEN
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full or can't be written"
+  </source>
+  <dest>
+    *: "Kortet er fuldt eller kan ikke skrives"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LIST_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The list can't be read"
+  </source>
+  <dest>
+    *: "Listen kan ikke læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PART_OF_NAME
+  desc: in the empty field to type in. One line.
+  user: core
+  <source>
+    *: "Part of a name"
+  </source>
+  <dest>
+    *: "Del af et navn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THE_CARD
+  desc: the card as a place: its top folder. Short.
+  user: core
+  <source>
+    *: "The card"
+  </source>
+  <dest>
+    *: "Kortet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHAT
+  desc: label of a row: what kind of files to look for. Very short.
+  user: core
+  <source>
+    *: "What"
+  </source>
+  <dest>
+    *: "Hvad"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN
+  desc: label of a row: the folder or playlist to look in. Very short.
+  user: core
+  <source>
+    *: "In"
+  </source>
+  <dest>
+    *: "I"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LAST_LIST
+  desc: row: the results of the last search. One line.
+  user: core
+  <source>
+    *: "Last list"
+  </source>
+  <dest>
+    *: "Sidste liste"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHOOSE
+  desc: what Select does. Short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Vælg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEARCH
+  desc: button: start the search. Short.
+  user: core
+  <source>
+    *: "Search"
+  </source>
+  <dest>
+    *: "Søg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHAT_TO_LOOK_FOR
+  desc: title of the list of kinds of files
+  user: core
+  <source>
+    *: "What to look for"
+  </source>
+  <dest>
+    *: "Hvad der skal søges"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UP
+  desc: row: go to the folder above. One line.
+  user: core
+  <source>
+    *: "Up"
+  </source>
+  <dest>
+    *: "Op"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The folder can't be read"
+  </source>
+  <dest>
+    *: "Mappen kan ikke læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LOOK_IN_HERE
+  desc: button and menu entry: search in this folder. One line.
+  user: core
+  <source>
+    *: "Look in here"
+  </source>
+  <dest>
+    *: "Søg herinde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_FOLDERS
+  desc: empty screen. One line.
+  user: core
+  <source>
+    *: "No folders"
+  </source>
+  <dest>
+    *: "Ingen mapper"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_RESULT_UNREADABLE
+  desc: a row whose result can't be read. One line.
+  user: core
+  <source>
+    *: "This can't be read"
+  </source>
+  <dest>
+    *: "Dette kan ikke læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEEN_ONE
+  desc: how many names the search has looked at; %s is a number. Short.
+  user: core
+  <source>
+    *: "%s seen"
+  </source>
+  <dest>
+    *: "%s set"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEEN_OTHER
+  desc: how many names the search has looked at; %s is a number. Short.
+  user: core
+  <source>
+    *: "%s seen"
+  </source>
+  <dest>
+    *: "%s set"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEARCHING
+  desc: title while nothing is found yet. Short.
+  user: core
+  <source>
+    *: "Searching"
+  </source>
+  <dest>
+    *: "Søger"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_FOUND
+  desc: title when nothing was found. Short.
+  user: core
+  <source>
+    *: "Not found"
+  </source>
+  <dest>
+    *: "Ikke fundet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOUND_ONE
+  desc: title: %s is how many were found. Short.
+  user: core
+  <source>
+    *: "%s found"
+  </source>
+  <dest>
+    *: "%s fundet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOUND_OTHER
+  desc: title: %s is how many were found. Short.
+  user: core
+  <source>
+    *: "%s found"
+  </source>
+  <dest>
+    *: "%s fundet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_MATCH
+  desc: {1} is what was typed, in quotes
+  user: core
+  <source>
+    *: "No name with {1} in it."
+  </source>
+  <dest>
+    *: "Intet navn med {1} i."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_MATCH_STOPPED
+  desc: the same after the search was stopped
+  user: core
+  <source>
+    *: "No name with {1} in it. The search was stopped."
+  </source>
+  <dest>
+    *: "Intet navn med {1} i. Søgningen blev stoppet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOTHING_FOUND
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Nothing found"
+  </source>
+  <dest>
+    *: "Intet fundet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MAY_BE_MORE
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full: there may be more"
+  </source>
+  <dest>
+    *: "Kortet er fuldt: der kan være flere"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_SEEN_ONE
+  desc: short message: %s is how many folders or files the search couldn't read
+  user: core
+  <source>
+    *: "%s folder or file can't be read"
+  </source>
+  <dest>
+    *: "%s mappe eller fil kan ikke læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_SEEN_OTHER
+  desc: short message: %s is how many folders or files the search couldn't read
+  user: core
+  <source>
+    *: "%s folders or files can't be read"
+  </source>
+  <dest>
+    *: "%s mapper eller filer kan ikke læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SHOW_IN_FOLDER
+  desc: menu entry: open the folder that a file is in
+  user: core
+  <source>
+    *: "Show in its folder"
+  </source>
+  <dest>
+    *: "Vis i sin mappe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVE_AS_PLAYLIST
+  desc: menu entry
+  user: core
+  <source>
+    *: "Save songs as a playlist"
+  </source>
+  <dest>
+    *: "Gem sange som sætliste"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVING
+  desc: title of the screen that saves. One line.
+  user: core
+  <source>
+    *: "Saving"
+  </source>
+  <dest>
+    *: "Gemmer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_SONGS_ONE
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "song"
+  </source>
+  <dest>
+    *: "sang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_SONGS_OTHER
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "songs"
+  </source>
+  <dest>
+    *: "sange"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVED
+  desc: short message; %s is a file's path or name
+  user: core
+  <source>
+    *: "Saved: %s"
+  </source>
+  <dest>
+    *: "Gemt: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CARD_FULL
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full"
+  </source>
+  <dest>
+    *: "Kortet er fuldt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_SONGS_IN_LIST
+  desc: short message
+  user: core
+  <source>
+    *: "There are no songs in the list"
+  </source>
+  <dest>
+    *: "Der er ingen sange i listen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_APP
+  desc: short message: no app opens this kind of file
+  user: core
+  <source>
+    *: "No app opens this file"
+  </source>
+  <dest>
+    *: "Ingen app åbner denne fil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_GONE
+  desc: short message: the file or folder is gone
+  user: core
+  <source>
+    *: "It isn't there any more"
+  </source>
+  <dest>
+    *: "Den er der ikke længere"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_PLAYED
+  desc: short message: the song or playlist wasn't started. One line.
+  user: core
+  <source>
+    *: "Not played"
+  </source>
+  <dest>
+    *: "Ikke afspillet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME
+  desc: the Playing Time app: title of its screen and menu. Short.
+  user: core
+  <source>
+    *: "Playing Time"
+  </source>
+  <dest>
+    *: "Spilletid"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_HELP
+  desc: help; | starts a new paragraph. {1} is a paragraph of its own. 'Single Mode', 'Properties' and 'Files' as Rockbox has them.
+  user: core
+  <source>
+    *: "How long the current playlist still plays, and how much of it has been played.|{1}|While Single Mode is on you can count only the songs it plays: this album, say.|For a playlist that isn't playing, open Properties from its menu in Files."
+  </source>
+  <dest>
+    *: "Hvor længe den aktuelle sætliste endnu spiller, og hvor meget der er spillet.|{1}|Når Enkelttilstand er til, kan du tælle kun de sange, den spiller: fx dette album.|For en sætliste, der ikke spiller, åbner du Egenskaber fra dens menu i Filer."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ADDING
+  desc: the paragraph {1} of the help above, on players that play no music beside an app
+  user: core
+  <source>
+    *: "The songs are added up one by one, the next ones first. A long playlist takes a while."
+  </source>
+  <dest>
+    *: "Sangene lægges sammen en ad gangen, de næste først. En lang sætliste tager lidt tid."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ADDING_MUSIC
+  desc: the same on players whose music plays on
+  user: core
+  <source>
+    *: "The songs are added up one by one, the next ones first. A long playlist takes a while; the music plays on."
+  </source>
+  <dest>
+    *: "Sangene lægges sammen en ad gangen, de næste først. En lang sætliste tager lidt tid; musikken spiller videre."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ABOUT
+  desc: credits and licence
+  user: core
+  <source>
+    *: "Playing Time is part of Rockbox.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Spilletid er en del af Rockbox.|Fri software: GNU General Public License, version 2 eller nyere."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_PLAYLIST
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No playlist"
+  </source>
+  <dest>
+    *: "Ingen sætliste"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAY_SOMETHING
+  desc: under the title above
+  user: core
+  <source>
+    *: "Play something, and see here how long it goes on."
+  </source>
+  <dest>
+    *: "Afspil noget, og se her, hvor længe det varer."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLIST_ENDED
+  desc: short message
+  user: core
+  <source>
+    *: "The playlist has ended"
+  </source>
+  <dest>
+    *: "Sætlisten er slut"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYED
+  desc: label of a value: time played
+  user: core
+  <source>
+    *: "Played"
+  </source>
+  <dest>
+    *: "Spillet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_SONG
+  desc: label of a value: time of the song that plays
+  user: core
+  <source>
+    *: "This song"
+  </source>
+  <dest>
+    *: "Denne sang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONG
+  desc: label: which song of how many; and the title of a song's properties. Short.
+  user: core
+  <source>
+    *: "Song"
+  </source>
+  <dest>
+    *: "Sang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OF
+  desc: {1} of {2}: two numbers or sizes
+  user: core
+  <source>
+    *: "{1} of {2}"
+  </source>
+  <dest>
+    *: "{1} af {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OF_AND_SHARE
+  desc: {1} of {2} are times, {3} a percentage
+  user: core
+  <source>
+    *: "{1} of {2}, {3}"
+  </source>
+  <dest>
+    *: "{1} af {2}, {3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYED_AND_LEFT
+  desc: {1} and {2} are sizes of data
+  user: core
+  <source>
+    *: "{1} played, {2} left"
+  </source>
+  <dest>
+    *: "{1} spillet, {2} tilbage"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATA
+  desc: label: how much data
+  user: core
+  <source>
+    *: "Data"
+  </source>
+  <dest>
+    *: "~Data"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AVERAGE_SONG
+  desc: label: the average size of a song
+  user: core
+  <source>
+    *: "Average song"
+  </source>
+  <dest>
+    *: "Gns. sang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AVERAGE_BITRATE
+  desc: label
+  user: core
+  <source>
+    *: "Average bitrate"
+  </source>
+  <dest>
+    *: "Gns. bitrate"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_TOGETHER
+  desc: row: opens what the songs have in common
+  user: core
+  <source>
+    *: "The songs together"
+  </source>
+  <dest>
+    *: "Sangene samlet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TAGS_THEY_SHARE
+  desc: under the row above
+  user: core
+  <source>
+    *: "The tags they share"
+  </source>
+  <dest>
+    *: "De tags, de deler"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHANGED
+  desc: label: when the file was last changed
+  user: core
+  <source>
+    *: "Changed"
+  </source>
+  <dest>
+    *: "Ændret"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SIZE_OF_LIST
+  desc: label: size of the playlist file
+  user: core
+  <source>
+    *: "Size of the list"
+  </source>
+  <dest>
+    *: "Listens størrelse"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER
+  desc: label: the folder a file is in; and a kind of file. Short.
+  user: core
+  <source>
+    *: "Folder"
+  </source>
+  <dest>
+    *: "Mappe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_LABEL
+  desc: label of the number of songs
+  user: core
+  <source>
+    *: "Songs"
+  </source>
+  <dest>
+    *: "Sange"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_LABEL
+  desc: label of how many songs couldn't be read
+  user: core
+  <source>
+    *: "Not counted"
+  </source>
+  <dest>
+    *: "Ikke talt med"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_UNREADABLE_ONE
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s song can't be read"
+  </source>
+  <dest>
+    *: "%s sang kan ikke læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_UNREADABLE_OTHER
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s songs can't be read"
+  </source>
+  <dest>
+    *: "%s sange kan ikke læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATA_IN_ALL
+  desc: label: size of all songs
+  user: core
+  <source>
+    *: "Data in all"
+  </source>
+  <dest>
+    *: "Data i alt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN_ALL
+  desc: under the large time: of a playlist that doesn't play. One line.
+  user: core
+  <source>
+    *: "in all"
+  </source>
+  <dest>
+    *: "i alt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SO_FAR
+  desc: under the large time while still counting. One line.
+  user: core
+  <source>
+    *: "so far"
+  </source>
+  <dest>
+    *: "indtil nu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT
+  desc: under the large time: that much is left. One line.
+  user: core
+  <source>
+    *: "left"
+  </source>
+  <dest>
+    *: "tilbage"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT_SO_FAR
+  desc: the same while still counting. One line.
+  user: core
+  <source>
+    *: "left, so far"
+  </source>
+  <dest>
+    *: "tilbage, indtil nu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT_OF
+  desc: under the large time; %s is the whole time. One line.
+  user: core
+  <source>
+    *: "left of %s"
+  </source>
+  <dest>
+    *: "tilbage af %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_SONGS
+  desc: one of two buttons: count all songs. Very short.
+  user: core
+  <source>
+    *: "Everything"
+  </source>
+  <dest>
+    *: "Alt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ALBUM
+  desc: the other button: only the songs of this album. Short.
+  user: core
+  <source>
+    *: "This album"
+  </source>
+  <dest>
+    *: "Dette album"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ALBUM_ARTIST
+  desc: the same
+  user: core
+  <source>
+    *: "This album artist"
+  </source>
+  <dest>
+    *: "Denne albumkunstner"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ARTIST
+  desc: the same. Short.
+  user: core
+  <source>
+    *: "This artist"
+  </source>
+  <dest>
+    *: "Denne kunstner"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_COMPOSER
+  desc: the same
+  user: core
+  <source>
+    *: "This composer"
+  </source>
+  <dest>
+    *: "Denne komponist"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_GROUPING
+  desc: the same
+  user: core
+  <source>
+    *: "This grouping"
+  </source>
+  <dest>
+    *: "Denne gruppering"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_GENRE
+  desc: the same. Short.
+  user: core
+  <source>
+    *: "This genre"
+  </source>
+  <dest>
+    *: "Denne genre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALBUM_ARTIST
+  desc: label of the album artist's name
+  user: core
+  <source>
+    *: "Album artist"
+  </source>
+  <dest>
+    *: "Albumkunstner"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_GROUPING
+  desc: label of the tag 'grouping'
+  user: core
+  <source>
+    *: "Grouping"
+  </source>
+  <dest>
+    *: "Gruppering"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SHOW_ALL
+  desc: what Select does with a value that is cut off. One line.
+  user: core
+  <source>
+    *: "Show all of it"
+  </source>
+  <dest>
+    *: "Vis det hele"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATE_AND_TIME
+  desc: {1} day, {2} month, {3} year, {4} time of day
+  user: core
+  <source>
+    *: "{1} {2} {3}, {4}"
+  </source>
+  <dest>
+    *: "{1}. {2} {3}, {4}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PROPERTIES_HELP
+  desc: help of Properties; | starts a new paragraph. 'md5sum' is a program.
+  user: core
+  <source>
+    *: "Properties shows what there is to know about a file, a folder or a playlist. Open it from the menu of a file, or of the song that plays.|Choose a value that is cut off to see all of it.|A folder is counted while you watch. Its largest files and folders come first; open one to go into it.|A checksum is a number made from all of a file: if one letter changes, it is another. With a list of them you can tell whether a copy is good. The lists fit md5sum on a computer."
+  </source>
+  <dest>
+    *: "Egenskaber viser, hvad der er at vide om en fil, en mappe eller en sætliste. Åbn det fra menuen for en fil eller for den sang, der spiller.|Vælg en afskåret værdi for at se det hele.|En mappe tælles, mens du ser på. Dens største filer og mapper kommer først; åbn en for at gå ind i den.|En kontrolsum er et tal lavet af hele filen: ændres ét bogstav, bliver det et andet. Med en liste af dem kan du se, om en kopi er god. Listerne passer til md5sum på en computer."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PROPERTIES_ABOUT
+  desc: credits and licence; names stay
+  user: core
+  <source>
+    *: "Properties is part of Rockbox. It takes the place of the one by Peter D'Hoye, and of MD5sum by Antoine Cellerier.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Egenskaber er en del af Rockbox. Den erstatter den af Peter D'Hoye og MD5sum af Antoine Cellerier.|Fri software: GNU General Public License, version 2 eller nyere."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_THERE
+  desc: title: the file or folder asked for isn't there. One line.
+  user: core
+  <source>
+    *: "It isn't there"
+  </source>
+  <dest>
+    *: "Den er der ikke"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHICH_FILE
+  desc: title: nothing was chosen. One line.
+  user: core
+  <source>
+    *: "Which file?"
+  </source>
+  <dest>
+    *: "Hvilken fil?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OPEN_FROM_MENU
+  desc: under the title above
+  user: core
+  <source>
+    *: "Open Properties from the menu of a file or folder."
+  </source>
+  <dest>
+    *: "Åbn Egenskaber fra menuen for en fil eller mappe."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_SONG_READ
+  desc: short message
+  user: core
+  <source>
+    *: "No song could be read"
+  </source>
+  <dest>
+    *: "Ingen sang kunne læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_READ
+  desc: short message: %d songs were skipped
+  user: core
+  <source>
+    *: "Not read: %d"
+  </source>
+  <dest>
+    *: "Ikke læst: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_READING_SONGS
+  desc: title of a progress screen. One line.
+  user: core
+  <source>
+    *: "Reading songs"
+  </source>
+  <dest>
+    *: "Læser sange"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TWO_PARTS
+  desc: joins two parts of a list: {1}, {2}
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CODEC_BITRATE
+  desc: {1} the format's name, {2} a number
+  user: core
+  <source>
+    *: "{1}, {2} kbps"
+  </source>
+  <dest>
+    *: "~{1}, {2} kbps"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CODEC_VARIABLE
+  desc: the same for a variable bitrate
+  user: core
+  <source>
+    *: "{1}, {2} kbps, variable"
+  </source>
+  <dest>
+    *: "{1}, {2} kbps, variabel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAMPLE_RATE
+  desc: label
+  user: core
+  <source>
+    *: "Sample rate"
+  </source>
+  <dest>
+    *: "Samplingsfrekvens"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_TAGS
+  desc: row: opens the list of all tags
+  user: core
+  <source>
+    *: "All tags"
+  </source>
+  <dest>
+    *: "Alle tags"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_COMPOSER_AND_REST
+  desc: under the row above
+  user: core
+  <source>
+    *: "Composer, comment and the rest"
+  </source>
+  <dest>
+    *: "Komponist, kommentar og resten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_COMPOSER_SHORT
+  desc: FILES_COMPOSER_AND_REST with a large font. Short.
+  user: core
+  <source>
+    *: "Composer..."
+  </source>
+  <dest>
+    *: "Komponist..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURE
+  desc: label: a song's picture; and a kind of file. Short.
+  user: core
+  <source>
+    *: "Picture"
+  </source>
+  <dest>
+    *: "Billede"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NONE
+  desc: value: the song has no picture
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Intet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN_THE_FILE
+  desc: value: the picture is in the song's file; {1} its format, {2} its size
+  user: core
+  <source>
+    *: "In the file: {1}, {2}"
+  </source>
+  <dest>
+    *: "I filen: {1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNKNOWN_PICTURE
+  desc: a picture of a format that isn't known, after 'In the file:'
+  user: core
+  <source>
+    *: "picture"
+  </source>
+  <dest>
+    *: "billede"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_ARTIST_TAG
+  desc: under a song's title
+  user: core
+  <source>
+    *: "No artist tag"
+  </source>
+  <dest>
+    *: "Intet kunstnertag"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_BYTES_ONE
+  desc: an exact size; %s is a number
+  user: core
+  <source>
+    *: "%s byte"
+  </source>
+  <dest>
+    *: "~%s byte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_BYTES_OTHER
+  desc: an exact size; %s is a number
+  user: core
+  <source>
+    *: "%s bytes"
+  </source>
+  <dest>
+    *: "%s byte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SIZE
+  desc: label: size of a file
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "Størrelse"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TYPE
+  desc: label: the kind of file
+  user: core
+  <source>
+    *: "Type"
+  </source>
+  <dest>
+    *: "~Type"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECKSUM
+  desc: row and title: a file's MD5 checksum. One line.
+  user: core
+  <source>
+    *: "Checksum"
+  </source>
+  <dest>
+    *: "Kontrolsum"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WORK_OUT_MD5
+  desc: under the row above
+  user: core
+  <source>
+    *: "Work out the MD5"
+  </source>
+  <dest>
+    *: "Beregn MD5"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECK_THE_FILES
+  desc: row for a checksum list
+  user: core
+  <source>
+    *: "Check the files"
+  </source>
+  <dest>
+    *: "Tjek filerne"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AS_THE_LIST_SAYS
+  desc: under the row above
+  user: core
+  <source>
+    *: "Are they as this list says?"
+  </source>
+  <dest>
+    *: "Er de, som listen siger?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_AND_EXTENSION
+  desc: {1} a kind of file, {2} its extension without the dot: 'Picture, .jpg'
+  user: core
+  <source>
+    *: "{1}, .{2}"
+  </source>
+  <dest>
+    *: "~{1}, .{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_TEXT
+  desc: a kind of file: a text file
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Tekst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEO
+  desc: a kind of file
+  user: core
+  <source>
+    *: "Video"
+  </source>
+  <dest>
+    *: "~Video"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECKSUMS
+  desc: a kind of file: a list of checksums; and a row and title. One line.
+  user: core
+  <source>
+    *: "Checksums"
+  </source>
+  <dest>
+    *: "Kontrolsummer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_FILE
+  desc: a kind of file that is nothing else
+  user: core
+  <source>
+    *: "File"
+  </source>
+  <dest>
+    *: "Fil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_ONE
+  desc: in a list of what a folder holds; %s is a number
+  user: core
+  <source>
+    *: "%s song"
+  </source>
+  <dest>
+    *: "%s sang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_OTHER
+  desc: in a list of what a folder holds; %s is a number
+  user: core
+  <source>
+    *: "%s songs"
+  </source>
+  <dest>
+    *: "%s sange"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLISTS_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s playlist"
+  </source>
+  <dest>
+    *: "%s sætliste"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLISTS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s playlists"
+  </source>
+  <dest>
+    *: "%s sætlister"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURES_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s picture"
+  </source>
+  <dest>
+    *: "%s billede"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURES_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s pictures"
+  </source>
+  <dest>
+    *: "%s billeder"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEOS_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s video"
+  </source>
+  <dest>
+    *: "~%s video"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEOS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s videos"
+  </source>
+  <dest>
+    *: "%s videoer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TEXTS_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s text"
+  </source>
+  <dest>
+    *: "%s tekst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TEXTS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s texts"
+  </source>
+  <dest>
+    *: "%s tekster"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OTHERS_ONE
+  desc: the same: other files
+  user: core
+  <source>
+    *: "%s other"
+  </source>
+  <dest>
+    *: "%s anden"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OTHERS_OTHER
+  desc: the same: other files
+  user: core
+  <source>
+    *: "%s others"
+  </source>
+  <dest>
+    *: "%s andre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_HOW_LONG_AND_TAGS
+  desc: under the row 'The songs together'
+  user: core
+  <source>
+    *: "Length and shared tags"
+  </source>
+  <dest>
+    *: "Længde og fælles tags"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILES
+  desc: label: how many files of each kind. Short.
+  user: core
+  <source>
+    *: "Files"
+  </source>
+  <dest>
+    *: "Filer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHERE_IT_IS
+  desc: label: the folder's path
+  user: core
+  <source>
+    *: "Where it is"
+  </source>
+  <dest>
+    *: "Hvor den ligger"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LOOK_FOR_NAME
+  desc: under the row 'Find Files'
+  user: core
+  <source>
+    *: "Look for a name in here"
+  </source>
+  <dest>
+    *: "Søg efter et navn herinde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WRITE_A_LIST
+  desc: under the row 'Checksums'
+  user: core
+  <source>
+    *: "Write a list, to check copies with"
+  </source>
+  <dest>
+    *: "Skriv en liste til at tjekke kopier"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILES_IN_FOLDERS
+  desc: {1} is '12 files', {2} is '3 folders'
+  user: core
+  <source>
+    *: "{1} in {2}"
+  </source>
+  <dest>
+    *: "{1} i {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_COUNT_ONE
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s file"
+  </source>
+  <dest>
+    *: "%s fil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_COUNT_OTHER
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s files"
+  </source>
+  <dest>
+    *: "%s filer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_COUNT_ONE
+  desc: %s is a number; only as {2} of '{1} in {2}'
+  user: core
+  <source>
+    *: "%s folder"
+  </source>
+  <dest>
+    *: "%s mappe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_COUNT_OTHER
+  desc: %s is a number; only as {2} of '{1} in {2}'
+  user: core
+  <source>
+    *: "%s folders"
+  </source>
+  <dest>
+    *: "%s mapper"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_ONE
+  desc: short message: %d things couldn't be read
+  user: core
+  <source>
+    *: "Not counted: %d that can't be read"
+  </source>
+  <dest>
+    *: "Ikke talt: %d, der ikke kan læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_OTHER
+  desc: short message: %d things couldn't be read
+  user: core
+  <source>
+    *: "Not counted: %d that can't be read"
+  </source>
+  <dest>
+    *: "Ikke talt: %d, der ikke kan læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT
+  desc: title: the file is as the list says. One line.
+  user: core
+  <source>
+    *: "The file is intact"
+  </source>
+  <dest>
+    *: "Filen er intakt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_DIFFERENT
+  desc: title. One line.
+  user: core
+  <source>
+    *: "The file is different"
+  </source>
+  <dest>
+    *: "Filen er anderledes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVED_BESIDE
+  desc: under the checksum
+  user: core
+  <source>
+    *: "Saved beside the file."
+  </source>
+  <dest>
+    *: "Gemt ved siden af filen."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_BESIDE
+  desc: under the checksum
+  user: core
+  <source>
+    *: "There is no list beside the file to compare it with."
+  </source>
+  <dest>
+    *: "Der er ingen liste ved filen at sammenligne med."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_SHORT
+  desc: the same where there is little room. Two short lines.
+  user: core
+  <source>
+    *: "No list to compare"
+  </source>
+  <dest>
+    *: "Ingen liste at sammenligne"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AS_IT_SAYS
+  desc: under the checksum; %s is the list's file name
+  user: core
+  <source>
+    *: "It is as %s says."
+  </source>
+  <dest>
+    *: "Den er, som %s siger."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAYS_OTHERWISE
+  desc: the same when it doesn't agree
+  user: core
+  <source>
+    *: "%s says otherwise."
+  </source>
+  <dest>
+    *: "%s siger noget andet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVE_IT
+  desc: button: write the checksum to a file. Short.
+  user: core
+  <source>
+    *: "Save it"
+  </source>
+  <dest>
+    *: "Gem den"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_UNREADABLE
+  desc: empty screen. One line.
+  user: core
+  <source>
+    *: "This file can't be read"
+  </source>
+  <dest>
+    *: "Filen kan ikke læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_FREE_NAME
+  desc: short message
+  user: core
+  <source>
+    *: "There is no free name for it"
+  </source>
+  <dest>
+    *: "Der er intet ledigt navn til den"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DIFFERENT
+  desc: under a file in the list of failed checks
+  user: core
+  <source>
+    *: "Different"
+  </source>
+  <dest>
+    *: "Anderledes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MISSING
+  desc: the same
+  user: core
+  <source>
+    *: "Missing"
+  </source>
+  <dest>
+    *: "Mangler"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CANT_BE_READ
+  desc: the same
+  user: core
+  <source>
+    *: "Can't be read"
+  </source>
+  <dest>
+    *: "Kan ikke læses"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_AS_LISTED_ONE
+  desc: under the large number; %s is how many files are wrong. One line.
+  user: core
+  <source>
+    *: "%s not as the list says"
+  </source>
+  <dest>
+    *: "%s ikke som listen siger"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_AS_LISTED_OTHER
+  desc: under the large number; %s is how many files are wrong. One line.
+  user: core
+  <source>
+    *: "%s not as the list says"
+  </source>
+  <dest>
+    *: "%s ikke som listen siger"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_THERE
+  desc: under the large number: nothing is wrong. One line.
+  user: core
+  <source>
+    *: "All files are there"
+  </source>
+  <dest>
+    *: "Alle filer er der"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SO_FAR_ALONE
+  desc: under the large number while checking. One line.
+  user: core
+  <source>
+    *: "So far"
+  </source>
+  <dest>
+    *: "Indtil nu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT_COUNT_ONE
+  desc: after the large number of good files: '12 intact'. Very short.
+  user: core
+  <source>
+    *: "intact"
+  </source>
+  <dest>
+    *: "intakt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT_COUNT_OTHER
+  desc: after the large number of good files: '12 intact'. Very short.
+  user: core
+  <source>
+    *: "intact"
+  </source>
+  <dest>
+    *: "intakte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_CHECKSUMS
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No checksums"
+  </source>
+  <dest>
+    *: "Ingen kontrolsummer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NONE_IN_FILE
+  desc: under the title above
+  user: core
+  <source>
+    *: "There are none in this file."
+  </source>
+  <dest>
+    *: "Der er ingen i denne fil."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHERE_IT_SHOULD_BE
+  desc: label: the path of a file that fails the check
+  user: core
+  <source>
+    *: "Where it should be"
+  </source>
+  <dest>
+    *: "Hvor den bør være"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_FILES_ONE
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "file"
+  </source>
+  <dest>
+    *: "fil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_FILES_OTHER
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "filer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_IN_LIST_ONE
+  desc: short message; %d files aren't in the list
+  user: core
+  <source>
+    *: "Not in it, can't be read: %d"
+  </source>
+  <dest>
+    *: "Ikke i listen, kan ikke læses: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_IN_LIST_OTHER
+  desc: short message; %d files aren't in the list
+  user: core
+  <source>
+    *: "Not in it, can't be read: %d"
+  </source>
+  <dest>
+    *: "Ikke i listen, kan ikke læses: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LIST_EXISTS
+  desc: a yes-or-no question
+  user: core
+  <source>
+    *: "There is a list already. Check the files with it?"
+  </source>
+  <dest>
+    *: "Der er allerede en liste. Tjek filerne med den?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_HERE
+  desc: short message
+  user: core
+  <source>
+    *: "A list can't be written here"
+  </source>
+  <dest>
+    *: "Her kan der ikke skrives en liste"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -26,6 +26,19 @@
 #include "metadata.h"
 #include "settings.h"
 
+/* Initialize Now and Update Now in the foreground: playback stops and the
+ * commit borrows the free RAM, for players with neither dircache nor the
+ * RAM database to lend it a buffer (otherwise the commit waits for the next
+ * boot). TAGCACHE_LOWMEM builds this way too. */
+#if defined(TAGCACHE_LOWMEM) && !defined(TAGCACHE_BUILD_NOW)
+#define TAGCACHE_BUILD_NOW
+#endif
+/* After those two: "Make all covers now?" (menus/settings_menu.c) */
+#if defined(TAGCACHE_BUILD_NOW) && defined(HAVE_ALBUMART_CACHE) && \
+    defined(HAVE_MODERN_PLUGINS)
+#define HAVE_COVERS_QUESTION
+#endif
+
 /**
  Note: When adding new tags, make sure to update index_entry_ec and tags_str in 
  tagcache.c and bump up the header version too.
@@ -49,7 +62,9 @@ enum tag_type { tag_artist = 0, tag_album, tag_genre, tag_title,
 
 #define TAGCACHE_MAX_FILTERS 4
 #ifdef TAGCACHE_LOWMEM
-#define TAGCACHE_MAX_CLAUSES 4  /* the default tagnavi.config needs 4 */
+#define TAGCACHE_MAX_CLAUSES 8  /* tagnavi.config needs 7, for the same artist */
+/* tagcache_search_set_uniqbits(): the numbers below this have a bit each */
+#define UNIQ_NUMBER_BITS 8192
 #else
 #define TAGCACHE_MAX_CLAUSES 32
 #endif
@@ -109,6 +124,41 @@ struct tagcache_stat {
     //const char *uimessage;   /* Pending error message. Implement soon. */
 };
 
+/* The database's files. Plugins that read them check TAGCACHE_MAGIC. */
+
+/* Tag Cache Header version 'TCHxx'. Increment when changing internal structures. */
+#define TAGCACHE_MAGIC  0x54434810
+
+/* Variable-length tag entry in tag files. */
+struct tagfile_entry {
+    int32_t tag_length;  /* Length of the data in bytes including '\0' */
+    int32_t idx_id;      /* Corresponding entry location in index file of not unique tags */
+    char tag_data[0];  /* Begin of the tag data */
+};
+
+/* Fixed-size tag entry in master db index. */
+struct index_entry {
+    int32_t tag_seek[TAG_COUNT]; /* Location of tag data or numeric tag data */
+    int32_t flag;                /* Status flags */
+};
+
+/* Header is the same in every file. */
+struct tagcache_header {
+    int32_t magic;       /* Header version number */
+    int32_t datasize;    /* Data size in bytes */
+    int32_t entry_count; /* Number of entries in this file */
+};
+
+struct master_header {
+    struct tagcache_header tch;
+    int32_t serial; /* Increasing counting number */
+    int32_t commitid; /* Number of commits so far */
+    int32_t dirty;
+};
+
+/* In index_entry's flag */
+#define FLAG_DELETED     0x0001  /* Entry has been removed from db */
+
 enum source_type {source_constant, 
                   source_runtime, 
                   source_current_path /* dont add items after this.
@@ -116,12 +166,18 @@ enum source_type {source_constant,
                                        into id3_to_search_mapping */
                  };
 
+#ifdef TAGCACHE_LOWMEM
+typedef uint8_t tagnum_t;   /* a tag, clause type or count in the menus */
+#else
+typedef int tagnum_t;
+#endif
+
 struct tagcache_search_clause
 {
-    int tag;
-    int type;
+    tagnum_t tag;
+    tagnum_t type;
     bool numeric;
-    int source;
+    tagnum_t source;
     long numeric_data;
     char *str;
 };
@@ -149,9 +205,17 @@ struct tagcache_search {
     int entry_count;
     bool valid;
     bool initialized;
+#ifdef TAGCACHE_LOWMEM
+    bool in_order;          /* see tagcache_search_in_order() */
+    bool (*keep_on)(void);  /* asked at each string then, NULL: nobody */
+#endif
     uint32_t *unique_list;
     int unique_list_capacity;
     int unique_list_count;
+#ifdef TAGCACHE_LOWMEM
+    uint32_t *unique_bits;  /* instead of the list, where one fits */
+    uint32_t unique_bit_count;
+#endif
 
     /* Exported variables. */
     bool ramsearch;      /* Is ram copy of the tagcache being used. */
@@ -180,6 +244,12 @@ bool tagcache_check_clauses(struct tagcache_search *tcs,
 bool tagcache_search(struct tagcache_search *tcs, int tag);
 void tagcache_search_set_uniqbuf(struct tagcache_search *tcs,
                                  void *buffer, long length);
+#ifdef TAGCACHE_LOWMEM
+long tagcache_search_uniqbits_size(struct tagcache_search *tcs);
+void tagcache_search_set_uniqbits(struct tagcache_search *tcs,
+                                  void *buffer, long size);
+void tagcache_search_in_order(struct tagcache_search *tcs);
+#endif
 bool tagcache_search_add_filter(struct tagcache_search *tcs,
                                 int tag, int seek);
 bool tagcache_search_add_clause(struct tagcache_search *tcs,
@@ -221,9 +291,17 @@ void tagcache_start_scan(void);
 void tagcache_stop_scan(void);
 bool tagcache_update(void);
 bool tagcache_rebuild(void);
-#ifdef TAGCACHE_LOWMEM
+#ifdef HAVE_ALBUMART_CACHE
+void tagcache_post_albumart(void);
+bool tagcache_event_waiting(void);
+/* How many album titles the database holds; 0 without one */
+int tagcache_album_count(void);
+#endif
+#ifdef TAGCACHE_BUILD_NOW
 void tagcache_build_now(bool rebuild);
 bool tagcache_build_now_busy(void);
+#endif
+#ifdef TAGCACHE_LOWMEM
 void tagcache_record_runtime_stats(const char *path, long played_ms);
 #endif
 int tagcache_get_max_commit_step(void);

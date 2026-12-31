@@ -411,13 +411,17 @@ static void dbg_audio_task(void)
     ticks++;
 }
 
-/* The keys of a screen with its own loop. With the gestures, Back held is
- * Home, as from any screen a menu opens (the Debug list and the menus
- * unwind), and the system's events are handled as a list handles them. */
+/* The keys of a screen with its own loop. With the gestures, the swipe in
+ * from the left is Back, as on a list (where a key's tap locks, the only
+ * Back: the YP3-T28M's Power), Back held is Home, as from any screen a
+ * menu opens (the Debug list and the menus unwind), and the system's
+ * events are handled as a list handles them. */
 static int dbg_get_action(int timeout)
 {
     int action = get_action(CONTEXT_STD, timeout);
 #ifdef HAVE_TOUCH_GESTURES
+    if (action == ACTION_TOUCHSCREEN)
+        action = transition_swipe_back();
     if (action == ACTION_STD_MENU || action == ACTION_TREE_WPS)
         /* Home, or Now Playing pulled down: over it and left for it, the
          * screen draws again */
@@ -3020,6 +3024,18 @@ static bool dbg_download_mode(void)
 }
 #endif
 
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+/* A moving list drawn the next way (lcd.h), to compare them */
+static bool dbg_vscroll(void)
+{
+    static const char * const ways[] =
+        { "Lists drawn whole", "Panel scroll", "Panel scroll, 60 Hz" };
+    lcd_vscroll_set_way((lcd_vscroll_way + 1) % ARRAYLEN(ways));
+    splash(HZ, ways[lcd_vscroll_way]);
+    return false;
+}
+#endif
+
 /****** The menu *********/
 static const struct {
     unsigned char *desc; /* string or ID */
@@ -3102,6 +3118,9 @@ static const struct {
 #endif /* PM_DEBUG */
 #ifdef BUFLIB_DEBUG_PRINT
         { "View buflib allocs", dbg_buflib_allocs },
+#endif
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+        { "List scrolling", dbg_vscroll },
 #endif
 #ifndef SIMULATOR
 #if CONFIG_TUNER

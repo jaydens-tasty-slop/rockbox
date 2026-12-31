@@ -214,7 +214,6 @@ void Text::ReadTextIntoTypeBuffer( char* text )
 }
 
 char buffer[64] = { };
-char typeBuffer[128] = { };
 char clockBuffer[5] = { };
 char* Comm_A_1;
 char* Comm_B_1;
@@ -258,6 +257,10 @@ PROGMEM const char EmergencyRepairs[] = "Emergency Repairs:";
 
 PROGMEM const char PrologueText1[] = "USS Arduino Log Update:\n- Most the crew is dead.\n- Sensors are unsalvageable.\n- Engines and Comms functional.\n- Shields...intact\n";
 PROGMEM const char PrologueText2[] = "  The Captain is dead. At least\nwe have the cure for the phage.\nWe must get it to homeworld.\nYou're Captain now.\nThe Bridge is yours. Orders?";
+
+// The longest texts that are typed out (upstream: 128, too short for both)
+char typeBuffer[sizeof(PrologueText1) > sizeof(PrologueText2) ?
+                sizeof(PrologueText1) : sizeof(PrologueText2)];
 
 PROGMEM const char GameWin1[] = "Captain, we made it.\nDispensing the cure in the\natmosphere";
 PROGMEM const char GameWin2[] = "Scans are coming back. The\ncure is working.";

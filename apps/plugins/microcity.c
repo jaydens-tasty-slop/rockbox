@@ -12,10 +12,6 @@
  * Full upstream GPL v3 license is included at the end of this file.
  * The upstream 4x6 font is MIT licensed; its source credit is retained below.
  *
- * BUILD: Copy this file to apps/plugins/microcity.c. Add microcity.c to
- * apps/plugins/SOURCES guarded with
- * #if LCD_WIDTH >= 96 && LCD_HEIGHT >= 64
- * Optionally add microcity,games to apps/plugins/CATEGORIES. Build normally.
  * No external game assets, Arduino libraries, malloc, FPU or multicore needed.
  * Standard Rockbox pluginlib supplies generic actions and backlight helpers.
  * Keypads other than YP3 use pla_main_ctx in pluginlib_actions.c.
@@ -25,13 +21,15 @@
  * pauses, including on five-button YP3. The first arrow change is rolled back
  * for a recognized double tap (300 ms). Long Select has no game action.
  * Scroll wheels navigate menus; toolbar/terrain/budget accept all directions.
- * Touchscreens use Rockbox's 3x3 button mode and restore the prior mode on exit.
+ * TOUCH: players with lib/ui get their own screens (MICROCITY_TOUCH): tap a
+ * tile and tap again or Build, drag the map, drag roads and power lines. Other
+ * touchscreens use Rockbox's 3x3 button mode, restored on exit.
  * YP3_PAD has an explicit five-button context; other keypads use pla_main_ctx,
  * including remote contexts when available. PORT_CENTER_BUTTON can override
  * the YP3 center mask. A new Rockbox core must still support its own key driver.
  *
- * COLOR: define MICROCITY_COLOR for the developer's Pokitto color artwork.
- * Leave undefined for monochrome. Color requires HAVE_LCD_COLOR.
+ * COLOR: the developer's Pokitto color artwork on color LCDs; MICROCITY_MONO
+ * leaves them with the monochrome art.
  * DISPLAY: bitmap LCDs >=96x64, including 128x64, 96x96, portrait/landscape,
  * grayscale and color. Integer scaling defaults to ceil(max(LCD size)/240),
  * with a logical viewport rounded down to 8 pixels, centered on the panel.
@@ -47,14 +45,11 @@
  * SAVES: one versioned, checksummed slot at PLUGIN_GAMES_DATA_DIR/microcity.sav.
  * Writes a temporary file then renames it. This is not Arduboy EEPROM format.
  * Save explicitly, or choose Save and quit. USB exit does not save silently.
+ * By touch, where a swipe leaves, the city is kept in microcity.last besides.
  *
  * Port changes include bounded power-network traversal, portable saves,
  * clipped rendering, safe menu repeats, cancellable map preview, and fixes
  * for population accounting when bulldozing and a duplicated tax population.
- * VALIDATION: built with Rockbox 5a0fc3c6e9ecc2c876033a8088479e3886f3cc2a.
- * Host ASan/UBSan tests exercise simulation, saves, layouts and controls.
- * This is source-level portability, not a claim that every physical device
- * has been tested. Compile with your target toolchain for exact size/speed.
  */
 #include "plugin.h"
 #include "lib/pluginlib_actions.h"
@@ -65,8 +60,20 @@
 #include "lib/text_screen.h"
 #endif
 
-/* The Pokitto color artwork is used on color LCDs; define MICROCITY_MONO to
- * force the monochrome art. */
+/* Players worked by touch get screens of their own, drawn at the panel's
+ * resolution around a map doubled as before; see "The touch player's game".
+ * Everything within #ifndef MICROCITY_TOUCH is the keys' game. */
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define MICROCITY_TOUCH
+#include "lang.h"
+#include "lib/ui/ui.h"
+#include "plugintexts/microcity.h"
+#include "plugintexts/microcity_english.h"
+#define SPLASH(ticks, id, english) ui_splash(ticks, ui_tr(id))
+#else
+#define SPLASH(ticks, id, english) rb->splash(ticks, english)
+#endif
+
 #if defined(HAVE_LCD_COLOR) && !defined(MICROCITY_MONO) && !defined(MICROCITY_COLOR)
 #define MICROCITY_COLOR
 #endif
@@ -96,6 +103,17 @@
 #define DISPLAY_HEIGHT ((LCD_HEIGHT/DISPLAY_SCALE)/8*8)
 #if DISPLAY_WIDTH < 96 || DISPLAY_HEIGHT < 64 || DISPLAY_WIDTH > 240 || DISPLAY_HEIGHT > 240
 #error Choose MICROCITY_SCALE giving a logical viewport between 96x64 and 240x240
+#endif
+#ifdef MICROCITY_TOUCH
+/* Panel pixels to one of the map's. The tiles are cached for a whole screen;
+ * the map shows in the part of it that the bars leave. */
+#define MAP_SCALE DISPLAY_SCALE
+static struct rect map_area;
+#define VIEW_WIDTH (map_area.w / MAP_SCALE)
+#define VIEW_HEIGHT (map_area.h / MAP_SCALE)
+#else
+#define VIEW_WIDTH DISPLAY_WIDTH
+#define VIEW_HEIGHT DISPLAY_HEIGHT
 #endif
 #define MAP_WIDTH 48
 #define MAP_HEIGHT 48
@@ -279,7 +297,6 @@ static uint16_t GetRandFromSeed(uint16_t randVal);
 static uint16_t GetRand(void);
 
 static void InitGame(void);
-static void TickGame(void);
 
 void SaveCity(void);
 static bool LoadCity(void);
@@ -338,7 +355,6 @@ extern UIStateStruct UIState;
 
 
 
-static void UpdateInterface(void);
 
 static void GetBuildingBrushLocation(BuildingType buildingType, uint8_t* outX, uint8_t* outY);
 
@@ -347,11 +363,7 @@ static void GetBuildingBrushLocation(BuildingType buildingType, uint8_t* outX, u
 
 
 
-static void PutPixel(int x, int y, uint8_t colour);
-static void DrawFilledRect(uint8_t x, uint8_t y, uint8_t w, uint8_t h, uint8_t colour);
-static void DrawRect(uint8_t x, uint8_t y, uint8_t w, uint8_t h, uint8_t colour);
 
-static void Draw(void);
 
 static void ResetVisibleTileCache(void);
 static void RefreshBuildingTiles(Building* building);
@@ -365,9 +377,6 @@ static void SetTile(uint8_t x, uint8_t y, uint8_t tile);
 #define FONT_WIDTH 4
 #define FONT_HEIGHT 6
 
-static void DrawString(const char* str, uint8_t x, uint8_t y);
-static void DrawInt(int32_t val, uint8_t x, uint8_t y);
-static uint8_t DrawCurrency(int32_t val, uint8_t x, uint8_t y);
 
 
 
@@ -378,6 +387,7 @@ static const char* GetMonthString(int index);
 
 static void Simulate(void);
 static bool StartRandomFire(void);
+#ifndef MICROCITY_TOUCH
 #ifdef MICROCITY_COLOR
 static uint8_t Framebuffer[DISPLAY_WIDTH * DISPLAY_HEIGHT / 2];
 static fb_data ColorScanline[DISPLAY_WIDTH * DISPLAY_SCALE];
@@ -389,11 +399,12 @@ static uint8_t Framebuffer[DISPLAY_WIDTH * DISPLAY_HEIGHT / 8];
 static uint8_t MonoScanline[DISPLAY_WIDTH * DISPLAY_SCALE];
 #endif
 #endif
+static bool MenuRequest;
+#endif /* !MICROCITY_TOUCH */
 static uint8_t PowerGrid[MAP_WIDTH * MAP_HEIGHT / 8];
 static uint16_t PowerQueue[MAP_WIDTH * MAP_HEIGHT];
 static bool HasCity;
 static uint8_t PreviewTerrain;
-static bool MenuRequest;
 static uint16_t RandomState = 0xabc;
 
 /* Amalgamated engine declarations. */
@@ -401,7 +412,6 @@ static uint16_t GetRandFromSeed(uint16_t randVal);
 static uint16_t GetRand(void);
 static void InitGame(void);
 static void FocusTile(uint8_t x, uint8_t y);
-static void TickGame(void);
 static const uint8_t* GetTerrainData(uint8_t index);
 static bool IsTerrainClear(int x, int y);
 static uint8_t GetTerrainTile(int x, int y);
@@ -425,33 +435,37 @@ static void SimulateBuilding(Building* building);
 static void CountPopulation(void);
 static void Simulate(void);
 static bool StartRandomFire(void);
-static void UpdateInterface(void);
 static void GetBuildingBrushLocation(BuildingType buildingType, uint8_t* outX, uint8_t* outY);
 static void HandleMovementInput(uint8_t input);
-static void HandleInput(uint8_t input);
 static const char* GetToolbarString(int index);
 static const char* GetMonthString(int index);
-static void DrawChar(char c);
-static void DrawString(const char* str, uint8_t x, uint8_t y);
-static void DrawInt(int32_t val, uint8_t x, uint8_t y);
-static uint8_t DrawCurrency(int32_t val, uint8_t x, uint8_t y);
 static const uint8_t* GetTileData(uint8_t tile);
 static bool HasHighTraffic(int x, int y);
 static uint8_t CalculateBuildingTile(Building* building, uint8_t x, uint8_t y);
 static uint8_t CalculateTile(int x, int y);
 static void ResetVisibleTileCache(void);
-static void DrawTiles(void);
 static void ScrollUp(int amount);
 static void ScrollDown(int amount);
 static void ScrollLeft(int amount);
 static void ScrollRight(int amount);
-static void DrawCursorRect(uint8_t cursorDrawX, uint8_t cursorDrawY, uint8_t cursorWidth, uint8_t cursorHeight);
-static void DrawCursor(void);
 static void AnimatePowercuts(void);
 static void RefreshTile(uint8_t x, uint8_t y);
 static void SetTile(uint8_t x, uint8_t y, uint8_t tile);
 static void RefreshTileAndConnectedNeighbours(uint8_t x, uint8_t y);
 static void RefreshBuildingTiles(Building* building);
+static bool LoadCity(void);
+
+#ifndef MICROCITY_TOUCH
+static void TickGame(void);
+static void UpdateInterface(void);
+static void HandleInput(uint8_t input);
+static void DrawChar(char c);
+static void DrawString(const char* str, uint8_t x, uint8_t y);
+static void DrawInt(int32_t val, uint8_t x, uint8_t y);
+static uint8_t DrawCurrency(int32_t val, uint8_t x, uint8_t y);
+static void DrawTiles(void);
+static void DrawCursorRect(uint8_t cursorDrawX, uint8_t cursorDrawY, uint8_t cursorWidth, uint8_t cursorHeight);
+static void DrawCursor(void);
 static void DrawTileAt(uint8_t tile, int x, int y);
 static void DrawFilledRect(uint8_t x, uint8_t y, uint8_t w, uint8_t h, uint8_t colour);
 static void DrawRect(uint8_t x, uint8_t y, uint8_t w, uint8_t h, uint8_t colour);
@@ -460,7 +474,7 @@ static void DrawInGame(void);
 static void DrawBudgetMenu(void);
 static void Draw(void);
 static void PutPixel(int x, int y, uint8_t colour);
-static bool LoadCity(void);
+#endif /* !MICROCITY_TOUCH */
 
 
 /* ---- Upstream Game (adapted) ---- */
@@ -512,10 +526,11 @@ static void FocusTile(uint8_t x, uint8_t y)
 {
 	UIState.selectX = x;
 	UIState.selectY = y;
-	UIState.scrollX = UIState.selectX * 8 + TILE_SIZE / 2 - DISPLAY_WIDTH / 2;
-	UIState.scrollY = UIState.selectY * 8 + TILE_SIZE / 2 - DISPLAY_HEIGHT / 2;
+	UIState.scrollX = UIState.selectX * 8 + TILE_SIZE / 2 - VIEW_WIDTH / 2;
+	UIState.scrollY = UIState.selectY * 8 + TILE_SIZE / 2 - VIEW_HEIGHT / 2;
 }
 
+#ifndef MICROCITY_TOUCH
 static void TickGame(void)
 {
 	if (UIState.state == InGame || UIState.state == ShowingToolbar)
@@ -535,8 +550,7 @@ static void TickGame(void)
 
 	Draw();
 }
-
-
+#endif /* !MICROCITY_TOUCH */
 
 /* ---- Upstream Terrain (adapted) ---- */
 
@@ -680,7 +694,7 @@ static const uint8_t* GetTerrainData(uint8_t index)
 
 }
 
-static bool IsTerrainClear(int x, int y)
+static bool IsLand(uint8_t terrainType, int x, int y)
 {
 	if (x < 0 || y < 0 || x >= MAP_WIDTH || y >= MAP_HEIGHT) return false;
 	int blockX = x >> 3;
@@ -690,11 +704,16 @@ static bool IsTerrainClear(int x, int y)
 	int index = (blockY * (MAP_WIDTH / 8) + blockX) * 8 + blockU;
 	uint8_t mask = 1 << blockV;
 
-	const uint8_t* terrainData = GetTerrainData(State.terrainType);
+	const uint8_t* terrainData = GetTerrainData(terrainType);
 
 	uint8_t blockData = pgm_read_byte(&terrainData[index]);
 
 	return (blockData & mask) != 0;
+}
+
+static bool IsTerrainClear(int x, int y)
+{
+	return IsLand(State.terrainType, x, y);
 }
 
 static uint8_t GetTerrainTile(int x, int y)
@@ -1669,6 +1688,7 @@ UIStateStruct UIState;
 
 
 
+#ifndef MICROCITY_TOUCH
 static void UpdateInterface(void)
 {
 	// Scroll screen to center the selected tile
@@ -1689,6 +1709,7 @@ static void UpdateInterface(void)
 	else if(UIState.scrollY > targetY)
 	UIState.scrollY --;*/
 }
+#endif /* !MICROCITY_TOUCH */
 
 static void GetBuildingBrushLocation(BuildingType buildingType, uint8_t* outX, uint8_t* outY)
 {
@@ -1729,6 +1750,131 @@ static void GetBuildingBrushLocation(BuildingType buildingType, uint8_t* outX, u
 	}
 }
 
+// What came of using a tool: for the screens that say so
+typedef enum ToolResult
+{
+	ToolDone,
+	ToolNothingToDo,
+	ToolBlocked,
+	ToolNoMoney,
+	ToolCityFull
+} ToolResult;
+
+static uint16_t GetToolCost(uint8_t tool)
+{
+	switch (tool)
+	{
+	case Bulldozer: return BULLDOZER_COST;
+	case RoadBrush: return ROAD_COST;
+	case PowerlineBrush: return POWERLINE_COST;
+	default:
+		if (tool > LastBuildingBrush)
+			return 0;
+		return pgm_read_word(&GetBuildingInfo(tool - FirstBuildingBrush + 1)->cost);
+	}
+}
+
+static ToolResult Bulldoze(uint8_t x, uint8_t y)
+{
+	Building* building = GetBuilding(x, y);
+	if (building && !IsRubble(building->type))
+	{
+		const BuildingInfo* buildingInfo = GetBuildingInfo(building->type);
+		uint8_t width = pgm_read_byte(&buildingInfo->width);
+		uint8_t height = pgm_read_byte(&buildingInfo->height);
+		int cost = width * height * BULLDOZER_COST;
+
+		if (State.money < cost)
+			return ToolNoMoney;
+
+		State.money -= cost;
+		DestroyBuilding(building);
+		return ToolDone;
+	}
+
+	if (!GetConnections(x, y))
+		return ToolNothingToDo;
+	if (State.money < BULLDOZER_COST)
+		return ToolNoMoney;
+
+	State.money -= BULLDOZER_COST;
+	SetConnections(x, y, 0);
+	RefreshTileAndConnectedNeighbours(x, y);
+	SetTile(x, y, RUBBLE_TILE);
+	return ToolDone;
+}
+
+// Could a road or power line go here, money aside?
+static ToolResult CheckConnection(uint8_t x, uint8_t y, uint8_t mask)
+{
+	Building* building = GetBuilding(x, y);
+	if (building && !IsRubble(building->type))
+		return ToolBlocked;
+
+	uint8_t currentConnections = GetConnections(x, y);
+	if (currentConnections & mask)
+		return ToolNothingToDo;
+	if (!IsTerrainClear(x, y) && (currentConnections != 0 || !IsSuitableForBridgedTile(x, y, mask)))
+		return ToolBlocked;
+	return ToolDone;
+}
+
+static uint8_t GetBrushMask(void)
+{
+	return UIState.brush == RoadBrush ? RoadMask : PowerlineMask;
+}
+
+static ToolResult LayConnection(uint8_t x, uint8_t y)
+{
+	uint8_t mask = GetBrushMask();
+	int cost = GetToolCost(UIState.brush);
+	ToolResult result = CheckConnection(x, y, mask);
+
+	if (result != ToolDone)
+		return result;
+	if (State.money < cost)
+		return ToolNoMoney;
+
+	State.money -= cost;
+	SetConnections(x, y, GetConnections(x, y) | mask);
+
+	// Remove rubble
+	Building* building = GetBuilding(x, y);
+	if (building)
+		building->type = 0;
+
+	RefreshTileAndConnectedNeighbours(x, y);
+	return ToolDone;
+}
+
+static ToolResult PlaceBrushBuilding(void)
+{
+	BuildingType buildingType = (BuildingType)(UIState.brush - FirstBuildingBrush + 1);
+	uint16_t cost = GetToolCost(UIState.brush);
+	uint8_t placeX, placeY;
+	GetBuildingBrushLocation(buildingType, &placeX, &placeY);
+
+	if (!CanPlaceBuilding(buildingType, placeX, placeY))
+		return ToolBlocked;
+	if (State.money < cost)
+		return ToolNoMoney;
+	if (!PlaceBuilding(buildingType, placeX, placeY))
+		return ToolCityFull;
+
+	State.money -= cost;
+	return ToolDone;
+}
+
+// Use the current tool on the selected tile
+static ToolResult UseTool(void)
+{
+	if (UIState.brush == Bulldozer)
+		return Bulldoze(UIState.selectX, UIState.selectY);
+	if (UIState.brush < FirstBuildingBrush)
+		return LayConnection(UIState.selectX, UIState.selectY);
+	return PlaceBrushBuilding();
+}
+
 static void HandleMovementInput(uint8_t input)
 {
 	if ((input & INPUT_LEFT) && UIState.selectX > 0)
@@ -1749,6 +1895,7 @@ static void HandleMovementInput(uint8_t input)
 	}
 }
 
+#ifndef MICROCITY_TOUCH
 static void HandleInput(uint8_t input)
 {
 	if (UIState.state == ShowingToolbar)
@@ -1804,123 +1951,7 @@ static void HandleInput(uint8_t input)
 
 		if (input & INPUT_B)
 		{
-			if (UIState.brush == Bulldozer)
-			{
-				Building* building = GetBuilding(UIState.selectX, UIState.selectY);
-				if (building && !IsRubble(building->type))
-				{
-					const BuildingInfo* buildingInfo = GetBuildingInfo(building->type);
-					uint8_t width = pgm_read_byte(&buildingInfo->width);
-					uint8_t height = pgm_read_byte(&buildingInfo->height);
-					int cost = width * height * BULLDOZER_COST;
-
-					if (State.money >= cost)
-					{
-						State.money -= cost;
-
-						DestroyBuilding(building);
-					}
-					else
-					{
-						// TODO: not enough cash
-					}
-				}
-				else
-				{
-					if (GetConnections(UIState.selectX, UIState.selectY))
-					{
-						if (State.money >= BULLDOZER_COST)
-						{
-							State.money -= BULLDOZER_COST;
-
-							SetConnections(UIState.selectX, UIState.selectY, 0);
-							RefreshTileAndConnectedNeighbours(UIState.selectX, UIState.selectY);
-							SetTile(UIState.selectX, UIState.selectY, RUBBLE_TILE);
-						}
-						else
-						{
-							// TODO: not enough cash
-						}
-					}
-					else
-					{
-						// TODO: nothing to bulldoze
-					}
-				}
-			}
-			else if (UIState.brush < FirstBuildingBrush)
-			{
-				// Is powerline or road
-
-				Building* building = GetBuilding(UIState.selectX, UIState.selectY);
-				if (building && !IsRubble(building->type))
-				{
-					// TODO: can't build here
-				}
-				else
-				{
-					int cost = UIState.brush == RoadBrush ? ROAD_COST : POWERLINE_COST;
-					uint8_t mask = UIState.brush == RoadBrush ? RoadMask : PowerlineMask;
-					uint8_t currentConnections = GetConnections(UIState.selectX, UIState.selectY);
-					bool onGround =  IsTerrainClear(UIState.selectX, UIState.selectY);
-					
-					if(onGround || (currentConnections == 0 && IsSuitableForBridgedTile(UIState.selectX, UIState.selectY, mask)))
-					{
-						if ((currentConnections & mask) == 0)
-						{
-							if (State.money >= cost)
-							{
-								State.money -= cost;
-								SetConnections(UIState.selectX, UIState.selectY, currentConnections | mask);
-
-								// Remove rubble
-								if (building)
-								{
-									building->type = 0;
-								}
-
-								RefreshTileAndConnectedNeighbours(UIState.selectX, UIState.selectY);
-							}
-							else
-							{
-								// TODO: not enough cash
-							}
-						}
-					}
-				}
-			}
-			else
-			{
-				// Is building placement
-				BuildingType buildingType = (BuildingType)(UIState.brush - FirstBuildingBrush + 1);
-				const BuildingInfo* buildingInfo = GetBuildingInfo(buildingType);
-				uint8_t placeX, placeY;
-				GetBuildingBrushLocation(buildingType, &placeX, &placeY);
-				uint16_t cost = pgm_read_word(&buildingInfo->cost);
-
-				if (CanPlaceBuilding(buildingType, placeX, placeY))
-				{
-					if (State.money >= cost)
-					{
-						if (PlaceBuilding(buildingType, placeX, placeY))
-						{
-							State.money -= cost;
-						}
-						else
-						{
-							// too many buildings
-						}
-					}
-					else
-					{
-						// TODO: not enough cash
-					}
-				}
-				else
-				{
-					// TODO: cannot place here, e.g. obstructed
-				}
-			}
+			UseTool();
 		}
 	}
 	else if (UIState.state == BudgetMenu)
@@ -1943,11 +1974,24 @@ static void HandleInput(uint8_t input)
 		}
 	}
 }
-
-
+#endif /* !MICROCITY_TOUCH */
 
 /* ---- Upstream Strings (adapted) ---- */
 
+#ifdef MICROCITY_TOUCH
+static const char* GetToolbarString(int index)
+{
+	_Static_assert(MICROCITY_STADIUM - MICROCITY_BULLDOZER ==
+	               SaveLoadToolbarButton - 1, "a text for each tool");
+	return ui_tr(index == SaveLoadToolbarButton ? LANG_SAVE
+	                                            : MICROCITY_BULLDOZER + index);
+}
+
+static const char* GetMonthString(int index)
+{
+	return ui_month(index);
+}
+#else
 const char BulldozerStr[] PROGMEM = "Bulldozer";
 const char RoadStr[] PROGMEM = "Road";
 const char PowerlineStr[] PROGMEM = "Powerline";
@@ -2017,10 +2061,12 @@ static const char* GetMonthString(int index)
 {
 	return (const char*)pgm_read_ptr(&MonthStrings[index]);
 }
+#endif /* !MICROCITY_TOUCH */
 
 
 
 
+#ifndef MICROCITY_TOUCH
 /* ---- Upstream Font (adapted) ---- */
 // Compact font taken from
 // https://hackaday.io/project/6309-vga-graphics-over-spi-and-serial-vgatonic/log/20759-a-tiny-4x6-pixel-font-that-will-fit-on-almost-any-microcontroller-license-mit
@@ -2258,7 +2304,7 @@ static uint8_t DrawCurrency(int32_t val, uint8_t x, uint8_t y)
     DrawChar('$');
     return length + 1;
 }
-
+#endif /* !MICROCITY_TOUCH */
 
 /* ---- Upstream Draw (adapted) ---- */
 
@@ -3285,6 +3331,7 @@ static inline uint8_t ColorTilePixel(uint8_t tile, unsigned x, unsigned y)
 }
 #endif
 
+#ifndef MICROCITY_TOUCH
 static void DrawTiles(void)
 {
 #ifdef MICROCITY_COLOR
@@ -3338,6 +3385,7 @@ static void DrawTiles(void)
 	}
 #endif
 }
+#endif /* !MICROCITY_TOUCH */
 
 static void ScrollUp(int amount)
 {
@@ -3435,6 +3483,7 @@ static void ScrollRight(int amount)
 	}
 }
 
+#ifndef MICROCITY_TOUCH
 static void DrawCursorRect(uint8_t cursorDrawX, uint8_t cursorDrawY, uint8_t cursorWidth, uint8_t cursorHeight)
 {
 	for (int n = 0; n < cursorWidth; n++)
@@ -3480,6 +3529,7 @@ static void DrawCursor(void)
 		DrawCursorRect(cursorDrawX, cursorDrawY, cursorWidth, cursorHeight);
 	}
 }
+#endif /* !MICROCITY_TOUCH */
 
 static void AnimatePowercuts(void)
 {
@@ -3592,6 +3642,7 @@ static void RefreshBuildingTiles(Building* building)
 
 }
 
+#ifndef MICROCITY_TOUCH
 static void DrawTileAt(uint8_t tile, int x, int y)
 {
 #ifdef MICROCITY_COLOR
@@ -3660,24 +3711,7 @@ static void DrawUI(void)
 		const char* currentSelection = GetToolbarString(UIState.selection);
 		DrawString(currentSelection, 1, DISPLAY_HEIGHT - FONT_HEIGHT - TILE_SIZE - 2);
 
-		uint16_t cost = 0;
-
-		switch (UIState.selection)
-		{
-		case 0: cost = BULLDOZER_COST; break;
-		case 1: cost = ROAD_COST; break;
-		case 2: cost = POWERLINE_COST; break;
-		default:
-		{
-			int buildingIndex = 1 + UIState.selection - FirstBuildingBrush;
-			if (buildingIndex < Num_BuildingTypes)
-			{
-				const BuildingInfo* buildingInfo = GetBuildingInfo(buildingIndex);
-				cost = pgm_read_word(&buildingInfo->cost);
-			}
-		}
-		break;
-		}
+		uint16_t cost = GetToolCost(UIState.selection);
 		if (cost > 0)
 		{
 			DrawCurrency(cost, DISPLAY_WIDTH-FONT_WIDTH-1, DISPLAY_HEIGHT - FONT_HEIGHT - TILE_SIZE - 2);
@@ -3712,8 +3746,9 @@ static void DrawUI(void)
 	uint8_t currencyStrLen = DrawCurrency(State.money, DISPLAY_WIDTH - FONT_WIDTH - 1, 1);
 	DrawRect(DISPLAY_WIDTH - 2 - currencyStrLen * FONT_WIDTH, 0, currencyStrLen * FONT_WIDTH + 2, FONT_HEIGHT + 2, 1);
 }
+#endif /* !MICROCITY_TOUCH */
 
-static void DrawInGame(void)
+static void UpdateVisibleTiles(void)
 {
 	// Check to see if scrolled to a new location and need to update the visible tile cache
 	int tileScrollX = UIState.scrollX >> TILE_SIZE_SHIFT;
@@ -3776,6 +3811,12 @@ static void DrawInGame(void)
 	}
 
 	AnimatePowercuts();
+}
+
+#ifndef MICROCITY_TOUCH
+static void DrawInGame(void)
+{
+	UpdateVisibleTiles();
 
 	DrawTiles();
 
@@ -3831,10 +3872,11 @@ static void Draw(void)
 	AnimationFrame++;
 
 }
-
+#endif /* !MICROCITY_TOUCH */
 
 /* ---- Rockbox platform, persistence, and entry point ---- */
 
+#ifndef MICROCITY_TOUCH
 #ifdef MICROCITY_COLOR
 static void PutColorPixel(int x, int y, uint8_t index)
 {
@@ -3870,9 +3912,11 @@ static void PutPixel(int x, int y, uint8_t colour)
     else Framebuffer[offset] &= ~mask;
 #endif
 }
+#endif /* !MICROCITY_TOUCH */
 
 static uint8_t *GetPowerGrid(void) { return PowerGrid; }
 
+#ifndef MICROCITY_TOUCH
 static void Present(void)
 {
     rb->lcd_set_viewport(NULL);
@@ -3913,6 +3957,7 @@ static void Present(void)
 #endif
     rb->lcd_update();
 }
+#endif /* !MICROCITY_TOUCH */
 
 #define CITY_SAVE_PATH PLUGIN_GAMES_DATA_DIR "/microcity.sav"
 #define CITY_TEMP_PATH PLUGIN_GAMES_DATA_DIR "/microcity.tmp"
@@ -4056,12 +4101,14 @@ static bool DecodeCity(size_t length)
     return true;
 }
 
-static bool SaveToDisk(void)
+static bool WriteCity(const char *path, bool may_speak)
 {
-    if (!HasCity) { rb->splash(HZ, "No city yet"); return false; }
     size_t size = EncodeCity();
     int fd = rb->open(CITY_TEMP_PATH, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-    if (fd < 0) { rb->splash(HZ, "Cannot open save"); return false; }
+    if (fd < 0) {
+        if (may_speak) SPLASH(HZ, MICROCITY_CANT_OPEN_SAVE, "Cannot open save");
+        return false;
+    }
     size_t done = 0;
     while (done < size) {
         ssize_t n = rb->write(fd, SaveBuffer + done, size - done);
@@ -4069,21 +4116,26 @@ static bool SaveToDisk(void)
         done += n;
     }
     int closed = rb->close(fd);
-    if (done != size || closed < 0 || rb->rename(CITY_TEMP_PATH, CITY_SAVE_PATH) < 0) {
+    if (done != size || closed < 0 || rb->rename(CITY_TEMP_PATH, path) < 0) {
         rb->remove(CITY_TEMP_PATH);
-        rb->splash(HZ, "City save failed");
+        if (may_speak) SPLASH(HZ, MICROCITY_SAVE_FAILED, "City save failed");
         return false;
     }
-    rb->splash(HZ / 2, "City saved");
+    return true;
+}
+
+static bool SaveToDisk(void)
+{
+    if (!HasCity) { SPLASH(HZ, MICROCITY_NO_CITY, "No city yet"); return false; }
+    if (!WriteCity(CITY_SAVE_PATH, true)) return false;
+    SPLASH(HZ / 2, MICROCITY_SAVED, "City saved");
     return true;
 }
 
 void SaveCity(void) { (void)SaveToDisk(); }
 
-static bool LoadCity(void)
+static bool ReadCity(int fd)
 {
-    int fd = rb->open(CITY_SAVE_PATH, O_RDONLY);
-    if (fd < 0) { rb->splash(HZ, "No saved city"); return false; }
     size_t done = 0;
     bool read_ok = true;
     while (done < sizeof(SaveBuffer)) {
@@ -4093,12 +4145,18 @@ static bool LoadCity(void)
         done += n;
     }
     rb->close(fd);
-    if (!read_ok || !DecodeCity(done)) {
-        rb->splash(HZ, "Invalid city save"); return false;
-    }
+    return read_ok && DecodeCity(done);
+}
+
+static bool LoadCity(void)
+{
+    int fd = rb->open(CITY_SAVE_PATH, O_RDONLY);
+    if (fd < 0) { SPLASH(HZ, MICROCITY_NO_SAVED_CITY, "No saved city"); return false; }
+    if (!ReadCity(fd)) { SPLASH(HZ, MICROCITY_BAD_SAVE, "Invalid city save"); return false; }
     return true;
 }
 
+#ifndef MICROCITY_TOUCH
 /* YP3: only four directions and center. Long-center is device-reserved.
  * Override PORT_CENTER_BUTTON if the board header uses a different name. */
 #if defined(YP3_PAD) && CONFIG_KEYPAD == YP3_PAD
@@ -4138,7 +4196,7 @@ static const struct button_mapping yp3_context[]={
 #define PORT_MAIN_CONTEXT pla_main_ctx
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* Game controller: A builds/confirms, B opens tools/back, Options or PS
  * pauses (PLA_EXIT opens the pause menu, which can quit) */
 static const struct button_mapping pad_context[]={
@@ -4152,7 +4210,7 @@ static const struct button_mapping pad_context[]={
 };
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 static const struct button_mapping *GameContexts[] = { pad_context, PORT_MAIN_CONTEXT,
 #else
 static const struct button_mapping *GameContexts[] = { PORT_MAIN_CONTEXT,
@@ -4208,6 +4266,7 @@ static uint8_t DirectionInput(int action)
     default: return 0;
     }
 }
+#endif /* !MICROCITY_TOUCH */
 
 static void NewCity(void)
 {
@@ -4221,8 +4280,1186 @@ static void NewCity(void)
 
 static bool ConfirmReplace(void)
 {
+    #ifdef MICROCITY_TOUCH
+    return !HasCity || ui_confirm(ui_tr(MICROCITY_DISCARD));
+#else
     return !HasCity || rb->yesno_pop("Discard current city?");
+#endif
 }
+
+#ifdef MICROCITY_TOUCH
+
+/* ---- The touch player's game ---- */
+
+/* The map fills the middle of the screen at twice its size, so that a tile
+ * is something a finger can hit and buildings are 48 pixels across. The bars,
+ * the tools and the budget are lib/ui's, at the panel's own resolution. */
+
+#define STEP_HZ         25      /* the simulation's, as with keys */
+#define TICK_HZ         12      /* the screen's; fewer frames than steps */
+#define TICK_HZ_MOVING  25      /* while the map moves by itself */
+#define STEPS_AT_ONCE   3       /* time lost in a menu is not made up */
+#define STEPS_PER_FRAME 3       /* of the water, the traffic and the fires */
+
+#define OVERSCROLL      20      /* map pixels past its edge, so that a drag
+                                 * can start there clear of the strip at the
+                                 * screen's left that means Back */
+#define EDGE_SCROLL     24      /* panel pixels at the map's edge that move it
+                                 * while a line or a building is dragged */
+#define EDGE_SPEED      3       /* map pixels a tick */
+#define FLING_MIN       150     /* panel pixels a second */
+#define FLING_TICKS     (HZ / 2)
+#define TAP_SLIP        8       /* a held finger wanders so far, in pixels */
+#define NOTICE_TICKS    (2 * HZ)
+#define TILE_ICON_SCALE 3
+#define SAVE_TILE       (FIRST_BRUSH_TILE + BudgetToolbarButton) /* the
+                                 * colour tiles have the last two swapped */
+#define SELECTION_EDGE  2       /* the thickness of the frame's two lines */
+
+#define CITY_AUTO_PATH PLUGIN_GAMES_DATA_DIR "/microcity.last"
+
+enum city_target {
+    ID_BUDGET = 1, ID_MENU, ID_TOOLS, ID_MOVE, ID_USE,
+    ID_TAX_DOWN, ID_TAX_UP, ID_EVERY_YEAR,
+    ID_TERRAIN,
+    ID_FIRST_TOOL = ID_TERRAIN + NUM_TERRAIN_TYPES,
+};
+
+static void redraw_map(void)
+{
+    ui_redraw_rect(map_area);
+}
+
+/* ---- numbers ---- */
+
+struct number_text { char text[24]; };
+
+static struct number_text money_text(long amount)
+{
+    struct number_text t;
+    const char *sign = amount < 0 ? "-" : "";
+    long n = labs(amount);
+
+    if (n >= 1000000)
+        rb->snprintf(t.text, sizeof(t.text), "%s$%ld,%03ld,%03ld", sign,
+                     n / 1000000, n / 1000 % 1000, n % 1000);
+    else if (n >= 1000)
+        rb->snprintf(t.text, sizeof(t.text), "%s$%ld,%03ld", sign,
+                     n / 1000, n % 1000);
+    else
+        rb->snprintf(t.text, sizeof(t.text), "%s$%ld", sign, n);
+    ui_number_signs(t.text);
+    return t;
+}
+
+/* ---- the notice: a line over the map's top that goes by itself ---- */
+
+static struct {
+    ui_text_id text;
+    short blocked, length;      /* for MICROCITY_LINE_BLOCKED */
+    long until;
+    bool shown;
+} notice;
+
+static struct rect notice_area(void)
+{
+    struct rect area = rect_inset(map_area, ui_metrics.margin, ui_metrics.gap);
+
+    return rect_cut_top(&area, ui_metrics.text + ui_metrics.gap);
+}
+
+static void show_notice(ui_text_id text)
+{
+    notice.text = text;
+    notice.until = *rb->current_tick + NOTICE_TICKS;
+    notice.shown = true;
+    ui_redraw_rect(notice_area());
+}
+
+static void hide_notice(void)
+{
+    if (notice.shown)
+        ui_redraw_rect(notice_area());
+    notice.shown = false;
+}
+
+static void draw_notice(const char *text, ui_color fill, ui_color color)
+{
+    struct rect area = notice_area();
+    int width = ui_text_width(text) + 3 * ui_metrics.gap;
+
+    area = rect_centered(area, MIN(width, area.w), area.h);
+    ui_fill_round(area, area.h / 2, fill);
+    ui_text(rect_inset(area, ui_metrics.gap, 0), text, color, UI_CENTER);
+}
+
+static void draw_shown_notice(void)
+{
+    char text[96], blocked[8], length[8];
+
+    rb->snprintf(blocked, sizeof(blocked), "%d", notice.blocked);
+    rb->snprintf(length, sizeof(length), "%d", notice.length);
+    ui_format(text, sizeof(text), ui_tr(notice.text), blocked, length);
+    draw_notice(text, ui_colors.background, ui_colors.text);
+}
+
+/* ---- scrolling ---- */
+
+static int clamp(int value, int low, int high)
+{
+    return MAX(low, MIN(value, high));
+}
+
+static void set_scroll(int x, int y)
+{
+    x = clamp(x, -OVERSCROLL, MAP_WIDTH * TILE_SIZE + OVERSCROLL - VIEW_WIDTH);
+    y = clamp(y, -OVERSCROLL,
+              MAP_HEIGHT * TILE_SIZE + OVERSCROLL - VIEW_HEIGHT);
+    if (x == UIState.scrollX && y == UIState.scrollY)
+        return;
+    UIState.scrollX = x;
+    UIState.scrollY = y;
+    UpdateVisibleTiles();
+    redraw_map();
+}
+
+/* Where the map was let go it coasts to a stop */
+static struct { struct ui_anim x, y; bool active; } fling;
+
+static void start_fling(const struct ui_event *event)
+{
+    int x = UIState.scrollX, y = UIState.scrollY;
+    int speed = MAX(abs(event->velocity_x), abs(event->velocity_y));
+
+    if (speed < FLING_MIN)
+        return;
+    ui_anim_start(&fling.x, x, x - event->velocity_x / (5 * MAP_SCALE),
+                  FLING_TICKS, UI_EASE_OUT);
+    ui_anim_start(&fling.y, y, y - event->velocity_y / (5 * MAP_SCALE),
+                  FLING_TICKS, UI_EASE_OUT);
+    fling.active = true;
+    ui_set_tick_rate(TICK_HZ_MOVING);
+}
+
+static void stop_fling(void)
+{
+    if (!fling.active)
+        return;
+    fling.active = false;
+    ui_set_tick_rate(TICK_HZ);
+}
+
+static void continue_fling(void)
+{
+    set_scroll(ui_anim_value(&fling.x), ui_anim_value(&fling.y));
+    if (!ui_anim_running(&fling.x))
+        stop_fling();
+}
+
+/* ---- places on the map ---- */
+
+struct tile { int x, y; };
+
+static struct tile tile_at(int x, int y)
+{
+    int map_x = UIState.scrollX + (x - map_area.x) / MAP_SCALE;
+    int map_y = UIState.scrollY + (y - map_area.y) / MAP_SCALE;
+
+    return (struct tile){
+        clamp(map_x >> TILE_SIZE_SHIFT, 0, MAP_WIDTH - 1),
+        clamp(map_y >> TILE_SIZE_SHIFT, 0, MAP_HEIGHT - 1),
+    };
+}
+
+/* The panel's rectangle of tiles_w x tiles_h tiles */
+static struct rect tiles_rect(int x, int y, int tiles_w, int tiles_h)
+{
+    return (struct rect){
+        map_area.x + (x * TILE_SIZE - UIState.scrollX) * MAP_SCALE,
+        map_area.y + (y * TILE_SIZE - UIState.scrollY) * MAP_SCALE,
+        tiles_w * TILE_SIZE * MAP_SCALE, tiles_h * TILE_SIZE * MAP_SCALE,
+    };
+}
+
+static bool is_line_tool(void)
+{
+    return UIState.brush == RoadBrush || UIState.brush == PowerlineBrush;
+}
+
+/* What the current tool would change, used on the selected tile */
+static struct rect selection_rect(void)
+{
+    if (UIState.brush < FirstBuildingBrush)
+        return tiles_rect(UIState.selectX, UIState.selectY, 1, 1);
+
+    int type = UIState.brush - FirstBuildingBrush + 1;
+    const BuildingInfo *info = GetBuildingInfo(type);
+    uint8_t x, y;
+
+    GetBuildingBrushLocation(type, &x, &y);
+    return tiles_rect(x, y, info->width, info->height);
+}
+
+/* Something has just been built there: that isn't an obstacle to show */
+static bool selection_is_used;
+
+static bool selection_is_blocked(void)
+{
+    if (UIState.brush == Bulldozer || selection_is_used)
+        return false;
+    if (is_line_tool())
+        return CheckConnection(UIState.selectX, UIState.selectY,
+                               GetBrushMask()) == ToolBlocked;
+
+    int type = UIState.brush - FirstBuildingBrush + 1;
+    uint8_t x, y;
+
+    GetBuildingBrushLocation(type, &x, &y);
+    return !CanPlaceBuilding(type, x, y);
+}
+
+static void redraw_selection(void)
+{
+    struct rect frame = rect_inset(selection_rect(), -SELECTION_EDGE,
+                                   -SELECTION_EDGE);
+
+    ui_redraw_rect(rect_intersection(frame, map_area));
+}
+
+static void select_tile(struct tile tile)
+{
+    if (tile.x == UIState.selectX && tile.y == UIState.selectY)
+        return;
+    redraw_selection();
+    selection_is_used = false;
+    UIState.selectX = tile.x;
+    UIState.selectY = tile.y;
+    redraw_selection();
+}
+
+/* ---- a road or power line being dragged ---- */
+
+/* From one tile to another with one corner, in the direction the finger set
+ * out first. Nothing is built or paid until the finger lifts. */
+static struct { struct tile from, to; bool across_first; } line;
+
+static int line_length(void)
+{
+    return abs(line.to.x - line.from.x) + abs(line.to.y - line.from.y) + 1;
+}
+
+static struct tile line_tile(int index)
+{
+    int across = abs(line.to.x - line.from.x);
+    int down = abs(line.to.y - line.from.y);
+    int steps_x = line.across_first ? MIN(index, across)
+                                    : MAX(index - down, 0);
+    int steps_y = index - steps_x;
+
+    return (struct tile){
+        line.from.x + (line.to.x < line.from.x ? -steps_x : steps_x),
+        line.from.y + (line.to.y < line.from.y ? -steps_y : steps_y),
+    };
+}
+
+/* A bridge needs the tile before it, which isn't built yet: water counts as
+ * free here, and what couldn't be bridged is said afterwards */
+static enum ToolResult check_line_tile(struct tile tile)
+{
+    if (!IsTerrainClear(tile.x, tile.y) && !GetConnections(tile.x, tile.y))
+        return ToolDone;
+    return CheckConnection(tile.x, tile.y, GetBrushMask());
+}
+
+static void draw_line(void)
+{
+    char text[96], tiles[8];
+    int count = 0;
+
+    for (int i = 0; i < line_length(); i++) {
+        struct tile tile = line_tile(i);
+        enum ToolResult result = check_line_tile(tile);
+
+        count += result == ToolDone;
+        ui_fill_alpha(tiles_rect(tile.x, tile.y, 1, 1),
+                      result == ToolBlocked ? 0xE03020 : 0xFFFFFF,
+                      result == ToolNothingToDo ? 80 : 170);
+    }
+    long cost = (long)count * GetToolCost(UIState.brush);
+    rb->snprintf(tiles, sizeof(tiles), "%d", count);
+    ui_format(text, sizeof(text), ui_plural(MICROCITY_LINE_COST, count),
+              tiles, money_text(cost).text);
+    draw_notice(text, cost > State.money ? ui_colors.negative
+                                         : ui_colors.background,
+                cost > State.money ? ui_colors.on_accent : ui_colors.text);
+}
+
+static void drag_line_to(struct tile tile)
+{
+    if (tile.x == line.to.x && tile.y == line.to.y)
+        return;
+    if (line.to.x == line.from.x && line.to.y == line.from.y)
+        line.across_first = abs(tile.x - line.from.x) >=
+                            abs(tile.y - line.from.y);
+    line.to = tile;
+    redraw_map();
+}
+
+/* ---- using the tool ---- */
+
+static void tell_result(enum ToolResult result)
+{
+    static const ui_text_id words[] = {
+        [ToolNothingToDo] = MICROCITY_ALREADY_THERE,
+        [ToolBlocked] = MICROCITY_CANT_BUILD,
+        [ToolNoMoney] = MICROCITY_NO_MONEY,
+        [ToolCityFull] = MICROCITY_CITY_FULL,
+    };
+
+    if (result == ToolDone)
+        hide_notice();
+    else if (result == ToolNothingToDo && UIState.brush == Bulldozer)
+        show_notice(MICROCITY_NOTHING_TO_CLEAR);
+    else
+        show_notice(words[result]);
+}
+
+static void use_tool(void)
+{
+    if (UIState.state != InGame)
+        return;                         /* a fire is being reported */
+
+    enum ToolResult result = UseTool();
+
+    selection_is_used = result == ToolDone;
+    tell_result(result);
+    redraw_selection();
+}
+
+static void lay_line(void)
+{
+    int length = line_length(), blocked = 0;
+    enum ToolResult result = ToolDone;
+
+    for (int i = 0; i < length && result != ToolNoMoney; i++) {
+        struct tile tile = line_tile(i);
+
+        result = LayConnection(tile.x, tile.y);
+        blocked += result == ToolBlocked;
+    }
+    selection_is_used = false;
+    UIState.selectX = line.to.x;
+    UIState.selectY = line.to.y;
+    if (result == ToolNoMoney)
+        tell_result(result);
+    else if (blocked) {
+        notice.blocked = blocked;
+        notice.length = length;
+        show_notice(MICROCITY_LINE_BLOCKED);
+    } else
+        hide_notice();
+    redraw_map();
+}
+
+/* ---- the finger on the map ---- */
+
+static bool move_mode;          /* drags move the map with a line tool too */
+
+static struct {
+    enum { FINGER_AWAY, FINGER_DOWN, FINGER_PANS, FINGER_DRAWS,
+           FINGER_CARRIES } does;
+    int start_x, start_y, x, y;
+    int scroll_x, scroll_y;     /* at the start */
+    struct tile tile;           /* under it at the start */
+    struct tile selected;       /* at the start */
+} finger;
+
+static void finger_down(const struct ui_event *event)
+{
+    stop_fling();
+    finger.does = FINGER_AWAY;
+    if (event->target || !rect_contains(map_area, event->x, event->y) ||
+        UIState.state != InGame)
+        return;
+    finger.does = FINGER_DOWN;
+    finger.start_x = finger.x = event->x;
+    finger.start_y = finger.y = event->y;
+    finger.scroll_x = UIState.scrollX;
+    finger.scroll_y = UIState.scrollY;
+    finger.tile = tile_at(event->x, event->y);
+    finger.selected = (struct tile){ UIState.selectX, UIState.selectY };
+}
+
+/* What a drag that starts here does: a line tool draws, the frame of a
+ * building comes along, anywhere else the map moves */
+static void begin_drag(void)
+{
+    if (is_line_tool() && !move_mode) {
+        finger.does = FINGER_DRAWS;
+        line.from = line.to = finger.tile;
+        redraw_map();
+    } else if (UIState.brush >= FirstBuildingBrush &&
+               rect_contains(selection_rect(), finger.start_x,
+                             finger.start_y))
+        finger.does = FINGER_CARRIES;
+    else
+        finger.does = FINGER_PANS;
+    if (finger.does != FINGER_PANS)
+        ui_set_tick_rate(TICK_HZ_MOVING);
+}
+
+/* The finger or the map under it has moved */
+static void follow_finger(void)
+{
+    struct tile tile = tile_at(finger.x, finger.y);
+
+    if (finger.does == FINGER_DRAWS)
+        drag_line_to(tile);
+    else if (finger.does == FINGER_CARRIES)
+        select_tile((struct tile){
+            clamp(finger.selected.x + tile.x - finger.tile.x, 0,
+                  MAP_WIDTH - 1),
+            clamp(finger.selected.y + tile.y - finger.tile.y, 0,
+                  MAP_HEIGHT - 1) });
+    else
+        set_scroll(finger.scroll_x -
+                       (finger.x - finger.start_x) / MAP_SCALE,
+                   finger.scroll_y -
+                       (finger.y - finger.start_y) / MAP_SCALE);
+}
+
+/* The first tap selects, one on the selection builds: a tap that lands
+ * beside what was meant costs nothing */
+static void tap_map(void)
+{
+    if (UIState.state != InGame)
+        return;
+    if (rect_contains(selection_rect(), finger.start_x, finger.start_y))
+        use_tool();
+    else
+        select_tile(finger.tile);
+}
+
+static void finger_lifted(const struct ui_event *event)
+{
+    int does = finger.does;
+
+    finger.does = FINGER_AWAY;
+    if (does != FINGER_AWAY)
+        ui_set_tick_rate(TICK_HZ);
+    if (does == FINGER_PANS)
+        start_fling(event);
+    else if (does == FINGER_DRAWS && line_length() > 1)
+        lay_line();
+    else if (does == FINGER_DRAWS)
+        redraw_map();                   /* back where it began: no line */
+    else if (does == FINGER_DOWN && abs(event->x - finger.start_x) < TAP_SLIP &&
+             abs(event->y - finger.start_y) < TAP_SLIP)
+        tap_map();                      /* a slow one */
+}
+
+/* Something else needs the map: the drag ends without effect */
+static void drop_finger(void)
+{
+    stop_fling();
+    finger.does = FINGER_AWAY;
+    ui_set_tick_rate(TICK_HZ);
+}
+
+/* 1 or -1: the finger was dragged to that end of the map's rectangle */
+static int pushed_edge(int start, int now, int low, int size)
+{
+    if (now < low + EDGE_SCROLL && now < start)
+        return -1;
+    return now >= low + size - EDGE_SCROLL && now > start;
+}
+
+static void scroll_at_edges(void)
+{
+    int x = pushed_edge(finger.start_x, finger.x, map_area.x, map_area.w);
+    int y = pushed_edge(finger.start_y, finger.y, map_area.y, map_area.h);
+
+    if (!x && !y)
+        return;
+    set_scroll(UIState.scrollX + x * EDGE_SPEED,
+               UIState.scrollY + y * EDGE_SPEED);
+    follow_finger();
+}
+
+/* ---- the city's own time ---- */
+
+/* What the screen shows, to redraw only what differs */
+static struct {
+    uint8_t tiles[VISIBLE_TILES_X * VISIBLE_TILES_Y];
+    int32_t money;
+    uint8_t month;
+} shown;
+
+static void redraw_changed_tiles(void)
+{
+    UpdateVisibleTiles();
+    for (int i = 0; i < (int)sizeof(shown.tiles); i++) {
+        int x = i % VISIBLE_TILES_X, y = i / VISIBLE_TILES_X;
+        uint8_t tile = GetCachedTile(x, y);
+
+        if (tile == shown.tiles[i])
+            continue;
+        shown.tiles[i] = tile;
+        ui_redraw_rect(rect_intersection(
+            tiles_rect(x + CachedScrollX, y + CachedScrollY, 1, 1),
+            map_area));
+    }
+}
+
+static void city_step(void)
+{
+    static int steps;
+
+    if (++steps % STEPS_PER_FRAME == 0)
+        AnimationFrame++;
+    if (UIState.state == InGameDisaster) {
+        if (UIState.selection-- == 0) {
+            UIState.state = InGame;
+            redraw_map();
+        }
+        return;
+    }
+    Simulate();
+    if (UIState.state == InGameDisaster) {
+        drop_finger();                  /* the map has gone to the fire */
+        set_scroll(UIState.scrollX, UIState.scrollY);
+        UpdateVisibleTiles();
+        redraw_map();
+    }
+}
+
+/* ---- the map's screen ---- */
+
+static const struct ui_screen budget_screen, tools_screen;
+static struct rect top_bar, bottom_bar;
+static long next_step;
+
+static void lay_out(void)
+{
+    struct rect area = ui_screen_area();
+
+    top_bar = rect_cut_top(&area, ui_metrics.header + ui_metrics.gap / 2);
+    bottom_bar = ui_cut_buttons(&area);
+    rect_cut_bottom(&area, ui_metrics.gap / 2);
+    map_area = (struct rect){ 0, area.y, LCD_WIDTH, area.h };
+    top_bar = rect_inset(top_bar, 0, ui_metrics.gap / 4);
+}
+
+static void draw_tile(int x, int y, uint8_t tile, int scale)
+{
+    fb_data row[TILE_SIZE * TILE_ICON_SCALE];
+    struct rect strip = { x, y, TILE_SIZE * scale, scale };
+
+    for (int line_y = 0; line_y < TILE_SIZE; line_y++, strip.y += scale) {
+        for (int i = 0; i < strip.w; i++)
+            row[i] = ColorPalette[ColorTilePixel(tile, i / scale, line_y)];
+        ui_image(strip, row, 0);        /* the same row `scale` times */
+    }
+}
+
+static void draw_tiles(void)
+{
+    for (int y = 0; y < VISIBLE_TILES_Y; y++)
+        for (int x = 0; x < VISIBLE_TILES_X; x++) {
+            struct rect r = tiles_rect(x + CachedScrollX, y + CachedScrollY,
+                                       1, 1);
+            uint8_t tile = GetCachedTile(x, y);
+
+            if (tile && ui_visible(r))  /* 0: off the map */
+                draw_tile(r.x, r.y, tile, MAP_SCALE);
+        }
+}
+
+static void draw_square(struct rect r, ui_color color)
+{
+    ui_fill(rect_cut_top(&r, SELECTION_EDGE), color);
+    ui_fill(rect_cut_bottom(&r, SELECTION_EDGE), color);
+    ui_fill(rect_cut_left(&r, SELECTION_EDGE), color);
+    ui_fill(rect_cut_right(&r, SELECTION_EDGE), color);
+}
+
+/* Two lines, to show on every ground */
+static void draw_selection(void)
+{
+    struct rect r = selection_rect();
+
+    draw_square(rect_inset(r, -SELECTION_EDGE, -SELECTION_EDGE), 0x100C18);
+    draw_square(r, selection_is_blocked() ? 0xE03020 : 0xFFFFFF);
+}
+
+static void draw_map(void)
+{
+    struct rect previous = ui_clip(map_area);
+
+    if (ui_visible(map_area)) {
+        draw_tiles();
+        if (finger.does == FINGER_DRAWS)
+            draw_line();
+        else
+            draw_selection();
+        if (UIState.state == InGameDisaster)
+            draw_notice(ui_tr(MICROCITY_FIRE_REPORTED), ui_colors.negative,
+                        ui_colors.on_accent);
+        else if (notice.shown && finger.does != FINGER_DRAWS)
+            draw_shown_notice();
+    }
+    ui_clip_restore(previous);
+}
+
+static void draw_top_bar(void)
+{
+    struct rect bar = top_bar;
+    char date[32], year[8];
+
+    ui_icon_button(rect_cut_right(&bar, ui_metrics.target), UI_ICON_MORE,
+                   UI_SECONDARY, ID_MENU);
+    rect_cut_right(&bar, ui_metrics.gap);
+    ui_card(bar, ID_BUDGET);
+    bar = rect_inset(bar, ui_metrics.gap, 0);
+    rb->snprintf(year, sizeof(year), "%d", State.year + 1900);
+    ui_format(date, sizeof(date), ui_tr(MICROCITY_MONTH_YEAR),
+              GetMonthString(State.month), year);
+    /* on a watch-sized panel one above the other */
+    if (ui_text_width(date) + ui_metrics.gap +
+        ui_text_width(money_text(State.money).text) > bar.w &&
+        bar.h >= 2 * ui_metrics.text) {
+        bar = rect_centered(bar, bar.w, 2 * ui_metrics.text);
+        ui_text(rect_cut_top(&bar, ui_metrics.text), date,
+                ui_colors.text_dim, UI_RIGHT);
+    } else
+        ui_text(bar, date, ui_colors.text_dim, UI_LEFT);
+    ui_text(bar, money_text(State.money).text,
+            State.money < 0 ? ui_colors.negative : ui_colors.text, UI_RIGHT);
+}
+
+/* The tool's picture, name and price. Where there's no room for a word the
+ * picture is enough */
+static void draw_tool(struct rect r, int tool)
+{
+    int size = TILE_SIZE * TILE_ICON_SCALE;
+    struct rect icon = rect_cut_left(&r, size);
+
+    icon = rect_centered(icon, size, size);
+    draw_tile(icon.x, icon.y,
+              tool == SaveLoadToolbarButton ? SAVE_TILE
+                                            : FIRST_BRUSH_TILE + tool,
+              TILE_ICON_SCALE);
+    rect_cut_left(&r, ui_metrics.gap / 2);
+    if (GetToolCost(tool) && r.w < 2 * ui_metrics.text && !ui_is_read()) {
+        ui_text(r, money_text(GetToolCost(tool)).text, ui_colors.text,
+                UI_LEFT);
+        return;
+    }
+    if (GetToolCost(tool)) {
+        r = rect_centered(r, r.w, MIN(2 * ui_metrics.text, r.h));
+        ui_text(rect_cut_bottom(&r, r.h / 2),
+                money_text(GetToolCost(tool)).text, ui_colors.text_dim,
+                UI_LEFT);
+    }
+    ui_text(r, GetToolbarString(tool), ui_colors.text, UI_LEFT);
+}
+
+static void draw_bottom_bar(void)
+{
+    struct rect bar = bottom_bar;
+    int button = ui_metrics.target + ui_metrics.gap / 2;
+
+    ui_button(rect_cut_right(&bar, button),
+              ui_tr(UIState.brush == Bulldozer ? MICROCITY_CLEAR
+                                               : MICROCITY_BUILD),
+              UI_PRIMARY, ID_USE);
+    rect_cut_right(&bar, ui_metrics.gap / 2);
+    if (is_line_tool()) {
+        ui_button(rect_cut_right(&bar, button), ui_tr(MICROCITY_MOVE),
+                  move_mode ? UI_POSITIVE : UI_SECONDARY, ID_MOVE);
+        rect_cut_right(&bar, ui_metrics.gap / 2);
+    }
+    ui_card(bar, ID_TOOLS);
+    draw_tool(rect_inset(bar, ui_metrics.gap / 2, 0), UIState.brush);
+}
+
+static void city_draw(void)
+{
+    if (!HasCity)
+        return;                         /* the menu is about to open */
+    draw_map();
+    draw_top_bar();
+    draw_bottom_bar();
+}
+
+static void city_tick(void)
+{
+    long now = *rb->current_tick;
+    int steps = 0;
+
+    if (!HasCity)
+        return;
+    for (; steps < STEPS_AT_ONCE && !TIME_BEFORE(now, next_step); steps++) {
+        next_step += HZ / STEP_HZ;
+        city_step();
+        if (UIState.state == BudgetMenu) {
+            UIState.state = InGame;
+            drop_finger();
+            ui_push(&budget_screen);
+            return;
+        }
+    }
+    if (TIME_BEFORE(next_step, now))
+        next_step = now;
+
+    if (fling.active)
+        continue_fling();
+    if (finger.does == FINGER_DRAWS || finger.does == FINGER_CARRIES)
+        scroll_at_edges();
+    redraw_changed_tiles();
+    if (notice.shown && TIME_AFTER(now, notice.until))
+        hide_notice();
+    if (shown.money != State.money || shown.month != State.month) {
+        shown.money = State.money;
+        shown.month = State.month;
+        ui_redraw_rect(top_bar);
+    }
+}
+
+/* ---- the menu ---- */
+
+static const struct ui_screen terrain_screen, about_screen;
+
+/* Rockbox's own menu, at the start and from the map */
+static void run_menu(void)
+{
+    enum { RESUME, SAVE, NEW_CITY, LOAD, ABOUT, ENTRIES };
+    static const ui_text_id names[ENTRIES] = {
+        MICROCITY_RESUME, MICROCITY_SAVE_CITY, MICROCITY_NEW_CITY,
+        MICROCITY_LOAD_CITY, UI_ABOUT,
+    };
+    const char *entries[ENTRIES];
+    bool again;
+
+    ui_tr_all(entries, names, ENTRIES);
+    do {
+        int first = HasCity ? RESUME : NEW_CITY;
+        struct ui_app_menu menu = {
+            .title = "MicroCity", .entries = entries + first,
+            .count = ENTRIES - first, .help = ui_tr(MICROCITY_HELP),
+        };
+        int chosen = ui_app_menu(&menu);
+
+        again = false;
+        switch (chosen < 0 ? chosen : chosen + first) {
+        case SAVE:
+            SaveCity();
+            break;
+        case NEW_CITY:
+            ui_push(&terrain_screen);
+            break;
+        case LOAD:
+            again = ConfirmReplace() && !LoadCity();
+            break;
+        case ABOUT:
+            ui_push(&about_screen);
+            break;
+        default:                        /* Resume, or left */
+            if (!HasCity)
+                ui_quit();
+            break;
+        }
+    } while (again);
+    next_step = *rb->current_tick;
+}
+
+/* The city that was being played when the game was last left */
+static void load_last_city(void)
+{
+    int fd = rb->open(CITY_AUTO_PATH, O_RDONLY);
+
+    if (fd >= 0)
+        ReadCity(fd);
+}
+
+/* The tiles' colours for a palette (lib/ui/README.md): land and water first,
+ * then what a town is made of */
+static const ui_color tile_colors[] = {
+    0xD67D29, 0x5A7DCE, 0x316521, 0x6BAA29, 0x4A494A, 0x8496A5, 0x844D31,
+    0xD6454A, 0xDED75A, 0x737163, 0x6BC3CE, 0xD6AA9C, 0x422431, 0x31346B
+};
+
+static void city_enter(void)
+{
+    ui_use_colors(tile_colors, ARRAYLEN(tile_colors));
+    static bool started;
+
+    lay_out();
+    next_step = *rb->current_tick;
+    if (!started) {
+        InitGame();
+        load_last_city();
+    }
+    if (!started || !HasCity) {
+        started = true;
+        run_menu();
+    }
+}
+
+/* ---- its events ---- */
+
+/* A game controller: directions move the selection, A builds */
+static bool move_selection(uint8_t input)
+{
+    struct tile before = { UIState.selectX, UIState.selectY };
+    struct rect r;
+
+    if (UIState.state != InGame)
+        return true;
+    redraw_selection();
+    selection_is_used = false;
+    HandleMovementInput(input);
+    redraw_selection();
+    r = rect_inset(selection_rect(), -EDGE_SCROLL, -EDGE_SCROLL);
+    if (r.x < map_area.x || r.y < map_area.y ||
+        rect_right(r) > rect_right(map_area) ||
+        rect_bottom(r) > rect_bottom(map_area))
+        set_scroll(UIState.scrollX +
+                       (UIState.selectX - before.x) * TILE_SIZE,
+                   UIState.scrollY +
+                       (UIState.selectY - before.y) * TILE_SIZE);
+    return true;
+}
+
+static bool city_button(int id)
+{
+    switch (id) {
+    case ID_BUDGET:
+        ui_push(&budget_screen);
+        return true;
+    case ID_MENU:
+        run_menu();
+        return true;
+    case ID_TOOLS:
+        ui_push(&tools_screen);
+        return true;
+    case ID_MOVE:
+        move_mode = !move_mode;
+        ui_redraw_rect(bottom_bar);
+        show_notice(move_mode ? MICROCITY_DRAG_MOVES
+                              : MICROCITY_DRAG_LAYS);
+        return true;
+    case ID_USE:
+        use_tool();
+        return true;
+    default:
+        return false;
+    }
+}
+
+static bool city_event(const struct ui_event *event)
+{
+    switch (event->type) {
+    case UI_ACTIVATE:
+        return city_button(event->target);
+    case UI_TOUCH_DOWN:
+        finger_down(event);
+        return false;
+    case UI_TOUCH_DRAG:
+        if (finger.does == FINGER_AWAY)
+            return false;
+        if (finger.does == FINGER_DOWN)
+            begin_drag();
+        finger.x = event->x;
+        finger.y = event->y;
+        follow_finger();
+        return false;
+    case UI_TOUCH_UP:
+        finger_lifted(event);
+        return false;
+    case UI_TOUCH_TAP:
+        if (finger.does == FINGER_DOWN)
+            tap_map();
+        finger.does = FINGER_AWAY;
+        return false;
+    case UI_KEY_UP:
+        return move_selection(INPUT_UP);
+    case UI_KEY_DOWN:
+        return move_selection(INPUT_DOWN);
+    case UI_KEY_LEFT:
+        return move_selection(INPUT_LEFT);
+    case UI_KEY_RIGHT:
+        return move_selection(INPUT_RIGHT);
+    case UI_KEY_SELECT:
+        use_tool();
+        return true;
+    case UI_KEY_SELECT_LONG:
+        ui_push(&tools_screen);
+        return true;
+    case UI_KEY_MENU:
+    case UI_KEY_BACK:
+        run_menu();
+        return true;
+    default:
+        return false;
+    }
+}
+
+static const struct ui_screen city_screen = {
+    .name = "city", .enter = city_enter, .draw = city_draw,
+    .event = city_event, .tick = city_tick, .tick_hz = TICK_HZ, .grid = true,
+    .keep_awake = true, UI_PAUSES_LOCKED(ui_always, NULL)
+};
+
+/* ---- the tools ---- */
+
+/* Everything the keys' toolbar has but the budget, which is a tap on the
+ * money away */
+#define TOOL_BUTTONS (SaveLoadToolbarButton + 1)
+
+static void tools_draw(void)
+{
+    enum { COLUMNS = 2, ROWS = (TOOL_BUTTONS + COLUMNS - 1) / COLUMNS };
+    struct rect area = ui_screen_area();
+
+    ui_header(&area, ui_tr(MICROCITY_TOOLS), false);
+    for (int i = 0; i < TOOL_BUTTONS; i++) {
+        struct rect cell = rect_cell(area, i % COLUMNS, COLUMNS, i / COLUMNS,
+                                     ROWS, ui_metrics.gap / 2);
+
+        ui_card(cell, ID_FIRST_TOOL + i);
+        if (i == UIState.brush)
+            ui_outline_round(cell, ui_metrics.radius, 2, ui_colors.accent);
+        draw_tool(rect_inset(cell, ui_metrics.gap / 2, 0), i);
+    }
+}
+
+static bool tools_event(const struct ui_event *event)
+{
+    int tool = event->target - ID_FIRST_TOOL;
+
+    if (event->type != UI_ACTIVATE)
+        return false;
+    if (tool == SaveLoadToolbarButton)
+        SaveCity();
+    else if (tool != UIState.brush) {
+        UIState.brush = tool;
+        move_mode = selection_is_used = false;
+    }
+    ui_pop();
+    return true;
+}
+
+static const struct ui_screen tools_screen = {
+    .name = "tools", .draw = tools_draw, .event = tools_event, .grid = true,
+};
+
+/* ---- the budget ---- */
+
+static int tax_step;            /* a held button goes on: 1 or -1 */
+
+static void change_tax(int step)
+{
+    State.taxRate = clamp(State.taxRate + step, 0, 99);
+    ui_redraw();
+}
+
+static void draw_amount(struct rect *area, const char *label, long amount,
+                        ui_color color)
+{
+    struct rect row = rect_cut_top(area, ui_metrics.text + ui_metrics.gap);
+
+    ui_text(row, label, ui_colors.text_dim, UI_LEFT);
+    ui_text(row, money_text(amount).text, color, UI_RIGHT);
+}
+
+static void draw_tax(struct rect r)
+{
+    char percent[8];
+
+    /* less at the left in every language */
+    bool mirrored = ui_mirror_pause();
+    ui_icon_button(rect_cut_left(&r, ui_metrics.button), UI_ICON_MINUS,
+                   UI_SECONDARY, ID_TAX_DOWN);
+    ui_icon_button(rect_cut_right(&r, ui_metrics.button), UI_ICON_PLUS,
+                   UI_SECONDARY, ID_TAX_UP);
+    ui_mirror_resume(mirrored);
+    ui_text(rect_cut_top(&r, ui_metrics.text), ui_tr(MICROCITY_TAX_RATE),
+            ui_colors.text_dim, UI_CENTER);
+    rb->snprintf(percent, sizeof(percent), "%d%%", State.taxRate);
+    ui_digits(rect_inset(r, 0, 2), percent, ui_colors.text, UI_CENTER);
+}
+
+static void budget_draw(void)
+{
+    struct rect area = ui_screen_area();
+    int services = FIRE_AND_POLICE_MAINTENANCE_COST;
+    long net = State.taxesCollected - State.roadBudget -
+               services * (State.policeBudget + State.fireBudget);
+    char title[48];
+
+    if (State.year)
+        rb->snprintf(title, sizeof(title), ui_tr(MICROCITY_BUDGET_YEAR),
+                     State.year + 1899);
+    else
+        rb->strlcpy(title, ui_tr(MICROCITY_BUDGET), sizeof(title));
+    ui_header(&area, title, false);
+    draw_amount(&area, ui_tr(MICROCITY_TAXES), State.taxesCollected,
+                ui_colors.text);
+    draw_amount(&area, ui_tr(MICROCITY_FIRE), -services * State.fireBudget,
+                ui_colors.text);
+    draw_amount(&area, ui_tr(MICROCITY_POLICE), -services * State.policeBudget,
+                ui_colors.text);
+    draw_amount(&area, ui_tr(MICROCITY_ROADS), -(long)State.roadBudget,
+                ui_colors.text);
+    ui_fill(rect_cut_top(&area, 1), ui_colors.outline);
+    draw_amount(&area, ui_tr(MICROCITY_NET), net,
+                net < 0 ? ui_colors.negative : ui_colors.positive);
+
+    struct rect every_year = rect_cut_bottom(&area, ui_metrics.row);
+    rect_cut_bottom(&area, ui_metrics.gap);
+    draw_tax(ui_cut_buttons(&area));
+
+    ui_card(every_year, ID_EVERY_YEAR);
+    every_year = rect_inset(every_year, ui_metrics.gap, 0);
+    ui_toggle(rect_cut_right(&every_year, ui_metrics.button),
+              !UIState.autoBudget);
+    ui_text(every_year, ui_tr(MICROCITY_EVERY_YEAR), ui_colors.text, UI_LEFT);
+}
+
+static bool budget_event(const struct ui_event *event)
+{
+    switch (event->type) {
+    case UI_ACTIVATE:
+        if (event->target == ID_EVERY_YEAR)
+            UIState.autoBudget = !UIState.autoBudget;
+        else
+            change_tax(event->target == ID_TAX_UP ? 1 : -1);
+        return true;
+    case UI_ACTIVATE_LONG:
+        if (event->target == ID_EVERY_YEAR)
+            return false;
+        tax_step = event->target == ID_TAX_UP ? 1 : -1;
+        ui_set_tick_rate(8);
+        return true;
+    case UI_TOUCH_DOWN:
+    case UI_TOUCH_UP:
+        tax_step = 0;
+        ui_set_tick_rate(0);
+        return false;
+    default:
+        return false;
+    }
+}
+
+static void budget_tick(void)
+{
+    change_tax(tax_step);
+}
+
+static const struct ui_screen budget_screen = {
+    .name = "budget", .draw = budget_draw, .event = budget_event,
+    .tick = budget_tick,
+};
+
+/* ---- a new city ---- */
+
+static void draw_terrain(struct rect r, int terrain)
+{
+    ui_fill(r, 0xD67D29);               /* the tiles' land and water */
+    for (int y = 0; y < MAP_HEIGHT; y++)
+        for (int x = 0; x < MAP_WIDTH; x++) {
+            int left = x * r.w / MAP_WIDTH, top = y * r.h / MAP_HEIGHT;
+
+            if (!IsLand(terrain, x, y))
+                ui_fill((struct rect){ r.x + left, r.y + top,
+                            (x + 1) * r.w / MAP_WIDTH - left,
+                            (y + 1) * r.h / MAP_HEIGHT - top }, 0x5A7DCE);
+        }
+}
+
+static void terrain_draw(void)
+{
+    static const ui_text_id names[NUM_TERRAIN_TYPES] = {
+        MICROCITY_RIVER, MICROCITY_ISLAND, MICROCITY_LAKE
+    };
+    struct rect area = ui_screen_area();
+
+    ui_header(&area, ui_tr(MICROCITY_NEW_CITY), false);
+    rect_cut_top(&area, ui_metrics.gap / 2);
+    for (int i = 0; i < NUM_TERRAIN_TYPES; i++) {
+        struct rect row = rect_row(area, i, NUM_TERRAIN_TYPES,
+                                   ui_metrics.gap);
+
+        ui_card(row, ID_TERRAIN + i);
+        row = rect_inset(row, ui_metrics.gap, ui_metrics.gap / 2);
+        draw_terrain(rect_cut_left(&row, row.h), i);
+        rect_cut_left(&row, 2 * ui_metrics.gap);
+        ui_text(row, ui_tr(names[i]), ui_colors.text, UI_LEFT);
+    }
+}
+
+static bool terrain_event(const struct ui_event *event)
+{
+    if (event->type != UI_ACTIVATE)
+        return false;
+    if (ConfirmReplace()) {
+        PreviewTerrain = event->target - ID_TERRAIN;
+        NewCity();
+        hide_notice();
+        ui_pop();
+    }
+    return true;
+}
+
+static const struct ui_screen terrain_screen = {
+    .name = "new city", .draw = terrain_draw, .event = terrain_event,
+};
+
+/* ---- about ---- */
+
+static void about_draw(void)
+{
+    const char *const paragraphs[] = {
+        ui_tr(MICROCITY_ABOUT_AUTHOR), ui_tr(MICROCITY_ABOUT_COLOURS),
+        ui_tr(MICROCITY_ABOUT_LICENCE), "github.com/jhhoward/MicroCity",
+    };
+    struct rect area = ui_screen_area();
+
+    ui_header(&area, ui_tr(MICROCITY_ABOUT_TITLE), false);
+    for (int i = 0; i < (int)ARRAYLEN(paragraphs); i++) {
+        rect_cut_top(&area, ui_metrics.gap);
+        rect_cut_top(&area, ui_text_wrapped(area, paragraphs[i],
+                                            ui_colors.text, UI_LEFT));
+    }
+}
+
+static const struct ui_screen about_screen = {
+    .name = "about", .draw = about_draw,
+};
+
+/* ---- */
+
+/* However the game is left, the next start goes on from here */
+static void city_leave(enum plugin_status status)
+{
+    if (HasCity)
+        WriteCity(CITY_AUTO_PATH, status != PLUGIN_USB_CONNECTED &&
+                                  status != PLUGIN_POWEROFF);
+}
+
+enum plugin_status plugin_start(const void *parameter)
+{
+    static const struct ui_app city = {
+        .name = "microcity", .first = &city_screen, .leave = city_leave,
+        .texts = &microcity_texts,
+    };
+
+    (void)parameter;
+    return ui_run(&city);
+}
+
+#else /* !MICROCITY_TOUCH */
 
 static int MenuCallback(int action, const struct menu_item_ex *this_item,
                         struct gui_synclist *this_list)
@@ -4274,11 +5511,12 @@ static int PauseMenu(void)
             break;
         }
         case 7: {
+#define HELP_PLAY "Build a power plant, put roads beside zones, " \
+                  "balance homes and jobs. Budget sets the tax rate."
             static char keys[256];
             rb->splash(0, menu_key_words(
                 "Hold directions: move. Select: build/confirm. Double Left: tools. "
-                "Double Right or hold Select+Up: menu. Build a power plant, put roads beside zones, "
-                "balance homes and jobs. Budget sets the tax rate.", keys, sizeof(keys)));
+                "Double Right or hold Select+Up: menu. " HELP_PLAY, keys, sizeof(keys)));
             break;
         }
         case 8: playback_control(NULL); break;
@@ -4350,6 +5588,9 @@ enum plugin_status plugin_start(const void *parameter)
 #ifdef HAVE_TOUCHSCREEN
     int old_touch=rb->touchscreen_get_mode(); rb->touchscreen_set_mode(TOUCHSCREEN_BUTTON);
 #endif
+#if defined(HAVE_LCD_PALETTE) && defined(MICROCITY_COLOR)
+    rb->lcd_set_palette(ColorPalette, ARRAYLEN(ColorPalette));
+#endif
     HasCity = false;
     InitGame();
     PreviewTerrain = State.terrainType;
@@ -4410,6 +5651,8 @@ done:
 #endif
     return status;
 }
+
+#endif /* !MICROCITY_TOUCH */
 
 /*
                     GNU GENERAL PUBLIC LICENSE

@@ -2,7 +2,8 @@
  * calculators on the gint library; the sources include this header where
  * they used <gint/...>. It supplies the small part of gint's display, key,
  * heap and math API the game needs, on a 128x64 four-grey virtual screen
- * that is drawn into the middle of the 128x160 colour LCD. */
+ * that is drawn into the middle of the 128x160 colour LCD, or scaled to the
+ * panel's width above the on-screen pad. */
 #pragma once
 
 #include "plugin.h"
@@ -53,6 +54,21 @@ void tr_srand(unsigned seed);
 #define TR_W 128
 #define TR_H 64
 
+#ifdef HAVE_ONSCREEN_PAD
+/* above the pad: the picture and, below it, the hotbar to touch */
+#define TR_VIEW_W LCD_WIDTH
+#define TR_VIEW_H (TR_VIEW_W * TR_H / TR_W)
+#define TR_VIEW_Y 6
+#define TR_HOTBAR_SLOTS 5
+#define TR_HOTBAR_W 80          /* in the game's pixels */
+#define TR_HOTBAR_H 17
+#define TR_HOTBAR_ZOOM (LCD_WIDTH / TR_HOTBAR_W)
+#define TR_HOTBAR_Y (TR_VIEW_Y + TR_VIEW_H + 14)
+#if TR_HOTBAR_Y + TR_HOTBAR_H * TR_HOTBAR_ZOOM > ONSCREEN_PAD_CANVAS_H
+#error "Terrario doesn't fit above the on-screen pad"
+#endif
+#endif
+
 typedef int color_t;
 enum { C_WHITE = 0, C_LIGHT = 1, C_DARK = 2, C_BLACK = 3, C_NONE = -1 };
 enum { DIMAGE_NONE = 0, DIMAGE_NOCLIP = 1 };
@@ -76,6 +92,10 @@ extern const int tr_num_images;
 
 void dclear(int color);
 void dupdate(void);
+#ifdef HAVE_ONSCREEN_PAD
+/* show the hotbar, drawn at the virtual screen's top left */
+void tr_show_hotbar(void);
+#endif
 void dpixel(int x, int y, int color);
 void dline(int x1, int y1, int x2, int y2, int color);
 void drect(int x1, int y1, int x2, int y2, int color);
@@ -97,10 +117,11 @@ enum
 {
   KEY_NONE, KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN,
   KEY_EXE, KEY_EXIT, KEY_MENU, KEY_SHIFT, KEY_ALPHA, KEY_OPTN, KEY_DEL, KEY_ACON, KEY_TAN,
-  KEY_DOT, KEY_XOT, KEY_EXP, KEY_2, KEY_4, KEY_6, KEY_7, KEY_8, KEY_9
+  KEY_DOT, KEY_XOT, KEY_EXP, KEY_2, KEY_4, KEY_6, KEY_7, KEY_8, KEY_9,
+  KEY_TOUCH /* the picture was touched at x, y (getkey_opt() only) */
 };
 enum { GETKEY_NONE, GETKEY_REP_ALL, GETKEY_REP_ARROWS, GETKEY_REP_PROFILE };
-typedef struct { int type; int key; } key_event_t;
+typedef struct { int type; int key; int x, y; } key_event_t;
 
 key_event_t pollevent(void);
 key_event_t getkey_opt(int opts, volatile int *timeout);
@@ -117,6 +138,13 @@ bool keydown_all(int key, ...);
 void tr_input_frame(void);
 void tr_input_reset(void);
 extern bool tr_usb; /* USB was connected: leave the game */
+#ifdef HAVE_ONSCREEN_PAD
+extern bool tr_leave; /* the pad's power key: save and leave */
+/* The d-pad moves the cursor (its Select turns that on and off) */
+bool tr_aiming(void);
+/* Where in the picture a finger is, if one is */
+bool tr_touched(int *x, int *y);
+#endif
 
 /* Screen colours (RGB565 plain) for the four greys, and the LCD y offset */
 void tr_set_palette(int which);

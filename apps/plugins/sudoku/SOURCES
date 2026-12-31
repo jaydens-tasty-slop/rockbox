@@ -1,3 +1,10 @@
+#ifdef HAVE_MODERN_PLUGINS
+modern/file.c
+modern/game.c
+modern/main.c
+modern/screen_board.c
+#else
 sudoku.c
+#endif
 generator.c
 templates.c

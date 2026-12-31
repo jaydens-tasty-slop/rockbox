@@ -277,6 +277,7 @@ enum plugin_status plugin_start(const void* parameter)
 
     basename = get_basename(arg);
 
+    rb->lcd_clear_display();
     rb->lcd_putsf( 0, 1, "Hashing %s", basename );
     rb->lcd_puts( 0, 2, rb->str(LANG_ACTION_STD_CANCEL) );
 

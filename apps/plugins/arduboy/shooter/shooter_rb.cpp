@@ -15,9 +15,9 @@ static const char *const help[] = {
     "Drive the tank, aim the cannon and shoot the aliens while avoiding "
     "potholes.", "",
     "Left/Right/Up/Down: move and aim.", "",
-    "Select: fire (B).", "",
-    "Select + Down: confirm / pause (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire (B).", "B: fire."), "",
+    AB_HELP("Select + Down: confirm / pause (A).", "A: confirm / pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

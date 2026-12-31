@@ -24,6 +24,8 @@
 #include "button-tengsen.h"
 #include "boot-lark.h"
 #include "core_alloc.h"
+#include "load_code.h"
+#include "../kernel/thread-internal.h"
 #include "regs/cortex-m/cm_scb.h"
 #include "regs/cortex-m/cm_systick.h"
 
@@ -155,10 +157,24 @@ void dev_return_now(void)
     while (1);              /* system_reboot() is not declared noreturn */
 }
 
+/* The plugin or codec loaded at BUF (its header first, linked there): a
+ * thread's frames in it are resolved with the module's ELF. Its bss, with
+ * a plugin's thread stacks, lies within too, so an odd data word there can
+ * pass for a frame. */
+static bool module_address(const unsigned char *buf, size_t size, uint32_t addr)
+{
+    const struct lc_header *h = (const struct lc_header *)buf;
+    return h->load_addr == buf && h->end_addr > buf && h->end_addr <= buf + size &&
+           addr >= (uintptr_t)(h + 1) && addr < (uintptr_t)h->end_addr;
+}
+
 bool dev_code_address(uint32_t addr)
 {
+    extern unsigned char pluginbuf[], codecbuf[];
     return (addr >= LARK_XIP_BASE && addr < LARK_XIP_BASE + LARK_XIP_SIZE) ||
-           (addr >= LARK_RAM0_BASE && addr < LARK_RAM0_BASE + LARK_RAM0_SIZE);
+           (addr >= LARK_RAM0_BASE && addr < LARK_RAM0_BASE + LARK_RAM0_SIZE) ||
+           module_address(pluginbuf, PLUGIN_BUFFER_SIZE, addr) ||
+           module_address(codecbuf, CODEC_SIZE, addr);
 }
 
 /* Only the last tick's: the crumb */
@@ -420,6 +436,20 @@ static bool sh_panel(char *arg)
     return true;
 }
 
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+static bool sh_vscroll(char *arg)
+{
+    /* vscroll 0|1|2: lists drawn whole, moved with the panel's own scroll, or
+     * that at 60 Hz (lcd.h); the frames moved since the last look */
+    extern int lcd_dev_moved;
+    if (*arg)
+        lcd_vscroll_set_way(atoi(arg));
+    dev_log("vscroll: %d, %d moved frames", lcd_vscroll_way, lcd_dev_moved);
+    lcd_dev_moved = 0;
+    return true;
+}
+#endif
+
 static bool sh_fmmon(char *arg)
 {
     /* fmmon: the capture's counts, in the YP3's fields */
@@ -439,17 +469,82 @@ static bool sh_touch(char *arg)
     tengsen_touch_dev(atoi(arg));
     return true;
 }
+
+#ifdef TOUCHSCREEN_POINTS
+static bool sh_points(char *arg)
+{
+    /* points S: record S seconds of touchscreen_read_points() from the
+     * button tick's context (fingers, or a key script's @X:Y&X2:Y2);
+     * points: what it saw */
+    tengsen_points_dev(atoi(arg));
+    return true;
+}
+#endif
+#endif
+
+#ifdef HAVE_THREAD_CPU_ACCOUNTING
+/* CPU time per thread: switch_thread() charges the time since its last call
+ * to the thread it leaves (slot MAXTHREADS: the scheduler with its idle
+ * loop). Interrupts count for the thread they interrupted. */
+unsigned long lark_idle_us;
+static unsigned long thread_us[MAXTHREADS + 1], account_t0;
+
+void thread_cpu_account(int slot)
+{
+    unsigned long now = lark_usec();
+    thread_us[slot < 0 ? MAXTHREADS : slot] += now - account_t0;
+    account_t0 = now;
+}
+
+static bool sh_load(char *arg)
+{
+    /* load [S]: idle (WFI) and each thread's share, from 0.5 %, of S (2) s;
+     * its lines as the YP3's */
+    static unsigned long before[MAXTHREADS + 1];
+    const int secs = *arg ? atoi(arg) : 2;
+    if (secs <= 0)
+        return false;
+    memcpy(before, thread_us, sizeof before);
+    unsigned long idle = lark_idle_us, all = lark_usec();
+    sleep(secs * HZ);
+    all = lark_usec() - all;
+    idle = lark_idle_us - idle;
+    const unsigned long mil = all / 1000;
+    dev_log("load %lu ms: idle %lu.%lu%% at %ld MHz", mil,
+            idle / mil / 10, idle / mil % 10, cpu_frequency / 1000000);
+    for (int i = 0; i <= MAXTHREADS; i++) {
+        unsigned long us = thread_us[i] - before[i];
+        if (i == MAXTHREADS)
+            us -= idle;
+        if (us / mil < 5)
+            continue;
+        const char *name = i == MAXTHREADS ? "(scheduler)" :
+                           __thread_slot_entry(i)->name;
+        dev_log("  %-12s %2lu.%lu%%", name ? name : "?",
+                us / mil / 10, us / mil % 10);
+    }
+    return true;
+}
 #endif
 
 static const struct dev_cmd cmds[] = {
+#ifdef HAVE_THREAD_CPU_ACCOUNTING
+    { "load",      sh_load,       "load [S]" },
+#endif
     { "reg",       sh_reg,        "reg ADDR [VALUE] (hex)" },
     { "timer",     sh_timer,      "timer HZ [S]" },
     { "cpuflip",   sh_cpuflip,    "cpuflip S [yield]" },
     { "gfx",       sh_gfx,        "gfx" },
     { "panel",     sh_panel,      "panel CMD [BYTE...] | read CMD LEN [TIMING] (hex)" },
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+    { "vscroll",   sh_vscroll,    "vscroll [0|1|2]" },
+#endif
     { "fmmon",     sh_fmmon,      "fmmon" },
 #ifdef HAVE_TOUCHSCREEN
     { "touch",     sh_touch,      "touch [S]" },
+#ifdef TOUCHSCREEN_POINTS
+    { "points",    sh_points,     "points [S]" },
+#endif
 #endif
 };
 

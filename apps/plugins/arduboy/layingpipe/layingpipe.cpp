@@ -1755,7 +1755,8 @@ void initBoard(byte puzzleType, byte puzzleNumber) {
 	  
 	  x++;
 
-    puzzle.board[y][x] = 0;
+    // the last byte of a row only has one node
+    if (x < 9) puzzle.board[y][x] = 0;
 	  
 	  if ((x <= puzzle.maximum.x) && rightValue(z) > 0) {
 		  

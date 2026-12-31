@@ -15,9 +15,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Harambe breaks out of the zoo and takes revenge on the tourists.", "",
     "Directions: move.", "",
-    "Hold Select while moving: dash.", "",
-    "Select: choose in the menus.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Hold Select while moving: dash.", "Hold A while moving: dash."), "",
+    AB_HELP("Select: choose in the menus.", "A: choose in the menus."), "",
+    AB_HELP_MENU,
     NULL
 };
 

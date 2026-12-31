@@ -25,6 +25,7 @@
 #define __SCROLL_ENGINE_H__
 
 #include <stdbool.h>
+#include <stddef.h>
 #include "config.h"
 #include "file.h"
 
@@ -105,6 +106,16 @@ extern void lcd_remote_scroll_stop_viewport_rect(const struct viewport *vp, int 
 extern bool lcd_remote_scroll_now(struct scrollinfo *scroll);
 #endif /* HAVE_REMOTE_LCD */
 #endif /* BOOTLOADER */
+
+#if !defined(__PCTOOL__) && !defined(BOOTLOADER) && defined(HAVE_FONT_TEXT_LOCK)
+/* Around what sleeps in the middle of text output (font.c): the UI thread runs
+ * meanwhile, so its own viewport is current then, not a scrolling line's */
+struct viewport *lcd_scroll_suspend(void);
+void lcd_scroll_resume(struct viewport *vp);
+#else
+static inline struct viewport *lcd_scroll_suspend(void) { return NULL; }
+static inline void lcd_scroll_resume(struct viewport *vp) { (void)vp; }
+#endif
 
 
 /* internal usage, but in multiple drivers

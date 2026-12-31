@@ -15,11 +15,12 @@ static const char *const help[] = {
     "A turn-based strategy game after Advance Wars: capture buildings, "
     "build units and take the enemy HQ.", "",
     "Directions: move the cursor.", "",
-    "Select: confirm / select a unit (B).", "",
-    "Select + Down: cancel (A); hold it to scroll the map faster.", "",
+    AB_HELP("Select: confirm / select a unit (B).", "B: confirm / select a unit."), "",
+    AB_HELP("Select + Down: cancel (A); hold it to scroll the map faster.",
+            "A: cancel; hold it to scroll the map faster."), "",
     "Play MULTIPLAYER (two players pass the device). NEW GAME is an "
     "unfinished stub upstream.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -15,9 +15,9 @@ static const char *const help[] = {
     "Build a city in 13 days: stack blocks into buildings and keep the "
     "tower steady.", "",
     "Directions: choose in the town and menus.", "",
-    "Select: drop a block / confirm (B).", "",
-    "Select + Down: A.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: drop a block / confirm (B).", "B: drop a block / confirm."), "",
+    AB_HELP("Select + Down: A.", ""), "",
+    AB_HELP_MENU,
     NULL
 };
 

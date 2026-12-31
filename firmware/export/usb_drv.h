@@ -101,6 +101,11 @@ void usb_drv_exit(void);
 void usb_drv_int(void); /* Call from target INT handler */
 void usb_drv_stall(int endpoint, bool stall,bool in);
 bool usb_drv_stalled(int endpoint,bool in);
+#ifdef USB_STORAGE_FAILED_WRITE_IN_STEP
+/* bulk storage's OUT endpoint, no transfer armed: takes and drops what the
+ * host still sends, up to length bytes */
+void usb_drv_drop_out(uint32_t length);
+#endif
 int usb_drv_send(int endpoint, void* ptr, int length);
 int usb_drv_send_nonblocking(int endpoint, void* ptr, int length);
 int usb_drv_recv_blocking(int endpoint, void* ptr, int length);

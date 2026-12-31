@@ -1,0 +1,170 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Texts for the tests of the library
+<phrase>
+  id: SAMPLE_PLAIN
+  desc: for the tests
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "Start"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_SAME
+  desc: for the tests
+  user: core
+  <source>
+    *: "Radio"
+  </source>
+  <dest>
+    *: "Radio"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_MISSING
+  desc: for the tests
+  user: core
+  <source>
+    *: "Not translated yet"
+  </source>
+  <dest>
+    *: "Not translated yet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_FORMAT
+  desc: for the tests
+  user: core
+  <source>
+    *: "%d of %s"
+  </source>
+  <dest>
+    *: "%d of %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_PERCENT
+  desc: for the tests
+  user: core
+  <source>
+    *: "%d%% of 100"
+  </source>
+  <dest>
+    *: "%d%% of 100"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_VALUES
+  desc: for the tests
+  user: core
+  <source>
+    *: "{1} of {2}"
+  </source>
+  <dest>
+    *: "{1} of {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_UMLAUT
+  desc: for the tests
+  user: core
+  <source>
+    *: "Above"
+  </source>
+  <dest>
+    *: "Above"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_LAPS_ONE
+  desc: for the tests
+  user: core
+  <source>
+    *: "%d lap"
+  </source>
+  <dest>
+    *: "%d lap"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_LAPS_TWO
+  desc: for the tests
+  user: core
+  <source>
+    *: "%d laps"
+  </source>
+  <dest>
+    *: "%d laps"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_LAPS_FEW
+  desc: for the tests
+  user: core
+  <source>
+    *: "%d laps"
+  </source>
+  <dest>
+    *: "%d laps"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_LAPS_MANY
+  desc: for the tests
+  user: core
+  <source>
+    *: "%d laps"
+  </source>
+  <dest>
+    *: "%d laps"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAMPLE_LAPS_OTHER
+  desc: for the tests
+  user: core
+  <source>
+    *: "%d laps"
+  </source>
+  <dest>
+    *: "%d laps"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

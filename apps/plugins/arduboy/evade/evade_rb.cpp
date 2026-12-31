@@ -15,9 +15,9 @@ static const char *const help[] = {
     "Fly your ship through the asteroid fields and fight the waves of "
     "enemies.", "",
     "Directions: fly the ship.", "",
-    "Select: rapid fire (B); starts the game.", "",
-    "Select + Down: heavy shot (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: rapid fire (B); starts the game.", "B: rapid fire; starts the game."), "",
+    AB_HELP("Select + Down: heavy shot (A).", "A: heavy shot."), "",
+    AB_HELP_MENU,
     NULL
 };
 

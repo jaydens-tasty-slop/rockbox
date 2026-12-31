@@ -1,5 +1,6 @@
 rockbox/cgl.c
 rockbox/cgl_audio.c
+rockbox/cgl_touch.c
 rockbox/cgl_math.c
 rockbox/launcher.c
 lib/cglp.c

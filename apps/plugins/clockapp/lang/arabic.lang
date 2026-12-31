@@ -1,0 +1,1843 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# LANGUAGE_IS_RTL
+# Arabic. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CLOCK_NAME
+  desc: the app: title of its first screen while the time isn't set, and of its menu
+  user: core
+  <source>
+    *: "Clock"
+  </source>
+  <dest>
+    *: "الساعة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP
+  desc: help; | starts a new paragraph. {1} is CLOCK_HELP_SWIPES or CLOCK_HELP_ARROW.
+  user: core
+  <source>
+    *: "Up and Down move, or change a value. Hold them to go faster.|Right goes to the next value, or does what the bottom row says.|Hold Select for a screen's menu.|Left goes back, and leaves Clock from its first screen.|On the clock face Up and Down change the look.|Alarms ring only while Clock is open."
+    touchscreen: "{1}|Drag a wheel to set a value, or tap the number above or below.|On the clock face swipe left or right to change the look, and tap to show the buttons.|Alarms ring only while Clock is open."
+  </source>
+  <dest>
+    *: "الأعلى والأسفل لنقل التحديد أو تغيير قيمة، واضغط مطولا للتسريع.|اليسار ينتقل إلى القيمة التالية أو ينفذ ما في السطر الأخير.|اضغط زر الاختيار مطولا لفتح القائمة.|اليمين يعود إلى الخلف، ويغلق الساعة من شاشتها الأولى.|في وجه الساعة يغير الأعلى والأسفل الشكل.|لا ترن المنبهات إلا والساعة مفتوحة."
+    touchscreen: "{1}|اسحب العجلة لضبط قيمة، أو المس الرقم الذي فوقها أو تحتها.|في وجه الساعة اسحب يمينا أو يسارا لتغيير الشكل، والمس لإظهار الأزرار.|لا ترن المنبهات إلا والساعة مفتوحة."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP_SWIPES
+  desc: where CLOCK_HELP begins, on a touchscreen that knows swipes from its edges; | starts a new paragraph. "Clock" is the app's name.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a tile to open it. The arrow at the top left goes back, and so does a swipe in from the left edge.|Swipe up from the bottom edge to leave Clock.|Pull down from the top edge for Now Playing."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "المس مربعا لفتحه. السهم في أعلى اليمين يعود إلى الخلف، وكذلك السحب من الحافة اليسرى.|اسحب من الحافة السفلى إلى الأعلى لإغلاق الساعة.|اسحب من الحافة العليا إلى الأسفل لعرض ما يشغل الآن."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP_ARROW
+  desc: the same, on one that doesn't
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a tile to open it. The arrow at the top left goes back."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "المس مربعا لفتحه. السهم في أعلى اليمين يعود إلى الخلف."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_NEED_APP
+  desc: warning on leaving the app with an alarm on
+  user: core
+  <source>
+    *: "Alarms ring only while Clock is open"
+  </source>
+  <dest>
+    *: "لا ترن المنبهات إلا والساعة مفتوحة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ENDS
+  desc: under a timer: the time of day when it is over, "Ends 22:52"
+  user: core
+  <source>
+    *: "Ends {1}"
+  </source>
+  <dest>
+    *: "ينتهي {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_TIME
+  desc: button, title and menu entry: set the player's clock
+  user: core
+  <source>
+    *: "Set the time"
+  </source>
+  <dest>
+    *: "ضبط الوقت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_SETTINGS
+  desc: menu entry
+  user: core
+  <source>
+    *: "Clock face settings"
+  </source>
+  <dest>
+    *: "إعدادات وجه الساعة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS
+  desc: tile and title: the list of alarms. Short.
+  user: core
+  <source>
+    *: "Alarms"
+  </source>
+  <dest>
+    *: "المنبه"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_OFF
+  desc: beside CLOCK_ALARMS on the first screen: none is on. It has to agree with that word. Short.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "معطل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_STOPWATCH
+  desc: tile and title. Short.
+  user: core
+  <source>
+    *: "Stopwatch"
+  </source>
+  <dest>
+    *: "كرونومتر"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER
+  desc: tile and title: counts down. Short.
+  user: core
+  <source>
+    *: "Timer"
+  </source>
+  <dest>
+    *: "المؤقت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_GAME_CLOCK
+  desc: tile and title: a chess clock, for up to 10 players. Short.
+  user: core
+  <source>
+    *: "Game clock"
+  </source>
+  <dest>
+    *: "الشطرنج"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_GAME_CLOCK_SHORT
+  desc: the same where a large font has no room for it: tile and row. Very short.
+  user: core
+  <source>
+    *: "Game"
+  </source>
+  <dest>
+    *: "شطرنج"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RUNNING
+  desc: state of a timer. Short.
+  user: core
+  <source>
+    *: "Running"
+  </source>
+  <dest>
+    *: "يعمل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PAUSED
+  desc: state of a timer or a game. Short.
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "متوقف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_UP
+  desc: state of a timer that has run out. Short.
+  user: core
+  <source>
+    *: "Time's up"
+  </source>
+  <dest>
+    *: "انتهى الوقت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_EVERY_DAY
+  desc: when an alarm rings
+  user: core
+  <source>
+    *: "Every day"
+  </source>
+  <dest>
+    *: "كل يوم"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_WORKDAYS
+  desc: when an alarm rings: Monday to Friday. Short.
+  user: core
+  <source>
+    *: "Mon-Fri"
+  </source>
+  <dest>
+    *: "من الاثنين إلى الجمعة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ONCE
+  desc: an alarm rings only one time
+  user: core
+  <source>
+    *: "Once"
+  </source>
+  <dest>
+    *: "مرة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MISSED
+  desc: under an alarm, and beside CLOCK_ALARMS on the first screen: it was due while Clock couldn't ring. Short.
+  user: core
+  <source>
+    *: "Missed"
+  </source>
+  <dest>
+    *: "فائت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ONCE_ON
+  desc: an alarm rings only one time: {1} is the short name of the weekday
+  user: core
+  <source>
+    *: "Once, {1}"
+  </source>
+  <dest>
+    *: "مرة، {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_NEED_TIME
+  desc: over the list of alarms: no alarm rings before the time is set. One line.
+  user: core
+  <source>
+    *: "Alarms need the time"
+  </source>
+  <dest>
+    *: "اضبط الوقت أولا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_ALARM_ON
+  desc: over the list of alarms
+  user: core
+  <source>
+    *: "No alarm is on"
+  </source>
+  <dest>
+    *: "لا منبه مفعل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_DAYS
+  desc: over the list of alarms: days and hours until the next. One line.
+  user: core
+  <source>
+    *: "Next: in %d d %d h"
+  </source>
+  <dest>
+    *: "التالي بعد %d ي و%d س"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_HOURS
+  desc: the same, hours and minutes
+  user: core
+  <source>
+    *: "Next: in %d h %d min"
+  </source>
+  <dest>
+    *: "التالي بعد %d س و%d د"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_MINUTES
+  desc: the same, minutes
+  user: core
+  <source>
+    *: "Next: in %d min"
+  </source>
+  <dest>
+    *: "التالي بعد %d د"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_ALARM
+  desc: row and menu entry
+  user: core
+  <source>
+    *: "New alarm"
+  </source>
+  <dest>
+    *: "منبه جديد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_ALARMS
+  desc: in the empty list
+  user: core
+  <source>
+    *: "No alarms"
+  </source>
+  <dest>
+    *: "لا توجد منبهات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TAP_TO_ADD
+  desc: under that; + is a button at the top
+  user: core
+  <source>
+    *: "Tap + to add one"
+  </source>
+  <dest>
+    *: "المس + للإضافة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOST_ALARMS
+  desc: no room for a new alarm
+  user: core
+  <source>
+    *: "Eight alarms at most"
+  </source>
+  <dest>
+    *: "ثمانية منبهات كحد أقصى"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALL
+  desc: menu entry: all alarms
+  user: core
+  <source>
+    *: "Delete all"
+  </source>
+  <dest>
+    *: "حذف الكل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALL_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete all alarms?"
+  </source>
+  <dest>
+    *: "حذف كل المنبهات؟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_SET
+  desc: bottom row, and a button: what Select does, set the time. Short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "ضبط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_NEW
+  desc: bottom row: what Select does, a new alarm. Short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "جديد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_ON_OFF
+  desc: bottom row: what Select does with an alarm or a day. Short.
+  user: core
+  <source>
+    *: "On/off"
+  </source>
+  <dest>
+    *: "تبديل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARM
+  desc: title of one alarm, and when it rings
+  user: core
+  <source>
+    *: "Alarm"
+  </source>
+  <dest>
+    *: "منبه"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_MONDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "M"
+  </source>
+  <dest>
+    *: "ن"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_TUESDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "T"
+  </source>
+  <dest>
+    *: "ث"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_WEDNESDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "W"
+  </source>
+  <dest>
+    *: "ر"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_THURSDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "T"
+  </source>
+  <dest>
+    *: "خ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_FRIDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "F"
+  </source>
+  <dest>
+    *: "ج"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SATURDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "س"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SUNDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "ح"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALARM
+  desc: row
+  user: core
+  <source>
+    *: "Delete alarm"
+  </source>
+  <dest>
+    *: "حذف المنبه"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALARM_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete this alarm?"
+  </source>
+  <dest>
+    *: "حذف هذا المنبه؟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE
+  desc: setting, and bottom row: the alarm rings again some minutes later. Short.
+  user: core
+  <source>
+    *: "Snooze"
+  </source>
+  <dest>
+    *: "غفوة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE_OFF
+  desc: beside CLOCK_SNOOZE in an alarm, in place of its minutes. It has to agree with that word. Short.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "بدون"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MINUTES
+  desc: a length of time. Short.
+  user: core
+  <source>
+    *: "%d min"
+  </source>
+  <dest>
+    *: "%d د"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE_MINUTES
+  desc: button of an alarm that rings
+  user: core
+  <source>
+    *: "Snooze %d min"
+  </source>
+  <dest>
+    *: "غفوة %d د"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SOUND
+  desc: setting of an alarm. Short.
+  user: core
+  <source>
+    *: "Sound"
+  </source>
+  <dest>
+    *: "الصوت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BEEP
+  desc: value of that. Short.
+  user: core
+  <source>
+    *: "Beep"
+  </source>
+  <dest>
+    *: "صفير"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_TO_STOP
+  desc: under a round button
+  user: core
+  <source>
+    *: "Hold to stop"
+  </source>
+  <dest>
+    *: "اضغط مطولا للإيقاف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_SELECT
+  desc: an alarm rings; Select is the middle key. One line of 128 pixels.
+  user: core
+  <source>
+    *: "Hold Select to stop"
+  </source>
+  <dest>
+    *: "للإيقاف اضغط مطولا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_SELECT_SHORT
+  desc: the same with a large font. Some 12 letters.
+  user: core
+  <source>
+    *: "Hold to stop"
+  </source>
+  <dest>
+    *: "مطولا للإيقاف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_STOP
+  desc: bottom row: what Select does with an alarm that rings. Short.
+  user: core
+  <source>
+    *: "Stop"
+  </source>
+  <dest>
+    *: "إيقاف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE
+  desc: title: the settings of the full-screen clock
+  user: core
+  <source>
+    *: "Clock face"
+  </source>
+  <dest>
+    *: "وجه الساعة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LOOK
+  desc: setting: which clock face
+  user: core
+  <source>
+    *: "Look"
+  </source>
+  <dest>
+    *: "شكل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_MONOLINE
+  desc: clock face: thin digits in a row
+  user: core
+  <source>
+    *: "Digital: Monoline"
+  </source>
+  <dest>
+    *: "رقمي أفقي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_STACKED
+  desc: clock face: hours above minutes
+  user: core
+  <source>
+    *: "Digital: Stacked"
+  </source>
+  <dest>
+    *: "رقمي عمودي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_DIAL
+  desc: clock face: hands on a round dial
+  user: core
+  <source>
+    *: "Analog: Dial"
+  </source>
+  <dest>
+    *: "عقارب: قرص"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_FRAME
+  desc: clock face: hands in a frame as large as the screen
+  user: core
+  <source>
+    *: "Analog: Frame"
+  </source>
+  <dest>
+    *: "عقارب: إطار"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_COLUMNS
+  desc: clock face: dots in columns that are bits
+  user: core
+  <source>
+    *: "Binary: Columns"
+  </source>
+  <dest>
+    *: "ثنائي عمودي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_ROWS
+  desc: clock face: dots in rows that are bits
+  user: core
+  <source>
+    *: "Binary: Rows"
+  </source>
+  <dest>
+    *: "ثنائي أفقي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_ROWS_DIGITS
+  desc: the same with the numbers beside them
+  user: core
+  <source>
+    *: "Binary: Rows, digits"
+  </source>
+  <dest>
+    *: "ثنائي رقمي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_FORMAT
+  desc: setting
+  user: core
+  <source>
+    *: "Date format"
+  </source>
+  <dest>
+    *: "تاريخ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_DATE
+  desc: value of that
+  user: core
+  <source>
+    *: "No date"
+  </source>
+  <dest>
+    *: "بدون"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_US
+  desc: value of that: the order month, day, year, with the first letters of these words; no country
+  user: core
+  <source>
+    *: "MM/DD/YYYY"
+  </source>
+  <dest>
+    *: "شهر/يوم"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_EUROPEAN
+  desc: value of that: the order day, month, year, with the signs of CLOCK_DAY_MONTH_YEAR
+  user: core
+  <source>
+    *: "DD/MM/YYYY"
+  </source>
+  <dest>
+    *: "يوم/شهر"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_JAPANESE
+  desc: value of that: the order year, month, day
+  user: core
+  <source>
+    *: "YYYY/MM/DD"
+  </source>
+  <dest>
+    *: "سنة/شهر"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SECONDS
+  desc: setting: the clock face shows them
+  user: core
+  <source>
+    *: "Seconds"
+  </source>
+  <dest>
+    *: "الثواني"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BLINKING_COLON
+  desc: setting: the : of the time
+  user: core
+  <source>
+    *: "Blinking colon"
+  </source>
+  <dest>
+    *: "وميض النقاط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DAY_MONTH_YEAR
+  desc: a date in digits, in CLOCK_DATE_EUROPEAN's order
+  user: core
+  <source>
+    *: "%02d/%02d/%d"
+  </source>
+  <dest>
+    *: "~%02d/%02d/%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_DATE
+  desc: setting: a clock face with hands shows the date
+  user: core
+  <source>
+    *: "Dial: date"
+  </source>
+  <dest>
+    *: "عقارب: تاريخ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_SECONDS
+  desc: setting: a clock face with hands shows seconds
+  user: core
+  <source>
+    *: "Dial: seconds"
+  </source>
+  <dest>
+    *: "عقارب: ثوان"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_BORDER
+  desc: setting: a clock face with hands has a border
+  user: core
+  <source>
+    *: "Dial: border"
+  </source>
+  <dest>
+    *: "عقارب: حدود"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BACKLIGHT
+  desc: setting: the screen's light while the clock face shows. Short.
+  user: core
+  <source>
+    *: "Backlight"
+  </source>
+  <dest>
+    *: "الإضاءة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALWAYS_OFF
+  desc: value of Backlight
+  user: core
+  <source>
+    *: "Always off"
+  </source>
+  <dest>
+    *: "مطفأة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SYSTEM_SETTING
+  desc: value of Backlight: as in Rockbox's settings
+  user: core
+  <source>
+    *: "System setting"
+  </source>
+  <dest>
+    *: "النظام"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_IDLE_POWER_OFF
+  desc: setting: the player may switch itself off while the clock face shows
+  user: core
+  <source>
+    *: "Idle power-off"
+  </source>
+  <dest>
+    *: "إيقاف تلقائي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE
+  desc: row: those of the clock face
+  user: core
+  <source>
+    *: "Reset these settings"
+  </source>
+  <dest>
+    *: "استعادة الافتراضي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE_SHORT
+  desc: the same with a large font. One word.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "استعادة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Reset the clock face's settings?"
+  </source>
+  <dest>
+    *: "استعادة إعدادات وجه الساعة الافتراضية؟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_HOURS
+  desc: one letter before a row of dots: hours
+  user: core
+  <source>
+    *: "H"
+  </source>
+  <dest>
+    *: "س"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_MINUTES
+  desc: one letter before a row of dots: minutes
+  user: core
+  <source>
+    *: "M"
+  </source>
+  <dest>
+    *: "د"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SECONDS
+  desc: one letter before a row of dots: seconds
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "ث"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_IS_OUT
+  desc: game clock: the player has no time left
+  user: core
+  <source>
+    *: "Time is out"
+  </source>
+  <dest>
+    *: "انتهى الوقت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_IS_OVER
+  desc: game clock: the time for this move has passed
+  user: core
+  <source>
+    *: "The move is over"
+  </source>
+  <dest>
+    *: "انتهى وقت النقلة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_LEFT
+  desc: game clock: {1} is the time left for this move
+  user: core
+  <source>
+    *: "Move {1} left"
+  </source>
+  <dest>
+    *: "باقي النقلة {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_THIS_MOVE
+  desc: game clock: {1} is the time this move has taken
+  user: core
+  <source>
+    *: "This move {1}"
+  </source>
+  <dest>
+    *: "هذه النقلة {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER_TO_MOVE
+  desc: game clock: whose turn it is
+  user: core
+  <source>
+    *: "Player %d to move"
+  </source>
+  <dest>
+    *: "دور اللاعب %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER
+  desc: game clock
+  user: core
+  <source>
+    *: "Player %d"
+  </source>
+  <dest>
+    *: "اللاعب %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER_SHORT
+  desc: game clock: Player %d, very short
+  user: core
+  <source>
+    *: "P%d"
+  </source>
+  <dest>
+    *: "ل%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PREVIOUS
+  desc: button of the game clock: back to the player before
+  user: core
+  <source>
+    *: "Previous"
+  </source>
+  <dest>
+    *: "السابق"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PAUSE
+  desc: button and bottom row: the game or the timer stands still. Short.
+  user: core
+  <source>
+    *: "Pause"
+  </source>
+  <dest>
+    *: "توقف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESUME
+  desc: button: the game or the timer goes on. Short.
+  user: core
+  <source>
+    *: "Resume"
+  </source>
+  <dest>
+    *: "استئناف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_PLAYER_ASK
+  desc: question: the player to move is out of the game
+  user: core
+  <source>
+    *: "Delete this player?"
+  </source>
+  <dest>
+    *: "حذف هذا اللاعب؟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_GAME_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Start a new game?"
+  </source>
+  <dest>
+    *: "بدء لعبة جديدة؟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESTART_MOVE
+  desc: menu entry: this move's time counts from its start again
+  user: core
+  <source>
+    *: "Restart move"
+  </source>
+  <dest>
+    *: "إعادة النقلة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_PLAYER
+  desc: menu entry
+  user: core
+  <source>
+    *: "Delete player"
+  </source>
+  <dest>
+    *: "حذف اللاعب"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_MOVE_TIME
+  desc: menu entry: the time that each move may take
+  user: core
+  <source>
+    *: "Set move time"
+  </source>
+  <dest>
+    *: "ضبط وقت النقلة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_TOTAL_TIME
+  desc: menu entry: the time the player has left
+  user: core
+  <source>
+    *: "Set total time"
+  </source>
+  <dest>
+    *: "ضبط الوقت الكلي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_START
+  desc: button and bottom row: a timer, a game, the stopwatch. Short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "بدء"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYERS
+  desc: new game: how many. Short.
+  user: core
+  <source>
+    *: "Players"
+  </source>
+  <dest>
+    *: "اللاعبون"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TOTAL_TIME
+  desc: new game: each player's time for the whole game. Short.
+  user: core
+  <source>
+    *: "Total"
+  </source>
+  <dest>
+    *: "الكلي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_TIME
+  desc: new game: the most time for one move. Short.
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "النقلة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_LIMIT
+  desc: under that: a move may take any time. Short.
+  user: core
+  <source>
+    *: "No limit"
+    touchscreen: "No limit"
+  </source>
+  <dest>
+    *: "بلا حد"
+    touchscreen: "بلا حد"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_PER_MOVE
+  desc: title
+  user: core
+  <source>
+    *: "Time per move"
+  </source>
+  <dest>
+    *: "وقت النقلة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_LEFT
+  desc: title: the player's
+  user: core
+  <source>
+    *: "Time left"
+  </source>
+  <dest>
+    *: "الوقت الباقي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_FAILED
+  desc: error
+  user: core
+  <source>
+    *: "Could not set the time"
+  </source>
+  <dest>
+    *: "تعذر ضبط الوقت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_DATE
+  desc: title
+  user: core
+  <source>
+    *: "Set the date"
+  </source>
+  <dest>
+    *: "ضبط التاريخ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FORGETS_TIME
+  desc: note where the time is set
+  user: core
+  <source>
+    *: "This player forgets the time when switched off"
+  </source>
+  <dest>
+    *: "ينسى هذا المشغل الوقت عند إيقافه"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LAP_NUMBER
+  desc: stopwatch, in the list of laps. Short.
+  user: core
+  <source>
+    *: "Lap %d"
+  </source>
+  <dest>
+    *: "لفة %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LAP
+  desc: stopwatch: button for a new lap, and heading of the laps' times. Short.
+  user: core
+  <source>
+    *: "Lap"
+  </source>
+  <dest>
+    *: "لفة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TOTAL
+  desc: stopwatch: heading of the time since the start. Short.
+  user: core
+  <source>
+    *: "Total"
+  </source>
+  <dest>
+    *: "الكلي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_LAPS
+  desc: stopwatch
+  user: core
+  <source>
+    *: "No laps yet"
+  </source>
+  <dest>
+    *: "لا لفات بعد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_STOP
+  desc: button: the stopwatch, or a timer that has run out. Short.
+  user: core
+  <source>
+    *: "Stop"
+  </source>
+  <dest>
+    *: "إيقاف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET
+  desc: button: the stopwatch to zero. Short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "تصفير"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER_OVER
+  desc: under a timer that has run out: {1} is how long it was, 5:00
+  user: core
+  <source>
+    *: "{1} timer"
+  </source>
+  <dest>
+    *: "مؤقت {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ADD_MINUTE
+  desc: button of a timer: a minute more
+  user: core
+  <source>
+    *: "+1:00"
+  </source>
+  <dest>
+    *: "~+1:00"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESTART
+  desc: button of a timer that has run out: once more from the start. Short.
+  user: core
+  <source>
+    *: "Restart"
+  </source>
+  <dest>
+    *: "إعادة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER_NUMBER
+  desc: title: one of several timers
+  user: core
+  <source>
+    *: "Timer %d"
+  </source>
+  <dest>
+    *: "المؤقت %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMERS
+  desc: title: the list of timers
+  user: core
+  <source>
+    *: "Timers"
+  </source>
+  <dest>
+    *: "المؤقتات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_TIMER
+  desc: row and menu entry
+  user: core
+  <source>
+    *: "New timer"
+  </source>
+  <dest>
+    *: "مؤقت جديد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_CANCEL_ALL
+  desc: menu entry
+  user: core
+  <source>
+    *: "Cancel all timers"
+  </source>
+  <dest>
+    *: "إلغاء كل المؤقتات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_CANCEL_ALL_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Cancel all timers?"
+  </source>
+  <dest>
+    *: "إلغاء كل المؤقتات؟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOST_TIMERS
+  desc: no room for a new timer
+  user: core
+  <source>
+    *: "Four timers at most"
+  </source>
+  <dest>
+    *: "أربعة مؤقتات كحد أقصى"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PRESET
+  desc: small button: a timer of so many minutes. Very short.
+  user: core
+  <source>
+    *: "%d m"
+    touchscreen: "%d m"
+  </source>
+  <dest>
+    *: "%d د"
+    touchscreen: "%d د"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PRESET_SHORT
+  desc: the same with a large font: as short as can be, without a space
+  user: core
+  <source>
+    *: "%dm"
+  </source>
+  <dest>
+    *: "%dد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_UNREAD
+  desc: shown for 4 seconds when Clock opens and the card has a fault
+  user: core
+  <source>
+    *: "The alarms can't be read now. Changes won't be saved"
+  </source>
+  <dest>
+    *: "لا يمكن قراءة المنبهات الآن، ولن تُحفظ التغييرات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -19,11 +19,12 @@
  *
  ****************************************************************************/
 #include "rt.h"
+#ifdef HAVE_TOUCHSCREEN
+#include "lib/ui/ui.h"
+#endif
 
 unsigned colour[C_COUNT];
 struct metrics fnt;
-static bool tiny;
-static int sys_w, sys_h;
 
 /* 3x5 glyphs, ASCII 32..95 then the specials 1..19 (see rt.h). Five
  * octal digits per glyph, top row first; 4/2/1 = left/middle/right. */
@@ -42,11 +43,6 @@ static const char specials[20][6] = {
     "00000", "00000", "00000", "27772", "00000", "00000", "27072", "00000",
     "55555", "05250", "75357", "33264",
 };
-static const char special_ascii[20] = {
-    ' ', '.', '>', '#', '^', 'v', '<', '>', ' ', ' ', ' ', 'o', ' ', ' ',
-    '|', ' ', '=', 'x', '@', '*',
-};
-
 #define NGLYPH 96
 static unsigned char font_bits[NGLYPH * 3];
 
@@ -77,7 +73,11 @@ static void build_font(void)
 }
 
 #if LCD_DEPTH >= 16
+#ifdef HAVE_TOUCHSCREEN     /* the UI library's colours */
+#define RGB(r, g, b) ((unsigned)(r) << 16 | (g) << 8 | (b))
+#else
 #define RGB(r, g, b) LCD_RGBPACK(r, g, b)
+#endif
 static const unsigned ins_rgb[16] = {
     RGB(0xff, 0x6b, 0x6b), RGB(0xff, 0xd9, 0x3d), RGB(0x6b, 0xcb, 0x77),
     RGB(0x4d, 0x96, 0xff), RGB(0xc7, 0x7d, 0xff), RGB(0xff, 0x9f, 0x43),
@@ -87,6 +87,15 @@ static const unsigned ins_rgb[16] = {
     RGB(0x9b, 0xf6, 0xff),
 };
 #endif
+
+#ifndef HAVE_TOUCHSCREEN
+
+static bool tiny;
+static int sys_w, sys_h;
+static const char special_ascii[20] = {
+    ' ', '.', '>', '#', '^', 'v', '<', '>', ' ', ' ', ' ', 'o', ' ', ' ',
+    '|', ' ', '=', 'x', '@', '*',
+};
 
 static void palette_init(void)
 {
@@ -192,29 +201,6 @@ void fill(int x, int y, int w, int h, unsigned c)
     rb->lcd_fillrect(x, y, w, h);
 }
 
-void hline(int x0, int x1, int y, unsigned c)
-{
-    fill(MIN(x0, x1), y, ABS(x1 - x0) + 1, 1, c);
-}
-
-void vline(int x, int y0, int y1, unsigned c)
-{
-    fill(x, MIN(y0, y1), 1, ABS(y1 - y0) + 1, c);
-}
-
-void pixel(int x, int y, unsigned c)
-{
-    fill(x, y, 1, 1, c);
-}
-
-void frame(int x, int y, int w, int h, unsigned c)
-{
-    hline(x, x + w - 1, y, c);
-    hline(x, x + w - 1, y + h - 1, c);
-    vline(x, y, y + h - 1, c);
-    vline(x + w - 1, y, y + h - 1, c);
-}
-
 int textn(int x, int y, const char *s, int n, unsigned c)
 {
     set_fg(c);
@@ -241,6 +227,203 @@ int textn(int x, int y, const char *s, int n, unsigned c)
     return x - x0;
 }
 
+void draw_update(void)
+{
+    rb->lcd_update();
+}
+
+#else /* HAVE_TOUCHSCREEN */
+
+/* The same calls drawn through the UI library: within its clip, in the
+ * colours of the player's light or dark look, and only with its own functions,
+ * as what the core draws is lost where the library draws in strips. The glyphs
+ * are doubled, with their corners rounded. */
+#define GLYPH_W 6
+#define GLYPH_H 10
+#define CELL_W  (GLYPH_W + 2)
+static bool light;
+
+static bool glyph_pixel(int glyph, int x, int y)
+{
+    return x >= 0 && x < 3 && y >= 0 && y < 5 &&
+           (font_bits[glyph * 3 + x] >> y & 1);
+}
+
+/* A quarter of a pixel takes the colour of the two neighbours on its side
+ * where they meet around a corner, else the pixel's own (EPX). Signs keep
+ * their square corners: + would become a diamond. */
+static bool quarter_pixel(int glyph, int x, int y, int dx, int dy)
+{
+    bool beside = glyph_pixel(glyph, x + dx, y);
+    bool above = glyph_pixel(glyph, x, y + dy);
+    bool is_sign = glyph < '0' - ' ' || glyph > 'Z' - ' ';
+    if (!is_sign && beside == above &&
+        beside != glyph_pixel(glyph, x, y - dy) &&
+        above != glyph_pixel(glyph, x - dx, y))
+        return beside;
+    return glyph_pixel(glyph, x, y);
+}
+
+static unsigned char large_glyph_row(int glyph, int y)
+{
+    /* doubled, # looks like H: a real one */
+    static const unsigned char sharp[GLYPH_H] = {
+        0x00, 0x12, 0x12, 0x3f, 0x12, 0x12, 0x3f, 0x12, 0x12, 0x00,
+    };
+    unsigned char bits = 0;
+
+    if (glyph == '#' - ' ')
+        return sharp[y];
+    for (int x = 0; x < GLYPH_W; x++)
+        if (quarter_pixel(glyph, x / 2, y / 2, x % 2 ? 1 : -1, y % 2 ? 1 : -1))
+            bits |= 1 << x;
+    return bits;
+}
+
+/* A letter is a few rectangles, far fewer than its rows of pixels.
+ * first_piece[] has one more, the last letter's end. */
+#define PIECES 340              /* what all of glyphs[] and specials[] take */
+static struct piece { unsigned char x : 4, w : 4, y : 4, h : 4; }
+    pieces[PIECES];
+static unsigned short first_piece[NGLYPH + 1];
+
+/* The rectangle down from the leftmost pixel of a row; takes it from `left` */
+static struct piece cut_piece(const unsigned char *rows, unsigned char *left,
+                              int y)
+{
+    int x = 0, w = 0, h = 0;
+
+    while (!(left[y] >> x & 1))
+        x++;
+    while (rows[y] >> (x + w) & 1)
+        w++;
+    unsigned bits = ((1u << w) - 1) << x;
+    while (y + h < GLYPH_H && (rows[y + h] & bits) == bits)
+        left[y + h++] &= ~bits;
+    return (struct piece){ x, w, y, h };
+}
+
+static void build_large_font(void)
+{
+    unsigned char rows[GLYPH_H], left[GLYPH_H];     /* from the left bit 0 */
+    int count = 0;
+
+    for (int glyph = 0; glyph < NGLYPH; glyph++) {
+        first_piece[glyph] = count;
+        for (int y = 0; y < GLYPH_H; y++)
+            left[y] = rows[y] = large_glyph_row(glyph, y);
+        for (int y = 0; y < GLYPH_H; y++)
+            while (left[y] && count < PIECES)
+                pieces[count++] = cut_piece(rows, left, y);
+    }
+    first_piece[NGLYPH] = count;
+}
+
+static void palette_init(void)
+{
+    ui_color back = ui_colors.background, front = ui_colors.text;
+    light = (back >> 8 & 0xff) > 0x80;
+    colour[C_BG] = back;
+    colour[C_HEAD] = colour[C_PANEL] = ui_colors.surface;
+    colour[C_PANELHI] = ui_colors.surface_high;
+    colour[C_BEAT] = ui_mix(back, front, 5);
+    colour[C_BAR] = ui_mix(back, front, 12);
+    colour[C_CURROW] = ui_mix(back, front, 18);
+    colour[C_PLAYROW] = ui_mix(back, ui_colors.accent, 35);
+    colour[C_MARK] = ui_mix(back, RGB(0x20, 0x90, 0xd0), 45);
+    colour[C_LINE] = ui_colors.outline;
+    colour[C_TEXT] = front;
+    colour[C_DIM] = ui_mix(back, front, 30);
+    colour[C_GUTTER] = colour[C_OFF] = ui_colors.text_dim;
+    colour[C_GUTTERBAR] = colour[C_ACCENT] = ui_colors.accent;
+    colour[C_CURSOR] = ui_colors.accent;
+    colour[C_CURTEXT] = ui_colors.on_accent;
+    colour[C_VOL] = light ? RGB(0x12, 0x7a, 0x86) : RGB(0x56, 0xc8, 0xd2);
+    colour[C_FX] = light ? RGB(0x8a, 0x3c, 0xa4) : RGB(0xc6, 0x78, 0xdd);
+    colour[C_PARAM] = light ? RGB(0x5c, 0x4c, 0xb0) : RGB(0xb4, 0xa8, 0xf0);
+    colour[C_WARN] = ui_colors.negative;
+}
+
+unsigned ins_colour(int ins)
+{
+    if (ins <= 0)
+        return colour[C_TEXT];
+    ui_color c = ins_rgb[(ins - 1) & 15];
+    return light ? ui_mix(c, 0x000000, 50) : c;
+}
+
+/* With few colours at a time (HAVE_LCD_PALETTE) the first sounds keep theirs;
+ * the others take the nearest */
+static void share_colours(void)
+{
+    ui_color colours[4];
+
+    for (int i = 0; i < (int)ARRAYLEN(colours); i++)
+        colours[i] = ins_colour(i + 1);
+    ui_use_colors(colours, ARRAYLEN(colours));
+}
+
+void draw_init(int size)
+{
+    (void)size;
+    build_font();
+    build_large_font();
+    palette_init();
+    share_colours();
+    fnt.w = CELL_W;
+    fnt.h = GLYPH_H;
+    fnt.line = GLYPH_H + 8;
+}
+
+void fill(int x, int y, int w, int h, unsigned c)
+{
+    ui_fill((struct rect){ x, y, w, h }, c);
+}
+
+static void draw_letter(int x, int y, int glyph, unsigned c)
+{
+    for (int i = first_piece[glyph]; i < first_piece[glyph + 1]; i++)
+        ui_fill((struct rect){ x + pieces[i].x, y + pieces[i].y,
+                               pieces[i].w, pieces[i].h }, c);
+}
+
+int textn(int x, int y, const char *s, int n, unsigned c)
+{
+    int length = 0;
+
+    while (length < MIN(n, LCD_WIDTH / CELL_W) && s[length])
+        length++;
+    if (ui_visible((struct rect){ x, y, length * CELL_W, GLYPH_H }))
+        for (int i = 0; i < length; i++)
+            draw_letter(x + i * CELL_W, y, glyph_index(s[i]), c);
+    return length * CELL_W;
+}
+
+#endif /* HAVE_TOUCHSCREEN */
+
+void hline(int x0, int x1, int y, unsigned c)
+{
+    fill(MIN(x0, x1), y, ABS(x1 - x0) + 1, 1, c);
+}
+
+void vline(int x, int y0, int y1, unsigned c)
+{
+    fill(x, MIN(y0, y1), 1, ABS(y1 - y0) + 1, c);
+}
+
+void pixel(int x, int y, unsigned c)
+{
+    fill(x, y, 1, 1, c);
+}
+
+void frame(int x, int y, int w, int h, unsigned c)
+{
+    hline(x, x + w - 1, y, c);
+    hline(x, x + w - 1, y + h - 1, c);
+    vline(x, y, y + h - 1, c);
+    vline(x + w - 1, y, y + h - 1, c);
+}
+
 int text(int x, int y, const char *s, unsigned c)
 {
     return textn(x, y, s, 1 << 30, c);
@@ -249,9 +432,4 @@ int text(int x, int y, const char *s, unsigned c)
 int text_width(const char *s)
 {
     return rb->strlen(s) * fnt.w;
-}
-
-void draw_update(void)
-{
-    rb->lcd_update();
 }

@@ -33,6 +33,7 @@
 #include "system.h"
 #include "kernel.h"
 #include "lcd.h"
+#include "scroll_engine.h"
 #include "string-extra.h"
 #include "font.h"
 #include "devlog.h"
@@ -42,6 +43,8 @@
 #include "panic.h"
 #include "rbunicode.h"
 #include "diacritic.h"
+#include "bidi.h"
+#include "invisible_chars.h"
 #include "rbpaths.h"
 
 /* Define LOGF_ENABLE to enable logf output in this file */
@@ -151,7 +154,7 @@ static void lock_font_handle(int handle, bool lock)
 
 void font_lock(int font_id, bool lock)
 {
-#if CONFIG_CPU == SL6801
+#if CONFIG_CPU == SL6801 || defined(HAVE_FONT_TEXT_LOCK)
     /* FONT_UI (== MAXFONTS) is an alias that font_get() resolves: pin the
      * real UI font. Unpinned, it moved while a caller held its struct font
      * across glyph loads from the card, and the stale cache pointers wrote
@@ -167,6 +170,8 @@ void font_lock(int font_id, bool lock)
 
 #if defined(HAVE_FONT_TEXT_LOCK) && !defined(BOOTLOADER)
 static struct mutex text_mtx;
+static unsigned int text_owner;     /* the thread that holds it, so often */
+static int text_depth;
 
 /* panicf() draws with interrupts off; it must not wait for the lock */
 static inline bool text_lock_usable(void)
@@ -181,13 +186,26 @@ static inline bool text_lock_usable(void)
 void font_text_lock(void)
 {
     if (text_lock_usable())
+    {
         mutex_lock(&text_mtx);
+        text_owner = thread_self();
+        text_depth++;
+    }
+}
+
+/* Another thread is in the middle of drawing text */
+bool font_text_locked_elsewhere(void)
+{
+    return text_depth > 0 && text_owner != thread_self();
 }
 
 void font_text_unlock(void)
 {
     if (text_lock_usable())
+    {
+        text_depth--;
         mutex_unlock(&text_mtx);
+    }
 }
 #endif
 
@@ -203,6 +221,20 @@ static inline unsigned char *buffer_from_handle(int handle)
 /* Font cache structures */
 static void cache_create(struct font* pf);
 static NO_INLINE void glyph_cache_load(const char *font_path, struct font *pf);
+#ifdef HAVE_FONT_FALLBACK
+static void load_default_glyph(struct font *pf);
+static struct font_cache_entry *fallback_glyph(struct font *pf, ucschar_t ch);
+static const unsigned char * NO_INLINE fallback_bits(struct font *pf, ucschar_t ch);
+static bool fallback_load(void);
+/* Together: apart, the linker gives each four bytes */
+static struct {
+    bool wanted;
+#ifndef FONT_FALLBACK_KEEP
+    bool held;              /* until font_fallback_let_go() */
+#endif
+} fallback;
+static long fallback_next_try;
+#endif
 /* End Font cache structures */
 
 void font_init(void)
@@ -622,6 +654,10 @@ int font_load_ex( const char *path, size_t buf_size, int glyphs )
             return -1;
         }
 
+#ifdef HAVE_FONT_FALLBACK
+        load_default_glyph(pf);
+#endif
+
         /* trick to get a small cache for each file section   *
          * during glyph_cache_load()                          */
         pf->fd_width  = open( path, O_RDONLY|O_BINARY );
@@ -653,6 +689,11 @@ int font_load_ex( const char *path, size_t buf_size, int glyphs )
     //printf("%s -> [%d] -> %d\n", path, font_id, *handle);
     core_put_data_pinned(pdata);
     logf("%s id: [%d], %s", __func__, font_id, path);
+#ifdef FONT_FALLBACK_KEEP
+    /* with the boot's first font: before playback takes the memory */
+    fallback.wanted = true;
+    fallback_load();
+#endif
     return font_id; /* success!*/
 }
 
@@ -724,6 +765,7 @@ void font_disable_all(void)
 {
     for(int i = 0; i < MAXFONTS; i++)
         font_disable(i);
+    font_fallback_close();
 }
 
 static void font_enable(int font_id)
@@ -748,6 +790,9 @@ void font_enable_all(void)
 {
     for(int i = 0; i < MAXFONTS; i++)
         font_enable(i);
+#ifdef HAVE_FONT_FALLBACK
+    fallback_next_try = current_tick;
+#endif
 }
 
 
@@ -809,6 +854,7 @@ load_cache_entry(struct font_cache_entry* p, void* callback_data)
     ucschar_t char_code = p->_char_code;
     int fd;
 
+    struct viewport *scroll_vp = lcd_scroll_suspend();
     lock_font_handle(pf->handle, true);
     if (pf->file_width_offset)
     {
@@ -852,9 +898,26 @@ load_cache_entry(struct font_cache_entry* p, void* callback_data)
         bitmap_offset = char_code * glyph_bytes(pf, p->width);
     }
 
+#ifdef HAVE_FONT_FALLBACK
+    /* convbdf points the characters a font lacks at its default glyph */
+    if ((int)char_code == pf->defaultchar - (int)pf->firstchar)
+    {
+        pf->default_offset = bitmap_offset;
+        p->missing = false;
+    }
+    else
+        p->missing = pf->file_offset_offset &&
+                     bitmap_offset == pf->default_offset;
+#endif
+
     int32_t file_offset = FONT_HEADER_SIZE + bitmap_offset;
     lseek(pf->fd, file_offset, SEEK_SET);
     int src_bytes = glyph_bytes(pf, p->width);
+#ifdef HAVE_FONT_FALLBACK
+    /* A cache slot holds maxwidth: the fallback's few wider glyphs (they
+     * count as missing) and a damaged font's widths ran into the next one */
+    src_bytes = MIN(src_bytes, glyph_bytes(pf, pf->maxwidth));
+#endif
 #if CONFIG_CPU == SL6801
     /* never read a glyph outside this font's own buffer */
     if ((unsigned char *)p->bitmap < pf->buffer_start ||
@@ -867,12 +930,14 @@ load_cache_entry(struct font_cache_entry* p, void* callback_data)
                     pf->cache._lru._base,
                     ((struct buflib_alloc_data *)core_get_data(pf->handle))->path);
         lock_font_handle(pf->handle, false);
+        lcd_scroll_resume(scroll_vp);
         return;
     }
 #endif
     read(pf->fd, p->bitmap, src_bytes);
 
     lock_font_handle(pf->handle, false);
+    lcd_scroll_resume(scroll_vp);
 }
 
 /*
@@ -892,6 +957,360 @@ static void cache_create(struct font* pf)
     font_cache_create(&pf->cache, cache_buf, cache_size, bitmap_size);
 }
 
+#ifdef HAVE_FONT_FALLBACK
+/* Characters the current font lacks (Chinese, Japanese and Korean above all:
+ * no small theme font has them) come from FONT_FALLBACK_FILE, a 1-bit font
+ * of up to 16 rows, redrawn to the current font's height and depth. It costs
+ * nothing until a text needs it, then a glyph cache in the core heap, which
+ * it gives back when another allocation runs short; its file is open only
+ * while a string with a new character is measured or drawn, so it doesn't
+ * keep one of a small target's few open files. */
+#ifndef FONT_FALLBACK_FILE
+#define FONT_FALLBACK_FILE ROCKBOX_DIR "/fallback.fnt"
+#endif
+#ifdef FONT_FALLBACK_KEEP
+#define FALLBACK_BUFSIZE   16000 /* glyph cache: some 340 characters */
+#else
+#define FALLBACK_BUFSIZE   4000 /* some 85 characters */
+#endif
+/* A page of Chinese has more different characters than that, and each was
+ * read from the card twice. A target may name a larger cache for a heap
+ * with at least FONT_FALLBACK_ROOM free beside it. */
+#ifndef FONT_FALLBACK_BIG_BUFSIZE
+#define FONT_FALLBACK_BIG_BUFSIZE FALLBACK_BUFSIZE
+#define FONT_FALLBACK_ROOM 1024
+#endif
+#define FALLBACK_MAX_WIDTH 15   /* wider ones count as missing */
+#define FALLBACK_DRAW_SIZE 256  /* one glyph as the current font has them */
+#define FALLBACK_ALLOC(cache) (sizeof (struct buflib_alloc_data) + \
+                            (cache) + FALLBACK_DRAW_SIZE)
+#define FALLBACK_MIN_HEIGHT 10  /* smaller fonts can't show them */
+
+static int fallback_handle;
+
+#ifndef FONT_FALLBACK_KEEP
+/* Whoever is short of memory needs it more: free the glyph cache (it comes
+ * back when there is room), except in the middle of using it */
+static int fallback_shrink(int handle, unsigned hints, void *start, size_t size)
+{
+    (void)hints; (void)size;
+    struct buflib_alloc_data *alloc = start;
+
+    if (handle != fallback_handle || fallback.held ||
+        core_pin_count(handle) > 0 ||
+        alloc->font.fd >= 0)
+        return BUFLIB_CB_CANNOT_SHRINK;
+    fallback_handle = 0;
+    fallback_next_try = current_tick;
+    core_free(handle);
+    return BUFLIB_CB_OK;
+}
+
+#else   /* playback, which wants all there is, would get it for good */
+#define fallback_shrink NULL
+#endif
+
+static struct buflib_callbacks fallback_ops =
+    { buflibmove_callback, fallback_shrink, NULL };
+
+static void load_default_glyph(struct font *pf)
+{
+    font_cache_get(&pf->cache, pf->defaultchar - pf->firstchar, false,
+                   load_cache_entry, pf);
+}
+
+/* Has the font no glyph of its own for the character? */
+static bool font_lacks(struct font *pf, ucschar_t ch)
+{
+    bool lacks = false;
+
+    if (ch < pf->firstchar || ch >= pf->firstchar + pf->size)
+        return true;
+    if ((int)ch == pf->defaultchar)
+        return false;
+    ch -= pf->firstchar;
+
+    if (pf != &sysfont && (pf->fd >= 0 || pf->disabled))
+    {
+        font_text_lock();
+        struct font_cache_entry *e = font_cache_get(&pf->cache, ch,
+                                        pf->fd < 0, load_cache_entry, pf);
+        lacks = e && e->missing;
+        font_text_unlock();
+    }
+    else if (pf->offset)
+    {
+        int def = pf->defaultchar - pf->firstchar;
+        if (pf->bits_size < MAX_FONTSIZE_FOR_16_BIT_OFFSETS)
+            lacks = ((uint16_t *)pf->offset)[ch] ==
+                    ((uint16_t *)pf->offset)[def];
+        else
+            lacks = ((uint32_t *)pf->offset)[ch] ==
+                    ((uint32_t *)pf->offset)[def];
+    }
+    return lacks;
+}
+
+/* The fallback's glyph for a character pf lacks, or NULL: pf has it, the
+ * fallback lacks it too or isn't loaded, or it can't be drawn as pf's */
+static struct font_cache_entry *fallback_glyph(struct font *pf, ucschar_t ch)
+{
+    struct font_cache_entry *e = NULL;
+
+    if (ch < 0x80 || pf->height < FALLBACK_MIN_HEIGHT || !font_lacks(pf, ch))
+        return NULL;
+    if (fallback_handle <= 0)
+    {
+        fallback.wanted = true;
+        return NULL;
+    }
+
+    font_text_lock();
+    int handle = fallback_handle;
+    if (handle <= 0)    /* freed while this waited for the lock */
+    {
+        font_text_unlock();
+        return NULL;
+    }
+    struct font *fb = core_get_data_pinned(handle);
+    if (ch >= fb->firstchar && ch < fb->firstchar + fb->size)
+    {
+        ch -= fb->firstchar;
+        e = font_cache_get(&fb->cache, ch, true, NULL, NULL);
+        if (!e && text_lock_usable())
+        {
+            struct viewport *scroll_vp = lcd_scroll_suspend();
+            if (fb->fd < 0)
+                fb->fd = open(FONT_FALLBACK_FILE, O_RDONLY|O_BINARY);
+            if (fb->fd >= 0)
+                e = font_cache_get(&fb->cache, ch, false, load_cache_entry, fb);
+            lcd_scroll_resume(scroll_vp);
+        }
+        if (e && (e->missing || e->width > FALLBACK_MAX_WIDTH ||
+                  glyph_bytes(pf, e->width) > FALLBACK_DRAW_SIZE))
+            e = NULL;
+    }
+    core_unpin(handle);
+    font_text_unlock();
+    return e;       /* for use before the thread yields */
+}
+
+static const unsigned char * NO_INLINE fallback_bits(struct font *pf, ucschar_t ch)
+{
+    struct font_cache_entry *e = fallback_glyph(pf, ch);
+    if (!e)
+        return NULL;
+
+    struct font *fb = core_get_data(fallback_handle);
+    unsigned char *out = fb->buffer_end;
+    int width = e->width, height = pf->height;
+    int shift = pf->ascent - fb->ascent;
+    unsigned int column, ink = 0;
+    int x, y;
+
+#define FALLBACK_COLUMN(x) (e->bitmap[x] | \
+                    (fb->height > 8 ? e->bitmap[(x) + width] << 8 : 0))
+    for (x = 0; x < width; x++)
+        ink |= FALLBACK_COLUMN(x);
+    if (ink)
+    {
+        /* on the font's baseline, unless that cuts the glyph */
+        int top = 0, bottom = 15;
+        while (!(ink & (1 << top)))
+            top++;
+        while (!(ink & (1 << bottom)))
+            bottom--;
+        if (bottom + shift >= height)
+            shift = height - 1 - bottom;
+        if (top + shift < 0)
+            shift = -top;
+    }
+
+    /* alpha glyphs: 4 bits a pixel, low half first, 15 is clear */
+    memset(out, pf->depth ? 0xff : 0, glyph_bytes(pf, width));
+    for (x = 0; x < width; x++)
+    {
+        column = FALLBACK_COLUMN(x);
+        for (y = MAX(shift, 0); y < height && y - shift < 16; y++)
+        {
+            if (!(column & (1 << (y - shift))))
+                continue;
+            if (pf->depth)
+            {
+                int pixel = y * width + x;
+                out[pixel / 2] &= pixel & 1 ? 0x0f : 0xf0;
+            }
+            else
+                out[(y / 8) * width + x] |= 1 << (y & 7);
+        }
+    }
+#undef FALLBACK_COLUMN
+    return out;
+}
+
+/* Is all of the font there? A card filled up or pulled out during the copy
+ * leaves the start of the file: its header, and no widths. */
+static bool fallback_complete(int fd, const struct font *f, uint32_t nwidth,
+                              uint32_t noffset)
+{
+    bool longs = f->bits_size >= MAX_FONTSIZE_FOR_16_BIT_OFFSETS;
+    off_t size = ALIGN_UP(FONT_HEADER_SIZE + f->bits_size, longs ? 4 : 2) +
+                 noffset * (longs ? 4 : 2) + nwidth;
+    return lseek(fd, 0, SEEK_END) >= size;
+}
+
+static size_t fallback_cache_size(void)
+{
+#ifndef FONT_FALLBACK_KEEP
+    if (fallback.held)      /* a plugin gets the rest, and may need all of it */
+        return FALLBACK_BUFSIZE;
+#endif
+    if (core_allocatable() < FALLBACK_ALLOC(FONT_FALLBACK_BIG_BUFSIZE) +
+                             FONT_FALLBACK_ROOM)
+        return FALLBACK_BUFSIZE;
+    return FONT_FALLBACK_BIG_BUFSIZE;
+}
+
+/* Load the fallback if a character asked for it. True if it has just been
+ * loaded. Not while the caller holds a font unpinned: the heap may move. */
+static bool fallback_load(void)
+{
+    struct font header, f;
+    uint32_t nwidth, noffset;
+    bool loaded = false;
+
+    if (!fallback.wanted || fallback_handle > 0 || !text_lock_usable() ||
+        TIME_BEFORE(current_tick, fallback_next_try))
+        return false;
+
+    if (core_allocatable() < FALLBACK_ALLOC(FALLBACK_BUFSIZE) + 1024)
+    {
+        /* soon again: a plugin that stops the music for its own memory drew
+         * boxes for the next ten seconds */
+        fallback_next_try = current_tick + HZ/5;
+        return false;
+    }
+
+    font_text_lock();
+    struct viewport *scroll_vp = lcd_scroll_suspend();
+    fallback_next_try = current_tick + 10*HZ;
+    size_t cache = fallback_cache_size();
+    if (fallback_handle <= 0 && core_allocatable() >= FALLBACK_ALLOC(cache) + 1024)
+    {
+        int fd = open(FONT_FALLBACK_FILE, O_RDONLY|O_BINARY);
+        /* only from free memory: playback never gives some up for it */
+        if (fd >= 0 && font_load_header(fd, &header, &f, &nwidth, &noffset) &&
+            !f.depth && f.height <= 16 &&
+            fallback_complete(fd, &f, nwidth, noffset) &&
+            core_allocatable() >= FALLBACK_ALLOC(cache) + 1024)
+        {
+            int handle = core_alloc_ex(FALLBACK_ALLOC(cache), &fallback_ops);
+            if (handle > 0)
+            {
+                struct buflib_alloc_data *pdata = core_get_data_pinned(handle);
+                struct font *pf = &pdata->font;
+                memset(pdata, 0, sizeof (*pdata));
+                memcpy(pf, &f, sizeof (struct font));
+                pdata->path = NULL;
+                pdata->path_bufsz = 0;
+                pdata->refcount = 1;
+                pf->maxwidth = FALLBACK_MAX_WIDTH;
+                pf->offset = NULL;
+                pf->fd = fd;
+                pf->fd_width = pf->fd_offset = -1;
+                pf->handle = handle;
+                pf->disabled = false;
+                pf->buffer_start = pdata->buffer;
+                pf->buffer_position = pf->buffer_start + FONT_HEADER_SIZE;
+                pf->buffer_size = cache;
+                pf->buffer_end = pf->buffer_start + cache;
+                font_load_cached(pf, nwidth, noffset);
+                load_default_glyph(pf);
+                pf->fd = -1;
+                core_put_data_pinned(pdata);
+                fallback_handle = handle;
+                loaded = true;
+            }
+        }
+        if (fd >= 0)
+            close(fd);
+    }
+    lcd_scroll_resume(scroll_vp);
+    font_text_unlock();
+    return loaded;
+}
+
+void font_fallback_prepare(const unsigned char *str, int font)
+{
+    if (fallback_handle > 0 || TIME_BEFORE(current_tick, fallback_next_try))
+        return;
+    for (const unsigned char *p = str; *p; p++)
+    {
+        if (*p & 0x80)
+        {
+            /* finds what is missing and loads the fallback for it */
+            font_measurestring(str, -1, -1, NULL, NULL, font);
+            break;
+        }
+    }
+}
+
+#ifndef FONT_FALLBACK_KEEP
+bool font_needs_fallback(const unsigned char *str, int font)
+{
+    bool needs = false;
+    ucschar_t ch;
+
+    font_text_lock();
+    while (*str && !needs)
+    {
+        str = utf8decode(str, &ch);
+        needs = ch >= 0x80 && font_lacks(font_get(font), ch);
+    }
+    font_text_unlock();
+    return needs;
+}
+
+bool font_fallback_loaded(void)
+{
+    return fallback_handle > 0;
+}
+
+void font_fallback_hold(void)
+{
+    fallback.held = true;
+    fallback.wanted = true;
+    fallback_next_try = current_tick;   /* there may be room since the last */
+    fallback_load();
+}
+
+void font_fallback_let_go(void)
+{
+    fallback.held = false;
+}
+#endif
+
+void font_fallback_close(void)
+{
+    if (fallback_handle <= 0 || !text_lock_usable())
+        return;
+    font_text_lock();
+    if (fallback_handle > 0)
+    {
+        struct font *fb = core_get_data(fallback_handle);
+        int fd = fb->fd;
+        fb->fd = -1;
+        if (fd >= 0)
+        {
+            struct viewport *scroll_vp = lcd_scroll_suspend();
+            close(fd);
+            lcd_scroll_resume(scroll_vp);
+        }
+    }
+    font_text_unlock();
+}
+#endif /* HAVE_FONT_FALLBACK */
+
 /*
  * Returns width of character
  */
@@ -900,6 +1319,15 @@ int font_get_width(struct font* pf, ucschar_t char_code)
     int width;
     struct font_cache_entry *e;
 
+#ifdef HAVE_INVISIBLE_CHARS
+    if (is_invisible_char(char_code))
+        return 0;
+#endif
+#ifdef HAVE_FONT_FALLBACK
+    e = fallback_glyph(pf, char_code);
+    if (e)
+        return e->width;
+#endif
     /* check input range*/
     if (char_code < pf->firstchar || char_code >= pf->firstchar+pf->size)
         char_code = pf->defaultchar;
@@ -926,6 +1354,11 @@ const unsigned char* font_get_bits(struct font* pf, ucschar_t char_code)
 {
     const unsigned char* bits;
 
+#ifdef HAVE_FONT_FALLBACK
+    bits = fallback_bits(pf, char_code);
+    if (bits)
+        return bits;
+#endif
     /* check input range*/
     if (char_code < pf->firstchar || char_code >= pf->firstchar+pf->size)
         char_code = pf->defaultchar;
@@ -1064,7 +1497,11 @@ static int ucscharcmp(const void *a, const void *b)
 
 static NO_INLINE void glyph_cache_load(const char *font_path, struct font *pf)
 {
+#ifdef TARGET_FONT_GLYPH_SORT
+#define MAX_SORT TARGET_FONT_GLYPH_SORT
+#else
 #define MAX_SORT 256
+#endif
     if (pf->fd >= 0) {
         int i, size, fd;
         unsigned char tmp[sizeof(ucschar_t)];
@@ -1190,6 +1627,29 @@ const unsigned char* font_get_bits(struct font* pf, ucschar_t char_code)
 
 #endif /* BOOTLOADER */
 
+#if defined(HAVE_RTL_REPAIRS) && !defined(BOOTLOADER)
+/* The character drawn for CH, which is from byte AT to byte END of STR: an
+ * Arabic letter's shape depends on the letters beside it, those before byte
+ * MAXBYTES. 0 if a ligature has it already. */
+static ucschar_t NO_INLINE drawn_character(ucschar_t ch, const unsigned char *str,
+                                 size_t at, size_t end, size_t maxbytes)
+{
+    ucschar_t before = 0, after = 0;
+    if (!is_rtl_char(ch))
+        return ch;
+    if (at > 0)
+    {
+        do
+            at--;
+        while (at > 0 && (str[at] & 0xc0) == 0x80);
+        utf8decode(str + at, &before);
+    }
+    if (end < maxbytes)
+        utf8decode(str + end, &after);
+    return arab_drawn_letter(before, ch, after);
+}
+#endif
+
 /*
  * Returns the length (in bytes) of a given NULL terminated string
  *  stops after maxwidth, maxbytes or NULL (\0) whichever occurs first.
@@ -1215,8 +1675,19 @@ int font_measurestring(const unsigned char *str, size_t maxbytes, size_t maxwidt
         {
             break;
         }
+#if defined(HAVE_RTL_REPAIRS) && !defined(BOOTLOADER)
+        if (ch >= FIRST_DIACRITIC)  /* past the letters of most languages */
+        {
+            if (is_diacritic(ch, NULL))
+                continue;
+            ch = drawn_character(ch, start, bytes, str - start, maxbytes);
+            if (ch == 0)
+                continue;
+        }
+#else
         if (IS_DIACRITIC(ch))
             continue;
+#endif
         int fw = font_get_width(pf,ch);
         width += fw;
         if (width > maxwidth)
@@ -1233,6 +1704,11 @@ int font_measurestring(const unsigned char *str, size_t maxbytes, size_t maxwidt
 
     font_lock( fontnum, false );
 
+#if defined(HAVE_FONT_FALLBACK) && !defined(BOOTLOADER)
+    if (fallback_load())
+        return font_measurestring(start, maxbytes, maxwidth, w, h, fontnum);
+    font_fallback_close();
+#endif
     return bytes;
 }
 

@@ -550,6 +550,10 @@ const struct button_mapping pla_main_ctx[] =
     /* a tap of on/off leaves too (held, it powers off) */
     {PLA_EXIT,              BUTTON_POWER|BUTTON_REL,            BUTTON_POWER},
 #endif
+#ifdef BUTTON_BACK  /* the YP4's and M7's Menu and Back keys */
+    {PLA_CANCEL,            BUTTON_BACK,                        BUTTON_NONE},
+    {PLA_EXIT,              BUTTON_MENU,                        BUTTON_NONE},
+#endif
     {PLA_SELECT,            BUTTON_SELECT,                      BUTTON_NONE},
     {PLA_SELECT_REL,        BUTTON_SELECT|BUTTON_REL,            BUTTON_SELECT},
     {PLA_SELECT_REPEAT,     BUTTON_SELECT|BUTTON_REPEAT,        BUTTON_NONE},
@@ -577,7 +581,7 @@ const struct button_mapping pla_main_ctx[] =
 #       error pluginlib_actions: No actions defined
 #   endif
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* A game controller, alike on every target: A selects, B cancels,
      * Options or PS exits; its d-pad holds the directions above */
     {PLA_SELECT,            BUTTON_PAD_A,                       BUTTON_NONE},

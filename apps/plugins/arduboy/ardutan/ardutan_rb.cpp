@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A block-breaker: aim left and right, then shoot balls at the "
     "descending blocks before they reach the bottom.", "",
     "Left/Right: aim.", "",
-    "Select: shoot, on release (B).", "",
-    "Select + Down: hold for fine aim (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: shoot, on release (B).", "B: shoot, on release."), "",
+    AB_HELP("Select + Down: hold for fine aim (A).", "A: hold for fine aim."), "",
+    AB_HELP_MENU,
     NULL
 };
 

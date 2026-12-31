@@ -2,7 +2,8 @@
  * Included from the SAF_PLATFORM_ROCKBOX branch of saf.h. Released under CC0.
  *
  * The 64x64 SAF screen is kept as one byte per pixel and expanded 2x into
- * the top 128x128 of the LCD; the rest is a status strip (see saf_main.h). */
+ * the top 128x128 of the LCD, with a status strip below, or 3x above the
+ * on-screen pad (see saf_main.h). */
 #include "plugin.h"
 
 #undef SAF_PLATFORM_NAME

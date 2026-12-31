@@ -14,19 +14,19 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Collect the fuel and dodge the crates.", "",
     "Left/Right: steer.", "",
-    "Select: start, confirm, and thrust (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start, confirm, and thrust (A).", "A: start, confirm, and thrust."), "",
+    AB_HELP_MENU,
     NULL
 };
 
 static const char *const credits[] = {
     "Crate Confusion",
     "",
-    "phoboslab (github.com/phoboslab/arduboy-games).",
+    "Dominic Szablewski (phoboslab), 2019.",
     "",
     "https://github.com/phoboslab/arduboy-games",
     "",
-    "License: MIT (the LICENSE file names OBONO as copyright holder).",
+    "License: MIT. Its copyright line: (c) 2016-2018 OBONO.",
     NULL
 };
 

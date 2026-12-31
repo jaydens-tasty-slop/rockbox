@@ -12,7 +12,8 @@
  * to see it reliably (taps went missing): INT's falling edge is latched, and
  * its interrupt wakes a thread that reads the report over I2C (not possible
  * from an interrupt). While a touch is down and the part falls quiet, the
- * button tick wakes the thread too, so a missed lift still ends it.
+ * button tick wakes the thread too, so a missed lift still ends it; a touch
+ * the thread hasn't read for TOUCH_STALE (starved) counts as lifted.
  */
 #include "config.h"
 #include <stdio.h>
@@ -40,6 +41,7 @@
 #define TOUCH_POWER_MODE    0xa5
 #define TOUCH_HIBERNATE     0x03    /* woken by a reset (L-F-0033) */
 #define TOUCH_QUIET         (HZ / 20)   /* GUESS: over the part's report period */
+#define TOUCH_STALE         (HZ / 4)    /* unread this long: the thread is starved */
 
 static struct semaphore touch_wake;
 /* twice the default: the touch trace's buffers and dev_log()'s formatting
@@ -48,6 +50,22 @@ static long touch_stack[2 * DEFAULT_STACK_SIZE / sizeof(long)];
 static volatile bool touch_down;
 static volatile uint32_t touch_xy;  /* the last report's X << 16 | Y, raw */
 static volatile long touch_report_tick;
+
+#define TOUCH_POINT_LEN     5       /* the count, then the first point */
+#ifdef TOUCHSCREEN_POINTS
+/* The rest follow six bytes apart (FocalTech's public register map; two
+ * seen at most, each with its id in Y's high nibble: the multi-touch item
+ * in the port's notes). Read only while touchscreen_read_points() is asked
+ * (the on-screen pad, every tick): else the first alone, as before, the
+ * bus busy no longer than it was (lark_i2c_read() waits it out) */
+#define TOUCH_POINTS_LEN    (TOUCH_POINT_LEN + 6 * (TOUCHSCREEN_POINTS - 1))
+#define POINTS_ASKED        HZ      /* all the points read this long after */
+static volatile long points_asked_until;
+static struct touch_point touch_pts[TOUCHSCREEN_POINTS];   /* raw, as touch_xy */
+static int touch_npts;
+#else
+#define TOUCH_POINTS_LEN    TOUCH_POINT_LEN
+#endif
 
 /* REG on: the part's register pointer, then a read */
 static int touch_read(uint8_t reg, uint8_t *buf, int len)
@@ -163,7 +181,102 @@ void tengsen_touch_dev(int seconds)
     counts[at] = '\0';
     dev_log("touch: reports by points since the boot:%s, most %d", counts, most);
 }
+
+#ifdef TOUCHSCREEN_POINTS
+/* Dev: what touchscreen_read_points() gives the button tick, the on-screen
+ * pad's caller: S seconds of it recorded from a tick task, then shown */
+static volatile long rec_until;
+static unsigned rec_ticks[TOUCHSCREEN_POINTS + 1];  /* ticks by points */
+static struct touch_point rec_pts[TOUCHSCREEN_POINTS];  /* the last of the most */
+static int rec_most;
+
+static void points_tick(void)
+{
+    if (!TIME_BEFORE(current_tick, rec_until))
+        return;
+    struct touch_point pts[TOUCHSCREEN_POINTS];
+    const int n = touchscreen_read_points(pts, TOUCHSCREEN_POINTS);
+    rec_ticks[n]++;
+    if (n && n >= rec_most) {
+        rec_most = n;
+        memcpy(rec_pts, pts, n * sizeof pts[0]);
+    }
+}
+
+void tengsen_points_dev(int seconds)
+{
+    static bool added;
+    if (seconds > 0) {
+        rec_until = current_tick;
+        memset(rec_ticks, 0, sizeof rec_ticks);
+        rec_most = 0;
+        rec_until = current_tick + seconds * HZ;
+        if (!added) {
+            tick_add_task(points_tick);
+            added = true;
+        }
+        dev_log("points: recording %d s", seconds);
+        return;
+    }
+    char line[TOUCHSCREEN_POINTS * 24 + 32];
+    int at = 0;
+    for (int n = 0; n <= TOUCHSCREEN_POINTS; n++)
+        at += snprintf(line + at, sizeof line - at, " %d:%u", n, rec_ticks[n]);
+    at += snprintf(line + at, sizeof line - at, ", most %d:", rec_most);
+    for (int i = 0; i < rec_most; i++)
+        at += snprintf(line + at, sizeof line - at, " %d,%d(%d)",
+                       rec_pts[i].x, rec_pts[i].y, rec_pts[i].id);
+    dev_log("points: ticks by points%s%s", line,
+            TIME_BEFORE(current_tick, rec_until) ? " (recording)" : "");
+}
+#endif
 #endif /* HAVE_DEVLOG */
+
+#ifdef TOUCHSCREEN_POINTS
+/* A report's points into touch_pts[] (as many as LEN holds), whole for the
+ * button tick */
+static void touch_points(const uint8_t *rep, int len, bool down)
+{
+    struct touch_point pts[TOUCHSCREEN_POINTS];
+    const int count = down ? MIN(rep[0] & 0x0f, TOUCHSCREEN_POINTS) : 0;
+    int n = 0;
+    for (; n < count && TOUCH_POINT_LEN + 6 * n <= len; n++) {
+        const uint8_t *p = &rep[1 + 6 * n];
+        pts[n].x = (p[0] & 0x0f) << 8 | p[1];
+        pts[n].y = touchscreen_finger_y((p[2] & 0x0f) << 8 | p[3]);
+        pts[n].id = p[2] >> 4;
+    }
+    const int oldlevel = disable_irq_save();
+    memcpy(touch_pts, pts, n * sizeof pts[0]);
+    touch_npts = n;
+    restore_irq(oldlevel);
+}
+
+int touchscreen_read_points_device(struct touch_point *pts, int max)
+{
+    points_asked_until = current_tick + POINTS_ASKED;
+    int n = 0;
+#ifdef LARK_DEV
+    int x, y;
+    if (dev_held_touch(&x, &y)) {   /* a key script's, as button_read_device() */
+        if (n < max)
+            pts[n++] = (struct touch_point){ .x = x, .y = y, .id = 0 };
+#if TOUCHSCREEN_POINTS > 1
+        if (n < max && dev_held_touch2(&x, &y))
+            pts[n++] = (struct touch_point){ .x = x, .y = y, .id = 1 };
+#endif
+        return n;
+    }
+#endif
+    if (!touch_down)
+        return 0;
+    const int oldlevel = disable_irq_save();
+    n = MIN(touch_npts, max);
+    memcpy(pts, touch_pts, n * sizeof pts[0]);
+    restore_irq(oldlevel);
+    return n;
+}
+#endif
 
 static void touch_thread(void)
 {
@@ -176,13 +289,20 @@ static void touch_thread(void)
         r = touch_read(0xa8, &id[2], 1);
     dev_log("touch: %s, id %02x fw %02x vendor %02x", r < 0 ? "no answer" : "up",
             id[0], id[1], id[2]);
+    char v[4];
+    const bool places = dev_config("touchlog", v, sizeof v);
     unsigned reports = 0;       /* in this touch, or idle ones since the last */
     long since = current_tick;
 #endif
     while (1) {
-        uint8_t rep[5];
+        uint8_t rep[TOUCH_POINTS_LEN];
+        int len = TOUCH_POINT_LEN;
         semaphore_wait(&touch_wake, TIMEOUT_BLOCK);
-        if (touch_read(TOUCH_REPORT, rep, sizeof rep) < 0)
+#ifdef TOUCHSCREEN_POINTS
+        if (TIME_BEFORE(current_tick, points_asked_until))
+            len = sizeof rep;
+#endif
+        if (touch_read(TOUCH_REPORT, rep, len) < 0)
             continue;
         touch_report_tick = current_tick;
 #ifdef HAVE_DEVLOG
@@ -202,11 +322,18 @@ static void touch_thread(void)
         else if (touch_down)
             touchscreen_track_end(lark_usec());
 #endif
+#ifdef TOUCHSCREEN_POINTS
+        touch_points(rep, len, down);
+#endif
 #ifdef HAVE_DEVLOG
         if (down != touch_down) {
-            dev_log("touch %s at %lu,%lu after %u reports in %ld ticks",
-                    down ? "down" : "up", (unsigned long)(touch_xy >> 16),
-                    (unsigned long)(touch_xy & 0xffff), reports, current_tick - since);
+            /* The place only with the run setting "touchlog": a password typed
+             * on the screen could be read from it */
+            if (places)
+                dev_log("touch at %lu,%lu", (unsigned long)(touch_xy >> 16),
+                        (unsigned long)(touch_xy & 0xffff));
+            dev_log("touch %s after %u reports in %ld ticks", down ? "down" : "up",
+                    reports, current_tick - since);
             reports = 0;
             since = current_tick;
         }
@@ -256,6 +383,9 @@ void touchscreen_enable_device(bool en)
         static const uint8_t hibernate[] = { TOUCH_POWER_MODE, TOUCH_HIBERNATE };
         lark_i2c_write(TENGSEN_I2C_BUS, TOUCH_ADDR, hibernate, sizeof hibernate);
         touch_down = false;
+#ifdef TOUCHSCREEN_POINTS
+        touch_npts = 0;
+#endif
     }
 }
 
@@ -266,6 +396,13 @@ int button_read_device(int *data)
     bool down = touch_down;
     if (down && TIME_AFTER(current_tick, touch_report_tick + TOUCH_QUIET))
         semaphore_release(&touch_wake);
+    /* Only the thread sees a lift, and a plugin that never yields starves
+     * it: the touch held, repeating, for good (a Clock loop that redrew on
+     * each repeat, 12/17). Unread this long, it counts as lifted, as on
+     * targets whose tick reads the panel itself; a finger still down is
+     * pressed again once the thread reads it. */
+    if (down && TIME_AFTER(current_tick, touch_report_tick + TOUCH_STALE))
+        down = false;
     uint32_t xy = touch_xy;
     int x = xy >> 16, y = xy & 0xffff;
 #ifdef LARK_DEV

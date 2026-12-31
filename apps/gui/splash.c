@@ -28,6 +28,7 @@
 #include "settings.h"
 #include "talk.h"
 #include "splash.h"
+#include "plugin_canvas.h"
 #include "viewport.h"
 #include "strptokspn_r.h"
 #include "scrollbar.h"
@@ -37,6 +38,12 @@
 #include "transition.h"
 #ifdef HAVE_DEVLOG
 #include "dev_shell.h"
+#endif
+#ifdef HAVE_SPLASH_ON_UI_THREAD
+#include "appevents.h"
+#include "button.h"
+#include "thread.h"
+#include "gui/skin_engine/skin_engine.h"
 #endif
 #endif
 
@@ -121,6 +128,12 @@ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
         uint16_t len;
     } lines[MAXLINES];
     memset(lines, 0, sizeof(lines));
+
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+    /* the box stays between the panel's rounded corners */
+    if (screen->screen_type == SCREEN_MAIN)
+        viewport_trim_corners(vp);
+#endif
 
     char *buf = splash_buf;
     const char *next, *store;
@@ -273,6 +286,15 @@ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
             {
                 w = width;
                 next_len = font_measurestring(next, oldlen, w, &w, NULL, fontnum);
+#ifdef HAVE_SPLASH_CLIP_WIDE
+                if (next_len == 0) /* first char wider than the box: clip it */
+                {
+                    ucschar_t ch;
+                    next_len = utf8decode(next, &ch) - (const unsigned char *)next;
+                    next_len = MIN(next_len, (size_t)oldlen);
+                    w = width;
+                }
+#endif
                 store = next + next_len;
             }
 
@@ -390,9 +412,68 @@ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
     return true; /* needs update */
 }
 
+#ifdef HAVE_SPLASH_ON_UI_THREAD
+extern unsigned int audio_thread_id;    /* audio_thread.c */
+static volatile long left_id = -1;      /* the message, a lang ID */
+static volatile int left_ticks;
+static long left_tick;                  /* when the UI thread was told */
+static bool press_ends;                 /* the UI thread is showing it */
+
+void splash_leave(int ticks, long id)
+{
+    /* one event for a row of errors, but another if the last got lost */
+    bool told = left_id >= 0 && TIME_BEFORE(current_tick, left_tick + 2*HZ);
+    left_ticks = ticks;
+    left_id = id;
+    if (!told)
+    {
+        left_tick = current_tick;
+        button_queue_post(SYS_SPLASH, 0);
+    }
+}
+
+/* Drawing text can read the card for a glyph, for which the audio thread's
+ * stack is too small, and playback would stand still for as long as the
+ * message shows. So there the UI thread is asked to show it. One that has no
+ * lang ID is drawn at once; progress isn't shown. True: nothing left to do */
+static bool splash_from_audio(int ticks, const char *fmt)
+{
+    if (thread_self() != audio_thread_id)
+        return false;
+    if (!ticks)
+        return true;
+    long id = P2ID((const unsigned char *)fmt);
+    if (id < 0)
+        return false;
+    splash_leave(ticks, id);
+    return true;
+}
+
+void splash_show_left(void)
+{
+    long id = left_id;
+    if (id < 0)
+        return;
+    left_id = -1;
+    press_ends = true;      /* playback goes on, so the keys have to */
+    splash(left_ticks, ID2P(id));
+    press_ends = false;
+    /* what was under it */
+    skin_request_full_update(CUSTOM_STATUSBAR);
+    skin_request_full_update(WPS);
+    send_event(GUI_EVENT_ACTIONUPDATE, (void *)1);
+    send_event(GUI_EVENT_NEED_UI_UPDATE, NULL);
+}
+#endif /* HAVE_SPLASH_ON_UI_THREAD */
+
 void splashf(int ticks, const char *fmt, ...)
 {
     va_list ap;
+
+#ifdef HAVE_SPLASH_ON_UI_THREAD
+    if (splash_from_audio(ticks, fmt))
+        return;
+#endif
 
     /* fmt may be a so called virtual pointer. See settings.h. */
     long id;
@@ -413,6 +494,7 @@ void splashf(int ticks, const char *fmt, ...)
     if (ticks)                  /* one that waits is seen */
         transition_splash(false);
 #endif
+    plugin_canvas_pause();
     FOR_NB_SCREENS(i)
     {
         struct screen * screen = &(screens[i]);
@@ -427,9 +509,15 @@ void splashf(int ticks, const char *fmt, ...)
 
         screen->set_viewport(last_vp);
     }
+    plugin_canvas_resume();
 #ifdef HAVE_UI_TRANSITIONS
     if (ticks)
         transition_splash(true);
+#endif
+#ifdef HAVE_SPLASH_ON_UI_THREAD
+    if (ticks && press_ends)
+        button_wait_press(ticks);
+    else
 #endif
     if (ticks)
         sleep(ticks);
@@ -449,6 +537,11 @@ void splash_progress(int current, int total, const char *fmt, ...)
     int vp_flag = VP_FLAG_VP_DIRTY;
     /* progress update tick */
     long now = current_tick;
+
+#ifdef HAVE_SPLASH_ON_UI_THREAD
+    if (thread_self() == audio_thread_id)
+        return;
+#endif
 
     if (current < total)
     {
@@ -471,6 +564,7 @@ void splash_progress(int current, int total, const char *fmt, ...)
     /* If fmt is a lang ID then get the corresponding string (which
        still might contain % place holders). */
     fmt = P2STR((unsigned char *)fmt);
+    plugin_canvas_pause();
     FOR_NB_SCREENS(i)
     {
         struct screen * screen = &(screens[i]);
@@ -499,4 +593,5 @@ void splash_progress(int current, int total, const char *fmt, ...)
 
         screen->set_viewport(last_vp);
     }
+    plugin_canvas_resume();
 }

@@ -88,7 +88,7 @@ struct choice_setting {
                            * or choice/table settings -- the i'th value
                            * maps to the integer i */
     union {
-        const unsigned char **desc;
+        const unsigned char * FLASH_CONST *desc;
         const int           *talks;
     };
 };

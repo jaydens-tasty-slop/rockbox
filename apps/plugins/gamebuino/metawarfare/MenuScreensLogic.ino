@@ -335,11 +335,11 @@ void TutorialScenarioScene()
   }
 }
 
-void SetMap(int mapId,int gameMode,const GameTileStruct board[][16], bool isConsoleOpponent)
+void SetMap(int mapId,int gameMode,const MapTile board[][16], bool isConsoleOpponent)
 {
   MapId=mapId;
   GameMode=gameMode;
-  memcpy(CurrentBoard, board, sizeof(CurrentBoard));
+  unpackMap(board);
   PrepareMap();
   CountPlayerStats();
   SceneMode = TUTORIAL_MODE;

@@ -15,9 +15,10 @@ static const char *const help[] = {
     "Help the chicken cross the busy roads and rivers without getting "
     "hit.", "",
     "Directions: hop.", "",
-    "Select: start, continue, confirm (A).", "",
-    "Select + Down: toggle sound on the title screen (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start, continue, confirm (A).", "A: start, continue, confirm."), "",
+    AB_HELP("Select + Down: toggle sound on the title screen (B).",
+            "B: toggle sound on the title screen."), "",
+    AB_HELP_MENU,
     NULL
 };
 

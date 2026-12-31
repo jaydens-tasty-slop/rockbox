@@ -1,0 +1,2207 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: FILES_FIND_FILES
+  desc: the Find Files app: title of its screen and menu; also a row that opens it. Short.
+  user: core
+  <source>
+    *: "Find Files"
+  </source>
+  <dest>
+    *: "파일 찾기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FIND_HELP
+  desc: help of Find Files; | starts a new paragraph. 'Find Files' and 'Files' are apps; the settings path is as Rockbox's menus have it.
+  user: core
+  <source>
+    *: "Type a part of a name, or a few in any order. Capitals and accents make no difference.|The search goes through the folder you choose and all folders in it. You can open what it has found while it goes on; that stops it.|Open a playlist with Find Files to look for songs in it.|The last list stays here until the next search.|Hidden files are found when Files shows them: that is Settings, General Settings, File View, Show Files, All."
+  </source>
+  <dest>
+    *: "이름의 일부나 여러 부분을 순서 상관없이 입력하세요. 대소문자와 악센트는 구분하지 않습니다.|선택한 폴더와 그 안의 모든 폴더를 검색합니다. 검색 중에도 찾은 것을 열 수 있으며, 열면 검색이 멈춥니다.|파일 찾기로 재생목록을 열면 그 안의 노래를 찾습니다.|마지막 결과는 다음 검색 전까지 남습니다.|숨김 파일은 파일에 표시될 때 찾습니다: 설정, 일반 설정, 파일 보기, 파일 표시, 모두."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FIND_ABOUT
+  desc: credits and licence; names stay
+  user: core
+  <source>
+    *: "Find Files is part of Rockbox. It takes the place of the playlist search by Stefan Meyer.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "파일 찾기는 록박스의 일부입니다. Stefan Meyer의 재생목록 검색을 대신합니다.|자유 소프트웨어: GNU 일반 공중 사용 허가서 버전 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_EVERYTHING
+  desc: what to look for: all kinds of files. One line.
+  user: core
+  <source>
+    *: "Everything"
+  </source>
+  <dest>
+    *: "모든 것"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MUSIC
+  desc: a kind of file, and what to look for: music files. Short.
+  user: core
+  <source>
+    *: "Music"
+  </source>
+  <dest>
+    *: "음악"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILTER_PICTURES
+  desc: what to look for: picture files
+  user: core
+  <source>
+    *: "Pictures"
+  </source>
+  <dest>
+    *: "그림"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILTER_TEXT
+  desc: what to look for: text files
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "텍스트"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TYPE_A_NAME
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Type a part of a name"
+  </source>
+  <dest>
+    *: "이름의 일부를 입력하세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLIST_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The playlist can't be read"
+  </source>
+  <dest>
+    *: "재생목록을 읽을 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_GONE
+  desc: short message
+  user: core
+  <source>
+    *: "The folder isn't there any more"
+  </source>
+  <dest>
+    *: "폴더가 더 이상 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CARD_NOT_WRITTEN
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full or can't be written"
+  </source>
+  <dest>
+    *: "카드가 가득 찼거나 쓸 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LIST_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The list can't be read"
+  </source>
+  <dest>
+    *: "목록을 읽을 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PART_OF_NAME
+  desc: in the empty field to type in. One line.
+  user: core
+  <source>
+    *: "Part of a name"
+  </source>
+  <dest>
+    *: "이름의 일부"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THE_CARD
+  desc: the card as a place: its top folder. Short.
+  user: core
+  <source>
+    *: "The card"
+  </source>
+  <dest>
+    *: "카드"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHAT
+  desc: label of a row: what kind of files to look for. Very short.
+  user: core
+  <source>
+    *: "What"
+  </source>
+  <dest>
+    *: "종류"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN
+  desc: label of a row: the folder or playlist to look in. Very short.
+  user: core
+  <source>
+    *: "In"
+  </source>
+  <dest>
+    *: "위치"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LAST_LIST
+  desc: row: the results of the last search. One line.
+  user: core
+  <source>
+    *: "Last list"
+  </source>
+  <dest>
+    *: "지난 목록"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHOOSE
+  desc: what Select does. Short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "선택"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEARCH
+  desc: button: start the search. Short.
+  user: core
+  <source>
+    *: "Search"
+  </source>
+  <dest>
+    *: "검색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHAT_TO_LOOK_FOR
+  desc: title of the list of kinds of files
+  user: core
+  <source>
+    *: "What to look for"
+  </source>
+  <dest>
+    *: "찾을 것"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UP
+  desc: row: go to the folder above. One line.
+  user: core
+  <source>
+    *: "Up"
+  </source>
+  <dest>
+    *: "위로"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The folder can't be read"
+  </source>
+  <dest>
+    *: "폴더를 읽을 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LOOK_IN_HERE
+  desc: button and menu entry: search in this folder. One line.
+  user: core
+  <source>
+    *: "Look in here"
+  </source>
+  <dest>
+    *: "여기서 찾기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_FOLDERS
+  desc: empty screen. One line.
+  user: core
+  <source>
+    *: "No folders"
+  </source>
+  <dest>
+    *: "폴더 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_RESULT_UNREADABLE
+  desc: a row whose result can't be read. One line.
+  user: core
+  <source>
+    *: "This can't be read"
+  </source>
+  <dest>
+    *: "읽을 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEEN_OTHER
+  desc: how many names the search has looked at; %s is a number. Short.
+  user: core
+  <source>
+    *: "%s seen"
+  </source>
+  <dest>
+    *: "%s개 확인"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEARCHING
+  desc: title while nothing is found yet. Short.
+  user: core
+  <source>
+    *: "Searching"
+  </source>
+  <dest>
+    *: "검색 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_FOUND
+  desc: title when nothing was found. Short.
+  user: core
+  <source>
+    *: "Not found"
+  </source>
+  <dest>
+    *: "찾지 못함"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOUND_OTHER
+  desc: title: %s is how many were found. Short.
+  user: core
+  <source>
+    *: "%s found"
+  </source>
+  <dest>
+    *: "%s개 찾음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_MATCH
+  desc: {1} is what was typed, in quotes
+  user: core
+  <source>
+    *: "No name with {1} in it."
+  </source>
+  <dest>
+    *: "{1} 포함 이름이 없습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_MATCH_STOPPED
+  desc: the same after the search was stopped
+  user: core
+  <source>
+    *: "No name with {1} in it. The search was stopped."
+  </source>
+  <dest>
+    *: "{1} 포함 이름이 없습니다. 검색이 중지되었습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOTHING_FOUND
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Nothing found"
+  </source>
+  <dest>
+    *: "찾은 것 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MAY_BE_MORE
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full: there may be more"
+  </source>
+  <dest>
+    *: "카드가 가득 참: 더 있을 수 있음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_SEEN_OTHER
+  desc: short message: %s is how many folders or files the search couldn't read
+  user: core
+  <source>
+    *: "%s folders or files can't be read"
+  </source>
+  <dest>
+    *: "폴더/파일 %s개를 읽을 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SHOW_IN_FOLDER
+  desc: menu entry: open the folder that a file is in
+  user: core
+  <source>
+    *: "Show in its folder"
+  </source>
+  <dest>
+    *: "폴더에서 보기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVE_AS_PLAYLIST
+  desc: menu entry
+  user: core
+  <source>
+    *: "Save songs as a playlist"
+  </source>
+  <dest>
+    *: "노래를 재생목록으로 저장"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVING
+  desc: title of the screen that saves. One line.
+  user: core
+  <source>
+    *: "Saving"
+  </source>
+  <dest>
+    *: "저장 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_SONGS_OTHER
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "songs"
+  </source>
+  <dest>
+    *: "곡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVED
+  desc: short message; %s is a file's path or name
+  user: core
+  <source>
+    *: "Saved: %s"
+  </source>
+  <dest>
+    *: "저장됨: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CARD_FULL
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full"
+  </source>
+  <dest>
+    *: "카드가 가득 참"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_SONGS_IN_LIST
+  desc: short message
+  user: core
+  <source>
+    *: "There are no songs in the list"
+  </source>
+  <dest>
+    *: "목록에 노래가 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_APP
+  desc: short message: no app opens this kind of file
+  user: core
+  <source>
+    *: "No app opens this file"
+  </source>
+  <dest>
+    *: "이 파일을 여는 앱이 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_GONE
+  desc: short message: the file or folder is gone
+  user: core
+  <source>
+    *: "It isn't there any more"
+  </source>
+  <dest>
+    *: "더 이상 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_PLAYED
+  desc: short message: the song or playlist wasn't started. One line.
+  user: core
+  <source>
+    *: "Not played"
+  </source>
+  <dest>
+    *: "재생되지 않음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME
+  desc: the Playing Time app: title of its screen and menu. Short.
+  user: core
+  <source>
+    *: "Playing Time"
+  </source>
+  <dest>
+    *: "재생 시간"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_HELP
+  desc: help; | starts a new paragraph. {1} is a paragraph of its own. 'Single Mode', 'Properties' and 'Files' as Rockbox has them.
+  user: core
+  <source>
+    *: "How long the current playlist still plays, and how much of it has been played.|{1}|While Single Mode is on you can count only the songs it plays: this album, say.|For a playlist that isn't playing, open Properties from its menu in Files."
+  </source>
+  <dest>
+    *: "현재 재생목록의 남은 시간과 재생한 분량을 보여 줍니다.|{1}|싱글 모드가 켜져 있으면 그 모드가 재생하는 곡만 셀 수 있습니다. 예를 들면 이 앨범만.|재생 중이 아닌 재생목록은 파일에서 그 메뉴의 속성을 여세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ADDING
+  desc: the paragraph {1} of the help above, on players that play no music beside an app
+  user: core
+  <source>
+    *: "The songs are added up one by one, the next ones first. A long playlist takes a while."
+  </source>
+  <dest>
+    *: "노래를 다음 곡부터 하나씩 더합니다. 긴 재생목록은 시간이 걸립니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ADDING_MUSIC
+  desc: the same on players whose music plays on
+  user: core
+  <source>
+    *: "The songs are added up one by one, the next ones first. A long playlist takes a while; the music plays on."
+  </source>
+  <dest>
+    *: "노래를 다음 곡부터 하나씩 더합니다. 긴 재생목록은 시간이 걸리며, 음악은 계속 재생됩니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ABOUT
+  desc: credits and licence
+  user: core
+  <source>
+    *: "Playing Time is part of Rockbox.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "재생 시간은 록박스의 일부입니다.|자유 소프트웨어: GNU 일반 공중 사용 허가서 버전 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_PLAYLIST
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No playlist"
+  </source>
+  <dest>
+    *: "재생목록 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAY_SOMETHING
+  desc: under the title above
+  user: core
+  <source>
+    *: "Play something, and see here how long it goes on."
+  </source>
+  <dest>
+    *: "무언가 재생하면 여기서 남은 시간을 볼 수 있습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLIST_ENDED
+  desc: short message
+  user: core
+  <source>
+    *: "The playlist has ended"
+  </source>
+  <dest>
+    *: "재생목록이 끝남"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYED
+  desc: label of a value: time played
+  user: core
+  <source>
+    *: "Played"
+  </source>
+  <dest>
+    *: "재생함"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_SONG
+  desc: label of a value: time of the song that plays
+  user: core
+  <source>
+    *: "This song"
+  </source>
+  <dest>
+    *: "이 곡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONG
+  desc: label: which song of how many; and the title of a song's properties. Short.
+  user: core
+  <source>
+    *: "Song"
+  </source>
+  <dest>
+    *: "곡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OF
+  desc: {1} of {2}: two numbers or sizes
+  user: core
+  <source>
+    *: "{1} of {2}"
+  </source>
+  <dest>
+    *: "{1}/{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OF_AND_SHARE
+  desc: {1} of {2} are times, {3} a percentage
+  user: core
+  <source>
+    *: "{1} of {2}, {3}"
+  </source>
+  <dest>
+    *: "{1}/{2}, {3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYED_AND_LEFT
+  desc: {1} and {2} are sizes of data
+  user: core
+  <source>
+    *: "{1} played, {2} left"
+  </source>
+  <dest>
+    *: "{1} 재생, {2} 남음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATA
+  desc: label: how much data
+  user: core
+  <source>
+    *: "Data"
+  </source>
+  <dest>
+    *: "데이터"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AVERAGE_SONG
+  desc: label: the average size of a song
+  user: core
+  <source>
+    *: "Average song"
+  </source>
+  <dest>
+    *: "평균 곡 크기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AVERAGE_BITRATE
+  desc: label
+  user: core
+  <source>
+    *: "Average bitrate"
+  </source>
+  <dest>
+    *: "평균 비트전송률"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_TOGETHER
+  desc: row: opens what the songs have in common
+  user: core
+  <source>
+    *: "The songs together"
+  </source>
+  <dest>
+    *: "곡 전체"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TAGS_THEY_SHARE
+  desc: under the row above
+  user: core
+  <source>
+    *: "The tags they share"
+  </source>
+  <dest>
+    *: "곡들의 공통 태그"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHANGED
+  desc: label: when the file was last changed
+  user: core
+  <source>
+    *: "Changed"
+  </source>
+  <dest>
+    *: "수정됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SIZE_OF_LIST
+  desc: label: size of the playlist file
+  user: core
+  <source>
+    *: "Size of the list"
+  </source>
+  <dest>
+    *: "목록 크기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER
+  desc: label: the folder a file is in; and a kind of file. Short.
+  user: core
+  <source>
+    *: "Folder"
+  </source>
+  <dest>
+    *: "폴더"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_LABEL
+  desc: label of the number of songs
+  user: core
+  <source>
+    *: "Songs"
+  </source>
+  <dest>
+    *: "곡 수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_LABEL
+  desc: label of how many songs couldn't be read
+  user: core
+  <source>
+    *: "Not counted"
+  </source>
+  <dest>
+    *: "제외됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_UNREADABLE_OTHER
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s songs can't be read"
+  </source>
+  <dest>
+    *: "%s곡을 읽을 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATA_IN_ALL
+  desc: label: size of all songs
+  user: core
+  <source>
+    *: "Data in all"
+  </source>
+  <dest>
+    *: "총 데이터"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN_ALL
+  desc: under the large time: of a playlist that doesn't play. One line.
+  user: core
+  <source>
+    *: "in all"
+  </source>
+  <dest>
+    *: "전체"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SO_FAR
+  desc: under the large time while still counting. One line.
+  user: core
+  <source>
+    *: "so far"
+  </source>
+  <dest>
+    *: "지금까지"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT
+  desc: under the large time: that much is left. One line.
+  user: core
+  <source>
+    *: "left"
+  </source>
+  <dest>
+    *: "남음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT_SO_FAR
+  desc: the same while still counting. One line.
+  user: core
+  <source>
+    *: "left, so far"
+  </source>
+  <dest>
+    *: "남음(계산 중)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT_OF
+  desc: under the large time; %s is the whole time. One line.
+  user: core
+  <source>
+    *: "left of %s"
+  </source>
+  <dest>
+    *: "%s 중 남음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_SONGS
+  desc: one of two buttons: count all songs. Very short.
+  user: core
+  <source>
+    *: "Everything"
+  </source>
+  <dest>
+    *: "전체"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ALBUM
+  desc: the other button: only the songs of this album. Short.
+  user: core
+  <source>
+    *: "This album"
+  </source>
+  <dest>
+    *: "이 앨범"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ALBUM_ARTIST
+  desc: the same
+  user: core
+  <source>
+    *: "This album artist"
+  </source>
+  <dest>
+    *: "이 앨범 아티스트"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ARTIST
+  desc: the same. Short.
+  user: core
+  <source>
+    *: "This artist"
+  </source>
+  <dest>
+    *: "이 아티스트"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_COMPOSER
+  desc: the same
+  user: core
+  <source>
+    *: "This composer"
+  </source>
+  <dest>
+    *: "이 작곡가"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_GROUPING
+  desc: the same
+  user: core
+  <source>
+    *: "This grouping"
+  </source>
+  <dest>
+    *: "이 그룹"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_GENRE
+  desc: the same. Short.
+  user: core
+  <source>
+    *: "This genre"
+  </source>
+  <dest>
+    *: "이 장르"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALBUM_ARTIST
+  desc: label of the album artist's name
+  user: core
+  <source>
+    *: "Album artist"
+  </source>
+  <dest>
+    *: "앨범 아티스트"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_GROUPING
+  desc: label of the tag 'grouping'
+  user: core
+  <source>
+    *: "Grouping"
+  </source>
+  <dest>
+    *: "그룹"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SHOW_ALL
+  desc: what Select does with a value that is cut off. One line.
+  user: core
+  <source>
+    *: "Show all of it"
+  </source>
+  <dest>
+    *: "전체 보기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATE_AND_TIME
+  desc: {1} day, {2} month, {3} year, {4} time of day
+  user: core
+  <source>
+    *: "{1} {2} {3}, {4}"
+  </source>
+  <dest>
+    *: "{3}년 {2} {1}일, {4}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PROPERTIES_HELP
+  desc: help of Properties; | starts a new paragraph. 'md5sum' is a program.
+  user: core
+  <source>
+    *: "Properties shows what there is to know about a file, a folder or a playlist. Open it from the menu of a file, or of the song that plays.|Choose a value that is cut off to see all of it.|A folder is counted while you watch. Its largest files and folders come first; open one to go into it.|A checksum is a number made from all of a file: if one letter changes, it is another. With a list of them you can tell whether a copy is good. The lists fit md5sum on a computer."
+  </source>
+  <dest>
+    *: "속성은 파일, 폴더, 재생목록의 정보를 모두 보여 줍니다. 파일이나 재생 중인 곡의 메뉴에서 여세요.|잘려 보이는 값은 선택하면 전체가 보입니다.|폴더는 세는 과정이 보입니다. 가장 큰 파일과 폴더가 먼저 나오며, 열어서 들어갈 수 있습니다.|체크섬은 파일 전체로 만든 숫자라 한 글자만 바뀌어도 달라집니다. 체크섬 목록으로 복사본이 온전한지 알 수 있습니다. 목록은 컴퓨터의 md5sum과 호환됩니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PROPERTIES_ABOUT
+  desc: credits and licence; names stay
+  user: core
+  <source>
+    *: "Properties is part of Rockbox. It takes the place of the one by Peter D'Hoye, and of MD5sum by Antoine Cellerier.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "속성은 록박스의 일부입니다. Peter D'Hoye의 속성과 Antoine Cellerier의 MD5sum을 대신합니다.|자유 소프트웨어: GNU 일반 공중 사용 허가서 버전 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_THERE
+  desc: title: the file or folder asked for isn't there. One line.
+  user: core
+  <source>
+    *: "It isn't there"
+  </source>
+  <dest>
+    *: "찾을 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHICH_FILE
+  desc: title: nothing was chosen. One line.
+  user: core
+  <source>
+    *: "Which file?"
+  </source>
+  <dest>
+    *: "어떤 파일인가요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OPEN_FROM_MENU
+  desc: under the title above
+  user: core
+  <source>
+    *: "Open Properties from the menu of a file or folder."
+  </source>
+  <dest>
+    *: "파일이나 폴더의 메뉴에서 속성을 여세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_SONG_READ
+  desc: short message
+  user: core
+  <source>
+    *: "No song could be read"
+  </source>
+  <dest>
+    *: "읽을 수 있는 곡이 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_READ
+  desc: short message: %d songs were skipped
+  user: core
+  <source>
+    *: "Not read: %d"
+  </source>
+  <dest>
+    *: "못 읽음: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_READING_SONGS
+  desc: title of a progress screen. One line.
+  user: core
+  <source>
+    *: "Reading songs"
+  </source>
+  <dest>
+    *: "곡 읽는 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TWO_PARTS
+  desc: joins two parts of a list: {1}, {2}
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CODEC_BITRATE
+  desc: {1} the format's name, {2} a number
+  user: core
+  <source>
+    *: "{1}, {2} kbps"
+  </source>
+  <dest>
+    *: "~{1}, {2} kbps"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CODEC_VARIABLE
+  desc: the same for a variable bitrate
+  user: core
+  <source>
+    *: "{1}, {2} kbps, variable"
+  </source>
+  <dest>
+    *: "{1}, {2} kbps, 가변"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAMPLE_RATE
+  desc: label
+  user: core
+  <source>
+    *: "Sample rate"
+  </source>
+  <dest>
+    *: "샘플 전송률"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_TAGS
+  desc: row: opens the list of all tags
+  user: core
+  <source>
+    *: "All tags"
+  </source>
+  <dest>
+    *: "모든 태그"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_COMPOSER_AND_REST
+  desc: under the row above
+  user: core
+  <source>
+    *: "Composer, comment and the rest"
+  </source>
+  <dest>
+    *: "작곡가, 설명 등"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_COMPOSER_SHORT
+  desc: FILES_COMPOSER_AND_REST with a large font. Short.
+  user: core
+  <source>
+    *: "Composer..."
+  </source>
+  <dest>
+    *: "작곡가..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURE
+  desc: label: a song's picture; and a kind of file. Short.
+  user: core
+  <source>
+    *: "Picture"
+  </source>
+  <dest>
+    *: "그림"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NONE
+  desc: value: the song has no picture
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN_THE_FILE
+  desc: value: the picture is in the song's file; {1} its format, {2} its size
+  user: core
+  <source>
+    *: "In the file: {1}, {2}"
+  </source>
+  <dest>
+    *: "파일 내장: {1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNKNOWN_PICTURE
+  desc: a picture of a format that isn't known, after 'In the file:'
+  user: core
+  <source>
+    *: "picture"
+  </source>
+  <dest>
+    *: "그림"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_ARTIST_TAG
+  desc: under a song's title
+  user: core
+  <source>
+    *: "No artist tag"
+  </source>
+  <dest>
+    *: "아티스트 태그 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_BYTES_OTHER
+  desc: an exact size; %s is a number
+  user: core
+  <source>
+    *: "%s bytes"
+  </source>
+  <dest>
+    *: "%s바이트"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SIZE
+  desc: label: size of a file
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "크기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TYPE
+  desc: label: the kind of file
+  user: core
+  <source>
+    *: "Type"
+  </source>
+  <dest>
+    *: "유형"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECKSUM
+  desc: row and title: a file's MD5 checksum. One line.
+  user: core
+  <source>
+    *: "Checksum"
+  </source>
+  <dest>
+    *: "체크섬"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WORK_OUT_MD5
+  desc: under the row above
+  user: core
+  <source>
+    *: "Work out the MD5"
+  </source>
+  <dest>
+    *: "MD5 계산"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECK_THE_FILES
+  desc: row for a checksum list
+  user: core
+  <source>
+    *: "Check the files"
+  </source>
+  <dest>
+    *: "파일 검사"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AS_THE_LIST_SAYS
+  desc: under the row above
+  user: core
+  <source>
+    *: "Are they as this list says?"
+  </source>
+  <dest>
+    *: "목록과 일치하는지 확인"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_AND_EXTENSION
+  desc: {1} a kind of file, {2} its extension without the dot: 'Picture, .jpg'
+  user: core
+  <source>
+    *: "{1}, .{2}"
+  </source>
+  <dest>
+    *: "~{1}, .{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_TEXT
+  desc: a kind of file: a text file
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "텍스트"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEO
+  desc: a kind of file
+  user: core
+  <source>
+    *: "Video"
+  </source>
+  <dest>
+    *: "동영상"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECKSUMS
+  desc: a kind of file: a list of checksums; and a row and title. One line.
+  user: core
+  <source>
+    *: "Checksums"
+  </source>
+  <dest>
+    *: "체크섬"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_FILE
+  desc: a kind of file that is nothing else
+  user: core
+  <source>
+    *: "File"
+  </source>
+  <dest>
+    *: "파일"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_OTHER
+  desc: in a list of what a folder holds; %s is a number
+  user: core
+  <source>
+    *: "%s songs"
+  </source>
+  <dest>
+    *: "곡 %s개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLISTS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s playlists"
+  </source>
+  <dest>
+    *: "재생목록 %s개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURES_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s pictures"
+  </source>
+  <dest>
+    *: "그림 %s개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEOS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s videos"
+  </source>
+  <dest>
+    *: "동영상 %s개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TEXTS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s texts"
+  </source>
+  <dest>
+    *: "텍스트 %s개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OTHERS_OTHER
+  desc: the same: other files
+  user: core
+  <source>
+    *: "%s others"
+  </source>
+  <dest>
+    *: "기타 %s개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_HOW_LONG_AND_TAGS
+  desc: under the row 'The songs together'
+  user: core
+  <source>
+    *: "Length and shared tags"
+  </source>
+  <dest>
+    *: "길이와 공통 태그"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILES
+  desc: label: how many files of each kind. Short.
+  user: core
+  <source>
+    *: "Files"
+  </source>
+  <dest>
+    *: "파일"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHERE_IT_IS
+  desc: label: the folder's path
+  user: core
+  <source>
+    *: "Where it is"
+  </source>
+  <dest>
+    *: "위치"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LOOK_FOR_NAME
+  desc: under the row 'Find Files'
+  user: core
+  <source>
+    *: "Look for a name in here"
+  </source>
+  <dest>
+    *: "여기서 이름 찾기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WRITE_A_LIST
+  desc: under the row 'Checksums'
+  user: core
+  <source>
+    *: "Write a list, to check copies with"
+  </source>
+  <dest>
+    *: "복사본 검사용 목록 쓰기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILES_IN_FOLDERS
+  desc: {1} is '12 files', {2} is '3 folders'
+  user: core
+  <source>
+    *: "{1} in {2}"
+  </source>
+  <dest>
+    *: "{2}에 {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_COUNT_OTHER
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s files"
+  </source>
+  <dest>
+    *: "파일 %s개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_COUNT_OTHER
+  desc: %s is a number; only as {2} of '{1} in {2}'
+  user: core
+  <source>
+    *: "%s folders"
+  </source>
+  <dest>
+    *: "폴더 %s개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_OTHER
+  desc: short message: %d things couldn't be read
+  user: core
+  <source>
+    *: "Not counted: %d that can't be read"
+  </source>
+  <dest>
+    *: "읽을 수 없어 제외: %d개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT
+  desc: title: the file is as the list says. One line.
+  user: core
+  <source>
+    *: "The file is intact"
+  </source>
+  <dest>
+    *: "파일이 온전함"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_DIFFERENT
+  desc: title. One line.
+  user: core
+  <source>
+    *: "The file is different"
+  </source>
+  <dest>
+    *: "파일이 다름"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVED_BESIDE
+  desc: under the checksum
+  user: core
+  <source>
+    *: "Saved beside the file."
+  </source>
+  <dest>
+    *: "파일 옆에 저장됨."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_BESIDE
+  desc: under the checksum
+  user: core
+  <source>
+    *: "There is no list beside the file to compare it with."
+  </source>
+  <dest>
+    *: "파일 옆에 비교할 목록이 없습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_SHORT
+  desc: the same where there is little room. Two short lines.
+  user: core
+  <source>
+    *: "No list to compare"
+  </source>
+  <dest>
+    *: "비교할 목록 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AS_IT_SAYS
+  desc: under the checksum; %s is the list's file name
+  user: core
+  <source>
+    *: "It is as %s says."
+  </source>
+  <dest>
+    *: "%s의 내용과 일치합니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAYS_OTHERWISE
+  desc: the same when it doesn't agree
+  user: core
+  <source>
+    *: "%s says otherwise."
+  </source>
+  <dest>
+    *: "%s의 내용과 다릅니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVE_IT
+  desc: button: write the checksum to a file. Short.
+  user: core
+  <source>
+    *: "Save it"
+  </source>
+  <dest>
+    *: "저장"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_UNREADABLE
+  desc: empty screen. One line.
+  user: core
+  <source>
+    *: "This file can't be read"
+  </source>
+  <dest>
+    *: "이 파일을 읽을 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_FREE_NAME
+  desc: short message
+  user: core
+  <source>
+    *: "There is no free name for it"
+  </source>
+  <dest>
+    *: "쓸 수 있는 이름이 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DIFFERENT
+  desc: under a file in the list of failed checks
+  user: core
+  <source>
+    *: "Different"
+  </source>
+  <dest>
+    *: "다름"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MISSING
+  desc: the same
+  user: core
+  <source>
+    *: "Missing"
+  </source>
+  <dest>
+    *: "없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CANT_BE_READ
+  desc: the same
+  user: core
+  <source>
+    *: "Can't be read"
+  </source>
+  <dest>
+    *: "읽을 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_AS_LISTED_OTHER
+  desc: under the large number; %s is how many files are wrong. One line.
+  user: core
+  <source>
+    *: "%s not as the list says"
+  </source>
+  <dest>
+    *: "%s개가 목록과 다름"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_THERE
+  desc: under the large number: nothing is wrong. One line.
+  user: core
+  <source>
+    *: "All files are there"
+  </source>
+  <dest>
+    *: "모든 파일이 있음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SO_FAR_ALONE
+  desc: under the large number while checking. One line.
+  user: core
+  <source>
+    *: "So far"
+  </source>
+  <dest>
+    *: "지금까지"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT_COUNT_OTHER
+  desc: after the large number of good files: '12 intact'. Very short.
+  user: core
+  <source>
+    *: "intact"
+  </source>
+  <dest>
+    *: "정상"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_CHECKSUMS
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No checksums"
+  </source>
+  <dest>
+    *: "체크섬 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NONE_IN_FILE
+  desc: under the title above
+  user: core
+  <source>
+    *: "There are none in this file."
+  </source>
+  <dest>
+    *: "이 파일에는 체크섬이 없습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHERE_IT_SHOULD_BE
+  desc: label: the path of a file that fails the check
+  user: core
+  <source>
+    *: "Where it should be"
+  </source>
+  <dest>
+    *: "있어야 할 위치"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_FILES_OTHER
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "파일"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_IN_LIST_OTHER
+  desc: short message; %d files aren't in the list
+  user: core
+  <source>
+    *: "Not in it, can't be read: %d"
+  </source>
+  <dest>
+    *: "목록에 없고 못 읽음: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LIST_EXISTS
+  desc: a yes-or-no question
+  user: core
+  <source>
+    *: "There is a list already. Check the files with it?"
+  </source>
+  <dest>
+    *: "이미 목록이 있습니다. 그것으로 파일을 검사할까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_HERE
+  desc: short message
+  user: core
+  <source>
+    *: "A list can't be written here"
+  </source>
+  <dest>
+    *: "여기에는 목록을 쓸 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

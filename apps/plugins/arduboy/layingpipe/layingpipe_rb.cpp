@@ -5,15 +5,15 @@
 static const char *const help[] = {
     "A pipe laying puzzle game.", "",
     "Directions: move, choose.", "",
-    "Select: the A button.", "",
-    "Select + Down: the B button.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: the A button.", ""), "",
+    AB_HELP("Select + Down: the B button.", ""), "",
+    AB_HELP_MENU,
     NULL
 };
 
 static const char *const credits[] = {
     "Laying Pipe", "",
-    "Press Play On Tape.", "",
+    "Press Play On Tape (Filmote).", "",
     "https://github.com/Press-Play-On-Tape/LayingPipe", "",
     "License: BSD-3-Clause.",
     NULL

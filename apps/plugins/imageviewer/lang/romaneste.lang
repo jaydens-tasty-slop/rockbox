@@ -1,0 +1,326 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Romanian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: IMAGEVIEWER_NAME
+  desc: the app: title of its menu
+  user: core
+  <source>
+    *: "Image Viewer"
+  </source>
+  <dest>
+    *: "Vizualizor de imagini"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_NO_COVER
+  desc: the app was opened without a picture, and the song that plays has no cover; may take two lines
+  user: core
+  <source>
+    *: "No cover to show"
+  </source>
+  <dest>
+    *: "Nicio copertă de arătat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_SLIDESHOW
+  desc: menu entry, a row of the settings with a time behind it, and a short notice when it starts. Up to 80 px. One line.
+  user: core
+  <source>
+    *: "Slideshow"
+  </source>
+  <dest>
+    *: "Diaporamă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_SLIDESHOW_STOPPED
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Slideshow stopped"
+  </source>
+  <dest>
+    *: "Diaporama oprită"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_STOP_SLIDESHOW
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Stop the slideshow"
+  </source>
+  <dest>
+    *: "Oprește diaporama"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_CAPTIONS
+  desc: a row of the settings, on or off: a picture's name is shown for a moment. Up to 80 px. One line.
+  user: core
+  <source>
+    *: "Captions"
+  </source>
+  <dest>
+    *: "Legende"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_SECONDS
+  desc: a number of seconds, 2 to 60, in a list and in a row of the settings. Very short.
+  user: core
+  <source>
+    *: "%d s"
+  </source>
+  <dest>
+    *: "~%d s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_EACH_PICTURE_FOR
+  desc: title of a list of times. One line.
+  user: core
+  <source>
+    *: "Each picture for"
+  </source>
+  <dest>
+    *: "Timp pe imagine"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_FULL_SIZE
+  desc: a short notice at the bottom: it can't be made larger; may take two lines
+  user: core
+  <source>
+    *: "This is its full size"
+  </source>
+  <dest>
+    *: "E la mărime maximă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_PLACE
+  desc: under a picture's name: its number, and how many there are in the folder. One line.
+  user: core
+  <source>
+    *: "{1} of {2}"
+  </source>
+  <dest>
+    *: "{1} din {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_HINT_ALONE
+  desc: over the first picture, once; a single picture without others; several lines
+  user: core
+  <source>
+    *: "Up: zoom in. Select: menu. Left: back."
+    touchscreen: "Tap twice to zoom, once for the controls."
+  </source>
+  <dest>
+    *: "Sus: mărire. Select: meniu. Stânga: înapoi."
+    touchscreen: "Atingeți de două ori pentru zoom, o dată pentru comenzi."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_HINT_FOLDER
+  desc: the same where the folder has other pictures; several lines
+  user: core
+  <source>
+    *: "Left, Right: other pictures. Up: zoom in. Select: menu, and leave."
+    touchscreen: "Swipe for the next picture. Tap twice to zoom, once for the controls."
+  </source>
+  <dest>
+    *: "Stânga, Dreapta: alte imagini. Sus: mărire. Select: meniu și ieșire."
+    touchscreen: "Glisați pentru imaginea următoare. Atingeți de două ori pentru zoom, o dată pentru comenzi."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_HINT_SMALL_PICTURE
+  desc: the same for keys, when the picture is too small to be zoomed; several lines
+  user: core
+  <source>
+    *: "Left, Right: other pictures. Select: menu, and leave."
+  </source>
+  <dest>
+    *: "Stânga, Dreapta: alte imagini. Select: meniu și ieșire."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_OPENING
+  desc: over a file's name while the picture is read. One line.
+  user: core
+  <source>
+    *: "Opening"
+  </source>
+  <dest>
+    *: "Se deschide"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_STOP_MUSIC
+  desc: button, and a key hint beside UI_NEXT ('Next'). Up to 85 px on the smallest player. One line.
+  user: core
+  <source>
+    *: "Stop the music"
+  </source>
+  <dest>
+    *: "Oprește muzica"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_MENU
+  desc: key hint: Select opens the menu. Very short.
+  user: core
+  <source>
+    *: "Menu"
+  </source>
+  <dest>
+    *: "Meniu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_NEEDS_MEMORY
+  desc: message over the button 'Stop the music'; several lines
+  user: core
+  <source>
+    *: "This picture needs the music's memory"
+  </source>
+  <dest>
+    *: "Imaginea cere memoria muzicii"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_TOO_LARGE
+  desc: title of a message; several lines
+  user: core
+  <source>
+    *: "This picture is too large"
+  </source>
+  <dest>
+    *: "Imaginea e prea mare"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_TOO_LARGE_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Try a smaller copy of it."
+  </source>
+  <dest>
+    *: "Încercați o copie mai mică."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_FAILED
+  desc: title of a message; several lines
+  user: core
+  <source>
+    *: "This picture can't be shown"
+  </source>
+  <dest>
+    *: "Imaginea nu poate fi afișată"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_FAILED_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "It is damaged, or of a kind that isn't supported."
+  </source>
+  <dest>
+    *: "E deteriorată sau de un tip nesuportat."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: IMAGEVIEWER_HELP
+  desc: help; | starts a new paragraph
+  user: core
+  <source>
+    *: "Left and Right show other pictures.|Up zooms in. Then the direction keys look around, and Select zooms further and at last back out.|Hold Select for the menu."
+    touchscreen: "Swipe left or right for other pictures.|Tap twice to zoom in and out, and drag to look around.|Tap once for the controls."
+  </source>
+  <dest>
+    *: "Stânga și Dreapta arată alte imagini.|Sus mărește. Apoi tastele de direcție se uită în jur, iar Select mărește mai mult și, la final, revine.|Țineți Select pentru meniu."
+    touchscreen: "Glisați la stânga sau dreapta pentru alte imagini.|Atingeți de două ori pentru mărire și micșorare și trageți ca să vă uitați în jur.|Atingeți o dată pentru comenzi."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>

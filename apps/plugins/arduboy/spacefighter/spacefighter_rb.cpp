@@ -14,10 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "A vertical space shooter in the style of R-Type.", "",
     "Directions: move the ship.", "",
-    "Select: fire (hold for a stream of bullets); starts the game on the "
-    "title screen. The game's own pause (A) is not needed: use the pause "
-    "menu.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: ", "B: ")
+    "fire (hold for a stream of bullets); starts the game on the title screen. "
+    "The game's own pause (A) is not needed: use the pause menu.", "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -112,13 +112,21 @@
 #define SIG_TIMEOUT         (5 * HZ)    /* our command unanswered: disconnect */
 #define SIG_RETRIES         2           /* ...but ask a query this often again;
                                          * also our channel request */
+#define SIG_PENDING_WAIT    (30 * HZ)   /* the sink said "pending": this long,
+                                         * then as if unanswered */
 #define SINK_CONFIG_WAIT    (2 * HZ)    /* sink opened signalling: let it act */
 #define SINK_OPEN_WAIT      (3 * HZ)    /* sink paged us: open ours if it has not */
 #define SIG_REFUSED_WAIT    HZ          /* our request refused: ask again */
+#define SIG_REFUSED_ASKS    5           /* ...this often, each wait twice the
+                                         * last: Linux has refused a few after
+                                         * a link that was lost */
 #define IDLE_SUSPEND        (3 * HZ)    /* PCM sink idle this long: suspend */
 #define AVRCP_WAIT          (2 * HZ)    /* stream open, no AVRCP yet: connect */
 #define RESTART_DELAY       HZ          /* sink suspended, we play: START */
-#define MAX_RESTARTS        3           /* ...this often per play request */
+#define MAX_RESTARTS        3           /* ...this often, until it has played
+                                         * for RESTARTS_FORGOTTEN */
+#define RESTARTS_FORGOTTEN  (60 * HZ)
+#define REFUSED_DELAY       (10 * HZ)   /* START refused: again */
 #define ANNOUNCE_REPEAT     (2 * HZ)    /* audio state unacknowledged: again */
 
 /* Ours: media transport, and SBC at 44.1 kHz stereo or joint stereo with
@@ -259,6 +267,7 @@ static void stream_reset(void)
 static void stream_started(void)
 {
     bt->av.state = ST_STREAMING;
+    bt->av.started = current_tick;
     media_start();
     if (!bt->av.want)
         bt_timer(T_SUSPEND, IDLE_SUSPEND);
@@ -310,6 +319,10 @@ static void stream_opened(void)
     struct avdtp *a = &bt->av;
     a->state = ST_OPEN;
     audio_device(true);
+#ifdef HAVE_BT_TRANSFER
+    bt_key_mark(&bt->link.addr, BT_KEY_SENDER, false);
+#endif
+    bt->avrcp.reopened = false;
     if (!bt->avctp)
         bt_timer(T_AVRCP, AVRCP_WAIT);
     hfp_stream_opened();
@@ -368,6 +381,17 @@ static void got_caps(const uint8_t *p, size_t len)
     drop_candidate();
 }
 
+/* The sink has no stream, but Rockbox still plays: start it again, a few
+ * times at most */
+static void start_again(long delay)
+{
+    struct avdtp *a = &bt->av;
+    if (a->want && a->restarts < MAX_RESTARTS) {
+        a->restarts++;
+        bt_timer(T_AVDTP, delay);
+    }
+}
+
 /* Initiator: the response to our pending command sig */
 static void av_response(uint8_t sig, uint8_t msg, const uint8_t *p, size_t len)
 {
@@ -379,6 +403,8 @@ static void av_response(uint8_t sig, uint8_t msg, const uint8_t *p, size_t len)
         else if (sig == AV_SET_CONFIG && a->state == ST_IDLE) {
             media_close();
             drop_candidate();
+        } else if (sig == AV_START && a->state == ST_OPEN) {
+            start_again(REFUSED_DELAY);     /* a call on its other link? */
         }
         return;
     }
@@ -562,11 +588,9 @@ static void av_command(uint8_t label, uint8_t sig, const uint8_t *p, size_t len)
     case AV_SUSPEND:
         a->state = ST_OPEN;
         media_stop();
-        /* Rockbox still plays: start again, a few times at most */
-        if (a->want && a->restarts < MAX_RESTARTS) {
-            a->restarts++;
-            bt_timer(T_AVDTP, RESTART_DELAY);
-        }
+        if (TIME_AFTER(current_tick, a->started + RESTARTS_FORGOTTEN))
+            a->restarts = 0;
+        start_again(RESTART_DELAY);
         break;
     case AV_CLOSE:
     case AV_ABORT:
@@ -623,7 +647,7 @@ void avdtp_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len)
                            bt->link.state == LINK_UP;
             a->sig = NULL;
             stream_reset();
-            bt_timer(T_AVDTP, refused ? SIG_REFUSED_WAIT : 0);
+            bt_timer(T_AVDTP, refused ? SIG_REFUSED_WAIT << a->refused : 0);
             audio_device(false);
         } else if (c == a->media) {
             a->media = NULL;
@@ -655,6 +679,7 @@ void avdtp_link_secured(void)
     if (bt->av.sig)
         return;
     bt->av.retries = 0;
+    bt->av.refused = 0;
     if (bt->link.flags & LF_OUTGOING)
         open_sig();
     else
@@ -682,10 +707,14 @@ void avdtp_timer(int t)
         logf("bt: avdtp signal %u timed out", a->pending);
         hci_drop_silent();
     } else if (!a->sig) {
-        if (bt->link.state == LINK_UP && a->retries++ < SIG_RETRIES) {
+        if (bt->link.state == LINK_UP && a->refused < SIG_REFUSED_ASKS) {
+            a->refused++;
             logf("bt: the sink opened no signalling: opening ours");
             open_sig();
         }
+    } else if (a->sig->state != CH_OPEN && (a->sig->flags & CHF_PENDING)) {
+        a->sig->flags &= ~CHF_PENDING;
+        bt_timer(T_AVDTP, SIG_PENDING_WAIT);
     } else if (a->sig->state != CH_OPEN) {
         /* a WH-1000XM3 that had just paged us never answered one, and
          * would get no stream on a link that stayed up: a new request
@@ -698,8 +727,8 @@ void avdtp_timer(int t)
             hci_drop_silent();
     } else if (a->state == ST_OPEN && a->want) {
         av_cmd_seid(AV_START);
-    } else {
-        discover();
+    } else if (a->state != ST_OPEN && a->state != ST_STREAMING) {
+        discover();         /* else paused, or the sink started meanwhile */
     }
 }
 

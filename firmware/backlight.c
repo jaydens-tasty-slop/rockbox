@@ -101,6 +101,9 @@ enum {
 #ifdef BACKLIGHT_DRIVER_CLOSE
     BACKLIGHT_QUIT,
 #endif
+#ifdef HAVE_SHUTDOWN_UNPLUG
+    BACKLIGHT_UNLOCK,
+#endif
 };
 
 static void backlight_thread(void);
@@ -480,9 +483,21 @@ static void backlight_setup_fade_down(void)
 }
 #endif /* CONFIG_BACKLIGHT_FADING */
 
+#ifdef HAVE_BACKLIGHT_SHOWN
+static bool backlight_shown = true;     /* backlight_hw_init() lights it */
+
+bool backlight_is_shown(void)
+{
+    return backlight_shown;
+}
+#endif
+
 static inline void do_backlight_off(void)
 {
     backlight_timer = 0;
+#ifdef HAVE_BACKLIGHT_SHOWN
+    backlight_shown = false;
+#endif
 #if BACKLIGHT_FADE_IN_THREAD
     backlight_setup_fade_down();
 #else
@@ -519,6 +534,9 @@ static void backlight_update_state(void)
     else
     {
         backlight_timer = timeout;
+#ifdef HAVE_BACKLIGHT_SHOWN
+        backlight_shown = true;
+#endif
 
 #ifdef HAVE_LCD_SLEEP
         backlight_lcd_sleep_countdown(false); /* wake up lcd */
@@ -614,6 +632,11 @@ void backlight_thread(void)
             case BACKLIGHT_QUIT:
                 return;
 #endif
+#ifdef HAVE_SHUTDOWN_UNPLUG
+            case BACKLIGHT_UNLOCK:
+                locked = false;
+                break;
+#endif
         }
         if (locked)
             continue;
@@ -633,6 +656,13 @@ void backlight_thread(void)
 #endif /* HAVE_REMOTE_LCD */
 
             case BACKLIGHT_TMO_CHANGED:
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+                /* locked with the screen out: it counts from the next light
+                 * on (an app changes it when its lock begins) */
+                if (is_keys_locked() && !backlight_is_shown())
+                    break;
+#endif
+                /* fall through */
             case BACKLIGHT_ON:
                 backlight_update_state();
                 break;
@@ -835,6 +865,14 @@ void backlight_off(void)
 {
     queue_post(&backlight_queue, BACKLIGHT_OFF, 0);
 }
+
+#ifdef HAVE_SHUTDOWN_UNPLUG
+/* The shutdown that SYS_POWEROFF or SYS_REBOOT announced doesn't come */
+void backlight_shutdown_cancelled(void)
+{
+    queue_post(&backlight_queue, BACKLIGHT_UNLOCK, 0);
+}
+#endif
 
 /* returns true when the backlight is on,
  * and optionally when it's set to always off. */

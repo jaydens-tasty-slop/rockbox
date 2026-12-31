@@ -8,7 +8,8 @@
 
 /* Pathfinding and random reachable tile helpers. */
 
-#define FR_PATH_QUEUE_CAP 1024
+/* Rockbox: a ring of the search's edge only, upstream kept every tile it saw */
+#define FR_PATH_QUEUE_CAP 256
 
 static uint16_t path_queue[FR_PATH_QUEUE_CAP];
 static uint8_t path_seen[FR_EXPLORED_BYTES];
@@ -51,12 +52,12 @@ bool fr_find_path_step_current(
     uint16_t head = 0;
     uint16_t tail = 0;
     uint16_t start = (uint16_t)actor->y * FR_MAP_W + actor->x;
-    path_queue[tail++] = start;
+    path_queue[tail++ % FR_PATH_QUEUE_CAP] = start;
     fr_path_seen_set(start);
 
     const int8_t dirs[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     while(head < tail) {
-        uint16_t pos = path_queue[head++];
+        uint16_t pos = path_queue[head++ % FR_PATH_QUEUE_CAP];
         uint8_t x = (uint8_t)(pos % FR_MAP_W);
         uint8_t y = (uint8_t)(pos / FR_MAP_W);
         if(x == target_x && y == target_y) {
@@ -78,10 +79,10 @@ bool fr_find_path_step_current(
             if(fr_blocking_item_at(game, nx, ny)) continue;
             FrActor* blocker = fr_actor_at(game, nx, ny);
             if(blocker && blocker != actor && (nx != target_x || ny != target_y)) continue;
-            if(tail >= FR_PATH_QUEUE_CAP) return false;
+            if(tail - head >= FR_PATH_QUEUE_CAP) return false;
             fr_path_seen_set(next);
             fr_path_first_dir_set(next, pos == start ? i : fr_path_first_dir_get(pos));
-            path_queue[tail++] = next;
+            path_queue[tail++ % FR_PATH_QUEUE_CAP] = next;
         }
     }
     return false;
@@ -93,11 +94,11 @@ bool fr_path_exists(const FrGame* game, uint8_t start_x, uint8_t start_y, uint8_
     uint16_t head = 0;
     uint16_t tail = 0;
     uint16_t start = (uint16_t)start_y * FR_MAP_W + start_x;
-    path_queue[tail++] = start;
+    path_queue[tail++ % FR_PATH_QUEUE_CAP] = start;
     fr_path_seen_set(start);
 
     while(head < tail) {
-        uint16_t pos = path_queue[head++];
+        uint16_t pos = path_queue[head++ % FR_PATH_QUEUE_CAP];
         uint8_t x = (uint8_t)(pos % FR_MAP_W);
         uint8_t y = (uint8_t)(pos / FR_MAP_W);
         if(x == goal_x && y == goal_y) return true;
@@ -114,9 +115,9 @@ bool fr_path_exists(const FrGame* game, uint8_t start_x, uint8_t start_y, uint8_
             uint8_t terrain = fr_get_terrain(game, nx, ny);
             if(!fr_is_walkable(terrain) && (game->tiles[ny][nx] & FR_TILE_HIDDEN_DOOR) == 0) continue;
             if(fr_blocking_item_at(game, nx, ny)) continue;
-            if(tail >= FR_PATH_QUEUE_CAP) return false;
+            if(tail - head >= FR_PATH_QUEUE_CAP) return false;
             fr_path_seen_set(next);
-            path_queue[tail++] = next;
+            path_queue[tail++ % FR_PATH_QUEUE_CAP] = next;
         }
     }
     return false;

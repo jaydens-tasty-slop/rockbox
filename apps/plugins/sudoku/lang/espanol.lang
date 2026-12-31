@@ -1,0 +1,561 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Spanish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: SUDOKU_NAME
+  desc: the app: title of its menu. The puzzle's name. Short.
+  user: core
+  <source>
+    *: "Sudoku"
+  </source>
+  <dest>
+    *: "~Sudoku"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_HELP
+  desc: help; | starts a new paragraph. The second text is for touchscreens. A box is one of the nine 3x3 squares.
+  user: core
+  <source>
+    *: "Every row, column and box of nine holds each number from 1 to 9 once.|Select goes from the board to the numbers, and enters one. The same number again takes it away. A number that is there twice turns red and is underlined.|Below the numbers are Back, undo, redo, the pencil for small marks, erase and the menu. Hold Select for the menu, and Left to leave. The game is kept."
+    touchscreen: "Every row, column and box of nine holds each number from 1 to 9 once.|Tap a cell, then a number; the same number again takes it away. A number that is there twice turns red and is underlined.|The pencil makes small marks instead, for what might go there. Holding a cell turns it on and off too.|The arrows undo and redo. The game is kept when you leave."
+  </source>
+  <dest>
+    *: "Cada fila, columna y caja de nueve tiene cada número del 1 al 9 una sola vez.|Selección pasa del tablero a los números y pone uno. El mismo número otra vez lo quita. Un número repetido se pone rojo y subrayado.|Debajo de los números están Atrás, deshacer, rehacer, el lápiz para notas pequeñas, borrar y el menú. Mantén Selección para el menú e Izquierda para salir. La partida se guarda."
+    touchscreen: "Cada fila, columna y caja de nueve tiene cada número del 1 al 9 una sola vez.|Toca una casilla y luego un número; el mismo número otra vez lo quita. Un número repetido se pone rojo y subrayado.|El lápiz hace notas pequeñas de lo que podría ir ahí. Mantener pulsada una casilla también lo activa o desactiva.|Las flechas deshacen y rehacen. La partida se guarda al salir."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_ABOUT
+  desc: the About text: credits and licence; | starts a new paragraph. Names stay.
+  user: core
+  <source>
+    *: "Sudoku for Rockbox by Dave Chapman, GPL version 2 or later.|Puzzles are made and solved with code by Michael Kennett, in the public domain."
+  </source>
+  <dest>
+    *: "Sudoku para Rockbox, de Dave Chapman, GPL versión 2 o posterior.|Los sudokus se crean y resuelven con código de Michael Kennett, de dominio público."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_COLOURED_NUMBERS
+  desc: settings list, a switch: each number in its own colour; ': yes' or ': no' follows. One line.
+  user: core
+  <source>
+    *: "Coloured numbers"
+  </source>
+  <dest>
+    *: "Números de color"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_SHOW_MARKS
+  desc: settings list, a switch; ': yes' or ': no' follows. One line.
+  user: core
+  <source>
+    *: "Show pencil marks"
+  </source>
+  <dest>
+    *: "Mostrar notas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_TIDY_MARKS
+  desc: settings list, a switch: entering a number removes the pencil marks of it around; ': yes' or ': no' follows.
+  user: core
+  <source>
+    *: "Tidy marks after a number"
+  </source>
+  <dest>
+    *: "Limpiar notas al poner"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_SETTING_YES
+  desc: a line of the settings list: %s is the setting's name, which is on
+  user: core
+  <source>
+    *: "%s: yes"
+  </source>
+  <dest>
+    *: "%s: sí"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_SETTING_NO
+  desc: a line of the settings list: %s is the setting's name, which is off
+  user: core
+  <source>
+    *: "%s: no"
+  </source>
+  <dest>
+    *: "~%s: no"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_MAKING
+  desc: shows while a new puzzle is made, which can take a while
+  user: core
+  <source>
+    *: "Making a puzzle. Any key stops it."
+    touchscreen: "Making a puzzle. A tap stops it."
+  </source>
+  <dest>
+    *: "Creando un sudoku. Cualquier tecla lo para."
+    touchscreen: "Creando un sudoku. Un toque lo para."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_LEVEL_VERY_EASY
+  desc: shows for a moment over a new puzzle. One line.
+  user: core
+  <source>
+    *: "Difficulty: very easy"
+  </source>
+  <dest>
+    *: "Nivel: muy fácil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_LEVEL_EASY
+  desc: shows for a moment over a new puzzle. One line.
+  user: core
+  <source>
+    *: "Difficulty: easy"
+  </source>
+  <dest>
+    *: "Nivel: fácil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_LEVEL_MEDIUM
+  desc: shows for a moment over a new puzzle. One line.
+  user: core
+  <source>
+    *: "Difficulty: medium"
+  </source>
+  <dest>
+    *: "Nivel: medio"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_LEVEL_HARD
+  desc: shows for a moment over a new puzzle. One line.
+  user: core
+  <source>
+    *: "Difficulty: hard"
+  </source>
+  <dest>
+    *: "Nivel: difícil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_LEVEL_FIENDISH
+  desc: shows for a moment over a new puzzle: the hardest level. One line.
+  user: core
+  <source>
+    *: "Difficulty: fiendish"
+  </source>
+  <dest>
+    *: "Nivel: diabólico"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_LEAVE_UNSAVED
+  desc: a yes/no question before entering a puzzle of one's own
+  user: core
+  <source>
+    *: "This game may not be saved. Leave it?"
+  </source>
+  <dest>
+    *: "Quizá no se guarde esta partida. ¿Dejarla?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_DRAFT_UNREAD
+  desc: shows for a moment: the half entered puzzle on the card can't be read
+  user: core
+  <source>
+    *: "The draft can't be read now. This one won't be kept"
+  </source>
+  <dest>
+    *: "No se puede leer el borrador. Este no se guardará"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_WHEN_DONE
+  desc: shows for a moment when entering a puzzle begins: open the menu after the last number. One line.
+  user: core
+  <source>
+    *: "When done: menu"
+  </source>
+  <dest>
+    *: "Al terminar: menú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_NUMBER_TWICE
+  desc: the entered puzzle is wrong: a number twice in a row, column or box
+  user: core
+  <source>
+    *: "A number is there twice"
+  </source>
+  <dest>
+    *: "Hay un número repetido"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_PLAY_UNSOLVABLE
+  desc: a yes/no question about an entered puzzle
+  user: core
+  <source>
+    *: "This puzzle has no solution. Play it anyway?"
+  </source>
+  <dest>
+    *: "Este sudoku no tiene solución. ¿Jugar igualmente?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_REPLACE_FILE
+  desc: a yes/no question: a file of the chosen name is there
+  user: core
+  <source>
+    *: "Replace the file?"
+  </source>
+  <dest>
+    *: "¿Reemplazar el archivo?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_NOT_SAVED
+  desc: shows for a moment: saving failed, or must not be done. One line.
+  user: core
+  <source>
+    *: "It may not be saved"
+  </source>
+  <dest>
+    *: "No se puede guardar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_SAVED
+  desc: shows for a moment: the game was saved. One line.
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "Guardado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_RESUME
+  desc: menu entry: back to the board. One line.
+  user: core
+  <source>
+    *: "Resume"
+  </source>
+  <dest>
+    *: "Continuar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_NEW_PUZZLE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "New puzzle"
+  </source>
+  <dest>
+    *: "Nuevo sudoku"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_FILL_MARKS
+  desc: menu entry: pencil marks of all possible numbers in every empty cell. One line.
+  user: core
+  <source>
+    *: "Fill in pencil marks"
+  </source>
+  <dest>
+    *: "Rellenar notas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_START_AGAIN
+  desc: menu entry: clear all that the player entered. One line.
+  user: core
+  <source>
+    *: "Start again"
+  </source>
+  <dest>
+    *: "Empezar de nuevo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_SOLVE
+  desc: menu entry: show the solution. One line.
+  user: core
+  <source>
+    *: "Solve"
+  </source>
+  <dest>
+    *: "Resolver"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_BACK_TO_SAVED
+  desc: menu entry: the board as it was last saved. One line.
+  user: core
+  <source>
+    *: "Back to saved"
+  </source>
+  <dest>
+    *: "Volver a lo guardado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_ENTER_PUZZLE
+  desc: menu entry: type in a puzzle of one's own. One line.
+  user: core
+  <source>
+    *: "Enter a puzzle"
+  </source>
+  <dest>
+    *: "Introducir sudoku"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_CONTINUE_ENTERING
+  desc: menu entry while a puzzle is being typed in. One line.
+  user: core
+  <source>
+    *: "Continue entering"
+  </source>
+  <dest>
+    *: "Seguir escribiendo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_PLAY_ENTERED
+  desc: menu entry: play the puzzle typed in. One line.
+  user: core
+  <source>
+    *: "Play this puzzle"
+  </source>
+  <dest>
+    *: "Jugar este sudoku"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_SAVE_AND_PLAY
+  desc: menu entry: save the typed puzzle as a file, then play it. One line.
+  user: core
+  <source>
+    *: "Save as, and play"
+  </source>
+  <dest>
+    *: "Guardar como y jugar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_NO_SOLUTION
+  desc: shows for a moment after Solve. One line.
+  user: core
+  <source>
+    *: "It has no solution"
+  </source>
+  <dest>
+    *: "No tiene solución"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_CARD_FULL
+  desc: shows when leaving if saving failed
+  user: core
+  <source>
+    *: "It may not be saved. Is the card full?"
+  </source>
+  <dest>
+    *: "No se puede guardar. ¿Está llena la tarjeta?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_NOT_A_SUDOKU
+  desc: a file was opened that holds no puzzle
+  user: core
+  <source>
+    *: "This is not a Sudoku"
+  </source>
+  <dest>
+    *: "Esto no es un sudoku"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_LAST_GAME_UNREAD
+  desc: at the start: the saved game can't be read
+  user: core
+  <source>
+    *: "The last game can't be read now. This one won't be saved"
+  </source>
+  <dest>
+    *: "No se puede leer la última partida. Esta no se guardará"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_SOLVED
+  desc: shows for a moment: every cell is right. One line.
+  user: core
+  <source>
+    *: "Solved!"
+  </source>
+  <dest>
+    *: "¡Resuelto!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_NUMBER_IS_GIVEN
+  desc: shows for a moment: that cell is part of the puzzle and can't be changed
+  user: core
+  <source>
+    *: "That number belongs to the puzzle"
+  </source>
+  <dest>
+    *: "Ese número es del sudoku"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SUDOKU_ERASE_FIRST
+  desc: shows for a moment: no pencil marks in a cell that has a number
+  user: core
+  <source>
+    *: "Erase the number first"
+  </source>
+  <dest>
+    *: "Borra antes el número"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

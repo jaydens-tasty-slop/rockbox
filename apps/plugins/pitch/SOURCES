@@ -1,0 +1,20 @@
+pitch.c
+
+/* what the app knows */
+arguments.c
+loop.c
+saved.c
+tuning.c
+
+/* the sound that is changed, and the song */
+#ifdef HAVE_PITCHCONTROL
+player.c
+#else
+player_sim.c
+#endif
+
+/* a file for each screen, and what they share */
+dials.c
+rows.c
+screen_loop.c
+screen_tuning.c

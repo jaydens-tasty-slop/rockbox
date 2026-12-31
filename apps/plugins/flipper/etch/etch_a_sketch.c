@@ -104,7 +104,11 @@ void etch_draw_callback(Canvas* canvas, void* ctx) {
         /* Rockbox: the player has no Back key to hold; Down held clears. */
         canvas_set_font(canvas, FontSecondary);
         canvas_draw_str(canvas, 14, 26, "* Hold Down: clear");
+#ifdef HAVE_GAME_KEYS
+        canvas_draw_str(canvas, 14, 37, "* Hold Menu: draw");
+#else
         canvas_draw_str(canvas, 14, 37, "* Hold Sel: draw");
+#endif
     }
 
     canvas_set_color(canvas, ColorBlack);

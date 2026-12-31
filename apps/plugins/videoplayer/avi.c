@@ -29,17 +29,31 @@
 
 #define rd32 demux_rd32le
 
-/* idx1 checkpoints: the stream counts at every IDX_STEP-th entry, made
- * while seeks scan the index, so that later seeks start close by. They
- * count the audio track of the last seek. */
-#define IDX_STEP    2048
-#define IDX_CHECKS  256
-static struct check {
-    uint32_t vcount, acount, abytes;
-    uint32_t key, key_off;      /* the last video keyframe before */
-} *idx_checks;                  /* in the player's memory */
-static uint32_t idx_nchecks, idx_cap;
-static uint16_t idx_aid;
+/* A list of this type? header: its first 12 bytes */
+static inline bool is_list(const uint8_t *header, uint32_t type)
+{
+    return rd32(header) == FCC('L','I','S','T') && rd32(header + 8) == type;
+}
+
+/* What an index scan has counted up to an entry */
+struct index_count {
+    uint32_t pictures;
+    uint32_t audio_chunks, audio_bytes;
+    uint32_t key_frame, key_offset;     /* the last keyframe before */
+};
+
+/* The counts at every CHECK_STEP-th idx1 entry, made while seeks scan the
+ * index, so that later seeks start close by. They count the audio track of
+ * the last seek. */
+#define CHECK_STEP  2048
+#define CHECKS_MAX  256
+static struct index_count *checks;      /* in the player's memory */
+static uint32_t check_count, check_room;
+static uint16_t checks_audio_id;
+
+/* idx1 entries read at a time */
+#define ENTRY_SIZE  16
+#define ENTRIES     32
 
 /* Chunk padding: none (a list's own end), to an even size as RIFF says,
  * or to 4 bytes (the movi chunks of a player maker's converter) */
@@ -53,72 +67,75 @@ static uint16_t idx_aid;
 static inline uint32_t chunk_end(uint32_t pos, uint32_t size, uint32_t pad,
                                  uint32_t limit)
 {
-    uint64_t e = (uint64_t)pos + 8 + (((uint64_t)size + pad) & ~(uint64_t)pad);
-    return e < limit ? (uint32_t)e : limit;
+    uint64_t end = (uint64_t)pos + 8 +
+                   (((uint64_t)size + pad) & ~(uint64_t)pad);
+    return end < limit ? (uint32_t)end : limit;
 }
 
-static void parse_strl(struct movie *m, int fd, uint32_t pos, uint32_t end,
-                       int n)
+static void parse_strl(struct movie *movie, int fd, uint32_t pos, uint32_t end,
+                       int number)
 {
-    uint8_t strh[56], strf[64], h[8];
+    uint8_t strh[56], strf[64], header[8];
     uint32_t strf_size = 0;
     bool have_strh = false;
 
     rb->memset(strh, 0, sizeof(strh));
     rb->memset(strf, 0, sizeof(strf));
-    while (pos + 8 <= end && demux_read_at(fd, pos, h, 8))
+    while (pos + 8 <= end && demux_read_at(fd, pos, header, 8))
     {
-        uint32_t id = rd32(h), size = rd32(h + 4);
+        uint32_t id = rd32(header), size = rd32(header + 4);
         if (id == FCC('s','t','r','h'))
-            have_strh = demux_read_at(fd, pos + 8, strh, MIN(size, sizeof(strh)));
+            have_strh = demux_read_at(fd, pos + 8, strh,
+                                      MIN(size, sizeof(strh)));
         else if (id == FCC('s','t','r','f') &&
                  demux_read_at(fd, pos + 8, strf, MIN(size, sizeof(strf))))
             strf_size = MIN(size, sizeof(strf));
         pos = chunk_end(pos, size, PAD_EVEN, end);
     }
     uint32_t type = rd32(strh);
-    if (!have_strh || strf_size == 0 || m->ntracks == MAX_TRACKS ||
+    if (!have_strh || strf_size == 0 || movie->ntracks == MAX_TRACKS ||
         (type != FCC('v','i','d','s') && type != FCC('a','u','d','s')))
         return;
 
-    struct track *t = &m->tracks[m->ntracks];
-    rb->memset(t, 0, sizeof(*t));
-    t->id = n;
+    struct track *track = &movie->tracks[movie->ntracks];
+    rb->memset(track, 0, sizeof(*track));
+    track->id = number;
     if (type == FCC('v','i','d','s'))
     {
-        demux_parse_bitmap(t, strf, strf_size, rd32(strh + 4));
-        if (m->video >= 0 && m->tracks[m->video].supported)
+        demux_parse_bitmap(track, strf, strf_size, rd32(strh + 4));
+        if (movie->video >= 0 && movie->tracks[movie->video].supported)
             return;     /* only the first video track plays */
-        m->video = m->ntracks;
-        m->c.avi.frame_scale = rd32(strh + 20);
-        m->c.avi.frame_rate = rd32(strh + 24);
-        m->duration = rd32(strh + 32);    /* frames, for now */
+        movie->video = movie->ntracks;
+        movie->avi.frame_scale = rd32(strh + 20);
+        movie->avi.frame_rate = rd32(strh + 24);
+        movie->duration = rd32(strh + 32);    /* frames, for now */
     }
     else
     {
-        demux_parse_wave(t, strf, strf_size);
-        m->c.avi.audio[m->ntracks].scale = rd32(strh + 20);
-        m->c.avi.audio[m->ntracks].rate = rd32(strh + 24);
-        m->c.avi.audio[m->ntracks].sample_size = rd32(strh + 44);
-        m->c.avi.audio[m->ntracks].avg_bytes = rd32(strf + 8);
+        demux_parse_wave(track, strf, strf_size);
+        movie->avi.audio[movie->ntracks].scale = rd32(strh + 20);
+        movie->avi.audio[movie->ntracks].rate = rd32(strh + 24);
+        movie->avi.audio[movie->ntracks].sample_size = rd32(strh + 44);
+        movie->avi.audio[movie->ntracks].avg_bytes = rd32(strf + 8);
     }
-    m->ntracks++;
+    movie->ntracks++;
 }
 
 /* avih: the frame rate, if the stream header has none, and a frame count */
-static void parse_hdrl(struct movie *m, int fd, uint32_t pos, uint32_t end,
+static void parse_hdrl(struct movie *movie, int fd, uint32_t pos, uint32_t end,
                        uint8_t *avih)
 {
-    uint8_t h[12];
-    int n = 0;
+    uint8_t header[12];
+    int streams = 0;
 
-    while (pos + 8 <= end && demux_read_at(fd, pos, h, 12))
+    while (pos + 8 <= end && demux_read_at(fd, pos, header, 12))
     {
-        uint32_t id = rd32(h), size = rd32(h + 4);
+        uint32_t id = rd32(header), size = rd32(header + 4);
         if (id == FCC('a','v','i','h'))
             demux_read_at(fd, pos + 8, avih, MIN(size, 20));
-        else if (id == FCC('L','I','S','T') && rd32(h + 8) == FCC('s','t','r','l'))
-            parse_strl(m, fd, pos + 12, chunk_end(pos, size, PAD_NONE, end), n++);
+        else if (is_list(header, FCC('s','t','r','l')))
+            parse_strl(movie, fd, pos + 12,
+                       chunk_end(pos, size, PAD_NONE, end), streams++);
         pos = chunk_end(pos, size, PAD_EVEN, end);
     }
 }
@@ -127,15 +144,15 @@ static void parse_hdrl(struct movie *m, int fd, uint32_t pos, uint32_t end,
  * specification says) or the start of the file (some writers). */
 static void check_index(struct avi_info *avi, int fd)
 {
-    uint8_t e[16], id[4];
+    uint8_t entry[16], id[4];
 
-    if (avi->idx1_count > 0 && demux_read_at(fd, avi->idx1_pos, e, 16))
+    if (avi->idx1_count > 0 && demux_read_at(fd, avi->idx1_pos, entry, 16))
     {
         const uint32_t bases[] = { avi->movi_start - 4, 0 };
         for (unsigned i = 0; i < ARRAYLEN(bases); i++)
         {
-            if (demux_read_at(fd, bases[i] + rd32(e + 8), id, 4) &&
-                rd32(id) == rd32(e))
+            if (demux_read_at(fd, bases[i] + rd32(entry + 8), id, 4) &&
+                rd32(id) == rd32(entry))
             {
                 avi->idx1_base = bases[i];
                 return;
@@ -161,11 +178,12 @@ static bool fourcc_at(int fd, uint32_t pos)
  * after the first one */
 static uint32_t movi_pad(const struct avi_info *avi, int fd)
 {
-    uint8_t h[8];
-    if (!demux_read_at(fd, avi->movi_start, h, 8))
+    uint8_t header[8];
+    if (!demux_read_at(fd, avi->movi_start, header, 8))
         return PAD_EVEN;
-    uint32_t even = chunk_end(avi->movi_start, rd32(h + 4), PAD_EVEN, avi->movi_end);
-    uint32_t quad = chunk_end(avi->movi_start, rd32(h + 4), PAD_QUAD, avi->movi_end);
+    const uint32_t size = rd32(header + 4);
+    uint32_t even = chunk_end(avi->movi_start, size, PAD_EVEN, avi->movi_end);
+    uint32_t quad = chunk_end(avi->movi_start, size, PAD_QUAD, avi->movi_end);
     if (even != quad && quad + 8 <= avi->movi_end && !fourcc_at(fd, even) &&
         fourcc_at(fd, quad))
         return PAD_QUAD;
@@ -177,29 +195,19 @@ static uint32_t frame_ms(const struct avi_info *avi, uint32_t frame)
     return (uint64_t)frame * avi->frame_scale * 1000 / avi->frame_rate;
 }
 
-static int avi_open(struct movie *m, int fd)
+/* The first RIFF's lists: the headers, the data, the index */
+static void parse_riff(struct movie *movie, int fd, uint8_t *avih)
 {
-    struct avi_info *avi = &m->c.avi;
-    uint8_t h[12], avih[20];
-
-    rb->memset(avih, 0, sizeof(avih));
-    idx_nchecks = idx_cap = 0;
-
-    demux_read_at(fd, 0, h, 12);
-    /* a file still being written has a zero or short RIFF size */
-    avi->riff_end = rd32(h + 4) + 8;
-    if (avi->riff_end <= 12 || avi->riff_end > m->file_size)
-        avi->riff_end = m->file_size;
-
+    struct avi_info *avi = &movie->avi;
+    uint8_t header[12];
     uint32_t pos = 12;
-    while (pos + 8 <= avi->riff_end && demux_read_at(fd, pos, h, 12))
+    while (pos + 8 <= avi->riff_end && demux_read_at(fd, pos, header, 12))
     {
-        uint32_t id = rd32(h), size = rd32(h + 4);
+        uint32_t id = rd32(header), size = rd32(header + 4);
         uint32_t end = chunk_end(pos, size, PAD_NONE, avi->riff_end);
-        if (id == FCC('L','I','S','T') && rd32(h + 8) == FCC('h','d','r','l'))
-            parse_hdrl(m, fd, pos + 12, end, avih);
-        else if (id == FCC('L','I','S','T') && rd32(h + 8) == FCC('m','o','v','i') &&
-                 !avi->movi_start)
+        if (is_list(header, FCC('h','d','r','l')))
+            parse_hdrl(movie, fd, pos + 12, end, avih);
+        else if (is_list(header, FCC('m','o','v','i')) && !avi->movi_start)
         {
             avi->movi_start = pos + 12;
             avi->movi_end = size ? end : avi->riff_end;
@@ -213,12 +221,28 @@ static int avi_open(struct movie *m, int fd)
         }
         pos = chunk_end(pos, size, PAD_EVEN, avi->riff_end);
     }
+}
+
+static int avi_open(struct movie *movie, int fd)
+{
+    struct avi_info *avi = &movie->avi;
+    uint8_t header[12], avih[20];
+
+    rb->memset(avih, 0, sizeof(avih));
+    check_count = check_room = 0;
+
+    demux_read_at(fd, 0, header, 12);
+    /* a file still being written has a zero or short RIFF size */
+    avi->riff_end = rd32(header + 4) + 8;
+    if (avi->riff_end <= 12 || avi->riff_end > movie->file_size)
+        avi->riff_end = movie->file_size;
+    parse_riff(movie, fd, avih);
 
     if (avi->movi_start == 0)
         return DEMUX_ERR_FORMAT;
-    if (m->video < 0)
+    if (movie->video < 0)
         return DEMUX_ERR_NO_VIDEO;
-    if (!m->tracks[m->video].supported)
+    if (!movie->tracks[movie->video].supported)
         return DEMUX_ERR_VCODEC;
 
     if (avi->frame_scale == 0 || avi->frame_rate == 0)
@@ -226,60 +250,65 @@ static int avi_open(struct movie *m, int fd)
         avi->frame_scale = rd32(avih) ? rd32(avih) : 40000;  /* us per frame */
         avi->frame_rate = 1000000;
     }
-    m->format = "AVI";
+    movie->format = "AVI";
     /* the larger count: OpenDML's avih counts the first RIFF only, and the
      * converter that pads to 4 bytes leaves the stream's at 2 */
-    m->duration = frame_ms(avi, MAX(m->duration, rd32(avih + 16)));
+    movie->duration = frame_ms(avi, MAX(movie->duration, rd32(avih + 16)));
     avi->chunk_pad = movi_pad(avi, fd);
-    m->frame_us = (uint64_t)avi->frame_scale * 1000000 / avi->frame_rate;
+    movie->frame_us = (uint64_t)avi->frame_scale * 1000000 / avi->frame_rate;
     check_index(avi, fd);
     if (avi->idx1_count)
     {
         /* without memory for them, seeks scan from the start */
-        uint32_t n = MIN(avi->idx1_count / IDX_STEP + 1, IDX_CHECKS);
-        idx_checks = player_alloc(n * sizeof(*idx_checks));
-        idx_cap = idx_checks ? n : 0;
+        check_room = MIN(avi->idx1_count / CHECK_STEP + 1, CHECKS_MAX);
+        checks = player_alloc(check_room * sizeof(*checks));
+        if (!checks)
+            check_room = 0;
     }
     return DEMUX_OK;
 }
 
-static void avi_stream_init(struct movie *m, struct stream *s)
+static void avi_stream_init(struct movie *movie, struct stream *stream)
 {
-    struct avi_cursor *c = &s->c.avi;
-    int n = m->tracks[s->track].id;
+    struct avi_cursor *cursor = &stream->avi;
+    int number = movie->tracks[stream->track].id;
 
-    rb->memset(c, 0, sizeof(*c));
-    c->id = TWOCC('0' + n / 10, '0' + n % 10);
-    c->pos = c->cur = m->c.avi.movi_start;
-    c->end = m->c.avi.movi_end;
-    c->riff_end = m->c.avi.riff_end;
+    rb->memset(cursor, 0, sizeof(*cursor));
+    cursor->id = TWOCC('0' + number / 10, '0' + number % 10);
+    cursor->pos = cursor->cur = movie->avi.movi_start;
+    cursor->end = movie->avi.movi_end;
+    cursor->riff_end = movie->avi.riff_end;
 }
 
-static void cursor_set_eof(const struct movie *m, struct stream *s)
+static void cursor_set_eof(const struct movie *movie, struct stream *stream)
 {
-    s->c.avi.pos = s->c.avi.end = s->c.avi.riff_end = m->file_size;
-    s->left = 0;
+    stream->avi.pos = stream->avi.end = stream->avi.riff_end = movie->file_size;
+    stream->left = 0;
 }
 
 /* OpenDML: the data goes on in the 'movi' list of a following RIFF 'AVIX' */
-static bool next_movi(const struct movie *m, struct stream *s)
+static bool next_movi(const struct movie *movie, struct stream *stream)
 {
-    struct avi_cursor *c = &s->c.avi;
-    uint8_t h[12];
-    uint32_t pos = ALIGN2(c->riff_end);
+    struct avi_cursor *cursor = &stream->avi;
+    uint8_t header[12];
+    uint32_t pos = ALIGN2(cursor->riff_end);
 
-    if (pos + 12 > m->file_size || !demux_read_at(s->fd, pos, h, 12) ||
-        rd32(h) != FCC('R','I','F','F') || rd32(h + 8) != FCC('A','V','I','X'))
+    if (pos + 12 > movie->file_size ||
+        !demux_read_at(stream->fd, pos, header, 12) ||
+        rd32(header) != FCC('R','I','F','F') ||
+        rd32(header + 8) != FCC('A','V','I','X'))
         return false;
-    uint32_t riff_end = chunk_end(pos, rd32(h + 4), PAD_NONE, m->file_size);
-    for (pos += 12; pos + 12 <= riff_end && demux_read_at(s->fd, pos, h, 12);
-         pos = chunk_end(pos, rd32(h + 4), PAD_EVEN, riff_end))
+    const uint32_t riff_end = chunk_end(pos, rd32(header + 4), PAD_NONE,
+                                        movie->file_size);
+    for (pos += 12;
+         pos + 12 <= riff_end && demux_read_at(stream->fd, pos, header, 12);
+         pos = chunk_end(pos, rd32(header + 4), PAD_EVEN, riff_end))
     {
-        if (rd32(h) == FCC('L','I','S','T') && rd32(h + 8) == FCC('m','o','v','i'))
+        if (is_list(header, FCC('m','o','v','i')))
         {
-            c->pos = pos + 12;
-            c->end = chunk_end(pos, rd32(h + 4), PAD_NONE, riff_end);
-            c->riff_end = riff_end;
+            cursor->pos = pos + 12;
+            cursor->end = chunk_end(pos, rd32(header + 4), PAD_NONE, riff_end);
+            cursor->riff_end = riff_end;
             return true;
         }
     }
@@ -294,287 +323,349 @@ static inline bool is_data_chunk(uint32_t id)
 }
 
 /* The time of an audio stream position */
-static uint32_t audio_ms(const struct movie *m, int track, uint32_t count,
+static uint32_t audio_ms(const struct movie *movie, int track, uint32_t count,
                          uint32_t bytes)
 {
-    const struct aformat *a = &m->tracks[track].u.a;
-    const struct avi_audio_header *h = &m->c.avi.audio[track];
+    const struct aformat *format = &movie->tracks[track].audio;
+    const struct avi_audio_header *header = &movie->avi.audio[track];
 
-    if (a->codec != AC_MPA)     /* fixed-size blocks: the format says */
-        return (uint64_t)(bytes / a->block_align) * a->samples_per_block *
-               1000 / a->rate;
-    if (h->sample_size == 0 && h->scale && h->rate)     /* a chunk a frame */
-        return (uint64_t)count * h->scale * 1000 / h->rate;
-    return h->avg_bytes ? (uint64_t)bytes * 1000 / h->avg_bytes : 0;
+    if (format->codec != AC_MPA)     /* fixed-size blocks: the format says */
+        return (uint64_t)(bytes / format->block_align) *
+               format->samples_per_block * 1000 / format->rate;
+    if (header->sample_size == 0 && header->scale && header->rate)
+        /* a chunk a frame */
+        return (uint64_t)count * header->scale * 1000 / header->rate;
+    return header->avg_bytes ? (uint64_t)bytes * 1000 / header->avg_bytes : 0;
 }
 
-/* The stream position of an audio time: the byte (sample_size or
- * fixed blocks) or, for a chunk a frame, the chunk */
-static uint32_t audio_pos(const struct movie *m, int track, uint32_t ms,
-                          bool *by_chunk)
-{
-    const struct aformat *a = &m->tracks[track].u.a;
-    const struct avi_audio_header *h = &m->c.avi.audio[track];
+/* A place in the audio: the byte or, where each chunk is a frame, the chunk */
+struct audio_place {
+    bool by_chunk;
+    uint32_t number;
+};
 
-    *by_chunk = false;
-    if (a->codec != AC_MPA)
-        return (uint64_t)ms * a->rate / 1000 / a->samples_per_block *
-               a->block_align;
-    if (h->sample_size == 0 && h->scale && h->rate)
+static struct audio_place audio_at(const struct movie *movie, int track,
+                                   uint32_t ms)
+{
+    const struct aformat *format = &movie->tracks[track].audio;
+    const struct avi_audio_header *header = &movie->avi.audio[track];
+
+    if (format->codec != AC_MPA)
+        return (struct audio_place){ false, (uint64_t)ms * format->rate / 1000 /
+                                            format->samples_per_block *
+                                            format->block_align };
+    if (header->sample_size == 0 && header->scale && header->rate)
+        return (struct audio_place){ true, (uint64_t)ms * header->rate /
+                                           ((uint64_t)header->scale * 1000) };
+    return (struct audio_place){ false,
+                                 (uint64_t)ms * header->avg_bytes / 1000 };
+}
+
+/* Is it in (or before) the chunk after this many chunks and bytes? */
+static bool is_in_chunk(struct audio_place place, uint32_t chunks,
+                        uint32_t bytes, uint32_t size)
+{
+    return place.by_chunk ? chunks >= place.number
+                          : place.number < bytes + size;
+}
+
+/* The time of the chunk that comes next in the stream */
+static void describe_packet(const struct movie *movie,
+                            const struct stream *stream, struct packet *packet)
+{
+    const struct avi_cursor *cursor = &stream->avi;
+
+    packet->dur_ms = 0;
+    if (stream->track == movie->video)
     {
-        *by_chunk = true;
-        return (uint64_t)ms * h->rate / ((uint64_t)h->scale * 1000);
+        packet->ms = frame_ms(&movie->avi, cursor->count);
+        packet->key = movie->tracks[movie->video].video.codec != VC_MPEG;
     }
-    return (uint64_t)ms * h->avg_bytes / 1000;
+    else
+    {
+        packet->ms = audio_ms(movie, stream->track, cursor->count,
+                              cursor->bytes);
+        packet->key = true;
+    }
 }
 
-static bool avi_next(struct movie *m, struct stream *s, struct packet *p)
+static bool avi_next(struct movie *movie, struct stream *stream,
+                     struct packet *packet)
 {
-    struct avi_cursor *c = &s->c.avi;
-    uint8_t h[12];
+    struct avi_cursor *cursor = &stream->avi;
+    uint8_t header[12];
 
-    c->bytes += c->size;
-    c->size = s->left = 0;
+    cursor->bytes += cursor->size;
+    cursor->size = stream->left = 0;
     for (;;)
     {
-        if (c->pos + 8 > c->end)
+        if (cursor->pos + 8 > cursor->end)
         {
-            if (!next_movi(m, s))
+            if (!next_movi(movie, stream))
             {
-                cursor_set_eof(m, s);
+                cursor_set_eof(movie, stream);
                 return false;
             }
             continue;
         }
-        if (!demux_read_at(s->fd, c->pos, h, 8))
+        if (!demux_read_at(stream->fd, cursor->pos, header, 8))
         {
-            cursor_set_eof(m, s);
+            cursor_set_eof(movie, stream);
             return false;
         }
-        uint32_t id = rd32(h), size = rd32(h + 4);
-        uint32_t data = c->pos + 8;
+        uint32_t id = rd32(header), size = rd32(header + 4);
+        uint32_t data = cursor->pos + 8;
         if (id == FCC('L','I','S','T'))
         {
             /* chunks grouped in 'rec ' lists: step inside */
-            if (demux_read_at(s->fd, data, h + 8, 4) &&
-                rd32(h + 8) == FCC('r','e','c',' '))
-                c->pos = data + 4;
+            if (demux_read_at(stream->fd, data, header + 8, 4) &&
+                rd32(header + 8) == FCC('r','e','c',' '))
+                cursor->pos = data + 4;
             else
-                c->pos = chunk_end(c->pos, size, m->c.avi.chunk_pad, c->end);
+                cursor->pos = chunk_end(cursor->pos, size,
+                                        movie->avi.chunk_pad, cursor->end);
             continue;
         }
-        c->cur = c->pos;
-        c->pos = chunk_end(c->cur, size, m->c.avi.chunk_pad, c->end);
-        if ((id & 0xffff) != c->id || !is_data_chunk(id))
+        cursor->cur = cursor->pos;
+        cursor->pos = chunk_end(cursor->cur, size, movie->avi.chunk_pad,
+                                cursor->end);
+        if ((id & 0xffff) != cursor->id || !is_data_chunk(id))
             continue;   /* other streams, 'ix##', JUNK */
-        if (size > m->file_size - data)     /* truncated file */
-            size = m->file_size - data;
-        if (rb->lseek(s->fd, data, SEEK_SET) != (off_t)data)
+        if (size > movie->file_size - data)     /* truncated file */
+            size = movie->file_size - data;
+        if (rb->lseek(stream->fd, data, SEEK_SET) != (off_t)data)
         {
-            cursor_set_eof(m, s);
+            cursor_set_eof(movie, stream);
             return false;
         }
-        p->size = c->size = s->left = size;
-        p->dur_ms = 0;
-        if (s->track == m->video)
-        {
-            p->ms = frame_ms(&m->c.avi, c->count);
-            p->key = m->tracks[m->video].u.v.codec != VC_MPEG;
-        }
-        else
-        {
-            p->ms = audio_ms(m, s->track, c->count, c->bytes);
-            p->key = true;
-        }
-        c->count++;
+        packet->size = cursor->size = stream->left = size;
+        describe_packet(movie, stream, packet);
+        cursor->count++;
         return true;
     }
 }
 
 /* Make the current chunk the next one avi_next() returns */
-static void cursor_unread(struct stream *s)
+static void cursor_unread(struct stream *stream)
 {
-    s->c.avi.pos = s->c.avi.cur;
-    s->c.avi.count--;
-    s->c.avi.size = s->left = 0;
+    stream->avi.pos = stream->avi.cur;
+    stream->avi.count--;
+    stream->avi.size = stream->left = 0;
 }
 
-static void cursor_set(const struct movie *m, struct stream *s,
+static void cursor_set(const struct movie *movie, struct stream *stream,
                        uint32_t header, uint32_t count, uint32_t bytes)
 {
-    struct avi_cursor *c = &s->c.avi;
-    c->pos = c->cur = header;
-    c->end = m->c.avi.movi_end;
-    c->riff_end = m->c.avi.riff_end;
-    c->count = count;
-    c->bytes = bytes;
-    c->size = s->left = 0;
+    struct avi_cursor *cursor = &stream->avi;
+    cursor->pos = cursor->cur = header;
+    cursor->end = movie->avi.movi_end;
+    cursor->riff_end = movie->avi.riff_end;
+    cursor->count = count;
+    cursor->bytes = bytes;
+    cursor->size = stream->left = 0;
 }
 
 /* Without an index (or past it): walk the chunks */
-static bool walk_video(struct movie *m, struct stream *v, uint32_t frame)
+static bool walk_video(struct movie *movie, struct stream *video,
+                       uint32_t frame)
 {
-    struct packet p;
+    struct packet packet;
 
-    if (frame < v->c.avi.count)
-        avi_stream_init(m, v);
-    while (v->c.avi.count < frame)
-        if (!avi_next(m, v, &p))
+    if (frame < video->avi.count)
+        avi_stream_init(movie, video);
+    while (video->avi.count < frame)
+        if (!avi_next(movie, video, &packet))
             return false;
     return true;
 }
 
-static void walk_audio(struct movie *m, struct stream *a, uint32_t target,
-                       bool by_chunk)
+static void walk_audio(struct movie *movie, struct stream *audio,
+                       struct audio_place place)
 {
-    struct packet p;
+    const struct avi_cursor *cursor = &audio->avi;
+    struct packet packet;
 
-    if (target < (by_chunk ? a->c.avi.count : a->c.avi.bytes + a->c.avi.size))
-        avi_stream_init(m, a);
-    while (avi_next(m, a, &p))
+    if (place.number < (place.by_chunk ? cursor->count
+                                       : cursor->bytes + cursor->size))
+        avi_stream_init(movie, audio);
+    while (avi_next(movie, audio, &packet))
     {
-        if (by_chunk ? a->c.avi.count > target
-                     : target < a->c.avi.bytes + p.size)
+        if (is_in_chunk(place, cursor->count - 1, cursor->bytes, packet.size))
         {
-            cursor_unread(a);
+            cursor_unread(audio);
             return;
         }
     }
     /* the audio ends first: stays at the end */
 }
 
-/* Scan idx1 for the last keyframe at or before frame (any frame, for
- * intra-only video) and the audio chunk holding the target, starting
- * at the last checkpoint before both */
-static bool seek_index(struct movie *m, struct stream *v, struct stream *a,
-                       uint32_t frame, uint32_t atarget, bool by_chunk,
-                       uint8_t *tmp, uint32_t tmp_size,
-                       uint32_t *vframe, uint32_t *voff,
-                       uint32_t *aoff, uint32_t *acount, uint32_t *abytes)
+/* ---- seeking by the index ---- */
+
+struct index_search {
+    /* wanted: this picture's keyframe, the audio chunk with this place */
+    uint32_t frame;
+    struct audio_place place;
+    uint16_t video_id, audio_id;        /* audio_id 0: no audio */
+    bool intra;                         /* every picture is a keyframe */
+    /* found so far; .count's keyframe is the picture's */
+    struct index_count count;
+    bool frame_found, key_found, audio_found;
+    uint32_t audio_offset;              /* the audio chunk, 0: not found */
+    uint32_t audio_chunks, audio_bytes; /* and what comes before it */
+};
+
+/* Start at the last checkpoint before both. Returns its entry. */
+static uint32_t start_at_check(struct index_search *search)
 {
-    struct avi_info *avi = &m->c.avi;
-    struct check cur = { 0, 0, 0, 0, 0 };
-    uint32_t e = 0;
-    bool vfound = false, afound = (a == NULL), key_found = false;
-    bool intra = m->tracks[m->video].u.v.codec != VC_MPEG;
-    uint16_t aid = a ? a->c.avi.id : 0;
-
-    if (aid != idx_aid)
+    if (search->audio_id != checks_audio_id)
     {
-        idx_nchecks = 0;
-        idx_aid = aid;
+        check_count = 0;
+        checks_audio_id = search->audio_id;
     }
-    for (uint32_t i = idx_nchecks; i > 0; i--)
+    for (uint32_t i = check_count; i > 0; i--)
     {
-        const struct check *c = &idx_checks[i - 1];
-        if (c->vcount <= frame &&
-            (by_chunk ? c->acount <= atarget : c->abytes <= atarget))
+        const struct index_count *check = &checks[i - 1];
+        const uint32_t audio = search->place.by_chunk ? check->audio_chunks
+                                                      : check->audio_bytes;
+        if (check->pictures <= search->frame && audio <= search->place.number)
         {
-            e = (i - 1) * IDX_STEP;
-            cur = *c;
-            key_found = c->key_off != 0;
-            break;
+            search->count = *check;
+            search->key_found = check->key_offset != 0;
+            return (i - 1) * CHECK_STEP;
         }
     }
+    return 0;
+}
 
-    uint32_t per_read = tmp_size / 16;
-    while (e < avi->idx1_count && !(vfound && afound))
+static void scan_entry(struct index_search *search, const uint8_t *entry)
+{
+    struct index_count *count = &search->count;
+    const uint32_t id = rd32(entry), offset = rd32(entry + 8);
+
+    if (!is_data_chunk(id))
+        return;
+    if ((id & 0xffff) == search->video_id && !search->frame_found)
     {
-        uint32_t n = MIN(per_read, avi->idx1_count - e);
-        if (!demux_read_at(v->fd, avi->idx1_pos + e * 16, tmp, n * 16))
-            break;
-        for (const uint8_t *p = tmp; n > 0 && !(vfound && afound); n--, e++, p += 16)
+        if (search->intra || (rd32(entry + 4) & AVIIF_KEYFRAME))
         {
-            if (e % IDX_STEP == 0 && e / IDX_STEP == idx_nchecks &&
-                idx_nchecks < idx_cap)
-                idx_checks[idx_nchecks++] = cur;
-            uint32_t id = rd32(p);
-            if (!is_data_chunk(id))
-                continue;
-            if ((id & 0xffff) == v->c.avi.id && !vfound)
-            {
-                if (intra || (rd32(p + 4) & AVIIF_KEYFRAME))
-                {
-                    cur.key = cur.vcount;
-                    cur.key_off = rd32(p + 8);
-                    key_found = true;
-                }
-                if (cur.vcount++ == frame)
-                    vfound = true;
-            }
-            else if ((id & 0xffff) == aid)
-            {
-                uint32_t size = rd32(p + 12);
-                if (!afound && (by_chunk ? cur.acount == atarget
-                                         : atarget < cur.abytes + size))
-                {
-                    afound = true;
-                    *aoff = rd32(p + 8);
-                    *acount = cur.acount;
-                    *abytes = cur.abytes;
-                }
-                cur.acount++;
-                cur.abytes += size;
-            }
+            count->key_frame = count->pictures;
+            count->key_offset = offset;
+            search->key_found = true;
+        }
+        if (count->pictures++ == search->frame)
+            search->frame_found = true;
+    }
+    else if ((id & 0xffff) == search->audio_id)
+    {
+        const uint32_t size = rd32(entry + 12);
+        if (!search->audio_found &&
+            is_in_chunk(search->place, count->audio_chunks,
+                        count->audio_bytes, size))
+        {
+            search->audio_found = true;
+            search->audio_offset = offset;
+            search->audio_chunks = count->audio_chunks;
+            search->audio_bytes = count->audio_bytes;
+        }
+        count->audio_chunks++;
+        count->audio_bytes += size;
+    }
+}
+
+/* Scan idx1 for the last keyframe at or before frame (any frame, for
+ * intra-only video) and the audio at ms. Returns false if the frame isn't in
+ * the index. */
+static bool search_index(const struct movie *movie, const struct stream *video,
+                         const struct stream *audio, uint32_t frame,
+                         uint32_t ms, struct index_search *search)
+{
+    const struct avi_info *avi = &movie->avi;
+    uint8_t entries[ENTRIES * ENTRY_SIZE];
+
+    rb->memset(search, 0, sizeof(*search));
+    search->frame = frame;
+    search->video_id = video->avi.id;
+    search->intra = movie->tracks[movie->video].video.codec != VC_MPEG;
+    if (audio)
+    {
+        search->audio_id = audio->avi.id;
+        search->place = audio_at(movie, audio->track, ms);
+    }
+    else
+        search->audio_found = true;
+
+    uint32_t entry = start_at_check(search);
+    while (entry < avi->idx1_count)
+    {
+        const uint32_t count = MIN(ENTRIES, avi->idx1_count - entry);
+        if (!demux_read_at(video->fd, avi->idx1_pos + entry * ENTRY_SIZE,
+                           entries, count * ENTRY_SIZE))
+            break;
+        for (uint32_t i = 0; i < count; i++, entry++)
+        {
+            if (search->frame_found && search->audio_found)
+                return search->key_found;
+            if (entry % CHECK_STEP == 0 && entry / CHECK_STEP == check_count &&
+                check_count < check_room)
+                checks[check_count++] = search->count;
+            scan_entry(search, entries + i * ENTRY_SIZE);
         }
     }
-    if (!vfound || !key_found)
+    return search->frame_found && search->key_found;
+}
+
+static bool seek_by_index(struct movie *movie, struct stream *video,
+                          struct stream *audio, uint32_t frame, uint32_t ms,
+                          uint32_t *at)
+{
+    const uint32_t base = movie->avi.idx1_base;
+    struct index_search search;
+
+    if (!search_index(movie, video, audio, frame, ms, &search))
         return false;
-    *vframe = cur.key;
-    *voff = cur.key_off;
-    if (!afound)
-        *aoff = 0;
+    const uint32_t key_frame = search.count.key_frame;
+    cursor_set(movie, video, base + search.count.key_offset, key_frame, 0);
+    *at = frame_ms(&movie->avi, key_frame);
+    if (!audio)
+        return true;
+    if (key_frame != frame)     /* a keyframe before: the audio from there */
+        search_index(movie, video, audio, key_frame, *at, &search);
+    if (search.audio_offset)
+        cursor_set(movie, audio, base + search.audio_offset,
+                   search.audio_chunks, search.audio_bytes);
+    else
+        walk_audio(movie, audio, search.place);
     return true;
 }
 
-static bool avi_seek(struct movie *m, struct stream *v, struct stream *a,
-                     struct stream *t, uint32_t ms, uint32_t *at)
+static bool avi_seek(struct movie *movie, struct stream *video,
+                     struct stream *audio, struct stream *text, uint32_t ms,
+                     uint32_t *at)
 {
-    struct avi_info *avi = &m->c.avi;
-    uint32_t frame = (uint64_t)ms * avi->frame_rate /
-                     ((uint64_t)avi->frame_scale * 1000);
-    bool by_chunk = false;
-    uint8_t tmp[512];
-    (void)t;
+    const struct avi_info *avi = &movie->avi;
+    const uint32_t frame = (uint64_t)ms * avi->frame_rate /
+                           ((uint64_t)avi->frame_scale * 1000);
+    (void)text;
 
     if (avi->idx1_count)
     {
-        uint32_t vframe, voff, aoff = 0, acount = 0, abytes = 0;
-        uint32_t atarget = a ? audio_pos(m, a->track, ms, &by_chunk) : 0;
-        if (seek_index(m, v, a, frame, atarget, by_chunk, tmp, sizeof(tmp),
-                       &vframe, &voff, &aoff, &acount, &abytes))
-        {
-            cursor_set(m, v, avi->idx1_base + voff, vframe, 0);
-            *at = frame_ms(avi, vframe);
-            if (vframe != frame && a)
-            {
-                /* a keyframe before: the audio from there */
-                atarget = audio_pos(m, a->track, *at, &by_chunk);
-                seek_index(m, v, a, vframe, atarget, by_chunk, tmp,
-                           sizeof(tmp), &vframe, &voff, &aoff, &acount,
-                           &abytes);
-            }
-            if (a && aoff)
-                cursor_set(m, a, avi->idx1_base + aoff, acount, abytes);
-            else if (a)
-                walk_audio(m, a, atarget, by_chunk);
+        if (seek_by_index(movie, video, audio, frame, ms, at))
             return true;
-        }
         /* not in the index: the data goes on in an OpenDML 'AVIX' */
-        if (ALIGN2(avi->riff_end) + 12 > m->file_size)
+        if (ALIGN2(avi->riff_end) + 12 > movie->file_size)
             return false;
     }
-    if (!walk_video(m, v, frame))
+    if (!walk_video(movie, video, frame))
         return false;
     *at = frame_ms(avi, frame);
-    if (a)
-        walk_audio(m, a, audio_pos(m, a->track, *at, &by_chunk), by_chunk);
+    if (audio)
+        walk_audio(movie, audio, audio_at(movie, audio->track, *at));
     return true;
 }
 
-static uint32_t avi_tell(const struct stream *s)
+static uint32_t avi_tell(const struct stream *stream)
 {
-    return s->c.avi.pos;
+    return stream->avi.pos;
 }
 
 const struct demux_ops avi_ops = {

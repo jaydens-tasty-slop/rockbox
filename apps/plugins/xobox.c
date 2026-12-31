@@ -23,6 +23,15 @@
 #include "lib/helper.h"
 #include "lib/playback_control.h"
 #include "lib/highscore.h"
+#include "lib/gamepad_game.h"
+
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad */
+#include "lib/pad_game.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT ONSCREEN_PAD_CANVAS_H
+#define plugin_start game_start
+#endif
 
 
 
@@ -508,7 +517,11 @@ static int difficulty = 75; /* Percentage of screen that needs to be filled
 static bool quit = false;
 static bool _ingame = false;
 
+#ifdef HAVE_ONSCREEN_PAD    /* a smaller board than the whole panel's */
+#define RESUME_FILE PLUGIN_GAMES_DATA_DIR "/xobox_pad.resume"
+#else
 #define RESUME_FILE PLUGIN_GAMES_DATA_DIR "/xobox.resume"
+#endif
 #define SCORE_FILE PLUGIN_GAMES_DATA_DIR "/xobox.score"
 #define NUM_SCORES 5
 static struct highscore highscores[NUM_SCORES];
@@ -1180,15 +1193,33 @@ static int xobox_menu(bool ingame)
     rb->button_clear_queue();
 
     int selection = 0;
+#ifdef PLUGIN_MENU_BACK
+    static bool started;    /* the first menu is the start menu, also with
+                             * a saved game to resume */
+    bool in_play = ingame && started;
+    started = true;
+#endif
     MENUITEM_STRINGLIST(main_menu, "Xobox", xobox_menu_cb,
                         "Resume Game", "Start New Game",
                         "Speed", "Difficulty",
                         "High Scores", "Playback Control",
                         "Quit Without Saving", "Quit");
     _ingame = ingame;
+#ifdef HAVE_ONSCREEN_PAD
+    pad_game_home_waits_for(&_ingame);   /* Home saves the game and leaves */
+#endif
 
     while (true) {
-        switch (rb->do_menu(&main_menu, &selection, NULL, false)) {
+        int result = plugin_do_menu_home(&main_menu, &selection, NULL, false);
+#ifdef PLUGIN_MENU_BACK
+        if (result == GO_TO_PREVIOUS)   /* Back (the key, the theme's, the
+                                         * swipe): as Resume in a game,
+                                         * else as Quit */
+            result = in_play ? 0 : 7;
+        else if (result == GO_TO_ROOT)  /* Home: the game is kept */
+            result = 7;
+#endif
+        switch (result) {
             case 0:
                 rb->remove(RESUME_FILE);
                 refresh_board();
@@ -1269,7 +1300,7 @@ static int xobox_loop (void)
             case RIGHT|BUTTON_REPEAT:
                 player.move = MOVE_RT;
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
             case BUTTON_PAD_Y:
 #endif
@@ -1278,7 +1309,7 @@ static int xobox_loop (void)
                 if (pause)
                     rb->splash (HZ, "Paused");
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_HOME:
                 /* save and quit, like the menu's Quit */
                 rb->splash(HZ, "Saving game...");
@@ -1365,3 +1396,11 @@ enum plugin_status plugin_start (const void *parameter)
 
     return ret;
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif

@@ -15,9 +15,9 @@ static const char *const help[] = {
     "Steer the car, grab the coins and dodge the bouncing enemies for "
     "as long as you can.", "",
     "Directions: move.", "",
-    "Select: start / turn (A).", "",
-    "Select + Down: save the high score (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start / turn (A).", "A: start / turn."), "",
+    AB_HELP("Select + Down: save the high score (B).", "B: save the high score."), "",
+    AB_HELP_MENU,
     NULL
 };
 

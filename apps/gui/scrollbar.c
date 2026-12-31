@@ -75,6 +75,26 @@ static void scrollbar_helper(int min_shown, int max_shown, int items,
     return;
 }
 
+#ifdef HAVE_LCD_VSCROLL
+/* A vertical bar's knob as gui_scrollbar_draw() places it: its first row
+ * (from the bar's top) and its height */
+void gui_scrollbar_knob(int height, int items, int min_shown, int max_shown,
+                        unsigned flags, int *start, int *size)
+{
+    if (flags & INVERTFILL)
+    {
+        min_shown = items - max_shown;
+        max_shown = items;
+    }
+    const int edge = (flags & BORDER_NOFILL) ? 0 : 1;
+    *start = *size = 0;
+    if (height - 2 * edge > 0)
+        scrollbar_helper(min_shown, max_shown, items, height - 2 * edge,
+                         size, start);
+    *start += edge;
+}
+#endif
+
 void gui_scrollbar_draw(struct screen * screen, int x, int y,
                         int width, int height, int items,
                         int min_shown, int max_shown,

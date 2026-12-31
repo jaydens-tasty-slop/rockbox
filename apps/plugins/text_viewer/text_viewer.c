@@ -87,7 +87,7 @@ enum plugin_status plugin_start(const void* file)
                 if (lastbutton != TV_MENU_PRE)
                     break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A | BUTTON_REL:
             case BUTTON_PAD_MENU:
 #endif
@@ -239,7 +239,7 @@ enum plugin_status plugin_start(const void* file)
                 tv_add_or_remove_bookmark();
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_Y:
                 autoscroll = !autoscroll;
                 break;

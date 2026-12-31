@@ -1,5 +1,15 @@
 videoplayer.c
+play.c
+playback.c
+tracks.c
+keys.c
+#ifdef HAVE_TOUCHSCREEN
+touch.c
+#endif
+menu.c
+resume.c
 osd.c
+osd_font.c
 subs.c
 video.c
 mjpeg.c
@@ -11,6 +21,9 @@ demux.c
 avi.c
 mkv.c
 mp4.c
+#ifdef HAVE_VIDEOPLAYER_MPG
+mpg.c
+#endif
 #if defined(HAVE_DEVLOG) || defined(SIMULATOR) /* stats.h */
 stats.c
 #endif

@@ -41,9 +41,9 @@ void loop()
 static const char *const help[] = {
     "3D minigolf: 18 holes, fewest strokes wins.", "",
     "Left/Right: aim. Up/Down: shot power.", "",
-    "Select: hit the ball / confirm.", "",
-    "Select + Down: back / menu (the B button).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: hit the ball / confirm.", "A: hit the ball / confirm."), "",
+    AB_HELP("Select + Down: back / menu (the B button).", "B: back / menu."), "",
+    AB_HELP_MENU,
     NULL
 };
 

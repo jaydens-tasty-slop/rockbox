@@ -1,0 +1,1127 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Vietnamese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: READER_NAME
+  desc: the app: header of its first screen and title of its menu. Short.
+  user: core
+  <source>
+    *: "Reader"
+  </source>
+  <dest>
+    *: "Đọc sách"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_BOOKS
+  desc: first screen, large, while no book was opened yet
+  user: core
+  <source>
+    *: "No books yet"
+  </source>
+  <dest>
+    *: "Chưa có sách"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_BOOKS_HOW
+  desc: below READER_NO_BOOKS. Files is Rockbox's file browser, LANG_DIR_BROWSER.
+  user: core
+  <source>
+    *: "Open an .epub or text file from Files, and it will be here next time."
+  </source>
+  <dest>
+    *: "Mở tệp .epub hoặc văn bản từ Tệp, lần sau nó sẽ ở đây."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_READ
+  desc: bottom row, what Select does with the focused book: open it to read. Short.
+  user: core
+  <source>
+    *: "Read"
+  </source>
+  <dest>
+    *: "Đọc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LIBRARY_HELP
+  desc: help of the first screen, the list of books; | starts a new paragraph. Files is Rockbox's file browser.
+  user: core
+  <source>
+    *: "Open an .epub or text file from Files to read it.|The last books you read are here.|Hold a book to take it off this list. Its file stays on the card."
+  </source>
+  <dest>
+    *: "Mở tệp .epub hoặc văn bản từ Tệp để đọc.|Những cuốn đọc gần đây nằm ở đây.|Nhấn giữ một cuốn để bỏ khỏi danh sách. Tệp vẫn còn trên thẻ."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TAKE_OFF_ASK
+  desc: question; its file stays
+  user: core
+  <source>
+    *: "Take this book off the list?"
+  </source>
+  <dest>
+    *: "Bỏ sách này khỏi danh sách?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_SAVED
+  desc: short message: the list of books, or a bookmark
+  user: core
+  <source>
+    *: "It couldn't be saved"
+  </source>
+  <dest>
+    *: "Không lưu được"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FILE_GONE
+  desc: short message: that of a book in the list
+  user: core
+  <source>
+    *: "The file is gone"
+  </source>
+  <dest>
+    *: "Tệp không còn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLACE_NOT_SAVED
+  desc: short message: the place in the book
+  user: core
+  <source>
+    *: "Your place couldn't be saved"
+  </source>
+  <dest>
+    *: "Không lưu được chỗ đang đọc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CONTENTS
+  desc: menu entry and header: the chapters of the book
+  user: core
+  <source>
+    *: "Contents"
+  </source>
+  <dest>
+    *: "Mục lục"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FONT
+  desc: settings row and header. Short.
+  user: core
+  <source>
+    *: "Font"
+  </source>
+  <dest>
+    *: "Phông chữ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHOOSE
+  desc: bottom row, what Select does. Short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Chọn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GO_TO
+  desc: menu entry and header: to a place in the book, set as a percentage
+  user: core
+  <source>
+    *: "Go to"
+  </source>
+  <dest>
+    *: "Đi tới"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GO
+  desc: button and bottom row: to the place that is set. Short.
+  user: core
+  <source>
+    *: "Go"
+  </source>
+  <dest>
+    *: "Đi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINKS
+  desc: header: the links on the page
+  user: core
+  <source>
+    *: "Links"
+  </source>
+  <dest>
+    *: "Liên kết"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_BOOKMARKS
+  desc: menu entry and header
+  user: core
+  <source>
+    *: "Bookmarks"
+  </source>
+  <dest>
+    *: "Dấu trang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_MARK_PAGE
+  desc: first row of the bookmarks: puts one here
+  user: core
+  <source>
+    *: "Mark this page"
+  </source>
+  <dest>
+    *: "Đánh dấu trang này"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_UNMARK_PAGE
+  desc: first row of the bookmarks: takes the one here away
+  user: core
+  <source>
+    *: "Unmark this page"
+  </source>
+  <dest>
+    *: "Bỏ dấu trang này"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVE_MARK_FIRST
+  desc: short message: there is no room for another one
+  user: core
+  <source>
+    *: "Remove a bookmark first"
+  </source>
+  <dest>
+    *: "Hãy xóa bớt một dấu trang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVE_MARK_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Remove this bookmark?"
+  </source>
+  <dest>
+    *: "Xóa dấu trang này?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVED
+  desc: short message: a bookmark
+  user: core
+  <source>
+    *: "Removed"
+  </source>
+  <dest>
+    *: "Đã xóa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ADDED
+  desc: short message: a bookmark
+  user: core
+  <source>
+    *: "Added"
+  </source>
+  <dest>
+    *: "Đã thêm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_USING_PLAYERS_FONT
+  desc: short message: the book's font couldn't be used
+  user: core
+  <source>
+    *: "Using the player's font"
+  </source>
+  <dest>
+    *: "Đang dùng phông của máy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLAYERS_FONT
+  desc: first in the list of fonts: that of the player's own screens. Short.
+  user: core
+  <source>
+    *: "Player's font"
+  </source>
+  <dest>
+    *: "Phông của máy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_STOP_OPENING
+  desc: under "Opening", while a long book is read: how to stop that. Left in every language.
+  user: core
+  <source>
+    *: "Left: stop"
+    touchscreen: "Tap to stop"
+  </source>
+  <dest>
+    *: "Trái: dừng"
+    touchscreen: "Chạm để dừng"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HINT
+  desc: over the first page, until it is turned
+  user: core
+  <source>
+    *: "Left and Right turn pages. Select opens the menu, where you can also leave."
+    touchscreen: "Tap the left or right side to turn pages. Tap the middle for the menu and to leave."
+  </source>
+  <dest>
+    *: "Trái và Phải lật trang. Select mở menu, trong đó cũng có thể thoát."
+    touchscreen: "Chạm bên trái hoặc phải để lật trang. Chạm giữa để mở menu và thoát."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HINT_SHORT
+  desc: the same with a large font. As short as can be.
+  user: core
+  <source>
+    *: "Left and Right turn pages. Select: menu"
+    touchscreen: "Tap a side to turn pages, the middle for the menu"
+  </source>
+  <dest>
+    *: "Trái, Phải lật trang. Select: menu"
+    touchscreen: "Chạm hai bên để lật, giữa để mở menu"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_OPENING
+  desc: large, over the book's name, while it is read in
+  user: core
+  <source>
+    *: "Opening"
+  </source>
+  <dest>
+    *: "Đang mở"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HELP
+  desc: help of the page; | starts a new paragraph. {1} is READER_HELP_PICTURES, with its own |, or nothing. Encoding, Text, Layout and As it is are READER_ENCODING, READER_TEXT, READER_LAYOUT and READER_AS_IT_IS. The page's keys and sides are the same in every language.
+  user: core
+  <source>
+    *: "Right and Down go on, Left and Up go back.|Select opens this menu.|Your place is kept in every book.|After a link or a note, Left goes back to where you were.|{1}If a text file shows the wrong letters, choose another Encoding under Text. For tables and logs, set Layout to As it is."
+    touchscreen: "Tap the right side of the page to go on, the left side to go back, or swipe.|Tap the middle for this menu.|Your place is kept in every book.|Tap a note's number or a link to go there, and the left side to return.|{1}If a text file shows the wrong letters, choose another Encoding under Text. For tables and logs, set Layout to As it is."
+  </source>
+  <dest>
+    *: "Phải và Xuống để đi tới, Trái và Lên để quay lại.|Select mở menu này.|Chỗ đang đọc được giữ cho mọi cuốn sách.|Sau một liên kết hay chú thích, Trái quay về chỗ cũ.|{1}Nếu tệp văn bản hiện sai chữ, chọn Bảng mã khác trong mục Văn bản. Với bảng và nhật ký, đặt Bố cục là Nguyên trạng."
+    touchscreen: "Chạm bên phải trang để đi tới, bên trái để quay lại, hoặc vuốt.|Chạm giữa để mở menu này.|Chỗ đang đọc được giữ cho mọi cuốn sách.|Chạm số chú thích hoặc liên kết để tới đó, chạm bên trái để quay về.|{1}Nếu tệp văn bản hiện sai chữ, chọn Bảng mã khác trong mục Văn bản. Với bảng và nhật ký, đặt Bố cục là Nguyên trạng."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HELP_PICTURES
+  desc: a paragraph of READER_HELP. It ends with |. The description is the text a book has for a picture.
+  user: core
+  <source>
+    *: "A picture's description is a link that shows it.|"
+  </source>
+  <dest>
+    *: "Phần mô tả ảnh là một liên kết để hiện ảnh.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINKS_ON_PAGE
+  desc: menu entry
+  user: core
+  <source>
+    *: "Links on this page"
+  </source>
+  <dest>
+    *: "Liên kết trên trang này"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ONE_WORD
+  desc: menu entry: fast reading, the words come one after the other in the same place
+  user: core
+  <source>
+    *: "One word at a time"
+  </source>
+  <dest>
+    *: "Từng từ một"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TEXT
+  desc: menu entry and header: font, size, spacing...
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Văn bản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DISPLAY_ON_YES
+  desc: menu entry: the light stays on while one reads. It shows the setting, and selecting it changes that.
+  user: core
+  <source>
+    *: "Keep display on: Yes"
+  </source>
+  <dest>
+    *: "Giữ màn hình sáng: Có"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DISPLAY_ON_NO
+  desc: the same, off
+  user: core
+  <source>
+    *: "Keep display on: No"
+  </source>
+  <dest>
+    *: "Giữ màn hình sáng: Không"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CLOSE_BOOK
+  desc: menu entry: back to the list of books
+  user: core
+  <source>
+    *: "Close the book"
+  </source>
+  <dest>
+    *: "Đóng sách"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_THE_END
+  desc: short message at the last page
+  user: core
+  <source>
+    *: "The end"
+  </source>
+  <dest>
+    *: "Hết"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FIRST_PAGE
+  desc: short message: there is none before it
+  user: core
+  <source>
+    *: "The first page"
+  </source>
+  <dest>
+    *: "Trang đầu tiên"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LEADS_OUT
+  desc: short message: a web address, for example
+  user: core
+  <source>
+    *: "This link leads out of the book"
+  </source>
+  <dest>
+    *: "Liên kết này dẫn ra ngoài sách"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_PICTURE
+  desc: short message
+  user: core
+  <source>
+    *: "The picture wasn't opened"
+  </source>
+  <dest>
+    *: "Không mở được ảnh"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TIGHT
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Tight"
+  </source>
+  <dest>
+    *: "Sít"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NORMAL
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Normal"
+  </source>
+  <dest>
+    *: "Bình thường"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WIDE
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Wide"
+  </source>
+  <dest>
+    *: "Rộng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_AUTOMATIC
+  desc: how a text file's lines or letters are understood: found out. Short.
+  user: core
+  <source>
+    *: "Automatic"
+  </source>
+  <dest>
+    *: "Tự động"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_JOINED
+  desc: layout of a text file: lines that belong together are one paragraph. Short.
+  user: core
+  <source>
+    *: "Joined lines"
+  </source>
+  <dest>
+    *: "Nối dòng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_AS_IT_IS
+  desc: layout of a text file: each line as in the file. Short.
+  user: core
+  <source>
+    *: "As it is"
+  </source>
+  <dest>
+    *: "Nguyên trạng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_SIZE
+  desc: settings row and title of the choice: of the letters. Short.
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "Cỡ chữ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINES
+  desc: settings row: the space between the lines. Short.
+  user: core
+  <source>
+    *: "Lines"
+  </source>
+  <dest>
+    *: "Dãn dòng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_STRAIGHT_EDGES
+  desc: settings row, On or Off: both edges of the text are straight, justified. Short.
+  user: core
+  <source>
+    *: "Straight edges"
+  </source>
+  <dest>
+    *: "Căn đều hai bên"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LAYOUT
+  desc: settings row and title of the choice: READER_AUTOMATIC, READER_JOINED or READER_AS_IT_IS. Short.
+  user: core
+  <source>
+    *: "Layout"
+  </source>
+  <dest>
+    *: "Bố cục"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ENCODING
+  desc: settings row and title of the choice: of a text file's letters. Short.
+  user: core
+  <source>
+    *: "Encoding"
+  </source>
+  <dest>
+    *: "Bảng mã"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FONT_FIRST
+  desc: short message: the player's own font has one size
+  user: core
+  <source>
+    *: "Choose a font first"
+  </source>
+  <dest>
+    *: "Hãy chọn phông chữ trước"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_A_MINUTE
+  desc: how fast the words come: %d words a minute. Short.
+  user: core
+  <source>
+    *: "%d a minute"
+  </source>
+  <dest>
+    *: "%d từ/phút"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WORDS
+  desc: header: READER_ONE_WORD's screen
+  user: core
+  <source>
+    *: "Words"
+  </source>
+  <dest>
+    *: "Từ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_BACK_UP
+  desc: bottom row: goes back a sentence. Short.
+  user: core
+  <source>
+    *: "Back up"
+  </source>
+  <dest>
+    *: "Lùi lại"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLAY
+  desc: what Select does while words come one by one: goes on. Beside READER_BACK_UP. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Chạy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PAUSE
+  desc: what Select does while words come one by one: waits. Beside READER_BACK_UP. Very short.
+  user: core
+  <source>
+    *: "Pause"
+  </source>
+  <dest>
+    *: "Dừng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TOO_MANY_FILES
+  desc: instead of a book
+  user: core
+  <source>
+    *: "Too many files are open. Stop the music and try again."
+  </source>
+  <dest>
+    *: "Quá nhiều tệp đang mở. Dừng nhạc rồi thử lại."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CARD_PROBLEM
+  desc: instead of a book
+  user: core
+  <source>
+    *: "The card couldn't be read or written"
+  </source>
+  <dest>
+    *: "Không đọc hoặc ghi được thẻ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_TEXT_IN_BOOK
+  desc: instead of a book
+  user: core
+  <source>
+    *: "There is no text in this book"
+  </source>
+  <dest>
+    *: "Sách này không có chữ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_TEXT_IN_FILE
+  desc: instead of a text file
+  user: core
+  <source>
+    *: "There is no text in this file"
+  </source>
+  <dest>
+    *: "Tệp này không có chữ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_A_BOOK
+  desc: instead of a book. Reader is READER_NAME.
+  user: core
+  <source>
+    *: "This isn't a book Reader can open"
+  </source>
+  <dest>
+    *: "Đọc sách không mở được sách này"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PROTECTED
+  desc: instead of a book
+  user: core
+  <source>
+    *: "This book is copy-protected"
+  </source>
+  <dest>
+    *: "Sách này được chống sao chép"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_ON_CARD
+  desc: instead of a book
+  user: core
+  <source>
+    *: "This book isn't on the card any more"
+  </source>
+  <dest>
+    *: "Sách này không còn trên thẻ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PART
+  desc: in the contents, for a chapter without a name
+  user: core
+  <source>
+    *: "Part %d"
+  </source>
+  <dest>
+    *: "Phần %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DOS
+  desc: encoding: of old PCs. Keep it.
+  user: core
+  <source>
+    *: "DOS"
+  </source>
+  <dest>
+    *: "~DOS"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WESTERN
+  desc: encoding: of Western Europe
+  user: core
+  <source>
+    *: "Western"
+  </source>
+  <dest>
+    *: "Tây Âu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CENTRAL
+  desc: encoding: of Central Europe
+  user: core
+  <source>
+    *: "Central European"
+  </source>
+  <dest>
+    *: "Trung Âu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CENTRAL_ISO
+  desc: encoding: of Central Europe, the other one, ISO 8859-2
+  user: core
+  <source>
+    *: "Central Eur. (ISO)"
+  </source>
+  <dest>
+    *: "Trung Âu (ISO)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CYRILLIC
+  desc: encoding
+  user: core
+  <source>
+    *: "Cyrillic"
+  </source>
+  <dest>
+    *: "Kirin"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GREEK
+  desc: encoding
+  user: core
+  <source>
+    *: "Greek"
+  </source>
+  <dest>
+    *: "Hy Lạp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TURKISH
+  desc: encoding
+  user: core
+  <source>
+    *: "Turkish"
+  </source>
+  <dest>
+    *: "Thổ Nhĩ Kỳ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HEBREW
+  desc: encoding
+  user: core
+  <source>
+    *: "Hebrew"
+  </source>
+  <dest>
+    *: "Do Thái"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ARABIC
+  desc: encoding
+  user: core
+  <source>
+    *: "Arabic"
+  </source>
+  <dest>
+    *: "Ả Rập"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_THAI
+  desc: encoding
+  user: core
+  <source>
+    *: "Thai"
+  </source>
+  <dest>
+    *: "Thái"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_JAPANESE
+  desc: encoding
+  user: core
+  <source>
+    *: "Japanese"
+  </source>
+  <dest>
+    *: "Nhật"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHINESE_SIMPLIFIED
+  desc: encoding
+  user: core
+  <source>
+    *: "Chinese (simplified)"
+  </source>
+  <dest>
+    *: "Trung (giản thể)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHINESE_TRADITIONAL
+  desc: encoding
+  user: core
+  <source>
+    *: "Chinese (traditional)"
+  </source>
+  <dest>
+    *: "Trung (phồn thể)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_KOREAN
+  desc: encoding
+  user: core
+  <source>
+    *: "Korean"
+  </source>
+  <dest>
+    *: "Hàn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

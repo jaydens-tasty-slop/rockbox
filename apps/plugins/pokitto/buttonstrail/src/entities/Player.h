@@ -74,7 +74,7 @@ class Player {
 
         uint8_t getImageIndex() {
 
-            return this->yDyingOffset_1 / 10;
+            return this->yDyingOffset_1 < 20 ? this->yDyingOffset_1 / 10 : 1; // there are two
 
         }
 

@@ -140,16 +140,27 @@ OUTPUT_FORMAT(elf64-x86-64)
 #define DRAMORIG DRAM_BASE
 #define DRAMSIZE (DRAM_SIZE - PLUGIN_BUFFER_SIZE - CODEC_SIZE)
 
+#elif CONFIG_CPU == BDJ_VM
+#define DRAMORIG BDJ_AUDIOBUF_BASE
+#define DRAMSIZE (MEMORYSIZE * 0x100000 - DRAMORIG)
+#define CODEC_ORIGIN BDJ_CODEC_BASE
+#define PLUGIN_ORIGIN BDJ_PLUGIN_BASE
+
 #elif CONFIG_CPU == STM32H743
 #define DRAMORIG STM32_SDRAM1_BASE
 #define DRAMSIZE (MEMORYSIZE * 0x100000) - PLUGIN_BUFFER_SIZE - CODEC_SIZE
 
 #elif CONFIG_CPU == SL6801
-/* Codec and plugin images have the same VMA and exclusive ownership. */
+/* Codec and plugin images: the same VMA and exclusive ownership on the
+ * SL6801; the SL6806 has a plugin arena of its own (SL6801_PLUGIN_BASE). */
 #define DRAMORIG SL6801_CORE_RAM_BASE
-#define DRAMSIZE (SL6801_MODULE_BASE - DRAMORIG)
+#ifdef SL6806_FB_BASE           /* the framebuffer lies in between */
+#define DRAMSIZE (SL6806_FB_BASE - DRAMORIG)
+#else
+#define DRAMSIZE (SL6801_PLUGIN_BASE - DRAMORIG)
+#endif
 #define CODEC_ORIGIN SL6801_MODULE_BASE
-#define PLUGIN_ORIGIN SL6801_MODULE_BASE
+#define PLUGIN_ORIGIN SL6801_PLUGIN_BASE
 
 #elif CONFIG_CPU == LARK
 /* Codec and plugin buffers at the top of PSRAM (firmware/target/arm/lark/app.lds) */
@@ -189,8 +200,25 @@ OUTPUT_FORMAT(elf64-x86-64)
 # error "USE_IRAM is set, but no IRAM region is defined!"
 #endif
 
+#if CONFIG_CPU == BDJ_VM
+/* Text has no RAM behind it, see bdj.h */
+#ifdef CODEC
+#define TEXT_ORIGIN BDJ_CODEC_TEXT_BASE
+#elif defined OVERLAY_OFFSET || defined IMGVDECODER_OFFSET
+#define TEXT_ORIGIN BDJ_OVERLAY_TEXT_BASE
+#else
+#define TEXT_ORIGIN BDJ_PLUGIN_TEXT_BASE
+#endif
+#endif
+
 MEMORY
 {
+#ifdef TEXT_ORIGIN
+   PLUGIN_TEXT : ORIGIN = TEXT_ORIGIN, LENGTH = 0x1000000
+#define TEXT_REGION PLUGIN_TEXT
+#else
+#define TEXT_REGION PLUGIN_RAM
+#endif
    PLUGIN_RAM : ORIGIN = THIS_ORIGIN, LENGTH = THIS_LENGTH
 #if defined(USE_IRAM)
    PLUGIN_IRAM : ORIGIN = IRAMORIG, LENGTH = IRAMSIZE
@@ -207,12 +235,24 @@ SECTIONS
 
     .text :
     {
+#ifdef HAVE_GAME_KEYS
+        /* empty unless the plugin takes the player's own keys (plugin.h):
+         * lib/ui's loop, if it is linked in, or PLUGIN_OWN_KEYS */
+        plugin_own_keys_start = .;
+        *(.text.ui_run)
+        KEEP(*(.own_keys))
+        plugin_own_keys_end = .;
+#endif
         *(.text*)
 #ifdef CPU_ARM
         *(.glue_7)
         *(.glue_7t)
 #endif
-    } > PLUGIN_RAM
+    } > TEXT_REGION
+
+#ifdef HAVE_GAME_KEYS
+    plugin_own_keys_size = plugin_own_keys_end - plugin_own_keys_start;
+#endif
 
     .rodata :
     {
@@ -222,7 +262,7 @@ SECTIONS
     .data :
     {
         *(.data*)
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
         /* C++ static constructors, run by plugin_crt0.c */
         . = ALIGN(4);
         __plugin_init_array_start = .;

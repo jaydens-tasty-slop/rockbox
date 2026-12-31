@@ -35,34 +35,34 @@ struct cue {
     char text[CUE_TEXT];
 };
 
-static struct movie *mov;
+static struct movie *movie;
 static const struct stream *video;
 static int track_fd;
 static int ntracks;
 static int8_t tracks[MAX_TRACKS];       /* choice -> movie track */
-static char dir[MAX_PATH];
+static char folder[MAX_PATH];
 static int nfiles;
 static char files[MAX_FILES][FILE_NAME_LEN];
 static int base_len;                    /* of the movie's name, w/o suffix */
-static int sel = -1;
+static int selected = -1;
 static int file_fd = -1;
-static struct stream ts;
+static struct stream text_stream;
 static struct cue cues[2];
-static struct cue *cur = &cues[0], *nxt = &cues[1];
+static struct cue *current = &cues[0], *upcoming = &cues[1];
 
 /* ---- cue text ---- */
 
-static bool valid_utf8(const unsigned char *s)
+static bool valid_utf8(const unsigned char *text)
 {
-    while (*s)
+    while (*text)
     {
-        int n = *s < 0x80 ? 0 : (*s & 0xe0) == 0xc0 ? 1 :
-                (*s & 0xf0) == 0xe0 ? 2 : (*s & 0xf8) == 0xf0 ? 3 : -1;
-        if (n < 0)
+        int more = *text < 0x80 ? 0 : (*text & 0xe0) == 0xc0 ? 1 :
+                (*text & 0xf0) == 0xe0 ? 2 : (*text & 0xf8) == 0xf0 ? 3 : -1;
+        if (more < 0)
             return false;
-        s++;
-        while (n--)
-            if ((*s++ & 0xc0) != 0x80)
+        text++;
+        while (more--)
+            if ((*text++ & 0xc0) != 0x80)
                 return false;
     }
     return true;
@@ -73,109 +73,115 @@ static const struct { const char *name; char c; } entities[] = {
     { "apos;", '\'' }, { "#39;", '\'' }, { "nbsp;", ' ' },
 };
 
-/* Add a line of text to the cue: markup dropped (SRT/VTT tags, ASS
- * overrides), entities and ASS escapes decoded, and Windows-1252 made
- * UTF-8 if it is not UTF-8 already */
-static void cue_add(struct cue *c, const char *line)
+/* What `next` starts with that is not plain text: a tag (SRT, VTT) or an
+ * override (ASS), an entity, an ASS escape. Returns its length, 0 if there is
+ * none; *letter: what it stands for, 0: nothing. */
+static int markup(const char *next, char *letter)
 {
-    bool latin = !valid_utf8((const unsigned char *)line);
-    int len = rb->strlen(c->text);
-    const unsigned char *s = (const unsigned char *)line;
-
-    if (len && len < CUE_TEXT - 1)
-        c->text[len++] = '\n';
-    while (*s && len < CUE_TEXT - 4)
+    *letter = '\0';
+    if (*next == '<' || *next == '{')
     {
-        if (*s == '<' || *s == '{')
-        {
-            const unsigned char *e = (const unsigned char *)
-                rb->strchr((const char *)s, *s == '<' ? '>' : '}');
-            if (e)
-            {
-                s = e + 1;
-                continue;
-            }
-        }
-        else if (*s == '&')
-        {
-            unsigned i;
-            for (i = 0; i < ARRAYLEN(entities); i++)
-            {
-                int n = rb->strlen(entities[i].name);
-                if (!rb->strncmp((const char *)s + 1, entities[i].name, n))
-                {
-                    c->text[len++] = entities[i].c;
-                    s += n + 1;
-                    break;
-                }
-            }
-            if (i < ARRAYLEN(entities))
-                continue;
-        }
-        else if (*s == '\\' && (s[1] == 'N' || s[1] == 'n' || s[1] == 'h'))
-        {
-            c->text[len++] = s[1] == 'h' ? ' ' : '\n';
-            s += 2;
-            continue;
-        }
-        else if (latin && *s >= 0x80)
-        {
-            static const char cp1252[] = "\x91'\x92'\x93\"\x94\"\x96-\x97-";
-            const char *m = rb->strchr(cp1252, *s);
-            if (m)
-                c->text[len++] = m[1];
-            else if (*s >= 0xa0)
-                len = (char *)rb->utf8encode(*s, (unsigned char *)c->text + len)
-                      - c->text;
-            s++;
-            continue;
-        }
-        c->text[len++] = *s++;
+        const char *close = rb->strchr(next, *next == '<' ? '>' : '}');
+        return close ? close + 1 - next : 0;
     }
-    c->text[len] = '\0';
+    if (*next == '\\' && (next[1] == 'N' || next[1] == 'n' || next[1] == 'h'))
+    {
+        *letter = next[1] == 'h' ? ' ' : '\n';
+        return 2;
+    }
+    for (unsigned i = 0; *next == '&' && i < ARRAYLEN(entities); i++)
+    {
+        const int len = rb->strlen(entities[i].name);
+        if (!rb->strncmp(next + 1, entities[i].name, len))
+        {
+            *letter = entities[i].c;
+            return len + 1;
+        }
+    }
+    return 0;
+}
+
+/* A Windows-1252 letter above ASCII as UTF-8. Returns the end of it. */
+static char *add_latin(char *end, unsigned char letter)
+{
+    static const char cp1252[] = "\x91'\x92'\x93\"\x94\"\x96-\x97-";
+    const char *match = rb->strchr(cp1252, letter);
+
+    if (match)
+        *end++ = match[1];
+    else if (letter >= 0xa0)
+        end = (char *)rb->utf8encode(letter, (unsigned char *)end);
+    return end;
+}
+
+/* Add a line of text to the cue: markup dropped or decoded, and
+ * Windows-1252 made UTF-8 if it is not UTF-8 already */
+static void cue_add(struct cue *cue, const char *line)
+{
+    const bool is_latin = !valid_utf8((const unsigned char *)line);
+    char *end = cue->text + rb->strlen(cue->text);
+
+    if (end > cue->text && end < cue->text + CUE_TEXT - 1)
+        *end++ = '\n';
+    while (*line && end < cue->text + CUE_TEXT - 4)
+    {
+        char letter;
+        const int len = markup(line, &letter);
+        if (len)
+        {
+            line += len;
+            if (letter)
+                *end++ = letter;
+        }
+        else if (is_latin && (unsigned char)*line >= 0x80)
+            end = add_latin(end, *line++);
+        else
+            *end++ = *line++;
+    }
+    *end = '\0';
 }
 
 /* ---- text files ---- */
 
 /* [hh:]mm:ss[,.]mmm */
-static bool parse_time(const char **sp, uint32_t *ms)
+static bool parse_time(const char **text, uint32_t *ms)
 {
-    const char *s = *sp;
+    const char *next = *text;
     uint32_t part[3];
-    int n = 0, digits = 0;
-    uint32_t frac = 0;
+    int parts = 0, digits = 0;
+    uint32_t fraction = 0;
 
-    while (*s == ' ' || *s == '\t')
-        s++;
+    while (*next == ' ' || *next == '\t')
+        next++;
     for (;;)
     {
-        if (*s < '0' || *s > '9')
+        if (*next < '0' || *next > '9')
             return false;
-        uint32_t v = 0;
-        while (*s >= '0' && *s <= '9')
-            v = v * 10 + (*s++ - '0');
-        part[n++] = v;
-        if (*s != ':' || n == 3)
+        uint32_t number = 0;
+        while (*next >= '0' && *next <= '9')
+            number = number * 10 + (*next++ - '0');
+        part[parts++] = number;
+        if (*next != ':' || parts == 3)
             break;
-        s++;
+        next++;
     }
-    if (n < 2)
+    if (parts < 2)
         return false;
-    if (*s == ',' || *s == '.')
+    if (*next == ',' || *next == '.')
     {
-        for (s++; *s >= '0' && *s <= '9'; s++)
+        for (next++; *next >= '0' && *next <= '9'; next++)
             if (digits < 3)
             {
-                frac = frac * 10 + (*s - '0');
+                fraction = fraction * 10 + (*next - '0');
                 digits++;
             }
     }
     for (; digits < 3; digits++)
-        frac *= 10;
-    uint32_t sec = n == 3 ? part[0] * 3600 + part[1] * 60 + part[2]
+        fraction *= 10;
+    uint32_t seconds = parts == 3 ? part[0] * 3600 + part[1] * 60 + part[2]
                           : part[0] * 60 + part[1];
-    *ms = sec * 1000 + frac;
-    *sp = s;
+    *ms = seconds * 1000 + fraction;
+    *text = next;
     return true;
 }
 
@@ -183,33 +189,33 @@ static bool parse_time(const char **sp, uint32_t *ms)
 static bool timing_line(const char *line, uint32_t *start, uint32_t *end)
 {
     const char *arrow = rb->strstr(line, "-->");
-    const char *s = line;
-    if (!arrow || !parse_time(&s, start))
+    const char *next = line;
+    if (!arrow || !parse_time(&next, start))
         return false;
-    s = arrow + 3;
-    return parse_time(&s, end);
+    next = arrow + 3;
+    return parse_time(&next, end);
 }
 
-static bool file_cue(struct cue *c)
+static bool file_cue(struct cue *cue)
 {
     char line[LINE_LEN];
 
-    c->valid = false;
+    cue->valid = false;
     do
         if (rb->read_line(file_fd, line, sizeof(line)) <= 0)
             return false;
-    while (!timing_line(line, &c->start, &c->end));
-    c->text[0] = '\0';
+    while (!timing_line(line, &cue->start, &cue->end));
+    cue->text[0] = '\0';
     while (rb->read_line(file_fd, line, sizeof(line)) > 0)
     {
-        const char *s = line;
-        while (*s == ' ' || *s == '\t')
-            s++;
-        if (!*s)
+        const char *text = line;
+        while (*text == ' ' || *text == '\t')
+            text++;
+        if (!*text)
             break;
-        cue_add(c, line);
+        cue_add(cue, line);
     }
-    c->valid = true;
+    cue->valid = true;
     return true;
 }
 
@@ -241,80 +247,85 @@ static bool start_after(off_t pos, uint32_t *ms)
 
 static void file_seek(uint32_t ms)
 {
-    off_t lo = 0, hi = rb->ffilesize(file_fd);
+    off_t low = 0, high = rb->ffilesize(file_fd);
 
     /* lo: the first cue after it starts no later than ms */
-    while (hi - lo > 2048)
+    while (high - low > 2048)
     {
-        off_t mid = lo + (hi - lo) / 2;
-        uint32_t t;
-        if (start_after(mid, &t) && t <= ms)
-            lo = mid;
+        off_t mid = low + (high - low) / 2;
+        uint32_t start;
+        if (start_after(mid, &start) && start <= ms)
+            low = mid;
         else
-            hi = mid;
+            high = mid;
     }
-    file_to(lo);
-    cur->valid = false;
-    while (file_cue(nxt) && nxt->start <= ms)
+    file_to(low);
+    current->valid = false;
+    while (file_cue(upcoming) && upcoming->start <= ms)
     {
-        struct cue *c = cur;
-        cur = nxt;
-        nxt = c;
+        struct cue *was = current;
+        current = upcoming;
+        upcoming = was;
     }
 }
 
 /* ---- the movie's own tracks ---- */
 
-static bool track_cue(struct cue *c)
+/* The text in a packet's data (len bytes, then a 0), NULL if there is none */
+static char *packet_text(char *data, int32_t len)
+{
+    switch (movie->tracks[text_stream.track].text)
+    {
+    case SC_TX3G:   /* a 16-bit length first */
+        if (len < 2)
+            return NULL;
+        data[MIN(len, 2 + demux_rd16be((uint8_t *)data))] = '\0';
+        return data + 2;
+    case SC_ASS:    /* ReadOrder, Layer, Style, Name, MarginL, MarginR,
+                       MarginV, Effect, Text */
+        for (int i = 0; i < 8 && data; i++)
+        {
+            data = rb->strchr(data, ',');
+            if (data)
+                data++;
+        }
+        return data;
+    default:
+        return data;
+    }
+}
+
+static bool track_cue(struct cue *cue)
 {
     char data[CUE_TEXT];
-    struct packet p;
+    struct packet packet;
 
-    c->valid = false;
-    ts.limit = mov->ops->tell(video) + READ_AHEAD;
-    while (mov->ops->next(mov, &ts, &p))
+    cue->valid = false;
+    text_stream.limit = movie->ops->tell(video) + READ_AHEAD;
+    while (movie->ops->next(movie, &text_stream, &packet))
     {
-        int32_t n = demux_read(&ts, data, MIN(p.size, sizeof(data) - 1));
-        demux_skip(&ts);
-        if (n <= 0)
+        const int32_t len = demux_read(&text_stream, data,
+                                       MIN(packet.size, sizeof(data) - 1));
+        demux_skip(&text_stream);
+        if (len <= 0)
             continue;
-        data[n] = '\0';
-        char *s = data;
-        switch (mov->tracks[ts.track].u.s)
-        {
-        case SC_TX3G:   /* a 16-bit length first */
-            if (n < 2)
-                continue;
-            s[MIN(n, 2 + demux_rd16be((uint8_t *)s))] = '\0';
-            s += 2;
-            break;
-        case SC_ASS:    /* ReadOrder, Layer, Style, Name, MarginL, MarginR,
-                           MarginV, Effect, Text */
-            for (int i = 0; i < 8 && s; i++)
-            {
-                s = rb->strchr(s, ',');
-                if (s)
-                    s++;
-            }
-            if (!s)
-                continue;
-            break;
-        default:
-            break;
-        }
-        c->start = p.ms;
-        c->end = p.ms + (p.dur_ms ? p.dur_ms : CUE_MS);
-        c->text[0] = '\0';
+        data[len] = '\0';
+        char *text = packet_text(data, len);
+        if (!text)
+            continue;
+        cue->start = packet.ms;
+        cue->end = packet.ms + (packet.dur_ms ? packet.dur_ms : CUE_MS);
+        cue->text[0] = '\0';
         /* a line at a time, for the encoding check */
-        for (char *line = s, *e; line; line = e)
+        for (char *line = text, *next; line; line = next)
         {
-            e = rb->strchr(line, '\n');
-            if (e)
-                *e++ = '\0';
+            next = rb->strchr(line, '\n');
+            if (next)
+                *next++ = '\0';
             if (*line && *line != '\r')
-                cue_add(c, line);
+                cue_add(cue, line);
         }
-        c->valid = true;
+        cue->valid = true;
         return true;
     }
     return false;
@@ -325,18 +336,21 @@ static bool track_cue(struct cue *c)
 static bool is_text_file(const char *name)
 {
     const char *dot = rb->strrchr(name, '.');
-    return dot && (!rb->strcasecmp(dot, ".srt") || !rb->strcasecmp(dot, ".vtt"));
+    return dot && (!rb->strcasecmp(dot, ".srt") ||
+                   !rb->strcasecmp(dot, ".vtt"));
 }
 
-void subs_init(struct movie *m, const struct stream *v, const char *path, int fd)
+void subs_init(struct movie *its_movie, const struct stream *video_stream,
+               const char *path, int fd)
 {
-    mov = m;
-    video = v;
+    movie = its_movie;
+    video = video_stream;
     track_fd = fd;
-    sel = -1;
+    selected = -1;
     ntracks = nfiles = 0;
-    for (int i = 0; i < m->ntracks && ntracks < MAX_TRACKS; i++)
-        if (m->tracks[i].type == TRACK_TEXT && m->tracks[i].supported)
+    for (int i = 0; i < movie->ntracks && ntracks < MAX_TRACKS; i++)
+        if (movie->tracks[i].type == TRACK_TEXT &&
+            movie->tracks[i].supported)
             tracks[ntracks++] = i;
 
     /* name.srt, name.en.srt, name.vtt .. */
@@ -344,19 +358,19 @@ void subs_init(struct movie *m, const struct stream *v, const char *path, int fd
     const char *name = slash ? slash + 1 : path;
     const char *dot = rb->strrchr(name, '.');
     base_len = dot ? dot - name : (int)rb->strlen(name);
-    rb->strlcpy(dir, path, MIN((size_t)(name - path) + 1, sizeof(dir)));
-    DIR *d = rb->opendir(*dir ? dir : "/");
-    if (!d)
+    rb->strlcpy(folder, path, MIN((size_t)(name - path) + 1, sizeof(folder)));
+    DIR *entries = rb->opendir(*folder ? folder : "/");
+    if (!entries)
         return;
-    struct dirent *e;
-    while (nfiles < MAX_FILES && (e = rb->readdir(d)))
+    struct dirent *entry;
+    while (nfiles < MAX_FILES && (entry = rb->readdir(entries)))
     {
-        if (!rb->strncasecmp(e->d_name, name, base_len) &&
-            e->d_name[base_len] == '.' && is_text_file(e->d_name) &&
-            rb->strlen(e->d_name) < FILE_NAME_LEN)
-            rb->strlcpy(files[nfiles++], e->d_name, FILE_NAME_LEN);
+        if (!rb->strncasecmp(entry->d_name, name, base_len) &&
+            entry->d_name[base_len] == '.' && is_text_file(entry->d_name) &&
+            rb->strlen(entry->d_name) < FILE_NAME_LEN)
+            rb->strlcpy(files[nfiles++], entry->d_name, FILE_NAME_LEN);
     }
-    rb->closedir(d);
+    rb->closedir(entries);
 }
 
 void subs_close(void)
@@ -364,7 +378,7 @@ void subs_close(void)
     if (file_fd >= 0)
         rb->close(file_fd);
     file_fd = -1;
-    sel = -1;
+    selected = -1;
 }
 
 int subs_count(void)
@@ -372,34 +386,34 @@ int subs_count(void)
     return ntracks + nfiles;
 }
 
-void subs_label(int i, char *buf, size_t size)
+void subs_label(int choice, char *buf, size_t size)
 {
-    if (i < ntracks)
+    if (choice < ntracks)
     {
-        demux_track_label(&mov->tracks[tracks[i]], buf, size);
+        demux_track_label(&movie->tracks[tracks[choice]], buf, size);
         if (!*buf)
-            rb->snprintf(buf, size, "Track %d", i + 1);
+            rb->snprintf(buf, size, "Track %d", choice + 1);
         return;
     }
     /* name.en.srt: "en"; name.srt: "SRT" */
-    const char *f = files[i - ntracks];
-    const char *ext = rb->strrchr(f, '.');
-    int len = ext - (f + base_len + 1);
+    const char *name = files[choice - ntracks];
+    const char *ext = rb->strrchr(name, '.');
+    int len = ext - (name + base_len + 1);
     if (len > 0)
-        rb->snprintf(buf, size, "%.*s", len, f + base_len + 1);
+        rb->snprintf(buf, size, "%.*s", len, name + base_len + 1);
     else
     {
         rb->snprintf(buf, size, "%s", ext + 1);
-        for (char *c = buf; *c; c++)
-            if (*c >= 'a' && *c <= 'z')
-                *c -= 'a' - 'A';
+        for (char *letter = buf; *letter; letter++)
+            if (*letter >= 'a' && *letter <= 'z')
+                *letter -= 'a' - 'A';
     }
 }
 
 int subs_default(void)
 {
     for (int i = 0; i < ntracks; i++)
-        if (mov->tracks[tracks[i]].is_default)
+        if (movie->tracks[tracks[i]].is_default)
             return i;
     /* a file next to the movie, else its first track */
     return nfiles ? ntracks : ntracks ? 0 : -1;
@@ -407,69 +421,71 @@ int subs_default(void)
 
 int subs_selected(void)
 {
-    return sel;
+    return selected;
 }
 
-void subs_select(int i, uint32_t ms)
+void subs_select(int choice, uint32_t ms)
 {
     char path[MAX_PATH];
 
     subs_close();
-    if (i < 0 || i >= subs_count())
+    if (choice < 0 || choice >= subs_count())
         return;
-    if (i < ntracks)
-        demux_stream_init(mov, &ts, track_fd, tracks[i]);
+    if (choice < ntracks)
+        demux_stream_init(movie, &text_stream, track_fd, tracks[choice]);
     else
     {
-        rb->snprintf(path, sizeof(path), "%s%s", dir, files[i - ntracks]);
+        rb->snprintf(path, sizeof(path), "%s%s", folder,
+                     files[choice - ntracks]);
         file_fd = rb->open(path, O_RDONLY);
         if (file_fd < 0)
             return;
     }
-    sel = i;
-    if (i < ntracks)
+    selected = choice;
+    if (choice < ntracks)
     {
         uint32_t at;
-        mov->ops->seek(mov, NULL, NULL, &ts, ms, &at);
+        movie->ops->seek(movie, NULL, NULL, &text_stream, ms, &at);
     }
     subs_seek(ms);
 }
 
 struct stream *subs_stream(void)
 {
-    return sel >= 0 && sel < ntracks ? &ts : NULL;
+    return selected >= 0 && selected < ntracks ? &text_stream : NULL;
 }
 
 void subs_seek(uint32_t ms)
 {
-    cur->valid = nxt->valid = false;
-    if (sel < 0)
+    current->valid = upcoming->valid = false;
+    if (selected < 0)
         return;
-    if (sel >= ntracks)
+    if (selected >= ntracks)
         file_seek(ms);
     else
     {
         /* the cues from about here on */
-        while (track_cue(nxt) && nxt->end <= ms)
+        while (track_cue(upcoming) && upcoming->end <= ms)
             ;
     }
 }
 
 const char *subs_at(uint32_t ms)
 {
-    if (sel < 0)
+    if (selected < 0)
         return NULL;
-    if (!nxt->valid)
-        sel < ntracks ? track_cue(nxt) : file_cue(nxt);
-    while (nxt->valid && nxt->start <= ms)
+    if (!upcoming->valid)
+        selected < ntracks ? track_cue(upcoming) : file_cue(upcoming);
+    while (upcoming->valid && upcoming->start <= ms)
     {
-        struct cue *c = cur;
-        cur = nxt;
-        nxt = c;
-        if (!(sel < ntracks ? track_cue(nxt) : file_cue(nxt)))
-            nxt->valid = false;
+        struct cue *was = current;
+        current = upcoming;
+        upcoming = was;
+        if (!(selected < ntracks ? track_cue(upcoming) : file_cue(upcoming)))
+            upcoming->valid = false;
     }
-    if (cur->valid && ms >= cur->start && ms < cur->end && cur->text[0])
-        return cur->text;
+    if (current->valid && ms >= current->start && ms < current->end &&
+        current->text[0])
+        return current->text;
     return NULL;
 }

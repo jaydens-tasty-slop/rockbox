@@ -12,7 +12,32 @@
 /* !!! DO NOT MODIFY THIS FILE !!! */
 
 /* rockbox frontend sources, from SOURCES.rockbox */
+#if defined(HAVE_MODERN_PLUGINS) && defined(HAVE_TOUCHSCREEN)
+touch/board.c
+touch/drawing.c
+touch/finger.c
+touch/game_menu.c
+touch/game_words.c
+touch/games.c
+touch/icon_bar.c
+touch/lettering.c
+touch/main.c
+touch/memory.c
+touch/palette.c
+touch/screen_board.c
+touch/stack.c
+touch/surface.c
+#else
 rockbox.c
+#ifdef HAVE_MODERN_PLUGINS
+touch/drawing.c
+touch/lettering.c
+touch/memory.c
+touch/speech.c
+touch/stack.c
+touch/surface.c
+#endif
+#endif
 rbwrappers.c
 rbmalloc.c
 lz4tiny.c
@@ -26,18 +51,26 @@ src/draw-poly.c
 src/dsf.c
 src/findloop.c
 src/grid.c
+#ifdef HAVE_LCD_PALETTE /* little RAM, no Loopy: nothing uses these grids */
+dummy/notilings.c
+#else
 src/hat.c
+#endif
 src/latin.c
 src/laydomino.c
 src/loopgen.c
 src/matching.c
 src/midend.c
 src/misc.c
+#ifndef HAVE_LCD_PALETTE
 src/penrose.c
 src/penrose-legacy.c
+#endif
 src/random.c
 src/sort.c
+#ifndef HAVE_LCD_PALETTE
 src/spectre.c
+#endif
 src/tdq.c
 src/tree234.c
 src/version.c

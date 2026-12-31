@@ -316,7 +316,7 @@ struct Level {
 
       uint8_t tile = EMPTY;
 
-      if (y > _heightInTiles) return BRICK;
+      if (y >= _heightInTiles) return BRICK;
 
       if ((x % 2) == 0) {
         tile = (_levelData[((y * _widthInTiles) + x) / 2] >> 4);

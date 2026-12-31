@@ -202,6 +202,9 @@ enum plugin_status plugin_start(const void* parameter)
         action = rb->get_action(CONTEXT_LIST, HZ/10);
         if (rb->gui_synclist_do_button(&list, &action))
             continue;
+#ifdef HAVE_TOUCH_FLING
+        cur_sel = rb->gui_synclist_get_sel_pos(&list);  /* a quick tap's own row */
+#endif
 
         switch (action)
         {

@@ -25,11 +25,25 @@
 #include "xrick/game.h"
 
 #include "plugin.h"
+#include "lib/gamepad_game.h"
+#ifdef HAVE_MISSING_FILES_SCREEN
+#include "lib/text_screen.h"
+#endif
 
 /* Plug-in entry point */
 enum plugin_status plugin_start(const void* parameter)
 {
     char *filename = (char*)parameter;
+#ifdef HAVE_MISSING_FILES_SCREEN
+    /* before sys_init(), which stops the music */
+    if (!filename && !rb->file_exists(ROCKBOX_DIR "/xrick/filelist.dat"))
+    {
+        return text_screen("xrick needs its game files: filelist.dat and all "
+                           "the files that come with it.\n\nCopy them to "
+                           ROCKBOX_DIR "/xrick on the card." MISSING_FILES_END)
+               ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
+    }
+#endif
     bool success = sys_init(1, &filename);
     if (success)
     {

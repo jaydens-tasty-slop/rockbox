@@ -7,9 +7,11 @@ int32_t wave_app(void *p);
 static const char *const help[] = {
     "Guide the wave through the tunnel without touching the walls.",
     "",
-    "Hold UP to climb, release to dive. SELECT also climbs (briefly).",
-    "Hold SELECT to pause; pick a level with UP/DOWN and press UP or SELECT.",
-    "Hold SELECT+UP for half a second to open the Rockbox menu (Quit is here).",
+    "Hold UP to climb, release to dive. "
+    FLIPPER_HELP("SELECT also climbs (briefly).", "A also climbs (briefly)."),
+    FLIPPER_HELP("Hold SELECT to pause; pick a level with UP/DOWN and press UP or SELECT.",
+                 "Press B to pause; pick a level with UP/DOWN and press UP or A."),
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open the Rockbox menu (Quit is here).", ""),
     NULL,
 };
 
@@ -18,7 +20,6 @@ static const char *const credits[] = {
     "By sergo (Sladkisnovraper)",
     "github.com/Sladkisnovraper/Wave-game-for-Flipper-Zero",
     "License: GPL v3.",
-    "Full text: rocks/games/wavegame/LICENSE.txt on the card.",
     NULL,
 };
 

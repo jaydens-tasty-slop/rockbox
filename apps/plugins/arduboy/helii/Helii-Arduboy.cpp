@@ -14,7 +14,7 @@ CaveManager theCave;
 unsigned int g_highScore = 0;
 bool paused = false;
 bool enableSound = true;
-char scoreStr[4];
+char scoreStr[12];
 
 bool pressedA = false;
 bool prevPressedA = false;

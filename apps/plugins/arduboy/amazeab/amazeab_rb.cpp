@@ -15,8 +15,8 @@ static const char *const help[] = {
     "A game of randomly generated mazes in several modes: walk, "
     "collect, escape in the dark.", "",
     "Directions: move.", "",
-    "Select: menu / pause (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: menu / pause (B).", "B: menu / pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

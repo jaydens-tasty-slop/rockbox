@@ -1,0 +1,745 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Thai. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: ROCKCRAFT_WATER
+  desc: a material for a block, title of the choice of materials; so are the 23 after it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Water"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "น้ำ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_STONE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Stone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "หิน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GRASS
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Grass"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "หญ้า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DIRT
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Dirt"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ดิน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_COBBLESTONE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Cobblestone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "หินกรวดใหญ่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_PLANKS
+  desc: a material: wooden boards
+  user: core
+  <source>
+    *: none
+    touchscreen: "Planks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ไม้กระดาน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BRICKS
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bricks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "อิฐ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SLABS
+  desc: a material: slabs of stone
+  user: core
+  <source>
+    *: none
+    touchscreen: "Slabs"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "แผ่นหิน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_WOOD
+  desc: a material: a tree's trunk
+  user: core
+  <source>
+    *: none
+    touchscreen: "Wood"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ไม้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEAVES
+  desc: a material: a tree's
+  user: core
+  <source>
+    *: none
+    touchscreen: "Leaves"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ใบไม้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAND
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Sand"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ทราย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BOOKSHELF
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bookshelf"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ชั้นหนังสือ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TNT
+  desc: a material: the explosive
+  user: core
+  <source>
+    *: none
+    touchscreen: "TNT"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~TNT"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_CRAFTING_TABLE
+  desc: a material: a workbench
+  user: core
+  <source>
+    *: none
+    touchscreen: "Crafting table"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "โต๊ะช่าง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_FURNACE
+  desc: a material: a stove
+  user: core
+  <source>
+    *: none
+    touchscreen: "Furnace"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "เตาหลอม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_JUKEBOX
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Jukebox"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ตู้เพลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SPONGE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Sponge"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ฟองน้ำ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GRAVEL
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Gravel"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "กรวด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_MOSS_STONE
+  desc: a material: stone with moss on it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Moss stone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "หินตะไคร่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_COAL_ORE
+  desc: a material: stone with coal in it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Coal ore"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "แร่ถ่านหิน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_IRON_ORE
+  desc: a material: stone with iron in it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Iron ore"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "แร่เหล็ก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BEDROCK
+  desc: a material: the rock below everything
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bedrock"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "หินฐาน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_IRON
+  desc: a material: a block of iron
+  user: core
+  <source>
+    *: none
+    touchscreen: "Iron"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "เหล็ก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GOLD
+  desc: a material, the last of them
+  user: core
+  <source>
+    *: none
+    touchscreen: "Gold"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ทอง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GENERATING
+  desc: message while a new world is made
+  user: core
+  <source>
+    *: none
+    touchscreen: "Generating..."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "กำลังสร้างโลก..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_REMOVES
+  desc: hint at the top: a second tap takes the block away. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap again: remove"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "แตะอีกครั้ง: เอาออก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_PLACES
+  desc: hint at the top: a second tap puts a block there. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap again: place"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "แตะอีกครั้ง: วาง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DRAG_ROW
+  desc: hint at the top: a drag from the outline lays a row of blocks. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Drag it for a row"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ลากเพื่อวางเป็นแถว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_BLOCK
+  desc: hint at the top. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a block"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "แตะบล็อก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEVEL
+  desc: at the top: how high the outline is, %d from 0 to 15. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Level %d"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ชั้น %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEVEL_UP_DOWN
+  desc: the same while a game controller's up and down keys change the level. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Level %d, up/down"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ชั้น %d, ขึ้น/ลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_NATURAL
+  desc: a kind of new world: with hills and trees
+  user: core
+  <source>
+    *: none
+    touchscreen: "Natural"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ธรรมชาติ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_FLAT
+  desc: a kind of new world: a plain
+  user: core
+  <source>
+    *: none
+    touchscreen: "Flat"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ที่ราบ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DEMO
+  desc: a kind of new world: with some buildings to look at
+  user: core
+  <source>
+    *: none
+    touchscreen: "Demo structures"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "สิ่งปลูกสร้างตัวอย่าง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_WORLD
+  desc: one of the five worlds: %s is its letter, A to E
+  user: core
+  <source>
+    *: none
+    touchscreen: "World %s"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "โลก %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_OPEN_WORLD
+  desc: menu entry and the title of its list
+  user: core
+  <source>
+    *: none
+    touchscreen: "Open world"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "เปิดโลก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_NEW_WORLD
+  desc: menu entry and the title of its list
+  user: core
+  <source>
+    *: none
+    touchscreen: "New world"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "โลกใหม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_RESUME
+  desc: menu entry: play on
+  user: core
+  <source>
+    *: none
+    touchscreen: "Resume"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "เล่นต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_MATERIALS
+  desc: menu entry: choose what to build with
+  user: core
+  <source>
+    *: none
+    touchscreen: "Materials"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "วัสดุ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BLOCK_SIZE
+  desc: menu entry: draws the blocks larger or smaller
+  user: core
+  <source>
+    *: none
+    touchscreen: "Block size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ขนาดบล็อก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DISCARD
+  desc: question before another world is opened
+  user: core
+  <source>
+    *: none
+    touchscreen: "Discard changes?"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ทิ้งการเปลี่ยนแปลงหรือไม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_REPLACE
+  desc: question before a new world takes the place of this one
+  user: core
+  <source>
+    *: none
+    touchscreen: "Replace this world?"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "แทนที่โลกนี้หรือไม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_UNREADABLE
+  desc: message: the saved world can't be read
+  user: core
+  <source>
+    *: none
+    touchscreen: "Save unreadable"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "อ่านโลกที่บันทึกไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAVED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Saved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "บันทึกแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAVE_FAILED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Save failed"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "บันทึกไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_HELP
+  desc: help. '|' starts a paragraph. At most 1400 bytes. What is at the right is at the left where one reads from the right
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a block to aim: the outline shows where the next block goes. Tap the outline, or the lit + button, to place it.|To build a row, start on the outline and drag. Dragging anywhere else moves the view.|The bin button changes to removing: tap a block, then tap it again. Drag from it to clear a row. + changes back.|The arrows move the outline up and down. The block at the right is the material: tap it to choose another.|The curved arrow at the top takes back the last change.|Your world is saved when you leave."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "แตะบล็อกเพื่อเล็ง กรอบจะแสดง ที่ที่บล็อกต่อไปจะวาง แตะกรอบ หรือปุ่ม + ที่สว่าง เพื่อวาง|สร้างเป็นแถว โดยเริ่มที่กรอบแล้วลาก ลากที่อื่นจะเลื่อนมุมมอง|ปุ่มถังขยะเปลี่ยนเป็นโหมดเอาออก: แตะบล็อก แล้วแตะอีกครั้ง ลากจากบล็อกนั้นเพื่อลบทั้งแถว + เปลี่ยนกลับ|ลูกศรเลื่อนกรอบขึ้นลง บล็อกด้านขวาคือวัสดุ: แตะเพื่อเลือกอย่างอื่น|ลูกศรโค้งด้านบน ย้อนการเปลี่ยนแปลงล่าสุด|โลกของคุณจะถูกบันทึกเมื่อออก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

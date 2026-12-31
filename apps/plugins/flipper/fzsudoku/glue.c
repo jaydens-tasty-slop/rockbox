@@ -6,8 +6,9 @@ int fzsudoku_app(void *p);
 static const char *const help[] = {
     "Fill the 9x9 grid so each row, column and 3x3 box holds 1-9.",
     "",
-    "Arrows move the cursor, SELECT changes the digit.",
-    "Hold SELECT+UP for half a second to open the Rockbox menu (Quit is here).",
+    FLIPPER_HELP("Arrows move the cursor, SELECT changes the digit.",
+                 "Arrows move the cursor, A changes the digit."),
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open the Rockbox menu (Quit is here).", ""),
     NULL,
 };
 
@@ -16,7 +17,6 @@ static const char *const credits[] = {
     "Copyright (c) 2023 @profelis",
     "github.com/xMasterX/all-the-plugins (sudoku)",
     "License: MIT.",
-    "Full text: rocks/games/fzsudoku/LICENSE.txt on the card.",
     NULL,
 };
 

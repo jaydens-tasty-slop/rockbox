@@ -50,10 +50,17 @@
 #define FRAMEDROP_TRIGGER 6
 
 void list_draw(struct screen *display, struct gui_synclist *list);
+#ifdef HAVE_LCD_VSCROLL
+bool list_draw_moved(struct screen *display, struct gui_synclist *list,
+                     bool whole);
+#endif
 
 static long last_dirty_tick;
 static struct viewport parent[NB_SCREENS];
 static struct gui_synclist *current_lists;
+#ifdef HAVE_SKIN_RENDER_YIELD
+static enum current_activity current_lists_activity;
+#endif
 
 static bool list_is_dirty(struct gui_synclist *list)
 {
@@ -163,6 +170,9 @@ void gui_synclist_init(struct gui_synclist * gui_list,
     gui_list->callback_draw_item = NULL;
     gui_list->nb_items = 0;
     gui_list->selected_item = 0;
+#ifdef HAVE_PLUGIN_INFO
+    gui_list->divider = 0;
+#endif
     gui_synclist_init_display_settings(gui_list);
 #ifdef HAVE_TOUCHSCREEN
     gui_list->y_pos = 0;
@@ -233,23 +243,72 @@ void gui_synclist_draw(struct gui_synclist *gui_list)
 #ifdef HAVE_TOUCH_FLING
     gui_synclist_coast(gui_list);
 #endif
-    if (list_is_dirty(gui_list))
+    const bool dirty = list_is_dirty(gui_list);
+    if (dirty)
     {
+#ifdef HAVE_TOUCH_GESTURES
+        /* a theme toggled: a screen over this one and gone */
+        struct gui_synclist_view view;
+        gui_synclist_get_view(gui_list, &view);
+#endif
         list_init_viewports(gui_list);
         FOR_NB_SCREENS(i)
             list_init_item_height(gui_list, i);
         gui_synclist_select_item(gui_list, gui_list->selected_item);
+#ifdef HAVE_TOUCH_GESTURES
+        gui_synclist_set_view(gui_list, &view);
+#endif
     }
     FOR_NB_SCREENS(i)
     {
+#ifdef HAVE_LCD_VSCROLL
+        /* moving: the rows that came in, sent (the screen is not dirty) */
+        if (list_draw_moved(&screens[i], gui_list, dirty))
+            continue;
+#endif
         if (!skinlist_draw(&screens[i], gui_list))
             list_draw(&screens[i], gui_list);
         skin_mark_dirty(i);
     }
 #ifdef HAVE_DEVLOG
     dev_list_drawn(gui_list);
+#ifdef HAVE_TOUCH_FLING
+    dev_list_pace(gui_list);
+#endif
 #endif
 }
+
+#ifdef HAVE_TOUCH_GESTURES
+void gui_synclist_get_view(struct gui_synclist *gui_list,
+                           struct gui_synclist_view *view)
+{
+    view->nb_items = gui_list->nb_items;
+    view->selected_item = gui_list->selected_item;
+    view->nb_lines = list_get_nb_lines(gui_list, SCREEN_MAIN);
+    view->line_height = gui_list->line_height[SCREEN_MAIN];
+    view->start_item = gui_list->start_item[SCREEN_MAIN];
+    view->y_pos = gui_list->y_pos;
+    view->scroll_mode = gui_list->scroll_mode;
+}
+
+void gui_synclist_set_view(struct gui_synclist *gui_list,
+                           const struct gui_synclist_view *view)
+{
+    int nb_lines = list_get_nb_lines(gui_list, SCREEN_MAIN);
+    if (view->nb_items != gui_list->nb_items ||
+        view->selected_item != gui_list->selected_item ||
+        view->nb_lines != nb_lines ||
+        view->line_height != gui_list->line_height[SCREEN_MAIN] ||
+        view->start_item > MAX(0, gui_list->nb_items - nb_lines) ||
+        view->selected_item * view->line_height < view->y_pos ||
+        view->selected_item >= view->start_item + nb_lines +
+                (view->y_pos % view->line_height ? 1 : 0))
+        return;
+    gui_list->start_item[SCREEN_MAIN] = view->start_item;
+    gui_list->y_pos = view->y_pos;
+    gui_list->scroll_mode = view->scroll_mode;
+}
+#endif
 
 /* sets up the list so the selection is shown correctly on the screen */
 static void gui_list_put_selection_on_screen(struct gui_synclist * gui_list,
@@ -609,9 +668,25 @@ static void _lists_uiviewport_update_callback(unsigned short id,
     (void)data;
     (void)userdata;
 
+#ifdef HAVE_SKIN_RENDER_YIELD
+    /* Now Playing opens over the list: it draws the whole screen next, and
+     * the new track's codec needs the time a hidden list would take */
+    if (get_current_activity() == ACTIVITY_WPS &&
+        current_lists_activity != ACTIVITY_WPS)
+        return;
+#endif
     if (current_lists)
         gui_synclist_draw(current_lists);
 }
+
+#ifdef HAVE_USB_AFTER_PLUGIN
+/* No redraw for the last list: a system event ended it, which
+ * gui_synclist_do_button() leaves alone, and a plugin's goes with it */
+void list_forget_current(void)
+{
+    current_lists = NULL;
+}
+#endif
 
 bool gui_synclist_do_button(struct gui_synclist * lists, int *actionptr)
 {
@@ -663,6 +738,12 @@ bool gui_synclist_do_button(struct gui_synclist * lists, int *actionptr)
         if (_gui_synclist_selection_hidden(lists) &&
             (action == ACTION_STD_OK || action == ACTION_STD_CONTEXT))
             action = *actionptr = ACTION_REDRAW;
+#endif
+#if defined(HAVE_TOUCH_FLING) && defined(HAVE_TOUCH_GESTURES)
+        /* the pull: the list stays as it is, for the pull let go */
+        if (action == ACTION_TREE_WPS)
+            _gui_synclist_rest(lists);
+        else
 #endif
         /* cancel kinetic if we got a normal button event */
         _gui_synclist_stop_kinetic_scrolling(lists);
@@ -825,6 +906,9 @@ int list_do_action_timeout(struct gui_synclist *lists, int timeout)
 {
     add_event_ex(GUI_EVENT_NEED_UI_UPDATE, true, _lists_uiviewport_update_callback, NULL);
     current_lists = lists;
+#ifdef HAVE_SKIN_RENDER_YIELD
+    current_lists_activity = get_current_activity();
+#endif
     if(lists->scheduled_talk_tick)
     {
         long delay = lists->scheduled_talk_tick -current_tick +1;
@@ -935,7 +1019,7 @@ bool simplelist_show_list(struct simplelist_info *info)
 #ifdef HAVE_TOUCH_FLING
     /* a plugin's runs in its grid mode: the rows are tapped, as a menu's */
     const enum touchscreen_mode old_mode = touchscreen_get_mode();
-    touchscreen_set_mode(global_settings.touch_mode);
+    touchscreen_set_list_mode(global_settings.touch_mode);
 #endif
 
     gui_synclist_init(&lists, getname,  info->callback_data,

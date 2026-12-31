@@ -21,6 +21,15 @@
  ****************************************************************************/
 #include "plugin.h"
 #include "lib/configfile.h"
+
+/* Touch players with the plugin UI library have a front of their own, at the
+ * end */
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define NATIVE_TOUCH
+#include "lib/ui/ui.h"
+#include "plugintexts/mazezam.h"
+#include "plugintexts/mazezam_english.h"
+#else
 #include "lib/helper.h"
 #include "lib/playback_control.h"
 
@@ -59,7 +68,7 @@ const struct button_mapping *plugin_contexts[]
 = { pla_main_ctx };
 #endif
 
-#if defined(HAVE_BLUETOOTH_HID) && defined(__PLUGINLIB_ACTIONS_H__)
+#if defined(HAVE_PAD_BUTTONS) && defined(__PLUGINLIB_ACTIONS_H__)
 /* B and Options: in-game menu, PS: quit */
 #define MAZEZAM_PAD_QUIT LAST_PLUGINLIB_ACTION
 static const struct button_mapping pad_ctx[] = {
@@ -70,6 +79,8 @@ static const struct button_mapping pad_ctx[] = {
 };
 static const struct button_mapping *pad_contexts[] = { pad_ctx, pla_main_ctx };
 #endif
+
+#endif /* !NATIVE_TOUCH */
 
 /* All the text is here */
 #define MAZEZAM_TEXT_GAME_OVER       "Game Over"
@@ -99,17 +110,23 @@ static const struct button_mapping *pad_contexts[] = { pad_ctx, pla_main_ctx };
 #define MAZEZAM_PLAYER_COLOR       LCD_RGBPACK(255,255,255) /* White     */
 #define MAZEZAM_GATE_COLOR         LCD_RGBPACK(100,100,100) /* Dark gray */
 
+#ifdef NATIVE_TOUCH
+#define CHUNK_COLOR(r, g, b)       ((r) << 16 | (g) << 8 | (b))
+#else
+#define CHUNK_COLOR(r, g, b)       LCD_RGBPACK(r, g, b)
+#endif
+
 /* the rows are coloured sequentially */
 #define MAZEZAM_NUM_CHUNK_COLORS   8
 static const unsigned chunk_colors[MAZEZAM_NUM_CHUNK_COLORS] = {
-    LCD_RGBPACK(255,192, 32), /* Orange      */
-    LCD_RGBPACK(255,  0,  0), /* Red         */
-    LCD_RGBPACK(  0,255,  0), /* Green       */
-    LCD_RGBPACK(  0,255,255), /* Cyan        */
-    LCD_RGBPACK(255,175,175), /* Pink        */
-    LCD_RGBPACK(255,255,  0), /* Yellow      */
-    LCD_RGBPACK(  0,  0,255), /* Blue        */
-    LCD_RGBPACK(255,  0,255), /* Magenta     */
+    CHUNK_COLOR(255,192, 32), /* Orange      */
+    CHUNK_COLOR(255,  0,  0), /* Red         */
+    CHUNK_COLOR(  0,255,  0), /* Green       */
+    CHUNK_COLOR(  0,255,255), /* Cyan        */
+    CHUNK_COLOR(255,175,175), /* Pink        */
+    CHUNK_COLOR(255,255,  0), /* Yellow      */
+    CHUNK_COLOR(  0,  0,255), /* Blue        */
+    CHUNK_COLOR(255,  0,255), /* Magenta     */
 };
 
 #elif LCD_DEPTH > 1
@@ -207,6 +224,7 @@ struct level_info {
   struct chunk_data cd;
 };
 
+#ifndef NATIVE_TOUCH
 /* The state variable used to hold the state of the plugin */
 static enum {
     STATE_QUIT,          /* The player wants to quit */
@@ -230,6 +248,7 @@ static enum {
 
     STATE_IN_LEVEL,
 } state;
+#endif
 
 /* The various constants needed for configuration files.
  * See apps/plugins/lib/configfile.*
@@ -246,6 +265,8 @@ static enum {
 struct resume_data {
   int level; /* level at which to restart the game */
 };
+
+#ifndef NATIVE_TOUCH
 
 #if LCD_DEPTH > 1
 /* Store the display settings so they are reintroduced during menus */
@@ -301,6 +322,8 @@ static void plugin_lcd_settings(void) {
 #endif
 }
 
+#endif /* !NATIVE_TOUCH */
+
 /*****************************************************************************
 * Parse the level data from the level_data structure. This could be
 * replaced by a file read. Returns true if the level parsed correctly.
@@ -343,6 +366,61 @@ static bool parse_level(short level, struct level_info* li)
     return true;
 }
 
+/*****************************************************************************
+* Is there a chunk at x in row y?
+******************************************************************************/
+static bool chunk_at(const struct level_info *li, const short *shift,
+                     int x, int y)
+{
+    for (int i = 0; i < li->cd.l_num[y]; i++) {
+        int left = shift[y] + li->cd.c_inset[y][i];
+        if (x >= left && x < left + li->cd.c_width[y][i])
+            return true;
+    }
+    return false;
+}
+
+/*****************************************************************************
+* Move the player by one square, pushing the row's chunks to the left or right
+* if they are in the way and have room. Returns false if the player can't.
+******************************************************************************/
+static bool move_player(const struct level_info *li, short *shift,
+                        short *x, short *y, int dx, int dy)
+{
+    const struct chunk_data *cd = &li->cd;
+    int last = cd->l_num[*y] - 1;
+
+    if (dy != 0) {
+        if (*x < 0 || *x >= li->width || *y + dy < 0 ||
+            *y + dy >= li->height || chunk_at(li, shift, *x, *y + dy))
+            return false;
+    }
+    else if (dx < 0) {
+        if (*x <= 0)
+            return false;
+        if (chunk_at(li, shift, *x - 1, *y)) {
+            if (shift[*y] + cd->c_inset[*y][0] <= 0)
+                return false;
+            shift[*y] -= 1;
+        }
+    }
+    else if (*x < li->width - 1) {
+        if (chunk_at(li, shift, *x + 1, *y)) {
+            if (shift[*y] + cd->c_inset[*y][last] + cd->c_width[*y][last]
+                >= li->width)
+                return false;
+            shift[*y] += 1;
+        }
+    }
+    else if (*x == li->width || *y != li->exit)
+        return false;
+
+    *x += dx;
+    *y += dy;
+    return true;
+}
+
+#ifndef NATIVE_TOUCH
 /*****************************************************************************
 * Draw the walls of a level
 ******************************************************************************/
@@ -561,15 +639,13 @@ static void welldone_screen(void)
 ******************************************************************************/
 static void level_loop(struct level_info* li, short* shift, short *x, short *y)
 {
-    int i;
     int button;
-    bool blocked; /* is there a chunk in the way of the player? */
 
     while (state >= STATE_IN_LEVEL) {
         draw_level(li, shift, *x, *y);
         rb->lcd_update();
 #ifdef __PLUGINLIB_ACTIONS_H__
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         button = pluginlib_getaction(TIMEOUT_BLOCK, pad_contexts,
                 ARRAYLEN(pad_contexts));
 #else
@@ -579,72 +655,36 @@ static void level_loop(struct level_info* li, short* shift, short *x, short *y)
 #else
         button = rb->button_get(true);
 #endif
-        blocked = false;
 
         switch (button) {
             case MAZEZAM_UP:
             case MAZEZAM_UP_REPEAT:
-                if ((*y > 0) && (*x >= 0) && (*x < li->width)) {
-                    for (i = 0; i < li->cd.l_num[*y-1]; i++)
-                        blocked = blocked ||
-                                  ((*x>=shift[*y-1]+li->cd.c_inset[*y-1][i]) &&
-                                   (*x<shift[*y-1]+li->cd.c_inset[*y-1][i]+
-                                                   li->cd.c_width[*y-1][i]));
-                    if (!blocked) *y -= 1;
-                }
+                move_player(li, shift, x, y, 0, -1);
                 break;
 
             case MAZEZAM_DOWN:
             case MAZEZAM_DOWN_REPEAT:
-                if ((*y < li->height-1) && (*x >= 0) && (*x < li->width)) {
-                    for (i = 0; i < li->cd.l_num[*y+1]; i++)
-                        blocked = blocked ||
-                                  ((*x>=shift[*y+1]+li->cd.c_inset[*y+1][i]) &&
-                                   (*x<shift[*y+1]+li->cd.c_inset[*y+1][i]+
-                                                   li->cd.c_width[*y+1][i]));
-                    if (!blocked) *y += 1;
-                }
+                move_player(li, shift, x, y, 0, 1);
                 break;
 
             case MAZEZAM_LEFT:
             case MAZEZAM_LEFT_REPEAT:
-                if (*x > 0) {
-                    for (i = 0; i < li->cd.l_num[*y]; i++)
-                        blocked = blocked ||
-                                  (*x == shift[*y]+li->cd.c_inset[*y][i]+
-                                                   li->cd.c_width[*y][i]);
-                    if (!blocked) *x -= 1;
-                    else if (shift[*y] + li->cd.c_inset[*y][0] > 0) {
-                        *x -= 1;
-                        shift[*y] -= 1;
-                    }
-                }
+                move_player(li, shift, x, y, -1, 0);
                 break;
 
             case MAZEZAM_RIGHT:
             case MAZEZAM_RIGHT_REPEAT:
-                if (*x < li->width-1) {
-                    for (i = 0; i < li->cd.l_num[*y]; i++)
-                        blocked = blocked ||
-                                    (*x+1 == shift[*y]+li->cd.c_inset[*y][i]);
-                    if (!blocked) *x += 1;
-                    else if (shift[*y]
-                              + li->cd.c_inset[*y][li->cd.l_num[*y]-1]
-                              + li->cd.c_width[*y][li->cd.l_num[*y]-1]
-                                 < li->width) {
-                        *x += 1;
-                        shift[*y] += 1;
-                    }
-                }
-                else if (*x == li->width) state = STATE_COMPLETED;
-                else if (*y == li->exit) *x += 1;
+                if (*x == li->width)
+                    state = STATE_COMPLETED;
+                else
+                    move_player(li, shift, x, y, 1, 0);
                 break;
 
             case MAZEZAM_MENU:
                 state = STATE_GAME_MENU;
                 break;
 
-#if defined(HAVE_BLUETOOTH_HID) && defined(__PLUGINLIB_ACTIONS_H__)
+#if defined(HAVE_PAD_BUTTONS) && defined(__PLUGINLIB_ACTIONS_H__)
             case MAZEZAM_PAD_QUIT:
                 state = STATE_QUIT;
                 break;
@@ -697,6 +737,8 @@ static void in_game_menu(void)
     }
 }
 
+#endif /* !NATIVE_TOUCH */
+
 /*****************************************************************************
 * Is the level a checkpoint
 ******************************************************************************/
@@ -710,6 +752,7 @@ static bool at_checkpoint(int level)
     }
 }
 
+#ifndef NATIVE_TOUCH
 /*****************************************************************************
 * Set up and play a level
 * new_level should be true if this is the first time we've encountered
@@ -771,6 +814,8 @@ static void play_level(short level, short lives, bool new_level)
     restore_lcd_settings();
 }
 
+#endif /* !NATIVE_TOUCH */
+
 /*****************************************************************************
 * Update the resume data based on the level reached
 ******************************************************************************/
@@ -780,6 +825,7 @@ static void update_resume_data(struct resume_data *r, int level)
         r->level = level;
 }
 
+#ifndef NATIVE_TOUCH
 /*****************************************************************************
 * The loop which manages a full game of MazezaM.
 ******************************************************************************/
@@ -839,6 +885,8 @@ static void game_loop(struct resume_data *r)
     }
 }
 
+#endif /* !NATIVE_TOUCH */
+
 /*****************************************************************************
 * Load the resume data from the config file. The data is
 * stored in both r and old.
@@ -878,6 +926,7 @@ static void resume_save_data (struct resume_data *r, struct resume_data *old)
                           MAZEZAM_CONFIG_NUM_ITEMS, MAZEZAM_CONFIG_MINVERSION);
 }
 
+#ifndef NATIVE_TOUCH
 /*****************************************************************************
 * Manages the main menu
 ******************************************************************************/
@@ -975,3 +1024,586 @@ enum plugin_status plugin_start(const void* parameter)
 
     return plugin_state;
 }
+
+#else /* NATIVE_TOUCH */
+
+enum { ID_RETRY = 1 };
+
+enum {
+    WALK_HZ = 14,                       /* squares a second */
+    SIDE_WIDTH = 48,                    /* at least: "Retry" has to fit */
+    SIDE_GAP = 6,                       /* between the buttons and the board */
+    SWIPE = 14,                         /* pixels */
+    REPEAT_DELAY = 2 * HZ / 5,          /* a finger held after a swipe */
+};
+
+#define WALL_COLOR  0x5C7185
+
+struct place { short x, y; };           /* in the level: along a row, row */
+struct direction { int x, y; };
+
+static struct level_info li;
+static short shift[MAZEZAM_MAX_LINES];
+static struct place player;
+static struct place walk_to;            /* while the walk's ticks are on */
+static int current_level, lives;
+static enum { PLAYING, GAME_OVER, WELL_DONE } phase;
+static struct resume_data checkpoint, saved_checkpoint;
+
+/* A swipe is a step; held, it goes on */
+static struct {
+    int x, y;                           /* where the finger last turned */
+    bool active;
+    struct direction direction;         /* 0, 0: not yet */
+    long repeat_tick;
+} drag;
+
+/* ---- the layout ---- */
+
+struct layout {
+    struct rect side, board;
+    int tile;
+    bool on_side;                       /* the level's rows are columns */
+};
+
+/* With a square at both ends for the way in and the way out */
+static int tile_size(struct rect area, int columns, int rows)
+{
+    return MIN(area.w / columns, area.h / rows);
+}
+
+/* Most levels are wide and the screen is tall: those stand on their side.
+ * The buttons are beside the board, so that it can have the full height, and
+ * at the left in every language: a finger on the board stays clear of the
+ * edge that goes back. */
+static struct layout make_layout(void)
+{
+    struct rect area = ui_screen_area();
+    struct layout layout;
+    bool mirrored = ui_mirror_pause();
+
+    rect_cut_top(&area, 4);
+    area.w = LCD_WIDTH - 4 - area.x;
+    layout.side = rect_cut_left(&area, MAX(ui_metrics.target + 4,
+                                          SIDE_WIDTH));
+    rect_cut_left(&area, SIDE_GAP);
+    ui_mirror_resume(mirrored);
+
+    int upright = tile_size(area, li.width + 2, li.height);
+    int turned = tile_size(area, li.height, li.width + 2);
+    layout.on_side = turned >= upright;
+    layout.tile = MAX(turned, upright);
+    layout.board = area;
+    return layout;
+}
+
+/* The squares of the level from `from` to `to` */
+static struct rect squares(const struct layout *layout, struct place from,
+                           struct place to)
+{
+    int columns = layout->on_side ? li.height : li.width + 2;
+    int rows = layout->on_side ? li.width + 2 : li.height;
+    struct rect level = rect_centered(layout->board, columns * layout->tile,
+                                      rows * layout->tile);
+    int along = from.x + 1, across = from.y;
+    int length = to.x - from.x + 1, width = to.y - from.y + 1;
+
+    if (layout->on_side)
+        return (struct rect){ level.x + across * layout->tile,
+                              level.y + along * layout->tile,
+                              width * layout->tile, length * layout->tile };
+    return (struct rect){ level.x + along * layout->tile,
+                          level.y + across * layout->tile,
+                          length * layout->tile, width * layout->tile };
+}
+
+static struct rect square(const struct layout *layout, struct place place)
+{
+    return squares(layout, place, place);
+}
+
+/* A direction on the screen as one in the level, and back */
+static struct direction turned(const struct layout *layout,
+                               struct direction direction)
+{
+    if (layout->on_side)
+        return (struct direction){ direction.y, direction.x };
+    return direction;
+}
+
+/* ---- drawing ---- */
+
+static void draw_man(struct rect r)
+{
+    static const struct ui_stroke body[] = {
+        { 50, 38, 50, 62 }, { 50, 44, 24, 54 }, { 50, 44, 76, 54 },
+        { 50, 62, 32, 90 }, { 50, 62, 68, 90 },
+    };
+
+    ui_strokes(r, body, ARRAYLEN(body), MAX(r.w / 7, 2), ui_colors.text);
+    ui_circle(rect_mid_x(r), r.y + r.h / 5, MAX(r.w / 6, 2),
+              ui_colors.accent);
+}
+
+static void draw_gate(struct rect r)
+{
+    for (int i = 0; i < 3; i++) {
+        struct rect bar = rect_column(r, i, 3, r.w / 5);
+        ui_fill_round(bar, 2, WALL_COLOR);
+    }
+}
+
+#ifdef HAVE_LCD_PALETTE
+/* All eight don't fit beside the rest of the screen: orange, red, green, cyan
+ * and magenta */
+static const unsigned char row_colors[] = { 0, 1, 2, 3, 7 };
+#else
+static const unsigned char row_colors[] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+#endif
+
+static ui_color row_color(int y)
+{
+    int color = row_colors[(y + li.width) % ARRAYLEN(row_colors)];
+
+    return ui_mix(chunk_colors[color], 0x707070, 25);
+}
+
+/* For players with few colours at a time: those of this level */
+static void share_colors(void)
+{
+    ui_color colors[1 + ARRAYLEN(row_colors)] = { WALL_COLOR };
+    int rows = MIN(li.height, (int)ARRAYLEN(row_colors));
+
+    for (int y = 0; y < rows; y++)
+        colors[1 + y] = row_color(y);
+    ui_use_colors(colors, 1 + rows);
+}
+
+static void draw_row(const struct layout *layout, int y)
+{
+    ui_color color = row_color(y);
+
+    for (int i = 0; i < li.cd.l_num[y]; i++) {
+        int left = shift[y] + li.cd.c_inset[y][i];
+        int right = left + li.cd.c_width[y][i] - 1;
+        struct rect r = squares(layout, (struct place){ left, y },
+                                (struct place){ right, y });
+        ui_fill_round(rect_inset(r, 1, 1), layout->tile / 4, color);
+    }
+}
+
+/* Lines between the rows: chunks slide along them */
+static void draw_grooves(const struct layout *layout)
+{
+    for (int y = 1; y < li.height; y++) {
+        struct rect r = squares(layout, (struct place){ 0, y },
+                                (struct place){ li.width - 1, y });
+        if (layout->on_side)
+            r.w = 1;
+        else
+            r.h = 1;
+        ui_fill(r, ui_colors.outline);
+    }
+}
+
+/* The way out points on */
+static void draw_exit(const struct layout *layout)
+{
+    struct rect r = square(layout, (struct place){ li.width, li.exit });
+
+    ui_fill(r, ui_colors.surface);
+    bool mirrored = ui_mirror_pause();
+    ui_icon(rect_inset(r, r.w / 8, r.w / 8),
+            layout->on_side ? UI_ICON_DOWN : UI_ICON_FORWARD,
+            ui_colors.positive);
+    ui_mirror_resume(mirrored);
+}
+
+static void draw_board(const struct layout *layout)
+{
+    struct rect entrance = square(layout, (struct place){ -1, li.entrance });
+
+    ui_fill_round(layout->board, 6, WALL_COLOR);
+    ui_fill(squares(layout, (struct place){ 0, 0 },
+                    (struct place){ li.width - 1, li.height - 1 }),
+            ui_colors.surface);
+    draw_grooves(layout);
+    ui_fill(entrance, ui_colors.surface);
+    if (player.x >= 0)
+        draw_gate(entrance);
+    draw_exit(layout);
+    for (int y = 0; y < li.height; y++)
+        draw_row(layout, y);
+    draw_man(rect_inset(square(layout, player), 1, 1));
+}
+
+/* A label over a number */
+static void draw_count(struct rect r, const char *label, int count)
+{
+    char digits[4];
+
+    rb->snprintf(digits, sizeof(digits), "%d", count);
+    ui_text(rect_cut_top(&r, MIN(ui_metrics.text, r.h / 2)), label,
+            ui_colors.text_dim, UI_CENTER);
+    ui_digits(rect_centered(r, r.w, r.h - 4), digits, ui_colors.text,
+              UI_CENTER);
+}
+
+static void draw_side(struct rect side)
+{
+    enum { PARTS = 6 };
+    struct rect part[PARTS];
+
+    for (int i = 0; i < PARTS; i++)
+        part[i] = rect_row(side, i, PARTS, ui_metrics.gap);
+    ui_icon_button(part[0], UI_ICON_BACK, UI_SECONDARY, UI_ID_BACK);
+    ui_icon_button(part[1], UI_ICON_MORE, UI_SECONDARY, UI_ID_MENU);
+    draw_count(part[2], ui_tr(MAZEZAM_LABEL_LEVEL), current_level + 1);
+    draw_count(part[3], ui_tr(MAZEZAM_LABEL_LIVES), lives);
+    if (phase == PLAYING)
+        ui_button(part[5], ui_tr(MAZEZAM_RETRY), UI_SECONDARY, ID_RETRY);
+}
+
+static void game_draw(void)
+{
+    struct layout layout = make_layout();
+
+    draw_side(layout.side);
+    if (phase == PLAYING)
+        draw_board(&layout);
+    else if (phase == GAME_OVER)
+        ui_message(layout.board, UI_ICON_CLOSE, ui_tr(MAZEZAM_GAME_OVER),
+                   ui_tr(checkpoint.level ? MAZEZAM_FROM_CHECKPOINT
+                                          : MAZEZAM_PLAY_AGAIN));
+    else
+        ui_message(layout.board, UI_ICON_CHECK, ui_tr(MAZEZAM_ESCAPED),
+                   ui_tr(MAZEZAM_LAST_LEVEL));
+}
+
+/* ---- levels ---- */
+
+static void start_level(int level)
+{
+    current_level = level;
+    parse_level(level, &li);
+    share_colors();
+    memset(shift, 0, sizeof(shift));
+    player = (struct place){ -1, li.entrance };
+    ui_set_tick_rate(0);
+    ui_redraw();
+}
+
+static void start_game(int level)
+{
+    lives = MAZEZAM_START_LIVES;
+    phase = PLAYING;
+    start_level(level);
+}
+
+static void level_completed(void)
+{
+    int level = current_level + 1;
+
+    if (level == MAZEZAM_NUM_LEVELS) {
+        checkpoint.level = 0;
+        phase = WELL_DONE;
+        ui_set_tick_rate(0);
+        ui_redraw();
+        return;
+    }
+    if (at_checkpoint(level))
+        ui_toast(ui_tr(MAZEZAM_CHECKPOINT));
+    update_resume_data(&checkpoint, level);
+    start_level(level);
+}
+
+static void retry(void)
+{
+    if (!ui_confirm(ui_tr(MAZEZAM_RETRY_LEVEL)))
+        return;
+    lives--;
+    if (lives == 0) {
+        phase = GAME_OVER;
+        ui_set_tick_rate(0);
+    } else
+        start_level(current_level);
+}
+
+/* ---- moving ---- */
+
+/* false: the player can't go that way */
+static bool step(struct direction direction)
+{
+    struct layout layout = make_layout();
+    struct place before = player;
+    int row_before = shift[player.y];
+
+    if (!move_player(&li, shift, &player.x, &player.y, direction.x,
+                     direction.y))
+        return false;
+    if (player.x == li.width) {         /* out */
+        level_completed();
+        return true;
+    }
+    ui_redraw_rect(square(&layout, before));
+    ui_redraw_rect(square(&layout, player));
+    if (shift[player.y] != row_before && direction.x)
+        ui_redraw_rect(squares(&layout, (struct place){ 0, player.y },
+                               (struct place){ li.width - 1, player.y }));
+    return true;
+}
+
+/* Squares the player can be in, the way out included */
+static bool is_free(struct place place)
+{
+    if (place.x == li.width)
+        return place.y == li.exit;
+    return place.x >= 0 && place.x < li.width && place.y >= 0 &&
+           place.y < li.height && !chunk_at(&li, shift, place.x, place.y);
+}
+
+static const struct direction directions[] = {
+    { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 }
+};
+
+static struct place neighbour(struct place place, struct direction direction)
+{
+    return (struct place){ place.x + direction.x, place.y + direction.y };
+}
+
+/* The first step of a shortest way to a square without pushing; 0, 0 if
+ * there is none, or nothing to walk */
+static struct direction way_to(struct place target)
+{
+    static struct place queue[MAZEZAM_MAX_LINES * 17];
+    static bool seen[MAZEZAM_MAX_LINES][17];
+    int count = 0;
+
+    memset(seen, 0, sizeof(seen));
+    if (!is_free(target))
+        return (struct direction){ 0, 0 };
+    queue[count++] = target;
+    seen[target.y][target.x] = true;
+    for (int i = 0; i < count; i++)     /* from the target to the player */
+        for (int d = 0; d < (int)ARRAYLEN(directions); d++) {
+            struct place next = neighbour(queue[i], directions[d]);
+
+            if (next.x == player.x && next.y == player.y)
+                return (struct direction){ -directions[d].x,
+                                           -directions[d].y };
+            if (!is_free(next) || seen[next.y][next.x])
+                continue;
+            seen[next.y][next.x] = true;
+            queue[count++] = next;
+        }
+    return (struct direction){ 0, 0 };
+}
+
+static bool start_walk(struct place target)
+{
+    struct direction direction = way_to(target);
+
+    if (target.x == player.x && target.y == player.y)
+        return false;
+    if (!direction.x && !direction.y)
+        return false;
+    walk_to = target;
+    ui_set_tick_rate(WALK_HZ);
+    return true;
+}
+
+/* Only during a walk, or while a finger is held after a swipe */
+static void game_tick(void)
+{
+    int level = current_level;
+    struct direction direction = way_to(walk_to);
+
+    if (drag.direction.x || drag.direction.y) {
+        if (TIME_BEFORE(*rb->current_tick, drag.repeat_tick))
+            return;
+        if (!step(drag.direction) || current_level != level)
+            ui_set_tick_rate(0);
+        return;
+    }
+
+    if ((!direction.x && !direction.y) || !step(direction) ||
+        current_level != level ||
+        (player.x == walk_to.x && player.y == walk_to.y))
+        ui_set_tick_rate(0);
+}
+
+static struct place place_at(const struct layout *layout, int x, int y)
+{
+    struct rect corner = square(layout, (struct place){ -1, 0 });
+    /* whole squares, also above and to the left */
+    int column = (x - corner.x + 100 * layout->tile) / layout->tile - 100;
+    int row = (y - corner.y + 100 * layout->tile) / layout->tile - 100;
+
+    if (layout->on_side)
+        return (struct place){ row - 1, column };
+    return (struct place){ column - 1, row };
+}
+
+/* Walk to the square. If there is no way, a square in the player's own row
+ * is a step or a push towards it, and elsewhere a finger may have missed by
+ * one. */
+static void tap(int x, int y)
+{
+    struct layout layout = make_layout();
+    struct place place = place_at(&layout, x, y);
+
+    if (start_walk(place))
+        return;
+    if (place.y == player.y && place.x != player.x) {
+        step((struct direction){ place.x > player.x ? 1 : -1, 0 });
+        return;
+    }
+    for (int d = 0; d < (int)ARRAYLEN(directions); d++)
+        if (start_walk(neighbour(place, directions[d])))
+            return;
+}
+
+static void drag_to(int x, int y)
+{
+    struct layout layout = make_layout();
+    int dx = x - drag.x, dy = y - drag.y;
+    int level = current_level;
+    struct direction direction = { 0, 0 };
+
+    if (!drag.active || MAX(abs(dx), abs(dy)) < SWIPE)
+        return;
+    if (abs(dx) > abs(dy))
+        direction.x = dx > 0 ? 1 : -1;
+    else
+        direction.y = dy > 0 ? 1 : -1;
+    direction = turned(&layout, direction);
+    drag.x = x;
+    drag.y = y;
+    if (direction.x == drag.direction.x && direction.y == drag.direction.y)
+        return;                         /* further the same way */
+
+    drag.direction = direction;
+    drag.repeat_tick = *rb->current_tick + REPEAT_DELAY;
+    ui_set_tick_rate(WALK_HZ);
+    step(direction);
+    if (current_level != level || phase != PLAYING)
+        drag.active = false;            /* the finger lifts before the next */
+}
+
+static void drag_begin(const struct ui_event *event)
+{
+    drag.active = !event->target && phase == PLAYING;
+    drag.direction = (struct direction){ 0, 0 };
+    drag.x = event->x;
+    drag.y = event->y;
+}
+
+static void drag_end(void)
+{
+    if (drag.direction.x || drag.direction.y)
+        ui_set_tick_rate(0);
+    drag.direction = (struct direction){ 0, 0 };
+}
+
+/* ---- the screen ---- */
+
+static void open_menu(void)
+{
+    const char *const entries[] = {
+        ui_tr(MAZEZAM_START_NEW_GAME), ui_tr(MAZEZAM_CONTINUE),
+    };
+    const struct ui_app_menu menu = {
+        .title = MAZEZAM_TEXT_MAZEZAM_MENU, .entries = entries,
+        .count = checkpoint.level ? 2 : 1,
+        .help = ui_tr(MAZEZAM_HELP), .about = ui_tr(MAZEZAM_ABOUT),
+    };
+
+    switch (ui_app_menu(&menu)) {
+    case 0:
+        checkpoint.level = 0;
+        start_game(0);
+        break;
+    case 1:
+        start_game(checkpoint.level);
+        break;
+    }
+}
+
+static bool key(enum ui_event_type type)
+{
+    static const struct direction ways[] = {
+        [UI_KEY_UP - UI_KEY_UP] = { 0, -1 },
+        [UI_KEY_DOWN - UI_KEY_UP] = { 0, 1 },
+        [UI_KEY_LEFT - UI_KEY_UP] = { -1, 0 },
+        [UI_KEY_RIGHT - UI_KEY_UP] = { 1, 0 },
+    };
+    struct layout layout = make_layout();
+
+    if (phase == PLAYING)
+        step(turned(&layout, ways[type - UI_KEY_UP]));
+    return true;
+}
+
+static bool game_event(const struct ui_event *event)
+{
+    switch (event->type) {
+    case UI_TOUCH_DOWN:
+        drag_begin(event);
+        return false;
+    case UI_TOUCH_DRAG:
+        drag_to(event->x, event->y);
+        return false;                   /* step() says what to draw */
+    case UI_TOUCH_UP:
+        drag_end();
+        return false;
+    case UI_TOUCH_TAP:
+        if (phase == PLAYING)
+            tap(event->x, event->y);
+        else
+            start_game(checkpoint.level);
+        return false;
+    case UI_ACTIVATE:
+        retry();
+        return true;
+    case UI_KEY_MENU:
+        open_menu();
+        return true;
+    /* a game controller */
+    case UI_KEY_UP:
+    case UI_KEY_DOWN:
+    case UI_KEY_LEFT:
+    case UI_KEY_RIGHT:
+        return key(event->type);
+    default:
+        return false;
+    }
+}
+
+static void save_checkpoint(enum plugin_status status)
+{
+    (void)status;
+    resume_save_data(&checkpoint, &saved_checkpoint);
+}
+
+static const struct ui_screen game_screen = {
+    .name = "game", .enter = share_colors, .draw = game_draw, .event = game_event,
+    .tick = game_tick, .keep_awake = true,
+};
+
+enum plugin_status plugin_start(const void *parameter)
+{
+    static const struct ui_app mazezam = {
+        .name = "mazezam", .first = &game_screen, .leave = save_checkpoint,
+        .texts = &mazezam_texts,
+    };
+
+    (void)parameter;
+    resume_load_data(&checkpoint, &saved_checkpoint);
+    current_level = checkpoint.level;
+    lives = MAZEZAM_START_LIVES;
+    parse_level(current_level, &li);
+    player = (struct place){ -1, li.entrance };
+    return ui_run(&mazezam);
+}
+
+#endif /* NATIVE_TOUCH */

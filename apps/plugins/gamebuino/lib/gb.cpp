@@ -89,6 +89,13 @@ void Image::setFrame(uint16_t f)
     counter = 0;
 }
 
+uint8_t Image::getPixelIndex(int16_t x, int16_t y)
+{
+    setup();
+    uint8_t b = pixels[frame * frameBytes + y * ((w + 1) / 2) + x / 2];
+    return x & 1 ? b & 15 : b >> 4;
+}
+
 /* ---- Display -------------------------------------------------------- */
 
 static void gmvClose();
@@ -270,6 +277,13 @@ void Display::fillRect(int16_t x, int16_t y, int16_t rw, int16_t rh)
     }
 }
 
+void Display::fillRoundRect(int16_t x, int16_t y, int16_t rw, int16_t rh, int16_t r)
+{
+    int c = r > 0 ? r : 0;
+    fillRect(x + c, y, rw - 2 * c, rh);
+    fillRect(x, y + c, rw, rh - 2 * c);
+}
+
 void Display::drawCircle(int16_t cx0, int16_t cy0, int16_t r)
 {
     int x = r, y = 0, err = 1 - r;
@@ -367,6 +381,19 @@ void Display::blit(int16_t x, int16_t y, int16_t dw, int16_t dh, Image &img,
         if (srow < 0 || srow >= img.h)
             continue;
         const uint8_t *row = frame + (uint32_t)srow * stride * (img.mode == ColorMode::rgb565 ? 2 : 1);
+        if (exact && !flipx && rgbOut && img.mode != ColorMode::rgb565) {
+            /* most of what most games draw */
+            uint16_t *out = (uint16_t *)fb + (y + j) * w + x;
+            int end = imin(i1, img.w - sx);
+            for (int i = imax(i0, -sx); i < end; i++) {
+                int scol = i + sx;
+                uint8_t b = row[scol >> 1];
+                int v = scol & 1 ? b & 15 : b >> 4;
+                if (v != tr)
+                    out[i] = pal[v];
+            }
+            continue;
+        }
         for (int i = i0; i < i1; i++) {
             int scol = exact ? i : i * sw / adw;
             if (flipx)
@@ -911,6 +938,8 @@ void Sound::stop(int8_t id)
         gb_music_stop();
 }
 
+bool Sound::isFxPlaying() { return fxs.active; }
+
 void Sound::stopFX()
 {
     gb_audio_lock(1);
@@ -1328,6 +1357,7 @@ void delay(unsigned long ms)
         gb_idle();
 }
 
+extern "C" int rand() { return gb_rand() & 0x7fffffff; }
 long random(long max) { return max > 0 ? gb_rand() % max : 0; }
 long random(long min, long max) { return min + random(max - min); }
 void randomSeed(unsigned long seed) { gb_srand(seed); }

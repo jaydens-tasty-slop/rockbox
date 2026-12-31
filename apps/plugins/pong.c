@@ -19,6 +19,23 @@
  ****************************************************************************/
 #include "plugin.h"
 #include "lib/helper.h"
+#if defined(HAVE_MODERN_PLUGINS) && \
+    (CONFIG_KEYPAD == YP3_PAD || CONFIG_KEYPAD == TS28_PAD)
+/* a menu, at the start and as a pause */
+#define PONG_MENU
+#include "lib/text_screen.h"
+#endif
+
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad: the tallest canvas the pad leaves */
+#include "lib/pad_game.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT ONSCREEN_PAD_CANVAS_H
+#define plugin_start game_start
+#if LCD_HEIGHT > ONSCREEN_PAD_CANVAS_H
+#error "the pad leaves less height than this game's canvas"
+#endif
+#endif
 
 #define PAD_HEIGHT LCD_HEIGHT / 6    /* Recorder: 10   iRiver: 21 */
 #define PAD_WIDTH LCD_WIDTH / 50     /* Recorder: 2    iRiver: 2  */
@@ -648,6 +665,49 @@ static void key_pad(struct pong *p, int pad, int up, int down)
     }
 }
 
+#ifdef PONG_MENU
+#ifdef HAVE_ONSCREEN_PAD
+#define PONG_HELP \
+    "Up and Down move the left paddle, the computer plays the right one. " \
+    "The game begins as you move.\n\nA stops it. Start opens this menu."
+#else
+#define PONG_HELP \
+    "Up and Down move the left paddle, Left and Right the right one. The " \
+    "computer plays a side until you do.\n\nCenter stops the game. Held, " \
+    "it opens this menu."
+#endif
+
+/* Returns as keys(), or -2 for Home */
+static int pong_menu(bool ingame)
+{
+    MENUITEM_STRINGLIST(menu, "Pong", NULL, "Play", "Help", "Quit");
+    int choice;
+    bool usb = false;
+
+    /* the key that opened it must not choose in it */
+    while (rb->button_status() != BUTTON_NONE)
+        rb->sleep(HZ / 50);
+    rb->button_clear_queue();
+
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_begin();
+#endif
+    while (!usb && (choice = rb->do_menu(&menu, NULL, NULL, false)) == 1)
+        usb = text_screen(PONG_HELP);
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_end();
+#endif
+    rb->lcd_clear_display();
+    if (usb || choice == MENU_ATTACHED_USB)
+        return -1;
+    if (choice == 2)
+        return 0;
+    if (choice == 0 || ingame)          /* Back and Home resume too */
+        return 1;
+    return choice == GO_TO_ROOT ? -2 : 0;
+}
+#endif
+
 static int keys(struct pong *p)
 {
     int key;
@@ -706,6 +766,15 @@ static int keys(struct pong *p)
             return 2; /* Pause game */
 #endif
 
+#ifdef PONG_MENU
+        if(key == PONG_QUIT
+#ifdef HAVE_PAD_BUTTONS
+           || key == BUTTON_PAD_MENU
+#endif
+        )
+            return 3; /* the menu */
+#endif
+
         if(key == PONG_QUIT
 #ifdef PONG_RC_QUIT
            || key == PONG_RC_QUIT
@@ -713,12 +782,12 @@ static int keys(struct pong *p)
         )
             return 0; /* exit game NOW */
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         if(key == BUTTON_PAD_MENU || key == BUTTON_PAD_HOME)
             return 0; /* exit game NOW */
 #endif
 
-#if defined(HAVE_BLUETOOTH_HID) && defined(PONG_PAUSE)
+#if defined(HAVE_PAD_BUTTONS) && defined(PONG_PAUSE)
         if(key == BUTTON_PAD_A)
             pause = !pause;
 #endif
@@ -732,7 +801,13 @@ static int keys(struct pong *p)
 
         key = rb->button_status(); /* ignore BUTTON_REPEAT */
 
+#ifdef HAVE_PAD_BUTTONS
+        /* a game controller's d-pad moves the left paddle too */
+        key_pad(p, 0, key & (PONG_LEFT_UP | BUTTON_PAD_UP),
+                key & (PONG_LEFT_DOWN | BUTTON_PAD_DOWN));
+#else
         key_pad(p, 0, (key & PONG_LEFT_UP), (key & PONG_LEFT_DOWN));
+#endif
         key_pad(p, 1, (key & PONG_RIGHT_UP), (key & PONG_RIGHT_DOWN));
 
         if(rb->default_event_handler(key) == SYS_USB_CONNECTED)
@@ -803,6 +878,10 @@ enum plugin_status plugin_start(const void* parameter)
     /* Clear screen */
     rb->lcd_clear_display();
 
+#ifdef PONG_MENU
+    game = pong_menu(false);
+#endif
+
     /* go go go */
     while(game > 0) {
         if( pong.player[0].iscpu && pong.player[1].iscpu ) {
@@ -837,10 +916,26 @@ enum plugin_status plugin_start(const void* parameter)
                 game = keys(&pong); /* short circuit */
             rb->lcd_clear_display();
         }
+#ifdef PONG_MENU
+        if (game == 3)
+            game = pong_menu(true);
+#endif
     }
 
     /* Turn on backlight timeout (revert to settings) */
     backlight_use_settings();
 
+#ifdef PONG_MENU
+    if (game == -2)
+        return PLUGIN_GOTO_ROOT;
+#endif
     return (game == 0) ? PLUGIN_OK : PLUGIN_USB_CONNECTED;
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif

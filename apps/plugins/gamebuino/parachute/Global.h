@@ -41,8 +41,9 @@ int16_t  moveTick;
 int16_t  spawnDelay;
 int8_t   spawnCount;
 int8_t   speedMax;
+const uint8_t maxParachutes = 10;
 uint8_t  nbParachutesLaunched;
-int8_t   parachutes[10];
+int8_t   parachutes[maxParachutes + 1];  // removing one reads the next
 int8_t   helicopterAnimation;
 int8_t   sharkAnimation;
 int8_t   floodedAnimation;

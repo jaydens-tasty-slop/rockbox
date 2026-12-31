@@ -3796,6 +3796,11 @@ static grid *grid_new_spectres(int width, int height, const char *desc)
 
 /* ----------- End of grid generators ------------- */
 
+#ifdef HAVE_LCD_PALETTE /* little RAM, no Loopy: only Pearl's squares */
+#undef GRIDGEN_LIST
+#define GRIDGEN_LIST(A) A(SQUARE,square)
+#endif
+
 #define FNVAL(upper,lower) &grid_validate_params_ ## lower,
 #define FNNEW(upper,lower) &grid_new_ ## lower,
 #define FNSZ(upper,lower) &grid_size_ ## lower,

@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A side-view racer: hold the throttle, weave between the other cars "
     "and finish the course.", "",
     "Up / Down: steer.", "",
-    "Select: accelerate (A).", "",
-    "Select + Left: confirm in menus (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: accelerate (A).", "A: accelerate."), "",
+    AB_HELP("Select + Left: confirm in menus (B).", "B: confirm in menus."), "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -15,9 +15,10 @@ static const char *const help[] = {
     "Sliding puzzle: 8 digits (3x3), 15 digits (4x4), or a picture "
     "(4x4).", "",
     "Directions: slide a tile.", "",
-    "Select: choose / action (A).", "",
-    "Select + Down: action (B); the game explains the buttons.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: choose / action (A).", "A: choose / action."), "",
+    AB_HELP("Select + Down: action (B); the game explains the buttons.",
+            "B: action; the game explains the buttons."), "",
+    AB_HELP_MENU,
     NULL
 };
 

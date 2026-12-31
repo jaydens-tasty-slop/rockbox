@@ -6,8 +6,12 @@ int32_t reaction_main(void *p);
 static const char *const help[] = {
     "Test your reaction time.",
     "",
-    "Press SELECT to start, wait for the beep and \"Press OK!\", then press SELECT as fast as you can. Your time is shown in milliseconds.",
-    "Hold SELECT+UP for half a second to open this menu (Quit is here).",
+    FLIPPER_HELP("Press SELECT to start, wait for the beep and \"Press OK!\", then press SELECT "
+                 "as fast as you can. ",
+                 "Press A to start, wait for the beep and \"Press OK!\", then press A as fast "
+                 "as you can. ")
+    "Your time is shown in milliseconds.",
+    FLIPPER_HELP_MENU,
     NULL,
 };
 
@@ -16,7 +20,6 @@ static const char *const credits[] = {
     "Copyright (c) 2023 Milk-Cool",
     "github.com/Milk-Cool/fz-reaction-game",
     "License: MIT.",
-    "Full text: rocks/games/reaction/LICENSE.txt on the card.",
     NULL,
 };
 

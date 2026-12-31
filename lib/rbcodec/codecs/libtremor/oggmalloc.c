@@ -15,7 +15,7 @@ void ogg_malloc_init(void)
 {
     size_t bufsize;
     void* buf = ci->codec_get_buffer(&bufsize);
-#if CONFIG_CPU == SL6801 || CONFIG_CPU == LARK
+#if defined(SL6801_FAMILY) || CONFIG_CPU == LARK
     /* RAM survives a reset, and with it the pool of a track that one cut
      * off: init_memory_pool() would take it for initialised */
     destroy_memory_pool(buf);
@@ -47,6 +47,14 @@ void *ogg_malloc(size_t size)
 
     return x;
 }
+
+#ifdef TREMOR_ONE_PAGE
+/* NULL where ogg_malloc() ends the song */
+void *ogg_malloc_try(size_t size)
+{
+    return tlsf_malloc(size);
+}
+#endif
 
 void *ogg_calloc(size_t nmemb, size_t size)
 {

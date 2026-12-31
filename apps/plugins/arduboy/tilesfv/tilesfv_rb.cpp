@@ -14,9 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Place tiles so they fill a whole row or column; full lines vanish.", "",
     "Directions: move the tile.", "",
-    "Select: pick up / place the tile (A).", "",
-    "Select + Down: three new tiles (B); the fourth time ends the game.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: pick up / place the tile (A).", "A: pick up / place the tile."), "",
+    AB_HELP("Select + Down: three new tiles (B); the fourth time ends the game.",
+            "B: three new tiles; the fourth time ends the game."), "",
+    AB_HELP_MENU,
     NULL
 };
 

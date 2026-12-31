@@ -1,0 +1,33 @@
+authenticator.c
+
+/* what it knows: tests/ checks these on a PC */
+accounts.c
+import.c
+moment.c
+otp_code.c
+otpauth.c
+picture_grey.c
+qr_grid.c
+qr_read.c
+view_state.c
+zones.c
+
+/* what several screens draw */
+code_view.c
+
+/* a file for each screen */
+screen_account.c
+screen_add.c
+screen_edit.c
+screen_found.c
+screen_import.c
+screen_list.c
+screen_old_zone.c
+screen_picture.c
+screen_scan.c
+screen_set_clock.c
+screen_time.c
+screen_zone.c
+quirc/decode.c
+quirc/identify.c
+quirc/version_db.c

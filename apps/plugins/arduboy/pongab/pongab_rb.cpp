@@ -16,9 +16,10 @@ static const char *const help[] = {
     "keys.", "",
     "Up/Down: move your paddle; Left pauses.", "",
     "Left/Right on the setup screen: one or two players.", "",
-    "Select: start (A); in two-player games player 2 moves down with "
-    "Select and up with Select + Right (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start (A); in two-player games player 2 moves down with Select and up with "
+            "Select + Right (B).",
+            "A: start; in two-player games player 2 moves down with A and up with B."), "",
+    AB_HELP_MENU,
     NULL
 };
 

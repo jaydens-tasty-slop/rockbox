@@ -25,7 +25,9 @@
 #define LOG_TAG "hanoi_towers" // For logging
 
 #define SAVE_VERSION   1 // Increase when changing save format
-#define SAVE_DIR       "/ext/apps/Games"
+/* Rockbox: in the game's folder, before in one in the card's root */
+#define OLD_FILENAME   EXT_PATH("apps/Games/game_hanoi_towers.save")
+#define SAVE_DIR       STORAGE_APP_DATA_PATH_PREFIX
 #define SAVE_FILENAME  SAVE_DIR "/game_hanoi_towers.save"
 
 enum AppStatus {
@@ -459,6 +461,7 @@ void save_game(GameState* gs) {
 
 void try_load_game(GameState* gs) {
   Storage* storage = furi_record_open(RECORD_STORAGE);
+  storage_common_migrate(storage, OLD_FILENAME, SAVE_FILENAME);
 
   File* file = storage_file_alloc(storage);
 

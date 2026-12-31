@@ -13,7 +13,15 @@
   "LEFT/RIGHT: previous /", "next effect.", "Hold SELECT+UP: menu.", "", \
   "Settings: auto-advance", "to the next effect", "after a time."
 #define FX_ABOUT "Demo Effects", "Effects by Mika", "Tuupola (esp_effects,", "sdl2_effects), MIT-0.", \
-  "github.com/tuupola/", "esp_effects", "Head image: Second", "Reality, Future Crew."
+  "github.com/tuupola/", "esp_effects", "Head image: Second", "Reality, Future Crew", "(Unlicense)."
+
+#define TEXTS_FOR_effects /* for touch players */
+#define FX_TOUCH_DEMO .tap = fx_next, .swipe = fx_swipe, \
+  .entries = effect_entries, .chosen = effect_chosen
+#ifdef FX_TOUCH
+static int effect_entries(const char **labels);
+static void effect_chosen(int entry);
+#endif
 
 #include "fx_main.h"
 
@@ -293,12 +301,36 @@ static void switch_to(int e)
   auto_ms = 0;
 }
 
+static const int secs[4] = { 0, 10, 20, 40 };
+
+#ifdef FX_TOUCH
+static int effect_entries(const char **labels)
+{
+  labels[0] = ui_tr(EFFECTS_TIME);
+  return 1;
+}
+
+static void effect_chosen(int entry)
+{
+  const char *const names[] = {
+    ui_tr(EFFECTS_UNTIL_TAP), ui_tr(EFFECTS_10_SECONDS),
+    ui_tr(EFFECTS_20_SECONDS), ui_tr(EFFECTS_40_SECONDS)
+  };
+  int now = 0;
+
+  (void)entry;
+  while (secs[now] != auto_secs)
+    now++;
+  int chosen = ui_choose(ui_tr(EFFECTS_TIME), names, ARRAYLEN(names), now);
+  if (chosen >= 0)
+    auto_secs = secs[chosen];
+}
+#else
 static void demo_settings(void)
 {
   static const struct opt_items opts[] = {
     { "Off", -1 }, { "10 seconds", -1 }, { "20 seconds", -1 }, { "40 seconds", -1 }
   };
-  static const int secs[] = { 0, 10, 20, 40 };
   int sel = 0;
 
   for (int i = 0; i < 4; i++)
@@ -307,15 +339,27 @@ static void demo_settings(void)
   rb->set_option("Auto-advance", &sel, RB_INT, opts, 4, NULL);
   auto_secs = secs[sel];
 }
+#endif
 
 static bool demo_init(void)
 {
   size_t size;
 
-  scratch = rb->plugin_get_buffer(&size);
+  scratch = fx_get_buffer(&size);
+#if SCRATCH_SIZE > PLUGIN_BUFFER_SIZE && \
+    (defined(YP4_SL6806) || defined(M7_SL6806) || defined(D30_SL6806))
+  /* A panel too big for the plugin buffer: take the audio buffer
+   * (playback stops) */
+  if (!scratch || size < SCRATCH_SIZE)
+    scratch = rb->plugin_get_audio_buffer(&size);
+#endif
   if (!scratch || size < SCRATCH_SIZE)
   {
+#ifdef FX_TOUCH
+    ui_splash(HZ * 2, ui_tr(DEMO_NO_MEMORY));
+#else
     rb->splash(HZ * 2, "Not enough memory");
+#endif
     return false;
   }
   effect_init(E_PLASMA);
@@ -335,9 +379,9 @@ static bool demo_frame(unsigned keys, unsigned edge, int dt_ms)
 
   if (!fade)
   {
-    if (edge & BUTTON_RIGHT)
+    if (edge & FX_RIGHT)
       switch_to(cur + 1);
-    else if (edge & BUTTON_LEFT)
+    else if (edge & FX_LEFT)
       switch_to(cur - 1);
     else if (auto_secs && (auto_ms += dt_ms) >= auto_secs * 1000)
       switch_to(cur + 1);
@@ -371,7 +415,7 @@ static bool demo_frame(unsigned keys, unsigned edge, int dt_ms)
   if (label_ms > 0)
   {
     label_ms -= dt_ms;
-    fx_text_shadow(2, 2, names[cur], fx_rgb(255, 255, 255));
+    fx_text_shadow(FX_LABEL_X, FX_LABEL_Y, names[cur], fx_rgb(255, 255, 255));
   }
   return false;
 }

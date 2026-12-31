@@ -1,0 +1,2473 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Greek. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: FILES_FIND_FILES
+  desc: the Find Files app: title of its screen and menu; also a row that opens it. Short.
+  user: core
+  <source>
+    *: "Find Files"
+  </source>
+  <dest>
+    *: "Εύρεση αρχείων"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FIND_HELP
+  desc: help of Find Files; | starts a new paragraph. 'Find Files' and 'Files' are apps; the settings path is as Rockbox's menus have it.
+  user: core
+  <source>
+    *: "Type a part of a name, or a few in any order. Capitals and accents make no difference.|The search goes through the folder you choose and all folders in it. You can open what it has found while it goes on; that stops it.|Open a playlist with Find Files to look for songs in it.|The last list stays here until the next search.|Hidden files are found when Files shows them: that is Settings, General Settings, File View, Show Files, All."
+  </source>
+  <dest>
+    *: "Γράψτε ένα μέρος του ονόματος, ή μερικά με όποια σειρά. Κεφαλαία και τόνοι δεν παίζουν ρόλο.|Η αναζήτηση περνά από τον φάκελο που διαλέγετε και όλους τους φακέλους του. Μπορείτε να ανοίξετε ό,τι βρέθηκε όσο συνεχίζει, αυτό τη σταματά.|Ανοίξτε μια λίστα αναπαραγωγής με την Εύρεση αρχείων για να ψάξετε τραγούδια μέσα της.|Η τελευταία λίστα μένει εδώ ως την επόμενη αναζήτηση.|Τα κρυφά αρχεία βρίσκονται όταν τα δείχνουν τα Αρχεία: Ρυθμίσεις, Γενικές επιλογές, Εμφάνιση αρχείων, Εμφάνιση αρχείων, Όλα."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FIND_ABOUT
+  desc: credits and licence; names stay
+  user: core
+  <source>
+    *: "Find Files is part of Rockbox. It takes the place of the playlist search by Stefan Meyer.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Η Εύρεση αρχείων είναι μέρος του Rockbox. Παίρνει τη θέση της αναζήτησης σε λίστες αναπαραγωγής του Stefan Meyer.|Ελεύθερο λογισμικό: GNU General Public License, έκδοση 2 ή νεότερη."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_EVERYTHING
+  desc: what to look for: all kinds of files. One line.
+  user: core
+  <source>
+    *: "Everything"
+  </source>
+  <dest>
+    *: "Όλα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MUSIC
+  desc: a kind of file, and what to look for: music files. Short.
+  user: core
+  <source>
+    *: "Music"
+  </source>
+  <dest>
+    *: "Μουσική"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILTER_PICTURES
+  desc: what to look for: picture files
+  user: core
+  <source>
+    *: "Pictures"
+  </source>
+  <dest>
+    *: "Εικόνες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILTER_TEXT
+  desc: what to look for: text files
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Κείμενο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TYPE_A_NAME
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Type a part of a name"
+  </source>
+  <dest>
+    *: "Γράψτε μέρος ονόματος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLIST_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The playlist can't be read"
+  </source>
+  <dest>
+    *: "Η λίστα δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_GONE
+  desc: short message
+  user: core
+  <source>
+    *: "The folder isn't there any more"
+  </source>
+  <dest>
+    *: "Ο φάκελος δεν υπάρχει πια"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CARD_NOT_WRITTEN
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full or can't be written"
+  </source>
+  <dest>
+    *: "Κάρτα γεμάτη ή δεν γράφεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LIST_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The list can't be read"
+  </source>
+  <dest>
+    *: "Η λίστα δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PART_OF_NAME
+  desc: in the empty field to type in. One line.
+  user: core
+  <source>
+    *: "Part of a name"
+  </source>
+  <dest>
+    *: "Μέρος ονόματος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THE_CARD
+  desc: the card as a place: its top folder. Short.
+  user: core
+  <source>
+    *: "The card"
+  </source>
+  <dest>
+    *: "Η κάρτα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHAT
+  desc: label of a row: what kind of files to look for. Very short.
+  user: core
+  <source>
+    *: "What"
+  </source>
+  <dest>
+    *: "Τι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN
+  desc: label of a row: the folder or playlist to look in. Very short.
+  user: core
+  <source>
+    *: "In"
+  </source>
+  <dest>
+    *: "Πού"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LAST_LIST
+  desc: row: the results of the last search. One line.
+  user: core
+  <source>
+    *: "Last list"
+  </source>
+  <dest>
+    *: "Τελευταία λίστα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHOOSE
+  desc: what Select does. Short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Επιλογή"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEARCH
+  desc: button: start the search. Short.
+  user: core
+  <source>
+    *: "Search"
+  </source>
+  <dest>
+    *: "Αναζήτηση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHAT_TO_LOOK_FOR
+  desc: title of the list of kinds of files
+  user: core
+  <source>
+    *: "What to look for"
+  </source>
+  <dest>
+    *: "Τι να αναζητηθεί"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UP
+  desc: row: go to the folder above. One line.
+  user: core
+  <source>
+    *: "Up"
+  </source>
+  <dest>
+    *: "Πάνω"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The folder can't be read"
+  </source>
+  <dest>
+    *: "Ο φάκελος δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LOOK_IN_HERE
+  desc: button and menu entry: search in this folder. One line.
+  user: core
+  <source>
+    *: "Look in here"
+  </source>
+  <dest>
+    *: "Αναζήτηση εδώ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_FOLDERS
+  desc: empty screen. One line.
+  user: core
+  <source>
+    *: "No folders"
+  </source>
+  <dest>
+    *: "Κανένας φάκελος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_RESULT_UNREADABLE
+  desc: a row whose result can't be read. One line.
+  user: core
+  <source>
+    *: "This can't be read"
+  </source>
+  <dest>
+    *: "Δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEEN_ONE
+  desc: how many names the search has looked at; %s is a number. Short.
+  user: core
+  <source>
+    *: "%s seen"
+  </source>
+  <dest>
+    *: "%s είδαμε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEEN_OTHER
+  desc: how many names the search has looked at; %s is a number. Short.
+  user: core
+  <source>
+    *: "%s seen"
+  </source>
+  <dest>
+    *: "%s είδαμε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEARCHING
+  desc: title while nothing is found yet. Short.
+  user: core
+  <source>
+    *: "Searching"
+  </source>
+  <dest>
+    *: "Αναζήτηση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_FOUND
+  desc: title when nothing was found. Short.
+  user: core
+  <source>
+    *: "Not found"
+  </source>
+  <dest>
+    *: "Δεν βρέθηκε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOUND_ONE
+  desc: title: %s is how many were found. Short.
+  user: core
+  <source>
+    *: "%s found"
+  </source>
+  <dest>
+    *: "Βρέθηκε %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOUND_OTHER
+  desc: title: %s is how many were found. Short.
+  user: core
+  <source>
+    *: "%s found"
+  </source>
+  <dest>
+    *: "Βρέθηκαν %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_MATCH
+  desc: {1} is what was typed, in quotes
+  user: core
+  <source>
+    *: "No name with {1} in it."
+  </source>
+  <dest>
+    *: "Κανένα όνομα με {1}."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_MATCH_STOPPED
+  desc: the same after the search was stopped
+  user: core
+  <source>
+    *: "No name with {1} in it. The search was stopped."
+  </source>
+  <dest>
+    *: "Κανένα όνομα με {1}. Η αναζήτηση διακόπηκε."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOTHING_FOUND
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Nothing found"
+  </source>
+  <dest>
+    *: "Δεν βρέθηκε τίποτα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MAY_BE_MORE
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full: there may be more"
+  </source>
+  <dest>
+    *: "Γεμάτη κάρτα: ίσως υπάρχουν άλλα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_SEEN_ONE
+  desc: short message: %s is how many folders or files the search couldn't read
+  user: core
+  <source>
+    *: "%s folder or file can't be read"
+  </source>
+  <dest>
+    *: "%s στοιχείο δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_SEEN_OTHER
+  desc: short message: %s is how many folders or files the search couldn't read
+  user: core
+  <source>
+    *: "%s folders or files can't be read"
+  </source>
+  <dest>
+    *: "%s στοιχεία δεν διαβάζονται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SHOW_IN_FOLDER
+  desc: menu entry: open the folder that a file is in
+  user: core
+  <source>
+    *: "Show in its folder"
+  </source>
+  <dest>
+    *: "Εμφάνιση στον φάκελό του"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVE_AS_PLAYLIST
+  desc: menu entry
+  user: core
+  <source>
+    *: "Save songs as a playlist"
+  </source>
+  <dest>
+    *: "Αποθήκευση ως λίστα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVING
+  desc: title of the screen that saves. One line.
+  user: core
+  <source>
+    *: "Saving"
+  </source>
+  <dest>
+    *: "Αποθήκευση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_SONGS_ONE
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "song"
+  </source>
+  <dest>
+    *: "τραγούδι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_SONGS_OTHER
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "songs"
+  </source>
+  <dest>
+    *: "τραγούδια"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVED
+  desc: short message; %s is a file's path or name
+  user: core
+  <source>
+    *: "Saved: %s"
+  </source>
+  <dest>
+    *: "Αποθηκεύτηκε: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CARD_FULL
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full"
+  </source>
+  <dest>
+    *: "Η κάρτα είναι γεμάτη"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_SONGS_IN_LIST
+  desc: short message
+  user: core
+  <source>
+    *: "There are no songs in the list"
+  </source>
+  <dest>
+    *: "Η λίστα δεν έχει τραγούδια"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_APP
+  desc: short message: no app opens this kind of file
+  user: core
+  <source>
+    *: "No app opens this file"
+  </source>
+  <dest>
+    *: "Καμία εφαρμογή δεν το ανοίγει"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_GONE
+  desc: short message: the file or folder is gone
+  user: core
+  <source>
+    *: "It isn't there any more"
+  </source>
+  <dest>
+    *: "Δεν υπάρχει πια"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_PLAYED
+  desc: short message: the song or playlist wasn't started. One line.
+  user: core
+  <source>
+    *: "Not played"
+  </source>
+  <dest>
+    *: "Δεν παίχτηκε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME
+  desc: the Playing Time app: title of its screen and menu. Short.
+  user: core
+  <source>
+    *: "Playing Time"
+  </source>
+  <dest>
+    *: "Χρόνος αναπαρ."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_HELP
+  desc: help; | starts a new paragraph. {1} is a paragraph of its own. 'Single Mode', 'Properties' and 'Files' as Rockbox has them.
+  user: core
+  <source>
+    *: "How long the current playlist still plays, and how much of it has been played.|{1}|While Single Mode is on you can count only the songs it plays: this album, say.|For a playlist that isn't playing, open Properties from its menu in Files."
+  </source>
+  <dest>
+    *: "Πόσο ακόμα θα παίζει η τρέχουσα λίστα, και πόσο της έχει παίξει.|{1}|Με το Ένα κομμάτι τη φορά ενεργό μπορείτε να μετρήσετε μόνο τα τραγούδια που θα παίξει: π.χ. αυτό το άλμπουμ.|Για λίστα που δεν παίζει, ανοίξτε Ιδιότητες από το μενού της στα Αρχεία."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ADDING
+  desc: the paragraph {1} of the help above, on players that play no music beside an app
+  user: core
+  <source>
+    *: "The songs are added up one by one, the next ones first. A long playlist takes a while."
+  </source>
+  <dest>
+    *: "Τα τραγούδια αθροίζονται ένα ένα, πρώτα τα επόμενα. Μια μεγάλη λίστα παίρνει ώρα."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ADDING_MUSIC
+  desc: the same on players whose music plays on
+  user: core
+  <source>
+    *: "The songs are added up one by one, the next ones first. A long playlist takes a while; the music plays on."
+  </source>
+  <dest>
+    *: "Τα τραγούδια αθροίζονται ένα ένα, πρώτα τα επόμενα. Μια μεγάλη λίστα παίρνει ώρα, η μουσική συνεχίζει."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ABOUT
+  desc: credits and licence
+  user: core
+  <source>
+    *: "Playing Time is part of Rockbox.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Ο Χρόνος αναπαρ. είναι μέρος του Rockbox.|Ελεύθερο λογισμικό: GNU General Public License, έκδοση 2 ή νεότερη."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_PLAYLIST
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No playlist"
+  </source>
+  <dest>
+    *: "Καμία λίστα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAY_SOMETHING
+  desc: under the title above
+  user: core
+  <source>
+    *: "Play something, and see here how long it goes on."
+  </source>
+  <dest>
+    *: "Παίξτε κάτι και δείτε εδώ πόσο διαρκεί."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLIST_ENDED
+  desc: short message
+  user: core
+  <source>
+    *: "The playlist has ended"
+  </source>
+  <dest>
+    *: "Η λίστα τελείωσε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYED
+  desc: label of a value: time played
+  user: core
+  <source>
+    *: "Played"
+  </source>
+  <dest>
+    *: "Έπαιξαν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_SONG
+  desc: label of a value: time of the song that plays
+  user: core
+  <source>
+    *: "This song"
+  </source>
+  <dest>
+    *: "Αυτό το τραγούδι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONG
+  desc: label: which song of how many; and the title of a song's properties. Short.
+  user: core
+  <source>
+    *: "Song"
+  </source>
+  <dest>
+    *: "Τραγούδι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OF
+  desc: {1} of {2}: two numbers or sizes
+  user: core
+  <source>
+    *: "{1} of {2}"
+  </source>
+  <dest>
+    *: "{1} από {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OF_AND_SHARE
+  desc: {1} of {2} are times, {3} a percentage
+  user: core
+  <source>
+    *: "{1} of {2}, {3}"
+  </source>
+  <dest>
+    *: "{1} από {2}, {3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYED_AND_LEFT
+  desc: {1} and {2} are sizes of data
+  user: core
+  <source>
+    *: "{1} played, {2} left"
+  </source>
+  <dest>
+    *: "{1} έπαιξαν, {2} μένουν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATA
+  desc: label: how much data
+  user: core
+  <source>
+    *: "Data"
+  </source>
+  <dest>
+    *: "Δεδομένα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AVERAGE_SONG
+  desc: label: the average size of a song
+  user: core
+  <source>
+    *: "Average song"
+  </source>
+  <dest>
+    *: "Μέσο τραγούδι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AVERAGE_BITRATE
+  desc: label
+  user: core
+  <source>
+    *: "Average bitrate"
+  </source>
+  <dest>
+    *: "Μέσος ρυθμός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_TOGETHER
+  desc: row: opens what the songs have in common
+  user: core
+  <source>
+    *: "The songs together"
+  </source>
+  <dest>
+    *: "Τα τραγούδια μαζί"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TAGS_THEY_SHARE
+  desc: under the row above
+  user: core
+  <source>
+    *: "The tags they share"
+  </source>
+  <dest>
+    *: "Οι κοινές ετικέτες τους"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHANGED
+  desc: label: when the file was last changed
+  user: core
+  <source>
+    *: "Changed"
+  </source>
+  <dest>
+    *: "Άλλαξε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SIZE_OF_LIST
+  desc: label: size of the playlist file
+  user: core
+  <source>
+    *: "Size of the list"
+  </source>
+  <dest>
+    *: "Μέγεθος λίστας"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER
+  desc: label: the folder a file is in; and a kind of file. Short.
+  user: core
+  <source>
+    *: "Folder"
+  </source>
+  <dest>
+    *: "Φάκελος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_LABEL
+  desc: label of the number of songs
+  user: core
+  <source>
+    *: "Songs"
+  </source>
+  <dest>
+    *: "Τραγούδια"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_LABEL
+  desc: label of how many songs couldn't be read
+  user: core
+  <source>
+    *: "Not counted"
+  </source>
+  <dest>
+    *: "Δεν μετρήθηκαν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_UNREADABLE_ONE
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s song can't be read"
+  </source>
+  <dest>
+    *: "%s τραγούδι δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_UNREADABLE_OTHER
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s songs can't be read"
+  </source>
+  <dest>
+    *: "%s τραγούδια δεν διαβάζονται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATA_IN_ALL
+  desc: label: size of all songs
+  user: core
+  <source>
+    *: "Data in all"
+  </source>
+  <dest>
+    *: "Όλα τα δεδομένα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN_ALL
+  desc: under the large time: of a playlist that doesn't play. One line.
+  user: core
+  <source>
+    *: "in all"
+  </source>
+  <dest>
+    *: "συνολικά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SO_FAR
+  desc: under the large time while still counting. One line.
+  user: core
+  <source>
+    *: "so far"
+  </source>
+  <dest>
+    *: "ως τώρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT
+  desc: under the large time: that much is left. One line.
+  user: core
+  <source>
+    *: "left"
+  </source>
+  <dest>
+    *: "μένουν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT_SO_FAR
+  desc: the same while still counting. One line.
+  user: core
+  <source>
+    *: "left, so far"
+  </source>
+  <dest>
+    *: "μένουν, ως τώρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT_OF
+  desc: under the large time; %s is the whole time. One line.
+  user: core
+  <source>
+    *: "left of %s"
+  </source>
+  <dest>
+    *: "μένουν από %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_SONGS
+  desc: one of two buttons: count all songs. Very short.
+  user: core
+  <source>
+    *: "Everything"
+  </source>
+  <dest>
+    *: "Όλα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ALBUM
+  desc: the other button: only the songs of this album. Short.
+  user: core
+  <source>
+    *: "This album"
+  </source>
+  <dest>
+    *: "Αυτό το άλμπουμ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ALBUM_ARTIST
+  desc: the same
+  user: core
+  <source>
+    *: "This album artist"
+  </source>
+  <dest>
+    *: "Αυτός ο καλλιτ. άλμπουμ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ARTIST
+  desc: the same. Short.
+  user: core
+  <source>
+    *: "This artist"
+  </source>
+  <dest>
+    *: "Αυτός ο καλλιτέχνης"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_COMPOSER
+  desc: the same
+  user: core
+  <source>
+    *: "This composer"
+  </source>
+  <dest>
+    *: "Αυτός ο συνθέτης"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_GROUPING
+  desc: the same
+  user: core
+  <source>
+    *: "This grouping"
+  </source>
+  <dest>
+    *: "Αυτή η ομάδα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_GENRE
+  desc: the same. Short.
+  user: core
+  <source>
+    *: "This genre"
+  </source>
+  <dest>
+    *: "Αυτό το είδος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALBUM_ARTIST
+  desc: label of the album artist's name
+  user: core
+  <source>
+    *: "Album artist"
+  </source>
+  <dest>
+    *: "Καλλιτέχνης άλμπουμ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_GROUPING
+  desc: label of the tag 'grouping'
+  user: core
+  <source>
+    *: "Grouping"
+  </source>
+  <dest>
+    *: "Ομαδοποίηση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SHOW_ALL
+  desc: what Select does with a value that is cut off. One line.
+  user: core
+  <source>
+    *: "Show all of it"
+  </source>
+  <dest>
+    *: "Εμφάνιση όλου"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATE_AND_TIME
+  desc: {1} day, {2} month, {3} year, {4} time of day
+  user: core
+  <source>
+    *: "{1} {2} {3}, {4}"
+  </source>
+  <dest>
+    *: "~{1} {2} {3}, {4}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PROPERTIES_HELP
+  desc: help of Properties; | starts a new paragraph. 'md5sum' is a program.
+  user: core
+  <source>
+    *: "Properties shows what there is to know about a file, a folder or a playlist. Open it from the menu of a file, or of the song that plays.|Choose a value that is cut off to see all of it.|A folder is counted while you watch. Its largest files and folders come first; open one to go into it.|A checksum is a number made from all of a file: if one letter changes, it is another. With a list of them you can tell whether a copy is good. The lists fit md5sum on a computer."
+  </source>
+  <dest>
+    *: "Οι Ιδιότητες δείχνουν ό,τι υπάρχει να μάθετε για ένα αρχείο, φάκελο ή λίστα. Ανοίξτε τις από το μενού ενός αρχείου ή του τραγουδιού που παίζει.|Διαλέξτε μια κομμένη τιμή για να τη δείτε ολόκληρη.|Ο φάκελος μετριέται μπροστά σας. Πρώτα έρχονται τα μεγαλύτερα αρχεία και φάκελοι, ανοίξτε έναν για να μπείτε.|Το άθροισμα ελέγχου είναι ένας αριθμός από όλο το αρχείο: αν αλλάξει ένα γράμμα, είναι άλλος. Με μια λίστα τους ελέγχετε αν ένα αντίγραφο είναι καλό. Οι λίστες ταιριάζουν με το md5sum στον υπολογιστή."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PROPERTIES_ABOUT
+  desc: credits and licence; names stay
+  user: core
+  <source>
+    *: "Properties is part of Rockbox. It takes the place of the one by Peter D'Hoye, and of MD5sum by Antoine Cellerier.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Οι Ιδιότητες είναι μέρος του Rockbox. Παίρνουν τη θέση εκείνων του Peter D'Hoye και του MD5sum του Antoine Cellerier.|Ελεύθερο λογισμικό: GNU General Public License, έκδοση 2 ή νεότερη."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_THERE
+  desc: title: the file or folder asked for isn't there. One line.
+  user: core
+  <source>
+    *: "It isn't there"
+  </source>
+  <dest>
+    *: "Δεν υπάρχει"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHICH_FILE
+  desc: title: nothing was chosen. One line.
+  user: core
+  <source>
+    *: "Which file?"
+  </source>
+  <dest>
+    *: "Ποιο αρχείο;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OPEN_FROM_MENU
+  desc: under the title above
+  user: core
+  <source>
+    *: "Open Properties from the menu of a file or folder."
+  </source>
+  <dest>
+    *: "Ανοίξτε Ιδιότητες από το μενού αρχείου ή φακέλου."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_SONG_READ
+  desc: short message
+  user: core
+  <source>
+    *: "No song could be read"
+  </source>
+  <dest>
+    *: "Κανένα τραγούδι δεν διαβάστηκε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_READ
+  desc: short message: %d songs were skipped
+  user: core
+  <source>
+    *: "Not read: %d"
+  </source>
+  <dest>
+    *: "Δεν διαβάστηκαν: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_READING_SONGS
+  desc: title of a progress screen. One line.
+  user: core
+  <source>
+    *: "Reading songs"
+  </source>
+  <dest>
+    *: "Ανάγνωση τραγουδιών"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TWO_PARTS
+  desc: joins two parts of a list: {1}, {2}
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CODEC_BITRATE
+  desc: {1} the format's name, {2} a number
+  user: core
+  <source>
+    *: "{1}, {2} kbps"
+  </source>
+  <dest>
+    *: "~{1}, {2} kbps"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CODEC_VARIABLE
+  desc: the same for a variable bitrate
+  user: core
+  <source>
+    *: "{1}, {2} kbps, variable"
+  </source>
+  <dest>
+    *: "{1}, {2} kbps, μεταβλητό"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAMPLE_RATE
+  desc: label
+  user: core
+  <source>
+    *: "Sample rate"
+  </source>
+  <dest>
+    *: "Δειγματοληψία"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_TAGS
+  desc: row: opens the list of all tags
+  user: core
+  <source>
+    *: "All tags"
+  </source>
+  <dest>
+    *: "Όλες οι ετικέτες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_COMPOSER_AND_REST
+  desc: under the row above
+  user: core
+  <source>
+    *: "Composer, comment and the rest"
+  </source>
+  <dest>
+    *: "Συνθέτης, σχόλιο και τα άλλα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_COMPOSER_SHORT
+  desc: FILES_COMPOSER_AND_REST with a large font. Short.
+  user: core
+  <source>
+    *: "Composer..."
+  </source>
+  <dest>
+    *: "Συνθέτης..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURE
+  desc: label: a song's picture; and a kind of file. Short.
+  user: core
+  <source>
+    *: "Picture"
+  </source>
+  <dest>
+    *: "Εικόνα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NONE
+  desc: value: the song has no picture
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Καμία"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN_THE_FILE
+  desc: value: the picture is in the song's file; {1} its format, {2} its size
+  user: core
+  <source>
+    *: "In the file: {1}, {2}"
+  </source>
+  <dest>
+    *: "Στο αρχείο: {1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNKNOWN_PICTURE
+  desc: a picture of a format that isn't known, after 'In the file:'
+  user: core
+  <source>
+    *: "picture"
+  </source>
+  <dest>
+    *: "εικόνα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_ARTIST_TAG
+  desc: under a song's title
+  user: core
+  <source>
+    *: "No artist tag"
+  </source>
+  <dest>
+    *: "Χωρίς ετικέτα καλλιτέχνη"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_BYTES_ONE
+  desc: an exact size; %s is a number
+  user: core
+  <source>
+    *: "%s byte"
+  </source>
+  <dest>
+    *: "~%s byte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_BYTES_OTHER
+  desc: an exact size; %s is a number
+  user: core
+  <source>
+    *: "%s bytes"
+  </source>
+  <dest>
+    *: "%s byte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SIZE
+  desc: label: size of a file
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "Μέγεθος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TYPE
+  desc: label: the kind of file
+  user: core
+  <source>
+    *: "Type"
+  </source>
+  <dest>
+    *: "Τύπος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECKSUM
+  desc: row and title: a file's MD5 checksum. One line.
+  user: core
+  <source>
+    *: "Checksum"
+  </source>
+  <dest>
+    *: "Άθροισμα ελέγχου"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WORK_OUT_MD5
+  desc: under the row above
+  user: core
+  <source>
+    *: "Work out the MD5"
+  </source>
+  <dest>
+    *: "Υπολογισμός MD5"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECK_THE_FILES
+  desc: row for a checksum list
+  user: core
+  <source>
+    *: "Check the files"
+  </source>
+  <dest>
+    *: "Έλεγχος αρχείων"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AS_THE_LIST_SAYS
+  desc: under the row above
+  user: core
+  <source>
+    *: "Are they as this list says?"
+  </source>
+  <dest>
+    *: "Είναι όπως λέει η λίστα;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_AND_EXTENSION
+  desc: {1} a kind of file, {2} its extension without the dot: 'Picture, .jpg'
+  user: core
+  <source>
+    *: "{1}, .{2}"
+  </source>
+  <dest>
+    *: "~{1}, .{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_TEXT
+  desc: a kind of file: a text file
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Κείμενο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEO
+  desc: a kind of file
+  user: core
+  <source>
+    *: "Video"
+  </source>
+  <dest>
+    *: "Βίντεο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECKSUMS
+  desc: a kind of file: a list of checksums; and a row and title. One line.
+  user: core
+  <source>
+    *: "Checksums"
+  </source>
+  <dest>
+    *: "Αθροίσματα ελέγχου"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_FILE
+  desc: a kind of file that is nothing else
+  user: core
+  <source>
+    *: "File"
+  </source>
+  <dest>
+    *: "Αρχείο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_ONE
+  desc: in a list of what a folder holds; %s is a number
+  user: core
+  <source>
+    *: "%s song"
+  </source>
+  <dest>
+    *: "%s τραγούδι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_OTHER
+  desc: in a list of what a folder holds; %s is a number
+  user: core
+  <source>
+    *: "%s songs"
+  </source>
+  <dest>
+    *: "%s τραγούδια"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLISTS_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s playlist"
+  </source>
+  <dest>
+    *: "%s λίστα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLISTS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s playlists"
+  </source>
+  <dest>
+    *: "%s λίστες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURES_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s picture"
+  </source>
+  <dest>
+    *: "%s εικόνα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURES_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s pictures"
+  </source>
+  <dest>
+    *: "%s εικόνες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEOS_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s video"
+  </source>
+  <dest>
+    *: "%s βίντεο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEOS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s videos"
+  </source>
+  <dest>
+    *: "%s βίντεο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TEXTS_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s text"
+  </source>
+  <dest>
+    *: "%s κείμενο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TEXTS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s texts"
+  </source>
+  <dest>
+    *: "%s κείμενα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OTHERS_ONE
+  desc: the same: other files
+  user: core
+  <source>
+    *: "%s other"
+  </source>
+  <dest>
+    *: "%s άλλο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OTHERS_OTHER
+  desc: the same: other files
+  user: core
+  <source>
+    *: "%s others"
+  </source>
+  <dest>
+    *: "%s άλλα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_HOW_LONG_AND_TAGS
+  desc: under the row 'The songs together'
+  user: core
+  <source>
+    *: "Length and shared tags"
+  </source>
+  <dest>
+    *: "Διάρκεια και κοινές ετικέτες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILES
+  desc: label: how many files of each kind. Short.
+  user: core
+  <source>
+    *: "Files"
+  </source>
+  <dest>
+    *: "Αρχεία"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHERE_IT_IS
+  desc: label: the folder's path
+  user: core
+  <source>
+    *: "Where it is"
+  </source>
+  <dest>
+    *: "Πού βρίσκεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LOOK_FOR_NAME
+  desc: under the row 'Find Files'
+  user: core
+  <source>
+    *: "Look for a name in here"
+  </source>
+  <dest>
+    *: "Αναζήτηση ονόματος εδώ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WRITE_A_LIST
+  desc: under the row 'Checksums'
+  user: core
+  <source>
+    *: "Write a list, to check copies with"
+  </source>
+  <dest>
+    *: "Λίστα για έλεγχο αντιγράφων"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILES_IN_FOLDERS
+  desc: {1} is '12 files', {2} is '3 folders'
+  user: core
+  <source>
+    *: "{1} in {2}"
+  </source>
+  <dest>
+    *: "{1} σε {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_COUNT_ONE
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s file"
+  </source>
+  <dest>
+    *: "%s αρχείο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_COUNT_OTHER
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s files"
+  </source>
+  <dest>
+    *: "%s αρχεία"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_COUNT_ONE
+  desc: %s is a number; only as {2} of '{1} in {2}'
+  user: core
+  <source>
+    *: "%s folder"
+  </source>
+  <dest>
+    *: "%s φάκελο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_COUNT_OTHER
+  desc: %s is a number; only as {2} of '{1} in {2}'
+  user: core
+  <source>
+    *: "%s folders"
+  </source>
+  <dest>
+    *: "%s φακέλους"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_ONE
+  desc: short message: %d things couldn't be read
+  user: core
+  <source>
+    *: "Not counted: %d that can't be read"
+  </source>
+  <dest>
+    *: "Δεν μετρήθηκαν: %d δυσανάγνωστα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_OTHER
+  desc: short message: %d things couldn't be read
+  user: core
+  <source>
+    *: "Not counted: %d that can't be read"
+  </source>
+  <dest>
+    *: "Δεν μετρήθηκαν: %d δυσανάγνωστα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT
+  desc: title: the file is as the list says. One line.
+  user: core
+  <source>
+    *: "The file is intact"
+  </source>
+  <dest>
+    *: "Το αρχείο είναι άθικτο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_DIFFERENT
+  desc: title. One line.
+  user: core
+  <source>
+    *: "The file is different"
+  </source>
+  <dest>
+    *: "Το αρχείο διαφέρει"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVED_BESIDE
+  desc: under the checksum
+  user: core
+  <source>
+    *: "Saved beside the file."
+  </source>
+  <dest>
+    *: "Αποθηκεύτηκε δίπλα στο αρχείο."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_BESIDE
+  desc: under the checksum
+  user: core
+  <source>
+    *: "There is no list beside the file to compare it with."
+  </source>
+  <dest>
+    *: "Δεν υπάρχει λίστα δίπλα στο αρχείο για σύγκριση."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_SHORT
+  desc: the same where there is little room. Two short lines.
+  user: core
+  <source>
+    *: "No list to compare"
+  </source>
+  <dest>
+    *: "Καμία λίστα για σύγκριση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AS_IT_SAYS
+  desc: under the checksum; %s is the list's file name
+  user: core
+  <source>
+    *: "It is as %s says."
+  </source>
+  <dest>
+    *: "Είναι όπως λέει το %s."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAYS_OTHERWISE
+  desc: the same when it doesn't agree
+  user: core
+  <source>
+    *: "%s says otherwise."
+  </source>
+  <dest>
+    *: "Το %s λέει αλλιώς."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVE_IT
+  desc: button: write the checksum to a file. Short.
+  user: core
+  <source>
+    *: "Save it"
+  </source>
+  <dest>
+    *: "Αποθήκευση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_UNREADABLE
+  desc: empty screen. One line.
+  user: core
+  <source>
+    *: "This file can't be read"
+  </source>
+  <dest>
+    *: "Το αρχείο δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_FREE_NAME
+  desc: short message
+  user: core
+  <source>
+    *: "There is no free name for it"
+  </source>
+  <dest>
+    *: "Δεν υπάρχει ελεύθερο όνομα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DIFFERENT
+  desc: under a file in the list of failed checks
+  user: core
+  <source>
+    *: "Different"
+  </source>
+  <dest>
+    *: "Διαφέρει"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MISSING
+  desc: the same
+  user: core
+  <source>
+    *: "Missing"
+  </source>
+  <dest>
+    *: "Λείπει"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CANT_BE_READ
+  desc: the same
+  user: core
+  <source>
+    *: "Can't be read"
+  </source>
+  <dest>
+    *: "Δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_AS_LISTED_ONE
+  desc: under the large number; %s is how many files are wrong. One line.
+  user: core
+  <source>
+    *: "%s not as the list says"
+  </source>
+  <dest>
+    *: "%s όχι όπως στη λίστα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_AS_LISTED_OTHER
+  desc: under the large number; %s is how many files are wrong. One line.
+  user: core
+  <source>
+    *: "%s not as the list says"
+  </source>
+  <dest>
+    *: "%s όχι όπως στη λίστα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_THERE
+  desc: under the large number: nothing is wrong. One line.
+  user: core
+  <source>
+    *: "All files are there"
+  </source>
+  <dest>
+    *: "Όλα τα αρχεία υπάρχουν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SO_FAR_ALONE
+  desc: under the large number while checking. One line.
+  user: core
+  <source>
+    *: "So far"
+  </source>
+  <dest>
+    *: "Ως τώρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT_COUNT_ONE
+  desc: after the large number of good files: '12 intact'. Very short.
+  user: core
+  <source>
+    *: "intact"
+  </source>
+  <dest>
+    *: "άθικτο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT_COUNT_OTHER
+  desc: after the large number of good files: '12 intact'. Very short.
+  user: core
+  <source>
+    *: "intact"
+  </source>
+  <dest>
+    *: "άθικτα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_CHECKSUMS
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No checksums"
+  </source>
+  <dest>
+    *: "Κανένα άθροισμα ελέγχου"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NONE_IN_FILE
+  desc: under the title above
+  user: core
+  <source>
+    *: "There are none in this file."
+  </source>
+  <dest>
+    *: "Δεν υπάρχουν σε αυτό το αρχείο."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHERE_IT_SHOULD_BE
+  desc: label: the path of a file that fails the check
+  user: core
+  <source>
+    *: "Where it should be"
+  </source>
+  <dest>
+    *: "Πού θα έπρεπε να είναι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_FILES_ONE
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "file"
+  </source>
+  <dest>
+    *: "αρχείο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_FILES_OTHER
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "αρχεία"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_IN_LIST_ONE
+  desc: short message; %d files aren't in the list
+  user: core
+  <source>
+    *: "Not in it, can't be read: %d"
+  </source>
+  <dest>
+    *: "Εκτός λίστας, δεν διαβάζονται: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_IN_LIST_OTHER
+  desc: short message; %d files aren't in the list
+  user: core
+  <source>
+    *: "Not in it, can't be read: %d"
+  </source>
+  <dest>
+    *: "Εκτός λίστας, δεν διαβάζονται: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LIST_EXISTS
+  desc: a yes-or-no question
+  user: core
+  <source>
+    *: "There is a list already. Check the files with it?"
+  </source>
+  <dest>
+    *: "Υπάρχει ήδη λίστα. Έλεγχος αρχείων με αυτήν;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_HERE
+  desc: short message
+  user: core
+  <source>
+    *: "A list can't be written here"
+  </source>
+  <dest>
+    *: "Δεν γράφεται λίστα εδώ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -1,0 +1,63 @@
+# Cabbie v2.0
+# (C) 2007-2012 The Authors (see /rockbox/wps/AUTHORS)
+# Derived from "cabbie" (C) Yohann Misquitta
+#
+# The YP3-T28M's 240x320 Now Playing (wpsbuild.pl takes <skin>.<model>.wps
+# for that model only). Its heap leaves a theme about 18 KB, so: no
+# backdrop, the header bar and the progress track as viewport colours, the
+# status icons 1-bit (the 240x320 ones, drawn in the viewport's gold: as
+# colour strips they took 54 KB) in one viewport, the battery and
+# volume as bars over their empty icons, and no album art (the build has
+# none). It has no Play or Menu key: touch regions do their work.
+#
+%wd
+#
+# Touch. The header goes back to the browser, as a list's title does; the
+# track info's left and right thirds skip, its middle plays or pauses
+# (held: the context menu, whose Playback Settings hold shuffle and
+# repeat); the status row opens the main menu. The progress bar seeks.
+# (A region costs ~0.2 KB of the heap.)
+%T(0,0,240,45,browse)
+%T(0,45,80,205,prev)
+%T(160,45,80,205,next)
+%T(80,45,80,205,contextmenu,long_press)
+%T(80,45,80,205,play)
+%T(0,286,240,34,menu)
+#
+# Status row: hold, battery (charging, plugged, or the level), volume,
+# shuffle, repeat, play status
+%xl(A,lock-240x320x1.bmp,11,0,2)
+%xl(B,battery-240x320x1.bmp,46,0,3)
+%xl(b,batteryempty-240x320x1.bmp,0,0)
+%xl(v,volumeempty-240x320x1.bmp,0,0)
+%xl(D,shuffle-240x320x1.bmp,135,0,2)
+%xl(E,repeat-240x320x1.bmp,182,0,5)
+%xl(F,playmode-240x320x1.bmp,206,0,5)
+%V(0,292,240,28,-)%Vf(f0c122)
+%xd(A,%mh)%?bp<%?bc<%xd(B,2)|%xd(B,3)>|%bl(46,0,44,23,image,B,backdrop,b)>%pv(98,0,33,23,volume-240x320x1.bmp,backdrop,v,notouch)%xd(D,%ps)%xd(E,%mm)%xd(F,%mp)
+#
+# Header: the backdrop's yellow bar
+%V(22,4,196,22,1)%Vb(f0c122)%Vf(000000)
+%ac%Sx(Now Playing)
+#
+# Track Info
+%V(0,45,-,198,1)
+%s%ac%?id<%id|%?d(1)<%d(1)|%(root%)>>
+%s%ac%?it<%it|%fn>
+%s%ac%?ia<%ia|%?iA<%iA|%?d(2)<%d(2)|%(root%)>>>
+%ac%?iy<%iy|>
+
+%ac%?ig<%ig|>
+%ac%?fv<%(vbr%) |>%fb kbit/s %fc
+
+%ac%Sx(Next:)
+%s%ac%?Id<%Id|%?D(1)<%D(1)|%(root%)>>
+%ac%s%?It<%It|%Fn>
+#
+# Progress Bar, on the backdrop's grey track
+%V(22,254,199,13,-)%Vb(5f5f5f)%Vf(f0c122)
+%pb(0,0,199,13,noborder)
+#
+# Time Elapsed/Remaining
+%V(21,270,199,18,-)
+%al%pc%ac%?Sr<%pe %Sx(of) %pp|%pp %Sx(of) %pe>%ar%pr

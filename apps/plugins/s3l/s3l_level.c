@@ -1,9 +1,10 @@
 /* small3dlib "Level" demo (Quake-like level, fog) for Rockbox. Based on
  * programs/level.c by Miloslav Ciz, CC0 1.0. */
 #include "plugin.h"
+#include "s3l_size.h"
 
-#define S3L_RESOLUTION_X 128
-#define S3L_RESOLUTION_Y 128
+#define S3L_RESOLUTION_X S3LRB_W
+#define S3L_RESOLUTION_Y S3LRB_H
 #define S3L_NEAR_CROSS_STRATEGY 3
 #define S3L_PERSPECTIVE_CORRECTION 2
 #define S3L_NEAR (S3L_F / 5)
@@ -21,13 +22,28 @@
 #define S3LRB_NAME "Level"
 #define S3LRB_MENU_MS 1000
 #define S3LRB_HINT "Up/Down=walk  L/R=turn"
+#ifdef HAVE_GAME_KEYS
+#define S3LRB_MENU_HELP "Hold Center: menu."
+#else
+#define S3LRB_MENU_HELP "Hold SEL+UP 1 s:", "menu (SEL+UP is also", "look up)."
+#endif
 #define S3LRB_HELP "Level: walk round a", "textured level.", "", "UP/DOWN: walk.", \
   "LEFT/RIGHT: turn.", "SELECT+UP/DOWN: look", "up/down.", "SELECT+LEFT/RIGHT:", \
-  "strafe.", "Hold SEL+UP 1 s:", "menu (SEL+UP is also", "look up).", "", "Find the red teleport", "marker."
+  "strafe.", S3LRB_MENU_HELP, "", "Find the red teleport", "marker."
 #define S3LRB_ABOUT "Level demo from", "small3dlib by", "drummyfish (Miloslav", "Ciz), CC0 1.0.", \
   "gitlab.com/drummyfish/", "small3dlib", "Textures: 64x64."
 
+#define TEXTS_FOR_level /* for touch players */
+#ifdef YP3_VARIANT_T28M
+#define TEXTS_STAY_ENGLISH /* it has no memory for others */
+#endif
+#define S3LRB_TOUCH_DEMO .stick = true
+
 #include "s3l_main.h"
+#ifdef HAVE_LCD_PALETTE
+#include "lib/ui/ui_draw.h"
+UI_STRIP_ROWS(12);              /* the level fills the memory */
+#endif
 
 static S3L_Scene scene;
 static S3L_Vec4 teleportPoint;
@@ -128,28 +144,30 @@ static void demo_frame(unsigned keys, int dt_ms)
   S3L_rotationToDirections(scene.camera.transform.rotation, 20 * n, &camF, &camR, 0);
 
   S3L_Transform3D *t = &scene.camera.transform;
-  bool sel = keys & BUTTON_SELECT;
+  bool sel = keys & S3LRB_KEY_SELECT;
 
   if (sel)
   {
-    if (keys & BUTTON_UP)
+    if (keys & S3LRB_KEY_UP)
       t->rotation.x += n;
-    else if (keys & BUTTON_DOWN)
+    else if (keys & S3LRB_KEY_DOWN)
       t->rotation.x -= n;
-    if (keys & BUTTON_LEFT)
+    if (keys & S3LRB_KEY_LEFT)
       S3L_vec3Sub(&t->translation, camR);
-    else if (keys & BUTTON_RIGHT)
+    else if (keys & S3LRB_KEY_RIGHT)
       S3L_vec3Add(&t->translation, camR);
   }
   else
   {
-    if (keys & BUTTON_UP)
+    if (keys & S3LRB_KEY_UP)
       S3L_vec3Add(&t->translation, camF);
-    else if (keys & BUTTON_DOWN)
+    else if (keys & S3LRB_KEY_DOWN)
       S3L_vec3Sub(&t->translation, camF);
-    if (keys & BUTTON_LEFT)
+    if (keys & S3LRB_KEY_LEFT)
       t->rotation.y += 2 * n;
-    else if (keys & BUTTON_RIGHT)
+    else if (keys & S3LRB_KEY_RIGHT)
       t->rotation.y -= 2 * n;
   }
 }
+
+S3LRB_PLUGIN_START

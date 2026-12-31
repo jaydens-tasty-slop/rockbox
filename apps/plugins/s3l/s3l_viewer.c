@@ -1,6 +1,7 @@
 /* small3dlib model viewer for Rockbox. Based on programs/modelViewer.c by
  * Miloslav Ciz, CC0 1.0. */
 #include "plugin.h"
+#include "s3l_size.h"
 
 #define S3L_FLAT 0
 #define S3L_NEAR_CROSS_STRATEGY 0
@@ -9,8 +10,8 @@
 #define S3L_STENCIL_BUFFER 0
 #define S3L_Z_BUFFER 2 /* 8 bit, saves 16 KiB */
 #define S3L_PIXEL_FUNCTION viewer_pixel
-#define S3L_RESOLUTION_X 128
-#define S3L_RESOLUTION_Y 128
+#define S3L_RESOLUTION_X S3LRB_W
+#define S3L_RESOLUTION_Y S3LRB_H
 
 #include "small3dlib.h"
 #include "houseModel.h"
@@ -24,21 +25,41 @@
 #define S3LRB_MENU_MS 1000
 #define S3LRB_HINT "Arrows=rotate"
 #define S3LRB_SETTINGS viewer_settings
+#ifdef HAVE_GAME_KEYS
+#define S3LRB_MENU_HELP "Hold Center: menu."
+#else
+#define S3LRB_MENU_HELP "Hold SEL+UP 1 s: menu", \
+  "(SEL+UP also moves closer)."
+#endif
 #define S3LRB_HELP "Model viewer.", "", "Arrows: rotate.", "SELECT+UP/DOWN: move", \
-  "closer/further.", "SELECT+LEFT/RIGHT:", "zoom (field of view).", "Hold SEL+UP 1 s: menu", \
-  "(SEL+UP also moves closer).", "Settings changes the", "model, shading, fog,", "light and wireframe."
+  "closer/further.", "SELECT+LEFT/RIGHT:", "zoom (field of view).", S3LRB_MENU_HELP, "Settings changes the", "model, shading, fog,", "light and wireframe."
 #define S3LRB_ABOUT "Model viewer from", "small3dlib by", "drummyfish (Miloslav", "Ciz), CC0 1.0.", \
   "gitlab.com/drummyfish/", "small3dlib", "Textures: 64x64."
 
+#define TEXTS_FOR_viewer /* for touch players */
+#ifdef D30_SL6806
+#define TEXTS_STAY_ENGLISH /* it has no memory for others */
+#endif
+#define S3LRB_TOUCH_DEMO .tap = viewer_tap, .drag = viewer_drag, \
+  .entries = viewer_entries, .chosen = viewer_chosen
+
 #include "s3l_main.h"
+#include "lib/np_sheet_none.h"
 
 enum { MODE_TEXTURED, MODE_FLAT, MODE_NORMALS, MODES };
 
-static S3L_Unit houseNormals[HOUSE_VERTEX_COUNT * 3];
-static S3L_Unit chestNormals[CHEST_VERTEX_COUNT * 3];
-static S3L_Unit catNormals[CAT1_VERTEX_COUNT * 3];
-static S3L_Unit plantNormals[PLANT_VERTEX_COUNT * 3];
-static S3L_Unit catVertices[CAT1_VERTEX_COUNT * 3];
+/* Of the model shown: set_model() computes them */
+static union
+{
+  S3L_Unit house[HOUSE_VERTEX_COUNT * 3];
+  S3L_Unit chest[CHEST_VERTEX_COUNT * 3];
+  struct
+  {
+    S3L_Unit cat[CAT1_VERTEX_COUNT * 3];
+    S3L_Unit catVertices[CAT1_VERTEX_COUNT * 3];
+  };
+  S3L_Unit plant[PLANT_VERTEX_COUNT * 3];
+} modelNormals;
 
 static S3L_Model3D model;
 static S3L_Scene scene;
@@ -58,7 +79,7 @@ static void viewer_cat_animate(void)
   S3L_Unit t = (S3L_F + S3L_sin(*rb->current_tick * 5)) / 2;
 
   for (S3L_Index i = 0; i < CAT1_VERTEX_COUNT * 3; ++i)
-    catVertices[i] = S3L_interpolateByUnit(cat1Vertices[i], cat2Vertices[i], t);
+    modelNormals.catVertices[i] = S3L_interpolateByUnit(cat1Vertices[i], cat2Vertices[i], t);
 }
 
 void viewer_pixel(S3L_PixelInfo *p)
@@ -150,13 +171,13 @@ static void set_model(int index)
     case n: \
       texture = tex##Texture; uvs = m##UVs; uvIndices = m##UVIndices; normals = nrm; \
       scene.models[0] = m##Model; break;
-    MODEL_CASE(0, house, house, houseNormals)
-    MODEL_CASE(1, chest, chest, chestNormals)
-    MODEL_CASE(3, plant, plant, plantNormals)
+    MODEL_CASE(0, house, house, modelNormals.house)
+    MODEL_CASE(1, chest, chest, modelNormals.chest)
+    MODEL_CASE(3, plant, plant, modelNormals.plant)
     case 2:
-      texture = catTexture; uvs = cat1UVs; uvIndices = cat1UVIndices; normals = catNormals;
+      texture = catTexture; uvs = cat1UVs; uvIndices = cat1UVIndices; normals = modelNormals.cat;
       scene.models[0] = cat1Model;
-      scene.models[0].vertices = catVertices;
+      scene.models[0].vertices = modelNormals.catVertices;
       viewer_cat_animate();
       break;
 #undef MODEL_CASE
@@ -172,6 +193,72 @@ static void set_model(int index)
   previousTriangle = -1;
 }
 
+#ifdef S3LRB_TOUCH
+static void viewer_tap(void)
+{
+  set_model((modelIndex + 1) % 4);
+}
+
+/* The front of the model follows the finger */
+static void viewer_drag(int dx, int dy)
+{
+  S3L_Transform3D *t = &scene.models[0].transform;
+
+  t->rotation.y -= dx * S3L_F / (2 * LCD_WIDTH);
+  t->rotation.x += dy * S3L_F / (2 * LCD_WIDTH);
+}
+
+enum { SIZE, SHADING, LIGHT, FOG, WIREFRAME };
+
+static int viewer_entries(const char **labels)
+{
+  labels[SIZE] = ui_tr(VIEWER_SIZE);
+  labels[SHADING] = ui_tr(VIEWER_SHADING);
+  labels[LIGHT] = ui_tr(light ? VIEWER_LIGHT_ON : VIEWER_LIGHT_OFF);
+  labels[FOG] = ui_tr(fog ? VIEWER_FOG_ON : VIEWER_FOG_OFF);
+  labels[WIREFRAME] = ui_tr(wire ? VIEWER_WIREFRAME_ON : VIEWER_WIREFRAME_OFF);
+  return 5;
+}
+
+static void viewer_choose_size(void)
+{
+  const char *const names[] = {
+    ui_tr(VIEWER_SMALL), ui_tr(VIEWER_MEDIUM), ui_tr(VIEWER_LARGE)
+  };
+  static const int8_t distances[] = { 12, 8, 6 };
+  static int size = 1;
+  int chosen = ui_choose(ui_tr(VIEWER_SIZE), names, ARRAYLEN(names), size);
+
+  if (chosen < 0)
+    return;
+  size = chosen;
+  scene.camera.transform.translation.z = -S3L_F * distances[size];
+}
+
+static void viewer_choose_shading(void)
+{
+  const char *const names[MODES] = {
+    ui_tr(VIEWER_TEXTURED), ui_tr(VIEWER_FLAT), ui_tr(VIEWER_NORMALS)
+  };
+  int chosen = ui_choose(ui_tr(VIEWER_SHADING), names, MODES, mode);
+
+  if (chosen >= 0)
+    mode = chosen;
+}
+
+static void viewer_chosen(int entry)
+{
+  switch (entry)
+  {
+    case SIZE: viewer_choose_size(); break;
+    case SHADING: viewer_choose_shading(); break;
+    case LIGHT: light = !light; break;
+    case FOG: fog = !fog; break;
+    case WIREFRAME: wire = !wire; break;
+  }
+  previousTriangle = -1;
+}
+#else
 static void viewer_settings(void)
 {
   static const struct opt_items models[] = { {"House", -1}, {"Chest", -1}, {"Cat", -1}, {"Plant", -1} };
@@ -189,6 +276,7 @@ static void viewer_settings(void)
     set_model(m);
   previousTriangle = -1;
 }
+#endif
 
 static void demo_init(void)
 {
@@ -218,35 +306,42 @@ static void demo_frame(unsigned keys, int dt_ms)
 
   S3L_drawScene(scene);
 
+#ifdef S3LRB_TOUCH
+  (void)keys;                   /* the finger: viewer_drag() */
+  (void)dt_ms;
+#else
   S3L_Transform3D *mt = &scene.models[0].transform;
   S3L_Camera *cam = &scene.camera;
   int rot = S3L_max(1, 300 * dt_ms / 1000);
   int move = S3L_max(1, 3000 * dt_ms / 1000);
   int fov = S3L_max(1, 1000 * dt_ms / 1000);
 
-  if (!(keys & BUTTON_SELECT))
+  if (!(keys & S3LRB_KEY_SELECT))
   {
-    if (keys & BUTTON_LEFT)
+    if (keys & S3LRB_KEY_LEFT)
       mt->rotation.y += rot;
-    else if (keys & BUTTON_RIGHT)
+    else if (keys & S3LRB_KEY_RIGHT)
       mt->rotation.y -= rot;
-    if (keys & BUTTON_DOWN)
+    if (keys & S3LRB_KEY_DOWN)
       mt->rotation.x += rot;
-    else if (keys & BUTTON_UP)
+    else if (keys & S3LRB_KEY_UP)
       mt->rotation.x -= rot;
   }
   else
   {
-    if (keys & BUTTON_LEFT)
+    if (keys & S3LRB_KEY_LEFT)
       cam->focalLength = S3L_min(S3L_F * 5, cam->focalLength + fov);
-    else if (keys & BUTTON_RIGHT)
+    else if (keys & S3LRB_KEY_RIGHT)
       cam->focalLength = S3L_max(S3L_F / 2, cam->focalLength - fov);
-    if (keys & BUTTON_UP)
+    if (keys & S3LRB_KEY_UP)
       cam->transform.translation.z = S3L_min(S3L_F, cam->transform.translation.z + move);
-    else if (keys & BUTTON_DOWN)
+    else if (keys & S3LRB_KEY_DOWN)
       cam->transform.translation.z = S3L_max(-S3L_F * 16, cam->transform.translation.z - move);
   }
+#endif
 
   if (modelIndex == 2)
     viewer_cat_animate();
 }
+
+S3LRB_PLUGIN_START

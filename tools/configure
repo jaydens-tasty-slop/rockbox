@@ -637,6 +637,18 @@ mipsr2elcc () {
  gccchoice="9.5.0"
 }
 
+bdjcc () {
+ # The MIPS I virtual machine of the Blu-ray (BD-J) port
+ prefixtools mipsel-elf-
+ GCCOPTS="$CCOPTS -march=mips1 -mno-mips16 -mno-long-calls -msoft-float -G 0 -Umips"
+ GCCOPTS="$GCCOPTS -ffunction-sections -fdata-sections -Wno-parentheses"
+ GCCOPTIMIZE="-fomit-frame-pointer"
+ endian="little"
+ gccchoice="9.5.0"
+ arch="mips"
+ arch_version="32" # the instruction set is MIPS I, the thread code is shared
+}
+
 x8664uefcc () {
  # Freestanding x86-64 code run as a UEFI application. The host compiler is
  # used; UEFI calls use the MS ABI via __attribute__((ms_abi)).
@@ -1798,7 +1810,7 @@ cat <<EOF
  270) Echo R1 (WIP)       ==Nintendo==          ==Hidizs==
                           290) 3DS (WIP)        302) AP80 Pro Max (WIP)
  ==PC==
- 310) UEFI x86-64 (WIP)
+ 310) UEFI x86-64 (WIP)   311) Blu-ray player (BD-J)
 
 EOF
 
@@ -4155,6 +4167,58 @@ fi
     USE_ELF="yes"
     ;;
 
+    yp3access)
+    # The YP3 for blind users: a one-bit framebuffer, and speech in the RAM it
+    # frees. config/yp3access.h defines YP3_SL6801 too.
+    target_id=249 # local experimental ID; not an upstream allocation
+    modelname="yp3access"
+    target="YP3_SL6801_ACCESS"
+    memory=1 # low-memory feature bucket; actual SRAM size is 0x80000
+    armcortexm4cc
+    appextra=""
+    plugins="yes"
+    tool="false " # no firmware packaging/boot path exists yet
+    boottool="false "
+    output="YP3-UNIMPLEMENTED-IMAGE"
+    bootoutput="YP3-UNIMPLEMENTED-BOOTLOADER"
+    sysfont="08-Rockfont"
+    sysfontbl="08-Rockfont"
+    toolset="$genericbitmaptools reggen"
+    bmp2rb_mono="$rootdir/tools/bmp2rb -f 0"
+    bmp2rb_native="$rootdir/tools/bmp2rb -f 0"
+    t_cpu="arm"
+    t_manufacturer="sl6801"
+    t_model="yp3"
+    GCCOPTS="-g $GCCOPTS"
+    USE_ELF="yes"
+    ;;
+
+    yp3t28m)
+    # The YP3-T28M: the yp3 target's SoC and drivers on a 240x320 touch
+    # board. config/yp3t28m.h defines YP3_SL6801 too.
+    target_id=252 # local experimental ID; not an upstream allocation
+    modelname="yp3t28m"
+    target="YP3_SL6801_T28M"
+    memory=1 # low-memory feature bucket; actual SRAM size is 0x80000
+    armcortexm4cc
+    appextra=""
+    plugins="yes"
+    tool="false "
+    boottool="false "
+    output="YP3-UNIMPLEMENTED-IMAGE"
+    bootoutput="YP3-UNIMPLEMENTED-BOOTLOADER"
+    sysfont="08-Rockfont"
+    sysfontbl="08-Rockfont"
+    toolset="$genericbitmaptools reggen"
+    bmp2rb_mono="$rootdir/tools/bmp2rb -f 0"
+    bmp2rb_native="$rootdir/tools/bmp2rb -f 5"
+    t_cpu="arm"
+    t_manufacturer="sl6801"
+    t_model="yp3"
+    GCCOPTS="-g $GCCOPTS"
+    USE_ELF="yes"
+    ;;
+
     2351|ts17)
     target_id=254 # local experimental ID; not an upstream allocation
     modelname="ts17"
@@ -4201,6 +4265,87 @@ fi
     t_soc="lark"
     t_manufacturer="tengsen"
     t_model="ts28"
+    GCCOPTS="-g $GCCOPTS"
+    USE_ELF="yes"
+    ;;
+
+    6806|yp4)
+    target_id=251 # local experimental ID; not an upstream allocation
+    modelname="yp4"
+    target="YP4_SL6806"
+    memory=1 # low-memory feature bucket; actual SRAM size is 0x100000
+    armcortexm4cc
+    appextra=""
+    plugins="yes"
+    tool="false " # firm.bin: tools/yp3/package.py --board yp4
+    boottool="false "
+    output="YP4-UNIMPLEMENTED-IMAGE"
+    bootoutput="YP4-UNIMPLEMENTED-BOOTLOADER"
+    sysfont="08-Rockfont"
+    sysfontbl="08-Rockfont"
+    toolset="$genericbitmaptools reggen"
+    bmp2rb_mono="$rootdir/tools/bmp2rb -f 0"
+    bmp2rb_native="$rootdir/tools/bmp2rb -f 4" # plain RGB565 (sl6806.h)
+    t_cpu="arm"
+    t_manufacturer="sl6801"
+    t_model="yp4"
+    # The SL6806 board reuses the SL6801 board's drivers and headers where
+    # it has none of its own: yp4/ first, then yp3/.
+    t_soc="sl6801/yp3"
+    GCCOPTS="-g $GCCOPTS"
+    USE_ELF="yes"
+    ;;
+
+    6807|m7)
+    target_id=250 # local experimental ID; not an upstream allocation
+    modelname="m7"
+    target="M7_SL6806"
+    memory=1 # low-memory feature bucket; actual SRAM size is 0x100000
+    armcortexm4cc
+    appextra=""
+    plugins="yes"
+    tool="false " # firm.bin: tools/yp3/package.py --board m7
+    boottool="false "
+    output="M7-UNIMPLEMENTED-IMAGE"
+    bootoutput="M7-UNIMPLEMENTED-BOOTLOADER"
+    sysfont="08-Rockfont"
+    sysfontbl="08-Rockfont"
+    toolset="$genericbitmaptools reggen"
+    bmp2rb_mono="$rootdir/tools/bmp2rb -f 0"
+    bmp2rb_native="$rootdir/tools/bmp2rb -f 4" # plain RGB565 (sl6806.h)
+    t_cpu="arm"
+    t_manufacturer="sl6801"
+    t_model="yp4"
+    # The YP4's SL6806 drivers (yp4/, its board tables in board-m7.c), then
+    # the SL6801's (yp3/), as the YP4.
+    t_soc="sl6801/yp3"
+    GCCOPTS="-g $GCCOPTS"
+    USE_ELF="yes"
+    ;;
+
+    6808|d30)
+    target_id=248 # local experimental ID; not an upstream allocation
+    modelname="d30"
+    target="D30_SL6806"
+    memory=1 # low-memory feature bucket; actual SRAM size is 0x100000
+    armcortexm4cc
+    appextra=""
+    plugins="yes"
+    tool="false " # firm.bin: tools/yp3/package.py --board d30
+    boottool="false "
+    output="D30-UNIMPLEMENTED-IMAGE"
+    bootoutput="D30-UNIMPLEMENTED-BOOTLOADER"
+    sysfont="08-Rockfont"
+    sysfontbl="08-Rockfont"
+    toolset="$genericbitmaptools reggen"
+    bmp2rb_mono="$rootdir/tools/bmp2rb -f 0"
+    bmp2rb_native="$rootdir/tools/bmp2rb -f 4" # plain RGB565 (sl6806.h)
+    t_cpu="arm"
+    t_manufacturer="sl6801"
+    t_model="yp4"
+    # The YP4's SL6806 drivers (yp4/, its board tables in board-d30.c), then
+    # the SL6801's (yp3/), as the YP4.
+    t_soc="sl6801/yp3"
     GCCOPTS="-g $GCCOPTS"
     USE_ELF="yes"
     ;;
@@ -4428,6 +4573,28 @@ fi
     bmp2rb_native="$rootdir/tools/bmp2rb -f 4"
     t_cpu="x86_64"
     t_manufacturer="uefi"
+    t_model="generic"
+    ;;
+
+   311|bdj)
+    target_id=135
+    modelname="bdj"
+    target="BDJ"
+    memory=16
+    bdjcc
+    appextra=""
+    plugins="yes"
+    # The Java side loads the ELF files themselves
+    USE_ELF="yes"
+    PLUGIN_USE_ELF="yes"
+    tool="cp "
+    output="rockbox.bdj"
+    sysfontbl="16-Terminus"
+    toolset="$genericbitmaptools"
+    bmp2rb_mono="$rootdir/tools/bmp2rb -f 0"
+    bmp2rb_native="$rootdir/tools/bmp2rb -f 4"
+    t_cpu="mips"
+    t_manufacturer="bdj"
     t_model="generic"
     ;;
 

@@ -1,0 +1,205 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Danish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: MAZEZAM_LABEL_LEVEL
+  desc: label over the number of the level, in a narrow column of 48 pixels. Very short.
+  user: core
+  <source>
+    *: "Level"
+  </source>
+  <dest>
+    *: "Bane"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_LABEL_LIVES
+  desc: label over the number of tries left, in the same column. Very short.
+  user: core
+  <source>
+    *: "Lives"
+  </source>
+  <dest>
+    *: "Liv"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_RETRY
+  desc: button in the same column, 48 pixels wide: begin the level again. Very short.
+  user: core
+  <source>
+    *: "Retry"
+  </source>
+  <dest>
+    *: "Forfra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_GAME_OVER
+  desc: title when no life is left. Short.
+  user: core
+  <source>
+    *: "Game Over"
+  </source>
+  <dest>
+    *: "Spillet er slut"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_FROM_CHECKPOINT
+  desc: below "Game Over"
+  user: core
+  <source>
+    *: "Tap to play from the checkpoint."
+  </source>
+  <dest>
+    *: "Tryk for at spille fra checkpointet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_PLAY_AGAIN
+  desc: below "Game Over"
+  user: core
+  <source>
+    *: "Tap to play again."
+  </source>
+  <dest>
+    *: "Tryk for at spille igen."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_ESCAPED
+  desc: title after the last level. Short.
+  user: core
+  <source>
+    *: "You have escaped!"
+  </source>
+  <dest>
+    *: "Du er sluppet ud!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_LAST_LEVEL
+  desc: below "You have escaped!"
+  user: core
+  <source>
+    *: "That was the last level. Tap to play again."
+  </source>
+  <dest>
+    *: "Det var sidste bane. Tryk for at spille igen."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_CHECKPOINT
+  desc: message: from here a new game can start
+  user: core
+  <source>
+    *: "Checkpoint reached"
+  </source>
+  <dest>
+    *: "Checkpoint nået"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_RETRY_LEVEL
+  desc: question after a press on "Retry"
+  user: core
+  <source>
+    *: "Retry this level? It costs a life."
+  </source>
+  <dest>
+    *: "Prøv banen igen? Det koster et liv."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_START_NEW_GAME
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Start New Game"
+  </source>
+  <dest>
+    *: "Start nyt spil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_CONTINUE
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Play from checkpoint"
+  </source>
+  <dest>
+    *: "Spil fra checkpoint"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. "Retry" is the button.
+  user: core
+  <source>
+    *: "Cross each room to the arrow.|Tap a free square to walk there. Swipe to take a step, and hold to go on. A step against a block pushes all the blocks in its row, if they have room.|Retry starts the level again and costs a life. Some levels are checkpoints: a new game can start there."
+  </source>
+  <dest>
+    *: "Kom gennem hvert rum til pilen.|Tryk på et frit felt for at gå derhen. Stryg for at tage et skridt, og hold for at fortsætte. Et skridt mod en klods skubber alle klodser i dens række, hvis der er plads.|Forfra starter banen igen og koster et liv. Nogle baner er checkpoints: et nyt spil kan starte der."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "MazezaM|By Malcolm Tyrrell, after the ZX Spectrum game of 2002.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "MazezaM|Af Malcolm Tyrrell, efter ZX Spectrum-spillet fra 2002.|Fri software: GNU GPL version 2 eller nyere."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

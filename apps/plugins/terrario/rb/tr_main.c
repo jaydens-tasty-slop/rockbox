@@ -22,6 +22,9 @@
 #include "lib/text_screen.h"
 #include "lib/key_words.h"
 #endif
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/pad_game.h"
+#endif
 
 /* Globals upstream defines in main.c */
 GYRAM char varBuffer[VAR_BUF_HEIGHT][VAR_BUF_WIDTH];
@@ -35,6 +38,9 @@ struct GameCompatibilityPresets game;
 #define MIN_WORLD_WIDTH 240
 #define MAX_WORLD_WIDTH 640
 #define AUDIO_BUF_RESERVE 2048
+/* what a new world leaves, so that it still opens when Rockbox holds more:
+ * Bluetooth (15 KB) and the radio's station list (2 KB), or a larger theme */
+#define NEW_WORLD_SPARE 18432
 
 static int palette = 1;
 static int world_size = 2; /* 0 small, 1 medium, 2 large */
@@ -61,6 +67,39 @@ static bool show_text(char **words, int count)
 	return false;
 }
 
+#ifdef HAVE_ONSCREEN_PAD
+static bool help(void)
+{
+	static char *words[] = {
+		"Terrario", "", "The pad walks; B or up jumps,", "held longer, higher. Down",
+		"drops through platforms.", "", "Touch the picture to put the", "cursor there. Select makes",
+		"the pad move the cursor, and", "back.", "", "A uses the item in hand at", "the cursor: hold it to mine,",
+		"attack or place. On a chest,", "door, bed or person it", "interacts.", "",
+		"Touch a slot of the hotbar", "below the picture to take", "that item in hand.", "",
+		"Start or the player's Power", "key opens the menu:", "inventory, crafting, saving.", "",
+		"The power sign on the pad", "saves and leaves.", "",
+		"In the inventory, touch a", "slot or press A there to pick", "up or put down; Select takes",
+		"one. Start or a touch", "changes the tab. In crafting,", "left and right choose, A", "makes. B goes back.", "",
+		"Playing stops music: the", "world uses the audio", "buffer."
+	};
+	return show_text(words, ARRAYLEN(words));
+}
+#elif defined(HAVE_GAME_KEYS)
+static bool help(void)
+{
+	static char *words[] = {
+		"Terrario", "", "LEFT/RIGHT: walk.", "UP or Back: jump", "(hold = higher).",
+		"DOWN tap: game menu", "(inventory, crafting,", "hotbar, housing).",
+		"DOWN hold: drop through", "platforms.", "Menu hold: use the", "held item at the cursor",
+		"(mine, attack, place).", "Center: the arrows", "move the cursor, until", "Center again.",
+		"Hold Center: pause menu", "(save, quit).", "", "In inventory, crafting",
+		"and chest screens:", "arrows move, Menu =", "pick up / place / craft,", "Center = next tab,",
+		"Back = back.", "", "Playing stops music: the", "world uses the audio", "buffer."
+	};
+
+	return show_text(words, ARRAYLEN(words));
+}
+#else
 static bool help(void)
 {
 	static char *words[] = {
@@ -79,6 +118,7 @@ static bool help(void)
 	menu_key_words_list(words, ARRAYLEN(words), keys, sizeof(keys));
 	return show_text(words, ARRAYLEN(words));
 }
+#endif
 
 static bool about(void)
 {
@@ -119,7 +159,7 @@ static void settings(void)
 
 enum { START_NEW, START_CONTINUE, START_QUIT };
 
-static int start_menu(void)
+static int run_start_menu(void)
 {
 	MENUITEM_STRINGLIST(menu, "Terrario", NULL, "New game", "Continue", "Settings", "Help", "About",
 	                    "Playback Control", "Quit");
@@ -136,7 +176,10 @@ static int start_menu(void)
 		}
 		switch (r)
 		{
-			case 0: return START_NEW;
+			case 0:
+				if (!getSave() || rb->yesno_pop("Start a new world? Saving it replaces the old one."))
+					return START_NEW;
+				break;
 			case 1:
 				if (getSave())
 					return START_CONTINUE;
@@ -151,16 +194,116 @@ static int start_menu(void)
 	}
 }
 
+static int start_menu(void)
+{
+#ifdef HAVE_ONSCREEN_PAD
+	pad_full_ui_begin();
+	int choice = run_start_menu();
+	pad_full_ui_end();
+	return choice;
+#else
+	return run_start_menu();
+#endif
+}
+
+#ifdef HAVE_ONSCREEN_PAD
+static bool hotbar_shown; /* since the screen was last cleared */
+
+/* The hotbar below the picture, when it changed. It is drawn at the top of
+ * the picture's buffer, which each frame fills anew. */
+static void update_hotbar(void)
+{
+	extern bopti_image_t img_ui_slots, img_ui_slot_highlight;
+	static Item shown[TR_HOTBAR_SLOTS];
+	static int shown_slot;
+	const Item *hotbar = player.inventory.items;
+	int current = player.inventory.hotbarSlot;
+
+	if (hotbar_shown && shown_slot == current && !rb->memcmp(shown, hotbar, sizeof shown))
+		return;
+	memcpy(shown, hotbar, sizeof shown);
+	shown_slot = current;
+	hotbar_shown = true;
+
+	dsubimage(0, 0, &img_ui_slots, 0, 0, TR_HOTBAR_W, TR_HOTBAR_H, DIMAGE_NONE);
+	dimage(TR_HOTBAR_W / TR_HOTBAR_SLOTS * current, 0, &img_ui_slot_highlight);
+	for (int slot = 0; slot < TR_HOTBAR_SLOTS; slot++)
+		if (shown[slot].id != ITEM_NULL)
+			renderItem(TR_HOTBAR_W / TR_HOTBAR_SLOTS * slot + 1, 1, &shown[slot]);
+	tr_show_hotbar();
+}
+#endif
+
+static void place_banner(void)
+{
+	if (getTile(player.cursorTile.x, player.cursorTile.y).id == TILE_NOTHING
+	    && checkHousingValid(player.cursorTile))
+		addMarker(player.cursorTile);
+	else
+		sendMessage("Can't place a banner there");
+}
+
 static void leave_menu(void)
 {
 	registerHeld();
 	registerGhost();
+#ifdef HAVE_ONSCREEN_PAD
+	hotbar_shown = false;
+	rb->lcd_set_background(LCD_BLACK);
+#endif
 	rb->lcd_set_viewport(NULL);
 	rb->lcd_clear_display();
 	rb->lcd_update();
 	tr_input_reset();
 }
 
+#ifdef HAVE_ONSCREEN_PAD
+/* One menu, the pad's Start. Returns 0 to resume, 1 to save and leave, 2 to
+ * leave without saving. */
+int exitMenu(void)
+{
+	MENUITEM_STRINGLIST(menu, "Terrario", NULL, "Resume", "Inventory", "Crafting",
+	                    "Place housing banner", "Settings", "Help", "About",
+	                    "Playback Control", "Save and quit", "Quit without saving");
+	enum { RESUME, INVENTORY, CRAFTING, BANNER, SETTINGS, HELP, ABOUT, PLAYBACK, SAVE, QUIT };
+	int sel = 0, choice;
+
+	pad_full_ui_begin();
+	clear_screen();
+	do
+	{
+		choice = rb->do_menu(&menu, &sel, NULL, false);
+		if (choice == MENU_ATTACHED_USB)
+			tr_usb = true;
+		else if (choice == SETTINGS)
+			settings();
+		else if (choice == HELP)
+			help();
+		else if (choice == ABOUT)
+			about();
+		else if (choice == PLAYBACK)
+			playback_control(NULL);
+	} while (!tr_usb && choice >= SETTINGS && choice <= PLAYBACK);
+	pad_full_ui_end();
+	clear_screen();
+	tr_input_reset();
+
+	if (!tr_usb)
+	{
+		if (choice == INVENTORY)
+			inventoryMenu(NULL);
+		else if (choice == CRAFTING)
+			craftingMenu();
+		else if (choice == BANNER)
+			place_banner();
+	}
+	leave_menu();
+	return tr_usb || choice == QUIT ? 2 : choice == SAVE ? 1 : 0;
+}
+
+/* its items are in the one above */
+void gameMenu(void) {}
+#else
 /* In-game menu (DOWN tap): the game's own screens. */
 void gameMenu(void)
 {
@@ -204,11 +347,7 @@ void gameMenu(void)
 				break;
 			}
 			case 4:
-				if (getTile(player.cursorTile.x, player.cursorTile.y).id == TILE_NOTHING
-				    && checkHousingValid(player.cursorTile))
-					addMarker(player.cursorTile);
-				else
-					sendMessage("Can't place a banner there");
+				place_banner();
 				done = true;
 				break;
 			default: done = true; break;
@@ -250,6 +389,7 @@ int exitMenu(void)
 	leave_menu();
 	return ret;
 }
+#endif /* HAVE_ONSCREEN_PAD */
 
 /* Upstream's debug and error screens. */
 void memoryErrorMenu(void)
@@ -293,9 +433,21 @@ static bool game_loop(void)
 		tr_input_frame();
 		if (tr_usb)
 			return false;
+#ifdef HAVE_ONSCREEN_PAD
+		int x, y;
+		if (tr_touched(&x, &y))
+		{
+			player.cursor.x = x;
+			player.cursor.y = y;
+		}
+#endif
 		updateRet = keyboardUpdate();
 		if (tr_usb)
 			return false;
+#ifdef HAVE_ONSCREEN_PAD
+		if (tr_leave)
+			return updateRet != UPDATE_EXIT_NOSAVE;
+#endif
 		if (!respawnCounter) playerUpdate(frames);
 		if (updateRet == UPDATE_EXIT) return true;
 		else if (updateRet == UPDATE_EXIT_NOSAVE) return false;
@@ -331,7 +483,14 @@ static bool game_loop(void)
 		if (renderThisFrame)
 		{
 			render(true);
+#ifdef HAVE_ONSCREEN_PAD
+			if (tr_aiming())
+				dtext_opt(TR_W, 12, C_BLACK, C_WHITE, DTEXT_RIGHT, DTEXT_TOP, "AIM");
 			dupdate();
+			update_hotbar();
+#else
+			dupdate();
+#endif
 			renderThisFrame = false;
 		}
 		else renderThisFrame = true;
@@ -392,16 +551,23 @@ static void run_game(int choice)
 	{
 		int h;
 		if (!tr_save_peek(&width, &h) || h != WORLD_HEIGHT_TILES || width < MIN_WORLD_WIDTH
-		    || width > MAX_WORLD_WIDTH || width > cap)
+		    || width > MAX_WORLD_WIDTH)
 		{
 			rb->splash(HZ * 2, "Saved world unreadable");
+			goto out;
+		}
+		if (width > cap)
+		{
+			rb->splash(HZ * 3, "Not enough memory for this world. "
+			                   "Restart, or try a lighter theme.");
 			goto out;
 		}
 	}
 	else
 	{
 		static const int sizes[3] = { 240, 400, MAX_WORLD_WIDTH };
-		width = min(sizes[world_size], cap);
+		cap = (int)((abuf_size - AUDIO_BUF_RESERVE - NEW_WORLD_SPARE) / WORLD_HEIGHT_TILES) & ~3;
+		width = min(sizes[world_size], max(cap, MIN_WORLD_WIDTH));
 	}
 
 	game = (struct GameCompatibilityPresets) {
@@ -516,7 +682,7 @@ static void run_game(int choice)
 		dupdate();
 		saveGame();
 		if (save.error != -99)
-			rb->splash(HZ * 2, "Saving failed");
+			rb->splash(HZ * 2, "The world may not be saved");
 	}
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
 	rb->cpu_boost(false);
@@ -537,6 +703,11 @@ static void __attribute__((noinline)) tr_menu_loop(void)
 		if (choice == START_QUIT)
 			break;
 		run_game(choice);
+#ifdef HAVE_ONSCREEN_PAD
+		hotbar_shown = false;
+		if (tr_leave)
+			break;
+#endif
 	}
 }
 
@@ -548,6 +719,10 @@ enum plugin_status plugin_start(const void *parameter)
 #endif
 	(void)parameter;
 
+#ifdef HAVE_ONSCREEN_PAD
+	if (!pad_game_begin(ONSCREEN_PAD_CANVAS_H))
+		return PLUGIN_ERROR;
+#endif
 	backlight_ignore_timeout();
 	playback_control_init(NULL);
 	tr_set_palette(palette);
@@ -555,5 +730,8 @@ enum plugin_status plugin_start(const void *parameter)
 	tr_menu_loop();
 	plugin_fpu_enable(false);
 	backlight_use_settings();
+#ifdef HAVE_ONSCREEN_PAD
+	pad_game_end();
+#endif
 	return tr_usb ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
 }

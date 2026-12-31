@@ -70,6 +70,11 @@ extern unsigned char plugin_bss_start[];
 extern unsigned char plugin_end_addr[];
 #endif
 
+#ifdef HAVE_POWEROFF_EVENT
+/* only in plugins that use it */
+extern void at_poweroff(void (*save)(void)) __attribute__((weak));
+#endif
+
 static jmp_buf __exit_env;
 /* only 1 atexit handler for now, chain in the exit handler if you need more */
 static void (*atexit_handler)(void);
@@ -129,7 +134,7 @@ enum plugin_status plugin__start(const void *param)
      * may read garbage */
     rb->commit_dcache();
 
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
     {   /* C++ static constructors (kept by plugin.lds) */
         extern void (*__plugin_init_array_start[])(void);
         extern void (*__plugin_init_array_end[])(void);
@@ -165,6 +170,12 @@ enum plugin_status plugin__start(const void *param)
     /* before finishing, call the exit handler if there was one */
     if (atexit_handler != NULL)
         atexit_handler();
+
+#ifdef HAVE_POWEROFF_EVENT
+    /* the core must not call into memory that is no longer this plugin's */
+    if (at_poweroff)
+        at_poweroff(NULL);
+#endif
 
     return ret;
 }

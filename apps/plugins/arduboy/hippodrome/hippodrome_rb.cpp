@@ -16,10 +16,10 @@ static const char *const help[] = {
     "Captures are not allowed.", "",
     "Up/Down/Left/Right: pick the next or previous piece, or a "
     "destination.", "",
-    "Select: confirm / move (A).", "",
-    "Select + Down: back (B).", "",
+    AB_HELP("Select: confirm / move (A).", "A: confirm / move."), "",
+    AB_HELP("Select + Down: back (B).", "B: back."), "",
     "Menu: Left/Right switch the sound off and on.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

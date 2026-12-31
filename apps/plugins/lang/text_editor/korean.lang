@@ -1,0 +1,277 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: TEXT_EDITOR_NAME
+  desc: the program's name: title of the menu when leaving a text with changes, and of the list with a new text. One line: some 20 letters on the smallest screen
+  user: core
+  <source>
+    *: "Text Editor"
+  </source>
+  <dest>
+    *: "텍스트 편집기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_BEGIN
+  desc: the only row of the list while the text is empty: what to do, with the key or by touch. A longer one than some 21 letters scrolls: at most 30
+  user: core
+  <source>
+    *: "Press Select to write"
+    touchscreen: "Tap here to write"
+  </source>
+  <dest>
+    *: "선택을 눌러 입력"
+    touchscreen: "여기를 탭해 입력"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_LINE_OPTIONS
+  desc: title of the menu for the selected line of the text. One line: some 20 letters
+  user: core
+  <source>
+    *: "Line Options"
+  </source>
+  <dest>
+    *: "줄 옵션"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_FIND
+  desc: menu entry: search the text for some words, downwards from the selected line. Some 20 letters; a longer entry scrolls while it is selected, as in all these menus
+  user: core
+  <source>
+    *: "Find"
+  </source>
+  <dest>
+    *: "찾기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_CUT
+  desc: menu entry: take the selected line out of the text. It is kept to be inserted elsewhere, so it does both. Some 20 letters
+  user: core
+  <source>
+    *: "Cut/Delete"
+  </source>
+  <dest>
+    *: "잘라내기/삭제"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_INSERT_ABOVE
+  desc: menu entry: a new line above the selected one. It opens the keyboard with the line that was cut or copied last. Some 20 letters
+  user: core
+  <source>
+    *: "Insert Above"
+  </source>
+  <dest>
+    *: "위에 삽입"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_INSERT_BELOW
+  desc: menu entry: the same below the selected line
+  user: core
+  <source>
+    *: "Insert Below"
+  </source>
+  <dest>
+    *: "아래에 삽입"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_JOIN_ABOVE
+  desc: menu entry: put the selected line at the end of the line above it, so that the two become one. Some 24 letters
+  user: core
+  <source>
+    *: "Concat To Above"
+  </source>
+  <dest>
+    *: "윗줄에 붙이기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_RETURN
+  desc: menu entry, after Back in a text with changes: go on with the text. Not the key Return. Some 20 letters
+  user: core
+  <source>
+    *: "Return"
+  </source>
+  <dest>
+    *: "돌아가기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_SAVE_CHANGES
+  desc: menu entry: save the text in its file and go on. An order, not a question. Some 20 letters
+  user: core
+  <source>
+    *: "Save Changes"
+  </source>
+  <dest>
+    *: "변경 사항 저장"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_SAVE_AS
+  desc: menu entry: save the text under another name. A language that is read from the right leaves out the dots. Some 20 letters
+  user: core
+  <source>
+    *: "Save As..."
+  </source>
+  <dest>
+    *: "다른 이름으로 저장..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_IGNORE
+  desc: menu entry: leave without saving, the changes are lost. Some 26 letters; it scrolls while it is selected
+  user: core
+  <source>
+    *: "Ignore Changes and Exit"
+  </source>
+  <dest>
+    *: "저장하지 않고 나가기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_NOT_SAVED
+  desc: message for two seconds, over up to three lines: the card is full or has a fault, or the name is not allowed. NOT is stressed, as the text would be lost
+  user: core
+  <source>
+    *: "Changes NOT saved"
+  </source>
+  <dest>
+    *: "저장되지 않았습니다!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_CARD_FAULT
+  desc: message for four seconds, over up to four lines: the file can't be opened safely, as the memory card has a fault. A computer can check and repair the card
+  user: core
+  <source>
+    *: "Card fault: check it on a computer"
+  </source>
+  <dest>
+    *: "카드 오류: 컴퓨터에서 확인하세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_CANT_OPEN
+  desc: message for two seconds. %s is the file with its whole path, so the words have to be short; it is best at the end, but first and with ' :' after it in a language written from right to left, or its slash gets lost
+  user: core
+  <source>
+    *: "Couldn't open file: %s"
+  </source>
+  <dest>
+    *: "파일을 열 수 없음: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_CANT_READ
+  desc: the same: the file is too large, or the card has a fault
+  user: core
+  <source>
+    *: "Error reading file: %s"
+  </source>
+  <dest>
+    *: "파일 읽기 오류: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_EDIT_WHAT
+  desc: title of a menu for a line of a file of colours, such as 'mp3: FF0000': edit which of the two, TEXT_EDITOR_EXTENSION or TEXT_EDITOR_COLOUR? One line: some 20 letters
+  user: core
+  <source>
+    *: "Edit what?"
+  </source>
+  <dest>
+    *: "무엇을 편집할까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_EXTENSION
+  desc: menu entry below TEXT_EDITOR_EDIT_WHAT: the end of a file's name, such as mp3
+  user: core
+  <source>
+    *: "Extension"
+  </source>
+  <dest>
+    *: "확장자"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TEXT_EDITOR_COLOUR
+  desc: menu entry below TEXT_EDITOR_EDIT_WHAT: the colour that Rockbox shows such files in
+  user: core
+  <source>
+    *: "Colour"
+  </source>
+  <dest>
+    *: "색상"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

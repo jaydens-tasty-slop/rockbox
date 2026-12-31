@@ -1,7 +1,7 @@
 #include "Astarok.h"
 
 
-const uint8_t textLengths[] = { 91, 84, 87 };
+const uint8_t textLengths[] = { 91, 84, 86 };
 
 const uint8_t PROGMEM IntroText_00[] = { 8,'E','a','c','h',' ','y','e','a','r',' ','t','h','e',' ','p','e','o','p','l','e','~',2,'o','f',' ','t','h','e',' ','v','i','l','l','a','g','e', 
                             ' ','c','h','o','o','s','e',' ','a','~',2,'n','e','w',' ','c','h','a','m','p','i','o','n',' ','t','o',' ','p','r','o','t','e','c','t','~',14,'t',

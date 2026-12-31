@@ -235,13 +235,13 @@ static void run_action(int a)
         break;
     case A_UNDO:
         if (!undo_undo())
-            app_message("Nothing to undo");
+            app_message(ui_tr(ROCKTRACK_NOTHING_TO_UNDO));
         else
             app_after_undo();
         break;
     case A_REDO:
         if (!undo_redo())
-            app_message("Nothing to redo");
+            app_message(ui_tr(ROCKTRACK_NOTHING_TO_REDO));
         else
             app_after_undo();
         break;

@@ -50,8 +50,6 @@ const struct button_mapping *plugin_contexts[]
 #define MAX_OUTPUT_WIDTH    LCD_WIDTH
 #define MAX_OUTPUT_HEIGHT   LCD_HEIGHT
 
-static fb_data *b;
-
 static struct bitmap input_bmp;
 static struct bitmap output_bmp;
 
@@ -63,8 +61,7 @@ static fb_data output_bmp_data[MAX_OUTPUT_WIDTH*MAX_OUTPUT_HEIGHT];
 enum plugin_status plugin_start(const void* parameter)
 {
     (void)parameter;
-    struct viewport *vp_main = rb->lcd_set_viewport(NULL);
-    b = vp_main->buffer->fb_ptr;
+    rb->lcd_set_viewport(NULL);
 
     rb->lcd_set_background(LCD_RGBPACK(0,0,0));
     rb->lcd_clear_display(); // TODO: Optimizes this by e.g. invalidating rects

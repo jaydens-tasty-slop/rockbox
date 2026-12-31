@@ -130,22 +130,36 @@ static bool show_viewer(const char *plugin, const char *file)
         transition_ask_home();
         return false;
     }
+#elif defined(SL6801_CHIP) && SL6801_CHIP == 6806
+    if (ret == PLUGIN_GOTO_ROOT)
+        return false;
 #endif
     if (ret != PLUGIN_OK)
         show_info();
     return true;
 }
 
+#if defined(SL6801_CHIP) && SL6801_CHIP == 6806 && !defined(HAVE_TOUCH_GESTURES)
+#define CREDITS_FLAGS   MENU_FUNC_CHECK_RETVAL  /* Home: the main menu */
+#else
+#define CREDITS_FLAGS   0
+#endif
 static int show_credits(void)
 {
-    show_viewer(VIEWERS_DIR "/credits.rock", NULL);
-    return 0;
+    bool stay = show_viewer(VIEWERS_DIR "/credits.rock", NULL);
+    return CREDITS_FLAGS && !stay ? GO_TO_ROOT : 0;
 }
+
+#ifdef HAVE_READER
+#define TEXT_VIEWER PLUGIN_APPS_DIR "/reader.rock"
+#else
+#define TEXT_VIEWER VIEWERS_DIR "/text_viewer.rock"
+#endif
 
 static int show_legal(void)
 {
-    if (show_viewer(VIEWERS_DIR "/text_viewer.rock", ROCKBOX_DIR "/docs/COPYING.txt"))
-        show_viewer(VIEWERS_DIR "/text_viewer.rock", ROCKBOX_DIR "/docs/LICENSES.txt");
+    if (show_viewer(TEXT_VIEWER, ROCKBOX_DIR "/docs/COPYING.txt"))
+        show_viewer(TEXT_VIEWER, ROCKBOX_DIR "/docs/LICENSES.txt");
     return 0;
 }
 
@@ -498,7 +512,7 @@ MENUITEM_FUNCTION(timedate_item, MENU_FUNC_CHECK_RETVAL, ID2P(LANG_TIME_MENU),
                   time_screen,  NULL, Icon_Menu_setting );
 #endif
 
-MENUITEM_FUNCTION(show_credits_item, 0, ID2P(LANG_CREDITS),
+MENUITEM_FUNCTION(show_credits_item, CREDITS_FLAGS, ID2P(LANG_CREDITS),
                   show_credits, NULL, Icon_NOICON);
 
 MENUITEM_FUNCTION(show_runtime_item, 0, ID2P(LANG_RUNNING_TIME),

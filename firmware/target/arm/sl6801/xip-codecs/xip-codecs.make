@@ -8,8 +8,8 @@
 # XIP codecs (HAVE_XIP_CODECS): decoders linked to run from flash, built
 # into $(CODECDIR)/xip/: <codec>.flash and codecs.flash, the image of the
 # codec flash area with every shipped codec in its slot and a directory of
-# them at its end (yp3.py writes it with the core; the loader needs no file
-# on the card). Each codec's decoder library is rebuilt with CODEC_XIP,
+# them at its end (the dev tools write it with the core; the loader needs no
+# file on the card). Each codec's decoder library is rebuilt with CODEC_XIP,
 # which turns on ICODE_ATTR & co. so upstream's IRAM selections land in the
 # arena; assembly objects are the normal ones.
 
@@ -18,6 +18,7 @@ XIPCODECDIR := $(CODECDIR)/xip
 
 # codec: flash slot (offset from XIP_CODEC_AREA_START, size), the decoder
 # library rebuilt for XIP (its make variable prefix), other libraries
+ifeq (,$(filter yp4 m7 d30,$(MODELNAME)))
 XIP_aac_SLOT := 0x00000 0x24000
 XIP_aac_LIB := FAADLIB
 XIP_aac_LIBS := $(M4ALIB)
@@ -40,12 +41,40 @@ XIP_wma_LIBS := $(ASFLIB)
 # area is full (0x6f000 of 0x70000): mpc lost its slot to wma. make
 # xipcodecs-all builds them all.
 XIP_CODEC_NAMES := aac mpa vorbis opus wma
+else
+# The SL6806 players (YP4, M7, D30): a 1 MiB area, so each slot has room to
+# grow. Unused: 0xc0000 up to the directory. mpc has none: from flash it
+# still needs 126.6 KiB of the 123.9 KiB arena.
+XIP_aac_SLOT := 0x00000 0x40000
+XIP_aac_LIB := FAADLIB
+XIP_aac_LIBS := $(M4ALIB)
+XIP_vorbis_SLOT := 0x40000 0x20000
+XIP_vorbis_LIB := TREMORLIB
+XIP_vorbis_LIBS := $(TLSFLIB) $(SETJMPLIB)
+XIP_opus_SLOT := 0x60000 0x20000
+XIP_opus_LIB := OPUSLIB
+XIP_opus_LIBS := $(TLSFLIB)
+XIP_mpa_SLOT := 0x80000 0x20000
+XIP_mpa_LIB := MADLIB
+XIP_mpa_LIBS := $(ASFLIB)
+XIP_wma_SLOT := 0xa0000 0x20000
+XIP_wma_LIB := WMALIB
+XIP_wma_LIBS := $(ASFLIB)
+XIP_CODEC_NAMES := aac mpa vorbis opus wma
+endif
 XIP_CODEC_ALL := $(XIP_CODEC_NAMES)
 xipcodecs-all: $(XIP_CODEC_ALL:%=$(XIPCODECDIR)/%.flash)
 XIPCODECS := $(XIP_CODEC_NAMES:%=$(XIPCODECDIR)/%.flash)
 XIPCODEC_FLASH := $(XIPCODECDIR)/codecs.flash
+# the area from the config (CPU address, size), for the packer
+XIP_CODEC_AREA := $(shell echo XIP_CODEC_AREA_START XIP_CODEC_AREA_SIZE | \
+	$(CC) $(PPCFLAGS) -E -P -x c -include config.h - | tail -n 1)
 
 xipcodecs: $(XIPCODEC_FLASH)
+ifneq (,$(filter yp4 m7 d30,$(MODELNAME)))
+# the SL6806's dev tools write it with the core: part of the default build
+build: $(XIPCODEC_FLASH)
+endif
 
 # The slots and the RAM images were sized at -Os (aac's decoder at -O2):
 # upstream's -O2 for all codecs (a7871a0d) took opus, vorbis and wma past
@@ -78,6 +107,7 @@ $(foreach c,$(XIP_CODEC_ALL),$(eval $(call XIP_LIB_template,$(c),$(XIP_$(c)_LIB)
 # the normal build's per-library flags
 $(XIPCODECDIR)/libfaad.a: XIP_OPT := -O2
 $(XIPCODECDIR)/libwma.a: CODECFLAGS += -Wno-shift-negative-value
+$(XIPCODECDIR)/libmusepack.a: CODECFLAGS += -O1 -Wno-shift-negative-value
 $(XIPCODECDIR)/libmad.a: CODECFLAGS += -I$(RBCODECLIB_DIR)/codecs/libmad \
 	-UDEBUG -DNDEBUG -DHAVE_LIMITS_H -DHAVE_ASSERT_H
 $(XIPCODECDIR)/libopus.a: CODECFLAGS := -DHAVE_CONFIG_H \
@@ -105,6 +135,6 @@ $(XIPCODECDIR)/%.flash: $(XIPCODECDIR)/%.elf $(XIPCODEC_DIR)/xip-codec.py
 	$(call PRINTS,XIP $(@F))python3 $(XIPCODEC_DIR)/xip-codec.py split \
 		$(OC) $< $@
 
-$(XIPCODEC_FLASH): $(XIPCODECS) $(XIPCODEC_DIR)/xip-codec.py
+$(XIPCODEC_FLASH): $(XIPCODECS) $(XIPCODEC_DIR)/xip-codec.py $(CONFIGFILE)
 	$(call PRINTS,XIP $(@F))python3 $(XIPCODEC_DIR)/xip-codec.py pack \
-		$@ $(XIPCODECS)
+		$@ $(XIP_CODEC_AREA) $(XIPCODECS)

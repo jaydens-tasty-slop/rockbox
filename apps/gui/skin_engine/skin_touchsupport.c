@@ -35,6 +35,21 @@
 #include "playback.h"
 #include "iap-usb.h"
 
+#if defined(HAVE_TOUCH_GESTURES) && CONFIG_TUNER
+/* The radio screen's own regions act on the radio: play and stop as its keys,
+ * and a hold on prev and next as a held key (it seeks to a station, or takes
+ * the next preset) */
+#define RADIO_REGIONS
+
+/* skin_get_gwps() loads a skin that isn't yet, and a tap that waits for the
+ * card is taken for a hold: it is asked on the radio screen only */
+static bool is_radio_skin(const struct gui_wps *gwps)
+{
+    return get_current_activity() == ACTIVITY_FM &&
+           gwps == skin_get_gwps(FM_SCREEN, SCREEN_MAIN);
+}
+#endif
+
 /** Disarms all touchregions. */
 void skin_disarm_touchregions(struct gui_wps *gwps)
 {
@@ -81,6 +96,9 @@ int skin_get_touchaction(struct gui_wps *gwps, int* edge_offset)
     struct touchregion *region = NULL;
     struct touchevent tevent;
     struct gesture_event gevent;
+#ifdef RADIO_REGIONS
+    int held = ACTION_NONE;
+#endif
 
     action_get_touch_event(&tevent);
     gesture_process(&data->gesture, &tevent);
@@ -173,6 +191,11 @@ int skin_get_touchaction(struct gui_wps *gwps, int* edge_offset)
         default:
             if (r->press_length == PRESS)
             {
+#ifdef RADIO_REGIONS
+                if (gevent.id == GESTURE_LONG_PRESS &&
+                    tevent.type != TOUCHEVENT_RELEASE)
+                    held = r->action;
+#endif
                 if (gevent.id != GESTURE_TAP)
                     break;
             }
@@ -200,12 +223,29 @@ int skin_get_touchaction(struct gui_wps *gwps, int* edge_offset)
         }
     }
 
+#ifdef RADIO_REGIONS
+    /* unless the theme has a use of its own for the hold */
+    if (!region && held != ACTION_NONE && is_radio_skin(gwps))
+    {
+        if (held == ACTION_STD_PREV)
+            return ACTION_STD_PREVREPEAT;
+        if (held == ACTION_STD_NEXT)
+            return ACTION_STD_NEXTREPEAT;
+    }
+#endif
+
     /* no region - pass the event upward */
     if (!region)
         return ACTION_TOUCHSCREEN;
 
     int action = region->action;
     region->last_press = tevent.tick;
+
+#ifdef RADIO_REGIONS
+    if ((action == ACTION_WPS_PLAY || action == ACTION_WPS_STOP) &&
+        is_radio_skin(gwps))
+        return action;          /* fms_do_button_loop() makes it the radio's */
+#endif
 
     if (global_settings.party_mode)
     {

@@ -15,9 +15,10 @@ static const char *const help[] = {
     "Extend the blade bridge to the next platform; hit its centre for "
     "coins; buy heroes in the store.", "",
     "Left/Right: choose in menus.", "",
-    "Select: confirm (A).", "",
-    "Select + Down: hold to extend the blade, tap to flip (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: confirm (A).", "A: confirm."), "",
+    AB_HELP("Select + Down: hold to extend the blade, tap to flip (B).",
+            "B: hold to extend the blade, tap to flip."), "",
+    AB_HELP_MENU,
     NULL
 };
 

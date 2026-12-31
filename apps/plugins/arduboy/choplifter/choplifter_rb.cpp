@@ -6,10 +6,10 @@ static const char *const help[] = {
     "Fly your helicopter into enemy territory, rescue the hostages and "
     "bring them home. Shoot tanks and jets; do not crash.", "",
     "Left/Right: fly. Up: climb (the helicopter sinks when you let go).", "",
-    "Select: fire.", "",
-    "Select + Down: turn the helicopter around (when hovering) / pick the "
-    "hard level on the title screen.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire.", "A: fire."), "",
+    AB_HELP("Select + Down: ", "B: ")
+    "turn the helicopter around (when hovering) / pick the hard level on the title screen.", "",
+    AB_HELP_MENU,
     NULL
 };
 

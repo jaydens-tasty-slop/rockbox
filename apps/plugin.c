@@ -20,6 +20,9 @@
 #define DIRFUNCTIONS_DEFINED
 #define FILEFUNCTIONS_DEFINED
 #include "plugin.h"
+#ifdef HAVE_BT_REMOTE
+#include "bluetooth_policy.h"
+#endif
 #include "open_plugin.h"
 #include <ctype.h>
 #include <string.h>
@@ -34,6 +37,7 @@
 #include "mp3data.h"
 #include "powermgmt.h"
 #include "splash.h"
+#include "plugin_canvas.h"
 #include "logf.h"
 #include "option_select.h"
 #include "talk.h"
@@ -48,12 +52,19 @@
 #include "core_keymap.h"
 #include "language.h"
 #include "statusbar-skinned.h"
+#include "skin_engine/skin_engine.h"
 #include "panic.h"
+#ifdef HAVE_GAMEPAD_GAMES
+#include "bluetooth.h"
+#endif
 #ifdef HAVE_SHARED_CODEC_PLUGIN_BUFFER
 #include "codec_thread.h"
 #include "module_arena.h"
 #endif
 #include "devlog.h"
+#ifdef YP3_SL6801
+#include "board-yp3.h"
+#endif
 
 #if CONFIG_CHARGING
 #include "power.h"
@@ -102,6 +113,10 @@ static void plugin_tsr(int (*exit_callback)(bool));
 
 extern struct battery_tables_t device_battery_tables; /* powermgmt.c */
 
+#ifdef HAVE_ALBUMART_CACHE
+#include "recorder/albumart_cache.h"
+#endif
+
 #ifdef HAVE_PLUGIN_CHECK_OPEN_CLOSE
 /* File handle leak prophylaxis */
 #include "bitarray.h"
@@ -109,6 +124,7 @@ extern struct battery_tables_t device_battery_tables; /* powermgmt.c */
 #ifdef HAVE_TOUCH_GESTURES
 #include "gui/transition.h"
 #endif
+#include "plugin_lock.h"
 
 #define PCOC_WRAPPER(_x_)   WRAPPER(_x_)
 
@@ -195,6 +211,415 @@ static void plugin_check_open_close__exit(void)
 
 #endif /* HAVE_PLUGIN_CHECK_OPEN_CLOSE */
 
+#ifdef HAVE_LCD_PALETTE
+/* The core's screens show in the theme's palette, a plugin's in its own */
+static bool palette_is_plugins;
+static fb_data plugin_palette[LCD_PALETTE_COLORS];
+static int core_screens;        /* that are open, one from another */
+static bool plugins_before;     /* whose palette the first of them found */
+
+static void use_palette(bool plugins)
+{
+    if (plugins == palette_is_plugins)
+        return;
+    palette_is_plugins = plugins;
+    /* the rest of a line would come out in the new colours */
+    lcd_scroll_stop();
+    if (plugins)
+        lcd_restore_palette(plugin_palette);
+    else
+        settings_apply_palette();
+}
+
+static void core_screen_begin(void)
+{
+    if (core_screens++)
+        return;
+    plugins_before = palette_is_plugins;
+    use_palette(false);
+}
+
+static void core_screen_end(void)
+{
+    if (!--core_screens)
+        use_palette(plugins_before);
+}
+
+static void plugin_set_palette(const fb_data *colors, int count)
+{
+    lcd_set_palette(colors, count);
+    lcd_save_palette(plugin_palette);
+    palette_is_plugins = true;
+    if (core_screens)           /* a menu's callback: it is for afterwards */
+    {
+        plugins_before = true;
+        use_palette(false);
+    }
+}
+
+/* What a plugin starts with: the default colours, and of the theme's only
+ * the main ones, for menus. A theme's palette may be shades of one colour. */
+static void set_default_plugin_palette(void)
+{
+    fb_data colors[5] = { LCD_BLACK, LCD_WHITE };
+    int count = 2;
+    for (int i = 0; i < MIN(global_settings.lcd_palette.count, 3); i++)
+        colors[count++] = global_settings.lcd_palette.colors[i];
+    plugin_set_palette(colors, count);
+}
+#else
+static inline void core_screen_begin(void) { }
+static inline void core_screen_end(void) { }
+#endif /* HAVE_LCD_PALETTE */
+
+#ifdef HAVE_MODERN_PLUGINS
+/* volume_size() without its types, which some plugins have names of their
+ * own for */
+static void plugin_card_space(unsigned long *total_kib,
+                              unsigned long *free_kib)
+{
+    sector_t total = 0, free = 0;
+
+    volume_size(IF_MV(0,) &total, &free);
+    *total_kib = total;
+    *free_kib = free;
+}
+#endif
+
+#ifdef HAVE_UI_TRANSITIONS
+/* A plugin that waits for a button has drawn its screen: a change its menu
+ * prepared runs now, as in get_action(). Else the panel keeps the menu while
+ * the change is held, and what a game draws once in that time is lost.
+ * A swipe drawn along in that menu waits for its release: once the plugin has
+ * read that, or no finger is left, the next menu takes the first tap. */
+static long plugin_button(long button)
+{
+    if (button == BUTTON_NONE ? button_status() == BUTTON_NONE
+                              : !(button & SYS_EVENT) && (button & BUTTON_REL))
+        action_release_passed();
+    return button;
+}
+
+#else
+static inline long plugin_button(long button) { return button; }
+#endif
+
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+#define BUTTON_READ plugin_lock_button_get
+#define get_action plugin_get_action
+#define get_custom_action plugin_get_custom_action
+#define button_clear_queue plugin_lock_clear_queue
+
+static int plugin_button_status(void)
+{
+    return plugin_lock_status(button_status());
+}
+#ifdef HAVE_BUTTON_DATA
+static int plugin_button_status_wdata(int *pdata)
+{
+    return plugin_lock_status(button_status_wdata(pdata));
+}
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+static unsigned plugin_pad_held(void)
+{
+    return is_keys_locked() ? 0 : onscreen_pad_held();
+}
+#define onscreen_pad_held plugin_pad_held
+#endif
+#define button_status plugin_button_status
+#define button_status_wdata plugin_button_status_wdata
+#else
+#define BUTTON_READ button_get_w_tmo
+#endif
+
+#if defined(HAVE_UI_TRANSITIONS) || defined(HAVE_KEYLOCK_SCREEN_OFF)
+static long plugin_button_get_w_tmo(int ticks)
+{
+#ifdef HAVE_UI_TRANSITIONS
+    transition_commit();
+#endif
+    return plugin_button(BUTTON_READ(ticks));
+}
+
+static long plugin_button_get(bool block)
+{
+    return plugin_button_get_w_tmo(block ? TIMEOUT_BLOCK : TIMEOUT_NOBLOCK);
+}
+#endif
+
+#if defined(HAVE_PLUGIN_CANVAS) || defined(HAVE_LCD_PALETTE)
+/* A screen of the core's own has the whole panel, and the theme's palette */
+#define CORE_SCREEN(function) panel_##function
+#define SCREEN_VOID(function, parameters, arguments) \
+    static void panel_##function parameters \
+    { \
+        plugin_canvas_pause(); \
+        core_screen_begin(); \
+        function arguments; \
+        core_screen_end(); \
+        plugin_canvas_resume(); \
+    }
+#define SCREEN(type, function, parameters, arguments) \
+    static type panel_##function parameters \
+    { \
+        plugin_canvas_pause(); \
+        core_screen_begin(); \
+        type result = function arguments; \
+        core_screen_end(); \
+        plugin_canvas_resume(); \
+        return result; \
+    }
+
+#ifdef HAVE_PLUGIN_CANVAS
+/* The same for lists that a plugin draws, and what comes up over its own
+ * picture: that keeps its colours */
+#define ON_PANEL(function) panel_##function
+#define PANEL_VOID(function, parameters, arguments) \
+    static void panel_##function parameters \
+    { \
+        plugin_canvas_pause(); \
+        function arguments; \
+        plugin_canvas_resume(); \
+    }
+#define PANEL(type, function, parameters, arguments) \
+    static type panel_##function parameters \
+    { \
+        plugin_canvas_pause(); \
+        type result = function arguments; \
+        plugin_canvas_resume(); \
+        return result; \
+    }
+#else
+#define ON_PANEL(function) function
+#define PANEL_VOID(function, parameters, arguments)
+#define PANEL(type, function, parameters, arguments)
+#endif
+
+#ifdef HAVE_LCD_PALETTE
+/* What a plugin draws with the theme around it has the theme's palette too */
+static void panel_viewportmanager_theme_enable(enum screen_type screen,
+                                               bool enable,
+                                               struct viewport *viewport)
+{
+    if (!core_screens)
+        use_palette(!enable);
+    viewportmanager_theme_enable(screen, enable, viewport);
+}
+static void panel_viewportmanager_theme_undo(enum screen_type screen,
+                                             bool force_redraw)
+{
+    if (!core_screens)
+        use_palette(false);     /* it may draw the theme */
+    viewportmanager_theme_undo(screen, force_redraw);
+    if (!core_screens && !viewportmanager_theme_enabled(screen))
+        use_palette(true);
+}
+#else
+PANEL_VOID(viewportmanager_theme_enable, (enum screen_type screen, bool
+    enable, struct viewport *viewport), (screen, enable, viewport))
+PANEL_VOID(viewportmanager_theme_undo, (enum screen_type screen, bool
+    force_redraw), (screen, force_redraw))
+#endif
+PANEL_VOID(gui_synclist_init, (struct gui_synclist *lists, list_get_name
+    callback_get_item_name, void *data, bool scroll_all, int selected_size,
+    struct viewport *parent), (lists, callback_get_item_name, data,
+    scroll_all, selected_size, parent))
+PANEL_VOID(gui_synclist_set_nb_items, (struct gui_synclist *lists, int
+    nb_items), (lists, nb_items))
+#ifdef HAVE_PLUGIN_CANVAS
+static void panel_gui_synclist_draw(struct gui_synclist *lists)
+{
+    plugin_canvas_list();
+    gui_synclist_draw(lists);
+}
+#endif
+PANEL_VOID(gui_synclist_select_item, (struct gui_synclist *lists, int
+    item_number), (lists, item_number))
+PANEL_VOID(gui_synclist_add_item, (struct gui_synclist *lists), (lists))
+PANEL_VOID(gui_synclist_del_item, (struct gui_synclist *lists), (lists))
+PANEL(bool, gui_synclist_do_button, (struct gui_synclist *lists, int *action),
+    (lists, action))
+PANEL_VOID(gui_synclist_set_title, (struct gui_synclist *lists, const
+    char *title, enum themable_icons icon), (lists, title, icon))
+PANEL_VOID(gui_synclist_scroll_stop, (struct gui_synclist *lists), (lists))
+PANEL(enum yesno_res, gui_syncyesno_run, (const struct text_message
+    *main_message, const struct text_message *yes_message, const struct
+    text_message *no_message), (main_message, yes_message, no_message))
+SCREEN(bool, simplelist_show_list, (struct simplelist_info *info), (info))
+PANEL(bool, yesno_pop, (const char *text), (text))
+PANEL(bool, yesno_pop_confirm, (const char *text), (text))
+SCREEN(int, rockbox_browse, (struct browse_context *browse), (browse))
+SCREEN_VOID(onplay_show_playlist_menu, (const char *path, int attr, void
+    (*playlist_insert_cb)), (path, attr, playlist_insert_cb))
+SCREEN_VOID(onplay_show_playlist_cat_menu, (const char *track_name, int attr,
+    void (*add_to_pl_cb)), (track_name, attr, add_to_pl_cb))
+SCREEN(bool, browse_id3, (struct mp3entry *id3, int playlist_display_index, int
+    playlist_amount, struct tm *modified, int track_ct, int (*view_text)(const
+    char *title, const char *text)), (id3, playlist_display_index,
+    playlist_amount, modified, track_ct, view_text))
+#ifdef HAVE_LCD_PALETTE
+/* the USB screen; most events show nothing */
+static long panel_default_event_handler_ex(long event,
+                                           void (*callback)(void *),
+                                           void *parameter)
+{
+    if (event != SYS_USB_CONNECTED)
+        return default_event_handler_ex(event, callback, parameter);
+    core_screen_begin();
+    long result = default_event_handler_ex(event, callback, parameter);
+    core_screen_end();
+    return result;
+}
+static long panel_default_event_handler(long event)
+{
+    return panel_default_event_handler_ex(event, NULL, NULL);
+}
+#else
+PANEL(long, default_event_handler, (long event), (event))
+PANEL(long, default_event_handler_ex, (long event, void (*callback)(void *),
+    void *parameter), (event, callback, parameter))
+#endif
+SCREEN(int, do_menu, (const struct menu_item_ex *menu, int *start_selected,
+    struct viewport *parent, bool hide_theme), (menu,
+    start_selected, parent, hide_theme))
+SCREEN(bool, option_screen, (const struct settings_list *setting, struct
+    viewport *parent, bool use_temp_var, const unsigned
+    char *option_title), (setting, parent, use_temp_var, option_title))
+SCREEN(bool, set_option, (const char *string, const void *variable, enum
+    optiontype type, const struct opt_items *options, int numoptions, void
+    (*function)(int)), (string, variable, type, options, numoptions,
+    function))
+SCREEN(bool, set_bool_options, (const char *string, const bool *variable, const
+    char *yes_str, int yes_voice, const char *no_str, int no_voice, void
+    (*function)(bool)), (string, variable, yes_str, yes_voice, no_str,
+    no_voice, function))
+SCREEN(bool, set_int, (const unsigned char *string, const char *unit, int
+    voice_unit, const int *variable, void (*function)(int), int step, int min,
+    int max, const char *(*formatter)(char *, size_t, int, const char *)),
+    (string, unit, voice_unit, variable, function, step, min, max, formatter))
+SCREEN(bool, set_int_ex, (const unsigned char *string, const char *unit, int
+    voice_unit, const int *variable, void (*function)(int), int step, int min,
+    int max, const char *(*formatter)(char *, size_t, int, const char *),
+    int32_t (*get_talk_id)(int, int)), (string, unit, voice_unit, variable,
+    function, step, min, max, formatter, get_talk_id))
+SCREEN(bool, set_bool, (const char *string, const bool *variable), (string,
+    variable))
+#ifdef HAVE_LCD_COLOR
+SCREEN(bool, set_color, (struct screen *display, char *title, unsigned *color,
+    unsigned banned_color), (display, title, color, banned_color))
+#endif
+SCREEN(int, kbd_input, (char *buffer, int buflen, ucschar_t *kbd), (buffer,
+    buflen, kbd))
+#else
+#define CORE_SCREEN(function) function
+#define ON_PANEL(function) function
+#endif /* HAVE_PLUGIN_CANVAS || HAVE_LCD_PALETTE */
+
+#ifdef HAVE_PLUGIN_CANVAS
+#define plugin_lcd_clear_display plugin_canvas_clear
+#define plugin_lcd_update plugin_canvas_update
+#define plugin_lcd_update_rect plugin_canvas_update_rect
+#else
+#define plugin_lcd_clear_display lcd_clear_display
+#define plugin_lcd_update lcd_update
+#define plugin_lcd_update_rect lcd_update_rect
+#endif /* HAVE_PLUGIN_CANVAS */
+
+#ifdef HAVE_DEVLOG
+/* How often plugins put the whole screen or a part of it on the panel, for
+ * the dev shell's `frames` */
+unsigned long plugin_updates, plugin_part_updates;
+
+static void counted_update(void)
+{
+    plugin_updates++;
+    plugin_lcd_update();
+}
+
+static void counted_update_rect(int x, int y, int width, int height)
+{
+    plugin_part_updates++;
+    plugin_lcd_update_rect(x, y, width, height);
+}
+#endif
+
+#ifdef HAVE_USB_REMOTE
+static const struct usb_remote_api plugin_usb_remote = {
+    usb_remote_open,
+    usb_remote_close,
+    usb_remote_state,
+    usb_remote_key,
+    usb_remote_media,
+    usb_remote_mouse,
+};
+#endif
+
+#ifdef HAVE_MUSIC_AFTER_PLUGIN
+/* A plugin runs in the codec's memory, so the music stops for it. It goes on
+ * once the last one of a chain is left, unless something else was chosen. */
+static struct {
+    bool waits;
+    int index;
+    unsigned int crc;
+    unsigned long elapsed, offset;
+    bool on_headset, sleep_timer;
+} music;
+
+void plugin_forget_music(void)
+{
+    music.waits = false;
+}
+
+static bool on_headset(void)
+{
+#ifdef HAVE_BLUETOOTH
+    return pcm_current_sink() == PCM_SINK_BT;
+#else
+    return false;
+#endif
+}
+
+static void note_music(void)
+{
+    music.index = global_status.resume_index;
+    music.crc = global_status.resume_crc32;
+    music.elapsed = global_status.resume_elapsed;
+    music.offset = global_status.resume_offset;
+    music.on_headset = on_headset();
+    music.sleep_timer = get_sleep_timer_active();
+}
+
+/* For plugins: the playlist starts once they are left */
+static void playlist_start_after_plugin(int index, unsigned long elapsed,
+                                        unsigned long offset)
+{
+    if (index < 0 || index >= playlist_amount())
+        return;
+    playlist_sync(NULL);
+    global_status.resume_index = index;
+    global_status.resume_crc32 = playlist_get_filename_crc32(NULL, index);
+    global_status.resume_elapsed = elapsed;
+    global_status.resume_offset = offset;
+    note_music();
+    music.waits = true;
+}
+#define plugin_playlist_start playlist_start_after_plugin
+#else
+#define plugin_playlist_start playlist_start
+#endif
+
+#ifdef HAVE_BT_REMOTE
+static const struct bt_remote_api plugin_bt_remote = {
+    .set_power = bluetooth_set_power, .status = bt_status,
+    .disconnect = bt_disconnect, .forget = bt_forget,
+    .open = bt_remote_open, .close = bt_remote_close,
+    .state = bt_remote_state, .hosts = bt_remote_hosts,
+    .connect = bt_remote_connect, .key = bt_remote_key,
+    .media = bt_remote_media, .mouse = bt_remote_mouse,
+};
+#endif
+
 static const struct plugin_api rockbox_api = {
     rbversion,
     &global_settings,
@@ -212,8 +637,12 @@ static const struct plugin_api rockbox_api = {
 #ifdef HAVE_LCD_CONTRAST
     lcd_set_contrast,
 #endif
-    lcd_update,
-    lcd_clear_display,
+#ifdef HAVE_DEVLOG
+    counted_update,
+#else
+    plugin_lcd_update,
+#endif
+    plugin_lcd_clear_display,
     lcd_getstringsize,
     lcd_putsxy,
     lcd_putsxyf,
@@ -223,7 +652,11 @@ static const struct plugin_api rockbox_api = {
     lcd_scroll_stop,
     lcd_set_viewport,
     lcd_bmp_part,
-    lcd_update_rect,
+#ifdef HAVE_DEVLOG
+    counted_update_rect,
+#else
+    plugin_lcd_update_rect,
+#endif
     lcd_set_drawmode,
     lcd_get_drawmode,
     screen_helper_setfont,
@@ -248,6 +681,11 @@ static const struct plugin_api rockbox_api = {
 #if LCD_DEPTH >= 16
     lcd_bitmap_transparent_part,
     lcd_bitmap_transparent,
+#ifdef HAVE_LCD_PALETTE
+    plugin_set_palette,
+    lcd_set_dither,
+    lcd_read_row,
+#endif
 #if MEMORYSIZE > 2
     lcd_blit_yuv,
 #if defined(TOSHIBA_GIGABEAT_F) || defined(SANSA_E200) || defined(SANSA_C200) \
@@ -325,8 +763,8 @@ static const struct plugin_api rockbox_api = {
 #endif
 
     viewport_set_defaults,
-    viewportmanager_theme_enable,
-    viewportmanager_theme_undo,
+    CORE_SCREEN(viewportmanager_theme_enable),
+    CORE_SCREEN(viewportmanager_theme_undo),
     viewport_set_fullscreen,
     viewport_set_buffer,
 
@@ -361,25 +799,25 @@ static const struct plugin_api rockbox_api = {
 #endif /* HAVE_BACKLIGHT */
 
     /* list */
-    gui_synclist_init,
-    gui_synclist_set_nb_items,
+    ON_PANEL(gui_synclist_init),
+    ON_PANEL(gui_synclist_set_nb_items),
     gui_synclist_set_voice_callback,
     gui_synclist_set_icon_callback,
     gui_synclist_get_nb_items,
     gui_synclist_get_sel_pos,
-    gui_synclist_draw,
+    ON_PANEL(gui_synclist_draw),
     gui_synclist_speak_item,
-    gui_synclist_select_item,
-    gui_synclist_add_item,
-    gui_synclist_del_item,
-    gui_synclist_do_button,
-    gui_synclist_set_title,
-    gui_synclist_scroll_stop,
-    gui_syncyesno_run,
+    ON_PANEL(gui_synclist_select_item),
+    ON_PANEL(gui_synclist_add_item),
+    ON_PANEL(gui_synclist_del_item),
+    ON_PANEL(gui_synclist_do_button),
+    ON_PANEL(gui_synclist_set_title),
+    ON_PANEL(gui_synclist_scroll_stop),
+    ON_PANEL(gui_syncyesno_run),
     simplelist_info_init,
-    simplelist_show_list,
-    yesno_pop,
-    yesno_pop_confirm,
+    CORE_SCREEN(simplelist_show_list),
+    ON_PANEL(yesno_pop),
+    ON_PANEL(yesno_pop_confirm),
 
     /* status bar */
     sb_set_title_text,
@@ -410,8 +848,13 @@ static const struct plugin_api rockbox_api = {
     core_set_keyremap,
 
     /* button */
+#if defined(HAVE_UI_TRANSITIONS) || defined(HAVE_KEYLOCK_SCREEN_OFF)
+    plugin_button_get,
+    plugin_button_get_w_tmo,
+#else
     button_get,
     button_get_w_tmo,
+#endif
     button_status,
 #ifdef HAVE_BUTTON_DATA
     button_get_data,
@@ -484,15 +927,15 @@ static const struct plugin_api rockbox_api = {
     FS_PREFIX(dir_get_info),
 
     /* browsing */
-    rockbox_browse,
+    CORE_SCREEN(rockbox_browse),
     tree_get_context,
     tree_get_entries,
     tree_get_entry_at,
     set_current_file,
     set_dirfilter,
-    onplay_show_playlist_menu,
-    onplay_show_playlist_cat_menu,
-    browse_id3,
+    CORE_SCREEN(onplay_show_playlist_menu),
+    CORE_SCREEN(onplay_show_playlist_cat_menu),
+    CORE_SCREEN(browse_id3),
 
     /* talking */
     talk_id,
@@ -519,8 +962,8 @@ static const struct plugin_api rockbox_api = {
     sleep,
     yield,
     &current_tick,
-    default_event_handler,
-    default_event_handler_ex,
+    CORE_SCREEN(default_event_handler),
+    CORE_SCREEN(default_event_handler_ex),
     create_thread,
     thread_self,
     thread_exit,
@@ -759,7 +1202,7 @@ static const struct plugin_api rockbox_api = {
     playlist_resume,
     playlist_resume_track,
     playlist_set_modified,
-    playlist_start,
+    plugin_playlist_start,
     playlist_sync,
     playlist_remove_all_tracks,
     playlist_create,
@@ -787,7 +1230,7 @@ static const struct plugin_api rockbox_api = {
 
     /* menu */
     root_menu_get_options,
-    do_menu,
+    CORE_SCREEN(do_menu),
     root_menu_set_default,
     root_menu_write_to_cfg,
     root_menu_load_from_cfg,
@@ -796,14 +1239,14 @@ static const struct plugin_api rockbox_api = {
     get_settings_list,
     find_setting,
     settings_save,
-    option_screen,
-    set_option,
-    set_bool_options,
-    set_int,
-    set_int_ex,
-    set_bool,
+    CORE_SCREEN(option_screen),
+    CORE_SCREEN(set_option),
+    CORE_SCREEN(set_bool_options),
+    CORE_SCREEN(set_int),
+    CORE_SCREEN(set_int_ex),
+    CORE_SCREEN(set_bool),
 #ifdef HAVE_LCD_COLOR
-    set_color,
+    CORE_SCREEN(set_color),
 #endif
 
     /* power */
@@ -838,7 +1281,7 @@ static const struct plugin_api rockbox_api = {
     srand,
     rand,
     (void *)qsort,
-    kbd_input,
+    CORE_SCREEN(kbd_input),
     get_time,
     gmtime_r,
 #if CONFIG_RTC
@@ -924,15 +1367,165 @@ static const struct plugin_api rockbox_api = {
 #ifdef HAVE_KEY_TEXT
     key_text,
 #endif
+#if defined(HAVE_MODERN_PLUGINS) && CONFIG_RTC
+    set_time,
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+    onscreen_pad_enable,
+    onscreen_pad_layout,
+    onscreen_pad_hit,
+    onscreen_pad_held,
+#endif
+#ifdef HAVE_MODERN_PLUGINS
+    plugin_card_space,
+#ifdef HAVE_LCD_ENABLE
+    lcd_active,
+#endif
+#endif
+#ifdef YP3_SL6801
+    yp3_board,
+#endif
+#if defined(HAVE_ALBUMART_CACHE) && defined(HAVE_SMALL_PICTURES)
+    jpeg_row_code_size,
+#endif
+#if defined(HAVE_ALBUMART_CACHE) && defined(HAVE_MODERN_PLUGINS)
+    albumart_cache_make,
+    albumart_cache_stop,
+#endif
+#ifdef HAVE_ACCELEROMETER
+    accelerometer_read,
+#endif
+#ifdef HAVE_PLAYER_LINK
+    &player_link,
+#endif
+#ifdef HAVE_USB_REMOTE
+    &plugin_usb_remote,
+#endif
+#ifdef TOUCHSCREEN_POINTS
+    touchscreen_read_points,
+#endif
+#ifdef HAVE_BT_REMOTE
+    &plugin_bt_remote,
+#endif
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+    plugin_keeps_running_locked,
+    plugin_is_locked,
+    plugin_locked_ticks,
+#endif
+#ifdef HAVE_PLUGIN_VSCROLL
+    lcd_vscroll,
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+    &lcd_vscroll_way,
+#endif
+#endif
+#ifdef HAVE_GAMEPAD_GAMES
+    bt_hid_connected,
+#endif
 };
 
 static int plugin_buffer_handle;
+
+#if defined(HAVE_FONT_FALLBACK) && !defined(FONT_FALLBACK_KEEP)
+static void free_audio_buffer(void)
+{
+    plugin_buffer_handle = core_free(plugin_buffer_handle);
+    font_fallback_let_go();
+}
+#else
+#define free_audio_buffer() (plugin_buffer_handle = core_free(plugin_buffer_handle))
+#endif
+
 #ifdef HAVE_DEVLOG
 static int plugin_running;            /* plugin_is_running() */
 #endif
 static size_t plugin_buffer_size;
 
+#ifdef HAVE_USB_AFTER_PLUGIN
+/* The disk's buffers come from the heap, all of which this plugin may hold.
+ * So it is told of USB and leaves, and only then is USB answered. If it was
+ * in a menu or question of the core's, it may not look at what that returned:
+ * the event comes twice more, for its own loop, with 1 and 2 as its data
+ * (usb.c's numbers are negative). If it stays all the same, the user is asked
+ * to leave it. */
+bool plugin_lets_usb_in(intptr_t *seqnum)
+{
+    if (*seqnum >= 0 && !usb_unacknowledged())
+        return false;           /* the plugin left at the first */
+    if (!current_plugin_handle || pfn_tsr_exit || plugin_buffer_handle <= 0)
+    {
+        if (*seqnum >= 0)
+            *seqnum = usb_unacknowledged();
+        return true;
+    }
+    list_forget_current();
+    if (*seqnum == 2)
+        splash(HZ*2, ID2P(LANG_QUIT_FOR_USB));
+    else
+        button_queue_post(SYS_USB_CONNECTED, *seqnum == 1 ? 2 : 1);
+    return false;
+}
+
+/* The plugin has left. true: USB had waited for that */
+static bool let_usb_in(void)
+{
+    intptr_t seqnum = usb_unacknowledged();
+
+    if (seqnum)
+        answer_usb(seqnum);
+    return seqnum != 0;
+}
+#endif
+
+#ifdef HAVE_GAME_KEYS
+static bool is_game(const char *plugin)
+{
+    return !strncmp(plugin, PLUGIN_GAMES_DIR "/", sizeof(PLUGIN_GAMES_DIR)) ||
+           !strncmp(plugin, PLUGIN_DEMOS_DIR "/", sizeof(PLUGIN_DEMOS_DIR));
+}
+#endif
+
+#ifdef HAVE_MUSIC_AFTER_PLUGIN
+static void stop_music(void)
+{
+    int status = audio_status();
+
+    audio_hard_stop();      /* saves the position */
+    if (!status)
+        return;             /* a note of the chain's first plugin stays */
+    note_music();
+    music.waits = status == AUDIO_STATUS_PLAY &&    /* not paused */
+                  global_status.resume_index != -1;
+}
+
+/* Not out of the speaker after a headset has gone, nor after the sleep timer */
+static bool may_still_play(void)
+{
+    return (!music.on_headset || on_headset()) &&
+           (!music.sleep_timer || get_sleep_timer_active());
+}
+
+static void go_on_with_music(int plugin_result)
+{
+    if (!music.waits || current_plugin_handle /* resident, or runs on */ ||
+        plugin_result == PLUGIN_GOTO_PLUGIN)
+        return;
+    music.waits = false;
+    if (plugin_result != PLUGIN_USB_CONNECTED &&
+        plugin_result != PLUGIN_POWEROFF && !audio_status() &&
+        may_still_play() &&
+        global_status.resume_index == music.index &&
+        (unsigned int)global_status.resume_crc32 == music.crc &&
+        (unsigned long)global_status.resume_elapsed == music.elapsed &&
+        (unsigned long)global_status.resume_offset == music.offset &&
+        music.index < playlist_amount() &&
+        playlist_get_filename_crc32(NULL, music.index) == music.crc)
+        playlist_start(music.index, music.elapsed, music.offset);
+}
+
+static int load_and_run(const char* plugin, const void* parameter)
+#else
 int plugin_load(const char* plugin, const void* parameter)
+#endif
 {
     struct plugin_header *p_hdr;
     struct lc_header     *hdr;
@@ -962,7 +1555,18 @@ int plugin_load(const char* plugin, const void* parameter)
 
         /* if we have a resident old plugin and a callback */
         bool reenter = (strcmp(current_plugin, plugin) == 0);
+#ifdef HAVE_PLUGIN_CANVAS
+        /* it may ask something first, clear of the round corners */
+        p_hdr = lc_get_header(current_plugin_handle);
+        if (!p_hdr->full_panel)
+            plugin_canvas_begin();
+        screen_helper_setfont(FONT_UI);
+#endif
         int exit_status = pfn_tsr_exit(reenter);
+#ifdef HAVE_PLUGIN_CANVAS
+        plugin_canvas_end();
+        lcd_clear_display();    /* menus leave the rows between their parts */
+#endif
         if (exit_status == PLUGIN_TSR_CONTINUE)
         {
             /* not allowing another plugin to load */
@@ -975,7 +1579,7 @@ int plugin_load(const char* plugin, const void* parameter)
 #ifdef HAVE_SHARED_CODEC_PLUGIN_BUFFER
             module_arena_release_plugin();
 #endif
-            plugin_buffer_handle = core_free(plugin_buffer_handle);
+            free_audio_buffer();
 
             if (!reenter)
                 resume_plugin = strdupa(current_plugin);
@@ -1004,7 +1608,11 @@ int plugin_load(const char* plugin, const void* parameter)
         dev_msg("plugin", "%s: module arena request refused", plugin);
         return PLUGIN_ERROR;
     }
+#ifdef HAVE_MUSIC_AFTER_PLUGIN
+    stop_music();
+#else
     audio_hard_stop();
+#endif
     codec_unload();
     if (!module_arena_acquire_plugin())
     {
@@ -1072,6 +1680,12 @@ int plugin_load(const char* plugin, const void* parameter)
 
     *(p_hdr->api) = &rockbox_api;
     lcd_set_viewport(NULL);
+#ifdef HAVE_LCD_PALETTE
+    core_screens = 0;           /* a plugin can leave from a menu's callback */
+    lcd_save_palette(plugin_palette);
+    if (!theme_enabled)
+        set_default_plugin_palette();
+#endif
     if (!theme_enabled)
         lcd_clear_display();
 
@@ -1084,6 +1698,10 @@ int plugin_load(const char* plugin, const void* parameter)
         push_activity_without_refresh(ACTIVITY_PLUGIN);
     else
         push_current_activity(ACTIVITY_PLUGIN);
+#ifdef HAVE_ALBUMART_CACHE
+    /* no cover's decode takes heap from here on */
+    albumart_cache_release();
+#endif
     /* some plugins assume the entry cache doesn't move and save pointers to it
      * they should be fixed properly instead of this lock */
     struct tree_context *tc = tree_get_context();
@@ -1102,6 +1720,10 @@ int plugin_load(const char* plugin, const void* parameter)
     if (!global_settings.talk_menu)
         talk_buffer_set_policy(TALK_BUFFER_LOOSE);
 
+#ifdef HAVE_PLUGIN_CANVAS
+    if (!p_hdr->full_panel)
+        plugin_canvas_begin();
+#endif
     screen_helper_setfont(FONT_UI);
 
     plugin_check_open_close__enter();
@@ -1112,16 +1734,41 @@ int plugin_load(const char* plugin, const void* parameter)
     /* games hold Select: no power-off hold while a plugin runs */
     button_set_power_hold(false);
 #endif
+#ifdef HAVE_GAME_KEYS
+    button_set_game_keys(!p_hdr->own_keys && is_game(plugin));
+#endif
 #ifdef HAVE_DEVLOG
     plugin_running++;
 #endif
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+    plugin_lock_begin(plugin);
+#endif
     int rc = p_hdr->entry_point(parameter); /* run the loaded plugin */
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+    plugin_lock_end();
+#endif
 #ifdef HAVE_DEVLOG
     plugin_running--;
+#endif
+#ifdef HAVE_GAME_KEYS
+    button_set_game_keys(false);
+#endif
+#ifdef HAVE_PLAYER_LINK
+    player_link.close();
+#endif
+#ifdef HAVE_USB_REMOTE
+    usb_remote_close();
+#endif
+#ifdef HAVE_BT_REMOTE
+    bt_remote_close();
 #endif
 #if defined(HAVE_SELECT_POWER_KEY) && \
     (!defined(SIMULATOR) || CONFIG_KEYPAD == YP3_PAD)
     button_set_power_hold(true);
+#endif
+
+#ifdef HAVE_PLUGIN_CANVAS
+    plugin_canvas_end();
 #endif
 
     /* unlock the tree and restore the dirfilter pointer */
@@ -1143,7 +1790,7 @@ int plugin_load(const char* plugin, const void* parameter)
 #ifdef HAVE_SHARED_CODEC_PLUGIN_BUFFER
         module_arena_release_plugin();
 #endif
-        plugin_buffer_handle = core_free(plugin_buffer_handle);
+        free_audio_buffer();
     }
 
     talk_buffer_set_policy(TALK_BUFFER_DEFAULT);
@@ -1153,6 +1800,10 @@ int plugin_load(const char* plugin, const void* parameter)
     touchscreen_set_mode(global_settings.touch_mode);
 #endif
     /* restore default vp */
+#ifdef HAVE_LCD_PALETTE
+    lcd_set_dither(false);
+    use_palette(false);
+#endif
     lcd_set_viewport(NULL);
     screen_helper_setfont(FONT_UI);
 #if LCD_DEPTH > 1
@@ -1205,6 +1856,11 @@ int plugin_load(const char* plugin, const void* parameter)
         splash(HZ*2, ID2P(LANG_PLUGIN_ERROR));
     }
 
+#ifdef HAVE_USB_AFTER_PLUGIN
+    if (let_usb_in())
+        rc = PLUGIN_USB_CONNECTED;
+#endif
+
     if (resume_plugin && rc != PLUGIN_GOTO_PLUGIN && !pfn_tsr_exit)
     {
             /*plugin = resume_plugin;*/
@@ -1213,6 +1869,16 @@ int plugin_load(const char* plugin, const void* parameter)
     }
     return rc;
 }
+
+#ifdef HAVE_MUSIC_AFTER_PLUGIN
+int plugin_load(const char* plugin, const void* parameter)
+{
+    int rc = load_and_run(plugin, parameter);
+
+    go_on_with_music(rc);
+    return rc;
+}
+#endif
 
 /* For Terminate Stay Resident plugins
  * Locks buffer_size bytes of the plugin buffer
@@ -1270,6 +1936,17 @@ void* plugin_get_buffer(size_t *buffer_size)
     return &pluginbuf[buffer_pos];
 }
 
+#if defined(HAVE_FONT_FALLBACK) && !defined(FONT_FALLBACK_KEEP)
+/* Does the font lack a letter of the player's language? */
+static bool language_needs_fallback(void)
+{
+    for (int id = 0; id < LANG_LAST_INDEX_IN_ARRAY; id++)
+        if (font_needs_fallback(str(id), FONT_UI))
+            return true;
+    return false;
+}
+#endif
+
 /* Returns a pointer to the mp3 buffer.
    Playback gets stopped, to avoid conflicts.
    Talk buffer is stolen as well.
@@ -1278,9 +1955,28 @@ static void* plugin_get_audio_buffer(size_t *buffer_size)
 {
     if (plugin_buffer_handle <= 0)
     {
+#ifdef HAVE_SKIN_UNLOAD
+        skin_unload_visited();
+#endif
+#if defined(HAVE_FONT_FALLBACK) && !defined(FONT_FALLBACK_KEEP)
+        /* loaded: a name on the card was just shown with it, perhaps in the
+         * list that the plugin was opened from */
+        bool foreign = font_fallback_loaded() || language_needs_fallback();
+#endif
         plugin_buffer_handle = core_alloc_maximum(&plugin_buffer_size,
                                                   &buflib_ops_locked);
-#if defined(YP3_SL6801)
+#if defined(HAVE_FONT_FALLBACK) && !defined(FONT_FALLBACK_KEEP)
+        if (foreign)
+        {
+            /* the music has given its memory up now: room for the fallback
+             * font, or the plugin's texts would be boxes */
+            plugin_buffer_handle = core_free(plugin_buffer_handle);
+            font_fallback_hold();
+            plugin_buffer_handle = core_alloc_maximum(&plugin_buffer_size,
+                                                      &buflib_ops_locked);
+        }
+#endif
+#if defined(SL6801_FAMILY)
         /* a failed handle's data pointer is garbage (it was the plugin's
          * own load address) */
         if (plugin_buffer_handle <= 0)
@@ -1304,7 +2000,7 @@ static void plugin_release_audio_buffer(void)
 {
     if (plugin_buffer_handle > 0)
     {
-        plugin_buffer_handle = core_free(plugin_buffer_handle);
+        free_audio_buffer();
         plugin_buffer_size = 0;
     }
 }

@@ -16,8 +16,8 @@ static const char *const help[] = {
     "rules.", "",
     "Left/Right: pick a card. Up/Down: choose in menus. Up in a game "
     "asks to quit.", "",
-    "Select: play the card / confirm.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: play the card / confirm.", "B: play the card / confirm."), "",
+    AB_HELP_MENU,
     NULL
 };
 

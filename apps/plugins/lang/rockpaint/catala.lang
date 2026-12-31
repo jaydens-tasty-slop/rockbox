@@ -1,0 +1,807 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Catalan. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: ROCKPAINT_NAME
+  desc: the app: title of its menu
+  user: core
+  <source>
+    *: "Rockpaint"
+  </source>
+  <dest>
+    *: "~Rockpaint"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. It names tools of the screen Tools. The last paragraph is the credits: names and licence stay.
+  user: core
+  <source>
+    *: "Draw with your finger. The four squares in the bar have all tools.|The arrow slides the picture clear of the bar and the top edge, and back. A stroke can also go on under the bar.|Undo takes back the last change; again brings it back.|Fill, Text and Pick colour: touch the picture. All others: drag.|Curve: drag a line, then bend it.|Select: drag a box around something, then drag it away.|Fade and Glow go from the paper's colour to the brush's.|A quick stroke up from the bottom edge goes home, one down from the top edge opens Now Playing: start a little further in.|The picture is still here when you come back.|By Antoine Cellerier, with parts of Eli Sherer's Rockpaint. GNU GPL 2 or later."
+  </source>
+  <dest>
+    *: "Dibuixeu amb el dit. Els quatre quadrats de la barra tenen totes les eines.|La fletxa aparta el dibuix de la barra i de la vora superior, i el torna. Un traç també pot continuar sota la barra.|Desfés retira l'últim canvi; un altre cop el recupera.|Omple, Text i Agafa color: toqueu el dibuix. La resta: arrossegueu.|Corba: arrossegueu una línia i després doblegueu-la.|Selecció: arrossegueu un requadre al voltant d'una cosa i després moveu-la.|Degradat i Resplendor van del color del paper al del pinzell.|Un traç ràpid amunt des de baix va a l'inici, avall des de dalt obre Reproduint: comenceu una mica més endins.|El dibuix hi serà quan torneu.|D'Antoine Cellerier, amb parts del Rockpaint d'Eli Sherer. GNU GPL 2 o posterior."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NEW
+  desc: menu entry: clears the picture and starts a new one
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "Nou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SAVE_AS
+  desc: menu entry: save the picture under another name
+  user: core
+  <source>
+    *: "Save as"
+  </source>
+  <dest>
+    *: "Anomena i desa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID
+  desc: menu entry and title of its menu: lines over the picture that help to draw
+  user: core
+  <source>
+    *: "Grid"
+  </source>
+  <dest>
+    *: "Quadrícula"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NO_GRID
+  desc: menu entry under Grid: no lines
+  user: core
+  <source>
+    *: "No grid"
+  </source>
+  <dest>
+    *: "Sense quadrícula"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID_5
+  desc: menu entry under Grid: how far apart the lines are
+  user: core
+  <source>
+    *: "5 pixels"
+  </source>
+  <dest>
+    *: "5 píxels"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID_10
+  desc: menu entry under Grid: how far apart the lines are
+  user: core
+  <source>
+    *: "10 pixels"
+  </source>
+  <dest>
+    *: "10 píxels"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID_20
+  desc: menu entry under Grid: how far apart the lines are
+  user: core
+  <source>
+    *: "20 pixels"
+  </source>
+  <dest>
+    *: "20 píxels"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_WIDTH
+  desc: menu entry, and title of the screen that asks for a number of pixels
+  user: core
+  <source>
+    *: "Picture width"
+  </source>
+  <dest>
+    *: "Amplada del dibuix"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_HEIGHT
+  desc: menu entry, and title of the screen that asks for a number of pixels
+  user: core
+  <source>
+    *: "Picture height"
+  </source>
+  <dest>
+    *: "Alçada del dibuix"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NEW_PICTURE
+  desc: in place of the file's name over a picture that has none yet
+  user: core
+  <source>
+    *: "New picture"
+  </source>
+  <dest>
+    *: "Dibuix nou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TOOLS
+  desc: title of the screen with all tools
+  user: core
+  <source>
+    *: "Tools"
+  </source>
+  <dest>
+    *: "Eines"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BRUSH
+  desc: a tool, under its picture in a grid of three columns; also a tab: the colour of the brush. Very short.
+  user: core
+  <source>
+    *: "Brush"
+  </source>
+  <dest>
+    *: "Pinzell"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FILL
+  desc: a tool, under its picture: fills an area with colour. Very short.
+  user: core
+  <source>
+    *: "Fill"
+  </source>
+  <dest>
+    *: "Omple"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SELECT
+  desc: a tool, under its picture: a frame around a part of the picture, to move it. Very short.
+  user: core
+  <source>
+    *: "Select"
+  </source>
+  <dest>
+    *: "Selecció"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_PICK_COLOUR
+  desc: a tool, under its picture: takes the colour from a place in the picture. Very short.
+  user: core
+  <source>
+    *: "Pick colour"
+  </source>
+  <dest>
+    *: "Agafa color"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_LINE
+  desc: a tool, under its picture: a straight line. Very short.
+  user: core
+  <source>
+    *: "Line"
+  </source>
+  <dest>
+    *: "Línia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_CURVE
+  desc: a tool, under its picture: a line that is bent afterwards. Very short.
+  user: core
+  <source>
+    *: "Curve"
+  </source>
+  <dest>
+    *: "Corba"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TEXT
+  desc: a tool, under its picture: writes text on the picture. Very short.
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "~Text"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BOX
+  desc: a tool, under its picture: the outline of a rectangle. Very short.
+  user: core
+  <source>
+    *: "Box"
+  </source>
+  <dest>
+    *: "Requadre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SOLID_BOX
+  desc: a tool, under its picture: a filled rectangle. Very short.
+  user: core
+  <source>
+    *: "Solid box"
+  </source>
+  <dest>
+    *: "Quadre ple"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_OVAL
+  desc: a tool, under its picture: the outline of an ellipse. Very short.
+  user: core
+  <source>
+    *: "Oval"
+  </source>
+  <dest>
+    *: "~Oval"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SOLID_OVAL
+  desc: a tool, under its picture: a filled ellipse. Very short.
+  user: core
+  <source>
+    *: "Solid oval"
+  </source>
+  <dest>
+    *: "Oval ple"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FADE
+  desc: a tool, under its picture: a gradient from one colour to the other along a line. Very short.
+  user: core
+  <source>
+    *: "Fade"
+  </source>
+  <dest>
+    *: "Degradat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GLOW
+  desc: a tool, under its picture: a gradient from the middle outwards. Very short.
+  user: core
+  <source>
+    *: "Glow"
+  </source>
+  <dest>
+    *: "Resplendor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_ERASER
+  desc: a tool, under its picture. Very short.
+  user: core
+  <source>
+    *: "Eraser"
+  </source>
+  <dest>
+    *: "Goma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BRUSH_SIZE
+  desc: title of the screen with strokes of different thickness
+  user: core
+  <source>
+    *: "Brush size"
+  </source>
+  <dest>
+    *: "Gruix del pinzell"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_COLOUR
+  desc: title of the screen with all colours
+  user: core
+  <source>
+    *: "Colour"
+  </source>
+  <dest>
+    *: "Color"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_PAPER
+  desc: tab beside Brush: the colour behind the drawing. Very short.
+  user: core
+  <source>
+    *: "Paper"
+  </source>
+  <dest>
+    *: "~Paper"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_MIX
+  desc: button, two colour fields wide: opens the screen where one makes a colour. Very short.
+  user: core
+  <source>
+    *: "Mix..."
+  </source>
+  <dest>
+    *: "Barreja..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_PAPER_COLOUR
+  desc: title of the screen where one makes the colour of the paper
+  user: core
+  <source>
+    *: "Paper colour"
+  </source>
+  <dest>
+    *: "Color del paper"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BRUSH_COLOUR
+  desc: title of the screen where one makes the colour of the brush
+  user: core
+  <source>
+    *: "Brush colour"
+  </source>
+  <dest>
+    *: "Color del pinzell"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_USE
+  desc: button: take the colour that was made
+  user: core
+  <source>
+    *: "Use"
+  </source>
+  <dest>
+    *: "Usa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_MOVE
+  desc: button of one finger's width: the selected part is moved away from its place. At most 6 letters.
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "Mou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_COPY
+  desc: button of one finger's width: the selected part also stays in its place. At most 6 letters.
+  user: core
+  <source>
+    *: "Copy"
+  </source>
+  <dest>
+    *: "Copia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SELECTION
+  desc: title of the menu with changes to the selected part
+  user: core
+  <source>
+    *: "Selection"
+  </source>
+  <dest>
+    *: "Selecció"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_INVERT
+  desc: menu entry: each colour becomes its opposite
+  user: core
+  <source>
+    *: "Invert colours"
+  </source>
+  <dest>
+    *: "Inverteix els colors"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FLIP_ACROSS
+  desc: menu entry: mirror the selected part, left becomes right
+  user: core
+  <source>
+    *: "Flip left to right"
+  </source>
+  <dest>
+    *: "Capgira d'esquerra a dreta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FLIP_DOWN
+  desc: menu entry: mirror the selected part, top becomes bottom
+  user: core
+  <source>
+    *: "Flip upside down"
+  </source>
+  <dest>
+    *: "Capgira de dalt a baix"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TURN_RIGHT
+  desc: menu entry: turn the selected part a quarter to the right
+  user: core
+  <source>
+    *: "Turn right"
+  </source>
+  <dest>
+    *: "Gira a la dreta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TURN_LEFT
+  desc: menu entry: turn the selected part a quarter to the left
+  user: core
+  <source>
+    *: "Turn left"
+  </source>
+  <dest>
+    *: "Gira a l'esquerra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TURN_OVER
+  desc: menu entry: turn the selected part by 180 degrees
+  user: core
+  <source>
+    *: "Turn half way round"
+  </source>
+  <dest>
+    *: "Gira mitja volta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_DRAG_TEXT
+  desc: message: the text one wrote is on the picture and can be moved
+  user: core
+  <source>
+    *: "Drag it into place"
+  </source>
+  <dest>
+    *: "Arrossegueu-lo al seu lloc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_DRAG_SELECTION
+  desc: message: the selected part can be moved now
+  user: core
+  <source>
+    *: "Drag it to its new place"
+  </source>
+  <dest>
+    *: "Arrossegueu-ho al lloc nou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BEND
+  desc: message after a line was drawn with Curve
+  user: core
+  <source>
+    *: "Drag to bend the line"
+  </source>
+  <dest>
+    *: "Arrossegueu per doblegar la línia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BAD_FONT
+  desc: message: a font file is damaged or too large
+  user: core
+  <source>
+    *: "That font can't be loaded"
+  </source>
+  <dest>
+    *: "No es pot carregar la lletra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_CLEARED
+  desc: message after New: the button Undo gets the earlier picture back
+  user: core
+  <source>
+    *: "Undo brings the last one back"
+  </source>
+  <dest>
+    *: "Desfés recupera l'anterior"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_CANT_OPEN
+  desc: message: the file isn't a picture, or it is damaged
+  user: core
+  <source>
+    *: "Can't open that picture"
+  </source>
+  <dest>
+    *: "No es pot obrir el dibuix"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SAVING
+  desc: message while the picture is written to the card
+  user: core
+  <source>
+    *: "Saving..."
+  </source>
+  <dest>
+    *: "Desant..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NOT_SAVED
+  desc: message: the card is full or can't be written
+  user: core
+  <source>
+    *: "The picture can't be saved"
+  </source>
+  <dest>
+    *: "No es pot desar el dibuix"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SAVED
+  desc: message: the picture is on the card
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "Desat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_REPLACE
+  desc: question, yes or no: a file with the name typed exists
+  user: core
+  <source>
+    *: "Replace the picture of that name?"
+  </source>
+  <dest>
+    *: "Substituir el dibuix amb aquest nom?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_LEAVE
+  desc: question, yes or no, when going back with a picture that isn't saved. Kept: it is there again next time.
+  user: core
+  <source>
+    *: "Leave Rockpaint? The picture is kept."
+  </source>
+  <dest>
+    *: "Sortir de Rockpaint? El dibuix es conserva."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NO_MEMORY
+  desc: message before the app closes again: the player's memory is too full
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Falta memòria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_DISCARD
+  desc: question, yes or no, before New or Open: the drawing isn't saved and would be gone
+  user: core
+  <source>
+    *: "Discard this drawing?"
+  </source>
+  <dest>
+    *: "Descartar aquest dibuix?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NOT_KEPT
+  desc: message on leaving: the drawing couldn't be written to the card, so the app stays open
+  user: core
+  <source>
+    *: "The picture can't be kept. Is the card full?"
+  </source>
+  <dest>
+    *: "No es pot conservar el dibuix. La targeta és plena?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

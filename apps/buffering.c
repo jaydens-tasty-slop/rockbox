@@ -29,9 +29,13 @@
 #include "appevents.h"
 #include "metadata.h"
 #include "bmp.h"
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
 #include "albumart.h"
 #include "jpeg_load.h"
+#include "playback.h"
+#endif
+#ifdef HAVE_LOAD_MESSAGES
+#include <errno.h>
 #include "playback.h"
 #endif
 #include "buffering.h"
@@ -44,6 +48,7 @@
 #include <errno.h>
 #include "devlog.h"
 #endif
+#include "playback_diag.h"
 
 #define BUF_MAX_HANDLES 384
 
@@ -508,6 +513,12 @@ static bool move_handle(struct memory_handle **h, size_t *delta,
         return false;
 
     size_t size_to_move = src->size + data_size;
+#ifdef BUFFERING_MOVES_ALIGN_PAD
+    /* bufopen() may have left some bytes before the data to align it */
+    if (data_size > 0)
+        size_to_move = ringbuf_sub_empty(src->data, ringbuf_offset(src)) +
+                       data_size;
+#endif
 
     /* Align to align size down */
     size_t final_delta = *delta;
@@ -681,12 +692,18 @@ static bool buffer_handle(int handle_id, size_t to_buffer)
             h->fd = open(h->path, O_RDONLY);
 
         if (h->fd < 0) {
+#ifdef HAVE_LOAD_MESSAGES
+            if (errno == EMFILE && (h->type == TYPE_PACKET_AUDIO ||
+                                    h->type == TYPE_ATOMIC_AUDIO))
+                audio_no_file_slot();
+#endif
 #ifdef HAVE_DEVLOG
             dev_log("buffering: open failed (errno %d), handle %d type %d "
                     "truncated at %ld: %s", errno, h->id, (int)h->type,
                     (long)h->end, h->path);
             dev_files_open(true);
 #endif
+            playback_diag_failed(h->path, "cut short, not opened again");
             /* could not open the file, truncate it where it is */
             h->filesize = h->end;
             return true;
@@ -699,9 +716,14 @@ static bool buffer_handle(int handle_id, size_t to_buffer)
     trigger_cpu_boost();
 
     if (h->type == TYPE_ID3) {
+#ifdef TARGET_BUFFERING_KEEP_FD
+        /* open until the audio handle takes it, or this one closes */
+        get_metadata_ex(ringbuf_ptr(h->data), h->fd, h->path, 0);
+#else
         get_metadata_ex(ringbuf_ptr(h->data),
                         h->fd, h->path, METADATA_CLOSE_FD_ON_EXIT);
         h->fd = -1; /* with above, behavior same as close_fd */
+#endif
         h->widx = ringbuf_add(h->data, h->filesize);
         h->end  = h->filesize;
         send_event(BUFFER_EVENT_FINISHED, &handle_id);
@@ -775,6 +797,7 @@ static bool buffer_handle(int handle_id, size_t to_buffer)
 
             logf("File ended %lu bytes early\n",
                  (unsigned long)(h->filesize - h->end));
+            playback_diag_failed(h->path, "cut short, read error");
             h->filesize = h->end;
             break;
         }
@@ -915,7 +938,7 @@ static bool fill_buffer(void)
     }
 }
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
 /* Given a file descriptor to a bitmap file, write the bitmap data to the
    buffer, with a struct bitmap and the actual data immediately following.
    Return value is the total size (struct + data). */
@@ -952,7 +975,7 @@ static int load_image(int fd, const char *path,
 
     return rc + (rc > 0 ? sizeof(struct bitmap) : 0);
 }
-#endif /* HAVE_ALBUMART */
+#endif /* HAVE_BUFFERED_ALBUMART */
 
 
 /*
@@ -972,6 +995,23 @@ They take care of the content of the structs, and rely on the linked list
 management functions for all the actual handle management work.
 */
 
+
+#ifdef TARGET_BUFFERING_KEEP_FD
+/* The file a finished ID3 handle left open, or -1 */
+static int buf_take_fd(int handle_id)
+{
+    mutex_lock(&llist_mutex);
+    struct memory_handle *h = find_handle(handle_id);
+    int fd = -1;
+    if (h && h->type == TYPE_ID3 && h->end >= h->filesize)
+    {
+        fd = h->fd;
+        h->fd = -1;
+    }
+    mutex_unlock(&llist_mutex);
+    return fd;
+}
+#endif
 
 /* Reserve space in the buffer for a file.
    filename: name of the file to open
@@ -1003,6 +1043,13 @@ int bufopen(const char *file, off_t offset, enum data_type type,
 
             h->type     = type;
             h->fd       = -1;
+#ifdef TARGET_BUFFERING_KEEP_FD
+            if (user_data)
+            {
+                h->fd = *(int *)user_data;
+                *(int *)user_data = -1;
+            }
+#endif
             h->data     = data;
             h->ridx     = data;
             h->widx     = data;
@@ -1029,12 +1076,19 @@ int bufopen(const char *file, off_t offset, enum data_type type,
         return ERR_UNSUPPORTED_TYPE;
 #endif
     /* Other cases: there is a little more work. */
+#ifdef TARGET_BUFFERING_KEEP_FD
+    int fd = (type == TYPE_PACKET_AUDIO || type == TYPE_ATOMIC_AUDIO) &&
+        user_data ? buf_take_fd(*(int *)user_data) : -1;
+    if (fd < 0)
+        fd = open(file, O_RDONLY);
+#else
     int fd = open(file, O_RDONLY);
+#endif
     if (fd < 0)
         return ERR_FILE_ERROR;
 
     size_t size = 0;
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
     if (type == TYPE_BITMAP) {
         /* Bitmaps are resized to the requested dimensions when loaded,
          * so the file size should not be used as it may be too large
@@ -1055,7 +1109,7 @@ int bufopen(const char *file, off_t offset, enum data_type type,
         size += sizeof(uint32_t) * 3 * aa->dim->width;
 #endif
     }
-#endif /* HAVE_ALBUMART */
+#endif /* HAVE_BUFFERED_ALBUMART */
 
     if (size == 0)
         size = ffilesize(fd);
@@ -1113,7 +1167,7 @@ int bufopen(const char *file, off_t offset, enum data_type type,
     h->start = adjusted_offset;
     h->pos   = adjusted_offset;
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
     if (type == TYPE_BITMAP) {
         /* Bitmap file: we load the data instead of the file */
         int rc = load_image(fd, file, user_data, data, padded_size);
@@ -1130,6 +1184,13 @@ int bufopen(const char *file, off_t offset, enum data_type type,
     if (type == TYPE_CUESHEET) {
         h->fd = fd;
     }
+#ifdef TARGET_BUFFERING_KEEP_FD
+    else if (type == TYPE_PACKET_AUDIO) {
+        lseek(fd, adjusted_offset, SEEK_SET);
+        h->fd = fd;
+        fd = -1;
+    }
+#endif
 
     if (handle_id >= 0) {
         h->widx     = data;
@@ -1146,7 +1207,8 @@ int bufopen(const char *file, off_t offset, enum data_type type,
         queue_send(&buffering_queue, Q_BUFFER_HANDLE, handle_id);
     } else {
         /* Other types will get buffered in the course of normal operations */
-        close(fd);
+        if (fd >= 0)
+            close(fd);
 
         if (handle_id >= 0) {
             /* Inform the buffering thread that we added a handle */
@@ -1382,6 +1444,11 @@ off_t bufftell(int handle_id)
     return h->pos;
 }
 
+static inline bool is_audio(const struct memory_handle *h)
+{
+    return h->type == TYPE_PACKET_AUDIO || h->type == TYPE_ATOMIC_AUDIO;
+}
+
 /* Used by bufread and bufgetdata to prepare the buffer and retrieve the
  * actual amount of data available for reading. It does range checks on
  * size and returns a valid (and explicit) amount of data for reading */
@@ -1419,9 +1486,16 @@ static struct memory_handle *prep_bufdata(int handle_id, size_t *size,
     off_t end = h->end;
     off_t wait_end = h->pos + realsize;
 
+    if (end < h->filesize && is_audio(h))
+        playback_diag_file_ahead(end - h->pos);
+
     if (end < wait_end && end < h->filesize) {
         /* Wait for the data to be ready */
         unsigned int request = 1;
+        bool audio = is_audio(h);
+
+        if (audio)
+            playback_diag_file_wait(true);
 
         do
         {
@@ -1436,15 +1510,18 @@ static struct memory_handle *prep_bufdata(int handle_id, size_t *size,
             /* it is not safe for a non-buffering thread to sleep while
              * holding a handle */
             h = find_handle(handle_id);
-            if (!h)
-                return NULL;
-
-            if (h->signaled != 0)
+            if (!h || h->signaled != 0) {
+                if (audio)
+                    playback_diag_file_wait(false);
                 return NULL; /* Wait must be abandoned */
+            }
 
             end = h->end;
         }
         while (end < wait_end && end < h->filesize);
+
+        if (audio)
+            playback_diag_file_wait(false);
 
         filerem = h->filesize - h->pos;
         if (realsize > filerem)
@@ -1762,6 +1839,12 @@ static void NORETURN_ATTR buffering_thread(void)
                 }
             }
         }
+
+#ifdef HAVE_PLAYBACK_DIAG
+        /* as full as it gets: the best time to use the disk for the log */
+        if (!filling && queue_empty(&buffering_queue))
+            playback_diag_poll();
+#endif
     }
 }
 
@@ -1874,3 +1957,20 @@ void buffering_get_debugdata(struct buffering_debug *dbgdata)
     dbgdata->useful_data = dc.useful;
     dbgdata->watermark = BUF_WATERMARK;
 }
+
+#ifdef HAVE_DEVLOG
+/* The open handles that playback doesn't KNOW (dev_shell.c) */
+void buffering_dev_lost(bool (*knows)(int handle_id))
+{
+    mutex_lock(&llist_mutex);
+
+    for (struct memory_handle *h = HLIST_FIRST; h; h = HLIST_NEXT(h)) {
+        if (!knows(h->id))
+            dev_log("  buffering: handle %d lost, type %d, %ld bytes: %s",
+                    h->id, (int)h->type, (long)h->filesize,
+                    h->size > sizeof (*h) ? h->path : "-");
+    }
+
+    mutex_unlock(&llist_mutex);
+}
+#endif

@@ -23,7 +23,16 @@
 #include "lib/helper.h"
 #include "lib/highscore.h"
 #include "lib/playback_control.h"
+#include "lib/gamepad_game.h"
 
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad */
+#include "lib/autofire.h"
+#include "lib/pad_game.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT ONSCREEN_PAD_CANVAS_H
+#define plugin_start game_start
+#endif
 
 
 /* variable button definitions */
@@ -1952,7 +1961,16 @@ static bool spacerocks_help(void)
     rb->lcd_setfont(FONT_UI);
     SET_BG(LCD_BLACK);
     SET_FG(LCD_WHITE);
-    if (display_text(ARRAYLEN(help_text), help_text, formation, NULL, true))
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_begin();
+    rb->lcd_clear_display();
+#endif
+    bool usb = display_text(ARRAYLEN(help_text), help_text, formation, NULL,
+                            true);
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_end();
+#endif
+    if (usb)
         return true;
     rb->lcd_setfont(FONT_SYSFIXED);
 
@@ -1961,6 +1979,9 @@ static bool spacerocks_help(void)
 
 #define PLUGIN_OTHER 10
 static bool ingame;
+#ifdef HAVE_ONSCREEN_PAD
+static bool fires_by_itself;
+#endif
 static int spacerocks_menu_cb(int action,
                              const struct menu_item_ex *this_item,
                              struct gui_synclist *this_list)
@@ -1974,34 +1995,57 @@ static int spacerocks_menu_cb(int action,
 
 static int spacerocks_menu(void)
 {
+    enum { RESUME, START, HELP, SCORES,
+#ifdef HAVE_ONSCREEN_PAD
+           FIRE,
+#endif
+           PLAYBACK, QUIT };
     int selection = 0;
     MENUITEM_STRINGLIST(main_menu, "Spacerocks", spacerocks_menu_cb,
                         "Resume Game", "Start New Game",
                         "Help", "High Scores",
+#ifdef HAVE_ONSCREEN_PAD
+                        "Fire by itself",
+#endif
                         "Playback Control", "Quit");
     rb->button_clear_queue();
 
     while (1)
     {
-        switch (rb->do_menu(&main_menu, &selection, NULL, false))
+#ifdef HAVE_ONSCREEN_PAD
+        main_menu_[FIRE] = autofire_name(fires_by_itself);
+#endif
+        switch (plugin_do_menu(&main_menu, &selection, NULL, false))
         {
-            case 0:
+            case RESUME:
                 return PLUGIN_OTHER;
-            case 1:
+            case START:
                 initialise_game();
                 return PLUGIN_OTHER;
-            case 2:
+            case HELP:
                 if (spacerocks_help())
                     return PLUGIN_USB_CONNECTED;
                 break;
-            case 3:
+            case SCORES:
                 highscore_show(-1, highscores, NUM_SCORES, true);
                 break;
-            case 4:
+#ifdef HAVE_ONSCREEN_PAD
+            case FIRE:
+                fires_by_itself = !fires_by_itself;
+                autofire_set(fires_by_itself);
+                break;
+#endif
+            case PLAYBACK:
                 playback_control(NULL);
                 break;
-            case 5:
+            case QUIT:
                 return PLUGIN_OK;
+#ifdef PLUGIN_MENU_BACK
+            case GO_TO_ROOT:        /* Home, and */
+            case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the
+                                     * swipe): the game resumed, or left */
+                return ingame ? PLUGIN_OTHER : PLUGIN_OK;
+#endif
             case MENU_ATTACHED_USB:
                 return PLUGIN_USB_CONNECTED;
             default:
@@ -2009,6 +2053,46 @@ static int spacerocks_menu(void)
         }
     }
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#define TURN_FRAMES 3       /* from one turn to the next while it is held */
+
+/* What is held on the pad works together: the ship turns, flies and fires at
+ * once. event: a key that the game loop has already acted on */
+static void act_on_held_pad(int event)
+{
+    static int next_turn_count;
+    int held = rb->button_status();
+
+    if (fires_by_itself)
+        held |= BUTTON_PAD_A;
+    if (game_state != PLAY_MODE && game_state != SHOW_LEVEL)
+        return;
+    if (next_turn_count > 0)
+        next_turn_count--;
+    if (event == AST_LEFT || event == AST_RIGHT)
+        next_turn_count = TURN_FRAMES;
+    if (next_turn_count == 0 && (held & (AST_LEFT | AST_RIGHT)))
+    {
+        if (held & AST_LEFT)
+            rotate_ship(SHIP_ROT_ACW_COS, SHIP_ROT_ACW_SIN);
+        else
+            rotate_ship(SHIP_ROT_CW_COS, SHIP_ROT_CW_SIN);
+        next_turn_count = TURN_FRAMES;
+    }
+    if ((held & AST_THRUST) && next_thrust_count <= 0)
+    {
+        next_thrust_count = 5;
+        thrust_ship();
+    }
+    if ((held & BUTTON_PAD_A) && game_state == PLAY_MODE &&
+        next_missile_count <= 0)
+    {
+        fire_missile();
+        next_missile_count = 10;
+    }
+}
+#endif
 
 static int spacerocks_game_loop(void)
 {
@@ -2089,10 +2173,14 @@ static int spacerocks_game_loop(void)
             game_state = PAUSE_MODE;
 #endif
         button = rb->button_get(false);
+#ifdef HAVE_ONSCREEN_PAD
+        if (!IS_SYSEVENT(button) && (button & BUTTON_REPEAT))
+            button = BUTTON_NONE;       /* act_on_held_pad() repeats */
+#endif
         switch(button)
         {
             case(AST_QUIT):
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
 #endif
@@ -2100,7 +2188,7 @@ static int spacerocks_game_loop(void)
                 break;
 #ifdef AST_PAUSE
             case(AST_PAUSE):
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_Y:
 #endif
                 if (game_state == PAUSE_MODE)
@@ -2134,7 +2222,7 @@ static int spacerocks_game_loop(void)
                 break;
 
             case (AST_HYPERSPACE):
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B:
 #endif
                 if (game_state == PLAY_MODE)
@@ -2144,7 +2232,7 @@ static int spacerocks_game_loop(void)
 
             case (AST_FIRE):
             case (AST_FIRE | BUTTON_REPEAT):
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
             case BUTTON_PAD_A | BUTTON_REPEAT:
 #endif
@@ -2165,6 +2253,10 @@ static int spacerocks_game_loop(void)
                     return PLUGIN_USB_CONNECTED;
                 break;
         }
+
+#ifdef HAVE_ONSCREEN_PAD
+        act_on_held_pad(button);
+#endif
 
         if (next_missile_count > 0)
             next_missile_count--;
@@ -2194,6 +2286,9 @@ enum plugin_status plugin_start(const void* parameter)
     backlight_ignore_timeout();
 
     highscore_load(SCORE_FILE, highscores, NUM_SCORES);
+#ifdef HAVE_ONSCREEN_PAD
+    fires_by_itself = autofire_get();
+#endif
 
 
     /* create stars once, and once only: */
@@ -2210,3 +2305,11 @@ enum plugin_status plugin_start(const void* parameter)
 
     return ret;
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif

@@ -19,8 +19,17 @@
  ****************************************************************************/
 #include "plugin.h"
 
+/* Touch players with the plugin UI library have a front of their own, at the
+ * end */
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define NATIVE_TOUCH
+#include "lib/ui/ui.h"
+#include "plugintexts/star.h"
+#include "plugintexts/star_english.h"
+#else
 #include "lib/display_text.h"
 #include "lib/playback_control.h"
+#endif
 
 
 
@@ -41,6 +50,8 @@
 #define STAR_BALL       'X'
 #define STAR_BLOCK      'x'
 
+#ifndef NATIVE_TOUCH
+
 /* sleep time between two frames */
 #if (LCD_HEIGHT * LCD_WIDTH >= 70000) && defined(IPOD_ARCH)
 /* iPod 5G LCD is *slow* */
@@ -50,10 +61,6 @@
 #else
 #define STAR_SLEEP rb->sleep(1);
 #endif
-
-/* value of ball and block control */
-#define STAR_CONTROL_BALL  0
-#define STAR_CONTROL_BLOCK 1
 
 /* variable button definitions */
 #if (CONFIG_KEYPAD == IRIVER_H100_PAD) || \
@@ -729,13 +736,23 @@
 #else
 #define STAR_LEVEL_UP       (BUTTON_SELECT | BUTTON_RIGHT)
 #define STAR_LEVEL_DOWN     (BUTTON_SELECT | BUTTON_LEFT)
+#ifdef HAVE_GAME_KEYS   /* the other levels: in the menu */
+#define STAR_LEVEL_REPEAT   BUTTON_PAD_B    /* Back */
+#else
 #define STAR_LEVEL_REPEAT   (BUTTON_SELECT | BUTTON_DOWN)
 #endif
+#endif
+#ifdef HAVE_GAME_KEYS
+#define STAR_TOGGLE_CONTROL_NAME "MENU"
+#define STAR_QUIT_NAME      "Hold CENTER"
+#define STAR_LEVEL_REPEAT_NAME "BACK"
+#else
 #define STAR_TOGGLE_CONTROL_NAME "SELECT"
 #define STAR_QUIT_NAME      "Long SELECT"
 #define STAR_LEVEL_UP_NAME  "SELECT + RIGHT"
 #define STAR_LEVEL_DOWN_NAME "SELECT + LEFT"
 #define STAR_LEVEL_REPEAT_NAME "SELECT + DOWN"
+#endif
 
 #elif CONFIG_KEYPAD == PSP_PAD
 
@@ -793,8 +810,11 @@
 #endif
 #endif
 
-/* function returns because of USB? */
-static bool usb_detected = false;
+#endif /* !NATIVE_TOUCH */
+
+/* value of ball and block control */
+#define STAR_CONTROL_BALL  0
+#define STAR_CONTROL_BLOCK 1
 
 /* position of the ball */
 static int ball_x, ball_y;
@@ -810,6 +830,11 @@ static int control;
 
 /* the current board */
 static char board[STAR_HEIGHT][STAR_WIDTH];
+
+#ifndef NATIVE_TOUCH
+
+/* function returns because of USB? */
+static bool usb_detected = false;
 
 #include "pluginbitmaps/star_tiles.h"
 
@@ -827,6 +852,8 @@ static char board[STAR_HEIGHT][STAR_WIDTH];
 /* char font size */
 static int char_width = -1;
 static int char_height = -1;
+
+#endif /* !NATIVE_TOUCH */
 
 /* this arrays contains a group of levels loaded into memory */
 static unsigned char* levels =
@@ -1031,6 +1058,74 @@ static unsigned char* levels =
 "****************";
 
 /**
+ * Set the board up for a level.
+ */
+static void star_parse_level(int current_level)
+{
+    int x, y;
+    const unsigned char *ptr_tab = levels + current_level * STAR_LEVEL_SIZE;
+
+    control = STAR_CONTROL_BALL;
+    star_count = 0;
+
+    for (y = 0 ; y < STAR_HEIGHT ; y++)
+    {
+        for (x = 0 ; x < STAR_WIDTH ; x++)
+        {
+            board[y][x] = *ptr_tab;
+            switch (*ptr_tab)
+            {
+                case STAR_STAR:
+                    star_count++;
+                    break;
+
+                case STAR_BALL:
+                    ball_x = x;
+                    ball_y = y;
+                    break;
+
+                case STAR_BLOCK:
+                    block_x = x;
+                    block_y = y;
+                    break;
+            }
+            ptr_tab++;
+        }
+        ptr_tab++;
+    }
+}
+
+/**
+ * Move what is controlled by one tile, taking a star that is there.
+ * Returns false if something is in the way; the board's edge is.
+ */
+static bool star_step(int move_x, int move_y)
+{
+    bool is_ball = control == STAR_CONTROL_BALL;
+    int *x = is_ball ? &ball_x : &block_x;
+    int *y = is_ball ? &ball_y : &block_y;
+    int next_x = *x + move_x, next_y = *y + move_y;
+
+    if (next_x < 0 || next_x >= STAR_WIDTH ||
+        next_y < 0 || next_y >= STAR_HEIGHT)
+        return false;
+
+    char next = board[next_y][next_x];
+    if (next != STAR_VOID && !(is_ball && next == STAR_STAR))
+        return false;
+    if (next == STAR_STAR)
+        star_count--;
+
+    board[*y][*x] = STAR_VOID;
+    *x = next_x;
+    *y = next_y;
+    board[*y][*x] = is_ball ? STAR_BALL : STAR_BLOCK;
+    return true;
+}
+
+#ifndef NATIVE_TOUCH
+
+/**
  * Do a pretty transition from one level to another.
  */
 static void star_transition_update(void)
@@ -1138,7 +1233,6 @@ static void star_display_board_info(int current_level)
 static int star_load_level(int current_level)
 {
     int x, y;
-    char *ptr_tab;
 
     if (current_level < 0)
         current_level = 0;
@@ -1146,9 +1240,7 @@ static int star_load_level(int current_level)
         current_level = STAR_LEVEL_COUNT-1;
 
 
-    ptr_tab = levels + current_level * STAR_LEVEL_SIZE;
-    control = STAR_CONTROL_BALL;
-    star_count = 0;
+    star_parse_level(current_level);
 
     rb->lcd_clear_display();
 
@@ -1156,8 +1248,7 @@ static int star_load_level(int current_level)
     {
         for (x = 0 ; x < STAR_WIDTH ; x++)
         {
-            board[y][x] = *ptr_tab;
-            switch (*ptr_tab)
+            switch (board[y][x])
             {
 #   define DRAW_TILE( a )                                   \
     rb->lcd_bitmap_part( star_tiles, 0,                     \
@@ -1179,25 +1270,17 @@ static int star_load_level(int current_level)
 
                 case STAR_STAR:
                     DRAW_TILE( STAR );
-                    star_count++;
                     break;
 
                 case STAR_BALL:
-                    ball_x = x;
-                    ball_y = y;
                     DRAW_TILE( BALL );
                     break;
 
-
                 case STAR_BLOCK:
-                    block_x = x;
-                    block_y = y;
                     DRAW_TILE( BLOCK );
                     break;
             }
-            ptr_tab++;
         }
-        ptr_tab++;
     }
     star_display_board_info(current_level);
     star_transition_update();
@@ -1275,7 +1358,7 @@ static int star_run_game(int current_level)
 #ifdef STAR_RC_QUIT
                 case STAR_RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_MENU:
                 case BUTTON_PAD_HOME:
 #endif
@@ -1303,7 +1386,7 @@ static int star_run_game(int current_level)
                     if (lastkey != STAR_LEVEL_DOWN_PRE)
                         break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_L1:
 #endif
                     if (current_level > 0)
@@ -1313,7 +1396,7 @@ static int star_run_game(int current_level)
                     }
                     break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_Y:
 #endif
                 case STAR_LEVEL_REPEAT:
@@ -1325,7 +1408,7 @@ static int star_run_game(int current_level)
                     if (lastkey != STAR_LEVEL_UP_PRE)
                         break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_R1:
 #endif
                     if (current_level < STAR_LEVEL_COUNT - 1)
@@ -1340,7 +1423,7 @@ static int star_run_game(int current_level)
                     if (lastkey != STAR_TOGGLE_CONTROL_PRE)
                         break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_A:
 #endif
 #ifdef STAR_TOGGLE_CONTROL2
@@ -1369,41 +1452,25 @@ static int star_run_game(int current_level)
 #endif
         }
 
-        if (control == STAR_CONTROL_BALL)
+        bool is_ball = control == STAR_CONTROL_BALL;
+        int x = is_ball ? ball_x : block_x;
+        int y = is_ball ? ball_y : block_y;
+        int stars_before = star_count;
+
+        while (star_step(move_x, move_y))
         {
-            board[ball_y][ball_x] = STAR_VOID;
-            while ((board[ball_y + move_y][ball_x + move_x] == STAR_VOID
-                    || board[ball_y + move_y][ball_x + move_x] == STAR_STAR))
+            star_animate_tile(is_ball ? BALL : BLOCK,
+                              STAR_OFFSET_X + x * TILE_WIDTH,
+                              STAR_OFFSET_Y + y * TILE_HEIGHT,
+                              move_x, move_y);
+            x += move_x;
+            y += move_y;
 
+            if (star_count != stars_before)
             {
-                star_animate_tile(BALL, STAR_OFFSET_X + ball_x * TILE_WIDTH,
-                                  STAR_OFFSET_Y + ball_y * TILE_HEIGHT,
-                                  move_x, move_y);
-                ball_x += move_x;
-                ball_y += move_y;
-
-                if (board[ball_y][ball_x] == STAR_STAR)
-                {
-                    board[ball_y][ball_x] = STAR_VOID;
-                    star_count--;
-
-                    star_display_board_info(current_level);
-                }
+                stars_before = star_count;
+                star_display_board_info(current_level);
             }
-            board[ball_y][ball_x] = STAR_BALL;
-        }
-        else
-        {
-            board[block_y][block_x] = STAR_VOID;
-            while (board[block_y + move_y][block_x + move_x] == STAR_VOID)
-            {
-                star_animate_tile(BLOCK, STAR_OFFSET_X + block_x * TILE_WIDTH,
-                                  STAR_OFFSET_Y + block_y * TILE_HEIGHT,
-                                  move_x, move_y);
-                block_x += move_x;
-                block_y += move_y;
-            }
-            board[block_y][block_x] = STAR_BLOCK;
         }
 
         if (star_count == 0)
@@ -1439,9 +1506,13 @@ static bool star_help(void)
         "Controls", "",
         STAR_TOGGLE_CONTROL_NAME":", "Toggle", "control", "",
         STAR_QUIT_NAME":", "Exit", "",
+#ifdef HAVE_GAME_KEYS
+        STAR_LEVEL_REPEAT_NAME":", "Reset", "level"
+#else
         STAR_LEVEL_DOWN_NAME":", "Prev.", "level", "",
         STAR_LEVEL_REPEAT_NAME":", "Reset", "level", "",
         STAR_LEVEL_UP_NAME":", "Next", "level"
+#endif
     };
     static struct style_text formation[]={
         { 0, TEXT_CENTER|TEXT_UNDERLINE },
@@ -1476,7 +1547,7 @@ static int star_menu(void)
 
     while(!menu_quit)
     {
-        switch(rb->do_menu(&menu, &selection, NULL, false))
+        switch(plugin_do_menu(&menu, &selection, NULL, false))
         {
             case 0:
                 /* use system font and get the size of char */
@@ -1496,6 +1567,10 @@ static int star_menu(void)
             case 3:
                 playback_control(NULL);
                 break;
+#ifdef PLUGIN_MENU_BACK
+            case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the
+                                     * swipe): as Quit */
+#endif
             case 4:
                 menu_quit = true;
                 break;
@@ -1523,3 +1598,461 @@ enum plugin_status plugin_start(const void* parameter)
     /* display choice menu */
     return star_menu();
 }
+
+#else /* NATIVE_TOUCH */
+
+enum { ID_LEVEL = 1, ID_SWITCH, ID_RESTART };
+
+enum {
+    CHECK_HZ = 25,                      /* has it stopped? */
+    TICKS_PER_TILE = MAX(HZ / 30, 1),
+    SWIPE = 16,                         /* pixels */
+    NEAR_MISS = 22,                     /* a finger's width off a piece */
+    SIDE_GAP = 6,                       /* between the buttons and the board */
+};
+
+#define WALL_COLOR  0x5C7185
+#define BALL_COLOR  0xD94F3D
+#define BLOCK_COLOR 0x2F9E8F
+#define STAR_COLOR  0xE9A81E
+#define SHINE_COLOR 0xFFFFFF
+
+/* For players with few colours at a time */
+static void share_colors(void)
+{
+    static const ui_color colors[] = {
+        WALL_COLOR, BALL_COLOR, BLOCK_COLOR, STAR_COLOR, SHINE_COLOR,
+    };
+
+    ui_use_colors(colors, ARRAYLEN(colors));
+}
+
+struct direction { int x, y; };         /* on the screen */
+
+static int current_level;
+static bool all_done;
+
+/* What moves is at its end on the board; it is drawn on the way there */
+static struct ui_anim slide;            /* pixels still to go */
+static struct direction slide_direction;
+static unsigned stars_taken;            /* bit i: i tiles before the end */
+static struct direction next_move;      /* asked for during the slide */
+static bool is_swiping;
+
+/* ---- the layout ---- */
+
+struct layout {
+    struct rect side, board;
+    int tile;
+};
+
+/* The board stands on its side, so that its tiles are larger: a level's row
+ * is a column of the screen */
+static struct layout make_layout(void)
+{
+    struct rect area = ui_screen_area();
+    struct layout layout;
+
+    layout.tile = MIN((area.h - 4) / STAR_WIDTH,
+                      (LCD_WIDTH - 4 - ui_metrics.target - SIDE_GAP -
+                       ui_metrics.margin) / STAR_HEIGHT);
+    int width = layout.tile * STAR_HEIGHT, height = layout.tile * STAR_WIDTH;
+    layout.board = (struct rect){ LCD_WIDTH - 4 - width,
+                                  area.h - height, width, height };
+    area.y = 4;
+    area.h -= 4;
+    layout.side = area;
+    layout.side.w = layout.board.x - SIDE_GAP - area.x;
+    return layout;
+}
+
+static struct rect tile_rect(const struct layout *layout, int x, int y)
+{
+    return (struct rect){ layout->board.x + y * layout->tile,
+                          layout->board.y + x * layout->tile,
+                          layout->tile, layout->tile };
+}
+
+static struct rect controlled_tile(const struct layout *layout)
+{
+    return control == STAR_CONTROL_BALL ? tile_rect(layout, ball_x, ball_y)
+                                        : tile_rect(layout, block_x, block_y);
+}
+
+/* ---- drawing ---- */
+
+static void draw_star(struct rect r)
+{
+    static const struct ui_stroke points[] = {
+        { 50, 52, 50, 22 }, { 50, 52, 78, 43 }, { 50, 52, 67, 76 },
+        { 50, 52, 33, 76 }, { 50, 52, 22, 43 },
+    };
+
+    ui_strokes(r, points, ARRAYLEN(points), MAX(r.w / 4, 2), STAR_COLOR);
+    ui_circle(rect_mid_x(r), rect_mid_y(r), r.w / 4, STAR_COLOR);
+}
+
+static void draw_ball(struct rect r)
+{
+    int x = UI_SUBPIXELS(r.x) + UI_SUBPIXELS(r.w) / 2;
+    int y = UI_SUBPIXELS(r.y) + UI_SUBPIXELS(r.h) / 2;
+    int radius = UI_SUBPIXELS(r.w) * 42 / 100;
+
+    ui_circle_sub(x, y, radius, BALL_COLOR, 255);
+    ui_circle_sub(x - radius / 3, y - radius / 3, radius / 4, SHINE_COLOR,
+                  200);
+}
+
+static void draw_block(struct rect r)
+{
+    r = rect_inset(r, r.w / 12, r.w / 12);
+    ui_fill_round(r, r.w / 5, BLOCK_COLOR);
+    ui_outline_round(rect_inset(r, r.w / 6, r.w / 6), r.w / 8, 2,
+                     ui_mix(BLOCK_COLOR, SHINE_COLOR, 60));
+}
+
+static void draw_tile(const struct layout *layout, int x, int y)
+{
+    struct rect r = tile_rect(layout, x, y);
+
+    if (!ui_visible(r))
+        return;
+    if (board[y][x] == STAR_WALL)
+        ui_fill_round(rect_inset(r, 1, 1), r.w / 6, WALL_COLOR);
+    else if (board[y][x] == STAR_STAR)
+        draw_star(r);
+}
+
+/* Stars that the ball has yet to reach */
+static void draw_stars_ahead(const struct layout *layout, int pixels_to_go)
+{
+    struct rect end = controlled_tile(layout);
+
+    for (int i = 0; pixels_to_go > i * layout->tile; i++)
+        if (stars_taken & (1u << i))
+            draw_star(rect_offset(end, -slide_direction.x * i * layout->tile,
+                                  -slide_direction.y * i * layout->tile));
+}
+
+static void draw_piece(const struct layout *layout, int which)
+{
+    bool is_ball = which == STAR_CONTROL_BALL;
+    struct rect r = is_ball ? tile_rect(layout, ball_x, ball_y)
+                            : tile_rect(layout, block_x, block_y);
+
+    if (which == control) {
+        int to_go = ui_anim_value(&slide);
+        r = rect_offset(r, -slide_direction.x * to_go,
+                        -slide_direction.y * to_go);
+        ui_fill_round(rect_inset(r, -2, -2), r.w / 3, ui_colors.accent);
+        ui_fill_round(r, r.w / 4, ui_colors.background);
+    }
+    if (is_ball)
+        draw_ball(r);
+    else
+        draw_block(r);
+}
+
+/* The tiles between where the slide began and its end */
+static struct rect slide_path(const struct layout *layout)
+{
+    struct rect end = controlled_tile(layout);
+    struct rect start = rect_offset(end, -slide_direction.x * slide.from,
+                                    -slide_direction.y * slide.from);
+
+    return rect_inset(rect_union(start, end), -2, -2);
+}
+
+static void draw_board(const struct layout *layout)
+{
+    ui_fill(layout->board, ui_colors.surface);
+    for (int y = 0; y < STAR_HEIGHT; y++)
+        for (int x = 0; x < STAR_WIDTH; x++)
+            draw_tile(layout, x, y);
+
+    draw_stars_ahead(layout, ui_anim_value(&slide));
+    draw_piece(layout, control == STAR_CONTROL_BALL ? STAR_CONTROL_BLOCK
+                                                    : STAR_CONTROL_BALL);
+    draw_piece(layout, control);
+    if (ui_anim_running(&slide))
+        ui_animate(slide_path(layout));
+}
+
+/* A label over a number */
+static void draw_count(struct rect r, const char *label, int count)
+{
+    char digits[4];
+
+    rb->snprintf(digits, sizeof(digits), "%d", count);
+    ui_text(rect_cut_top(&r, MIN(ui_metrics.text, r.h / 2)), label,
+            ui_colors.text_dim, UI_CENTER);
+    ui_digits(rect_centered(r, r.w, r.h - 4), digits, ui_colors.text,
+              UI_CENTER);
+}
+
+/* Changes what is controlled, as a tap on the piece does, and shows it */
+static void draw_switch(struct rect r)
+{
+    int side = r.h - 16;
+
+    ui_card(r, ID_SWITCH);
+    r = rect_centered(r, side, side);
+    if (control == STAR_CONTROL_BALL)
+        draw_ball(r);
+    else
+        draw_block(r);
+}
+
+static void draw_side(struct rect side)
+{
+    enum { PARTS = 6 };
+    struct rect part[PARTS];
+
+    for (int i = 0; i < PARTS; i++)
+        part[i] = rect_row(side, i, PARTS, ui_metrics.gap);
+    ui_icon_button(part[0], UI_ICON_BACK, UI_SECONDARY, UI_ID_BACK);
+    ui_icon_button(part[1], UI_ICON_MORE, UI_SECONDARY, UI_ID_MENU);
+    ui_card(part[2], ID_LEVEL);
+    draw_count(part[2], ui_tr(STAR_LABEL_LEVEL), current_level + 1);
+    draw_count(part[3], ui_tr(STAR_LABEL_STARS), star_count);
+    draw_switch(part[4]);
+    ui_button(part[5], ui_tr(STAR_RETRY), UI_SECONDARY, ID_RESTART);
+}
+
+static void game_draw(void)
+{
+    struct layout layout = make_layout();
+
+    draw_side(layout.side);
+    if (all_done)
+        ui_message(layout.board, UI_ICON_STAR, ui_tr(STAR_CONGRATULATIONS),
+                   ui_tr(STAR_ALL_SOLVED));
+    else
+        draw_board(&layout);
+}
+
+/* ---- playing ---- */
+
+static void start_level(int level)
+{
+    current_level = level;
+    star_parse_level(level);
+    all_done = false;
+    slide = (struct ui_anim){ .duration = 0 };
+    stars_taken = 0;
+    next_move = (struct direction){ 0, 0 };
+    ui_set_tick_rate(0);
+    ui_redraw();
+}
+
+static void move(struct direction direction)
+{
+    struct layout layout = make_layout();
+    int tiles = 0;
+
+    if (ui_anim_running(&slide)) {
+        next_move = direction;
+        return;
+    }
+    stars_taken = 0;
+    while (true) {
+        int stars_before = star_count;
+        /* the board stands on its side */
+        if (!star_step(direction.y, direction.x))
+            break;
+        stars_taken = stars_taken << 1 | (star_count < stars_before);
+        tiles++;
+    }
+    slide_direction = direction;
+    ui_anim_start(&slide, tiles * layout.tile, 0, tiles * TICKS_PER_TILE,
+                  UI_EASE_LINEAR);
+    ui_redraw_rect(slide_path(&layout));
+    if (stars_taken)
+        ui_redraw_rect(layout.side);
+    if (tiles)
+        ui_set_tick_rate(CHECK_HZ);
+}
+
+/* Only during a slide */
+static void game_tick(void)
+{
+    if (ui_anim_running(&slide))
+        return;
+    ui_set_tick_rate(0);
+    if (star_count == 0) {
+        if (current_level + 1 < STAR_LEVEL_COUNT)
+            start_level(current_level + 1);
+        else {
+            all_done = true;
+            ui_redraw();
+        }
+    } else if (next_move.x || next_move.y) {
+        struct direction direction = next_move;
+        next_move = (struct direction){ 0, 0 };
+        move(direction);
+    }
+}
+
+static void select_piece(int which)
+{
+    struct layout layout = make_layout();
+
+    if (which == control || ui_anim_running(&slide))
+        return;
+    slide.from = slide.to = 0;
+    ui_redraw_rect(slide_path(&layout));
+    control = which;
+    ui_redraw_rect(slide_path(&layout));
+    ui_redraw_rect(layout.side);
+}
+
+static struct direction direction_of(int dx, int dy)
+{
+    if (abs(dx) > abs(dy))
+        return (struct direction){ dx > 0 ? 1 : -1, 0 };
+    return (struct direction){ 0, dy > 0 ? 1 : -1 };
+}
+
+/* How far the point is from the middle of r, along the longer way */
+static int distance(struct rect r, int x, int y)
+{
+    return MAX(abs(x - rect_mid_x(r)), abs(y - rect_mid_y(r)));
+}
+
+/* On or beside the other piece: control that one. Elsewhere: this one goes
+ * that way. */
+static void tap(int x, int y)
+{
+    struct layout layout = make_layout();
+    int other = control == STAR_CONTROL_BALL ? STAR_CONTROL_BLOCK
+                                             : STAR_CONTROL_BALL;
+    struct rect controlled = controlled_tile(&layout);
+    struct rect waiting = other == STAR_CONTROL_BALL
+                          ? tile_rect(&layout, ball_x, ball_y)
+                          : tile_rect(&layout, block_x, block_y);
+    int to_waiting = distance(waiting, x, y);
+
+    if (all_done)
+        start_level(0);
+    else if (to_waiting < NEAR_MISS &&
+             to_waiting < distance(controlled, x, y))
+        select_piece(other);
+    else if (!rect_contains(controlled, x, y))
+        move(direction_of(x - rect_mid_x(controlled),
+                          y - rect_mid_y(controlled)));
+}
+
+static void swipe(const struct ui_event *event)
+{
+    int dx = event->x - event->start_x, dy = event->y - event->start_y;
+
+    if (!is_swiping || MAX(abs(dx), abs(dy)) < SWIPE)
+        return;
+    is_swiping = false;                 /* one move for each */
+    if (!all_done)
+        move(direction_of(dx, dy));
+}
+
+static void choose_level(void)
+{
+    static char names[STAR_LEVEL_COUNT][28];
+    const char *options[STAR_LEVEL_COUNT];
+
+    for (int i = 0; i < STAR_LEVEL_COUNT; i++) {
+        rb->snprintf(names[i], sizeof(names[i]), ui_tr(STAR_LEVEL_NUMBER),
+                     i + 1);
+        options[i] = names[i];
+    }
+    int chosen = ui_choose(ui_tr(STAR_CHOOSE_LEVEL), options,
+                           STAR_LEVEL_COUNT, current_level);
+    if (chosen >= 0)
+        start_level(chosen);
+}
+
+static void open_menu(void)
+{
+    const char *const entries[] = {
+        ui_tr(STAR_RESTART_LEVEL), ui_tr(STAR_CHOOSE_LEVEL),
+    };
+    const struct ui_app_menu menu = {
+        .title = "Star", .entries = entries, .count = ARRAYLEN(entries),
+        .help = ui_tr(STAR_HELP), .about = ui_tr(STAR_ABOUT),
+    };
+
+    switch (ui_app_menu(&menu)) {
+    case 0:
+        start_level(current_level);
+        break;
+    case 1:
+        choose_level();
+        break;
+    }
+}
+
+static void activate(int id)
+{
+    if (id == ID_LEVEL)
+        choose_level();
+    else if (id == ID_RESTART)
+        start_level(current_level);
+    else
+        select_piece(control == STAR_CONTROL_BALL ? STAR_CONTROL_BLOCK
+                                                  : STAR_CONTROL_BALL);
+}
+
+static bool game_event(const struct ui_event *event)
+{
+    switch (event->type) {
+    case UI_TOUCH_DOWN:
+        is_swiping = !event->target;
+        return false;
+    case UI_TOUCH_DRAG:
+        swipe(event);
+        return false;                   /* move() says what to draw */
+    case UI_TOUCH_TAP:
+        tap(event->x, event->y);
+        return false;
+    case UI_ACTIVATE:
+        activate(event->target);
+        return true;
+    case UI_KEY_MENU:
+        open_menu();
+        return true;
+    /* a game controller */
+    case UI_KEY_UP:
+        move((struct direction){ 0, -1 });
+        return true;
+    case UI_KEY_DOWN:
+        move((struct direction){ 0, 1 });
+        return true;
+    case UI_KEY_LEFT:
+        move((struct direction){ -1, 0 });
+        return true;
+    case UI_KEY_RIGHT:
+        move((struct direction){ 1, 0 });
+        return true;
+    case UI_KEY_SELECT:
+        activate(ID_SWITCH);
+        return true;
+    default:
+        return false;
+    }
+}
+
+static const struct ui_screen game_screen = {
+    .name = "game", .enter = share_colors, .draw = game_draw, .event = game_event,
+    .tick = game_tick,
+};
+
+enum plugin_status plugin_start(const void *parameter)
+{
+    static const struct ui_app star = {
+        .name = "star", .first = &game_screen, .texts = &star_texts,
+    };
+
+    (void)parameter;
+    star_parse_level(0);
+    return ui_run(&star);
+}
+
+#endif /* NATIVE_TOUCH */

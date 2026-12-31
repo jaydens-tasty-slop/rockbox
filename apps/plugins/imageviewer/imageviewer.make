@@ -21,6 +21,11 @@ $(IMGVBUILDDIR)/imageviewer.rock: $(IMGV_OBJ)
 
 IMGDECFLAGS = $(PLUGINFLAGS) -DIMGDEC
 
+# shared by the decoders that reduce a picture while they read it
+SMALL_PICTURES_SRC := $(call preprocess, $(IMGVSRCDIR)/SMALL_SOURCES)
+SMALL_PICTURES_OBJ := $(call c2obj, $(SMALL_PICTURES_SRC))
+OTHER_SRC += $(SMALL_PICTURES_SRC)
+
 # include decoder's make from each subdir
 IMGVSUBDIRS := $(call preprocess, $(IMGVSRCDIR)/SUBDIRS)
 $(foreach dir,$(IMGVSUBDIRS),$(eval include $(dir)/$(notdir $(dir)).make))
@@ -36,7 +41,7 @@ endif
 
 $(IMGVBUILDDIR)/%.ovl: $(IMGDEC_OUTLDS)
 	$(call PRINTS,LD $(@F))$(CC) $(IMGDECFLAGS) -o $(IMGVBUILDDIR)/$*.elf \
-		$(filter-out $(PLUGIN_CRT0),$(filter %.o, $^)) \
+		$(filter-out %/plugin_crt0.o,$(filter %.o, $^)) \
 		$(filter %.a, $+) \
 		-lgcc $(IMGDEC_OVLFLAGS)
 	$(SILENT)$(call objcopy_plugin,$(IMGVBUILDDIR)/$*.elf,$@)

@@ -14,10 +14,12 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "Fly a tiny rocket across 100 levels and set it down slow and straight on the pad.", "",
-    "Hold Select: thrust.  Left / Right: tilt.", "",
-    "Select + Down: parachute (empty tank, above 100 m).", "",
-    "Hold Select on the title screen to launch.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Hold Select: thrust.  Left / Right: tilt.", "Hold A: thrust.  Left / Right: tilt."), "",
+    AB_HELP("Select + Down: parachute (empty tank, above 100 m).",
+            "B: parachute (empty tank, above 100 m)."), "",
+    AB_HELP("Hold Select on the title screen to launch.",
+            "Hold A on the title screen to launch."), "",
+    AB_HELP_MENU,
     NULL
 };
 

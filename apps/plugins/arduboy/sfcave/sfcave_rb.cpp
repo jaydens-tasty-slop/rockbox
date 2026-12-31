@@ -13,8 +13,8 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Fly through a narrowing cave: hold the button to climb, release to "
     "fall.", "",
-    "Select (A): climb; starts the game.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select (A): climb; starts the game.", "A: climb; starts the game."), "",
+    AB_HELP_MENU,
     NULL
 };
 

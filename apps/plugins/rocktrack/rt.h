@@ -21,6 +21,15 @@
 #define ROCKTRACK_H
 
 #include "plugin.h"
+#include "lang.h"
+#include "lib/ui/ui_texts.h"
+#include "plugintexts/rocktrack.h"
+
+#if defined(YP3_VARIANT_T28M) || !defined(HAVE_MODERN_PLUGINS)
+#define TEXTS_STAY_ENGLISH      /* no memory, or no lib/ui */
+#endif
+
+extern const struct ui_text_table rocktrack_texts;
 
 #define RT_TITLE        "RockTrack"
 #define RT_SONG_DIR     "/RockTrack"
@@ -38,6 +47,13 @@
 #define MAX_ROWS        256
 #define NOTE_OFF        97
 #define PREVIEW_VOICES  2
+
+/* the font Rockbox's own screens leave for ours */
+#ifdef HAVE_TOUCHSCREEN
+#define RT_FONT         FONT_UI
+#else
+#define RT_FONT         FONT_SYSFIXED
+#endif
 
 /* ---- song model (XM semantics) ---- */
 
@@ -132,6 +148,9 @@ void order_delete(int pos);
 
 /* xm.c */
 int xm_load(const char *path, char *err, size_t errlen);
+/* The last xm_load() failed because of the card: the file may be whole */
+bool xm_is_unread(void);
+/* -1: it may not be saved; the old file or the new one is there later */
 int xm_save(const char *path);
 int mod_load(const char *path, char *err, size_t errlen);
 
@@ -190,8 +209,9 @@ const char *synth_src_name(int src);
 bool synth_is_drum(int src);
 void synth_defaults(int src, int *a, int *b);
 bool synth_render(struct instr *in, const struct synth *s);
-void synth_wave_get(const struct sample *s, uint8_t steps[32]);
-bool synth_wave_set(struct instr *in, const uint8_t steps[32]);
+enum { WAVE_STEPS = 32, WAVE_LEVELS = 16 };     /* a drawn wave */
+void synth_wave_get(const struct sample *s, uint8_t steps[WAVE_STEPS]);
+bool synth_wave_set(struct instr *in, const uint8_t steps[WAVE_STEPS]);
 void adsr_to_env(const struct adsr *a, struct env *e);
 bool env_to_adsr(const struct env *e, struct adsr *a);
 
@@ -238,11 +258,13 @@ int text_width(const char *s);
 void frame(int x, int y, int w, int h, unsigned c);
 void draw_update(void);
 
-/* ---- formatting (pattern.c) ---- */
+/* ---- formatting (edit.c) ---- */
 void fmt_note(char *buf, int note);
 void fmt_hex2(char *buf, int v);
 void fmt_vol(char *buf, int v);
 void fmt_fx(char *buf, int fx, int param);
+/* Two numbers in a text with {1} and {2} */
+void fmt_two(char *buf, size_t len, const char *format, int first, int second);
 void describe_fx(char *buf, size_t len, int fx, int param);
 void describe_vol(char *buf, size_t len, int v);
 
@@ -287,6 +309,9 @@ struct settings {
     int beat, bar;      /* row highlights */
     bool decimal;
     int newrows;
+#ifdef HAVE_TOUCHSCREEN
+    int channels;       /* side by side: 2, 4 or 8 */
+#endif
 };
 
 struct app {
@@ -311,7 +336,7 @@ struct app {
     bool marking, marked;
     int mark_ord, mark_row0, mark_ch0, mark_row1, mark_ch1;
     long last_key_tick;
-    char msg[48];
+    char msg[64];
     long msg_until;
     bool hint;
     int last_note;
@@ -320,44 +345,121 @@ struct app {
 
 extern struct app app;
 extern struct settings cfg;
+extern bool app_in_editor;      /* a song is open: ask before losing it */
 
 void app_message(const char *fmt, ...);
+/* The text has {1} and {2} */
+void app_message_two(const char *text, int first, int second);
 void app_set_view(int view);
 void app_play_toggle(void);
 void app_play(int mode);
 void app_changed(void);
 void app_preview(int ins, int note);
+bool app_preview_poll(bool is_held);
+bool app_meters_fall(void);
+void app_state_save(void);
+bool app_kept_is_unsaved(void);
+bool app_resume(void);
+void app_export_wav(void);
+/* Long work ends at a key press, at USB and when the player switches off. The
+ * last two are handled once it has ended, by app_work_ends(). */
+void app_work_begins(void);
+bool app_work_is_stopped(void);
+void app_work_ends(void);
+void app_export_midi(void);
+void app_pattern_length(void);
+void app_help(void);
+void app_about(void);
 void app_hub(void);
-void app_open(void);
+bool app_open(void);
 bool app_save(bool ask_name);
 bool app_new_song(void);
 bool app_demos(void);
 void app_setup_menu(void);
 void app_more_menu(void);
+void app_solo(int channel);
 void app_after_undo(void);
 bool app_confirm(const char *line1, const char *line2);
+/* Rockbox's menu of these texts: what do_menu() returns */
+int app_menu(const char *title, const ui_text_id *entries, int count,
+             int *selected);
 bool app_pick_file(char *path, size_t len, const char *title,
                    const char *exts);
+
+/* ---- edit.c ---- */
+
+/* The parts of a cell, and the row numbers left of the first channel */
+enum { F_GUTTER = -1, F_NOTE, F_INS, F_VOL, F_FX, F_PARAM, F_COUNT };
+enum { MK_COPY, MK_CUT, MK_CLEAR, MK_PASTE, MK_UP1, MK_DOWN1, MK_UP12,
+       MK_DOWN12, MK_INTERP, MK_SETINS };
+
+bool song_step(int *ord, int *row, int d);
+void pattern_clamp(void);
+bool pattern_in_mark(int ord, int row, int ch);
+struct cell pattern_get_cell(int pat, int row, int ch);
+void pattern_set_cell(int pat, int row, int ch, const struct cell *v);
+void pattern_move_rows(int d);
+int volume_index(int v);
+int volume_value(int i);
+void pattern_note_off(void);
+void pattern_insert_row(int dir);
+bool pattern_mark_op(int op);
+
+/* ---- params.c ---- */
+
+/* undoable parameters */
+enum {
+    P_SYNTH, P_ATK, P_DEC, P_SUS, P_REL, P_VOL, P_PAN, P_TRN, P_FINE,
+    P_VDEPTH, P_VRATE, P_VSWEEP,
+    P_WAVE,             /* a drawn wave: four steps in each of the last ones */
+    P_COUNT = P_WAVE + WAVE_STEPS / 4
+};
+
+/* screen fields: the title, then a two-column grid */
+enum {
+    I_TITLE, I_SRC, I_SHAPE, I_ATK, I_DEC, I_SUS, I_REL, I_VOL, I_PAN,
+    I_TRN, I_FINE, I_VDEPTH, I_VRATE, I_VSWEEP, I_LEN, I_COUNT
+};
+
+extern const char *const sound_source_labels[SRC_COUNT];
+
+int instr_param_get(int ins, int param);
+void instr_param_set(int ins, int param, int v);
+struct instr *instr_current(void);
+bool sound_synth(const struct instr *in, struct synth *s);
+bool sound_field_value(int f, int *value, int *min, int *max);
+void sound_field_set(int f, int value);
+void sound_set_source(int src);
+void sound_draw_wave(const uint8_t steps[WAVE_STEPS]);
+void sound_audition(void);
+void sound_field_text(int f, char *label, char *value, size_t len);
+const char *sound_field_help(int f);
+void instr_rename(void);
+void instr_op(int op);
+
+/* ---- order.c ---- */
+bool song_change_channels(int n);
+void order_set_pattern(int pos, int pat);
+void songview_op(int op);
+
+/* ---- pictures.c ---- */
+void song_note_range(int *lo, int *hi);
+void pattern_sketch(int pat, int x, int y, int w, int h, int ch, int lo,
+                    int hi);
+void wave_draw(int x, int y, int w, int h);
+void envelope_draw(int x, int y, int w, int h);
 
 /* views */
 void pattern_draw(void);
 void pattern_event(const struct ev *ev);
 void pattern_hint(char *buf, size_t len);
 void pattern_follow(void);
-void pattern_clamp(void);
-bool pattern_mark_op(int op);
-void pattern_insert_row(int dir);
-void pattern_note_off(void);
 
 void songview_draw(void);
 void songview_event(const struct ev *ev);
-void songview_op(int op);
 
-int instr_param_get(int ins, int param);
-void instr_param_set(int ins, int param, int v);
 void instr_draw(void);
 void instr_event(const struct ev *ev);
-void instr_op(int op);
 
 void hub_run(void);
 void header_draw(int y, int h);

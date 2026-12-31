@@ -4,11 +4,18 @@
 #define S3LRB_MENU_MS 1000
 #define S3LRB_HINT "Arrows=look"
 #define S3LRB_SETTINGS cubes_settings
+#ifdef HAVE_GAME_KEYS
+#define S3LRB_MENU_HELP "Hold Center: menu."
+#else
+#define S3LRB_MENU_HELP "Hold SEL+UP 1 s: menu", "(SEL+UP also moves", "the camera)."
+#endif
 #define S3LRB_HELP "Wrecking ball and", "boxes physics demo.", "", "Arrows: turn camera.", \
-  "SELECT+arrows: move", "camera.", "Hold SEL+UP 1 s: menu", "(SEL+UP also moves", "the camera).", "Settings: explode the", \
+  "SELECT+arrows: move", "camera.", S3LRB_MENU_HELP, "Settings: explode the", \
   "cubes or reset."
 #define S3LRB_ABOUT "Cubes demo from", "tinyphysicsengine by", "drummyfish (Miloslav", "Ciz), CC0 1.0.", \
   "gitlab.com/drummyfish/", "tinyphysicsengine"
+#define TEXTS_FOR_cubes /* for touch players */
+#define S3LRB_TOUCH_DEMO .tap = cubes_tap, .drag = cubes_drag
 #include "tpe_helper.h"
 
 #define ROOM_SIZE (14 * TPE_F)
@@ -34,15 +41,46 @@ static void update_orient_pos(int i)
   cubePositions[i] = TPE_bodyGetCenterOfMass(&tpe_world.bodies[i]);
 }
 
+#ifdef S3LRB_TOUCH
+static int orbitYaw = -S3L_F / 16, orbitPitch = -S3L_F / 16;
+
+/* The camera goes round the pile, looking at it */
+static void place_camera(void)
+{
+  S3L_Transform3D *t = &tpe_scene.camera.transform;
+  S3L_Vec4 forward;
+
+  t->rotation.y = orbitYaw;
+  t->rotation.x = orbitPitch;
+  S3L_rotationToDirections(t->rotation, ROOM_SIZE / 2, &forward, 0, 0);
+  t->translation.x = -forward.x;
+  t->translation.y = CUBE_SIZE - forward.y;
+  t->translation.z = -forward.z;
+}
+
+/* The pile turns with the finger */
+static void cubes_drag(int dx, int dy)
+{
+  orbitYaw += dx * S3L_F / (2 * LCD_WIDTH);
+  orbitPitch -= dy * S3L_F / (4 * LCD_WIDTH);
+  orbitPitch = S3L_clamp(orbitPitch, -S3L_F / 6, -S3L_F / 24);
+  place_camera();
+}
+#endif
+
 static void build_scene(void)
 {
   tpe_reset();
   tpe_world.environmentFunction = environmentDistance;
 
+#ifdef S3LRB_TOUCH
+  place_camera();
+#else
   tpe_scene.camera.transform.translation.z -= ROOM_SIZE / 2;
   tpe_scene.camera.transform.translation.y += ROOM_SIZE / 3;
   tpe_scene.camera.transform.translation.x -= ROOM_SIZE / 4;
   tpe_scene.camera.transform.rotation.y = -1 * TPE_F / 16;
+#endif
 
   for (int i = 0; i < 6; ++i)
   {
@@ -90,6 +128,16 @@ static void build_scene(void)
   tpe_world.bodyCount++;
 }
 
+#ifdef S3LRB_TOUCH
+static void cubes_tap(void)
+{
+  static bool apart;
+
+  apart = !apart;
+  explode = apart;
+  reset = !apart;
+}
+#else
 static void cubes_settings(void)
 {
   explode = false;
@@ -97,6 +145,7 @@ static void cubes_settings(void)
   rb->set_bool("Explode the cubes", &explode);
   rb->set_bool("Reset the scene", &reset);
 }
+#endif
 
 static void demo_init(void)
 {
@@ -116,7 +165,11 @@ static void demo_frame(unsigned keys, int dt_ms)
   }
 
   int steps = tpe_frameStart(dt_ms);
+#ifdef S3LRB_TOUCH
+  (void)keys;                   /* the finger: cubes_drag() */
+#else
   tpe_cameraFreeMovement(keys, dt_ms);
+#endif
 
   if (explode)
   {
@@ -159,3 +212,5 @@ static void demo_frame(unsigned keys, int dt_ms)
     tpe_drawLine3D(ball->joints[ball->connections[i].joint1].position,
                    ball->joints[ball->connections[i].joint2].position, 255, 0, 0);
 }
+
+S3LRB_PLUGIN_START

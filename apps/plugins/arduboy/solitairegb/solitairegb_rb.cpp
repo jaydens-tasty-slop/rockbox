@@ -14,10 +14,12 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "Klondike solitaire, one or three cards per draw.", "",
-    "Directions: move the cursor or the carried cards. Select (A): pick "
-    "up, place, draw. Sel+Down (B): move to foundation. Sel+Left (C): "
-    "pause menu with undo and statistics.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Directions: move the cursor or the carried cards. "
+    AB_HELP("Select (A): pick up, place, draw. Sel+Down (B): move to foundation. Sel+Left (C): "
+            "pause menu with undo and statistics.",
+            "A: pick up, place, draw. B: move to foundation. A + B (C): pause menu with undo "
+            "and statistics."), "",
+    AB_HELP_MENU,
     NULL
 };
 

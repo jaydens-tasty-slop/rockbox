@@ -504,6 +504,16 @@ enum codec_status codec_run(void)
                                             (spx_int64_t)samplerate,
                                             page_granule, &oy, headerssize);
 #endif
+#ifdef SPEEX_SEEK_RESETS_STREAM
+                    /* the stream goes on from the page the seek found: a
+                     * packet begun before it is of no use, and an end of
+                     * stream decoded before the seek must not stop the
+                     * decoding (its pages piled up undecoded until the
+                     * codec's memory ran out) */
+                    eos = 0;
+                    if (stream_init)
+                        spx_ogg_stream_reset(&os);
+#endif
                 }
 
                 ci->set_elapsed(param);

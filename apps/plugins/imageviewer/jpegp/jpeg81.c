@@ -44,6 +44,7 @@ jpeg81.c
 #include "rb_glue.h"
 #include "jpeg81.h"
 #include "jpeg_common.h"
+#include "../imageviewer.h"
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-parameter"
@@ -164,6 +165,7 @@ static void dc_succ_huff(struct JPEGD *j, struct COMP *sc, TCOEF *coef)
 static void dc_decode_huff(struct JPEGD *j, struct COMP *sc, TCOEF *coef)
 {
 	int s= sc->DCS[ReadHuffmanCode(j, sc->DCB)];
+	if (BAD_FILE(s > 15)) s= 0;
 	if (s) sc->DC+= ReadDiff(j, s);
 	*coef= sc->DC;
 }
@@ -229,6 +231,7 @@ static void du_sequential_huff(struct JPEGD *j, struct COMP *sc, TCOEF *coef)
 		k+= s>>4;
 		if (k > 63) return;	// corrupt data
 		if (s==0xf0) continue; // ZRL
+		if (BAD_FILE(!(s&15))) return;
 		coef[k]= ReadDiff(j, s&15);
 		if (k==63) return;
 	}
@@ -651,6 +654,10 @@ static int set_dim(struct JPEGD *j, int d)		// d= 1 (LL) or 8 (DCT)
 		}
 		printf("\n");	
 
+		// 3 against 2 and the like: get_image() can't draw it, and would read outside the component
+		for (i=0; i<j->Nf; i++)
+			if (BAD_FILE(j->Hmax % j->Components[i].Hi || j->Vmax % j->Components[i].Vi)) return -1;
+
 		// Full Image MCU cover: 
 		j->mcu_width= div_up(j->X, j->Hmax*d);
 		j->mcu_height= div_up(j->Y, j->Vmax*d);
@@ -783,6 +790,8 @@ extern enum JPEGENUM JPEGDecode(struct JPEGD *j)
 			printf("  Nf=%d\n", j->Nf);
 
 			if (*SOFSTRING[marker&15] == '-') return JPEGENUMERR_UNKNOWN_SOF;
+			// a second frame, and the rare lossless and arithmetic kinds, which aren't safe with bad files
+			if (BAD_FILE(j->jpeg_mem || (marker&3)==3 || marker > 0xC8)) return JPEGENUMERR_UNKNOWN_SOF;
 			if (j->Nf>4) return JPEGENUMERR_COMP4;
 			if (!j->Nf) return JPEGENUMERR_CORRUPT;
 			if (!j->Y) return JPEGENUMERR_ZEROY;		// I have no idea about this DNL stuff
@@ -833,6 +842,7 @@ extern enum JPEGENUM JPEGDecode(struct JPEGD *j)
 			}
 			else // DCT-mode
 			{
+				if (BAD_FILE(PAST_END())) return JPEGENUMERR_CORRUPT;
 				int TotalDU= set_dim(j, 8);		// for malloc in DU;
 				if (TotalDU < 0) return JPEGENUMERR_CORRUPT;
 				if (TotalDU > 0x7fffffff / (int)sizeof(DU)) return JPEGENUMERR_MALLOC;
@@ -900,6 +910,7 @@ extern enum JPEGENUM JPEGDecode(struct JPEGD *j)
 				{// safe search
 					for ( i=0; i<4 && j->Components[i].Ci != Cs; i++ ) ;
 					if ( 4 == i ) return JPEGENUMERR_COMPNOTFOUND;
+					if (BAD_FILE(i >= j->Nf)) return JPEGENUMERR_COMPNOTFOUND;
 					j->ScanComponents[ci]= sc= j->Components+i;
 				}
 

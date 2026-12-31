@@ -2,12 +2,19 @@
 #ifndef TANKS_CORE_H
 #define TANKS_CORE_H
 
+#include "config.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#define PLAY_W 128 /* playfield pixels (16 x 17 tiles of 8) */
-#define PLAY_H 136
+#ifdef HAVE_ONSCREEN_PAD
+#define TILE_PX 12 /* fills the rows above the pad */
+#else
+#define TILE_PX 8
+#endif
+#define PLAY_W (16 * TILE_PX) /* playfield pixels */
+#define PLAY_H (17 * TILE_PX)
 
 enum { TS_RUNNING, TS_NEXT_LEVEL, TS_LOST_LIFE, TS_GAME_OVER };
 

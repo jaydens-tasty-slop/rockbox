@@ -2,6 +2,10 @@
 
 #include "jean.h"
 
+/* A room that is not the current one, while its map is changed; off the stack:
+ * files are opened above it */
+static uint16_t otherroom[26][35];
+
 void movejean(struct hero *jean)
 {
     /* Jump */
@@ -349,7 +353,7 @@ void touchobj(struct hero *jean, struct roomnums *room, uint8_t *parchment, uint
 
             /* Old checkpoint returns to original state */
             //load latest checked room
-            uint16_t lastroomdata[26][35];
+            uint16_t (*lastroomdata)[35] = otherroom;
             loadroom(jean->checkpoint.previous,lastroomdata);
             for (v = 0; v < 22; v++)
             {
@@ -534,7 +538,7 @@ void touchobj(struct hero *jean, struct roomnums *room, uint8_t *parchment, uint
                 saveroom(room->current,roomdata);//save actual room
                 for (r = 1; r < 25; r++)
                 {
-                    uint16_t temproomdata[26][35];
+                    uint16_t (*temproomdata)[35] = otherroom;
                     loadroom(r,temproomdata);
                     for (v = 0; v < 22; v++)
                     {

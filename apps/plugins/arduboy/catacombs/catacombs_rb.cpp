@@ -1,5 +1,6 @@
 /* Rockbox game description for Catacombs of the Damned. */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 /* In the original, B fires and A + LEFT/RIGHT strafes. SELECT fires;
  * SELECT + LEFT/RIGHT strafes. */
@@ -18,10 +19,11 @@ static const char *const help[] = {
     "Explore ten floors of a dungeon, shoot monsters and collect loot.", "",
     "Up/Down: walk forward/back.", "",
     "Left/Right: turn.", "",
-    "Select: fire a fireball (also confirms in menus).", "",
-    "Select + Left/Right: strafe.", "",
-    "Hold Select + Up for 1 s: pause menu (Select + Up is also fire while "
-    "walking, hence the longer hold).",
+    AB_HELP("Select: ", "B: ")
+    "fire a fireball (also confirms in menus).", "",
+    AB_HELP("Select + Left/Right: strafe.", "A + Left/Right: strafe."), "",
+    AB_HELP_LONG_MENU("Select + Up is also fire while "
+                      "walking, hence the longer hold"),
     NULL
 };
 

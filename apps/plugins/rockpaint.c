@@ -34,6 +34,17 @@
 #include "pluginbitmaps/rockpaint.h"
 #include "pluginbitmaps/rockpaint_hsvrgb.h"
 
+/* The finger is the brush where the plugin UI library is; everywhere else a
+ * cursor is moved with keys (or the touch grid) */
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define ROCKPAINT_TOUCH
+#include "lib/ui/ui.h"
+#include "lib/ui/ui_mirror.h"
+#include "lang.h"
+#include "plugintexts/rockpaint.h"
+#include "plugintexts/rockpaint_english.h"
+#endif
+
 
 /***********************************************************************
  * Buttons
@@ -523,7 +534,7 @@
 #endif
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* game controller: A draws, B and PS quit, Options menu, Y and X toolbars */
 #define ROCKPAINT_PAD_DRAW      BUTTON_PAD_A
 #define ROCKPAINT_PAD_QUIT      BUTTON_PAD_B
@@ -627,13 +638,15 @@
 static void draw_pixel(int x,int y);
 static void draw_line( int x1, int y1, int x2, int y2 );
 static void draw_rect( int x1, int y1, int x2, int y2 );
+static void restore_screen(void);
+static void clear_drawing(void);
+#ifndef ROCKPAINT_TOUCH
 static void draw_rect_full( int x1, int y1, int x2, int y2 );
 static void draw_toolbars(bool update);
 static void inv_cursor(bool update);
-static void restore_screen(void);
-static void clear_drawing(void);
 static void reset_tool(void);
 static void goto_menu(void);
+#endif
 static int load_bitmap( const char *filename );
 static int save_bitmap( char *filename );
 
@@ -645,6 +658,7 @@ static int drawcolor=0; /* Current color (in palette) */
 static int bgdrawcolor=9; /* Current background color (in palette) */
 static int img_height = ROWS;
 static int img_width = COLS;
+#ifndef ROCKPAINT_TOUCH
 bool isbg = false; /* gruik ugly hack alert */
 
 static int preview=false; /* Is preview mode on ? */
@@ -654,10 +668,12 @@ static int x=0, y=0; /* cursor position */
 static int prev_x=-1, prev_y=-1; /* previous saved cursor position */
 static int prev_x2=-1, prev_y2=-1;
 static int prev_x3=-1, prev_y3=-1;
-
+#endif /* ROCKPAINT_TOUCH */
 
 static int bsize=1; /* brush size */
+#ifndef ROCKPAINT_TOUCH
 static int bspeed=1; /* brush speed */
+#endif
 
 enum Tools { Brush = 0, /* Regular brush */
              Fill = 1, /* Fill a shape with current color */
@@ -672,7 +688,10 @@ enum Tools { Brush = 0, /* Regular brush */
              Oval = 10, /* Draw an oval */
              OvalFull = 11,
              LinearGradient = 12,
-             RadialGradient = 13
+             RadialGradient = 13,
+#ifdef ROCKPAINT_TOUCH
+             Eraser = 14,
+#endif
            };
 
 enum States { State0 = 0, /* initial state */
@@ -682,12 +701,18 @@ enum States { State0 = 0, /* initial state */
             };
 
 enum Tools tool = Brush;
+#ifndef ROCKPAINT_TOUCH
 enum States state = State0;
 
 static bool quit=false;
+#endif
 static int gridsize=0;
 
+#ifdef ROCKPAINT_TOUCH
+static fb_data rp_colors[20] = /* the last two: mixed by the user */
+#else
 static fb_data rp_colors[18] =
+#endif
 {
     COLOR_BLACK, COLOR_DARKGRAY, COLOR_RED, COLOR_DARKYELLOW,
     COLOR_GREEN, COLOR_CYAN, COLOR_BLUE, COLOR_PURPLE, COLOR_BROWN,
@@ -696,8 +721,13 @@ static fb_data rp_colors[18] =
     COLOR_LIGHTBROWN
 };
 
+#ifdef ROCKPAINT_TOUCH
+static fb_data *save_buffer; /* buffer->picture */
+#else
 static fb_data save_buffer[ ROWS*COLS ];
+#endif
 
+#ifndef ROCKPAINT_TOUCH
 struct tool_func {
     void (*state_func)(void);
     void (*preview_func)(void);
@@ -710,10 +740,25 @@ struct incdec_ctx {
 };
 struct incdec_ctx incdec_x = { COLS, { 1, 4}, true };
 struct incdec_ctx incdec_y = { ROWS, { 1, 4}, true };
+#endif /* ROCKPAINT_TOUCH */
 
 /* Maximum string size allowed for the text tool */
 #define MAX_TEXT 256
 
+#ifdef ROCKPAINT_TOUCH
+union buf
+{
+    struct
+    {
+        /* The picture before the last change: for undo, for shapes that
+         * follow the finger, and to move and turn parts of the picture */
+        fb_data clipboard[ ROWS*COLS ];
+        fb_data picture[ ROWS*COLS ];
+        /* a bit for each pixel that is to be filled */
+        unsigned char region[ ROWS ][ (COLS+7)/8 ];
+    };
+};
+#else
 union buf
 {
     /* Used by fill and gradient algorithms */
@@ -753,6 +798,11 @@ union buf
         int si;
     } text;
 };
+#endif
+
+#ifdef ROCKPAINT_TOUCH
+static int text_font = FONT_UI; /* the text tool's */
+#endif
 
 static union buf *buffer;
 static bool audio_buf = false;
@@ -760,6 +810,7 @@ static bool audio_buf = false;
 /* Current filename */
 static char filename[MAX_PATH];
 
+#ifndef ROCKPAINT_TOUCH
 static bool incdec_value(int *pval, struct incdec_ctx *ctx, bool inc, bool bigstep)
 {
     bool of = true;
@@ -780,6 +831,7 @@ static bool incdec_value(int *pval, struct incdec_ctx *ctx, bool inc, bool bigst
     }
     return of;
 }
+#endif /* ROCKPAINT_TOUCH */
 
 /***********************************************************************
  * Offscreen buffer/Text/Fonts handling
@@ -1031,7 +1083,11 @@ static void buffer_putsxyofs( fb_data *buf, int buf_width, int buf_height,
     ucschar_t ch;
     ucschar_t *ucs;
 
+#ifdef ROCKPAINT_TOUCH
+    struct font *pf = rb->font_get( text_font );
+#else
     struct font *pf = rb->font_get( FONT_UI );
+#endif
     if( !pf ) pf = rb->font_get( FONT_SYSFIXED );
 
     ucs = rb->bidi_l2v( str, 1 );
@@ -1064,6 +1120,7 @@ static void buffer_putsxyofs( fb_data *buf, int buf_width, int buf_height,
     }
 }
 
+#ifndef ROCKPAINT_TOUCH
 /***********************************************************************
  * Menu handling
  ***********************************************************************/
@@ -1136,6 +1193,7 @@ static int draw_window( int height, int width,
     rb->lcd_drawrect( _left, _top, width, height );
     return _top+fh+4;
 }
+#endif /* ROCKPAINT_TOUCH */
 
 /***********************************************************************
  * File browser
@@ -1426,7 +1484,7 @@ static bool browse_fonts( char *dst, int dst_size )
                 break;
 
             case ROCKPAINT_RIGHT:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case ROCKPAINT_PAD_DRAW:
 #endif
             case ROCKPAINT_DRAW:
@@ -1434,7 +1492,7 @@ static bool browse_fonts( char *dst, int dst_size )
                 rb->snprintf( dst, dst_size, FONT_DIR "/%s", dc[si].name );
                 /* fall through */
             case ROCKPAINT_LEFT:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case ROCKPAINT_PAD_QUIT:
             case ROCKPAINT_PAD_QUIT2:
 #endif
@@ -1483,6 +1541,7 @@ static bool browse_fonts( char *dst, int dst_size )
 }
 #endif
 
+#ifndef ROCKPAINT_TOUCH
 /***********************************************************************
  * HSVRGB Color chooser
  ***********************************************************************/
@@ -1622,7 +1681,7 @@ static unsigned int color_chooser( unsigned int color )
                 }
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case ROCKPAINT_PAD_DRAW:
 #endif
             case ROCKPAINT_DRAW:
@@ -1649,6 +1708,7 @@ static unsigned int color_chooser( unsigned int color )
 #undef WIDTH
     }
 }
+#endif /* ROCKPAINT_TOUCH */
 
 /***********************************************************************
  * Misc routines
@@ -1663,6 +1723,7 @@ static void init_buffer(void)
     }
 }
 
+#ifndef ROCKPAINT_TOUCH
 static void draw_pixel(int x,int y)
 {
     if( !preview )
@@ -1735,6 +1796,7 @@ static void draw_select_rectangle( int x1, int y1, int x2, int y2 )
                 rb->lcd_drawpixel( x1, a );
     rb->lcd_set_drawmode(DRMODE_SOLID);
 }
+#endif /* ROCKPAINT_TOUCH */
 
 static void copy_to_clipboard( void )
 {
@@ -1898,6 +1960,7 @@ static void draw_rot_90_deg( int x1, int y1, int x2, int y2, int direction )
     rb->lcd_update();
 }
 
+#ifndef ROCKPAINT_TOUCH
 static void draw_paste_rectangle( int src_x1, int src_y1, int src_x2,
                                   int src_y2, int x1, int y1, int cut )
 {
@@ -2012,7 +2075,7 @@ static void draw_text( int x, int y )
                                 (button&ROCKPAINT_DOWN), (button&BUTTON_REPEAT));
                             break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                         case ROCKPAINT_PAD_DRAW:
 #endif
                         case ROCKPAINT_DRAW:
@@ -2023,7 +2086,7 @@ static void draw_text( int x, int y )
                                 button = ROCKPAINT_DRAW;
                             break;
                     }
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                     if( button == ROCKPAINT_DRAW
                         || button == ROCKPAINT_PAD_DRAW ) break;
 #else
@@ -2065,6 +2128,7 @@ static void draw_brush( int x, int y )
         }
     }
 }
+#endif /* ROCKPAINT_TOUCH */
 
 /* This is an implementation of Bresenham's line algorithm.
  * See http://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm.
@@ -2122,6 +2186,7 @@ static void draw_line( int x1, int y1, int x2, int y2 )
     }
 }
 
+#ifndef ROCKPAINT_TOUCH
 static void draw_curve( int x1, int y1, int x2, int y2,
                        int xa, int ya, int xb, int yb )
 {
@@ -2268,6 +2333,7 @@ static void draw_curve( int x1, int y1, int x2, int y2,
 #undef POP
     }
 }
+#endif /* ROCKPAINT_TOUCH */
 
 static void draw_rect( int x1, int y1, int x2, int y2 )
 {
@@ -2277,6 +2343,7 @@ static void draw_rect( int x1, int y1, int x2, int y2 )
     draw_line( x2, y1, x2, y2 );
 }
 
+#ifndef ROCKPAINT_TOUCH
 static void togglebg( void )
 {
     if( isbg )
@@ -2308,6 +2375,7 @@ static void draw_rect_full( int x1, int y1, int x2, int y2 )
     togglebg();
     draw_rect( x1, y1, x2, y2 );
 }
+#endif /* ROCKPAINT_TOUCH */
 
 static void draw_oval( int x1, int y1, int x2, int y2, bool full )
 {
@@ -2381,6 +2449,7 @@ static void draw_oval( int x1, int y1, int x2, int y2, bool full )
     }
 }
 
+#ifndef ROCKPAINT_TOUCH
 static void draw_oval_empty( int x1, int y1, int x2, int y2 )
 {
     draw_oval( x1, y1, x2, y2, false );
@@ -2813,7 +2882,7 @@ static void toolbar( void )
     {
         switch( button = rb->button_get( true ) )
         {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case ROCKPAINT_PAD_DRAW:
 #endif
             case ROCKPAINT_DRAW:
@@ -2913,14 +2982,14 @@ static void toolbar( void )
                 inv_cursor( true );
                 break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case ROCKPAINT_PAD_QUIT:
             case ROCKPAINT_PAD_QUIT2:
 #endif
             case ROCKPAINT_QUIT:
                 if (state != State0)
                     break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case ROCKPAINT_PAD_TOOLBAR:
             case ROCKPAINT_PAD_TOOLBAR2:
 #endif
@@ -3355,7 +3424,7 @@ static bool rockpaint_loop( void )
 
         switch(button)
         {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case ROCKPAINT_PAD_QUIT:
             case ROCKPAINT_PAD_QUIT2:
 #endif
@@ -3373,7 +3442,7 @@ static bool rockpaint_loop( void )
                 }
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case ROCKPAINT_PAD_MENU:
 #endif
             case ROCKPAINT_MENU:
@@ -3382,7 +3451,7 @@ static bool rockpaint_loop( void )
                 inv_cursor(true);
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case ROCKPAINT_PAD_DRAW:
 #endif
             case ROCKPAINT_DRAW:
@@ -3394,7 +3463,7 @@ static bool rockpaint_loop( void )
                 }
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case ROCKPAINT_PAD_DRAW|BUTTON_REPEAT:
 #endif
             case ROCKPAINT_DRAW|BUTTON_REPEAT:
@@ -3410,14 +3479,14 @@ static bool rockpaint_loop( void )
                 }
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case ROCKPAINT_PAD_TOOLBAR:
             case ROCKPAINT_PAD_TOOLBAR2:
 #endif
             case ROCKPAINT_TOOLBAR:
             case ROCKPAINT_TOOLBAR2:
                 i = x; j = y;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 x = (button == ROCKPAINT_TOOLBAR2
                      || button == ROCKPAINT_PAD_TOOLBAR2) ? 110: 10;
 #else
@@ -3480,10 +3549,15 @@ static bool rockpaint_loop( void )
 
     return PLUGIN_OK;
 }
+#endif /* ROCKPAINT_TOUCH */
 
 static int load_bitmap( const char *file )
 {
+#ifdef ROCKPAINT_TOUCH
+    struct bitmap bm = { .width = 0 };
+#else
     struct bitmap bm;
+#endif
     bool ret;
     int i, j;
     fb_data color = rp_colors[ bgdrawcolor ];
@@ -3492,6 +3566,12 @@ static int load_bitmap( const char *file )
     ret = rb->read_bmp_file( file, &bm, ROWS*COLS*sizeof( fb_data ),
                              FORMAT_NATIVE, NULL );
 
+#ifdef ROCKPAINT_TOUCH
+    /* `ret` has lost the sign of an error, but the size is only set by a
+     * file that could be read */
+    if( bm.width <= 0 || bm.height <= 0 )
+        return -1;
+#endif
     if((bm.width > COLS ) || ( bm.height > ROWS ))
         return -1;
 
@@ -3526,24 +3606,1941 @@ static int save_bitmap( char *file )
     return save_bmp_file( file, &bm );
 }
 
+#ifdef ROCKPAINT_TOUCH
+/***********************************************************************
+ * Touch: the finger is the brush
+ *
+ * Everything is drawn into the picture itself. begin_edit() keeps the
+ * picture as it was; a shape that follows the finger takes back what it drew
+ * last from there and draws again, so what shows is always what will be
+ * saved. The kept picture is also what Undo brings back.
+ ***********************************************************************/
+
+/* Colours mixed or picked from the picture have places of their own after
+ * the palette: one for the brush, one for the paper */
+#define PALETTE_COLORS 18
+#define MIXED_COLOR(paper) (PALETTE_COLORS + (paper))
+
+#define MAX_BRUSH 24
+#define SHADES 128                  /* steps in a gradient */
+#define CURVE_STEPS 32
+
+#define NEW_PICTURE_DIR ""          /* the root: the name brings the slash */
+/* The picture on the paper when Rockpaint is left without saving: a file for
+ * the start without a picture, and one for each picture it was started with */
+#define KEPT_FILE PLUGIN_APPS_DATA_DIR "/rockpaint.kept"
+#define KEPT_FILE_OF PLUGIN_APPS_DATA_DIR "/rockpaint-%08lx.kept"
+#define KEPT_FILE_NEW PLUGIN_APPS_DATA_DIR "/rockpaint.new"
+#define KEPT_MAGIC 0x31545052       /* "RPT1" */
+
+static const struct rect picture_area = { 0, 0, COLS, ROWS };
+
+/* What the finger does after a shape, a text or a selection is in place */
+static enum {
+    MODE_PAINT, MODE_BEND, MODE_TEXT, MODE_SELECTION
+} mode;
+
+static struct {
+    bool on_canvas;                 /* it landed on the picture */
+    bool drawing;                   /* and has moved */
+    int x, y;                       /* where it was last */
+} finger;
+
+static enum Tools tool_before_picker = Brush;
+static bool unsaved, can_undo;
+static int undo_width, undo_height; /* the kept picture's */
+
+static struct { int x1, y1, x2, y2, bend_x, bend_y; } shape;
+
+static struct {
+    struct rect area;               /* where it is now */
+    struct rect source;             /* where it was lifted from */
+    bool lifted;                    /* the kept picture has it in `source` */
+    bool copy;                      /* moving leaves the original */
+} selection;
+
+static struct {
+    char string[MAX_TEXT];
+    struct rect area;
+} text;
+
+static bool bar_hidden;             /* under a drag */
+
+/* Where the picture's corner is on the screen. At 0, 0 the bar covers its
+ * left side, and strokes from the top edge are Now Playing's; slid away from
+ * both, all of that side can be drawn on. */
+static bool slid;
+static struct { int x, y; } view;
+
+/* Draw a part of the picture again */
+static void show(struct rect r)
+{
+    if (!rect_is_empty(r))
+        ui_redraw_rect(rect_offset(r, view.x, view.y));
+}
+
+/* ---- painting ---- */
+
+static fb_data pen;
+static struct rect painted;         /* what has been painted since it was
+                                     * last emptied */
+static struct {
+    int size;
+    unsigned char inset[MAX_BRUSH]; /* of each row of a round brush */
+} brush;
+
+static void use_brush(int size)
+{
+    brush.size = MIN(size, MAX_BRUSH);
+    for (int row = 0; row < brush.size; row++)
+    {
+        int down = 2 * row + 1 - brush.size;
+        int inset = 0;
+
+        while (down * down + (2 * inset + 1 - brush.size) *
+               (2 * inset + 1 - brush.size) > brush.size * brush.size)
+            inset++;
+        brush.inset[row] = inset;
+    }
+}
+
+static void add_painted(struct rect r)
+{
+    r = rect_intersection(r, picture_area);
+    if (!rect_is_empty(r))
+        painted = rect_is_empty(painted) ? r : rect_union(painted, r);
+}
+
+static void fill_row(int x, int y, int width, fb_data color)
+{
+    int end = MIN(x + width, COLS);
+
+    if (y < 0 || y >= ROWS)
+        return;
+    for (x = MAX(x, 0); x < end; x++)
+        save_buffer[y * COLS + x] = color;
+}
+
+static void fill_box(struct rect r, fb_data color)
+{
+    for (int y = r.y; y < rect_bottom(r); y++)
+        fill_row(r.x, y, r.w, color);
+    add_painted(r);
+}
+
+/* One touch of the brush: lines, boxes and ovals are made of these */
+static void draw_pixel(int x, int y)
+{
+    x -= (brush.size - 1) / 2;
+    y -= (brush.size - 1) / 2;
+    for (int row = 0; row < brush.size; row++)
+        fill_row(x + brush.inset[row], y + row,
+                 brush.size - 2 * brush.inset[row], pen);
+    add_painted((struct rect){ x, y, brush.size, brush.size });
+}
+
+/* ---- the kept picture ---- */
+
+static void begin_edit(void)
+{
+    copy_to_clipboard();
+    undo_width = img_width;
+    undo_height = img_height;
+    can_undo = unsaved = true;
+    painted.w = 0;
+}
+
+static void put_back(struct rect r)
+{
+    r = rect_intersection(r, picture_area);
+    for (int y = r.y; y < rect_bottom(r); y++)
+        rb->memcpy(save_buffer + y * COLS + r.x,
+                   buffer->clipboard + y * COLS + r.x,
+                   MAX(r.w, 0) * sizeof(fb_data));
+}
+
+static void swap_int(int *a, int *b)
+{
+    int kept = *a;
+
+    *a = *b;
+    *b = kept;
+}
+
+/* The two pictures change places, so a second Undo is a redo */
+static void undo(void)
+{
+    if (!can_undo)
+        return;
+    for (int i = 0; i < ROWS * COLS; i++)
+    {
+        fb_data now = save_buffer[i];
+        save_buffer[i] = buffer->clipboard[i];
+        buffer->clipboard[i] = now;
+    }
+    swap_int(&img_width, &undo_width);
+    swap_int(&img_height, &undo_height);
+    unsaved = true;
+    ui_redraw();
+}
+
+/* The shared picture routines end with this: the next frame shows it */
+static void restore_screen(void)
+{
+    ui_redraw();
+}
+
+/* Take back what was painted, paint it anew, show both places */
+static void repaint(void (*paint)(void))
+{
+    struct rect before = painted;
+
+    put_back(before);
+    painted.w = 0;
+    paint();
+    show(before);
+    show(painted);
+}
+
+/* ---- filling: the pixels of one colour around a point ---- */
+
+static struct { struct rect box; fb_data color; } region;
+
+static bool in_region(int x, int y)
+{
+    return buffer->region[y][x / 8] & (1 << (x % 8));
+}
+
+static bool can_join_region(int x, int y)
+{
+    return save_buffer[y * COLS + x] == region.color && !in_region(x, y);
+}
+
+/* Take the whole run of the colour around x; returns its last pixel */
+static int join_run(int x, int y)
+{
+    int first = x;
+
+    while (first > 0 && can_join_region(first - 1, y))
+        first--;
+    for (x = first; x < COLS && can_join_region(x, y); x++)
+        buffer->region[y][x / 8] |= 1 << (x % 8);
+    region.box = rect_union(region.box,
+                            (struct rect){ first, y, x - first, 1 });
+    return x - 1;
+}
+
+/* true: the row `to` took pixels that touch the region in the row `from` */
+static bool spread_row(int from, int to)
+{
+    bool grew = false;
+
+    if (to < 0 || to >= ROWS)
+        return false;
+    for (int x = 0; x < COLS; x++)
+        if (in_region(x, from) && can_join_region(x, to))
+        {
+            x = join_run(x, to);
+            grew = true;
+        }
+    return grew;
+}
+
+/* Sweeps down and up until no row grows. That needs a bit for a pixel, where
+ * a stack of the places still to visit can need as much as the picture. */
+static void find_region(int x, int y)
+{
+    static bool to_spread[ROWS];
+    bool any = true;
+
+    memset(buffer->region, 0, sizeof(buffer->region));
+    memset(to_spread, 0, sizeof(to_spread));
+    region.color = save_buffer[y * COLS + x];
+    region.box = (struct rect){ x, y, 1, 1 };
+    join_run(x, y);
+    to_spread[y] = true;
+
+    for (int step = 1; any; step = -step)
+    {
+        any = false;
+        for (int row = step > 0 ? 0 : ROWS - 1; row >= 0 && row < ROWS;
+             row += step)
+        {
+            if (!to_spread[row])
+                continue;
+            to_spread[row] = false;
+            any = true;
+            if (spread_row(row, row - 1))
+                to_spread[row - 1] = true;
+            if (spread_row(row, row + 1))
+                to_spread[row + 1] = true;
+        }
+    }
+}
+
+static void fill_at(int x, int y)
+{
+    begin_edit();
+    find_region(x, y);
+    for (y = region.box.y; y < rect_bottom(region.box); y++)
+        for (x = region.box.x; x < rect_right(region.box); x++)
+            if (in_region(x, y))
+                save_buffer[y * COLS + x] = rp_colors[drawcolor];
+    show(region.box);
+}
+
+static fb_data hsv_pixel(int hue, int saturation, int value)
+{
+    int r, g, b;
+
+    hsv2rgb(hue, saturation, value, &r, &g, &b);
+    return LCD_RGBPACK(r, g, b);
+}
+
+static void pixel_to_hsv(fb_data color, int *hue, int *saturation, int *value)
+{
+    rgb2hsv(RGB_UNPACK_RED(color), RGB_UNPACK_GREEN(color),
+            RGB_UNPACK_BLUE(color), hue, saturation, value);
+}
+
+/* From the paper's colour to the brush's */
+static void load_shades(fb_data shades[SHADES])
+{
+    fb_data from = rp_colors[bgdrawcolor], to = rp_colors[drawcolor];
+    int h1, s1, v1, h2, s2, v2;
+
+    pixel_to_hsv(from, &h1, &s1, &v1);
+    pixel_to_hsv(to, &h2, &s2, &v2);
+    for (int i = 0; i < SHADES; i++)
+        shades[i] = hsv_pixel(h1 + (h2 - h1) * i / (SHADES - 1),
+                              s1 + (s2 - s1) * i / (SHADES - 1),
+                              v1 + (v2 - v1) * i / (SHADES - 1));
+    shades[0] = from;
+    shades[SHADES - 1] = to;
+}
+
+/* The region found when the finger landed, shaded along the drag or in rings
+ * around its start */
+static void shade_region(void)
+{
+    static fb_data shades[SHADES];
+    int across = shape.x2 - shape.x1, down = shape.y2 - shape.y1;
+    int whole = across * across + down * down;
+
+    if (whole == 0)
+        return;
+    load_shades(shades);
+    for (int y = region.box.y; y < rect_bottom(region.box); y++)
+        for (int x = region.box.x; x < rect_right(region.box); x++)
+        {
+            int dx = x - shape.x1, dy = y - shape.y1;
+            int part = tool == LinearGradient ? across * dx + down * dy
+                                              : dx * dx + dy * dy;
+            if (in_region(x, y))
+                save_buffer[y * COLS + x] =
+                    shades[MAX(MIN(part, whole), 0) * (SHADES - 1) / whole];
+        }
+    show(region.box);
+}
+
+/* ---- shapes ---- */
+
+static struct rect box_between(int x1, int y1, int x2, int y2)
+{
+    return (struct rect){ MIN(x1, x2), MIN(y1, y2),
+                          abs(x2 - x1) + 1, abs(y2 - y1) + 1 };
+}
+
+static void draw_bent_line(void)
+{
+    const int all = CURVE_STEPS;
+    int x = shape.x1, y = shape.y1;
+
+    for (int i = 1; i <= all; i++)
+    {
+        int start = (all - i) * (all - i), bend = 2 * i * (all - i);
+        int end = i * i;
+        int next_x = (start * shape.x1 + bend * shape.bend_x +
+                      end * shape.x2) / (all * all);
+        int next_y = (start * shape.y1 + bend * shape.bend_y +
+                      end * shape.y2) / (all * all);
+
+        draw_line(x, y, next_x, next_y);
+        x = next_x;
+        y = next_y;
+    }
+}
+
+static void draw_shape(void)
+{
+    switch (tool)
+    {
+        case Rectangle:
+            draw_rect(shape.x1, shape.y1, shape.x2, shape.y2);
+            break;
+        case RectangleFull:
+            fill_box(box_between(shape.x1, shape.y1, shape.x2, shape.y2),
+                     pen);
+            break;
+        case Oval:
+        case OvalFull:
+            draw_oval(shape.x1, shape.y1, shape.x2, shape.y2,
+                      tool == OvalFull);
+            break;
+        default:
+            if (mode == MODE_BEND)
+                draw_bent_line();
+            else
+                draw_line(shape.x1, shape.y1, shape.x2, shape.y2);
+            break;
+    }
+}
+
+static bool is_gradient(void)
+{
+    return tool == LinearGradient || tool == RadialGradient;
+}
+
+static void shape_begin(int x, int y)
+{
+    begin_edit();
+    shape.x1 = shape.x2 = x;
+    shape.y1 = shape.y2 = y;
+    pen = rp_colors[drawcolor];
+    use_brush(tool == OvalFull ? 1 : bsize);
+    if (is_gradient())
+        find_region(x, y);
+}
+
+static void shape_drag(int x, int y)
+{
+    shape.x2 = x;
+    shape.y2 = y;
+    if (is_gradient())
+        shade_region();
+    else
+        repaint(draw_shape);
+}
+
+/* The curve's middle goes to the finger */
+static void bend_drag(int x, int y)
+{
+    shape.bend_x = 2 * x - (shape.x1 + shape.x2) / 2;
+    shape.bend_y = 2 * y - (shape.y1 + shape.y2) / 2;
+    repaint(draw_shape);
+}
+
+/* ---- brush and eraser ---- */
+
+static void stroke_begin(void)
+{
+    begin_edit();
+    pen = rp_colors[tool == Eraser ? bgdrawcolor : drawcolor];
+    use_brush(bsize);
+}
+
+static void stroke_to(int x, int y)
+{
+    painted.w = 0;
+    draw_line(finger.x, finger.y, x, y);
+    show(painted);
+}
+
+/* ---- Rockbox's own lists ---- */
+
+/* The user's theme, with its title and Back, is on only while one shows */
+static void theme_on(void)
+{
+    FOR_NB_SCREENS(i)
+        rb->viewportmanager_theme_enable(i, true, NULL);
+}
+
+static void theme_off(void)
+{
+    FOR_NB_SCREENS(i)
+        rb->viewportmanager_theme_undo(i, false);
+    ui_redraw();
+}
+
+/* ---- text ---- */
+
+static void draw_placed_text(void)
+{
+    rb->lcd_set_foreground(rp_colors[drawcolor]);
+    buffer_putsxyofs(save_buffer, COLS, ROWS, text.area.x, text.area.y, 0,
+                     text.string);
+    add_painted(text.area);
+}
+
+static void measure_text(void)
+{
+    rb->font_getstringsize(text.string, &text.area.w, &text.area.h,
+                           text_font);
+}
+
+static bool enter_text(void)
+{
+    return rb->kbd_input(text.string, sizeof(text.string), NULL) == 0 &&
+           text.string[0];
+}
+
+static void text_at(int x, int y)
+{
+    text.string[0] = '\0';
+    if (enter_text())
+    {
+        measure_text();
+        text.area.x = MAX(MIN(x, COLS - text.area.w), 0);
+        text.area.y = MAX(MIN(y - text.area.h / 2, ROWS - text.area.h), 0);
+        begin_edit();
+        mode = MODE_TEXT;
+        ui_toast(ui_tr(ROCKPAINT_DRAG_TEXT));
+        repaint(draw_placed_text);
+    }
+    ui_redraw();
+}
+
+static void set_text_font(int font)
+{
+    if (text_font != FONT_UI)
+        rb->font_unload(text_font);
+    text_font = font;
+}
+
+static void choose_font(void)
+{
+    char path[MAX_PATH];
+
+    theme_on();
+    bool chosen = browse_fonts(path, sizeof(path));
+    theme_off();
+    if (chosen)
+    {
+        int font = rb->font_load(path);
+        if (font < 0)
+            ui_toast(ui_tr(ROCKPAINT_BAD_FONT));
+        else
+            set_text_font(font);
+        rb->lcd_setfont(FONT_UI);
+    }
+    measure_text();
+    repaint(draw_placed_text);
+}
+
+/* ---- selection ---- */
+
+static void draw_moved_selection(void)
+{
+    struct rect to = selection.area;
+    const struct rect from = selection.source;
+
+    if (!selection.copy)
+        fill_box(from, rp_colors[bgdrawcolor]);
+    add_painted(to);
+    to = rect_intersection(to, picture_area);
+    for (int y = to.y; y < rect_bottom(to); y++)
+        rb->memcpy(save_buffer + y * COLS + to.x,
+                   buffer->clipboard +
+                       (from.y + y - selection.area.y) * COLS +
+                       from.x + to.x - selection.area.x,
+                   MAX(to.w, 0) * sizeof(fb_data));
+}
+
+/* The outline lies on the selection's own edge pixels */
+static void redraw_selection(void)
+{
+    show(selection.area);
+}
+
+static void selection_move(int across, int down)
+{
+    struct rect moved = rect_offset(selection.area, across, down);
+
+    /* some of it stays in reach of the finger */
+    if (!rect_overlaps(moved, rect_inset(picture_area, ui_metrics.gap,
+                                         ui_metrics.gap)))
+        return;
+    if (!selection.lifted)
+    {
+        begin_edit();
+        selection.source = selection.area;
+        selection.lifted = true;
+    }
+    redraw_selection();
+    selection.area = moved;
+    repaint(draw_moved_selection);
+}
+
+/* In it, or near enough to a small one for a finger */
+static bool on_selection(int x, int y)
+{
+    return rect_contains(rect_inset(selection.area, -ui_metrics.gap,
+                                    -ui_metrics.gap), x, y);
+}
+
+static void selection_drag_out(int x, int y)
+{
+    redraw_selection();
+    selection.area = box_between(shape.x1, shape.y1, x, y);
+    redraw_selection();
+}
+
+/* Turned about its middle, as draw_rot_90_deg() does it */
+static void selection_turned(void)
+{
+    struct rect r = selection.area;
+    int shift = (r.w - 1) / 2 - (r.h - 1) / 2;
+
+    selection.area = rect_intersection(
+        (struct rect){ r.x + shift, r.y - shift, r.h, r.w }, picture_area);
+}
+
+static void selection_change(void)
+{
+    enum { INVERT, LEFT_RIGHT, UP_DOWN, TURN_RIGHT, TURN_LEFT, TURN_OVER };
+    static const ui_text_id changes[] = {
+        [INVERT] = ROCKPAINT_INVERT,
+        [LEFT_RIGHT] = ROCKPAINT_FLIP_ACROSS,
+        [UP_DOWN] = ROCKPAINT_FLIP_DOWN,
+        [TURN_RIGHT] = ROCKPAINT_TURN_RIGHT,
+        [TURN_LEFT] = ROCKPAINT_TURN_LEFT,
+        [TURN_OVER] = ROCKPAINT_TURN_OVER,
+    };
+    const char *names[ARRAYLEN(changes)];
+
+    ui_tr_all(names, changes, ARRAYLEN(changes));
+    int change = ui_choose(ui_tr(ROCKPAINT_SELECTION), names,
+                           ARRAYLEN(names), -1);
+
+    if (change < 0)
+        return;
+    /* the part moved over the edge of the picture is gone */
+    selection.area = rect_intersection(selection.area, picture_area);
+    selection.lifted = false;
+    begin_edit();
+
+    int x1 = selection.area.x, x2 = rect_right(selection.area) - 1;
+    int y1 = selection.area.y, y2 = rect_bottom(selection.area) - 1;
+    switch (change)
+    {
+        case INVERT:
+            draw_invert(x1, y1, x2, y2);
+            break;
+        case LEFT_RIGHT:
+            draw_vflip(x1, y1, x2, y2);     /* the names are the other way */
+            break;
+        case UP_DOWN:
+            draw_hflip(x1, y1, x2, y2);
+            break;
+        case TURN_RIGHT:
+        case TURN_LEFT:
+            draw_rot_90_deg(x1, y1, x2, y2, change == TURN_RIGHT ? 1 : -1);
+            selection_turned();
+            break;
+        case TURN_OVER:
+            draw_hflip(x1, y1, x2, y2);
+            draw_vflip(x1, y1, x2, y2);
+            break;
+    }
+}
+
+static void selection_erase(void)
+{
+    if (!selection.lifted)
+        begin_edit();
+    fill_box(selection.area, rp_colors[bgdrawcolor]);
+    mode = MODE_PAINT;
+}
+
+/* ---- files ---- */
+
+struct kept_header {
+    uint32_t magic;
+    int32_t width, height;
+    char filename[MAX_PATH];
+};
+
+static char kept_file[MAX_PATH] = KEPT_FILE;    /* this start's */
+
+static bool is_kept;                /* as it is now, by keep_picture() */
+
+/* The older one stays until the new one is whole: the card may be full. One
+ * whose picture is no longer on the card stays there: its name says nothing
+ * of which that was. */
+static bool keep_picture(void)
+{
+    static struct kept_header header;
+    int file = rb->open(KEPT_FILE_NEW, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    bool written;
+
+    if (file < 0)
+        return false;
+    header.magic = KEPT_MAGIC;
+    header.width = img_width;
+    header.height = img_height;
+    rb->strlcpy(header.filename, filename, sizeof(header.filename));
+    written = rb->write(file, &header, sizeof(header)) == sizeof(header) &&
+              rb->write(file, save_buffer, sizeof(buffer->picture)) ==
+                  (ssize_t)sizeof(buffer->picture);
+    written = rb->close(file) == 0 && written;
+    if (written && rb->rename(KEPT_FILE_NEW, kept_file) == 0)
+        return true;
+    rb->remove(KEPT_FILE_NEW);
+    return false;
+}
+
+static bool load_kept_picture(void)
+{
+    static struct kept_header header;
+    int file = rb->open(kept_file, O_RDONLY);
+    bool complete;
+
+    if (file < 0)
+        return false;
+    complete = rb->read(file, &header, sizeof(header)) == sizeof(header) &&
+               header.magic == KEPT_MAGIC &&
+               header.width > 0 && header.width <= COLS &&
+               header.height > 0 && header.height <= ROWS &&
+               rb->read(file, save_buffer, sizeof(buffer->picture)) ==
+                   (ssize_t)sizeof(buffer->picture);
+    rb->close(file);
+    if (!complete)
+        return false;
+    img_width = header.width;
+    img_height = header.height;
+    rb->strlcpy(filename, header.filename, sizeof(filename));
+    unsaved = true;
+    return true;
+}
+
+static void clear_drawing(void)
+{
+    init_buffer();
+    img_width = COLS;
+    img_height = ROWS;
+    filename[0] = '\0';
+    unsaved = false;
+}
+
+static bool may_discard(void)
+{
+    return !unsaved || ui_confirm(ui_tr(ROCKPAINT_DISCARD));
+}
+
+static void new_picture(void)
+{
+    if (!may_discard())
+        return;
+    begin_edit();
+    clear_drawing();
+    ui_toast(ui_tr(ROCKPAINT_CLEARED));
+}
+
+static void open_picture(void)
+{
+    static char path[MAX_PATH];
+
+    theme_on();
+    bool chosen = browse(path, sizeof(path), "/");
+    theme_off();
+    if (!chosen || !may_discard())
+        return;
+    begin_edit();
+    if (load_bitmap(path) <= 0)
+    {
+        put_back(picture_area);
+        ui_toast(ui_tr(ROCKPAINT_CANT_OPEN));
+        return;
+    }
+    rb->strlcpy(filename, path, sizeof(filename));
+    unsaved = false;
+}
+
+static int write_bitmap(void)
+{
+    if (img_width < COLS)
+    {
+        can_undo = false;           /* the rows are packed in its place */
+        return save_bitmap(filename);
+    }
+    struct bitmap picture = {
+        .width = COLS, .height = img_height, .format = FORMAT_NATIVE,
+        .data = (unsigned char *)save_buffer,
+    };
+    return save_bmp_file(filename, &picture);
+}
+
+static void write_picture(void)
+{
+    rb->splash(0, ui_tr(ROCKPAINT_SAVING));
+    if (write_bitmap() <= 0)
+    {
+        ui_toast(ui_tr(ROCKPAINT_NOT_SAVED));
+        return;
+    }
+    unsaved = false;
+    ui_toast(ui_tr(ROCKPAINT_SAVED));
+}
+
+static void save_picture_as(void)
+{
+    static char path[MAX_PATH];
+
+    if (filename[0])
+        rb->strlcpy(path, filename, sizeof(path));
+    else
+        rb->create_numbered_filename(path, NEW_PICTURE_DIR, "picture_",
+                                     ".bmp", 3 IF_CNFN_NUM_(, NULL));
+    /* room for the extension */
+    if (rb->kbd_input(path, sizeof(path) - 4, NULL) != 0 || !path[0])
+        return;
+    if (!check_extention(path, ".bmp"))
+        rb->strlcat(path, ".bmp", sizeof(path));
+    if (rb->strcmp(path, filename) && rb->file_exists(path) &&
+        !ui_confirm(ui_tr(ROCKPAINT_REPLACE)))
+        return;
+    rb->strlcpy(filename, path, sizeof(filename));
+    write_picture();
+}
+
+static void save_picture(void)
+{
+    if (filename[0])
+        write_picture();
+    else
+        save_picture_as();
+}
+
+/* ---- the tools' looks ---- */
+
+static const struct ui_stroke eraser_strokes[] = {
+    { 12, 58, 52, 18 }, { 52, 18, 86, 48 }, { 86, 48, 50, 86 },
+    { 50, 86, 34, 86 }, { 34, 86, 12, 58 }, { 32, 38, 66, 68 },
+    { 50, 86, 90, 86 },
+};
+static const struct ui_stroke fill_strokes[] = {
+    { 12, 54, 44, 22 }, { 44, 22, 76, 54 }, { 76, 54, 44, 86 },
+    { 44, 86, 12, 54 }, { 12, 54, 76, 54 }, { 44, 22, 32, 10 },
+    { 90, 64, 90, 82 },
+};
+static const struct ui_stroke line_strokes[] = { { 14, 86, 86, 14 } };
+static const struct ui_stroke curve_strokes[] = {
+    { 12, 84, 16, 58 }, { 16, 58, 28, 36 }, { 28, 36, 48, 26 },
+    { 48, 26, 68, 34 }, { 68, 34, 82, 54 }, { 82, 54, 88, 84 },
+};
+static const struct ui_stroke box_strokes[] = {
+    { 12, 20, 88, 20 }, { 88, 20, 88, 80 }, { 88, 80, 12, 80 },
+    { 12, 80, 12, 20 },
+};
+static const struct ui_stroke text_strokes[] = {
+    { 18, 18, 82, 18 }, { 50, 18, 50, 86 }, { 18, 18, 18, 30 },
+    { 82, 18, 82, 30 }, { 38, 86, 62, 86 },
+};
+static const struct ui_stroke select_strokes[] = {
+    { 12, 14, 30, 14 }, { 44, 14, 56, 14 }, { 70, 14, 88, 14 },
+    { 12, 86, 30, 86 }, { 44, 86, 56, 86 }, { 70, 86, 88, 86 },
+    { 12, 14, 12, 30 }, { 12, 44, 12, 56 }, { 12, 70, 12, 86 },
+    { 88, 14, 88, 30 }, { 88, 44, 88, 56 }, { 88, 70, 88, 86 },
+};
+static const struct ui_stroke picker_strokes[] = {
+    { 12, 88, 20, 66 }, { 20, 66, 54, 32 }, { 12, 88, 34, 80 },
+    { 34, 80, 68, 46 }, { 44, 22, 78, 56 }, { 60, 40, 80, 20 },
+    { 66, 46, 86, 26 }, { 80, 20, 86, 26 },
+};
+
+#define STROKES(array) .strokes = array, .stroke_count = ARRAYLEN(array)
+static const struct {
+    ui_text_id name;
+    const struct ui_stroke *strokes;    /* NULL: draw_tool_icon() knows */
+    int stroke_count;
+} tool_looks[] = {
+    [Brush]           = { .name = ROCKPAINT_BRUSH },
+    [Fill]            = { .name = ROCKPAINT_FILL, STROKES(fill_strokes) },
+    [SelectRectangle] = { .name = ROCKPAINT_SELECT, STROKES(select_strokes) },
+    [ColorPicker]     = { .name = ROCKPAINT_PICK_COLOUR,
+                          STROKES(picker_strokes) },
+    [Line]            = { .name = ROCKPAINT_LINE, STROKES(line_strokes) },
+    [Curve]           = { .name = ROCKPAINT_CURVE, STROKES(curve_strokes) },
+    [Text]            = { .name = ROCKPAINT_TEXT, STROKES(text_strokes) },
+    [Rectangle]       = { .name = ROCKPAINT_BOX, STROKES(box_strokes) },
+    [RectangleFull]   = { .name = ROCKPAINT_SOLID_BOX },
+    [Oval]            = { .name = ROCKPAINT_OVAL },
+    [OvalFull]        = { .name = ROCKPAINT_SOLID_OVAL },
+    [LinearGradient]  = { .name = ROCKPAINT_FADE },
+    [RadialGradient]  = { .name = ROCKPAINT_GLOW },
+    [Eraser]          = { .name = ROCKPAINT_ERASER, STROKES(eraser_strokes) },
+};
+
+static void draw_fade_icon(struct rect r, ui_color color)
+{
+    const int bands = 5;
+
+    for (int i = 0; i < bands; i++)
+        ui_fill_alpha(rect_column(r, i, bands, 0), color,
+                      255 * (i + 1) / bands);
+}
+
+static void draw_glow_icon(struct rect r, ui_color color)
+{
+    const int rings = 4;
+
+    for (int i = 0; i < rings; i++)
+        ui_circle_alpha(rect_mid_x(r), rect_mid_y(r),
+                        r.w / 2 * (rings - i) / rings, color, 90);
+}
+
+static void draw_tool_icon(struct rect r, enum Tools which, ui_color color)
+{
+    r = rect_centered(r, ui_metrics.icon, ui_metrics.icon);
+    switch (which)
+    {
+        case Brush:
+            ui_icon(r, UI_ICON_EDIT, color);
+            break;
+        case RectangleFull:
+            ui_fill(rect_inset(r, 1, r.h / 6), color);
+            break;
+        case Oval:
+            ui_ring(rect_mid_x(r), rect_mid_y(r), r.w / 2, 2, color);
+            break;
+        case OvalFull:
+            ui_circle(rect_mid_x(r), rect_mid_y(r), r.w / 2, color);
+            break;
+        case LinearGradient:
+            draw_fade_icon(r, color);
+            break;
+        case RadialGradient:
+            draw_glow_icon(r, color);
+            break;
+        default:
+            ui_strokes(r, tool_looks[which].strokes,
+                       tool_looks[which].stroke_count, 2, color);
+            break;
+    }
+}
+
+static ui_color to_ui_color(fb_data color)
+{
+    return RGB_UNPACK_RED(color) << 16 | RGB_UNPACK_GREEN(color) << 8 |
+           RGB_UNPACK_BLUE(color);
+}
+
+/* A colour in a ring, to be seen on any background */
+static void draw_color_dot(int x, int y, int radius, fb_data color)
+{
+    ui_circle(x, y, radius, ui_colors.text_dim);
+    ui_circle(x, y, radius - 1, ui_colors.background);
+    ui_circle(x, y, radius - 2, to_ui_color(color));
+}
+
+/* ---- the tools screen ---- */
+
+enum { ID_TOOLS = 100 };            /* and the tool's number */
+
+static void choose_tool(enum Tools chosen)
+{
+    if (chosen == ColorPicker && tool != ColorPicker)
+        tool_before_picker = tool;
+    tool = chosen;
+}
+
+static void tools_draw(void)
+{
+    static const unsigned char order[] = {
+        Brush, Eraser, Fill, Line, Curve, Text, Rectangle, RectangleFull,
+        SelectRectangle, Oval, OvalFull, ColorPicker, LinearGradient,
+        RadialGradient,
+    };
+    const int columns = LCD_WIDTH > LCD_HEIGHT ? 5 : 3;
+    const int rows = (ARRAYLEN(order) + columns - 1) / columns;
+    struct rect area = ui_screen_area();
+
+    ui_header(&area, ui_tr(ROCKPAINT_TOOLS), false);
+    for (int i = 0; i < (int)ARRAYLEN(order); i++)
+    {
+        enum Tools which = order[i];
+        struct rect cell = rect_cell(area, i % columns, columns,
+                                     i / columns, rows, ui_metrics.gap / 2);
+        ui_color color = which == tool ? ui_colors.accent : ui_colors.text;
+
+        ui_card(cell, ID_TOOLS + which);
+        if (which == tool)
+            ui_outline_round(cell, ui_metrics.radius, 2, ui_colors.accent);
+        ui_text(rect_cut_bottom(&cell, ui_metrics.text + 2),
+                ui_tr(tool_looks[which].name), color, UI_CENTER);
+        draw_tool_icon(cell, which, color);
+    }
+}
+
+static bool tools_event(const struct ui_event *event)
+{
+    if (event->type != UI_ACTIVATE)
+        return false;
+    choose_tool(event->target - ID_TOOLS);
+    ui_pop();
+    return true;
+}
+
+static const struct ui_screen tools_screen = {
+    .name = "tools", .draw = tools_draw, .event = tools_event,
+};
+
+/* ---- the brush size screen ---- */
+
+static const unsigned char brush_sizes[] = { 1, 2, 4, 8, 14, MAX_BRUSH };
+
+static void sizes_draw(void)
+{
+    const int columns = LCD_WIDTH > LCD_HEIGHT ? 3 : 2;
+    const int rows = ARRAYLEN(brush_sizes) / columns;
+    struct rect area = ui_screen_area();
+
+    ui_header(&area, ui_tr(ROCKPAINT_BRUSH_SIZE), false);
+    for (int i = 0; i < (int)ARRAYLEN(brush_sizes); i++)
+    {
+        struct rect cell = rect_cell(area, i % columns, columns,
+                                     i / columns, rows, ui_metrics.gap);
+        int size = brush_sizes[i], half = cell.w / 4;
+        int x = rect_mid_x(cell), y = rect_mid_y(cell);
+
+        ui_card(cell, i + 1);
+        if (size == bsize)
+            ui_outline_round(cell, ui_metrics.radius, 2, ui_colors.accent);
+        ui_line(x - half, y, x + half, y, size, ui_colors.text);
+    }
+}
+
+static bool sizes_event(const struct ui_event *event)
+{
+    if (event->type != UI_ACTIVATE)
+        return false;
+    bsize = brush_sizes[event->target - 1];
+    ui_pop();
+    return true;
+}
+
+static const struct ui_screen sizes_screen = {
+    .name = "sizes", .draw = sizes_draw, .event = sizes_event,
+};
+
+/* ---- the colour screens ---- */
+
+enum { ID_COLOR_MIX = 1, ID_COLOR_ROLE = 10, ID_COLORS = 20 };
+
+static int choosing_paper;          /* 0: the brush's colour, 1: the paper's */
+static struct { int hue, saturation, value; } mix;
+static struct rect mix_square, mix_hues;
+
+static int *chosen_color(void)
+{
+    return choosing_paper ? &bgdrawcolor : &drawcolor;
+}
+
+static void colors_draw(void)
+{
+    const char *const roles[] = { ui_tr(ROCKPAINT_BRUSH),
+                                  ui_tr(ROCKPAINT_PAPER) };
+    const int cells = PALETTE_COLORS + 2;       /* Mix is two wide */
+    struct rect area = ui_screen_area();
+
+    ui_header(&area, ui_tr(ROCKPAINT_COLOUR), false);
+    ui_segments(rect_cut_top(&area, ui_metrics.target), roles, 2,
+                choosing_paper, ID_COLOR_ROLE);
+    rect_cut_top(&area, ui_metrics.gap);
+
+    const int columns = MAX(area.w / ui_metrics.target, 2);
+    const int rows = (cells + columns - 1) / columns;
+    for (int i = 0; i < PALETTE_COLORS; i++)
+    {
+        struct rect cell = rect_cell(area, i % columns, columns,
+                                     i / columns, rows, 2);
+
+        ui_target(cell, ID_COLORS + i);
+        if (i == *chosen_color())
+            ui_fill_round(cell, ui_metrics.radius, ui_colors.accent);
+        cell = rect_inset(cell, 3, 3);
+        ui_fill_round(cell, ui_metrics.radius - 3, ui_colors.text_dim);
+        ui_fill_round(rect_inset(cell, 1, 1), ui_metrics.radius - 4,
+                      to_ui_color(rp_colors[i]));
+    }
+
+    struct rect last = rect_row(area, rows - 1, rows, 2);
+    int used = PALETTE_COLORS - (rows - 1) * columns;
+    if (used > 0)
+        last = rect_union(rect_column(last, used, columns, 2),
+                          rect_column(last, columns - 1, columns, 2));
+    ui_button(rect_inset(last, 3, 3), ui_tr(ROCKPAINT_MIX),
+              *chosen_color() >= PALETTE_COLORS ? UI_PRIMARY : UI_SECONDARY,
+              ID_COLOR_MIX);
+}
+
+static const struct ui_screen mix_screen;
+
+static bool colors_event(const struct ui_event *event)
+{
+    if (event->type != UI_ACTIVATE)
+        return false;
+    if (event->target == ID_COLOR_MIX)
+        ui_replace(&mix_screen);
+    else if (event->target >= ID_COLORS)
+    {
+        *chosen_color() = event->target - ID_COLORS;
+        ui_pop();
+    }
+    else
+        choosing_paper = event->target - ID_COLOR_ROLE;
+    return true;
+}
+
+static const struct ui_screen colors_screen = {
+    .name = "colours", .draw = colors_draw, .event = colors_event,
+};
+
+static ui_color hsv_color(int hue, int saturation, int value)
+{
+    int r, g, b;
+
+    hsv2rgb(hue, saturation, value, &r, &g, &b);
+    return r << 16 | g << 8 | b;
+}
+
+static void mix_enter(void)
+{
+    pixel_to_hsv(rp_colors[*chosen_color()], &mix.hue, &mix.saturation,
+                 &mix.value);
+}
+
+/* Paler to the left, darker to the bottom */
+static void draw_mix_square(void)
+{
+    const int cell = 4;
+
+    for (int y = 0; y < mix_square.h; y += cell)
+        for (int x = 0; x < mix_square.w; x += cell)
+        {
+            struct rect r = rect_intersection(mix_square, (struct rect){
+                mix_square.x + x, mix_square.y + y, cell, cell });
+            if (ui_visible(r))
+                ui_fill(r, hsv_color(mix.hue, x * 255 / mix_square.w,
+                                     255 - y * 255 / mix_square.h));
+        }
+}
+
+static struct rect mix_marker(void)
+{
+    const int size = 20;
+    int x = mix_square.x + mix.saturation * (mix_square.w - 1) / 255;
+    int y = mix_square.y + (255 - mix.value) * (mix_square.h - 1) / 255;
+
+    return (struct rect){ x - size / 2, y - size / 2, size, size };
+}
+
+static void draw_mix_hues(void)
+{
+    int marker = mix_hues.x + mix.hue * (mix_hues.w - 1) / 3600;
+
+    for (int x = 0; x < mix_hues.w; x += 2)
+        ui_fill((struct rect){ mix_hues.x + x, mix_hues.y, 2, mix_hues.h },
+                hsv_color(x * 3600 / mix_hues.w, 255, 255));
+    ui_fill((struct rect){ marker - 3, mix_hues.y - 3, 7, mix_hues.h + 6 },
+            ui_colors.background);
+    ui_fill((struct rect){ marker - 1, mix_hues.y - 3, 3, mix_hues.h + 6 },
+            ui_colors.text);
+}
+
+static struct rect mix_bottom(struct rect *area)
+{
+    struct rect bottom = ui_cut_buttons(area);
+
+    rect_cut_bottom(area, ui_metrics.gap * 3 / 2);
+    return bottom;
+}
+
+static void mix_draw(void)
+{
+    struct rect area = ui_screen_area();
+
+    ui_header(&area, ui_tr(choosing_paper ? ROCKPAINT_PAPER_COLOUR
+                                    : ROCKPAINT_BRUSH_COLOUR), false);
+    struct rect bottom = mix_bottom(&area);
+    mix_hues = rect_cut_bottom(&area, ui_metrics.target);
+    rect_cut_bottom(&area, ui_metrics.gap * 3 / 2);
+    mix_square = area;
+
+    draw_mix_square();
+    draw_mix_hues();
+    struct rect marker = mix_marker();
+    struct rect clip = ui_clip(mix_square);
+    ui_ring(rect_mid_x(marker), rect_mid_y(marker), 9, 2, 0xFFFFFF);
+    ui_ring(rect_mid_x(marker), rect_mid_y(marker), 7, 1, 0x000000);
+    ui_clip_restore(clip);
+
+    struct rect sample = rect_column(bottom, 0, 2, ui_metrics.gap);
+    ui_fill_round(sample, ui_metrics.radius, ui_colors.text_dim);
+    ui_fill_round(rect_inset(sample, 1, 1), ui_metrics.radius - 1,
+                  hsv_color(mix.hue, mix.saturation, mix.value));
+    ui_button(rect_column(bottom, 1, 2, ui_metrics.gap), ui_tr(ROCKPAINT_USE),
+              UI_PRIMARY, ID_COLOR_MIX);
+}
+
+/* How far along `length` px the finger is, 0..max */
+static int part_of(int position, int length, int max)
+{
+    return MAX(MIN(position, length - 1), 0) * max / (length - 1);
+}
+
+static bool mix_event(const struct ui_event *event)
+{
+    if (event->type == UI_ACTIVATE)
+    {
+        *chosen_color() = MIXED_COLOR(choosing_paper);
+        rp_colors[MIXED_COLOR(choosing_paper)] =
+            hsv_pixel(mix.hue, mix.saturation, mix.value);
+        ui_pop();
+        return true;
+    }
+    if (event->type != UI_TOUCH_DOWN && event->type != UI_TOUCH_DRAG)
+        return false;
+    if (rect_contains(mix_hues, event->start_x, event->start_y))
+    {
+        mix.hue = part_of(event->x - mix_hues.x, mix_hues.w, 3599);
+        return true;
+    }
+    if (rect_contains(mix_square, event->start_x, event->start_y))
+    {
+        struct rect area = ui_screen_area();
+
+        ui_redraw_rect(mix_marker());
+        mix.saturation = part_of(event->x - mix_square.x, mix_square.w, 255);
+        mix.value = 255 - part_of(event->y - mix_square.y, mix_square.h, 255);
+        ui_redraw_rect(mix_marker());
+        ui_redraw_rect(mix_bottom(&area));
+        return true;
+    }
+    return false;
+}
+
+static const struct ui_screen mix_screen = {
+    .name = "mix", .enter = mix_enter, .draw = mix_draw, .event = mix_event,
+};
+
+/* ---- the bar ---- */
+
+enum {
+    ID_BAR_TOOLS = 1, ID_BAR_COLOR, ID_BAR_SIZE, ID_BAR_UNDO, ID_BAR_SLIDE,
+    ID_BAR_MENU,
+    ID_DONE, ID_CANCEL, ID_TEXT_EDIT, ID_TEXT_FONT, ID_MOVE, ID_COPY,
+    ID_CHANGE, ID_ERASE,
+};
+
+/* The bar is down the left side, where the Back swipe starts: a finger that
+ * draws to the right then never starts one. In two columns on a panel too
+ * low for one. */
+enum { BAR_PLACES = 8 };
+
+static int bar_columns(void)
+{
+    return LCD_HEIGHT * 10 / 9 >= BAR_PLACES * ui_metrics.target ? 1 : 2;
+}
+
+static struct rect bar_area(void)
+{
+    return (struct rect){ 0, 0, bar_columns() * ui_metrics.target + 2,
+                          LCD_HEIGHT };
+}
+
+/* How far down it slides: below the top edge's swipes, with room for its
+ * name */
+static int slid_top(void)
+{
+#ifdef HAVE_TOUCH_GESTURES
+    return rb->transition_edge_zone();
+#else
+    return ui_metrics.text + 2 * ui_metrics.gap;
+#endif
+}
+
+static void slide_picture(bool away)
+{
+    slid = away;
+    view.x = away ? bar_area().w : 0;
+    view.y = away ? slid_top() : 0;
+}
+
+/* One place in the bar as a button; *color is for what is drawn on it */
+static struct rect bar_button(int place, bool selected, int id,
+                              ui_color *color)
+{
+    struct rect bar = bar_area();
+    int columns = bar_columns(), rows = BAR_PLACES / columns;
+
+    rect_cut_right(&bar, 1);
+    struct rect r = rect_cell(bar, place / rows, columns, place % rows, rows,
+                              0);
+    ui_target(r, id);
+    if (selected || ui_is_pressed(id))
+        ui_fill_round(rect_inset(r, 1, 1), ui_metrics.radius,
+                      selected ? ui_colors.accent : ui_colors.surface_high);
+    *color = selected ? ui_colors.on_accent : ui_colors.text;
+    return r;
+}
+
+static void draw_bar_icon(int place, enum ui_icon icon, bool selected, int id)
+{
+    ui_color color;
+    struct rect r = bar_button(place, selected, id, &color);
+
+    ui_icon(rect_centered(r, ui_metrics.icon, ui_metrics.icon), icon, color);
+}
+
+static void draw_bar_label(int place, const char *label, bool selected,
+                           int id)
+{
+    ui_color color;
+    struct rect r = bar_button(place, selected, id, &color);
+
+    ui_text(r, label, color, UI_CENTER);
+}
+
+static void draw_bar_tool(int place, enum Tools which)
+{
+    ui_color color;
+    struct rect r = bar_button(place, tool == which, ID_TOOLS + which,
+                               &color);
+
+    draw_tool_icon(r, which, color);
+}
+
+/* The other tools: the one in use, else four squares */
+static void draw_bar_tools(int place)
+{
+    bool other = tool != Brush && tool != Eraser;
+    ui_color color;
+    struct rect r = bar_button(place, other, ID_BAR_TOOLS, &color);
+
+    if (other)
+    {
+        draw_tool_icon(r, tool, color);
+        return;
+    }
+    r = rect_centered(r, ui_metrics.icon - 4, ui_metrics.icon - 4);
+    for (int i = 0; i < 4; i++)
+        ui_fill_round(rect_cell(r, i % 2, 2, i / 2, 2, 4), 2, color);
+}
+
+static void draw_bar_color(int place)
+{
+    ui_color color;
+    struct rect r = bar_button(place, false, ID_BAR_COLOR, &color);
+    int x = rect_mid_x(r), y = rect_mid_y(r);
+
+    draw_color_dot(x + 8, y + 7, 9, rp_colors[bgdrawcolor]);
+    draw_color_dot(x - 3, y - 2, 13, rp_colors[drawcolor]);
+}
+
+/* A stroke as thick as the brush's, but always a stroke: a dot would look
+ * like one more colour */
+static void draw_bar_size(int place)
+{
+    ui_color color;
+    struct rect r = bar_button(place, false, ID_BAR_SIZE, &color);
+    int x = rect_mid_x(r), y = rect_mid_y(r);
+    int thickness = MIN(bsize, ui_metrics.icon / 2);
+    int half = (ui_metrics.icon - thickness) / 2;
+
+    ui_line(x - half, y, x + half, y, thickness, color);
+}
+
+static void draw_bar_undo(int place)
+{
+    ui_color color;
+    struct rect r = bar_button(place, false, ID_BAR_UNDO, &color);
+
+    ui_icon(rect_centered(r, ui_metrics.icon, ui_metrics.icon), UI_ICON_UNDO,
+            can_undo ? color : ui_colors.outline);
+}
+
+/* An arrow the way the picture goes, away from its corner or back to it */
+static void draw_bar_slide(int place)
+{
+    static const struct ui_stroke away[] = {
+        { 14, 44, 14, 14 }, { 14, 14, 44, 14 },
+        { 34, 34, 84, 84 }, { 84, 84, 84, 52 }, { 84, 84, 52, 84 },
+    };
+    static const struct ui_stroke back[] = {
+        { 14, 90, 14, 10 }, { 10, 14, 90, 14 },
+        { 84, 84, 32, 32 }, { 32, 32, 32, 62 }, { 32, 32, 62, 32 },
+    };
+    ui_color color;
+    struct rect r = bar_button(place, false, ID_BAR_SLIDE, &color);
+
+    ui_strokes(rect_centered(r, ui_metrics.icon, ui_metrics.icon),
+               slid ? back : away, ARRAYLEN(away), 2, color);
+}
+
+static void draw_bar_painting(void)
+{
+    draw_bar_tool(0, Brush);
+    draw_bar_tool(1, Eraser);
+    draw_bar_tools(2);
+    draw_bar_color(3);
+    draw_bar_size(4);
+    draw_bar_undo(5);
+    draw_bar_slide(6);
+    draw_bar_icon(7, UI_ICON_MORE, false, ID_BAR_MENU);
+}
+
+/* What can be done with what was just put in place */
+static void draw_bar_placing(void)
+{
+    draw_bar_icon(0, UI_ICON_CHECK, true, ID_DONE);
+    draw_bar_icon(1, UI_ICON_CLOSE, false, ID_CANCEL);
+    if (mode == MODE_TEXT)
+    {
+        draw_bar_icon(2, UI_ICON_EDIT, false, ID_TEXT_EDIT);
+        draw_bar_label(3, "Aa", false, ID_TEXT_FONT);
+    }
+    else if (mode == MODE_SELECTION)
+    {
+        draw_bar_label(2, ui_tr(ROCKPAINT_MOVE), !selection.copy, ID_MOVE);
+        draw_bar_label(3, ui_tr(ROCKPAINT_COPY), selection.copy, ID_COPY);
+        draw_bar_icon(4, UI_ICON_TRASH, false, ID_ERASE);
+        draw_bar_icon(5, UI_ICON_MORE, false, ID_CHANGE);
+    }
+}
+
+static void draw_bar(void)
+{
+    struct rect bar = bar_area();
+
+    ui_fill(bar, ui_colors.background);
+    ui_fill(rect_cut_right(&bar, 1), ui_colors.outline);
+    if (mode == MODE_PAINT)
+        draw_bar_painting();
+    else
+        draw_bar_placing();
+}
+
+/* The strip over the picture when it is slid away: its name */
+static void draw_name(void)
+{
+    struct rect strip = { view.x, 0, LCD_WIDTH - view.x, view.y };
+    const char *name = rb->strrchr(filename, '/');
+
+    ui_text(rect_inset(strip, ui_metrics.gap, 0),
+            name ? name + 1 : ui_tr(ROCKPAINT_NEW_PICTURE),
+            ui_colors.text_dim, UI_LEFT);
+}
+
+/* ---- the canvas ---- */
+
+static void draw_grid(void)
+{
+    const ui_color color = 0x808080;
+    const int opacity = 130;
+
+    if (gridsize == 0)
+        return;
+    for (int x = gridsize; x < img_width; x += gridsize)
+        ui_fill_alpha((struct rect){ view.x + x, view.y, 1, img_height },
+                      color, opacity);
+    for (int y = gridsize; y < img_height; y += gridsize)
+        ui_fill_alpha((struct rect){ view.x, view.y + y, img_width, 1 },
+                      color, opacity);
+}
+
+/* What a smaller picture leaves out */
+static void draw_outside(void)
+{
+    struct rect rest = rect_offset(picture_area, view.x, view.y);
+    struct rect picture = rect_cut_top(&rest, img_height);
+
+    ui_fill_alpha(rest, ui_colors.outline, 200);
+    rect_cut_left(&picture, img_width);
+    ui_fill_alpha(picture, ui_colors.outline, 200);
+}
+
+/* Black and white dashes, to be seen on every picture */
+static void draw_selection(void)
+{
+    const int dash = 4;
+    struct rect r = rect_offset(selection.area, view.x, view.y);
+
+    for (int i = 0; i < r.w; i += dash)
+    {
+        ui_color color = i / dash % 2 ? 0xFFFFFF : 0x000000;
+        int length = MIN(dash, r.w - i);
+        ui_fill((struct rect){ r.x + i, r.y, length, 1 }, color);
+        ui_fill((struct rect){ r.x + i, rect_bottom(r) - 1, length, 1 },
+                color);
+    }
+    for (int i = 0; i < r.h; i += dash)
+    {
+        ui_color color = i / dash % 2 ? 0xFFFFFF : 0x000000;
+        int length = MIN(dash, r.h - i);
+        ui_fill((struct rect){ r.x, r.y + i, 1, length }, color);
+        ui_fill((struct rect){ rect_right(r) - 1, r.y + i, 1, length },
+                color);
+    }
+}
+
+static void draw_all(void)
+{
+    if (slid)
+        draw_name();
+    ui_image(rect_offset(picture_area, view.x, view.y), save_buffer, COLS);
+    draw_outside();
+    draw_grid();
+    if (mode == MODE_SELECTION)
+        draw_selection();
+    if (!bar_hidden)
+        draw_bar();
+}
+
+/* The bar is at the left in every language: see bar_columns() */
+static void canvas_draw(void)
+{
+    bool mirrored = ui_mirror_pause();
+
+    draw_all();
+    ui_mirror_resume(mirrored);
+}
+
+/* What was put in place stays there */
+static void finish_mode(void)
+{
+    mode = MODE_PAINT;
+    ui_redraw();
+}
+
+static void pick_color(int x, int y)
+{
+    rp_colors[MIXED_COLOR(0)] = save_buffer[y * COLS + x];
+    drawcolor = MIXED_COLOR(0);
+    ui_redraw_rect(bar_area());
+}
+
+static void canvas_tap(int x, int y)
+{
+    if (mode == MODE_SELECTION && !on_selection(x, y))
+        finish_mode();
+    if (mode != MODE_PAINT)
+        return;
+    switch (tool)
+    {
+        case Brush:
+        case Eraser:
+            stroke_begin();
+            finger.x = x;
+            finger.y = y;
+            stroke_to(x, y);
+            break;
+        case Fill:
+            fill_at(x, y);
+            break;
+        case ColorPicker:
+            pick_color(x, y);
+            tool = tool_before_picker;
+            break;
+        case Text:
+            text_at(x, y);
+            break;
+        default:
+            break;
+    }
+    ui_redraw_rect(bar_area());         /* Undo */
+}
+
+static void drag_begin(int x, int y)
+{
+    finger.drawing = true;
+    finger.x = x;
+    finger.y = y;
+    if (mode == MODE_SELECTION && !on_selection(x, y))
+        finish_mode();
+    if (mode != MODE_PAINT)
+        return;
+    switch (tool)
+    {
+        case Brush:
+        case Eraser:
+            stroke_begin();
+            break;
+        case SelectRectangle:
+            shape.x1 = x;
+            shape.y1 = y;
+            selection.area = (struct rect){ x, y, 1, 1 };
+            selection.lifted = false;
+            break;
+        case Fill:
+        case Text:
+        case ColorPicker:
+            break;
+        default:
+            shape_begin(x, y);
+            break;
+    }
+}
+
+static void drag_paint(int x, int y)
+{
+    switch (tool)
+    {
+        case Brush:
+        case Eraser:
+            stroke_to(x, y);
+            break;
+        case SelectRectangle:
+            selection_drag_out(x, y);
+            break;
+        case ColorPicker:
+            pick_color(x, y);
+            break;
+        case Fill:
+        case Text:
+            break;
+        default:
+            shape_drag(x, y);
+            break;
+    }
+}
+
+static void drag_to(int x, int y)
+{
+    /* the part of the picture under the bar is in reach of every drag */
+    if (!bar_hidden && !slid && x < bar_area().w)
+    {
+        bar_hidden = true;
+        ui_redraw_rect(bar_area());
+    }
+    switch (mode)
+    {
+        case MODE_PAINT:
+            drag_paint(x, y);
+            break;
+        case MODE_BEND:
+            bend_drag(x, y);
+            break;
+        case MODE_TEXT:
+            text.area = rect_offset(text.area, x - finger.x, y - finger.y);
+            repaint(draw_placed_text);
+            break;
+        case MODE_SELECTION:
+            selection_move(x - finger.x, y - finger.y);
+            break;
+    }
+    finger.x = x;
+    finger.y = y;
+}
+
+static void drag_end(void)
+{
+    finger.drawing = false;
+    bar_hidden = false;
+    ui_redraw_rect(bar_area());
+    if (mode != MODE_PAINT)
+        return;
+    if (tool == Curve)
+    {
+        mode = MODE_BEND;
+        shape.bend_x = (shape.x1 + shape.x2) / 2;
+        shape.bend_y = (shape.y1 + shape.y2) / 2;
+        ui_toast(ui_tr(ROCKPAINT_BEND));
+    }
+    else if (tool == SelectRectangle)
+    {
+        mode = MODE_SELECTION;
+        ui_toast(ui_tr(ROCKPAINT_DRAG_SELECTION));
+    }
+    else if (tool == ColorPicker)
+        tool = tool_before_picker;
+}
+
+static void canvas_touch(const struct ui_event *event)
+{
+    /* on the picture */
+    int x = event->x - view.x, y = event->y - view.y;
+    int start_x = event->start_x - view.x, start_y = event->start_y - view.y;
+    const int still = ui_metrics.gap;
+
+    if (event->type == UI_TOUCH_DOWN)
+    {
+        finger.on_canvas = event->x >= bar_area().w &&
+                           rect_contains(picture_area, x, y);
+        finger.drawing = false;
+        return;
+    }
+    if (!finger.on_canvas)
+        return;
+    x = MAX(MIN(x, COLS - 1), 0);
+    y = MAX(MIN(y, ROWS - 1), 0);
+    if (event->type == UI_TOUCH_DRAG)
+    {
+        if (!finger.drawing)
+            drag_begin(start_x, start_y);
+        drag_to(x, y);
+    }
+    else if (finger.drawing)
+        drag_end();
+    /* else a tap, a long one too; not the end of a swipe from an edge */
+    else if (abs(x - start_x) < still && abs(y - start_y) < still)
+        canvas_tap(x, y);
+}
+
+static void choose_grid(void)
+{
+    static const unsigned char sizes[] = { 0, 5, 10, 20 };
+    const char *const names[] = {
+        ui_tr(ROCKPAINT_NO_GRID), ui_tr(ROCKPAINT_GRID_5),
+        ui_tr(ROCKPAINT_GRID_10), ui_tr(ROCKPAINT_GRID_20),
+    };
+    int now = 0;
+
+    while (sizes[now] != gridsize)
+        now++;
+    now = ui_choose(ui_tr(ROCKPAINT_GRID), names, ARRAYLEN(names), now);
+    if (now >= 0)
+        gridsize = sizes[now];
+}
+
+static void choose_length(const char *title, int *length, int max)
+{
+    int before = *length;
+
+    theme_on();
+    rb->set_int(title, "px", UNIT_INT, length, NULL, 1, 1, max, NULL);
+    theme_off();
+    if (*length != before)
+        unsaved = true;
+}
+
+static void canvas_menu(void)
+{
+    enum { NEW, OPEN, SAVE, SAVE_AS, GRID, WIDTH, HEIGHT };
+    static const ui_text_id entries[] = {
+        [NEW] = ROCKPAINT_NEW, [OPEN] = UI_OPEN, [SAVE] = LANG_SAVE,
+        [SAVE_AS] = ROCKPAINT_SAVE_AS, [GRID] = ROCKPAINT_GRID,
+        [WIDTH] = ROCKPAINT_WIDTH, [HEIGHT] = ROCKPAINT_HEIGHT,
+    };
+    const char *names[ARRAYLEN(entries)];
+    const struct ui_app_menu menu = {
+        .title = ui_tr(ROCKPAINT_NAME), .entries = names,
+        .count = ARRAYLEN(names), .help = ui_tr(ROCKPAINT_HELP),
+    };
+
+    ui_tr_all(names, entries, ARRAYLEN(entries));
+    switch (ui_app_menu(&menu))
+    {
+        case NEW:
+            new_picture();
+            break;
+        case OPEN:
+            open_picture();
+            break;
+        case SAVE:
+            save_picture();
+            break;
+        case SAVE_AS:
+            save_picture_as();
+            break;
+        case GRID:
+            choose_grid();
+            break;
+        case WIDTH:
+            choose_length(ui_tr(ROCKPAINT_WIDTH), &img_width, COLS);
+            break;
+        case HEIGHT:
+            choose_length(ui_tr(ROCKPAINT_HEIGHT), &img_height, ROWS);
+            break;
+    }
+}
+
+static void canvas_activate(int id)
+{
+    switch (id)
+    {
+        case ID_BAR_COLOR:
+            choosing_paper = 0;
+            ui_push(&colors_screen);
+            break;
+        case ID_BAR_SIZE:
+            ui_push(&sizes_screen);
+            break;
+        case ID_BAR_UNDO:
+            undo();
+            break;
+        case ID_BAR_SLIDE:
+            slide_picture(!slid);
+            break;
+        case ID_BAR_MENU:
+            canvas_menu();
+            break;
+        case ID_BAR_TOOLS:
+            ui_push(&tools_screen);
+            break;
+        case ID_DONE:
+            finish_mode();
+            break;
+        case ID_CANCEL:
+            if (mode != MODE_SELECTION || selection.lifted)
+            {
+                undo();
+                can_undo = false;
+            }
+            finish_mode();
+            break;
+        case ID_TEXT_EDIT:
+            enter_text();
+            measure_text();
+            repaint(draw_placed_text);
+            break;
+        case ID_TEXT_FONT:
+            choose_font();
+            break;
+        case ID_ERASE:
+            selection_erase();
+            break;
+        case ID_CHANGE:
+            selection_change();
+            break;
+        case ID_MOVE:
+        case ID_COPY:
+            selection.copy = id == ID_COPY;
+            if (selection.lifted)
+                repaint(draw_moved_selection);
+            break;
+        default:
+            choose_tool(id - ID_TOOLS);
+            break;
+    }
+    ui_redraw();
+}
+
+/* A stroke can turn out to be a swipe: don't take a picture being drawn away
+ * without asking */
+static bool canvas_back(void)
+{
+    if (mode != MODE_PAINT)
+    {
+        finish_mode();
+        return true;
+    }
+    if (!unsaved)
+        return false;
+    if (!ui_confirm(ui_tr(ROCKPAINT_LEAVE)))
+        return true;
+    is_kept = keep_picture();
+    if (!is_kept)
+        ui_toast(ui_tr(ROCKPAINT_NOT_KEPT));
+    return !is_kept;
+}
+
+static bool canvas_event(const struct ui_event *event)
+{
+    switch (event->type)
+    {
+        case UI_TOUCH_DOWN:
+        case UI_TOUCH_DRAG:
+        case UI_TOUCH_UP:
+        case UI_TOUCH_TAP:
+            canvas_touch(event);
+            return false;           /* it has asked for what changed */
+        case UI_ACTIVATE:
+            canvas_activate(event->target);
+            return true;
+        case UI_KEY_MENU:
+            finish_mode();
+            canvas_menu();
+            return true;
+        case UI_KEY_BACK:
+            return canvas_back();
+        default:
+            return false;
+    }
+}
+
+static const struct ui_screen canvas_screen = {
+    .name = "canvas", .draw = canvas_draw, .event = canvas_event,
+};
+
+static void leave_rockpaint(enum plugin_status status)
+{
+    if (!unsaved)
+        rb->remove(kept_file);
+    else if (!is_kept && !keep_picture() && status != PLUGIN_USB_CONNECTED &&
+             status != PLUGIN_POWEROFF)
+        ui_splash(2 * HZ, ui_tr(ROCKPAINT_NOT_KEPT));
+    set_text_font(FONT_UI);
+}
+
+/* The picture to start with: the one kept, else the one asked for, else none.
+ * Undo goes from the one kept to the one asked for. */
+static void first_picture(const char *path)
+{
+    bool opened = path && load_bitmap(path) > 0;
+
+    if (path)
+        rb->snprintf(kept_file, sizeof(kept_file), KEPT_FILE_OF, (unsigned long)
+                     rb->crc_32(path, rb->strlen(path), 0xffffffff));
+    if (opened)
+        rb->strlcpy(filename, path, sizeof(filename));
+    else
+        clear_drawing();
+    begin_edit();
+    unsaved = load_kept_picture();
+    can_undo = unsaved && opened;
+    if (unsaved)
+        return;
+    put_back(picture_area);
+    if (path && !opened)
+        ui_toast(ui_tr(ROCKPAINT_CANT_OPEN));
+}
+
+static enum plugin_status run_rockpaint(const char *path)
+{
+    static const struct ui_app rockpaint_app = {
+        .name = "rockpaint", .first = &canvas_screen,
+        .leave = leave_rockpaint, .uses_plugin_buffer = true,
+        .texts = &rockpaint_texts,
+    };
+
+    save_buffer = buffer->picture;
+    rb->lcd_set_backdrop(NULL);
+    first_picture(path);
+    return ui_run(&rockpaint_app);
+}
+#endif /* ROCKPAINT_TOUCH */
+
 enum plugin_status plugin_start(const void* parameter)
 {
     size_t buffer_size;
     unsigned char *temp;
+#ifdef ROCKPAINT_TOUCH
+    ui_texts_load(&rockpaint_texts);
+    temp = ui_plugin_memory(&buffer_size);
+#else
     temp = rb->plugin_get_buffer(&buffer_size);
+#endif
     if (buffer_size < sizeof(*buffer) + 3)
     {
         /* steal from audiobuffer if plugin buffer is too small */
         temp = rb->plugin_get_audio_buffer(&buffer_size);
         if (buffer_size < sizeof(*buffer) + 3)
         {
+#ifdef ROCKPAINT_TOUCH
+            rb->splash(HZ, ui_tr(ROCKPAINT_NO_MEMORY));
+#else
             rb->splash(HZ, "Not enough memory");
+#endif
             return PLUGIN_ERROR;
         }
         audio_buf = true;
     }
     buffer = (union buf*) (((uintptr_t)temp + 3) & ~3);
 
+#ifdef ROCKPAINT_TOUCH
+    return run_rockpaint( parameter );
+#else
     rb->lcd_set_foreground(COLOR_WHITE);
     rb->lcd_set_backdrop(NULL);
     rb->lcd_fillrect(0,0,LCD_WIDTH,LCD_HEIGHT);
@@ -3574,4 +5571,5 @@ enum plugin_status plugin_start(const void* parameter)
     inv_cursor(true);
 
     return rockpaint_loop();
+#endif /* ROCKPAINT_TOUCH */
 }

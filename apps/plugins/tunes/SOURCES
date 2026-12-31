@@ -1,0 +1,11 @@
+common/app.c
+common/folder.c
+common/options.c
+common/player.c
+common/screen_channels.c
+common/screen_files.c
+common/screen_pages.c
+common/screen_play.c
+common/screen_settings.c
+common/strip.c
+common/words.c

@@ -99,7 +99,7 @@ class Enemy{
         shotxs[shot_count] = x - 6;
         shotys[shot_count] = y;
         shot_count++;
-        if (shot_count > 6) shot_count = 0;
+        if (shot_count > 5) shot_count = 0;
         shotdelay = shotdelayinitial;
       }
       else{

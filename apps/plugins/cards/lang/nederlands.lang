@@ -1,0 +1,1107 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Dutch. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CARDS_SOLITAIRE
+  desc: the game, in its header while time and moves aren't shown
+  user: core
+  <source>
+    *: "Solitaire"
+  </source>
+  <dest>
+    *: "Patience"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BLACKJACK
+  desc: the game: title of its menu
+  user: core
+  <source>
+    *: "Blackjack"
+  </source>
+  <dest>
+    *: "~Blackjack"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_OPTIONS
+  desc: entry of the menu, and title of the list of options
+  user: core
+  <source>
+    *: "Options"
+  </source>
+  <dest>
+    *: "Opties"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_RECORDS
+  desc: entry of the menu, title of the statistics, and a button. Short.
+  user: core
+  <source>
+    *: "Records"
+  </source>
+  <dest>
+    *: "~Records"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NOT_SAVED
+  desc: message while leaving
+  user: core
+  <source>
+    *: "The game may not be saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Het spel is misschien niet opgeslagen. Is de kaart vol?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_UNREAD
+  desc: message at the start: the file with the last game can't be opened
+  user: core
+  <source>
+    *: "The last game can't be read now. This one won't be saved"
+  </source>
+  <dest>
+    *: "Het laatste spel is nu niet leesbaar. Dit wordt niet opgeslagen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_WON_SHARE
+  desc: label of a tile in the statistics, over a percentage: of the games played. Very short.
+  user: core
+  <source>
+    *: "Won"
+  </source>
+  <dest>
+    *: "Gewonnen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DEAL_NUMBER
+  desc: title of solitaire's menu: which of the numbered deals this is
+  user: core
+  <source>
+    *: "Deal %lu"
+  </source>
+  <dest>
+    *: "Spel %lu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEW_DEAL
+  desc: entry of the menu, and a button: shuffle and deal a new game of solitaire. Short.
+  user: core
+  <source>
+    *: "New deal"
+  </source>
+  <dest>
+    *: "Nieuw spel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEW_DEAL_SHORT
+  desc: the same button where "New deal" has no room. Very short.
+  user: core
+  <source>
+    *: "Deal"
+  </source>
+  <dest>
+    *: "Nieuw"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SAME_DEAL
+  desc: entry of the menu: the same cards from the beginning
+  user: core
+  <source>
+    *: "The same deal again"
+  </source>
+  <dest>
+    *: "Zelfde spel opnieuw"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_GIVE_UP
+  desc: question before another deal
+  user: core
+  <source>
+    *: "Give up this game?"
+  </source>
+  <dest>
+    *: "Dit spel opgeven?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_TO_DRAW
+  desc: option of solitaire: how many cards the stock gives at a time; the value is "One" or "Three"
+  user: core
+  <source>
+    *: "Cards to draw"
+  </source>
+  <dest>
+    *: "Kaarten per keer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ONE_CARD
+  desc: value of "Cards to draw". Very short.
+  user: core
+  <source>
+    *: "One"
+  </source>
+  <dest>
+    *: "1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_THREE_CARDS
+  desc: value of "Cards to draw". Very short.
+  user: core
+  <source>
+    *: "Three"
+  </source>
+  <dest>
+    *: "3"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_WINNABLE
+  desc: option, on or off: only deals that can be won
+  user: core
+  <source>
+    *: "Winnable deals"
+  </source>
+  <dest>
+    *: "Winbare spellen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_AUTOMATIC
+  desc: option, on or off: cards that nothing needs any more go to the foundations by themselves
+  user: core
+  <source>
+    *: "Put safe cards up"
+  </source>
+  <dest>
+    *: "Veilige kaarten weg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SHOW_STATUS
+  desc: option, on or off: show the time and the number of moves at the top
+  user: core
+  <source>
+    *: "Time and moves"
+  </source>
+  <dest>
+    *: "Tijd en zetten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_FOUR_COLOURS
+  desc: option, on or off: a colour of its own for each suit
+  user: core
+  <source>
+    *: "Four suit colours"
+  </source>
+  <dest>
+    *: "Vier kleuren"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEXT_DEAL
+  desc: message: an option changes from the next deal on
+  user: core
+  <source>
+    *: "From the next deal"
+  </source>
+  <dest>
+    *: "Vanaf het volgende spel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_1
+  desc: one of two tabs over the statistics: games with one card at a time. Very short.
+  user: core
+  <source>
+    *: "Draw one"
+  </source>
+  <dest>
+    *: "1 kaart"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_3
+  desc: the other tab: three cards at a time. Very short.
+  user: core
+  <source>
+    *: "Draw three"
+  </source>
+  <dest>
+    *: "3 kaarten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_1_SHORT
+  desc: CARDS_DRAW_1 where that is too wide. For a large font: as short as can be.
+  user: core
+  <source>
+    *: "One"
+  </source>
+  <dest>
+    *: "1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_3_SHORT
+  desc: CARDS_DRAW_3 where that is too wide. For a large font: as short as can be.
+  user: core
+  <source>
+    *: "Three"
+  </source>
+  <dest>
+    *: "3"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_PLAYED
+  desc: label of a tile in the statistics: how many games. Very short.
+  user: core
+  <source>
+    *: "Played"
+  </source>
+  <dest>
+    *: "Gespeeld"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STREAK
+  desc: label of a tile: games won in a row until now. Very short.
+  user: core
+  <source>
+    *: "Streak"
+  </source>
+  <dest>
+    *: "Reeks"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_LONGEST
+  desc: label of a tile: the longest such streak. Very short.
+  user: core
+  <source>
+    *: "Longest"
+  </source>
+  <dest>
+    *: "Langste"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BEST_TIME
+  desc: label of a tile. Very short.
+  user: core
+  <source>
+    *: "Best time"
+  </source>
+  <dest>
+    *: "Beste tijd"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BEST_MOVES
+  desc: label of a tile: the fewest moves of a game won. Very short.
+  user: core
+  <source>
+    *: "Min moves"
+  </source>
+  <dest>
+    *: "Min. zet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STATUS_ONE
+  desc: solitaire's header: {1} is the time, {2} the moves; three spaces between. Short.
+  user: core
+  <source>
+    *: "{1}   {2} move"
+  </source>
+  <dest>
+    *: "{1}   {2} zet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STATUS_OTHER
+  desc: solitaire's header: {1} is the time, {2} the moves; three spaces between. Short.
+  user: core
+  <source>
+    *: "{1}   {2} moves"
+  </source>
+  <dest>
+    *: "{1}   {2} zetten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MOVES_ONE
+  desc: after a game won. Short.
+  user: core
+  <source>
+    *: "%d move"
+  </source>
+  <dest>
+    *: "%d zet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MOVES_OTHER
+  desc: after a game won. Short.
+  user: core
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d zetten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MOVES_BEST
+  desc: after a game won: {1} is the number of moves, {2} the shortest time so far. One line.
+  user: core
+  <source>
+    *: "{1} moves, best {2}"
+  </source>
+  <dest>
+    *: "Zetten: {1}, beste {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_YOU_WON
+  desc: title of the screen after a game won
+  user: core
+  <source>
+    *: "You won"
+  </source>
+  <dest>
+    *: "Gewonnen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HINT
+  desc: button: show a good move. Short.
+  user: core
+  <source>
+    *: "Hint"
+  </source>
+  <dest>
+    *: "~Hint"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_UNDO
+  desc: button: take the last move back. Short.
+  user: core
+  <source>
+    *: "Undo"
+  </source>
+  <dest>
+    *: "Terug"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NOTHING_TO_UNDO
+  desc: message
+  user: core
+  <source>
+    *: "Nothing to undo"
+  </source>
+  <dest>
+    *: "Niets terug te nemen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HINT_DRAW
+  desc: message, the hint: take a card from the stock
+  user: core
+  <source>
+    *: "Draw a card"
+  </source>
+  <dest>
+    *: "Pak een kaart"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HINT_NONE
+  desc: message instead of a hint
+  user: core
+  <source>
+    *: "No useful move left"
+  </source>
+  <dest>
+    *: "Geen nuttige zet meer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SOLITAIRE_HELP
+  desc: help of solitaire; '|' starts a paragraph. With touch and with keys. At most 1000 characters. The board isn't mirrored: the suits are at the top right in every language.
+  user: core
+  <source>
+    *: "Build each suit up from the ace to the king at the top right. In the columns, cards go down in turns of red and black, and a king may start an empty column.|Select picks up the cards in the frame and shows where they would go. Press it again to move them. Left and Right choose another place, Up puts them back.|Down from the columns goes to Hint and Undo. Hold Select for the menu, hold Left to leave. Your game is kept.|Winnable deals were all won by a computer, drawing three. That doesn't make them easy."
+    touchscreen: "Build each suit up from the ace to the king at the top right. In the columns, cards go down in turns of red and black, and a king may start an empty column.|Drag cards, or tap one to see where it would go and tap it again to move it there. Two quick taps send a card up. Tap the stock to draw.|Winnable deals were all won by a computer, drawing three. That doesn't make them easy."
+  </source>
+  <dest>
+    *: "Bouw rechtsboven elke kleur op van aas tot heer. In de kolommen lopen de kaarten af, om en om rood en zwart, en een heer mag een lege kolom beginnen.|Kiezen pakt de kaarten in het kader op en toont waar ze passen. Druk nog eens om ze te verplaatsen. Links en Rechts kiezen een andere plek, Omhoog legt ze terug.|Onder de kolommen gaat Omlaag naar Hint en Terug. Houd Kiezen vast voor het menu, Links om te stoppen. Je spel blijft bewaard.|Winbare spellen zijn allemaal door een computer gewonnen, met drie kaarten per keer. Makkelijk zijn ze daarmee niet."
+    touchscreen: "Bouw rechtsboven elke kleur op van aas tot heer. In de kolommen lopen de kaarten af, om en om rood en zwart, en een heer mag een lege kolom beginnen.|Sleep kaarten, of tik er een aan om te zien waar hij past en nog eens om hem daar te leggen. Twee snelle tikken leggen een kaart bovenaan weg. Tik op de stapel om te pakken.|Winbare spellen zijn allemaal door een computer gewonnen, met drie kaarten per keer. Makkelijk zijn ze daarmee niet."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HIT
+  desc: button: take another card. Very short: half of a small screen.
+  user: core
+  <source>
+    *: "Hit"
+  </source>
+  <dest>
+    *: "Kaart"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STAND
+  desc: button: take no more cards. Very short.
+  user: core
+  <source>
+    *: "Stand"
+  </source>
+  <dest>
+    *: "Passen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DOUBLE
+  desc: button: twice the bet for one more card. Very short.
+  user: core
+  <source>
+    *: "Double"
+  </source>
+  <dest>
+    *: "Dubbel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SPLIT
+  desc: button: make two hands of a pair. Very short.
+  user: core
+  <source>
+    *: "Split"
+  </source>
+  <dest>
+    *: "Splitsen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SHUFFLED
+  desc: message: the cards have been mixed
+  user: core
+  <source>
+    *: "Shuffled"
+  </source>
+  <dest>
+    *: "Geschud"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BETTER
+  desc: message after a mistake: %s is Hit, Stand, Double or Split
+  user: core
+  <source>
+    *: "Better: %s"
+  </source>
+  <dest>
+    *: "Beter: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HAND_ENDED
+  desc: message after a split: {1} is which hand, {2} what it counts
+  user: core
+  <source>
+    *: "Hand {1}: {2}"
+  </source>
+  <dest>
+    *: "~Hand {1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HAND_BUST
+  desc: the same for a hand that went over 21
+  user: core
+  <source>
+    *: "Hand {1}: {2}, bust"
+  </source>
+  <dest>
+    *: "Hand {1}: {2}, kapot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DEALER
+  desc: label over what the dealer's cards count, in 34 pixels; left out if it doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Dealer"
+  </source>
+  <dest>
+    *: "Bank"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BET
+  desc: label over what one's cards count, and the button that deals; with the chips one bets. Very short.
+  user: core
+  <source>
+    *: "Bet %ld"
+  </source>
+  <dest>
+    *: "Inzet %ld"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_INSURANCE
+  desc: question when the dealer shows an ace, with buttons No and Yes: %ld chips. One line.
+  user: core
+  <source>
+    *: "Insurance for %ld?"
+  </source>
+  <dest>
+    *: "Verzekeren voor %ld?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DEALER_WINS
+  desc: how the round went. Short: the chips lost follow.
+  user: core
+  <source>
+    *: "Dealer wins"
+  </source>
+  <dest>
+    *: "Bank wint"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BUST
+  desc: how the round went: over 21. Short.
+  user: core
+  <source>
+    *: "Bust"
+  </source>
+  <dest>
+    *: "Kapot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_PUSH
+  desc: how the round went: as many as the dealer, nobody wins. Short.
+  user: core
+  <source>
+    *: "Push"
+  </source>
+  <dest>
+    *: "Gelijk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_YOU_WIN
+  desc: how the round went. Short: the chips won follow.
+  user: core
+  <source>
+    *: "You win"
+  </source>
+  <dest>
+    *: "Gewonnen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_A_BLACKJACK
+  desc: how the round went: won with an ace and a ten. Short.
+  user: core
+  <source>
+    *: "Blackjack!"
+  </source>
+  <dest>
+    *: "~Blackjack!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_PLACE_BET
+  desc: in place of the result before the first round. One line.
+  user: core
+  <source>
+    *: "Place your bet"
+  </source>
+  <dest>
+    *: "Zet in"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_IN_ALL
+  desc: how a round with several hands went: the chips won or lost, "+20 in all". One line.
+  user: core
+  <source>
+    *: "%+ld in all"
+  </source>
+  <dest>
+    *: "%+ld in totaal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEW_CHIPS
+  desc: button when there are none left
+  user: core
+  <source>
+    *: "Get new chips"
+  </source>
+  <dest>
+    *: "Nieuwe fiches"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_CHIPS_ONE
+  desc: blackjack's header: how many chips one has. Short.
+  user: core
+  <source>
+    *: "%ld chip"
+  </source>
+  <dest>
+    *: "%ld fiche"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_CHIPS_OTHER
+  desc: blackjack's header: how many chips one has. Short.
+  user: core
+  <source>
+    *: "%ld chips"
+  </source>
+  <dest>
+    *: "%ld fiches"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE
+  desc: option of blackjack: whether the best play is shown; the value is "Off", "Shown" or "Mistakes"
+  user: core
+  <source>
+    *: "Advice"
+  </source>
+  <dest>
+    *: "Advies"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE_OFF
+  desc: value of "Advice". Very short.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "Uit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE_SHOWN
+  desc: value of "Advice": always shown. Very short.
+  user: core
+  <source>
+    *: "Shown"
+  </source>
+  <dest>
+    *: "Tonen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE_MISTAKES
+  desc: value of "Advice": only after a mistake. Very short.
+  user: core
+  <source>
+    *: "Mistakes"
+  </source>
+  <dest>
+    *: "Bij fouten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DECKS
+  desc: option: how many decks are played with; the value is a number
+  user: core
+  <source>
+    *: "Decks"
+  </source>
+  <dest>
+    *: "Kaartspellen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SOFT_17
+  desc: option: what the dealer does with 17 when an ace counts 11; the value is "Stands" or "Hits"
+  user: core
+  <source>
+    *: "Soft 17: dealer"
+  </source>
+  <dest>
+    *: "Bank, zachte 17"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STANDS
+  desc: value of "Soft 17: dealer". Very short.
+  user: core
+  <source>
+    *: "Stands"
+  </source>
+  <dest>
+    *: "Past"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HITS
+  desc: value of "Soft 17: dealer". Very short.
+  user: core
+  <source>
+    *: "Hits"
+  </source>
+  <dest>
+    *: "Pakt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DOUBLE_AFTER_SPLIT
+  desc: option, on or off
+  user: core
+  <source>
+    *: "Double after split"
+  </source>
+  <dest>
+    *: "Dubbel na splitsen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEXT_ROUND
+  desc: message: an option changes from the next round on
+  user: core
+  <source>
+    *: "From the next round"
+  </source>
+  <dest>
+    *: "Vanaf de volgende ronde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HANDS
+  desc: label of a tile in the statistics: how many hands were played. Very short.
+  user: core
+  <source>
+    *: "Hands"
+  </source>
+  <dest>
+    *: "Handen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BLACKJACKS
+  desc: label of a tile: how many blackjacks. Very short.
+  user: core
+  <source>
+    *: "Blackjacks"
+  </source>
+  <dest>
+    *: "~Blackjacks"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MAX_CHIPS
+  desc: label of a tile: the most chips one ever had. Very short.
+  user: core
+  <source>
+    *: "Max chips"
+  </source>
+  <dest>
+    *: "Topfiches"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BEST_WIN
+  desc: label of a tile: the most chips won in a round. Very short.
+  user: core
+  <source>
+    *: "Best win"
+  </source>
+  <dest>
+    *: "Topwinst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STRATEGY
+  desc: label of a tile, over a percentage: how often one played what the advice says. Very short.
+  user: core
+  <source>
+    *: "Strategy"
+  </source>
+  <dest>
+    *: "Strategie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BLACKJACK_HELP
+  desc: help of blackjack; '|' starts a paragraph. With keys and with touch. At most 1000 characters.
+  user: core
+  <source>
+    *: "Get closer to 21 than the dealer without going over. Pictures count 10, an ace 1 or 11. The dealer draws up to 16.|A blackjack, an ace with a ten, pays 3 to 2. Double takes one more card for twice the bet. Split makes two hands of a pair. Insurance pays 2 to 1 if the dealer has a blackjack.|Before a round Up and Down change the bet. Hold Select for the menu, hold Left to leave. Your game is kept.|Advice is basic strategy, for four decks or more: the play that loses the least in the long run.|The chips are only for play. When they run out you get new ones."
+    touchscreen: "Get closer to 21 than the dealer without going over. Pictures count 10, an ace 1 or 11. The dealer draws up to 16.|A blackjack, an ace with a ten, pays 3 to 2. Double takes one more card for twice the bet. Split makes two hands of a pair. Insurance pays 2 to 1 if the dealer has a blackjack.|Advice is basic strategy, for four decks or more: the play that loses the least in the long run.|The chips are only for play. When they run out you get new ones."
+  </source>
+  <dest>
+    *: "Kom dichter bij 21 dan de bank, zonder erover te gaan. Plaatjes tellen voor 10, een aas voor 1 of 11. De bank pakt tot en met 16.|Een blackjack, een aas met een tien, betaalt 3 tegen 2. Dubbel neemt nog één kaart voor twee keer de inzet. Splitsen maakt twee handen van een paar. De verzekering betaalt 2 tegen 1 als de bank een blackjack heeft.|Vóór een ronde veranderen Omhoog en Omlaag de inzet. Houd Kiezen vast voor het menu, Links om te stoppen. Je spel blijft bewaard.|Het advies is de basisstrategie, voor vier of meer kaartspellen: het spel dat op den duur het minst verliest.|De fiches zijn alleen om te spelen. Als ze op zijn, krijg je nieuwe."
+    touchscreen: "Kom dichter bij 21 dan de bank, zonder erover te gaan. Plaatjes tellen voor 10, een aas voor 1 of 11. De bank pakt tot en met 16.|Een blackjack, een aas met een tien, betaalt 3 tegen 2. Dubbel neemt nog één kaart voor twee keer de inzet. Splitsen maakt twee handen van een paar. De verzekering betaalt 2 tegen 1 als de bank een blackjack heeft.|Het advies is de basisstrategie, voor vier of meer kaartspellen: het spel dat op den duur het minst verliest.|De fiches zijn alleen om te spelen. Als ze op zijn, krijg je nieuwe."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>

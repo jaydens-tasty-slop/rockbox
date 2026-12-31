@@ -18,6 +18,153 @@
 # - Rui Marinho
 # - Rui Araújo
 # - Gabriel Maia
+#
+# Machine translations (Claude, 2026-12), not checked by a speaker.
+# Correct any of them freely, and take the ID off this list once a
+# person has checked it. Everything else in this file is people's work.
+# LANG_SHOW_IN_COVERS LANG_ALBUMS_BY_COVER
+# LANG_COVERS_STOPS_MUSIC
+# LANG_MAKE_ALL_COVERS LANG_ABOUT_MINUTES
+# LANG_QUIT_FOR_USB
+# LANG_CONFIRM_WITH_BUTTON LANG_RESET_EQUALIZER LANG_EQUALIZER_BAND_PEAK
+# LANG_SINGLE_MODE LANG_DISPLAY_TITLEALBUM_FROMTAGS
+# LANG_DISPLAY_TITLE_FROMTAGS LANG_BUILDING_DATABASE
+# LANG_RANDOM_SHUFFLE_RANDOM_SELECTIVE_SONGS_SUMMARY
+# LANG_BACKLIGHT_ON_BUTTON_HOLD LANG_DISPLAY_SPECIAL_CHARACTER
+# LANG_TIME_SET_BUTTON LANG_TIME_REVERT LANG_VOICE_DIR_HOVER LANG_AFMT_MPA_L3
+# LANG_DISK_NAME_INTERNAL LANG_DISK_NAME_MMC LANG_ID3_ALBUMARTISTS
+# LANG_ADD_CURRENT_TO_FAVES LANG_PITCH LANG_OFF_ABORT VOICE_KHZ VOICE_PIXEL
+# VOICE_DOT VOICE_EXT_MPA VOICE_EXT_WPS VOICE_EXT_RWPS VOICE_EXT_KBD VOICE_OH
+# LANG_TALK_MIXER_LEVEL LANG_BASS_CUTOFF LANG_TREBLE_CUTOFF
+# LANG_KEYCLICK_REPEATS LANG_TIMESTRETCH LANG_USB_DAC
+# LANG_WHILE_USB_CHARGE_ONLY LANG_WHILE_MASS_STORAGE_USB_ONLY
+# LANG_USB_DAC_ACTIVE LANG_COMPRESSOR_GAIN LANG_DISC
+# LANG_SLEEP_TIMER_START_CURRENT LANG_CODEPAGE_WESTERN_EUROPEAN
+# LANG_FILTER_SHORT_SHARP LANG_FILTER_SHORT_SLOW LANG_FILTER_SUPER_SLOW
+# LANG_FILTER_SHORT LANG_FILTER_BYPASS LANG_FILTER_LINEAR_FAST
+# LANG_FILTER_LINEAR_SLOW LANG_FILTER_MINIMUM_FAST LANG_FILTER_MINIMUM_SLOW
+# LANG_FILTER_APODIZING_1 LANG_FILTER_APODIZING_2 LANG_FILTER_HYBRID_FAST
+# LANG_FILTER_BRICK_WALL LANG_DAC_POWER_MODE LANG_DAC_POWER_HIGH
+# LANG_DAC_POWER_LOW LANG_ACTION_ENABLED LANG_ACTION_PLAY LANG_ACTION_SEEK
+# LANG_ACTION_SKIP LANG_BACKLIGHT_SELECTIVE LANG_ACTION_DISABLE_EXT_POWER
+# LANG_ACTION_DISABLE_UNMAPPED LANG_SOFTLOCK_SELECTIVE LANG_ACTION_AUTOLOCK_ON
+# LANG_ACTION_AUTOLOCK_OFF LANG_ACTION_DISABLE_NOTIFY
+# LANG_ACTION_DISABLE_TOUCH LANG_BOOKMARK_SETTINGS_ONE_PER_PLAYLIST
+# LANG_BOOKMARK_SETTINGS_ONE_PER_TRACK VOICE_TRACK_TO_MOVE VOICE_QUEUED
+# VOICE_BAD_TRACK VOICE_MOVING_TRACK LANG_NEVER LANG_PLAYTIME_ELAPSED
+# LANG_PLAYTIME_TRK_ELAPSED LANG_PLAYTIME_TRK_REMAINING LANG_PLAYTIME_TRACK
+# LANG_PLAYTIME_STORAGE VOICE_PLAYTIME_DONE LANG_PLAYTIME_AVG_TRACK_SIZE
+# LANG_PLAYTIME_AVG_BITRATE LANG_PLAYING_TIME LANG_CAR_ADAPTER_MODE_DELAY
+# VOICE_PITCH_ABSOLUTE_MODE VOICE_PITCH_SEMITONE_MODE
+# VOICE_PITCH_TIMESTRETCH_MODE LANG_REMOTE_CONTROL LANG_NO_REM_CONTROL
+# LANG_OUT_OF_CONTROL LANG_2_KEY_CONTROL LANG_4_KEY_CONTROL LANG_PLAY_WORMLET
+# LANG_NUMBER_OF_WORMS LANG_WORM_GROWTH_PER_FOOD LANG_WORM_SPEED
+# LANG_ARGHS_PER_FOOD LANG_ARGH_SIZE LANG_FOOD_SIZE LANG_NUMBER_OF_PLAYERS
+# LANG_CONTROL_STYLE LANG_REVERT_TO_DEFAULT_SETTINGS LANG_MENU_QUIT
+# LANG_MENU_DISPLAY_OPTIONS LANG_PREVTRACK LANG_PLAYPAUSE LANG_STOP_PLAYBACK
+# LANG_NEXTTRACK LANG_CHANGE_VOLUME LANG_CHANGE_SHUFFLE_MODE
+# LANG_CHANGE_REPEAT_MODE LANG_PLAYBACK_CONTROL LANG_CHESSBOX_CHECKMATE
+# LANG_CHESSBOX_ILLEGAL_MOVE LANG_CHESSBOX_MENU_NEW_GAME
+# LANG_CHESSBOX_MENU_RESUME_GAME LANG_CHESSBOX_MENU_SAVE_GAME
+# LANG_CHESSBOX_MENU_RESTORE_GAME LANG_CHESSBOX_MENU_RESTART_GAME
+# LANG_CHESSBOX_MENU_SELECT_OTHER_GAME LANG_CHESSBOX_LEVEL_1
+# LANG_CHESSBOX_LEVEL_2 LANG_CHESSBOX_LEVEL_3 LANG_CHESSBOX_LEVEL_4
+# LANG_CHESSBOX_LEVEL_5 LANG_CHESSBOX_LEVEL_6 LANG_CHESSBOX_LEVEL_7
+# LANG_CHESSBOX_PGN_PARSE_ERROR LANG_CHESSBOX_NO_GAMES
+# LANG_CHESSBOX_GAME_BEGINNING LANG_CHESSBOX_GAME_END VOICE_PLAYER
+# VOICE_GNUCHESS VOICE_MARKED VOICE_UNMARKED VOICE_WHITE VOICE_BLACK
+# VOICE_CHESSBOX_CHECK VOICE_CHESSBOX_CAPTURES VOICE_CHESSBOX_CASTLE
+# VOICE_CHESSBOX_KINGSIDE VOICE_CHESSBOX_QUEENSIDE VOICE_PAWN VOICE_KNIGHT
+# VOICE_BISHOP VOICE_ROOK VOICE_QUEEN VOICE_KING LANG_CHESSBOX_GAMES
+# LANG_CHESSBOX_SAVING_POSITION LANG_CHESSBOX_LOADING_POSITION
+# LANG_CHESSBOX_THINKING VOICE_BATTERY_BENCH_IS_ALREADY_RUNNING
+# VOICE_BAT_BENCH_KEYS LANG_CANNOT_RESTART_PLAYBACK LANG_ORDERED
+# LANG_DIFFUSION LANG_GRAYSCALE LANG_SLIDESHOW_MODE LANG_SLIDESHOW_TIME
+# LANG_RETURN LANG_REC_DIR LANG_CHESSBOX_MENU_VIEW_GAMES
+# LANG_MENU_AUDIO_OPTIONS LANG_MENU_RESUME_OPTIONS LANG_MENU_PLAY_MODE
+# LANG_SINGLE LANG_USE_SOUND_SETTING LANG_RESTART_PLAYBACK
+# LANG_SET_RESUME_TIME LANG_DISPLAY_FPS LANG_LIMIT_FPS LANG_SKIP_FRAMES
+# LANG_BACKLIGHT_BRIGHTNESS LANG_USE_COMMON_SETTING LANG_TONE_CONTROLS
+# LANG_FORCE_START_MENU LANG_CONDITIONAL_START_MENU LANG_AUTO_RESUME
+# LANG_CLEAR_ALL_RESUMES LANG_UNAVAILABLE LANG_MOVE_ITEM_UP
+# LANG_MOVE_ITEM_DOWN LANG_LOAD_DEFAULT_CONFIGURATION LANG_SAVE_EXIT
+# LANG_PROPERTIES_PATH LANG_PROPERTIES_FILENAME LANG_PROPERTIES_SIZE
+# LANG_PROPERTIES_DATE LANG_PROPERTIES_TIME LANG_PROPERTIES_SUBDIRS
+# LANG_PROPERTIES_FILES LANG_PROPERTIES_DIRECTORY_PROPERTIES
+# LANG_PROPERTIES_FILE_PROPERTIES LANG_PROPERTIES_FAIL LANG_SWAP_CHANNELS
+# LANG_PANNING_SEPARATION LANG_REVERBERATION LANG_INTERPOLATION
+# LANG_MIKMOD_SURROUND LANG_MIKMOD_HQMIXER LANG_MIKMOD_SAMPLERATE
+# LANG_CPU_BOOST LANG_SPACING LANG_CENTRE_MARGIN LANG_NUMBER_OF_SLIDES
+# LANG_ZOOM LANG_SHOW_ALBUM_TITLE LANG_RESIZE_COVERS LANG_REBUILD_CACHE
+# LANG_WPS_INTEGRATION LANG_GOTO_WPS LANG_HIDE_ALBUM_TITLE
+# LANG_SHOW_AT_THE_BOTTOM LANG_SHOW_AT_THE_TOP LANG_DIRECT LANG_VIA_TRACK_LIST
+# LANG_ALWAYS_ON LANG_NO_ALBUMART_FOUND LANG_ERROR_WRITING_CONFIG
+# LANG_NOT_A_VBR_FILE LANG_FILE_ERROR LANG_UPDATE_CACHE LANG_HIDE_INFO
+# LANG_SHOW_AT_THE_BOTTOM_NEW LANG_SHOW_AT_THE_TOP_NEW
+# LANG_SHOW_ALL_AT_THE_TOP LANG_SHOW_ALL_AT_THE_BOTTOM LANG_ACTION_STD_CANCEL
+# LANG_DATE LANG_CLEAR_ALL LANG_CANCEL_0 LANG_SAVE LANG_TIMEOUT LANG_TRACK
+# LANG_ELAPSED LANG_ANNOUNCEMENT_FMT LANG_ANNOUNCE_STATUS LANG_REMAIN
+# LANG_GROUPING LANG_ANNOUNCE_ON LANG_TRACK_CHANGE LANG_HOLD_FOR_SETTINGS
+# LANG_OPEN_PLUGIN LANG_OPEN_PLUGIN_NOT_A_PLUGIN LANG_SET_CONTEXT_ITEM
+# LANG_PARAMETER LANG_NAME LANG_ADD LANG_BACK LANG_EDIT LANG_RUN LANG_EXPORT
+# LANG_BROWSE LANG_ENTER_USB_STORAGE_MODE_QUERY LANG_QUEUE_MENU
+# LANG_SHOW_QUEUE_OPTIONS LANG_SHOW_SHUFFLED_ADDING_OPTIONS LANG_IN_SUBMENU
+# LANG_SOFTLOCK_DISABLE_ALL_NOTIFY LANG_ACTION_VOLUME
+# LANG_ACTION_ALWAYSAUTOLOCK LANG_LIST_WRAPAROUND LANG_SHOW_SHUTDOWN_MESSAGE
+# LANG_LIST_ORDER LANG_ASCENDING LANG_DESCENDING LANG_ALBUM_ART
+# LANG_PREFER_EMBEDDED LANG_PREFER_IMAGE_FILE LANG_FM_SYNC_RDS_TIME
+# LANG_SORT_ALBUMS_BY LANG_ARTIST_PLUS_NAME LANG_ARTIST_PLUS_YEAR
+# LANG_YEAR_SORT_ORDER LANG_SHOW_YEAR_IN_ALBUM_TITLE LANG_WAIT_FOR_CACHE
+# LANG_TRACK_INFO LANG_PLAY LANG_PLAY_SHUFFLED
+# LANG_KEEP_CURRENT_TRACK_ON_REPLACE LANG_CLEAR_SETTINGS_ON_HOLD
+# LANG_REWIND_ACROSS_TRACKS LANG_SET_AS LANG_PLAYLIST_DIR LANG_START_DIR
+# LANG_RECORDING_DIR LANG_ADD_TO_PL LANG_ADD_TO_EXISTING_PL LANG_PLAYING_NEXT
+# LANG_PLAY_NEXT LANG_ADD_SHUFFLED LANG_PLAY_LAST LANG_PLAY_LAST_SHUFFLED
+# LANG_VOLUME_ADJUST_MODE LANG_VOLUME_ADJUST_NORM_STEPS LANG_PERCEPTUAL
+# LANG_SHOW_TRACKS_WHILE_BROWSING LANG_GOTO_LAST_ALBUM LANG_DATABASE_DIR
+# LANG_REMOVE_QUEUED_TRACKS LANG_QUICK_IGNORE_DIRACHE LANG_SET_MAZE_SIZE
+# LANG_VIEW_MAP LANG_SHOW_COMPASS LANG_SHOW_MAP LANG_REMEMBER_PATH
+# LANG_USE_LARGE_TILES LANG_SHOW_SOLUTION LANG_QUIT_WITHOUT_SAVING
+# LANG_GENERATING_MAZE LANG_YOU_WIN LANG_YOU_CHEATED LANG_DIFFICULTY_EASY
+# LANG_DIFFICULTY_MEDIUM LANG_DIFFICULTY_HARD LANG_DIFFICULTY_EXPERT
+# LANG_LEGAL_NOTICES LANG_ERROR_FORMATSTR LANG_MIKMOD_SETTINGS
+# VOICE_INVALID_VOICE_FILE VOICE_LANG_NAME LANG_CHOOSE_FILE
+# LANG_DISABLE_MAINMENU_SCROLLING LANG_REMAINING LANG_SHOW_FIRST_LETTER
+# LANG_SHOW_BY_FIRST_LETTER LANG_SHOW_ARTISTS_BY_FIRST_LETTER
+# LANG_SHOW_ALBUM_ARTISTS_BY_FIRST_LETTER LANG_SHOW_ALBUMS_BY_FIRST_LETTER
+# LANG_SHOW_TRACKS_BY_FIRST_LETTER LANG_ARTISTS LANG_ALBUMS LANG_TRACKS
+# LANG_SHUFFLE_SONGS LANG_FILENAME LANG_TITLE_WITH_DURATION LANG_USER_RATING
+# LANG_SEARCH LANG_SEARCH_BY LANG_RECENTLY_ADDED LANG_PLAYBACK_HISTORY
+# LANG_CUSTOM_MENU LANG_SAME_AS_CURRENT LANG_DIRECTORY LANG_ALBUMS_BY_YEAR
+# LANG_ALBUMS_BETWEEN_YEARS LANG_ARTISTS_BETWEEN_YEARS
+# LANG_HISTORY_MOST_PLAYED LANG_HISTORY_RECENTLY_PLAYED_TRACKS
+# LANG_HISTORY_NEVER_PLAYED_TRACKS LANG_HISTORY_FAVOURITE_ARTISTS
+# LANG_HISTORY_FAVOURITE_ALBUMS LANG_HISTORY_RECENT_FAVOURITES
+# LANG_HISTORY_NEW_FAVOURITES LANG_HISTORY_FORGOTTEN_FAVOURITES LANG_TRACKS_BY
+# LANG_VIEW_ALBUMART LANG_TAGNAVI_ALL_TRACKS_SORTED_BY_ALBUM LANG_HP_LO_SELECT
+# LANG_HEADPHONE LANG_LINEOUT LANG_FONT_LOAD_ERROR LANG_LOGGING LANG_VIEWLOG
+# LANG_REPLAY_FINISHED_PLAYLIST LANG_SORT_PLAYLISTS LANG_USE_LED_INDICATORS
+# LANG_KEEP_DIRECTORY LANG_USB_MENU LANG_FILE_NOT_FOUND LANG_SHOW_IN_FILES
+# LANG_CHANNEL_SWAP LANG_COUNTDOWN_TIMER_SET LANG_COUNTDOWN_TIMER_RUNNING
+# LANG_COUNTDOWN_TIMER_PAUSED LANG_COUNTDOWN_TIMER_OVERTIME
+# LANG_COUNTDOWN_TIMER_FINISHED LANG_EQUALIZER_BAND LANG_EQUALIZER_FILTER_TYPE
+# LANG_COMPOSITE_VIDEO_OUTPUT LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+# LANG_RECORDING_SCREEN VOICE_EXT_WRS LANG_REMOTE_RECORDING_SCREEN
+# VOICE_EXT_RWRS LANG_TAGCACHE_NO_MEMORY LANG_BLUETOOTH
+# LANG_BLUETOOTH_AUTOCONNECT LANG_BLUETOOTH_SCAN LANG_BLUETOOTH_SCANNING
+# LANG_BLUETOOTH_PAIRED LANG_BLUETOOTH_CONNECT LANG_BLUETOOTH_FORGET
+# LANG_BLUETOOTH_DISCONNECT LANG_BLUETOOTH_CONNECTING
+# LANG_BLUETOOTH_NOT_CONNECTED LANG_BLUETOOTH_CONNECTED
+# LANG_BLUETOOTH_STREAMING LANG_BLUETOOTH_TURNING_ON
+# LANG_BLUETOOTH_UNAVAILABLE LANG_BLUETOOTH_NO_DEVICES
+# LANG_BLUETOOTH_CONNECT_FAILED LANG_AUDIO_NO_MEMORY
+# LANG_TAGCACHE_STOP_PLAYBACK LANG_SHUTDOWN_ITEM LANG_THEME_LOW_MEMORY
+# LANG_KBD_HINT LANG_BLUETOOTH_BATTERY LANG_CHARGE_LIMIT
+# LANG_BLUETOOTH_TYPE_CODE LANG_REC_NO_MEMORY LANG_UI_TRANSITIONS
+# LANG_UI_TRANSITION_SLIDE LANG_UI_TRANSITION_CUBE LANG_UI_TRANSITION_TILES
+# LANG_DATABASE_FULL LANG_CODECS_MISSING LANG_HOLD_MIDDLE_FOR_MENU
+# LANG_SONG_NOT_OPENED LANG_OGG_PAGES_TOO_LARGE
+# (end of machine translations)
 <phrase>
   id: LANG_SET_BOOL_YES
   desc: bool true representation
@@ -103,23 +250,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_CONFIRM_SHUTDOWN
-  desc: in shutdown screen
-  user: core
-  <source>
-    *: none
-    soft_shutdown: "Press OFF to shut down"
-  </source>
-  <dest>
-    *: none
-    soft_shutdown: "Pressione OFF para desligar"
-  </dest>
-  <voice>
-    *: none
-    soft_shutdown: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_SHUTTINGDOWN
   desc: in main menu
   user: core
@@ -131,23 +261,6 @@
   </dest>
   <voice>
     *: "A Desligar"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_REMOVE_MMC
-  desc: before acknowledging usb in case an MMC is inserted (Ondio)
-  user: core
-  <source>
-    *: none
-    archosondio*: "Please remove inserted MMC"
-  </source>
-  <dest>
-    *: none
-    archosondio*: "Por favor remova o MMC inserido"
-  </dest>
-  <voice>
-    *: none
-    archosondio*: "Por favor remova o M M C inserido"
   </voice>
 </phrase>
 <phrase>
@@ -283,23 +396,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SHUTDOWN
-  desc: in main menu
-  user: core
-  <source>
-    *: none
-    soft_shutdown: "Shut down"
-  </source>
-  <dest>
-    *: none
-    soft_shutdown: "Desligar"
-  </dest>
-  <voice>
-    *: none
-    soft_shutdown: "Desligar"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_VOLUME
   desc: in sound_settings
   user: core
@@ -357,7 +453,7 @@
 </phrase>
 <phrase>
   id: LANG_CHANNEL_STEREO
-  desc: in sound_settings
+  desc: in sound_settings and radio screen
   user: core
   <source>
     *: "Stereo"
@@ -371,7 +467,7 @@
 </phrase>
 <phrase>
   id: LANG_CHANNEL_MONO
-  desc: in sound_settings
+  desc: in sound_settings and radio screen
   user: core
   <source>
     *: "Mono"
@@ -451,159 +547,6 @@
   </dest>
   <voice>
     *: "Largura do Estéreo"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_LOUDNESS
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "Loudness"
-  </source>
-  <dest>
-    *: none
-    masf: "Sonoridade"
-  </dest>
-  <voice>
-    *: none
-    masf: "Sonoridade"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_AUTOVOL
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "Auto Volume"
-  </source>
-  <dest>
-    *: none
-    masf: "Volume Automático"
-  </dest>
-  <voice>
-    *: none
-    masf: "Volume Automático"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_DECAY
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "AV Decay Time"
-  </source>
-  <dest>
-    *: none
-    masf: "Tempo de Decaímento de AV"
-  </dest>
-  <voice>
-    *: none
-    masf: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SUPERBASS
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "Super Bass"
-  </source>
-  <dest>
-    *: none
-    masf: "Super Graves"
-  </dest>
-  <voice>
-    *: none
-    masf: "Super Graves"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_ENABLE
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Enable"
-  </source>
-  <dest>
-    *: none
-    masf: "Activar MDB"
-  </dest>
-  <voice>
-    *: none
-    masf: "Activar MDB"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_STRENGTH
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Strength"
-  </source>
-  <dest>
-    *: none
-    masf: "Força da MDB"
-  </dest>
-  <voice>
-    *: none
-    masf: "Força da MDB"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_HARMONICS
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Harmonics"
-  </source>
-  <dest>
-    *: none
-    masf: "Harmónica da MDB"
-  </dest>
-  <voice>
-    *: none
-    masf: "Harmónica da MDB"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_CENTER
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Centre Frequency"
-  </source>
-  <dest>
-    *: none
-    masf: "Frequência Central da MDB"
-  </dest>
-  <voice>
-    *: none
-    masf: "Frequência Central da MDB"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_SHAPE
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Shape"
-  </source>
-  <dest>
-    *: none
-    masf: "Forma da MDB"
-  </dest>
-  <voice>
-    *: none
-    masf: "Forma da MDB"
   </voice>
 </phrase>
 <phrase>
@@ -890,20 +833,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_EQUALIZER_EDIT_MODE
-  desc: in the equalizer settings menu
-  user: core
-  <source>
-    *: "Edit mode: %s"
-  </source>
-  <dest>
-    *: "Modo de Edição: %s"
-  </dest>
-  <voice>
-    *: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_EQUALIZER_GAIN_ITEM
   desc: in the equalizer settings menu
   user: core
@@ -936,10 +865,10 @@
   desc: in the equalizer settings menu
   user: core
   <source>
-    *: "Peak Filter %d"
+    *: "Peak Filter"
   </source>
   <dest>
-    *: "Filtro de Picos %d"
+    *: "Filtro de Picos"
   </dest>
   <voice>
     *: "Filtro de Picos"
@@ -1624,15 +1553,12 @@
   user: core
   <source>
     *: "Peak Meter"
-    masd: none
   </source>
   <dest>
     *: "Medidor de Picos"
-    masd: none
   </dest>
   <voice>
     *: "Medidor de Picos"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -2026,20 +1952,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BOOKMARK_SETTINGS_UNIQUE_ONLY
-  desc: Save only on bookmark for each playlist in recent bookmarks
-  user: core
-  <source>
-    *: "Unique only"
-  </source>
-  <dest>
-    *: "Apenas únicos"
-  </dest>
-  <voice>
-    *: "Apenas únicos"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_VOICE_MENU
   desc: item of voice menu, enable/disable the voice UI
   user: core
@@ -2093,23 +2005,6 @@
   </dest>
   <voice>
     *: "Números"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_RECORDING_QUALITY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Quality"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "Qualidade"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "Qualidade"
   </voice>
 </phrase>
 <phrase>
@@ -2184,23 +2079,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_RECORDING_EDITABLE
-  desc: Editable recordings setting
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Independent Frames"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "Frames Independentes"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "Frames Independentes"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_RECORD_TIMESPLIT
   desc: Record split menu
   user: core
@@ -2232,23 +2110,6 @@
   <voice>
     *: none
     recording: "Tempo de Pré-Gravação"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_RECORD_DIRECTORY
-  desc: in recording settings_menu
-  user: core
-  <source>
-    *: none
-    recording: "Directory"
-  </source>
-  <dest>
-    *: none
-    recording: "Directoria"
-  </dest>
-  <voice>
-    *: none
-    recording: "Directoria"
   </voice>
 </phrase>
 <phrase>
@@ -2993,23 +2854,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BUTTON_BAR
-  desc: in settings menu
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Button Bar"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "Barra de Botões"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: "Barra de Botões"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_VOLUME_DISPLAY
   desc: Volume type title
   user: core
@@ -3071,15 +2915,12 @@
   user: core
   <source>
     *: "Peak Release"
-    masd: none
   </source>
   <dest>
     *: "Libertar Pico"
-    masd: none
   </dest>
   <voice>
     *: "Libertar Pico"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3088,15 +2929,12 @@
   user: core
   <source>
     *: "Peak Hold Time"
-    masd: none
   </source>
   <dest>
     *: "Compasso de Espera do Pico"
-    masd: none
   </dest>
   <voice>
     *: "Compasso de Espera do Pico"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3105,15 +2943,12 @@
   user: core
   <source>
     *: "Clip Hold Time"
-    masd: none
   </source>
   <dest>
     *: "Compasso de Espera do Corte"
-    masd: none
   </dest>
   <voice>
     *: "Compasso de Espera do Corte"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3122,15 +2957,12 @@
   user: core
   <source>
     *: "Eternal"
-    masd: none
   </source>
   <dest>
     *: "Eterno"
-    masd: none
   </dest>
   <voice>
     *: "Eterno"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3139,15 +2971,12 @@
   user: core
   <source>
     *: "Scale"
-    masd: none
   </source>
   <dest>
     *: "Escala"
-    masd: none
   </dest>
   <voice>
     *: "Escala"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3156,15 +2985,12 @@
   user: core
   <source>
     *: "Logarithmic (dB)"
-    masd: none
   </source>
   <dest>
     *: "Logarítmica (dB)"
-    masd: none
   </dest>
   <voice>
     *: "Decibel Logarítmico"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3173,15 +2999,12 @@
   user: core
   <source>
     *: "Minimum of Range"
-    masd: none
   </source>
   <dest>
     *: "Mínimo do Alcance"
-    masd: none
   </dest>
   <voice>
     *: "Mínimo do Alcance"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3190,15 +3013,12 @@
   user: core
   <source>
     *: "Maximum of Range"
-    masd: none
   </source>
   <dest>
     *: "Máximo do Alcance"
-    masd: none
   </dest>
   <voice>
     *: "Máximo do Alcance"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3213,57 +3033,6 @@
   </dest>
   <voice>
     *: "Capacidade da Bateria"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TYPE
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "Battery Type"
-  </source>
-  <dest>
-    *: none
-    battery_types: "Tipo de Bateria"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "Tipo de Bateria"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TYPE_1
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "Alkaline"
-  </source>
-  <dest>
-    *: none
-    battery_types: "Alcalina"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "Alcalina"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TYPE_2
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "NiMH"
-  </source>
-  <dest>
-    *: none
-    battery_types: "NiMH"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "Níquel-hidreto metálico"
   </voice>
 </phrase>
 <phrase>
@@ -3584,62 +3353,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_INSERT
-  desc: in onplay menu.  insert a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert"
-  </source>
-  <dest>
-    *: "Inserir"
-  </dest>
-  <voice>
-    *: "Inserir"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_FIRST
-  desc: in onplay menu.  insert a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert Next"
-  </source>
-  <dest>
-    *: "Inserir Próximo"
-  </dest>
-  <voice>
-    *: "Inserir Próximo"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_LAST
-  desc: in onplay menu.  append a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert Last"
-  </source>
-  <dest>
-    *: "Inserir em Último Lugar"
-  </dest>
-  <voice>
-    *: "Inserir em Último Lugar"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_SHUFFLED
-  desc: in onplay menu.  insert a track/playlist randomly into dynamic playlist
-  user: core
-  <source>
-    *: "Insert Shuffled"
-  </source>
-  <dest>
-    *: "Inserir Aleatoriamente"
-  </dest>
-  <voice>
-    *: "Inserir Aleatoriamente"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_QUEUE
   desc: The verb/action Queue
   user: core
@@ -3755,52 +3468,16 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BATTERY_TOPOFF_CHARGE
-  desc: in info display, shows that top off charge is running Only for V1 archosrecorder
-  user: core
-  <source>
-    *: none
-    archosrecorder: "Battery: Top-Off Chg"
-  </source>
-  <dest>
-    *: none
-    archosrecorder: "Bateria: Carregamento Completo"
-  </dest>
-  <voice>
-    *: none
-    archosrecorder: "Bateria: Carregamento Completo"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TRICKLE_CHARGE
-  desc: in info display, shows that trickle charge is running
-  user: core
-  <source>
-    *: none
-    charging: "Battery: Trickle Chg"
-  </source>
-  <dest>
-    *: none
-    charging: "Bateria: A Carregar"
-  </dest>
-  <voice>
-    *: none
-    charging: "Bateria: A Carregar"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_BATTERY_TIME
   desc: battery level in % and estimated time remaining
   user: core
   <source>
     *: "Battery: %d%% %dh %dm"
     ipodmini1g,ipodmini2g,iriverh10: "Batt: %d%% %dh %dm"
-    iriverifp7xx: "%d%% %dh %dm"
   </source>
   <dest>
     *: "Bateria: %d%% %dh %dm"
     ipodmini1g,ipodmini2g,iriverh10: "Bat: %d%% %dh %dm"
-    iriverifp7xx: "%d%% %dh %dm"
   </dest>
   <voice>
     *: "Nível de bateria"
@@ -3840,38 +3517,41 @@
   user: core
   <source>
     *: "Int:"
+    hibylinux: "mSD:"
     xduoox3: "mSD1:"
   </source>
   <dest>
     *: "Int:"
+    hibylinux: "~mSD:"
     xduoox3: "mSD1:"
   </dest>
   <voice>
     *: "Interno"
+    hibylinux: "~micro S D"
     xduoox3: "micro S D 1"
   </voice>
 </phrase>
 <phrase>
   id: LANG_DISK_NAME_MMC
-  desc: in info menu;  name for external disk with multivolume (Ondio; keep short!)
+  desc: in info menu;  name for external disk with multivolume (keep short!)
   user: core
   <source>
     *: none
-    archosondio*: "MMC:"
-    multivolume: "HD1"
+    hibylinux: "USB:"
+    multivolume: "HD1:"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "mSD:"
     xduoox3: "mSD2:"
   </source>
   <dest>
     *: none
-    archosondio*: "MMC:"
+    hibylinux: "~USB:"
     multivolume: "HD1"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "mSD:"
     xduoox3: "mSD2:"
   </dest>
   <voice>
     *: none
-    archosondio*: "M M C"
+    hibylinux: "U S B"
     multivolume: "HD1"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "micro S D"
     xduoox3: "micro S D 2"
@@ -3987,31 +3667,35 @@
   user: core
   <source>
     *: none
-    rtc: "OFF = Revert"
-    gigabeatfx,mrobe500: "POWER = Revert"
-    gigabeats,sansafuzeplus: "BACK = Revert"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = Revert"
+    gigabeatfx,mrobe500,ts17: "POWER = Revert"
     gogearsa9200: "LEFT = Revert"
     iaudiom5,iaudiox5: "RECORD = Revert"
     ipod*,mpiohd300,sansac200*: "MENU = Revert"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = Revert"
     iriverh100,iriverh120,iriverh300: "STOP = Revert"
     mrobe100: "DISPLAY = Revert"
+    rtc: "OFF = Revert"
     samsungyh*: "REW = Revert"
     vibe500: "CANCEL = Revert"
+    yp3,yp3access: "Long LEFT = Revert"
+    yp3t28m,d30: "[Revert]"
   </source>
   <dest>
     *: none
-    rtc: "OFF = Reverter"
-    gigabeatfx,mrobe500: "POWER = Reverter"
-    gigabeats,sansafuzeplus: "BACK = Reverter"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = Reverter"
+    gigabeatfx,mrobe500,ts17: "POWER = Reverter"
     gogearsa9200: "LEFT = Reverter"
     iaudiom5,iaudiox5: "RECORD = Reverter"
     ipod*,mpiohd300,sansac200*: "MENU = Reverter"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = Reverter"
     iriverh100,iriverh120,iriverh300: "STOP = Reverter"
     mrobe100: "DISPLAY = Reverter"
+    rtc: "OFF = Reverter"
     samsungyh*: "REW = Reverter"
     vibe500: "C = Reverter"
+    yp3,yp3access: "Long LEFT = Reverter"
+    yp3t28m,d30: "[Reverter]"
   </dest>
   <voice>
     *: none
@@ -4074,22 +3758,25 @@
   user: core
   <source>
     *: none
-    iaudiom5,iaudiox5: "The disk is full. Press POWER to continue."
+    d30,iaudiom5,iaudiox5,yp3t28m: "The disk is full. Press POWER to continue."
     iriverh100,iriverh120,iriverh300: "The disk is full. Press STOP to continue."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "Disk full. Press LEFT to continue."
     recording: "The disk is full. Press OFF to continue."
-    samsungyh*: "Disk full. Press LEFT to continue."
     sansac200*,sansae200*,vibe500: "The disk is full. Press PREV to continue."
+    ts28: "The disk is full. Press BACK to continue."
   </source>
   <dest>
     *: none
-    iaudiom5,iaudiox5: "O Disco Está Cheio. Carregue POWER Para Continuar"
+    d30,iaudiom5,iaudiox5,yp3t28m: "O Disco Está Cheio. Carregue POWER Para Continuar"
     iriverh100,iriverh120,iriverh300: "O Disco Está Cheio. Carregue STOP Para Continuar"
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "O Disco Está Cheio. Carregue LEFT Para Continuar"
     recording: "O Disco Está Cheio. Carregue OFF Para Continuar"
-    samsungyh*: "O Disco Está Cheio. Carregue LEFT Para Continuar"
     sansac200*,sansae200*,vibe500: "O Disco Está Cheio. Carregue PREV Para Continuar"
+    ts28: "O Disco Está Cheio. Carregue BACK Para Continuar"
   </dest>
   <voice>
     *: none
+    iaudiom5,iaudiox5,iriverh100,iriverh120,iriverh300,recording,samsungyh*,sansac200*,sansae200*,vibe500: ""
   </voice>
 </phrase>
 <phrase>
@@ -4178,23 +3865,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_DB_INF
-  desc: -inf db for values below measurement
-  user: core
-  <source>
-    *: none
-    recording: "-inf"
-  </source>
-  <dest>
-    *: none
-    recording: "-inf"
-  </dest>
-  <voice>
-    *: none
-    recording: "menos infinidade"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ALARM_MOD_TIME
   desc: The current alarm time shown in the alarm menu for the RTC alarm mod.
   user: core
@@ -4229,23 +3899,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_ALARM_MOD_SHUTDOWN
-  desc: The text that tells the user that the alarm time is ok and the device shuts off (for the RTC alarm mod).
-  user: core
-  <source>
-    *: none
-    alarm: "Alarm Set"
-  </source>
-  <dest>
-    *: none
-    alarm: "Alarme Alterado"
-  </dest>
-  <voice>
-    *: none
-    alarm: "Alarme Alterado"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ALARM_MOD_ERROR
   desc: The text that tells that the time is incorrect (for the RTC alarm mod).
   user: core
@@ -4260,34 +3913,6 @@
   <voice>
     *: none
     alarm: "Hora do Alarme Demasiado Cedo"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_ALARM_MOD_KEYS
-  desc: Shown key functions in alarm menu (for the RTC alarm mod).
-  user: core
-  <source>
-    *: none
-    alarm: "PLAY=Set OFF=Cancel"
-    gigabeats: "SELECT=Set POWER=Cancel"
-    ipod*: "SELECT=Set MENU=Cancel"
-    iriverh10,iriverh10_5gb: "SELECT=Set PREV=Cancel"
-    mpiohd300: "ENTER=Set MENU=Cancel"
-    sansafuzeplus: "SELECT=Set  BACK=Cancel"
-    vibe500: "OK=Set C=Cancel"
-  </source>
-  <dest>
-    *: none
-    alarm: "PLAY=Alterar OFF=Cancelar"
-    gigabeats: "SELECT=Definir POWER=Cancelar"
-    ipod*: "SELECT=Alterar MENU=Cancelar"
-    iriverh10,iriverh10_5gb: "SELECT=Definir PREV=Cancelar"
-    mpiohd300: "ENTER=Alterar MENU=Cancelar"
-    sansafuzeplus: "SELECT=Alterar  BACK=Cancelar"
-    vibe500: "OK=Alterar C=Cancelar"
-  </dest>
-  <voice>
-    *: none
   </voice>
 </phrase>
 <phrase>
@@ -4422,7 +4047,7 @@
     *: "Ano"
   </dest>
   <voice>
-    *: ""
+    *: "Ano"
   </voice>
 </phrase>
 <phrase>
@@ -4465,20 +4090,6 @@
   </dest>
   <voice>
     *: "Ganho de Faixa"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_ID3_ALBUM_GAIN
-  desc: in tag viewer
-  user: core
-  <source>
-    *: "Album Gain"
-  </source>
-  <dest>
-    *: "Ganho de Álbum"
-  </dest>
-  <voice>
-    *: "Ganho de Álbum"
   </voice>
 </phrase>
 <phrase>
@@ -5381,7 +4992,7 @@
     *: ""
   </dest>
   <voice>
-    *: "kilohertz"
+    *: "quilohertz"
   </voice>
 </phrase>
 <phrase>
@@ -5437,7 +5048,7 @@
     *: ""
   </dest>
   <voice>
-    *: "pixel"
+    *: "píxel"
   </voice>
 </phrase>
 <phrase>
@@ -5480,48 +5091,6 @@
   </dest>
   <voice>
     *: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_KILOBYTE
-  desc: a unit postfix, also voiced
-  user: core
-  <source>
-    *: "KB"
-  </source>
-  <dest>
-    *: "KB"
-  </dest>
-  <voice>
-    *: "kilobyte"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MEGABYTE
-  desc: a unit postfix, also voiced
-  user: core
-  <source>
-    *: "MB"
-  </source>
-  <dest>
-    *: "MB"
-  </dest>
-  <voice>
-    *: "megabyte"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_GIGABYTE
-  desc: a unit postfix, also voiced
-  user: core
-  <source>
-    *: "GB"
-  </source>
-  <dest>
-    *: "GB"
-  </dest>
-  <voice>
-    *: "gigabyte"
   </voice>
 </phrase>
 <phrase>
@@ -5913,7 +5482,7 @@
     *: ""
   </dest>
   <voice>
-    *: "dot"
+    *: "ponto"
   </voice>
 </phrase>
 <phrase>
@@ -5969,7 +5538,7 @@
     *: ""
   </dest>
   <voice>
-    *: "audio"
+    *: "áudio"
   </voice>
 </phrase>
 <phrase>
@@ -5997,7 +5566,7 @@
     *: ""
   </dest>
   <voice>
-    *: "while-playing-screen"
+    *: "ecrã de reprodução"
   </voice>
 </phrase>
 <phrase>
@@ -6070,7 +5639,7 @@
   </dest>
   <voice>
     *: none
-    remote: "remote while-playing-screen"
+    remote: "ecrã de reprodução remoto"
   </voice>
 </phrase>
 <phrase>
@@ -6183,20 +5752,6 @@
   </dest>
   <voice>
     *: "Nada Para Resumir"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PLAYLIST_CONTROL_UPDATE_ERROR
-  desc: Playlist error
-  user: core
-  <source>
-    *: "Error updating playlist control file"
-  </source>
-  <dest>
-    *: "Erro ao Actualizar o Ficheiro de Controlo da Playlist"
-  </dest>
-  <voice>
-    *: "Erro ao Actualizar o Ficheiro de Controlo da Playlist"
   </voice>
 </phrase>
 <phrase>
@@ -6358,74 +5913,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_FM_BUTTONBAR_EXIT
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Exit"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Sair"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_ACTION
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Action"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Acção"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_ADD
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Add"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Adicionar"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_RECORD
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Record"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Gravar"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_FM_MONO_MODE
   desc: in radio screen
   user: core
@@ -6507,7 +5994,7 @@
   </dest>
   <voice>
     *: none
-    radio: ""
+    radio: "Procurando %d.%02d MHz"
   </voice>
 </phrase>
 <phrase>
@@ -6630,25 +6117,27 @@
 </phrase>
 <phrase>
   id: LANG_OFF_ABORT
-  desc: Used on archosrecorder models
+  desc: Used on many models
   user: core
   <source>
     *: "OFF to abort"
-    gigabeatfx: "POWER to abort"
-    gigabeats,sansafuzeplus: "BACK to abort"
+    d30,gigabeatfx,yp3t28m: "POWER to abort"
+    gigabeats,sansafuzeplus,ts28: "BACK to abort"
     iaudiom5,iaudiox5: "Long PLAY to abort"
     ipod*: "PLAY/PAUSE to abort"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV to abort"
     iriverh100,iriverh120,iriverh300: "STOP to abort"
+    m7,ts17,yp3,yp3access,yp4: "LEFT to abort"
   </source>
   <dest>
     *: "OFF para Abortar"
-    gigabeatfx: "POWER para abortar"
-    gigabeats,sansafuzeplus: "BACK para abortar"
+    d30,gigabeatfx,yp3t28m: "POWER para abortar"
+    gigabeats,sansafuzeplus,ts28: "BACK para abortar"
     iaudiom5,iaudiox5: "PLAY longo para abortar"
     ipod*: "PLAY/PAUSE para Abortar"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV para abortar"
     iriverh100,iriverh120,iriverh300: "STOP para Abortar"
+    m7,ts17,yp3,yp3access,yp4: "LEFT para Abortar"
   </dest>
   <voice>
     *: ""
@@ -6763,7 +6252,7 @@
     *: "Não é Possível Abrir %s"
   </dest>
   <voice>
-    *: ""
+    *: "Não é Possível Abrir %s"
   </voice>
 </phrase>
 <phrase>
@@ -6777,12 +6266,12 @@
     *: "Leitura falhou ao ler %s"
   </dest>
   <voice>
-    *: ""
+    *: "Leitura falhou ao ler %s"
   </voice>
 </phrase>
 <phrase>
   id: LANG_PLUGIN_WRONG_MODEL
-  desc: The plugin is not compatible with the archos model trying to run it
+  desc: The plugin is not compatible with the player model trying to run it
   user: core
   <source>
     *: "Incompatible model"
@@ -6791,7 +6280,7 @@
     *: "Modelo Incompatível"
   </dest>
   <voice>
-    *: ""
+    *: "Modelo Incompatível"
   </voice>
 </phrase>
 <phrase>
@@ -6805,7 +6294,7 @@
     *: "Versão Incompatível"
   </dest>
   <voice>
-    *: ""
+    *: "Versão Incompatível"
   </voice>
 </phrase>
 <phrase>
@@ -6819,7 +6308,7 @@
     *: "O Plugin retornou um erro"
   </dest>
   <voice>
-    *: ""
+    *: "O Plugin retornou um erro"
   </voice>
 </phrase>
 <phrase>
@@ -6834,40 +6323,6 @@
   </dest>
   <voice>
     *: "Lista de Tipos de Ficheiros Cheia"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_CHANNEL_STEREO
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    recording: "Stereo"
-  </source>
-  <dest>
-    *: none
-    recording: "Estéreo"
-  </dest>
-  <voice>
-    *: none
-    recording: "Estéreo"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_CHANNEL_MONO
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    recording: "Mono"
-  </source>
-  <dest>
-    *: none
-    recording: "Mono"
-  </dest>
-  <voice>
-    *: none
-    recording: "Mono"
   </voice>
 </phrase>
 <phrase>
@@ -6896,142 +6351,6 @@
   </dest>
   <voice>
     *: "Frequência de Corte"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_QUALITY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Quality"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "Qualidade"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "Qualidade"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_FREQUENCY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Frequency"
-  </source>
-  <dest>
-    *: none
-    recording: "Frequência"
-  </dest>
-  <voice>
-    *: none
-    recording: "Frequência"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SOURCE
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Source"
-  </source>
-  <dest>
-    *: none
-    recording: "Fonte"
-  </dest>
-  <voice>
-    *: none
-    recording: "Fonte"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SRC_DIGITAL
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Digital"
-  </source>
-  <dest>
-    *: none
-    recording: "Digital"
-  </dest>
-  <voice>
-    *: none
-    recording: "Digital"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORD_TRIGGER
-  desc: in recording settings_menu
-  user: core
-  <source>
-    *: none
-    recording: "Trigger"
-  </source>
-  <dest>
-    *: none
-    recording: "Botão de Arranque"
-  </dest>
-  <voice>
-    *: none
-    recording: "Botão de Arranque"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F1
-  desc: in dir browser, F1 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Menu"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "Menu"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F2
-  desc: in dir browser, F2 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Option"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "Opção"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F3
-  desc: in dir browser, F3 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "LCD"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "LCD"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
   </voice>
 </phrase>
 <phrase>
@@ -7279,11 +6598,9 @@
   user: core
   <source>
     *: "Buffer:"
-    archosplayer: "Buf:"
   </source>
   <dest>
     *: "Buffer:"
-    archosplayer: "Buf:"
   </dest>
   <voice>
     *: "tamanho do buffer"
@@ -7371,21 +6688,19 @@
   user: core
   <source>
     *: "PLAY = Yes"
-    archosplayer: "(PLAY/STOP)"
     cowond2*: "MENU, or top-right = Yes"
-    creativezen*: "SELECT = Yes"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Yes"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Yes"
     iriverh100,iriverh120,iriverh300: "NAVI = Yes"
     mrobe500: "PLAY, POWER, or top-right = Yes"
     vibe500: "OK = Yes"
   </source>
   <dest>
     *: "PLAY = Sim"
-    archosplayer: "(PLAY/STOP)"
     cowond2*: "MENU, ou canto superior direito = Sim"
     creativezen*: "Selecionar = Sim"
     gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECIONAR = Sim"
     iriverh100,iriverh120,iriverh300: "NAVI = Sim"
+    m7,yp3,yp3access,yp4: "SELECT = Sim"
     mrobe500: "PLAY, POWER, ou canto superior direito = Sim"
     vibe500: "OK = Sim"
   </dest>
@@ -7399,23 +6714,25 @@
   user: core
   <source>
     *: none
-    rtc: "ON = Set"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Set"
-    gogearsa9200,samsungyh*: "PLAY = Set"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Set"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Set"
     iriverh100,iriverh120,iriverh300: "NAVI = Set"
     mpiohd300: "ENTER = Set"
     mrobe500: "HEART = Set"
+    rtc: "ON = Set"
     vibe500: "OK = Set"
+    yp3t28m,d30: "[Set]"
   </source>
   <dest>
     *: none
-    rtc: "ON = Definir"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Definir"
-    gogearsa9200,samsungyh*: "PLAY = Definir"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Definir"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Definir"
     iriverh100,iriverh120,iriverh300: "NAVI = Definir"
     mpiohd300: "ENTER = Definir"
     mrobe500: "HEART = Definir"
+    rtc: "ON = Definir"
     vibe500: "OK = Definir"
+    yp3t28m,d30: "[Definir]"
   </dest>
   <voice>
     *: none
@@ -7427,15 +6744,12 @@
   user: core
   <source>
     *: "Any Other = No"
-    archosplayer: none
   </source>
   <dest>
     *: "Qualquer Outro = Não"
-    archosplayer: none
   </dest>
   <voice>
     *: ""
-    archosplayer: none
   </voice>
 </phrase>
 <phrase>
@@ -7449,7 +6763,7 @@
     *: ""
   </dest>
   <voice>
-    *: "keyboard"
+    *: "teclado"
   </voice>
 </phrase>
 <phrase>
@@ -7464,6 +6778,40 @@
   </dest>
   <voice>
     *: "Actualizar Agora"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MAKE_ALL_COVERS
+  desc: question after a database update that added albums; above LANG_ABOUT_MINUTES. Short.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "Make all covers now?"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "Criar todas as capas?"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: "Criar todas as capas?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ABOUT_MINUTES
+  desc: how long it takes, under LANG_MAKE_ALL_COVERS. %d is 1 or more; no plural forms.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "About %d min"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "Cerca de %d min"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: ""
   </voice>
 </phrase>
 <phrase>
@@ -7649,7 +6997,7 @@
     *: ""
   </dest>
   <voice>
-    *: "oh"
+    *: "zero"
   </voice>
 </phrase>
 <phrase>
@@ -7703,28 +7051,12 @@
   user: core
   <source>
     *: "End of Song List"
-    archosplayer: "End of List"
   </source>
   <dest>
     *: "Fim da Lista de Músicas"
-    archosplayer: "Fim da Lista"
   </dest>
   <voice>
     *: "Fim da Lista de Músicas"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_GAIN
-  desc: in the equalizer settings menu
-  user: core
-  <source>
-    *: "Gain"
-  </source>
-  <dest>
-    *: "Ganho"
-  </dest>
-  <voice>
-    *: "Ganho"
   </voice>
 </phrase>
 <phrase>
@@ -7849,20 +7181,6 @@
   </dest>
   <voice>
     *: "Copiar"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_MODE
-  desc: in wps F2 pressed
-  user: core
-  <source>
-    *: "Mode:"
-  </source>
-  <dest>
-    *: "Modo:"
-  </dest>
-  <voice>
-    *: ""
   </voice>
 </phrase>
 <phrase>
@@ -8046,20 +7364,6 @@
   <voice>
     *: none
     headphone_detection: "Pausar ao Retirar Auriculares"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_REPLACE
-  desc: in onplay menu.  Replace the current playlist with a new one.
-  user: core
-  <source>
-    *: "Play Next"
-  </source>
-  <dest>
-    *: "Tocar Seguinte"
-  </dest>
-  <voice>
-    *: "Tocar Seguinte"
   </voice>
 </phrase>
 <phrase>
@@ -8411,7 +7715,7 @@
     *: "Procurando... %d encontrado (%s)"
   </dest>
   <voice>
-    *: ""
+    *: "Procurando... %d encontrado (%s)"
   </voice>
 </phrase>
 <phrase>
@@ -8505,20 +7809,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_CATALOG_ADD_TO
-  desc: in onplay playlist catalogue submenu
-  user: core
-  <source>
-    *: "Add to Playlist"
-  </source>
-  <dest>
-    *: "Adicionar a Playlist"
-  </dest>
-  <voice>
-    *: "Adicionar a Playlist"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_TAGCACHE
   desc: in the main menu and the settings menu
   user: core
@@ -8591,7 +7881,7 @@
     *: "Carregando... %d%% completo (%s)"
   </dest>
   <voice>
-    *: ""
+    *: "Carregando... %d%% completo (%s)"
   </voice>
 </phrase>
 <phrase>
@@ -8699,20 +7989,6 @@
   </dest>
   <voice>
     *: "Não Retomar"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BOOKMARK_CONTEXT_DELETE
-  desc: bookmark context menu, delete this bookmark
-  user: core
-  <source>
-    *: "Delete"
-  </source>
-  <dest>
-    *: "Eliminar"
-  </dest>
-  <voice>
-    *: "Eliminar"
   </voice>
 </phrase>
 <phrase>
@@ -8862,20 +8138,6 @@
   </dest>
   <voice>
     *: "Propriedades"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CATALOG_VIEW
-  desc: in onplay playlist catalogue submenu
-  user: core
-  <source>
-    *: "View Catalogue"
-  </source>
-  <dest>
-    *: "Ver Catálogo"
-  </dest>
-  <voice>
-    *: "Ver Catálogo"
   </voice>
 </phrase>
 <phrase>
@@ -9031,23 +8293,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SYSFONT_CHANNELS
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Channels"
-  </source>
-  <dest>
-    *: none
-    recording: "Canais"
-  </dest>
-  <voice>
-    *: none
-    recording: "Canais"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_EXT_ONLY_VIEW_ALL
   desc: in settings_menu
   user: core
@@ -9147,10 +8392,10 @@
 </phrase>
 <phrase>
   id: LANG_AUDIOSCROBBLER
-  desc: "Last.fm Log" in the playback menu
+  desc: "Last.fm Logger" in Plugin/apps/scrobbler
   user: core
   <source>
-    *: "Last.fm Log"
+    *: "Last.fm Logger"
   </source>
   <dest>
     *: "Registo do Last.fm"
@@ -9161,7 +8406,7 @@
 </phrase>
 <phrase>
   id: LANG_SETTINGS
-  desc:  in main menu and visual confirmation after settings reset
+  desc: in main menu and visual confirmation after settings reset
   user: core
   <source>
     *: "Settings"
@@ -9255,23 +8500,6 @@
   </dest>
   <voice>
     *: "Copiando"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SET_AS_REC_DIR
-  desc: used in the onplay menu to set a recording dir
-  user: core
-  <source>
-    *: none
-    recording: "Set as Recording Directory"
-  </source>
-  <dest>
-    *: none
-    recording: "Definir como Directoria de Gravação"
-  </dest>
-  <voice>
-    *: none
-    recording: "Definir como Directoria de Gravação"
   </voice>
 </phrase>
 <phrase>
@@ -9375,16 +8603,13 @@
   desc: in lcd settings
   user: core
   <source>
-    *: none
-    lcd_sleep: "Never"
+    *: "Never"
   </source>
   <dest>
-    *: none
-    lcd_sleep: "Nunca"
+    *: "Nunca"
   </dest>
   <voice>
-    *: none
-    lcd_sleep: "Nunca"
+    *: "Nunca"
   </voice>
 </phrase>
 <phrase>
@@ -9424,20 +8649,22 @@
   user: core
   <source>
     *: "Building database... %d found (OFF to return)"
-    archosplayer: "Building DB %d found"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Building database... %d found (LEFT to return)"
+    d30,yp3t28m: "Building database... %d found (POWER to return)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "Building database... %d found (LEFT to return)"
     gogearsa9200: "Building database... %d found (REW to return)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Building database... %d found (PREV to return)"
     iriverh100,iriverh120,iriverh300: "Building database... %d found (STOP to return)"
+    ts28: "Building database... %d found (BACK to return)"
   </source>
   <dest>
     *: "Construindo Base de Dados... %d encontrados (OFF para voltar)"
-    archosplayer: "Const. DB %d encontr."
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Construindo Base de Dados... %d encontrados (LEFT para voltar)"
+    d30,yp3t28m: "Construindo Base de Dados... %d encontrados (POWER para voltar)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "Construindo Base de Dados... %d encontrados (LEFT para voltar)"
     gogearsa9200: "Construindo Base de Dados... %d encontrados (REW para voltar)"
     ipod*: "Construindo Base de Dados... %d encontrado (PREV para voltar)"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Construindo Base de Dados... %d encontrados (PREV para voltar)"
     iriverh100,iriverh120,iriverh300: "Construindo Base de Dados... %d encontrados (STOP para voltar)"
+    ts28: "Construindo Base de Dados... %d encontrados (BACK para voltar)"
   </dest>
   <voice>
     *: "entradas encontradas para base de dados"
@@ -9500,23 +8727,6 @@
   <voice>
     *: none
     agc: "DJ set (lento)"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SRC_MIC
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Int. Mic"
-  </source>
-  <dest>
-    *: none
-    recording: "Mic Int."
-  </dest>
-  <voice>
-    *: none
-    recording: "Microfone interno"
   </voice>
 </phrase>
 <phrase>
@@ -9940,20 +9150,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_CATALOG
-  desc: in main menu and onplay menu
-  user: core
-  <source>
-    *: "Playlist Catalogue"
-  </source>
-  <dest>
-    *: "Catálogo de Playlists"
-  </dest>
-  <voice>
-    *: "Catálogo de Playlists"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ID3_LENGTH
   desc: in tag viewer
   user: core
@@ -10045,15 +9241,15 @@
   desc: in lcd settings
   user: core
   <source>
-    *: none
+    *: "Backlight on Lock"
     hold_button: "Backlight on Hold"
   </source>
   <dest>
-    *: none
+    *: "Retro-iluminação ao Bloquear"
     hold_button: "Retro-iluminação quando Bloqueado"
   </dest>
   <voice>
-    *: none
+    *: "Retro-iluminação ao Bloquear"
     hold_button: "Retro-iluminação quando Bloqueado"
   </voice>
 </phrase>
@@ -10139,15 +9335,15 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Bass Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Bass Cutoff"
   </source>
   <dest>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Corte de Graves"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Corte de Graves"
   </dest>
   <voice>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Corte de Graves"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Corte de Graves"
   </voice>
 </phrase>
 <phrase>
@@ -10156,15 +9352,12 @@
   user: core
   <source>
     *: "Linear (%)"
-    masd: none
   </source>
   <dest>
     *: "Linear (%)"
-    masd: none
   </dest>
   <voice>
     *: "Percentagem Linear"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -10461,23 +9654,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BUTTONBAR_MENU
-  desc: in button bar
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Menu"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Menu"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_CURRENT_TIME
   desc: for wall clock announce
   user: core
@@ -10514,15 +9690,16 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Treble Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Treble Cutoff"
   </source>
   <dest>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Corte de Agudos"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Corte de Agudos"
   </dest>
   <voice>
     *: none
     gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Corte dos Agudos"
+    samsungypcp3: "Corte de Agudos"
   </voice>
 </phrase>
 <phrase>
@@ -10585,23 +9762,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SYSFONT_LINE_IN
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Line In"
-  </source>
-  <dest>
-    *: none
-    recording: "Linha de Entrada"
-  </dest>
-  <voice>
-    *: none
-    recording: "Linha de Entrada"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_COMPRESSOR_THRESHOLD
   desc: in sound settings
   user: core
@@ -10623,10 +9783,10 @@
     *: "Makeup Gain"
   </source>
   <dest>
-    *: "Makeup Gain"
+    *: "Ganho de Compensação"
   </dest>
   <voice>
-    *: "Makeup Gain"
+    *: "Ganho de Compensação"
   </voice>
 </phrase>
 <phrase>
@@ -10655,20 +9815,6 @@
   </dest>
   <voice>
     *: "Playlist"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SCROLLBAR_POSITION
-  desc: in Settings -> General -> Display -> Status-/Scrollbar
-  user: core
-  <source>
-    *: "Scroll Bar Position"
-  </source>
-  <dest>
-    *: "Posição da Barra de Deslocamento"
-  </dest>
-  <voice>
-    *: "Posição da Barra de Deslocamento"
   </voice>
 </phrase>
 <phrase>
@@ -10744,7 +9890,7 @@
     *: "Auto"
   </source>
   <dest>
-    *: "Auto "
+    *: "Auto"
   </dest>
   <voice>
     *: "Automático"
@@ -10779,20 +9925,6 @@
   <voice>
     *: none
     quickscreen: "Definir como Lado Esquerdo do Ecrã Rápido"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_LAST_SHUFFLED
-  desc: in onplay menu.  insert a playlist randomly at end of dynamic playlist
-  user: core
-  <source>
-    *: "Insert Last Shuffled"
-  </source>
-  <dest>
-    *: "Inserir aleatoriamente no fim"
-  </dest>
-  <voice>
-    *: "Inserir aleatoriamente no fim"
   </voice>
 </phrase>
 <phrase>
@@ -11037,7 +10169,7 @@
     *: ".talk Clip"
   </source>
   <dest>
-    *: ".talk Clip"
+    *: "Clip .talk"
   </dest>
   <voice>
     *: "talk clip"
@@ -11087,11 +10219,11 @@
   </source>
   <dest>
     *: none
-    pitchscreen: "Pitch"
+    pitchscreen: "Tom"
   </dest>
   <voice>
     *: none
-    pitchscreen: "Pitch"
+    pitchscreen: "Tom"
   </voice>
 </phrase>
 <phrase>
@@ -11335,20 +10467,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_STATUSBAR_CUSTOM
-  desc: if this translation is compatible with LANG_CHANNEL_CUSTOM, then please use the same translation. it can be combined later then
-  user: core
-  <source>
-    *: "Custom"
-  </source>
-  <dest>
-    *: "Personalizado"
-  </dest>
-  <voice>
-    *: "Personalizado"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_SCROLLBAR_WIDTH
   desc: in Settings -> General -> Display -> Status-/Scrollbar
   user: core
@@ -11378,7 +10496,7 @@
 </phrase>
 <phrase>
   id: LANG_DITHERING
-  desc: in the sound settings menu
+  desc: in the sound settings and some other menus
   user: core
   <source>
     *: "Dithering"
@@ -11443,7 +10561,7 @@
     *: "Timestretch"
   </source>
   <dest>
-    *: "Timestretch"
+    *: "Ajuste de Tempo"
   </dest>
   <voice>
     *: "Timestretch"
@@ -11493,11 +10611,11 @@
   </source>
   <dest>
     *: none
-    recording: "MPEG Layer 3"
+    recording: "MPEG Camada 3"
   </dest>
   <voice>
     *: none
-    recording: "MPEG Layer 3"
+    recording: "MPEG Camada 3"
   </voice>
 </phrase>
 <phrase>
@@ -11598,10 +10716,10 @@
     *: "Keyclick Repeats"
   </source>
   <dest>
-    *: "Keyclick Repeats"
+    *: "Repetições do Keyclick"
   </dest>
   <voice>
-    *: "Keyclick Repeats"
+    *: "Repetições do Keyclick"
   </voice>
 </phrase>
 <phrase>
@@ -11774,23 +10892,6 @@
   <voice>
     *: none
     gigabeats,samsungypr1: "Ganho de Banda"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_LINEOUT_ONOFF
-  desc: in system settings menu
-  user: core
-  <source>
-    *: none
-    lineout_poweroff: "Line Out"
-  </source>
-  <dest>
-    *: none
-    lineout_poweroff: "Linha de Saída"
-  </dest>
-  <voice>
-    *: none
-    lineout_poweroff: "Linha de Saída"
   </voice>
 </phrase>
 <phrase>
@@ -12119,6 +11220,57 @@
   </voice>
 </phrase>
 <phrase>
+  id: LANG_SHOW_IN_COVERS
+  desc: in the menus of a song or an album: opens the Covers app at the album. Covers is the app's name.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Show in Covers"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Mostrar em Capas"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Mostrar em Capas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_COVER
+  desc: in the database's first menu, below Album: opens the Covers app
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Albums by Cover"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Álbuns por capa"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Álbuns por capa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COVERS_STOPS_MUSIC
+  desc: question before the Covers app is opened, on players where an app stops the music. Short.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Stop the music and open Covers?"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Parar a música e abrir Capas?"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Parar a música e abrir Capas?"
+  </voice>
+</phrase>
+<phrase>
   id: LANG_FORCE
   desc: alternative to yes/no for tristate settings
   user: core
@@ -12164,20 +11316,6 @@
   <voice>
     *: none
     hotkey: "Tecla de Atalho"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SET_AS_START_DIR
-  desc: used in the onplay menu to set a starting browser dir
-  user: core
-  <source>
-    *: "Start File Browser Here"
-  </source>
-  <dest>
-    *: "Iniciar Explorador de Ficheiros aqui"
-  </dest>
-  <voice>
-    *: "Iniciar Explorador de Ficheiros aqui"
   </voice>
 </phrase>
 <phrase>
@@ -12364,20 +11502,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SET_AS_PLAYLISTCAT_DIR
-  desc: used in the onplay menu to set a playlist catalogue dir
-  user: core
-  <source>
-    *: "Set as Playlist Catalogue Directory"
-  </source>
-  <dest>
-    *: "Definir como pasta para Catálogo de Playlists"
-  </dest>
-  <voice>
-    *: "Definir como pasta para Catálogo de Playlists"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_LIST_LINE_PADDING
   desc: list padding, in display settings
   user: core
@@ -12406,20 +11530,6 @@
   </dest>
   <voice>
     *: "Guardar Alterações?"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_AUTOMATIC
-  desc: generic automatic
-  user: core
-  <source>
-    *: "Automatic"
-  </source>
-  <dest>
-    *: "Automático"
-  </dest>
-  <voice>
-    *: "Automático"
   </voice>
 </phrase>
 <phrase>
@@ -12556,10 +11666,10 @@
     *: "Start Sleep Timer"
   </source>
   <dest>
-    *: "Start Sleep Timer"
+    *: "Iniciar Temporizador"
   </dest>
   <voice>
-    *: "Start Sleep Timer"
+    *: "Iniciar Temporizador"
   </voice>
 </phrase>
 <phrase>
@@ -12584,10 +11694,10 @@
     *: "Western European (CP1252)"
   </source>
   <dest>
-    *: "Western European (CP1252)"
+    *: "Europeu Ocidental (CP1252)"
   </dest>
   <voice>
-    *: "Western European"
+    *: "Europeu Ocidental"
   </voice>
 </phrase>
 <phrase>
@@ -12712,20 +11822,6 @@
   </dest>
   <voice>
     *: "Separador de linha"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_EQUALIZER_BAND_Q
-  desc: in the equalizer settings menu
-  user: core
-  <source>
-    *: "Q"
-  </source>
-  <dest>
-    *: "Q"
-  </dest>
-  <voice>
-    *: "Q"
   </voice>
 </phrase>
 <phrase>
@@ -12854,7 +11950,7 @@
     *: "Haas Surround"
   </source>
   <dest>
-    *: "Surround Haas "
+    *: "Surround Haas"
   </dest>
   <voice>
     *: "Surround Haas"
@@ -12942,5 +12038,6516 @@
   </dest>
   <voice>
     *: "Ponte de Debug Android"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESET_EQUALIZER
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Reset EQ"
+  </source>
+  <dest>
+    *: "Reiniciar EQ"
+  </dest>
+  <voice>
+    *: "Reiniciar EQ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SINGLE_MODE
+  desc: single mode
+  user: core
+  <source>
+    *: "Single Mode"
+  </source>
+  <dest>
+    *: "Modo Único"
+  </dest>
+  <voice>
+    *: "Modo Único"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_TITLEALBUM_FROMTAGS
+  desc: track display options
+  user: core
+  <source>
+    *: "Title & Album from ID3 tags"
+  </source>
+  <dest>
+    *: "Título e Álbum das tags ID3"
+  </dest>
+  <voice>
+    *: "Título e álbum das etiquetas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_TITLE_FROMTAGS
+  desc: track display options
+  user: core
+  <source>
+    *: "Title from ID3 tags"
+  </source>
+  <dest>
+    *: "Título das tags ID3"
+  </dest>
+  <voice>
+    *: "Título das etiquetas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RANDOM_SHUFFLE_RANDOM_SELECTIVE_SONGS_SUMMARY
+  desc: a summary splash screen that appear on the database browser when you try to create a playlist from the database browser that exceeds your system limit
+  user: core
+  <source>
+    *: "Selection too big, %d random tracks will be selected"
+  </source>
+  <dest>
+    *: "Selecção demasiado grande, serão seleccionadas %d faixas aleatórias"
+  </dest>
+  <voice>
+    *: "Selecção demasiado grande, serão seleccionadas menos faixas aleatórias"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_SPECIAL_CHARACTER
+  desc: Special character (japanese, accents, etc)
+  user: core
+  <source>
+    *: "Special character"
+  </source>
+  <dest>
+    *: "Carácter especial"
+  </dest>
+  <voice>
+    *: "Carácter especial"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ID3_ALBUMARTISTS
+  desc: in tag viewer
+  user: core
+  <source>
+    *: "Album Artists"
+  </source>
+  <dest>
+    *: "Artistas do Álbum"
+  </dest>
+  <voice>
+    *: "Artistas do Álbum"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_CURRENT_TO_FAVES
+  desc:
+  user: core
+  <source>
+    *: "Add Current to Shortcuts"
+  </source>
+  <dest>
+    *: "Adicionar Actual aos Atalhos"
+  </dest>
+  <voice>
+    *: "Adicionar Actual aos Atalhos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TALK_MIXER_LEVEL
+  desc: Relative volume of voice prompts
+  user: core
+  <source>
+    *: "Voice Prompt Volume"
+  </source>
+  <dest>
+    *: "Volume das Mensagens de Voz"
+  </dest>
+  <voice>
+    *: "Volume das Mensagens de Voz"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_DAC
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "USB-DAC"
+  </source>
+  <dest>
+    *: none
+    usbdac: "~USB-DAC"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "~USB-DAC"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WHILE_USB_CHARGE_ONLY
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "While In USB Charge-Only Mode"
+  </source>
+  <dest>
+    *: none
+    usbdac: "No Modo USB de Só Carregar"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "No Modo USB de Só Carregar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WHILE_MASS_STORAGE_USB_ONLY
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "While In USB Mass-Storage Mode"
+  </source>
+  <dest>
+    *: none
+    usbdac: "No Modo USB de Armazenamento em Massa"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "No Modo USB de Armazenamento em Massa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_DAC_ACTIVE
+  desc: for splash
+  user: core
+  <source>
+    *: none
+    usbdac: "USB-DAC Active"
+  </source>
+  <dest>
+    *: none
+    usbdac: "USB-DAC Activo"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "USB-DAC Activo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISC
+  desc: Shown in WPS (for multidisc albums)
+  user: core
+  <source>
+    *: "Disc"
+  </source>
+  <dest>
+    *: "Disco"
+  </dest>
+  <voice>
+    *: "Disco"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT_SHARP
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Short Sharp"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "Agudo Curto"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "Agudo Curto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Short Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "Lento Curto"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "Lento Curto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SUPER_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Super Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "Super Lento"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "Super Lento"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9018: "Short"
+  </source>
+  <dest>
+    *: none
+    es9018: "Curto"
+  </dest>
+  <voice>
+    *: none
+    es9018: "Curto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_BYPASS
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9018: "Bypass"
+  </source>
+  <dest>
+    *: none
+    es9018: "~Bypass"
+  </dest>
+  <voice>
+    *: none
+    es9018: "~Bypass"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_LINEAR_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Linear Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "Linear Rápido"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Linear Rápido"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_LINEAR_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Linear Slow"
+  </source>
+  <dest>
+    *: none
+    es9218: "Linear Lento"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Linear Lento"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_MINIMUM_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Minimum Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "Mínimo Rápido"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Mínimo Rápido"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_MINIMUM_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Minimum Slow"
+  </source>
+  <dest>
+    *: none
+    es9218: "Mínimo Lento"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Mínimo Lento"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_APODIZING_1
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Apodizing type 1"
+  </source>
+  <dest>
+    *: none
+    es9218: "Apodização tipo 1"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Apodização tipo 1"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_APODIZING_2
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Apodizing type 2"
+  </source>
+  <dest>
+    *: none
+    es9218: "Apodização tipo 2"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Apodização tipo 2"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_HYBRID_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Hybrid Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "Híbrido Rápido"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Híbrido Rápido"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_BRICK_WALL
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Brick Wall"
+  </source>
+  <dest>
+    *: none
+    es9218: "~Brick Wall"
+  </dest>
+  <voice>
+    *: none
+    es9218: "~Brick Wall"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_MODE
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "DAC power mode"
+    es9218: "DAC output level"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "Modo de energia do DAC"
+    es9218: "Nível de saída do DAC"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "Modo de energia do DAC"
+    es9218: "Nível de saída do DAC"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_HIGH
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "High performance"
+    es9218: "High Gain (2 Vrms)"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "Alto desempenho"
+    es9218: "Ganho Alto (2 Vrms)"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "Alto desempenho"
+    es9218: "Ganho Alto (2 Vrms)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_LOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "Save battery"
+    es9218: "Low Gain (1 Vrms)"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "Poupar bateria"
+    es9218: "Ganho Baixo (1 Vrms)"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "Poupar bateria"
+    es9218: "Ganho Baixo (1 Vrms)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_ENABLED
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Enabled"
+  </source>
+  <dest>
+    *: "Activado"
+  </dest>
+  <voice>
+    *: "Activado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_PLAY
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Play"
+  </source>
+  <dest>
+    *: "Excluir Reprodução"
+  </dest>
+  <voice>
+    *: "Excluir Reprodução"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_SEEK
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Seek"
+  </source>
+  <dest>
+    *: "Excluir Avanço/Recuo"
+  </dest>
+  <voice>
+    *: "Excluir Avanço/Recuo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_SKIP
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Skip"
+  </source>
+  <dest>
+    *: "Excluir Salto de Faixa"
+  </dest>
+  <voice>
+    *: "Excluir Salto de Faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACKLIGHT_SELECTIVE
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Backlight Exemptions"
+  </source>
+  <dest>
+    *: "Excepções da Retro-iluminação"
+  </dest>
+  <voice>
+    *: "Excepções da Retro-iluminação"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_EXT_POWER
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Disable on External Power"
+  </source>
+  <dest>
+    *: "Desactivar com Alimentação Externa"
+  </dest>
+  <voice>
+    *: "Desactivar com Alimentação Externa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_UNMAPPED
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Disable Unmapped Keys"
+  </source>
+  <dest>
+    *: "Desactivar Teclas Não Atribuídas"
+  </dest>
+  <voice>
+    *: "Desactivar Teclas Não Atribuídas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SOFTLOCK_SELECTIVE
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Advanced Key Lock"
+  </source>
+  <dest>
+    *: "Bloqueio Avançado de Teclas"
+  </dest>
+  <voice>
+    *: "Bloqueio Avançado de Teclas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_AUTOLOCK_ON
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Autolock On"
+  </source>
+  <dest>
+    *: "Autobloqueio Ligado"
+  </dest>
+  <voice>
+    *: "Autobloqueio Ligado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_AUTOLOCK_OFF
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Autolock Off"
+  </source>
+  <dest>
+    *: "Autobloqueio Desligado"
+  </dest>
+  <voice>
+    *: "Autobloqueio Desligado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_NOTIFY
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Disable Locked Reminders"
+  </source>
+  <dest>
+    *: "Desactivar Avisos de Bloqueio"
+  </dest>
+  <voice>
+    *: "Desactivar Avisos de Bloqueio"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_TOUCH
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Disable Touch"
+  </source>
+  <dest>
+    *: "Desactivar Toque"
+  </dest>
+  <voice>
+    *: "Desactivar Toque"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KIBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "KiB"
+  </source>
+  <dest>
+    *: "KiB"
+  </dest>
+  <voice>
+    *: "kibibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MEBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "MiB"
+  </source>
+  <dest>
+    *: "MiB"
+  </dest>
+  <voice>
+    *: "mebibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GIBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "GiB"
+  </source>
+  <dest>
+    *: "GiB"
+  </dest>
+  <voice>
+    *: "gibibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BOOKMARK_SETTINGS_ONE_PER_PLAYLIST
+  desc: Save only one bookmark for a playlist in recent bookmarks
+  user: core
+  <source>
+    *: "One per playlist"
+  </source>
+  <dest>
+    *: "Um por playlist"
+  </dest>
+  <voice>
+    *: "Um por playlist"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BOOKMARK_SETTINGS_ONE_PER_TRACK
+  desc: Save only one bookmark for a combination (playlist,track) in recent bookmarks
+  user: core
+  <source>
+    *: "One per track"
+  </source>
+  <dest>
+    *: "Um por faixa"
+  </dest>
+  <voice>
+    *: "Um por faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_TRACK_TO_MOVE
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Faixa a mover"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_QUEUED
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Em fila"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BAD_TRACK
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Faixa inválida"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_MOVING_TRACK
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "A mover faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_ELAPSED
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Playlist elapsed:"
+  </source>
+  <dest>
+    *: "Decorrido da playlist:"
+  </dest>
+  <voice>
+    *: "Decorrido da playlist"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRK_ELAPSED
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track elapsed:"
+  </source>
+  <dest>
+    *: "Decorrido da faixa:"
+  </dest>
+  <voice>
+    *: "Decorrido da faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRK_REMAINING
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track remaining:"
+  </source>
+  <dest>
+    *: "Restante da faixa:"
+  </dest>
+  <voice>
+    *: "Restante da faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRACK
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track:"
+  </source>
+  <dest>
+    *: "Faixa:"
+  </dest>
+  <voice>
+    *: "Faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_STORAGE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Storage (Done / Remaining):"
+  </source>
+  <dest>
+    *: "Armazenamento (Concluído / Restante):"
+  </dest>
+  <voice>
+    *: "Armazenamento"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PLAYTIME_DONE
+  desc: playing time screen
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Concluído"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_AVG_TRACK_SIZE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Average track size:"
+  </source>
+  <dest>
+    *: "Tamanho médio por faixa:"
+  </dest>
+  <voice>
+    *: "Tamanho médio por faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_AVG_BITRATE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Average bitrate:"
+  </source>
+  <dest>
+    *: "Taxa de bits média:"
+  </dest>
+  <voice>
+    *: "Taxa de bits média"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYING_TIME
+  desc: onplay menu
+  user: core
+  <source>
+    *: "Playing time"
+  </source>
+  <dest>
+    *: "Tempo de reprodução"
+  </dest>
+  <voice>
+    *: "Tempo de reprodução"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CAR_ADAPTER_MODE_DELAY
+  desc: Displayed for setting car adapter mode delay
+  user: core
+  <source>
+    *: none
+    charging: "Delay Before Resume"
+  </source>
+  <dest>
+    *: none
+    charging: "Espera Antes de Retomar"
+  </dest>
+  <voice>
+    *: none
+    charging: "Espera Antes de Retomar"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_ABSOLUTE_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "Modo absoluto"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_SEMITONE_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "Modo de semitons"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_TIMESTRETCH_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "Ajuste de tempo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "Remote Control"
+  </source>
+  <dest>
+    *: "Controlo Remoto"
+  </dest>
+  <voice>
+    *: "Controlo Remoto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NO_REM_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "No Rem. Control"
+  </source>
+  <dest>
+    *: "Sem Controlo Rem."
+  </dest>
+  <voice>
+    *: "Sem Controlo Remoto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OUT_OF_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "Out of Control"
+  </source>
+  <dest>
+    *: "Fora de Controlo"
+  </dest>
+  <voice>
+    *: "Fora de Controlo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_2_KEY_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "2 Key Control"
+  </source>
+  <dest>
+    *: "Controlo com 2 Teclas"
+  </dest>
+  <voice>
+    *: "Controlo com 2 Teclas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_4_KEY_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "4 Key Control"
+  </source>
+  <dest>
+    *: "Controlo com 4 Teclas"
+  </dest>
+  <voice>
+    *: "Controlo com 4 Teclas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_WORMLET
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Play Wormlet!"
+  </source>
+  <dest>
+    *: "Jogar Wormlet!"
+  </dest>
+  <voice>
+    *: "Jogar Wormlet!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_WORMS
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Number of Worms"
+  </source>
+  <dest>
+    *: "Número de Minhocas"
+  </dest>
+  <voice>
+    *: "Número de Minhocas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WORM_GROWTH_PER_FOOD
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Worm Growth Per Food"
+  </source>
+  <dest>
+    *: "Crescimento por Comida"
+  </dest>
+  <voice>
+    *: "Crescimento por Comida"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WORM_SPEED
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Worm Speed"
+  </source>
+  <dest>
+    *: "Velocidade das Minhocas"
+  </dest>
+  <voice>
+    *: "Velocidade das Minhocas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARGHS_PER_FOOD
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Arghs Per Food"
+  </source>
+  <dest>
+    *: "Arghs por Comida"
+  </dest>
+  <voice>
+    *: "Arghs por Comida"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARGH_SIZE
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Argh Size"
+  </source>
+  <dest>
+    *: "Tamanho do Argh"
+  </dest>
+  <voice>
+    *: "Tamanho do Argh"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FOOD_SIZE
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Food Size"
+  </source>
+  <dest>
+    *: "Tamanho da Comida"
+  </dest>
+  <voice>
+    *: "Tamanho da Comida"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_PLAYERS
+  desc: For game menus
+  user: core
+  <source>
+    *: "Number of Players"
+  </source>
+  <dest>
+    *: "Número de Jogadores"
+  </dest>
+  <voice>
+    *: "Número de Jogadores"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CONTROL_STYLE
+  desc: In various menus
+  user: core
+  <source>
+    *: "Control Style"
+  </source>
+  <dest>
+    *: "Estilo de Controlo"
+  </dest>
+  <voice>
+    *: "Estilo de Controlo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REVERT_TO_DEFAULT_SETTINGS
+  desc: In various menus
+  user: core
+  <source>
+    *: "Revert to Default Settings"
+  </source>
+  <dest>
+    *: "Repor Opções Predefinidas"
+  </dest>
+  <voice>
+    *: "Repor Opções Predefinidas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_QUIT
+  desc: in various menus
+  user: core
+  <source>
+    *: "Quit"
+  </source>
+  <dest>
+    *: "Sair"
+  </dest>
+  <voice>
+    *: "Sair"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_DISPLAY_OPTIONS
+  desc: in various menus
+  user: core
+  <source>
+    *: "Display Options"
+  </source>
+  <dest>
+    *: "Opções de Visualização"
+  </dest>
+  <voice>
+    *: "Opções de Visualização"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREVTRACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Previous Track"
+  </source>
+  <dest>
+    *: "Faixa Anterior"
+  </dest>
+  <voice>
+    *: "Faixa Anterior"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYPAUSE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Pause / Play"
+  </source>
+  <dest>
+    *: "Pausar / Reproduzir"
+  </dest>
+  <voice>
+    *: "Pausar / Reproduzir"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_STOP_PLAYBACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Stop Playback"
+  </source>
+  <dest>
+    *: "Parar Reprodução"
+  </dest>
+  <voice>
+    *: "Parar Reprodução"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NEXTTRACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Next Track"
+  </source>
+  <dest>
+    *: "Próxima Faixa"
+  </dest>
+  <voice>
+    *: "Próxima Faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_VOLUME
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Change Volume"
+  </source>
+  <dest>
+    *: "Alterar Volume"
+  </dest>
+  <voice>
+    *: "Alterar Volume"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_SHUFFLE_MODE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Shuffle Mode"
+  </source>
+  <dest>
+    *: "Modo Aleatório"
+  </dest>
+  <voice>
+    *: "Modo Aleatório"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_REPEAT_MODE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Change Repeat Mode"
+  </source>
+  <dest>
+    *: "Alterar Modo de Repetição"
+  </dest>
+  <voice>
+    *: "Alterar Modo de Repetição"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_CONTROL
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Playback Control"
+  </source>
+  <dest>
+    *: "Controlo de Reprodução"
+  </dest>
+  <voice>
+    *: "Controlo de Reprodução"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_CHECKMATE
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Checkmate!"
+  </source>
+  <dest>
+    *: "Xeque-mate!"
+  </dest>
+  <voice>
+    *: "Xeque-mate!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_ILLEGAL_MOVE
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Illegal move!"
+  </source>
+  <dest>
+    *: "Jogada ilegal!"
+  </dest>
+  <voice>
+    *: "Jogada ilegal!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_NEW_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "New Game"
+  </source>
+  <dest>
+    *: "Novo Jogo"
+  </dest>
+  <voice>
+    *: "Novo Jogo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESUME_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Resume Game"
+  </source>
+  <dest>
+    *: "Retomar Jogo"
+  </dest>
+  <voice>
+    *: "Retomar Jogo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_SAVE_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Save Game"
+  </source>
+  <dest>
+    *: "Guardar Jogo"
+  </dest>
+  <voice>
+    *: "Guardar Jogo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESTORE_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Restore Game"
+  </source>
+  <dest>
+    *: "Restaurar Jogo"
+  </dest>
+  <voice>
+    *: "Restaurar Jogo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESTART_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Restart Game"
+  </source>
+  <dest>
+    *: "Reiniciar Jogo"
+  </dest>
+  <voice>
+    *: "Reiniciar Jogo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_SELECT_OTHER_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Select Other Game"
+  </source>
+  <dest>
+    *: "Seleccionar Outro Jogo"
+  </dest>
+  <voice>
+    *: "Seleccionar Outro Jogo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_1
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 1: 60 moves / 5 min"
+  </source>
+  <dest>
+    *: "Nível 1: 60 jogadas / 5 min"
+  </dest>
+  <voice>
+    *: "Nível 1, 60 jogadas em 5 minutos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_2
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 2: 60 moves / 15 min"
+  </source>
+  <dest>
+    *: "Nível 2: 60 jogadas / 15 min"
+  </dest>
+  <voice>
+    *: "Nível 2, 60 jogadas em 15 minutos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_3
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 3: 60 moves / 30 min"
+  </source>
+  <dest>
+    *: "Nível 3: 60 jogadas / 30 min"
+  </dest>
+  <voice>
+    *: "Nível 3, 60 jogadas em 30 minutos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_4
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 4: 40 moves / 30 min"
+  </source>
+  <dest>
+    *: "Nível 4: 40 jogadas / 30 min"
+  </dest>
+  <voice>
+    *: "Nível 4, 40 jogadas em 30 minutos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_5
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 5: 40 moves / 60 min"
+  </source>
+  <dest>
+    *: "Nível 5: 40 jogadas / 60 min"
+  </dest>
+  <voice>
+    *: "Nível 5, 40 jogadas em 60 minutos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_6
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 6: 40 moves / 120 min"
+  </source>
+  <dest>
+    *: "Nível 6: 40 jogadas / 120 min"
+  </dest>
+  <voice>
+    *: "Nível 6, 40 jogadas em 120 minutos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_7
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 7: 40 moves / 240 min"
+  </source>
+  <dest>
+    *: "Nível 7: 40 jogadas / 240 min"
+  </dest>
+  <voice>
+    *: "Nível 7, 40 jogadas em 240 minutos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_PGN_PARSE_ERROR
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "Error parsing game !"
+  </source>
+  <dest>
+    *: "Erro ao analisar o jogo!"
+  </dest>
+  <voice>
+    *: "Erro ao analisar o jogo!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_NO_GAMES
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "No games found !"
+  </source>
+  <dest>
+    *: "Nenhum jogo encontrado!"
+  </dest>
+  <voice>
+    *: "Nenhum jogo encontrado!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAME_BEGINNING
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "At the beginning of the game"
+  </source>
+  <dest>
+    *: "No início do jogo"
+  </dest>
+  <voice>
+    *: "No início do jogo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAME_END
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "At the end of the game"
+  </source>
+  <dest>
+    *: "No fim do jogo"
+  </dest>
+  <voice>
+    *: "No fim do jogo"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PLAYER
+  desc: spoken only, for announcing player's id
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Jogador"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_GNUCHESS
+  desc: spoken only, for announcing player's id
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "~GNU Chess"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_MARKED
+  desc: spoken only, for announcing chess piece marking
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Marcada"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_UNMARKED
+  desc: spoken only, for announcing chess piece unmarking
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Desmarcada"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_WHITE
+  desc: spoken only, for announcing chess piece color
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Brancas"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BLACK
+  desc: spoken only, for announcing chess piece color
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Pretas"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CHECK
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Xeque!"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CAPTURES
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "captura"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CASTLE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "roque"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_KINGSIDE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "lado do rei"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_QUEENSIDE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "lado da dama"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PAWN
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Peão"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_KNIGHT
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Cavalo"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BISHOP
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Bispo"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_ROOK
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Torre"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_QUEEN
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Dama"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_KING
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Rei"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAMES
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Games"
+  </source>
+  <dest>
+    *: "Jogos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_SAVING_POSITION
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Saving position"
+  </source>
+  <dest>
+    *: "A guardar posição"
+  </dest>
+  <voice>
+    *: "A guardar posição"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LOADING_POSITION
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Loading position"
+  </source>
+  <dest>
+    *: "A carregar posição"
+  </dest>
+  <voice>
+    *: "A carregar posição"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_THINKING
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Thinking..."
+  </source>
+  <dest>
+    *: "A pensar..."
+  </dest>
+  <voice>
+    *: "A pensar"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BATTERY_BENCH_IS_ALREADY_RUNNING
+  desc: Spoken if battery bench is already running
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "O teste de bateria já está a decorrer"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BAT_BENCH_KEYS
+  desc: Battery bench start up message
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Prima play para iniciar o teste de bateria ou stop para cancelar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CANNOT_RESTART_PLAYBACK
+  desc: cannot restart playback splash in imageviewer
+  user: core
+  <source>
+    *: "Cannot restart playback"
+  </source>
+  <dest>
+    *: "Não é possível reiniciar a reprodução"
+  </dest>
+  <voice>
+    *: "Não é possível reiniciar a reprodução"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ORDERED
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Ordered"
+  </source>
+  <dest>
+    *: "Ordenado"
+  </dest>
+  <voice>
+    *: "Ordenado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFUSION
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Diffusion"
+  </source>
+  <dest>
+    *: "Difusão"
+  </dest>
+  <voice>
+    *: "Difusão"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GRAYSCALE
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Grayscale"
+  </source>
+  <dest>
+    *: "Escala de Cinzentos"
+  </dest>
+  <voice>
+    *: "Escala de Cinzentos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLIDESHOW_MODE
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Toggle Slideshow Mode"
+  </source>
+  <dest>
+    *: "Alternar Apresentação"
+  </dest>
+  <voice>
+    *: "Alternar modo de apresentação"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLIDESHOW_TIME
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Slideshow Time"
+  </source>
+  <dest>
+    *: "Tempo por Imagem"
+  </dest>
+  <voice>
+    *: "Tempo por imagem"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RETURN
+  desc: in various plugin menus
+  user: core
+  <source>
+    *: "Return"
+  </source>
+  <dest>
+    *: "Voltar"
+  </dest>
+  <voice>
+    *: "Voltar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REC_DIR
+  desc: used in the info screen to show a recording dir
+  user: core
+  <source>
+    *: none
+    recording: "Recording Directory"
+  </source>
+  <dest>
+    *: none
+    recording: "Directoria de Gravação"
+  </dest>
+  <voice>
+    *: none
+    recording: "Directoria de Gravação"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_VIEW_GAMES
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "View Played Games"
+  </source>
+  <dest>
+    *: "Ver Jogos Anteriores"
+  </dest>
+  <voice>
+    *: "Ver Jogos Anteriores"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_AUDIO_OPTIONS
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Audio Options"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Opções de Áudio"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Opções de Áudio"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_RESUME_OPTIONS
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Resume Options"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Opções de Retoma"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Opções de Retoma"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_PLAY_MODE
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Play Mode"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Modo de Reprodução"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Modo de Reprodução"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SINGLE
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Single"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Único"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Único"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_SOUND_SETTING
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Use sound setting"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Usar opção de som"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Usar opção de som"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESTART_PLAYBACK
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Play from beginning"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Reproduzir do início"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Reproduzir do início"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_RESUME_TIME
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Set resume time (min)"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Definir ponto de retoma (min)"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Definir ponto de retoma"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_FPS
+  desc: in the mpegplayer and pictureflow settings menus
+  user: core
+  <source>
+    *: "Display FPS"
+  </source>
+  <dest>
+    *: "Mostrar FPS"
+  </dest>
+  <voice>
+    *: "Mostrar FPS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIMIT_FPS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Limit FPS"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Limitar FPS"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Limitar FPS"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SKIP_FRAMES
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Skip frames"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Saltar fotogramas"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Saltar fotogramas"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACKLIGHT_BRIGHTNESS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Backlight brightness"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Brilho da retro-iluminação"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Brilho da retro-iluminação"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_COMMON_SETTING
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Use common setting"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Usar opção comum"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Usar opção comum"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TONE_CONTROLS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Tone controls"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Controlos de tom"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Controlos de tom"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FORCE_START_MENU
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Start menu"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Menu inicial"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Menu inicial"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CONDITIONAL_START_MENU
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Start menu if not completed"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Menu inicial se incompleto"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Menu inicial se incompleto"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUTO_RESUME
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Resume automatically"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Retomar automaticamente"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Retomar automaticamente"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_ALL_RESUMES
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Clear all resumes"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Limpar pontos de retoma"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Limpar pontos de retoma"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UNAVAILABLE
+  desc: in mpegplayer settings
+  user: core
+  <source>
+    *: "Unavailable"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Indisponível"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Indisponível"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TOGGLE_ITEM
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MOVE_ITEM_UP
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Move Item Up"
+  </source>
+  <dest>
+    *: "Mover Item para Cima"
+  </dest>
+  <voice>
+    *: "Mover Item para Cima"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MOVE_ITEM_DOWN
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Move Item Down"
+  </source>
+  <dest>
+    *: "Mover Item para Baixo"
+  </dest>
+  <voice>
+    *: "Mover Item para Baixo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LOAD_DEFAULT_CONFIGURATION
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Load Default Configuration"
+  </source>
+  <dest>
+    *: "Carregar Configuração Predefinida"
+  </dest>
+  <voice>
+    *: "Carregar Configuração Predefinida"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAVE_EXIT
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Save and Exit"
+  </source>
+  <dest>
+    *: "Guardar e Sair"
+  </dest>
+  <voice>
+    *: "Guardar e Sair"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MAIN_MENU_ORDER
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_PATH
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Path]"
+  </source>
+  <dest>
+    *: "[Caminho]"
+  </dest>
+  <voice>
+    *: "Caminho"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILENAME
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Filename]"
+  </source>
+  <dest>
+    *: "[Nome do Ficheiro]"
+  </dest>
+  <voice>
+    *: "Nome do Ficheiro"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_SIZE
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Size]"
+  </source>
+  <dest>
+    *: "[Tamanho]"
+  </dest>
+  <voice>
+    *: "Tamanho"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_DATE
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Date]"
+  </source>
+  <dest>
+    *: "[Data]"
+  </dest>
+  <voice>
+    *: "Data"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_TIME
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Time]"
+  </source>
+  <dest>
+    *: "[Hora]"
+  </dest>
+  <voice>
+    *: "Hora"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_SUBDIRS
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Subdirs]"
+  </source>
+  <dest>
+    *: "[Subdirectorias]"
+  </dest>
+  <voice>
+    *: "Subdirectorias"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Files]"
+  </source>
+  <dest>
+    *: "[Ficheiros]"
+  </dest>
+  <voice>
+    *: "Ficheiros"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_DIRECTORY_PROPERTIES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "Directory properties"
+  </source>
+  <dest>
+    *: "Propriedades da directoria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILE_PROPERTIES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "File properties"
+  </source>
+  <dest>
+    *: "Propriedades do ficheiro"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FAIL
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "Failed to gather information"
+  </source>
+  <dest>
+    *: "Falha ao recolher informação"
+  </dest>
+  <voice>
+    *: "Falha ao recolher informação"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SWAP_CHANNELS
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Swap Channels"
+  </source>
+  <dest>
+    *: "Trocar Canais"
+  </dest>
+  <voice>
+    *: "Trocar Canais"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PANNING_SEPARATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Panning Separation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Separação Panorâmica"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Separação Panorâmica"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REVERBERATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Reverberation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Reverberação"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Reverberação"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_INTERPOLATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Interpolation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Interpolação"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Interpolação"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SURROUND
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Surround"
+    lowmem: none
+  </source>
+  <dest>
+    *: "~Surround"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "~Surround"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_HQMIXER
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "HQ Mixer"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Misturador HQ"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Misturador de Alta Qualidade"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SAMPLERATE
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Sample Rate"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Taxa de Amostragem"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Taxa de Amostragem"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CPU_BOOST
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "CPU Boost"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Aceleração da CPU"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Aceleração da CPU"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SPACING
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Spacing"
+  </source>
+  <dest>
+    *: "Espaçamento"
+  </dest>
+  <voice>
+    *: "Espaçamento"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CENTRE_MARGIN
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Centre margin"
+  </source>
+  <dest>
+    *: "Margem central"
+  </dest>
+  <voice>
+    *: "Margem central"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_SLIDES
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Number of slides"
+  </source>
+  <dest>
+    *: "Número de capas"
+  </dest>
+  <voice>
+    *: "Número de capas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ZOOM
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Zoom"
+  </source>
+  <dest>
+    *: "~Zoom"
+  </dest>
+  <voice>
+    *: "~Zoom"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUM_TITLE
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Show album title"
+  </source>
+  <dest>
+    *: "Mostrar título do álbum"
+  </dest>
+  <voice>
+    *: "Mostrar título do álbum"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESIZE_COVERS
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Resize Covers"
+  </source>
+  <dest>
+    *: "Redimensionar Capas"
+  </dest>
+  <voice>
+    *: "Redimensionar Capas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REBUILD_CACHE
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Rebuild cache"
+  </source>
+  <dest>
+    *: "Reconstruir cache"
+  </dest>
+  <voice>
+    *: "Reconstruir cache"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WPS_INTEGRATION
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "WPS Integration"
+  </source>
+  <dest>
+    *: "Integração com o WPS"
+  </dest>
+  <voice>
+    *: "Integração com o WPS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GOTO_WPS
+  desc: in the pictureflow main menu
+  user: core
+  <source>
+    *: "Go to WPS"
+  </source>
+  <dest>
+    *: "Ir para o WPS"
+  </dest>
+  <voice>
+    *: "Ir para o WPS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HIDE_ALBUM_TITLE
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Hide album title"
+  </source>
+  <dest>
+    *: "Ocultar título do álbum"
+  </dest>
+  <voice>
+    *: "Ocultar título do álbum"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_BOTTOM
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show at the bottom"
+  </source>
+  <dest>
+    *: "Mostrar em baixo"
+  </dest>
+  <voice>
+    *: "Mostrar em baixo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_TOP
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show at the top"
+  </source>
+  <dest>
+    *: "Mostrar em cima"
+  </dest>
+  <voice>
+    *: "Mostrar em cima"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIRECT
+  desc: in the pictureflow settings, also a volume adjustment mode
+  user: core
+  <source>
+    *: "Direct"
+  </source>
+  <dest>
+    *: "Directo"
+  </dest>
+  <voice>
+    *: "Directo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIA_TRACK_LIST
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Via Track list"
+  </source>
+  <dest>
+    *: "Pela lista de faixas"
+  </dest>
+  <voice>
+    *: "Pela lista de faixas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALWAYS_ON
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Always On"
+  </source>
+  <dest>
+    *: "Sempre Ligado"
+  </dest>
+  <voice>
+    *: "Sempre Ligado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NO_ALBUMART_FOUND
+  desc: in the pictureflow splash messages
+  user: core
+  <source>
+    *: "No album art found"
+  </source>
+  <dest>
+    *: "Nenhuma capa encontrada"
+  </dest>
+  <voice>
+    *: "Nenhuma capa encontrada"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ERROR_WRITING_CONFIG
+  desc: in the pictureflow splash messages
+  user: core
+  <source>
+    *: "Error writing config"
+  </source>
+  <dest>
+    *: "Erro ao gravar configuração"
+  </dest>
+  <voice>
+    *: "Erro ao gravar configuração"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NOT_A_VBR_FILE
+  desc: in vbrfix plugin
+  user: core
+  <source>
+    *: "Not a VBR file"
+  </source>
+  <dest>
+    *: "Não é um ficheiro VBR"
+  </dest>
+  <voice>
+    *: "Não é um ficheiro VBR"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILE_ERROR
+  desc: in vbrfix plugin
+  user: core
+  <source>
+    *: "File error: %d"
+  </source>
+  <dest>
+    *: "Erro de ficheiro: %d"
+  </dest>
+  <voice>
+    *: "Erro de ficheiro"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UPDATE_CACHE
+  desc: in pictureflow
+  user: core
+  <source>
+    *: "Update cache"
+  </source>
+  <dest>
+    *: "Actualizar cache"
+  </dest>
+  <voice>
+    *: "Actualizar cache"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HIDE_INFO
+  desc: Hide Information
+  user: core
+  <source>
+    *: "Hide Information"
+  </source>
+  <dest>
+    *: "Ocultar Informação"
+  </dest>
+  <voice>
+    *: "Ocultar Informação"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_BOTTOM_NEW
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album at the bottom"
+  </source>
+  <dest>
+    *: "Mostrar álbum em baixo"
+  </dest>
+  <voice>
+    *: "Mostrar álbum em baixo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_TOP_NEW
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album at the top"
+  </source>
+  <dest>
+    *: "Mostrar álbum em cima"
+  </dest>
+  <voice>
+    *: "Mostrar álbum em cima"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALL_AT_THE_TOP
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album and artist at the top"
+  </source>
+  <dest>
+    *: "Mostrar álbum e artista em cima"
+  </dest>
+  <voice>
+    *: "Mostrar álbum e artista em cima"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALL_AT_THE_BOTTOM
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album and artist at the bottom"
+  </source>
+  <dest>
+    *: "Mostrar álbum e artista em baixo"
+  </dest>
+  <voice>
+    *: "Mostrar álbum e artista em baixo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_STD_CANCEL
+  desc: standard press x to cancel string
+  user: core
+  <source>
+    *: "Press LEFT to cancel."
+    android,hifietma*: "Press BACK to cancel."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Press POWER to cancel."
+    ihifi760,ihifi960: "Double tap RETURN to cancel."
+    ihifi770,ihifi770c,ihifi800: "Press HOME to cancel."
+    iriverh10,samsungyh*: "Double tap LEFT to cancel."
+    mpiohd200: "Double tap REC to cancel."
+    mpiohd300: "Double tap MENU to cancel."
+    rx27generic: "Press VOLUME to cancel."
+    sonynwza860: "Keymaps incomplete."
+    touchscreen: "Press Middle Left to cancel."
+    vibe500: "Press PREV to cancel."
+    xduoox20,xduoox3,xduoox3ii: "Double tap HOME to cancel."
+  </source>
+  <dest>
+    *: "Prima LEFT para cancelar."
+    android,hifietma*: "Prima BACK para cancelar."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Prima POWER para cancelar."
+    ihifi760,ihifi960: "Prima RETURN 2 vezes para cancelar."
+    ihifi770,ihifi770c,ihifi800: "Prima HOME para cancelar."
+    iriverh10,samsungyh*: "Prima LEFT 2 vezes para cancelar."
+    mpiohd200: "Prima REC 2 vezes para cancelar."
+    mpiohd300: "Prima MENU 2 vezes para cancelar."
+    rx27generic: "Prima VOLUME para cancelar."
+    sonynwza860: "Mapa de teclas incompleto."
+    touchscreen: "Prima Centro Esquerda para cancelar."
+    vibe500: "Prima PREV para cancelar."
+    xduoox20,xduoox3,xduoox3ii: "Prima HOME 2 vezes para cancelar."
+  </dest>
+  <voice>
+    *: "Prima LEFT para cancelar."
+    android,hifietma*: "Prima BACK para cancelar."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Prima POWER para cancelar."
+    ihifi760,ihifi960: "Prima RETURN 2 vezes para cancelar."
+    ihifi770,ihifi770c,ihifi800: "Prima HOME para cancelar."
+    iriverh10,samsungyh*: "Prima LEFT 2 vezes para cancelar."
+    mpiohd200: "Prima REC 2 vezes para cancelar."
+    mpiohd300: "Prima MENU 2 vezes para cancelar."
+    rx27generic: "Prima VOLUME para cancelar."
+    touchscreen: "Prima Centro Esquerda para cancelar."
+    vibe500: "Prima PREV para cancelar."
+    xduoox20,xduoox3,xduoox3ii: "Prima HOME 2 vezes para cancelar."
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATE
+  desc: for constructing time and date announcements
+  user: core
+  <source>
+    *: "Date"
+  </source>
+  <dest>
+    *: "Data"
+  </dest>
+  <voice>
+    *: "Data"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_ALL
+  desc:
+  user: core
+  <source>
+    *: "Clear all"
+  </source>
+  <dest>
+    *: "Limpar tudo"
+  </dest>
+  <voice>
+    *: "Limpar tudo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CANCEL_0
+  desc: CANCEL.
+  user: core
+  <source>
+    *: "Cancel"
+  </source>
+  <dest>
+    *: "Cancelar"
+  </dest>
+  <voice>
+    *: "Cancelar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAVE
+  desc:
+  user: core
+  <source>
+    *: "Save"
+  </source>
+  <dest>
+    *: "Guardar"
+  </dest>
+  <voice>
+    *: "Guardar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TIMEOUT
+  desc:
+  user: core
+  <source>
+    *: "Timeout"
+  </source>
+  <dest>
+    *: "Tempo Limite"
+  </dest>
+  <voice>
+    *: "Tempo Limite"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK
+  desc: used in track x of y constructs
+  user: core
+  <source>
+    *: "Track"
+  </source>
+  <dest>
+    *: "Faixa"
+  </dest>
+  <voice>
+    *: "Faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ELAPSED
+  desc: prefix for elapsed playtime announcement
+  user: core
+  <source>
+    *: "Elapsed"
+  </source>
+  <dest>
+    *: "Decorrido"
+  </dest>
+  <voice>
+    *: "Decorrido"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCEMENT_FMT
+  desc: format for wps hotkey announcement
+  user: core
+  <source>
+    *: none
+    hotkey: "Announcement format"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Formato do anúncio"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Formato do anúncio"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCE_STATUS
+  desc: announnnce_status plugin
+  user: core
+  <source>
+    *: "Announce Status"
+  </source>
+  <dest>
+    *: "Anunciar Estado"
+  </dest>
+  <voice>
+    *: "Anunciar Estado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMAIN
+  desc: for constructs such as number of tracks remaining etc
+  user: core
+  <source>
+    *: none
+    hotkey: "Remain"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Restante"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Restante"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GROUPING
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Grouping"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Agrupamento"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Agrupamento"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCE_ON
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Announce on"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Anunciar em"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Anunciar em"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK_CHANGE
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Track change"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Mudança de faixa"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Mudança de faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_FOR_SETTINGS
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Hold for settings"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Manter para opções"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Manter para opções"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OPEN_PLUGIN
+  desc: onplay open plugin
+  user: core
+  <source>
+    *: "Open Plugin"
+  </source>
+  <dest>
+    *: "Abrir Plugin"
+  </dest>
+  <voice>
+    *: "Abrir Plugin"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OPEN_PLUGIN_NOT_A_PLUGIN
+  desc: open plugin module
+  user: core
+  <source>
+    *: "Not a plugin: %s"
+  </source>
+  <dest>
+    *: "Não é um plugin: %s"
+  </dest>
+  <voice>
+    *: "Não é um plugin"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_CONTEXT_ITEM
+  desc: WPS context item
+  user: core
+  <source>
+    *: "Set Context Item"
+  </source>
+  <dest>
+    *: "Definir Item de Contexto"
+  </dest>
+  <voice>
+    *: "Definir Item de Contexto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PARAMETER
+  desc:
+  user: core
+  <source>
+    *: "Parameter"
+  </source>
+  <dest>
+    *: "Parâmetro"
+  </dest>
+  <voice>
+    *: "Parâmetro"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NAME
+  desc:
+  user: core
+  <source>
+    *: "Name"
+  </source>
+  <dest>
+    *: "Nome"
+  </dest>
+  <voice>
+    *: "Nome"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD
+  desc:
+  user: core
+  <source>
+    *: "Add"
+  </source>
+  <dest>
+    *: "Adicionar"
+  </dest>
+  <voice>
+    *: "Adicionar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACK
+  desc:
+  user: core
+  <source>
+    *: "Back"
+  </source>
+  <dest>
+    *: "Voltar"
+  </dest>
+  <voice>
+    *: "Voltar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EDIT
+  desc:
+  user: core
+  <source>
+    *: "Edit"
+  </source>
+  <dest>
+    *: "Editar"
+  </dest>
+  <voice>
+    *: "Editar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RUN
+  desc:
+  user: core
+  <source>
+    *: "Run"
+  </source>
+  <dest>
+    *: "Executar"
+  </dest>
+  <voice>
+    *: "Executar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EXPORT
+  desc:
+  user: core
+  <source>
+    *: "Export"
+  </source>
+  <dest>
+    *: "Exportar"
+  </dest>
+  <voice>
+    *: "Exportar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BROWSE
+  desc:
+  user: core
+  <source>
+    *: "Browse"
+  </source>
+  <dest>
+    *: "Explorar"
+  </dest>
+  <voice>
+    *: "Explorar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ENTER_USB_STORAGE_MODE_QUERY
+  desc: upon plugging in USB
+  user: core
+  <source>
+    *: "Enter USB mass storage mode?"
+  </source>
+  <dest>
+    *: "Entrar no modo USB de armazenamento em massa?"
+  </dest>
+  <voice>
+    *: "Entrar no modo USB de armazenamento em massa?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUEUE_MENU
+  desc: in onplay menu
+  user: core
+  <source>
+    *: "Queue..."
+  </source>
+  <dest>
+    *: "Fila..."
+  </dest>
+  <voice>
+    *: "Fila"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_QUEUE_OPTIONS
+  desc: in Current Playlist settings
+  user: core
+  <source>
+    *: "Show Queue Options"
+  </source>
+  <dest>
+    *: "Mostrar Opções de Fila"
+  </dest>
+  <voice>
+    *: "Mostrar Opções de Fila"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SHUFFLED_ADDING_OPTIONS
+  desc: in Current Playlist settings
+  user: core
+  <source>
+    *: "Show Shuffled Adding Options"
+  </source>
+  <dest>
+    *: "Mostrar Opções de Adição Aleatória"
+  </dest>
+  <voice>
+    *: "Mostrar Opções de Adição Aleatória"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_IN_SUBMENU
+  desc: in Settings
+  user: core
+  <source>
+    *: "In Submenu"
+  </source>
+  <dest>
+    *: "Em Submenu"
+  </dest>
+  <voice>
+    *: "Em Submenu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SOFTLOCK_DISABLE_ALL_NOTIFY
+  desc: disable all softlock notifications
+  user: core
+  <source>
+    *: "Disable All Lock Notifications"
+  </source>
+  <dest>
+    *: "Desactivar Todos os Avisos de Bloqueio"
+  </dest>
+  <voice>
+    *: "Desactivar Todos os Avisos de Bloqueio"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_VOLUME
+  desc: exempt volume from softlock
+  user: core
+  <source>
+    *: "Exempt Volume"
+  </source>
+  <dest>
+    *: "Excluir Volume"
+  </dest>
+  <voice>
+    *: "Excluir Volume"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_ALWAYSAUTOLOCK
+  desc: always prime autolock
+  user: core
+  <source>
+    *: "Always Autolock"
+  </source>
+  <dest>
+    *: "Autobloqueio Sempre"
+  </dest>
+  <voice>
+    *: "Autobloqueio Sempre"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_NUMERIC_TENS_SWAP_SEPARATOR
+  desc: voice only, for speaking numbers in languages that swap the tens and ones fields. Leave blank for languages that do not need it, such as English ("231" => "two hundred thirty one") but other languages may speak it as "two hundred one [AND] thirty"
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOICED_DATE_FORMAT
+  desc: format string for how dates will be read back. Y == 4-digit year (grouped), y == 4-digit year (numeric), A == month name, m == numeric month, d == numeric day. For example, for 2021-01-05, "AdY" will be voiced as "January 5 twenty twenty-one" and "dmy" will be voiced as "5 1 two thousand twenty one
+  user: core
+  <source>
+    *: "dAY"
+  </source>
+  <dest>
+    *: "dAY"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_WRAPAROUND
+  desc: in Settings
+  user: core
+  <source>
+    *: "List Wraparound"
+  </source>
+  <dest>
+    *: "Listas Circulares"
+  </dest>
+  <voice>
+    *: "Listas Circulares"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SHUTDOWN_MESSAGE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Show Shutdown Message"
+  </source>
+  <dest>
+    *: "Mostrar Mensagem ao Desligar"
+  </dest>
+  <voice>
+    *: "Mostrar Mensagem ao Desligar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_ORDER
+  desc: in Settings
+  user: core
+  <source>
+    *: "List Order"
+  </source>
+  <dest>
+    *: "Ordem da Lista"
+  </dest>
+  <voice>
+    *: "Ordem da Lista"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ASCENDING
+  desc: in Settings
+  user: core
+  <source>
+    *: "Ascending"
+  </source>
+  <dest>
+    *: "Ascendente"
+  </dest>
+  <voice>
+    *: "Ascendente"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DESCENDING
+  desc: in Settings
+  user: core
+  <source>
+    *: "Descending"
+  </source>
+  <dest>
+    *: "Descendente"
+  </dest>
+  <voice>
+    *: "Descendente"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUM_ART
+  desc: in Settings
+  user: core
+  <source>
+    *: "Album Art"
+  </source>
+  <dest>
+    *: "Capa do Álbum"
+  </dest>
+  <voice>
+    *: "Capa do Álbum"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREFER_EMBEDDED
+  desc: in Settings
+  user: core
+  <source>
+    *: "Prefer Embedded"
+  </source>
+  <dest>
+    *: "Preferir Incorporada"
+  </dest>
+  <voice>
+    *: "Preferir Incorporada"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREFER_IMAGE_FILE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Prefer Image File"
+  </source>
+  <dest>
+    *: "Preferir Ficheiro de Imagem"
+  </dest>
+  <voice>
+    *: "Preferir Ficheiro de Imagem"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FM_SYNC_RDS_TIME
+  desc: in radio screen and Settings
+  user: core
+  <source>
+    *: none
+    rds: "Sync RDS Time"
+  </source>
+  <dest>
+    *: none
+    rds: "Sincronizar Hora RDS"
+  </dest>
+  <voice>
+    *: none
+    rds: "Sincronizar Hora RDS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SORT_ALBUMS_BY
+  desc: in Settings
+  user: core
+  <source>
+    *: "Sort albums by"
+  </source>
+  <dest>
+    *: "Ordenar álbuns por"
+  </dest>
+  <voice>
+    *: "Ordenar álbuns por"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTIST_PLUS_NAME
+  desc: in Settings
+  user: core
+  <source>
+    *: "Artist + Name"
+  </source>
+  <dest>
+    *: "Artista + Nome"
+  </dest>
+  <voice>
+    *: "Artista e Nome"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTIST_PLUS_YEAR
+  desc: in Settings
+  user: core
+  <source>
+    *: "Artist + Year"
+  </source>
+  <dest>
+    *: "Artista + Ano"
+  </dest>
+  <voice>
+    *: "Artista e Ano"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YEAR_SORT_ORDER
+  desc: in Settings
+  user: core
+  <source>
+    *: "Year sort order"
+  </source>
+  <dest>
+    *: "Ordenação por ano"
+  </dest>
+  <voice>
+    *: "Ordenação por ano"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_YEAR_IN_ALBUM_TITLE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Show year in album title"
+  </source>
+  <dest>
+    *: "Mostrar ano no título do álbum"
+  </dest>
+  <voice>
+    *: "Mostrar ano no título do álbum"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WAIT_FOR_CACHE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Cache needs to finish updating first!"
+  </source>
+  <dest>
+    *: "A cache tem de acabar de actualizar primeiro!"
+  </dest>
+  <voice>
+    *: "A cache tem de acabar de actualizar primeiro!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK_INFO
+  desc: Track Info Title
+  user: core
+  <source>
+    *: "Track Info"
+  </source>
+  <dest>
+    *: "Informação da Faixa"
+  </dest>
+  <voice>
+    *: "Informação da Faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY
+  desc: play selected file/directory, in playlist context menu
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Reproduzir"
+  </dest>
+  <voice>
+    *: "Reproduzir"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_SHUFFLED
+  desc: play selected files in shuffled order, in playlist context menu
+  user: core
+  <source>
+    *: "Play Shuffled"
+  </source>
+  <dest>
+    *: "Reproduzir Aleatório"
+  </dest>
+  <voice>
+    *: "Reproduzir Aleatório"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEEP_CURRENT_TRACK_ON_REPLACE
+  desc: used in the playlist settings menu
+  user: core
+  <source>
+    *: "Keep Current Track When Replacing Playlist"
+  </source>
+  <dest>
+    *: "Manter Faixa Actual ao Substituir Playlist"
+  </dest>
+  <voice>
+    *: "Manter Faixa Actual ao Substituir Playlist"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_SETTINGS_ON_HOLD
+  desc: in the system sub menu
+  user: core
+  <source>
+    *: none
+    clear_settings_on_hold,iriverh10: "Clear settings when reset button is held during startup"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "Clear settings when hold switch is on during startup"
+  </source>
+  <dest>
+    *: none
+    clear_settings_on_hold,iriverh10: "Limpar opções se o botão de reset for mantido premido no arranque"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "Limpar opções se o bloqueio (hold) estiver activo no arranque"
+  </dest>
+  <voice>
+    *: none
+    clear_settings_on_hold,iriverh10: "Limpar opções se o botão de reset for mantido premido no arranque"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "Limpar opções se o bloqueio (hold) estiver activo no arranque"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REWIND_ACROSS_TRACKS
+  desc: in playback settings menu
+  user: core
+  <source>
+    *: "Rewind Across Tracks"
+  </source>
+  <dest>
+    *: "Retroceder Entre Faixas"
+  </dest>
+  <voice>
+    *: "Retroceder Entre Faixas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_AS
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Set As..."
+  </source>
+  <dest>
+    *: "Definir Como..."
+  </dest>
+  <voice>
+    *: "Definir Como"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYLIST_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Playlist Directory"
+  </source>
+  <dest>
+    *: "Directoria de Playlists"
+  </dest>
+  <voice>
+    *: "Directoria de Playlists"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_START_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Start Directory"
+  </source>
+  <dest>
+    *: "Directoria Inicial"
+  </dest>
+  <voice>
+    *: "Directoria Inicial"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECORDING_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: none
+    recording: "Recording Directory"
+  </source>
+  <dest>
+    *: none
+    recording: "Directoria de Gravação"
+  </dest>
+  <voice>
+    *: none
+    recording: "Directoria de Gravação"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_TO_PL
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add to Playlist..."
+  </source>
+  <dest>
+    *: "Adicionar à Playlist..."
+  </dest>
+  <voice>
+    *: "Adicionar à Playlist"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_TO_EXISTING_PL
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add to Existing Playlist"
+  </source>
+  <dest>
+    *: "Adicionar a Playlist Existente"
+  </dest>
+  <voice>
+    *: "Adicionar a Playlist Existente"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYING_NEXT
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Playing Next..."
+  </source>
+  <dest>
+    *: "A Seguir..."
+  </dest>
+  <voice>
+    *: "A Seguir"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_NEXT
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Next"
+  </source>
+  <dest>
+    *: "Reproduzir a Seguir"
+  </dest>
+  <voice>
+    *: "Reproduzir a Seguir"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_SHUFFLED
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add Shuffled"
+  </source>
+  <dest>
+    *: "Adicionar Aleatório"
+  </dest>
+  <voice>
+    *: "Adicionar Aleatório"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_LAST
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Last"
+  </source>
+  <dest>
+    *: "Reproduzir no Fim"
+  </dest>
+  <voice>
+    *: "Reproduzir no Fim"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_LAST_SHUFFLED
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Last Shuffled"
+  </source>
+  <dest>
+    *: "Reproduzir no Fim Aleatório"
+  </dest>
+  <voice>
+    *: "Reproduzir no Fim Aleatório"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_ADJUST_MODE
+  desc: in system settings
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Volume Adjustment Mode"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "Modo de Ajuste do Volume"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "Modo de Ajuste do Volume"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_ADJUST_NORM_STEPS
+  desc: in system settings
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Number of Volume Steps"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "Número de Níveis de Volume"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "Número de Níveis de Volume"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PERCEPTUAL
+  desc: in system settings -> volume adjustment mode
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Perceptual"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "~Perceptual"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "~Perceptual"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_TRACKS_WHILE_BROWSING
+  desc: in PictureFlow Main Menu
+  user: core
+  <source>
+    *: "Show Tracks While Browsing"
+  </source>
+  <dest>
+    *: "Mostrar Faixas ao Navegar"
+  </dest>
+  <voice>
+    *: "Mostrar Faixas ao Navegar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GOTO_LAST_ALBUM
+  desc: in PictureFlow Main Menu
+  user: core
+  <source>
+    *: "Go to Last Album"
+  </source>
+  <dest>
+    *: "Ir para o Último Álbum"
+  </dest>
+  <voice>
+    *: "Ir para o Último Álbum"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_DIR
+  desc: in database settings menu
+  user: core
+  <source>
+    *: "Database Directory"
+  </source>
+  <dest>
+    *: "Directoria da Base de Dados"
+  </dest>
+  <voice>
+    *: "Directoria da Base de Dados"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOVE_QUEUED_TRACKS
+  desc: Confirmation dialog
+  user: core
+  <source>
+    *: "Remove Queued Tracks?"
+  </source>
+  <dest>
+    *: "Remover Faixas em Fila?"
+  </dest>
+  <voice>
+    *: "Remover Faixas em Fila?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUICK_IGNORE_DIRACHE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Quick (Ignore Directory Cache)"
+  </source>
+  <dest>
+    *: "Rápido (Ignorar Cache de Directorias)"
+  </dest>
+  <voice>
+    *: "Rápido (Ignorar Cache de Directorias)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DEFAULT_BROWSER
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_MAZE_SIZE
+  desc: Maze size in Amaze game
+  user: core
+  <source>
+    *: "Set Maze Size"
+  </source>
+  <dest>
+    *: "Tamanho do Labirinto"
+  </dest>
+  <voice>
+    *: "Tamanho do Labirinto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEW_MAP
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "View Map"
+  </source>
+  <dest>
+    *: "Ver Mapa"
+  </dest>
+  <voice>
+    *: "Ver Mapa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_COMPASS
+  desc: Compass in Amaze game
+  user: core
+  <source>
+    *: "Show Compass"
+  </source>
+  <dest>
+    *: "Mostrar Bússola"
+  </dest>
+  <voice>
+    *: "Mostrar Bússola"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_MAP
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Show Map"
+  </source>
+  <dest>
+    *: "Mostrar Mapa"
+  </dest>
+  <voice>
+    *: "Mostrar Mapa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMEMBER_PATH
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Remember Path"
+  </source>
+  <dest>
+    *: "Lembrar Caminho"
+  </dest>
+  <voice>
+    *: "Lembrar Caminho"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_LARGE_TILES
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Use Large Tiles"
+  </source>
+  <dest>
+    *: "Usar Blocos Grandes"
+  </dest>
+  <voice>
+    *: "Usar Blocos Grandes"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SOLUTION
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Show Solution"
+  </source>
+  <dest>
+    *: "Mostrar Solução"
+  </dest>
+  <voice>
+    *: "Mostrar Solução"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_WITHOUT_SAVING
+  desc:
+  user: core
+  <source>
+    *: "Quit without saving"
+  </source>
+  <dest>
+    *: "Sair sem guardar"
+  </dest>
+  <voice>
+    *: "Sair sem guardar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GENERATING_MAZE
+  desc: Amaze game
+  user: core
+  <source>
+    *: "Generating maze..."
+  </source>
+  <dest>
+    *: "A gerar labirinto..."
+  </dest>
+  <voice>
+    *: "A gerar labirinto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YOU_WIN
+  desc: Success in game
+  user: core
+  <source>
+    *: "You win!"
+  </source>
+  <dest>
+    *: "Ganhou!"
+  </dest>
+  <voice>
+    *: "Ganhou!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YOU_CHEATED
+  desc: Cheated in game
+  user: core
+  <source>
+    *: "You cheated!"
+  </source>
+  <dest>
+    *: "Fez batota!"
+  </dest>
+  <voice>
+    *: "Fez batota!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_EASY
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Easy"
+  </source>
+  <dest>
+    *: "Fácil"
+  </dest>
+  <voice>
+    *: "Fácil"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_MEDIUM
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "Médio"
+  </dest>
+  <voice>
+    *: "Médio"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_HARD
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Hard"
+  </source>
+  <dest>
+    *: "Difícil"
+  </dest>
+  <voice>
+    *: "Difícil"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_EXPERT
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Expert"
+  </source>
+  <dest>
+    *: "Perito"
+  </dest>
+  <voice>
+    *: "Perito"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LEGAL_NOTICES
+  desc: in system menu
+  user: core
+  <source>
+    *: "Legal Notices"
+  </source>
+  <dest>
+    *: "Avisos Legais"
+  </dest>
+  <voice>
+    *: "Avisos Legais"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ERROR_FORMATSTR
+  desc: for general use
+  user: core
+  <source>
+    *: "Error: %s"
+  </source>
+  <dest>
+    *: "Erro: %s"
+  </dest>
+  <voice>
+    *: "Erro"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SETTINGS
+  desc: mikmod plugin
+  user: core
+  <source>
+    *: "Mikmod Settings"
+  </source>
+  <dest>
+    *: "Opções do Mikmod"
+  </dest>
+  <voice>
+    *: "Opções do Mik mod"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_INVALID_VOICE_FILE
+  desc: played if the voice file fails to load
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Ficheiro de Voz Inválido"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_LANG_NAME
+  desc: Spoken name of the language
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Português"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PERCENT_FORMAT
+  desc: percent formatting ( `10%` is default ,  for `10 %` use '%ld %%' , for `%10` use '%%%ld' and so on)
+  user: core
+  <source>
+    *: "%ld%%"
+  </source>
+  <dest>
+    *: "%ld%%"
+  </dest>
+  <voice>
+    *: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHOOSE_FILE
+  desc: file_picker plugin ask user to select a file
+  user: core
+  <source>
+    *: "Choose File"
+  </source>
+  <dest>
+    *: "Escolher Ficheiro"
+  </dest>
+  <voice>
+    *: "Escolher Ficheiro"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISABLE_MAINMENU_SCROLLING
+  desc: Disable main menu scrolling
+  user: core
+  <source>
+    *: "Disable main menu scrolling"
+  </source>
+  <dest>
+    *: "Desactivar deslocamento no menu principal"
+  </dest>
+  <voice>
+    *: "Desactivar deslocamento no menu principal"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMAINING
+  desc: Playing Time
+  user: core
+  <source>
+    *: "Remaining"
+  </source>
+  <dest>
+    *: "Restante"
+  </dest>
+  <voice>
+    *: "Restante"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "First Letter"
+  </source>
+  <dest>
+    *: "Primeira Letra"
+  </dest>
+  <voice>
+    *: "Primeira Letra"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "By First Letter..."
+  </source>
+  <dest>
+    *: "Pela Primeira Letra..."
+  </dest>
+  <voice>
+    *: "Pela Primeira Letra"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ARTISTS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists by First Letter"
+  </source>
+  <dest>
+    *: "Artistas por Primeira Letra"
+  </dest>
+  <voice>
+    *: "Artistas por Primeira Letra"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUM_ARTISTS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Album Artists by First Letter"
+  </source>
+  <dest>
+    *: "Artistas do Álbum por Primeira Letra"
+  </dest>
+  <voice>
+    *: "Artistas do Álbum por Primeira Letra"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUMS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums by First Letter"
+  </source>
+  <dest>
+    *: "Álbuns por Primeira Letra"
+  </dest>
+  <voice>
+    *: "Álbuns por Primeira Letra"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_TRACKS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks by First Letter"
+  </source>
+  <dest>
+    *: "Faixas por Primeira Letra"
+  </dest>
+  <voice>
+    *: "Faixas por Primeira Letra"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTISTS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists"
+  </source>
+  <dest>
+    *: "Artistas"
+  </dest>
+  <voice>
+    *: "Artistas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums"
+  </source>
+  <dest>
+    *: "Álbuns"
+  </dest>
+  <voice>
+    *: "Álbuns"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks"
+  </source>
+  <dest>
+    *: "Faixas"
+  </dest>
+  <voice>
+    *: "Faixas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUFFLE_SONGS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Shuffle Songs"
+  </source>
+  <dest>
+    *: "Músicas Aleatórias"
+  </dest>
+  <voice>
+    *: "Músicas Aleatórias"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILENAME
+  desc: Database and recording menus
+  user: core
+  <source>
+    *: "Filename"
+  </source>
+  <dest>
+    *: "Nome do Ficheiro"
+  </dest>
+  <voice>
+    *: "Nome do Ficheiro"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TITLE_WITH_DURATION
+  desc: Database menu
+  user: core
+  <source>
+    *: "Title (with track duration)"
+  </source>
+  <dest>
+    *: "Título (com duração da faixa)"
+  </dest>
+  <voice>
+    *: "Título com duração da faixa"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USER_RATING
+  desc: Database menu
+  user: core
+  <source>
+    *: "User Rating"
+  </source>
+  <dest>
+    *: "Classificação"
+  </dest>
+  <voice>
+    *: "Classificação"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SEARCH
+  desc: Database menu
+  user: core
+  <source>
+    *: "Search"
+  </source>
+  <dest>
+    *: "Procurar"
+  </dest>
+  <voice>
+    *: "Procurar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SEARCH_BY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Search by..."
+  </source>
+  <dest>
+    *: "Procurar por..."
+  </dest>
+  <voice>
+    *: "Procurar por"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECENTLY_ADDED
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recently Added"
+  </source>
+  <dest>
+    *: "Adicionadas Recentemente"
+  </dest>
+  <voice>
+    *: "Adicionadas Recentemente"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_HISTORY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Playback History"
+  </source>
+  <dest>
+    *: "Histórico de Reprodução"
+  </dest>
+  <voice>
+    *: "Histórico de Reprodução"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CUSTOM_MENU
+  desc: Database menu
+  user: core
+  <source>
+    *: "Custom menu"
+  </source>
+  <dest>
+    *: "Menu personalizado"
+  </dest>
+  <voice>
+    *: "Menu personalizado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAME_AS_CURRENT
+  desc: Database menu
+  user: core
+  <source>
+    *: "Same as currently played track"
+  </source>
+  <dest>
+    *: "Igual à faixa em reprodução"
+  </dest>
+  <voice>
+    *: "Igual à faixa em reprodução"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIRECTORY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Directory"
+  </source>
+  <dest>
+    *: "Directoria"
+  </dest>
+  <voice>
+    *: "Directoria"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_YEAR
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums by Year"
+  </source>
+  <dest>
+    *: "Álbuns por Ano"
+  </dest>
+  <voice>
+    *: "Álbuns por Ano"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BETWEEN_YEARS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums between Years"
+  </source>
+  <dest>
+    *: "Álbuns entre Anos"
+  </dest>
+  <voice>
+    *: "Álbuns entre Anos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTISTS_BETWEEN_YEARS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists between Years"
+  </source>
+  <dest>
+    *: "Artistas entre Anos"
+  </dest>
+  <voice>
+    *: "Artistas entre Anos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_MOST_PLAYED
+  desc: Database menu
+  user: core
+  <source>
+    *: "Most played (Plays|Score)"
+  </source>
+  <dest>
+    *: "Mais ouvidas (Vezes|Pontuação)"
+  </dest>
+  <voice>
+    *: "Mais ouvidas por número de reproduções e depois por pontuação"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_RECENTLY_PLAYED_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recently played tracks"
+  </source>
+  <dest>
+    *: "Faixas ouvidas recentemente"
+  </dest>
+  <voice>
+    *: "Faixas ouvidas recentemente"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_NEVER_PLAYED_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Never played tracks"
+  </source>
+  <dest>
+    *: "Faixas nunca ouvidas"
+  </dest>
+  <voice>
+    *: "Faixas nunca ouvidas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FAVOURITE_ARTISTS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Favourite artists"
+  </source>
+  <dest>
+    *: "Artistas favoritos"
+  </dest>
+  <voice>
+    *: "Artistas favoritos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FAVOURITE_ALBUMS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Favourite albums"
+  </source>
+  <dest>
+    *: "Álbuns favoritos"
+  </dest>
+  <voice>
+    *: "Álbuns favoritos"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_RECENT_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recent favourites"
+  </source>
+  <dest>
+    *: "Favoritas recentes"
+  </dest>
+  <voice>
+    *: "Favoritas recentes"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_NEW_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "New favourites"
+  </source>
+  <dest>
+    *: "Novas favoritas"
+  </dest>
+  <voice>
+    *: "Novas favoritas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FORGOTTEN_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "Forgotten favourites"
+  </source>
+  <dest>
+    *: "Favoritas esquecidas"
+  </dest>
+  <voice>
+    *: "Favoritas esquecidas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACKS_BY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks by"
+  </source>
+  <dest>
+    *: "Faixas de"
+  </dest>
+  <voice>
+    *: "Faixas de"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEW_ALBUMART
+  desc: WPS context menu
+  user: core
+  <source>
+    *: "View Album Art"
+  </source>
+  <dest>
+    *: "Ver Capa do Álbum"
+  </dest>
+  <voice>
+    *: "Ver Capa do Álbum"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGNAVI_ALL_TRACKS_SORTED_BY_ALBUM
+  desc: "[By album]" entry in tag browser
+  user: core
+  <source>
+    *: "[By album]"
+  </source>
+  <dest>
+    *: "[Por álbum]"
+  </dest>
+  <voice>
+    *: "Todas as faixas ordenadas por álbum"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HP_LO_SELECT
+  desc: Output Select
+  user: core
+  <source>
+    *: none
+    erosqnative: "Output Select"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "Selecção de Saída"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "Selecção de Saída"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HEADPHONE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    erosqnative: "Headphone"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "Auscultadores"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "Auscultadores"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LINEOUT
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    erosqnative,lineout_poweroff: "Line Out"
+  </source>
+  <dest>
+    *: none
+    erosqnative,lineout_poweroff: "Saída de Linha"
+  </dest>
+  <voice>
+    *: none
+    erosqnative,lineout_poweroff: "Saída de Linha"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FONT_LOAD_ERROR
+  desc: Displayed when font loading fails
+  user: core
+  <source>
+    *: "Unable to load font: (%s)"
+  </source>
+  <dest>
+    *: "Não foi possível carregar a fonte: (%s)"
+  </dest>
+  <voice>
+    *: "Não foi possível carregar a fonte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LOGGING
+  desc: playback logging
+  user: core
+  <source>
+    *: "Logging"
+  </source>
+  <dest>
+    *: "Registo"
+  </dest>
+  <voice>
+    *: "Registo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEWLOG
+  desc: view Log
+  user: core
+  <source>
+    *: "View log"
+  </source>
+  <dest>
+    *: "Ver registo"
+  </dest>
+  <voice>
+    *: "Ver registo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REPLAY_FINISHED_PLAYLIST
+  desc: Resume playback of finished playlist
+  user: core
+  <source>
+    *: "Playlist finished. Play again?"
+  </source>
+  <dest>
+    *: "Playlist terminada. Reproduzir de novo?"
+  </dest>
+  <voice>
+    *: "Playlist terminada. Reproduzir de novo?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SORT_PLAYLISTS
+  desc: playlists sorting setting
+  user: core
+  <source>
+    *: "Sort Playlists"
+  </source>
+  <dest>
+    *: "Ordenar Playlists"
+  </dest>
+  <voice>
+    *: "Ordenar Playlists"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_LED_INDICATORS
+  desc: LED indicators setting
+  user: core
+  <source>
+    *: none
+    general_purpose_led: "Use LED indicators"
+  </source>
+  <dest>
+    *: none
+    general_purpose_led: "Usar indicadores LED"
+  </dest>
+  <voice>
+    *: none
+    general_purpose_led: "Usar indicadores LED"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEEP_DIRECTORY
+  desc: file browser setting
+  user: core
+  <source>
+    *: "Always remember last folder"
+  </source>
+  <dest>
+    *: "Lembrar sempre a última pasta"
+  </dest>
+  <voice>
+    *: "Lembrar sempre a última pasta"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MENU
+  desc: in settings_menu
+  user: core
+  <source>
+    *: "USB"
+  </source>
+  <dest>
+    *: "~USB"
+  </dest>
+  <voice>
+    *: "U S B"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILE_NOT_FOUND
+  desc: When file does not exist
+  user: core
+  <source>
+    *: "File not found"
+  </source>
+  <dest>
+    *: "Ficheiro não encontrado"
+  </dest>
+  <voice>
+    *: "Ficheiro não encontrado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_IN_FILES
+  desc: Reveal item in File Browser
+  user: core
+  <source>
+    *: "Show in Files"
+  </source>
+  <dest>
+    *: "Mostrar em Ficheiros"
+  </dest>
+  <voice>
+    *: "Mostrar em Ficheiros"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANNEL_SWAP
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Swap Left & Right"
+  </source>
+  <dest>
+    *: "Trocar Esquerda e Direita"
+  </dest>
+  <voice>
+    *: "Trocar Esquerda e Direita"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_SET
+  desc: countdown_timer plugin - header shown on the setup screen where the user enters the countdown duration
+  user: core
+  <source>
+    *: "SET TIMER"
+  </source>
+  <dest>
+    *: "DEFINIR TEMPO"
+  </dest>
+  <voice>
+    *: "DEFINIR TEMPO"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_RUNNING
+  desc: countdown_timer plugin - status label shown while the countdown is active
+  user: core
+  <source>
+    *: "RUNNING"
+  </source>
+  <dest>
+    *: "A DECORRER"
+  </dest>
+  <voice>
+    *: "A DECORRER"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_PAUSED
+  desc: countdown_timer plugin - status label shown while the countdown is paused
+  user: core
+  <source>
+    *: "PAUSED"
+  </source>
+  <dest>
+    *: "EM PAUSA"
+  </dest>
+  <voice>
+    *: "EM PAUSA"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_OVERTIME
+  desc: countdown_timer plugin - status label shown when the countdown has passed zero and is counting up
+  user: core
+  <source>
+    *: "OVERTIME"
+  </source>
+  <dest>
+    *: "TEMPO EXCEDIDO"
+  </dest>
+  <voice>
+    *: "TEMPO EXCEDIDO"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_FINISHED
+  desc: countdown_timer plugin - status label shown at the moment the countdown expires
+  user: core
+  <source>
+    *: "FINISHED"
+  </source>
+  <dest>
+    *: "TERMINADO"
+  </dest>
+  <voice>
+    *: "TERMINADO"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_BAND
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter %d"
+  </source>
+  <dest>
+    *: "Filtro %d"
+  </dest>
+  <voice>
+    *: "Filtro"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_FILTER_TYPE
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter Type"
+  </source>
+  <dest>
+    *: "Tipo de Filtro"
+  </dest>
+  <voice>
+    *: "Tipo de Filtro"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPOSITE_VIDEO_OUTPUT
+  desc: Enables composite video framebuffer mirroring on supported targets
+  user: core
+  <source>
+    *: none
+    videoout: "Composite Video Output"
+  </source>
+  <dest>
+    *: none
+    videoout: "Saída de Vídeo Composto"
+  </dest>
+  <voice>
+    *: none
+    videoout: "Saída de Vídeo Composto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+  desc: in settings menu
+  user: core
+  <source>
+    *: none
+    touchscreen: "Touchscreen Flick Shortcuts"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atalhos por Deslize no Ecrã"
+  </dest>
+  <voice>
+    *: none
+    touchscreen: "Atalhos por Deslize no Ecrã"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECORDING_SCREEN
+  desc: in the theme menu: browse recording screen skins
+  user: core
+  <source>
+    *: none
+    recording: "Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording: "Ecrã de Gravação"
+  </dest>
+  <voice>
+    *: none
+    recording: "Ecrã de Gravação"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_WRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording: ""
+  </source>
+  <dest>
+    *: none
+    recording: ""
+  </dest>
+  <voice>
+    *: none
+    recording: "visual do ecrã de gravação"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_RECORDING_SCREEN
+  desc: in the theme menu: browse remote recording screen skins
+  user: core
+  <source>
+    *: none
+    recording_remote: "Remote Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording_remote: "Ecrã de Gravação Remoto"
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "Ecrã de Gravação Remoto"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_RWRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording_remote: ""
+  </source>
+  <dest>
+    *: none
+    recording_remote: ""
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "visual do ecrã de gravação remoto"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_NO_MEMORY
+  desc: database menus do not fit in free memory (low-memory targets, usually while playing)
+  user: core
+  <source>
+    *: "Not enough memory for the database menus. Stop playback and try again."
+    d30,m7,yp3*,yp4: "Not enough memory for the database menus. Try a lighter theme."
+  </source>
+  <dest>
+    *: "Memória insuficiente para os menus da base de dados. Pare a reprodução e tente de novo."
+    d30,m7,yp3*,yp4: "Memória insuficiente para os menus da base de dados. Experimente um tema mais leve."
+  </dest>
+  <voice>
+    *: "Memória insuficiente"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH
+  desc: Bluetooth setting and menu
+  user: core
+  <source>
+    *: none
+    bluetooth,d30,m7,yp4: "Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTOCONNECT
+  desc: Bluetooth: connect to the most recent paired device at power-on
+  user: core
+  <source>
+    *: none
+    bluetooth: "Auto-Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Conexão Automática"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Conexão automática"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCAN
+  desc: Bluetooth menu: search for devices and connect to one
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scan and Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Procurar e Conectar"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Procurar e Conectar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCANNING
+  desc: Bluetooth: title while searching for devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scanning..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "A procurar..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "A procurar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_PAIRED
+  desc: Bluetooth menu: list of paired devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Dispositivos Emparelhados"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Dispositivos Emparelhados"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT
+  desc: Bluetooth: connect to the selected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Conectar"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Conectar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FORGET
+  desc: Bluetooth: remove the selected paired device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Forget"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Esquecer"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Esquecer"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCONNECT
+  desc: Bluetooth menu: disconnect the connected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Disconnect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Desconectar"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Desconectar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTING
+  desc: Bluetooth: splash and status while connecting
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connecting..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "A conectar..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "A conectar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NOT_CONNECTED
+  desc: Bluetooth menu: status line, no device connected
+  user: core
+  <source>
+    *: none
+    bluetooth: "Not Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Não Conectado"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Não Conectado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTED
+  desc: Bluetooth menu: status line, followed by the device name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Conectado"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Conectado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_STREAMING
+  desc: Bluetooth menu: status line, playing to the device; followed by its name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Streaming"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "A Transmitir"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "A Transmitir"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TURNING_ON
+  desc: Bluetooth: splash while the radio starts
+  user: core
+  <source>
+    *: none
+    bluetooth: "Turning on Bluetooth..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "A activar o Bluetooth..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "A activar o Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_UNAVAILABLE
+  desc: Bluetooth: power-on failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Bluetooth not available"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Bluetooth não disponível"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Bluetooth não disponível"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NO_DEVICES
+  desc: Bluetooth: scan found nothing
+  user: core
+  <source>
+    *: none
+    bluetooth: "No devices found"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Nenhum dispositivo encontrado"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Nenhum dispositivo encontrado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT_FAILED
+  desc: Bluetooth: connecting to a device failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Could not connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Não foi possível conectar"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Não foi possível conectar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUDIO_NO_MEMORY
+  desc: the playback buffer does not fit in free memory (low-memory targets, e.g. a theme with large fonts)
+  user: core
+  <source>
+    *: "Not enough memory to play. Try a lighter theme."
+  </source>
+  <dest>
+    *: "Memória insuficiente para reproduzir. Experimente um tema mais leve."
+  </dest>
+  <voice>
+    *: "Memória insuficiente"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_STOP_PLAYBACK
+  desc: database menus do not fit while playing: stop playback to free its buffer?
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Not enough memory for the database while music plays. Stop playback? A lighter theme also helps."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Memória insuficiente para a base de dados durante a reprodução. Parar a reprodução? Um tema mais leve também ajuda."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Parar a reprodução?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_ITEM
+  desc: main menu entry: power the player off
+  user: core
+  <source>
+    *: none
+    m7,yp3,yp3access,yp4: "Shut Down"
+  </source>
+  <dest>
+    *: none
+    m7,yp3,yp3access,yp4: "Desligar"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3,yp3access,yp4: "Desligar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_THEME_LOW_MEMORY
+  desc: after loading a theme: it leaves too little memory for playback or the database
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "This theme leaves little memory: playback or the database may fail. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Este tema deixa pouca memória: a reprodução ou a base de dados podem falhar. Experimente um tema mais leve."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Pouca memória"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KBD_HINT
+  desc: virtual keyboard footer on five-key players: hold Select = done, hold Right = delete, hold Left = cancel
+  user: core
+  <source>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "Hold: Sel=OK R=Del L=Quit"
+  </source>
+  <dest>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "Mant: Sel=OK R=Del L=Sair"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3access,yp4: "Mantenha seleccionar para confirmar, direita para apagar, esquerda para sair"
+    ts17,yp3: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_BATTERY
+  desc: Bluetooth menu: the connected headset's battery level; followed by a percentage
+  user: core
+  <source>
+    *: none
+    bluetooth: "Headset battery"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Bateria dos auriculares"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Bateria dos auriculares"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHARGE_LIMIT
+  desc: in battery settings: charging stops at this battery level
+  user: core
+  <source>
+    *: none
+    charge_limit: "Charge Limit"
+  </source>
+  <dest>
+    *: none
+    charge_limit: "Limite de Carga"
+  </dest>
+  <voice>
+    *: none
+    charge_limit: "Limite de Carga"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TYPE_CODE
+  desc: Bluetooth: pairing a keyboard; %s is the code to type on it
+  user: core
+  <source>
+    *: none
+    bluetooth: "Type %s and Enter on the keyboard"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Escreva %s e prima Enter no teclado"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REC_NO_MEMORY
+  desc: the recording buffer does not fit in free memory (yp3, ts17, ts28: a theme or Bluetooth holds too much)
+  user: core
+  <source>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Not enough memory to record. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Memória insuficiente para gravar. Experimente um tema mais leve."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Memória insuficiente"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITIONS
+  desc: in display settings: how one screen changes to the next
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Screen Transitions"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Transições de Ecrã"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Transições de Ecrã"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_SLIDE
+  desc: screen transitions: the new screen slides over
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Slide"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Deslizar"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Deslizar"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_CUBE
+  desc: screen transitions: the screens turn as a cube's faces
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Cube"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Cubo"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Cubo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_TILES
+  desc: screen transitions: tiles flip over from the touch
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Tiles"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Mosaico"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Mosaico"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_FULL
+  desc: after a database build that had no RAM for every track: tracks kept, tracks found
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Database full: %d of %d tracks"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Base de dados cheia: %d de %d faixas"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Base de dados cheia"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LYRICS
+  desc: in the context menu of Now Playing: opens the Lyrics app with the song's words
+  user: core
+  <source>
+    *: none
+    modern_plugins: "Lyrics"
+  </source>
+  <dest>
+    *: none
+    modern_plugins: "Letras"
+  </dest>
+  <voice>
+    *: none
+    modern_plugins: "Letras"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_DIAG
+  desc: in playback settings: log of formats, errors and stutters for bug reports
+  user: core
+  <source>
+    *: none
+    playback_diag: "Diagnostic Log"
+  </source>
+  <dest>
+    *: none
+    playback_diag: "Relatório de diagnóstico"
+  </dest>
+  <voice>
+    *: none
+    playback_diag: "Relatório de diagnóstico"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_LAYOUT
+  desc: in the system menu: the on-screen keyboard's layout
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Keyboard Layout"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Disposição do teclado"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Disposição do teclado"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_CLASSIC
+  desc: keyboard layout setting: the classic on-screen keyboard (a grid of characters)
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Classic Grid"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Grelha clássica"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Grelha clássica"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_FILE
+  desc: keyboard layout setting: the layout of the .kbd file last opened
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "From File"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Do ficheiro"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Do ficheiro"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CODECS_MISSING
+  desc: playback refused: neither the flash nor the card has this build's codec for the file
+  user: core
+  <source>
+    *: none
+    d30,m7,yp4: "Codecs missing: install Rockbox again"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp4: "Faltam codecs: instale o Rockbox de novo"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp4: "Faltam codecs instale o Rockbox de novo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_MIDDLE_FOR_MENU
+  desc: the image viewer opened for the first time on a touchscreen
+  user: core
+  <source>
+    *: none
+    yp3t28m: "Hold the middle for the menu"
+  </source>
+  <dest>
+    *: none
+    yp3t28m: "Mantenha premido o centro para o menu"
+  </dest>
+  <voice>
+    *: none
+    yp3t28m: "Mantenha premido o centro para o menu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SONG_NOT_OPENED
+  desc: a song isn't played, as too many files are open at the moment; it may play later
+  user: core
+  <source>
+    *: none
+    load_messages: "Can't open this song right now"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Não é possível abrir esta música agora"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Não é possível abrir esta música agora"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OGG_PAGES_TOO_LARGE
+  desc: an Ogg Vorbis or Opus song can't be played: its pages (blocks of the file) need too much memory
+  user: core
+  <source>
+    *: none
+    load_messages: "Ogg pages too large"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Páginas Ogg demasiado grandes"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Páginas Ogg demasiado grandes"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_FOR_USB
+  desc: the USB cable was plugged in, but the open plugin needs all the memory: it has to be left first
+  user: core
+  <source>
+    *: none
+    usb_after_plugin: "Quit this to connect USB"
+  </source>
+  <dest>
+    *: none
+    usb_after_plugin: "Saia daqui para ligar o USB"
+  </dest>
+  <voice>
+    *: none
+    usb_after_plugin: "Saia daqui para ligar o USB"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE
+  desc: Bluetooth menu: let devices that search find the player for a while
+  user: core
+  <source>
+    *: none
+    bt_files: "Make Discoverable"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Tornar visível"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Tornar visível"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE_FOR
+  desc: Bluetooth: the player is discoverable; %d is the time in minutes
+  user: core
+  <source>
+    *: none
+    bt_files: "Discoverable for %d minutes"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Visível durante %d minutos"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_ACCEPT
+  desc: Bluetooth: a file is offered; %s is its name
+  user: core
+  <source>
+    *: none
+    bt_files: "Accept %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Aceitar %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_FROM
+  desc: Bluetooth: a file is offered; %s is the device sending it
+  user: core
+  <source>
+    *: none
+    bt_files: "from %s?"
+  </source>
+  <dest>
+    *: none
+    bt_files: "de %s?"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_RATE
+  desc: Bluetooth: a file arriving or sent; %s is the rate (e.g. 60 KiB), then minutes and seconds left
+  user: core
+  <source>
+    *: none
+    bt_files,bt_send: "%s/s, %d:%02d left"
+  </source>
+  <dest>
+    *: none
+    bt_files,bt_send: "%s/s, faltam %d:%02d"
+  </dest>
+  <voice>
+    *: none
+    bt_files,bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_SAVED
+  desc: Bluetooth: a file arrived; %s is where it was saved
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved to %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Guardado em %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_UNCHECKED
+  desc: Bluetooth: a file arrived from a sender that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Guardado, mas sem verificação de erros"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTO_ACCEPT
+  desc: Bluetooth setting: take files from paired devices without asking
+  user: core
+  <source>
+    *: none
+    bt_files: "Auto-Accept Files from Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Aceitar sempre ficheiros de dispositivos emparelhados"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Aceitar sempre ficheiros de dispositivos emparelhados"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_STOPS
+  desc: Bluetooth file transfer: in the question whether to accept a file, while a song plays
+  user: core
+  <source>
+    *: none
+    bt_files: "Playback will stop."
+  </source>
+  <dest>
+    *: none
+    bt_files: "A reprodução vai parar."
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND
+  desc: Bluetooth: file browser context menu, send the file or folder to a device
+  user: core
+  <source>
+    *: none
+    bt_send: "Send via Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Enviar por Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "Enviar por Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_TO
+  desc: Bluetooth: title of the list of devices to send files to
+  user: core
+  <source>
+    *: none
+    bt_send: "Send to"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Enviar para"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "Enviar para"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_WAITING
+  desc: Bluetooth: a file is sent, the receiver has not taken it yet; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Waiting for %s to accept"
+  </source>
+  <dest>
+    *: none
+    bt_send: "À espera que %s aceite"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DONE
+  desc: Bluetooth: the file was sent; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Enviado para %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_UNCHECKED
+  desc: Bluetooth: files were sent to a device that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Enviado, mas sem verificação de erros"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_FILES_DONE
+  desc: Bluetooth: files were sent; %d is how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%d ficheiros enviados para %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_SOME_DONE
+  desc: Bluetooth: files were sent, others refused; %d are how many, of how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d of %d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%d de %d ficheiros enviados para %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DECLINED
+  desc: Bluetooth: the receiving device refused the file; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Declined by %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Recusado por %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_LOST
+  desc: Bluetooth: the connection to the receiving device was lost
+  user: core
+  <source>
+    *: none
+    bt_send: "Connection lost"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Ligação perdida"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_SERVICE
+  desc: Bluetooth: the device does not take files; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%s does not take files"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%s não aceita ficheiros"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_MEMORY
+  desc: Bluetooth: too little memory to send a file
+  user: core
+  <source>
+    *: none
+    bt_send: "Not enough memory"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Memória insuficiente"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_EMPTY
+  desc: Bluetooth: the folder to send has no files
+  user: core
+  <source>
+    *: none
+    bt_send: "No files to send"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Não há ficheiros para enviar"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_BUSY
+  desc: Bluetooth: files are being sent or received already
+  user: core
+  <source>
+    *: none
+    bt_send: "Bluetooth is busy"
+  </source>
+  <dest>
+    *: none
+    bt_send: "O Bluetooth está ocupado"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_UNPLUG
+  desc: Shut Down was chosen with a charger or the USB cable in: the player can't switch off then
+  user: core
+  <source>
+    *: none
+    shutdown_unplug: "Unplug the cable to shut down"
+  </source>
+  <dest>
+    *: none
+    shutdown_unplug: "Retire o cabo para desligar"
+  </dest>
+  <voice>
+    *: none
+    shutdown_unplug: "Retire o cabo para desligar"
   </voice>
 </phrase>

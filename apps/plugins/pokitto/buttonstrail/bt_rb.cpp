@@ -19,9 +19,9 @@ static const char *const help[] = {
     "A path puzzle: lay a trail over the board by following the rules "
     "of each level.", "",
     "Directions: move.", "",
-    "Select: confirm, choose a level.", "",
-    "Select+Down: leave the puzzle, back.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP("Select", "A") ": confirm, choose a level.", "",
+    PK_HELP("Select+Down", "B") ": leave the puzzle, back.", "",
+    PK_HELP_MENU,
     NULL
 };
 

@@ -53,7 +53,9 @@ int dev_files_open(bool log);
  * U D L R S (ring or pad, centre), V v (volume up, down) and P (power)
  * where the player has them. With a touchscreen, @X:Y touches there and
  * @X:Y>X2:Y2 drags from one to the other over the press (the panel's
- * coordinates, as its driver reads them). A press lasts 150 ms; X+ holds
+ * coordinates, as its driver reads them); where the panel takes two
+ * fingers (TOUCHSCREEN_POINTS), &X3:Y3 after either holds a second one
+ * still there all along (@X:Y&X3:Y3). A press lasts 150 ms; X+ holds
  * 1 s, X++ 2 s and so on, X* 1.2 s, X~ 1/8 s; 200 ms released follow it.
  * A number waits that many ms. */
 void dev_keys(const char *script);
@@ -66,6 +68,10 @@ int dev_held_buttons(void);
 /* The touch a key script holds: true, and where (along a drag, by tick).
  * The target's touchscreen driver reports it as a touch. */
 bool dev_held_touch(int *x, int *y);
+#if defined(TOUCHSCREEN_POINTS) && TOUCHSCREEN_POINTS > 1
+/* The script's second finger ("@X:Y&X2:Y2"), held still beside the first */
+bool dev_held_touch2(int *x, int *y);
+#endif
 #endif
 /* USB may attach (run config usb=; the target's usb_detect()) */
 extern bool dev_usb_enabled;
@@ -133,6 +139,11 @@ struct dev_cmd {
     bool (*fn)(char *arg);
     const char *usage;      /* for `help`; NULL: not listed */
 };
+#ifdef DEV_HELP_NAMES       /* `help` lists names only */
+#define DEV_USAGE(text) ""
+#else
+#define DEV_USAGE(text) text
+#endif
 const struct dev_cmd *dev_target_cmd(size_t i);
 #else
 /* No log, but the arguments still count as used and are type-checked (as

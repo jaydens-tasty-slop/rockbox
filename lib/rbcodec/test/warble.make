@@ -23,6 +23,10 @@ INCLUDES += -I$(ROOTDIR)/lib/rbcodec/test \
 	-I$(ROOTDIR)/firmware/target/hosted \
 	-I$(ROOTDIR)/firmware/target/hosted/sdl
 
+ifeq ($(MODELNAME),yp3)
+include $(FIRMDIR)/common/codepage-xip.make
+endif
+
 .SECONDEXPANSION: # $$(OBJ) is not populated until after this
 
 $(BUILDDIR)/$(BINARY): $(CODECS)

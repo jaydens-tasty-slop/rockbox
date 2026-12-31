@@ -1041,6 +1041,10 @@ enum plugin_status plugin_start(const void* nothing)
             case 3:
                 display_helpfile();
                 break;
+#ifdef HAVE_TOUCH_GESTURES
+            case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the
+                                     * swipe): as Exit */
+#endif
             case 4:
                 menuquit = true;
                 break;

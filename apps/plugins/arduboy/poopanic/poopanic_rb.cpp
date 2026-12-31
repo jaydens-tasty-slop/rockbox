@@ -13,9 +13,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Clean up after the animals before the poop piles up.", "",
     "Directions: move.", "",
-    "Select: start the game / clean up (A).", "",
+    AB_HELP("Select: start the game / clean up (A).", "A: start the game / clean up."), "",
     "Up/Down on the title: choose the level.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

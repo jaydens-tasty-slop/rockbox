@@ -259,6 +259,14 @@ void LCDFN(clear_viewport)(void)
 struct viewport* LCDFN(init_viewport)(struct viewport* vp)
 {
     struct frame_buffer_t *fb_default = &LCDFN(framebuffer_default);
+#if defined(HAVE_PLUGIN_CANVAS) && defined(MAIN_LCD)
+    if (canvas_on)
+    {
+        if (!vp)
+            return &canvas_vp;
+        fb_default = &lcd_framebuffer_canvas;
+    }
+#endif
     if (!vp) /* NULL vp grabs default viewport */
     {
         vp = &default_vp;
@@ -345,6 +353,24 @@ void LCDFN(update_viewport)(void)
     LCDFN(update_viewport_rect)(0, 0, vp->width, vp->height);
 }
 
+#if defined(HAVE_PLUGIN_CANVAS) && defined(MAIN_LCD)
+void lcd_update_vp_rect(const struct viewport *vp, int x, int y,
+                        int width, int height)
+{
+    x += vp->x;
+    y += vp->y;
+    if (vp->buffer == &lcd_framebuffer_canvas)
+    {
+        x += PLUGIN_CANVAS_X;
+        y += PLUGIN_CANVAS_Y;
+    }
+    lcd_update_rect(x, y, width, height);
+}
+#else
+#define lcd_update_vp_rect(vp, x, y, width, height) \
+    LCDFN(update_rect)((vp)->x + (x), (vp)->y + (y), width, height)
+#endif
+
 void LCDFN(update_viewport_rect)(int x, int y, int width, int height)
 {
     struct viewport* vp = LCDFN(current_viewport);
@@ -355,6 +381,7 @@ void LCDFN(update_viewport_rect)(int x, int y, int width, int height)
 #endif
         return;
     }
+#if !defined(HAVE_LCD_PALETTE) || !defined(MAIN_LCD)
     /* handle the case of viewport with differing stride from main screen */
     if (vp->buffer->stride != LCDFN(framebuffer_default.stride))
     {
@@ -365,12 +392,13 @@ void LCDFN(update_viewport_rect)(int x, int y, int width, int height)
              (fb->FBFN(ptr), vp->x, vp->y, fb->stride,
               vp->x + x, vp->y + y, width, height);
 
-        LCDFN(update_rect)(vp->x + x, vp->y + y, width, height);
+        lcd_update_vp_rect(vp, x, y, width, height);
         viewport_set_buffer(vp, fb, 0);
         return;
     }
+#endif
 
-    LCDFN(update_rect)(vp->x + x, vp->y + y, width, height);
+    lcd_update_vp_rect(vp, x, y, width, height);
 }
 
 /* helper to align function signatures between mono_bitmap & alpha_bitmap_part */
@@ -387,6 +415,7 @@ static void LCDFN(putsxyofs)(int x, int y, int ofs, const unsigned char *str)
     ucschar_t *ucs;
     font_text_lock();
     struct viewport *vp = LCDFN(current_viewport);
+    font_fallback_prepare(str, vp->font);
     font_lock(vp->font, true);
     struct font* pf = font_get(vp->font);
 
@@ -524,6 +553,7 @@ static void LCDFN(putsxyofs)(int x, int y, int ofs, const unsigned char *str)
         }
     }
     font_lock(vp->font, false);
+    font_fallback_close();
     font_text_unlock();
 }
 #else /* BOOTLOADER */
@@ -874,7 +904,9 @@ void LCDFN(drawpixel)(int x, int y)
     struct viewport *vp = LCDFN(current_viewport);
     if (clip_viewport_pixel(vp, &x, &y))
     {
-#if LCDM(DEPTH) >= 8
+#if defined(HAVE_LCD_PALETTE) && defined(MAIN_LCD)
+        plot_pixel(x, y);
+#elif LCDM(DEPTH) >= 8
         LCDFN(fastpixelfunc_type) *pfunc = LCDFN(fastpixelfuncs)[vp->drawmode];
         void *(*fbaddr)(int x, int y) = vp->buffer->get_address_fn;
         pfunc(fbaddr(x, y));
@@ -959,7 +991,9 @@ void LCDFN(drawline)(int x1, int y1, int x2, int y2)
     x = x1;
     y = y1;
 
-#if LCDM(DEPTH) >= 8
+#if defined(HAVE_LCD_PALETTE) && defined(MAIN_LCD)
+    /* plot_pixel() */
+#elif LCDM(DEPTH) >= 8
     LCDFN(fastpixelfunc_type) *pfunc = LCDFN(fastpixelfuncs)[vp->drawmode];
     void *(*fbaddr)(int x, int y) = vp->buffer->get_address_fn;
 #else
@@ -970,7 +1004,9 @@ void LCDFN(drawline)(int x1, int y1, int x2, int y2)
     {
         if (x >= 0 && y >= 0 && x < vp->width && y < vp->height)
         {
-#if LCDM(DEPTH) >= 8
+#if defined(HAVE_LCD_PALETTE) && defined(MAIN_LCD)
+            plot_pixel(x + vp->x, y + vp->y);
+#elif LCDM(DEPTH) >= 8
             pfunc(fbaddr(x + vp->x, y + vp->y));
 #else
             pfunc(x + vp->x, y + vp->y);

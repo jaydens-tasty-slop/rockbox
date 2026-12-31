@@ -81,10 +81,10 @@ struct track {
     char lang[4];
     char name[TRACK_NAME_LEN];
     union {
-        struct vformat v;
-        struct aformat a;
-        enum scodec s;
-    } u;
+        struct vformat video;
+        struct aformat audio;
+        enum scodec text;
+    };
 };
 
 struct packet {
@@ -190,6 +190,20 @@ struct mp4_cursor {
     uint32_t stss;              /* next sync sample entry */
 };
 
+struct mpg_info {
+    uint32_t first_pts;         /* the file's start, 45 kHz */
+    /* video by itself: its first group of pictures and that one's time
+       code; 0 if the time codes don't run */
+    uint32_t first_group, first_picture;
+};
+
+struct mpg_cursor {
+    uint32_t pos;               /* next packet */
+    uint32_t cur;               /* the current one */
+    uint32_t ms;                /* the last time seen (video by itself: the
+                                   next packet's) */
+};
+
 struct stream {
     int fd;
     int track;                  /* index in movie.tracks, -1 if none */
@@ -204,7 +218,8 @@ struct stream {
         struct avi_cursor avi;
         struct mkv_cursor mkv;
         struct mp4_cursor mp4;
-    } c;
+        struct mpg_cursor mpg;
+    };
 };
 
 #define VEXTRA_MAX  160
@@ -230,7 +245,8 @@ struct movie {
         struct avi_info avi;
         struct mkv_info mkv;
         struct mp4_info mp4;
-    } c;
+        struct mpg_info mpg;
+    };
 };
 
 /* Errors of open() (demux_strerror() names them) */
@@ -244,33 +260,36 @@ enum {
 };
 
 struct demux_ops {
-    int (*open)(struct movie *m, int fd);
-    void (*stream_init)(struct movie *m, struct stream *s);
+    int (*open)(struct movie *movie, int fd);
+    void (*stream_init)(struct movie *movie, struct stream *stream);
     /* To the next packet: its data is then read with demux_read() */
-    bool (*next)(struct movie *m, struct stream *s, struct packet *p);
-    /* Put v on the last keyframe at or before ms and the other streams
+    bool (*next)(struct movie *movie, struct stream *stream,
+                 struct packet *packet);
+    /* Put video on the last keyframe at or before ms and the other streams
      * (NULL if unused) on their packets around it; *at = its time */
-    bool (*seek)(struct movie *m, struct stream *v, struct stream *a,
-                 struct stream *t, uint32_t ms, uint32_t *at);
-    /* Where s reads in the file */
-    uint32_t (*tell)(const struct stream *s);
+    bool (*seek)(struct movie *movie, struct stream *video,
+                 struct stream *audio, struct stream *text, uint32_t ms,
+                 uint32_t *at);
+    /* Where stream reads in the file */
+    uint32_t (*tell)(const struct stream *stream);
 };
 
-extern const struct demux_ops avi_ops, mkv_ops, mp4_ops;
+extern const struct demux_ops avi_ops, mkv_ops, mp4_ops, mpg_ops, mpv_ops;
 
 /* Find the container and open it */
-int demux_open(struct movie *m, int fd);
+int demux_open(struct movie *movie, int fd);
 const char *demux_strerror(int err);
 /* A stream on track (-1: none) reading with fd */
-void demux_stream_init(struct movie *m, struct stream *s, int fd, int track);
-int32_t demux_read(struct stream *s, void *buf, uint32_t len);
+void demux_stream_init(struct movie *movie, struct stream *stream, int fd,
+                       int track);
+int32_t demux_read(struct stream *stream, void *buf, uint32_t len);
 /* Skip the rest of the current packet */
-void demux_skip(struct stream *s);
+void demux_skip(struct stream *stream);
 
 /* Helpers for the containers */
 bool demux_read_at(int fd, uint32_t pos, void *buf, uint32_t len);
-/* n (up to 512) bytes at pos, NULL past the end; moves fd's position */
-const uint8_t *demux_peek(int fd, uint32_t pos, uint32_t n);
+/* len (up to 512) bytes at pos, NULL past the end; moves fd's position */
+const uint8_t *demux_peek(int fd, uint32_t pos, uint32_t len);
 static inline uint32_t demux_rd32le(const uint8_t *p)
 {
     return p[0] | (p[1] << 8) | (p[2] << 16) | ((uint32_t)p[3] << 24);
@@ -288,11 +307,11 @@ static inline uint16_t demux_rd16be(const uint8_t *p)
     return (p[0] << 8) | p[1];
 }
 /* A WAVEFORMATEX (as AVI and Matroska's A_MS/ACM hold it) */
-bool demux_parse_wave(struct track *t, const uint8_t *wf, uint32_t size);
+bool demux_parse_wave(struct track *track, const uint8_t *wave, uint32_t size);
 /* A BITMAPINFOHEADER (AVI, Matroska's V_MS/VFW/FOURCC) */
-bool demux_parse_bitmap(struct track *t, const uint8_t *bi, uint32_t size,
-                        uint32_t handler);
+bool demux_parse_bitmap(struct track *track, const uint8_t *bitmap,
+                        uint32_t size, uint32_t handler);
 /* The track's language and name, for menus */
-void demux_track_label(const struct track *t, char *buf, size_t size);
+void demux_track_label(const struct track *track, char *buf, size_t size);
 
 #endif /* DEMUX_H */

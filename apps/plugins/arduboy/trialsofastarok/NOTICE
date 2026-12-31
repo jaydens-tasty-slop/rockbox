@@ -1,0 +1,9 @@
+The licence beside this note (LICENSE.txt) is as published at
+https://github.com/Press-Play-On-Tape/TrialsOfAstarok
+with the copyright holder's name left blank.
+
+The holder is not named there. The README names the authors, Press Play on
+Tape (Vampirics and Filmote).
+Its particle effect is after New Blocks on the Kid by Kevin Bates
+(src/entities/Particle.h),
+which is under the GPL 3.0 (LICENSE.GPL-3.0.txt).

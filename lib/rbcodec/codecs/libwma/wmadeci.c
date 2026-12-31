@@ -860,8 +860,8 @@ int wma_decode_init(WMADecodeContext* s, asf_waveformatex_t *wfx)
     s->last_superframe_len = 0;
     s->last_bitoffset = 0;
 
-#ifdef WMA_HEAP_BUFFERS
-    /* frame_out was init_vlc_sparse()'s scratch */
+#if defined(WMA_HEAP_BUFFERS) || defined(WMA_CLEAR_FRAME_OUT)
+    /* frame_out has the song before, or was init_vlc_sparse()'s scratch */
     memset(s->frame_out, 0, sizeof(*s->frame_out));
 #endif
     return 0;

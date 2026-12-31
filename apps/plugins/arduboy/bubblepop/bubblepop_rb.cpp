@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A bubble shooter: aim and fire bubbles to pop groups of three or "
     "more of the same colour.", "",
     "Directions: move / aim.", "",
-    "Select: shoot (B); confirms in menus.", "",
-    "Select + Down: pause (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: shoot (B); confirms in menus.", "B: shoot; confirms in menus."), "",
+    AB_HELP("Select + Down: pause (A).", "A: pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

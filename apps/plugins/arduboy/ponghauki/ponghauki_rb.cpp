@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A two-piece Chinese board game: take turns moving a piece to the "
     "empty point; whoever is blocked loses.", "",
     "Directions: choose a piece or a point.", "",
-    "Select: confirm (A).", "",
-    "Select + Down: help (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: confirm (A).", "A: confirm."), "",
+    AB_HELP("Select + Down: help (B).", "B: help."), "",
+    AB_HELP_MENU,
     NULL
 };
 

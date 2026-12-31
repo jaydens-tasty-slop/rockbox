@@ -184,12 +184,14 @@ static const ogg_uint32_t crc_lookup[256] ICONST_ATTR = {
 
 /* init the encode/decode logical stream state */
 
+#define STREAM_BODY (8*1024)    /* TREMOR_LOWMEM: a stream's buffer at first */
+
 int ogg_stream_init(ogg_stream_state *os,int serialno){
   if(os){
     memset(os,0,sizeof(*os));
 #ifdef TREMOR_LOWMEM
     /* oggenc pages are ~4 KB; both grow on demand */
-    os->body_storage=8*1024;
+    os->body_storage=STREAM_BODY;
     os->lacing_storage=256;
 #else
     os->body_storage=16*1024;
@@ -244,6 +246,28 @@ int ogg_stream_destroy(ogg_stream_state *os){
 int _os_body_expand(ogg_stream_state *os,int needed){
   if(os->body_storage<=os->body_fill+needed){
     void *ret;
+#ifdef TREMOR_LOWMEM
+    /* What there is and the page, not the whole old size and the page: with
+       pages of 1 s, as ffmpeg makes them, that took 8 KB more, and the sync
+       buffer found no room to grow */
+    long newsize=os->body_fill+needed+1024;
+
+    if(!os->body_fill){
+      /* nothing to keep: the old one's place can be part of the new one's */
+      _ogg_free(os->body_data);
+      os->body_data=NULL;
+      os->body_storage=0;
+      ret=_ogg_malloc(newsize*sizeof(*os->body_data));
+    }else
+      ret=_ogg_realloc(os->body_data,newsize*sizeof(*os->body_data));
+    if(!ret){
+      ogg_stream_clear(os);
+      return -1;
+    }
+    os->body_storage=newsize;
+    os->body_data=ret;
+    return 0;
+#endif
     ret=_ogg_realloc(os->body_data,(os->body_storage+needed+1024)*
                      sizeof(*os->body_data));
     if(!ret){
@@ -639,6 +663,97 @@ char *ogg_sync_buffer(ogg_sync_state *oy, long size){
   return((char *)oy->data+oy->fill);
 }
 
+#ifdef TREMOR_ONE_PAGE
+/* A page of a second, as ffmpeg makes them, is 17 KB at 128 kbit/s: too much
+   to have twice, in the sync and in the stream buffer, each growing a little
+   with every larger page. So the two buffers change places:
+   ogg_stream_pagein_sync() leaves the page where it is and makes its buffer
+   the stream's, and ogg_sync_buffer_stream() takes the larger one back for
+   the next page, for which the stream has given out nearly all it had. */
+
+/* As ogg_sync_buffer(), for a sync state whose pages go into OS */
+char *ogg_sync_buffer_stream(ogg_sync_state *oy, ogg_stream_state *os,
+                             long size){
+  long left=os->body_fill-os->body_returned;
+  long want;
+  unsigned char *data;
+  long storage;
+
+  if(ogg_sync_check(oy) || !oy->data || !os->body_data)
+    return ogg_sync_buffer(oy,size);
+
+  if(oy->returned){
+    oy->fill-=oy->returned;
+    if(oy->fill>0)
+      memmove(oy->data,oy->data+oy->returned,oy->fill);
+    oy->returned=0;
+  }
+
+  /* once the page's size is known, all of it, and what the last read may
+     fetch of the page behind it */
+  want=oy->fill+size;
+  if(oy->headerbytes+oy->bodybytes+size>want)
+    want=oy->headerbytes+oy->bodybytes+size;
+  if(want<=oy->storage)
+    return((char *)oy->data+oy->fill);
+  if(left+oy->fill>os->body_storage)
+    return ogg_sync_buffer(oy,size);
+
+  /* both contents into the stream's buffer, the sync state's behind */
+  if(os->body_returned)
+    memmove(os->body_data,os->body_data+os->body_returned,left);
+  os->body_fill=left;
+  os->body_returned=0;
+  memcpy(os->body_data+left,oy->data,oy->fill);
+
+  if(want<=os->body_storage && left<=oy->storage){
+    data=os->body_data;
+    storage=os->body_storage;
+    memcpy(oy->data,data,left);
+    memmove(data,data+left,oy->fill);
+    os->body_data=oy->data;
+    os->body_storage=oy->storage;
+    oy->data=data;
+    oy->storage=storage;
+    return((char *)oy->data+oy->fill);
+  }
+
+  /* Neither is large enough: the larger one goes before the new one comes,
+     as there may be no room for both */
+  if(oy->storage<os->body_storage && left+oy->fill<=oy->storage){
+    memcpy(oy->data,os->body_data,left+oy->fill);
+    data=os->body_data;
+    os->body_data=oy->data;
+    os->body_storage=oy->storage;
+  }else
+    data=oy->data;
+  oy->data=NULL;
+  oy->storage=0;
+  _ogg_free(data);
+  if(os->body_storage>2*STREAM_BODY && left+oy->fill<=STREAM_BODY){
+    os->body_data=_ogg_realloc(os->body_data,STREAM_BODY);
+    os->body_storage=STREAM_BODY;
+  }
+  /* For large pages with room for larger ones, if there is: the hole a buffer
+     leaves is too small for the next one, a little larger each time */
+  if(want>2*STREAM_BODY){
+    oy->storage=want+want/4;
+    oy->data=ogg_malloc_try(oy->storage);
+  }
+  if(!oy->data){
+    oy->storage=0;
+    oy->data=_ogg_malloc(want);
+    if(!oy->data){
+      ogg_sync_clear(oy);
+      return NULL;
+    }
+    oy->storage=want;
+  }
+  memcpy(oy->data,os->body_data+left,oy->fill);
+  return((char *)oy->data+oy->fill);
+}
+#endif
+
 int ogg_sync_wrote(ogg_sync_state *oy, long bytes){
   if(ogg_sync_check(oy))return -1;
   if(oy->fill+bytes>oy->storage)return -1;
@@ -788,7 +903,15 @@ int ogg_sync_pageout(ogg_sync_state *oy, ogg_page *og){
 /* add the incoming page to the stream state; we decompose the page
    into packet segments here as well. */
 
+#ifdef TREMOR_ONE_PAGE
+/* OY: the page is still in it, and its buffer may become the stream's */
+static int _pagein(ogg_stream_state *os, ogg_page *og, bool copy_body,
+                   ogg_sync_state *oy){
+  long           left;
+  bool           take=false;
+#else
 int ogg_stream_pagein(ogg_stream_state *os, ogg_page *og, bool copy_body){
+#endif
   unsigned char *header=og->header;
   unsigned char *body=og->body;
   long           bodysize=og->body_len;
@@ -872,6 +995,16 @@ int ogg_stream_pagein(ogg_stream_state *os, ogg_page *og, bool copy_body){
     }
   }
   
+#ifdef TREMOR_ONE_PAGE
+  left=os->body_fill;
+  if(oy && bodysize)
+    /* room for what is left before the body, and for what follows the page
+       in the stream's buffer */
+    take=left<=body-oy->data && oy->fill-oy->returned<=os->body_storage;
+  if(take)
+    copy_body=false;
+#endif
+
   if(bodysize){
     if(copy_body){
       if(_os_body_expand(os,bodysize)) return -1;
@@ -915,8 +1048,40 @@ int ogg_stream_pagein(ogg_stream_state *os, ogg_page *og, bool copy_body){
 
   os->pageno=pageno+1;
 
+#ifdef TREMOR_ONE_PAGE
+  if(take){
+    /* last, as it writes over the page's header */
+    unsigned char *data=os->body_data;
+    long storage=os->body_storage;
+    long start=body-oy->data-left;
+
+    memcpy(oy->data+start,data,left);
+    oy->fill-=oy->returned;
+    memcpy(data,oy->data+oy->returned,oy->fill);
+    oy->returned=0;
+    os->body_data=oy->data;
+    os->body_storage=oy->storage;
+    os->body_returned=start;
+    os->body_fill+=start;
+    oy->data=data;
+    oy->storage=storage;
+  }
+#endif
+
   return(0);
 }
+
+#ifdef TREMOR_ONE_PAGE
+int ogg_stream_pagein(ogg_stream_state *os, ogg_page *og, bool copy_body){
+  return _pagein(os,og,copy_body,NULL);
+}
+
+/* OG: the page OY returned last; it is no longer valid after this */
+int ogg_stream_pagein_sync(ogg_stream_state *os, ogg_page *og,
+                           ogg_sync_state *oy){
+  return _pagein(os,og,true,oy);
+}
+#endif
 
 /* clear things to an initial state.  Good to call, eg, before seeking */
 int ogg_sync_reset(ogg_sync_state *oy){

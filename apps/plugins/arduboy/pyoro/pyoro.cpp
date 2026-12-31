@@ -308,7 +308,7 @@ void gameLoop()
         angels[j].step = 1;
         angels[j].replaces = angelSchedule[0] - 1;
 
-        for (int l = 0; l < 8; l++)
+        for (int l = 1; l < 8; l++)
              angelSchedule[l-1] = angelSchedule[l]; // shift array indexes to the left once
 
         angelSchedule[7] = 0;

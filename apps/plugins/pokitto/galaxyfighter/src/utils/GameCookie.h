@@ -64,7 +64,7 @@ class GameCookie : public Pokitto::Cookie {
 
 			if (index != NO_SCORE) {
 
-			    for (int32_t x = 3; x >= index; x--) {
+			    for (int32_t x = 3; x >= (int32_t)index; x--) {
 			        
 			        this->score[x + 1] = this->score[x];
 			        this->initials[x + 1][0] = this->initials[x][0];

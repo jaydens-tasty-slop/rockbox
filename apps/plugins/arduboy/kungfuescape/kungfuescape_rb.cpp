@@ -3,6 +3,7 @@
  * kick and punch. SELECT tapped = B, SELECT held = A; with Down the same
  * (Down stays pressed). */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 static const struct ab_rule keys[] = {
     {AB_P_SELECT | AB_P_DOWN | AB_P_LONG, AB_B_A | AB_B_DOWN},
@@ -20,10 +21,12 @@ static const char *const help[] = {
     "Fight your way through the stick figure gang to the exit.", "",
     "Left/Right: run.", "",
     "Down: crouch.", "",
-    "Tap Select: punch.", "",
-    "Hold Select for 0.4 s: kick (a flying kick while running).", "",
-    "Select + Down: crouching punch; hold it for a crouching kick.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Tap Select: punch.", "B: punch."), "",
+    AB_HELP("Hold Select for 0.4 s: kick (a flying kick while running).",
+            "A: kick (a flying kick while running)."), "",
+    AB_HELP(AB_KEYS_TEXT("Select + Down: ", "Down + Back: "), "B + Down: ")
+    "crouching punch; hold it for a crouching kick.", "",
+    AB_HELP_MENU,
     NULL
 };
 
@@ -39,5 +42,6 @@ static const char *const credits[] = {
 extern "C" const struct ab_game ab_game = {
     "kungfuescape", "Kung Fu Escape", help, credits, keys,
     AB_P_SELECT | AB_P_UP, 500, 400, 120, 0, NULL, 0,
-    "Tap Sel=punch Hold=kick|Sel+Down=crouch Sel+Up=menu"
+    AB_KEYS_TEXT("Tap Sel=punch Hold=kick|Sel+Down=crouch Sel+Up=menu",
+                 "Back=punch Menu=kick|Down+Back=crouch|Hold Center=menu")
 };

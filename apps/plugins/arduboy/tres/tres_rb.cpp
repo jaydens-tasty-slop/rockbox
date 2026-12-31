@@ -15,8 +15,8 @@ static const char *const help[] = {
     "A Threes! style sliding number puzzle: merge 1s and 2s into 3s and "
     "bigger.", "",
     "Directions: slide the tiles.", "",
-    "Select: confirm / pause (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: confirm / pause (B).", "B: confirm / pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

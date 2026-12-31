@@ -16,6 +16,11 @@ extern const uint8_t lcd_panel_init[];
 extern const unsigned long lcd_panel_refresh_us;
 #endif
 
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+/* Commands as lcd_panel_init's, for lcd_vscroll_set_way() */
+extern const uint8_t lcd_panel_normal[], lcd_panel_fast[];
+#endif
+
 #ifdef HAVE_DEVLOG
 /* Dev builds: one command and its parameters to the panel, between frames
  * (dev shell `panel`: frame-rate experiments). Returns the refresh after

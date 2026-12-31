@@ -25,6 +25,19 @@
 
 /* {Action Code,    Button code,    Prereq button code } */
 
+#if defined(YP3_VARIANT_T28M) || defined(D30_SL6806)
+/* The T28M's and the D30's one Power key sends BUTTON_BACK (button-target.h):
+ * its tap is the TS28's Power, keylock with the screen out, in place of each
+ * context's Back (last in the table: of two exact matches the last wins,
+ * action.c); held it stays Home, then power-off. Back is the swipe in from the
+ * left (in vanilla the list title's tap); plugins that read buttons keep Power
+ * as their Back. */
+#define POWER_TAP \
+    {ACTION_STD_KEYLOCK,        BUTTON_BACK|BUTTON_REL,             BUTTON_BACK},
+#else
+#define POWER_TAP
+#endif
+
 static const struct button_mapping button_context_standard[] = {
     {ACTION_STD_PREV,           BUTTON_VOL_UP,                      BUTTON_NONE},
     {ACTION_STD_PREVREPEAT,     BUTTON_VOL_UP|BUTTON_REPEAT,        BUTTON_NONE},
@@ -36,6 +49,7 @@ static const struct button_mapping button_context_standard[] = {
     {ACTION_STD_CONTEXT,        BUTTON_MENU|BUTTON_REL,             BUTTON_MENU},
     {ACTION_STD_QUICKSCREEN,    BUTTON_MENU|BUTTON_REPEAT,          BUTTON_MENU},
     {ACTION_STD_KEYLOCK,        BUTTON_POWER|BUTTON_REL,            BUTTON_POWER},
+    POWER_TAP
     LAST_ITEM_IN_LIST
 }; /* button_context_standard */
 
@@ -51,6 +65,7 @@ static const struct button_mapping button_context_wps[] = {
     {ACTION_WPS_CONTEXT,        BUTTON_MENU|BUTTON_REL,             BUTTON_MENU},
     {ACTION_WPS_QUICKSCREEN,    BUTTON_MENU|BUTTON_REPEAT,          BUTTON_MENU},
     {ACTION_STD_KEYLOCK,        BUTTON_POWER|BUTTON_REL,            BUTTON_POWER},
+    POWER_TAP
     LAST_ITEM_IN_LIST
 }; /* button_context_wps */
 
@@ -66,6 +81,7 @@ static const struct button_mapping button_context_tree[] = {
 static const struct button_mapping button_context_yesno[] = {
     {ACTION_YESNO_ACCEPT,       BUTTON_PLAY|BUTTON_REL,             BUTTON_PLAY},
     {ACTION_STD_CANCEL,         BUTTON_BACK|BUTTON_REL,             BUTTON_BACK},
+    POWER_TAP
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 }; /* button_context_yesno */
 
@@ -82,6 +98,7 @@ static const struct button_mapping button_context_radio[] = {
     {ACTION_FM_EXIT,            BUTTON_BACK|BUTTON_REL,             BUTTON_BACK},
     {ACTION_FM_EXIT,            BUTTON_BACK|BUTTON_REPEAT,          BUTTON_BACK},  /* the main menu */
     {ACTION_STD_KEYLOCK,        BUTTON_POWER|BUTTON_REL,            BUTTON_POWER},
+    POWER_TAP
     LAST_ITEM_IN_LIST
 }; /* button_context_radio */
 #endif
@@ -99,6 +116,7 @@ static const struct button_mapping button_context_recscreen[] = {
     {ACTION_STD_CANCEL,         BUTTON_BACK|BUTTON_REL,             BUTTON_BACK},
     {ACTION_STD_CANCEL,         BUTTON_BACK|BUTTON_REPEAT,          BUTTON_BACK},  /* the main menu */
     {ACTION_STD_KEYLOCK,        BUTTON_POWER|BUTTON_REL,            BUTTON_POWER},
+    POWER_TAP
     LAST_ITEM_IN_LIST
 }; /* button_context_recscreen */
 #endif
@@ -120,6 +138,7 @@ static const struct button_mapping button_context_keyboard[] = {
     {ACTION_KBD_ABORT,          BUTTON_BACK|BUTTON_REPEAT,          BUTTON_BACK},
 #endif
     {ACTION_STD_KEYLOCK,        BUTTON_POWER|BUTTON_REL,            BUTTON_POWER},
+    POWER_TAP
     LAST_ITEM_IN_LIST
 }; /* button_context_keyboard */
 
@@ -130,6 +149,15 @@ static const struct button_mapping button_context_settings[] = {
     {ACTION_SETTINGS_DECREPEAT, BUTTON_VOL_DOWN|BUTTON_REPEAT,      BUTTON_NONE},
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 }; /* button_context_settings */
+
+#ifdef HAVE_CONTEXT_JOB
+/* While a job shows its progress there is no list to swipe back from, and
+ * Power's tap stops it ("POWER to abort") */
+static const struct button_mapping button_context_job[] = {
+    {ACTION_STD_CANCEL,         BUTTON_BACK|BUTTON_REL,             BUTTON_BACK},
+    LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
+}; /* button_context_job */
+#endif
 
 const struct button_mapping* target_get_context_mapping(int context)
 {
@@ -156,6 +184,10 @@ const struct button_mapping* target_get_context_mapping(int context)
             return button_context_settings;
         case CONTEXT_KEYBOARD:
             return button_context_keyboard;
+#ifdef HAVE_CONTEXT_JOB
+        case CONTEXT_JOB:
+            return button_context_job;
+#endif
 #if CONFIG_TUNER
         case CONTEXT_FM:
             return button_context_radio;
@@ -174,15 +206,12 @@ const char *key_text(enum key_text what)
 #ifdef HAVE_TOUCH_GESTURES
     case KEY_TEXT_HOME:
         return "a swipe up from the bottom";
-    case KEY_TEXT_WELCOME:
-        return "Home: swipe up from the bottom.\n"
-               "Back: swipe in from the left edge.\n"
-               "Now Playing: pull down from top.";
+#elif defined(YP3_VARIANT_T28M) || defined(D30_SL6806)
+    case KEY_TEXT_HOME:     /* ACTION_STD_MENU: Back held, on its Power key */
+        return "holding Power";
 #else
     case KEY_TEXT_HOME:     /* ACTION_STD_MENU: Back held */
         return "holding Back";
-    case KEY_TEXT_WELCOME:
-        return "Home: hold Back.";
 #endif
     case KEY_TEXT_MENU:     /* no stand-in */
         break;

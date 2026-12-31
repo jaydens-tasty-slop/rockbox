@@ -245,7 +245,7 @@
   <source>
     *: "PLAY = Yes"
     cowond2*: "MENU, or top-right = Yes"
-    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Yes"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4,m7: "SELECT = Yes"
     iriverh100,iriverh120,iriverh300: "NAVI = Yes"
     mrobe500: "PLAY, POWER, or top-right = Yes"
     vibe500: "OK = Yes"
@@ -253,7 +253,7 @@
   <dest>
     *: "PLAY = Yes"
     cowond2*: "MENU, or top-right = Yes"
-    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Yes"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4,m7: "SELECT = Yes"
     iriverh100,iriverh120,iriverh300: "NAVI = Yes"
     mrobe500: "PLAY, POWER, or top-right = Yes"
     vibe500: "OK = Yes"
@@ -1960,14 +1960,18 @@
   user: core
   <source>
     *: "Building database... %d found (OFF to return)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Building database... %d found (LEFT to return)"
+    d30,yp3t28m: "Building database... %d found (POWER to return)"
+    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*,yp3,yp3access,ts17,yp4,m7: "Building database... %d found (LEFT to return)"
+    ts28: "Building database... %d found (BACK to return)"
     gogearsa9200: "Building database... %d found (REW to return)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Building database... %d found (PREV to return)"
     iriverh100,iriverh120,iriverh300: "Building database... %d found (STOP to return)"
   </source>
   <dest>
     *: "Building database... %d found (OFF to return)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Building database... %d found (LEFT to return)"
+    d30,yp3t28m: "Building database... %d found (POWER to return)"
+    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*,yp3,yp3access,ts17,yp4,m7: "Building database... %d found (LEFT to return)"
+    ts28: "Building database... %d found (BACK to return)"
     gogearsa9200: "Building database... %d found (REW to return)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Building database... %d found (PREV to return)"
     iriverh100,iriverh120,iriverh300: "Building database... %d found (STOP to return)"
@@ -3484,22 +3488,24 @@
   <source>
     *: none
     rtc: "ON = Set"
-    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*: "PLAY = Set"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Set"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*,ts17,ts28: "PLAY = Set"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4,m7: "SELECT = Set"
     iriverh100,iriverh120,iriverh300: "NAVI = Set"
     mpiohd300: "ENTER = Set"
     mrobe500: "HEART = Set"
     vibe500: "OK = Set"
+    yp3t28m,d30: "[Set]"
   </source>
   <dest>
     *: none
     rtc: "ON = Set"
-    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*: "PLAY = Set"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Set"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*,ts17,ts28: "PLAY = Set"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4,m7: "SELECT = Set"
     iriverh100,iriverh120,iriverh300: "NAVI = Set"
     mpiohd300: "ENTER = Set"
     mrobe500: "HEART = Set"
     vibe500: "OK = Set"
+    yp3t28m,d30: "[Set]"
   </dest>
   <voice>
     *: none
@@ -3512,8 +3518,8 @@
   <source>
     *: none
     rtc: "OFF = Revert"
-    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*: "BACK = Revert"
-    gigabeatfx,mrobe500: "POWER = Revert"
+    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*,yp4,m7,ts28: "BACK = Revert"
+    gigabeatfx,mrobe500,ts17: "POWER = Revert"
     gogearsa9200: "LEFT = Revert"
     iaudiom5,iaudiox5: "RECORD = Revert"
     ipod*,mpiohd300,sansac200*: "MENU = Revert"
@@ -3522,12 +3528,14 @@
     mrobe100: "DISPLAY = Revert"
     samsungyh*: "REW = Revert"
     vibe500: "CANCEL = Revert"
+    yp3,yp3access: "Long LEFT = Revert"
+    yp3t28m,d30: "[Revert]"
   </source>
   <dest>
     *: none
     rtc: "OFF = Revert"
-    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*: "BACK = Revert"
-    gigabeatfx,mrobe500: "POWER = Revert"
+    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*,yp4,m7,ts28: "BACK = Revert"
+    gigabeatfx,mrobe500,ts17: "POWER = Revert"
     gogearsa9200: "LEFT = Revert"
     iaudiom5,iaudiox5: "RECORD = Revert"
     ipod*,mpiohd300,sansac200*: "MENU = Revert"
@@ -3536,6 +3544,8 @@
     mrobe100: "DISPLAY = Revert"
     samsungyh*: "REW = Revert"
     vibe500: "CANCEL = Revert"
+    yp3,yp3access: "Long LEFT = Revert"
+    yp3t28m,d30: "[Revert]"
   </dest>
   <voice>
     *: none
@@ -7052,19 +7062,21 @@
   user: core
   <source>
     *: none
-    iaudiom5,iaudiox5: "The disk is full. Press POWER to continue."
+    iaudiom5,iaudiox5,d30,yp3t28m: "The disk is full. Press POWER to continue."
     iriverh100,iriverh120,iriverh300: "The disk is full. Press STOP to continue."
     recording: "The disk is full. Press OFF to continue."
-    samsungyh*: "Disk full. Press LEFT to continue."
+    samsungyh*,yp3,yp3access,ts17,yp4,m7: "Disk full. Press LEFT to continue."
     sansac200*,sansae200*,vibe500: "The disk is full. Press PREV to continue."
+    ts28: "The disk is full. Press BACK to continue."
   </source>
   <dest>
     *: none
-    iaudiom5,iaudiox5: "The disk is full. Press POWER to continue."
+    iaudiom5,iaudiox5,d30,yp3t28m: "The disk is full. Press POWER to continue."
     iriverh100,iriverh120,iriverh300: "The disk is full. Press STOP to continue."
     recording: "The disk is full. Press OFF to continue."
-    samsungyh*: "Disk full. Press LEFT to continue."
+    samsungyh*,yp3,yp3access,ts17,yp4,m7: "Disk full. Press LEFT to continue."
     sansac200*,sansae200*,vibe500: "The disk is full. Press PREV to continue."
+    ts28: "The disk is full. Press BACK to continue."
   </dest>
   <voice>
     *: none
@@ -7105,21 +7117,23 @@
   user: core
   <source>
     *: "OFF to abort"
-    gigabeatfx: "POWER to abort"
-    gigabeats,sansafuzeplus: "BACK to abort"
+    d30,gigabeatfx,yp3t28m: "POWER to abort"
+    gigabeats,sansafuzeplus,ts28: "BACK to abort"
     iaudiom5,iaudiox5: "Long PLAY to abort"
     ipod*: "PLAY/PAUSE to abort"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV to abort"
     iriverh100,iriverh120,iriverh300: "STOP to abort"
+    yp3,yp3access,ts17,yp4,m7: "LEFT to abort"
   </source>
   <dest>
     *: "OFF to abort"
-    gigabeatfx: "POWER to abort"
-    gigabeats,sansafuzeplus: "BACK to abort"
+    d30,gigabeatfx,yp3t28m: "POWER to abort"
+    gigabeats,sansafuzeplus,ts28: "BACK to abort"
     iaudiom5,iaudiox5: "Long PLAY to abort"
     ipod*: "PLAY/PAUSE to abort"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV to abort"
     iriverh100,iriverh120,iriverh300: "STOP to abort"
+    yp3,yp3access,ts17,yp4,m7: "LEFT to abort"
   </dest>
   <voice>
     *: ""

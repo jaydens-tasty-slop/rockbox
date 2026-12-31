@@ -1,5 +1,8 @@
 sha1.c
 gcc-support.c
+#ifdef HAVE_POWEROFF_EVENT
+at_poweroff.c
+#endif
 pluginlib_actions.c
 action_helper.c
 button_helper.c
@@ -17,8 +20,11 @@ display_text.c
 #if CONFIG_KEYPAD == YP3_PAD || CONFIG_KEYPAD == TS28_PAD
 text_screen.c
 #endif
-#ifdef HAVE_KEY_TEXT
+#if defined(HAVE_KEY_TEXT) || defined(HAVE_GAME_KEYS)
 key_words.c
+#endif
+#ifdef HAVE_GAME_KEYS
+game_keys.c
 #endif
 printcell_helper.c
 stdio_compat.c
@@ -45,6 +51,11 @@ profile_plugin.c
 pluginlib_jpeg_idct_arm.S
 #endif
 
+#ifdef HAVE_MODERN_PLUGINS
+player_name.c
+small_inflate.c
+char_stand_in.c
+#endif
 pluginlib_jpeg_mem.c
 pluginlib_resize.c
 
@@ -63,6 +74,7 @@ read_image.c
 
 #ifdef HAVE_LCD_COLOR
 bmp_smooth_scale.c
+theme_colors.c
 #endif
 
 #if !defined(HAVE_ALBUMART) || !defined(HAVE_JPEG)
@@ -71,9 +83,102 @@ pluginlib_albumart.c
 
 kbd_helper.c
 
+#ifdef HAVE_LCD_COLOR
+appearance.c
+#endif
+
+#if defined(HAVE_MODERN_PLUGINS) || defined(HAVE_PLUGIN_REPAIRS) || \
+    defined(ROCKTRACK_ANY_TARGET)
+ui/ui_files.c   /* no screen, for keybox too */
+#endif
+#if defined(HAVE_MODERN_PLUGINS) || defined(YP3_SL6801) || \
+    defined(ROCKTRACK_ANY_TARGET)
+ui/ui_saved.c   /* for RockTrack too */
+#endif
+#if defined(HAVE_ROCKTRACK) && !defined(HAVE_MODERN_PLUGINS)
+ui/ui_format_values.c
+#endif
+#ifdef HAVE_MODERN_PLUGINS
+folder_walk.c
+tilt/angle.c
+tilt/saved.c
+tilt/tilt.c
+set_clock.c
+time_wheels.c
+wheel_row.c
+ui/ui_anim.c
+#ifdef HAVE_LCD_PALETTE
+ui/ui_band.c
+ui/ui_bands.c
+#endif
+#if defined(SIMULATOR) && !defined(HAVE_LCD_PALETTE)
+ui/ui_check.c
+#endif
+ui/ui_corners.c
+ui/ui_damage.c
+ui/ui_dark.c
+ui/ui_lock.c
+ui/ui_date.c
+ui/ui_fit_log.c
+ui/ui_format.c
+ui/ui_format_values.c
+ui/ui_glyphs.c
+ui/ui_input.c
+ui/ui_interrupt.c
+ui/ui_job.c
+ui/ui_linebreak.c
+ui/ui_log_text.c
+ui/ui_list.c
+ui/ui_menu.c
+ui/ui_number_signs.c
+ui/ui_numbers.c
+ui/ui_order.c
+ui/ui_order_entries.c
+ui/ui_overlay.c
+ui/ui_palette.c
+ui/ui_path.c
+ui/ui_plural.c
+ui/ui_rect.c
+ui/ui_ruler.c
+ui/ui_screen.c
+ui/ui_shapes.c
+ui/ui_speech.c
+ui/ui_speech_words.c
+ui/ui_strokes.c
+ui/ui_swipe.c
+ui/ui_targets.c
+ui/ui_text.c
+ui/ui_texts.c
+ui/ui_texts_file.c
+ui/ui_texts_part.c
+#ifdef SIMULATOR
+ui/ui_texts_try.c
+#endif
+ui/ui_theme.c
+ui/ui_utf8.c
+ui/ui_wheel.c
+ui/ui_widgets.c
+#endif
+
+#ifdef HAVE_ONSCREEN_PAD
+autofire.c
+pad_draw.c
+pad_game.c
+#endif
+#if defined(HAVE_ONSCREEN_PAD) || defined(HAVE_PLUGIN_CANVAS)
+shade_scale.c
+#endif
+
 #ifdef HAVE_TOUCHSCREEN
 pluginlib_touchscreen.c
 touch_edges.c
+game_touch.c
+swipe_leave.c
+gamepad_game.c
+/* slides over an app while the music plays on */
+#if defined(HAVE_TOUCH_GESTURES) && !defined(HAVE_SHARED_CODEC_PLUGIN_BUFFER)
+np_sheet.c
+#endif
 #endif
 
 mul_id3.c

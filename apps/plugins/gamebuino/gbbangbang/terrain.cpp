@@ -53,7 +53,8 @@ bool Terrain::collision(Bullet &b)
   uint8_t by = (uint8_t)constrain(b.getY(), 0, LCDHEIGHT - 1);
   if (by <= terrain[bx])
   {
-    terrain[bx - 1] = constrain(terrain[bx - 1] - 1, 0, LCDHEIGHT);
+    if (bx > 0)
+      terrain[bx - 1] = constrain(terrain[bx - 1] - 1, 0, LCDHEIGHT);
     terrain[bx] = constrain(terrain[bx] - 2, 0, LCDHEIGHT);
     if (bx < LCDWIDTH - 1)
       terrain[bx + 1] = constrain(terrain[bx + 1] - 1, 0, LCDHEIGHT);

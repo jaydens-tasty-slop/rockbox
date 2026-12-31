@@ -3,6 +3,7 @@
  * plugin glue (pk_glue.c). Nothing here depends on plugin.h. */
 #ifndef PK_GLUE_H
 #define PK_GLUE_H
+#include "config.h"
 #include <stdint.h>
 #include <stddef.h>
 
@@ -25,6 +26,23 @@ extern "C" {
 #define PK_B_A      (1 << 4)
 #define PK_B_B      (1 << 5)
 #define PK_B_C      (1 << 6)
+
+/* Words of a game's help: KEYS where five keys and their chords stand in for
+ * the Pokitto's, PAD where the on-screen pad has those (Select is C). */
+#ifdef HAVE_ONSCREEN_PAD
+#define PK_HELP(keys, pad) pad
+#else
+#define PK_HELP(keys, pad) keys
+#endif
+/* The same for a game that tells Select's taps from its holds: any player
+ * with keys for A and B */
+#if defined(HAVE_ONSCREEN_PAD) || defined(HAVE_GAME_KEYS)
+#define PK_HOLD_HELP(keys, pad) pad
+#else
+#define PK_HOLD_HELP(keys, pad) keys
+#endif
+/* the pad's own help has its menu key */
+#define PK_HELP_MENU PK_HELP("Hold Select+Up for 0.5 s: pause menu.", "")
 
 /* When every key in `phys` is held (and none already used by an earlier
  * rule) the Pokitto buttons `out` read as pressed. Table ends with phys 0. */

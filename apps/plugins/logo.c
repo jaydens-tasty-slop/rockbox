@@ -43,6 +43,7 @@ static const struct button_mapping *plugin_contexts[]
 
 #define LOGO rockboxlogo
 #include "pluginbitmaps/rockboxlogo.h"
+#include "lib/swipe_leave.h"
 #define LOGO_WIDTH BMPWIDTH_rockboxlogo
 #define LOGO_HEIGHT BMPHEIGHT_rockboxlogo
 

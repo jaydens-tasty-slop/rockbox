@@ -1,0 +1,303 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Swedish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: BUBBLES_NAME
+  desc: the game: title of its menu
+  user: core
+  <source>
+    *: "Bubbles"
+  </source>
+  <dest>
+    *: "Bubblor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_NEXT
+  desc: below the board at the left, before the next bubble. Very short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "Nästa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_HURRY
+  desc: below the board at the right: the bubble soon goes by itself. Very short.
+  user: core
+  <source>
+    *: "Hurry!"
+  </source>
+  <dest>
+    *: "Skynda!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_NEW_RECORD
+  desc: after a game: the most points so far. One line in a card.
+  user: core
+  <source>
+    *: "A new high score!"
+  </source>
+  <dest>
+    *: "Nytt rekord!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_TRY_AGAIN
+  desc: after a game, below "Game over". One line in a card.
+  user: core
+  <source>
+    *: "Try again?"
+  </source>
+  <dest>
+    *: "Försöka igen?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Nytt spel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_LEVEL
+  desc: the level one plays, or reached. Short.
+  user: core
+  <source>
+    *: "Level %d"
+  </source>
+  <dest>
+    *: "Nivå %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_SCORE
+  desc: the points so far. Short.
+  user: core
+  <source>
+    *: "Score %d"
+  </source>
+  <dest>
+    *: "Poäng %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_GAME_OVER
+  desc: the game has ended. One line in a card.
+  user: core
+  <source>
+    *: "Game over"
+  </source>
+  <dest>
+    *: "Spelet slut"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_YOU_WIN
+  desc: the last level is done. One line in a card.
+  user: core
+  <source>
+    *: "You win!"
+  </source>
+  <dest>
+    *: "Du vann!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_LEVEL_DONE
+  desc: message after a level: {1} is the points for it, {2} the next level
+  user: core
+  <source>
+    *: "{1} points. Level {2}"
+  </source>
+  <dest>
+    *: "{1} poäng. Nivå {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_HIGH_SCORES
+  desc: entry of the menu, and title of the list
+  user: core
+  <source>
+    *: "High scores"
+  </source>
+  <dest>
+    *: "Topplista"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_NO_SCORES
+  desc: instead of the list of high scores while it is empty. One line.
+  user: core
+  <source>
+    *: "No scores yet"
+  </source>
+  <dest>
+    *: "Inga poäng än"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_PLAY_A_GAME
+  desc: below "No scores yet": what to do about it
+  user: core
+  <source>
+    *: "Play a game"
+  </source>
+  <dest>
+    *: "Spela ett spel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_RESUME_GAME
+  desc: entry of the menu: go on with the game that was kept
+  user: core
+  <source>
+    *: "Resume game"
+  </source>
+  <dest>
+    *: "Fortsätt spelet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_START_NEW_GAME
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Start new game"
+  </source>
+  <dest>
+    *: "Starta nytt spel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_GIVE_UP
+  desc: question before a new game, or before leaving without saving
+  user: core
+  <source>
+    *: "Give up the current game?"
+  </source>
+  <dest>
+    *: "Ge upp nuvarande spel?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_START_LEVEL
+  desc: entry of the menu: where a new game starts
+  user: core
+  <source>
+    *: "Start level: %d"
+  </source>
+  <dest>
+    *: "Startnivå: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_CHOOSE_START_LEVEL
+  desc: title of the screen where that number is set
+  user: core
+  <source>
+    *: "Choose start level"
+  </source>
+  <dest>
+    *: "Välj startnivå"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters.
+  user: core
+  <source>
+    *: "Touch the board to aim: the dots show the way. Lift the finger to shoot, or move it below the line to think again.|Three or more of a kind go, with all that hangs on them. The ceiling comes down after every nine shots, and no bubble may cross the line. A shot goes by itself after ten seconds.|The game waits while a menu is open."
+  </source>
+  <dest>
+    *: "Rör brädet för att sikta: prickarna visar vägen. Lyft fingret för att skjuta, eller för det under linjen för att tänka om.|Tre eller fler av samma sort försvinner, med allt som hänger i dem. Taket sänks efter var nionde skott, och ingen bubbla får korsa linjen. Ett skott går av sig självt efter tio sekunder.|Spelet väntar när en meny är öppen."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BUBBLES_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Bubbles for Rockbox. Copyright 2005 Adam Boot.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Bubblor för Rockbox. Copyright 2005 Adam Boot.|Fri programvara: GNU GPL version 2 eller senare."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

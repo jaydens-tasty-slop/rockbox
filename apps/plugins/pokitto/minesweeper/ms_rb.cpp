@@ -19,9 +19,9 @@ static const char *const help[] = {
     "Uncover every tile that hides no bomb. A number counts the bombs "
     "in the eight neighbouring tiles.", "",
     "Directions: move the cursor; choose the difficulty on the title screen.", "",
-    "Select: uncover the tile.", "",
-    "Select+Down: flag the tile (and cycle flag, question mark, none).", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP("Select", "A") ": uncover the tile.", "",
+    PK_HELP("Select+Down", "B") ": flag the tile (and cycle flag, question mark, none).", "",
+    PK_HELP_MENU,
     NULL
 };
 

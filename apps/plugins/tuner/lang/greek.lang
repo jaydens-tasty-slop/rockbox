@@ -1,0 +1,653 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Greek. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: TUNER_NAME
+  desc: the app: header of its screen and title of its menu
+  user: core
+  <source>
+    *: "Tuner"
+  </source>
+  <dest>
+    *: "Κουρδιστήρι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TIGHTEN
+  desc: advice: the string is %d cents too low, tighten it. One line.
+  user: core
+  <source>
+    *: "Tighten: %d cents"
+  </source>
+  <dest>
+    *: "Σφίξτε: %d σεντ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TIGHTEN_SHORT
+  desc: TUNER_TIGHTEN with a large font: without the word for cents.
+  user: core
+  <source>
+    *: "Tighten: %d"
+  </source>
+  <dest>
+    *: "Σφίξτε: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_LOOSEN
+  desc: advice: the string is %d cents too high, loosen it. One line.
+  user: core
+  <source>
+    *: "Loosen: %d cents"
+  </source>
+  <dest>
+    *: "Χαλαρώστε: %d σεντ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_LOOSEN_SHORT
+  desc: TUNER_LOOSEN with a large font: without the word for cents.
+  user: core
+  <source>
+    *: "Loosen: %d"
+  </source>
+  <dest>
+    *: "Χαλαρώστε: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_LOW
+  desc: advice without an instrument: %d cents too low. One line.
+  user: core
+  <source>
+    *: "Too low: %d cents"
+  </source>
+  <dest>
+    *: "Πολύ χαμηλά: %d σεντ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_LOW_SHORT
+  desc: TUNER_TOO_LOW with a large font: without the word for cents.
+  user: core
+  <source>
+    *: "Too low: %d"
+  </source>
+  <dest>
+    *: "Χαμηλά: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_HIGH
+  desc: advice without an instrument: %d cents too high. One line.
+  user: core
+  <source>
+    *: "Too high: %d cents"
+  </source>
+  <dest>
+    *: "Πολύ ψηλά: %d σεντ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_HIGH_SHORT
+  desc: TUNER_TOO_HIGH with a large font: without the word for cents.
+  user: core
+  <source>
+    *: "Too high: %d"
+  </source>
+  <dest>
+    *: "Ψηλά: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TIGHTEN_A_LOT
+  desc: advice: the string is more than a semitone too low. One line.
+  user: core
+  <source>
+    *: "Tighten a lot"
+  </source>
+  <dest>
+    *: "Σφίξτε πολύ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_LOOSEN_A_LOT
+  desc: advice: the string is more than a semitone too high. One line.
+  user: core
+  <source>
+    *: "Loosen a lot"
+  </source>
+  <dest>
+    *: "Χαλαρώστε πολύ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_LOW_A_LOT
+  desc: advice: more than a semitone too low. One line.
+  user: core
+  <source>
+    *: "Too low a lot"
+  </source>
+  <dest>
+    *: "Πάρα πολύ χαμηλά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_HIGH_A_LOT
+  desc: advice: more than a semitone too high. One line.
+  user: core
+  <source>
+    *: "Too high a lot"
+  </source>
+  <dest>
+    *: "Πάρα πολύ ψηλά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_PLAYING
+  desc: state: the tuner plays a tone. One line.
+  user: core
+  <source>
+    *: "Playing"
+  </source>
+  <dest>
+    *: "Παίζει"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_LISTENING
+  desc: state: the tuner listens to the microphone. One line.
+  user: core
+  <source>
+    *: "Listening"
+  </source>
+  <dest>
+    *: "Ακούει"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_IN_TUNE
+  desc: the pitch is right. One line.
+  user: core
+  <source>
+    *: "In tune"
+  </source>
+  <dest>
+    *: "Κουρδισμένο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_NEARLY
+  desc: the pitch is almost right. One line.
+  user: core
+  <source>
+    *: "Nearly"
+  </source>
+  <dest>
+    *: "Σχεδόν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_PLAY_A_NOTE
+  desc: in the middle of the gauge: nothing is heard yet; play a note on your instrument. One line.
+  user: core
+  <source>
+    *: "Play a note"
+  </source>
+  <dest>
+    *: "Παίξτε μια νότα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_ANY_NOTE
+  desc: choice of instrument: none, any note; also on a button. Short.
+  user: core
+  <source>
+    *: "Any note"
+  </source>
+  <dest>
+    *: "Κάθε νότα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_GUITAR
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Guitar"
+  </source>
+  <dest>
+    *: "Κιθάρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_GUITAR_LOW_D
+  desc: instrument: guitar with the lowest string tuned to D. One line.
+  user: core
+  <source>
+    *: "Guitar, low D"
+  </source>
+  <dest>
+    *: "Κιθάρα, χαμηλό Ρε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_BASS
+  desc: instrument: bass guitar. Short.
+  user: core
+  <source>
+    *: "Bass"
+  </source>
+  <dest>
+    *: "Μπάσο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_BASS_5
+  desc: instrument: bass with five strings. One line.
+  user: core
+  <source>
+    *: "Bass, 5 strings"
+  </source>
+  <dest>
+    *: "Μπάσο, 5 χορδές"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_UKULELE
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Ukulele"
+  </source>
+  <dest>
+    *: "Γιουκαλίλι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_VIOLIN
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Violin"
+  </source>
+  <dest>
+    *: "Βιολί"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_VIOLA
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Viola"
+  </source>
+  <dest>
+    *: "Βιόλα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_CELLO
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Cello"
+  </source>
+  <dest>
+    *: "Τσέλο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_BANJO
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Banjo"
+  </source>
+  <dest>
+    *: "Μπάντζο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_PLAY
+  desc: button: play the note as a tone to tune by ear. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Παίξε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_PLAY_NOTE
+  desc: button: play the tone of the note %s, such as E2. Very short.
+  user: core
+  <source>
+    *: "Play %s"
+  </source>
+  <dest>
+    *: "Παίξε %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HINT_CHOOSE
+  desc: key hint: Select chooses the instrument, held opens the menu. One line.
+  user: core
+  <source>
+    *: "Choose, hold: menu"
+  </source>
+  <dest>
+    *: "Επιλογή, κράτημα: μενού"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HINT_PLAY
+  desc: key hint: Select plays the tone, held opens the menu. One line.
+  user: core
+  <source>
+    *: "Play, hold: menu"
+  </source>
+  <dest>
+    *: "Παίξε, κράτημα: μενού"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HINT_TONE
+  desc: key hint: Select changes the tone's note. One line.
+  user: core
+  <source>
+    *: "Change the tone"
+  </source>
+  <dest>
+    *: "Αλλαγή τόνου"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HINT_ANY_STRING
+  desc: key hint on the locked string: Select listens for any string again. One line.
+  user: core
+  <source>
+    *: "Any string"
+  </source>
+  <dest>
+    *: "Κάθε χορδή"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HINT_ONLY_STRING
+  desc: key hint on a string: Select listens for it alone. One line.
+  user: core
+  <source>
+    *: "Only this string"
+  </source>
+  <dest>
+    *: "Μόνο αυτή η χορδή"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_INSTRUMENT
+  desc: menu entry and title of the choice of instrument
+  user: core
+  <source>
+    *: "Instrument"
+  </source>
+  <dest>
+    *: "Όργανο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_PITCH_NAMES
+  desc: menu entry and title: the A's frequency, sharps or flats, transposing
+  user: core
+  <source>
+    *: "Pitch and names"
+  </source>
+  <dest>
+    *: "Τόνος και ονόματα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HELP
+  desc: help; | starts a new paragraph. 'Play', 'In tune', 'Pitch and names', 'Gain' and 'Reach' are names on screens.
+  user: core
+  <source>
+    *: "Play one note at a time close to the microphone. The light shows how far off it is, up to 50 cents to each side; a semitone is 100. When it is right the whole arc lights up and a tick says In tune.|Choose an instrument and the tuner tells which string you play and whether to tighten or loosen it. Select a string to listen for that one only, when it is far off.|Play gives the note to tune by ear. The tuner doesn't listen while it plays.|Pitch and names: the frequency of A, sharps or flats, and the key of a transposing instrument. Gain is the microphone's; with more reach quieter sounds count too."
+  </source>
+  <dest>
+    *: "Παίζετε μία νότα τη φορά κοντά στο μικρόφωνο. Η ένδειξη δείχνει πόσο απέχει, ως 50 σεντ σε κάθε πλευρά. Ένα ημιτόνιο είναι 100. Όταν είναι σωστή, ανάβει όλο το τόξο και ένα τσεκ λέει Κουρδισμένο.|Διαλέξτε όργανο και το κουρδιστήρι λέει ποια χορδή παίζετε και αν να τη σφίξετε ή να τη χαλαρώσετε. Διαλέξτε μια χορδή για να ακούει μόνο αυτήν, όταν απέχει πολύ.|Το Παίξε δίνει τη νότα για κούρδισμα με το αυτί. Το κουρδιστήρι δεν ακούει όσο παίζει.|Τόνος και ονόματα: η συχνότητα του Λα, διέσεις ή υφέσεις και η τονικότητα οργάνου με μεταφορά. Η Ενίσχυση αφορά το μικρόφωνο. Με μεγαλύτερη Εμβέλεια μετράνε και πιο σιγανοί ήχοι."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_C_AS_HEARD
+  desc: choice of key, the first: the note C is named C, no transposing. Short.
+  user: core
+  <source>
+    *: "C, as heard"
+  </source>
+  <dest>
+    *: "Ντο, όπως ακούγεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_SET
+  desc: key hint: Select sets what has the focus. One line.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Ορισμός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_NAMES
+  desc: label of the row: note names with sharps or flats. Short.
+  user: core
+  <source>
+    *: "Names"
+  </source>
+  <dest>
+    *: "Ονόματα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_KEY
+  desc: label of the row: key of a transposing instrument. Short.
+  user: core
+  <source>
+    *: "Key"
+  </source>
+  <dest>
+    *: "Τονικότητα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_GAIN
+  desc: label of a slider: microphone gain. Short.
+  user: core
+  <source>
+    *: "Gain %d"
+  </source>
+  <dest>
+    *: "Ενίσχυση %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_REACH
+  desc: label of a slider: how quiet a sound still counts. Short.
+  user: core
+  <source>
+    *: "Reach %d"
+  </source>
+  <dest>
+    *: "Εμβέλεια %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_WIDEST_LABEL
+  desc: not shown: the sample that the column of labels is as wide as ('Names', 'Key', 'Gain 20'). Write the widest of your labels, with 00 for a number. Short.
+  user: core
+  <source>
+    *: "A 440 Hz"
+  </source>
+  <dest>
+    *: "Ενίσχυση 00"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_WRITTEN_C
+  desc: title of the choice of key: what a C on paper sounds as
+  user: core
+  <source>
+    *: "A written C sounds as"
+  </source>
+  <dest>
+    *: "Το γραπτό Ντο ακούγεται ως"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

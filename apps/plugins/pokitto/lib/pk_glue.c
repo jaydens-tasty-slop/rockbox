@@ -5,9 +5,14 @@
 #include "lib/helper.h"
 #include "lib/display_text.h"
 #include "lib/playback_control.h"
+#include "lib/game_keys.h"
 #include "lib/hint_strip.h"
 #include "lib/plugin_fpu.h"
 #include "pk_glue.h"
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/pad_game.h"
+#include "lib/pad_keys.h"
+#endif
 
 extern void exit(int status);
 extern int rb_atexit(void (*fn)(void));
@@ -180,7 +185,7 @@ long pk_ticks(void)
 {
     if (!rb)                /* a game's global constructor ran first */
         return 0;
-    return *rb->current_tick - tick_base - paused_ticks;
+    return *rb->current_tick - tick_base - paused_ticks - LOCKED_TICKS;
 }
 
 void pk_idle(void)
@@ -192,6 +197,37 @@ void pk_idle(void)
 
 /* ---- keys -------------------------------------------------------------- */
 
+static bool menu_requested;
+
+#ifdef HAVE_PAD_BUTTONS
+/* Game controller, or the on-screen pad: A, B and C (Y, the pad's Select) */
+static uint8_t controller_buttons(unsigned status)
+{
+    return (status & BUTTON_PAD_A ? PK_B_A : 0) |
+           (status & BUTTON_PAD_B ? PK_B_B : 0) |
+           (status & BUTTON_PAD_Y ? PK_B_C : 0);
+}
+#endif
+
+#ifdef HAVE_ONSCREEN_PAD
+/* The pad has the console's own keys: no chords and no game's rules for
+ * them. */
+uint8_t pk_buttons(void)
+{
+    unsigned status = rb->button_status();
+
+    return pad_directions(status, PK_B_UP, PK_B_DOWN, PK_B_LEFT, PK_B_RIGHT) |
+           controller_buttons(status);
+}
+
+static void menu_chord_check(void)
+{
+}
+
+static void menu_chord_reset(void)
+{
+}
+#else
 static const struct pk_rule default_rules[] = {
     {PK_P_SELECT | PK_P_DOWN, PK_B_B},
     {PK_P_SELECT,             PK_B_A},
@@ -203,8 +239,23 @@ static const struct pk_rule default_rules[] = {
 };
 static const struct pk_keys default_keys = {default_rules, 0, 0, 0};
 
+static const struct pk_keys *game_keys(void)
+{
+    return pk_game.keys ? pk_game.keys() : &default_keys;
+}
+
+#ifdef HAVE_GAME_KEYS
+static const struct game_buttons *game_buttons(const struct pk_keys *k)
+{
+    static struct game_buttons buttons = {.a = PK_B_A, .b = PK_B_B};
+
+    buttons.rules = (const struct game_rule *)k->rules;
+    return &buttons;
+}
+#endif
+
 static long menu_since = -1;
-static bool menu_requested, menu_fired;
+static bool menu_fired;
 
 static bool menu_check(unsigned s)
 {
@@ -235,7 +286,7 @@ static bool menu_check(unsigned s)
     return true;
 }
 
-#ifndef TS17_LARK
+#if !defined(TS17_LARK) && !defined(HAVE_GAME_KEYS)
 static bool sel_chord, sel_holdfired;
 static long sel_since;
 #endif
@@ -246,7 +297,7 @@ uint8_t pk_buttons(void)
     unsigned s = raw;
     uint8_t out = 0;
     unsigned used = 0;
-    const struct pk_keys *k = pk_game.keys ? pk_game.keys() : &default_keys;
+    const struct pk_keys *k = game_keys();
     const struct pk_rule *r = k->rules;
 
 #ifdef TS17_LARK
@@ -261,6 +312,12 @@ uint8_t pk_buttons(void)
         out |= PK_B_B;
     if (raw & BUTTON_VOL_DOWN)
         out |= PK_B_C;
+#elif defined(HAVE_GAME_KEYS)
+    /* Menu and Back are the pad's A and B below, the centre is C or what is
+     * left; the game's rules see the directions alone. */
+    s &= ~BUTTON_SELECT;
+    if (raw & BUTTON_SELECT)
+        out |= game_center(game_buttons(k));
 #else
     if (k->tap || k->hold) {
         long now = *rb->current_tick;
@@ -291,24 +348,46 @@ uint8_t pk_buttons(void)
             used |= r->phys;
         }
     }
-#ifdef HAVE_BLUETOOTH_HID
-    /* Game controller: A, B and C (Y) */
-    unsigned pad = rb->button_status();
-    if (pad & BUTTON_PAD_A) out |= PK_B_A;
-    if (pad & BUTTON_PAD_B) out |= PK_B_B;
-    if (pad & BUTTON_PAD_Y) out |= PK_B_C;
+#ifdef HAVE_PAD_BUTTONS
+    out |= controller_buttons(rb->button_status());
 #endif
     return menu_check(raw) ? 0 : out;
 }
 
+/* A game in a long animation or delay() reads no buttons: check the pause
+ * chord from the event loop too, or one held then is never seen. */
+static void menu_chord_check(void)
+{
+    menu_check(rb->button_status() & BUTTON_MAIN);
+}
+
+static void menu_chord_reset(void)
+{
+    menu_fired = false;
+    menu_since = -1;
+}
+#endif /* HAVE_ONSCREEN_PAD */
+
 /* ---- display ----------------------------------------------------------- */
+
+#ifdef HAVE_ONSCREEN_PAD
+#define VIEW_SPACE_H ONSCREEN_PAD_CANVAS_H
+#else
+#define VIEW_SPACE_H LCD_HEIGHT
+#endif
 
 static int vp_w = LCD_WIDTH, vp_h = LCD_HEIGHT;
 static int vp_x, vp_y;
+#ifdef HAVE_ONSCREEN_PAD
+static int vp_scale = 1;    /* panel pixels to a game's, each way */
+#endif
 
 static void draw_background(void)
 {
-#ifdef TS17_LARK
+#ifdef HAVE_ONSCREEN_PAD
+    rb->lcd_set_background(LCD_BLACK);
+    rb->lcd_clear_display();
+#elif defined(TS17_LARK)
     /* The per-game hints name Select chords the TS17 can't press. */
     hint_strip_draw("Vol+=A  Ctr=B|Vol-=C|On/off=menu", vp_y + vp_h);
 #else
@@ -319,10 +398,15 @@ static void draw_background(void)
 
 void pk_viewport(int w, int h)
 {
+#ifdef HAVE_ONSCREEN_PAD
+    vp_scale = MIN(LCD_WIDTH / w, VIEW_SPACE_H / h);
+    w *= vp_scale;
+    h *= vp_scale;
+#endif
     vp_w = w;
     vp_h = h;
     vp_x = (LCD_WIDTH - w) / 2;
-    vp_y = (LCD_HEIGHT - h) / 2;
+    vp_y = (VIEW_SPACE_H - h) / 2;
     draw_background();
 }
 
@@ -333,7 +417,20 @@ uint16_t pk_rgb(int r, int g, int b)
 
 void pk_blit(const uint16_t *px, int y, int w, int h)
 {
+#ifdef HAVE_ONSCREEN_PAD
+    static fb_data line[LCD_WIDTH];
+
+    for (int row = y * vp_scale; row < (y + h) * vp_scale; row += vp_scale) {
+        fb_data *d = line;
+        for (int x = 0; x < w; x++, px++)
+            for (int i = 0; i < vp_scale; i++)
+                *d++ = *px;
+        for (int i = 0; i < vp_scale; i++)
+            rb->lcd_bitmap(line, vp_x, vp_y + row + i, w * vp_scale, 1);
+    }
+#else
     rb->lcd_bitmap((const fb_data *)px, vp_x, vp_y + y, w, h);
+#endif
 }
 
 void pk_flush(void)
@@ -583,11 +680,21 @@ static const char *const layer_credits[] = {
     NULL
 };
 
-#ifdef TS17_LARK
+#ifdef HAVE_ONSCREEN_PAD
+#define KEYS_HELP
+static const char *const keys_help[] = {PAD_KEYS_HELP, NULL};
+#elif defined(TS17_LARK)
+#define KEYS_HELP
 /* The game's help below names Select chords the TS17 can't press. */
-static const char *const ts17_help[] = {
+static const char *const keys_help[] = {
     "On the TS17: Vol+ is A,", "the centre key is B,", "Vol- is C. A tap of",
     "on/off opens the menu.", "Ignore the Select", "chords below.", "",
+    NULL
+};
+#elif defined(HAVE_GAME_KEYS)
+#define KEYS_HELP
+static const char *const keys_help[] = {
+    "Menu is A, Back is B, Center is C. Hold Center for the pause menu.", "",
     NULL
 };
 #endif
@@ -596,7 +703,7 @@ static bool show_text(const char *title, const char *const *a,
                       const char *const *b)
 {
     static char text[TEXT_BYTES];
-    static char line[256];      /* a line, its keys as this board's */
+    static char line[KEY_WORDS_SIZE];      /* a line, its keys as this board's */
     static char *words[MAX_WORDS];
     static struct style_text style[] = {
         {0, TEXT_CENTER | TEXT_UNDERLINE}, LAST_STYLE_ITEM};
@@ -662,7 +769,10 @@ static char menu_title[48];
 static void game_menu(bool resume)
 {
     int sel = 0;
-    long t0 = *rb->current_tick;
+    long t0 = *rb->current_tick - LOCKED_TICKS;
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_begin();
+#endif
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(false);
 #endif
@@ -676,7 +786,7 @@ static void game_menu(bool resume)
     MENUITEM_STRINGLIST(pause_menu, menu_title, NULL, "Resume", "Settings",
                         "Help", "About", "Playback Control", "Quit");
     for (;;) {
-        switch (rb->do_menu(resume ? &pause_menu : &start_menu, &sel, NULL,
+        switch (plugin_do_menu(resume ? &pause_menu : &start_menu, &sel, NULL,
                             false)) {
         case 0:
             goto done;
@@ -684,8 +794,8 @@ static void game_menu(bool resume)
             settings_menu();
             break;
         case 2:
-#ifdef TS17_LARK
-            if (show_text("Help", ts17_help, pk_game.help))
+#ifdef KEYS_HELP
+            if (show_text("Help", keys_help, pk_game.help))
 #else
             if (show_text("Help", pk_game.help, NULL))
 #endif
@@ -701,7 +811,11 @@ static void game_menu(bool resume)
             break;
         case MENU_ATTACHED_USB:
             exit(PLUGIN_USB_CONNECTED);
-        default: /* Quit or cancel */
+        case GO_TO_PREVIOUS: /* Back: to the game, or out if none runs */
+            if (resume)
+                goto done;
+            exit(PLUGIN_OK);
+        default: /* Quit */
             exit(PLUGIN_OK);
         }
     }
@@ -712,11 +826,14 @@ done:
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(true);
 #endif
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_end();
+#endif
     draw_background();
     rb->button_clear_queue();
-    paused_ticks += *rb->current_tick - t0;
-    menu_requested = menu_fired = false;
-    menu_since = -1;
+    paused_ticks += *rb->current_tick - LOCKED_TICKS - t0;
+    menu_requested = false;
+    menu_chord_reset();
     sfx_resume();
 }
 
@@ -724,12 +841,23 @@ int pk_pump(void)
 {
     long btn;
     while ((btn = rb->button_get(false)) != BUTTON_NONE) {
+#ifndef HAVE_ONSCREEN_PAD   /* there SELECT is not the power key */
         if (btn == SYS_POWEROFF && pk_game.hold_select)
             continue;
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+        /* a tap shorter than a slow frame shows only here */
+        if (!IS_SYSEVENT(btn) && !(btn & (BUTTON_REL | BUTTON_REPEAT))) {
+            if (btn & BUTTON_PAD_HOME)
+                exit(PLUGIN_OK);
+            if (btn & BUTTON_PAD_MENU)
+                menu_requested = true;
+        }
+#endif
         if (rb->default_event_handler(btn) == SYS_USB_CONNECTED)
             exit(PLUGIN_USB_CONNECTED);
     }
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* Game controller: Options opens the pause menu, PS leaves */
     static bool pad_menu_down;
     unsigned pad = rb->button_status();
@@ -743,9 +871,7 @@ int pk_pump(void)
         pad_menu_down = false;
     }
 #endif
-    /* A game in a long animation or delay() reads no buttons: check the
-     * pause chord here too, or one held then is never seen. */
-    menu_check(rb->button_status() & BUTTON_MAIN);
+    menu_chord_check();
     if (menu_requested) {
         game_menu(true);
         return 1;
@@ -769,6 +895,9 @@ static void cleanup(void)
 #endif
     backlight_use_settings();
     plugin_fpu_enable(false);
+#ifdef HAVE_ONSCREEN_PAD
+    pad_game_end();
+#endif
 }
 
 /* plugin_crt0 runs the game's C++ static constructors before plugin_start,
@@ -788,6 +917,13 @@ enum plugin_status plugin_start(const void *param)
     rb_atexit(cleanup);
     plugin_fpu_enable(true);
     tick_base = *rb->current_tick;
+#ifdef HAVE_ONSCREEN_PAD
+    if (!pad_game_begin(ONSCREEN_PAD_CANVAS_H))
+        exit(PLUGIN_ERROR);
+#endif
+#ifdef HAVE_GAME_KEYS
+    game_key_names(game_buttons(game_keys()));
+#endif
     game_menu(false);
     pk_main();
     return PLUGIN_OK;

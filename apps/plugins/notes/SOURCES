@@ -1,0 +1,28 @@
+notes.c
+
+/* what Notes knows: no drawing, tested on a PC (tests/) */
+document.c
+encoding.c
+line.c
+rows.c
+wrap.c
+
+/* the files */
+card.c
+folder.c
+note.c
+pins.c
+state.c
+summary.c
+
+/* the open note on the screen */
+page.c
+page_move.c
+page_row.c
+
+/* a file for each screen */
+screen_deleted.c
+screen_list.c
+screen_note.c
+note_actions.c
+note_list.c

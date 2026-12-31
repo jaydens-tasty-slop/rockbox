@@ -40,6 +40,9 @@
 #include "hu_stuff.h"
 #include "st_stuff.h"
 #include "lib/helper.h"
+#ifdef HAVE_MISSING_FILES_SCREEN
+#include "lib/text_screen.h"
+#endif
 
 extern boolean timingdemo, singledemo, demoplayback, fastdemo; // killough
 
@@ -617,7 +620,7 @@ int doom_menu()
 
    while(!menuquit)
    {
-      result = rb->do_menu(&menu, &selected, NULL, false);
+      result = plugin_do_menu(&menu, &selected, NULL, false);
       switch (result) {
          case 0: /* Game picker */
             rb->set_option("Game WAD", &gamever, RB_INT, names, status, NULL );
@@ -639,6 +642,9 @@ int doom_menu()
             menuquit=1;
             break;
 
+#ifdef PLUGIN_MENU_BACK
+         case GO_TO_PREVIOUS: /* Back (the key, the theme's, the swipe) */
+#endif
          case 5: /* Quit */
             menuquit=1;
             gamever=-1;
@@ -653,9 +659,32 @@ int doom_menu()
 }
 
 extern int systemvol;
+#ifdef HAVE_MISSING_FILES_SCREEN
+/* rockdoom.wad and any one of the games: what doom_menu() asks for */
+static bool wads_missing(void)
+{
+   if (fileexists(GAMEBASE"rockdoom.wad"))
+      return true;
+   for (int i=0; i<7; i++)
+      if (!fileexists(wads_builtin[i]))
+         return false;
+   return true;
+}
+#endif
+
 /* this is the plugin entry point */
 enum plugin_status plugin_start(const void* parameter)
 {
+#ifdef HAVE_MISSING_FILES_SCREEN
+   /* before Z_Init(), which stops the music */
+   if (wads_missing())
+      return text_screen("Doom needs rockdoom.wad and one game: doom1.wad, "
+                         "doom.wad, doomu.wad, doom2.wad, doomf.wad, "
+                         "plutonia.wad or tnt.wad.\n\nCopy them to "
+                         ROCKBOX_DIR "/doom on the card." MISSING_FILES_END)
+             ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
+#endif
+
    /* Disable all talking before initializing IRAM */
    rb->talk_disable(true);
 

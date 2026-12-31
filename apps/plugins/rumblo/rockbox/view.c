@@ -1,5 +1,6 @@
 /* RUMBLO rendering, see view.h. LGPL-3.0. Pixels are sampled from the 320x240
- * artwork with nearest neighbour at 2/5 scale. */
+ * artwork with nearest neighbour. */
+#include "config.h"
 #include "view.h"
 #include "assets.h"
 
@@ -15,31 +16,37 @@ void view_init(pixel_t (*pack)(int r, int g, int b))
 /* arena coordinate of the centre of a view pixel */
 static inline int world(int v)
 {
-    return (v * 5 + 2) >> 1;
+    return (v * VIEW_DEN + VIEW_DEN / 2) / VIEW_NUM;
 }
 
-void view_screen(pixel_t *dst, int screen)
+/* the first view pixel at or after an arena coordinate */
+static inline int view(int w)
+{
+    return (w * VIEW_NUM + VIEW_DEN - 1) / VIEW_DEN;
+}
+
+void view_screen(pixel_t *band, int y, int screen)
 {
     const unsigned char *map = rumblo_screens[screen];
-    for (int y = 0; y < VIEW_H; y++) {
-        int wy = world(y);
+    for (int row = y; row < y + BAND_H; row++) {
+        int wy = world(row);
         for (int x = 0; x < VIEW_W; x++) {
             int wx = world(x);
             const unsigned char *t = rumblo_tiles[map[(wy >> 4) * 20 + (wx >> 4)]];
-            *dst++ = pal[t[(wy & 15) * 16 + (wx & 15)]];
+            *band++ = pal[t[(wy & 15) * 16 + (wx & 15)]];
         }
     }
 }
 
-static void sprite(pixel_t *dst, const unsigned char *px, int w, int h, int x,
-                   int y, bool flip)
+static void sprite(pixel_t *band, int band_y, const unsigned char *px, int w,
+                   int h, int x, int y, bool flip)
 {
-    int x0 = (x * 2 + 4) / 5, x1 = ((x + w) * 2 + 4) / 5;
-    int y0 = (y * 2 + 4) / 5, y1 = ((y + h) * 2 + 4) / 5;
+    int x0 = view(x), x1 = view(x + w);
+    int y0 = view(y), y1 = view(y + h);
     if (x0 < 0) x0 = 0;
-    if (y0 < 0) y0 = 0;
+    if (y0 < band_y) y0 = band_y;
     if (x1 > VIEW_W) x1 = VIEW_W;
-    if (y1 > VIEW_H) y1 = VIEW_H;
+    if (y1 > band_y + BAND_H) y1 = band_y + BAND_H;
     for (int dy = y0; dy < y1; dy++) {
         int sy = world(dy) - y;
         if (sy < 0 || sy >= h)
@@ -50,7 +57,7 @@ static void sprite(pixel_t *dst, const unsigned char *px, int w, int h, int x,
                 continue;
             unsigned char c = px[sy * w + (flip ? w - 1 - sx : sx)];
             if (c)
-                dst[dy * VIEW_W + dx] = pal[c];
+                band[(dy - band_y) * VIEW_W + dx] = pal[c];
         }
     }
 }
@@ -61,20 +68,20 @@ static void walk_frame(const struct fighter *f, int *frame)
     *frame = f->grounded ? cycle[f->anim] : 3;
 }
 
-void view_fighters(pixel_t *dst, const struct game *g)
+void view_fighters(pixel_t *band, int y, const struct game *g)
 {
     for (int i = 0; i < 2; i++) {
         const struct fighter *f = &g->f[i];
         int frame;
         walk_frame(f, &frame);
-        sprite(dst, rumblo_char[f->character][frame], FIGHTER_W, FIGHTER_H, f->x,
-               f->y, f->flipped);
+        sprite(band, y, rumblo_char[f->character][frame], FIGHTER_W, FIGHTER_H,
+               f->x, f->y, f->flipped);
         if (f->shield)
-            sprite(dst, rumblo_shield, 56, 56, f->x - 12, f->y - 4, false);
+            sprite(band, y, rumblo_shield, 56, 56, f->x - 12, f->y - 4, false);
         for (int k = 0; k < MAX_WEAPONS; k++) {
             if (f->w[k].on)
-                sprite(dst, rumblo_weapon[f->character], 8, 8, f->w[k].x,
-                       f->w[k].y, f->w[k].flipped);
+                sprite(band, y, rumblo_weapon[f->character], 8, 8,
+                       f->w[k].x, f->w[k].y, f->w[k].flipped);
         }
     }
 }

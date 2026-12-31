@@ -183,7 +183,7 @@ class RunState {
         uint8_t digits[nbDigits] = {};
         extractDigits(digits, score);
         for (uint8_t i = 0; i < nbDigits; i++)
-          drawDigitOnSlice(digits[nbDigits - i], nbDigits - i - 1, sliceY, buffer);
+          drawDigitOnSlice(digits[nbDigits - i - 1], nbDigits - i - 1, sliceY, buffer);
 
 
         // Verify that previous buffer has been sent to the DMA controller

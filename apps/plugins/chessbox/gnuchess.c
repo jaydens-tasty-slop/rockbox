@@ -27,16 +27,27 @@
 #include "plugin.h"
 
 #include "gnuchess.h"
+#ifdef GNUCHESS_BOOK_FILE
+/* The opening book from that file (opening.c's table as little-endian
+   shorts), read into the audio buffer by GNUChess_Alloc(); without it the
+   program plays without a book */
+#define MAX_OPENING 241
+static unsigned short (*OBook)[56];
+#else
 #include "opening.h"
+#endif
 
 #include <ctype.h>
 
-#ifdef YP3_SL6801
+#ifdef SL6801_FAMILY
 /* The transposition table and history don't fit in the plugin buffer;
    GNUChess_Alloc() carves them from the audio buffer. ttblsz is a power
    of two, shrunk if the audio buffer is small. */
 #define ttblsz_max 4096
 static int ttblsz;
+#ifdef HAVE_LCD_PALETTE /* a big screen's pieces leave less: these too */
+#define ALLOC_TREE
+#endif
 #else
 #define ttblsz 4096
 #endif
@@ -95,7 +106,12 @@ struct hashentry
   };
 
 char mvstr1[5],mvstr2[5],mvstr3[6];
-struct leaf Tree[1500],*root;
+#define TREE_SIZE 1500
+#ifdef ALLOC_TREE
+struct leaf *Tree,*root;
+#else
+struct leaf Tree[TREE_SIZE],*root;
+#endif
 short TrPnt[maxdepth],board[64],color[64];
 short row[64],column[64],locn[8][8],Pindex[64],svalue[64];
 short PieceList[2][16],PieceCnt[2],atak[2][64],PawnCnt[2][8];
@@ -111,7 +127,11 @@ short INCscore;
 short HasPawn[2],HasKnight[2],HasBishop[2],HasRook[2],HasQueen[2];
 short ChkFlag[maxdepth],CptrFlag[maxdepth],PawnThreat[maxdepth];
 short Pscore[maxdepth],Tscore[maxdepth],Threat[maxdepth];
+#ifdef ALLOC_TREE
+struct GameRec *GameList;
+#else
 struct GameRec GameList[MAX_GAME_CNT];
+#endif
 unsigned char GameCnt; /*Bug fix now rolls over instead of overflow*/
 short Game50,epsquare,lpost,rcptr,contempt;
 short MaxSearchDepth,Xscore;
@@ -173,8 +193,12 @@ unsigned short killr3[maxdepth],PrVar[maxdepth];
 unsigned short PV,hint,Swag0,Swag1,Swag2,Swag3,Swag4;
 unsigned short hashkey;
 unsigned long hashbd;
+#ifdef ALLOC_TREE
+struct hashval (*hashcode)[7][64];
+#else
 struct hashval hashcode[2][7][64];
-#ifdef YP3_SL6801
+#endif
+#ifdef SL6801_FAMILY
 struct hashentry *ttable;
 struct hashentry *ptbl;
 unsigned char *history;
@@ -1176,6 +1200,12 @@ void OpeningBook()
   unsigned r,r0;
   int o_c=0 , m_c=0 ;
 
+#ifdef GNUCHESS_BOOK_FILE
+  if (!OBook) {
+    withbook = false;
+    return;
+  }
+#endif
 
   r0 = 0;
   m = 0;
@@ -2371,7 +2401,7 @@ void NewGame()  {
   withbook = true;
 }
 
-#ifdef YP3_SL6801
+#ifdef SL6801_FAMILY
 /* ---- Allocate the big tables from the audio buffer (stops playback) ---- */
 bool GNUChess_Alloc ( void ) {
   size_t size;
@@ -2383,10 +2413,39 @@ bool GNUChess_Alloc ( void ) {
   /* align for struct hashentry */
   if (buf)
     ALIGN_BUFFER(buf, size, sizeof(long));
+#ifdef ALLOC_TREE
+  const size_t hashcode_size = 2*sizeof(*hashcode);
+  const size_t tree_size = TREE_SIZE*sizeof(struct leaf);
+  const size_t list_size = MAX_GAME_CNT*sizeof(struct GameRec);
+  const size_t fixed_size = hashcode_size + list_size + tree_size;
+  if (!buf || size < fixed_size)
+    return false;
+  hashcode = (struct hashval (*)[7][64])buf;
+  GameList = (struct GameRec *)(buf + hashcode_size);
+  Tree = (struct leaf *)(buf + hashcode_size + list_size);
+  rb->memset(buf, 0, fixed_size);
+  buf += fixed_size; size -= fixed_size;
+#endif
   if (!buf || size < 8192 + 256*sizeof(struct hashentry))
     return false;
   history = buf;
   buf += 8192; size -= 8192;
+#ifdef GNUCHESS_BOOK_FILE
+  {
+    const size_t book_size = MAX_OPENING*56*sizeof(unsigned short);
+    int fd = rb->open(GNUCHESS_BOOK_FILE, O_RDONLY);
+
+    OBook = NULL;
+    if (fd >= 0) {
+      if (size >= book_size + 256*sizeof(struct hashentry) &&
+          rb->read(fd, buf, book_size) == (ssize_t)book_size) {
+        OBook = (unsigned short (*)[56])buf;
+        buf += book_size; size -= book_size;
+      }
+      rb->close(fd);
+    }
+  }
+#endif
   for (ttblsz = ttblsz_max; ttblsz*sizeof(struct hashentry) > size; )
     ttblsz >>= 1;
   ttable = (struct hashentry *)buf;

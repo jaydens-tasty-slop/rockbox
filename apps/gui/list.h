@@ -156,6 +156,9 @@ struct gui_synclist
     bool scroll_all;
     int nb_items;
     int selected_item;
+#ifdef HAVE_PLUGIN_INFO
+    int divider; /* a line between this item and the one above it, 0: none */
+#endif
 
     int start_item[NB_SCREENS]; /* the item that is displayed at the top of the screen */
     /* the number of lines that are selected at the same time */
@@ -260,6 +263,10 @@ extern void gui_synclist_set_title(struct gui_synclist * lists, const char * tit
                                    enum themable_icons icon);
 
 extern bool gui_synclist_keyclick_callback(int action, void* data);
+#ifdef HAVE_USB_AFTER_PLUGIN
+extern void list_forget_current(void);
+#endif
+
 /*
  * Do the action implied by the given button,
  * returns true if the action was handled.
@@ -271,6 +278,9 @@ struct listitem_viewport_cfg;
 
 bool skinlist_get_item(struct screen *display, struct gui_synclist *list, int x, int y, int *item);
 bool skinlist_draw(struct screen *display, struct gui_synclist *list);
+#ifdef HAVE_PLUGIN_INFO
+void list_draw_divider(struct screen *display, int bottom);
+#endif
 bool skinlist_is_selected_item(void);
 void skinlist_set_cfg(enum screen_type screen,
                       struct listitem_viewport_cfg *cfg);
@@ -295,6 +305,26 @@ extern void _gui_synclist_stop_kinetic_scrolling(struct gui_synclist * gui_list)
 extern bool _gui_synclist_selection_hidden(struct gui_synclist * gui_list);
 /* the coast's position now, before each draw */
 extern void gui_synclist_coast(struct gui_synclist * gui_list);
+#ifdef HAVE_TOUCH_GESTURES
+/* left by a touch (the pull): a coast stops, the list rests as a touch
+ * scroll leaves it (only for gui/list.c) */
+extern void _gui_synclist_rest(struct gui_synclist * gui_list);
+#endif
+#endif
+#ifdef HAVE_TOUCH_GESTURES
+/* What a list shows: its scroll, and whether its selection shows. A screen
+ * over the list and gone again (Now Playing pulled, then let go or left
+ * by Back) puts it back as it was, not with its selection re-centred */
+struct gui_synclist_view
+{
+    int nb_items, selected_item, nb_lines, line_height;
+    int start_item, y_pos, scroll_mode;
+};
+extern void gui_synclist_get_view(struct gui_synclist *gui_list,
+                                  struct gui_synclist_view *view);
+/* the view as it was if the list has the same rows in the same place */
+extern void gui_synclist_set_view(struct gui_synclist *gui_list,
+                                  const struct gui_synclist_view *view);
 #endif
 #endif
 
@@ -383,5 +413,18 @@ void simplelist_info_init(struct simplelist_info *info, char* title,
    if list->action_callback != NULL it is called with the action ACTION_REDRAW
     before the list is dislplayed for the first time */
 bool simplelist_show_list(struct simplelist_info *info);
+
+#ifdef LCD_VSCROLL_PACED
+bool list_update_around(struct screen *display);
+#elif defined(HAVE_LCD_VSCROLL)
+#define SB_WAITS_FOR_LIST
+#endif
+#ifdef SB_WAITS_FOR_LIST
+/* the status bar's skin waits while a list moves */
+bool list_in_motion(const struct screen *display);
+#endif
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+extern int lcd_dev_moved;   /* frames a list moved with lcd_vscroll() */
+#endif
 
 #endif /* _GUI_LIST_H_ */

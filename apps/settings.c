@@ -113,6 +113,9 @@ static long lasttime = 0;
 
 #include "dsp_proc_settings.h"
 #include "playback.h"
+#ifdef HAVE_PLAYBACK_DIAG
+#include "playback_diag.h"
+#endif
 #ifdef HAVE_RECORDING
 #include "enc_config.h"
 #endif
@@ -144,6 +147,48 @@ static char *debug_get_flags(uint32_t flags);
 
 static void debug_available_settings(void);
 
+#ifdef HAVE_SETTINGS_REPAIRS
+static bool is_empty(const char *path)
+{
+    int fd = open(path, O_RDONLY);
+    if (fd < 0)
+        return false;
+    bool empty = ffilesize(fd) == 0;
+    close(fd);
+    return empty;
+}
+
+/* A write that a full card or a power cut ended leaves nothing, or part of a
+ * line at the end */
+static bool is_whole(const char *path)
+{
+    char last = 0;
+    int fd = open(path, O_RDONLY);
+    if (fd < 0)
+        return false;
+    if (lseek(fd, -1, SEEK_END) >= 0)
+        read(fd, &last, 1);
+    close(fd);
+    return last == '\n';
+}
+
+/* An empty file is no settings (some versions left one on a full card): it
+ * replaces nothing, and the old file takes its place. A missing one may have
+ * been deleted to start afresh, and stays missing */
+static void rename_temp_file(const char *tempfile,
+                            const char *file,
+                            const char *oldfile)
+{
+    if (is_whole(tempfile))
+    {
+        if (!is_empty(file))
+            rename(file, oldfile);
+        rename(tempfile, file);
+    }
+    else if (is_empty(file) && is_whole(oldfile))
+        rename(oldfile, file);
+}
+#else
 static void rename_temp_file(const char *tempfile,
                             const char *file,
                             const char *oldfile)
@@ -159,6 +204,7 @@ static void rename_temp_file(const char *tempfile,
         rename(tempfile, file);
     }
 }
+#endif /* HAVE_SETTINGS_REPAIRS */
 #endif /* ndef ROCKBOX_NO_TEMP_SETTINGS_FILE */
 
 #endif // !__PCTOOL__
@@ -266,6 +312,11 @@ void settings_usb_disconnected(void)
     struct config_stamp now[2];
     config_stamp(now);
     bool changed = false;
+#ifdef HAVE_SETTINGS_REPAIRS
+    /* a .new that is gone is a save that failed, not an edit */
+    if (now[1].size < 0)
+        config_stamps[1] = now[1];
+#endif
     for (int i = 0; i < 2; i++)
         changed |= now[i].size != config_stamps[i].size ||
                    now[i].mtime != config_stamps[i].mtime;
@@ -509,7 +560,11 @@ bool settings_load_config(const char* file, bool apply)
 {
     logf("%s()\r\n", __func__);
     int fd;
+#ifdef HAVE_LCD_PALETTE
+    char line[256];     /* "lcd palette:" with 32 colours */
+#else
     char line[128];
+#endif
     bool theme_changed = false;
     bool import_open_plugins = false;
     fd = open_utf8(file, O_RDONLY);
@@ -716,6 +771,14 @@ static bool is_changed(const struct settings_list *setting)
     return true;
 }
 
+#ifdef HAVE_SETTINGS_REPAIRS
+static bool write_setting(int fd, const char *name, const char *value)
+{
+    return fdprintf(fd, "%s: %s\r\n", name, value) ==
+           (int)(strlen(name) + strlen(": ") + strlen(value) + strlen("\r\n"));
+}
+#endif
+
 static bool settings_write_config(const char* filename, int options)
 {
     logf("%s\r\n", __func__);
@@ -725,6 +788,9 @@ static bool settings_write_config(const char* filename, int options)
     fd = open(filename,O_CREAT|O_TRUNC|O_WRONLY, 0666);
     if (fd < 0)
         return false;
+#ifdef HAVE_SETTINGS_REPAIRS
+    bool whole = true;
+#endif
 
     if (options != SETTINGS_SAVE_RESUMEINFO)
     {
@@ -783,7 +849,11 @@ static bool settings_write_config(const char* filename, int options)
         cfg_to_string(setting, value, MAX_PATH);
         logf("Written: '%s: %s'\r\n",setting->cfg_name, value);
 
+#ifdef HAVE_SETTINGS_REPAIRS
+        whole &= write_setting(fd, setting->cfg_name, value);
+#else
         fdprintf(fd,"%s: %s\r\n",setting->cfg_name,value);
+#endif
     } /* for(...) */
 #ifndef __PCTOOL__
     if (options == SETTINGS_SAVE_ALL)
@@ -792,7 +862,17 @@ static bool settings_write_config(const char* filename, int options)
         open_plugin_export(fd);
     }
 #endif
+#ifdef HAVE_SETTINGS_REPAIRS
+    /* the last sector is written here, and also one that failed before: this
+     * tells for the lines above that aren't checked */
+    if (close(fd) < 0 || !whole)
+    {
+        remove(filename);
+        return false;
+    }
+#else
     close(fd);
+#endif
     return true;
 }
 
@@ -812,6 +892,9 @@ static void flush_global_status_callback(void)
 
 static void flush_config_block_callback(void)
 {
+#ifdef HAVE_SETTINGS_REPAIRS
+    bool failed_before = user_settings_crc == 0, failed_now = false;
+#endif
     if (settings_crc_changed())
     {
         DEBUGF("Writing changed user_settings to disk\n");
@@ -820,6 +903,9 @@ static void flush_config_block_callback(void)
         if (!settings_write_config(CONFIGFILE_TEMP, SETTINGS_SAVE_CHANGED))
         {
             user_settings_crc = 0;
+#ifdef HAVE_SETTINGS_REPAIRS
+            failed_now = true;
+#endif
             DEBUGF("Error failed to write settings to disk\n");
             logf("Error failed to write settings to disk");
         }
@@ -831,6 +917,12 @@ static void flush_config_block_callback(void)
     /* remove any outstanding status_cb and call it unconditionally */
     next_status_update_tick = current_tick - 1;
     unregister_storage_idle_func(flush_global_status_callback, true);
+#ifdef HAVE_SETTINGS_REPAIRS
+    /* Once, not at every try. This may be the storage thread, and last: a
+     * write takes seconds on a full card, and the message may need the card */
+    if (failed_now && !failed_before)
+        splash_leave(HZ*2, LANG_ERROR_WRITING_CONFIG);
+#endif
 }
 
 void reset_runtime(void)
@@ -1028,6 +1120,15 @@ void settings_apply_videoout(int mode)
 }
 #endif
 
+#ifdef HAVE_LCD_PALETTE
+/* the theme's colours; what is on the screen has to be drawn again */
+void settings_apply_palette(void)
+{
+    lcd_set_palette(global_settings.lcd_palette.colors,
+                    global_settings.lcd_palette.count);
+}
+#endif
+
 void settings_apply(bool read_disk)
 {
     logf("%s", __func__);
@@ -1103,6 +1204,9 @@ void settings_apply(bool read_disk)
     set_battery_capacity(global_settings.battery_capacity);
 #endif
 
+#ifdef HAVE_LCD_PALETTE
+    settings_apply_palette();
+#endif
 #ifdef HAVE_LCD_INVERT
     lcd_set_invert_display(global_settings.invert);
 #endif
@@ -1118,6 +1222,10 @@ void settings_apply(bool read_disk)
 
 #ifdef HAVE_SPEAKER
     audio_enable_speaker(global_settings.speaker_mode);
+#endif
+
+#ifdef HAVE_PLAYBACK_DIAG
+    playback_diag_enable(global_settings.playback_diag);
 #endif
 
     if (read_disk)
@@ -1138,6 +1246,10 @@ void settings_apply(bool read_disk)
                 CHART2("<font_load ", global_settings.font_file);
                 screens[SCREEN_MAIN].setuifont(rc);
                 screens[SCREEN_MAIN].setfont(rc);
+#ifdef HAVE_LOAD_MESSAGES
+                if (rc < 0 && file_exists(buf))
+                    splashf(HZ, ID2P(LANG_FONT_LOAD_ERROR), global_settings.font_file);
+#endif
             }
         }
 #ifdef HAVE_REMOTE_LCD

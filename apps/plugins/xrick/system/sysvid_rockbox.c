@@ -54,7 +54,7 @@ enum { GREYBUFSIZE = (LCD_WIDTH*((LCD_HEIGHT+7)/8)*16+200) };
 #  endif
 #endif /* ndef HAVE_LCD_COLOR */
 
-#ifdef HAVE_LCD_COLOR
+#if defined(HAVE_LCD_COLOR) && !defined(HAVE_LCD_PALETTE)
 static fb_data *lcd_fb = NULL;
 #endif
 
@@ -112,6 +112,18 @@ static void calculateColumnsToSkip(void)
 }
 #endif /* (LCD_WIDTH < SYSVID_WIDTH) */
 
+#ifdef HAVE_LCD_PALETTE
+static U16 paletteSize;
+
+/*
+ * The game's colours on the screen again, after a menu
+ */
+void sysvid_restorePalette(void)
+{
+    rb->lcd_set_palette(palette, paletteSize);
+}
+#endif
+
 /*
  *
  */
@@ -132,6 +144,10 @@ void sysvid_setPalette(img_color_t *pal, U16 n)
         palette[i] = ((3 * pal[i].r) + (6 * pal[i].g) + pal[i].b) / 10;
 #endif
     }
+#ifdef HAVE_LCD_PALETTE
+    paletteSize = n;
+    sysvid_restorePalette();
+#endif
 }
 
 /*
@@ -208,7 +224,11 @@ void sysvid_update(const rect_t *rects)
         sourceBuf = sysvid_fb;
         sourceBuf += sourceColumn + sourceRow * SYSVID_WIDTH;
 
-#ifdef HAVE_LCD_COLOR
+#ifdef HAVE_LCD_PALETTE
+        static fb_data row[LCD_WIDTH];
+        int rowY = resizedRow;
+        destBuf = row;
+#elif defined(HAVE_LCD_COLOR)
         if(!lcd_fb)
         {
             struct viewport *vp_main = rb->lcd_set_viewport(NULL);
@@ -218,7 +238,9 @@ void sysvid_update(const rect_t *rects)
 #else
         destBuf = (fb_data*) greybuffer;
 #endif /* HAVE_LCD_COLOR */
-        destBuf += resizedColumn + resizedRow * LCD_WIDTH;
+#ifndef HAVE_LCD_PALETTE
+        destBuf += resizedColumn + resizedRow * LCD_FBWIDTH;
+#endif
 
 #if (LCD_WIDTH < SYSVID_WIDTH)
         sourceColumn += DRAW_XYMAP_SCRLEFT;
@@ -261,14 +283,18 @@ void sysvid_update(const rect_t *rects)
             }
 
             sourceBuf += SYSVID_WIDTH;
-            destBuf += LCD_WIDTH;
+#ifdef HAVE_LCD_PALETTE
+            rb->lcd_bitmap(row, resizedColumn, rowY++, destTemp - row, 1);
+#else
+            destBuf += LCD_FBWIDTH;
+#endif
         }
 
 #ifdef HAVE_LCD_COLOR
         IFDEBUG_VIDEO2(
             for (y = resizedRow; y < resizedRow + resizedHeight; ++y)
             {
-                destBuf = lcd_fb + resizedColumn + y * LCD_WIDTH;
+                destBuf = lcd_fb + resizedColumn + y * LCD_FBWIDTH;
                 *destBuf = palette[0x01];
                 *(destBuf + resizedWidth - 1) = palette[0x01];
             }

@@ -226,17 +226,34 @@
 #include "lib/keymaps.h"
 #include "lib/playback_control.h"
 #include "lib/simple_viewer.h"
+#include "lib/text_screen.h"
 #include "lib/xlcd.h"
+#ifdef HAVE_MODERN_PLUGINS
+#include "lib/ui/ui_files.h"
+#endif
 
 #include "fixedpoint.h"
 
 #include "pluginbitmaps/puzzles_cursor.h"
 
+#ifdef PUZZLES_UI_DRAWING
+/* The drawing is touch/drawing.c's there: small text can be read, and a
+ * zoomed game needs no framebuffer of its own */
+#include "touch/touch.h"
+#include "touch/speech.h"
+#include "lib/ui/ui_internal.h"         /* ui_surface_init(): ui_run() isn't used */
+#else
+#define say_menu(list, title) ((void)(list))
+#define say_list(list, title) ((void)(list))
+#define say_outcome(game) ((void)0)
+#define ui_say_now(text) ((void)0)
+#endif
+
 /* how many ticks between timer callbacks */
 #define TIMER_INTERVAL (HZ / 50)
 
 /* Disable some features if we're memory constrained (c200v2) */
-#if PLUGIN_BUFFER_SIZE > 0x14000
+#if PLUGIN_BUFFER_SIZE > 0x14000 && !defined(PUZZLES_UI_DRAWING)
 #define DEBUG_MENU
 #define FONT_CACHING
 #endif
@@ -297,10 +314,12 @@
 
 static void fix_size(void);
 static int pause_menu(void);
+#ifndef PUZZLES_UI_DRAWING
 static inline void plot(fb_data *fb, int w, int h,
                         unsigned x, unsigned y, unsigned long a,
                         unsigned long r1, unsigned long g1, unsigned long b1,
                         unsigned cl, unsigned cr, unsigned cu, unsigned cd);
+#endif
 static void zoom_clamp_panning(void);
 
 static midend *me = NULL;
@@ -316,7 +335,11 @@ static int help_times = 0;
 #endif
 
 /* clipping stuff */
+#ifdef HAVE_LCD_PALETTE
+#define lcd_fb NULL     /* packed pixels: plot() and blitters use the LCD API */
+#else
 static fb_data *lcd_fb;
+#endif
 static struct viewport clip_rect;
 static bool clipped = false, zoom_enabled = false, view_mode = true, mouse_mode = false;
 
@@ -339,41 +362,61 @@ static int ud_l = 0, ud_u = 0, ud_r = LCD_WIDTH, ud_d = LCD_HEIGHT;
 static char *titlebar = NULL;
 
 /* some games can run in a separate thread for a larger stack (only
- * Solo for now) */
+ * Solo for now; all of them with HAVE_MODERN_PLUGINS) */
 static int thread = -1;
 
-static void exit_handler(void);
+#ifdef HAVE_MODERN_PLUGINS
+#include "touch/memory.h"
+#include "touch/stack.h"
+#include "touch/surface.h"
 
-#ifdef PUZZLES_THREAD_EXIT
-/* exit() jumps to the main thread's stack: called in the game's own thread, it
- * left that one running there as the UI, its stack in memory the next plugin
- * or song uses. End the thread instead; plugin_start() leaves with the status. */
-static enum plugin_status thread_status = PLUGIN_OK;
+static enum plugin_status exit_status = PLUGIN_OK;
+static bool usb_unanswered;
+static void before_event(void *unused);
 
-static void thread_cleanup(void *param)
+/* exit() would jump from the puzzle's stack to the main thread's, which waits
+ * for this thread: end the thread instead */
+static void leave_on_usb(int button)
 {
-    (void)param;
-    exit_handler();
-}
-
-static void game_exit_on_usb(int button)
-{
-    if (rb->thread_self() != thread)
+    if(button == SYS_USB_CONNECTED && rb->thread_self() == (unsigned)thread)
     {
-        exit_on_usb(button);
-        return;
+        /* answered without this thread and its memory: heap_give_to_usb() */
+        before_event(NULL);
+        exit_status = PLUGIN_USB_CONNECTED;
+        usb_unanswered = true;
+        rb->thread_exit();
     }
 
-    long result = rb->default_event_handler_ex(button, thread_cleanup, NULL);
-    if (result == SYS_USB_CONNECTED)
-        thread_status = PLUGIN_USB_CONNECTED;
-    else if (result == SYS_POWEROFF || result == SYS_REBOOT)
-        thread_status = PLUGIN_POWEROFF;
+    long event = rb->default_event_handler_ex(button, before_event, NULL);
+
+    if(event == SYS_USB_CONNECTED)
+        exit_status = PLUGIN_USB_CONNECTED;
+    else if(event == SYS_POWEROFF || event == SYS_REBOOT)
+        exit_status = PLUGIN_POWEROFF;
     else
         return;
-    rb->thread_exit();
+    if(rb->thread_self() == (unsigned)thread)
+        rb->thread_exit();
+    exit(exit_status);
 }
-#define exit_on_usb game_exit_on_usb
+/* a menu of Rockbox's has already been told */
+static void leave_after_usb(void)
+{
+    before_event(NULL);
+    exit_status = PLUGIN_USB_CONNECTED;
+    if(rb->thread_self() == (unsigned)thread)
+        rb->thread_exit();
+    exit(exit_status);
+}
+#define exit_on_usb leave_on_usb
+/* the chooser, a number's setting and Quick Help wait for a key as well */
+#define chooser_event leave_on_usb
+#else
+#define chooser_event(button) ((void)(button))
+#endif
+
+#if CONFIG_KEYPAD == YP3_PAD && !defined(TS17_LARK) && !defined(HAVE_GAME_KEYS)
+#define CHORD_FOR_MENU  /* BTN_PAUSE is Select + Down, which nobody would guess */
 #endif
 
 /* how to process the input (custom, per-game) */
@@ -403,6 +446,63 @@ static struct {
 
 // used in menu titles - make sure to initialize!
 static char menu_desc[32];
+
+#ifdef PUZZLES_UI_DRAWING
+
+struct board board;             /* where the puzzle is on the screen */
+ui_color *palette;
+
+static void rb_clip(drawing *dr, int x, int y, int w, int h) {}
+static void rb_unclip(drawing *dr) {}
+static void unload_fonts(void) {}
+static void init_fonttab(void) {}
+
+void redraw_status(void) {}     /* draw_title() reads status_text */
+
+static void place_board(int x, int y, int w, int h)
+{
+    struct rect screen = { 0, 0, LCD_WIDTH, LCD_HEIGHT };
+
+    board.area = screen;
+    board.puzzle = (struct rect){ x, y, w, h };
+}
+
+/* The part of the zoomed game that zoom_x and zoom_y say */
+static void draw_zoomed(void)
+{
+    int x = zoom_w < LCD_WIDTH ? (LCD_WIDTH - zoom_w) / 2 : -zoom_x;
+    int y = zoom_h < LCD_HEIGHT ? (LCD_HEIGHT - zoom_h) / 2 : -zoom_y;
+
+    if(x == board.puzzle.x && y == board.puzzle.y && zoom_w == board.puzzle.w)
+    {
+        midend_redraw(me);
+        return;
+    }
+    place_board(x, y, zoom_w, zoom_h);
+    rb->lcd_clear_display();
+    midend_force_redraw(me);
+}
+
+/* the mouse pointer's background: x and y are the screen's */
+static blitter *rb_blitter_new(drawing *dr, int w, int h)
+{
+    return screen_drawing.blitter_new(dr, w, h);
+}
+
+static void rb_blitter_save(drawing *dr, blitter *bl, int x, int y)
+{
+    screen_drawing.blitter_save(dr, bl, x - board.puzzle.x,
+                                y - board.puzzle.y);
+}
+
+#define BLITTER_FROMSAVED 0      /* it is only ever put back where it was */
+static void rb_blitter_load(drawing *dr, blitter *bl, int x, int y)
+{
+    screen_drawing.blitter_load(dr, bl, mouse_x - board.puzzle.x,
+                                mouse_y - board.puzzle.y);
+}
+
+#else /* !PUZZLES_UI_DRAWING */
 
 /*
  * These are re-implementations of many rockbox drawing functions, adapted to
@@ -937,7 +1037,13 @@ static inline void plot(fb_data *fb, int w, int h,
     if(!(cl <= x && x < cr && cu <= y && y < cd))
         return;
 
+#ifdef HAVE_LCD_PALETTE
+    fb_data pixel, *ptr = fb ? fb + y * w + x : &pixel;
+    if(!fb)
+        rb->lcd_read_row(x, y, 1, &pixel);
+#else
     fb_data *ptr = fb + y * w + x;
+#endif
     fb_data orig = *ptr;
     unsigned long r2, g2, b2;
 #if LCD_DEPTH < 24
@@ -962,6 +1068,14 @@ static inline void plot(fb_data *fb, int w, int h,
 #else
     *ptr = (fb_data) {b, g, r};
 #endif
+#ifdef HAVE_LCD_PALETTE
+    if(!fb)
+    {
+        int vx = x, vy = y;
+        offset_coords(&vx, &vy);
+        rb->lcd_bitmap(&pixel, vx, vy, 1, 1);
+    }
+#endif
 }
 
 /* speed benchmark: 34392 lines/sec vs 112687 non-antialiased
@@ -976,6 +1090,7 @@ static void draw_antialiased_line(fb_data *fb, int w, int h, int x0, int y0, int
     unsigned short l = 0, r = w, u = 0, d = h;
     if(!zoom_enabled)
     {
+        r = LCD_WIDTH;  /* w may be a longer row */
         if(clipped)
         {
             l = clip_rect.x;
@@ -1063,7 +1178,7 @@ static void rb_draw_line(drawing *dr, int x1, int y1, int x2, int y2,
         }
         else
 #endif
-            draw_antialiased_line(lcd_fb, LCD_WIDTH, LCD_HEIGHT, x1, y1, x2, y2);
+            draw_antialiased_line(lcd_fb, LCD_FBWIDTH, LCD_HEIGHT, x1, y1, x2, y2);
     }
     else
     {
@@ -1175,7 +1290,7 @@ static void rb_blitter_save(drawing *dr, blitter *bl, int x, int y)
     if(bl && bl->bmp.data)
     {
         int w = bl->bmp.width, h = bl->bmp.height;
-        int screen_w = zoom_enabled ? zoom_w : LCD_WIDTH;
+        int screen_w = zoom_enabled ? zoom_w : LCD_FBWIDTH;
 
         trim_rect(&x, &y, &w, &h);
 
@@ -1184,6 +1299,13 @@ static void rb_blitter_save(drawing *dr, blitter *bl, int x, int y)
         for(int i = 0; i < h; ++i)
         {
             /* copy line-by-line */
+#ifdef HAVE_LCD_PALETTE
+            if(!fb)
+            {
+                rb->lcd_read_row(x, y + i, w, (fb_data*)bl->bmp.data + i * w);
+                continue;
+            }
+#endif
             rb->memcpy(bl->bmp.data + sizeof(fb_data) * i * w,
                        fb + (y + i) * screen_w + x,
                        w * sizeof(fb_data));
@@ -1309,9 +1431,16 @@ static void rb_status_bar(drawing *dr, const char *text)
     LOGF("game title is %s\n", text);
 }
 
+#endif /* PUZZLES_UI_DRAWING */
+
 static void draw_title(bool clear_first)
 {
     const char *base;
+#ifdef PUZZLES_UI_DRAWING
+    if(status_text[0])
+        base = status_text;
+    else
+#endif
     if(titlebar)
         base = titlebar;
     else
@@ -1432,6 +1561,9 @@ static char *rb_text_fallback(drawing *dr, const char *const *strings,
 }
 #endif
 
+#ifdef PUZZLES_UI_DRAWING
+#define rb_drawing screen_drawing
+#else
 const drawing_api rb_drawing = {
     1,
     rb_draw_text,
@@ -1455,6 +1587,7 @@ const drawing_api rb_drawing = {
     NULL, /* fall back to ASCII */
     NULL,
 };
+#endif
 
 /** utility functions exported to puzzles code **/
 
@@ -1472,6 +1605,9 @@ void fatal(const char *fmt, ...)
     LOGF("%s", buf);
     rb->splash(HZ * 2, buf);
 
+#ifdef HAVE_MODERN_PLUGINS
+    exit_status = PLUGIN_ERROR;
+#endif
     if(rb->thread_self() == thread)
         rb->thread_exit();
     else
@@ -1493,10 +1629,15 @@ static void timer_cb(void)
     {
         static bool what = false;
         what = !what;
+#ifdef HAVE_LCD_PALETTE
+        fb_data color = what ? LCD_BLACK : LCD_WHITE;
+        rb->lcd_bitmap(&color, 0, 0, 1, 1);
+#else
         if(what)
             lcd_fb[0] = LCD_BLACK;
         else
             lcd_fb[0] = LCD_WHITE;
+#endif
         rb->lcd_update();
     }
 #endif
@@ -1528,8 +1669,12 @@ void frontend_default_color(frontend *fe, float *out)
 
 static void send_click(int button, bool release)
 {
+#ifdef PUZZLES_UI_DRAWING
+    int x = mouse_x - board.puzzle.x, y = mouse_y - board.puzzle.y;
+#else
     int x = (zoom_enabled ? zoom_x : 0) + mouse_x,
         y = (zoom_enabled ? zoom_y : 0) + mouse_y;
+#endif
     assert(LEFT_BUTTON + 6 == LEFT_RELEASE);
 
     midend_process_key(me, x, y, button);
@@ -1562,38 +1707,41 @@ static int choose_key(void)
         midend_process_key(me, 0, 0, game_keys[sel].button);
         midend_force_redraw(me);
 
+#ifndef PUZZLES_UI_DRAWING
         if(zoom_enabled)
             rb->lcd_bitmap_part(zoom_fb, zoom_x, zoom_y, STRIDE(SCREEN_MAIN, zoom_w, zoom_h),
                                 0, 0, LCD_WIDTH, LCD_HEIGHT);
+#endif
 
         rb->lcd_update();
         rb->yield();
 
         int button = rb->button_get_w_tmo(timer_on ? TIMER_INTERVAL : -1);
+        chooser_event(button);
         switch(button)
         {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_L1:
 #endif
         case BTN_LEFT:
             if(--sel < 0)
                 sel = options - 1;
             break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_R1:
 #endif
         case BTN_RIGHT:
             if(++sel >= options)
                 sel = 0;
             break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_B:
         case BUTTON_PAD_MENU:
         case BUTTON_PAD_HOME:
 #endif
         case BTN_PAUSE:
             return -1;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_A:
 #endif
         case BTN_FIRE:
@@ -1604,6 +1752,20 @@ static int choose_key(void)
         }
     }
 }
+
+#ifdef HAVE_GAME_KEYS
+/* What the second action does at the cursor, "" if nothing or unknown. NULL:
+ * the game has none, or the same as the first */
+static const char *second_action(void)
+{
+    const char *second = midend_current_key_label(me, CURSOR_SELECT2);
+
+    if(!input_settings.want_spacebar &&
+       !strcmp(second, midend_current_key_label(me, CURSOR_SELECT)))
+        return NULL;
+    return second;
+}
+#endif
 
 /* This function handles most user input. It has specific workarounds
  * and fixes for certain games to allow them to work well on
@@ -1627,7 +1789,7 @@ static int process_input(int tmo, bool do_pausemenu)
     /* weird stuff */
     exit_on_usb(button);
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* pad: Y is the long-press action (spacebar, or right click in
      * mouse mode), L1/R1 undo/redo */
     if(button == BUTTON_PAD_Y)
@@ -1640,6 +1802,17 @@ static int process_input(int tmo, bool do_pausemenu)
         if(input_settings.want_spacebar)
             return ' ';
     }
+#ifdef HAVE_GAME_KEYS
+    else if(button == BUTTON_PAD_B) /* the Back key: without the long press,
+                                     * which some games' lists above lack */
+    {
+        if(mouse_mode)
+            send_click(RIGHT_BUTTON, true);
+        else if(second_action())
+            return ' ';
+        return 0;
+    }
+#endif
     else if(button == BUTTON_PAD_L1)
         return 'u';
     else if(button == BUTTON_PAD_R1)
@@ -1647,7 +1820,7 @@ static int process_input(int tmo, bool do_pausemenu)
 #endif
 
     /* See if the button is a long-press. */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     if(accept_input && (button == (BTN_FIRE | BUTTON_REPEAT) ||
                         button == (BUTTON_PAD_A | BUTTON_REPEAT)))
 #else
@@ -1673,7 +1846,7 @@ static int process_input(int tmo, bool do_pausemenu)
 
     button = rb->button_status();
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* fold the pad into the target's own buttons: A fires, Options
      * and PS are pause/quit */
     if(button & (BUTTON_PAD_MENU | BUTTON_PAD_HOME))
@@ -2032,7 +2205,9 @@ static void zoom_center_on_cursor(void) {
  * around a zoomed-in image or play a zoomed-in version of the game. */
 static void zoom(void)
 {
+#ifndef PUZZLES_UI_DRAWING
     rb->splash(0, "Please wait...");
+#endif
     zoom_w = LCD_WIDTH * ZOOM_FACTOR, zoom_h = LCD_HEIGHT * ZOOM_FACTOR;
 
     zoom_clipu = 0;
@@ -2042,6 +2217,7 @@ static void zoom(void)
 
     midend_size(me, &zoom_w, &zoom_h, true, 1.0);
 
+#ifndef PUZZLES_UI_DRAWING
     /* Allocating the framebuffer will mostly likely grab the
      * audiobuffer, which will make impossible to load new fonts, and
      * lead to zoomed puzzles being drawn with the default fallback
@@ -2056,6 +2232,7 @@ static void zoom(void)
         rb->splash(HZ, "Out of memory. Cannot zoom in.");
         return;
     }
+#endif
 
     /* set position */
 
@@ -2069,11 +2246,15 @@ static void zoom(void)
 
     zoom_enabled = true;
 
+#ifdef PUZZLES_UI_DRAWING
+    draw_zoomed();
+#else
     /* draws go to the zoom framebuffer */
     midend_force_redraw(me);
 
     rb->lcd_bitmap_part(zoom_fb, zoom_x, zoom_y, STRIDE(SCREEN_MAIN, zoom_w, zoom_h),
                         0, 0, LCD_WIDTH, LCD_HEIGHT);
+#endif
 
     draw_title(false); /* false since we don't want to use more screen space than we need. */
 
@@ -2116,16 +2297,18 @@ static void zoom(void)
             case BTN_RIGHT | BUTTON_REPEAT:
                 zoom_x += PAN_X; /* clamped later */
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
 #endif
             case BTN_PAUSE:
                 zoom_enabled = false;
+#ifndef PUZZLES_UI_DRAWING
                 sfree(zoom_fb);
+#endif
                 fix_size();
                 return;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A | BUTTON_REL:
 #endif
             case BTN_FIRE | BUTTON_REL:
@@ -2141,11 +2324,15 @@ static void zoom(void)
             if(timer_on)
                 timer_cb();
 
+#ifdef PUZZLES_UI_DRAWING
+            draw_zoomed();
+#else
             /* goes to zoom_fb */
             midend_redraw(me);
 
             rb->lcd_bitmap_part(zoom_fb, zoom_x, zoom_y, STRIDE(SCREEN_MAIN, zoom_w, zoom_h),
                                 0, 0, LCD_WIDTH, LCD_HEIGHT);
+#endif
             draw_title(false);
             rb->lcd_update();
             rb->yield();
@@ -2176,18 +2363,25 @@ static void zoom(void)
             }
 
             if(button)
+            {
                 midend_process_key(me, 0, 0, button);
+                say_outcome(me);
+            }
 
             if(timer_on)
                 timer_cb();
 
             zoom_center_on_cursor();
 
+#ifdef PUZZLES_UI_DRAWING
+            draw_zoomed();
+#else
             midend_redraw(me);
 
             /* blit */
             rb->lcd_bitmap_part(zoom_fb, zoom_x, zoom_y, STRIDE(SCREEN_MAIN, zoom_w, zoom_h),
                                 0, 0, LCD_WIDTH, LCD_HEIGHT);
+#endif
 
             draw_title(false);
 
@@ -2232,6 +2426,7 @@ static int list_choose(const char *list_str, const char *title, int sel)
     rb->gui_synclist_select_item(&list, sel);
 
     rb->gui_synclist_set_title(&list, (char*)title, NOICON);
+    say_list(&list, title);
     while (1)
     {
         rb->gui_synclist_draw(&list);
@@ -2276,11 +2471,13 @@ static void int_chooser(config_item *cfgs, int idx, int val)
         rb->lcd_set_foreground(LCD_WHITE);
         rb->lcd_puts(0, 0, cfg->name);
         rb->lcd_putsf(0, 1, "< %d >", val);
+        ui_say_now(cfg->u.string.sval);
         rb->lcd_update();
         rb->lcd_set_foreground(ERROR_COLOR);
 
         int d = 0;
         int button = rb->button_get(true);
+        chooser_event(button);
         switch(button)
         {
         case BTN_RIGHT:
@@ -2291,14 +2488,14 @@ static void int_chooser(config_item *cfgs, int idx, int val)
         case BTN_LEFT | BUTTON_REPEAT:
             d = -1;
             break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_A:
 #endif
         case BTN_FIRE:
             /* config is already set */
             rb->lcd_scroll_stop();
             return;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_B:
         case BUTTON_PAD_MENU:
         case BUTTON_PAD_HOME:
@@ -2453,6 +2650,7 @@ static bool config_menu_core(int which)
 
     bool done = false;
     rb->gui_synclist_set_title(&list, title, NOICON);
+    say_list(&list, title);
     while (!done)
     {
         rb->gui_synclist_draw(&list);
@@ -2478,6 +2676,7 @@ static bool config_menu_core(int which)
 
             if(err)
             {
+                ui_say_now(err);
                 rb->splash(HZ, err);
 
                 /* restore old state */
@@ -2496,6 +2695,7 @@ static bool config_menu_core(int which)
                 }
                 success = true;
             }
+            say_list(&list, NULL);
             break;
         }
         case ACTION_STD_PREV:
@@ -2515,7 +2715,13 @@ done:
 
 static bool config_menu(void)
 {
+#ifdef HAVE_MODERN_PLUGINS
+    game_params *before = midend_get_params(me);
+
+    return accept_kind(me, before, config_menu_core(CFG_SETTINGS));
+#else
     return config_menu_core(CFG_SETTINGS);
+#endif
 }
 
 static bool preferences_menu(void)
@@ -2547,6 +2753,7 @@ static int do_preset_menu(struct preset_menu *menu, char *title, int selected)
 
     static char def[] = "Game Type";
     rb->gui_synclist_set_title(&list, title ? title : def, NOICON);
+    say_list(&list, title ? title : def);
     while(1)
     {
         rb->gui_synclist_draw(&list);
@@ -2569,6 +2776,7 @@ static int do_preset_menu(struct preset_menu *menu, char *title, int selected)
                 /* recurse */
                 if(do_preset_menu(entry->submenu, entry->title, 0)) /* select first one */
                     return sel;
+                say_list(&list, NULL);
             }
             break;
         }
@@ -2598,10 +2806,20 @@ static bool presets_menu(void)
         }
     }
 
+#ifdef HAVE_MODERN_PLUGINS
+    game_params *before = midend_get_params(me);
+
+    return accept_kind(me, before, do_preset_menu(top, NULL, sel) >= 0);
+#else
     return do_preset_menu(midend_get_presets(me, NULL), NULL, sel) >= 0;
+#endif
 }
 
+#ifdef HAVE_MODERN_PLUGINS
+static void quick_help(bool in_game)
+#else
 static void quick_help(void)
+#endif
 {
 #ifndef NO_HELP_TEXT
 #if defined(FOR_REAL) && defined(DEBUG_MENU)
@@ -2612,10 +2830,51 @@ static void quick_help(void)
     }
 #endif
 
+#ifdef HAVE_GAME_KEYS
+    const char *first = "Select", *second = "Second action";
+
+    if(mouse_mode)
+    {
+        first = "Click";
+        second = "Right click";
+    }
+    else if(in_game)
+    {
+        const char *label = midend_current_key_label(me, CURSOR_SELECT);
+        if(input_settings.numerical_chooser)
+            first = "Choose";
+        else if(*label)
+            first = label;
+        label = second_action();
+        if(!label)
+            second = "Not used here";
+        else if(*label)
+            second = label;
+        else if(input_settings.numerical_chooser)
+            second = "Clear";
+    }
+    rb->splashf(0, "%s\n\nMenu, Center: %s\nBack: %s\nHold Center: Menu",
+                quick_help_text, first, second);
+#elif defined(CHORD_FOR_MENU)
+    rb->splashf(0, "%s\n\nHold Down + Center: Menu", quick_help_text);
+#else
     rb->splash(0, quick_help_text);
+#endif
+#ifdef HAVE_MODERN_PLUGINS
+    int button;
+
+    do                          /* a charger doesn't close it */
+        chooser_event(button = rb->button_get(true));
+    while(button & SYS_EVENT);
+#else
     rb->button_get(true);
 #endif
+#endif
 }
+
+#ifndef HAVE_MODERN_PLUGINS
+#define quick_help(in_game) quick_help()
+#endif
 
 static void full_help(const char *name)
 {
@@ -2700,7 +2959,7 @@ static void bench_aa(void)
     int i = 0;
     while(*rb->current_tick < next)
     {
-        draw_antialiased_line(lcd_fb, LCD_WIDTH, LCD_HEIGHT, 0, 0, 20, 31);
+        draw_antialiased_line(lcd_fb, LCD_FBWIDTH, LCD_HEIGHT, 0, 0, 20, 31);
         ++i;
     }
     rb->splashf(HZ, "%d AA lines/sec", i);
@@ -2807,7 +3066,6 @@ static int pausemenu_cb(int action,
                         const struct menu_item_ex *this_item,
                         struct gui_synclist *this_list)
 {
-    (void)this_list;
     int i = (intptr_t) this_item;
     if(action == ACTION_REQUEST_MENUITEM)
     {
@@ -2847,6 +3105,8 @@ static int pausemenu_cb(int action,
             if(debug_mode)
                 break;
             return ACTION_EXIT_MENUITEM;
+#elif defined(PUZZLES_UI_DRAWING)
+            return ACTION_EXIT_MENUITEM;    /* there is no debug menu */
 #else
             break;
 #endif
@@ -2858,6 +3118,8 @@ static int pausemenu_cb(int action,
             break;
         }
     }
+    if(action == ACTION_ENTER_MENUITEM)
+        say_menu(this_list, menu_desc);
     return action;
 }
 
@@ -2889,13 +3151,95 @@ static void reset_drawing(void)
 /* Make a new game, but tell the user through a splash so they don't
  * think we're locked up. Also performs new-game initialization
  * specific to Rockbox. */
+#ifdef HAVE_MODERN_PLUGINS
+static void forget_all(void);
+static void init_colors(void);
+static void back_to_saved_game(void);
+
+static void make_game(void)
+{
+    midend_new_game(me);
+    fix_size();
+    init_colors();              /* the heap may have been emptied */
+    midend_get_presets(me, NULL);       /* made once, then kept */
+    leave_memory_for_menus();
+}
+
+#define TRIES 3                 /* some puzzles need much more than others */
+
+static bool no_way_back;        /* no game to go back to */
+
+/* Some kinds take the player half a minute and more */
+static bool stop_asked(void)
+{
+    return rb->button_status() == BTN_LEFT;
+}
+
+static void forget_buttons(void)
+{
+    while(rb->button_status() != BUTTON_NONE)
+        rb->sleep(1);
+    rb->sleep(HZ / 20);         /* the release is queued a little later */
+    rb->button_clear_queue();
+}
+
+/* Memory may run out half way; then the heap is of no use any more. Tries
+ * with others of the kind; if none can be made the saved game is back. */
+static void make_game_or_go_back(void)
+{
+    char kind[KIND_LENGTH];
+    game_params *params = midend_get_params(me);
+    char *text = thegame.encode_params(params, true);
+
+    rb->strlcpy(kind, text, sizeof(kind));
+    sfree(text);
+    thegame.free_params(params);
+
+    for(int i = 0; i < TRIES; i++)
+    {
+        enum work_end end = with_memory_until(make_game,
+                                              no_way_back ? NULL : stop_asked);
+
+        if(end == WORK_DONE)
+            return;
+        if(end == WORK_STOPPED)
+        {
+            forget_buttons();
+            back_to_saved_game();
+            return;
+        }
+        forget_all();
+        me = midend_new(NULL, &thegame, &rb_drawing, NULL);
+        params = thegame.default_params();
+        thegame.decode_params(params, kind);
+        midend_set_params(me, params);
+        thegame.free_params(params);
+    }
+    ui_say_now("Not enough memory for such a puzzle");
+    rb->splash(HZ * 2, "Not enough memory for such a puzzle");
+    back_to_saved_game();
+}
+#endif
+
 static void new_game_notify(void)
 {
+#ifdef HAVE_MODERN_PLUGINS
+    rb->splash(0, no_way_back ? "Please wait..."
+                              : "Please wait... (Left stops it)");
+    make_game_or_go_back();
+#else
     rb->splash(0, "Please wait...");
     midend_new_game(me);
     fix_size();
+#endif
     rb->lcd_update();
 }
+
+#ifdef HAVE_MODERN_PLUGINS
+static void write_game(void);
+#else
+#define write_game() do { } while(0)
+#endif
 
 static int pause_menu(void)
 {
@@ -2925,12 +3269,22 @@ static int pause_menu(void)
     int sel = 0;
     while(!quit)
     {
-        switch(rb->do_menu(&menu, &sel, NULL, false))
+        switch(plugin_do_menu(&menu, &sel, NULL, false))
         {
+#ifdef HAVE_MODERN_PLUGINS
+        case MENU_ATTACHED_USB:
+            leave_after_usb();
+            break;
+#endif
+#ifdef PLUGIN_MENU_BACK
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Resume Game */
+#endif
         case 0:
             quit = true;
             break;
         case 1:
+            write_game();       /* in case memory runs out; so below */
             new_game_notify();
             quit = true;
             break;
@@ -2957,7 +3311,10 @@ static int pause_menu(void)
         {
             const char *msg = midend_solve(me);
             if(msg)
+            {
+                ui_say_now(msg);
                 rb->splash(HZ, msg);
+            }
             quit = true;
             break;
         }
@@ -2965,7 +3322,7 @@ static int pause_menu(void)
             zoom();
             break;
         case 7:
-            quick_help();
+            quick_help(true);
             break;
         case 8:
             full_help(midend_which_game(me)->name);
@@ -2974,6 +3331,7 @@ static int pause_menu(void)
             playback_control(NULL);
             break;
         case 10:
+            write_game();
             if(presets_menu())
             {
                 new_game_notify();
@@ -2988,6 +3346,7 @@ static int pause_menu(void)
 #endif
             break;
         case 12:
+            write_game();
             if(config_menu())
             {
                 new_game_notify();
@@ -3018,8 +3377,12 @@ static int pause_menu(void)
 /* points to pluginbuf, used by rbmalloc.c */
 /* useless side note: originally giant_buffer was a statically
  * allocated giant array (4096KB IIRC), hence its name. */
+#ifdef HAVE_MODERN_PLUGINS
+extern char *giant_buffer;      /* touch/memory.c */
+#else
 char *giant_buffer = NULL;
 static size_t giant_buffer_len = 0; /* set on start */
+#endif
 
 static void fix_size(void)
 {
@@ -3029,9 +3392,16 @@ static void fix_size(void)
     rb->lcd_setfont(cur_font = FONT_UI);
     rb->lcd_getstringsize("X", NULL, &h_x);
     game_h -= h_x;
+#ifdef PUZZLES_UI_DRAWING
+    int most_w = game_w, most_h = game_h;
+#endif
     midend_size(me, &game_w, &game_h, true, 1.0);
+#ifdef PUZZLES_UI_DRAWING
+    place_board((most_w - game_w) / 2, (most_h - game_h) / 2, game_w, game_h);
+#endif
 }
 
+#ifndef HAVE_MODERN_PLUGINS
 static void init_tlsf(void)
 {
     /* reset tlsf by nuking the signature */
@@ -3039,22 +3409,46 @@ static void init_tlsf(void)
     memset(giant_buffer, 0, 4);
     init_memory_pool(giant_buffer_len, giant_buffer);
 }
+#endif
+
+#ifdef HAVE_MODERN_PLUGINS
+static bool read_failed;
+#endif
 
 static bool read_wrapper(void *ptr, void *buf, int len)
 {
     int fd = (int) ptr;
+#ifdef HAVE_MODERN_PLUGINS
+    int count = rb->read(fd, buf, len);
+    read_failed |= count < 0;
+    return count == len;
+#else
     return rb->read(fd, buf, len) == len;
+#endif
 }
 
 static void write_wrapper(void *ptr, const void *buf, int len)
 {
+#ifdef HAVE_MODERN_PLUGINS
+    (void)ptr;
+    ui_file_write(buf, len);
+#else
     int fd = (int) ptr;
     rb->write(fd, buf, len);
+#endif
 }
 
 static void init_colors(void)
 {
     float *floatcolors = midend_colors(me, &ncolors);
+#ifdef PUZZLES_UI_DRAWING
+    sfree(palette);
+    palette = snewn(ncolors, ui_color);
+    for(int i = 0; i < ncolors; ++i)
+        palette[i] = (int)(255 * floatcolors[3 * i]) << 16 |
+                     (int)(255 * floatcolors[3 * i + 1]) << 8 |
+                     (int)(255 * floatcolors[3 * i + 2]);
+#endif
 
     /* convert them to packed RGB */
     sfree(colors);
@@ -3070,6 +3464,17 @@ static void init_colors(void)
         *ptr++ = LCD_RGBPACK(r, g, b);
     }
     sfree(floatcolors);
+#ifdef HAVE_LCD_PALETTE
+    /* the menus' colours, then the game's */
+    fb_data *palette = smalloc((ncolors + 3) * sizeof(fb_data));
+    palette[0] = rb->global_settings->bg_color;
+    palette[1] = rb->global_settings->fg_color;
+    palette[2] = rb->global_settings->lss_color;
+    for(int i = 0; i < ncolors; ++i)
+        palette[i + 3] = colors[i];
+    rb->lcd_set_palette(palette, ncolors + 3);
+    sfree(palette);
+#endif
 }
 
 static bool string_in_list(const char *target, const char **list)
@@ -3189,6 +3594,9 @@ static void tune_input(const char *name)
 
 static const char *init_for_game(const game *gm, int load_fd)
 {
+#ifdef PUZZLES_UI_DRAWING
+    status_text[0] = '\0';
+#endif
     me = midend_new(NULL, gm, &rb_drawing, NULL);
 
     if(load_fd < 0)
@@ -3216,6 +3624,40 @@ static const char *init_for_game(const game *gm, int load_fd)
     return NULL;
 }
 
+#ifdef HAVE_MODERN_PLUGINS
+bool free_some_memory(void)
+{
+    return me && midend_free_memory(me);
+}
+
+/* What uses a file may run out of memory, and doesn't come back */
+static int open_file = -1;
+static bool is_writing;
+static bool saved_is_unread;    /* the saved game may be whole, on the card:
+                                 * nothing is written over it */
+static void *reserve;           /* what saving a game allocates */
+#define RESERVE 1024
+
+static void forget_all(void)
+{
+    if(open_file >= 0)
+        rb->close(open_file);
+    open_file = -1;
+    if(is_writing)
+        ui_file_finish(false);
+    is_writing = false;
+    deactivate_timer(NULL);
+    me = NULL;
+    colors = NULL;
+    palette = NULL;
+    titlebar = NULL;
+    mouse_bl = NULL;
+    reserve = NULL;
+    heap_clear();
+    surface_new_heap();
+}
+#endif
+
 static void shutdown_tlsf(void)
 {
     memset(giant_buffer, 0, 4);
@@ -3223,6 +3665,13 @@ static void shutdown_tlsf(void)
 
 static void exit_handler(void)
 {
+#ifdef HAVE_MODERN_PLUGINS
+    static bool done;       /* before the USB screen, and at the end again */
+
+    if(done)
+        return;
+    done = true;
+#endif
     sw_poweroff_restore();
 
     unload_fonts();
@@ -3232,6 +3681,23 @@ static void exit_handler(void)
     rb->cpu_boost(false);
 #endif
 }
+
+#ifdef HAVE_MODERN_PLUGINS
+static void before_event(void *unused)
+{
+    (void)unused;
+#ifdef HAVE_PLUGIN_REPAIRS
+    /* as Quit does: the card goes to the PC, or the player switches off */
+    if(me && load_success)
+    {
+        sfree(reserve);
+        reserve = NULL;
+        with_memory(write_game);
+    }
+#endif
+    exit_handler();
+}
+#endif
 
 #ifdef FONT_CACHING
 /* try loading the fonts indicated in the on-disk font table */
@@ -3371,6 +3837,15 @@ static void save_fonts(void)
 
 static void save_fname(char *buf)
 {
+#ifdef HAVE_MODERN_PLUGINS
+    /* the games without a manual shared one file, "sgt-(null).sav" */
+    if(!thegame.htmlhelp_topic)
+    {
+        rb->snprintf(buf, MAX_PATH, "%s/sgt-%c%s.sav", PLUGIN_GAMES_DATA_DIR,
+                     thegame.name[0] | 0x20, thegame.name + 1);
+        return;
+    }
+#endif
     rb->snprintf(buf, MAX_PATH, "%s/sgt-%s.sav", PLUGIN_GAMES_DATA_DIR, thegame.htmlhelp_topic);
 }
 
@@ -3379,8 +3854,18 @@ static bool load_game(void)
 {
     char fname[MAX_PATH];
     save_fname(fname);
+#ifdef HAVE_MODERN_PLUGINS
+    read_failed = !ui_file_recover(fname);
+#endif
 
     int fd = rb->open(fname, O_RDONLY);
+#ifdef HAVE_MODERN_PLUGINS
+    if(fd < 0)
+        read_failed |= !ui_file_is_missing(fname);
+    if(fd < 0 && !read_failed && !thegame.htmlhelp_topic)
+        fd = rb->open(PLUGIN_GAMES_DATA_DIR "/sgt-(null).sav", O_RDONLY);
+    open_file = fd;
+#endif
     if(fd < 0)
         return false;
 
@@ -3407,29 +3892,99 @@ static bool load_game(void)
             {
                 rb->splash(HZ, ret);
                 rb->close(fd);
-                rb->remove(fname);
+#ifdef HAVE_MODERN_PLUGINS
+                if(!read_failed)
+#endif
+                    rb->remove(fname);
                 return false;
             }
             rb->close(fd);
+#ifndef HAVE_MODERN_PLUGINS     /* else it stays until the next is saved */
             rb->remove(fname);
+#endif
 
             /* success */
             return true;
         }
+#ifdef HAVE_MODERN_PLUGINS
+        /* "sgt-(null).sav" may be another game's */
+        rb->close(fd);
+#else
         rb->splash(HZ, "Load failed.");
 
         /* clean up, even on failure */
         rb->close(fd);
         rb->remove(fname);
+#endif
 
         return false;
     }
 }
 
+#ifdef HAVE_MODERN_PLUGINS
+static void write_game(void)
+{
+    static char fname[MAX_PATH];
+
+    if(saved_is_unread)
+        return;
+    save_fname(fname);
+    is_writing = ui_file_recover(fname) && ui_file_begin(fname);
+    if(is_writing)
+        midend_serialize(me, write_wrapper, NULL);
+    if(!is_writing || ui_file_finish(true) != UI_FILE_SAVED)
+        rb->splash(HZ * 2, "The game may not be saved");
+    is_writing = false;
+}
+
+static void try_to_load(void)
+{
+    load_success = load_game();
+    open_file = -1;
+    saved_is_unread = !load_success && read_failed;
+    if(saved_is_unread)
+        rb->splash(HZ * 4, "The saved game can't be read now. This one won't "
+                   "be saved");
+    if(load_success)
+    {
+        midend_get_presets(me, NULL);
+        leave_memory_for_menus();
+    }
+}
+
+static bool load_or_forget(void)
+{
+    if(!with_memory(try_to_load))
+    {
+        forget_all();
+        load_success = false;
+        rb->splash(HZ * 2, "Not enough memory for the saved game");
+    }
+    return load_success;
+}
+
+/* Or to one of the usual kind if that can't be */
+static void back_to_saved_game(void)
+{
+    forget_all();
+    if(no_way_back)
+        fatal("Out of memory");
+    if(!load_or_forget())
+    {
+        no_way_back = true;
+        init_for_game(&thegame, -1);
+        no_way_back = false;
+    }
+}
+#endif
+
 static void save_game(void)
 {
     rb->splash(0, "Saving...");
 
+#ifdef HAVE_MODERN_PLUGINS
+    write_game();
+#else
     char fname[MAX_PATH];
     save_fname(fname);
 
@@ -3437,6 +3992,7 @@ static void save_game(void)
     int fd = rb->open(fname, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     midend_serialize(me, write_wrapper, (void*) fd);
     rb->close(fd);
+#endif
 
 #ifdef FONT_CACHING
     save_fonts();
@@ -3449,14 +4005,17 @@ static int mainmenu_cb(int action,
                        const struct menu_item_ex *this_item,
                        struct gui_synclist *this_list)
 {
-    (void)this_list;
     int i = (intptr_t) this_item;
     if(action == ACTION_REQUEST_MENUITEM)
     {
         switch(i)
         {
         case 0:
+#ifdef HAVE_MODERN_PLUGINS
+        case 8:                 /* not Preferences */
+#else
         case 7:
+#endif
             if(!load_success)
                 return ACTION_EXIT_MENUITEM;
             break;
@@ -3485,8 +4044,54 @@ static int mainmenu_cb(int action,
             break;
         }
     }
+    if(action == ACTION_ENTER_MENUITEM)
+        say_menu(this_list, menu_desc);
     return action;
 }
+
+#ifdef HAVE_MODERN_PLUGINS
+static int input;
+
+static void take_turn(void)
+{
+    input = process_input(timer_on ? TIMER_INTERVAL : -1, true);
+    if(input < 0)
+        return;
+    if(input)
+        midend_process_key(me, 0, 0, input);
+    if(timer_on)
+        timer_cb();
+    midend_redraw(me);
+    leave_memory_for_menus();
+}
+
+/* If memory runs out the game goes on from before the step */
+static bool play_step(void (*step)(void))
+{
+    if(!reserve)
+        reserve = malloc(RESERVE);
+    if(with_memory(step))
+        return true;
+
+    sfree(reserve);
+    reserve = NULL;
+    with_memory(write_game);
+    back_to_saved_game();
+    rb->splash(HZ * 2, "Not enough memory for that");
+    init_colors();
+    reset_drawing();
+    clear_and_draw();
+    last_keystate = 0;
+    accept_input = true;
+    return false;
+}
+
+/* Wait for input and do what it asks for. Returns it. */
+static int play_on(void)
+{
+    return play_step(take_turn) ? input : 0;
+}
+#endif
 
 static void puzzles_main(void)
 {
@@ -3497,7 +4102,11 @@ static void puzzles_main(void)
     init_default_settings();
     init_fonttab();
 
+#ifdef HAVE_MODERN_PLUGINS
+    load_or_forget();
+#else
     load_success = load_game();
+#endif
 
     if(!load_success)
     {
@@ -3539,7 +4148,7 @@ static void puzzles_main(void)
 
     while(!quit)
     {
-        switch(rb->do_menu(&menu, &sel, NULL, false))
+        switch(plugin_do_menu(&menu, &sel, NULL, false))
         {
         case 0:
             /* Loaded. Run the game! */
@@ -3553,10 +4162,16 @@ static void puzzles_main(void)
             }
 
             /* Otherwise we need to generate a new game. */
+#ifdef HAVE_MODERN_PLUGINS
+            midend_free(me);
+            sfree(colors);
+            colors = NULL;
+            me = NULL;
+#endif
             quit = true;
             break;
         case 2:
-            quick_help();
+            quick_help(false);
             break;
         case 3:
             full_help(midend_which_game(me)->name);
@@ -3581,6 +4196,15 @@ static void puzzles_main(void)
 	case 7:
 	    preferences_menu();
 	    break;
+#ifdef HAVE_MODERN_PLUGINS
+        case MENU_ATTACHED_USB:
+            leave_after_usb();
+            break;
+#endif
+#ifdef PLUGIN_MENU_BACK
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Quit */
+#endif
         case 9:
             if(load_success)
                 save_game();
@@ -3598,6 +4222,9 @@ static void puzzles_main(void)
     {
         init_for_game(&thegame, -1);
     game_loop:
+#ifdef HAVE_MODERN_PLUGINS
+        load_success = true;    /* there is a game to save */
+#endif
         reset_drawing();
         clear_and_draw();
 
@@ -3606,7 +4233,11 @@ static void puzzles_main(void)
 
         while(1)
         {
+#ifdef HAVE_MODERN_PLUGINS
+            int button = play_on();
+#else
             int button = process_input(timer_on ? TIMER_INTERVAL : -1, true);
+#endif
 
             /* special codes are < 0 */
             if(button < 0)
@@ -3644,14 +4275,19 @@ static void puzzles_main(void)
                 }
             }
 
+#ifndef HAVE_MODERN_PLUGINS     /* play_on() did */
             /* we have a game input */
             if(button)
+            {
                 midend_process_key(me, 0, 0, button);
+                say_outcome(me);
+            }
 
             if(timer_on)
                 timer_cb();
 
             midend_redraw(me);
+#endif
 
             draw_title(true); /* will draw to fb */
 
@@ -3675,20 +4311,58 @@ enum plugin_status plugin_start(const void *param)
 {
     (void) param;
 
+#ifdef CHORD_FOR_MENU
+    if(exit_hint(EXIT_HINT_DOWN_CENTER))
+        return PLUGIN_USB_CONNECTED;
+#endif
+
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     /* boost for init */
     rb->cpu_boost(true);
 #endif
 
+#ifndef HAVE_MODERN_PLUGINS
     giant_buffer = rb->plugin_get_buffer(&giant_buffer_len);
     init_tlsf();
+#endif
+#ifdef HAVE_LCD_PALETTE
+    rb->lcd_set_viewport(NULL);
+#else
     struct viewport *vp_main = rb->lcd_set_viewport(NULL);
     lcd_fb = vp_main->buffer->fb_ptr;
+#endif
+#ifdef PUZZLES_UI_DRAWING
+    ui_surface_init();
+#endif
 
-    if(!strcmp(thegame.name, "Solo"))
+#ifdef HAVE_MODERN_PLUGINS
+    /* the others' searches go too deep for a small main stack as well */
+    size_t stack_sz = puzzle_stack_size(heap_open());
+    long *stack = heap_take_stack(stack_sz);
+
+    if(!stack)
     {
-        /* Solo needs a big stack */
-        int stack_sz = 16 * DEFAULT_STACK_SIZE;
+        ui_splash(HZ * 2, "Not enough memory");
+#ifdef HAVE_ADJUSTABLE_CPU_FREQ
+        rb->cpu_boost(false);
+#endif
+        return PLUGIN_OK;
+    }
+    heap_clear();
+    surface_new_heap();
+    thread = rb->create_thread(puzzles_main, stack, stack_sz, 0, "puzzles"
+                               IF_PRIO(, PRIORITY_USER_INTERFACE) IF_COP(, CPU));
+    rb->thread_wait(thread);
+    if(usb_unanswered)
+        heap_give_to_usb();
+    return exit_status;
+#else
+    /* Solo needs a big stack */
+    bool own_stack = !strcmp(thegame.name, "Solo");
+    int stack_sz = 16 * DEFAULT_STACK_SIZE;
+
+    if(own_stack)
+    {
         uintptr_t old = (uintptr_t)smalloc(stack_sz);
 
         /* word alignment */
@@ -3698,13 +4372,10 @@ enum plugin_status plugin_start(const void *param)
         thread = rb->create_thread(puzzles_main, stack, stack_sz, 0, "puzzles"
                                    IF_PRIO(, PRIORITY_USER_INTERFACE) IF_COP(, CPU));
         rb->thread_wait(thread);
-#ifdef PUZZLES_THREAD_EXIT
-        if (thread_status != PLUGIN_OK)
-            _exit(thread_status);   /* exit_handler() has run */
-#endif
     }
     else
         puzzles_main();
 
     return PLUGIN_OK;
+#endif
 }

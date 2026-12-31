@@ -1506,7 +1506,7 @@ void playersHand_Loop(Player player, Player secondPlayer) {
           
           }
 
-          if (justPressed & B_BUTTON) {
+          else if (justPressed & B_BUTTON) {
           
             board_highlighted_idx = Position::Nothing;
             renderBoard(gameMode, player, board_highlighted_idx, false);

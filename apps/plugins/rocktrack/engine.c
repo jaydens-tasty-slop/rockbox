@@ -24,6 +24,13 @@
  ****************************************************************************/
 #include "rt.h"
 
+#ifdef YP3_VARIANT_T28M         /* no memory: only the mixer is built for speed */
+#pragma GCC optimize("Os")
+#define FAST __attribute__((optimize("O2")))
+#else
+#define FAST
+#endif
+
 #define BLOCK       256     /* frames per callback */
 #define RAMP        64      /* frames for volume ramps */
 #define FADERS      4       /* voices that fade out a cut note */
@@ -181,7 +188,7 @@ static void voice_release_to_fader(struct voice *v)
     voice_target(f, 0, 0);
 }
 
-static void mix_voice(struct voice *v, int32_t *out, int n, int peak_ch)
+static FAST void mix_voice(struct voice *v, int32_t *out, int n, int peak_ch)
 {
     const struct sample *s = v->smp;
     if (!v->on || !s || !v->data)

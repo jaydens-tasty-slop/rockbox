@@ -1,0 +1,79 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Polish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: ROCKBLOX1D_SCORE
+  desc: label beside or over the number of points. Very short.
+  user: core
+  <source>
+    *: "Score"
+  </source>
+  <dest>
+    *: "Punkty"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_NEXT
+  desc: label over the next brick, in a third of the screen's width. Very short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "Następny"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_TAP_TO_DROP
+  desc: at the left below the score, on up to three lines, in a third of the screen's width
+  user: core
+  <source>
+    *: "Tap to drop"
+  </source>
+  <dest>
+    *: "Stuknij, by upuścić"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Nowa gra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKBLOX1D_HELP
+  desc: help and credits; '|' starts a paragraph. At most 1000 characters. Names stay as they are.
+  user: core
+  <source>
+    *: "Falling blocks in one dimension. Tap anywhere to drop the brick. Every brick fills its line, so you can't lose.|By Alexander Papst. Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Spadające klocki w jednym wymiarze. Stuknij gdziekolwiek, by upuścić klocek. Każdy klocek wypełnia swój rząd, więc nie da się przegrać.|Autor: Alexander Papst. Wolne oprogramowanie: GNU GPL w wersji 2 lub nowszej."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

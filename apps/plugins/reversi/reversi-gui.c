@@ -671,7 +671,7 @@ enum plugin_status plugin_start(const void *parameter) {
         button |= touchbutton_check_button(button, reversi_buttons, TOUCHBUTTON_COUNT);
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         /* Game controller: A makes the move like a short press of the move
          * key, Options opens the menu, PS quits. */
         if(button == (BUTTON_PAD_A|BUTTON_REL)) {

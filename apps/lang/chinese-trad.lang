@@ -20,6 +20,188 @@
 # - Harry Tu
 # - Tse-Hsien Chiang
 # - papaloco
+#
+# Machine translations (Claude, 2026-12), not checked by a speaker.
+# Correct any of them freely, and take the ID off this list once a
+# person has checked it. Everything else in this file is people's work.
+# LANG_CONFIRM_WITH_BUTTON LANG_RESET_EQUALIZER LANG_EQUALIZER_BAND_PEAK
+# LANG_SINGLE_MODE LANG_DISPLAY_TITLEALBUM_FROMTAGS
+# LANG_DISPLAY_TITLE_FROMTAGS LANG_BUILDING_DATABASE
+# LANG_RANDOM_SHUFFLE_RANDOM_SELECTIVE_SONGS_SUMMARY LANG_MAKE_ALL_COVERS
+# LANG_ABOUT_MINUTES LANG_BACKLIGHT_ON_BUTTON_HOLD
+# LANG_DISPLAY_SPECIAL_CHARACTER LANG_CODEPAGE_LATIN1 LANG_CODEPAGE_GREEK
+# LANG_CODEPAGE_HEBREW LANG_CODEPAGE_CYRILLIC LANG_CODEPAGE_THAI
+# LANG_CODEPAGE_ARABIC LANG_CODEPAGE_TURKISH LANG_CODEPAGE_LATIN_EXTENDED
+# LANG_BUTTONLIGHT_TIMEOUT LANG_TIME_SET_BUTTON LANG_TIME_REVERT
+# LANG_DISK_NAME_INTERNAL LANG_DISK_NAME_MMC LANG_ID3_ALBUMARTISTS
+# LANG_ID3_TRACK_GAIN LANG_ADD_CURRENT_TO_FAVES LANG_OFF_ABORT LANG_POINT
+# VOICE_HUNDRED VOICE_THOUSAND VOICE_MILLION VOICE_BILLION VOICE_MINUS
+# VOICE_PLUS VOICE_MILLISECONDS VOICE_SECOND VOICE_SECONDS VOICE_MINUTE
+# VOICE_MINUTES VOICE_HOUR VOICE_HOURS VOICE_KHZ VOICE_DB VOICE_PERCENT
+# VOICE_MILLIAMPHOURS VOICE_PIXEL VOICE_PER_SEC VOICE_HERTZ VOICE_KBIT_PER_SEC
+# VOICE_DOT VOICE_FILE VOICE_DIR VOICE_EXT_MPA VOICE_EXT_CFG VOICE_EXT_WPS
+# VOICE_EXT_ROCK VOICE_EXT_FONT VOICE_EXT_BMARK VOICE_EXT_AJZ VOICE_EXT_RWPS
+# VOICE_EXT_KBD VOICE_EXT_CUESHEET VOICE_BOOKMARK_SELECT_INDEX_TEXT
+# LANG_CURRENT_TIME LANG_SYSFONT_EQUALIZER_EDIT_MODE
+# LANG_SYSFONT_EQUALIZER_BAND_CUTOFF VOICE_OF VOICE_PM_UNITS_PER_TICK
+# VOICE_OCLOCK VOICE_OH VOICE_EDIT VOICE_BLANK VOICE_EMPTY_LIST
+# LANG_TALK_MIXER_LEVEL LANG_BASS_CUTOFF LANG_TREBLE_CUTOFF LANG_DEADZONE
+# LANG_LEFT LANG_RIGHT LANG_SPEED LANG_STATUSBAR_TOP LANG_STATUSBAR_BOTTOM
+# LANG_REMOTE_STATUSBAR LANG_SEMITONE LANG_STRETCH_LIMIT LANG_PLAYBACK_RATE
+# LANG_USB_KEYPAD_MODE LANG_MULTIMEDIA_MODE LANG_PRESENTATION_MODE
+# LANG_BROWSER_MODE LANG_MOUSE_MODE LANG_USB_DAC LANG_WHILE_USB_CHARGE_ONLY
+# LANG_WHILE_MASS_STORAGE_USB_ONLY LANG_USB_DAC_ACTIVE LANG_TOP_QS_ITEM
+# LANG_FM_ITALY LANG_FM_OTHER LANG_COMPRESSOR_RATIO_LIMIT
+# LANG_COMPRESSOR_ATTACK LANG_SKIP_OUTRO VOICE_EXT_SBS VOICE_EXT_RSBS
+# LANG_MORSE_INPUT LANG_AUTOTRACKSKIP LANG_NEXT_TRACK LANG_NEXT LANG_OF
+# LANG_DISC LANG_REMOTE_BASE_SKIN LANG_MAIN_SCREEN LANG_REMOTE_SCREEN
+# LANG_HISTOGRAM_INTERVAL LANG_REMOTE_RADIOSCREEN VOICE_EXT_FMS VOICE_EXT_RFMS
+# LANG_FM_STATION_HEADER LANG_HW_EQ_TONE_CONTROLS
+# LANG_HW_EQ_TONE_CONTROLS_ADVANCED LANG_HW_EQ_GAIN LANG_HW_EQ_FREQUENCY
+# LANG_HW_EQ_WIDTH LANG_HW_EQ_WIDTH_NARROW LANG_HW_EQ_WIDTH_WIDE LANG_DEPTH_3D
+# LANG_TAGNAVI_UNTAGGED LANG_ID3_COMPOSER LANG_FORCE LANG_ONPLAY_PICTUREFLOW
+# LANG_SHOW_IN_COVERS LANG_ALBUMS_BY_COVER LANG_COVERS_STOPS_MUSIC LANG_KBD_OK
+# LANG_KBD_DELETE LANG_KBD_CANCEL LANG_BOOKMARK_SETTINGS_AUTOUPDATE
+# LANG_FM_RSSI LANG_RESET_PLAYLISTCAT_DIR LANG_SAVE_CHANGES
+# LANG_USB_SKIP_FIRST_DRIVE LANG_KEYCLICK_SOFTWARE LANG_KEYCLICK_HARDWARE
+# LANG_CODEPAGE_WESTERN_EUROPEAN LANG_CROSSFEED_MEIER LANG_CROSSFEED_CUSTOM
+# LANG_SELECT_FOLDER LANG_FILTER_SHORT_SHARP LANG_FILTER_SHORT_SLOW
+# LANG_FILTER_SUPER_SLOW LANG_FILTER_SHORT LANG_FILTER_BYPASS
+# LANG_FILTER_LINEAR_FAST LANG_FILTER_LINEAR_SLOW LANG_FILTER_MINIMUM_FAST
+# LANG_FILTER_MINIMUM_SLOW LANG_FILTER_APODIZING_1 LANG_FILTER_APODIZING_2
+# LANG_FILTER_HYBRID_FAST LANG_FILTER_BRICK_WALL LANG_DAC_POWER_MODE
+# LANG_DAC_POWER_HIGH LANG_DAC_POWER_LOW LANG_SURROUND_METHOD2 LANG_USB_MODE
+# LANG_USB_MODE_MASS_STORAGE LANG_USB_MODE_CHARGE LANG_USB_MODE_ADB
+# LANG_ACTION_ENABLED LANG_ACTION_PLAY LANG_ACTION_SEEK LANG_ACTION_SKIP
+# LANG_BACKLIGHT_SELECTIVE LANG_ACTION_DISABLE_EXT_POWER
+# LANG_ACTION_DISABLE_UNMAPPED LANG_SOFTLOCK_SELECTIVE LANG_ACTION_AUTOLOCK_ON
+# LANG_ACTION_AUTOLOCK_OFF LANG_ACTION_DISABLE_NOTIFY
+# LANG_ACTION_DISABLE_TOUCH LANG_BOOKMARK_SETTINGS_ONE_PER_PLAYLIST
+# LANG_BOOKMARK_SETTINGS_ONE_PER_TRACK VOICE_TRACK_TO_MOVE VOICE_QUEUED
+# VOICE_BAD_TRACK VOICE_MOVING_TRACK LANG_NEVER LANG_PLAYTIME_ELAPSED
+# LANG_PLAYTIME_TRK_ELAPSED LANG_PLAYTIME_TRK_REMAINING LANG_PLAYTIME_TRACK
+# LANG_PLAYTIME_STORAGE VOICE_PLAYTIME_DONE LANG_PLAYTIME_AVG_TRACK_SIZE
+# LANG_PLAYTIME_AVG_BITRATE LANG_PLAYING_TIME LANG_CAR_ADAPTER_MODE_DELAY
+# VOICE_PITCH_ABSOLUTE_MODE VOICE_PITCH_SEMITONE_MODE
+# VOICE_PITCH_TIMESTRETCH_MODE LANG_REMOTE_CONTROL LANG_NO_REM_CONTROL
+# LANG_OUT_OF_CONTROL LANG_2_KEY_CONTROL LANG_4_KEY_CONTROL LANG_PLAY_WORMLET
+# LANG_NUMBER_OF_WORMS LANG_WORM_GROWTH_PER_FOOD LANG_WORM_SPEED
+# LANG_ARGHS_PER_FOOD LANG_ARGH_SIZE LANG_FOOD_SIZE LANG_NUMBER_OF_PLAYERS
+# LANG_CONTROL_STYLE LANG_REVERT_TO_DEFAULT_SETTINGS LANG_MENU_QUIT
+# LANG_MENU_DISPLAY_OPTIONS LANG_PREVTRACK LANG_PLAYPAUSE LANG_STOP_PLAYBACK
+# LANG_NEXTTRACK LANG_CHANGE_VOLUME LANG_CHANGE_SHUFFLE_MODE
+# LANG_CHANGE_REPEAT_MODE LANG_PLAYBACK_CONTROL LANG_CHESSBOX_CHECKMATE
+# LANG_CHESSBOX_ILLEGAL_MOVE LANG_CHESSBOX_MENU_NEW_GAME
+# LANG_CHESSBOX_MENU_RESUME_GAME LANG_CHESSBOX_MENU_SAVE_GAME
+# LANG_CHESSBOX_MENU_RESTORE_GAME LANG_CHESSBOX_MENU_RESTART_GAME
+# LANG_CHESSBOX_MENU_SELECT_OTHER_GAME LANG_CHESSBOX_LEVEL_1
+# LANG_CHESSBOX_LEVEL_2 LANG_CHESSBOX_LEVEL_3 LANG_CHESSBOX_LEVEL_4
+# LANG_CHESSBOX_LEVEL_5 LANG_CHESSBOX_LEVEL_6 LANG_CHESSBOX_LEVEL_7
+# LANG_CHESSBOX_PGN_PARSE_ERROR LANG_CHESSBOX_NO_GAMES
+# LANG_CHESSBOX_GAME_BEGINNING LANG_CHESSBOX_GAME_END VOICE_PLAYER
+# VOICE_GNUCHESS VOICE_MARKED VOICE_UNMARKED VOICE_WHITE VOICE_BLACK
+# VOICE_CHESSBOX_CHECK VOICE_CHESSBOX_CAPTURES VOICE_CHESSBOX_CASTLE
+# VOICE_CHESSBOX_KINGSIDE VOICE_CHESSBOX_QUEENSIDE VOICE_PAWN VOICE_KNIGHT
+# VOICE_BISHOP VOICE_ROOK VOICE_QUEEN VOICE_KING LANG_CHESSBOX_GAMES
+# LANG_CHESSBOX_SAVING_POSITION LANG_CHESSBOX_LOADING_POSITION
+# LANG_CHESSBOX_THINKING VOICE_BATTERY_BENCH_IS_ALREADY_RUNNING
+# VOICE_BAT_BENCH_KEYS LANG_CANNOT_RESTART_PLAYBACK LANG_ORDERED
+# LANG_DIFFUSION LANG_GRAYSCALE LANG_SLIDESHOW_MODE LANG_SLIDESHOW_TIME
+# LANG_RETURN LANG_REC_DIR LANG_CHESSBOX_MENU_VIEW_GAMES
+# LANG_MENU_AUDIO_OPTIONS LANG_MENU_RESUME_OPTIONS LANG_MENU_PLAY_MODE
+# LANG_SINGLE LANG_USE_SOUND_SETTING LANG_RESTART_PLAYBACK
+# LANG_SET_RESUME_TIME LANG_DISPLAY_FPS LANG_LIMIT_FPS LANG_SKIP_FRAMES
+# LANG_BACKLIGHT_BRIGHTNESS LANG_USE_COMMON_SETTING LANG_TONE_CONTROLS
+# LANG_FORCE_START_MENU LANG_CONDITIONAL_START_MENU LANG_AUTO_RESUME
+# LANG_CLEAR_ALL_RESUMES LANG_UNAVAILABLE LANG_MOVE_ITEM_UP
+# LANG_MOVE_ITEM_DOWN LANG_LOAD_DEFAULT_CONFIGURATION LANG_SAVE_EXIT
+# LANG_PROPERTIES_PATH LANG_PROPERTIES_FILENAME LANG_PROPERTIES_SIZE
+# LANG_PROPERTIES_DATE LANG_PROPERTIES_TIME LANG_PROPERTIES_SUBDIRS
+# LANG_PROPERTIES_FILES LANG_PROPERTIES_DIRECTORY_PROPERTIES
+# LANG_PROPERTIES_FILE_PROPERTIES LANG_PROPERTIES_FAIL LANG_SWAP_CHANNELS
+# LANG_PANNING_SEPARATION LANG_REVERBERATION LANG_INTERPOLATION
+# LANG_MIKMOD_SURROUND LANG_MIKMOD_HQMIXER LANG_MIKMOD_SAMPLERATE
+# LANG_CPU_BOOST LANG_SPACING LANG_CENTRE_MARGIN LANG_NUMBER_OF_SLIDES
+# LANG_ZOOM LANG_SHOW_ALBUM_TITLE LANG_RESIZE_COVERS LANG_REBUILD_CACHE
+# LANG_WPS_INTEGRATION LANG_GOTO_WPS LANG_HIDE_ALBUM_TITLE
+# LANG_SHOW_AT_THE_BOTTOM LANG_SHOW_AT_THE_TOP LANG_DIRECT LANG_VIA_TRACK_LIST
+# LANG_ALWAYS_ON LANG_NO_ALBUMART_FOUND LANG_ERROR_WRITING_CONFIG
+# LANG_NOT_A_VBR_FILE LANG_FILE_ERROR LANG_UPDATE_CACHE LANG_HIDE_INFO
+# LANG_SHOW_AT_THE_BOTTOM_NEW LANG_SHOW_AT_THE_TOP_NEW
+# LANG_SHOW_ALL_AT_THE_TOP LANG_SHOW_ALL_AT_THE_BOTTOM LANG_ACTION_STD_CANCEL
+# LANG_DATE LANG_CLEAR_ALL LANG_CANCEL_0 LANG_SAVE LANG_TIMEOUT LANG_TRACK
+# LANG_ELAPSED LANG_ANNOUNCEMENT_FMT LANG_ANNOUNCE_STATUS LANG_REMAIN
+# LANG_GROUPING LANG_ANNOUNCE_ON LANG_TRACK_CHANGE LANG_HOLD_FOR_SETTINGS
+# LANG_OPEN_PLUGIN LANG_OPEN_PLUGIN_NOT_A_PLUGIN LANG_SET_CONTEXT_ITEM
+# LANG_PARAMETER LANG_NAME LANG_ADD LANG_BACK LANG_EDIT LANG_RUN LANG_EXPORT
+# LANG_BROWSE LANG_ENTER_USB_STORAGE_MODE_QUERY LANG_QUEUE_MENU
+# LANG_SHOW_QUEUE_OPTIONS LANG_SHOW_SHUFFLED_ADDING_OPTIONS LANG_IN_SUBMENU
+# LANG_SOFTLOCK_DISABLE_ALL_NOTIFY LANG_ACTION_VOLUME
+# LANG_ACTION_ALWAYSAUTOLOCK LANG_LIST_WRAPAROUND LANG_SHOW_SHUTDOWN_MESSAGE
+# LANG_LIST_ORDER LANG_ASCENDING LANG_DESCENDING LANG_ALBUM_ART
+# LANG_PREFER_EMBEDDED LANG_PREFER_IMAGE_FILE LANG_FM_SYNC_RDS_TIME
+# LANG_SORT_ALBUMS_BY LANG_ARTIST_PLUS_NAME LANG_ARTIST_PLUS_YEAR
+# LANG_YEAR_SORT_ORDER LANG_SHOW_YEAR_IN_ALBUM_TITLE LANG_WAIT_FOR_CACHE
+# LANG_TRACK_INFO LANG_PLAY LANG_PLAY_SHUFFLED
+# LANG_KEEP_CURRENT_TRACK_ON_REPLACE LANG_CLEAR_SETTINGS_ON_HOLD
+# LANG_REWIND_ACROSS_TRACKS LANG_SET_AS LANG_PLAYLIST_DIR LANG_START_DIR
+# LANG_RECORDING_DIR LANG_ADD_TO_PL LANG_ADD_TO_EXISTING_PL LANG_PLAYING_NEXT
+# LANG_PLAY_NEXT LANG_ADD_SHUFFLED LANG_PLAY_LAST LANG_PLAY_LAST_SHUFFLED
+# LANG_VOLUME_ADJUST_MODE LANG_VOLUME_ADJUST_NORM_STEPS LANG_PERCEPTUAL
+# LANG_SHOW_TRACKS_WHILE_BROWSING LANG_GOTO_LAST_ALBUM LANG_DATABASE_DIR
+# LANG_REMOVE_QUEUED_TRACKS LANG_QUICK_IGNORE_DIRACHE LANG_SET_MAZE_SIZE
+# LANG_VIEW_MAP LANG_SHOW_COMPASS LANG_SHOW_MAP LANG_REMEMBER_PATH
+# LANG_USE_LARGE_TILES LANG_SHOW_SOLUTION LANG_QUIT_WITHOUT_SAVING
+# LANG_GENERATING_MAZE LANG_YOU_WIN LANG_YOU_CHEATED LANG_DIFFICULTY_EASY
+# LANG_DIFFICULTY_MEDIUM LANG_DIFFICULTY_HARD LANG_DIFFICULTY_EXPERT
+# LANG_LEGAL_NOTICES LANG_ERROR_FORMATSTR LANG_MIKMOD_SETTINGS
+# VOICE_INVALID_VOICE_FILE VOICE_LANG_NAME LANG_CHOOSE_FILE
+# LANG_DISABLE_MAINMENU_SCROLLING LANG_REMAINING LANG_SHOW_FIRST_LETTER
+# LANG_SHOW_BY_FIRST_LETTER LANG_SHOW_ARTISTS_BY_FIRST_LETTER
+# LANG_SHOW_ALBUM_ARTISTS_BY_FIRST_LETTER LANG_SHOW_ALBUMS_BY_FIRST_LETTER
+# LANG_SHOW_TRACKS_BY_FIRST_LETTER LANG_ARTISTS LANG_ALBUMS LANG_TRACKS
+# LANG_SHUFFLE_SONGS LANG_FILENAME LANG_TITLE_WITH_DURATION LANG_USER_RATING
+# LANG_SEARCH LANG_SEARCH_BY LANG_RECENTLY_ADDED LANG_PLAYBACK_HISTORY
+# LANG_CUSTOM_MENU LANG_SAME_AS_CURRENT LANG_DIRECTORY LANG_ALBUMS_BY_YEAR
+# LANG_ALBUMS_BETWEEN_YEARS LANG_ARTISTS_BETWEEN_YEARS
+# LANG_HISTORY_MOST_PLAYED LANG_HISTORY_RECENTLY_PLAYED_TRACKS
+# LANG_HISTORY_NEVER_PLAYED_TRACKS LANG_HISTORY_FAVOURITE_ARTISTS
+# LANG_HISTORY_FAVOURITE_ALBUMS LANG_HISTORY_RECENT_FAVOURITES
+# LANG_HISTORY_NEW_FAVOURITES LANG_HISTORY_FORGOTTEN_FAVOURITES LANG_TRACKS_BY
+# LANG_VIEW_ALBUMART LANG_TAGNAVI_ALL_TRACKS_SORTED_BY_ALBUM LANG_HP_LO_SELECT
+# LANG_HEADPHONE LANG_LINEOUT LANG_FONT_LOAD_ERROR LANG_LOGGING LANG_VIEWLOG
+# LANG_REPLAY_FINISHED_PLAYLIST LANG_SORT_PLAYLISTS LANG_USE_LED_INDICATORS
+# LANG_KEEP_DIRECTORY LANG_USB_MENU LANG_FILE_NOT_FOUND LANG_SHOW_IN_FILES
+# LANG_CHANNEL_SWAP LANG_COUNTDOWN_TIMER_SET LANG_COUNTDOWN_TIMER_RUNNING
+# LANG_COUNTDOWN_TIMER_PAUSED LANG_COUNTDOWN_TIMER_OVERTIME
+# LANG_COUNTDOWN_TIMER_FINISHED LANG_EQUALIZER_BAND LANG_EQUALIZER_FILTER_TYPE
+# LANG_COMPOSITE_VIDEO_OUTPUT LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+# LANG_RECORDING_SCREEN VOICE_EXT_WRS LANG_REMOTE_RECORDING_SCREEN
+# VOICE_EXT_RWRS LANG_TAGCACHE_NO_MEMORY LANG_BLUETOOTH
+# LANG_BLUETOOTH_AUTOCONNECT LANG_BLUETOOTH_SCAN LANG_BLUETOOTH_SCANNING
+# LANG_BLUETOOTH_PAIRED LANG_BLUETOOTH_CONNECT LANG_BLUETOOTH_FORGET
+# LANG_BLUETOOTH_DISCONNECT LANG_BLUETOOTH_CONNECTING
+# LANG_BLUETOOTH_NOT_CONNECTED LANG_BLUETOOTH_CONNECTED
+# LANG_BLUETOOTH_STREAMING LANG_BLUETOOTH_TURNING_ON
+# LANG_BLUETOOTH_UNAVAILABLE LANG_BLUETOOTH_NO_DEVICES
+# LANG_BLUETOOTH_CONNECT_FAILED LANG_AUDIO_NO_MEMORY
+# LANG_TAGCACHE_STOP_PLAYBACK LANG_SHUTDOWN_ITEM LANG_THEME_LOW_MEMORY
+# LANG_KBD_HINT LANG_BLUETOOTH_BATTERY LANG_CHARGE_LIMIT
+# LANG_BLUETOOTH_TYPE_CODE LANG_REC_NO_MEMORY LANG_UI_TRANSITIONS
+# LANG_UI_TRANSITION_SLIDE LANG_UI_TRANSITION_CUBE LANG_UI_TRANSITION_TILES
+# LANG_DATABASE_FULL LANG_CODECS_MISSING LANG_HOLD_MIDDLE_FOR_MENU
+# LANG_SONG_NOT_OPENED LANG_OGG_PAGES_TOO_LARGE LANG_QUIT_FOR_USB
+# LANG_BLUETOOTH_DISCOVERABLE LANG_BLUETOOTH_DISCOVERABLE_FOR
+# LANG_BLUETOOTH_FILE_ACCEPT LANG_BLUETOOTH_FILE_FROM LANG_BLUETOOTH_FILE_RATE
+# LANG_BLUETOOTH_FILE_SAVED LANG_BLUETOOTH_FILE_UNCHECKED
+# LANG_BLUETOOTH_AUTO_ACCEPT LANG_BLUETOOTH_FILE_STOPS LANG_BLUETOOTH_SEND
+# LANG_BLUETOOTH_SEND_TO LANG_BLUETOOTH_SEND_WAITING LANG_BLUETOOTH_SEND_DONE
+# LANG_BLUETOOTH_SEND_UNCHECKED LANG_BLUETOOTH_SEND_FILES_DONE
+# LANG_BLUETOOTH_SEND_SOME_DONE LANG_BLUETOOTH_SEND_DECLINED
+# LANG_BLUETOOTH_SEND_LOST LANG_BLUETOOTH_SEND_NO_SERVICE
+# LANG_BLUETOOTH_SEND_NO_MEMORY LANG_BLUETOOTH_SEND_EMPTY
+# LANG_BLUETOOTH_SEND_BUSY LANG_SHUTDOWN_UNPLUG
+# (end of machine translations)
 <phrase>
   id: LANG_SET_BOOL_YES
   desc: bool true representation
@@ -308,7 +490,7 @@
 </phrase>
 <phrase>
   id: LANG_CHANNEL_STEREO
-  desc: in sound_settings
+  desc: in sound_settings and radio screen
   user: core
   <source>
     *: "Stereo"
@@ -322,7 +504,7 @@
 </phrase>
 <phrase>
   id: LANG_CHANNEL_MONO
-  desc: in sound_settings
+  desc: in sound_settings and radio screen
   user: core
   <source>
     *: "Mono"
@@ -702,20 +884,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_EQUALIZER_EDIT_MODE
-  desc: in the equalizer settings menu
-  user: core
-  <source>
-    *: "Edit mode: %s"
-  </source>
-  <dest>
-    *: "編輯模式: %s"
-  </dest>
-  <voice>
-    *: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_EQUALIZER_GAIN_ITEM
   desc: in the equalizer settings menu
   user: core
@@ -748,10 +916,10 @@
   desc: in the equalizer settings menu
   user: core
   <source>
-    *: "Peak Filter %d"
+    *: "Peak Filter"
   </source>
   <dest>
-    *: "峰值過濾 %d"
+    *: "峰值過濾"
   </dest>
   <voice>
     *: "峰值過濾 %d"
@@ -1553,10 +1721,10 @@
     *: "Latin1 (ISO-8859-1)"
   </source>
   <dest>
-    *: "Latin1 (ISO-8859-1)"
+    *: "拉丁文 1 (ISO-8859-1)"
   </dest>
   <voice>
-    *: "Latin 1"
+    *: "拉丁文 1"
   </voice>
 </phrase>
 <phrase>
@@ -1567,10 +1735,10 @@
     *: "Greek (ISO-8859-7)"
   </source>
   <dest>
-    *: "Greek (ISO-8859-7)"
+    *: "希臘文 (ISO-8859-7)"
   </dest>
   <voice>
-    *: "Greek"
+    *: "希臘文"
   </voice>
 </phrase>
 <phrase>
@@ -1581,10 +1749,10 @@
     *: "Hebrew (ISO-8859-8)"
   </source>
   <dest>
-    *: "Hebrew (ISO-8859-8)"
+    *: "希伯來文 (ISO-8859-8)"
   </dest>
   <voice>
-    *: "Hebrew"
+    *: "希伯來文"
   </voice>
 </phrase>
 <phrase>
@@ -1595,10 +1763,10 @@
     *: "Cyrillic (CP1251)"
   </source>
   <dest>
-    *: "Cyrillic (CP1251)"
+    *: "斯拉夫文 (CP1251)"
   </dest>
   <voice>
-    *: "Cyrillic"
+    *: "斯拉夫文"
   </voice>
 </phrase>
 <phrase>
@@ -1609,10 +1777,10 @@
     *: "Thai (ISO-8859-11)"
   </source>
   <dest>
-    *: "Thai (ISO-8859-11)"
+    *: "泰文 (ISO-8859-11)"
   </dest>
   <voice>
-    *: "Thai"
+    *: "泰文"
   </voice>
 </phrase>
 <phrase>
@@ -1623,10 +1791,10 @@
     *: "Arabic (CP1256)"
   </source>
   <dest>
-    *: "Arabic (CP1256)"
+    *: "阿拉伯文 (CP1256)"
   </dest>
   <voice>
-    *: "Arabic"
+    *: "阿拉伯文"
   </voice>
 </phrase>
 <phrase>
@@ -1637,10 +1805,10 @@
     *: "Turkish (ISO-8859-9)"
   </source>
   <dest>
-    *: "Turkish (ISO-8859-9)"
+    *: "土耳其文 (ISO-8859-9)"
   </dest>
   <voice>
-    *: "Turkish"
+    *: "土耳其文"
   </voice>
 </phrase>
 <phrase>
@@ -1651,10 +1819,10 @@
     *: "Latin Extended (ISO-8859-2)"
   </source>
   <dest>
-    *: "Latin Extended (ISO-8859-2)"
+    *: "擴充拉丁文 (ISO-8859-2)"
   </dest>
   <voice>
-    *: "Latin extended"
+    *: "擴充拉丁文"
   </voice>
 </phrase>
 <phrase>
@@ -2122,23 +2290,6 @@
   <voice>
     *: none
     recording: "預錄時間"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_RECORD_DIRECTORY
-  desc: in recording settings_menu
-  user: core
-  <source>
-    *: none
-    recording: "Directory"
-  </source>
-  <dest>
-    *: none
-    recording: "目錄"
-  </dest>
-  <voice>
-    *: none
-    recording: "目錄"
   </voice>
 </phrase>
 <phrase>
@@ -3124,23 +3275,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BATTERY_TYPE
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "Battery Type"
-  </source>
-  <dest>
-    *: none
-    battery_types: "電池類型"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "電池類型"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_SPINDOWN
   desc: in settings_menu
   user: core
@@ -3531,62 +3665,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_INSERT
-  desc: in onplay menu.  insert a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert"
-  </source>
-  <dest>
-    *: "插入"
-  </dest>
-  <voice>
-    *: "插入"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_FIRST
-  desc: in onplay menu.  insert a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert Next"
-  </source>
-  <dest>
-    *: "插入下一個"
-  </dest>
-  <voice>
-    *: "插入下一個"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_LAST
-  desc: in onplay menu.  append a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert Last"
-  </source>
-  <dest>
-    *: "插入到最後"
-  </dest>
-  <voice>
-    *: "插入到最後"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_SHUFFLED
-  desc: in onplay menu.  insert a track/playlist randomly into dynamic playlist
-  user: core
-  <source>
-    *: "Insert Shuffled"
-  </source>
-  <dest>
-    *: "亂序插入"
-  </dest>
-  <voice>
-    *: "亂序插入"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_QUEUE
   desc: The verb/action Queue
   user: core
@@ -3730,23 +3808,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BATTERY_TRICKLE_CHARGE
-  desc: in info display, shows that trickle charge is running
-  user: core
-  <source>
-    *: none
-    charging: "Battery: Trickle Chg"
-  </source>
-  <dest>
-    *: none
-    charging: "電池: 涓流充電"
-  </dest>
-  <voice>
-    *: none
-    charging: "電池: 涓流充電"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_BATTERY_TIME
   desc: battery level in % and estimated time remaining
   user: core
@@ -3800,12 +3861,12 @@
     xduoox3: "mSD1:"
   </source>
   <dest>
-    *: "Int:"
+    *: "內建:"
     hibylinux: "mSD:"
     xduoox3: "mSD1:"
   </dest>
   <voice>
-    *: "Internal"
+    *: "內建"
     hibylinux: "micro S D"
     xduoox3: "micro S D 1"
   </voice>
@@ -3816,18 +3877,21 @@
   user: core
   <source>
     *: none
-    multivolume: "HD1"
+    hibylinux: "USB:"
+    multivolume: "HD1:"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "mSD:"
     xduoox3: "mSD2:"
   </source>
   <dest>
     *: none
+    hibylinux: "~USB:"
     multivolume: "磁盤1"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "Multimedia 卡:"
     xduoox3: "mSD2:"
   </dest>
   <voice>
     *: none
+    hibylinux: "U S B"
     multivolume: "磁盤1"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "Multimedia 卡"
     xduoox3: "micro S D 2"
@@ -3843,11 +3907,11 @@
   </source>
   <dest>
     *: none
-    rtc: "Current Time"
+    rtc: "目前時間"
   </dest>
   <voice>
     *: none
-    rtc: "Current time"
+    rtc: "目前時間"
   </voice>
 </phrase>
 <phrase>
@@ -3960,35 +4024,37 @@
   user: core
   <source>
     *: none
-    rtc: "OFF = Revert"
-    gigabeatfx,mrobe500: "POWER = Revert"
-    gigabeats,sansafuzeplus: "BACK = Revert"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = Revert"
+    gigabeatfx,mrobe500,ts17: "POWER = Revert"
     gogearsa9200: "LEFT = Revert"
     iaudiom5,iaudiox5: "RECORD = Revert"
     ipod*,mpiohd300,sansac200*: "MENU = Revert"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = Revert"
     iriverh100,iriverh120,iriverh300: "STOP = Revert"
     mrobe100: "DISPLAY = Revert"
+    rtc: "OFF = Revert"
     samsungyh*: "REW = Revert"
     vibe500: "CANCEL = Revert"
+    yp3,yp3access: "Long LEFT = Revert"
+    yp3t28m,d30: "[Revert]"
   </source>
   <dest>
     *: none
-    rtc: "OFF = 返回"
-    gigabeatfx: "POWER = 返回"
-    gigabeats,sansafuzeplus: "BACK = 返回"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = 返回"
+    gigabeatfx,mrobe500,ts17: "POWER = 返回"
     gogearsa9200,ipod*,mpiohd300,sansac200*: "MENU = 返回"
     iaudiom5,iaudiox5: "RECORD = 回去"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = 返回"
     iriverh100,iriverh120,iriverh300: "STOP = 返回"
     mrobe100: "DISPLAY = 返回"
-    mrobe500: "POWER = Revert"
+    rtc: "OFF = 返回"
     samsungyh*: "REW = 返回"
     vibe500: "CANCEL = 返回"
+    yp3,yp3access: "Long LEFT = 返回"
+    yp3t28m,d30: "[返回]"
   </dest>
   <voice>
-    *: ""
-    gigabeat*,gogearsa9200,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh100,iriverh10_5gb,iriverh120,iriverh300,mrobe100,samsungyh*,sansac200*,sansae200*: ""
+    *: none
   </voice>
 </phrase>
 <phrase>
@@ -4031,19 +4097,21 @@
   user: core
   <source>
     *: none
-    iaudiom5,iaudiox5: "The disk is full. Press POWER to continue."
+    d30,iaudiom5,iaudiox5,yp3t28m: "The disk is full. Press POWER to continue."
     iriverh100,iriverh120,iriverh300: "The disk is full. Press STOP to continue."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "Disk full. Press LEFT to continue."
     recording: "The disk is full. Press OFF to continue."
-    samsungyh*: "Disk full. Press LEFT to continue."
     sansac200*,sansae200*,vibe500: "The disk is full. Press PREV to continue."
+    ts28: "The disk is full. Press BACK to continue."
   </source>
   <dest>
     *: none
-    iaudiom5,iaudiox5: "硬碟已滿, 按下 POWER 繼續."
+    d30,iaudiom5,iaudiox5,yp3t28m: "硬碟已滿, 按下 POWER 繼續."
     iriverh100,iriverh120,iriverh300: "硬碟已滿, 按下 STOP 繼續."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "硬碟已滿, 按下 LEFT 繼續."
     recording: "硬碟已滿, 按下 OFF 繼續."
-    samsungyh*: "硬碟已滿, 按下 LEFT 繼續."
     sansac200*,sansae200*,vibe500: "硬碟已滿, 按下 PREV 繼續."
+    ts28: "硬碟已滿, 按下 BACK 繼續."
   </dest>
   <voice>
     *: none
@@ -4119,23 +4187,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_DB_INF
-  desc: -inf db for values below measurement
-  user: core
-  <source>
-    *: none
-    recording: "-inf"
-  </source>
-  <dest>
-    *: none
-    recording: "-inf"
-  </dest>
-  <voice>
-    *: none
-    recording: "minus infinity"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ALARM_MOD_TIME
   desc: The current alarm time shown in the alarm menu for the RTC alarm mod.
   user: core
@@ -4170,23 +4221,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_ALARM_MOD_SHUTDOWN
-  desc: The text that tells the user that the alarm time is ok and the device shuts off (for the RTC alarm mod).
-  user: core
-  <source>
-    *: none
-    alarm: "Alarm Set"
-  </source>
-  <dest>
-    *: none
-    alarm: "已設定鬧鈴"
-  </dest>
-  <voice>
-    *: none
-    alarm: "已設定鬧鈴"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ALARM_MOD_ERROR
   desc: The text that tells that the time is incorrect (for the RTC alarm mod).
   user: core
@@ -4201,35 +4235,6 @@
   <voice>
     *: none
     alarm: "鬧鈴設定時間不正確!"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_ALARM_MOD_KEYS
-  desc: Shown key functions in alarm menu (for the RTC alarm mod).
-  user: core
-  <source>
-    *: none
-    alarm: "PLAY=Set OFF=Cancel"
-    gigabeats: "SELECT=Set POWER=Cancel"
-    ipod*: "SELECT=Set MENU=Cancel"
-    iriverh10,iriverh10_5gb: "SELECT=Set PREV=Cancel"
-    mpiohd300: "ENTER=Set MENU=Cancel"
-    sansafuzeplus: "SELECT=Set  BACK=Cancel"
-    vibe500: "OK=Set C=Cancel"
-  </source>
-  <dest>
-    *: none
-    alarm: "PLAY=設定 OFF=取消"
-    gigabeats: "SELECT=設定 POWER=取消"
-    ipod*: "SELECT=設定 MENU=取消"
-    iriverh10,iriverh10_5gb: "SELECT=設定 PREV=取消"
-    mpiohd300: "ENTER=設定 MENU=取消"
-    sansafuzeplus: "SELECT=設定  BACK=取消"
-    vibe500: "OK=設定 C=取消"
-  </dest>
-  <voice>
-    *: none
-    alarm,ipod*: ""
   </voice>
 </phrase>
 <phrase>
@@ -4434,10 +4439,10 @@
     *: "(VBR)"
   </source>
   <dest>
-    *: " (變動位元率)"
+    *: "(變動位元率)"
   </dest>
   <voice>
-    *: " (變動位元率)"
+    *: "(變動位元率)"
   </voice>
 </phrase>
 <phrase>
@@ -4462,24 +4467,10 @@
     *: "Track Gain"
   </source>
   <dest>
-    *: "Track Gain"
+    *: "單曲增益"
   </dest>
   <voice>
-    *: "Track gain"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_ID3_ALBUM_GAIN
-  desc: in tag viewer
-  user: core
-  <source>
-    *: "Album Gain"
-  </source>
-  <dest>
-    *: "Album Gain"
-  </dest>
-  <voice>
-    *: "Album gain"
+    *: "單曲增益"
   </voice>
 </phrase>
 <phrase>
@@ -5200,7 +5191,7 @@
     *: ""
   </dest>
   <voice>
-    *: "hundred"
+    *: "百"
   </voice>
 </phrase>
 <phrase>
@@ -5214,7 +5205,7 @@
     *: ""
   </dest>
   <voice>
-    *: "thousand"
+    *: "千"
   </voice>
 </phrase>
 <phrase>
@@ -5228,7 +5219,7 @@
     *: ""
   </dest>
   <voice>
-    *: "million"
+    *: "百萬"
   </voice>
 </phrase>
 <phrase>
@@ -5242,7 +5233,7 @@
     *: ""
   </dest>
   <voice>
-    *: "billion"
+    *: "十億"
   </voice>
 </phrase>
 <phrase>
@@ -5256,7 +5247,7 @@
     *: ""
   </dest>
   <voice>
-    *: "minus"
+    *: "負"
   </voice>
 </phrase>
 <phrase>
@@ -5270,7 +5261,7 @@
     *: ""
   </dest>
   <voice>
-    *: "plus"
+    *: "正"
   </voice>
 </phrase>
 <phrase>
@@ -5284,7 +5275,7 @@
     *: ""
   </dest>
   <voice>
-    *: "milliseconds"
+    *: "毫秒"
   </voice>
 </phrase>
 <phrase>
@@ -5298,7 +5289,7 @@
     *: ""
   </dest>
   <voice>
-    *: "second"
+    *: "秒"
   </voice>
 </phrase>
 <phrase>
@@ -5312,7 +5303,7 @@
     *: ""
   </dest>
   <voice>
-    *: "seconds"
+    *: "秒"
   </voice>
 </phrase>
 <phrase>
@@ -5326,7 +5317,7 @@
     *: ""
   </dest>
   <voice>
-    *: "minute"
+    *: "分鐘"
   </voice>
 </phrase>
 <phrase>
@@ -5340,7 +5331,7 @@
     *: ""
   </dest>
   <voice>
-    *: "minutes"
+    *: "分鐘"
   </voice>
 </phrase>
 <phrase>
@@ -5354,7 +5345,7 @@
     *: ""
   </dest>
   <voice>
-    *: "hour"
+    *: "小時"
   </voice>
 </phrase>
 <phrase>
@@ -5368,7 +5359,7 @@
     *: ""
   </dest>
   <voice>
-    *: "hours"
+    *: "小時"
   </voice>
 </phrase>
 <phrase>
@@ -5382,7 +5373,7 @@
     *: ""
   </dest>
   <voice>
-    *: "kilohertz"
+    *: "千赫"
   </voice>
 </phrase>
 <phrase>
@@ -5396,7 +5387,7 @@
     *: ""
   </dest>
   <voice>
-    *: "decibel"
+    *: "分貝"
   </voice>
 </phrase>
 <phrase>
@@ -5410,7 +5401,7 @@
     *: ""
   </dest>
   <voice>
-    *: "percent"
+    *: "百分比"
   </voice>
 </phrase>
 <phrase>
@@ -5424,7 +5415,7 @@
     *: ""
   </dest>
   <voice>
-    *: "milli-amp hours"
+    *: "毫安時"
   </voice>
 </phrase>
 <phrase>
@@ -5438,7 +5429,7 @@
     *: ""
   </dest>
   <voice>
-    *: "pixel"
+    *: "像素"
   </voice>
 </phrase>
 <phrase>
@@ -5452,7 +5443,7 @@
     *: ""
   </dest>
   <voice>
-    *: "per second"
+    *: "每秒"
   </voice>
 </phrase>
 <phrase>
@@ -5466,7 +5457,7 @@
     *: ""
   </dest>
   <voice>
-    *: "hertz"
+    *: "赫茲"
   </voice>
 </phrase>
 <phrase>
@@ -5494,7 +5485,7 @@
     *: "."
   </dest>
   <voice>
-    *: "point"
+    *: "點"
   </voice>
 </phrase>
 <phrase>
@@ -5872,7 +5863,7 @@
     *: ""
   </dest>
   <voice>
-    *: "dot"
+    *: "點"
   </voice>
 </phrase>
 <phrase>
@@ -5900,7 +5891,7 @@
     *: ""
   </dest>
   <voice>
-    *: "file"
+    *: "檔案"
   </voice>
 </phrase>
 <phrase>
@@ -5914,7 +5905,7 @@
     *: ""
   </dest>
   <voice>
-    *: "folder"
+    *: "資料夾"
   </voice>
 </phrase>
 <phrase>
@@ -5928,7 +5919,7 @@
     *: ""
   </dest>
   <voice>
-    *: "audio"
+    *: "音訊"
   </voice>
 </phrase>
 <phrase>
@@ -5942,7 +5933,7 @@
     *: ""
   </dest>
   <voice>
-    *: "configuration"
+    *: "設定檔"
   </voice>
 </phrase>
 <phrase>
@@ -5956,7 +5947,7 @@
     *: ""
   </dest>
   <voice>
-    *: "while-playing-screen"
+    *: "音樂播放畫面"
   </voice>
 </phrase>
 <phrase>
@@ -5970,7 +5961,7 @@
     *: ""
   </dest>
   <voice>
-    *: "plugin"
+    *: "插件"
   </voice>
 </phrase>
 <phrase>
@@ -5984,7 +5975,7 @@
     *: ""
   </dest>
   <voice>
-    *: "font"
+    *: "字型"
   </voice>
 </phrase>
 <phrase>
@@ -5998,7 +5989,7 @@
     *: ""
   </dest>
   <voice>
-    *: "bookmark"
+    *: "書籤"
   </voice>
 </phrase>
 <phrase>
@@ -6012,7 +6003,7 @@
     *: ""
   </dest>
   <voice>
-    *: "firmware"
+    *: "韌體"
   </voice>
 </phrase>
 <phrase>
@@ -6029,7 +6020,7 @@
   </dest>
   <voice>
     *: none
-    remote: "remote while-playing-screen"
+    remote: "線控音樂播放畫面"
   </voice>
 </phrase>
 <phrase>
@@ -6043,7 +6034,7 @@
     *: ""
   </dest>
   <voice>
-    *: "keyboard"
+    *: "鍵盤"
   </voice>
 </phrase>
 <phrase>
@@ -6156,20 +6147,6 @@
   </dest>
   <voice>
     *: "無法繼續上次播放"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PLAYLIST_CONTROL_UPDATE_ERROR
-  desc: Playlist error
-  user: core
-  <source>
-    *: "Error updating playlist control file"
-  </source>
-  <dest>
-    *: "更新播放清單控制檔案錯誤"
-  </dest>
-  <voice>
-    *: "更新播放清單控制檔案錯誤"
   </voice>
 </phrase>
 <phrase>
@@ -6412,7 +6389,7 @@
   </dest>
   <voice>
     *: none
-    radio: ""
+    radio: "掃描 %d.%02d MHz"
   </voice>
 </phrase>
 <phrase>
@@ -6539,21 +6516,23 @@
   user: core
   <source>
     *: "OFF to abort"
-    gigabeatfx: "POWER to abort"
-    gigabeats,sansafuzeplus: "BACK to abort"
+    d30,gigabeatfx,yp3t28m: "POWER to abort"
+    gigabeats,sansafuzeplus,ts28: "BACK to abort"
     iaudiom5,iaudiox5: "Long PLAY to abort"
     ipod*: "PLAY/PAUSE to abort"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV to abort"
     iriverh100,iriverh120,iriverh300: "STOP to abort"
+    m7,ts17,yp3,yp3access,yp4: "LEFT to abort"
   </source>
   <dest>
     *: "OFF: 離開"
-    gigabeatfx: "POWER: 離開"
-    gigabeats,sansafuzeplus: "BACK: 離開"
+    d30,gigabeatfx,yp3t28m: "POWER: 離開"
+    gigabeats,sansafuzeplus,ts28: "BACK: 離開"
     iaudiom5,iaudiox5: "長按PLAY: 離開"
     ipod*: "PLAY/PAUSE: 離開"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV: 離開"
     iriverh100,iriverh120,iriverh300: "STOP: 離開"
+    m7,ts17,yp3,yp3access,yp4: "LEFT: 離開"
   </dest>
   <voice>
     *: ""
@@ -6682,7 +6661,7 @@
     *: "無法開啟 %s"
   </dest>
   <voice>
-    *: ""
+    *: "無法開啟 %s"
   </voice>
 </phrase>
 <phrase>
@@ -6696,7 +6675,7 @@
     *: "讀取 %s 失敗"
   </dest>
   <voice>
-    *: ""
+    *: "讀取 %s 失敗"
   </voice>
 </phrase>
 <phrase>
@@ -6970,6 +6949,40 @@
   </voice>
 </phrase>
 <phrase>
+  id: LANG_MAKE_ALL_COVERS
+  desc: question after a database update that added albums; above LANG_ABOUT_MINUTES. Short.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "Make all covers now?"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "產生所有封面？"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: "產生所有封面？"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ABOUT_MINUTES
+  desc: how long it takes, under LANG_MAKE_ALL_COVERS. %d is 1 or more; no plural forms.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "About %d min"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "約 %d 分鐘"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: ""
+  </voice>
+</phrase>
+<phrase>
   id: LANG_TAGCACHE_AUTOUPDATE
   desc: in tag cache settings
   user: core
@@ -7025,7 +7038,7 @@
     *: ""
   </dest>
   <voice>
-    *: "units per tick"
+    *: "單位每刻度"
   </voice>
 </phrase>
 <phrase>
@@ -7039,7 +7052,7 @@
     *: ""
   </dest>
   <voice>
-    *: "kilobits per second"
+    *: "千位元每秒"
   </voice>
 </phrase>
 <phrase>
@@ -7050,10 +7063,10 @@
     *: "Never"
   </source>
   <dest>
-    *: "Never"
+    *: "永不"
   </dest>
   <voice>
-    *: "Never"
+    *: "永不"
   </voice>
 </phrase>
 <phrase>
@@ -7062,20 +7075,24 @@
   user: core
   <source>
     *: "Building database... %d found (OFF to return)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Building database... %d found (LEFT to return)"
+    d30,yp3t28m: "Building database... %d found (POWER to return)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "Building database... %d found (LEFT to return)"
     gogearsa9200: "Building database... %d found (REW to return)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Building database... %d found (PREV to return)"
     iriverh100,iriverh120,iriverh300: "Building database... %d found (STOP to return)"
+    ts28: "Building database... %d found (BACK to return)"
   </source>
   <dest>
     *: "建立資料庫... 找到 %d 項 (OFF: 回上一畫面)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "建立資料庫... 找到 %d 項 (LEFT: 回上一畫面)"
-    gogearsa9200,ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "建立資料庫... 找到 %d 項 (PREV: 回上一畫面)"
+    d30,yp3t28m: "建立資料庫... 找到 %d 項 (POWER: 回上一畫面)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "建立資料庫... 找到 %d 項 (LEFT: 回上一畫面)"
+    gogearsa9200,ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "建立資料庫... 找到 %d 項 (PREV: 回上一畫面)"
     iriverh100,iriverh120,iriverh300: "建立資料庫... 找到 %d 項 (STOP: 回上一畫面)"
-    sansafuze*: "Building database... %d found (PREV to return)"
+    ts28: "建立資料庫... 找到 %d 項 (BACK: 回上一畫面)"
   </dest>
   <voice>
     *: "建立資料庫... 找到 %d 項 (OFF: 回上一畫面)"
+    d30: "建立資料庫... 找到 %d 項 (POWER: 回上一畫面)"
   </voice>
 </phrase>
 <phrase>
@@ -7550,20 +7567,17 @@
   <source>
     *: "PLAY = Yes"
     cowond2*: "MENU, or top-right = Yes"
-    creativezen*: "SELECT = Yes"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Yes"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Yes"
     iriverh100,iriverh120,iriverh300: "NAVI = Yes"
     mrobe500: "PLAY, POWER, or top-right = Yes"
     vibe500: "OK = Yes"
   </source>
   <dest>
     *: "PLAY = 是"
-    cowond2*: "MENU, or top-right = Yes"
-    creativezen*: "SELECT = Yes"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansae200*: "SELECT = 是"
+    cowond2*: "MENU 或右上角 = 是"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = 是"
     iriverh100,iriverh120,iriverh300: "NAVI = 是"
-    mrobe500: "PLAY, POWER, or top-right = Yes"
-    sansaclip*,sansaconnect,sansafuze*: "SELECT = Yes"
+    mrobe500: "PLAY、POWER 或右上角 = 是"
     vibe500: "OK = 是"
   </dest>
   <voice>
@@ -7576,28 +7590,28 @@
   user: core
   <source>
     *: none
-    rtc: "ON = Set"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Set"
-    gogearsa9200,samsungyh*: "PLAY = Set"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Set"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Set"
     iriverh100,iriverh120,iriverh300: "NAVI = Set"
     mpiohd300: "ENTER = Set"
     mrobe500: "HEART = Set"
+    rtc: "ON = Set"
     vibe500: "OK = Set"
+    yp3t28m,d30: "[Set]"
   </source>
   <dest>
     *: none
-    rtc: "ON = 設定"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansae200*: "SELECT = 設定"
-    gogearsa9200,samsungyh*: "PLAY = 設定"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = 設定"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = 設定"
     iriverh100,iriverh120,iriverh300: "NAVI = 設定"
     mpiohd300: "ENTER = 設定"
-    mrobe500: "HEART = Set"
-    sansaclip*,sansaconnect,sansafuze*: "SELECT = Set"
+    mrobe500: "HEART = 設定"
+    rtc: "ON = 設定"
     vibe500: "OK = 設定"
+    yp3t28m,d30: "[設定]"
   </dest>
   <voice>
-    *: ""
-    gigabeat*,gogearsa9200,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh100,iriverh10_5gb,iriverh120,iriverh300,mrobe100,samsungyh*,sansac200*,sansae200*: ""
+    *: none
   </voice>
 </phrase>
 <phrase>
@@ -8111,34 +8125,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_REPLACE
-  desc: deprecated
-  user: core
-  <source>
-    *: ""
-  </source>
-  <dest>
-    *: ""
-  </dest>
-  <voice>
-    *: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CATALOG
-  desc: in main menu and onplay menu
-  user: core
-  <source>
-    *: "Playlist Catalogue"
-  </source>
-  <dest>
-    *: "播放清單目錄"
-  </dest>
-  <voice>
-    *: "Playlist Catalog"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_SPLIT_MEASURE
   desc: in record timesplit options
   user: core
@@ -8321,7 +8307,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Index"
+    *: "編號"
   </voice>
 </phrase>
 <phrase>
@@ -8381,20 +8367,6 @@
   </dest>
   <voice>
     *: "先前畫面"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CATALOG_ADD_TO
-  desc: in onplay playlist catalogue submenu
-  user: core
-  <source>
-    *: "Add to Playlist"
-  </source>
-  <dest>
-    *: "增加到播放清單"
-  </dest>
-  <voice>
-    *: "增加到播放清單"
   </voice>
 </phrase>
 <phrase>
@@ -8533,20 +8505,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BOOKMARK_CONTEXT_DELETE
-  desc: bookmark context menu, delete this bookmark
-  user: core
-  <source>
-    *: "Delete"
-  </source>
-  <dest>
-    *: "刪除"
-  </dest>
-  <voice>
-    *: "刪除"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_FM_JAPAN
   desc: fm region japan
   user: core
@@ -8679,20 +8637,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_CATALOG_VIEW
-  desc: in onplay playlist catalogue submenu
-  user: core
-  <source>
-    *: "View Catalogue"
-  </source>
-  <dest>
-    *: "檢視播放清單目錄"
-  </dest>
-  <voice>
-    *: "View Catalog"
-  </voice>
-</phrase>
-<phrase>
   id: VOICE_EXT_CUESHEET
   desc:
   user: core
@@ -8703,7 +8647,7 @@
     *: ""
   </dest>
   <voice>
-    *: "cuesheet"
+    *: "Cue 表"
   </voice>
 </phrase>
 <phrase>
@@ -8745,12 +8689,12 @@
   </source>
   <dest>
     *: none
-    button_light: "Button Light Timeout"
+    button_light: "按鈕燈自動關閉時間"
     sansae200*,sansafuze*: "轉盤燈自動關時間"
   </dest>
   <voice>
     *: none
-    button_light: "Button Light Timeout"
+    button_light: "按鈕燈自動關閉時間"
     sansae200*,sansafuze*: "轉盤燈自動關時間"
   </voice>
 </phrase>
@@ -8871,10 +8815,10 @@
 </phrase>
 <phrase>
   id: LANG_AUDIOSCROBBLER
-  desc: "Last.fm Log" in the playback menu
+  desc: "Last.fm Logger" in Plugin/apps/scrobbler
   user: core
   <source>
-    *: "Last.fm Log"
+    *: "Last.fm Logger"
   </source>
   <dest>
     *: "Last.fm 紀錄"
@@ -8888,21 +8832,21 @@
   desc: in lcd settings
   user: core
   <source>
-    *: none
+    *: "Backlight on Lock"
     hold_button: "Backlight on Hold"
   </source>
   <dest>
-    *: none
+    *: "鎖定時的背光"
     hold_button: "背光 (Hold 時)"
   </dest>
   <voice>
-    *: none
+    *: "鎖定時的背光"
     hold_button: "背光 (Hold 時)"
   </voice>
 </phrase>
 <phrase>
   id: LANG_SETTINGS
-  desc:  in main menu and visual confirmation after settings reset
+  desc: in main menu and visual confirmation after settings reset
   user: core
   <source>
     *: "Settings"
@@ -8939,7 +8883,7 @@
     *: ""
   </dest>
   <voice>
-    *: "of"
+    *: "共"
   </voice>
 </phrase>
 <phrase>
@@ -9016,23 +8960,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SET_AS_REC_DIR
-  desc: used in the onplay menu to set a recording dir
-  user: core
-  <source>
-    *: none
-    recording: "Set as Recording Directory"
-  </source>
-  <dest>
-    *: none
-    recording: "設為錄音目錄"
-  </dest>
-  <voice>
-    *: none
-    recording: "設為錄音目錄"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_FM_MENU
   desc: fm menu title
   user: core
@@ -9091,7 +9018,7 @@
     *: ""
   </dest>
   <voice>
-    *: "oh"
+    *: "零"
   </voice>
 </phrase>
 <phrase>
@@ -9119,7 +9046,7 @@
     *: ""
   </dest>
   <voice>
-    *: "o'clock"
+    *: "點整"
   </voice>
 </phrase>
 <phrase>
@@ -9159,15 +9086,15 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Bass Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Bass Cutoff"
   </source>
   <dest>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "低音截斷"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "低音截斷"
   </dest>
   <voice>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "低音截斷"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "低音截斷"
   </voice>
 </phrase>
 <phrase>
@@ -9198,7 +9125,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Blank"
+    *: "空白"
   </voice>
 </phrase>
 <phrase>
@@ -9243,7 +9170,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Empty list"
+    *: "空白清單"
   </voice>
 </phrase>
 <phrase>
@@ -9288,7 +9215,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Edit"
+    *: "編輯"
   </voice>
 </phrase>
 <phrase>
@@ -9365,15 +9292,15 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Treble Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Treble Cutoff"
   </source>
   <dest>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "高音截斷"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "高音截斷"
   </dest>
   <voice>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "高音截斷"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "高音截斷"
   </voice>
 </phrase>
 <phrase>
@@ -9538,11 +9465,11 @@
   </source>
   <dest>
     *: none
-    fiiom3k, fiiom3k,gigabeatfx,sansafuzeplus: "觸摸板靈敏度"
+    fiiom3k,gigabeatfx,sansafuzeplus: "觸摸板靈敏度"
   </dest>
   <voice>
     *: none
-    fiiom3k, fiiom3k,gigabeatfx,sansafuzeplus: "觸摸板靈敏度"
+    fiiom3k,gigabeatfx,sansafuzeplus: "觸摸板靈敏度"
   </voice>
 </phrase>
 <phrase>
@@ -9744,7 +9671,7 @@
   </source>
   <dest>
     *: none
-    recording: "分割長度: "
+    recording: "分割長度:"
   </dest>
   <voice>
     *: none
@@ -10534,20 +10461,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_REPLAYGAIN
-  desc: in replaygain
-  user: core
-  <source>
-    *: "Replaygain"
-  </source>
-  <dest>
-    *: "播放增益"
-  </dest>
-  <voice>
-    *: "播放增益"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_RESET_START_DIR
   desc: reset the browser start directory
   user: core
@@ -10573,20 +10486,6 @@
   </dest>
   <voice>
     *: "自定資料庫要進行媒體掃描的資料夾"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PM_RELEASE
-  desc: in the peak meter menu
-  user: core
-  <source>
-    *: "Peak Release"
-  </source>
-  <dest>
-    *: "峰值釋放速度"
-  </dest>
-  <voice>
-    *: "峰值釋放速度"
   </voice>
 </phrase>
 <phrase>
@@ -10731,20 +10630,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SET_AS_START_DIR
-  desc: used in the onplay menu to set a starting browser dir
-  user: core
-  <source>
-    *: "Start File Browser Here"
-  </source>
-  <dest>
-    *: "設爲起始檔案瀏覽位置"
-  </dest>
-  <voice>
-    *: "設爲起始檔案瀏覽位置"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_CURRENT_PLAYLIST
   desc: Used when you need to say playlist, also voiced
   user: core
@@ -10756,20 +10641,6 @@
   </dest>
   <voice>
     *: "當前播放清單"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_LAST_SHUFFLED
-  desc: in onplay menu.  insert a playlist randomly at end of dynamic playlist
-  user: core
-  <source>
-    *: "Insert Last Shuffled"
-  </source>
-  <dest>
-    *: "隨機插入到播放清單最後位置"
-  </dest>
-  <voice>
-    *: "隨機插入到播放清單最後位置"
   </voice>
 </phrase>
 <phrase>
@@ -10787,20 +10658,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SET_AS_PLAYLISTCAT_DIR
-  desc: used in the onplay menu to set a playlist catalogue dir
-  user: core
-  <source>
-    *: "Set as Playlist Catalogue Directory"
-  </source>
-  <dest>
-    *: "設定為播放清單目錄位置"
-  </dest>
-  <voice>
-    *: "設定為播放清單目錄位置"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_VOLUME_LIMIT
   desc: in sound_settings
   user: core
@@ -10815,34 +10672,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_STARTUP_SHUTDOWN
-  desc: in the general settings menu
-  user: core
-  <source>
-    *: "Startup/Shutdown"
-  </source>
-  <dest>
-    *: "開機/關機"
-  </dest>
-  <voice>
-    *: "開機和關機"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SLEEP_TIMER_START_CURRENT
-  desc: shown when a sleep timer isn't running
-  user: core
-  <source>
-    *: "Start Sleep Timer"
-  </source>
-  <dest>
-    *: "啓動睡眠計時器"
-  </dest>
-  <voice>
-    *: "啓動睡眠計時器"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_SLEEP_TIMER_CANCEL_CURRENT
   desc: shown instead of sleep timer when it's running
   user: core
@@ -10854,149 +10683,6 @@
   </dest>
   <voice>
     *: "停止睡眠計時器"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SLEEP_TIMER_DURATION
-  desc: default sleep timer duration in minutes
-  user: core
-  <source>
-    *: "Default Sleep Timer Duration"
-  </source>
-  <dest>
-    *: "睡眠倒計時長度"
-  </dest>
-  <voice>
-    *: "睡眠倒計時長度"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SLEEP_TIMER_ON_POWER_UP
-  desc: whether sleep timer starts on power up
-  user: core
-  <source>
-    *: "Start Sleep Timer on Boot"
-  </source>
-  <dest>
-    *: "開機即啓動睡眠計時"
-  </dest>
-  <voice>
-    *: "開機後立即啓動睡眠計時"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_KEYPRESS_RESTARTS_SLEEP_TIMER
-  desc: whether to restart running sleep timer on keypress
-  user: core
-  <source>
-    *: "Restart Sleep Timer on Keypress"
-  </source>
-  <dest>
-    *: "偵測到按鍵時重置睡眠計時器"
-  </dest>
-  <voice>
-    *: "偵測到按鍵時重置睡眠計時器"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_AUTORESUME
-  desc: resume settings menu
-  user: core
-  <source>
-    *: "Automatic Resume"
-  </source>
-  <dest>
-    *: "單檔案斷點續撥"
-  </dest>
-  <voice>
-    *: "爲每個檔案保存斷點續撥"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_AUTORESUME_AUTOMATIC
-  desc: resume on automatic track change
-  user: core
-  <source>
-    *: "Resume on automatic track change"
-  </source>
-  <dest>
-    *: "曲目自動跳轉時斷點續撥"
-  </dest>
-  <voice>
-    *: "曲目自動跳轉時斷點續撥"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_AUTORESUME_CUSTOM
-  desc: enable customization of resume on automatic track change
-  user: core
-  <source>
-    *: "In custom directories only"
-  </source>
-  <dest>
-    *: "僅針對自定資料夾中的檔案"
-  </dest>
-  <voice>
-    *: "僅針對自定資料夾中的檔案"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SET_AS_START_DIR
-  desc: used in the onplay menu to set a starting browser dir
-  user: core
-  <source>
-    *: "Start File Browser Here"
-  </source>
-  <dest>
-    *: "設爲起始檔案瀏覽位置"
-  </dest>
-  <voice>
-    *: "設爲起始檔案瀏覽位置"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_RESET_START_DIR
-  desc: reset the browser start directory
-  user: core
-  <source>
-    *: "Start File Browser at /"
-  </source>
-  <dest>
-    *: "復原檔案瀏覽起始位置"
-  </dest>
-  <voice>
-    *: "復原檔案瀏覽起始位置"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SELECT_DATABASE_DIRS
-  desc: in settings_menu
-  user: core
-  <source>
-    *: "Select directories to scan"
-  </source>
-  <dest>
-    *: "自定要掃描的資料夾"
-  </dest>
-  <voice>
-    *: "自定資料庫要進行媒體掃描的資料夾"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_USE_SHORTCUTS_INSTEAD_OF_QS
-  desc: in settings_menu.
-  user: core
-  <source>
-    *: none
-    quickscreen: "Use Shortcuts Menu Instead of Quick Screen"
-  </source>
-  <dest>
-    *: none
-    quickscreen: "使用快捷選單替代快捷熒幕"
-  </dest>
-  <voice>
-    *: none
-    quickscreen: "使用快捷選單替代快捷熒幕"
   </voice>
 </phrase>
 <phrase>
@@ -11028,48 +10714,6 @@
   </dest>
   <voice>
     *: "狀態列佈景主題"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SCROLLBAR_WIDTH
-  desc: in Settings -> General -> Display -> Status-/Scrollbar
-  user: core
-  <source>
-    *: "Scroll Bar Width"
-  </source>
-  <dest>
-    *: "捲動軸寬度"
-  </dest>
-  <voice>
-    *: "捲動軸寬度"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PAUSE_REWIND
-  desc: Seconds to rewind when rewind on pause is enabled.
-  user: core
-  <source>
-    *: "Rewind on Pause"
-  </source>
-  <dest>
-    *: "暫停時自動倒退"
-  </dest>
-  <voice>
-    *: "暫停時自動倒退"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_RESUME_REWIND
-  desc: in playback settings menu
-  user: core
-  <source>
-    *: "Rewind Before Resume"
-  </source>
-  <dest>
-    *: "暫停時自動倒退長度"
-  </dest>
-  <voice>
-    *: "暫停時自動倒退長度"
   </voice>
 </phrase>
 <phrase>
@@ -11201,10 +10845,10 @@
     *: "SIDE ONLY"
   </source>
   <dest>
-    *: "SIDE ONLY"
+    *: "僅側聲道"
   </dest>
   <voice>
-    *: "SIDE ONLY"
+    *: "僅側聲道"
   </voice>
 </phrase>
 <phrase>
@@ -11236,5 +10880,7706 @@
   <voice>
     *: none
     ibassodx50,ibassodx90: "CPU頻率管理器"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESET_EQUALIZER
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Reset EQ"
+  </source>
+  <dest>
+    *: "重設等化器"
+  </dest>
+  <voice>
+    *: "重設等化器"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SINGLE_MODE
+  desc: single mode
+  user: core
+  <source>
+    *: "Single Mode"
+  </source>
+  <dest>
+    *: "單曲模式"
+  </dest>
+  <voice>
+    *: "單曲模式"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_TITLEALBUM_FROMTAGS
+  desc: track display options
+  user: core
+  <source>
+    *: "Title & Album from ID3 tags"
+  </source>
+  <dest>
+    *: "ID3 標籤的標題與專輯"
+  </dest>
+  <voice>
+    *: "標籤的標題與專輯"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_TITLE_FROMTAGS
+  desc: track display options
+  user: core
+  <source>
+    *: "Title from ID3 tags"
+  </source>
+  <dest>
+    *: "ID3 標籤的標題"
+  </dest>
+  <voice>
+    *: "標籤的標題"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RANDOM_SHUFFLE_RANDOM_SELECTIVE_SONGS_SUMMARY
+  desc: a summary splash screen that appear on the database browser when you try to create a playlist from the database browser that exceeds your system limit
+  user: core
+  <source>
+    *: "Selection too big, %d random tracks will be selected"
+  </source>
+  <dest>
+    *: "選取項目過多, 將隨機選取 %d 首歌曲"
+  </dest>
+  <voice>
+    *: "選取項目過多，將隨機選取較少的歌曲"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_SPECIAL_CHARACTER
+  desc: Special character (japanese, accents, etc)
+  user: core
+  <source>
+    *: "Special character"
+  </source>
+  <dest>
+    *: "特殊字元"
+  </dest>
+  <voice>
+    *: "特殊字元"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ID3_ALBUMARTISTS
+  desc: in tag viewer
+  user: core
+  <source>
+    *: "Album Artists"
+  </source>
+  <dest>
+    *: "專輯作者"
+  </dest>
+  <voice>
+    *: "專輯作者"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_CURRENT_TO_FAVES
+  desc:
+  user: core
+  <source>
+    *: "Add Current to Shortcuts"
+  </source>
+  <dest>
+    *: "將目前項目加入捷徑"
+  </dest>
+  <voice>
+    *: "將目前項目加入捷徑"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SYSFONT_EQUALIZER_EDIT_MODE
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Edit mode: %s %s"
+  </source>
+  <dest>
+    *: "編輯模式: %s %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SYSFONT_EQUALIZER_BAND_CUTOFF
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Cutoff"
+  </source>
+  <dest>
+    *: "截斷頻率"
+  </dest>
+  <voice>
+    *: "截斷頻率"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TALK_MIXER_LEVEL
+  desc: Relative volume of voice prompts
+  user: core
+  <source>
+    *: "Voice Prompt Volume"
+  </source>
+  <dest>
+    *: "語音提示音量"
+  </dest>
+  <voice>
+    *: "語音提示音量"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DEADZONE
+  desc: touchpad deadzone setting
+  user: core
+  <source>
+    *: none
+    sansafuzeplus: "Touchpad Dead Zone"
+  </source>
+  <dest>
+    *: none
+    sansafuzeplus: "觸摸板無感區"
+  </dest>
+  <voice>
+    *: none
+    sansafuzeplus: "觸摸板無感區"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LEFT
+  desc: Generic use of 'left'
+  user: core
+  <source>
+    *: "Left"
+  </source>
+  <dest>
+    *: "左"
+  </dest>
+  <voice>
+    *: "左"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RIGHT
+  desc: Generic use of 'right'
+  user: core
+  <source>
+    *: "Right"
+  </source>
+  <dest>
+    *: "右"
+  </dest>
+  <voice>
+    *: "右"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SPEED
+  desc: timestretch speed
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "速度"
+  </dest>
+  <voice>
+    *: "速度"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_STATUSBAR_TOP
+  desc: in Settings -> General -> Display -> statusbar
+  user: core
+  <source>
+    *: "Top"
+  </source>
+  <dest>
+    *: "頂端"
+  </dest>
+  <voice>
+    *: "頂端"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_STATUSBAR_BOTTOM
+  desc: in Settings -> General -> Display -> statusbar
+  user: core
+  <source>
+    *: "Bottom"
+  </source>
+  <dest>
+    *: "底部"
+  </dest>
+  <voice>
+    *: "底部"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_STATUSBAR
+  desc: in Settings -> General -> Display -> statusbar
+  user: core
+  <source>
+    *: none
+    remote: "Remote Statusbar"
+  </source>
+  <dest>
+    *: none
+    remote: "線控狀態列"
+  </dest>
+  <voice>
+    *: none
+    remote: "線控狀態列"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SEMITONE
+  desc:
+  user: core
+  <source>
+    *: none
+    pitchscreen: "Semitone"
+  </source>
+  <dest>
+    *: none
+    pitchscreen: "半音"
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "半音"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_STRETCH_LIMIT
+  desc: "limit" in pitch screen
+  user: core
+  <source>
+    *: none
+    pitchscreen: "Limit"
+  </source>
+  <dest>
+    *: none
+    pitchscreen: "極限"
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "極限"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_RATE
+  desc: "rate" in pitch screen
+  user: core
+  <source>
+    *: none
+    pitchscreen: "Rate"
+  </source>
+  <dest>
+    *: none
+    pitchscreen: "速率"
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "速率"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_KEYPAD_MODE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usb_hid: "USB Keypad Mode"
+  </source>
+  <dest>
+    *: none
+    usb_hid: "USB 按鍵模式"
+  </dest>
+  <voice>
+    *: none
+    usb_hid: "USB 按鍵模式"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MULTIMEDIA_MODE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usb_hid: "Multimedia"
+  </source>
+  <dest>
+    *: none
+    usb_hid: "多媒體"
+  </dest>
+  <voice>
+    *: none
+    usb_hid: "多媒體"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PRESENTATION_MODE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usb_hid: "Presentation"
+  </source>
+  <dest>
+    *: none
+    usb_hid: "簡報"
+  </dest>
+  <voice>
+    *: none
+    usb_hid: "簡報"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BROWSER_MODE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usb_hid: "Browser"
+  </source>
+  <dest>
+    *: none
+    usb_hid: "瀏覽器"
+  </dest>
+  <voice>
+    *: none
+    usb_hid: "瀏覽器"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MOUSE_MODE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usb_hid: "Mouse"
+  </source>
+  <dest>
+    *: none
+    usb_hid: "滑鼠"
+  </dest>
+  <voice>
+    *: none
+    usb_hid: "滑鼠"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_DAC
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "USB-DAC"
+  </source>
+  <dest>
+    *: none
+    usbdac: "~USB-DAC"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "~USB-DAC"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WHILE_USB_CHARGE_ONLY
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "While In USB Charge-Only Mode"
+  </source>
+  <dest>
+    *: none
+    usbdac: "USB 僅充電模式時"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "USB 僅充電模式時"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WHILE_MASS_STORAGE_USB_ONLY
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "While In USB Mass-Storage Mode"
+  </source>
+  <dest>
+    *: none
+    usbdac: "USB 大量儲存模式時"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "USB 大量儲存模式時"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_DAC_ACTIVE
+  desc: for splash
+  user: core
+  <source>
+    *: none
+    usbdac: "USB-DAC Active"
+  </source>
+  <dest>
+    *: none
+    usbdac: "USB-DAC 使用中"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "USB-DAC 使用中"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TOP_QS_ITEM
+  desc: used for the submenu name for the quickscreen items
+  user: core
+  <source>
+    *: none
+    quickscreen: "Set as Top Quickscreen Item"
+  </source>
+  <dest>
+    *: none
+    quickscreen: "設為快屏上鍵"
+  </dest>
+  <voice>
+    *: none
+    quickscreen: "設為快屏上鍵"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FM_ITALY
+  desc: fm region Italy
+  user: core
+  <source>
+    *: none
+    radio: "Italy"
+  </source>
+  <dest>
+    *: none
+    radio: "義大利"
+  </dest>
+  <voice>
+    *: none
+    radio: "義大利"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FM_OTHER
+  desc: Catch-all FM region. Select if none of the others work
+  user: core
+  <source>
+    *: none
+    radio: "Other"
+  </source>
+  <dest>
+    *: none
+    radio: "其他"
+  </dest>
+  <voice>
+    *: none
+    radio: "其他"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPRESSOR_RATIO_2
+  desc: in sound settings
+  user: core
+  <source>
+    *: "2:1"
+  </source>
+  <dest>
+    *: "2:1"
+  </dest>
+  <voice>
+    *: "2 to 1"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPRESSOR_RATIO_4
+  desc: in sound settings
+  user: core
+  <source>
+    *: "4:1"
+  </source>
+  <dest>
+    *: "4:1"
+  </dest>
+  <voice>
+    *: "4 to 1"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPRESSOR_RATIO_6
+  desc: in sound settings
+  user: core
+  <source>
+    *: "6:1"
+  </source>
+  <dest>
+    *: "6:1"
+  </dest>
+  <voice>
+    *: "6 to 1"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPRESSOR_RATIO_10
+  desc: in sound settings
+  user: core
+  <source>
+    *: "10:1"
+  </source>
+  <dest>
+    *: "10:1"
+  </dest>
+  <voice>
+    *: "10 to 1"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPRESSOR_RATIO_LIMIT
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Limit"
+  </source>
+  <dest>
+    *: "限幅"
+  </dest>
+  <voice>
+    *: "限幅"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPRESSOR_ATTACK
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Attack Time"
+  </source>
+  <dest>
+    *: "壓縮啟動時間"
+  </dest>
+  <voice>
+    *: "壓縮啟動時間"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SKIP_OUTRO
+  desc: skipping to the 5 seconds before the end of a track
+  user: core
+  <source>
+    *: "Skip to Outro"
+  </source>
+  <dest>
+    *: "跳至曲尾"
+  </dest>
+  <voice>
+    *: "跳至曲尾"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_SBS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "狀態列佈景主題"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_RSBS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    remote: ""
+  </source>
+  <dest>
+    *: none
+    remote: ""
+  </dest>
+  <voice>
+    *: none
+    remote: "線控狀態列佈景主題"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_HID
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usb_hid: "USB HID"
+  </source>
+  <dest>
+    *: none
+    usb_hid: "USB HID"
+  </dest>
+  <voice>
+    *: none
+    usb_hid: "USB Human Interface Device"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MORSE_INPUT
+  desc: in Settings -> System
+  user: core
+  <source>
+    *: none
+    morse_input: "Use Morse Code Input"
+  </source>
+  <dest>
+    *: none
+    morse_input: "使用摩斯電碼輸入"
+  </dest>
+  <voice>
+    *: none
+    morse_input: "使用摩斯電碼輸入"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUTOTRACKSKIP
+  desc: in crossfade settings
+  user: core
+  <source>
+    *: none
+    crossfade: "Automatic Track Change Only"
+  </source>
+  <dest>
+    *: none
+    crossfade: "只在自動換曲時"
+  </dest>
+  <voice>
+    *: none
+    crossfade: "只在自動換曲時"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NEXT_TRACK
+  desc: Shown in WPS
+  user: core
+  <source>
+    *: "Next Track:"
+  </source>
+  <dest>
+    *: "下一首歌曲:"
+  </dest>
+  <voice>
+    *: "下一首歌曲"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NEXT
+  desc: Shown in WPS (short form of Next Track)
+  user: core
+  <source>
+    *: "Next:"
+  </source>
+  <dest>
+    *: "下一首:"
+  </dest>
+  <voice>
+    *: "下一首"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OF
+  desc: Shown in WPS: X of Y (tracks)
+  user: core
+  <source>
+    *: "of"
+  </source>
+  <dest>
+    *: "共"
+  </dest>
+  <voice>
+    *: "共"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISC
+  desc: Shown in WPS (for multidisc albums)
+  user: core
+  <source>
+    *: "Disc"
+  </source>
+  <dest>
+    *: "唱片"
+  </dest>
+  <voice>
+    *: "唱片"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_BASE_SKIN
+  desc: browse for the base skin in theme settings
+  user: core
+  <source>
+    *: "Remote Base Skin"
+  </source>
+  <dest>
+    *: "線控狀態列佈景主題"
+  </dest>
+  <voice>
+    *: "線控狀態列佈景主題"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MAIN_SCREEN
+  desc: in the main menu
+  user: core
+  <source>
+    *: none
+    remote: "Main Screen"
+  </source>
+  <dest>
+    *: none
+    remote: "主機畫面"
+  </dest>
+  <voice>
+    *: none
+    remote: "主機畫面"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_SCREEN
+  desc: in the main menu
+  user: core
+  <source>
+    *: none
+    remote: "Remote Screen"
+  </source>
+  <dest>
+    *: none
+    remote: "線控畫面"
+  </dest>
+  <voice>
+    *: none
+    remote: "線控畫面"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTOGRAM_INTERVAL
+  desc: in record settings menu
+  user: core
+  <source>
+    *: none
+    histogram: "Histogram interval"
+  </source>
+  <dest>
+    *: none
+    histogram: "直方圖間隔"
+  </dest>
+  <voice>
+    *: none
+    histogram: "直方圖間隔"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_RADIOSCREEN
+  desc: in the theme menu
+  user: core
+  <source>
+    *: none
+    radio_remote: "Remote Radio Screen"
+  </source>
+  <dest>
+    *: none
+    radio_remote: "線控收音機畫面"
+  </dest>
+  <voice>
+    *: none
+    radio_remote: "線控收音機畫面"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_FMS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    radio: ""
+  </source>
+  <dest>
+    *: none
+    radio: ""
+  </dest>
+  <voice>
+    *: none
+    radio: "收音機畫面佈景主題"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_RFMS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    radio_remote: ""
+  </source>
+  <dest>
+    *: none
+    radio_remote: ""
+  </dest>
+  <voice>
+    *: none
+    radio_remote: "線控收音機畫面佈景主題"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FM_STATION_HEADER
+  desc: in radio screen
+  user: core
+  <source>
+    *: none
+    radio: "Station:"
+  </source>
+  <dest>
+    *: none
+    radio: "電台:"
+  </dest>
+  <voice>
+    *: none
+    radio: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HW_EQ_TONE_CONTROLS
+  desc: in sound_menu, hardware equalizer tone controls
+  user: core
+  <source>
+    *: none
+    gigabeats,samsungypr1: "Tone Controls"
+  </source>
+  <dest>
+    *: none
+    gigabeats,samsungypr1: "音調控制"
+  </dest>
+  <voice>
+    *: none
+    gigabeats,samsungypr1: "音調控制"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HW_EQ_TONE_CONTROLS_ADVANCED
+  desc: in sound_menu, advanced settings for hardware equalizer tone controls
+  user: core
+  <source>
+    *: none
+    gigabeats,samsungypr1: "Advanced Tone Control Settings"
+  </source>
+  <dest>
+    *: none
+    gigabeats,samsungypr1: "進階音調控制設定"
+  </dest>
+  <voice>
+    *: none
+    gigabeats,samsungypr1: "進階音調控制設定"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HW_EQ_GAIN
+  desc: in sound_menu, hardware equalizer tone controls filter gain
+  user: core
+  <source>
+    *: none
+    gigabeats,samsungypr1: "Band %d Gain"
+  </source>
+  <dest>
+    *: none
+    gigabeats,samsungypr1: "頻帶 %d 增益"
+  </dest>
+  <voice>
+    *: none
+    gigabeats,samsungypr1: "頻帶增益"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HW_EQ_FREQUENCY
+  desc: in sound_menu, hardware equalizer tone controls shelf filter cutoff frequency
+  user: core
+  <source>
+    *: none
+    gigabeats,samsungypr1: "Band %d Frequency"
+  </source>
+  <dest>
+    *: none
+    gigabeats,samsungypr1: "頻帶 %d 頻率"
+  </dest>
+  <voice>
+    *: none
+    gigabeats,samsungypr1: "頻帶頻率"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HW_EQ_WIDTH
+  desc: in sound_menu, hardware equalizer tone controls peak bandwith setting
+  user: core
+  <source>
+    *: none
+    gigabeats,samsungypr1: "Band %d Width"
+  </source>
+  <dest>
+    *: none
+    gigabeats,samsungypr1: "頻帶 %d 寬度"
+  </dest>
+  <voice>
+    *: none
+    gigabeats,samsungypr1: "頻帶寬度"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HW_EQ_WIDTH_NARROW
+  desc: in sound_menu, hardware equalizer tone controls narrow bandwith setting
+  user: core
+  <source>
+    *: none
+    gigabeats,samsungypr1: "Narrow"
+  </source>
+  <dest>
+    *: none
+    gigabeats,samsungypr1: "窄"
+  </dest>
+  <voice>
+    *: none
+    gigabeats,samsungypr1: "窄"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HW_EQ_WIDTH_WIDE
+  desc: in sound_menu, hardware equalizer tone controls wide bandwidth setting
+  user: core
+  <source>
+    *: none
+    gigabeats,samsungypr1: "Wide"
+  </source>
+  <dest>
+    *: none
+    gigabeats,samsungypr1: "寬"
+  </dest>
+  <voice>
+    *: none
+    gigabeats,samsungypr1: "寬"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DEPTH_3D
+  desc: in sound_menu, amount of 3D enhancement effect
+  user: core
+  <source>
+    *: none
+    depth_3d: "3-D Enhancement"
+  </source>
+  <dest>
+    *: none
+    depth_3d: "3D 增強"
+  </dest>
+  <voice>
+    *: none
+    depth_3d: "3D 增強"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGNAVI_UNTAGGED
+  desc: "[untagged]" entry in tag browser
+  user: core
+  <source>
+    *: "[Untagged]"
+  </source>
+  <dest>
+    *: "[無標籤]"
+  </dest>
+  <voice>
+    *: "無標籤"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ID3_COMPOSER
+  desc: in tag viewer
+  user: core
+  <source>
+    *: "Composer"
+  </source>
+  <dest>
+    *: "作曲者"
+  </dest>
+  <voice>
+    *: "作曲者"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FORCE
+  desc: alternative to yes/no for tristate settings
+  user: core
+  <source>
+    *: "Force"
+  </source>
+  <dest>
+    *: "強制"
+  </dest>
+  <voice>
+    *: "強制"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ONPLAY_PICTUREFLOW
+  desc: Onplay pictureflow
+  user: core
+  <source>
+    *: "PictureFlow"
+  </source>
+  <dest>
+    *: "~PictureFlow"
+  </dest>
+  <voice>
+    *: "開啟 picture flow"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_IN_COVERS
+  desc: in the menus of a song or an album: opens the Covers app at the album. Covers is the app's name.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Show in Covers"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "在 Covers 中顯示"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "在 Covers 中顯示"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_COVER
+  desc: in the database's first menu, below Album: opens the Covers app
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Albums by Cover"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "依封面瀏覽專輯"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "依封面瀏覽專輯"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COVERS_STOPS_MUSIC
+  desc: question before the Covers app is opened, on players where an app stops the music. Short.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Stop the music and open Covers?"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "停止音樂並開啟 Covers？"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "停止音樂並開啟 Covers？"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KBD_OK
+  desc: in keyboard
+  user: core
+  <source>
+    *: none
+    touchscreen: "OK"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "確認"
+  </dest>
+  <voice>
+    *: none
+    touchscreen: "確認"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KBD_DELETE
+  desc: in keyboard
+  user: core
+  <source>
+    *: none
+    touchscreen: "Del"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "刪除"
+  </dest>
+  <voice>
+    *: none
+    touchscreen: "刪除"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KBD_CANCEL
+  desc: in keyboard
+  user: core
+  <source>
+    *: none
+    touchscreen: "Cancel"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "取消"
+  </dest>
+  <voice>
+    *: none
+    touchscreen: "取消"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BOOKMARK_SETTINGS_AUTOUPDATE
+  desc: prompt for user to decide whether to update bookmarks
+  user: core
+  <source>
+    *: "Update on Stop"
+  </source>
+  <dest>
+    *: "停止時更新"
+  </dest>
+  <voice>
+    *: "停止時更新"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FM_RSSI
+  desc: Signal strength of a received FM station
+  user: core
+  <source>
+    *: none
+    radio: "Signal strength:"
+  </source>
+  <dest>
+    *: none
+    radio: "訊號強度:"
+  </dest>
+  <voice>
+    *: none
+    radio: "訊號強度"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESET_PLAYLISTCAT_DIR
+  desc:
+  user: core
+  <source>
+    *: "Reset Playlist Catalogue Directory"
+  </source>
+  <dest>
+    *: "重設播放清單目錄"
+  </dest>
+  <voice>
+    *: "重設播放清單目錄"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAVE_CHANGES
+  desc: When you try to exit screens to confirm save
+  user: core
+  <source>
+    *: "Save Changes?"
+  </source>
+  <dest>
+    *: "儲存變更?"
+  </dest>
+  <voice>
+    *: "儲存變更?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_SKIP_FIRST_DRIVE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    multidrive_usb: "USB Hide Internal Drive"
+  </source>
+  <dest>
+    *: none
+    multidrive_usb: "USB 隱藏內建磁碟"
+  </dest>
+  <voice>
+    *: none
+    multidrive_usb: "USB 隱藏內建磁碟"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYCLICK_SOFTWARE
+  desc: in keyclick settings menu
+  user: core
+  <source>
+    *: none
+    hardware_click: "Headphone Keyclick"
+  </source>
+  <dest>
+    *: none
+    hardware_click: "耳機按鍵音"
+  </dest>
+  <voice>
+    *: none
+    hardware_click: "耳機按鍵音"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYCLICK_HARDWARE
+  desc: in keyclick settings menu
+  user: core
+  <source>
+    *: none
+    hardware_click: "Speaker Keyclick"
+  </source>
+  <dest>
+    *: none
+    hardware_click: "喇叭按鍵音"
+  </dest>
+  <voice>
+    *: none
+    hardware_click: "喇叭按鍵音"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CODEPAGE_WESTERN_EUROPEAN
+  desc: in codepage setting menu
+  user: core
+  <source>
+    *: "Western European (CP1252)"
+  </source>
+  <dest>
+    *: "西歐 (CP1252)"
+  </dest>
+  <voice>
+    *: "西歐"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CROSSFEED_MEIER
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Simple (Meier)"
+  </source>
+  <dest>
+    *: "簡易 (Meier)"
+  </dest>
+  <voice>
+    *: "簡易"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CROSSFEED_CUSTOM
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Custom"
+  </source>
+  <dest>
+    *: "自訂"
+  </dest>
+  <voice>
+    *: "自訂"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SELECT_FOLDER
+  desc: in settings_menu
+  user: core
+  <source>
+    *: "Select one or more directories"
+  </source>
+  <dest>
+    *: "選擇一個或多個目錄"
+  </dest>
+  <voice>
+    *: "選擇一個或多個目錄"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT_SHARP
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Short Sharp"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "短延遲快速"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "短延遲快速"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Short Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "短延遲平緩"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "短延遲平緩"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SUPER_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Super Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "超平緩"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "超平緩"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9018: "Short"
+  </source>
+  <dest>
+    *: none
+    es9018: "短延遲"
+  </dest>
+  <voice>
+    *: none
+    es9018: "短延遲"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_BYPASS
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9018: "Bypass"
+  </source>
+  <dest>
+    *: none
+    es9018: "旁路"
+  </dest>
+  <voice>
+    *: none
+    es9018: "旁路"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_LINEAR_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Linear Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "線性快速"
+  </dest>
+  <voice>
+    *: none
+    es9218: "線性快速"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_LINEAR_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Linear Slow"
+  </source>
+  <dest>
+    *: none
+    es9218: "線性平緩"
+  </dest>
+  <voice>
+    *: none
+    es9218: "線性平緩"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_MINIMUM_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Minimum Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "最小相位快速"
+  </dest>
+  <voice>
+    *: none
+    es9218: "最小相位快速"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_MINIMUM_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Minimum Slow"
+  </source>
+  <dest>
+    *: none
+    es9218: "最小相位平緩"
+  </dest>
+  <voice>
+    *: none
+    es9218: "最小相位平緩"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_APODIZING_1
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Apodizing type 1"
+  </source>
+  <dest>
+    *: none
+    es9218: "切趾類型 1"
+  </dest>
+  <voice>
+    *: none
+    es9218: "切趾類型 1"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_APODIZING_2
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Apodizing type 2"
+  </source>
+  <dest>
+    *: none
+    es9218: "切趾類型 2"
+  </dest>
+  <voice>
+    *: none
+    es9218: "切趾類型 2"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_HYBRID_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Hybrid Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "混合快速"
+  </dest>
+  <voice>
+    *: none
+    es9218: "混合快速"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_BRICK_WALL
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Brick Wall"
+  </source>
+  <dest>
+    *: none
+    es9218: "磚牆"
+  </dest>
+  <voice>
+    *: none
+    es9218: "磚牆"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_MODE
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "DAC power mode"
+    es9218: "DAC output level"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "DAC 電源模式"
+    es9218: "DAC 輸出位準"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "DAC 電源模式"
+    es9218: "DAC 輸出位準"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_HIGH
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "High performance"
+    es9218: "High Gain (2 Vrms)"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "高效能"
+    es9218: "高增益 (2 Vrms)"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "高效能"
+    es9218: "高增益 (2 Vrms)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_LOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "Save battery"
+    es9218: "Low Gain (1 Vrms)"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "省電"
+    es9218: "低增益 (1 Vrms)"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "省電"
+    es9218: "低增益 (1 Vrms)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE
+  desc: in Settings -> General -> System -> USB
+  user: core
+  <source>
+    *: "USB Mode"
+  </source>
+  <dest>
+    *: "USB 模式"
+  </dest>
+  <voice>
+    *: "USB 模式"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE_MASS_STORAGE
+  desc: in Settings -> General -> System -> USB Mode: Mass Storage
+  user: core
+  <source>
+    *: "Mass Storage"
+  </source>
+  <dest>
+    *: "大量儲存"
+  </dest>
+  <voice>
+    *: "大量儲存"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE_CHARGE
+  desc: in Settings -> General -> System -> USB Mode: Charge Only
+  user: core
+  <source>
+    *: "Charge Only"
+  </source>
+  <dest>
+    *: "僅充電"
+  </dest>
+  <voice>
+    *: "僅充電"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE_ADB
+  desc: in Settings -> General -> System -> USB Mode: Android Debug Bridge
+  user: core
+  <source>
+    *: "Android Debug Bridge"
+  </source>
+  <dest>
+    *: "Android 偵錯橋接"
+  </dest>
+  <voice>
+    *: "Android 偵錯橋接"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_ENABLED
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Enabled"
+  </source>
+  <dest>
+    *: "啟用"
+  </dest>
+  <voice>
+    *: "啟用"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_PLAY
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Play"
+  </source>
+  <dest>
+    *: "排除播放"
+  </dest>
+  <voice>
+    *: "排除播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_SEEK
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Seek"
+  </source>
+  <dest>
+    *: "排除快轉/倒轉"
+  </dest>
+  <voice>
+    *: "排除快轉/倒轉"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_SKIP
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Skip"
+  </source>
+  <dest>
+    *: "排除跳轉"
+  </dest>
+  <voice>
+    *: "排除跳轉"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACKLIGHT_SELECTIVE
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Backlight Exemptions"
+  </source>
+  <dest>
+    *: "背光排除項目"
+  </dest>
+  <voice>
+    *: "背光排除項目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_EXT_POWER
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Disable on External Power"
+  </source>
+  <dest>
+    *: "使用外部電源時停用"
+  </dest>
+  <voice>
+    *: "使用外部電源時停用"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_UNMAPPED
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Disable Unmapped Keys"
+  </source>
+  <dest>
+    *: "停用未指定功能的按鍵"
+  </dest>
+  <voice>
+    *: "停用未指定功能的按鍵"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SOFTLOCK_SELECTIVE
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Advanced Key Lock"
+  </source>
+  <dest>
+    *: "進階按鍵鎖定"
+  </dest>
+  <voice>
+    *: "進階按鍵鎖定"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_AUTOLOCK_ON
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Autolock On"
+  </source>
+  <dest>
+    *: "自動鎖定開啟"
+  </dest>
+  <voice>
+    *: "自動鎖定開啟"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_AUTOLOCK_OFF
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Autolock Off"
+  </source>
+  <dest>
+    *: "自動鎖定關閉"
+  </dest>
+  <voice>
+    *: "自動鎖定關閉"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_NOTIFY
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Disable Locked Reminders"
+  </source>
+  <dest>
+    *: "停用已鎖定提示"
+  </dest>
+  <voice>
+    *: "停用已鎖定提示"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_TOUCH
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Disable Touch"
+  </source>
+  <dest>
+    *: "停用觸控"
+  </dest>
+  <voice>
+    *: "停用觸控"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KIBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "KiB"
+  </source>
+  <dest>
+    *: "KiB"
+  </dest>
+  <voice>
+    *: "kibibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MEBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "MiB"
+  </source>
+  <dest>
+    *: "MiB"
+  </dest>
+  <voice>
+    *: "mebibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GIBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "GiB"
+  </source>
+  <dest>
+    *: "GiB"
+  </dest>
+  <voice>
+    *: "gibibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BOOKMARK_SETTINGS_ONE_PER_PLAYLIST
+  desc: Save only one bookmark for a playlist in recent bookmarks
+  user: core
+  <source>
+    *: "One per playlist"
+  </source>
+  <dest>
+    *: "每個播放清單一個"
+  </dest>
+  <voice>
+    *: "每個播放清單一個"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BOOKMARK_SETTINGS_ONE_PER_TRACK
+  desc: Save only one bookmark for a combination (playlist,track) in recent bookmarks
+  user: core
+  <source>
+    *: "One per track"
+  </source>
+  <dest>
+    *: "每首歌曲一個"
+  </dest>
+  <voice>
+    *: "每首歌曲一個"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_TRACK_TO_MOVE
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "要移動的曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_QUEUED
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "已加入隊列"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BAD_TRACK
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "損壞的曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_MOVING_TRACK
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "正在移動曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_ELAPSED
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Playlist elapsed:"
+  </source>
+  <dest>
+    *: "播放清單已播放:"
+  </dest>
+  <voice>
+    *: "播放清單已播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRK_ELAPSED
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track elapsed:"
+  </source>
+  <dest>
+    *: "曲目已播放:"
+  </dest>
+  <voice>
+    *: "曲目已播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRK_REMAINING
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track remaining:"
+  </source>
+  <dest>
+    *: "曲目剩餘:"
+  </dest>
+  <voice>
+    *: "曲目剩餘"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRACK
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track:"
+  </source>
+  <dest>
+    *: "曲目:"
+  </dest>
+  <voice>
+    *: "曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_STORAGE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Storage (Done / Remaining):"
+  </source>
+  <dest>
+    *: "儲存空間 (完成 / 剩餘):"
+  </dest>
+  <voice>
+    *: "儲存空間"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PLAYTIME_DONE
+  desc: playing time screen
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "完成"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_AVG_TRACK_SIZE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Average track size:"
+  </source>
+  <dest>
+    *: "平均曲目大小:"
+  </dest>
+  <voice>
+    *: "平均曲目大小"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_AVG_BITRATE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Average bitrate:"
+  </source>
+  <dest>
+    *: "平均位元率:"
+  </dest>
+  <voice>
+    *: "平均位元率"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYING_TIME
+  desc: onplay menu
+  user: core
+  <source>
+    *: "Playing time"
+  </source>
+  <dest>
+    *: "播放時間"
+  </dest>
+  <voice>
+    *: "播放時間"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CAR_ADAPTER_MODE_DELAY
+  desc: Displayed for setting car adapter mode delay
+  user: core
+  <source>
+    *: none
+    charging: "Delay Before Resume"
+  </source>
+  <dest>
+    *: none
+    charging: "恢復播放前延遲"
+  </dest>
+  <voice>
+    *: none
+    charging: "恢復播放前延遲"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_ABSOLUTE_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "絕對模式"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_SEMITONE_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "半音模式"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_TIMESTRETCH_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "時間伸縮"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "Remote Control"
+  </source>
+  <dest>
+    *: "線控操作"
+  </dest>
+  <voice>
+    *: "線控操作"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NO_REM_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "No Rem. Control"
+  </source>
+  <dest>
+    *: "不使用線控"
+  </dest>
+  <voice>
+    *: "不使用線控"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OUT_OF_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "Out of Control"
+  </source>
+  <dest>
+    *: "無法控制"
+  </dest>
+  <voice>
+    *: "無法控制"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_2_KEY_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "2 Key Control"
+  </source>
+  <dest>
+    *: "雙鍵控制"
+  </dest>
+  <voice>
+    *: "雙鍵控制"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_4_KEY_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "4 Key Control"
+  </source>
+  <dest>
+    *: "四鍵控制"
+  </dest>
+  <voice>
+    *: "四鍵控制"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_WORMLET
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Play Wormlet!"
+  </source>
+  <dest>
+    *: "開始玩 Wormlet!"
+  </dest>
+  <voice>
+    *: "開始玩 Wormlet!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_WORMS
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Number of Worms"
+  </source>
+  <dest>
+    *: "蟲子數量"
+  </dest>
+  <voice>
+    *: "蟲子數量"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WORM_GROWTH_PER_FOOD
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Worm Growth Per Food"
+  </source>
+  <dest>
+    *: "每份食物成長長度"
+  </dest>
+  <voice>
+    *: "每份食物成長長度"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WORM_SPEED
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Worm Speed"
+  </source>
+  <dest>
+    *: "蟲子速度"
+  </dest>
+  <voice>
+    *: "蟲子速度"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARGHS_PER_FOOD
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Arghs Per Food"
+  </source>
+  <dest>
+    *: "每份食物的 Argh 數"
+  </dest>
+  <voice>
+    *: "每份食物的 Argh 數"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARGH_SIZE
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Argh Size"
+  </source>
+  <dest>
+    *: "Argh 大小"
+  </dest>
+  <voice>
+    *: "Argh 大小"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FOOD_SIZE
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Food Size"
+  </source>
+  <dest>
+    *: "食物大小"
+  </dest>
+  <voice>
+    *: "食物大小"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_PLAYERS
+  desc: For game menus
+  user: core
+  <source>
+    *: "Number of Players"
+  </source>
+  <dest>
+    *: "玩家人數"
+  </dest>
+  <voice>
+    *: "玩家人數"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CONTROL_STYLE
+  desc: In various menus
+  user: core
+  <source>
+    *: "Control Style"
+  </source>
+  <dest>
+    *: "操作方式"
+  </dest>
+  <voice>
+    *: "操作方式"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REVERT_TO_DEFAULT_SETTINGS
+  desc: In various menus
+  user: core
+  <source>
+    *: "Revert to Default Settings"
+  </source>
+  <dest>
+    *: "恢復預設設定"
+  </dest>
+  <voice>
+    *: "恢復預設設定"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_QUIT
+  desc: in various menus
+  user: core
+  <source>
+    *: "Quit"
+  </source>
+  <dest>
+    *: "離開"
+  </dest>
+  <voice>
+    *: "離開"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_DISPLAY_OPTIONS
+  desc: in various menus
+  user: core
+  <source>
+    *: "Display Options"
+  </source>
+  <dest>
+    *: "顯示選項"
+  </dest>
+  <voice>
+    *: "顯示選項"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREVTRACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Previous Track"
+  </source>
+  <dest>
+    *: "上一首"
+  </dest>
+  <voice>
+    *: "上一首"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYPAUSE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Pause / Play"
+  </source>
+  <dest>
+    *: "暫停 / 播放"
+  </dest>
+  <voice>
+    *: "暫停 / 播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_STOP_PLAYBACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Stop Playback"
+  </source>
+  <dest>
+    *: "停止播放"
+  </dest>
+  <voice>
+    *: "停止播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NEXTTRACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Next Track"
+  </source>
+  <dest>
+    *: "下一首"
+  </dest>
+  <voice>
+    *: "下一首"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_VOLUME
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Change Volume"
+  </source>
+  <dest>
+    *: "調整音量"
+  </dest>
+  <voice>
+    *: "調整音量"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_SHUFFLE_MODE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Shuffle Mode"
+  </source>
+  <dest>
+    *: "亂序模式"
+  </dest>
+  <voice>
+    *: "亂序模式"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_REPEAT_MODE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Change Repeat Mode"
+  </source>
+  <dest>
+    *: "變更重覆模式"
+  </dest>
+  <voice>
+    *: "變更重覆模式"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_CONTROL
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Playback Control"
+  </source>
+  <dest>
+    *: "播放控制"
+  </dest>
+  <voice>
+    *: "播放控制"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_CHECKMATE
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Checkmate!"
+  </source>
+  <dest>
+    *: "將死!"
+  </dest>
+  <voice>
+    *: "將死!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_ILLEGAL_MOVE
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Illegal move!"
+  </source>
+  <dest>
+    *: "不合規則的棋步!"
+  </dest>
+  <voice>
+    *: "不合規則的棋步!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_NEW_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "New Game"
+  </source>
+  <dest>
+    *: "新遊戲"
+  </dest>
+  <voice>
+    *: "新遊戲"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESUME_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Resume Game"
+  </source>
+  <dest>
+    *: "繼續遊戲"
+  </dest>
+  <voice>
+    *: "繼續遊戲"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_SAVE_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Save Game"
+  </source>
+  <dest>
+    *: "儲存遊戲"
+  </dest>
+  <voice>
+    *: "儲存遊戲"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESTORE_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Restore Game"
+  </source>
+  <dest>
+    *: "還原遊戲"
+  </dest>
+  <voice>
+    *: "還原遊戲"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESTART_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Restart Game"
+  </source>
+  <dest>
+    *: "重新開始遊戲"
+  </dest>
+  <voice>
+    *: "重新開始遊戲"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_SELECT_OTHER_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Select Other Game"
+  </source>
+  <dest>
+    *: "選擇其他棋局"
+  </dest>
+  <voice>
+    *: "選擇其他棋局"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_1
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 1: 60 moves / 5 min"
+  </source>
+  <dest>
+    *: "等級 1: 60 步 / 5 分鐘"
+  </dest>
+  <voice>
+    *: "等級 1，5 分鐘 60 步"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_2
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 2: 60 moves / 15 min"
+  </source>
+  <dest>
+    *: "等級 2: 60 步 / 15 分鐘"
+  </dest>
+  <voice>
+    *: "等級 2，15 分鐘 60 步"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_3
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 3: 60 moves / 30 min"
+  </source>
+  <dest>
+    *: "等級 3: 60 步 / 30 分鐘"
+  </dest>
+  <voice>
+    *: "等級 3，30 分鐘 60 步"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_4
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 4: 40 moves / 30 min"
+  </source>
+  <dest>
+    *: "等級 4: 40 步 / 30 分鐘"
+  </dest>
+  <voice>
+    *: "等級 4，30 分鐘 40 步"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_5
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 5: 40 moves / 60 min"
+  </source>
+  <dest>
+    *: "等級 5: 40 步 / 60 分鐘"
+  </dest>
+  <voice>
+    *: "等級 5，60 分鐘 40 步"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_6
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 6: 40 moves / 120 min"
+  </source>
+  <dest>
+    *: "等級 6: 40 步 / 120 分鐘"
+  </dest>
+  <voice>
+    *: "等級 6，120 分鐘 40 步"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_7
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 7: 40 moves / 240 min"
+  </source>
+  <dest>
+    *: "等級 7: 40 步 / 240 分鐘"
+  </dest>
+  <voice>
+    *: "等級 7，240 分鐘 40 步"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_PGN_PARSE_ERROR
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "Error parsing game !"
+  </source>
+  <dest>
+    *: "棋局解析錯誤!"
+  </dest>
+  <voice>
+    *: "棋局解析錯誤!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_NO_GAMES
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "No games found !"
+  </source>
+  <dest>
+    *: "找不到棋局!"
+  </dest>
+  <voice>
+    *: "找不到棋局"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAME_BEGINNING
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "At the beginning of the game"
+  </source>
+  <dest>
+    *: "已在棋局開頭"
+  </dest>
+  <voice>
+    *: "已在棋局開頭"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAME_END
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "At the end of the game"
+  </source>
+  <dest>
+    *: "已在棋局結尾"
+  </dest>
+  <voice>
+    *: "已在棋局結尾"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PLAYER
+  desc: spoken only, for announcing player's id
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "玩家"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_GNUCHESS
+  desc: spoken only, for announcing player's id
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "GNU 西洋棋"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_MARKED
+  desc: spoken only, for announcing chess piece marking
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "已標記"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_UNMARKED
+  desc: spoken only, for announcing chess piece unmarking
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "已取消標記"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_WHITE
+  desc: spoken only, for announcing chess piece color
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "白"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BLACK
+  desc: spoken only, for announcing chess piece color
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "黑"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CHECK
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "將軍"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CAPTURES
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "吃"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CASTLE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "入堡"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_KINGSIDE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "王翼"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_QUEENSIDE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "后翼"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PAWN
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "兵"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_KNIGHT
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "騎士"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BISHOP
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "主教"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_ROOK
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "城堡"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_QUEEN
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "皇后"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_KING
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "國王"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAMES
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Games"
+  </source>
+  <dest>
+    *: "棋局"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_SAVING_POSITION
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Saving position"
+  </source>
+  <dest>
+    *: "正在儲存局面"
+  </dest>
+  <voice>
+    *: "正在儲存局面"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LOADING_POSITION
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Loading position"
+  </source>
+  <dest>
+    *: "正在載入局面"
+  </dest>
+  <voice>
+    *: "正在載入局面"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_THINKING
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Thinking..."
+  </source>
+  <dest>
+    *: "思考中..."
+  </dest>
+  <voice>
+    *: "思考中"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BATTERY_BENCH_IS_ALREADY_RUNNING
+  desc: Spoken if battery bench is already running
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "電池測試已在執行"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BAT_BENCH_KEYS
+  desc: Battery bench start up message
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "按播放鍵執行電池測試，或按停止鍵取消"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CANNOT_RESTART_PLAYBACK
+  desc: cannot restart playback splash in imageviewer
+  user: core
+  <source>
+    *: "Cannot restart playback"
+  </source>
+  <dest>
+    *: "無法重新開始播放"
+  </dest>
+  <voice>
+    *: "無法重新開始播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ORDERED
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Ordered"
+  </source>
+  <dest>
+    *: "有序抖動"
+  </dest>
+  <voice>
+    *: "有序抖動"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFUSION
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Diffusion"
+  </source>
+  <dest>
+    *: "擴散抖動"
+  </dest>
+  <voice>
+    *: "擴散抖動"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GRAYSCALE
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Grayscale"
+  </source>
+  <dest>
+    *: "灰階"
+  </dest>
+  <voice>
+    *: "灰階"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLIDESHOW_MODE
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Toggle Slideshow Mode"
+  </source>
+  <dest>
+    *: "切換幻燈片播放模式"
+  </dest>
+  <voice>
+    *: "切換幻燈片播放模式"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLIDESHOW_TIME
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Slideshow Time"
+  </source>
+  <dest>
+    *: "幻燈片播放時間"
+  </dest>
+  <voice>
+    *: "幻燈片播放時間"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RETURN
+  desc: in various plugin menus
+  user: core
+  <source>
+    *: "Return"
+  </source>
+  <dest>
+    *: "返回"
+  </dest>
+  <voice>
+    *: "返回"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REC_DIR
+  desc: used in the info screen to show a recording dir
+  user: core
+  <source>
+    *: none
+    recording: "Recording Directory"
+  </source>
+  <dest>
+    *: none
+    recording: "錄音目錄"
+  </dest>
+  <voice>
+    *: none
+    recording: "錄音目錄"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_VIEW_GAMES
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "View Played Games"
+  </source>
+  <dest>
+    *: "檢視已下棋局"
+  </dest>
+  <voice>
+    *: "檢視已下棋局"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_AUDIO_OPTIONS
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Audio Options"
+    lowmem: none
+  </source>
+  <dest>
+    *: "音訊選項"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "音訊選項"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_RESUME_OPTIONS
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Resume Options"
+    lowmem: none
+  </source>
+  <dest>
+    *: "續播選項"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "續播選項"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_PLAY_MODE
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Play Mode"
+    lowmem: none
+  </source>
+  <dest>
+    *: "播放模式"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "播放模式"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SINGLE
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Single"
+    lowmem: none
+  </source>
+  <dest>
+    *: "單一"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "單一"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_SOUND_SETTING
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Use sound setting"
+    lowmem: none
+  </source>
+  <dest>
+    *: "使用音效設定"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "使用音效設定"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESTART_PLAYBACK
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Play from beginning"
+    lowmem: none
+  </source>
+  <dest>
+    *: "從頭播放"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "從頭播放"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_RESUME_TIME
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Set resume time (min)"
+    lowmem: none
+  </source>
+  <dest>
+    *: "設定續播時間 (分)"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "設定續播時間"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_FPS
+  desc: in the mpegplayer and pictureflow settings menus
+  user: core
+  <source>
+    *: "Display FPS"
+  </source>
+  <dest>
+    *: "顯示 FPS"
+  </dest>
+  <voice>
+    *: "顯示 FPS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIMIT_FPS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Limit FPS"
+    lowmem: none
+  </source>
+  <dest>
+    *: "限制 FPS"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "限制 FPS"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SKIP_FRAMES
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Skip frames"
+    lowmem: none
+  </source>
+  <dest>
+    *: "跳過影格"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "跳過影格"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACKLIGHT_BRIGHTNESS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Backlight brightness"
+    lowmem: none
+  </source>
+  <dest>
+    *: "背光亮度"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "背光亮度"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_COMMON_SETTING
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Use common setting"
+    lowmem: none
+  </source>
+  <dest>
+    *: "使用共用設定"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "使用共用設定"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TONE_CONTROLS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Tone controls"
+    lowmem: none
+  </source>
+  <dest>
+    *: "音調控制"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "音調控制"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FORCE_START_MENU
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Start menu"
+    lowmem: none
+  </source>
+  <dest>
+    *: "開始選單"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "開始選單"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CONDITIONAL_START_MENU
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Start menu if not completed"
+    lowmem: none
+  </source>
+  <dest>
+    *: "未播完時顯示開始選單"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "未播完時顯示開始選單"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUTO_RESUME
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Resume automatically"
+    lowmem: none
+  </source>
+  <dest>
+    *: "自動續播"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "自動續播"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_ALL_RESUMES
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Clear all resumes"
+    lowmem: none
+  </source>
+  <dest>
+    *: "清除所有續播點"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "清除所有續播點"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UNAVAILABLE
+  desc: in mpegplayer settings
+  user: core
+  <source>
+    *: "Unavailable"
+    lowmem: none
+  </source>
+  <dest>
+    *: "無法使用"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "無法使用"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TOGGLE_ITEM
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MOVE_ITEM_UP
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Move Item Up"
+  </source>
+  <dest>
+    *: "項目上移"
+  </dest>
+  <voice>
+    *: "項目上移"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MOVE_ITEM_DOWN
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Move Item Down"
+  </source>
+  <dest>
+    *: "項目下移"
+  </dest>
+  <voice>
+    *: "項目下移"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LOAD_DEFAULT_CONFIGURATION
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Load Default Configuration"
+  </source>
+  <dest>
+    *: "載入預設設定"
+  </dest>
+  <voice>
+    *: "載入預設設定"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAVE_EXIT
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Save and Exit"
+  </source>
+  <dest>
+    *: "儲存並離開"
+  </dest>
+  <voice>
+    *: "儲存並離開"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MAIN_MENU_ORDER
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_PATH
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Path]"
+  </source>
+  <dest>
+    *: "[路徑]"
+  </dest>
+  <voice>
+    *: "路徑"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILENAME
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Filename]"
+  </source>
+  <dest>
+    *: "[檔案名稱]"
+  </dest>
+  <voice>
+    *: "檔案名稱"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_SIZE
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Size]"
+  </source>
+  <dest>
+    *: "[大小]"
+  </dest>
+  <voice>
+    *: "大小"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_DATE
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Date]"
+  </source>
+  <dest>
+    *: "[日期]"
+  </dest>
+  <voice>
+    *: "日期"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_TIME
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Time]"
+  </source>
+  <dest>
+    *: "[時間]"
+  </dest>
+  <voice>
+    *: "時間"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_SUBDIRS
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Subdirs]"
+  </source>
+  <dest>
+    *: "[子目錄]"
+  </dest>
+  <voice>
+    *: "子目錄"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Files]"
+  </source>
+  <dest>
+    *: "[檔案]"
+  </dest>
+  <voice>
+    *: "檔案"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_DIRECTORY_PROPERTIES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "Directory properties"
+  </source>
+  <dest>
+    *: "目錄屬性"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILE_PROPERTIES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "File properties"
+  </source>
+  <dest>
+    *: "檔案屬性"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FAIL
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "Failed to gather information"
+  </source>
+  <dest>
+    *: "無法收集資訊"
+  </dest>
+  <voice>
+    *: "無法收集資訊"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SWAP_CHANNELS
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Swap Channels"
+  </source>
+  <dest>
+    *: "左右聲道互換"
+  </dest>
+  <voice>
+    *: "左右聲道互換"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PANNING_SEPARATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Panning Separation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "聲像分離度"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "聲像分離度"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REVERBERATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Reverberation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "殘響"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "殘響"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_INTERPOLATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Interpolation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "內插"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "內插"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SURROUND
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Surround"
+    lowmem: none
+  </source>
+  <dest>
+    *: "環繞"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "環繞"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_HQMIXER
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "HQ Mixer"
+    lowmem: none
+  </source>
+  <dest>
+    *: "HQ 混音器"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "高品質混音器"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SAMPLERATE
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Sample Rate"
+    lowmem: none
+  </source>
+  <dest>
+    *: "取樣率"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "取樣率"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CPU_BOOST
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "CPU Boost"
+    lowmem: none
+  </source>
+  <dest>
+    *: "CPU 加速"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "CPU 加速"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SPACING
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Spacing"
+  </source>
+  <dest>
+    *: "間距"
+  </dest>
+  <voice>
+    *: "間距"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CENTRE_MARGIN
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Centre margin"
+  </source>
+  <dest>
+    *: "中央邊距"
+  </dest>
+  <voice>
+    *: "中央邊距"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_SLIDES
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Number of slides"
+  </source>
+  <dest>
+    *: "封面數量"
+  </dest>
+  <voice>
+    *: "封面數量"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ZOOM
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Zoom"
+  </source>
+  <dest>
+    *: "縮放"
+  </dest>
+  <voice>
+    *: "縮放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUM_TITLE
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Show album title"
+  </source>
+  <dest>
+    *: "顯示專輯標題"
+  </dest>
+  <voice>
+    *: "顯示專輯標題"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESIZE_COVERS
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Resize Covers"
+  </source>
+  <dest>
+    *: "調整封面大小"
+  </dest>
+  <voice>
+    *: "調整封面大小"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REBUILD_CACHE
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Rebuild cache"
+  </source>
+  <dest>
+    *: "重建快取"
+  </dest>
+  <voice>
+    *: "重建快取"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WPS_INTEGRATION
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "WPS Integration"
+  </source>
+  <dest>
+    *: "WPS 整合"
+  </dest>
+  <voice>
+    *: "WPS 整合"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GOTO_WPS
+  desc: in the pictureflow main menu
+  user: core
+  <source>
+    *: "Go to WPS"
+  </source>
+  <dest>
+    *: "前往 WPS"
+  </dest>
+  <voice>
+    *: "前往 WPS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HIDE_ALBUM_TITLE
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Hide album title"
+  </source>
+  <dest>
+    *: "隱藏專輯標題"
+  </dest>
+  <voice>
+    *: "隱藏專輯標題"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_BOTTOM
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show at the bottom"
+  </source>
+  <dest>
+    *: "顯示在底部"
+  </dest>
+  <voice>
+    *: "顯示在底部"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_TOP
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show at the top"
+  </source>
+  <dest>
+    *: "顯示在頂端"
+  </dest>
+  <voice>
+    *: "顯示在頂端"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIRECT
+  desc: in the pictureflow settings, also a volume adjustment mode
+  user: core
+  <source>
+    *: "Direct"
+  </source>
+  <dest>
+    *: "直接"
+  </dest>
+  <voice>
+    *: "直接"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIA_TRACK_LIST
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Via Track list"
+  </source>
+  <dest>
+    *: "經由曲目列表"
+  </dest>
+  <voice>
+    *: "經由曲目列表"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALWAYS_ON
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Always On"
+  </source>
+  <dest>
+    *: "永遠開啟"
+  </dest>
+  <voice>
+    *: "永遠開啟"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NO_ALBUMART_FOUND
+  desc: in the pictureflow splash messages
+  user: core
+  <source>
+    *: "No album art found"
+  </source>
+  <dest>
+    *: "找不到專輯封面"
+  </dest>
+  <voice>
+    *: "找不到專輯封面"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ERROR_WRITING_CONFIG
+  desc: in the pictureflow splash messages
+  user: core
+  <source>
+    *: "Error writing config"
+  </source>
+  <dest>
+    *: "寫入設定檔錯誤"
+  </dest>
+  <voice>
+    *: "寫入設定檔錯誤"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NOT_A_VBR_FILE
+  desc: in vbrfix plugin
+  user: core
+  <source>
+    *: "Not a VBR file"
+  </source>
+  <dest>
+    *: "不是 VBR 檔案"
+  </dest>
+  <voice>
+    *: "不是 VBR 檔案"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILE_ERROR
+  desc: in vbrfix plugin
+  user: core
+  <source>
+    *: "File error: %d"
+  </source>
+  <dest>
+    *: "檔案錯誤: %d"
+  </dest>
+  <voice>
+    *: "檔案錯誤"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UPDATE_CACHE
+  desc: in pictureflow
+  user: core
+  <source>
+    *: "Update cache"
+  </source>
+  <dest>
+    *: "更新快取"
+  </dest>
+  <voice>
+    *: "更新快取"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HIDE_INFO
+  desc: Hide Information
+  user: core
+  <source>
+    *: "Hide Information"
+  </source>
+  <dest>
+    *: "隱藏資訊"
+  </dest>
+  <voice>
+    *: "隱藏資訊"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_BOTTOM_NEW
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album at the bottom"
+  </source>
+  <dest>
+    *: "在底部顯示專輯"
+  </dest>
+  <voice>
+    *: "在底部顯示專輯"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_TOP_NEW
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album at the top"
+  </source>
+  <dest>
+    *: "在頂端顯示專輯"
+  </dest>
+  <voice>
+    *: "在頂端顯示專輯"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALL_AT_THE_TOP
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album and artist at the top"
+  </source>
+  <dest>
+    *: "在頂端顯示專輯與作者"
+  </dest>
+  <voice>
+    *: "在頂端顯示專輯與作者"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALL_AT_THE_BOTTOM
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album and artist at the bottom"
+  </source>
+  <dest>
+    *: "在底部顯示專輯與作者"
+  </dest>
+  <voice>
+    *: "在底部顯示專輯與作者"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_STD_CANCEL
+  desc: standard press x to cancel string
+  user: core
+  <source>
+    *: "Press LEFT to cancel."
+    android,hifietma*: "Press BACK to cancel."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Press POWER to cancel."
+    ihifi760,ihifi960: "Double tap RETURN to cancel."
+    ihifi770,ihifi770c,ihifi800: "Press HOME to cancel."
+    iriverh10,samsungyh*: "Double tap LEFT to cancel."
+    mpiohd200: "Double tap REC to cancel."
+    mpiohd300: "Double tap MENU to cancel."
+    rx27generic: "Press VOLUME to cancel."
+    sonynwza860: "Keymaps incomplete."
+    touchscreen: "Press Middle Left to cancel."
+    vibe500: "Press PREV to cancel."
+    xduoox20,xduoox3,xduoox3ii: "Double tap HOME to cancel."
+  </source>
+  <dest>
+    *: "按 LEFT 取消."
+    android,hifietma*: "按 BACK 取消."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "按 POWER 取消."
+    ihifi760,ihifi960: "按兩下 RETURN 取消."
+    ihifi770,ihifi770c,ihifi800: "按 HOME 取消."
+    iriverh10,samsungyh*: "按兩下 LEFT 取消."
+    mpiohd200: "按兩下 REC 取消."
+    mpiohd300: "按兩下 MENU 取消."
+    rx27generic: "按 VOLUME 取消."
+    sonynwza860: "按鍵配置不完整."
+    touchscreen: "按螢幕左側中間取消."
+    vibe500: "按 PREV 取消."
+    xduoox20,xduoox3,xduoox3ii: "按兩下 HOME 取消."
+  </dest>
+  <voice>
+    *: "按 LEFT 取消."
+    android,hifietma*: "按 BACK 取消."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "按 POWER 取消."
+    ihifi760,ihifi960: "按兩下 RETURN 取消."
+    ihifi770,ihifi770c,ihifi800: "按 HOME 取消."
+    iriverh10,samsungyh*: "按兩下 LEFT 取消."
+    mpiohd200: "按兩下 REC 取消."
+    mpiohd300: "按兩下 MENU 取消."
+    rx27generic: "按 VOLUME 取消."
+    touchscreen: "按螢幕左側中間取消."
+    vibe500: "按 PREV 取消."
+    xduoox20,xduoox3,xduoox3ii: "按兩下 HOME 取消."
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATE
+  desc: for constructing time and date announcements
+  user: core
+  <source>
+    *: "Date"
+  </source>
+  <dest>
+    *: "日期"
+  </dest>
+  <voice>
+    *: "日期"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_ALL
+  desc:
+  user: core
+  <source>
+    *: "Clear all"
+  </source>
+  <dest>
+    *: "全部清除"
+  </dest>
+  <voice>
+    *: "全部清除"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CANCEL_0
+  desc: CANCEL.
+  user: core
+  <source>
+    *: "Cancel"
+  </source>
+  <dest>
+    *: "取消"
+  </dest>
+  <voice>
+    *: "取消"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAVE
+  desc:
+  user: core
+  <source>
+    *: "Save"
+  </source>
+  <dest>
+    *: "儲存"
+  </dest>
+  <voice>
+    *: "儲存"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TIMEOUT
+  desc:
+  user: core
+  <source>
+    *: "Timeout"
+  </source>
+  <dest>
+    *: "逾時"
+  </dest>
+  <voice>
+    *: "逾時"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK
+  desc: used in track x of y constructs
+  user: core
+  <source>
+    *: "Track"
+  </source>
+  <dest>
+    *: "曲目"
+  </dest>
+  <voice>
+    *: "曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ELAPSED
+  desc: prefix for elapsed playtime announcement
+  user: core
+  <source>
+    *: "Elapsed"
+  </source>
+  <dest>
+    *: "已播放"
+  </dest>
+  <voice>
+    *: "已播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCEMENT_FMT
+  desc: format for wps hotkey announcement
+  user: core
+  <source>
+    *: none
+    hotkey: "Announcement format"
+  </source>
+  <dest>
+    *: none
+    hotkey: "播報格式"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "播報格式"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCE_STATUS
+  desc: announnnce_status plugin
+  user: core
+  <source>
+    *: "Announce Status"
+  </source>
+  <dest>
+    *: "播報狀態"
+  </dest>
+  <voice>
+    *: "播報狀態"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMAIN
+  desc: for constructs such as number of tracks remaining etc
+  user: core
+  <source>
+    *: none
+    hotkey: "Remain"
+  </source>
+  <dest>
+    *: none
+    hotkey: "剩餘"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "剩餘"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GROUPING
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Grouping"
+  </source>
+  <dest>
+    *: none
+    hotkey: "分組"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "分組"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCE_ON
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Announce on"
+  </source>
+  <dest>
+    *: none
+    hotkey: "播報時機"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "播報時機"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK_CHANGE
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Track change"
+  </source>
+  <dest>
+    *: none
+    hotkey: "曲目變更"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "曲目變更"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_FOR_SETTINGS
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Hold for settings"
+  </source>
+  <dest>
+    *: none
+    hotkey: "長按進入設定"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "長按進入設定"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OPEN_PLUGIN
+  desc: onplay open plugin
+  user: core
+  <source>
+    *: "Open Plugin"
+  </source>
+  <dest>
+    *: "開啟插件"
+  </dest>
+  <voice>
+    *: "開啟插件"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OPEN_PLUGIN_NOT_A_PLUGIN
+  desc: open plugin module
+  user: core
+  <source>
+    *: "Not a plugin: %s"
+  </source>
+  <dest>
+    *: "不是插件: %s"
+  </dest>
+  <voice>
+    *: "不是插件"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_CONTEXT_ITEM
+  desc: WPS context item
+  user: core
+  <source>
+    *: "Set Context Item"
+  </source>
+  <dest>
+    *: "設定選單項目"
+  </dest>
+  <voice>
+    *: "設定選單項目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PARAMETER
+  desc:
+  user: core
+  <source>
+    *: "Parameter"
+  </source>
+  <dest>
+    *: "參數"
+  </dest>
+  <voice>
+    *: "參數"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NAME
+  desc:
+  user: core
+  <source>
+    *: "Name"
+  </source>
+  <dest>
+    *: "名稱"
+  </dest>
+  <voice>
+    *: "名稱"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD
+  desc:
+  user: core
+  <source>
+    *: "Add"
+  </source>
+  <dest>
+    *: "加入"
+  </dest>
+  <voice>
+    *: "加入"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACK
+  desc:
+  user: core
+  <source>
+    *: "Back"
+  </source>
+  <dest>
+    *: "返回"
+  </dest>
+  <voice>
+    *: "返回"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EDIT
+  desc:
+  user: core
+  <source>
+    *: "Edit"
+  </source>
+  <dest>
+    *: "編輯"
+  </dest>
+  <voice>
+    *: "編輯"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RUN
+  desc:
+  user: core
+  <source>
+    *: "Run"
+  </source>
+  <dest>
+    *: "執行"
+  </dest>
+  <voice>
+    *: "執行"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EXPORT
+  desc:
+  user: core
+  <source>
+    *: "Export"
+  </source>
+  <dest>
+    *: "匯出"
+  </dest>
+  <voice>
+    *: "匯出"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BROWSE
+  desc:
+  user: core
+  <source>
+    *: "Browse"
+  </source>
+  <dest>
+    *: "瀏覽"
+  </dest>
+  <voice>
+    *: "瀏覽"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ENTER_USB_STORAGE_MODE_QUERY
+  desc: upon plugging in USB
+  user: core
+  <source>
+    *: "Enter USB mass storage mode?"
+  </source>
+  <dest>
+    *: "進入 USB 大量儲存模式?"
+  </dest>
+  <voice>
+    *: "進入 USB 大量儲存模式?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUEUE_MENU
+  desc: in onplay menu
+  user: core
+  <source>
+    *: "Queue..."
+  </source>
+  <dest>
+    *: "隊列..."
+  </dest>
+  <voice>
+    *: "隊列"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_QUEUE_OPTIONS
+  desc: in Current Playlist settings
+  user: core
+  <source>
+    *: "Show Queue Options"
+  </source>
+  <dest>
+    *: "顯示隊列選項"
+  </dest>
+  <voice>
+    *: "顯示隊列選項"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SHUFFLED_ADDING_OPTIONS
+  desc: in Current Playlist settings
+  user: core
+  <source>
+    *: "Show Shuffled Adding Options"
+  </source>
+  <dest>
+    *: "顯示亂序加入選項"
+  </dest>
+  <voice>
+    *: "顯示亂序加入選項"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_IN_SUBMENU
+  desc: in Settings
+  user: core
+  <source>
+    *: "In Submenu"
+  </source>
+  <dest>
+    *: "在子選單中"
+  </dest>
+  <voice>
+    *: "在子選單中"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SOFTLOCK_DISABLE_ALL_NOTIFY
+  desc: disable all softlock notifications
+  user: core
+  <source>
+    *: "Disable All Lock Notifications"
+  </source>
+  <dest>
+    *: "停用所有鎖定通知"
+  </dest>
+  <voice>
+    *: "停用所有鎖定通知"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_VOLUME
+  desc: exempt volume from softlock
+  user: core
+  <source>
+    *: "Exempt Volume"
+  </source>
+  <dest>
+    *: "排除音量"
+  </dest>
+  <voice>
+    *: "排除音量"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_ALWAYSAUTOLOCK
+  desc: always prime autolock
+  user: core
+  <source>
+    *: "Always Autolock"
+  </source>
+  <dest>
+    *: "永遠自動鎖定"
+  </dest>
+  <voice>
+    *: "永遠自動鎖定"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_NUMERIC_TENS_SWAP_SEPARATOR
+  desc: voice only, for speaking numbers in languages that swap the tens and ones fields. Leave blank for languages that do not need it, such as English ("231" => "two hundred thirty one") but other languages may speak it as "two hundred one [AND] thirty"
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOICED_DATE_FORMAT
+  desc: format string for how dates will be read back. Y == 4-digit year (grouped), y == 4-digit year (numeric), A == month name, m == numeric month, d == numeric day. For example, for 2021-01-05, "AdY" will be voiced as "January 5 twenty twenty-one" and "dmy" will be voiced as "5 1 two thousand twenty one
+  user: core
+  <source>
+    *: "dAY"
+  </source>
+  <dest>
+    *: "dAY"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_WRAPAROUND
+  desc: in Settings
+  user: core
+  <source>
+    *: "List Wraparound"
+  </source>
+  <dest>
+    *: "清單循環捲動"
+  </dest>
+  <voice>
+    *: "清單循環捲動"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SHUTDOWN_MESSAGE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Show Shutdown Message"
+  </source>
+  <dest>
+    *: "顯示關機訊息"
+  </dest>
+  <voice>
+    *: "顯示關機訊息"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_ORDER
+  desc: in Settings
+  user: core
+  <source>
+    *: "List Order"
+  </source>
+  <dest>
+    *: "清單順序"
+  </dest>
+  <voice>
+    *: "清單順序"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ASCENDING
+  desc: in Settings
+  user: core
+  <source>
+    *: "Ascending"
+  </source>
+  <dest>
+    *: "遞增"
+  </dest>
+  <voice>
+    *: "遞增"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DESCENDING
+  desc: in Settings
+  user: core
+  <source>
+    *: "Descending"
+  </source>
+  <dest>
+    *: "遞減"
+  </dest>
+  <voice>
+    *: "遞減"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUM_ART
+  desc: in Settings
+  user: core
+  <source>
+    *: "Album Art"
+  </source>
+  <dest>
+    *: "專輯封面"
+  </dest>
+  <voice>
+    *: "專輯封面"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREFER_EMBEDDED
+  desc: in Settings
+  user: core
+  <source>
+    *: "Prefer Embedded"
+  </source>
+  <dest>
+    *: "內嵌優先"
+  </dest>
+  <voice>
+    *: "內嵌優先"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREFER_IMAGE_FILE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Prefer Image File"
+  </source>
+  <dest>
+    *: "圖片檔優先"
+  </dest>
+  <voice>
+    *: "圖片檔優先"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FM_SYNC_RDS_TIME
+  desc: in radio screen and Settings
+  user: core
+  <source>
+    *: none
+    rds: "Sync RDS Time"
+  </source>
+  <dest>
+    *: none
+    rds: "同步 RDS 時間"
+  </dest>
+  <voice>
+    *: none
+    rds: "同步 RDS 時間"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SORT_ALBUMS_BY
+  desc: in Settings
+  user: core
+  <source>
+    *: "Sort albums by"
+  </source>
+  <dest>
+    *: "專輯排序依據"
+  </dest>
+  <voice>
+    *: "專輯排序依據"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTIST_PLUS_NAME
+  desc: in Settings
+  user: core
+  <source>
+    *: "Artist + Name"
+  </source>
+  <dest>
+    *: "作者 + 名稱"
+  </dest>
+  <voice>
+    *: "作者與名稱"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTIST_PLUS_YEAR
+  desc: in Settings
+  user: core
+  <source>
+    *: "Artist + Year"
+  </source>
+  <dest>
+    *: "作者 + 年份"
+  </dest>
+  <voice>
+    *: "作者與年份"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YEAR_SORT_ORDER
+  desc: in Settings
+  user: core
+  <source>
+    *: "Year sort order"
+  </source>
+  <dest>
+    *: "年份排序順序"
+  </dest>
+  <voice>
+    *: "年份排序順序"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_YEAR_IN_ALBUM_TITLE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Show year in album title"
+  </source>
+  <dest>
+    *: "在專輯標題顯示年份"
+  </dest>
+  <voice>
+    *: "在專輯標題顯示年份"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WAIT_FOR_CACHE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Cache needs to finish updating first!"
+  </source>
+  <dest>
+    *: "快取需先完成更新!"
+  </dest>
+  <voice>
+    *: "快取需先完成更新!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK_INFO
+  desc: Track Info Title
+  user: core
+  <source>
+    *: "Track Info"
+  </source>
+  <dest>
+    *: "曲目資訊"
+  </dest>
+  <voice>
+    *: "曲目資訊"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY
+  desc: play selected file/directory, in playlist context menu
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "播放"
+  </dest>
+  <voice>
+    *: "播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_SHUFFLED
+  desc: play selected files in shuffled order, in playlist context menu
+  user: core
+  <source>
+    *: "Play Shuffled"
+  </source>
+  <dest>
+    *: "亂序播放"
+  </dest>
+  <voice>
+    *: "亂序播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEEP_CURRENT_TRACK_ON_REPLACE
+  desc: used in the playlist settings menu
+  user: core
+  <source>
+    *: "Keep Current Track When Replacing Playlist"
+  </source>
+  <dest>
+    *: "更換播放清單時保留目前曲目"
+  </dest>
+  <voice>
+    *: "更換播放清單時保留目前曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_SETTINGS_ON_HOLD
+  desc: in the system sub menu
+  user: core
+  <source>
+    *: none
+    clear_settings_on_hold,iriverh10: "Clear settings when reset button is held during startup"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "Clear settings when hold switch is on during startup"
+  </source>
+  <dest>
+    *: none
+    clear_settings_on_hold,iriverh10: "開機時按住 RESET 鍵即清除設定"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "開機時 HOLD 開關開啟即清除設定"
+  </dest>
+  <voice>
+    *: none
+    clear_settings_on_hold,iriverh10: "開機時按住 RESET 鍵即清除設定"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "開機時 HOLD 開關開啟即清除設定"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REWIND_ACROSS_TRACKS
+  desc: in playback settings menu
+  user: core
+  <source>
+    *: "Rewind Across Tracks"
+  </source>
+  <dest>
+    *: "跨曲目倒轉"
+  </dest>
+  <voice>
+    *: "跨曲目倒轉"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_AS
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Set As..."
+  </source>
+  <dest>
+    *: "設為..."
+  </dest>
+  <voice>
+    *: "設為"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYLIST_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Playlist Directory"
+  </source>
+  <dest>
+    *: "播放清單目錄"
+  </dest>
+  <voice>
+    *: "播放清單目錄"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_START_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Start Directory"
+  </source>
+  <dest>
+    *: "起始目錄"
+  </dest>
+  <voice>
+    *: "起始目錄"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECORDING_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: none
+    recording: "Recording Directory"
+  </source>
+  <dest>
+    *: none
+    recording: "錄音目錄"
+  </dest>
+  <voice>
+    *: none
+    recording: "錄音目錄"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_TO_PL
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add to Playlist..."
+  </source>
+  <dest>
+    *: "加入播放清單..."
+  </dest>
+  <voice>
+    *: "加入播放清單"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_TO_EXISTING_PL
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add to Existing Playlist"
+  </source>
+  <dest>
+    *: "加入現有播放清單"
+  </dest>
+  <voice>
+    *: "加入現有播放清單"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYING_NEXT
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Playing Next..."
+  </source>
+  <dest>
+    *: "接著播放..."
+  </dest>
+  <voice>
+    *: "接著播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_NEXT
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Next"
+  </source>
+  <dest>
+    *: "下一首播放"
+  </dest>
+  <voice>
+    *: "下一首播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_SHUFFLED
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add Shuffled"
+  </source>
+  <dest>
+    *: "亂序加入"
+  </dest>
+  <voice>
+    *: "亂序加入"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_LAST
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Last"
+  </source>
+  <dest>
+    *: "最後播放"
+  </dest>
+  <voice>
+    *: "最後播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_LAST_SHUFFLED
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Last Shuffled"
+  </source>
+  <dest>
+    *: "最後亂序播放"
+  </dest>
+  <voice>
+    *: "最後亂序播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_ADJUST_MODE
+  desc: in system settings
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Volume Adjustment Mode"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "音量調整模式"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "音量調整模式"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_ADJUST_NORM_STEPS
+  desc: in system settings
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Number of Volume Steps"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "音量級數"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "音量級數"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PERCEPTUAL
+  desc: in system settings -> volume adjustment mode
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Perceptual"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "感知"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "感知"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_TRACKS_WHILE_BROWSING
+  desc: in PictureFlow Main Menu
+  user: core
+  <source>
+    *: "Show Tracks While Browsing"
+  </source>
+  <dest>
+    *: "瀏覽時顯示曲目"
+  </dest>
+  <voice>
+    *: "瀏覽時顯示曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GOTO_LAST_ALBUM
+  desc: in PictureFlow Main Menu
+  user: core
+  <source>
+    *: "Go to Last Album"
+  </source>
+  <dest>
+    *: "前往上次的專輯"
+  </dest>
+  <voice>
+    *: "前往上次的專輯"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_DIR
+  desc: in database settings menu
+  user: core
+  <source>
+    *: "Database Directory"
+  </source>
+  <dest>
+    *: "資料庫目錄"
+  </dest>
+  <voice>
+    *: "資料庫目錄"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOVE_QUEUED_TRACKS
+  desc: Confirmation dialog
+  user: core
+  <source>
+    *: "Remove Queued Tracks?"
+  </source>
+  <dest>
+    *: "移除隊列中的曲目?"
+  </dest>
+  <voice>
+    *: "移除隊列中的曲目?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUICK_IGNORE_DIRACHE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Quick (Ignore Directory Cache)"
+  </source>
+  <dest>
+    *: "快速 (忽略目錄快取)"
+  </dest>
+  <voice>
+    *: "快速 (忽略目錄快取)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DEFAULT_BROWSER
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_MAZE_SIZE
+  desc: Maze size in Amaze game
+  user: core
+  <source>
+    *: "Set Maze Size"
+  </source>
+  <dest>
+    *: "設定迷宮大小"
+  </dest>
+  <voice>
+    *: "設定迷宮大小"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEW_MAP
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "View Map"
+  </source>
+  <dest>
+    *: "檢視地圖"
+  </dest>
+  <voice>
+    *: "檢視地圖"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_COMPASS
+  desc: Compass in Amaze game
+  user: core
+  <source>
+    *: "Show Compass"
+  </source>
+  <dest>
+    *: "顯示指南針"
+  </dest>
+  <voice>
+    *: "顯示指南針"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_MAP
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Show Map"
+  </source>
+  <dest>
+    *: "顯示地圖"
+  </dest>
+  <voice>
+    *: "顯示地圖"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMEMBER_PATH
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Remember Path"
+  </source>
+  <dest>
+    *: "記住路徑"
+  </dest>
+  <voice>
+    *: "記住路徑"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_LARGE_TILES
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Use Large Tiles"
+  </source>
+  <dest>
+    *: "使用大圖磚"
+  </dest>
+  <voice>
+    *: "使用大圖磚"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SOLUTION
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Show Solution"
+  </source>
+  <dest>
+    *: "顯示解答"
+  </dest>
+  <voice>
+    *: "顯示解答"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_WITHOUT_SAVING
+  desc:
+  user: core
+  <source>
+    *: "Quit without saving"
+  </source>
+  <dest>
+    *: "不儲存就離開"
+  </dest>
+  <voice>
+    *: "不儲存就離開"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GENERATING_MAZE
+  desc: Amaze game
+  user: core
+  <source>
+    *: "Generating maze..."
+  </source>
+  <dest>
+    *: "正在產生迷宮..."
+  </dest>
+  <voice>
+    *: "正在產生迷宮"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YOU_WIN
+  desc: Success in game
+  user: core
+  <source>
+    *: "You win!"
+  </source>
+  <dest>
+    *: "你贏了!"
+  </dest>
+  <voice>
+    *: "你贏了!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YOU_CHEATED
+  desc: Cheated in game
+  user: core
+  <source>
+    *: "You cheated!"
+  </source>
+  <dest>
+    *: "你作弊!"
+  </dest>
+  <voice>
+    *: "你作弊!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_EASY
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Easy"
+  </source>
+  <dest>
+    *: "簡單"
+  </dest>
+  <voice>
+    *: "簡單"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_MEDIUM
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "中等"
+  </dest>
+  <voice>
+    *: "中等"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_HARD
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Hard"
+  </source>
+  <dest>
+    *: "困難"
+  </dest>
+  <voice>
+    *: "困難"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_EXPERT
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Expert"
+  </source>
+  <dest>
+    *: "專家"
+  </dest>
+  <voice>
+    *: "專家"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LEGAL_NOTICES
+  desc: in system menu
+  user: core
+  <source>
+    *: "Legal Notices"
+  </source>
+  <dest>
+    *: "法律聲明"
+  </dest>
+  <voice>
+    *: "法律聲明"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ERROR_FORMATSTR
+  desc: for general use
+  user: core
+  <source>
+    *: "Error: %s"
+  </source>
+  <dest>
+    *: "錯誤: %s"
+  </dest>
+  <voice>
+    *: "錯誤"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SETTINGS
+  desc: mikmod plugin
+  user: core
+  <source>
+    *: "Mikmod Settings"
+  </source>
+  <dest>
+    *: "Mikmod 設定"
+  </dest>
+  <voice>
+    *: "Mik mod 設定"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_INVALID_VOICE_FILE
+  desc: played if the voice file fails to load
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "無效的語音檔案"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_LANG_NAME
+  desc: Spoken name of the language
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "正體中文"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PERCENT_FORMAT
+  desc: percent formatting ( `10%` is default ,  for `10 %` use '%ld %%' , for `%10` use '%%%ld' and so on)
+  user: core
+  <source>
+    *: "%ld%%"
+  </source>
+  <dest>
+    *: "%ld%%"
+  </dest>
+  <voice>
+    *: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHOOSE_FILE
+  desc: file_picker plugin ask user to select a file
+  user: core
+  <source>
+    *: "Choose File"
+  </source>
+  <dest>
+    *: "選擇檔案"
+  </dest>
+  <voice>
+    *: "選擇檔案"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISABLE_MAINMENU_SCROLLING
+  desc: Disable main menu scrolling
+  user: core
+  <source>
+    *: "Disable main menu scrolling"
+  </source>
+  <dest>
+    *: "停用主選單捲動"
+  </dest>
+  <voice>
+    *: "停用主選單捲動"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMAINING
+  desc: Playing Time
+  user: core
+  <source>
+    *: "Remaining"
+  </source>
+  <dest>
+    *: "剩餘"
+  </dest>
+  <voice>
+    *: "剩餘"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "First Letter"
+  </source>
+  <dest>
+    *: "首字母"
+  </dest>
+  <voice>
+    *: "首字母"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "By First Letter..."
+  </source>
+  <dest>
+    *: "依首字母..."
+  </dest>
+  <voice>
+    *: "依首字母"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ARTISTS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists by First Letter"
+  </source>
+  <dest>
+    *: "依首字母列出作者"
+  </dest>
+  <voice>
+    *: "依首字母列出作者"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUM_ARTISTS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Album Artists by First Letter"
+  </source>
+  <dest>
+    *: "依首字母列出專輯作者"
+  </dest>
+  <voice>
+    *: "依首字母列出專輯作者"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUMS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums by First Letter"
+  </source>
+  <dest>
+    *: "依首字母列出專輯"
+  </dest>
+  <voice>
+    *: "依首字母列出專輯"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_TRACKS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks by First Letter"
+  </source>
+  <dest>
+    *: "依首字母列出曲目"
+  </dest>
+  <voice>
+    *: "依首字母列出曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTISTS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists"
+  </source>
+  <dest>
+    *: "作者"
+  </dest>
+  <voice>
+    *: "作者"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums"
+  </source>
+  <dest>
+    *: "專輯"
+  </dest>
+  <voice>
+    *: "專輯"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks"
+  </source>
+  <dest>
+    *: "曲目"
+  </dest>
+  <voice>
+    *: "曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUFFLE_SONGS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Shuffle Songs"
+  </source>
+  <dest>
+    *: "亂序播放歌曲"
+  </dest>
+  <voice>
+    *: "亂序播放歌曲"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILENAME
+  desc: Database and recording menus
+  user: core
+  <source>
+    *: "Filename"
+  </source>
+  <dest>
+    *: "檔案名稱"
+  </dest>
+  <voice>
+    *: "檔案名稱"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TITLE_WITH_DURATION
+  desc: Database menu
+  user: core
+  <source>
+    *: "Title (with track duration)"
+  </source>
+  <dest>
+    *: "標題 (含曲目長度)"
+  </dest>
+  <voice>
+    *: "標題含曲目長度"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USER_RATING
+  desc: Database menu
+  user: core
+  <source>
+    *: "User Rating"
+  </source>
+  <dest>
+    *: "使用者評分"
+  </dest>
+  <voice>
+    *: "使用者評分"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SEARCH
+  desc: Database menu
+  user: core
+  <source>
+    *: "Search"
+  </source>
+  <dest>
+    *: "搜尋"
+  </dest>
+  <voice>
+    *: "搜尋"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SEARCH_BY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Search by..."
+  </source>
+  <dest>
+    *: "搜尋依據..."
+  </dest>
+  <voice>
+    *: "搜尋依據"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECENTLY_ADDED
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recently Added"
+  </source>
+  <dest>
+    *: "最近加入"
+  </dest>
+  <voice>
+    *: "最近加入"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_HISTORY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Playback History"
+  </source>
+  <dest>
+    *: "播放歷史"
+  </dest>
+  <voice>
+    *: "播放歷史"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CUSTOM_MENU
+  desc: Database menu
+  user: core
+  <source>
+    *: "Custom menu"
+  </source>
+  <dest>
+    *: "自訂選單"
+  </dest>
+  <voice>
+    *: "自訂選單"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAME_AS_CURRENT
+  desc: Database menu
+  user: core
+  <source>
+    *: "Same as currently played track"
+  </source>
+  <dest>
+    *: "與目前播放曲目相同"
+  </dest>
+  <voice>
+    *: "與目前播放曲目相同"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIRECTORY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Directory"
+  </source>
+  <dest>
+    *: "目錄"
+  </dest>
+  <voice>
+    *: "目錄"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_YEAR
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums by Year"
+  </source>
+  <dest>
+    *: "依年份列出專輯"
+  </dest>
+  <voice>
+    *: "依年份列出專輯"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BETWEEN_YEARS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums between Years"
+  </source>
+  <dest>
+    *: "年份區間內的專輯"
+  </dest>
+  <voice>
+    *: "年份區間內的專輯"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTISTS_BETWEEN_YEARS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists between Years"
+  </source>
+  <dest>
+    *: "年份區間內的作者"
+  </dest>
+  <voice>
+    *: "年份區間內的作者"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_MOST_PLAYED
+  desc: Database menu
+  user: core
+  <source>
+    *: "Most played (Plays|Score)"
+  </source>
+  <dest>
+    *: "最常播放 (次數|分數)"
+  </dest>
+  <voice>
+    *: "最常播放，先依次數再依分數"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_RECENTLY_PLAYED_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recently played tracks"
+  </source>
+  <dest>
+    *: "最近播放的曲目"
+  </dest>
+  <voice>
+    *: "最近播放的曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_NEVER_PLAYED_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Never played tracks"
+  </source>
+  <dest>
+    *: "從未播放的曲目"
+  </dest>
+  <voice>
+    *: "從未播放的曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FAVOURITE_ARTISTS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Favourite artists"
+  </source>
+  <dest>
+    *: "最愛的作者"
+  </dest>
+  <voice>
+    *: "最愛的作者"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FAVOURITE_ALBUMS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Favourite albums"
+  </source>
+  <dest>
+    *: "最愛的專輯"
+  </dest>
+  <voice>
+    *: "最愛的專輯"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_RECENT_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recent favourites"
+  </source>
+  <dest>
+    *: "近期最愛"
+  </dest>
+  <voice>
+    *: "近期最愛"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_NEW_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "New favourites"
+  </source>
+  <dest>
+    *: "新的最愛"
+  </dest>
+  <voice>
+    *: "新的最愛"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FORGOTTEN_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "Forgotten favourites"
+  </source>
+  <dest>
+    *: "遺忘的最愛"
+  </dest>
+  <voice>
+    *: "遺忘的最愛"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACKS_BY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks by"
+  </source>
+  <dest>
+    *: "曲目列出方式"
+  </dest>
+  <voice>
+    *: "曲目列出方式"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEW_ALBUMART
+  desc: WPS context menu
+  user: core
+  <source>
+    *: "View Album Art"
+  </source>
+  <dest>
+    *: "檢視專輯封面"
+  </dest>
+  <voice>
+    *: "檢視專輯封面"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGNAVI_ALL_TRACKS_SORTED_BY_ALBUM
+  desc: "[By album]" entry in tag browser
+  user: core
+  <source>
+    *: "[By album]"
+  </source>
+  <dest>
+    *: "[依專輯]"
+  </dest>
+  <voice>
+    *: "依專輯排序的所有曲目"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HP_LO_SELECT
+  desc: Output Select
+  user: core
+  <source>
+    *: none
+    erosqnative: "Output Select"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "輸出選擇"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "輸出選擇"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HEADPHONE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    erosqnative: "Headphone"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "耳機"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "耳機"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LINEOUT
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    erosqnative,lineout_poweroff: "Line Out"
+  </source>
+  <dest>
+    *: none
+    erosqnative,lineout_poweroff: "線路輸出"
+  </dest>
+  <voice>
+    *: none
+    erosqnative,lineout_poweroff: "線路輸出"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FONT_LOAD_ERROR
+  desc: Displayed when font loading fails
+  user: core
+  <source>
+    *: "Unable to load font: (%s)"
+  </source>
+  <dest>
+    *: "無法載入字型: (%s)"
+  </dest>
+  <voice>
+    *: "無法載入字型"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LOGGING
+  desc: playback logging
+  user: core
+  <source>
+    *: "Logging"
+  </source>
+  <dest>
+    *: "記錄播放"
+  </dest>
+  <voice>
+    *: "記錄播放"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEWLOG
+  desc: view Log
+  user: core
+  <source>
+    *: "View log"
+  </source>
+  <dest>
+    *: "檢視記錄"
+  </dest>
+  <voice>
+    *: "檢視記錄"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REPLAY_FINISHED_PLAYLIST
+  desc: Resume playback of finished playlist
+  user: core
+  <source>
+    *: "Playlist finished. Play again?"
+  </source>
+  <dest>
+    *: "播放清單已播完. 再播一次?"
+  </dest>
+  <voice>
+    *: "播放清單已播完. 再播一次?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SORT_PLAYLISTS
+  desc: playlists sorting setting
+  user: core
+  <source>
+    *: "Sort Playlists"
+  </source>
+  <dest>
+    *: "排序播放清單"
+  </dest>
+  <voice>
+    *: "排序播放清單"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_LED_INDICATORS
+  desc: LED indicators setting
+  user: core
+  <source>
+    *: none
+    general_purpose_led: "Use LED indicators"
+  </source>
+  <dest>
+    *: none
+    general_purpose_led: "使用 LED 指示燈"
+  </dest>
+  <voice>
+    *: none
+    general_purpose_led: "使用 LED 指示燈"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEEP_DIRECTORY
+  desc: file browser setting
+  user: core
+  <source>
+    *: "Always remember last folder"
+  </source>
+  <dest>
+    *: "永遠記住上次的資料夾"
+  </dest>
+  <voice>
+    *: "永遠記住上次的資料夾"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MENU
+  desc: in settings_menu
+  user: core
+  <source>
+    *: "USB"
+  </source>
+  <dest>
+    *: "~USB"
+  </dest>
+  <voice>
+    *: "U S B"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILE_NOT_FOUND
+  desc: When file does not exist
+  user: core
+  <source>
+    *: "File not found"
+  </source>
+  <dest>
+    *: "找不到檔案"
+  </dest>
+  <voice>
+    *: "找不到檔案"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_IN_FILES
+  desc: Reveal item in File Browser
+  user: core
+  <source>
+    *: "Show in Files"
+  </source>
+  <dest>
+    *: "在「檔案」中顯示"
+  </dest>
+  <voice>
+    *: "在「檔案」中顯示"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANNEL_SWAP
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Swap Left & Right"
+  </source>
+  <dest>
+    *: "左右對調"
+  </dest>
+  <voice>
+    *: "左右對調"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_SET
+  desc: countdown_timer plugin - header shown on the setup screen where the user enters the countdown duration
+  user: core
+  <source>
+    *: "SET TIMER"
+  </source>
+  <dest>
+    *: "設定計時器"
+  </dest>
+  <voice>
+    *: "設定計時器"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_RUNNING
+  desc: countdown_timer plugin - status label shown while the countdown is active
+  user: core
+  <source>
+    *: "RUNNING"
+  </source>
+  <dest>
+    *: "計時中"
+  </dest>
+  <voice>
+    *: "計時中"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_PAUSED
+  desc: countdown_timer plugin - status label shown while the countdown is paused
+  user: core
+  <source>
+    *: "PAUSED"
+  </source>
+  <dest>
+    *: "已暫停"
+  </dest>
+  <voice>
+    *: "已暫停"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_OVERTIME
+  desc: countdown_timer plugin - status label shown when the countdown has passed zero and is counting up
+  user: core
+  <source>
+    *: "OVERTIME"
+  </source>
+  <dest>
+    *: "已超時"
+  </dest>
+  <voice>
+    *: "已超時"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_FINISHED
+  desc: countdown_timer plugin - status label shown at the moment the countdown expires
+  user: core
+  <source>
+    *: "FINISHED"
+  </source>
+  <dest>
+    *: "時間到"
+  </dest>
+  <voice>
+    *: "時間到"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_BAND
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter %d"
+  </source>
+  <dest>
+    *: "濾波器 %d"
+  </dest>
+  <voice>
+    *: "濾波器"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_FILTER_TYPE
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter Type"
+  </source>
+  <dest>
+    *: "濾波器類型"
+  </dest>
+  <voice>
+    *: "濾波器類型"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPOSITE_VIDEO_OUTPUT
+  desc: Enables composite video framebuffer mirroring on supported targets
+  user: core
+  <source>
+    *: none
+    videoout: "Composite Video Output"
+  </source>
+  <dest>
+    *: none
+    videoout: "複合視訊輸出"
+  </dest>
+  <voice>
+    *: none
+    videoout: "複合視訊輸出"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+  desc: in settings menu
+  user: core
+  <source>
+    *: none
+    touchscreen: "Touchscreen Flick Shortcuts"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "觸控面板滑動捷徑"
+  </dest>
+  <voice>
+    *: none
+    touchscreen: "觸控面板滑動捷徑"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECORDING_SCREEN
+  desc: in the theme menu: browse recording screen skins
+  user: core
+  <source>
+    *: none
+    recording: "Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording: "錄音畫面"
+  </dest>
+  <voice>
+    *: none
+    recording: "錄音畫面"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_WRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording: ""
+  </source>
+  <dest>
+    *: none
+    recording: ""
+  </dest>
+  <voice>
+    *: none
+    recording: "錄音畫面佈景主題"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_RECORDING_SCREEN
+  desc: in the theme menu: browse remote recording screen skins
+  user: core
+  <source>
+    *: none
+    recording_remote: "Remote Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording_remote: "線控錄音畫面"
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "線控錄音畫面"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_RWRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording_remote: ""
+  </source>
+  <dest>
+    *: none
+    recording_remote: ""
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "線控錄音畫面佈景主題"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_NO_MEMORY
+  desc: database menus do not fit in free memory (low-memory targets, usually while playing)
+  user: core
+  <source>
+    *: "Not enough memory for the database menus. Stop playback and try again."
+    d30,m7,yp3*,yp4: "Not enough memory for the database menus. Try a lighter theme."
+  </source>
+  <dest>
+    *: "記憶體不足, 無法開啟資料庫選單. 請停止播放後再試一次."
+    d30,m7,yp3*,yp4: "記憶體不足, 無法開啟資料庫選單. 請改用較精簡的佈景主題."
+  </dest>
+  <voice>
+    *: "記憶體不足"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH
+  desc: Bluetooth setting and menu
+  user: core
+  <source>
+    *: none
+    bluetooth,d30,m7,yp4: "Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTOCONNECT
+  desc: Bluetooth: connect to the most recent paired device at power-on
+  user: core
+  <source>
+    *: none
+    bluetooth: "Auto-Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "自動連線"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "自動連線"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCAN
+  desc: Bluetooth menu: search for devices and connect to one
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scan and Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "搜尋並連線"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "搜尋並連線"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCANNING
+  desc: Bluetooth: title while searching for devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scanning..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "搜尋中..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "搜尋中"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_PAIRED
+  desc: Bluetooth menu: list of paired devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "已配對裝置"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "已配對裝置"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT
+  desc: Bluetooth: connect to the selected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "連線"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "連線"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FORGET
+  desc: Bluetooth: remove the selected paired device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Forget"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "取消配對"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "取消配對"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCONNECT
+  desc: Bluetooth menu: disconnect the connected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Disconnect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "中斷連線"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "中斷連線"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTING
+  desc: Bluetooth: splash and status while connecting
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connecting..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "連線中..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "連線中"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NOT_CONNECTED
+  desc: Bluetooth menu: status line, no device connected
+  user: core
+  <source>
+    *: none
+    bluetooth: "Not Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "未連線"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "未連線"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTED
+  desc: Bluetooth menu: status line, followed by the device name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "已連線"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "已連線"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_STREAMING
+  desc: Bluetooth menu: status line, playing to the device; followed by its name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Streaming"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "串流中"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "串流中"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TURNING_ON
+  desc: Bluetooth: splash while the radio starts
+  user: core
+  <source>
+    *: none
+    bluetooth: "Turning on Bluetooth..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "正在開啟 Bluetooth..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "正在開啟 Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_UNAVAILABLE
+  desc: Bluetooth: power-on failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Bluetooth not available"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Bluetooth 無法使用"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Bluetooth 無法使用"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NO_DEVICES
+  desc: Bluetooth: scan found nothing
+  user: core
+  <source>
+    *: none
+    bluetooth: "No devices found"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "找不到裝置"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "找不到裝置"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT_FAILED
+  desc: Bluetooth: connecting to a device failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Could not connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "無法連線"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "無法連線"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUDIO_NO_MEMORY
+  desc: the playback buffer does not fit in free memory (low-memory targets, e.g. a theme with large fonts)
+  user: core
+  <source>
+    *: "Not enough memory to play. Try a lighter theme."
+  </source>
+  <dest>
+    *: "記憶體不足, 無法播放. 請改用較精簡的佈景主題."
+  </dest>
+  <voice>
+    *: "記憶體不足"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_STOP_PLAYBACK
+  desc: database menus do not fit while playing: stop playback to free its buffer?
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Not enough memory for the database while music plays. Stop playback? A lighter theme also helps."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "播放音樂時記憶體不足, 無法使用資料庫. 停止播放? 改用較精簡的佈景主題也有幫助."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "停止播放?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_ITEM
+  desc: main menu entry: power the player off
+  user: core
+  <source>
+    *: none
+    m7,yp3,yp3access,yp4: "Shut Down"
+  </source>
+  <dest>
+    *: none
+    m7,yp3,yp3access,yp4: "關機"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3,yp3access,yp4: "關機"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_THEME_LOW_MEMORY
+  desc: after loading a theme: it leaves too little memory for playback or the database
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "This theme leaves little memory: playback or the database may fail. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "此佈景主題佔用較多記憶體, 播放或資料庫可能出錯. 請改用較精簡的佈景主題."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "記憶體不足"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KBD_HINT
+  desc: virtual keyboard footer on five-key players: hold Select = done, hold Right = delete, hold Left = cancel
+  user: core
+  <source>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "Hold: Sel=OK R=Del L=Quit"
+  </source>
+  <dest>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "~Hold: Sel=OK R=Del L=Quit"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3access,yp4: "按住選擇鍵確定，按住右鍵刪除，按住左鍵離開"
+    ts17,yp3: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_BATTERY
+  desc: Bluetooth menu: the connected headset's battery level; followed by a percentage
+  user: core
+  <source>
+    *: none
+    bluetooth: "Headset battery"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "耳機電量"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "耳機電量"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHARGE_LIMIT
+  desc: in battery settings: charging stops at this battery level
+  user: core
+  <source>
+    *: none
+    charge_limit: "Charge Limit"
+  </source>
+  <dest>
+    *: none
+    charge_limit: "充電上限"
+  </dest>
+  <voice>
+    *: none
+    charge_limit: "充電上限"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TYPE_CODE
+  desc: Bluetooth: pairing a keyboard; %s is the code to type on it
+  user: core
+  <source>
+    *: none
+    bluetooth: "Type %s and Enter on the keyboard"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "在鍵盤輸入 %s 並按 Enter"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REC_NO_MEMORY
+  desc: the recording buffer does not fit in free memory (yp3, ts17, ts28: a theme or Bluetooth holds too much)
+  user: core
+  <source>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Not enough memory to record. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "記憶體不足, 無法錄音. 請改用較精簡的佈景主題."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "記憶體不足"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITIONS
+  desc: in display settings: how one screen changes to the next
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Screen Transitions"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "畫面切換效果"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "畫面切換效果"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_SLIDE
+  desc: screen transitions: the new screen slides over
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Slide"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "滑動"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "滑動"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_CUBE
+  desc: screen transitions: the screens turn as a cube's faces
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Cube"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "立方體"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "立方體"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_TILES
+  desc: screen transitions: tiles flip over from the touch
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Tiles"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "翻轉方塊"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "翻轉方塊"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_FULL
+  desc: after a database build that had no RAM for every track: tracks kept, tracks found
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Database full: %d of %d tracks"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "資料庫已滿: %d/%d 首歌曲"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "資料庫已滿"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LYRICS
+  desc: in the context menu of Now Playing: opens the Lyrics app with the song's words
+  user: core
+  <source>
+    *: none
+    modern_plugins: "Lyrics"
+  </source>
+  <dest>
+    *: none
+    modern_plugins: "歌詞"
+  </dest>
+  <voice>
+    *: none
+    modern_plugins: "歌詞"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_DIAG
+  desc: in playback settings: log of formats, errors and stutters for bug reports
+  user: core
+  <source>
+    *: none
+    playback_diag: "Diagnostic Log"
+  </source>
+  <dest>
+    *: none
+    playback_diag: "診斷記錄檔"
+  </dest>
+  <voice>
+    *: none
+    playback_diag: "診斷記錄檔"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_LAYOUT
+  desc: in the system menu: the on-screen keyboard's layout
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Keyboard Layout"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "鍵盤配置"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "鍵盤配置"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_CLASSIC
+  desc: keyboard layout setting: the classic on-screen keyboard (a grid of characters)
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Classic Grid"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "經典網格"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "經典網格"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_FILE
+  desc: keyboard layout setting: the layout of the .kbd file last opened
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "From File"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "來自檔案"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "來自檔案"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CODECS_MISSING
+  desc: playback refused: neither the flash nor the card has this build's codec for the file
+  user: core
+  <source>
+    *: none
+    d30,m7,yp4: "Codecs missing: install Rockbox again"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp4: "缺少解碼器: 請重新安裝 Rockbox"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp4: "缺少解碼器 請重新安裝 Rockbox"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_MIDDLE_FOR_MENU
+  desc: the image viewer opened for the first time on a touchscreen
+  user: core
+  <source>
+    *: none
+    yp3t28m: "Hold the middle for the menu"
+  </source>
+  <dest>
+    *: none
+    yp3t28m: "按住中間開啟選單"
+  </dest>
+  <voice>
+    *: none
+    yp3t28m: "按住中間開啟選單"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SONG_NOT_OPENED
+  desc: a song isn't played, as too many files are open at the moment; it may play later
+  user: core
+  <source>
+    *: none
+    load_messages: "Can't open this song right now"
+  </source>
+  <dest>
+    *: none
+    load_messages: "現在無法開啟這首歌曲"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "現在無法開啟這首歌曲"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OGG_PAGES_TOO_LARGE
+  desc: an Ogg Vorbis or Opus song can't be played: its pages (blocks of the file) need too much memory
+  user: core
+  <source>
+    *: none
+    load_messages: "Ogg pages too large"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Ogg 頁過大"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Ogg 頁過大"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_FOR_USB
+  desc: the USB cable was plugged in, but the open plugin needs all the memory: it has to be left first
+  user: core
+  <source>
+    *: none
+    usb_after_plugin: "Quit this to connect USB"
+  </source>
+  <dest>
+    *: none
+    usb_after_plugin: "退出後才能連接 USB"
+  </dest>
+  <voice>
+    *: none
+    usb_after_plugin: "退出後才能連接 USB"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE
+  desc: Bluetooth menu: let devices that search find the player for a while
+  user: core
+  <source>
+    *: none
+    bt_files: "Make Discoverable"
+  </source>
+  <dest>
+    *: none
+    bt_files: "開放被搜尋"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "開放被搜尋"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE_FOR
+  desc: Bluetooth: the player is discoverable; %d is the time in minutes
+  user: core
+  <source>
+    *: none
+    bt_files: "Discoverable for %d minutes"
+  </source>
+  <dest>
+    *: none
+    bt_files: "可被搜尋 %d 分鐘"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_ACCEPT
+  desc: Bluetooth: a file is offered; %s is its name
+  user: core
+  <source>
+    *: none
+    bt_files: "Accept %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "接收 %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_FROM
+  desc: Bluetooth: a file is offered; %s is the device sending it
+  user: core
+  <source>
+    *: none
+    bt_files: "from %s?"
+  </source>
+  <dest>
+    *: none
+    bt_files: "來自 %s?"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_RATE
+  desc: Bluetooth: a file arriving or sent; %s is the rate (e.g. 60 KiB), then minutes and seconds left
+  user: core
+  <source>
+    *: none
+    bt_files,bt_send: "%s/s, %d:%02d left"
+  </source>
+  <dest>
+    *: none
+    bt_files,bt_send: "%s/s, 剩餘 %d:%02d"
+  </dest>
+  <voice>
+    *: none
+    bt_files,bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_SAVED
+  desc: Bluetooth: a file arrived; %s is where it was saved
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved to %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "已儲存至 %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_UNCHECKED
+  desc: Bluetooth: a file arrived from a sender that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_files: "已儲存, 但未檢查錯誤"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTO_ACCEPT
+  desc: Bluetooth setting: take files from paired devices without asking
+  user: core
+  <source>
+    *: none
+    bt_files: "Auto-Accept Files from Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bt_files: "自動接收已配對裝置的檔案"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "自動接收已配對裝置的檔案"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_STOPS
+  desc: Bluetooth file transfer: in the question whether to accept a file, while a song plays
+  user: core
+  <source>
+    *: none
+    bt_files: "Playback will stop."
+  </source>
+  <dest>
+    *: none
+    bt_files: "播放將會停止."
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND
+  desc: Bluetooth: file browser context menu, send the file or folder to a device
+  user: core
+  <source>
+    *: none
+    bt_send: "Send via Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bt_send: "透過 Bluetooth 傳送"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "透過 Bluetooth 傳送"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_TO
+  desc: Bluetooth: title of the list of devices to send files to
+  user: core
+  <source>
+    *: none
+    bt_send: "Send to"
+  </source>
+  <dest>
+    *: none
+    bt_send: "傳送至"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "傳送至"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_WAITING
+  desc: Bluetooth: a file is sent, the receiver has not taken it yet; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Waiting for %s to accept"
+  </source>
+  <dest>
+    *: none
+    bt_send: "等待 %s 接受"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DONE
+  desc: Bluetooth: the file was sent; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "已傳送至 %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_UNCHECKED
+  desc: Bluetooth: files were sent to a device that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_send: "已傳送, 但未檢查錯誤"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_FILES_DONE
+  desc: Bluetooth: files were sent; %d is how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "已傳送 %d 個檔案至 %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_SOME_DONE
+  desc: Bluetooth: files were sent, others refused; %d are how many, of how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d of %d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "已傳送 %d/%d 個檔案至 %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DECLINED
+  desc: Bluetooth: the receiving device refused the file; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Declined by %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%s 已拒絕"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_LOST
+  desc: Bluetooth: the connection to the receiving device was lost
+  user: core
+  <source>
+    *: none
+    bt_send: "Connection lost"
+  </source>
+  <dest>
+    *: none
+    bt_send: "連線中斷"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_SERVICE
+  desc: Bluetooth: the device does not take files; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%s does not take files"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%s 不接收檔案"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_MEMORY
+  desc: Bluetooth: too little memory to send a file
+  user: core
+  <source>
+    *: none
+    bt_send: "Not enough memory"
+  </source>
+  <dest>
+    *: none
+    bt_send: "記憶體不足"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_EMPTY
+  desc: Bluetooth: the folder to send has no files
+  user: core
+  <source>
+    *: none
+    bt_send: "No files to send"
+  </source>
+  <dest>
+    *: none
+    bt_send: "沒有可傳送的檔案"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_BUSY
+  desc: Bluetooth: files are being sent or received already
+  user: core
+  <source>
+    *: none
+    bt_send: "Bluetooth is busy"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Bluetooth 忙碌中"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_UNPLUG
+  desc: Shut Down was chosen with a charger or the USB cable in: the player can't switch off then
+  user: core
+  <source>
+    *: none
+    shutdown_unplug: "Unplug the cable to shut down"
+  </source>
+  <dest>
+    *: none
+    shutdown_unplug: "請拔除傳輸線再關機"
+  </dest>
+  <voice>
+    *: none
+    shutdown_unplug: "請拔除傳輸線再關機"
   </voice>
 </phrase>

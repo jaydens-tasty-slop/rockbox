@@ -1,0 +1,233 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Slovak. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: JETISLAND_ABOUT_TEXT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Jet Island is a small version of the tropical island demo for CubeCoders' Jet engine. The island, its palms and its colours are theirs. Copyright 2026 CubeCoders Limited, MIT license."
+  </source>
+  <dest>
+    *: "Jet Island je malá verzia dema tropického ostrova pre engine Jet od CubeCoders. Ostrov, jeho palmy a farby sú ich. Copyright 2026 CubeCoders Limited, licencia MIT."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_TIME_OF_DAY
+  desc: entry of the menu, and title of the choice of "Day", "Sunset" or "Night"
+  user: core
+  <source>
+    *: "Time of day"
+  </source>
+  <dest>
+    *: "Denná doba"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_DAY
+  desc: a time of day
+  user: core
+  <source>
+    *: "Day"
+  </source>
+  <dest>
+    *: "Deň"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_SUNSET
+  desc: a time of day
+  user: core
+  <source>
+    *: "Sunset"
+  </source>
+  <dest>
+    *: "Západ slnka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_NIGHT
+  desc: a time of day
+  user: core
+  <source>
+    *: "Night"
+  </source>
+  <dest>
+    *: "Noc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_RESUME
+  desc: first entry of the menu: back to the island
+  user: core
+  <source>
+    *: "Resume"
+  </source>
+  <dest>
+    *: "Pokračovať"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_START
+  desc: first entry of the menu when the app opens
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "Štart"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_REFLECTIONS_ON
+  desc: entry of the menu: the sea mirrors the island; choosing it turns that off
+  user: core
+  <source>
+    *: "Reflections: on"
+  </source>
+  <dest>
+    *: "Odrazy: zapnuté"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_REFLECTIONS_OFF
+  desc: the same while it is off
+  user: core
+  <source>
+    *: "Reflections: off"
+  </source>
+  <dest>
+    *: "Odrazy: vypnuté"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_WIREFRAME_ON
+  desc: entry of the menu: only the lines of the shapes are drawn
+  user: core
+  <source>
+    *: "Wireframe: on"
+  </source>
+  <dest>
+    *: "Drôtený model: zap."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_WIREFRAME_OFF
+  desc: the same while it is off
+  user: core
+  <source>
+    *: "Wireframe: off"
+  </source>
+  <dest>
+    *: "Drôtený model: vyp."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_FRAME_RATE_ON
+  desc: entry of the menu: shows how many pictures are drawn in a second
+  user: core
+  <source>
+    *: "Frame rate: on"
+  </source>
+  <dest>
+    *: "Snímky za sek.: zap."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_FRAME_RATE_OFF
+  desc: the same while it is off
+  user: core
+  <source>
+    *: "Frame rate: off"
+  </source>
+  <dest>
+    *: "Snímky za sek.: vyp."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_RESTART_TOUR
+  desc: entry of the menu: the flight around the island begins again
+  user: core
+  <source>
+    *: "Restart the tour"
+  </source>
+  <dest>
+    *: "Začať prelet znova"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. The buttons are at the right in every language.
+  user: core
+  <source>
+    *: "Drag to look around: sideways turns the island, up and down moves you lower and higher.|Tap to stop the tour, and again to go on with it.|The buttons at the right stop the tour and zoom. They slide away after a while; touch the screen to bring them back."
+  </source>
+  <dest>
+    *: "Ťahaním sa rozhliadate: do strán otáčate ostrov, hore a dole sa posúvate nižšie a vyššie.|Ťuknutím prelet zastavíte, ďalším v ňom pokračujete.|Tlačidlá vpravo zastavia prelet a približujú. Po chvíli sa skryjú; dotykom obrazovky ich vrátite."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JETISLAND_DRAG_TO_LOOK
+  desc: message when the island is first shown
+  user: core
+  <source>
+    *: "Drag to look around"
+  </source>
+  <dest>
+    *: "Ťahaním sa rozhliadnite"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -31,6 +31,15 @@
 
 #include "plugin.h"
 #include "lib/helper.h"
+#include "lib/gamepad_game.h"
+
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad */
+#include "lib/pad_game.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT ONSCREEN_PAD_CANVAS_H
+#define plugin_start game_start
+#endif
 
 
 
@@ -90,7 +99,10 @@ static const struct button_mapping *plugin_contexts[]
 #define BORDER_W(x) ((x) == 0)
 
 // we can and should change this to make square boxes
-#if ( LCD_WIDTH == 112 )
+#ifdef HAVE_ONSCREEN_PAD
+#define MAZE_WIDTH  29      /* squares of 8 pixels */
+#define MAZE_HEIGHT 25
+#elif ( LCD_WIDTH == 112 )
 #define MAZE_WIDTH  16
 #define MAZE_HEIGHT 12
 #elif( LCD_WIDTH == 132 )
@@ -138,7 +150,11 @@ static void maze_draw(struct maze* maze, struct screen* display)
     /* calculate the size variables */
 
     wx = (int) display->lcdwidth / MAZE_WIDTH;
+#ifdef HAVE_ONSCREEN_PAD
+    wy = LCD_HEIGHT / MAZE_HEIGHT;
+#else
     wy = (int) display->lcdheight / MAZE_HEIGHT;
+#endif
 
     if(wx>3){
         point_width=wx-3;
@@ -491,6 +507,38 @@ static void maze_move_player_left(struct maze* maze)
         maze->player_x--;
 }
 
+#ifdef HAVE_ONSCREEN_PAD
+/* true: leave */
+static bool maze_menu(struct maze* maze)
+{
+    enum { RESUME, NEW_MAZE, SOLVE, QUIT };
+    MENUITEM_STRINGLIST(menu, "Maze", NULL, "Resume game", "New maze",
+                        "Show the way", "Quit");
+    int selected = RESUME;
+
+    rb->button_clear_queue();
+    switch (rb->do_menu(&menu, &selected, NULL, false))
+    {
+        case NEW_MAZE:
+            maze_init(maze);
+            maze_generate(maze);
+            break;
+        case SOLVE:
+            if (!maze->show_path)
+                maze_solve(maze);
+            break;
+        case RESUME:
+        case GO_TO_PREVIOUS:
+        case GO_TO_ROOT:
+            break;
+        default:
+            return true;
+    }
+    maze_draw(maze, rb->screens[SCREEN_MAIN]);
+    return false;
+}
+#endif
+
 /**********************************/
 /* this is the plugin entry point */
 /**********************************/
@@ -582,6 +630,13 @@ enum plugin_status plugin_start(const void* parameter)
             FOR_NB_SCREENS(i)
                 maze_draw(&maze, rb->screens[i]);
             break;
+#ifdef HAVE_ONSCREEN_PAD
+        case PLA_EXIT:
+            quit = maze_menu(&maze);
+            break;
+#elif defined(HAVE_GAMEPAD_GAMES)
+        case PLA_EXIT:
+#endif
         case MAZE_QUIT:
             /* quit plugin */
             quit=1;
@@ -603,3 +658,11 @@ enum plugin_status plugin_start(const void* parameter)
 
     return ((quit == 1) ? PLUGIN_OK : PLUGIN_USB_CONNECTED);
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif

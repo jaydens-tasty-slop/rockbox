@@ -15,8 +15,8 @@ static const char *const help[] = {
     "Stack falling single blocks in a 10x5 field; completed rows score.", "",
     "Left/Right: move the block.", "",
     "Down: drop.", "",
-    "Select: drop and continue (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: drop and continue (A).", "A: drop and continue."), "",
+    AB_HELP_MENU,
     NULL
 };
 

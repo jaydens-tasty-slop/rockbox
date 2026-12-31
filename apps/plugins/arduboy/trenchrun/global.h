@@ -52,7 +52,7 @@ Sprites sprites;
 ArduboyTones sound(ab.audio.enabled);
 
 
-char tBuffer[22];
+char tBuffer[23];
 
 byte gameState = STATE_INTRO_TEXT;
 

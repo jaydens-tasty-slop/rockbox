@@ -121,6 +121,11 @@ if ($ENV{'APPSDIR'} =~ /\/apps$/) {
       close(L);
       printf O ("Language slot: %s\n", join(",", @slot));
   }
+  # what a voice file has to match (tools/voice_ids.py)
+  if (features("apps/features") =~ /(^|:)spoken_words(:|$)/) {
+      printf O ("Voice IDs: %s\n",
+                definescan("lang/lang.h", "VOICE_ID_HASH"));
+  }
 } elsif ($ENV{'APPSDIR'} =~ /\/bootloader$/) {
     if (-f "bootloader.bin") {
         printf O ("Actual size: %s\n", filesize("bootloader.bin"));

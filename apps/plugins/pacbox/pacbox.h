@@ -212,6 +212,18 @@
 #define PACMAN_COIN    BUTTON_MENU
 #define PACMAN_MENU    BUTTON_POWER
 
+#elif defined(HAVE_ONSCREEN_PAD)
+
+/* A puts a coin in and starts; Select is for more coins, B for two players */
+#define PACMAN_UP       BUTTON_PAD_UP
+#define PACMAN_DOWN     BUTTON_PAD_DOWN
+#define PACMAN_LEFT     BUTTON_PAD_LEFT
+#define PACMAN_RIGHT    BUTTON_PAD_RIGHT
+#define PACMAN_1UP      BUTTON_PAD_A
+#define PACMAN_2UP      BUTTON_PAD_B
+#define PACMAN_COIN     (BUTTON_PAD_A | BUTTON_PAD_Y)
+#define PACMAN_MENU     (BUTTON_BACK | BUTTON_PAD_MENU)
+
 #elif CONFIG_KEYPAD == ONDAVX747_PAD || CONFIG_KEYPAD == TS28_PAD
 
 #define PACMAN_MENU     (BUTTON_MENU|BUTTON_REL)
@@ -496,7 +508,16 @@
 /* Calculate scaling and screen offset/clipping.
    Put native portrait mode before landscape, if a screen resulution allows both.
  */
-#if (LCD_WIDTH >= 224) && (LCD_HEIGHT >= 288)
+#ifdef HAVE_ONSCREEN_PAD
+/* 168x216 without two rows of characters, the scores' heading and the empty
+   one below the scores: 168x204 above the pad */
+#define LCD_SCALE  75
+#define LCD_ROTATE 0
+#define XOFS ((LCD_WIDTH-(224*3/4))/2)
+#define YOFS 0
+#define IS_ROW_LEFT_OUT(y) ((y) / 8 == 0 || (y) / 8 == 2)
+
+#elif (LCD_WIDTH >= 224) && (LCD_HEIGHT >= 288)
 #define LCD_SCALE  100
 #define LCD_ROTATE 0
 #define XOFS ((LCD_WIDTH-224)/2)
@@ -572,6 +593,9 @@
 #elif defined(IPOD_NANO)
 /* The Nano can manage full-speed at 30fps (1 in 2 frames) */
 #define FPS 30
+#elif defined(HAVE_LCD_PALETTE)
+/* 1 in 4 frames, and the game keeps its pace */
+#define FPS 15
 #else
 /* We aim for 20fps on the other targets (1 in 3 frames) */
 #define FPS 20

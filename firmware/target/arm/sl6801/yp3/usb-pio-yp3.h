@@ -62,7 +62,15 @@ struct yp3_usb_pio_in {
     uint8_t endpoint; /* selected IN FIFO: 1 or 2 */
 };
 
-/* OUT service consumes at most one 64-byte packet per call, copies no more
+/* Bytes of the packet that waits in EP1's OUT FIFO, or -1, or that the
+ * controller has lost one. INDEX = 1. */
+#define YP3_USB_PIO_OUT_LOST (-2)
+int yp3_usb_pio_out_waits(void);
+/* That packet, of count bytes: the first copy of them to dst, the FIFO back to
+ * the controller. more: another one follows at once. */
+void yp3_usb_pio_out_take(uint8_t *dst, uint32_t copy, uint32_t count,
+                          bool more);
+/* OUT service consumes the packets that wait (SL6801: one), copies no more
  * than capacity, and drains excess bytes before returning OVERFLOW. */
 struct yp3_usb_pio_out {
     uint8_t *buffer;

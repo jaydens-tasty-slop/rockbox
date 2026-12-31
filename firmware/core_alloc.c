@@ -42,6 +42,10 @@ extern unsigned char freebufferend[];
 /* map linker symbol to the audiobuffer in order to use core_alloc */
 unsigned char *audiobuffer = (unsigned char *)freebuffer;
 unsigned char *audiobufend = (unsigned char *)freebufferend;
+#elif CONFIG_CPU == BDJ_VM
+/* the linker script places the start; RAM ends where the host says */
+extern unsigned char audiobuffer[];
+extern unsigned char *audiobufend;
 #else /* !IPOD_VIDEO, !SANSA_E200&&BOOTLOADERUSB */
 /* defined in linker script */
 extern unsigned char audiobuffer[];

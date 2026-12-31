@@ -10,6 +10,7 @@
 #include "plugin.h"
 #include "lib/display_text.h"
 #include "lib/helper.h"
+#include "lib/key_words.h"
 #include "lib/playback_control.h"
 
 #define PR_NAME "PRIZM Racing"
@@ -26,7 +27,9 @@ struct pr_tri
 #include "pr_data.h"
 #if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
-#include "lib/key_words.h"
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/pad_game.h"
 #endif
 
 typedef int32_t fx;
@@ -46,7 +49,11 @@ static inline fx fxdiv(fx a, fx b) { return (fx)(((int64_t)a * FX1) / b); }
 #define C565(r, g, b) ((uint16_t)((((r) >> 3) << 11) | (((g) >> 2) << 5) | ((b) >> 3)))
 
 #define W LCD_WIDTH
+#ifdef HAVE_ONSCREEN_PAD
+#define H ONSCREEN_PAD_CANVAS_H     /* the pad is below */
+#else
 #define H LCD_HEIGHT
+#endif
 #define NEAR FXC(0.1)
 #define MAX_POINTS 64
 #define MAX_TRACKS 8
@@ -216,7 +223,7 @@ static void raster(const struct fill *f, int x0, int y0, int x1, int y1, int x2,
     if (hi < 0 || lo >= W)
       continue;
     int xs = lo < 0 ? 0 : (int)lo, xe = hi >= W ? W - 1 : (int)hi;
-    fb_data *row = fb + y * W;
+    fb_data *row = fb + y * LCD_FBWIDTH;
     unsigned char *dp = depth_buf + y * W;
 
     if (!f->tex)
@@ -596,24 +603,35 @@ static void game_reset(void)
   cam_angle = 0;
 }
 
+#ifdef HAVE_ONSCREEN_PAD
+#define KEY_LEFT BUTTON_PAD_LEFT
+#define KEY_RIGHT BUTTON_PAD_RIGHT
+#define KEY_ACCELERATE (BUTTON_PAD_A | BUTTON_PAD_UP)
+#define KEY_BRAKE (BUTTON_PAD_B | BUTTON_PAD_DOWN)
+#else
+#define KEY_LEFT BUTTON_LEFT
+#define KEY_RIGHT BUTTON_RIGHT
+#ifdef HAVE_PAD_BUTTONS
+#define KEY_ACCELERATE (BUTTON_UP | BUTTON_PAD_A)
+#define KEY_BRAKE (BUTTON_DOWN | BUTTON_PAD_B)
+#else
+#define KEY_ACCELERATE BUTTON_UP
+#define KEY_BRAKE BUTTON_DOWN
+#endif
+#endif
+
 /* One fixed step of 4/128 s; the constants are upstream's per-delta rates
  * multiplied by 4. */
 static void game_step(unsigned keys)
 {
-  if (keys & BUTTON_RIGHT)
+  if (keys & KEY_RIGHT)
     target_dir += FXC(0.05);
-  if (keys & BUTTON_LEFT)
+  if (keys & KEY_LEFT)
     target_dir -= FXC(0.05);
-  if (keys & BUTTON_UP)
+  if (keys & KEY_ACCELERATE)
     wheel_speed += FXC(0.008);
-  if (keys & BUTTON_DOWN)
+  if (keys & KEY_BRAKE)
     wheel_speed -= FXC(0.02);
-#ifdef HAVE_BLUETOOTH_HID
-  if (keys & BUTTON_PAD_A)
-    wheel_speed += FXC(0.008);
-  if (keys & BUTTON_PAD_B)
-    wheel_speed -= FXC(0.02);
-#endif
   if (wheel_speed > FX1)
     wheel_speed = FX1;
   if (wheel_speed < 0)
@@ -668,13 +686,15 @@ static void set_fov(fx deg)
 static void sky_and_ground(int floor_y)
 {
   const uint32_t sky = PIX(C565(70, 180, 220)), grass = PIX(C565(32, 79, 19));
-  uint32_t *p = (uint32_t *)fb;
   if (floor_y < 0) floor_y = 0;
   if (floor_y > H) floor_y = H;
-  for (int i = 0; i < floor_y * W / 2; i++)
-    p[i] = sky | (sky << 16);
-  for (int i = floor_y * W / 2; i < W * H / 2; i++)
-    p[i] = grass | (grass << 16);
+  for (int y = 0; y < H; y++)
+  {
+    uint32_t *p = (uint32_t *)(fb + y * LCD_FBWIDTH);
+    uint32_t colour = y < floor_y ? sky | (sky << 16) : grass | (grass << 16);
+    for (int i = 0; i < W / 2; i++)
+      p[i] = colour;
+  }
 }
 
 static bool show_fps = true;
@@ -718,8 +738,15 @@ static void render(void)
   rb->lcd_set_foreground(LCD_WHITE);
   if (show_fps)
     rb->lcd_putsxyf(0, 0, (const unsigned char *)"FPS: %d", fps);
-  rb->lcd_putsxyf(0, H - 10, (const unsigned char *)"SPEED: %d", speed_kmh());
+  int font_h;
+  rb->lcd_getstringsize("0", NULL, &font_h);
+#ifdef HAVE_ONSCREEN_PAD
+  rb->lcd_putsxyf(2, H - font_h - 2, "SPEED: %d", speed_kmh());
+  rb->lcd_update_rect(0, 0, W, H);
+#else
+  rb->lcd_putsxyf(0, H - font_h, (const unsigned char *)"SPEED: %d", speed_kmh());
   rb->lcd_update();
+#endif
 }
 
 /* --------------------------------------------------------- Rockbox -- */
@@ -728,6 +755,8 @@ static bool usb_connected;
 
 static bool show_text(char **words, int count)
 {
+  rb->lcd_set_foreground(LCD_WHITE);
+  rb->lcd_set_background(LCD_BLACK);
   if (display_text(count, words, NULL, NULL, true))
   {
     usb_connected = true;
@@ -775,16 +804,23 @@ static void settings(void)
   }
 }
 
-/* Start menu, also the pause menu. Returns true to race, false to quit. */
-static bool menu(bool started)
+static bool run_menu(bool started)
 {
   MENUITEM_STRINGLIST(start_menu, PR_NAME, NULL, "Start", "Settings", "Help", "About",
                       "Playback Control", "Quit");
   MENUITEM_STRINGLIST(pause_menu, PR_NAME, NULL, "Resume", "Settings", "Help", "About",
                       "Playback Control", "Quit");
-  static char *help[] = { "PRIZM Racing.", "", "LEFT/RIGHT: steer.", "UP: accelerate.",
-                          "DOWN: brake.", "Stay on the grey road;", "the grass slows you.",
-                          "Hold SELECT+UP: menu.", "", "Extra tracks: put .trk", "files in",
+  static char *help[] = { "PRIZM Racing.", "",
+#ifdef HAVE_ONSCREEN_PAD
+                          "Left and right on the", "pad steer.", "",
+                          "A: accelerate.", "", "B: brake.", "",
+                          "Start or the player's", "Power key held: menu.", "",
+                          "Power sign on the", "pad: leave.", "",
+#else
+                          "LEFT/RIGHT: steer.", "UP: accelerate.",
+                          "DOWN: brake.", "Hold SELECT+UP: menu.", "",
+#endif
+                          "Stay on the grey road;", "the grass slows you.", "", "Extra tracks: put .trk", "files in",
                           "rocks/games/prizmracing", "and pick one in", "Settings." };
   static char *about[] = { "PRIZM Racing", "by Duarte Coelho,", "MIT License.",
                            "github.com/", "duarteapcoelho/", "prizm_racing", "",
@@ -797,12 +833,14 @@ static bool menu(bool started)
 
   while (true)
   {
-    int r = rb->do_menu(started ? &pause_menu : &start_menu, &sel, NULL, false);
+    int r = plugin_do_menu(started ? &pause_menu : &start_menu, &sel, NULL, false);
     if (r == MENU_ATTACHED_USB)
     {
       usb_connected = true;
       return false;
     }
+    if (r == GO_TO_PREVIOUS) /* Back: to the game, or out if none runs */
+      return started;
     switch (r)
     {
       case 0:
@@ -831,20 +869,47 @@ static bool menu(bool started)
   }
 }
 
-/* Returns true to open the menu, false on USB. */
+/* Start menu, also the pause menu. Returns true to race, false to quit. */
+static bool menu(bool started)
+{
+#ifdef HAVE_ONSCREEN_PAD
+  pad_full_ui_begin();
+  bool play = run_menu(started);
+  pad_full_ui_end();
+  return play;
+#else
+  return run_menu(started);
+#endif
+}
+
+static void boost_cpu(bool on)
+{
+#ifdef HAVE_ADJUSTABLE_CPU_FREQ
+  rb->cpu_boost(on);
+#else
+  (void)on;
+#endif
+}
+
+#ifdef HAVE_ONSCREEN_PAD
+#define GAME_KEYS (KEY_LEFT | KEY_RIGHT | KEY_ACCELERATE | KEY_BRAKE)
+#else
+#define GAME_KEYS (BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT | BUTTON_SELECT)
+#endif
+
+/* Returns true to open the menu, false to leave. */
 static bool race(void)
 {
   unsigned latched = 0;
+#ifndef HAVE_ONSCREEN_PAD
   unsigned long hold_start = 0;
+#endif
   unsigned long last = *rb->current_tick, fps_t = last;
   int acc = 0, frames = 0;
-  const unsigned dirs = BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT;
 
   fb = (*rb->screens[SCREEN_MAIN]->current_viewport)->buffer->fb_ptr;
   rb->button_clear_queue();
-#ifdef HAVE_ADJUSTABLE_CPU_FREQ
-  rb->cpu_boost(true);
-#endif
+  boost_cpu(true);
 
   while (true)
   {
@@ -852,32 +917,38 @@ static bool race(void)
     while ((ev = rb->button_get(false)) != BUTTON_NONE)
     {
       if (!(ev & BUTTON_REL))
-        latched |= ev & (dirs | BUTTON_SELECT);
+        latched |= IS_SYSEVENT(ev) ? 0 : ev & GAME_KEYS;
+#ifdef HAVE_ONSCREEN_PAD
+      if (!IS_SYSEVENT(ev) && !(ev & BUTTON_REL)
+          && (ev & (BUTTON_PAD_MENU | BUTTON_PAD_HOME)))
+      {
+        boost_cpu(false);
+        return ev & BUTTON_PAD_MENU;
+      }
+#else
       /* SELECT is also the power key: a power-off request is dropped
        * while racing */
       if (ev == SYS_POWEROFF)
         continue;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
       if ((ev & (BUTTON_PAD_MENU | BUTTON_PAD_HOME)) && !(ev & BUTTON_REL))
       {
-#ifdef HAVE_ADJUSTABLE_CPU_FREQ
-        rb->cpu_boost(false);
-#endif
+        boost_cpu(false);
         return true;
       }
 #endif
+#endif /* HAVE_ONSCREEN_PAD */
       if (rb->default_event_handler(ev) == SYS_USB_CONNECTED)
       {
         usb_connected = true;
-#ifdef HAVE_ADJUSTABLE_CPU_FREQ
-        rb->cpu_boost(false);
-#endif
+        boost_cpu(false);
         return false;
       }
     }
 
     unsigned keys = rb->button_status() | latched;
     latched = 0;
+#ifndef HAVE_ONSCREEN_PAD
 #ifdef TS17_LARK
     /* Ring chords can't be pressed on the TS17: a tap of on/off pauses */
 #define PAUSE_KEYS BUTTON_POWER
@@ -893,14 +964,13 @@ static bool race(void)
         hold_start = *rb->current_tick;
       else if (TIME_AFTER(*rb->current_tick, hold_start + PAUSE_TICKS))
       {
-#ifdef HAVE_ADJUSTABLE_CPU_FREQ
-        rb->cpu_boost(false);
-#endif
+        boost_cpu(false);
         return true;
       }
     }
     else
       hold_start = 0;
+#endif /* HAVE_ONSCREEN_PAD */
 
     unsigned long now = *rb->current_tick;
     acc += (int)(now - last) * 128;
@@ -934,6 +1004,10 @@ enum plugin_status plugin_start(const void *parameter)
 #endif
   (void)parameter;
 
+#ifdef HAVE_ONSCREEN_PAD
+  if (!pad_game_begin(ONSCREEN_PAD_CANVAS_H))
+    return PLUGIN_ERROR;
+#endif
   backlight_ignore_timeout();
   playback_control_init(NULL);
   build_lit_palettes();
@@ -950,5 +1024,8 @@ enum plugin_status plugin_start(const void *parameter)
   }
 
   backlight_use_settings();
+#ifdef HAVE_ONSCREEN_PAD
+  pad_game_end();
+#endif
   return usb_connected ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
 }

@@ -19,20 +19,26 @@
  * 0x1FB000) field by field. */
 static int board_lines(int line)
 {
-    static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V",
-                                        "YP3-C", "YP3-A2" };
-#if defined(YP3_VARIANT_A) || defined(YP3_VARIANT_S)
-    lcd_putsf(0, line++, "Board %s by build", names[yp3_board()]);
+#if defined(YP3_VARIANT_A) || defined(YP3_VARIANT_S) || \
+    defined(YP3_VARIANT_T28M)
+    lcd_putsf(0, line++, "Board %s by build", yp3_board_name(yp3_board()));
 #else
-    static const char *const sources[] = { "by flag", "by stock", "by boot", "measured" };
+    static const char *const sources[] = { "by flag", "by stock", "by boot" };
     static const char *const hows[] = { "?", "stock build", "key test", "app pick", "CLI pick" };
     struct yp3_board_info b;
     yp3_board_info(&b);
-    lcd_putsf(0, line++, "Board %s %s", names[yp3_board()], sources[b.source]);
+    if (b.source == YP3_SOURCE_MEASURED) {
+        /* nothing named it: another player's board may measure like these */
+        lcd_puts(0, line++, "Board unknown");
+        lcd_putsf(0, line++, " runs as %s", yp3_board_name(yp3_board()));
+    } else {
+        lcd_putsf(0, line++, "Board %s %s", yp3_board_name(yp3_board()), sources[b.source]);
+    }
 #endif
     lcd_putsf(0, line++, "Charge %u mA, %s", yp3_charge_current_ma(),
               yp3_board_is_known() ? "named" : "unsure");
-#if !defined(YP3_VARIANT_A) && !defined(YP3_VARIANT_S)
+#if !defined(YP3_VARIANT_A) && !defined(YP3_VARIANT_S) && \
+    !defined(YP3_VARIANT_T28M)
     if (b.flag.ignored && !strcmp(b.flag.ignored, "none")) {
         lcd_putsf(0, line++, "Flag  none");
     } else {
@@ -47,7 +53,7 @@ static int board_lines(int line)
     }
     if (b.table_len)
         lcd_putsf(0, line++, "Table %06lx %s", (unsigned long)b.table_len,
-                  b.listed >= 0 ? names[b.listed] : "unlisted");
+                  b.listed >= 0 ? yp3_board_name(b.listed) : "unlisted");
     else
         lcd_putsf(0, line++, "Table no FIRM entry");
 #endif
@@ -84,7 +90,11 @@ bool dbg_hw_info(void)
         line = board_lines(line);
         lcd_update();
         int btn = button_get_w_tmo(HZ / 2);
+#ifdef YP3_VARIANT_T28M
+        if (btn == BUTTON_BACK)         /* Power */
+#else
         if (btn == BUTTON_LEFT || btn == BUTTON_SELECT)
+#endif
             break;
     }
     lcd_setfont(FONT_UI);

@@ -206,7 +206,11 @@ static int MTM_Load(int curious)
 
 		q->samplename = DupStr(s.samplename,22,1);
 		q->seekpos   = 0;
+#ifdef HAVE_MODERN_PLUGINS
+		q->speed     = finetune[s.finetune & 0xf];
+#else
 		q->speed     = finetune[s.finetune];
+#endif
 		q->length    = s.length;
 		q->loopstart = s.reppos;
 		q->loopend   = s.repend;

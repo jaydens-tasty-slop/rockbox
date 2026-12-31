@@ -614,6 +614,12 @@ bool queue_peek_ex(struct event_queue *q, struct queue_event *ev,
                 /* Keep sender wait list in sync */
                 if(q->send)
                     q->send->senders[dst] = q->send->senders[src];
+#ifdef QUEUE_CLEARS_MOVED_SENDER
+                /* The old head is free now: a message put there later would
+                 * wake its sender again, whatever that waits for by then */
+                if(q->send && rd == r)
+                    q->send->senders[src] = NULL;
+#endif
             }
         }
 

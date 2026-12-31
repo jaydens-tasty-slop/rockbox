@@ -27,10 +27,9 @@
 #endif
 
 struct uent {
-    uint8_t kind;
-    uint8_t first;      /* first entry of a group */
-    uint8_t c;
-    uint16_t a, b;
+    uint8_t kind : 3;
+    uint8_t first : 1;  /* first entry of a group */
+    uint8_t c, a, b;    /* MAX_PAT, MAX_ROWS and MAX_ORD are 256 */
     union {
         struct cell cell[2];
         int16_t v[2];
@@ -40,6 +39,7 @@ struct uent {
 static struct uent ring[UNDO_N];
 static int ustart, ulen, upos;
 static bool new_group = true;
+static bool too_large;          /* the group: nothing more of it is kept */
 static int serial;
 struct undo_where undo_where;
 
@@ -65,14 +65,32 @@ int undo_serial(void)
     return serial;
 }
 
-static struct uent *append(int kind)
+static void drop_oldest_group(void)
 {
-    ulen = upos;                    /* drop the redo tail */
-    if (ulen == UNDO_N) {
+    do {
         ustart = (ustart + 1) % UNDO_N;
         ulen--;
-        upos--;
-        entry(0)->first = 1;
+    } while (ulen > 0 && !entry(0)->first);
+}
+
+/* NULL: the group is larger than the ring. It can't be undone then, nor can
+ * what was before it. */
+static struct uent *append(int kind)
+{
+    if (new_group)
+        too_large = false;
+    if (too_large)
+        return NULL;
+    ulen = upos;                    /* drop the redo tail */
+    if (ulen == UNDO_N) {
+        drop_oldest_group();
+        if (ulen == 0 && !new_group) {
+            undo_clear();
+            new_group = false;
+            too_large = true;
+            app_message(ui_tr(ROCKTRACK_TOO_LARGE_TO_UNDO));
+            return NULL;
+        }
     }
     struct uent *e = entry(ulen++);
     upos = ulen;
@@ -97,6 +115,8 @@ void undo_cell(int pat, int row, int ch, const struct cell *old,
         }
     }
     struct uent *e = append(U_CELL);
+    if (!e)
+        return;
     e->a = pat;
     e->b = row;
     e->c = ch;
@@ -109,6 +129,8 @@ void undo_order(int kind, int pos, int old, int new)
     if (kind == U_ORDER && old == new)
         return;
     struct uent *e = append(kind);
+    if (!e)
+        return;
     e->a = pos;
     e->v[0] = old;
     e->v[1] = new;
@@ -116,17 +138,20 @@ void undo_order(int kind, int pos, int old, int new)
 
 void undo_iparam(int ins, int param, int old, int new)
 {
-    if (old == new)
-        return;
-    if (!new_group && upos > 0) {
-        struct uent *l = entry(upos - 1);
+    /* a gesture may come back to a parameter: one entry holds them all */
+    for (int i = upos - 1; !new_group && i >= 0; i--) {
+        struct uent *l = entry(i);
         if (l->kind == U_IPARAM && l->a == ins && l->b == param) {
             l->v[1] = new;
             serial++;
             return;
         }
+        if (l->first)
+            break;
     }
     struct uent *e = append(U_IPARAM);
+    if (!e)
+        return;
     e->a = ins;
     e->b = param;
     e->v[0] = old;

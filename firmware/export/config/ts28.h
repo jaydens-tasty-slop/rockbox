@@ -28,13 +28,18 @@
  * 2026-11-18), and the touchscreen (button-target.h) */
 #define CONFIG_KEYPAD TS28_PAD
 #define HAVE_TOUCHSCREEN
+/* The on-screen game pad's BUTTON_PAD_* codes (button-target.h) */
+#define HAVE_PAD_BUTTONS
 #define HAVE_BUTTON_DATA
 /* The keyboard's characters tapped directly, with OK, Del and Cancel
  * below (its 3x3 grid mode drew none: no way to accept a name) */
 #define HAVE_KBD_POINT_MODE
 #define HAVE_VOLUME_IN_LIST
-/* key_text(): the keymap's words for Home, for the first-boot welcome */
+/* key_text(): the keymap's words for Home */
 #define HAVE_KEY_TEXT
+/* the touch-first rewrites of stock plugins (apps/plugins/clockapp, ...)
+ * replace the stock ones */
+#define HAVE_MODERN_PLUGINS
 
 /* 240x320 portrait (L-F-0027) */
 #define LCD_WIDTH       240
@@ -43,25 +48,43 @@
 /* px a fingertip's contact sits below its aim (touchscreen_finger_y()):
  * the user's taps on the calibration crosses, 2026-12-11, ~2 mm */
 #define TOUCHSCREEN_FINGER_OFFSET 13
+/* Its part tracks two fingers at once, each with an id (the user's
+ * fingers, 2026-11-20): touchscreen_read_points(), for the on-screen pad */
+#define TOUCHSCREEN_POINTS      2
+/* A d-pad and keys drawn under games that need buttons; a finger on them
+ * presses BUTTON_PAD_* (drivers/onscreen_pad.c) */
+#define HAVE_ONSCREEN_PAD
+/* the tallest game canvas the pad's layout leaves */
+#define ONSCREEN_PAD_CANVAS_H 205
 #define SIMULATOR_TARGET_DPI    /* the simulator's too: its touch slop, edges and
                                  * list rows are the player's (config/sim.h) */
-/* config.cfg changed over USB (an installer's reset of a theme's keys when
- * it switches flavours, a hand edit) loads at once (settings.c), in both
- * flavours */
-#define HAVE_USB_SETTINGS_RELOAD
 
-/* The touch UI's enhancements: the release's "enhanced" flavour. A build
- * with TOUCH_VANILLA (EXTRA_DEFINES) leaves them out, for its "vanilla"
- * flavour: stock Rockbox's touch, keys and themes */
+/* The touch UI's enhancements. A build with TOUCH_VANILLA (EXTRA_DEFINES)
+ * leaves them out, to show the difference: stock Rockbox's touch, keys and
+ * themes. No release is built with it */
 #ifndef TOUCH_VANILLA
 #define HAVE_UI_TRANSITIONS     /* animated screen changes (lcd-tengsen.c, the
                                  * simulator's lcd-bitmap.c) */
+#define HAVE_MODERN_KEYBOARD    /* a phone's keyboard (keyboard_modern.c) */
 #define HAVE_TOUCH_FLING        /* lists track the finger and coast, the EQ's sliders
                                  * follow it (button-ts28.c, the simulator's
                                  * button-sdl.c, time the touch reports) */
 /* Power as a phone's: a press locks the keys with the screen out, the
  * next unlocks and lights it (action.c) */
 #define HAVE_KEYLOCK_SCREEN_OFF
+/* Glyphs cached per skin font (%Fl without a count; 256 otherwise, up to
+ * 60 KB a font, and big themes load 5 to 8): the alphabet and more. A glyph
+ * may then come from the card while text is drawn, so the UI and scroll
+ * threads take a lock (font.h) */
+#define TARGET_SKIN_FONT_GLYPHS 96
+#define HAVE_FONT_TEXT_LOCK
+/* font.c: characters the current font lacks come from /.rockbox/fallback.fnt
+ * (buildzip.pl puts it there), in 16 KB of heap from the boot on */
+#define HAVE_FONT_FALLBACK
+#define FONT_FALLBACK_KEEP
+/* plugins listed by name, with their own icons, and the ones opened last
+ * (apps/plugin_list.h) */
+#define HAVE_PLUGIN_INFO
 /* skin engine extras: %xl(...,over), rounded popups, "accent color" */
 #define HAVE_SKIN_FX
 /* the theme of a first boot and of a settings reset (settings.c):
@@ -120,21 +143,32 @@
     X(PIN_PHONES,      63, KEYS)        /* low: a plug in the jack, high without: L-F-0034, measured (the speaker takes over when it is pulled) */
 #define LARK_BOARD_PADS(X) TENGSEN_PADS(X) TS28_PADS(X)
 
-/* main.c's boot hook runs the first-boot welcome plugin, which returns at
- * once when it has been shown for this release; not in dev builds nor the
- * simulator (as the YP3's) */
-#if !defined(TS28_DEV) && !defined(SIMULATOR)
-#define AUTOROCK     PLUGIN_APPS_DIR "/welcome.rock"
-#define AUTOROCK_ARG "boot"
-#endif
-
 /* The Lark chip code's switches, from this player's build switches */
 #ifdef TS28_DEV
 #define LARK_DEV
+#define HAVE_THREAD_CPU_ACCOUNTING  /* the dev shell's `load` */
 #define DEV_CARD_DIR "/ts28test"    /* the dev shell's files on the card */
+#ifndef TOUCH_VANILLA
+/* a moving list's rows move with the panel's own scroll (lcd_vscroll()): a
+ * frame draws and sends only the rows that come in, over a backdrop too where
+ * that is one colour behind them. Off until the dev shell's `vscroll 1` or the
+ * Debug menu's "List scrolling" */
+#define HAVE_LCD_VSCROLL
+#define LCD_VSCROLL_PLAIN_BACKDROP
+#define LCD_VSCROLL_PACED           /* lcd_vscroll() by 0 rows waits a refresh */
+#define HAVE_LCD_VSCROLL_SWITCH
+#define LCD_VSCROLL_WAY 0           /* after a boot (lcd.h) */
+#define HAVE_PLUGIN_VSCROLL         /* the same for the apps' lists (lib/ui) */
+#endif
 #endif
 #ifdef TS28_RECOVERY_WATCHDOG
 #define LARK_RECOVERY_WATCHDOG
+#endif
+/* system_reboot_recovery(): into USB download mode, also on the host's USB
+ * request (usb_core.c), so a flasher needs no key chord. The player only:
+ * the simulator has no download mode. */
+#ifndef SIMULATOR
+#define HAVE_REBOOT_RECOVERY
 #endif
 
 /* Bluetooth: the SoC's controller (bt-lark.c) under Rockbox's host stack,

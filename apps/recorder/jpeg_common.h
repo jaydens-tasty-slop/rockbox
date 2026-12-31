@@ -31,7 +31,24 @@
 #include "bmp.h"
 
 #define HUFF_LOOKAHEAD 8 /* # of bits of lookahead */
+/* The core's decoder makes the album art cache's covers. Plugins have their
+ * own copy, and the image viewer a decoder that shares these tables. */
+#if defined(HAVE_ALBUMART_CACHE) && !defined(PLUGIN)
+#define JPEG_FOR_CACHE
+#endif
+#ifdef JPEG_FOR_CACHE
+#define JPEG_READ_BUF_SIZE 256 /* a read() costs more than the bytes */
+#else
 #define JPEG_READ_BUF_SIZE 16
+#endif
+
+/* These tables hold bytes: as ints they take 5 KB more per decode */
+#ifdef JPEG_FOR_CACHE
+typedef unsigned char jpeg_huff_t;
+#else
+typedef int jpeg_huff_t;
+#endif
+
 struct derived_tbl
 {
     /* Basic tables: (element [0] of each array is unused) */
@@ -41,13 +58,13 @@ struct derived_tbl
     int valptr[17]; /* huffval[] index of 1st symbol of length k */
 
     /* Back link to public Huffman table (needed only in slow_DECODE) */
-    int* pub;
+    jpeg_huff_t* pub;
 
     /* Lookahead tables: indexed by the next HUFF_LOOKAHEAD bits of
     the input data stream.  If the next Huffman code is no more
     than HUFF_LOOKAHEAD bits long, we can obtain its length and
     the corresponding symbol directly from these tables. */
-    int look_nbits[1<<HUFF_LOOKAHEAD]; /* # bits, or 0 if too long */
+    jpeg_huff_t look_nbits[1<<HUFF_LOOKAHEAD]; /* # bits, or 0 if too long */
     unsigned char look_sym[1<<HUFF_LOOKAHEAD]; /* symbol, or unused */
 };
 
@@ -142,8 +159,8 @@ static inline void yuv_to_rgb(int y, int u, int v, unsigned *r, unsigned *g, uns
 
 struct huffman_table
 {   /* length and code according to JFIF format */
-    int huffmancodes_dc[DC_LEN];
-    int huffmancodes_ac[AC_LEN];
+    jpeg_huff_t huffmancodes_dc[DC_LEN];
+    jpeg_huff_t huffmancodes_ac[AC_LEN];
 };
 
 struct frame_component

@@ -1,0 +1,1698 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Hungarian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: TABLETOP_DICE
+  desc: the dice app: title of its menu. Short.
+  user: core
+  <source>
+    *: "Dice"
+  </source>
+  <dest>
+    *: "Kockák"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_DICE_HELP
+  desc: help of Dice; | starts a new paragraph. {1} is TABLETOP_DICE_HELP_SHAKE, or nothing.
+  user: core
+  <source>
+    *: "Select rolls the dice.|Up goes to the dice. Select holds one: it stays as it is in the next roll. Select again lets it go.|Left goes to the pencil, which changes which dice there are, and to the sets you have saved.|Hold Select for the menu.|{1}Each number is as likely as the others, and what the dice show is decided before they roll."
+    touchscreen: "Roll rolls the dice. Tap a die to hold it: it stays as it is in the next roll. Tap it again to let it go.|The pencil changes which dice there are. The bookmark opens the sets you have saved.|Tap the sum for the last rolls.|{1}Each number is as likely as the others, and what the dice show is decided before they roll."
+  </source>
+  <dest>
+    *: "A Select dob a kockákkal.|A Fel a kockákra lép. A Select megtart egyet: az a következő dobásnál is marad. Újabb Select elengedi.|A Bal a ceruzához visz, amellyel a kockák változtathatók, és a mentett készletekhez.|Tartsa nyomva a Select gombot a menühöz.|{1}Minden szám egyforma eséllyel jön ki, és az eredmény még a gurulás előtt eldől."
+    touchscreen: "A Dobás dob a kockákkal. Koppintson egy kockára a megtartásához: a következő dobásnál is marad. Újabb koppintás elengedi.|A ceruzával a kockák változtathatók. A könyvjelző a mentett készleteket nyitja.|Koppintson az összegre a korábbi dobásokhoz.|{1}Minden szám egyforma eséllyel jön ki, és az eredmény még a gurulás előtt eldől."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_DICE_HELP_SHAKE
+  desc: a paragraph of the help of Dice, on players that feel a shake; keep the | at its end
+  user: core
+  <source>
+    *: "You can also shake the player to roll.|"
+  </source>
+  <dest>
+    *: "A lejátszó megrázásával is dobhat.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_DICE_ABOUT
+  desc: about text of Dice; | starts a new paragraph. Names of people and of the method stay.
+  user: core
+  <source>
+    *: "Dice|Free software under the GNU General Public License, version 2 or later, without any warranty.|Random numbers: xoshiro128** by David Blackman and Sebastiano Vigna (public domain)."
+  </source>
+  <dest>
+    *: "Kockák|Szabad szoftver a GNU General Public License 2. vagy újabb változata alatt, mindenféle garancia nélkül.|Véletlenszámok: xoshiro128**, David Blackman és Sebastiano Vigna (közkincs)."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_DICE_UNREAD
+  desc: shows when the app opens: the saved file can't be read
+  user: core
+  <source>
+    *: "The dice can't be read now. New ones won't be saved"
+  </source>
+  <dest>
+    *: "A kockák most nem olvashatók. Az újak nem mentődnek"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_RANGE
+  desc: what a roll of these dice can give: lowest {1}, highest {2}. Short.
+  user: core
+  <source>
+    *: "{1} to {2}"
+  </source>
+  <dest>
+    *: "{1}–{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_HOW_TO_HOLD
+  desc: under the dice while they roll, until the user has held one. One line.
+  user: core
+  <source>
+    *: "Up: hold a die"
+    touchscreen: "Tap a die to hold it"
+  </source>
+  <dest>
+    *: "Fel: kocka tartása"
+    touchscreen: "Koppintson a megtartáshoz"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ROLL
+  desc: button and bottom row: roll the dice. Very short.
+  user: core
+  <source>
+    *: "Roll"
+  </source>
+  <dest>
+    *: "Dobás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ROLL_REST
+  desc: on the button when some dice are held: roll the others. One line.
+  user: core
+  <source>
+    *: "Roll the rest"
+  </source>
+  <dest>
+    *: "Többi dobása"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ALL_HELD
+  desc: shows for a moment: every die is held, so none can roll. One line.
+  user: core
+  <source>
+    *: "All dice are held"
+  </source>
+  <dest>
+    *: "Minden kocka tartva"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ROLL_FIRST
+  desc: shows for a moment: a die can be held only after a roll. One line.
+  user: core
+  <source>
+    *: "Roll first"
+  </source>
+  <dest>
+    *: "Előbb dobjon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_TOSS_A_COIN
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Toss a coin"
+  </source>
+  <dest>
+    *: "Érmefeldobás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_PICK_A_NUMBER
+  desc: menu entry and title: a random number between two. One line.
+  user: core
+  <source>
+    *: "Pick a number"
+  </source>
+  <dest>
+    *: "Számsorsolás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_HISTORY
+  desc: menu entry and title: the last rolls, or the steps of a game. Short.
+  user: core
+  <source>
+    *: "History"
+  </source>
+  <dest>
+    *: "Előzmények"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SHAKE_ON
+  desc: menu entry: shaking the player rolls from now on. One line.
+  user: core
+  <source>
+    *: "Roll with a shake"
+  </source>
+  <dest>
+    *: "Dobás rázással"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SHAKE_OFF
+  desc: menu entry: shaking doesn't roll from now on. One line.
+  user: core
+  <source>
+    *: "Don't roll with a shake"
+  </source>
+  <dest>
+    *: "Ne dobjon rázásra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_COIN
+  desc: title of the coin screen. Short.
+  user: core
+  <source>
+    *: "Coin"
+  </source>
+  <dest>
+    *: "Érme"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_TOSS
+  desc: button: toss the coin. One line.
+  user: core
+  <source>
+    *: "Toss"
+  </source>
+  <dest>
+    *: "Feldobás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_HEADS
+  desc: how often heads came: %d is the number. Short.
+  user: core
+  <source>
+    *: "Heads %d"
+  </source>
+  <dest>
+    *: "Fej %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_TAILS
+  desc: how often tails came. Short.
+  user: core
+  <source>
+    *: "Tails %d"
+  </source>
+  <dest>
+    *: "Írás %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_COUNT_FROM_NOTHING
+  desc: menu entry of the coin: forget the count. One line.
+  user: core
+  <source>
+    *: "Count from nothing"
+  </source>
+  <dest>
+    *: "Számlálás nullázása"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SAVE_ROW
+  desc: first row of the saved dice: save the set on the tray, %s such as 2d6+3. One line.
+  user: core
+  <source>
+    *: "Save %s"
+  </source>
+  <dest>
+    *: "%s mentése"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SAVED_DICE
+  desc: title: the list of saved sets of dice. One line.
+  user: core
+  <source>
+    *: "Saved dice"
+  </source>
+  <dest>
+    *: "Mentett kockák"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_HOLD_REMOVE
+  desc: bottom row: holding Select removes a set. One line.
+  user: core
+  <source>
+    *: "Hold: remove"
+  </source>
+  <dest>
+    *: "Tartva: törlés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_USE_HOLD_REMOVE
+  desc: bottom row, if there is room: Select takes the set, held it removes it. One line.
+  user: core
+  <source>
+    *: "Use, hold: remove"
+  </source>
+  <dest>
+    *: "Elővesz, tartva: törlés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_HOLD_A_ROW
+  desc: touchscreen: under the list of saved sets. One line.
+  user: core
+  <source>
+    *: "Hold a row to remove it"
+  </source>
+  <dest>
+    *: "Törléshez tartsa a sort"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NO_ROOM_FOR_MORE
+  desc: shows for a moment: the list of saved sets is full. One line.
+  user: core
+  <source>
+    *: "No room for more"
+  </source>
+  <dest>
+    *: "Nincs több hely"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_REMOVE_THESE
+  desc: question before a saved set is removed
+  user: core
+  <source>
+    *: "Remove these dice?"
+  </source>
+  <dest>
+    *: "Törli ezeket a kockákat?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NO_ROLLS
+  desc: the history is empty. One line.
+  user: core
+  <source>
+    *: "No rolls yet"
+  </source>
+  <dest>
+    *: "Még nem dobott"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_CLEAR_HISTORY
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Clear history"
+  </source>
+  <dest>
+    *: "Előzmények törlése"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NONE_PICKED
+  desc: in place of the number, before one is drawn. One line.
+  user: core
+  <source>
+    *: "None picked yet"
+  </source>
+  <dest>
+    *: "Még nincs szám"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_PICK
+  desc: button: draw a number. One line.
+  user: core
+  <source>
+    *: "Pick"
+  </source>
+  <dest>
+    *: "Sorsol"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_FROM
+  desc: over the wheel of the smallest number. Short.
+  user: core
+  <source>
+    *: "From"
+  </source>
+  <dest>
+    *: "Ettől"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_TO
+  desc: over the wheel of the largest number. Short.
+  user: core
+  <source>
+    *: "To"
+  </source>
+  <dest>
+    *: "Eddig"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SUM_LESS
+  desc: bottom row: makes the number added to the sum smaller. One line.
+  user: core
+  <source>
+    *: "Sum 1 less"
+  </source>
+  <dest>
+    *: "Összeghez -1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SUM_MORE
+  desc: bottom row: makes it larger. One line.
+  user: core
+  <source>
+    *: "Sum 1 more"
+  </source>
+  <dest>
+    *: "Összeghez +1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_REMOVE_ALL
+  desc: bottom row: takes away all dice. One line.
+  user: core
+  <source>
+    *: "Remove all"
+  </source>
+  <dest>
+    *: "Mind törlése"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_REMOVE_DIE
+  desc: bottom row: takes away a die with %d sides, d6. One line.
+  user: core
+  <source>
+    *: "Remove d%d"
+  </source>
+  <dest>
+    *: "d%d törlése"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ADD_DIE
+  desc: bottom row: adds a die with %d sides. One line.
+  user: core
+  <source>
+    *: "Add d%d"
+  </source>
+  <dest>
+    *: "d%d hozzáadása"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ADD_A_DIE
+  desc: in the empty field where the dice will be. One line.
+  user: core
+  <source>
+    *: "Add a die"
+  </source>
+  <dest>
+    *: "Adjon hozzá kockát"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NO_DICE
+  desc: title while no die is chosen. Short.
+  user: core
+  <source>
+    *: "No dice"
+  </source>
+  <dest>
+    *: "Nincs kocka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SAVED_ALREADY
+  desc: shows for a moment: %s, such as 2d6, is in the list
+  user: core
+  <source>
+    *: "%s is saved already"
+  </source>
+  <dest>
+    *: "%s már mentve van"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SAVED
+  desc: shows for a moment: %s is now in the list
+  user: core
+  <source>
+    *: "Saved %s"
+  </source>
+  <dest>
+    *: "%s elmentve"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NO_ROOM_FOR
+  desc: shows for a moment: the list is full, %s was not saved
+  user: core
+  <source>
+    *: "No room for %s"
+  </source>
+  <dest>
+    *: "Nincs hely ennek: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SAVE_SET
+  desc: menu entry: save the set of dice. One line.
+  user: core
+  <source>
+    *: "Save this set"
+  </source>
+  <dest>
+    *: "Készlet mentése"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_MOST_DICE
+  desc: shows for a moment: no more dice fit. One line.
+  user: core
+  <source>
+    *: "12 dice at most"
+  </source>
+  <dest>
+    *: "Legfeljebb 12 kocka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SCOREBOARD
+  desc: the score app: title of its first screen and menu. Short.
+  user: core
+  <source>
+    *: "Scoreboard"
+  </source>
+  <dest>
+    *: "Eredményjelző"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SCORE_HELP
+  desc: help of Scoreboard; | starts a new paragraph. x2 and x3 are keys.
+  user: core
+  <source>
+    *: "Darts: go to the number that was hit and press Select. For a double or a treble choose x2 or x3 first: then the focus is back on the number.|The boxes over the numbers show what to aim at. Go up to one and press Select if it was hit.|Any game: Right adds the amount that the bottom row says. Select types another one, or takes points away.|Undo is with the numbers, and in the menu: hold Select.|Hold Left to leave a screen with numbers.|Games are kept when you leave or switch off."
+    touchscreen: "Darts: tap the number that was hit. For a double or a treble tap x2 or x3 first.|The three boxes over the numbers are this visit's darts. Those not thrown yet show what to aim at. Tap one if it was hit.|Any game: plus and minus change the score by the amount chosen at the bottom. Tap a name to type another one.|The arrow at the top takes the last step back, as often as you like.|Games are kept when you leave or switch off."
+  </source>
+  <dest>
+    *: "Darts: lépjen az eltalált számra, és nyomja meg a Select gombot. Duplához vagy triplához előbb válassza az x2 vagy x3 gombot: a fókusz visszakerül a számra.|A számok fölötti mezők mutatják, mire célozzon. Lépjen az egyikre, és nyomja meg a Select gombot, ha eltalálta.|Bármely játék: a Jobb az alsó sorban jelzett értéket adja hozzá. A Select másikat ír be, vagy pontot von le.|A Visszavonás a számoknál és a menüben van: tartsa nyomva a Select gombot.|A számos képernyőről a Bal nyomva tartásával léphet ki.|Kilépéskor és kikapcsoláskor a játékok megmaradnak."
+    touchscreen: "Darts: koppintson az eltalált számra. Duplához vagy triplához előbb az x2 vagy x3 gombra.|A számok fölötti három mező e kör három nyila. A még el nem dobottak mutatják, mire célozzon. Koppintson egyre, ha eltalálta.|Bármely játék: a plusz és mínusz az alul választott értékkel módosítja a pontot. Koppintson egy névre másik beírásához.|A fenti nyíl visszavonja az utolsó lépést, akárhányszor.|Kilépéskor és kikapcsoláskor a játékok megmaradnak."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SCORE_ABOUT
+  desc: about text of Scoreboard; | starts a new paragraph
+  user: core
+  <source>
+    *: "Scoreboard|Free software under the GNU General Public License, version 2 or later, without any warranty."
+  </source>
+  <dest>
+    *: "Eredményjelző|Szabad szoftver a GNU General Public License 2. vagy újabb változata alatt, mindenféle garancia nélkül."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NOT_SAVED
+  desc: shows on leaving: the games could not be written
+  user: core
+  <source>
+    *: "The games were not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "A játékok nincsenek mentve. Tele a kártya?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_GAMES_UNREAD
+  desc: shows when the app opens: the saved file can't be read
+  user: core
+  <source>
+    *: "The games can't be read now. New ones won't be saved"
+  </source>
+  <dest>
+    *: "A játékok most nem olvashatók. Az újak nem mentődnek"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_PLAYER
+  desc: the usual name of a player, with their number. Short.
+  user: core
+  <source>
+    *: "Player %d"
+  </source>
+  <dest>
+    *: "%d. játékos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_LIST
+  desc: two parts of a list of names and scores
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_DARTS
+  desc: the game of darts: title and menu title. Short.
+  user: core
+  <source>
+    *: "Darts"
+  </source>
+  <dest>
+    *: "~Darts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_MISS
+  desc: a dart that hit nothing. Very short.
+  user: core
+  <source>
+    *: "Miss"
+  </source>
+  <dest>
+    *: "Mellé"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_BULL
+  desc: the middle of the dart board. Very short.
+  user: core
+  <source>
+    *: "Bull"
+  </source>
+  <dest>
+    *: "~Bull"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_BUST
+  desc: beside a player: the last three darts scored too much and don't count. Short.
+  user: core
+  <source>
+    *: "Bust"
+  </source>
+  <dest>
+    *: "Túldobta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SCORED
+  desc: beside a player: the points of their last three darts. Short.
+  user: core
+  <source>
+    *: "Scored %d"
+  </source>
+  <dest>
+    *: "Dobott: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_AVERAGE
+  desc: beside a player: points for three darts on average, %s such as 45.3. Short.
+  user: core
+  <source>
+    *: "Avg %s"
+  </source>
+  <dest>
+    *: "Átl. %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_UNDO
+  desc: button and menu entry: take the last step back. Short.
+  user: core
+  <source>
+    *: "Undo"
+  </source>
+  <dest>
+    *: "Vissza"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NEW_MATCH
+  desc: button, menu entry and title: a new match of darts. Short.
+  user: core
+  <source>
+    *: "New match"
+  </source>
+  <dest>
+    *: "Új meccs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NEXT_LEG
+  desc: button after a leg of darts. Short.
+  user: core
+  <source>
+    *: "Next leg"
+  </source>
+  <dest>
+    *: "Következő leg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_WINS
+  desc: %s is the player who has won. One line.
+  user: core
+  <source>
+    *: "%s wins"
+  </source>
+  <dest>
+    *: "%s nyert"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_WINS_LEG
+  desc: %s is the player who has won this leg of darts
+  user: core
+  <source>
+    *: "%s wins the leg"
+  </source>
+  <dest>
+    *: "%s nyerte a leget"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_FINISHED
+  desc: under the winner: {1} points of the last visit, {2} average
+  user: core
+  <source>
+    *: "Finished {1}, average {2}"
+  </source>
+  <dest>
+    *: "Kiszálló {1}, átlag {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_LEG
+  desc: title: the number of this leg of darts. Short.
+  user: core
+  <source>
+    *: "Leg %d"
+  </source>
+  <dest>
+    *: "%d. leg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_BUST_TOO_MUCH
+  desc: shows for a moment after a bust. One line.
+  user: core
+  <source>
+    *: "Bust: too much"
+  </source>
+  <dest>
+    *: "Túldobta: sok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_BUST_ONE_LEFT
+  desc: shows for a moment after a bust: 1 point can't be finished. One line.
+  user: core
+  <source>
+    *: "Bust: 1 is left"
+  </source>
+  <dest>
+    *: "Túldobta: 1 maradt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_BUST_NOT_DOUBLE
+  desc: shows for a moment after a bust: the last dart must be a double. One line.
+  user: core
+  <source>
+    *: "Bust: not a double"
+  </source>
+  <dest>
+    *: "Túldobta: nem dupla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NO_TREBLE_BULL
+  desc: shows for a moment: x3 and the bull don't go together. One line.
+  user: core
+  <source>
+    *: "There is no treble bull"
+  </source>
+  <dest>
+    *: "Nincs tripla bull"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NOTHING_TO_UNDO
+  desc: shows for a moment. One line.
+  user: core
+  <source>
+    *: "Nothing to undo"
+  </source>
+  <dest>
+    *: "Nincs mit visszavonni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_END_MATCH
+  desc: question before a new match of darts
+  user: core
+  <source>
+    *: "End this match?"
+  </source>
+  <dest>
+    *: "Befejezi a meccset?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_TABLE
+  desc: menu entry and title: how all players of darts do. Short.
+  user: core
+  <source>
+    *: "Table"
+  </source>
+  <dest>
+    *: "Táblázat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NAMES
+  desc: menu entry: the players' names. Short.
+  user: core
+  <source>
+    *: "Names"
+  </source>
+  <dest>
+    *: "Nevek"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ROUND
+  desc: the number of the round, at most 999. Short.
+  user: core
+  <source>
+    *: "Round %d"
+  </source>
+  <dest>
+    *: "%d. kör"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ROUND_SHORT
+  desc: the same where there is little room. Short.
+  user: core
+  <source>
+    *: "R %d"
+  </source>
+  <dest>
+    *: "%d. kör"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_DRAW
+  desc: title: more than one player has won. Short.
+  user: core
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "Döntetlen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_WINNER
+  desc: title: somebody has won. Short.
+  user: core
+  <source>
+    *: "Winner"
+  </source>
+  <dest>
+    *: "Győztes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NEXT_ROUND
+  desc: bottom row. One line.
+  user: core
+  <source>
+    *: "Next round"
+  </source>
+  <dest>
+    *: "Következő kör"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_POINTS
+  desc: bottom row: Select types points for a player. Very short.
+  user: core
+  <source>
+    *: "Points"
+  </source>
+  <dest>
+    *: "Pontok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_TOO_MUCH
+  desc: shows for a moment: the score would be too large. One line.
+  user: core
+  <source>
+    *: "That is too much"
+  </source>
+  <dest>
+    *: "Ez túl sok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NOW
+  desc: over the number pad: the player's score now
+  user: core
+  <source>
+    *: "Now %ld"
+  </source>
+  <dest>
+    *: "Most %ld"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_TAKE
+  desc: button: take the typed points away. Short.
+  user: core
+  <source>
+    *: "Take"
+  </source>
+  <dest>
+    *: "Levon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_TAKE_NUMBER
+  desc: the same with the number. Short.
+  user: core
+  <source>
+    *: "Take %d"
+  </source>
+  <dest>
+    *: "%d levonása"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ADD
+  desc: button: add the typed points. Short.
+  user: core
+  <source>
+    *: "Add"
+  </source>
+  <dest>
+    *: "Hozzáad"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ADD_NUMBER
+  desc: the same with the number. Short.
+  user: core
+  <source>
+    *: "Add %d"
+  </source>
+  <dest>
+    *: "%d hozzáadása"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_RIGHT_ADDS
+  desc: title of the choice: what a press of Right adds. One line.
+  user: core
+  <source>
+    *: "Right adds"
+  </source>
+  <dest>
+    *: "A Jobb hozzáad"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_WHAT_RIGHT_ADDS
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "What Right adds"
+  </source>
+  <dest>
+    *: "Mit adjon a Jobb"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_END_GAME
+  desc: question before a new game
+  user: core
+  <source>
+    *: "End this game?"
+  </source>
+  <dest>
+    *: "Befejezi a játékot?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NEW_GAME
+  desc: menu entry and title. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Új játék"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_GAME
+  desc: title of the menu of a game. Short.
+  user: core
+  <source>
+    *: "Game"
+  </source>
+  <dest>
+    *: "Játék"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_START_LEG
+  desc: on the first screen: darts started from {1}, now in leg {2}. One line.
+  user: core
+  <source>
+    *: "{1}, leg {2}"
+  </source>
+  <dest>
+    *: "{1}, {2}. leg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_DARTS_STARTS
+  desc: on the first screen: the scores darts can start from. One line.
+  user: core
+  <source>
+    *: "301, 501 or 701"
+  </source>
+  <dest>
+    *: "301, 501 vagy 701"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ANY_GAME
+  desc: on the first screen: points for a game other than darts. One line.
+  user: core
+  <source>
+    *: "Any other game"
+  </source>
+  <dest>
+    *: "Bármely más játék"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_GAME_PLAYERS
+  desc: under it. One line.
+  user: core
+  <source>
+    *: "Points for 2 to 8 players"
+  </source>
+  <dest>
+    *: "Pontok 2–8 játékosnak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_GAME_PLAYERS_SHORT
+  desc: the same on small screens. One line.
+  user: core
+  <source>
+    *: "2 to 8 players"
+  </source>
+  <dest>
+    *: "2–8 játékos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ADD_PLAYER
+  desc: last row of the list of players. One line.
+  user: core
+  <source>
+    *: "Add a player"
+  </source>
+  <dest>
+    *: "Játékos hozzáadása"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_PLAYERS
+  desc: title of the list, and a setting with their number. Short.
+  user: core
+  <source>
+    *: "Players"
+  </source>
+  <dest>
+    *: "Játékosok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ONE_PLAYER_AT_LEAST
+  desc: shows for a moment: the last player can't be removed. One line.
+  user: core
+  <source>
+    *: "One player at least"
+  </source>
+  <dest>
+    *: "Legalább egy játékos kell"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_OTHER_NAME
+  desc: choice for a player: give another name. One line.
+  user: core
+  <source>
+    *: "Other name"
+  </source>
+  <dest>
+    *: "Más név"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_MOVE_UP
+  desc: choice for a player: earlier in the order of turns. One line.
+  user: core
+  <source>
+    *: "Move up"
+  </source>
+  <dest>
+    *: "Előrébb"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_LEGS_ONE
+  desc: a setting: how many legs win the match of darts
+  user: core
+  <source>
+    *: "%d leg"
+  </source>
+  <dest>
+    *: "~%d leg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_LEGS_OTHER
+  desc: a setting: how many legs win the match of darts
+  user: core
+  <source>
+    *: "%d legs"
+  </source>
+  <dest>
+    *: "%d leg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ANY_DART
+  desc: value of the setting Finish: any dart may end a leg. Short.
+  user: core
+  <source>
+    *: "Any dart"
+  </source>
+  <dest>
+    *: "Bármely nyíl"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_DOUBLE
+  desc: value of the setting Finish: a leg ends with a double. Short.
+  user: core
+  <source>
+    *: "Double"
+  </source>
+  <dest>
+    *: "Dupla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_START_FROM
+  desc: setting of darts: 301, 501 or 701. Short.
+  user: core
+  <source>
+    *: "Start from"
+  </source>
+  <dest>
+    *: "Kezdőpont"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_FIRST_TO
+  desc: setting of darts: who has so many legs first wins. Short.
+  user: core
+  <source>
+    *: "First to"
+  </source>
+  <dest>
+    *: "Győzelemig"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_FINISH
+  desc: setting of darts: how a leg must end. Short.
+  user: core
+  <source>
+    *: "Finish"
+  </source>
+  <dest>
+    *: "Kiszállás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NO_TARGET
+  desc: value of the setting Target: there is none. Short.
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Nincs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_TARGET_SCORE
+  desc: title over the number pad. One line.
+  user: core
+  <source>
+    *: "Target score"
+  </source>
+  <dest>
+    *: "Célpontszám"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_ZERO_FOR_NONE
+  desc: over the number pad: type 0 to have no target. One line.
+  user: core
+  <source>
+    *: "0 for none"
+  </source>
+  <dest>
+    *: "0, ha nincs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SET
+  desc: button: take the typed target. Short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Beállít"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_SET_NUMBER
+  desc: the same with the number. Short.
+  user: core
+  <source>
+    *: "Set %d"
+  </source>
+  <dest>
+    *: "%d beállítása"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_LOWEST
+  desc: value of the setting Wins: the lowest score wins. Short.
+  user: core
+  <source>
+    *: "Lowest"
+  </source>
+  <dest>
+    *: "Legalacsonyabb"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_HIGHEST
+  desc: value of the setting Wins: the highest score wins. Short.
+  user: core
+  <source>
+    *: "Highest"
+  </source>
+  <dest>
+    *: "Legmagasabb"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_TARGET
+  desc: setting of a game: the score that ends it. Short.
+  user: core
+  <source>
+    *: "Target"
+  </source>
+  <dest>
+    *: "Cél"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_WHO_WINS
+  desc: setting of a game: whether the highest or lowest score wins. Short.
+  user: core
+  <source>
+    *: "Wins"
+  </source>
+  <dest>
+    *: "Nyer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_PLAYER_STATS
+  desc: a player in the table of darts: {1} average, {2} best visit, {3} legs won
+  user: core
+  <source>
+    *: "Avg {1}, best {2}, legs {3}"
+  </source>
+  <dest>
+    *: "Átl. {1}, legj. {2}, leg {3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_START
+  desc: button: begin the game. One line.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "Indítás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TABLETOP_NO_POINTS
+  desc: the history of a game is empty. One line.
+  user: core
+  <source>
+    *: "No points yet"
+  </source>
+  <dest>
+    *: "Még nincs pont"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

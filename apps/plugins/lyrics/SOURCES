@@ -1,0 +1,40 @@
+#include "follows_music.h"
+
+lyrics_app.c
+
+/* the lyrics: plain C, tested on a PC (tests/) */
+line_builder.c
+lyrics.c
+parse.c
+stamps.c
+tag_lyrics.c
+text_reader.c
+
+/* where they come from, and the user's choices */
+finder.c
+loader.c
+options.c
+song_info.c
+
+/* on the screen */
+layout.c
+text_row.c
+view.c
+view_draw.c
+view_place.c
+screen_read.c
+
+#if FOLLOWS_MUSIC
+controls.c
+panel.c
+retime.c
+save.c
+screen_follow.c
+screen_tap.c
+screen_timing.c
+#if defined(HAVE_SHARED_CODEC_PLUGIN_BUFFER)
+song_sim.c
+#else
+song.c
+#endif
+#endif

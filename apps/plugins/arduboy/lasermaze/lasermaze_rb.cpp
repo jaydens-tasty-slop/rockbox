@@ -14,10 +14,11 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Place mirrors so the laser beam hits every target; 70 levels.", "",
     "Directions: move the cursor.", "",
-    "Select: pick up, place or rotate a mirror (A).", "",
-    "Select + Down: laser on/off (B); a thumbs up moves to the next "
-    "level.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: pick up, place or rotate a mirror (A).",
+            "A: pick up, place or rotate a mirror."), "",
+    AB_HELP("Select + Down: laser on/off (B); a thumbs up moves to the next level.",
+            "B: laser on/off; a thumbs up moves to the next level."), "",
+    AB_HELP_MENU,
     NULL
 };
 

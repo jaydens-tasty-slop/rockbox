@@ -57,7 +57,7 @@ devlog.c
 target/hosted/rolo.c
 #endif
 
-#if CONFIG_BINFMT == BINFMT_ROCK
+#if CONFIG_BINFMT == BINFMT_ROCK && CONFIG_CPU != BDJ_VM
 lc-rock.c
 #endif
 
@@ -78,6 +78,9 @@ common/devicedata.c
 
 #ifdef HAVE_SDL
 target/hosted/sdl/button-sdl.c
+#if defined(HAVE_ACCELEROMETER) && defined(SIMULATOR)
+target/hosted/sdl/accelerometer-sdl.c
+#endif
 target/hosted/sdl/kernel-sdl.c
 target/hosted/sdl/lcd-bitmap.c
 #ifdef HAVE_REMOTE_LCD
@@ -305,7 +308,7 @@ common/loader_strerror.c
 #ifdef RKW_FORMAT
 common/crc32-rkw.c
 #endif
-#if (CONFIG_PLATFORM & PLATFORM_NATIVE)
+#if (CONFIG_PLATFORM & PLATFORM_NATIVE) && !defined(HAVE_SYSCALL_FILESYSTEM)
 common/dir.c
 common/disk_cache.c
 common/fat.c
@@ -320,7 +323,7 @@ common/dircache.c
 common/pathfuncs.c
 common/fdprintf.c
 common/linked_list.c
-#if (!(CONFIG_PLATFORM & PLATFORM_HOSTED))
+#if (!(CONFIG_PLATFORM & PLATFORM_HOSTED)) && !defined(HAVE_SYSCALL_FILESYSTEM)
 common/rb_namespace.c
 #endif
 common/rectangle.c
@@ -397,7 +400,9 @@ drivers/lcd-2bit-vert.c
 drivers/lcd-2bit-vi.c
 #endif /* LCD_PIXELFORMAT */
 #elif LCD_DEPTH == 16
-#if LCD_STRIDEFORMAT == VERTICAL_STRIDE
+#ifdef HAVE_LCD_PALETTE
+drivers/lcd-palette.c
+#elif LCD_STRIDEFORMAT == VERTICAL_STRIDE
 drivers/lcd-16bit-vert.c
 #else
 drivers/lcd-16bit.c
@@ -405,6 +410,9 @@ drivers/lcd-16bit.c
 #elif (LCD_DEPTH == 24) || (LCD_PIXELFORMAT == XRGB8888)
 drivers/lcd-24bit.c
 #endif /* LCD_DEPTH */
+#ifdef HAVE_LCD_VSCROLL
+drivers/lcd-vscroll.c
+#endif
 common/diacritic.c
 
 #ifdef HAVE_REMOTE_LCD
@@ -434,6 +442,9 @@ drivers/serial.c
 #endif /* PLATFORM_NATIVE */
 #ifdef HAVE_TOUCHSCREEN
 drivers/touchscreen.c
+#if defined(HAVE_ONSCREEN_PAD) && !defined(BOOTLOADER)
+drivers/onscreen_pad.c
+#endif
 #endif
 
 
@@ -454,7 +465,8 @@ drivers/ata.c
 #if (CONFIG_STORAGE & STORAGE_SD)
 drivers/sd.c
 #endif
-#if (CONFIG_STORAGE & STORAGE_RAMDISK) && CONFIG_CPU != X86_64_UEFI
+#if (CONFIG_STORAGE & STORAGE_RAMDISK) && CONFIG_CPU != X86_64_UEFI && \
+    CONFIG_CPU != BDJ_VM
 drivers/ramdisk.c
 #endif
 storage.c
@@ -572,6 +584,22 @@ bluetooth/hfp.c
 #ifdef HAVE_BLUETOOTH_HID
 bluetooth/hid.c
 #endif
+#ifdef HAVE_BT_TRANSFER
+bluetooth/ertm.c
+#endif
+#ifdef HAVE_BT_FILES
+bluetooth/obex.c
+#endif
+#ifdef HAVE_BT_SEND
+bluetooth/push.c
+#endif
+#ifdef HAVE_BT_REMOTE
+bluetooth/remote.c
+#endif
+#ifdef HAVE_BT_LINK
+bluetooth/link.c
+player-link-bt.c
+#endif
 bluetooth/media.c
 bluetooth/debug.c
 #ifndef HAVE_BLUETOOTH_SBC_ENCODER
@@ -580,6 +608,10 @@ bluetooth/sbc_enc.c
 #ifdef SIMULATOR
 target/hosted/sdl/bt-sdl.c
 #endif
+#endif
+
+#if defined(HAVE_PLAYER_LINK) && !defined(HAVE_BT_LINK)
+target/hosted/sdl/player-link-sdl.c
 #endif
 
 /* Audio codec */
@@ -926,6 +958,9 @@ target/arm/rk27xx/crt0.S
 target/arm/crt0.S
 #endif /* defined(CPU_*) */
 
+#elif CONFIG_CPU == BDJ_VM
+target/mips/bdj/crt0.S
+
 #elif defined(CPU_MIPS) && (CONFIG_PLATFORM & PLATFORM_NATIVE)
 target/mips/exception-mips.S
 target/mips/mmu-mips.c
@@ -1002,6 +1037,9 @@ usbstack/usb_audio.c
 #endif
 #ifdef USB_ENABLE_CHARGING_ONLY
 usbstack/usb_charging_only.c
+#endif
+#ifdef HAVE_USB_REMOTE
+usbstack/usb_remote.c
 #endif
 #ifdef USB_ENABLE_HID
 usbstack/usb_hid.c
@@ -1841,6 +1879,18 @@ target/x86_64/uefi/rtc-uefi.c
 target/x86_64/uefi/debug-uefi.c
 #endif /* CONFIG_CPU == X86_64_UEFI */
 
+#if CONFIG_CPU == BDJ_VM
+target/mips/bdj/system-bdj.c
+target/mips/bdj/lcd-bdj.c
+target/mips/bdj/backlight-bdj.c
+target/mips/bdj/button-bdj.c
+target/mips/bdj/filesystem-bdj.c
+target/mips/bdj/lc-bdj.c
+target/mips/bdj/pcm-bdj.c
+target/mips/bdj/rtc-bdj.c
+target/mips/bdj/debug-bdj.c
+#endif /* CONFIG_CPU == BDJ_VM */
+
 #if CONFIG_CPU == X1000
 target/mips/ingenic_x1000/aic-x1000.c
 target/mips/ingenic_x1000/boot-x1000.c
@@ -2115,6 +2165,10 @@ target/arm/stm32/usb-stm32h7.c
 #endif
 
 #if CONFIG_CPU == SL6801
+/* The SL6806 (yp4) shares the entry, kernel, fault and dev log code with
+ * the SL6801 (yp3); its board drivers are its own (yp4/). Only an SL6806
+ * config sets SL6801_CHIP here: this file does not see sl6801.h's default.
+ * The SL6806 sets its recovery reason through its own PMU registers (yp4/). */
 target/arm/sl6801/yp3/crt0.S
 target/arm/sl6801/system-sl6801.c
 target/arm/sl6801/kernel-sl6801.c
@@ -2122,14 +2176,54 @@ target/arm/sl6801/kernel-sl6801.c
 target/arm/sl6801/yp3/recovery-watchdog-yp3.c
 target/arm/sl6801/yp3/recovery-hw-yp3.S
 target/arm/sl6801/yp3/recovery-entry-yp3.S
+#if defined(SL6801_CHIP) && SL6801_CHIP == 6806
+target/arm/sl6801/yp4/recovery-flags-yp4.c
+#else
 target/arm/sl6801/yp3/recovery-flags-yp3.c
 #endif
+#endif
+#if !defined(SL6801_CHIP) || SL6801_CHIP != 6806
 target/arm/sl6801/yp3/power-yp3.c
 target/arm/sl6801/yp3/debug-yp3.c
+#endif
 target/arm/sl6801/yp3/nor-clock-yp3.c
 target/arm/sl6801/yp3/nor-clock-leaf-yp3.S
 target/arm/sl6801/yp3/fault-entry-yp3.S
 target/arm/sl6801/yp3/fault-yp3.c
+#if defined(SL6801_CHIP) && SL6801_CHIP == 6806
+target/arm/sl6801/yp4/nor-yp4.c
+target/arm/sl6801/yp4/power-yp4.c
+target/arm/sl6801/yp4/model-yp4.c
+target/arm/sl6801/yp4/poweroff-yp4.c
+target/arm/sl6801/yp4/debug-yp4.c
+target/arm/sl6801/yp4/lcd-yp4.c
+#ifdef M7_SL6806
+target/arm/sl6801/yp4/board-m7.c
+target/arm/sl6801/yp4/touchkeys-m7.c
+#elif defined(D30_SL6806)
+target/arm/sl6801/yp4/board-d30.c
+target/arm/sl6801/yp4/detect-d30.c
+target/arm/sl6801/yp4/touch-d30.c
+#else
+target/arm/sl6801/yp4/board-yp4.c
+#endif
+target/arm/sl6801/yp4/backlight-yp4.c
+target/arm/sl6801/yp3/sd-yp3.c
+target/arm/sl6801/yp3/pmu-yp3.c
+target/arm/sl6801/yp4/pmu-setup-yp4.c
+target/arm/sl6801/yp4/pcm-yp4.c
+target/arm/sl6801/yp4/audiohw-yp4.c
+target/arm/sl6801/yp4/button-yp4.c
+target/arm/sl6801/yp4/adc-yp4.c
+#if CONFIG_TUNER || defined(D30_SL6806)
+target/arm/sl6801/yp4/i2c-sl6806.c
+#endif
+#if CONFIG_TUNER
+target/arm/sl6801/yp4/fmradio-i2c-yp4.c
+target/arm/sl6801/yp3/capture-yp3.c
+#endif
+target/arm/sl6801/yp3/rtc-yp3.c
+#else
 target/arm/sl6801/yp3/lcd-yp3.c
 target/arm/sl6801/yp3/backlight-yp3.c
 target/arm/sl6801/yp3/sd-yp3.c
@@ -2137,14 +2231,25 @@ target/arm/sl6801/yp3/audiohw-yp3.c
 target/arm/sl6801/yp3/pcm-yp3.c
 target/arm/sl6801/yp3/adc-yp3.c
 target/arm/sl6801/yp3/button-yp3.c
+#ifdef HAVE_TOUCHSCREEN
+target/arm/sl6801/yp3/touch-yp3.c
+#endif
 target/arm/sl6801/yp3/gpio-yp3.c
 target/arm/sl6801/yp3/pmu-yp3.c
 target/arm/sl6801/yp3/rtc-yp3.c
 target/arm/sl6801/yp3/fmradio-i2c-yp3.c
 target/arm/sl6801/yp3/capture-yp3.c
+#endif
 #ifdef YP3_DEV
 target/arm/sl6801/yp3/dev-yp3.c
+#if CONFIG_TUNER
+target/arm/sl6801/yp3/dev-fm-yp3.c
+#endif
+#if defined(SL6801_CHIP) && SL6801_CHIP == 6806
+target/arm/sl6801/yp4/dev-shell-yp4.c
+#else
 target/arm/sl6801/yp3/dev-shell-yp3.c
+#endif
 #endif
 #ifdef HAVE_USBSTACK
 target/arm/sl6801/yp3/usb-yp3.c

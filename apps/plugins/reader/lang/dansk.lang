@@ -1,0 +1,1127 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Danish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: READER_NAME
+  desc: the app: header of its first screen and title of its menu. Short.
+  user: core
+  <source>
+    *: "Reader"
+  </source>
+  <dest>
+    *: "Læser"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_BOOKS
+  desc: first screen, large, while no book was opened yet
+  user: core
+  <source>
+    *: "No books yet"
+  </source>
+  <dest>
+    *: "Ingen bøger endnu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_BOOKS_HOW
+  desc: below READER_NO_BOOKS. Files is Rockbox's file browser, LANG_DIR_BROWSER.
+  user: core
+  <source>
+    *: "Open an .epub or text file from Files, and it will be here next time."
+  </source>
+  <dest>
+    *: "Åbn en .epub- eller tekstfil fra Filer, så er den her næste gang."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_READ
+  desc: bottom row, what Select does with the focused book: open it to read. Short.
+  user: core
+  <source>
+    *: "Read"
+  </source>
+  <dest>
+    *: "Læs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LIBRARY_HELP
+  desc: help of the first screen, the list of books; | starts a new paragraph. Files is Rockbox's file browser.
+  user: core
+  <source>
+    *: "Open an .epub or text file from Files to read it.|The last books you read are here.|Hold a book to take it off this list. Its file stays on the card."
+  </source>
+  <dest>
+    *: "Åbn en .epub- eller tekstfil fra Filer for at læse den.|Her er de sidste bøger, du har læst.|Hold på en bog for at fjerne den fra listen. Filen bliver på kortet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TAKE_OFF_ASK
+  desc: question; its file stays
+  user: core
+  <source>
+    *: "Take this book off the list?"
+  </source>
+  <dest>
+    *: "Fjern bogen fra listen?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_SAVED
+  desc: short message: the list of books, or a bookmark
+  user: core
+  <source>
+    *: "It couldn't be saved"
+  </source>
+  <dest>
+    *: "Det kunne ikke gemmes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FILE_GONE
+  desc: short message: that of a book in the list
+  user: core
+  <source>
+    *: "The file is gone"
+  </source>
+  <dest>
+    *: "Filen er væk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLACE_NOT_SAVED
+  desc: short message: the place in the book
+  user: core
+  <source>
+    *: "Your place couldn't be saved"
+  </source>
+  <dest>
+    *: "Din plads kunne ikke gemmes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CONTENTS
+  desc: menu entry and header: the chapters of the book
+  user: core
+  <source>
+    *: "Contents"
+  </source>
+  <dest>
+    *: "Indhold"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FONT
+  desc: settings row and header. Short.
+  user: core
+  <source>
+    *: "Font"
+  </source>
+  <dest>
+    *: "Skrifttype"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHOOSE
+  desc: bottom row, what Select does. Short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Vælg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GO_TO
+  desc: menu entry and header: to a place in the book, set as a percentage
+  user: core
+  <source>
+    *: "Go to"
+  </source>
+  <dest>
+    *: "Gå til"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GO
+  desc: button and bottom row: to the place that is set. Short.
+  user: core
+  <source>
+    *: "Go"
+  </source>
+  <dest>
+    *: "Gå"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINKS
+  desc: header: the links on the page
+  user: core
+  <source>
+    *: "Links"
+  </source>
+  <dest>
+    *: "~Links"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_BOOKMARKS
+  desc: menu entry and header
+  user: core
+  <source>
+    *: "Bookmarks"
+  </source>
+  <dest>
+    *: "Bogmærker"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_MARK_PAGE
+  desc: first row of the bookmarks: puts one here
+  user: core
+  <source>
+    *: "Mark this page"
+  </source>
+  <dest>
+    *: "Sæt bogmærke her"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_UNMARK_PAGE
+  desc: first row of the bookmarks: takes the one here away
+  user: core
+  <source>
+    *: "Unmark this page"
+  </source>
+  <dest>
+    *: "Fjern bogmærket her"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVE_MARK_FIRST
+  desc: short message: there is no room for another one
+  user: core
+  <source>
+    *: "Remove a bookmark first"
+  </source>
+  <dest>
+    *: "Fjern først et bogmærke"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVE_MARK_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Remove this bookmark?"
+  </source>
+  <dest>
+    *: "Fjern dette bogmærke?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVED
+  desc: short message: a bookmark
+  user: core
+  <source>
+    *: "Removed"
+  </source>
+  <dest>
+    *: "Fjernet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ADDED
+  desc: short message: a bookmark
+  user: core
+  <source>
+    *: "Added"
+  </source>
+  <dest>
+    *: "Tilføjet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_USING_PLAYERS_FONT
+  desc: short message: the book's font couldn't be used
+  user: core
+  <source>
+    *: "Using the player's font"
+  </source>
+  <dest>
+    *: "Bruger afspillerens skrift"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLAYERS_FONT
+  desc: first in the list of fonts: that of the player's own screens. Short.
+  user: core
+  <source>
+    *: "Player's font"
+  </source>
+  <dest>
+    *: "Afspillerens skrift"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_STOP_OPENING
+  desc: under "Opening", while a long book is read: how to stop that. Left in every language.
+  user: core
+  <source>
+    *: "Left: stop"
+    touchscreen: "Tap to stop"
+  </source>
+  <dest>
+    *: "Venstre: stop"
+    touchscreen: "Tryk for at stoppe"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HINT
+  desc: over the first page, until it is turned
+  user: core
+  <source>
+    *: "Left and Right turn pages. Select opens the menu, where you can also leave."
+    touchscreen: "Tap the left or right side to turn pages. Tap the middle for the menu and to leave."
+  </source>
+  <dest>
+    *: "Venstre og Højre bladrer. Select åbner menuen, hvor du også kan gå ud."
+    touchscreen: "Tryk i venstre eller højre side for at bladre. Tryk i midten for menuen og for at gå ud."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HINT_SHORT
+  desc: the same with a large font. As short as can be.
+  user: core
+  <source>
+    *: "Left and Right turn pages. Select: menu"
+    touchscreen: "Tap a side to turn pages, the middle for the menu"
+  </source>
+  <dest>
+    *: "Venstre/Højre: blad. Select: menu"
+    touchscreen: "Tryk i siden: blad, i midten: menu"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_OPENING
+  desc: large, over the book's name, while it is read in
+  user: core
+  <source>
+    *: "Opening"
+  </source>
+  <dest>
+    *: "Åbner"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HELP
+  desc: help of the page; | starts a new paragraph. {1} is READER_HELP_PICTURES, with its own |, or nothing. Encoding, Text, Layout and As it is are READER_ENCODING, READER_TEXT, READER_LAYOUT and READER_AS_IT_IS. The page's keys and sides are the same in every language.
+  user: core
+  <source>
+    *: "Right and Down go on, Left and Up go back.|Select opens this menu.|Your place is kept in every book.|After a link or a note, Left goes back to where you were.|{1}If a text file shows the wrong letters, choose another Encoding under Text. For tables and logs, set Layout to As it is."
+    touchscreen: "Tap the right side of the page to go on, the left side to go back, or swipe.|Tap the middle for this menu.|Your place is kept in every book.|Tap a note's number or a link to go there, and the left side to return.|{1}If a text file shows the wrong letters, choose another Encoding under Text. For tables and logs, set Layout to As it is."
+  </source>
+  <dest>
+    *: "Højre og Ned går frem, Venstre og Op går tilbage.|Select åbner denne menu.|Din plads huskes i hver bog.|Efter et link eller en note går Venstre tilbage, hvor du var.|{1}Viser en tekstfil forkerte bogstaver, så vælg et andet Tegnsæt under Tekst. Til tabeller og logfiler skal Opsætning stå på Som den er."
+    touchscreen: "Tryk på højre side for at gå frem, på venstre for at gå tilbage, eller stryg.|Tryk i midten for denne menu.|Din plads huskes i hver bog.|Tryk på et notenummer eller et link for at gå dertil, og på venstre side for at vende tilbage.|{1}Viser en tekstfil forkerte bogstaver, så vælg et andet Tegnsæt under Tekst. Til tabeller og logfiler skal Opsætning stå på Som den er."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HELP_PICTURES
+  desc: a paragraph of READER_HELP. It ends with |. The description is the text a book has for a picture.
+  user: core
+  <source>
+    *: "A picture's description is a link that shows it.|"
+  </source>
+  <dest>
+    *: "Et billedes beskrivelse er et link, der viser det.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINKS_ON_PAGE
+  desc: menu entry
+  user: core
+  <source>
+    *: "Links on this page"
+  </source>
+  <dest>
+    *: "Links på denne side"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ONE_WORD
+  desc: menu entry: fast reading, the words come one after the other in the same place
+  user: core
+  <source>
+    *: "One word at a time"
+  </source>
+  <dest>
+    *: "Et ord ad gangen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TEXT
+  desc: menu entry and header: font, size, spacing...
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Tekst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DISPLAY_ON_YES
+  desc: menu entry: the light stays on while one reads. It shows the setting, and selecting it changes that.
+  user: core
+  <source>
+    *: "Keep display on: Yes"
+  </source>
+  <dest>
+    *: "Hold skærmen tændt: Ja"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DISPLAY_ON_NO
+  desc: the same, off
+  user: core
+  <source>
+    *: "Keep display on: No"
+  </source>
+  <dest>
+    *: "Hold skærmen tændt: Nej"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CLOSE_BOOK
+  desc: menu entry: back to the list of books
+  user: core
+  <source>
+    *: "Close the book"
+  </source>
+  <dest>
+    *: "Luk bogen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_THE_END
+  desc: short message at the last page
+  user: core
+  <source>
+    *: "The end"
+  </source>
+  <dest>
+    *: "Slut"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FIRST_PAGE
+  desc: short message: there is none before it
+  user: core
+  <source>
+    *: "The first page"
+  </source>
+  <dest>
+    *: "Første side"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LEADS_OUT
+  desc: short message: a web address, for example
+  user: core
+  <source>
+    *: "This link leads out of the book"
+  </source>
+  <dest>
+    *: "Linket fører ud af bogen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_PICTURE
+  desc: short message
+  user: core
+  <source>
+    *: "The picture wasn't opened"
+  </source>
+  <dest>
+    *: "Billedet blev ikke åbnet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TIGHT
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Tight"
+  </source>
+  <dest>
+    *: "Tæt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NORMAL
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Normal"
+  </source>
+  <dest>
+    *: "~Normal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WIDE
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Wide"
+  </source>
+  <dest>
+    *: "Bred"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_AUTOMATIC
+  desc: how a text file's lines or letters are understood: found out. Short.
+  user: core
+  <source>
+    *: "Automatic"
+  </source>
+  <dest>
+    *: "Automatisk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_JOINED
+  desc: layout of a text file: lines that belong together are one paragraph. Short.
+  user: core
+  <source>
+    *: "Joined lines"
+  </source>
+  <dest>
+    *: "Samlede linjer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_AS_IT_IS
+  desc: layout of a text file: each line as in the file. Short.
+  user: core
+  <source>
+    *: "As it is"
+  </source>
+  <dest>
+    *: "Som den er"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_SIZE
+  desc: settings row and title of the choice: of the letters. Short.
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "Størrelse"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINES
+  desc: settings row: the space between the lines. Short.
+  user: core
+  <source>
+    *: "Lines"
+  </source>
+  <dest>
+    *: "Linjer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_STRAIGHT_EDGES
+  desc: settings row, On or Off: both edges of the text are straight, justified. Short.
+  user: core
+  <source>
+    *: "Straight edges"
+  </source>
+  <dest>
+    *: "Lige kanter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LAYOUT
+  desc: settings row and title of the choice: READER_AUTOMATIC, READER_JOINED or READER_AS_IT_IS. Short.
+  user: core
+  <source>
+    *: "Layout"
+  </source>
+  <dest>
+    *: "Opsætning"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ENCODING
+  desc: settings row and title of the choice: of a text file's letters. Short.
+  user: core
+  <source>
+    *: "Encoding"
+  </source>
+  <dest>
+    *: "Tegnsæt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FONT_FIRST
+  desc: short message: the player's own font has one size
+  user: core
+  <source>
+    *: "Choose a font first"
+  </source>
+  <dest>
+    *: "Vælg en skrifttype først"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_A_MINUTE
+  desc: how fast the words come: %d words a minute. Short.
+  user: core
+  <source>
+    *: "%d a minute"
+  </source>
+  <dest>
+    *: "%d i minuttet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WORDS
+  desc: header: READER_ONE_WORD's screen
+  user: core
+  <source>
+    *: "Words"
+  </source>
+  <dest>
+    *: "Ord"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_BACK_UP
+  desc: bottom row: goes back a sentence. Short.
+  user: core
+  <source>
+    *: "Back up"
+  </source>
+  <dest>
+    *: "Gå tilbage"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLAY
+  desc: what Select does while words come one by one: goes on. Beside READER_BACK_UP. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Afspil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PAUSE
+  desc: what Select does while words come one by one: waits. Beside READER_BACK_UP. Very short.
+  user: core
+  <source>
+    *: "Pause"
+  </source>
+  <dest>
+    *: "~Pause"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TOO_MANY_FILES
+  desc: instead of a book
+  user: core
+  <source>
+    *: "Too many files are open. Stop the music and try again."
+  </source>
+  <dest>
+    *: "For mange filer er åbne. Stop musikken, og prøv igen."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CARD_PROBLEM
+  desc: instead of a book
+  user: core
+  <source>
+    *: "The card couldn't be read or written"
+  </source>
+  <dest>
+    *: "Kortet kunne ikke læses eller skrives"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_TEXT_IN_BOOK
+  desc: instead of a book
+  user: core
+  <source>
+    *: "There is no text in this book"
+  </source>
+  <dest>
+    *: "Der er ingen tekst i bogen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_TEXT_IN_FILE
+  desc: instead of a text file
+  user: core
+  <source>
+    *: "There is no text in this file"
+  </source>
+  <dest>
+    *: "Der er ingen tekst i filen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_A_BOOK
+  desc: instead of a book. Reader is READER_NAME.
+  user: core
+  <source>
+    *: "This isn't a book Reader can open"
+  </source>
+  <dest>
+    *: "Læser kan ikke åbne denne bog"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PROTECTED
+  desc: instead of a book
+  user: core
+  <source>
+    *: "This book is copy-protected"
+  </source>
+  <dest>
+    *: "Bogen er kopibeskyttet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_ON_CARD
+  desc: instead of a book
+  user: core
+  <source>
+    *: "This book isn't on the card any more"
+  </source>
+  <dest>
+    *: "Bogen er ikke længere på kortet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PART
+  desc: in the contents, for a chapter without a name
+  user: core
+  <source>
+    *: "Part %d"
+  </source>
+  <dest>
+    *: "Del %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DOS
+  desc: encoding: of old PCs. Keep it.
+  user: core
+  <source>
+    *: "DOS"
+  </source>
+  <dest>
+    *: "~DOS"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WESTERN
+  desc: encoding: of Western Europe
+  user: core
+  <source>
+    *: "Western"
+  </source>
+  <dest>
+    *: "Vesteuropæisk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CENTRAL
+  desc: encoding: of Central Europe
+  user: core
+  <source>
+    *: "Central European"
+  </source>
+  <dest>
+    *: "Centraleuropæisk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CENTRAL_ISO
+  desc: encoding: of Central Europe, the other one, ISO 8859-2
+  user: core
+  <source>
+    *: "Central Eur. (ISO)"
+  </source>
+  <dest>
+    *: "Centraleur. (ISO)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CYRILLIC
+  desc: encoding
+  user: core
+  <source>
+    *: "Cyrillic"
+  </source>
+  <dest>
+    *: "Kyrillisk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GREEK
+  desc: encoding
+  user: core
+  <source>
+    *: "Greek"
+  </source>
+  <dest>
+    *: "Græsk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TURKISH
+  desc: encoding
+  user: core
+  <source>
+    *: "Turkish"
+  </source>
+  <dest>
+    *: "Tyrkisk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HEBREW
+  desc: encoding
+  user: core
+  <source>
+    *: "Hebrew"
+  </source>
+  <dest>
+    *: "Hebraisk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ARABIC
+  desc: encoding
+  user: core
+  <source>
+    *: "Arabic"
+  </source>
+  <dest>
+    *: "Arabisk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_THAI
+  desc: encoding
+  user: core
+  <source>
+    *: "Thai"
+  </source>
+  <dest>
+    *: "~Thai"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_JAPANESE
+  desc: encoding
+  user: core
+  <source>
+    *: "Japanese"
+  </source>
+  <dest>
+    *: "Japansk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHINESE_SIMPLIFIED
+  desc: encoding
+  user: core
+  <source>
+    *: "Chinese (simplified)"
+  </source>
+  <dest>
+    *: "Kinesisk (forenklet)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHINESE_TRADITIONAL
+  desc: encoding
+  user: core
+  <source>
+    *: "Chinese (traditional)"
+  </source>
+  <dest>
+    *: "Kinesisk (traditionelt)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_KOREAN
+  desc: encoding
+  user: core
+  <source>
+    *: "Korean"
+  </source>
+  <dest>
+    *: "Koreansk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

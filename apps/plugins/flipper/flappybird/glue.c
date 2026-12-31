@@ -6,8 +6,9 @@ int32_t flappy_game_app(void *p);
 static const char *const help[] = {
     "Fly the bird through the gaps between the pipes.",
     "",
-    "SELECT or UP flaps. After a crash, SELECT starts again.",
-    "Hold SELECT+UP for half a second to open this menu (Quit is here).",
+    FLIPPER_HELP("SELECT or UP flaps. After a crash, SELECT starts again.",
+                 "A or UP flaps. After a crash, A starts again."),
+    FLIPPER_HELP_MENU,
     NULL,
 };
 
@@ -16,7 +17,6 @@ static const char *const credits[] = {
     "By @DroomOne and @xMasterX (Flipper plugin).",
     "github.com/xMasterX/all-the-plugins, base_pack/flappy_bird",
     "License: GPL v3 (the repository's; the app file has no own header).",
-    "Full text: rocks/games/flappybird/LICENSE.txt on the card.",
     NULL,
 };
 

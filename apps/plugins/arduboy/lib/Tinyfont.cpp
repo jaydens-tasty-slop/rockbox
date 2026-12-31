@@ -83,6 +83,10 @@ void Tinyfont::drawByte(int16_t x, int16_t y, uint8_t pixels, uint8_t color){
 
   // check if byte needs to be seperated
   if (((uint8_t)y)%8 == 0) {
+    // the part of a letter below the bottom edge or above the top one
+    if (row >= sHeight / 8)
+      return;
+
     uint8_t col = (uint8_t)x % sWidth;
     if (color == 0)
       sBuffer[col + row*sWidth] &= ~pixels;

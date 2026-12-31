@@ -125,6 +125,10 @@ int fast_readline(int fd, char *buf, int buf_size, void *parameters,
 bool settings_parseline(char* line, char** name, char** value);
 long default_event_handler_ex(long event, void (*callback)(void *), void *parameter);
 long default_event_handler(long event);
+#ifdef HAVE_USB_AFTER_PLUGIN
+/* the USB screen, until the cable is out; SEQNUM: SYS_USB_CONNECTED's data */
+void answer_usb(intptr_t seqnum);
+#endif
 bool list_stop_handler(void);
 void car_adapter_mode_init(void) INIT_ATTR;
 void validate_start_directory_init(void) INIT_ATTR;
@@ -254,7 +258,8 @@ void push_activity_without_refresh(enum current_activity screen);
 void pop_current_activity(void);
 void pop_current_activity_without_refresh(void);
 enum current_activity get_current_activity(void);
-#if defined(HAVE_TOUCH_GESTURES) || defined(HAVE_USB_SETTINGS_RELOAD)
+#if defined(HAVE_TOUCH_GESTURES) || defined(HAVE_USB_SETTINGS_RELOAD) || \
+    defined(HAVE_PLUGIN_INFO)
 /* A plugin runs, its screen or one it opened on top */
 bool in_plugin_activity(void);
 #endif

@@ -14,16 +14,16 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Separate protons and electrons by storing them in their boxes "
     "before they explode. Five levels of rising difficulty.", "",
-    "Directions: move. Select: A. Sel+Down: B.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Directions: move. Select: A. Sel+Down: B.", "Directions: move."), "",
+    AB_HELP_MENU,
     NULL
 };
 
 static const char *const credits[] = {
     "Particles' Segregation",
     "",
-    "Entry for a 64 hour game jam by MariEss (the licence text names no "
-    "holder), 2019.",
+    "Repository by MariEss, 2019 (a game made in 64 hours). The licence "
+    "text names no holder.",
     "",
     "https://github.com/MariEss/GJM_Particles-_Segregation @ 8c9e0b8",
     "",

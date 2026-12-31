@@ -4,10 +4,13 @@ lib/        Pokitto::Core/Display/Buttons/Cookie/Sound, the Audio API, a synth
             tone and file shim, written against PokittoLib
             (https://github.com/pokitto/PokittoLib commit 4406a4f2, BSD-3-Clause;
             fontTiny, fontTight, palettePico are copied from it; font3x5 and
-            font5x7 are the Gamebuino Library's, LGPL-3.0+, LICENSE.Gamebuino-fonts). One layer, built per
+            font5x7 are the Gamebuino Library's, LGPL-3.0+, LICENSE.Gamebuino-fonts;
+            fontC64, fontKoubit and fontAdventurer have glyphs of Rockbox's own fonts,
+            by tools/genfont.py). One layer, built per
             game (the screen mode comes from the game's My_settings.h).
 tools/      <game>_data.py extract sound/level/image data from the upstream
-            repository (POKITTO_UPSTREAM, default build/np/src) into the build dir;
+            repository (POKITTO_UPSTREAM, default ~/.cache/rockbox/pokitto) into
+            the build dir;
             pk_images.py moves image arrays out of the image (Dark Ritual);
             fetch_upstream.sh clones the pinned upstream repositories there.
             CARDFILES installs them under .rockbox/rocks/games/pokitto_<game>/.
@@ -66,4 +69,11 @@ Games (rock pokitto_<game>.rock, upstream commit):
   noughts     Noughts and Crosses, Pharap/SimpleNoughtsAndCrosses 817ca36, Apache-2.0 (std names the
               freestanding layer lacks provided in Compat.h, loads palettePico; two players, no
               sound; Select = place, hold Select+Down = new game; 220x176 mode, scaled)
+On touch players (HAVE_ONSCREEN_PAD) every game shows its whole screen above the
+on-screen pad: 220x176 as it is, 110x88 doubled. The pad has the console's own
+buttons (Select = C, Start = pause menu), so the games' key rules are not used
+there; PK_HELP(keys, pad) words the help texts for each.
+On a player with keys for A and B (HAVE_GAME_KEYS: Menu is A, Back is B) the
+rules see the directions alone; the centre pressed short is C, or what Select
+gives, and held it opens the pause menu.
 Notes: fontTight (RoadTrip) is PokittoLib's tight4x7 (BSD-3). fontC64 (GalaxyFighter) is MikroElektronika's. font3x5 (Dark Ritual, Space Cab, PZero) and font5x7 (Lights Out, Dark Trails, Scrambler) are Gamebuino's, LGPL-3.0+.

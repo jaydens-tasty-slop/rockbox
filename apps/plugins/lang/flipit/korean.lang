@@ -1,0 +1,121 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: FLIPIT_FLIPS
+  desc: above the board, how many flips so far; the state is at the other side. Half a line.
+  user: core
+  <source>
+    *: "Flips: %d"
+  </source>
+  <dest>
+    *: "뒤집기: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_SOLVED
+  desc: above the board: the puzzle is solved. Half a line.
+  user: core
+  <source>
+    *: "Solved!"
+  </source>
+  <dest>
+    *: "해결!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_ALL_TO_GOLD
+  desc: above the board: what to do. A little over half a line.
+  user: core
+  <source>
+    *: "Turn all to gold"
+  </source>
+  <dest>
+    *: "모두 금색으로"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_SHUFFLE
+  desc: button, and entry of the menu: mix the pieces and begin anew. Short.
+  user: core
+  <source>
+    *: "Shuffle"
+  </source>
+  <dest>
+    *: "섞기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_STEP
+  desc: button, a third of the screen wide: one move of the solution. Very short.
+  user: core
+  <source>
+    *: "Step"
+  </source>
+  <dest>
+    *: "한 수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_SOLVE
+  desc: button, a third of the screen wide: all moves of the solution. Very short.
+  user: core
+  <source>
+    *: "Solve"
+  </source>
+  <dest>
+    *: "풀기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. "Step" and "Solve" are the buttons.
+  user: core
+  <source>
+    *: "Turn every token to its gold side. A tap turns a token over, and the ones above, below and beside it with it.|Step makes one move of the solution, and Solve all of them.|When you leave, the game waits for you."
+  </source>
+  <dest>
+    *: "모든 말을 금색 면으로 뒤집으세요. 탭하면 그 말과 위, 아래, 옆의 말이 함께 뒤집힙니다.|한 수는 해답의 한 단계를, 풀기는 전부를 실행합니다.|나가도 게임은 기다립니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Flipit for Rockbox. Copyright 2002 Vicentini Martin.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "록박스용 Flipit. Copyright 2002 Vicentini Martin.|자유 소프트웨어: GNU GPL 버전 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

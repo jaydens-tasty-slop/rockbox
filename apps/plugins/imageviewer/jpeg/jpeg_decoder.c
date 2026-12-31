@@ -26,6 +26,7 @@
 
 #include "plugin.h"
 
+#include "../imageviewer.h"
 #include "jpeg_decoder.h"
 
 /* for portability of below JPEG code */
@@ -1415,6 +1416,8 @@ int jpeg_decode(struct jpeg* p_jpeg, unsigned char* p_pixel[3],
         } /* for x */
         if (pf_progress != NULL)
             pf_progress(y, p_jpeg->y_mbl-1); /* notify about decoding progress */
+        if (MUST_STOP())
+            break;
     } /* for y */
 
     if (p_jpeg->rgb)
@@ -1614,6 +1617,8 @@ int jpeg_decode(struct jpeg* p_jpeg, unsigned char* p_pixel[1], int downscale,
         } /* for x */
         if (pf_progress != NULL)
             pf_progress(y, p_jpeg->y_mbl-1); /* notify about decoding progress */
+        if (MUST_STOP())
+            break;
     } /* for y */
 
     return 0; /* success */

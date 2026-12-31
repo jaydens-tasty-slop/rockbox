@@ -33,6 +33,9 @@
 #include "panic.h"
 #include "lcd.h"
 #include "usb.h"
+#ifdef HAVE_USB_REMOTE
+#include "usb_remote.h"
+#endif
 #include "button.h"
 #include "string.h"
 #ifdef HAVE_USBSTACK
@@ -95,6 +98,9 @@ void usb_set_mode(int mode)
     hiby_set_usb_mode(mode);
 #endif
 }
+#ifdef HAVE_USB_REMOTE
+static bool reconnecting;       /* by usb_reconnect(): for power again */
+#endif
 #endif
 
 #ifdef USB_FULL_INIT
@@ -231,6 +237,13 @@ static inline void usb_configure_drivers(int for_state)
 #ifdef USB_ENABLE_CHARGING_ONLY
         usb_core_enable_driver(USB_DRIVER_CHARGING_ONLY, true);
 #endif
+#ifdef HAVE_USB_REMOTE
+        usb_core_enable_driver(USB_DRIVER_REMOTE, usb_remote_is_open());
+#ifdef USB_ENABLE_CHARGING_ONLY
+        usb_core_enable_driver(USB_DRIVER_CHARGING_ONLY,
+                               !usb_remote_is_open());
+#endif
+#endif
 
         usb_attach();
         break;
@@ -239,6 +252,9 @@ static inline void usb_configure_drivers(int for_state)
     case USB_INSERTED:
 #ifdef USB_ENABLE_STORAGE
         usb_core_enable_driver(USB_DRIVER_MASS_STORAGE, true);
+#endif
+#ifdef HAVE_USB_REMOTE
+        usb_core_enable_driver(USB_DRIVER_REMOTE, false);
 #endif
 #ifdef USB_ENABLE_HID
         usb_core_enable_driver(USB_DRIVER_HID, usb_hid);
@@ -486,6 +502,12 @@ static void NORETURN_ATTR usb_thread(void)
             if(button_status() & ~USBPOWER_BTN_IGNORE) {
                 usb_power_only = !usb_power_only;
             }
+#ifdef HAVE_USB_REMOTE
+            /* whatever is held: the remote's own keys often are */
+            if (reconnecting || usb_remote_is_open())
+                usb_power_only = true;
+            reconnecting = false;
+#endif
 #endif
 
 #ifndef USB_DETECT_BY_REQUEST
@@ -569,7 +591,11 @@ static void NORETURN_ATTR usb_thread(void)
              * return; the host has the disk anyway. Otherwise stop audio and
              * settle storage as for any reboot. Not through SYS_REBOOT: the
              * apps ignore it while a charger (the host) is attached. */
-            if(exclusive_storage_requested)
+            if(exclusive_storage_requested
+#ifdef HAVE_USB_ONLY_START
+               || usb_only_start()
+#endif
+              )
                 system_reboot_recovery();
             else
                 shutdown_hw(SHUTDOWN_REBOOT_RECOVERY);
@@ -837,6 +863,24 @@ bool usb_inserted(void)
     return usb_state == USB_INSERTED || usb_state == USB_POWERED;
 }
 
+#ifdef HAVE_USB_REMOTE
+void usb_reconnect(void)
+{
+    long until = current_tick + HZ;
+
+    if (!usb_inserted() || !usb_power_only)
+        return;
+    queue_post(&usb_queue, USB_EXTRACTED, 0);
+    sleep(HZ / 4);                      /* for the computer to notice */
+    if (usb_detect() != USB_INSERTED)
+        return;                         /* it is out: usb_tick() tells */
+    reconnecting = true;
+    queue_post(&usb_queue, USB_INSERTED, 0);
+    while (!usb_inserted() && TIME_BEFORE(current_tick, until))
+        sleep(1);
+}
+#endif
+
 #if defined(USB_FULL_INIT)
 bool usb_exclusive_storage(void)
 {
@@ -916,6 +960,10 @@ void usb_release_exclusive_storage(void)
     usb_num_acks_to_expect = 0;
 
     if(exclusive_storage_enabled) {
+#ifdef USB_RELEASE_BEFORE_MOUNT
+        /* the storage driver tells the host's accesses from Rockbox's by it */
+        exclusive_storage_enabled = false;
+#endif
         usb_slave_mode(false);
     }
     exclusive_storage_enabled = false;
@@ -929,6 +977,13 @@ void usb_release_exclusive_storage(void)
 #endif
     return;
 }
+
+#ifdef HAVE_USB_AFTER_PLUGIN
+intptr_t usb_unacknowledged(void)
+{
+    return usb_num_acks_to_expect > 0 ? (intptr_t)usb_broadcast_seqnum : 0;
+}
+#endif
 
 #ifdef USB_ENABLE_HID
 void usb_set_hid(bool enable)

@@ -271,6 +271,7 @@ void Game::showStatus()
 void Game::search() {
   for (int i = hero.hx - 1; i <= hero.hx + 1; i++) {
     for (int j = hero.hy - 1; j <= hero.hy + 1; j++) {
+      if (i < 0 || i > 20 || j < 0 || j > 7) continue;
       if (dungeon[i][j] >= 31 && dungeon[i][j] <= 106) {
         dungeon[i][j] = dungeon[i][j] + 80;
       } else if (dungeon[i][j] >= 221 && dungeon[i][j] <= 226) {

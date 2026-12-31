@@ -507,13 +507,6 @@ void detectCollisions()
       spawnDebris();
     }
 
-    if(blockR[-1][2]==4)
-    {
-      blockR[-1][2]=0;
-      score++;
-      spawnDebris();
-    }
-
     if(blockR[+1][2]==4)
     {
       blockR[+1][2]=0;
@@ -524,13 +517,6 @@ void detectCollisions()
     if(blockL[0][2]==4)
     {
       blockL[0][2]=0;
-      score++;
-      spawnDebris();
-    }
-
-    if(blockL[-1][2]==4)
-    {
-      blockL[-1][2]=0;
       score++;
       spawnDebris();
     }

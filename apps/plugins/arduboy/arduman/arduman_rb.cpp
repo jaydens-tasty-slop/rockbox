@@ -15,9 +15,11 @@ static const char *const help[] = {
     "A Pac-Man style maze game: eat all the dots, grab the fruit and "
     "escape the ghosts.", "",
     "Directions: move; in the menu Up/Down choose.", "",
-    "Select: choose a menu entry (A), enter a name letter.", "",
-    "Select + Down: back / delete a letter in the name entry (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: choose a menu entry (A), enter a name letter.",
+            "A: choose a menu entry, enter a name letter."), "",
+    AB_HELP("Select + Down: back / delete a letter in the name entry (B).",
+            "B: back / delete a letter in the name entry."), "",
+    AB_HELP_MENU,
     NULL
 };
 

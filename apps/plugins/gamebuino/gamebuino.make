@@ -14,7 +14,7 @@ GAMEBUINO_SRCDIR := $(APPSDIR)/plugins/gamebuino
 GAMEBUINO_BUILDDIR := $(BUILDDIR)/apps/plugins/gamebuino
 
 GAMEBUINO_LIB_C := $(GAMEBUINO_SRCDIR)/lib/gb_glue.c
-GAMEBUINO_LIB_CPP := $(GAMEBUINO_SRCDIR)/lib/gb.cpp $(GAMEBUINO_SRCDIR)/lib/gb_fmath.cpp
+GAMEBUINO_LIB_CPP := $(addprefix $(GAMEBUINO_SRCDIR)/lib/,gb.cpp gb_fmath.cpp gb_tunes.cpp)
 GAMEBUINO_LIB_OBJ := $(call c2obj, $(GAMEBUINO_LIB_C) $(GAMEBUINO_LIB_CPP))
 
 # Games: name -> C++ sources (relative to gamebuino/<name>/)
@@ -60,7 +60,13 @@ GAMEBUINO_gbbangbang_SRC := gbbangbang.cpp bullet.cpp cannon.cpp terrain.cpp
 
 GAMEBUINO_gbsolitaire_SRC := gbsolitaire.cpp card.cpp pile.cpp undo.cpp
 
-GAMEBUINO_GAMES := metawarfare glitch parachute octopus gbsokoban gbminesweeper gbpong sweetvalentine apollo gruniozerca uforace metarace supercrate waternet gbjezzball gbbangbang gbsolitaire
+GAMEBUINO_bumblebots_SRC := bumblebots.cpp $(addsuffix .cpp,Animations Game Images LevelMenu Levels \
+	Movers Objects Palettes ProgressTracker StatsScreen TileTypes Tiles Utils Waves)
+
+GAMEBUINO_repair_SRC := repair.cpp $(addsuffix .cpp,Bot Game GridCursor GridTile HallOfFame HelpMenu \
+	Images Levels Lives MainMenu Music ProgressTracker Song SoundFx TileGrid TileTray TimeBar Utils)
+
+GAMEBUINO_GAMES := metawarfare glitch parachute octopus gbsokoban gbminesweeper gbpong sweetvalentine apollo gruniozerca uforace metarace supercrate waternet gbjezzball gbbangbang gbsolitaire bumblebots repair
 
 GAMEBUINO_HEADERS := $(wildcard $(GAMEBUINO_SRCDIR)/lib/*.h \
 	$(GAMEBUINO_SRCDIR)/*/*.h $(GAMEBUINO_SRCDIR)/*/*/*.h \

@@ -159,7 +159,11 @@ static int ConvertNote(MODNOTE *n)
 	effdat = n->d;
 
 	/* convert amf note to mod period */
+#ifdef HAVE_MODERN_PLUGINS
+	if (n->a && n->a < sizeof(periodtable)/sizeof(periodtable[0])) {
+#else
 	if (n->a) {
+#endif
 		period = periodtable[n->a];
 	} else {
 		period = 0;

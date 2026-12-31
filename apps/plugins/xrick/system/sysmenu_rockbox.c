@@ -35,7 +35,7 @@
 #include "lib/grey.h"
 #endif
 
-#ifdef HAVE_LCD_COLOR
+#if defined(HAVE_LCD_COLOR) && !defined(HAVE_LCD_PALETTE)
 static fb_data *lcd_fb=NULL;
 #endif
 
@@ -139,14 +139,21 @@ void sysmenu_exec(void)
     grey_show(false);
 #endif
 
+#ifdef HAVE_LCD_PALETTE
+    rb->lcd_set_palette(NULL, 0);
+#endif
+
     done = false;
     do
     {
         rb->button_clear_queue();
 
-        result = rb->do_menu(&sysmenu_mainItems, NULL, NULL, false);
+        result = plugin_do_menu(&sysmenu_mainItems, NULL, NULL, false);
         switch(result)
         {
+#ifdef PLUGIN_MENU_BACK
+            case GO_TO_PREVIOUS: /* Back (the key, the theme's, the swipe) */
+#endif
             case Menu_RESUME:
             {
                 done = true;
@@ -178,12 +185,18 @@ void sysmenu_exec(void)
 #ifdef HAVE_LCD_COLOR
     if (!(control_test(Control_EXIT)))
     {
+#ifdef HAVE_LCD_PALETTE
+        sysvid_restorePalette();
+        rb->lcd_set_background(LCD_BLACK);
+        rb->lcd_clear_display();
+#else
         if(!lcd_fb)
         {
             struct viewport *vp_main = rb->lcd_set_viewport(NULL);
             lcd_fb = vp_main->buffer->fb_ptr;
         }
-        rb->memset(lcd_fb, 0, sizeof(fb_data) * LCD_WIDTH * LCD_HEIGHT);
+        rb->memset(lcd_fb, 0, sizeof(fb_data) * LCD_FBWIDTH * LCD_HEIGHT);
+#endif
         sysvid_update(&draw_SCREENRECT);
         rb->lcd_update();
     }

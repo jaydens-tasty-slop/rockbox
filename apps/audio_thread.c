@@ -88,7 +88,7 @@ static void NORETURN_ATTR audio_thread(void)
 #ifdef HAVE_DISK_STORAGE
         case Q_AUDIO_UPDATE_WATERMARK:
 #endif
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
         /* A skip while stopped (a headset's or keyboard's Next/Previous
          * reach audio_skip() from any screen) must still zero its
          * skip_offset: left over, every later play showed the skip preview

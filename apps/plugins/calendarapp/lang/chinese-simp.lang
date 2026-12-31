@@ -1,0 +1,2594 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Simplified Chinese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CALENDAR_NAME
+  desc: the app: title of its menu; and beside an event the name of the calendar file it is from. Short.
+  user: core
+  <source>
+    *: "Calendar"
+  </source>
+  <dest>
+    *: "日历"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HELP
+  desc: help; | starts a new paragraph. "Calendar", "Clock" and "Settings" are names used elsewhere. /Calendar is a folder and stays.
+  user: core
+  <source>
+    *: "Left and Right go by days, Up and Down by weeks and, held, by months. Hold Left to leave, and Select for the menu.|Nothing rings: Calendar only shows events. Clock has alarms.|An event on the 29th, 30th or 31st is on the last day of a shorter month, and one on 29 February on the 28th in other years.|Files (.ics) in the folder /Calendar are shown too, but never changed. They follow their own rules: a day that a month hasn't is left out. Times in UTC need your time zone, in Settings; others stay as written.|Past events are dim. Dots have the colour of their calendar."
+    touchscreen: "Tap a day to see what is on it, and again to open it. Swipe the month left or right; hold it to go to a date.|Nothing rings: Calendar only shows events. Clock has alarms.|An event on the 29th, 30th or 31st is on the last day of a shorter month, and one on 29 February on the 28th in other years.|Files (.ics) in the folder /Calendar are shown too, but never changed. They follow their own rules: a day that a month hasn't is left out. Times in UTC need your time zone, in Settings; others stay as written.|Past events are dim. Dots have the colour of their calendar."
+  </source>
+  <dest>
+    *: "左键和右键按天移动，上键和下键按周移动，按住则按月移动。按住左键退出，按住选择键打开菜单。|不会响铃：日历只显示日程，闹钟在时钟里。|29、30 或 31 日的日程在较短的月份显示在最后一天，2 月 29 日的日程在其他年份显示在 28 日。|/Calendar 文件夹中的 .ics 文件也会显示，但不会被更改。它们按自己的规则：某月没有那一天就跳过。UTC 时间需要在设置中选择时区，其他时间按原样显示。|过去的日程颜色较淡。圆点的颜色表示所属的日历。"
+    touchscreen: "点按某一天查看当天的日程，再点一次打开。左右滑动切换月份，按住可转到指定日期。|不会响铃：日历只显示日程，闹钟在时钟里。|29、30 或 31 日的日程在较短的月份显示在最后一天，2 月 29 日的日程在其他年份显示在 28 日。|/Calendar 文件夹中的 .ics 文件也会显示，但不会被更改。它们按自己的规则：某月没有那一天就跳过。UTC 时间需要在设置中选择时区，其他时间按原样显示。|过去的日程颜色较淡。圆点的颜色表示所属的日历。"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TODAY
+  desc: menu entry: go to today; and before a date: "Today, 22 Dec"
+  user: core
+  <source>
+    *: "Today"
+  </source>
+  <dest>
+    *: "今天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_GO_TO_DATE
+  desc: menu entry and title
+  user: core
+  <source>
+    *: "Go to a date"
+  </source>
+  <dest>
+    *: "转到日期"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AGENDA
+  desc: menu entry and title: a list of the events to come
+  user: core
+  <source>
+    *: "Agenda"
+  </source>
+  <dest>
+    *: "日程列表"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NEW_EVENT
+  desc: menu entry and title
+  user: core
+  <source>
+    *: "New event"
+  </source>
+  <dest>
+    *: "新建日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FILES
+  desc: menu entry and title: the files the events are from
+  user: core
+  <source>
+    *: "Calendar files"
+  </source>
+  <dest>
+    *: "日历文件"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SET_CLOCK
+  desc: menu entry: the player doesn't know the time
+  user: core
+  <source>
+    *: "Set the clock"
+  </source>
+  <dest>
+    *: "设置时间"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HALF_SAVED
+  desc: the card failed while an event was saved: it may be there or not
+  user: core
+  <source>
+    *: "The card failed: look if it is saved"
+  </source>
+  <dest>
+    *: "存储卡出错：请检查是否已保存"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HALF_SAVED_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Card failed: look again"
+  </source>
+  <dest>
+    *: "卡出错：请检查"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SAVED
+  desc: an event couldn't be saved. One line.
+  user: core
+  <source>
+    *: "The card can't be written"
+  </source>
+  <dest>
+    *: "无法写入存储卡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PROBLEMS
+  desc: some of the files couldn't be read, and CALENDAR_FILES tells which
+  user: core
+  <source>
+    *: "Something is wrong: see Calendar files"
+  </source>
+  <dest>
+    *: "有问题：请查看日历文件"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PROBLEMS_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "See Calendar files"
+  </source>
+  <dest>
+    *: "请查看日历文件"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_READING
+  desc: over a bar that fills, when the app opens. One line.
+  user: core
+  <source>
+    *: "Reading the files..."
+  </source>
+  <dest>
+    *: "正在读取文件..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONDAY
+  desc: the names of the weekdays: in a list, and before a week number or a year
+  user: core
+  <source>
+    *: "Monday"
+  </source>
+  <dest>
+    *: "星期一"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TUESDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Tuesday"
+  </source>
+  <dest>
+    *: "星期二"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEDNESDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Wednesday"
+  </source>
+  <dest>
+    *: "星期三"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THURSDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Thursday"
+  </source>
+  <dest>
+    *: "星期四"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FRIDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Friday"
+  </source>
+  <dest>
+    *: "星期五"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SATURDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Saturday"
+  </source>
+  <dest>
+    *: "星期六"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUNDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Sunday"
+  </source>
+  <dest>
+    *: "星期日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKDAY_LETTERS
+  desc: over the columns of a month: one letter for each weekday, Monday first. Exactly seven letters.
+  user: core
+  <source>
+    *: "MTWTFSS"
+  </source>
+  <dest>
+    *: "一二三四五六日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JANUARY
+  desc: the names of the months: title "January 2026", and "22 January"
+  user: core
+  <source>
+    *: "January"
+  </source>
+  <dest>
+    *: "1月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FEBRUARY
+  desc: month
+  user: core
+  <source>
+    *: "February"
+  </source>
+  <dest>
+    *: "2月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MARCH
+  desc: month
+  user: core
+  <source>
+    *: "March"
+  </source>
+  <dest>
+    *: "3月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_APRIL
+  desc: month
+  user: core
+  <source>
+    *: "April"
+  </source>
+  <dest>
+    *: "4月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MAY
+  desc: month
+  user: core
+  <source>
+    *: "May"
+  </source>
+  <dest>
+    *: "5月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JUNE
+  desc: month
+  user: core
+  <source>
+    *: "June"
+  </source>
+  <dest>
+    *: "6月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JULY
+  desc: month
+  user: core
+  <source>
+    *: "July"
+  </source>
+  <dest>
+    *: "7月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AUGUST
+  desc: month
+  user: core
+  <source>
+    *: "August"
+  </source>
+  <dest>
+    *: "8月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SEPTEMBER
+  desc: month
+  user: core
+  <source>
+    *: "September"
+  </source>
+  <dest>
+    *: "9月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_OCTOBER
+  desc: month
+  user: core
+  <source>
+    *: "October"
+  </source>
+  <dest>
+    *: "10月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOVEMBER
+  desc: month
+  user: core
+  <source>
+    *: "November"
+  </source>
+  <dest>
+    *: "11月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DECEMBER
+  desc: month
+  user: core
+  <source>
+    *: "December"
+  </source>
+  <dest>
+    *: "12月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONTH_YEAR
+  desc: title: {1} is a month, long or short, {2} the year
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "{2}年{1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY_MONTH
+  desc: {1} is the day of the month, {2} the short name of the month
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "{2}{1}日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY_LONG_MONTH
+  desc: {1} is the day of the month, {2} the whole name of the month
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "{2}{1}日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AND_PART
+  desc: parts of a line one after the other: "Today, 22 Dec", "All day, Room 2"
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "{1}，{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AND
+  desc: the last of a list: "2nd and last"
+  user: core
+  <source>
+    *: "{1} and {2}"
+  </source>
+  <dest>
+    *: "{1}和{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YESTERDAY
+  desc: before a date
+  user: core
+  <source>
+    *: "Yesterday"
+  </source>
+  <dest>
+    *: "昨天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TOMORROW
+  desc: before a date
+  user: core
+  <source>
+    *: "Tomorrow"
+  </source>
+  <dest>
+    *: "明天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEK
+  desc: beside a day: the number of its week in the year. Short.
+  user: core
+  <source>
+    *: "Week %d"
+  </source>
+  <dest>
+    *: "第%d周"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKDAY_AND_WEEK
+  desc: under the wheels that set a date: {1} its weekday, {2} the number of its week in the year. One line.
+  user: core
+  <source>
+    *: "{1}, week {2}"
+  </source>
+  <dest>
+    *: "{1}，第{2}周"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NO_TITLE
+  desc: in the place of an event's title
+  user: core
+  <source>
+    *: "No title"
+  </source>
+  <dest>
+    *: "无标题"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREADABLE
+  desc: in the place of an event's title, and beside a file. One line.
+  user: core
+  <source>
+    *: "Can't be read"
+  </source>
+  <dest>
+    *: "无法读取"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_ALL_DAY
+  desc: an event without a time; and the switch that makes it one
+  user: core
+  <source>
+    *: "All day"
+  </source>
+  <dest>
+    *: "全天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_BIRTHDAY
+  desc: kind of an event, and the name of a field with the date
+  user: core
+  <source>
+    *: "Birthday"
+  </source>
+  <dest>
+    *: "生日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_ONE
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d day"
+  </source>
+  <dest>
+    *: "%d天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_TWO
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_FEW
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_MANY
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_OTHER
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FROM_TO
+  desc: {1} is "All day" or a time, {2} the last day: "All day to Thu 24 Dec"
+  user: core
+  <source>
+    *: "{1} to {2}"
+  </source>
+  <dest>
+    *: "{1}至{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_ONE
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d year"
+  </source>
+  <dest>
+    *: "%d年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_TWO
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_FEW
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_MANY
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OTHER
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_ONE
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d year old"
+  </source>
+  <dest>
+    *: "%d岁"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_TWO
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "%d岁"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_FEW
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "%d岁"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_MANY
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "%d岁"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_OTHER
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "%d岁"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_ONCE
+  desc: how often an event is: it doesn't repeat
+  user: core
+  <source>
+    *: "Once"
+  </source>
+  <dest>
+    *: "仅一次"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAY
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every day"
+  </source>
+  <dest>
+    *: "每天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEK
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every week"
+  </source>
+  <dest>
+    *: "每周"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_TWO_WEEKS
+  desc: how often an event is: a choice in a list
+  user: core
+  <source>
+    *: "Every 2 weeks"
+  </source>
+  <dest>
+    *: "每2周"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTH
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every month"
+  </source>
+  <dest>
+    *: "每月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEAR
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every year"
+  </source>
+  <dest>
+    *: "每年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "每%d天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_TWO
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "每%d天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "每%d天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "每%d天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "每%d天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "每%d周"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_TWO
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "每%d周"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "每%d周"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "每%d周"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "每%d周"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "每%d个月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_TWO
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "每%d个月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "每%d个月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "每%d个月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "每%d个月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "每%d年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_TWO
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "每%d年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "每%d年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "每%d年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "每%d年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_WEEKDAYS
+  desc: {1} is one of those above, {2} short names of weekdays: "Every week on Mon, Wed"
+  user: core
+  <source>
+    *: "{1} on {2}"
+  </source>
+  <dest>
+    *: "{1}：{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_ORDINALS
+  desc: {1} is one of those above, {2} one or more from CALENDAR_FIRST on, {3} short names of weekdays: "Every month on the 2nd and last Mon"
+  user: core
+  <source>
+    *: "{1} on the {2} {3}"
+  </source>
+  <dest>
+    *: "{1}：{2}{3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_UNTIL
+  desc: {1} says how often an event is, {2} is the last day of it
+  user: core
+  <source>
+    *: "{1} until {2}"
+  </source>
+  <dest>
+    *: "{1}，直到{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIRST
+  desc: which weekday of a month, in CALENDAR_REPEAT_ORDINALS
+  user: core
+  <source>
+    *: "1st"
+  </source>
+  <dest>
+    *: "第1个"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SECOND
+  desc: the same
+  user: core
+  <source>
+    *: "2nd"
+  </source>
+  <dest>
+    *: "第2个"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THIRD
+  desc: the same
+  user: core
+  <source>
+    *: "3rd"
+  </source>
+  <dest>
+    *: "第3个"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FOURTH
+  desc: the same
+  user: core
+  <source>
+    *: "4th"
+  </source>
+  <dest>
+    *: "第4个"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIFTH
+  desc: the same
+  user: core
+  <source>
+    *: "5th"
+  </source>
+  <dest>
+    *: "第5个"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "last"
+  </source>
+  <dest>
+    *: "最后一个"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SECOND_LAST
+  desc: the same, counted from the end of the month
+  user: core
+  <source>
+    *: "2nd last"
+  </source>
+  <dest>
+    *: "倒数第2个"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THIRD_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "3rd last"
+  </source>
+  <dest>
+    *: "倒数第3个"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FOURTH_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "4th last"
+  </source>
+  <dest>
+    *: "倒数第4个"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIFTH_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "5th last"
+  </source>
+  <dest>
+    *: "倒数第5个"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOUR
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Hour"
+  </source>
+  <dest>
+    *: "时"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MINUTE
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Minute"
+  </source>
+  <dest>
+    *: "分"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Day"
+  </source>
+  <dest>
+    *: "日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONTH
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Month"
+  </source>
+  <dest>
+    *: "月"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR
+  desc: a wheel, only spoken; and the field that tells if the year of a birthday is known
+  user: core
+  <source>
+    *: "Year"
+  </source>
+  <dest>
+    *: "年份"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EARLIER
+  desc: row at the top of the agenda. One line.
+  user: core
+  <source>
+    *: "Earlier events"
+  </source>
+  <dest>
+    *: "更早的日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LATER
+  desc: row at the end of the agenda. One line.
+  user: core
+  <source>
+    *: "Later events"
+  </source>
+  <dest>
+    *: "更晚的日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_KEY_NEW
+  desc: bottom row: what the Right key does: a new event. Very short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "新建"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NO_EVENTS
+  desc: on an empty screen, and beside a file
+  user: core
+  <source>
+    *: "No events"
+  </source>
+  <dest>
+    *: "没有日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOW_TO_ADD
+  desc: under that; + is a button at the top. Where Arabic and Hebrew are read it is the Left key.
+  user: core
+  <source>
+    *: "Right adds one"
+    touchscreen: "Tap + to add one"
+  </source>
+  <dest>
+    *: "按右键添加"
+    touchscreen: "点按 + 添加"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING
+  desc: no event on that day. One line.
+  user: core
+  <source>
+    *: "Nothing on this day"
+  </source>
+  <dest>
+    *: "当天没有日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOW_TO_ADD_HERE
+  desc: under CALENDAR_NOTHING; + is a button at the top. Where Arabic and Hebrew are read it is the Left key.
+  user: core
+  <source>
+    *: "Right adds an event"
+    touchscreen: "Tap + to add an event"
+  </source>
+  <dest>
+    *: "按右键添加日程"
+    touchscreen: "点按 + 添加日程"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TIME
+  desc: a field of an event: when it begins, and perhaps when it ends
+  user: core
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "时间"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING_RINGS
+  desc: note where the time of an event is set. "Calendar" and "Clock" are the names of the apps.
+  user: core
+  <source>
+    *: "Nothing will ring: Calendar only shows events. Clock has alarms."
+  </source>
+  <dest>
+    *: "不会响铃：日历只显示日程，闹钟在时钟里。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING_RINGS_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Nothing rings"
+  </source>
+  <dest>
+    *: "不会响铃"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NEEDS_TITLE
+  desc: an event can't be saved without one
+  user: core
+  <source>
+    *: "It needs a title"
+  </source>
+  <dest>
+    *: "需要标题"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SAVED
+  desc: the event is
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "已保存"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_BORN
+  desc: field: the date of a birthday
+  user: core
+  <source>
+    *: "Born"
+  </source>
+  <dest>
+    *: "出生日期"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR_KNOWN
+  desc: value of CALENDAR_YEAR
+  user: core
+  <source>
+    *: "Known"
+  </source>
+  <dest>
+    *: "已知"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR_NOT_KNOWN
+  desc: value of CALENDAR_YEAR
+  user: core
+  <source>
+    *: "Not known"
+  </source>
+  <dest>
+    *: "未知"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EDIT_EVENT
+  desc: title
+  user: core
+  <source>
+    *: "Edit event"
+  </source>
+  <dest>
+    *: "编辑日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEAVE
+  desc: question; what was changed is lost then
+  user: core
+  <source>
+    *: "Leave without saving?"
+  </source>
+  <dest>
+    *: "不保存就离开？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CANT_EDIT
+  desc: the event is from another program and has more to it than can be set here
+  user: core
+  <source>
+    *: "It has parts that can't be edited"
+  </source>
+  <dest>
+    *: "含有无法编辑的部分"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TIME_ZONE
+  desc: field and setting
+  user: core
+  <source>
+    *: "Time zone"
+  </source>
+  <dest>
+    *: "时区"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_UTC
+  desc: beside CALENDAR_TIME_ZONE: the event's time is in UTC, as the user's zone isn't set. One line.
+  user: core
+  <source>
+    *: "UTC: set yours in Settings"
+  </source>
+  <dest>
+    *: "UTC：请在设置中选择时区"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_UTC_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "UTC, see Settings"
+  </source>
+  <dest>
+    *: "UTC，请看设置"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEATS
+  desc: field: how often the event is
+  user: core
+  <source>
+    *: "Repeats"
+  </source>
+  <dest>
+    *: "重复"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_RULE_NOT_KNOWN
+  desc: beside CALENDAR_REPEATS: the file has a rule that this app doesn't know. One line.
+  user: core
+  <source>
+    *: "In a way not known here"
+  </source>
+  <dest>
+    *: "无法识别的方式"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SHOWN
+  desc: field: something of the event is missing
+  user: core
+  <source>
+    *: "Not shown"
+  </source>
+  <dest>
+    *: "未显示"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SOME_DATES
+  desc: beside CALENDAR_NOT_SHOWN: some days of a repeated event were changed. One line.
+  user: core
+  <source>
+    *: "Some changed dates"
+  </source>
+  <dest>
+    *: "部分更改过的日期"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AGE
+  desc: field of a birthday
+  user: core
+  <source>
+    *: "Age"
+  </source>
+  <dest>
+    *: "年龄"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SINCE_THEN
+  desc: field of an event of every year: how many years ago it was
+  user: core
+  <source>
+    *: "Since then"
+  </source>
+  <dest>
+    *: "至今"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LAST_DAY
+  desc: field of an event of several days
+  user: core
+  <source>
+    *: "Last day"
+  </source>
+  <dest>
+    *: "最后一天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PLACE
+  desc: field: where the event is
+  user: core
+  <source>
+    *: "Place"
+  </source>
+  <dest>
+    *: "地点"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENT
+  desc: title of the screen that shows one
+  user: core
+  <source>
+    *: "Event"
+  </source>
+  <dest>
+    *: "日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DELETE_ALL_DAYS
+  desc: question, for an event that repeats
+  user: core
+  <source>
+    *: "Delete it on all days?"
+  </source>
+  <dest>
+    *: "删除所有日期的此日程？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DELETE_EVENT
+  desc: question
+  user: core
+  <source>
+    *: "Delete this event?"
+  </source>
+  <dest>
+    *: "删除此日程？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_UNREADABLE
+  desc: beside a file. One line.
+  user: core
+  <source>
+    *: "Can't be read: a computer can repair the card"
+  </source>
+  <dest>
+    *: "无法读取：可用电脑修复存储卡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_UNREADABLE_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "Card fault: can't be read"
+  </source>
+  <dest>
+    *: "卡出错：无法读取"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_READ_ONLY
+  desc: beside a file: events can be seen but not changed. One line.
+  user: core
+  <source>
+    *: "The card has a fault: read only"
+  </source>
+  <dest>
+    *: "存储卡有错误：只读"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_READ_ONLY_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "Card fault: read only"
+  </source>
+  <dest>
+    *: "卡出错：只读"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_ONE
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeat"
+  </source>
+  <dest>
+    *: "%d个未知的重复"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_TWO
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d个未知的重复"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_FEW
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d个未知的重复"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_MANY
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d个未知的重复"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_OTHER
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d个未知的重复"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_ONE
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden change"
+  </source>
+  <dest>
+    *: "%d处未显示的更改"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_TWO
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d处未显示的更改"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_FEW
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d处未显示的更改"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_MANY
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d处未显示的更改"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_OTHER
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d处未显示的更改"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_ONE
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread event"
+  </source>
+  <dest>
+    *: "%d个日程无法读取"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_TWO
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d个日程无法读取"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_FEW
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d个日程无法读取"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_MANY
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d个日程无法读取"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_OTHER
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d个日程无法读取"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_ONE
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old event"
+  </source>
+  <dest>
+    *: "略去%d个旧日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_TWO
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "略去%d个旧日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_FEW
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "略去%d个旧日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_MANY
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "略去%d个旧日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_OTHER
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "略去%d个旧日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_ONE
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d event"
+  </source>
+  <dest>
+    *: "%d个日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_TWO
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d个日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_FEW
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d个日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_MANY
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d个日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_OTHER
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d个日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MEMOS
+  desc: a source of events: the dates in the memos of the app Reader
+  user: core
+  <source>
+    *: "Memos"
+  </source>
+  <dest>
+    *: "备忘录"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MY_EVENTS
+  desc: a source of events: those made here
+  user: core
+  <source>
+    *: "My events"
+  </source>
+  <dest>
+    *: "我的日程"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MORE_FILES
+  desc: so many files more aren't read
+  user: core
+  <source>
+    *: "%d more"
+  </source>
+  <dest>
+    *: "还有%d个"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SKIPPED_FILES
+  desc: under that: why. One line.
+  user: core
+  <source>
+    *: "Too many, or their names are too long"
+  </source>
+  <dest>
+    *: "文件太多或文件名太长"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_COPY_FILES
+  desc: under the list of files; /Calendar is a folder and stays
+  user: core
+  <source>
+    *: "Copy .ics files to /Calendar on the card"
+  </source>
+  <dest>
+    *: "将 .ics 文件复制到存储卡的 /Calendar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CLOCK_NOT_SET
+  desc: in the place of today's events. One line.
+  user: core
+  <source>
+    *: "The clock isn't set: see the menu"
+  </source>
+  <dest>
+    *: "时间未设置：请打开菜单"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CLOCK_NOT_SET_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "The clock isn't set"
+  </source>
+  <dest>
+    *: "时间未设置"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_NONE
+  desc: value of CALENDAR_SUMMER_TIME
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "无"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_EUROPE
+  desc: value of CALENDAR_SUMMER_TIME: as in Europe
+  user: core
+  <source>
+    *: "Europe"
+  </source>
+  <dest>
+    *: "欧洲"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_NORTH_AMERICA
+  desc: value of CALENDAR_SUMMER_TIME. Short.
+  user: core
+  <source>
+    *: "North America"
+  </source>
+  <dest>
+    *: "北美"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKS_BEGIN
+  desc: setting: the first weekday; the value is beside it. Short.
+  user: core
+  <source>
+    *: "Weeks begin on"
+  </source>
+  <dest>
+    *: "每周开始于"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEK_NUMBERS
+  desc: setting, On or Off
+  user: core
+  <source>
+    *: "Week numbers"
+  </source>
+  <dest>
+    *: "周数"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEAVE_IN_UTC
+  desc: switch: no time zone. Short.
+  user: core
+  <source>
+    *: "Leave in UTC"
+  </source>
+  <dest>
+    *: "保持 UTC"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_WINTER
+  desc: note where the time zone is set: the offset without summer time. One line.
+  user: core
+  <source>
+    *: "The offset in winter"
+  </source>
+  <dest>
+    *: "冬季的时差"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_TIME
+  desc: setting
+  user: core
+  <source>
+    *: "Summer time"
+  </source>
+  <dest>
+    *: "夏令时"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SET
+  desc: value of CALENDAR_TIME_ZONE
+  user: core
+  <source>
+    *: "Not set"
+  </source>
+  <dest>
+    *: "未设置"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

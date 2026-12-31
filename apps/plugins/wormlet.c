@@ -21,6 +21,16 @@
 #include "lib/configfile.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
+#include "lib/gamepad_game.h"
+
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad */
+#include "lib/pad_game.h"
+#include "lib/pad_pause.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT ONSCREEN_PAD_CANVAS_H
+#define plugin_start game_start
+#endif
 
 #ifdef DEBUG_WORMLET
 static long max_cycle;
@@ -446,6 +456,8 @@ CONFIG_KEYPAD == MROBE500_PAD
  * pressed there: vol+ (which can be held with a ring key) takes SELECT's
  * place in chords and a tap of on/off is pause/menu. */
 #define BTN_STOPRESET   (BUTTON_VOL_UP | BUTTON_DOWN)
+#elif defined(HAVE_GAME_KEYS)
+#define BTN_STOPRESET   BUTTON_PAD_B    /* Back */
 #else
 #define BTN_STOPRESET   (BUTTON_SELECT | BUTTON_DOWN)
 #endif
@@ -488,7 +500,12 @@ CONFIG_KEYPAD == MROBE500_PAD
 #endif
 #endif
 
-#if (LCD_WIDTH == 96) && (LCD_HEIGHT == 96)
+#if defined(HAVE_ONSCREEN_PAD)
+#define FOOD_SIZE 7
+#define ARGH_SIZE 8
+#define SPEED 4
+#define MAX_WORM_SEGMENTS 512
+#elif (LCD_WIDTH == 96) && (LCD_HEIGHT == 96)
 #define FOOD_SIZE 3
 #define ARGH_SIZE 4
 #define SPEED 14
@@ -539,14 +556,10 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define ARGH_SIZE 6
 #define SPEED 4
 #define MAX_WORM_SEGMENTS 512
-#elif (LCD_WIDTH == 176) && (LCD_HEIGHT == 220)
-#define FOOD_SIZE 5
-#define ARGH_SIZE 6
-#define SPEED 4
-#define MAX_WORM_SEGMENTS 512
 #elif ((LCD_WIDTH == 240) && (LCD_HEIGHT == 240)) || \
     (((LCD_WIDTH == 320) || (LCD_WIDTH == 400)) && (LCD_HEIGHT == 240)) || \
-    ((LCD_WIDTH == 240) && ((LCD_HEIGHT == 320) || (LCD_HEIGHT == 400))) || \
+    ((LCD_WIDTH == 240) && ((LCD_HEIGHT == 296) || (LCD_HEIGHT == 320) || \
+                            (LCD_HEIGHT == 400))) || \
     ((LCD_WIDTH == 360) && ((LCD_HEIGHT == 400) || (LCD_HEIGHT == 640))) || \
     ((LCD_WIDTH == 480) && (LCD_HEIGHT == 272))
 #define FOOD_SIZE 7
@@ -557,6 +570,11 @@ CONFIG_KEYPAD == MROBE500_PAD
         ((LCD_WIDTH == 480) && (LCD_HEIGHT >= 640))
 #define FOOD_SIZE 14
 #define ARGH_SIZE 16
+#define SPEED 4
+#define MAX_WORM_SEGMENTS 512
+#elif (LCD_WIDTH >= 176) && (LCD_HEIGHT >= 220)
+#define FOOD_SIZE 5
+#define ARGH_SIZE 6
 #define SPEED 4
 #define MAX_WORM_SEGMENTS 512
 #endif
@@ -1835,6 +1853,39 @@ static bool process_collisions(struct worm *w)
     return !w->alive;
 }
 
+#ifdef HAVE_ONSCREEN_PAD
+PAD_PAUSE_MENU("Wormlet")
+
+/* the whole picture again after the menu; draw_worm() draws only the ends */
+static void redraw_game(void)
+{
+    rb->lcd_set_foreground(COLOR_FG);
+    rb->lcd_set_background(COLOR_BG);
+    rb->lcd_setfont(FONT_SYSFIXED);
+    rb->lcd_clear_display();
+
+    for (int i = 0; i < MAX_FOOD; i++)
+        draw_food(i);
+    for (int i = 0; i < argh_count; i++)
+        draw_argh(i);
+
+    rb->lcd_set_foreground(COLOR_WORM);
+    for (int i = 0; i < worm_count; i++) {
+        const struct worm *w = &worms[i];
+        for (int s = w->tail; s != w->head; s = (s + 1) % MAX_WORM_SEGMENTS) {
+            int next = (s + 1) % MAX_WORM_SEGMENTS;
+            rb->lcd_drawline(w->x[s] + FIELD_RECT_X, w->y[s] + FIELD_RECT_Y,
+                             w->x[next] + FIELD_RECT_X,
+                             w->y[next] + FIELD_RECT_Y);
+        }
+    }
+    rb->lcd_set_foreground(COLOR_FG);
+    rb->lcd_drawrect(0, 0, FIELD_RECT_WIDTH + 2, FIELD_RECT_HEIGHT + 2);
+    score_board();
+    rb->lcd_update();
+}
+#endif
+
 /**
  * The main loop of the game.
  * @return bool Returns true if the game ended
@@ -1870,13 +1921,13 @@ static int run(void)
 #endif
 
         switch (button) {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case BTN_STARTPAUSE:
                 paused = !paused;
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_X:
 #endif
             case BTN_STOPRESET:
@@ -1888,8 +1939,16 @@ static int run(void)
 #ifdef BTN_RC_QUIT
             case BTN_RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_ONSCREEN_PAD
             case BUTTON_PAD_MENU:
+                if (pad_pause_menu())
+                    return 2;
+                redraw_game();
+                break;
+#elif defined(HAVE_PAD_BUTTONS)
+            case BUTTON_PAD_MENU:
+#endif
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_HOME:
 #endif
             case BTN_QUIT:
@@ -2514,7 +2573,11 @@ static bool launch_wormlet(void)
  */
 enum plugin_status plugin_start(const void* parameter)
 {
+#ifdef HAVE_PLUGIN_REPAIRS
+    int result = 0;
+#else
     int result;
+#endif
     int menu_quit = 0;
     int new_setting;
 
@@ -2688,3 +2751,11 @@ enum plugin_status plugin_start(const void* parameter)
 
     return PLUGIN_OK;
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif

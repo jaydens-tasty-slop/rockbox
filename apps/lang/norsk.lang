@@ -19,6 +19,154 @@
 # - Frederik Vestre
 # - Tobias Langhoff
 # - Tore Johnny Bråtveit
+#
+# Machine translations (Claude, 2026-12), not checked by a speaker.
+# Correct any of them freely, and take the ID off this list once a
+# person has checked it. Everything else in this file is people's work.
+# LANG_CONFIRM_WITH_BUTTON LANG_RESET_EQUALIZER LANG_EQUALIZER_BAND_PEAK
+# LANG_SINGLE_MODE LANG_DISPLAY_TITLEALBUM_FROMTAGS
+# LANG_DISPLAY_TITLE_FROMTAGS LANG_BUILDING_DATABASE
+# LANG_RANDOM_SHUFFLE_RANDOM_SELECTIVE_SONGS_SUMMARY LANG_MAKE_ALL_COVERS
+# LANG_ABOUT_MINUTES LANG_BACKLIGHT_ON_BUTTON_HOLD
+# LANG_DISPLAY_SPECIAL_CHARACTER LANG_TIME_SET_BUTTON LANG_TIME_REVERT
+# LANG_AGC_MEDIUM LANG_DISK_NAME_INTERNAL LANG_DISK_NAME_MMC
+# LANG_ID3_ALBUMARTISTS LANG_ADD_CURRENT_TO_FAVES LANG_OFF_ABORT VOICE_HUNDRED
+# VOICE_THOUSAND VOICE_DB VOICE_EXT_MPA VOICE_EXT_ROCK VOICE_EXT_AJZ
+# LANG_SYSFONT_EQUALIZER_EDIT_MODE VOICE_OCLOCK VOICE_OH VOICE_BLANK
+# VOICE_EMPTY_LIST LANG_TALK_MIXER_LEVEL LANG_BASS_CUTOFF LANG_TREBLE_CUTOFF
+# VOICE_QUICKSCREEN LANG_TOUCHSCREEN_GRID LANG_SEMITONE LANG_USB_DAC
+# LANG_WHILE_USB_CHARGE_ONLY LANG_WHILE_MASS_STORAGE_USB_ONLY
+# LANG_USB_DAC_ACTIVE LANG_DISC LANG_SHOW_IN_COVERS LANG_ALBUMS_BY_COVER
+# LANG_COVERS_STOPS_MUSIC LANG_KBD_DELETE LANG_FILTER_SHORT_SHARP
+# LANG_FILTER_SHORT_SLOW LANG_FILTER_SUPER_SLOW LANG_FILTER_SHORT
+# LANG_FILTER_BYPASS LANG_FILTER_LINEAR_FAST LANG_FILTER_LINEAR_SLOW
+# LANG_FILTER_MINIMUM_FAST LANG_FILTER_MINIMUM_SLOW LANG_FILTER_APODIZING_1
+# LANG_FILTER_APODIZING_2 LANG_FILTER_HYBRID_FAST LANG_FILTER_BRICK_WALL
+# LANG_DAC_POWER_MODE LANG_DAC_POWER_HIGH LANG_DAC_POWER_LOW
+# LANG_IBASSO_FREQ_SCALING_GOVERNOR LANG_BACKLIGHT_SELECTIVE
+# LANG_ACTION_DISABLE_EXT_POWER LANG_ACTION_DISABLE_UNMAPPED
+# LANG_SOFTLOCK_SELECTIVE LANG_ACTION_AUTOLOCK_ON LANG_ACTION_AUTOLOCK_OFF
+# LANG_ACTION_DISABLE_TOUCH LANG_BOOKMARK_SETTINGS_ONE_PER_PLAYLIST
+# VOICE_TRACK_TO_MOVE VOICE_QUEUED VOICE_BAD_TRACK VOICE_MOVING_TRACK
+# LANG_NEVER LANG_PLAYTIME_ELAPSED LANG_PLAYTIME_TRK_ELAPSED
+# LANG_PLAYTIME_TRK_REMAINING LANG_PLAYTIME_TRACK LANG_PLAYTIME_STORAGE
+# VOICE_PLAYTIME_DONE LANG_PLAYTIME_AVG_TRACK_SIZE LANG_PLAYTIME_AVG_BITRATE
+# LANG_PLAYING_TIME LANG_CAR_ADAPTER_MODE_DELAY VOICE_PITCH_ABSOLUTE_MODE
+# VOICE_PITCH_SEMITONE_MODE VOICE_PITCH_TIMESTRETCH_MODE LANG_REMOTE_CONTROL
+# LANG_NO_REM_CONTROL LANG_OUT_OF_CONTROL LANG_2_KEY_CONTROL
+# LANG_4_KEY_CONTROL LANG_PLAY_WORMLET LANG_NUMBER_OF_WORMS
+# LANG_WORM_GROWTH_PER_FOOD LANG_WORM_SPEED LANG_ARGHS_PER_FOOD LANG_ARGH_SIZE
+# LANG_FOOD_SIZE LANG_NUMBER_OF_PLAYERS LANG_CONTROL_STYLE
+# LANG_REVERT_TO_DEFAULT_SETTINGS LANG_MENU_QUIT LANG_MENU_DISPLAY_OPTIONS
+# LANG_PLAYPAUSE LANG_STOP_PLAYBACK LANG_NEXTTRACK LANG_CHANGE_VOLUME
+# LANG_CHANGE_SHUFFLE_MODE LANG_CHANGE_REPEAT_MODE LANG_PLAYBACK_CONTROL
+# LANG_CHESSBOX_CHECKMATE LANG_CHESSBOX_ILLEGAL_MOVE
+# LANG_CHESSBOX_MENU_NEW_GAME LANG_CHESSBOX_MENU_RESUME_GAME
+# LANG_CHESSBOX_MENU_SAVE_GAME LANG_CHESSBOX_MENU_RESTORE_GAME
+# LANG_CHESSBOX_MENU_RESTART_GAME LANG_CHESSBOX_MENU_SELECT_OTHER_GAME
+# LANG_CHESSBOX_LEVEL_1 LANG_CHESSBOX_LEVEL_2 LANG_CHESSBOX_LEVEL_3
+# LANG_CHESSBOX_LEVEL_4 LANG_CHESSBOX_LEVEL_5 LANG_CHESSBOX_LEVEL_6
+# LANG_CHESSBOX_LEVEL_7 LANG_CHESSBOX_PGN_PARSE_ERROR LANG_CHESSBOX_NO_GAMES
+# LANG_CHESSBOX_GAME_BEGINNING LANG_CHESSBOX_GAME_END VOICE_MARKED
+# VOICE_UNMARKED VOICE_WHITE VOICE_BLACK VOICE_CHESSBOX_CHECK
+# VOICE_CHESSBOX_CAPTURES VOICE_CHESSBOX_CASTLE VOICE_CHESSBOX_KINGSIDE
+# VOICE_CHESSBOX_QUEENSIDE VOICE_PAWN VOICE_KNIGHT VOICE_BISHOP VOICE_ROOK
+# VOICE_QUEEN VOICE_KING LANG_CHESSBOX_GAMES LANG_CHESSBOX_SAVING_POSITION
+# LANG_CHESSBOX_LOADING_POSITION LANG_CHESSBOX_THINKING
+# VOICE_BATTERY_BENCH_IS_ALREADY_RUNNING LANG_CANNOT_RESTART_PLAYBACK
+# LANG_DIFFUSION LANG_GRAYSCALE LANG_SLIDESHOW_MODE LANG_SLIDESHOW_TIME
+# LANG_RETURN LANG_REC_DIR LANG_CHESSBOX_MENU_VIEW_GAMES
+# LANG_MENU_AUDIO_OPTIONS LANG_MENU_RESUME_OPTIONS LANG_MENU_PLAY_MODE
+# LANG_SINGLE LANG_USE_SOUND_SETTING LANG_RESTART_PLAYBACK LANG_LIMIT_FPS
+# LANG_SKIP_FRAMES LANG_BACKLIGHT_BRIGHTNESS LANG_USE_COMMON_SETTING
+# LANG_TONE_CONTROLS LANG_FORCE_START_MENU LANG_CONDITIONAL_START_MENU
+# LANG_AUTO_RESUME LANG_CLEAR_ALL_RESUMES LANG_UNAVAILABLE LANG_MOVE_ITEM_UP
+# LANG_MOVE_ITEM_DOWN LANG_LOAD_DEFAULT_CONFIGURATION LANG_SAVE_EXIT
+# LANG_PROPERTIES_PATH LANG_PROPERTIES_FILENAME LANG_PROPERTIES_SIZE
+# LANG_PROPERTIES_DATE LANG_PROPERTIES_SUBDIRS LANG_PROPERTIES_FILES
+# LANG_PROPERTIES_DIRECTORY_PROPERTIES LANG_PROPERTIES_FILE_PROPERTIES
+# LANG_PROPERTIES_FAIL LANG_SWAP_CHANNELS LANG_PANNING_SEPARATION
+# LANG_REVERBERATION LANG_INTERPOLATION LANG_MIKMOD_HQMIXER
+# LANG_MIKMOD_SAMPLERATE LANG_SPACING LANG_CENTRE_MARGIN LANG_NUMBER_OF_SLIDES
+# LANG_RESIZE_COVERS LANG_REBUILD_CACHE LANG_GOTO_WPS LANG_HIDE_ALBUM_TITLE
+# LANG_SHOW_AT_THE_BOTTOM LANG_SHOW_AT_THE_TOP LANG_DIRECT LANG_VIA_TRACK_LIST
+# LANG_ALWAYS_ON LANG_NO_ALBUMART_FOUND LANG_ERROR_WRITING_CONFIG
+# LANG_NOT_A_VBR_FILE LANG_FILE_ERROR LANG_UPDATE_CACHE LANG_HIDE_INFO
+# LANG_SHOW_AT_THE_BOTTOM_NEW LANG_SHOW_AT_THE_TOP_NEW
+# LANG_SHOW_ALL_AT_THE_TOP LANG_SHOW_ALL_AT_THE_BOTTOM LANG_ACTION_STD_CANCEL
+# LANG_DATE LANG_CLEAR_ALL LANG_CANCEL_0 LANG_SAVE LANG_TIMEOUT LANG_TRACK
+# LANG_ELAPSED LANG_ANNOUNCEMENT_FMT LANG_ANNOUNCE_STATUS LANG_REMAIN
+# LANG_GROUPING LANG_ANNOUNCE_ON LANG_TRACK_CHANGE LANG_HOLD_FOR_SETTINGS
+# LANG_OPEN_PLUGIN LANG_OPEN_PLUGIN_NOT_A_PLUGIN LANG_SET_CONTEXT_ITEM
+# LANG_PARAMETER LANG_NAME LANG_ADD LANG_BACK LANG_EDIT LANG_RUN LANG_EXPORT
+# LANG_BROWSE LANG_ENTER_USB_STORAGE_MODE_QUERY LANG_QUEUE_MENU
+# LANG_SHOW_QUEUE_OPTIONS LANG_SHOW_SHUFFLED_ADDING_OPTIONS LANG_IN_SUBMENU
+# LANG_SOFTLOCK_DISABLE_ALL_NOTIFY LANG_ACTION_VOLUME
+# LANG_ACTION_ALWAYSAUTOLOCK LANG_LIST_WRAPAROUND LANG_SHOW_SHUTDOWN_MESSAGE
+# LANG_LIST_ORDER LANG_ASCENDING LANG_DESCENDING LANG_ALBUM_ART
+# LANG_PREFER_EMBEDDED LANG_PREFER_IMAGE_FILE LANG_FM_SYNC_RDS_TIME
+# LANG_SORT_ALBUMS_BY LANG_ARTIST_PLUS_NAME LANG_ARTIST_PLUS_YEAR
+# LANG_YEAR_SORT_ORDER LANG_SHOW_YEAR_IN_ALBUM_TITLE LANG_WAIT_FOR_CACHE
+# LANG_TRACK_INFO LANG_PLAY LANG_PLAY_SHUFFLED
+# LANG_KEEP_CURRENT_TRACK_ON_REPLACE LANG_CLEAR_SETTINGS_ON_HOLD
+# LANG_REWIND_ACROSS_TRACKS LANG_SET_AS LANG_PLAYLIST_DIR LANG_START_DIR
+# LANG_RECORDING_DIR LANG_ADD_TO_PL LANG_ADD_TO_EXISTING_PL LANG_PLAYING_NEXT
+# LANG_PLAY_NEXT LANG_ADD_SHUFFLED LANG_PLAY_LAST LANG_PLAY_LAST_SHUFFLED
+# LANG_VOLUME_ADJUST_MODE LANG_VOLUME_ADJUST_NORM_STEPS LANG_PERCEPTUAL
+# LANG_SHOW_TRACKS_WHILE_BROWSING LANG_GOTO_LAST_ALBUM LANG_DATABASE_DIR
+# LANG_REMOVE_QUEUED_TRACKS LANG_QUICK_IGNORE_DIRACHE LANG_SET_MAZE_SIZE
+# LANG_VIEW_MAP LANG_SHOW_COMPASS LANG_SHOW_MAP LANG_REMEMBER_PATH
+# LANG_USE_LARGE_TILES LANG_SHOW_SOLUTION LANG_QUIT_WITHOUT_SAVING
+# LANG_GENERATING_MAZE LANG_YOU_WIN LANG_YOU_CHEATED LANG_DIFFICULTY_EASY
+# LANG_DIFFICULTY_MEDIUM LANG_DIFFICULTY_HARD LANG_DIFFICULTY_EXPERT
+# LANG_LEGAL_NOTICES LANG_ERROR_FORMATSTR LANG_MIKMOD_SETTINGS
+# VOICE_INVALID_VOICE_FILE LANG_CHOOSE_FILE LANG_DISABLE_MAINMENU_SCROLLING
+# LANG_REMAINING LANG_SHOW_FIRST_LETTER LANG_SHOW_BY_FIRST_LETTER
+# LANG_SHOW_ARTISTS_BY_FIRST_LETTER LANG_SHOW_ALBUM_ARTISTS_BY_FIRST_LETTER
+# LANG_SHOW_ALBUMS_BY_FIRST_LETTER LANG_SHOW_TRACKS_BY_FIRST_LETTER
+# LANG_ARTISTS LANG_ALBUMS LANG_TRACKS LANG_SHUFFLE_SONGS LANG_FILENAME
+# LANG_TITLE_WITH_DURATION LANG_USER_RATING LANG_SEARCH LANG_SEARCH_BY
+# LANG_RECENTLY_ADDED LANG_PLAYBACK_HISTORY LANG_CUSTOM_MENU
+# LANG_SAME_AS_CURRENT LANG_DIRECTORY LANG_ALBUMS_BY_YEAR
+# LANG_ALBUMS_BETWEEN_YEARS LANG_ARTISTS_BETWEEN_YEARS
+# LANG_HISTORY_MOST_PLAYED LANG_HISTORY_RECENTLY_PLAYED_TRACKS
+# LANG_HISTORY_NEVER_PLAYED_TRACKS LANG_HISTORY_FAVOURITE_ARTISTS
+# LANG_HISTORY_FAVOURITE_ALBUMS LANG_HISTORY_RECENT_FAVOURITES
+# LANG_HISTORY_NEW_FAVOURITES LANG_HISTORY_FORGOTTEN_FAVOURITES LANG_TRACKS_BY
+# LANG_VIEW_ALBUMART LANG_TAGNAVI_ALL_TRACKS_SORTED_BY_ALBUM LANG_HP_LO_SELECT
+# LANG_HEADPHONE LANG_LINEOUT LANG_FONT_LOAD_ERROR LANG_LOGGING LANG_VIEWLOG
+# LANG_REPLAY_FINISHED_PLAYLIST LANG_SORT_PLAYLISTS LANG_USE_LED_INDICATORS
+# LANG_KEEP_DIRECTORY LANG_USB_MENU LANG_FILE_NOT_FOUND LANG_SHOW_IN_FILES
+# LANG_CHANNEL_SWAP LANG_COUNTDOWN_TIMER_SET LANG_COUNTDOWN_TIMER_RUNNING
+# LANG_COUNTDOWN_TIMER_PAUSED LANG_COUNTDOWN_TIMER_OVERTIME
+# LANG_COUNTDOWN_TIMER_FINISHED LANG_EQUALIZER_BAND LANG_EQUALIZER_FILTER_TYPE
+# LANG_COMPOSITE_VIDEO_OUTPUT LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+# LANG_RECORDING_SCREEN VOICE_EXT_WRS LANG_REMOTE_RECORDING_SCREEN
+# VOICE_EXT_RWRS LANG_TAGCACHE_NO_MEMORY LANG_BLUETOOTH
+# LANG_BLUETOOTH_AUTOCONNECT LANG_BLUETOOTH_SCAN LANG_BLUETOOTH_SCANNING
+# LANG_BLUETOOTH_PAIRED LANG_BLUETOOTH_CONNECT LANG_BLUETOOTH_FORGET
+# LANG_BLUETOOTH_DISCONNECT LANG_BLUETOOTH_CONNECTING
+# LANG_BLUETOOTH_NOT_CONNECTED LANG_BLUETOOTH_CONNECTED
+# LANG_BLUETOOTH_STREAMING LANG_BLUETOOTH_TURNING_ON
+# LANG_BLUETOOTH_UNAVAILABLE LANG_BLUETOOTH_NO_DEVICES
+# LANG_BLUETOOTH_CONNECT_FAILED LANG_AUDIO_NO_MEMORY
+# LANG_TAGCACHE_STOP_PLAYBACK LANG_SHUTDOWN_ITEM LANG_THEME_LOW_MEMORY
+# LANG_KBD_HINT LANG_BLUETOOTH_BATTERY LANG_CHARGE_LIMIT
+# LANG_BLUETOOTH_TYPE_CODE LANG_REC_NO_MEMORY LANG_UI_TRANSITIONS
+# LANG_UI_TRANSITION_SLIDE LANG_UI_TRANSITION_CUBE LANG_UI_TRANSITION_TILES
+# LANG_DATABASE_FULL LANG_CODECS_MISSING LANG_HOLD_MIDDLE_FOR_MENU
+# LANG_SONG_NOT_OPENED LANG_OGG_PAGES_TOO_LARGE LANG_QUIT_FOR_USB
+# LANG_BLUETOOTH_DISCOVERABLE LANG_BLUETOOTH_DISCOVERABLE_FOR
+# LANG_BLUETOOTH_FILE_ACCEPT LANG_BLUETOOTH_FILE_FROM LANG_BLUETOOTH_FILE_RATE
+# LANG_BLUETOOTH_FILE_SAVED LANG_BLUETOOTH_FILE_UNCHECKED
+# LANG_BLUETOOTH_AUTO_ACCEPT LANG_BLUETOOTH_FILE_STOPS LANG_BLUETOOTH_SEND
+# LANG_BLUETOOTH_SEND_TO LANG_BLUETOOTH_SEND_WAITING LANG_BLUETOOTH_SEND_DONE
+# LANG_BLUETOOTH_SEND_UNCHECKED LANG_BLUETOOTH_SEND_FILES_DONE
+# LANG_BLUETOOTH_SEND_SOME_DONE LANG_BLUETOOTH_SEND_DECLINED
+# LANG_BLUETOOTH_SEND_LOST LANG_BLUETOOTH_SEND_NO_SERVICE
+# LANG_BLUETOOTH_SEND_NO_MEMORY LANG_BLUETOOTH_SEND_EMPTY
+# LANG_BLUETOOTH_SEND_BUSY LANG_SHUTDOWN_UNPLUG
+# (end of machine translations)
 <phrase>
   id: LANG_SET_BOOL_YES
   desc: bool true representation
@@ -104,23 +252,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_CONFIRM_SHUTDOWN
-  desc: in shutdown screen
-  user: core
-  <source>
-    *: none
-    soft_shutdown: "Press OFF to shut down"
-  </source>
-  <dest>
-    *: none
-    soft_shutdown: "Trykk OFF for å avslutte"
-  </dest>
-  <voice>
-    *: none
-    soft_shutdown: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_SHUTTINGDOWN
   desc: in main menu
   user: core
@@ -132,23 +263,6 @@
   </dest>
   <voice>
     *: "Avslutter"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_REMOVE_MMC
-  desc: before acknowledging usb in case an MMC is inserted (Ondio)
-  user: core
-  <source>
-    *: none
-    archosondio*: "Please remove inserted MMC"
-  </source>
-  <dest>
-    *: none
-    archosondio*: "Vennligst fjern minnekort"
-  </dest>
-  <voice>
-    *: none
-    archosondio*: "Vennligst fjern minnekort"
   </voice>
 </phrase>
 <phrase>
@@ -284,23 +398,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SHUTDOWN
-  desc: in main menu
-  user: core
-  <source>
-    *: none
-    soft_shutdown: "Shut down"
-  </source>
-  <dest>
-    *: none
-    soft_shutdown: "Avslutt"
-  </dest>
-  <voice>
-    *: none
-    soft_shutdown: "Avslutt"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_VOLUME
   desc: in sound_settings
   user: core
@@ -358,7 +455,7 @@
 </phrase>
 <phrase>
   id: LANG_CHANNEL_STEREO
-  desc: in sound_settings
+  desc: in sound_settings and radio screen
   user: core
   <source>
     *: "Stereo"
@@ -372,7 +469,7 @@
 </phrase>
 <phrase>
   id: LANG_CHANNEL_MONO
-  desc: in sound_settings
+  desc: in sound_settings and radio screen
   user: core
   <source>
     *: "Mono"
@@ -452,159 +549,6 @@
   </dest>
   <voice>
     *: "Stereobredde"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_LOUDNESS
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "Loudness"
-  </source>
-  <dest>
-    *: none
-    masf: "Lydstyrke"
-  </dest>
-  <voice>
-    *: none
-    masf: "Lydstyrke"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_AUTOVOL
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "Auto Volume"
-  </source>
-  <dest>
-    *: none
-    masf: "Automatisk lydnivå"
-  </dest>
-  <voice>
-    *: none
-    masf: "Automatisk lydnivå"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_DECAY
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "AV Decay Time"
-  </source>
-  <dest>
-    *: none
-    masf: "AV-falltid"
-  </dest>
-  <voice>
-    *: none
-    masf: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SUPERBASS
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "Super Bass"
-  </source>
-  <dest>
-    *: none
-    masf: "Super-bass"
-  </dest>
-  <voice>
-    *: none
-    masf: "Super-bass"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_ENABLE
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Enable"
-  </source>
-  <dest>
-    *: none
-    masf: "Bruk MDB"
-  </dest>
-  <voice>
-    *: none
-    masf: "Bruk MDB"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_STRENGTH
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Strength"
-  </source>
-  <dest>
-    *: none
-    masf: "MDB-styrke"
-  </dest>
-  <voice>
-    *: none
-    masf: "MDB-styrke"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_HARMONICS
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Harmonics"
-  </source>
-  <dest>
-    *: none
-    masf: "MDB-overtoner"
-  </dest>
-  <voice>
-    *: none
-    masf: "MDB-overtoner"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_CENTER
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Centre Frequency"
-  </source>
-  <dest>
-    *: none
-    masf: "MDB-midtfrekvens"
-  </dest>
-  <voice>
-    *: none
-    masf: "MDB-midtfrekvens"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_SHAPE
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Shape"
-  </source>
-  <dest>
-    *: none
-    masf: "MDB-form"
-  </dest>
-  <voice>
-    *: none
-    masf: "MDB-form"
   </voice>
 </phrase>
 <phrase>
@@ -1415,15 +1359,12 @@
   user: core
   <source>
     *: "Peak Meter"
-    masd: none
   </source>
   <dest>
     *: "Lydnivåviser"
-    masd: none
   </dest>
   <voice>
     *: "Lydnivåviser"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -1915,23 +1856,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_RECORDING_QUALITY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Quality"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "Kvalitet"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "Kvalitet"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_FREQUENCY
   desc: in recording and playback settings
   user: core
@@ -2003,23 +1927,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_RECORDING_EDITABLE
-  desc: Editable recordings setting
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Independent Frames"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "Uavhengige rammer"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "Uavhengige rammer"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_RECORD_TIMESPLIT
   desc: Record split menu
   user: core
@@ -2051,23 +1958,6 @@
   <voice>
     *: none
     recording: "Føropptakstid"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_RECORD_DIRECTORY
-  desc: in recording settings_menu
-  user: core
-  <source>
-    *: none
-    recording: "Directory"
-  </source>
-  <dest>
-    *: none
-    recording: "Katalog"
-  </dest>
-  <voice>
-    *: none
-    recording: "Katalog"
   </voice>
 </phrase>
 <phrase>
@@ -2648,23 +2538,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BUTTON_BAR
-  desc: in settings menu
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Button Bar"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "Knapperad"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: "Knapperad"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_VOLUME_DISPLAY
   desc: Volume type title
   user: core
@@ -2726,15 +2599,12 @@
   user: core
   <source>
     *: "Peak Release"
-    masd: none
   </source>
   <dest>
     *: "Lydtoppfallrate"
-    masd: none
   </dest>
   <voice>
     *: "Lydtoppfallrate"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -2743,15 +2613,12 @@
   user: core
   <source>
     *: "Peak Hold Time"
-    masd: none
   </source>
   <dest>
     *: "Lydtoppholdetid"
-    masd: none
   </dest>
   <voice>
     *: "Lydtoppholdetid"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -2760,15 +2627,12 @@
   user: core
   <source>
     *: "Clip Hold Time"
-    masd: none
   </source>
   <dest>
     *: "Klippholdetid"
-    masd: none
   </dest>
   <voice>
     *: "Klippholdetid"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -2777,15 +2641,12 @@
   user: core
   <source>
     *: "Eternal"
-    masd: none
   </source>
   <dest>
     *: "Uendelig"
-    masd: none
   </dest>
   <voice>
     *: "Uendelig"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -2794,15 +2655,12 @@
   user: core
   <source>
     *: "Scale"
-    masd: none
   </source>
   <dest>
     *: "Skala"
-    masd: none
   </dest>
   <voice>
     *: "Skala"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -2811,15 +2669,12 @@
   user: core
   <source>
     *: "Logarithmic (dB)"
-    masd: none
   </source>
   <dest>
     *: "Logaritmisk (dB)"
-    masd: none
   </dest>
   <voice>
     *: "Logaritmisk i decibel"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -2828,15 +2683,12 @@
   user: core
   <source>
     *: "Linear (%)"
-    masd: none
   </source>
   <dest>
     *: "Lineær (%)"
-    masd: none
   </dest>
   <voice>
     *: "Lineær i prosent"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -2845,15 +2697,12 @@
   user: core
   <source>
     *: "Minimum of Range"
-    masd: none
   </source>
   <dest>
     *: "Minste verdi"
-    masd: none
   </dest>
   <voice>
     *: "Minste verdi"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -2862,15 +2711,12 @@
   user: core
   <source>
     *: "Maximum of Range"
-    masd: none
   </source>
   <dest>
     *: "Største verdi"
-    masd: none
   </dest>
   <voice>
     *: "Største verdi"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -2885,57 +2731,6 @@
   </dest>
   <voice>
     *: "Batterikapasitet"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TYPE
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "Battery Type"
-  </source>
-  <dest>
-    *: none
-    battery_types: "Batteritype"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "Batteritype"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TYPE_1
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "Alkaline"
-  </source>
-  <dest>
-    *: none
-    battery_types: "Alkalinsk"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "Alkalinsk"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TYPE_2
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "NiMH"
-  </source>
-  <dest>
-    *: none
-    battery_types: "NiMH"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "Nikkel metallhydrid"
   </voice>
 </phrase>
 <phrase>
@@ -3239,62 +3034,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_INSERT
-  desc: in onplay menu.  insert a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert"
-  </source>
-  <dest>
-    *: "Sett inn"
-  </dest>
-  <voice>
-    *: "Sett inn"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_FIRST
-  desc: in onplay menu.  insert a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert Next"
-  </source>
-  <dest>
-    *: "Sett inn som neste"
-  </dest>
-  <voice>
-    *: "Sett inn som neste"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_LAST
-  desc: in onplay menu.  append a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert Last"
-  </source>
-  <dest>
-    *: "Sett inn sist"
-  </dest>
-  <voice>
-    *: "Sett inn sist"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_SHUFFLED
-  desc: in onplay menu.  insert a track/playlist randomly into dynamic playlist
-  user: core
-  <source>
-    *: "Insert Shuffled"
-  </source>
-  <dest>
-    *: "Sett inn tilfeldig"
-  </dest>
-  <voice>
-    *: "Sett inn tilfeldig"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_QUEUE
   desc: The verb/action Queue
   user: core
@@ -3396,56 +3135,19 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BATTERY_TOPOFF_CHARGE
-  desc: in info display, shows that top off charge is running Only for V1 archosrecorder
-  user: core
-  <source>
-    *: none
-    archosrecorder: "Battery: Top-Off Chg"
-  </source>
-  <dest>
-    *: none
-    archosrecorder: "Batteri: top-off-lading"
-  </dest>
-  <voice>
-    *: none
-    archosrecorder: "Batteri top-off-lading"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TRICKLE_CHARGE
-  desc: in info display, shows that trickle charge is running
-  user: core
-  <source>
-    *: none
-    charging: "Battery: Trickle Chg"
-  </source>
-  <dest>
-    *: none
-    charging: "Batteri: topplading"
-  </dest>
-  <voice>
-    *: none
-    charging: "Batteri topplading"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_BATTERY_TIME
   desc: battery level in % and estimated time remaining
   user: core
   <source>
     *: "Battery: %d%% %dh %dm"
     ipodmini1g,ipodmini2g,iriverh10: "Batt: %d%% %dh %dm"
-    iriverifp7xx: "%d%% %dh %dm"
   </source>
   <dest>
     *: "Batteri: %d%% %dh %dm"
     ipodmini1g,ipodmini2g,iriverh10: "Batt: %d%% %dh %dm"
-    iriverifp7xx: "%d%% %dh %dm"
   </dest>
   <voice>
     *: "Batterinivå"
-    ipodmini1g,ipodmini2g,iriverh10,iriverifp7xx: ""
   </voice>
 </phrase>
 <phrase>
@@ -3482,39 +3184,42 @@
   user: core
   <source>
     *: "Int:"
+    hibylinux: "mSD:"
     xduoox3: "mSD1:"
   </source>
   <dest>
     *: "Int:"
+    hibylinux: "~mSD:"
     xduoox3: "mSD1:"
   </dest>
   <voice>
     *: "Intern"
+    hibylinux: "mikro S D"
     xduoox3: "mikro S D 1"
   </voice>
 </phrase>
 <phrase>
   id: LANG_DISK_NAME_MMC
-  desc: in info menu;  name for external disk with multivolume (Ondio; keep short!)
+  desc: in info menu;  name for external disk with multivolume (keep short!)
   user: core
   <source>
     *: none
-    archosondio*: "MMC:"
-    multivolume: "HD1"
+    hibylinux: "USB:"
+    multivolume: "HD1:"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "mSD:"
     xduoox3: "mSD2:"
   </source>
   <dest>
     *: none
-    archosondio*: "MMC:"
+    hibylinux: "~USB:"
     multivolume: "HD1"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "mSD:"
     xduoox3: "mSD2:"
   </dest>
   <voice>
     *: none
-    archosondio*: "M M C"
-    multivolume: "H D 1"
+    hibylinux: "U S B"
+    multivolume: "HD1"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "mikro S D"
     xduoox3: "mikro S D 2"
   </voice>
@@ -3646,31 +3351,35 @@
   user: core
   <source>
     *: none
-    rtc: "OFF = Revert"
-    gigabeatfx,mrobe500: "POWER = Revert"
-    gigabeats,sansafuzeplus: "BACK = Revert"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = Revert"
+    gigabeatfx,mrobe500,ts17: "POWER = Revert"
     gogearsa9200: "LEFT = Revert"
     iaudiom5,iaudiox5: "RECORD = Revert"
     ipod*,mpiohd300,sansac200*: "MENU = Revert"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = Revert"
     iriverh100,iriverh120,iriverh300: "STOP = Revert"
     mrobe100: "DISPLAY = Revert"
+    rtc: "OFF = Revert"
     samsungyh*: "REW = Revert"
     vibe500: "CANCEL = Revert"
+    yp3,yp3access: "Long LEFT = Revert"
+    yp3t28m,d30: "[Revert]"
   </source>
   <dest>
     *: none
-    rtc: "OFF = Tilbakestill"
-    gigabeatfx,mrobe500: "POWER = Tilbakestill"
-    gigabeats,sansafuzeplus: "BACK = Tilbakestill"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = Tilbakestill"
+    gigabeatfx,mrobe500,ts17: "POWER = Tilbakestill"
     gogearsa9200: "LEFT = Tilbakestill"
     iaudiom5,iaudiox5: "RECORD = Tilbakestill"
     ipod*,mpiohd300,sansac200*: "MENU = Tilbakestill"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = Tilbakestill"
     iriverh100,iriverh120,iriverh300: "STOP = Tilbakestill"
     mrobe100: "DISPLAY = Tilbakestill"
+    rtc: "OFF = Tilbakestill"
     samsungyh*: "REW = Tilbakestill"
     vibe500: "CANCEL = Tilbakestill"
+    yp3,yp3access: "Long LEFT = Tilbakestill"
+    yp3t28m,d30: "[Tilbakestill]"
   </dest>
   <voice>
     *: none
@@ -3716,23 +3425,25 @@
   user: core
   <source>
     *: none
-    iaudiom5,iaudiox5: "The disk is full. Press POWER to continue."
+    d30,iaudiom5,iaudiox5,yp3t28m: "The disk is full. Press POWER to continue."
     iriverh100,iriverh120,iriverh300: "The disk is full. Press STOP to continue."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "Disk full. Press LEFT to continue."
     recording: "The disk is full. Press OFF to continue."
-    samsungyh*: "Disk full. Press LEFT to continue."
     sansac200*,sansae200*,vibe500: "The disk is full. Press PREV to continue."
+    ts28: "The disk is full. Press BACK to continue."
   </source>
   <dest>
     *: none
-    iaudiom5,iaudiox5: "Disken er full. Trykk POWER for å fortsette."
+    d30,iaudiom5,iaudiox5,yp3t28m: "Disken er full. Trykk POWER for å fortsette."
     iriverh100,iriverh120,iriverh300: "Disken er full. Trykk STOP for å fortsette."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "Disken er full. Trykk LEFT for å fortsette."
     recording: "Disken er full. Trykk OFF for å fortsette."
-    samsungyh*: "Disken er full. Trykk LEFT for å fortsette."
     sansac200*,sansae200*,vibe500: "Disken er full. Trykk PREV for å fortsette."
+    ts28: "Disken er full. Trykk BACK for å fortsette."
   </dest>
   <voice>
     *: none
-    iaudiom5,iaudiox5,iriverh100,iriverh120,iriverh300,recording,sansac200*,sansae200*: ""
+    iaudiom5,iaudiox5,iriverh100,iriverh120,iriverh300,recording,samsungyh*,sansac200*,sansae200*,vibe500: ""
   </voice>
 </phrase>
 <phrase>
@@ -3804,23 +3515,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_DB_INF
-  desc: -inf db for values below measurement
-  user: core
-  <source>
-    *: none
-    recording: "-inf"
-  </source>
-  <dest>
-    *: none
-    recording: "-uendelig"
-  </dest>
-  <voice>
-    *: none
-    recording: "minus uendelig"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ALARM_MOD_TIME
   desc: The current alarm time shown in the alarm menu for the RTC alarm mod.
   user: core
@@ -3855,23 +3549,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_ALARM_MOD_SHUTDOWN
-  desc: The text that tells the user that the alarm time is ok and the device shuts off (for the RTC alarm mod).
-  user: core
-  <source>
-    *: none
-    alarm: "Alarm Set"
-  </source>
-  <dest>
-    *: none
-    alarm: "Alarm innstilt"
-  </dest>
-  <voice>
-    *: none
-    alarm: "Alarm innstilt"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ALARM_MOD_ERROR
   desc: The text that tells that the time is incorrect (for the RTC alarm mod).
   user: core
@@ -3886,35 +3563,6 @@
   <voice>
     *: none
     alarm: "Vekking om for kort tid!"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_ALARM_MOD_KEYS
-  desc: Shown key functions in alarm menu (for the RTC alarm mod).
-  user: core
-  <source>
-    *: none
-    alarm: "PLAY=Set OFF=Cancel"
-    gigabeats: "SELECT=Set POWER=Cancel"
-    ipod*: "SELECT=Set MENU=Cancel"
-    iriverh10,iriverh10_5gb: "SELECT=Set PREV=Cancel"
-    mpiohd300: "ENTER=Set MENU=Cancel"
-    sansafuzeplus: "SELECT=Set  BACK=Cancel"
-    vibe500: "OK=Set C=Cancel"
-  </source>
-  <dest>
-    *: none
-    alarm: "PLAY=Sett OFF=Avbryt"
-    gigabeats: "SELECT=Sett POWER=Avbryt"
-    ipod*: "SELECT=Sett MENU=Avbryt"
-    iriverh10,iriverh10_5gb: "SELECT=Sett PREV=Avbryt"
-    mpiohd300: "ENTER=Sett MENU=Avbryt"
-    sansafuzeplus: "SELECT=Sett  BACK=Avbryt"
-    vibe500: "OK=Sett C=Avbryt"
-  </dest>
-  <voice>
-    *: none
-    alarm,gigabeats,ipod*,iriverh10,iriverh10_5gb: ""
   </voice>
 </phrase>
 <phrase>
@@ -4086,20 +3734,6 @@
   </dest>
   <voice>
     *: "Spornivå"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_ID3_ALBUM_GAIN
-  desc: in tag viewer
-  user: core
-  <source>
-    *: "Album Gain"
-  </source>
-  <dest>
-    *: "Albumnivå"
-  </dest>
-  <voice>
-    *: "Albumnivå"
   </voice>
 </phrase>
 <phrase>
@@ -4820,7 +4454,7 @@
     *: ""
   </dest>
   <voice>
-    *: "hundred"
+    *: "hundre"
   </voice>
 </phrase>
 <phrase>
@@ -4834,7 +4468,7 @@
     *: ""
   </dest>
   <voice>
-    *: "thousand"
+    *: "tusen"
   </voice>
 </phrase>
 <phrase>
@@ -5016,7 +4650,7 @@
     *: ""
   </dest>
   <voice>
-    *: "decibel"
+    *: "desibel"
   </voice>
 </phrase>
 <phrase>
@@ -5548,7 +5182,7 @@
     *: ""
   </dest>
   <voice>
-    *: "audio"
+    *: "lyd"
   </voice>
 </phrase>
 <phrase>
@@ -5590,7 +5224,7 @@
     *: ""
   </dest>
   <voice>
-    *: "plugin"
+    *: "program"
   </voice>
 </phrase>
 <phrase>
@@ -5632,7 +5266,7 @@
     *: ""
   </dest>
   <voice>
-    *: "firmware"
+    *: "fastvare"
   </voice>
 </phrase>
 <phrase>
@@ -5748,20 +5382,6 @@
   </dest>
   <voice>
     *: "Ingenting å fortsette"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PLAYLIST_CONTROL_UPDATE_ERROR
-  desc: Playlist error
-  user: core
-  <source>
-    *: "Error updating playlist control file"
-  </source>
-  <dest>
-    *: "Oppdatering av spillelistekontrollfil feilet"
-  </dest>
-  <voice>
-    *: "Oppdatering av spillelistekontrollfil feilet"
   </voice>
 </phrase>
 <phrase>
@@ -5923,91 +5543,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BUTTONBAR_MENU
-  desc: in button bar
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Menu"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Meny"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_EXIT
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Exit"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Avslutt"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_ACTION
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Action"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Handling"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_ADD
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Add"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Legg til"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_RECORD
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Record"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "Ta opp"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_FM_MONO_MODE
   desc: in radio screen
   user: core
@@ -6089,7 +5624,7 @@
   </dest>
   <voice>
     *: none
-    radio: ""
+    radio: "Søker %d.%02d MHz"
   </voice>
 </phrase>
 <phrase>
@@ -6212,25 +5747,27 @@
 </phrase>
 <phrase>
   id: LANG_OFF_ABORT
-  desc: Used on archosrecorder models
+  desc: Used on many models
   user: core
   <source>
     *: "OFF to abort"
-    gigabeatfx: "POWER to abort"
-    gigabeats,sansafuzeplus: "BACK to abort"
+    d30,gigabeatfx,yp3t28m: "POWER to abort"
+    gigabeats,sansafuzeplus,ts28: "BACK to abort"
     iaudiom5,iaudiox5: "Long PLAY to abort"
     ipod*: "PLAY/PAUSE to abort"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV to abort"
     iriverh100,iriverh120,iriverh300: "STOP to abort"
+    m7,ts17,yp3,yp3access,yp4: "LEFT to abort"
   </source>
   <dest>
     *: "OFF for å avbryte"
-    gigabeatfx: "POWER for å avbryte"
-    gigabeats,sansafuzeplus: "BACK for å avbryte"
+    d30,gigabeatfx,yp3t28m: "POWER for å avbryte"
+    gigabeats,sansafuzeplus,ts28: "BACK for å avbryte"
     iaudiom5,iaudiox5: "Hold PLAY for å avbryte"
     ipod*: "PLAY/PAUSE for å avbryte"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV for å avbryte"
     iriverh100,iriverh120,iriverh300: "STOP for å avbryte"
+    m7,ts17,yp3,yp3access,yp4: "LEFT for å avbryte"
   </dest>
   <voice>
     *: ""
@@ -6345,7 +5882,7 @@
     *: "Kan ikke åpne %s"
   </dest>
   <voice>
-    *: ""
+    *: "Kan ikke åpne %s"
   </voice>
 </phrase>
 <phrase>
@@ -6359,12 +5896,12 @@
     *: "Klarte ikke lese %s"
   </dest>
   <voice>
-    *: ""
+    *: "Klarte ikke lese %s"
   </voice>
 </phrase>
 <phrase>
   id: LANG_PLUGIN_WRONG_MODEL
-  desc: The plugin is not compatible with the archos model trying to run it
+  desc: The plugin is not compatible with the player model trying to run it
   user: core
   <source>
     *: "Incompatible model"
@@ -6373,7 +5910,7 @@
     *: "Ukompatibel modell"
   </dest>
   <voice>
-    *: ""
+    *: "Ukompatibel modell"
   </voice>
 </phrase>
 <phrase>
@@ -6387,7 +5924,7 @@
     *: "Ukompatibel versjon"
   </dest>
   <voice>
-    *: ""
+    *: "Ukompatibel versjon"
   </voice>
 </phrase>
 <phrase>
@@ -6401,7 +5938,7 @@
     *: "Program returnerte feil"
   </dest>
   <voice>
-    *: ""
+    *: "Program returnerte feil"
   </voice>
 </phrase>
 <phrase>
@@ -7006,7 +6543,7 @@
     *: "Søker ... %d funnet (%s)"
   </dest>
   <voice>
-    *: ""
+    *: "Søker ... %d funnet (%s)"
   </voice>
 </phrase>
 <phrase>
@@ -7176,20 +6713,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_EQUALIZER_EDIT_MODE
-  desc: in the equalizer settings menu
-  user: core
-  <source>
-    *: "Edit mode: %s"
-  </source>
-  <dest>
-    *: "Redigeringsmodus: %s"
-  </dest>
-  <voice>
-    *: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_CROSSFEED_HF_ATTENUATION
   desc: in crossfeed settings
   user: core
@@ -7295,10 +6818,10 @@
   desc: in the equalizer settings menu
   user: core
   <source>
-    *: "Peak Filter %d"
+    *: "Peak Filter"
   </source>
   <dest>
-    *: "Midtfrekvensfilter %d"
+    *: "Midtfrekvensfilter"
   </dest>
   <voice>
     *: "Midtfrekvensfilter"
@@ -7347,193 +6870,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SYSFONT_CHANNEL_STEREO
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    recording: "Stereo"
-  </source>
-  <dest>
-    *: none
-    recording: "Stereo"
-  </dest>
-  <voice>
-    *: none
-    recording: "Stereo"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_CHANNEL_MONO
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    recording: "Mono"
-  </source>
-  <dest>
-    *: none
-    recording: "Mono"
-  </dest>
-  <voice>
-    *: none
-    recording: "Mono"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_QUALITY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Quality"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "Kvalitet"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "Kvalitet"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_FREQUENCY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Frequency"
-  </source>
-  <dest>
-    *: none
-    recording: "Frekvens"
-  </dest>
-  <voice>
-    *: none
-    recording: "Frekvens"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SOURCE
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Source"
-  </source>
-  <dest>
-    *: none
-    recording: "Kilde"
-  </dest>
-  <voice>
-    *: none
-    recording: "Kilde"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SRC_MIC
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Int. Mic"
-  </source>
-  <dest>
-    *: none
-    recording: "Intern mikrofon"
-  </dest>
-  <voice>
-    *: none
-    recording: "Intern mikrofon"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SRC_DIGITAL
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Digital"
-  </source>
-  <dest>
-    *: none
-    recording: "Digital"
-  </dest>
-  <voice>
-    *: none
-    recording: "Digital"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORD_TRIGGER
-  desc: in recording settings_menu
-  user: core
-  <source>
-    *: none
-    recording: "Trigger"
-  </source>
-  <dest>
-    *: none
-    recording: "Utløser"
-  </dest>
-  <voice>
-    *: none
-    recording: "Utløser"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F1
-  desc: in dir browser, F1 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Menu"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "Meny"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F2
-  desc: in dir browser, F2 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Option"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "Valg"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F3
-  desc: in dir browser, F3 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "LCD"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "LCD"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_SYSFONT_EQUALIZER_BAND_CUTOFF
   desc: in the equalizer settings menu
   user: core
@@ -7555,7 +6891,7 @@
     *: "Edit mode: %s %s"
   </source>
   <dest>
-    *: "Redigeringsmodus: %s"
+    *: "Redigeringsmodus: %s %s"
   </dest>
   <voice>
     *: ""
@@ -7816,6 +7152,40 @@
   </voice>
 </phrase>
 <phrase>
+  id: LANG_MAKE_ALL_COVERS
+  desc: question after a database update that added albums; above LANG_ABOUT_MINUTES. Short.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "Make all covers now?"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "Lage alle omslag nå?"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: "Lage alle omslag nå?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ABOUT_MINUTES
+  desc: how long it takes, under LANG_MAKE_ALL_COVERS. %d is 1 or more; no plural forms.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "About %d min"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "Ca. %d min"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: ""
+  </voice>
+</phrase>
+<phrase>
   id: LANG_BITRATE
   desc: bits-kilobits per unit time
   user: core
@@ -7843,7 +7213,7 @@
     *: "Topptid"
   </dest>
   <voice>
-    *: "Top Time"
+    *: "Topptid"
   </voice>
 </phrase>
 <phrase>
@@ -7857,7 +7227,7 @@
     *: "Tilfeldig"
   </dest>
   <voice>
-    *: "Random"
+    *: "Tilfeldig"
   </voice>
 </phrase>
 <phrase>
@@ -8020,11 +7390,11 @@
   </source>
   <dest>
     *: none
-    agc: "Medium"
+    agc: "Middels"
   </dest>
   <voice>
     *: none
-    agc: "Medium"
+    agc: "Middels"
   </voice>
 </phrase>
 <phrase>
@@ -8042,20 +7412,6 @@
   <voice>
     *: none
     agc: "Sikker (klipping)"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CATALOG
-  desc: in main menu and onplay menu
-  user: core
-  <source>
-    *: "Playlist Catalogue"
-  </source>
-  <dest>
-    *: "Spillelistekatalog"
-  </dest>
-  <voice>
-    *: "Spilleliste-katalog"
   </voice>
 </phrase>
 <phrase>
@@ -8117,7 +7473,7 @@
     *: "Kjøretid"
   </dest>
   <voice>
-    *: "Running Time"
+    *: "Kjøretid"
   </voice>
 </phrase>
 <phrase>
@@ -8131,7 +7487,7 @@
     *: "Ugyldig filnavn!"
   </dest>
   <voice>
-    *: "Invalid Filename"
+    *: "Ugyldig filnavn!"
   </voice>
 </phrase>
 <phrase>
@@ -8231,20 +7587,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_CATALOG_ADD_TO
-  desc: in onplay playlist catalogue submenu
-  user: core
-  <source>
-    *: "Add to Playlist"
-  </source>
-  <dest>
-    *: "Legg til i spilleliste"
-  </dest>
-  <voice>
-    *: "Add to playlist"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_LOADING_PERCENT
   desc: splash number of percents loaded
   user: core
@@ -8255,7 +7597,7 @@
     *: "Laster ... %d%% ferdig (%s)"
   </dest>
   <voice>
-    *: ""
+    *: "Laster ... %d%% ferdig (%s)"
   </voice>
 </phrase>
 <phrase>
@@ -8320,7 +7662,7 @@
     *: "Vis sti"
   </dest>
   <voice>
-    *: "Show Path"
+    *: "Vis sti"
   </voice>
 </phrase>
 <phrase>
@@ -8348,21 +7690,7 @@
     *: "Egenskaper"
   </dest>
   <voice>
-    *: "Properties"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CATALOG_VIEW
-  desc: in onplay playlist catalogue submenu
-  user: core
-  <source>
-    *: "View Catalogue"
-  </source>
-  <dest>
-    *: "Vis katalog"
-  </dest>
-  <voice>
-    *: "View catalog"
+    *: "Egenskaper"
   </voice>
 </phrase>
 <phrase>
@@ -8393,7 +7721,7 @@
     *: "Kun gjeldende katalog"
   </dest>
   <voice>
-    *: "Current Directory Only"
+    *: "Kun gjeldende katalog"
   </voice>
 </phrase>
 <phrase>
@@ -8407,15 +7735,15 @@
     *: "Slett tid?"
   </dest>
   <voice>
-    *: "Clear Time?"
+    *: "Slett tid?"
   </voice>
 </phrase>
 <phrase>
   id: LANG_AUDIOSCROBBLER
-  desc: "Last.fm Log" in the playback menu
+  desc: "Last.fm Logger" in Plugin/apps/scrobbler
   user: core
   <source>
-    *: "Last.fm Log"
+    *: "Last.fm Logger"
   </source>
   <dest>
     *: "Last.fm-logg"
@@ -8429,15 +7757,15 @@
   desc: in lcd settings
   user: core
   <source>
-    *: none
+    *: "Backlight on Lock"
     hold_button: "Backlight on Hold"
   </source>
   <dest>
-    *: none
+    *: "Skjermlys ved tastelås"
     hold_button: "Skjermlys med hold-knapp på"
   </dest>
   <voice>
-    *: none
+    *: "Skjermlys ved tastelås"
     hold_button: "Skjermlys med hold-knapp på"
   </voice>
 </phrase>
@@ -8487,38 +7815,26 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_REPLACE
-  desc: in onplay menu.  Replace the current playlist with a new one.
-  user: core
-  <source>
-    *: "Play Next"
-  </source>
-  <dest>
-    *: "Spill som neste"
-  </dest>
-  <voice>
-    *: "Play Next"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_BUILDING_DATABASE
   desc: splash database building progress
   user: core
   <source>
     *: "Building database... %d found (OFF to return)"
-    archosplayer: "Building DB %d found"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Building database... %d found (LEFT to return)"
+    d30,yp3t28m: "Building database... %d found (POWER to return)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "Building database... %d found (LEFT to return)"
     gogearsa9200: "Building database... %d found (REW to return)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Building database... %d found (PREV to return)"
     iriverh100,iriverh120,iriverh300: "Building database... %d found (STOP to return)"
+    ts28: "Building database... %d found (BACK to return)"
   </source>
   <dest>
     *: "Bygger database... %d funnet (OFF for å gå tilbake)"
-    archosplayer: "Bygger database (%d funnet)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Bygger database... %d funnet (LEFT for å gå tilbake)"
+    d30,yp3t28m: "Bygger database... %d funnet (POWER for å gå tilbake)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "Bygger database... %d funnet (LEFT for å gå tilbake)"
     gogearsa9200: "Bygger database... %d funnet (REW for å gå tilbake)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Bygger database... %d funnet (PREV for å gå tilbake)"
     iriverh100,iriverh120,iriverh300: "Bygger database... %d funnet (STOP for å gå tilbake)"
+    ts28: "Bygger database... %d funnet (BACK for å gå tilbake)"
   </dest>
   <voice>
     *: "filer funnet for database"
@@ -8535,7 +7851,7 @@
     *: "Filer"
   </dest>
   <voice>
-    *: "Files"
+    *: "Filer"
   </voice>
 </phrase>
 <phrase>
@@ -8580,7 +7896,7 @@
     *: "Spiller"
   </dest>
   <voice>
-    *: "Now Playing"
+    *: "Spiller"
   </voice>
 </phrase>
 <phrase>
@@ -8625,7 +7941,7 @@
     *: "Lagre temainnstillinger"
   </dest>
   <voice>
-    *: "Save Theme Settings"
+    *: "Lagre temainnstillinger"
   </voice>
 </phrase>
 <phrase>
@@ -8639,7 +7955,7 @@
     *: "Fortsett avspilling"
   </dest>
   <voice>
-    *: "Resume Playback"
+    *: "Fortsett avspilling"
   </voice>
 </phrase>
 <phrase>
@@ -8740,7 +8056,7 @@
     *: "Innstillinger for spillelistevisning"
   </dest>
   <voice>
-    *: "Playlist Viewer Settings"
+    *: "Innstillinger for spillelistevisning"
   </voice>
 </phrase>
 <phrase>
@@ -8754,7 +8070,7 @@
     *: "Kontekstmeny"
   </dest>
   <voice>
-    *: "Context Menu"
+    *: "Kontekstmeny"
   </voice>
 </phrase>
 <phrase>
@@ -8845,15 +8161,15 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Bass Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Bass Cutoff"
   </source>
   <dest>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Bass-knekkfrekvens"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Bass-knekkfrekvens"
   </dest>
   <voice>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Bass-knekkfrekvens"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Bass-knekkfrekvens"
   </voice>
 </phrase>
 <phrase>
@@ -8871,23 +8187,6 @@
   <voice>
     *: none
     lcd_color: "Primærfarge"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_LINE_IN
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Line In"
-  </source>
-  <dest>
-    *: none
-    recording: "Linjeinngang"
-  </dest>
-  <voice>
-    *: none
-    recording: "Linjeinngang"
   </voice>
 </phrase>
 <phrase>
@@ -8915,7 +8214,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Blank"
+    *: "Tom"
   </voice>
 </phrase>
 <phrase>
@@ -9053,7 +8352,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Empty list"
+    *: "Tom liste"
   </voice>
 </phrase>
 <phrase>
@@ -9121,15 +8420,12 @@
   user: core
   <source>
     *: "Buffer:"
-    archosplayer: "Buf:"
   </source>
   <dest>
     *: "Buffer:"
-    archosplayer: "Buf:"
   </dest>
   <voice>
     *: "Bufferstørrelse"
-    archosplayer: ""
   </voice>
 </phrase>
 <phrase>
@@ -9186,20 +8482,16 @@
   user: core
   <source>
     *: "PLAY = Yes"
-    archosplayer: "(PLAY/STOP)"
     cowond2*: "MENU, or top-right = Yes"
-    creativezen*: "SELECT = Yes"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Yes"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Yes"
     iriverh100,iriverh120,iriverh300: "NAVI = Yes"
     mrobe500: "PLAY, POWER, or top-right = Yes"
     vibe500: "OK = Yes"
   </source>
   <dest>
     *: "PLAY = Ja"
-    archosplayer: "(PLAY/STOP)"
     cowond2*: "MENU eller øvre høyre = Ja"
-    creativezen*: "SELECT = Ja"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Ja"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Ja"
     iriverh100,iriverh120,iriverh300: "NAVI = Ja"
     mrobe500: "Play, POWER eller øvre høyre = Ja"
     vibe500: "OK = Ja"
@@ -9214,23 +8506,25 @@
   user: core
   <source>
     *: none
-    rtc: "ON = Set"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Set"
-    gogearsa9200,samsungyh*: "PLAY = Set"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Set"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Set"
     iriverh100,iriverh120,iriverh300: "NAVI = Set"
     mpiohd300: "ENTER = Set"
     mrobe500: "HEART = Set"
+    rtc: "ON = Set"
     vibe500: "OK = Set"
+    yp3t28m,d30: "[Set]"
   </source>
   <dest>
     *: none
-    rtc: "ON = Sett"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Sett"
-    gogearsa9200,samsungyh*: "PLAY = Sett"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Sett"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Sett"
     iriverh100,iriverh120,iriverh300: "NAVI = Sett"
     mpiohd300: "ENTER = Sett"
     mrobe500: "HEART = Sett"
+    rtc: "ON = Sett"
     vibe500: "OK = Sett"
+    yp3t28m,d30: "[Sett]"
   </dest>
   <voice>
     *: none
@@ -9242,15 +8536,12 @@
   user: core
   <source>
     *: "Any Other = No"
-    archosplayer: none
   </source>
   <dest>
     *: "Andre = Nei"
-    archosplayer: none
   </dest>
   <voice>
     *: ""
-    archosplayer: none
   </voice>
 </phrase>
 <phrase>
@@ -9351,7 +8642,7 @@
     *: ""
   </dest>
   <voice>
-    *: ""
+    *: "null"
   </voice>
 </phrase>
 <phrase>
@@ -9405,29 +8696,12 @@
   user: core
   <source>
     *: "End of Song List"
-    archosplayer: "End of List"
   </source>
   <dest>
     *: "Slutt på sporliste"
-    archosplayer: "Slutt på liste"
   </dest>
   <voice>
     *: "Slutt på sporliste"
-    archosplayer: "Slutt på liste"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_GAIN
-  desc: in the equalizer settings menu
-  user: core
-  <source>
-    *: "Gain"
-  </source>
-  <dest>
-    *: "Forsterkning"
-  </dest>
-  <voice>
-    *: "Forsterkning"
   </voice>
 </phrase>
 <phrase>
@@ -9473,20 +8747,6 @@
   </dest>
   <voice>
     *: "P M"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_MODE
-  desc: in wps F2 pressed
-  user: core
-  <source>
-    *: "Mode:"
-  </source>
-  <dest>
-    *: "Modus:"
-  </dest>
-  <voice>
-    *: ""
   </voice>
 </phrase>
 <phrase>
@@ -9718,20 +8978,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BOOKMARK_CONTEXT_DELETE
-  desc: bookmark context menu, delete this bookmark
-  user: core
-  <source>
-    *: "Delete"
-  </source>
-  <dest>
-    *: "Slett"
-  </dest>
-  <voice>
-    *: "Slett"
-  </voice>
-</phrase>
-<phrase>
   id: VOICE_OCLOCK
   desc: spoken only, for wall clock announce
   user: core
@@ -9742,7 +8988,7 @@
     *: ""
   </dest>
   <voice>
-    *: ""
+    *: "null null"
   </voice>
 </phrase>
 <phrase>
@@ -9900,32 +9146,15 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Treble Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Treble Cutoff"
   </source>
   <dest>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Diskantknekkfrekvens"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Diskantknekkfrekvens"
   </dest>
   <voice>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Diskantknekkfrekvens"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_CHANNELS
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Channels"
-  </source>
-  <dest>
-    *: none
-    recording: "Kanaler"
-  </dest>
-  <voice>
-    *: none
-    recording: "Kanaler"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Diskantknekkfrekvens"
   </voice>
 </phrase>
 <phrase>
@@ -10000,7 +9229,7 @@
 </phrase>
 <phrase>
   id: LANG_SETTINGS
-  desc:  in main menu and visual confirmation after settings reset
+  desc: in main menu and visual confirmation after settings reset
   user: core
   <source>
     *: "Settings"
@@ -10069,23 +9298,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SET_AS_REC_DIR
-  desc: used in the onplay menu to set a recording dir
-  user: core
-  <source>
-    *: none
-    recording: "Set as Recording Directory"
-  </source>
-  <dest>
-    *: none
-    recording: "Bruk som opptakskatalog"
-  </dest>
-  <voice>
-    *: none
-    recording: "Bruk som opptakskatalog"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_TOUCHPAD_SENSITIVITY
   desc: touchpad sensitivity setting
   user: core
@@ -10099,7 +9311,7 @@
   </dest>
   <voice>
     *: none
-    fiiom3k,gigabeatfx,sansafuzeplus: "Touchpad Sensitivity"
+    fiiom3k,gigabeatfx,sansafuzeplus: "Styreflatefølsomhet"
   </voice>
 </phrase>
 <phrase>
@@ -10113,7 +9325,7 @@
     *: "Rask"
   </dest>
   <voice>
-    *: "Fast"
+    *: "Rask"
   </voice>
 </phrase>
 <phrase>
@@ -10141,7 +9353,7 @@
     *: "[Tilfeldig]"
   </dest>
   <voice>
-    *: "Random"
+    *: "[Tilfeldig]"
   </voice>
 </phrase>
 <phrase>
@@ -10158,7 +9370,7 @@
   </dest>
   <voice>
     *: none
-    accessory_supply: "Accessory Power Supply"
+    accessory_supply: "Strømforsyning for tilbehør"
   </voice>
 </phrase>
 <phrase>
@@ -10175,7 +9387,7 @@
   </dest>
   <voice>
     *: none
-    recording: "Stop Recording and Shutdown"
+    recording: "Avslutt opptak og slå av"
   </voice>
 </phrase>
 <phrase>
@@ -10189,7 +9401,7 @@
     *: "Lagre lydinnstillinger"
   </dest>
   <voice>
-    *: "Save Sound Settings"
+    *: "Lagre lydinnstillinger"
   </voice>
 </phrase>
 <phrase>
@@ -10203,7 +9415,7 @@
     *: "Saktest"
   </dest>
   <voice>
-    *: "Very slow"
+    *: "Saktest"
   </voice>
 </phrase>
 <phrase>
@@ -10231,7 +9443,7 @@
     *: "Sakte"
   </dest>
   <voice>
-    *: "Slow"
+    *: "Sakte"
   </voice>
 </phrase>
 <phrase>
@@ -10245,7 +9457,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Quick screen"
+    *: "Hurtigmeny"
   </voice>
 </phrase>
 <phrase>
@@ -11123,20 +10335,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SET_AS_START_DIR
-  desc: used in the onplay menu to set a starting browser dir
-  user: core
-  <source>
-    *: "Start File Browser Here"
-  </source>
-  <dest>
-    *: "Start filutforsker her"
-  </dest>
-  <voice>
-    *: "Start filutforsker her"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ID3_COMPOSER
   desc: in tag viewer
   user: core
@@ -11160,11 +10358,11 @@
   </source>
   <dest>
     *: none
-    touchscreen: "Del"
+    touchscreen: "Slett"
   </dest>
   <voice>
     *: none
-    touchscreen: "Del"
+    touchscreen: "Slett"
   </voice>
 </phrase>
 <phrase>
@@ -11385,20 +10583,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_INSERT_LAST_SHUFFLED
-  desc: in onplay menu.  insert a playlist randomly at end of dynamic playlist
-  user: core
-  <source>
-    *: "Insert Last Shuffled"
-  </source>
-  <dest>
-    *: "Sett inn sist omstokket"
-  </dest>
-  <voice>
-    *: "Sett inn sist omstokket"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_TOUCHSCREEN_POINT
   desc: in Settings -> General -> Display -> Touchscreen Settings
   user: core
@@ -11566,11 +10750,11 @@
   </source>
   <dest>
     *: none
-    ibassodx50,ibassodx90: "Freq Scaling Governor"
+    ibassodx50,ibassodx90: "CPU-frekvensstyring"
   </dest>
   <voice>
     *: none
-    ibassodx50,ibassodx90: "Freq Scaling Governor"
+    ibassodx50,ibassodx90: "CPU-frekvensstyring"
   </voice>
 </phrase>
 <phrase>
@@ -11698,11 +10882,11 @@
   </source>
   <dest>
     *: none
-    pitchscreen: "Semitone"
+    pitchscreen: "Halvtone"
   </dest>
   <voice>
     *: none
-    pitchscreen: "Semitone"
+    pitchscreen: "Halvtone"
   </voice>
 </phrase>
 <phrase>
@@ -11841,20 +11025,6 @@
   </dest>
   <voice>
     *: "Høyre"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SCROLLBAR_POSITION
-  desc: in Settings -> General -> Display -> Status-/Scrollbar
-  user: core
-  <source>
-    *: "Scroll Bar Position"
-  </source>
-  <dest>
-    *: "Plassering av rullefelt"
-  </dest>
-  <voice>
-    *: "Plassering av rullefelt"
   </voice>
 </phrase>
 <phrase>
@@ -12176,17 +11346,54 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_STATUSBAR_CUSTOM
-  desc: if this translation is compatible with LANG_CHANNEL_CUSTOM, then please use the same translation. it can be combined later then
+  id: LANG_SHOW_IN_COVERS
+  desc: in the menus of a song or an album: opens the Covers app at the album. Covers is the app's name.
   user: core
   <source>
-    *: "Custom"
+    *: none
+    covers_shortcuts: "Show in Covers"
   </source>
   <dest>
-    *: "Selvvalgt"
+    *: none
+    covers_shortcuts: "Vis i Covers"
   </dest>
   <voice>
-    *: "Selvvalgt"
+    *: none
+    covers_shortcuts: "Vis i Covers"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_COVER
+  desc: in the database's first menu, below Album: opens the Covers app
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Albums by Cover"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Album etter omslag"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Album etter omslag"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COVERS_STOPS_MUSIC
+  desc: question before the Covers app is opened, on players where an app stops the music. Short.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Stop the music and open Covers?"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Stoppe musikken og åpne Covers?"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Stoppe musikken og åpne Covers?"
   </voice>
 </phrase>
 <phrase>
@@ -12232,20 +11439,6 @@
   </dest>
   <voice>
     *: "Tving"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_EQUALIZER_BAND_Q
-  desc: in the equalizer settings menu
-  user: core
-  <source>
-    *: "Q"
-  </source>
-  <dest>
-    *: "Q"
-  </dest>
-  <voice>
-    *: "Q"
   </voice>
 </phrase>
 <phrase>
@@ -12322,23 +11515,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_LINEOUT_ONOFF
-  desc: in system settings menu
-  user: core
-  <source>
-    *: none
-    lineout_poweroff: "Line Out"
-  </source>
-  <dest>
-    *: none
-    lineout_poweroff: "Linje ut"
-  </dest>
-  <voice>
-    *: none
-    lineout_poweroff: "Linje ut"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_AUTORESUME
   desc: resume settings menu
   user: core
@@ -12384,20 +11560,6 @@
   <voice>
     *: none
     touchscreen: "Tilbakestill kalibrering"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SET_AS_PLAYLISTCAT_DIR
-  desc: used in the onplay menu to set a playlist catalogue dir
-  user: core
-  <source>
-    *: "Set as Playlist Catalogue Directory"
-  </source>
-  <dest>
-    *: "Bruk som spilleliste-katalogmappe"
-  </dest>
-  <voice>
-    *: "Bruk som spilleliste-katalog-mappe"
   </voice>
 </phrase>
 <phrase>
@@ -12501,7 +11663,7 @@
     *: "Haas-surround"
   </dest>
   <voice>
-    *: "Haas Surround"
+    *: "Haas-surround"
   </voice>
 </phrase>
 <phrase>
@@ -12745,7 +11907,7 @@
   </source>
   <dest>
     *: none
-    touchscreen: "3x3 Grid"
+    touchscreen: "3x3-rutenett"
   </dest>
   <voice>
     *: none
@@ -12846,20 +12008,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_AUTOMATIC
-  desc: generic automatic
-  user: core
-  <source>
-    *: "Automatic"
-  </source>
-  <dest>
-    *: "Automatisk"
-  </dest>
-  <voice>
-    *: "Automatisk"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_FM_STATION_HEADER
   desc: in radio screen
   user: core
@@ -12940,7 +12088,7 @@
     *: "Enabled"
   </source>
   <dest>
-    *: "Skrudd på "
+    *: "Skrudd på"
   </dest>
   <voice>
     *: "Skrudd på"
@@ -13041,7 +12189,7 @@
     *: "Level 3: 60 moves / 30 min"
   </source>
   <dest>
-    *: "Level 3: 60 moves / 30 min"
+    *: "Nivå 3: 60 trekk / 30 min"
   </dest>
   <voice>
     *: "Level 3: 60 moves per 30 minutes"
@@ -13069,10 +12217,10 @@
     *: "Revert to Default Settings"
   </source>
   <dest>
-    *: "Revert to Default Settings"
+    *: "Tilbakestill til standard"
   </dest>
   <voice>
-    *: "Revert to Default Settings"
+    *: "Tilbakestill til standard"
   </voice>
 </phrase>
 <phrase>
@@ -13089,7 +12237,7 @@
   </dest>
   <voice>
     *: none
-    pitchscreen: "Time stretch"
+    pitchscreen: "Tidsstrekking"
   </voice>
 </phrase>
 <phrase>
@@ -13100,10 +12248,10 @@
     *: "Illegal move!"
   </source>
   <dest>
-    *: "Illegal move!"
+    *: "Ulovlig trekk!"
   </dest>
   <voice>
-    *: "Illegal move!"
+    *: "Ulovlig trekk!"
   </voice>
 </phrase>
 <phrase>
@@ -13115,11 +12263,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Resume automatically"
+    *: "Fortsett automatisk"
     lowmem: none
   </dest>
   <voice>
-    *: "Resume automatically"
+    *: "Fortsett automatisk"
     lowmem: none
   </voice>
 </phrase>
@@ -13131,10 +12279,10 @@
     *: "One per playlist"
   </source>
   <dest>
-    *: "One per playlist"
+    *: "En per spilleliste"
   </dest>
   <voice>
-    *: "One per playlist"
+    *: "En per spilleliste"
   </voice>
 </phrase>
 <phrase>
@@ -13145,10 +12293,10 @@
     *: "At the beginning of the game"
   </source>
   <dest>
-    *: "At the beginning of the game"
+    *: "Ved starten av spillet"
   </dest>
   <voice>
-    *: "At the beginning of the game"
+    *: "Ved starten av spillet"
   </voice>
 </phrase>
 <phrase>
@@ -13159,10 +12307,10 @@
     *: "View Played Games"
   </source>
   <dest>
-    *: "View Played Games"
+    *: "Vis spilte partier"
   </dest>
   <voice>
-    *: "View Played Games"
+    *: "Vis spilte partier"
   </voice>
 </phrase>
 <phrase>
@@ -13173,10 +12321,10 @@
     *: "Not a VBR file"
   </source>
   <dest>
-    *: "Not a VBR file"
+    *: "Ikke en VBR-fil"
   </dest>
   <voice>
-    *: "Not a VBR file"
+    *: "Ikke en VBR-fil"
   </voice>
 </phrase>
 <phrase>
@@ -13193,35 +12341,7 @@
   </dest>
   <voice>
     *: none
-    pitchscreen: "Semitone mode"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PLAYTIME_ERROR
-  desc: playing time screen
-  user: core
-  <source>
-    *: "Error while gathering info"
-  </source>
-  <dest>
-    *: "Error while gathering info"
-  </dest>
-  <voice>
-    *: "Error while gathering info"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CHESSBOX_LEVEL_10
-  desc: in the chessbox game level selection
-  user: core
-  <source>
-    *: "Level 10: 1 move / 600 min"
-  </source>
-  <dest>
-    *: "Level 10: 1 move / 600 min"
-  </dest>
-  <voice>
-    *: "Level 10: 1 move per 600 minutes"
+    pitchscreen: "Halvtonemodus"
   </voice>
 </phrase>
 <phrase>
@@ -13232,10 +12352,10 @@
     *: "No Rem. Control"
   </source>
   <dest>
-    *: "No Rem. Control"
+    *: "Ingen fjernkontroll"
   </dest>
   <voice>
-    *: "No Remote Control"
+    *: "Ingen fjernkontroll"
   </voice>
 </phrase>
 <phrase>
@@ -13249,7 +12369,7 @@
     *: ""
   </dest>
   <voice>
-    *: "king side"
+    *: "kongesiden"
   </voice>
 </phrase>
 <phrase>
@@ -13261,11 +12381,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Play from beginning"
+    *: "Spill fra starten"
     lowmem: none
   </dest>
   <voice>
-    *: "Play from beginning"
+    *: "Spill fra starten"
     lowmem: none
   </voice>
 </phrase>
@@ -13277,10 +12397,10 @@
     *: "[Date]"
   </source>
   <dest>
-    *: "[Date]"
+    *: "[Dato]"
   </dest>
   <voice>
-    *: "Date"
+    *: "Dato"
   </voice>
 </phrase>
 <phrase>
@@ -13291,10 +12411,10 @@
     *: "No album art found"
   </source>
   <dest>
-    *: "No album art found"
+    *: "Fant ingen omslag"
   </dest>
   <voice>
-    *: "No album art found"
+    *: "Fant ingen omslag"
   </voice>
 </phrase>
 <phrase>
@@ -13305,10 +12425,10 @@
     *: "Error parsing game !"
   </source>
   <dest>
-    *: "Error parsing game !"
+    *: "Kunne ikke tolke spillet!"
   </dest>
   <voice>
-    *: "Error parsing game !"
+    *: "Kunne ikke tolke spillet!"
   </voice>
 </phrase>
 <phrase>
@@ -13319,10 +12439,10 @@
     *: "Spacing"
   </source>
   <dest>
-    *: "Spacing"
+    *: "Avstand"
   </dest>
   <voice>
-    *: "Spacing"
+    *: "Avstand"
   </voice>
 </phrase>
 <phrase>
@@ -13333,10 +12453,10 @@
     *: "Playing time"
   </source>
   <dest>
-    *: "Playing time"
+    *: "Spilletid"
   </dest>
   <voice>
-    *: "Playing time"
+    *: "Spilletid"
   </voice>
 </phrase>
 <phrase>
@@ -13348,11 +12468,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Play Mode"
+    *: "Spillemodus"
     lowmem: none
   </dest>
   <voice>
-    *: "Play Mode"
+    *: "Spillemodus"
     lowmem: none
   </voice>
 </phrase>
@@ -13364,10 +12484,10 @@
     *: "Loading position"
   </source>
   <dest>
-    *: "Loading position"
+    *: "Laster stilling"
   </dest>
   <voice>
-    *: "Loading position"
+    *: "Laster stilling"
   </voice>
 </phrase>
 <phrase>
@@ -13378,10 +12498,10 @@
     *: "[Filename]"
   </source>
   <dest>
-    *: "[Filename]"
+    *: "[Filnavn]"
   </dest>
   <voice>
-    *: "Filename"
+    *: "Filnavn"
   </voice>
 </phrase>
 <phrase>
@@ -13392,10 +12512,10 @@
     *: "2 Key Control"
   </source>
   <dest>
-    *: "2 Key Control"
+    *: "Styring med 2 taster"
   </dest>
   <voice>
-    *: "2 Key Control"
+    *: "Styring med 2 taster"
   </voice>
 </phrase>
 <phrase>
@@ -13409,7 +12529,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Check!"
+    *: "Sjakk!"
   </voice>
 </phrase>
 <phrase>
@@ -13420,10 +12540,10 @@
     *: "Hide album title"
   </source>
   <dest>
-    *: "Hide album title"
+    *: "Skjul albumtittel"
   </dest>
   <voice>
-    *: "Hide album title"
+    *: "Skjul albumtittel"
   </voice>
 </phrase>
 <phrase>
@@ -13434,10 +12554,10 @@
     *: "Shuffle Mode"
   </source>
   <dest>
-    *: "Shuffle Mode"
+    *: "Tilfeldig rekkefølge"
   </dest>
   <voice>
-    *: "Shuffle Mode"
+    *: "Tilfeldig rekkefølge"
   </voice>
 </phrase>
 <phrase>
@@ -13448,10 +12568,10 @@
     *: "Quit"
   </source>
   <dest>
-    *: "Quit"
+    *: "Avslutt"
   </dest>
   <voice>
-    *: "Quit"
+    *: "Avslutt"
   </voice>
 </phrase>
 <phrase>
@@ -13462,10 +12582,10 @@
     *: "Number of Worms"
   </source>
   <dest>
-    *: "Number of Worms"
+    *: "Antall ormer"
   </dest>
   <voice>
-    *: "Number of Worms"
+    *: "Antall ormer"
   </voice>
 </phrase>
 <phrase>
@@ -13476,24 +12596,24 @@
     *: "Show at the top"
   </source>
   <dest>
-    *: "Show at the top"
+    *: "Vis øverst"
   </dest>
   <voice>
-    *: "Show at the top"
+    *: "Vis øverst"
   </voice>
 </phrase>
 <phrase>
   id: LANG_DIRECT
-  desc: in the pictureflow settings
+  desc: in the pictureflow settings, also a volume adjustment mode
   user: core
   <source>
     *: "Direct"
   </source>
   <dest>
-    *: "Direct"
+    *: "Direkte"
   </dest>
   <voice>
-    *: "Direct"
+    *: "Direkte"
   </voice>
 </phrase>
 <phrase>
@@ -13501,7 +12621,7 @@
   desc: Selective Actions
   user: core
   <source>
-    *: "Play"
+    *: "Exempt Play"
   </source>
   <dest>
     *: "Play"
@@ -13518,38 +12638,10 @@
     *: "Checkmate!"
   </source>
   <dest>
-    *: "Checkmate!"
+    *: "Sjakkmatt!"
   </dest>
   <voice>
-    *: "Checkmate!"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PROPERTIES_ALBUM
-  desc: in properties plugin
-  user: core
-  <source>
-    *: "[Album]"
-  </source>
-  <dest>
-    *: "[Album]"
-  </dest>
-  <voice>
-    *: "Album"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_NO_VIEWERS
-  desc: text for splash to indicate that no viewers are available
-  user: core
-  <source>
-    *: "No viewers found"
-  </source>
-  <dest>
-    *: "No viewers found"
-  </dest>
-  <voice>
-    *: "No viewers found"
+    *: "Sjakkmatt!"
   </voice>
 </phrase>
 <phrase>
@@ -13560,10 +12652,10 @@
     *: "Stop Playback"
   </source>
   <dest>
-    *: "Stop Playback"
+    *: "Stopp avspilling"
   </dest>
   <voice>
-    *: "Stop Playback"
+    *: "Stopp avspilling"
   </voice>
 </phrase>
 <phrase>
@@ -13574,24 +12666,10 @@
     *: "Thinking..."
   </source>
   <dest>
-    *: "Thinking..."
+    *: "Tenker..."
   </dest>
   <voice>
-    *: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PROPERTIES_TITLE
-  desc: in properties plugin
-  user: core
-  <source>
-    *: "[Title]"
-  </source>
-  <dest>
-    *: "[Title]"
-  </dest>
-  <voice>
-    *: "Title"
+    *: "Tenker"
   </voice>
 </phrase>
 <phrase>
@@ -13602,7 +12680,7 @@
     *: "Games"
   </source>
   <dest>
-    *: "Games"
+    *: "Spill"
   </dest>
   <voice>
     *: ""
@@ -13616,10 +12694,10 @@
     *: "Never"
   </source>
   <dest>
-    *: "Never"
+    *: "Aldri"
   </dest>
   <voice>
-    *: "Never"
+    *: "Aldri"
   </voice>
 </phrase>
 <phrase>
@@ -13633,7 +12711,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Done"
+    *: "Ferdig"
   </voice>
 </phrase>
 <phrase>
@@ -13644,10 +12722,10 @@
     *: "Disable Unmapped Keys"
   </source>
   <dest>
-    *: "Disable Unmapped Keys"
+    *: "Slå av ubrukte taster"
   </dest>
   <voice>
-    *: "Disable Unmapped Keys"
+    *: "Slå av ubrukte taster"
   </voice>
 </phrase>
 <phrase>
@@ -13658,10 +12736,10 @@
     *: "Out of Control"
   </source>
   <dest>
-    *: "Out of Control"
+    *: "Ute av kontroll"
   </dest>
   <voice>
-    *: "Out of Control"
+    *: "Ute av kontroll"
   </voice>
 </phrase>
 <phrase>
@@ -13674,11 +12752,11 @@
   </source>
   <dest>
     *: none
-    es9018: "Short"
+    es9018: "Kort"
   </dest>
   <voice>
     *: none
-    es9018: "Short"
+    es9018: "Kort"
   </voice>
 </phrase>
 <phrase>
@@ -13689,10 +12767,10 @@
     *: "[Subdirs]"
   </source>
   <dest>
-    *: "[Subdirs]"
+    *: "[Underkataloger]"
   </dest>
   <voice>
-    *: "Subdirs"
+    *: "Underkataloger"
   </voice>
 </phrase>
 <phrase>
@@ -13706,7 +12784,7 @@
     *: ""
   </dest>
   <voice>
-    *: "White"
+    *: "Hvit"
   </voice>
 </phrase>
 <phrase>
@@ -13714,13 +12792,13 @@
   desc: playing time screen
   user: core
   <source>
-    *: "Storage: %s (done %s, remaining %s)"
+    *: "Storage (Done / Remaining):"
   </source>
   <dest>
-    *: "Storage: %s (done %s, remaining %s)"
+    *: "Lagring (ferdig / gjenstår):"
   </dest>
   <voice>
-    *: "Storage"
+    *: "Lagring"
   </voice>
 </phrase>
 <phrase>
@@ -13732,11 +12810,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Use sound setting"
+    *: "Bruk lydinnstilling"
     lowmem: none
   </dest>
   <voice>
-    *: "Use sound setting"
+    *: "Bruk lydinnstilling"
     lowmem: none
   </voice>
 </phrase>
@@ -13748,10 +12826,10 @@
     *: "Worm Growth Per Food"
   </source>
   <dest>
-    *: "Worm Growth Per Food"
+    *: "Vekst per matbit"
   </dest>
   <voice>
-    *: "Worm Growth Per Food"
+    *: "Vekst per matbit"
   </voice>
 </phrase>
 <phrase>
@@ -13759,24 +12837,24 @@
   desc: playing time screen
   user: core
   <source>
-    *: "Track remaining: %s"
+    *: "Track remaining:"
   </source>
   <dest>
-    *: "Track remaining: %s"
+    *: "Igjen av sporet:"
   </dest>
   <voice>
-    *: "Track remaining"
+    *: "Igjen av sporet"
   </voice>
 </phrase>
 <phrase>
   id: LANG_MAIN_MENU_ORDER
-  desc: main_menu_config plugin title
+  desc: deprecated
   user: core
   <source>
-    *: "Rockbox Main Menu Order"
+    *: ""
   </source>
   <dest>
-    *: "Rockbox Main Menu Order"
+    *: ""
   </dest>
   <voice>
     *: ""
@@ -13790,10 +12868,10 @@
     *: "Grayscale"
   </source>
   <dest>
-    *: "Grayscale"
+    *: "Gråtoner"
   </dest>
   <voice>
-    *: "Grayscale"
+    *: "Gråtoner"
   </voice>
 </phrase>
 <phrase>
@@ -13804,10 +12882,10 @@
     *: "At the end of the game"
   </source>
   <dest>
-    *: "At the end of the game"
+    *: "Ved slutten av spillet"
   </dest>
   <voice>
-    *: "At the end of the game"
+    *: "Ved slutten av spillet"
   </voice>
 </phrase>
 <phrase>
@@ -13835,7 +12913,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Queued"
+    *: "I kø"
   </voice>
 </phrase>
 <phrase>
@@ -13847,11 +12925,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Start menu"
+    *: "Startmeny"
     lowmem: none
   </dest>
   <voice>
-    *: "Start menu"
+    *: "Startmeny"
     lowmem: none
   </voice>
 </phrase>
@@ -13863,10 +12941,10 @@
     *: "File error: %d"
   </source>
   <dest>
-    *: "File error: %d"
+    *: "Filfeil: %d"
   </dest>
   <voice>
-    *: "File error"
+    *: "Filfeil"
   </voice>
 </phrase>
 <phrase>
@@ -13877,10 +12955,10 @@
     *: "Number of Players"
   </source>
   <dest>
-    *: "Number of Players"
+    *: "Antall spillere"
   </dest>
   <voice>
-    *: "Number of Players"
+    *: "Antall spillere"
   </voice>
 </phrase>
 <phrase>
@@ -13891,10 +12969,10 @@
     *: "No games found !"
   </source>
   <dest>
-    *: "No games found !"
+    *: "Fant ingen spill!"
   </dest>
   <voice>
-    *: "No games found!"
+    *: "Fant ingen spill!"
   </voice>
 </phrase>
 <phrase>
@@ -13902,13 +12980,13 @@
   desc: playing time screen
   user: core
   <source>
-    *: "Track elapsed: %s / %s %ld%%"
+    *: "Track elapsed:"
   </source>
   <dest>
-    *: "Track elapsed: %s / %s %ld%%"
+    *: "Spilt av sporet:"
   </dest>
   <voice>
-    *: "Track elapsed"
+    *: "Spilt av sporet"
   </voice>
 </phrase>
 <phrase>
@@ -13919,10 +12997,10 @@
     *: "Cannot restart playback"
   </source>
   <dest>
-    *: "Cannot restart playback"
+    *: "Kan ikke gjenoppta avspilling"
   </dest>
   <voice>
-    *: "Cannot restart playback"
+    *: "Kan ikke gjenoppta avspilling"
   </voice>
 </phrase>
 <phrase>
@@ -13947,10 +13025,10 @@
     *: "Number of slides"
   </source>
   <dest>
-    *: "Number of slides"
+    *: "Antall bilder"
   </dest>
   <voice>
-    *: "Number of slides"
+    *: "Antall bilder"
   </voice>
 </phrase>
 <phrase>
@@ -13961,10 +13039,10 @@
     *: "Save and Exit"
   </source>
   <dest>
-    *: "Save and Exit"
+    *: "Lagre og avslutt"
   </dest>
   <voice>
-    *: "Save and Exit"
+    *: "Lagre og avslutt"
   </voice>
 </phrase>
 <phrase>
@@ -13978,7 +13056,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Bishop"
+    *: "Løper"
   </voice>
 </phrase>
 <phrase>
@@ -13992,7 +13070,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Marked"
+    *: "Markert"
   </voice>
 </phrase>
 <phrase>
@@ -14003,10 +13081,10 @@
     *: "Advanced Key Lock"
   </source>
   <dest>
-    *: "Advanced Key Lock"
+    *: "Avansert tastelås"
   </dest>
   <voice>
-    *: "Advanced Key Lock"
+    *: "Avansert tastelås"
   </voice>
 </phrase>
 <phrase>
@@ -14017,24 +13095,10 @@
     *: "Remote Control"
   </source>
   <dest>
-    *: "Remote Control"
+    *: "Fjernkontroll"
   </dest>
   <voice>
-    *: "Remote Control"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CLEAR_PLAYLIST
-  desc: in the pictureflow main menu
-  user: core
-  <source>
-    *: "Clear playlist"
-  </source>
-  <dest>
-    *: "Clear playlist"
-  </dest>
-  <voice>
-    *: "Clear playlist"
+    *: "Fjernkontroll"
   </voice>
 </phrase>
 <phrase>
@@ -14045,10 +13109,10 @@
     *: "Always On"
   </source>
   <dest>
-    *: "Always On"
+    *: "Alltid på"
   </dest>
   <voice>
-    *: "Always On"
+    *: "Alltid på"
   </voice>
 </phrase>
 <phrase>
@@ -14062,7 +13126,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Bad track"
+    *: "Ødelagt spor"
   </voice>
 </phrase>
 <phrase>
@@ -14076,7 +13140,7 @@
     *: ""
   </dest>
   <voice>
-    *: "castle"
+    *: "rokade"
   </voice>
 </phrase>
 <phrase>
@@ -14087,10 +13151,10 @@
     *: "Go to WPS"
   </source>
   <dest>
-    *: "Go to WPS"
+    *: "Gå til spilleskjermen"
   </dest>
   <voice>
-    *: "Go to WPS"
+    *: "Gå til spilleskjermen"
   </voice>
 </phrase>
 <phrase>
@@ -14102,11 +13166,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Limit FPS"
+    *: "Begrens FPS"
     lowmem: none
   </dest>
   <voice>
-    *: "Limit FPS"
+    *: "Begrens FPS"
     lowmem: none
   </voice>
 </phrase>
@@ -14119,11 +13183,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Skip frames"
+    *: "Hopp over bilder"
     lowmem: none
   </dest>
   <voice>
-    *: "Skip frames"
+    *: "Hopp over bilder"
     lowmem: none
   </voice>
 </phrase>
@@ -14136,11 +13200,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Single"
+    *: "Enkelt"
     lowmem: none
   </dest>
   <voice>
-    *: "Single"
+    *: "Enkelt"
     lowmem: none
   </voice>
 </phrase>
@@ -14155,7 +13219,7 @@
     *: ""
   </dest>
   <voice>
-    *: "queen side"
+    *: "dronningsiden"
   </voice>
 </phrase>
 <phrase>
@@ -14167,11 +13231,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Resume Options"
+    *: "Valg for fortsettelse"
     lowmem: none
   </dest>
   <voice>
-    *: "Resume Options"
+    *: "Valg for fortsettelse"
     lowmem: none
   </voice>
 </phrase>
@@ -14183,10 +13247,10 @@
     *: "Autolock Off"
   </source>
   <dest>
-    *: "Autolock Off"
+    *: "Autolås av"
   </dest>
   <voice>
-    *: "Autolock Off"
+    *: "Autolås av"
   </voice>
 </phrase>
 <phrase>
@@ -14197,10 +13261,10 @@
     *: "Error writing config"
   </source>
   <dest>
-    *: "Error writing config"
+    *: "Kunne ikke lagre oppsettet"
   </dest>
   <voice>
-    *: "Error writing config"
+    *: "Kunne ikke lagre oppsettet"
   </voice>
 </phrase>
 <phrase>
@@ -14208,7 +13272,7 @@
   desc: Selective Actions
   user: core
   <source>
-    *: "Seek"
+    *: "Exempt Seek"
   </source>
   <dest>
     *: "Seek"
@@ -14225,10 +13289,10 @@
     *: "Show at the bottom"
   </source>
   <dest>
-    *: "Show at the bottom"
+    *: "Vis nederst"
   </dest>
   <voice>
-    *: "Show at the bottom"
+    *: "Vis nederst"
   </voice>
 </phrase>
 <phrase>
@@ -14239,24 +13303,10 @@
     *: "Return"
   </source>
   <dest>
-    *: "Return"
+    *: "Tilbake"
   </dest>
   <voice>
-    *: "Return"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PLAYTIME_REMAINING
-  desc: playing time screen
-  user: core
-  <source>
-    *: "Playlist remaining: %s"
-  </source>
-  <dest>
-    *: "Playlist remaining: %s"
-  </dest>
-  <voice>
-    *: "Playlist remaining"
+    *: "Tilbake"
   </voice>
 </phrase>
 <phrase>
@@ -14284,10 +13334,10 @@
     *: "Arghs Per Food"
   </source>
   <dest>
-    *: "Arghs Per Food"
+    *: "Argh per matbit"
   </dest>
   <voice>
-    *: "Arghs Per Food"
+    *: "Argh per matbit"
   </voice>
 </phrase>
 <phrase>
@@ -14299,11 +13349,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Panning Separation"
+    *: "Panoreringsseparasjon"
     lowmem: none
   </dest>
   <voice>
-    *: "Panning Separation"
+    *: "Panoreringsseparasjon"
     lowmem: none
   </voice>
 </phrase>
@@ -14316,11 +13366,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Interpolation"
+    *: "Interpolering"
     lowmem: none
   </dest>
   <voice>
-    *: "Interpolation"
+    *: "Interpolering"
     lowmem: none
   </voice>
 </phrase>
@@ -14332,7 +13382,7 @@
     *: "Level 6: 40 moves / 120 min"
   </source>
   <dest>
-    *: "Level 6: 40 moves / 120 min"
+    *: "Nivå 6: 40 trekk / 120 min"
   </dest>
   <voice>
     *: "Level 6: 40 moves per 120 minutes"
@@ -14346,10 +13396,10 @@
     *: "[Files]"
   </source>
   <dest>
-    *: "[Files]"
+    *: "[Filer]"
   </dest>
   <voice>
-    *: "Files"
+    *: "Filer"
   </voice>
 </phrase>
 <phrase>
@@ -14362,11 +13412,11 @@
   </source>
   <dest>
     *: none
-    es9018: "Bypass"
+    es9018: "Forbikoblet"
   </dest>
   <voice>
     *: none
-    es9018: "Bypass"
+    es9018: "Forbikoblet"
   </voice>
 </phrase>
 <phrase>
@@ -14377,10 +13427,10 @@
     *: "Argh Size"
   </source>
   <dest>
-    *: "Argh Size"
+    *: "Størrelse på argh"
   </dest>
   <voice>
-    *: "Argh Size"
+    *: "Størrelse på argh"
   </voice>
 </phrase>
 <phrase>
@@ -14397,7 +13447,7 @@
   </dest>
   <voice>
     *: none
-    pitchscreen: "Absolute mode"
+    pitchscreen: "Absolutt modus"
   </voice>
 </phrase>
 <phrase>
@@ -14408,7 +13458,7 @@
     *: "Directory properties"
   </source>
   <dest>
-    *: "Directory properties"
+    *: "Katalogegenskaper"
   </dest>
   <voice>
     *: ""
@@ -14422,24 +13472,10 @@
     *: "Level 7: 40 moves / 240 min"
   </source>
   <dest>
-    *: "Level 7: 40 moves / 240 min"
+    *: "Nivå 7: 40 trekk / 240 min"
   </dest>
   <voice>
     *: "Level 7: 40 moves per 240 minutes"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_ADDED_TO_PLAYLIST
-  desc: in the pictureflow splash messages
-  user: core
-  <source>
-    *: "Added to playlist"
-  </source>
-  <dest>
-    *: "Added to playlist"
-  </dest>
-  <voice>
-    *: "Added to playlist"
   </voice>
 </phrase>
 <phrase>
@@ -14447,13 +13483,13 @@
   desc: playing time screen
   user: core
   <source>
-    *: "Average bitrate: %ld kbps"
+    *: "Average bitrate:"
   </source>
   <dest>
-    *: "Average bitrate: %ld kbps"
+    *: "Gjennomsnittlig bitrate:"
   </dest>
   <voice>
-    *: "Average bit rate"
+    *: "Gjennomsnittlig bitrate"
   </voice>
 </phrase>
 <phrase>
@@ -14464,10 +13500,10 @@
     *: "Play Wormlet!"
   </source>
   <dest>
-    *: "Play Wormlet!"
+    *: "Spill Wormlet!"
   </dest>
   <voice>
-    *: "Play Wormlet!"
+    *: "Spill Wormlet!"
   </voice>
 </phrase>
 <phrase>
@@ -14478,10 +13514,10 @@
     *: "Display Options"
   </source>
   <dest>
-    *: "Display Options"
+    *: "Visningsvalg"
   </dest>
   <voice>
-    *: "Display Options"
+    *: "Visningsvalg"
   </voice>
 </phrase>
 <phrase>
@@ -14506,10 +13542,10 @@
     *: "Via Track list"
   </source>
   <dest>
-    *: "Via Track list"
+    *: "Via sporliste"
   </dest>
   <voice>
-    *: "Via Track list"
+    *: "Via sporliste"
   </voice>
 </phrase>
 <phrase>
@@ -14520,10 +13556,10 @@
     *: "Move Item Down"
   </source>
   <dest>
-    *: "Move Item Down"
+    *: "Flytt ned"
   </dest>
   <voice>
-    *: "Move Item Down"
+    *: "Flytt ned"
   </voice>
 </phrase>
 <phrase>
@@ -14537,7 +13573,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Black"
+    *: "Svart"
   </voice>
 </phrase>
 <phrase>
@@ -14549,11 +13585,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Clear all resumes"
+    *: "Slett alle fortsettelser"
     lowmem: none
   </dest>
   <voice>
-    *: "Clear all resumes"
+    *: "Slett alle fortsettelser"
     lowmem: none
   </voice>
 </phrase>
@@ -14565,10 +13601,10 @@
     *: "Playback Control"
   </source>
   <dest>
-    *: "Playback Control"
+    *: "Avspillingskontroll"
   </dest>
   <voice>
-    *: "Playback Control"
+    *: "Avspillingskontroll"
   </voice>
 </phrase>
 <phrase>
@@ -14582,7 +13618,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Rook"
+    *: "Tårn"
   </voice>
 </phrase>
 <phrase>
@@ -14593,7 +13629,7 @@
     *: "Level 4: 40 moves / 30 min"
   </source>
   <dest>
-    *: "Level 4: 40 moves / 30 min"
+    *: "Nivå 4: 40 trekk / 30 min"
   </dest>
   <voice>
     *: "Level 4: 40 moves per 30 minutes"
@@ -14607,10 +13643,10 @@
     *: "Failed to gather information"
   </source>
   <dest>
-    *: "Failed to gather information"
+    *: "Kunne ikke hente informasjon"
   </dest>
   <voice>
-    *: "Failed to gather information"
+    *: "Kunne ikke hente informasjon"
   </voice>
 </phrase>
 <phrase>
@@ -14623,11 +13659,11 @@
   </source>
   <dest>
     *: none
-    recording: "Recording Directory"
+    recording: "Opptakskatalog"
   </dest>
   <voice>
     *: none
-    recording: "Recording Directory"
+    recording: "Opptakskatalog"
   </voice>
 </phrase>
 <phrase>
@@ -14638,7 +13674,7 @@
     *: "Level 2: 60 moves / 15 min"
   </source>
   <dest>
-    *: "Level 2: 60 moves / 15 min"
+    *: "Nivå 2: 60 trekk / 15 min"
   </dest>
   <voice>
     *: "Level 2: 60 moves per 15 minutes"
@@ -14652,10 +13688,10 @@
     *: "Disable Touch"
   </source>
   <dest>
-    *: "Disable Touch"
+    *: "Slå av berøring"
   </dest>
   <voice>
-    *: "Disable Touch"
+    *: "Slå av berøring"
   </voice>
 </phrase>
 <phrase>
@@ -14666,10 +13702,10 @@
     *: "Change Repeat Mode"
   </source>
   <dest>
-    *: "Change Repeat Mode"
+    *: "Endre gjentakelse"
   </dest>
   <voice>
-    *: "Change Repeat Mode"
+    *: "Endre gjentakelse"
   </voice>
 </phrase>
 <phrase>
@@ -14677,27 +13713,13 @@
   desc: Selective Actions
   user: core
   <source>
-    *: "Skip"
+    *: "Exempt Skip"
   </source>
   <dest>
     *: "Skip"
   </dest>
   <voice>
     *: "Skip"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PROPERTIES_ARTIST
-  desc: in properties plugin
-  user: core
-  <source>
-    *: "[Artist]"
-  </source>
-  <dest>
-    *: "[Artist]"
-  </dest>
-  <voice>
-    *: "Artist"
   </voice>
 </phrase>
 <phrase>
@@ -14708,10 +13730,10 @@
     *: "Rebuild cache"
   </source>
   <dest>
-    *: "Rebuild cache"
+    *: "Bygg nytt hurtigminne"
   </dest>
   <voice>
-    *: "Rebuild cache"
+    *: "Bygg nytt hurtigminne"
   </voice>
 </phrase>
 <phrase>
@@ -14723,11 +13745,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Use common setting"
+    *: "Bruk felles innstilling"
     lowmem: none
   </dest>
   <voice>
-    *: "Use common setting"
+    *: "Bruk felles innstilling"
     lowmem: none
   </voice>
 </phrase>
@@ -14739,10 +13761,10 @@
     *: "Control Style"
   </source>
   <dest>
-    *: "Control Style"
+    *: "Styringsmåte"
   </dest>
   <voice>
-    *: "Control Style"
+    *: "Styringsmåte"
   </voice>
 </phrase>
 <phrase>
@@ -14750,13 +13772,13 @@
   desc: playing time screen
   user: core
   <source>
-    *: "Playlist elapsed: %s / %s %ld%%"
+    *: "Playlist elapsed:"
   </source>
   <dest>
-    *: "Playlist elapsed: %s / %s %ld%%"
+    *: "Spilt av spillelisten:"
   </dest>
   <voice>
-    *: "Playlist elapsed"
+    *: "Spilt av spillelisten"
   </voice>
 </phrase>
 <phrase>
@@ -14778,13 +13800,13 @@
   desc: playing time screen
   user: core
   <source>
-    *: "Average track size: %s"
+    *: "Average track size:"
   </source>
   <dest>
-    *: "Average track size: %s"
+    *: "Snittstørrelse på spor:"
   </dest>
   <voice>
-    *: "Average track size"
+    *: "Snittstørrelse på spor"
   </voice>
 </phrase>
 <phrase>
@@ -14795,10 +13817,10 @@
     *: "Resume Game"
   </source>
   <dest>
-    *: "Resume Game"
+    *: "Fortsett spillet"
   </dest>
   <voice>
-    *: "Resume Game"
+    *: "Fortsett spillet"
   </voice>
 </phrase>
 <phrase>
@@ -14809,10 +13831,10 @@
     *: "Next Track"
   </source>
   <dest>
-    *: "Next Track"
+    *: "Neste spor"
   </dest>
   <voice>
-    *: "Next Track"
+    *: "Neste spor"
   </voice>
 </phrase>
 <phrase>
@@ -14823,10 +13845,10 @@
     *: "Worm Speed"
   </source>
   <dest>
-    *: "Worm Speed"
+    *: "Ormens fart"
   </dest>
   <voice>
-    *: "Worm Speed"
+    *: "Ormens fart"
   </voice>
 </phrase>
 <phrase>
@@ -14837,10 +13859,10 @@
     *: "Restore Game"
   </source>
   <dest>
-    *: "Restore Game"
+    *: "Hent lagret spill"
   </dest>
   <voice>
-    *: "Restore Game"
+    *: "Hent lagret spill"
   </voice>
 </phrase>
 <phrase>
@@ -14852,11 +13874,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Tone controls"
+    *: "Tonekontroller"
     lowmem: none
   </dest>
   <voice>
-    *: "Tone controls"
+    *: "Tonekontroller"
     lowmem: none
   </voice>
 </phrase>
@@ -14885,7 +13907,7 @@
     *: "Level 1: 60 moves / 5 min"
   </source>
   <dest>
-    *: "Level 1: 60 moves / 5 min"
+    *: "Nivå 1: 60 trekk / 5 min"
   </dest>
   <voice>
     *: "Level 1: 60 moves per 5 minutes"
@@ -14900,11 +13922,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Backlight brightness"
+    *: "Lysstyrke for skjermlys"
     lowmem: none
   </dest>
   <voice>
-    *: "Backlight brightness"
+    *: "Lysstyrke for skjermlys"
     lowmem: none
   </voice>
 </phrase>
@@ -14919,7 +13941,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Battery bench is already running"
+    *: "Batteritesten kjører allerede"
   </voice>
 </phrase>
 <phrase>
@@ -14931,11 +13953,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Audio Options"
+    *: "Lydvalg"
     lowmem: none
   </dest>
   <voice>
-    *: "Audio Options"
+    *: "Lydvalg"
     lowmem: none
   </voice>
 </phrase>
@@ -14947,7 +13969,7 @@
     *: "Level 5: 40 moves / 60 min"
   </source>
   <dest>
-    *: "Level 5: 40 moves / 60 min"
+    *: "Nivå 5: 40 trekk / 60 min"
   </dest>
   <voice>
     *: "Level 5: 40 moves per 60 minutes"
@@ -14961,10 +13983,10 @@
     *: "Restart Game"
   </source>
   <dest>
-    *: "Restart Game"
+    *: "Start spillet på nytt"
   </dest>
   <voice>
-    *: "Restart Game"
+    *: "Start spillet på nytt"
   </voice>
 </phrase>
 <phrase>
@@ -14975,24 +13997,10 @@
     *: "Autolock On"
   </source>
   <dest>
-    *: "Autolock On"
+    *: "Autolås på"
   </dest>
   <voice>
-    *: "Autolock On"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PROPERTIES_DURATION
-  desc: in properties plugin
-  user: core
-  <source>
-    *: "[Duration]"
-  </source>
-  <dest>
-    *: "[Duration]"
-  </dest>
-  <voice>
-    *: "Duration"
+    *: "Autolås på"
   </voice>
 </phrase>
 <phrase>
@@ -15003,10 +14011,10 @@
     *: "Food Size"
   </source>
   <dest>
-    *: "Food Size"
+    *: "Størrelse på mat"
   </dest>
   <voice>
-    *: "Food Size"
+    *: "Størrelse på mat"
   </voice>
 </phrase>
 <phrase>
@@ -15017,10 +14025,10 @@
     *: "Change Volume"
   </source>
   <dest>
-    *: "Change Volume"
+    *: "Endre volum"
   </dest>
   <voice>
-    *: "Change Volume"
+    *: "Endre volum"
   </voice>
 </phrase>
 <phrase>
@@ -15034,7 +14042,7 @@
     *: ""
   </dest>
   <voice>
-    *: "King"
+    *: "Konge"
   </voice>
 </phrase>
 <phrase>
@@ -15045,10 +14053,10 @@
     *: "Centre margin"
   </source>
   <dest>
-    *: "Centre margin"
+    *: "Midtmarg"
   </dest>
   <voice>
-    *: "Centre margin"
+    *: "Midtmarg"
   </voice>
 </phrase>
 <phrase>
@@ -15059,24 +14067,10 @@
     *: "New Game"
   </source>
   <dest>
-    *: "New Game"
+    *: "Nytt spill"
   </dest>
   <voice>
-    *: "New Game"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PLAYLIST_CLEARED
-  desc: in the pictureflow splash messages
-  user: core
-  <source>
-    *: "Playlist Cleared"
-  </source>
-  <dest>
-    *: "Playlist Cleared"
-  </dest>
-  <voice>
-    *: "Playlist Cleared"
+    *: "Nytt spill"
   </voice>
 </phrase>
 <phrase>
@@ -15087,10 +14081,10 @@
     *: "Resize Covers"
   </source>
   <dest>
-    *: "Resize Covers"
+    *: "Skaler omslag"
   </dest>
   <voice>
-    *: "Resize Covers"
+    *: "Skaler omslag"
   </voice>
 </phrase>
 <phrase>
@@ -15104,7 +14098,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Moving track"
+    *: "Flytter spor"
   </voice>
 </phrase>
 <phrase>
@@ -15118,7 +14112,7 @@
     *: ""
   </dest>
   <voice>
-    *: "captures"
+    *: "slår"
   </voice>
 </phrase>
 <phrase>
@@ -15129,10 +14123,10 @@
     *: "Diffusion"
   </source>
   <dest>
-    *: "Diffusion"
+    *: "Diffusjon"
   </dest>
   <voice>
-    *: "Diffusion"
+    *: "Diffusjon"
   </voice>
 </phrase>
 <phrase>
@@ -15144,11 +14138,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Unavailable"
+    *: "Utilgjengelig"
     lowmem: none
   </dest>
   <voice>
-    *: "Unavailable"
+    *: "Utilgjengelig"
     lowmem: none
   </voice>
 </phrase>
@@ -15160,10 +14154,10 @@
     *: "Backlight Exemptions"
   </source>
   <dest>
-    *: "Backlight Exemptions"
+    *: "Unntak for skjermlys"
   </dest>
   <voice>
-    *: "Backlight Exemptions"
+    *: "Unntak for skjermlys"
   </voice>
 </phrase>
 <phrase>
@@ -15171,13 +14165,13 @@
   desc: playing time screen
   user: core
   <source>
-    *: "Track %d / %d %d%%"
+    *: "Track:"
   </source>
   <dest>
-    *: "Track %d / %d %d%%"
+    *: "Spor:"
   </dest>
   <voice>
-    *: "Track"
+    *: "Spor"
   </voice>
 </phrase>
 <phrase>
@@ -15188,10 +14182,10 @@
     *: "Move Item Up"
   </source>
   <dest>
-    *: "Move Item Up"
+    *: "Flytt opp"
   </dest>
   <voice>
-    *: "Move Item Up"
+    *: "Flytt opp"
   </voice>
 </phrase>
 <phrase>
@@ -15205,7 +14199,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Track to move"
+    *: "Spor som skal flyttes"
   </voice>
 </phrase>
 <phrase>
@@ -15219,7 +14213,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Unmarked"
+    *: "Ikke markert"
   </voice>
 </phrase>
 <phrase>
@@ -15230,10 +14224,10 @@
     *: "Pause / Play"
   </source>
   <dest>
-    *: "Pause / Play"
+    *: "Pause / spill"
   </dest>
   <voice>
-    *: "Pause / Play"
+    *: "Pause / spill"
   </voice>
 </phrase>
 <phrase>
@@ -15241,7 +14235,7 @@
   desc: Softlock behaviour setting
   user: core
   <source>
-    *: "Disable Notify"
+    *: "Disable Locked Reminders"
   </source>
   <dest>
     *: "Disable Notify"
@@ -15252,16 +14246,16 @@
 </phrase>
 <phrase>
   id: LANG_TOGGLE_ITEM
-  desc: in main_menu_config
+  desc: deprecated
   user: core
   <source>
-    *: "Toggle Item"
+    *: ""
   </source>
   <dest>
-    *: "Toggle Item"
+    *: ""
   </dest>
   <voice>
-    *: "Toggle Item"
+    *: ""
   </voice>
 </phrase>
 <phrase>
@@ -15273,11 +14267,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Start menu if not completed"
+    *: "Startmeny hvis ikke fullført"
     lowmem: none
   </dest>
   <voice>
-    *: "Start menu if not completed"
+    *: "Startmeny hvis ikke fullført"
     lowmem: none
   </voice>
 </phrase>
@@ -15289,10 +14283,10 @@
     *: "Save Game"
   </source>
   <dest>
-    *: "Save Game"
+    *: "Lagre spillet"
   </dest>
   <voice>
-    *: "Save Game"
+    *: "Lagre spillet"
   </voice>
 </phrase>
 <phrase>
@@ -15306,21 +14300,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Pawn"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CACHE_REBUILT_NEXT_RESTART
-  desc: in the pictureflow splash messages
-  user: core
-  <source>
-    *: "Cache will be rebuilt on next restart"
-  </source>
-  <dest>
-    *: "Cache will be rebuilt on next restart"
-  </dest>
-  <voice>
-    *: "Cache will be rebuilt on next restart"
+    *: "Bonde"
   </voice>
 </phrase>
 <phrase>
@@ -15331,10 +14311,10 @@
     *: "Toggle Slideshow Mode"
   </source>
   <dest>
-    *: "Toggle Slideshow Mode"
+    *: "Bildefremvisning av/på"
   </dest>
   <voice>
-    *: "Toggle Slide show Mode"
+    *: "Bildefremvisning av eller på"
   </voice>
 </phrase>
 <phrase>
@@ -15345,10 +14325,10 @@
     *: "Slideshow Time"
   </source>
   <dest>
-    *: "Slideshow Time"
+    *: "Tid per bilde"
   </dest>
   <voice>
-    *: "Slide show Time"
+    *: "Tid per bilde"
   </voice>
 </phrase>
 <phrase>
@@ -15359,7 +14339,7 @@
     *: "File properties"
   </source>
   <dest>
-    *: "File properties"
+    *: "Filegenskaper"
   </dest>
   <voice>
     *: ""
@@ -15375,11 +14355,11 @@
   </source>
   <dest>
     *: none
-    charging: "Delay Before Resume"
+    charging: "Pause før fortsettelse"
   </dest>
   <voice>
     *: none
-    charging: "Delay Before Resume"
+    charging: "Pause før fortsettelse"
   </voice>
 </phrase>
 <phrase>
@@ -15390,24 +14370,10 @@
     *: "[Path]"
   </source>
   <dest>
-    *: "[Path]"
+    *: "[Sti]"
   </dest>
   <voice>
-    *: "Path"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CHESSBOX_LEVEL_8
-  desc: in the chessbox game level selection
-  user: core
-  <source>
-    *: "Level 8: 1 move / 15 min"
-  </source>
-  <dest>
-    *: "Level 8: 1 move / 15 min"
-  </dest>
-  <voice>
-    *: "Level 8: 1 move per 15 minutes"
+    *: "Sti"
   </voice>
 </phrase>
 <phrase>
@@ -15418,10 +14384,10 @@
     *: "Disable on External Power"
   </source>
   <dest>
-    *: "Disable on External Power"
+    *: "Slå av ved ekstern strøm"
   </dest>
   <voice>
-    *: "Disable on External Power"
+    *: "Slå av ved ekstern strøm"
   </voice>
 </phrase>
 <phrase>
@@ -15433,11 +14399,11 @@
     lowmem: none
   </source>
   <dest>
-    *: "Reverberation"
+    *: "Romklang"
     lowmem: none
   </dest>
   <voice>
-    *: "Reverberation"
+    *: "Romklang"
     lowmem: none
   </voice>
 </phrase>
@@ -15452,7 +14418,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Queen"
+    *: "Dronning"
   </voice>
 </phrase>
 <phrase>
@@ -15463,10 +14429,10 @@
     *: "Load Default Configuration"
   </source>
   <dest>
-    *: "Load Default Configuration"
+    *: "Last standardoppsett"
   </dest>
   <voice>
-    *: "Load Default Configuration"
+    *: "Last standardoppsett"
   </voice>
 </phrase>
 <phrase>
@@ -15477,10 +14443,10 @@
     *: "Swap Channels"
   </source>
   <dest>
-    *: "Swap Channels"
+    *: "Bytt om kanaler"
   </dest>
   <voice>
-    *: "Swap Channels"
+    *: "Bytt om kanaler"
   </voice>
 </phrase>
 <phrase>
@@ -15491,10 +14457,10 @@
     *: "4 Key Control"
   </source>
   <dest>
-    *: "4 Key Control"
+    *: "Styring med 4 taster"
   </dest>
   <voice>
-    *: "4 Key Control"
+    *: "Styring med 4 taster"
   </voice>
 </phrase>
 <phrase>
@@ -15505,24 +14471,10 @@
     *: "[Size]"
   </source>
   <dest>
-    *: "[Size]"
+    *: "[Størrelse]"
   </dest>
   <voice>
-    *: "Size"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CHESSBOX_LEVEL_9
-  desc: in the chessbox game level selection
-  user: core
-  <source>
-    *: "Level 9: 1 move / 60 min"
-  </source>
-  <dest>
-    *: "Level 9: 1 move / 60 min"
-  </dest>
-  <voice>
-    *: "Level 9: 1 move per 60 minutes"
+    *: "Størrelse"
   </voice>
 </phrase>
 <phrase>
@@ -15533,10 +14485,10 @@
     *: "Saving position"
   </source>
   <dest>
-    *: "Saving position"
+    *: "Lagrer stilling"
   </dest>
   <voice>
-    *: "Saving position"
+    *: "Lagrer stilling"
   </voice>
 </phrase>
 <phrase>
@@ -15547,10 +14499,10 @@
     *: "Select Other Game"
   </source>
   <dest>
-    *: "Select Other Game"
+    *: "Velg et annet spill"
   </dest>
   <voice>
-    *: "Select Other Game"
+    *: "Velg et annet spill"
   </voice>
 </phrase>
 <phrase>
@@ -15564,7 +14516,7 @@
     *: ""
   </dest>
   <voice>
-    *: "Knight"
+    *: "Springer"
   </voice>
 </phrase>
 <phrase>
@@ -15579,5 +14531,4021 @@
   </dest>
   <voice>
     *: "Norsk"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESET_EQUALIZER
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Reset EQ"
+  </source>
+  <dest>
+    *: "Nullstill EQ"
+  </dest>
+  <voice>
+    *: "Nullstill EQ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SINGLE_MODE
+  desc: single mode
+  user: core
+  <source>
+    *: "Single Mode"
+  </source>
+  <dest>
+    *: "Enkeltmodus"
+  </dest>
+  <voice>
+    *: "Enkeltmodus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_TITLEALBUM_FROMTAGS
+  desc: track display options
+  user: core
+  <source>
+    *: "Title & Album from ID3 tags"
+  </source>
+  <dest>
+    *: "Tittel og album fra ID3-tagger"
+  </dest>
+  <voice>
+    *: "Tittel og album fra tagger"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_TITLE_FROMTAGS
+  desc: track display options
+  user: core
+  <source>
+    *: "Title from ID3 tags"
+  </source>
+  <dest>
+    *: "Tittel fra ID3-tagger"
+  </dest>
+  <voice>
+    *: "Tittel fra tagger"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RANDOM_SHUFFLE_RANDOM_SELECTIVE_SONGS_SUMMARY
+  desc: a summary splash screen that appear on the database browser when you try to create a playlist from the database browser that exceeds your system limit
+  user: core
+  <source>
+    *: "Selection too big, %d random tracks will be selected"
+  </source>
+  <dest>
+    *: "Utvalget er for stort, %d tilfeldige spor blir valgt"
+  </dest>
+  <voice>
+    *: "Utvalget er for stort, færre tilfeldige spor blir valgt"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_SPECIAL_CHARACTER
+  desc: Special character (japanese, accents, etc)
+  user: core
+  <source>
+    *: "Special character"
+  </source>
+  <dest>
+    *: "Spesialtegn"
+  </dest>
+  <voice>
+    *: "Spesialtegn"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ID3_ALBUMARTISTS
+  desc: in tag viewer
+  user: core
+  <source>
+    *: "Album Artists"
+  </source>
+  <dest>
+    *: "Albumartister"
+  </dest>
+  <voice>
+    *: "Albumartister"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_CURRENT_TO_FAVES
+  desc:
+  user: core
+  <source>
+    *: "Add Current to Shortcuts"
+  </source>
+  <dest>
+    *: "Legg til denne i snarveier"
+  </dest>
+  <voice>
+    *: "Legg til denne i snarveier"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TALK_MIXER_LEVEL
+  desc: Relative volume of voice prompts
+  user: core
+  <source>
+    *: "Voice Prompt Volume"
+  </source>
+  <dest>
+    *: "Volum på talemeldinger"
+  </dest>
+  <voice>
+    *: "Volum på talemeldinger"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_DAC
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "USB-DAC"
+  </source>
+  <dest>
+    *: none
+    usbdac: "~USB-DAC"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "~USB-DAC"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WHILE_USB_CHARGE_ONLY
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "While In USB Charge-Only Mode"
+  </source>
+  <dest>
+    *: none
+    usbdac: "Når USB bare lader"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "Når USB bare lader"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WHILE_MASS_STORAGE_USB_ONLY
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "While In USB Mass-Storage Mode"
+  </source>
+  <dest>
+    *: none
+    usbdac: "Når USB-masselagring er i bruk"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "Når USB-masselagring er i bruk"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_DAC_ACTIVE
+  desc: for splash
+  user: core
+  <source>
+    *: none
+    usbdac: "USB-DAC Active"
+  </source>
+  <dest>
+    *: none
+    usbdac: "USB-DAC aktiv"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "USB-DAC aktiv"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISC
+  desc: Shown in WPS (for multidisc albums)
+  user: core
+  <source>
+    *: "Disc"
+  </source>
+  <dest>
+    *: "Disk"
+  </dest>
+  <voice>
+    *: "Disk"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT_SHARP
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Short Sharp"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "Kort skarp"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "Kort skarp"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Short Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "Kort treg"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "Kort treg"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SUPER_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Super Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "Svært treg"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "Svært treg"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_LINEAR_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Linear Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "Lineær rask"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Lineær rask"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_LINEAR_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Linear Slow"
+  </source>
+  <dest>
+    *: none
+    es9218: "Lineær treg"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Lineær treg"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_MINIMUM_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Minimum Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "Minimum rask"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Minimum rask"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_MINIMUM_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Minimum Slow"
+  </source>
+  <dest>
+    *: none
+    es9218: "Minimum treg"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Minimum treg"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_APODIZING_1
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Apodizing type 1"
+  </source>
+  <dest>
+    *: none
+    es9218: "Apodisering type 1"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Apodisering type 1"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_APODIZING_2
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Apodizing type 2"
+  </source>
+  <dest>
+    *: none
+    es9218: "Apodisering type 2"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Apodisering type 2"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_HYBRID_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Hybrid Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "Hybrid rask"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Hybrid rask"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_BRICK_WALL
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Brick Wall"
+  </source>
+  <dest>
+    *: none
+    es9218: "Murvegg"
+  </dest>
+  <voice>
+    *: none
+    es9218: "Murvegg"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_MODE
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "DAC power mode"
+    es9218: "DAC output level"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "DAC-strømmodus"
+    es9218: "DAC-utgangsnivå"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "DAC-strømmodus"
+    es9218: "DAC-utgangsnivå"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_HIGH
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "High performance"
+    es9218: "High Gain (2 Vrms)"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "Høy ytelse"
+    es9218: "Høy forsterkning (2 Vrms)"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "Høy ytelse"
+    es9218: "Høy forsterkning (2 Vrms)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_LOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "Save battery"
+    es9218: "Low Gain (1 Vrms)"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "Spar batteri"
+    es9218: "Lav forsterkning (1 Vrms)"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "Spar batteri"
+    es9218: "Lav forsterkning (1 Vrms)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_HQMIXER
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "HQ Mixer"
+    lowmem: none
+  </source>
+  <dest>
+    *: "HQ-mikser"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Høykvalitetsmikser"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SAMPLERATE
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Sample Rate"
+    lowmem: none
+  </source>
+  <dest>
+    *: "Samplingsfrekvens"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "Samplingsfrekvens"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UPDATE_CACHE
+  desc: in pictureflow
+  user: core
+  <source>
+    *: "Update cache"
+  </source>
+  <dest>
+    *: "Oppdater hurtigminne"
+  </dest>
+  <voice>
+    *: "Oppdater hurtigminne"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HIDE_INFO
+  desc: Hide Information
+  user: core
+  <source>
+    *: "Hide Information"
+  </source>
+  <dest>
+    *: "Skjul informasjon"
+  </dest>
+  <voice>
+    *: "Skjul informasjon"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_BOTTOM_NEW
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album at the bottom"
+  </source>
+  <dest>
+    *: "Vis album nederst"
+  </dest>
+  <voice>
+    *: "Vis album nederst"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_TOP_NEW
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album at the top"
+  </source>
+  <dest>
+    *: "Vis album øverst"
+  </dest>
+  <voice>
+    *: "Vis album øverst"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALL_AT_THE_TOP
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album and artist at the top"
+  </source>
+  <dest>
+    *: "Vis album og artist øverst"
+  </dest>
+  <voice>
+    *: "Vis album og artist øverst"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALL_AT_THE_BOTTOM
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album and artist at the bottom"
+  </source>
+  <dest>
+    *: "Vis album og artist nederst"
+  </dest>
+  <voice>
+    *: "Vis album og artist nederst"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_STD_CANCEL
+  desc: standard press x to cancel string
+  user: core
+  <source>
+    *: "Press LEFT to cancel."
+    android,hifietma*: "Press BACK to cancel."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Press POWER to cancel."
+    ihifi760,ihifi960: "Double tap RETURN to cancel."
+    ihifi770,ihifi770c,ihifi800: "Press HOME to cancel."
+    iriverh10,samsungyh*: "Double tap LEFT to cancel."
+    mpiohd200: "Double tap REC to cancel."
+    mpiohd300: "Double tap MENU to cancel."
+    rx27generic: "Press VOLUME to cancel."
+    sonynwza860: "Keymaps incomplete."
+    touchscreen: "Press Middle Left to cancel."
+    vibe500: "Press PREV to cancel."
+    xduoox20,xduoox3,xduoox3ii: "Double tap HOME to cancel."
+  </source>
+  <dest>
+    *: "Trykk LEFT for å avbryte."
+    android,hifietma*: "Trykk BACK for å avbryte."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Trykk POWER for å avbryte."
+    ihifi760,ihifi960: "Dobbelttrykk RETURN for å avbryte."
+    ihifi770,ihifi770c,ihifi800: "Trykk HOME for å avbryte."
+    iriverh10,samsungyh*: "Dobbelttrykk LEFT for å avbryte."
+    mpiohd200: "Dobbelttrykk REC for å avbryte."
+    mpiohd300: "Dobbelttrykk MENU for å avbryte."
+    rx27generic: "Trykk VOLUME for å avbryte."
+    sonynwza860: "Ufullstendig tasteoppsett."
+    touchscreen: "Trykk midt til venstre for å avbryte."
+    vibe500: "Trykk PREV for å avbryte."
+    xduoox20,xduoox3,xduoox3ii: "Dobbelttrykk HOME for å avbryte."
+  </dest>
+  <voice>
+    *: "Trykk LEFT for å avbryte."
+    android,hifietma*: "Trykk BACK for å avbryte."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Trykk POWER for å avbryte."
+    ihifi760,ihifi960: "Dobbelttrykk RETURN for å avbryte."
+    ihifi770,ihifi770c,ihifi800: "Trykk HOME for å avbryte."
+    iriverh10,samsungyh*: "Dobbelttrykk LEFT for å avbryte."
+    mpiohd200: "Dobbelttrykk REC for å avbryte."
+    mpiohd300: "Dobbelttrykk MENU for å avbryte."
+    rx27generic: "Trykk VOLUME for å avbryte."
+    touchscreen: "Trykk midt til venstre for å avbryte."
+    vibe500: "Trykk PREV for å avbryte."
+    xduoox20,xduoox3,xduoox3ii: "Dobbelttrykk HOME for å avbryte."
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATE
+  desc: for constructing time and date announcements
+  user: core
+  <source>
+    *: "Date"
+  </source>
+  <dest>
+    *: "Dato"
+  </dest>
+  <voice>
+    *: "Dato"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_ALL
+  desc:
+  user: core
+  <source>
+    *: "Clear all"
+  </source>
+  <dest>
+    *: "Fjern alle"
+  </dest>
+  <voice>
+    *: "Fjern alle"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CANCEL_0
+  desc: CANCEL.
+  user: core
+  <source>
+    *: "Cancel"
+  </source>
+  <dest>
+    *: "Avbryt"
+  </dest>
+  <voice>
+    *: "Avbryt"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAVE
+  desc:
+  user: core
+  <source>
+    *: "Save"
+  </source>
+  <dest>
+    *: "Lagre"
+  </dest>
+  <voice>
+    *: "Lagre"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TIMEOUT
+  desc:
+  user: core
+  <source>
+    *: "Timeout"
+  </source>
+  <dest>
+    *: "Tidsavbrudd"
+  </dest>
+  <voice>
+    *: "Tidsavbrudd"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK
+  desc: used in track x of y constructs
+  user: core
+  <source>
+    *: "Track"
+  </source>
+  <dest>
+    *: "Spor"
+  </dest>
+  <voice>
+    *: "Spor"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ELAPSED
+  desc: prefix for elapsed playtime announcement
+  user: core
+  <source>
+    *: "Elapsed"
+  </source>
+  <dest>
+    *: "Spilt"
+  </dest>
+  <voice>
+    *: "Spilt"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCEMENT_FMT
+  desc: format for wps hotkey announcement
+  user: core
+  <source>
+    *: none
+    hotkey: "Announcement format"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Meldingsformat"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Meldingsformat"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCE_STATUS
+  desc: announnnce_status plugin
+  user: core
+  <source>
+    *: "Announce Status"
+  </source>
+  <dest>
+    *: "Les opp status"
+  </dest>
+  <voice>
+    *: "Les opp status"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMAIN
+  desc: for constructs such as number of tracks remaining etc
+  user: core
+  <source>
+    *: none
+    hotkey: "Remain"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Gjenstår"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Gjenstår"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GROUPING
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Grouping"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Gruppering"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Gruppering"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCE_ON
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Announce on"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Les opp ved"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Les opp ved"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK_CHANGE
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Track change"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Sporbytte"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Sporbytte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_FOR_SETTINGS
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Hold for settings"
+  </source>
+  <dest>
+    *: none
+    hotkey: "Hold for innstillinger"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "Hold for innstillinger"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OPEN_PLUGIN
+  desc: onplay open plugin
+  user: core
+  <source>
+    *: "Open Plugin"
+  </source>
+  <dest>
+    *: "Åpne program"
+  </dest>
+  <voice>
+    *: "Åpne program"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OPEN_PLUGIN_NOT_A_PLUGIN
+  desc: open plugin module
+  user: core
+  <source>
+    *: "Not a plugin: %s"
+  </source>
+  <dest>
+    *: "Ikke et program: %s"
+  </dest>
+  <voice>
+    *: "Ikke et program"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_CONTEXT_ITEM
+  desc: WPS context item
+  user: core
+  <source>
+    *: "Set Context Item"
+  </source>
+  <dest>
+    *: "Velg kontekstelement"
+  </dest>
+  <voice>
+    *: "Velg kontekstelement"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PARAMETER
+  desc:
+  user: core
+  <source>
+    *: "Parameter"
+  </source>
+  <dest>
+    *: "~Parameter"
+  </dest>
+  <voice>
+    *: "~Parameter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NAME
+  desc:
+  user: core
+  <source>
+    *: "Name"
+  </source>
+  <dest>
+    *: "Navn"
+  </dest>
+  <voice>
+    *: "Navn"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD
+  desc:
+  user: core
+  <source>
+    *: "Add"
+  </source>
+  <dest>
+    *: "Legg til"
+  </dest>
+  <voice>
+    *: "Legg til"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACK
+  desc:
+  user: core
+  <source>
+    *: "Back"
+  </source>
+  <dest>
+    *: "Tilbake"
+  </dest>
+  <voice>
+    *: "Tilbake"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EDIT
+  desc:
+  user: core
+  <source>
+    *: "Edit"
+  </source>
+  <dest>
+    *: "Rediger"
+  </dest>
+  <voice>
+    *: "Rediger"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RUN
+  desc:
+  user: core
+  <source>
+    *: "Run"
+  </source>
+  <dest>
+    *: "Kjør"
+  </dest>
+  <voice>
+    *: "Kjør"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EXPORT
+  desc:
+  user: core
+  <source>
+    *: "Export"
+  </source>
+  <dest>
+    *: "Eksporter"
+  </dest>
+  <voice>
+    *: "Eksporter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BROWSE
+  desc:
+  user: core
+  <source>
+    *: "Browse"
+  </source>
+  <dest>
+    *: "Bla gjennom"
+  </dest>
+  <voice>
+    *: "Bla gjennom"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ENTER_USB_STORAGE_MODE_QUERY
+  desc: upon plugging in USB
+  user: core
+  <source>
+    *: "Enter USB mass storage mode?"
+  </source>
+  <dest>
+    *: "Gå til USB-masselagring?"
+  </dest>
+  <voice>
+    *: "Gå til USB-masselagring?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUEUE_MENU
+  desc: in onplay menu
+  user: core
+  <source>
+    *: "Queue..."
+  </source>
+  <dest>
+    *: "Kø..."
+  </dest>
+  <voice>
+    *: "Kø"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_QUEUE_OPTIONS
+  desc: in Current Playlist settings
+  user: core
+  <source>
+    *: "Show Queue Options"
+  </source>
+  <dest>
+    *: "Vis køvalg"
+  </dest>
+  <voice>
+    *: "Vis køvalg"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SHUFFLED_ADDING_OPTIONS
+  desc: in Current Playlist settings
+  user: core
+  <source>
+    *: "Show Shuffled Adding Options"
+  </source>
+  <dest>
+    *: "Vis valg for tilfeldig innsetting"
+  </dest>
+  <voice>
+    *: "Vis valg for tilfeldig innsetting"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_IN_SUBMENU
+  desc: in Settings
+  user: core
+  <source>
+    *: "In Submenu"
+  </source>
+  <dest>
+    *: "I undermeny"
+  </dest>
+  <voice>
+    *: "I undermeny"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SOFTLOCK_DISABLE_ALL_NOTIFY
+  desc: disable all softlock notifications
+  user: core
+  <source>
+    *: "Disable All Lock Notifications"
+  </source>
+  <dest>
+    *: "Slå av alle låsevarsler"
+  </dest>
+  <voice>
+    *: "Slå av alle låsevarsler"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_VOLUME
+  desc: exempt volume from softlock
+  user: core
+  <source>
+    *: "Exempt Volume"
+  </source>
+  <dest>
+    *: "Unnta volum"
+  </dest>
+  <voice>
+    *: "Unnta volum"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_ALWAYSAUTOLOCK
+  desc: always prime autolock
+  user: core
+  <source>
+    *: "Always Autolock"
+  </source>
+  <dest>
+    *: "Alltid autolås"
+  </dest>
+  <voice>
+    *: "Alltid autolås"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_NUMERIC_TENS_SWAP_SEPARATOR
+  desc: voice only, for speaking numbers in languages that swap the tens and ones fields. Leave blank for languages that do not need it, such as English ("231" => "two hundred thirty one") but other languages may speak it as "two hundred one [AND] thirty"
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOICED_DATE_FORMAT
+  desc: format string for how dates will be read back. Y == 4-digit year (grouped), y == 4-digit year (numeric), A == month name, m == numeric month, d == numeric day. For example, for 2021-01-05, "AdY" will be voiced as "January 5 twenty twenty-one" and "dmy" will be voiced as "5 1 two thousand twenty one
+  user: core
+  <source>
+    *: "dAY"
+  </source>
+  <dest>
+    *: "dAY"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_WRAPAROUND
+  desc: in Settings
+  user: core
+  <source>
+    *: "List Wraparound"
+  </source>
+  <dest>
+    *: "Lister går i ring"
+  </dest>
+  <voice>
+    *: "Lister går i ring"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SHUTDOWN_MESSAGE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Show Shutdown Message"
+  </source>
+  <dest>
+    *: "Vis avslutningsmelding"
+  </dest>
+  <voice>
+    *: "Vis avslutningsmelding"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_ORDER
+  desc: in Settings
+  user: core
+  <source>
+    *: "List Order"
+  </source>
+  <dest>
+    *: "Listerekkefølge"
+  </dest>
+  <voice>
+    *: "Listerekkefølge"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ASCENDING
+  desc: in Settings
+  user: core
+  <source>
+    *: "Ascending"
+  </source>
+  <dest>
+    *: "Stigende"
+  </dest>
+  <voice>
+    *: "Stigende"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DESCENDING
+  desc: in Settings
+  user: core
+  <source>
+    *: "Descending"
+  </source>
+  <dest>
+    *: "Synkende"
+  </dest>
+  <voice>
+    *: "Synkende"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUM_ART
+  desc: in Settings
+  user: core
+  <source>
+    *: "Album Art"
+  </source>
+  <dest>
+    *: "Albumomslag"
+  </dest>
+  <voice>
+    *: "Albumomslag"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREFER_EMBEDDED
+  desc: in Settings
+  user: core
+  <source>
+    *: "Prefer Embedded"
+  </source>
+  <dest>
+    *: "Foretrekk innebygd"
+  </dest>
+  <voice>
+    *: "Foretrekk innebygd"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREFER_IMAGE_FILE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Prefer Image File"
+  </source>
+  <dest>
+    *: "Foretrekk bildefil"
+  </dest>
+  <voice>
+    *: "Foretrekk bildefil"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FM_SYNC_RDS_TIME
+  desc: in radio screen and Settings
+  user: core
+  <source>
+    *: none
+    rds: "Sync RDS Time"
+  </source>
+  <dest>
+    *: none
+    rds: "Synkroniser RDS-tid"
+  </dest>
+  <voice>
+    *: none
+    rds: "Synkroniser RDS-tid"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SORT_ALBUMS_BY
+  desc: in Settings
+  user: core
+  <source>
+    *: "Sort albums by"
+  </source>
+  <dest>
+    *: "Sorter album etter"
+  </dest>
+  <voice>
+    *: "Sorter album etter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTIST_PLUS_NAME
+  desc: in Settings
+  user: core
+  <source>
+    *: "Artist + Name"
+  </source>
+  <dest>
+    *: "Artist + navn"
+  </dest>
+  <voice>
+    *: "Artist og navn"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTIST_PLUS_YEAR
+  desc: in Settings
+  user: core
+  <source>
+    *: "Artist + Year"
+  </source>
+  <dest>
+    *: "Artist + år"
+  </dest>
+  <voice>
+    *: "Artist og år"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YEAR_SORT_ORDER
+  desc: in Settings
+  user: core
+  <source>
+    *: "Year sort order"
+  </source>
+  <dest>
+    *: "Sortering etter år"
+  </dest>
+  <voice>
+    *: "Sortering etter år"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_YEAR_IN_ALBUM_TITLE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Show year in album title"
+  </source>
+  <dest>
+    *: "Vis år i albumtittel"
+  </dest>
+  <voice>
+    *: "Vis år i albumtittel"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WAIT_FOR_CACHE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Cache needs to finish updating first!"
+  </source>
+  <dest>
+    *: "Hurtigminnet må oppdateres ferdig først!"
+  </dest>
+  <voice>
+    *: "Hurtigminnet må oppdateres ferdig først!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK_INFO
+  desc: Track Info Title
+  user: core
+  <source>
+    *: "Track Info"
+  </source>
+  <dest>
+    *: "Sporinfo"
+  </dest>
+  <voice>
+    *: "Sporinfo"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY
+  desc: play selected file/directory, in playlist context menu
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Spill"
+  </dest>
+  <voice>
+    *: "Spill"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_SHUFFLED
+  desc: play selected files in shuffled order, in playlist context menu
+  user: core
+  <source>
+    *: "Play Shuffled"
+  </source>
+  <dest>
+    *: "Spill tilfeldig"
+  </dest>
+  <voice>
+    *: "Spill tilfeldig"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEEP_CURRENT_TRACK_ON_REPLACE
+  desc: used in the playlist settings menu
+  user: core
+  <source>
+    *: "Keep Current Track When Replacing Playlist"
+  </source>
+  <dest>
+    *: "Behold gjeldende spor når spillelisten byttes ut"
+  </dest>
+  <voice>
+    *: "Behold gjeldende spor når spillelisten byttes ut"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_SETTINGS_ON_HOLD
+  desc: in the system sub menu
+  user: core
+  <source>
+    *: none
+    clear_settings_on_hold,iriverh10: "Clear settings when reset button is held during startup"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "Clear settings when hold switch is on during startup"
+  </source>
+  <dest>
+    *: none
+    clear_settings_on_hold,iriverh10: "Nullstill innstillinger når reset-knappen holdes inne ved oppstart"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "Nullstill innstillinger når hold-bryteren er på ved oppstart"
+  </dest>
+  <voice>
+    *: none
+    clear_settings_on_hold,iriverh10: "Nullstill innstillinger når reset-knappen holdes inne ved oppstart"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "Nullstill innstillinger når hold-bryteren er på ved oppstart"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REWIND_ACROSS_TRACKS
+  desc: in playback settings menu
+  user: core
+  <source>
+    *: "Rewind Across Tracks"
+  </source>
+  <dest>
+    *: "Spol tilbake over spor"
+  </dest>
+  <voice>
+    *: "Spol tilbake over spor"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_AS
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Set As..."
+  </source>
+  <dest>
+    *: "Bruk som..."
+  </dest>
+  <voice>
+    *: "Bruk som"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYLIST_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Playlist Directory"
+  </source>
+  <dest>
+    *: "Spillelistekatalog"
+  </dest>
+  <voice>
+    *: "Spillelistekatalog"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_START_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Start Directory"
+  </source>
+  <dest>
+    *: "Startkatalog"
+  </dest>
+  <voice>
+    *: "Startkatalog"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECORDING_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: none
+    recording: "Recording Directory"
+  </source>
+  <dest>
+    *: none
+    recording: "Opptakskatalog"
+  </dest>
+  <voice>
+    *: none
+    recording: "Opptakskatalog"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_TO_PL
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add to Playlist..."
+  </source>
+  <dest>
+    *: "Legg til i spilleliste..."
+  </dest>
+  <voice>
+    *: "Legg til i spilleliste"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_TO_EXISTING_PL
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add to Existing Playlist"
+  </source>
+  <dest>
+    *: "Legg til i eksisterende spilleliste"
+  </dest>
+  <voice>
+    *: "Legg til i eksisterende spilleliste"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYING_NEXT
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Playing Next..."
+  </source>
+  <dest>
+    *: "Spilles som neste..."
+  </dest>
+  <voice>
+    *: "Spilles som neste"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_NEXT
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Next"
+  </source>
+  <dest>
+    *: "Spill som neste"
+  </dest>
+  <voice>
+    *: "Spill som neste"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_SHUFFLED
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add Shuffled"
+  </source>
+  <dest>
+    *: "Legg til tilfeldig"
+  </dest>
+  <voice>
+    *: "Legg til tilfeldig"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_LAST
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Last"
+  </source>
+  <dest>
+    *: "Spill sist"
+  </dest>
+  <voice>
+    *: "Spill sist"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_LAST_SHUFFLED
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Last Shuffled"
+  </source>
+  <dest>
+    *: "Spill sist, tilfeldig"
+  </dest>
+  <voice>
+    *: "Spill sist, tilfeldig"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_ADJUST_MODE
+  desc: in system settings
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Volume Adjustment Mode"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "Volumjusteringsmodus"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "Volumjusteringsmodus"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_ADJUST_NORM_STEPS
+  desc: in system settings
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Number of Volume Steps"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "Antall volumtrinn"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "Antall volumtrinn"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PERCEPTUAL
+  desc: in system settings -> volume adjustment mode
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Perceptual"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "Perseptuell"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "Perseptuell"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_TRACKS_WHILE_BROWSING
+  desc: in PictureFlow Main Menu
+  user: core
+  <source>
+    *: "Show Tracks While Browsing"
+  </source>
+  <dest>
+    *: "Vis spor under blaing"
+  </dest>
+  <voice>
+    *: "Vis spor under blaing"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GOTO_LAST_ALBUM
+  desc: in PictureFlow Main Menu
+  user: core
+  <source>
+    *: "Go to Last Album"
+  </source>
+  <dest>
+    *: "Gå til siste album"
+  </dest>
+  <voice>
+    *: "Gå til siste album"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_DIR
+  desc: in database settings menu
+  user: core
+  <source>
+    *: "Database Directory"
+  </source>
+  <dest>
+    *: "Databasekatalog"
+  </dest>
+  <voice>
+    *: "Databasekatalog"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOVE_QUEUED_TRACKS
+  desc: Confirmation dialog
+  user: core
+  <source>
+    *: "Remove Queued Tracks?"
+  </source>
+  <dest>
+    *: "Fjerne spor i kø?"
+  </dest>
+  <voice>
+    *: "Fjerne spor i kø?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUICK_IGNORE_DIRACHE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Quick (Ignore Directory Cache)"
+  </source>
+  <dest>
+    *: "Rask (ignorer kataloghurtigminne)"
+  </dest>
+  <voice>
+    *: "Rask (ignorer kataloghurtigminne)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DEFAULT_BROWSER
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_MAZE_SIZE
+  desc: Maze size in Amaze game
+  user: core
+  <source>
+    *: "Set Maze Size"
+  </source>
+  <dest>
+    *: "Velg labyrintstørrelse"
+  </dest>
+  <voice>
+    *: "Velg labyrintstørrelse"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEW_MAP
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "View Map"
+  </source>
+  <dest>
+    *: "Se kartet"
+  </dest>
+  <voice>
+    *: "Se kartet"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_COMPASS
+  desc: Compass in Amaze game
+  user: core
+  <source>
+    *: "Show Compass"
+  </source>
+  <dest>
+    *: "Vis kompass"
+  </dest>
+  <voice>
+    *: "Vis kompass"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_MAP
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Show Map"
+  </source>
+  <dest>
+    *: "Vis kart"
+  </dest>
+  <voice>
+    *: "Vis kart"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMEMBER_PATH
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Remember Path"
+  </source>
+  <dest>
+    *: "Husk veien"
+  </dest>
+  <voice>
+    *: "Husk veien"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_LARGE_TILES
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Use Large Tiles"
+  </source>
+  <dest>
+    *: "Bruk store fliser"
+  </dest>
+  <voice>
+    *: "Bruk store fliser"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SOLUTION
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Show Solution"
+  </source>
+  <dest>
+    *: "Vis løsning"
+  </dest>
+  <voice>
+    *: "Vis løsning"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_WITHOUT_SAVING
+  desc:
+  user: core
+  <source>
+    *: "Quit without saving"
+  </source>
+  <dest>
+    *: "Avslutt uten å lagre"
+  </dest>
+  <voice>
+    *: "Avslutt uten å lagre"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GENERATING_MAZE
+  desc: Amaze game
+  user: core
+  <source>
+    *: "Generating maze..."
+  </source>
+  <dest>
+    *: "Lager labyrint..."
+  </dest>
+  <voice>
+    *: "Lager labyrint"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YOU_WIN
+  desc: Success in game
+  user: core
+  <source>
+    *: "You win!"
+  </source>
+  <dest>
+    *: "Du vant!"
+  </dest>
+  <voice>
+    *: "Du vant!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YOU_CHEATED
+  desc: Cheated in game
+  user: core
+  <source>
+    *: "You cheated!"
+  </source>
+  <dest>
+    *: "Du jukset!"
+  </dest>
+  <voice>
+    *: "Du jukset!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_EASY
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Easy"
+  </source>
+  <dest>
+    *: "Lett"
+  </dest>
+  <voice>
+    *: "Lett"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_MEDIUM
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "Middels"
+  </dest>
+  <voice>
+    *: "Middels"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_HARD
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Hard"
+  </source>
+  <dest>
+    *: "Vanskelig"
+  </dest>
+  <voice>
+    *: "Vanskelig"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_EXPERT
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Expert"
+  </source>
+  <dest>
+    *: "Ekspert"
+  </dest>
+  <voice>
+    *: "Ekspert"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LEGAL_NOTICES
+  desc: in system menu
+  user: core
+  <source>
+    *: "Legal Notices"
+  </source>
+  <dest>
+    *: "Juridiske merknader"
+  </dest>
+  <voice>
+    *: "Juridiske merknader"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ERROR_FORMATSTR
+  desc: for general use
+  user: core
+  <source>
+    *: "Error: %s"
+  </source>
+  <dest>
+    *: "Feil: %s"
+  </dest>
+  <voice>
+    *: "Feil"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SETTINGS
+  desc: mikmod plugin
+  user: core
+  <source>
+    *: "Mikmod Settings"
+  </source>
+  <dest>
+    *: "Mikmod-innstillinger"
+  </dest>
+  <voice>
+    *: "Mik mod innstillinger"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_INVALID_VOICE_FILE
+  desc: played if the voice file fails to load
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "Ugyldig stemmefil"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PERCENT_FORMAT
+  desc: percent formatting ( `10%` is default ,  for `10 %` use '%ld %%' , for `%10` use '%%%ld' and so on)
+  user: core
+  <source>
+    *: "%ld%%"
+  </source>
+  <dest>
+    *: "%ld%%"
+  </dest>
+  <voice>
+    *: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHOOSE_FILE
+  desc: file_picker plugin ask user to select a file
+  user: core
+  <source>
+    *: "Choose File"
+  </source>
+  <dest>
+    *: "Velg fil"
+  </dest>
+  <voice>
+    *: "Velg fil"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISABLE_MAINMENU_SCROLLING
+  desc: Disable main menu scrolling
+  user: core
+  <source>
+    *: "Disable main menu scrolling"
+  </source>
+  <dest>
+    *: "Slå av rulling i hovedmeny"
+  </dest>
+  <voice>
+    *: "Slå av rulling i hovedmeny"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMAINING
+  desc: Playing Time
+  user: core
+  <source>
+    *: "Remaining"
+  </source>
+  <dest>
+    *: "Gjenstår"
+  </dest>
+  <voice>
+    *: "Gjenstår"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "First Letter"
+  </source>
+  <dest>
+    *: "Forbokstav"
+  </dest>
+  <voice>
+    *: "Forbokstav"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "By First Letter..."
+  </source>
+  <dest>
+    *: "Etter forbokstav..."
+  </dest>
+  <voice>
+    *: "Etter forbokstav"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ARTISTS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists by First Letter"
+  </source>
+  <dest>
+    *: "Artister etter forbokstav"
+  </dest>
+  <voice>
+    *: "Artister etter forbokstav"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUM_ARTISTS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Album Artists by First Letter"
+  </source>
+  <dest>
+    *: "Albumartister etter forbokstav"
+  </dest>
+  <voice>
+    *: "Albumartister etter forbokstav"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUMS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums by First Letter"
+  </source>
+  <dest>
+    *: "Album etter forbokstav"
+  </dest>
+  <voice>
+    *: "Album etter forbokstav"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_TRACKS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks by First Letter"
+  </source>
+  <dest>
+    *: "Spor etter forbokstav"
+  </dest>
+  <voice>
+    *: "Spor etter forbokstav"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTISTS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists"
+  </source>
+  <dest>
+    *: "Artister"
+  </dest>
+  <voice>
+    *: "Artister"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums"
+  </source>
+  <dest>
+    *: "Album"
+  </dest>
+  <voice>
+    *: "Album"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks"
+  </source>
+  <dest>
+    *: "Spor"
+  </dest>
+  <voice>
+    *: "Spor"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUFFLE_SONGS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Shuffle Songs"
+  </source>
+  <dest>
+    *: "Spill sanger tilfeldig"
+  </dest>
+  <voice>
+    *: "Spill sanger tilfeldig"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILENAME
+  desc: Database and recording menus
+  user: core
+  <source>
+    *: "Filename"
+  </source>
+  <dest>
+    *: "Filnavn"
+  </dest>
+  <voice>
+    *: "Filnavn"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TITLE_WITH_DURATION
+  desc: Database menu
+  user: core
+  <source>
+    *: "Title (with track duration)"
+  </source>
+  <dest>
+    *: "Tittel (med sporlengde)"
+  </dest>
+  <voice>
+    *: "Tittel med sporlengde"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USER_RATING
+  desc: Database menu
+  user: core
+  <source>
+    *: "User Rating"
+  </source>
+  <dest>
+    *: "Brukerkarakter"
+  </dest>
+  <voice>
+    *: "Brukerkarakter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SEARCH
+  desc: Database menu
+  user: core
+  <source>
+    *: "Search"
+  </source>
+  <dest>
+    *: "Søk"
+  </dest>
+  <voice>
+    *: "Søk"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SEARCH_BY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Search by..."
+  </source>
+  <dest>
+    *: "Søk etter..."
+  </dest>
+  <voice>
+    *: "Søk etter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECENTLY_ADDED
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recently Added"
+  </source>
+  <dest>
+    *: "Nylig lagt til"
+  </dest>
+  <voice>
+    *: "Nylig lagt til"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_HISTORY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Playback History"
+  </source>
+  <dest>
+    *: "Avspillingshistorikk"
+  </dest>
+  <voice>
+    *: "Avspillingshistorikk"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CUSTOM_MENU
+  desc: Database menu
+  user: core
+  <source>
+    *: "Custom menu"
+  </source>
+  <dest>
+    *: "Egendefinert meny"
+  </dest>
+  <voice>
+    *: "Egendefinert meny"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAME_AS_CURRENT
+  desc: Database menu
+  user: core
+  <source>
+    *: "Same as currently played track"
+  </source>
+  <dest>
+    *: "Samme som gjeldende spor"
+  </dest>
+  <voice>
+    *: "Samme som gjeldende spor"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIRECTORY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Directory"
+  </source>
+  <dest>
+    *: "Katalog"
+  </dest>
+  <voice>
+    *: "Katalog"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_YEAR
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums by Year"
+  </source>
+  <dest>
+    *: "Album etter år"
+  </dest>
+  <voice>
+    *: "Album etter år"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BETWEEN_YEARS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums between Years"
+  </source>
+  <dest>
+    *: "Album mellom årene"
+  </dest>
+  <voice>
+    *: "Album mellom årene"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTISTS_BETWEEN_YEARS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists between Years"
+  </source>
+  <dest>
+    *: "Artister mellom årene"
+  </dest>
+  <voice>
+    *: "Artister mellom årene"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_MOST_PLAYED
+  desc: Database menu
+  user: core
+  <source>
+    *: "Most played (Plays|Score)"
+  </source>
+  <dest>
+    *: "Mest spilt (Avspillinger|Poeng)"
+  </dest>
+  <voice>
+    *: "Mest spilt etter avspillinger og så poeng"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_RECENTLY_PLAYED_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recently played tracks"
+  </source>
+  <dest>
+    *: "Nylig spilte spor"
+  </dest>
+  <voice>
+    *: "Nylig spilte spor"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_NEVER_PLAYED_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Never played tracks"
+  </source>
+  <dest>
+    *: "Aldri spilte spor"
+  </dest>
+  <voice>
+    *: "Aldri spilte spor"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FAVOURITE_ARTISTS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Favourite artists"
+  </source>
+  <dest>
+    *: "Favorittartister"
+  </dest>
+  <voice>
+    *: "Favorittartister"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FAVOURITE_ALBUMS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Favourite albums"
+  </source>
+  <dest>
+    *: "Favorittalbum"
+  </dest>
+  <voice>
+    *: "Favorittalbum"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_RECENT_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recent favourites"
+  </source>
+  <dest>
+    *: "Siste favoritter"
+  </dest>
+  <voice>
+    *: "Siste favoritter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_NEW_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "New favourites"
+  </source>
+  <dest>
+    *: "Nye favoritter"
+  </dest>
+  <voice>
+    *: "Nye favoritter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FORGOTTEN_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "Forgotten favourites"
+  </source>
+  <dest>
+    *: "Glemte favoritter"
+  </dest>
+  <voice>
+    *: "Glemte favoritter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACKS_BY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks by"
+  </source>
+  <dest>
+    *: "Spor etter"
+  </dest>
+  <voice>
+    *: "Spor etter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEW_ALBUMART
+  desc: WPS context menu
+  user: core
+  <source>
+    *: "View Album Art"
+  </source>
+  <dest>
+    *: "Vis albumomslag"
+  </dest>
+  <voice>
+    *: "Vis albumomslag"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGNAVI_ALL_TRACKS_SORTED_BY_ALBUM
+  desc: "[By album]" entry in tag browser
+  user: core
+  <source>
+    *: "[By album]"
+  </source>
+  <dest>
+    *: "[Etter album]"
+  </dest>
+  <voice>
+    *: "Alle spor sortert etter album"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HP_LO_SELECT
+  desc: Output Select
+  user: core
+  <source>
+    *: none
+    erosqnative: "Output Select"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "Velg utgang"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "Velg utgang"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HEADPHONE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    erosqnative: "Headphone"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "Hodetelefoner"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "Hodetelefoner"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LINEOUT
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    erosqnative,lineout_poweroff: "Line Out"
+  </source>
+  <dest>
+    *: none
+    erosqnative,lineout_poweroff: "Linje ut"
+  </dest>
+  <voice>
+    *: none
+    erosqnative,lineout_poweroff: "Linje ut"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FONT_LOAD_ERROR
+  desc: Displayed when font loading fails
+  user: core
+  <source>
+    *: "Unable to load font: (%s)"
+  </source>
+  <dest>
+    *: "Kunne ikke laste skrifttype: (%s)"
+  </dest>
+  <voice>
+    *: "Kunne ikke laste skrifttype"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LOGGING
+  desc: playback logging
+  user: core
+  <source>
+    *: "Logging"
+  </source>
+  <dest>
+    *: "~Logging"
+  </dest>
+  <voice>
+    *: "~Logging"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEWLOG
+  desc: view Log
+  user: core
+  <source>
+    *: "View log"
+  </source>
+  <dest>
+    *: "Vis logg"
+  </dest>
+  <voice>
+    *: "Vis logg"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REPLAY_FINISHED_PLAYLIST
+  desc: Resume playback of finished playlist
+  user: core
+  <source>
+    *: "Playlist finished. Play again?"
+  </source>
+  <dest>
+    *: "Spillelisten er ferdig. Spille på nytt?"
+  </dest>
+  <voice>
+    *: "Spillelisten er ferdig. Spille på nytt?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SORT_PLAYLISTS
+  desc: playlists sorting setting
+  user: core
+  <source>
+    *: "Sort Playlists"
+  </source>
+  <dest>
+    *: "Sorter spillelister"
+  </dest>
+  <voice>
+    *: "Sorter spillelister"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_LED_INDICATORS
+  desc: LED indicators setting
+  user: core
+  <source>
+    *: none
+    general_purpose_led: "Use LED indicators"
+  </source>
+  <dest>
+    *: none
+    general_purpose_led: "Bruk LED-indikatorer"
+  </dest>
+  <voice>
+    *: none
+    general_purpose_led: "Bruk LED-indikatorer"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEEP_DIRECTORY
+  desc: file browser setting
+  user: core
+  <source>
+    *: "Always remember last folder"
+  </source>
+  <dest>
+    *: "Husk alltid siste katalog"
+  </dest>
+  <voice>
+    *: "Husk alltid siste katalog"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MENU
+  desc: in settings_menu
+  user: core
+  <source>
+    *: "USB"
+  </source>
+  <dest>
+    *: "~USB"
+  </dest>
+  <voice>
+    *: "U S B"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILE_NOT_FOUND
+  desc: When file does not exist
+  user: core
+  <source>
+    *: "File not found"
+  </source>
+  <dest>
+    *: "Fant ikke filen"
+  </dest>
+  <voice>
+    *: "Fant ikke filen"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_IN_FILES
+  desc: Reveal item in File Browser
+  user: core
+  <source>
+    *: "Show in Files"
+  </source>
+  <dest>
+    *: "Vis i filer"
+  </dest>
+  <voice>
+    *: "Vis i filer"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANNEL_SWAP
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Swap Left & Right"
+  </source>
+  <dest>
+    *: "Bytt venstre og høyre"
+  </dest>
+  <voice>
+    *: "Bytt venstre og høyre"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_SET
+  desc: countdown_timer plugin - header shown on the setup screen where the user enters the countdown duration
+  user: core
+  <source>
+    *: "SET TIMER"
+  </source>
+  <dest>
+    *: "STILL TIMEREN"
+  </dest>
+  <voice>
+    *: "STILL TIMEREN"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_RUNNING
+  desc: countdown_timer plugin - status label shown while the countdown is active
+  user: core
+  <source>
+    *: "RUNNING"
+  </source>
+  <dest>
+    *: "GÅR"
+  </dest>
+  <voice>
+    *: "GÅR"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_PAUSED
+  desc: countdown_timer plugin - status label shown while the countdown is paused
+  user: core
+  <source>
+    *: "PAUSED"
+  </source>
+  <dest>
+    *: "PAUSE"
+  </dest>
+  <voice>
+    *: "PAUSE"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_OVERTIME
+  desc: countdown_timer plugin - status label shown when the countdown has passed zero and is counting up
+  user: core
+  <source>
+    *: "OVERTIME"
+  </source>
+  <dest>
+    *: "OVERTID"
+  </dest>
+  <voice>
+    *: "OVERTID"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_FINISHED
+  desc: countdown_timer plugin - status label shown at the moment the countdown expires
+  user: core
+  <source>
+    *: "FINISHED"
+  </source>
+  <dest>
+    *: "FERDIG"
+  </dest>
+  <voice>
+    *: "FERDIG"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_BAND
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter %d"
+  </source>
+  <dest>
+    *: "~Filter %d"
+  </dest>
+  <voice>
+    *: "~Filter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_FILTER_TYPE
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter Type"
+  </source>
+  <dest>
+    *: "Filtertype"
+  </dest>
+  <voice>
+    *: "Filtertype"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPOSITE_VIDEO_OUTPUT
+  desc: Enables composite video framebuffer mirroring on supported targets
+  user: core
+  <source>
+    *: none
+    videoout: "Composite Video Output"
+  </source>
+  <dest>
+    *: none
+    videoout: "Komposittvideoutgang"
+  </dest>
+  <voice>
+    *: none
+    videoout: "Komposittvideoutgang"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+  desc: in settings menu
+  user: core
+  <source>
+    *: none
+    touchscreen: "Touchscreen Flick Shortcuts"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sveipesnarveier på skjermen"
+  </dest>
+  <voice>
+    *: none
+    touchscreen: "Sveipesnarveier på skjermen"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECORDING_SCREEN
+  desc: in the theme menu: browse recording screen skins
+  user: core
+  <source>
+    *: none
+    recording: "Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording: "Opptaksskjerm"
+  </dest>
+  <voice>
+    *: none
+    recording: "Opptaksskjerm"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_WRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording: ""
+  </source>
+  <dest>
+    *: none
+    recording: ""
+  </dest>
+  <voice>
+    *: none
+    recording: "opptaksskjerm"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_RECORDING_SCREEN
+  desc: in the theme menu: browse remote recording screen skins
+  user: core
+  <source>
+    *: none
+    recording_remote: "Remote Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording_remote: "Ekstern opptaksskjerm"
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "Ekstern opptaksskjerm"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_RWRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording_remote: ""
+  </source>
+  <dest>
+    *: none
+    recording_remote: ""
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "ekstern opptaksskjerm"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_NO_MEMORY
+  desc: database menus do not fit in free memory (low-memory targets, usually while playing)
+  user: core
+  <source>
+    *: "Not enough memory for the database menus. Stop playback and try again."
+    d30,m7,yp3*,yp4: "Not enough memory for the database menus. Try a lighter theme."
+  </source>
+  <dest>
+    *: "For lite minne til databasemenyene. Stopp avspillingen og prøv igjen."
+    d30,m7,yp3*,yp4: "For lite minne til databasemenyene. Prøv et enklere tema."
+  </dest>
+  <voice>
+    *: "For lite minne"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH
+  desc: Bluetooth setting and menu
+  user: core
+  <source>
+    *: none
+    bluetooth,d30,m7,yp4: "Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTOCONNECT
+  desc: Bluetooth: connect to the most recent paired device at power-on
+  user: core
+  <source>
+    *: none
+    bluetooth: "Auto-Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Koble til automatisk"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Koble til automatisk"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCAN
+  desc: Bluetooth menu: search for devices and connect to one
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scan and Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Søk og koble til"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Søk og koble til"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCANNING
+  desc: Bluetooth: title while searching for devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scanning..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Søker..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Søker"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_PAIRED
+  desc: Bluetooth menu: list of paired devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Parkoblede enheter"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Parkoblede enheter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT
+  desc: Bluetooth: connect to the selected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Koble til"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Koble til"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FORGET
+  desc: Bluetooth: remove the selected paired device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Forget"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Glem"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Glem"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCONNECT
+  desc: Bluetooth menu: disconnect the connected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Disconnect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Koble fra"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Koble fra"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTING
+  desc: Bluetooth: splash and status while connecting
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connecting..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Kobler til..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Kobler til"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NOT_CONNECTED
+  desc: Bluetooth menu: status line, no device connected
+  user: core
+  <source>
+    *: none
+    bluetooth: "Not Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Ikke tilkoblet"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Ikke tilkoblet"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTED
+  desc: Bluetooth menu: status line, followed by the device name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Tilkoblet"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Tilkoblet"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_STREAMING
+  desc: Bluetooth menu: status line, playing to the device; followed by its name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Streaming"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Strømmer"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Strømmer"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TURNING_ON
+  desc: Bluetooth: splash while the radio starts
+  user: core
+  <source>
+    *: none
+    bluetooth: "Turning on Bluetooth..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Slår på Bluetooth..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Slår på Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_UNAVAILABLE
+  desc: Bluetooth: power-on failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Bluetooth not available"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Bluetooth er ikke tilgjengelig"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Bluetooth er ikke tilgjengelig"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NO_DEVICES
+  desc: Bluetooth: scan found nothing
+  user: core
+  <source>
+    *: none
+    bluetooth: "No devices found"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Fant ingen enheter"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Fant ingen enheter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT_FAILED
+  desc: Bluetooth: connecting to a device failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Could not connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Kunne ikke koble til"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Kunne ikke koble til"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUDIO_NO_MEMORY
+  desc: the playback buffer does not fit in free memory (low-memory targets, e.g. a theme with large fonts)
+  user: core
+  <source>
+    *: "Not enough memory to play. Try a lighter theme."
+  </source>
+  <dest>
+    *: "For lite minne til avspilling. Prøv et enklere tema."
+  </dest>
+  <voice>
+    *: "For lite minne"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_STOP_PLAYBACK
+  desc: database menus do not fit while playing: stop playback to free its buffer?
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Not enough memory for the database while music plays. Stop playback? A lighter theme also helps."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "For lite minne til databasen mens musikken spiller. Stoppe avspillingen? Et enklere tema hjelper også."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Stoppe avspillingen?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_ITEM
+  desc: main menu entry: power the player off
+  user: core
+  <source>
+    *: none
+    m7,yp3,yp3access,yp4: "Shut Down"
+  </source>
+  <dest>
+    *: none
+    m7,yp3,yp3access,yp4: "Slå av"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3,yp3access,yp4: "Slå av"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_THEME_LOW_MEMORY
+  desc: after loading a theme: it leaves too little memory for playback or the database
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "This theme leaves little memory: playback or the database may fail. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Temaet gir lite ledig minne: avspilling eller database kan svikte. Prøv et enklere tema."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Lite ledig minne"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KBD_HINT
+  desc: virtual keyboard footer on five-key players: hold Select = done, hold Right = delete, hold Left = cancel
+  user: core
+  <source>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "Hold: Sel=OK R=Del L=Quit"
+  </source>
+  <dest>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "Hold: Sel=OK R=Slett L=Avbr"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3access,yp4: "Hold velg for OK, høyre for å slette, venstre for å avslutte"
+    ts17,yp3: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_BATTERY
+  desc: Bluetooth menu: the connected headset's battery level; followed by a percentage
+  user: core
+  <source>
+    *: none
+    bluetooth: "Headset battery"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Hodesettbatteri"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Hodesettbatteri"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHARGE_LIMIT
+  desc: in battery settings: charging stops at this battery level
+  user: core
+  <source>
+    *: none
+    charge_limit: "Charge Limit"
+  </source>
+  <dest>
+    *: none
+    charge_limit: "Ladegrense"
+  </dest>
+  <voice>
+    *: none
+    charge_limit: "Ladegrense"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TYPE_CODE
+  desc: Bluetooth: pairing a keyboard; %s is the code to type on it
+  user: core
+  <source>
+    *: none
+    bluetooth: "Type %s and Enter on the keyboard"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Skriv %s og Enter på tastaturet"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REC_NO_MEMORY
+  desc: the recording buffer does not fit in free memory (yp3, ts17, ts28: a theme or Bluetooth holds too much)
+  user: core
+  <source>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Not enough memory to record. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "For lite minne til opptak. Prøv et enklere tema."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "For lite minne"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITIONS
+  desc: in display settings: how one screen changes to the next
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Screen Transitions"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Skjermoverganger"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Skjermoverganger"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_SLIDE
+  desc: screen transitions: the new screen slides over
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Slide"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Gli"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Gli"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_CUBE
+  desc: screen transitions: the screens turn as a cube's faces
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Cube"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Kube"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Kube"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_TILES
+  desc: screen transitions: tiles flip over from the touch
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Tiles"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "Fliser"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "Fliser"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_FULL
+  desc: after a database build that had no RAM for every track: tracks kept, tracks found
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Database full: %d of %d tracks"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "Databasen er full: %d av %d spor"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "Databasen er full"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LYRICS
+  desc: in the context menu of Now Playing: opens the Lyrics app with the song's words
+  user: core
+  <source>
+    *: none
+    modern_plugins: "Lyrics"
+  </source>
+  <dest>
+    *: none
+    modern_plugins: "Sangtekster"
+  </dest>
+  <voice>
+    *: none
+    modern_plugins: "Sangtekster"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_DIAG
+  desc: in playback settings: log of formats, errors and stutters for bug reports
+  user: core
+  <source>
+    *: none
+    playback_diag: "Diagnostic Log"
+  </source>
+  <dest>
+    *: none
+    playback_diag: "Diagnoserapport"
+  </dest>
+  <voice>
+    *: none
+    playback_diag: "Diagnoserapport"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_LAYOUT
+  desc: in the system menu: the on-screen keyboard's layout
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Keyboard Layout"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Tastaturoppsett"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Tastaturoppsett"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_CLASSIC
+  desc: keyboard layout setting: the classic on-screen keyboard (a grid of characters)
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Classic Grid"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Klassisk rutenett"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Klassisk rutenett"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_FILE
+  desc: keyboard layout setting: the layout of the .kbd file last opened
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "From File"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Fra fil"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Fra fil"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CODECS_MISSING
+  desc: playback refused: neither the flash nor the card has this build's codec for the file
+  user: core
+  <source>
+    *: none
+    d30,m7,yp4: "Codecs missing: install Rockbox again"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp4: "Kodeker mangler: installer Rockbox på nytt"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp4: "Kodeker mangler installer Rockbox på nytt"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_MIDDLE_FOR_MENU
+  desc: the image viewer opened for the first time on a touchscreen
+  user: core
+  <source>
+    *: none
+    yp3t28m: "Hold the middle for the menu"
+  </source>
+  <dest>
+    *: none
+    yp3t28m: "Hold på midten for menyen"
+  </dest>
+  <voice>
+    *: none
+    yp3t28m: "Hold på midten for menyen"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SONG_NOT_OPENED
+  desc: a song isn't played, as too many files are open at the moment; it may play later
+  user: core
+  <source>
+    *: none
+    load_messages: "Can't open this song right now"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Kan ikke åpne denne sangen nå"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Kan ikke åpne denne sangen nå"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OGG_PAGES_TOO_LARGE
+  desc: an Ogg Vorbis or Opus song can't be played: its pages (blocks of the file) need too much memory
+  user: core
+  <source>
+    *: none
+    load_messages: "Ogg pages too large"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Ogg-sidene er for store"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Ogg-sidene er for store"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_FOR_USB
+  desc: the USB cable was plugged in, but the open plugin needs all the memory: it has to be left first
+  user: core
+  <source>
+    *: none
+    usb_after_plugin: "Quit this to connect USB"
+  </source>
+  <dest>
+    *: none
+    usb_after_plugin: "Avslutt dette for å koble til USB"
+  </dest>
+  <voice>
+    *: none
+    usb_after_plugin: "Avslutt dette for å koble til USB"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE
+  desc: Bluetooth menu: let devices that search find the player for a while
+  user: core
+  <source>
+    *: none
+    bt_files: "Make Discoverable"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Gjør synlig"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Gjør synlig"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE_FOR
+  desc: Bluetooth: the player is discoverable; %d is the time in minutes
+  user: core
+  <source>
+    *: none
+    bt_files: "Discoverable for %d minutes"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Synlig i %d min"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_ACCEPT
+  desc: Bluetooth: a file is offered; %s is its name
+  user: core
+  <source>
+    *: none
+    bt_files: "Accept %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Godta %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_FROM
+  desc: Bluetooth: a file is offered; %s is the device sending it
+  user: core
+  <source>
+    *: none
+    bt_files: "from %s?"
+  </source>
+  <dest>
+    *: none
+    bt_files: "fra %s?"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_RATE
+  desc: Bluetooth: a file arriving or sent; %s is the rate (e.g. 60 KiB), then minutes and seconds left
+  user: core
+  <source>
+    *: none
+    bt_files,bt_send: "%s/s, %d:%02d left"
+  </source>
+  <dest>
+    *: none
+    bt_files,bt_send: "%s/s, %d:%02d igjen"
+  </dest>
+  <voice>
+    *: none
+    bt_files,bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_SAVED
+  desc: Bluetooth: a file arrived; %s is where it was saved
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved to %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Lagret i %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_UNCHECKED
+  desc: Bluetooth: a file arrived from a sender that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Lagret, men ikke sjekket for feil"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTO_ACCEPT
+  desc: Bluetooth setting: take files from paired devices without asking
+  user: core
+  <source>
+    *: none
+    bt_files: "Auto-Accept Files from Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Godta filer automatisk fra parkoblede"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Godta filer automatisk fra parkoblede enheter"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_STOPS
+  desc: Bluetooth file transfer: in the question whether to accept a file, while a song plays
+  user: core
+  <source>
+    *: none
+    bt_files: "Playback will stop."
+  </source>
+  <dest>
+    *: none
+    bt_files: "Avspillingen vil stoppe."
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND
+  desc: Bluetooth: file browser context menu, send the file or folder to a device
+  user: core
+  <source>
+    *: none
+    bt_send: "Send via Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bt_send: "~Send via Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "~Send via Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_TO
+  desc: Bluetooth: title of the list of devices to send files to
+  user: core
+  <source>
+    *: none
+    bt_send: "Send to"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Send til"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "Send til"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_WAITING
+  desc: Bluetooth: a file is sent, the receiver has not taken it yet; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Waiting for %s to accept"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Venter på at %s skal godta"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DONE
+  desc: Bluetooth: the file was sent; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Sendt til %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_UNCHECKED
+  desc: Bluetooth: files were sent to a device that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Sendt, men ikke sjekket for feil"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_FILES_DONE
+  desc: Bluetooth: files were sent; %d is how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Sendt: %d til %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_SOME_DONE
+  desc: Bluetooth: files were sent, others refused; %d are how many, of how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d of %d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Sendt: %d av %d til %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DECLINED
+  desc: Bluetooth: the receiving device refused the file; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Declined by %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Avvist av %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_LOST
+  desc: Bluetooth: the connection to the receiving device was lost
+  user: core
+  <source>
+    *: none
+    bt_send: "Connection lost"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Mistet forbindelsen"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_SERVICE
+  desc: Bluetooth: the device does not take files; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%s does not take files"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%s tar ikke imot filer"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_MEMORY
+  desc: Bluetooth: too little memory to send a file
+  user: core
+  <source>
+    *: none
+    bt_send: "Not enough memory"
+  </source>
+  <dest>
+    *: none
+    bt_send: "For lite minne"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_EMPTY
+  desc: Bluetooth: the folder to send has no files
+  user: core
+  <source>
+    *: none
+    bt_send: "No files to send"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Ingen filer å sende"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_BUSY
+  desc: Bluetooth: files are being sent or received already
+  user: core
+  <source>
+    *: none
+    bt_send: "Bluetooth is busy"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Bluetooth er opptatt"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_UNPLUG
+  desc: Shut Down was chosen with a charger or the USB cable in: the player can't switch off then
+  user: core
+  <source>
+    *: none
+    shutdown_unplug: "Unplug the cable to shut down"
+  </source>
+  <dest>
+    *: none
+    shutdown_unplug: "Koble fra kabelen for å slå av"
+  </dest>
+  <voice>
+    *: none
+    shutdown_unplug: "Koble fra kabelen for å slå av"
   </voice>
 </phrase>

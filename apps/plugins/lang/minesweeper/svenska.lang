@@ -1,0 +1,275 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Swedish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: MINES_NAME
+  desc: the game's name: title of its menu, and of the field before the first tile is opened. One line.
+  user: core
+  <source>
+    *: "Minesweeper"
+  </source>
+  <dest>
+    *: "Minröj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_LEFT
+  desc: title during a game: how many mines have no flag yet, then the time as minutes and seconds. Keep %d:%02d as it is. One line, beside two buttons.
+  user: core
+  <source>
+    *: "%d left   %d:%02d"
+  </source>
+  <dest>
+    *: "%d kvar   %d:%02d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_WON
+  desc: title after a game: all tiles without a mine are open; then the time it took. One line, beside two buttons.
+  user: core
+  <source>
+    *: "You won   %d:%02d"
+  </source>
+  <dest>
+    *: "Du vann   %d:%02d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_LOST
+  desc: title after a game: a mine was opened; then the time. One line, beside two buttons.
+  user: core
+  <source>
+    *: "A mine!   %d:%02d"
+  </source>
+  <dest>
+    *: "En mina!   %d:%02d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_OPEN
+  desc: left half of the switch below the field, half the screen wide: a tap opens a tile
+  user: core
+  <source>
+    *: "Open"
+  </source>
+  <dest>
+    *: "Öppna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_FLAG
+  desc: right half of that switch: a tap puts a flag on a tile, or takes it away
+  user: core
+  <source>
+    *: "Flag"
+  </source>
+  <dest>
+    *: "Flagga"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_NEW_GAME
+  desc: menu entry, and the button below the field after a game. One line.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Nytt spel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_RESUME_GAME
+  desc: menu entry: go on with the game. One line.
+  user: core
+  <source>
+    *: "Resume game"
+  </source>
+  <dest>
+    *: "Fortsätt spelet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_FIELD_AND_MINES
+  desc: menu entry: choose the size of the field, then how many mines it has. One line.
+  user: core
+  <source>
+    *: "Field and mines"
+  </source>
+  <dest>
+    *: "Fält och minor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_FIELD
+  desc: title over Small, Medium and Large: the size of the field
+  user: core
+  <source>
+    *: "Field"
+  </source>
+  <dest>
+    *: "Fält"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_SMALL
+  desc: size of the field
+  user: core
+  <source>
+    *: "Small"
+  </source>
+  <dest>
+    *: "Litet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_MEDIUM
+  desc: size of the field
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "Mellan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_LARGE
+  desc: size of the field
+  user: core
+  <source>
+    *: "Large"
+  </source>
+  <dest>
+    *: "Stort"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_MINES
+  desc: title over Few, Normal and Many: how many mines there are
+  user: core
+  <source>
+    *: "Mines"
+  </source>
+  <dest>
+    *: "Minor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_FEW
+  desc: how many mines
+  user: core
+  <source>
+    *: "Few"
+  </source>
+  <dest>
+    *: "Få"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_NORMAL
+  desc: how many mines: a usual number
+  user: core
+  <source>
+    *: "Normal"
+  </source>
+  <dest>
+    *: "Normalt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_MANY
+  desc: how many mines
+  user: core
+  <source>
+    *: "Many"
+  </source>
+  <dest>
+    *: "Många"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_HELP
+  desc: help; | starts a paragraph. At most 1000 characters. "The switch below" is Open and Flag.
+  user: core
+  <source>
+    *: "Open every tile without a mine. A number says how many of the eight tiles around it have one. The first tile never has.|Tap a tile to open it. Hold it for a flag, where a mine must be, and again to take the flag away. The switch below makes a tap do that.|Tap a number that has all its flags to open the other tiles around it. If a flag is wrong, that ends the game.|Drag to see the rest of a large field.|The game is kept when you leave."
+  </source>
+  <dest>
+    *: "Öppna alla rutor utan mina. En siffra visar hur många av de åtta rutorna runt den som har en. Den första rutan har aldrig någon.|Tryck på en ruta för att öppna den. Håll den för en flagga, där en mina måste finnas, och igen för att ta bort flaggan. Reglaget nedanför låter ett tryck göra det.|Tryck på en siffra som har alla sina flaggor för att öppna de andra rutorna runt den. Är en flagga fel tar spelet slut.|Dra för att se resten av ett stort fält.|Spelet sparas när du lämnar."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MINES_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Minesweeper for Rockbox. Copyright 2004-2006 Antoine Cellerier.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Minröj för Rockbox. Copyright 2004-2006 Antoine Cellerier.|Fri programvara: GNU GPL version 2 eller senare."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

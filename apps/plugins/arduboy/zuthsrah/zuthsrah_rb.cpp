@@ -14,17 +14,17 @@ static const char *const help[] = {
     "A space shoot-em-up: pilot Belknar and blast the waves of enemies. "
     "Your kill count is shown at the top.", "",
     "Directions: fly.", "",
-    "Select: fire weapon A.", "",
-    "Select + Down: fire weapon B.", "",
+    AB_HELP("Select: fire weapon A.", "A: fire weapon A."), "",
+    AB_HELP("Select + Down: fire weapon B.", "B: fire weapon B."), "",
     "After game over, either fire button restarts (upstream: A+B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 
 static const char *const credits[] = {
     "Battle for Zuthsrah",
     "",
-    "Mre64 (2020).",
+    "Repository by Mre64, 2016-2020.",
     "",
     "https://github.com/Mre64/BattleForZuthsrah @ 4433a4e",
     "",

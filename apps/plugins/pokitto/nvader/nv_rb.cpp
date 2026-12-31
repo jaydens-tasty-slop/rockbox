@@ -18,12 +18,12 @@ static const struct pk_keys *current_keys() { return &keys; }
 
 static const char *const help[] = {
     "Defend the city from the invaders and push them back.", "",
-    "Select or any direction key: fire.", "",
+    PK_HELP("Select", "A") " or any direction key: fire.", "",
     "Title screen: Left/Right/Up/Down choose the mode and difficulty, "
-    "Select starts.", "",
-    "Title screen, Select+Down: turn the screen between landscape and "
+    PK_HELP("Select", "A") " starts.", "",
+    "Title screen, " PK_HELP("Select+Down", "B") ": turn the screen between landscape and "
     "portrait.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP_MENU,
     NULL
 };
 

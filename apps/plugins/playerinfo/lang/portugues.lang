@@ -1,0 +1,3117 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Portuguese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PLAYERINFO_NAME
+  desc: the app: title of its menu and of its first screen
+  user: core
+  <source>
+    *: "My Player"
+  </source>
+  <dest>
+    *: "O meu leitor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SAVE_REPORT
+  desc: menu entry and button: write what is known into a file. One line.
+  user: core
+  <source>
+    *: "Save a report"
+  </source>
+  <dest>
+    *: "Guardar relatório"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SAVED_AS
+  desc: short message after saving the report; /my_player.txt is the file and stays
+  user: core
+  <source>
+    *: "Saved as /my_player.txt"
+  </source>
+  <dest>
+    *: "Guardado: /my_player.txt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_WRITTEN
+  desc: short message: the report could not be saved. One line.
+  user: core
+  <source>
+    *: "The card can't be written"
+  </source>
+  <dest>
+    *: "Cartão não gravável"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HELP
+  desc: help; | starts a new paragraph. {1} is HELP_BATTERY_TEST or nothing. The names of Rockbox settings read as in its language files; /my_player.txt stays.
+  user: core
+  <source>
+    *: "Open a tile to see more.|Counting the card takes a while. You can stop it.|For the most played songs, turn on Gather Runtime Data in Settings, General Settings, Database.|Tidy up looks for files that computers leave behind. It shows what it found and asks before it deletes anything.|Save a report writes what is known here, with your settings, to /my_player.txt on the card. Send it along when you report a problem.{1}"
+  </source>
+  <dest>
+    *: "Abra um quadro para ver mais.|Contar o cartão demora um pouco. Pode parar.|Para as músicas mais ouvidas, ative Recolher Dados de Operação em Opções, Opções Gerais, Base de Dados.|Limpeza procura ficheiros que os computadores deixam. Mostra o que achou e pergunta antes de eliminar.|Guardar relatório escreve o que aqui se sabe, com as suas opções, em /my_player.txt no cartão. Envie-o ao comunicar um problema.{1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HELP_BATTERY_TEST
+  desc: the paragraph of help about battery tests, at its end; begins with |. 'Battery bench' is an app's name; 'Battery' a screen here
+  user: core
+  <source>
+    *: "|A battery test comes from the Battery bench app. Its log shows under Battery. Opening another app, also this one, ends a test."
+  </source>
+  <dest>
+    *: "|Um teste de bateria vem da app Battery bench. O registo aparece em Bateria. Abrir outra app, também esta, termina o teste."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STORAGE
+  desc: tile and title: what fills the card. Short.
+  user: core
+  <source>
+    *: "Storage"
+  </source>
+  <dest>
+    *: "Espaço"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOK_INSIDE
+  desc: in the storage tile when nothing is counted: open it to see. Short.
+  user: core
+  <source>
+    *: "Look inside"
+  </source>
+  <dest>
+    *: "Ver"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FREE
+  desc: after a large number; %s is the unit, GB: the room left. Short.
+  user: core
+  <source>
+    *: "%s free"
+  </source>
+  <dest>
+    *: "%s livres"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FREE
+  desc: label of a tile that is too narrow for PLAYERINFO_UNIT_FREE: '59.2 GB' stands under it. Short.
+  user: core
+  <source>
+    *: "Free"
+  </source>
+  <dest>
+    *: "Livre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OF_TOTAL
+  desc: under the free room; %s is the size of the card: 14.9 GB
+  user: core
+  <source>
+    *: "of %s"
+  </source>
+  <dest>
+    *: "de %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LISTENING
+  desc: tile and title: what is in the music database and was played. Short.
+  user: core
+  <source>
+    *: "Listening"
+  </source>
+  <dest>
+    *: "Audição"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNT
+  desc: button, bottom row and tile: count now. Very short.
+  user: core
+  <source>
+    *: "Count"
+  </source>
+  <dest>
+    *: "Contar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NEVER_DONE
+  desc: under a tile: this was not done yet. Short.
+  user: core
+  <source>
+    *: "Never done"
+  </source>
+  <dest>
+    *: "Nunca"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_MIN
+  desc: unit after a large number of minutes. Very short.
+  user: core
+  <source>
+    *: "min"
+  </source>
+  <dest>
+    *: "~min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_HOURS
+  desc: unit after a large number of hours. Very short.
+  user: core
+  <source>
+    *: "h"
+  </source>
+  <dest>
+    *: "~h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TRACK_COUNT_ONE
+  desc: under the hours listened: how many tracks the database has. Short.
+  user: core
+  <source>
+    *: "%d track"
+  </source>
+  <dest>
+    *: "%d faixa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TRACK_COUNT_TWO
+  desc: under the hours listened: how many tracks the database has. Short.
+  user: core
+  <source>
+    *: "%d tracks"
+  </source>
+  <dest>
+    *: "%d faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TRACK_COUNT_FEW
+  desc: under the hours listened: how many tracks the database has. Short.
+  user: core
+  <source>
+    *: "%d tracks"
+  </source>
+  <dest>
+    *: "%d faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TRACK_COUNT_MANY
+  desc: under the hours listened: how many tracks the database has. Short.
+  user: core
+  <source>
+    *: "%d tracks"
+  </source>
+  <dest>
+    *: "%d faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TRACK_COUNT_OTHER
+  desc: under the hours listened: how many tracks the database has. Short.
+  user: core
+  <source>
+    *: "%d tracks"
+  </source>
+  <dest>
+    *: "%d faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TIDY_UP
+  desc: tile and title: delete files that computers leave behind. Short.
+  user: core
+  <source>
+    *: "Tidy up"
+  </source>
+  <dest>
+    *: "Limpeza"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FIND_JUNK
+  desc: in that tile: what it does. Short.
+  user: core
+  <source>
+    *: "Find junk"
+  </source>
+  <dest>
+    *: "Achar lixo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_ON
+  desc: under that tile; %s is a date or a time: 22 Dec. Short.
+  user: core
+  <source>
+    *: "Last: %s"
+  </source>
+  <dest>
+    *: "Última: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DONE_BEFORE
+  desc: under that tile when the date is not known. Short.
+  user: core
+  <source>
+    *: "Done before"
+  </source>
+  <dest>
+    *: "Já feita"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_THIS_PLAYER
+  desc: tile and title: facts about this player. Short.
+  user: core
+  <source>
+    *: "This player"
+  </source>
+  <dest>
+    *: "Este leitor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SINCE_CHARGE
+  desc: under the battery level; %s is a time: 3 h 5 min. One line.
+  user: core
+  <source>
+    *: "%s since the last charge"
+  </source>
+  <dest>
+    *: "%s desde a última carga"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_KNOWN
+  desc: instead of the battery level
+  user: core
+  <source>
+    *: "Not known"
+  </source>
+  <dest>
+    *: "Desconhecido"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHARGING
+  desc: state of the battery. Short.
+  user: core
+  <source>
+    *: "Charging"
+  </source>
+  <dest>
+    *: "A carregar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLUGGED_IN
+  desc: state: power is connected, not charging. Short.
+  user: core
+  <source>
+    *: "Plugged in"
+  </source>
+  <dest>
+    *: "Ligado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TIME_LEFT
+  desc: how long the battery will last; %s is a time: 7 h 20 min. One line.
+  user: core
+  <source>
+    *: "%s left"
+  </source>
+  <dest>
+    *: "mais %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ON_BATTERY
+  desc: state: running on the battery. Short.
+  user: core
+  <source>
+    *: "On battery"
+  </source>
+  <dest>
+    *: "Na bateria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DAYS_HOURS_ONE
+  desc: a length of time: {1} days (2 or more), {2} hours. Short.
+  user: core
+  <source>
+    *: "{1} days {2} h"
+  </source>
+  <dest>
+    *: "{1} dias {2} h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DAYS_HOURS_TWO
+  desc: a length of time: {1} days (2 or more), {2} hours. Short.
+  user: core
+  <source>
+    *: "{1} days {2} h"
+  </source>
+  <dest>
+    *: "{1} dias {2} h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DAYS_HOURS_FEW
+  desc: a length of time: {1} days (2 or more), {2} hours. Short.
+  user: core
+  <source>
+    *: "{1} days {2} h"
+  </source>
+  <dest>
+    *: "{1} dias {2} h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DAYS_HOURS_MANY
+  desc: a length of time: {1} days (2 or more), {2} hours. Short.
+  user: core
+  <source>
+    *: "{1} days {2} h"
+  </source>
+  <dest>
+    *: "{1} dias {2} h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DAYS_HOURS_OTHER
+  desc: a length of time: {1} days (2 or more), {2} hours. Short.
+  user: core
+  <source>
+    *: "{1} days {2} h"
+  </source>
+  <dest>
+    *: "{1} dias {2} h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HOURS_MINUTES
+  desc: a length of time: {1} hours, {2} minutes. Short.
+  user: core
+  <source>
+    *: "{1} h {2} min"
+  </source>
+  <dest>
+    *: "{1}h {2}min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MINUTES
+  desc: a length of time. Short.
+  user: core
+  <source>
+    *: "%u min"
+  </source>
+  <dest>
+    *: "~%u min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SECONDS
+  desc: a length of time. Short.
+  user: core
+  <source>
+    *: "%u s"
+  </source>
+  <dest>
+    *: "~%u s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DAY_MONTH
+  desc: a date: {1} day of the month, {2} short month: 22 Dec. Short.
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYER
+  desc: label: the model of the player
+  user: core
+  <source>
+    *: "Player"
+  </source>
+  <dest>
+    *: "Leitor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_VERSION
+  desc: label: which Rockbox
+  user: core
+  <source>
+    *: "Rockbox version"
+  </source>
+  <dest>
+    *: "Versão do Rockbox"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MADE_ON
+  desc: label: the date this Rockbox was built
+  user: core
+  <source>
+    *: "Made on"
+  </source>
+  <dest>
+    *: "Criado em"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ON_FOR
+  desc: label: how long the player has been on
+  user: core
+  <source>
+    *: "On for"
+  </source>
+  <dest>
+    *: "Ligado há"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PROCESSOR
+  desc: label: the speed of the processor
+  user: core
+  <source>
+    *: "Processor now"
+  </source>
+  <dest>
+    *: "Processador agora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MEMORY
+  desc: label: RAM
+  user: core
+  <source>
+    *: "Memory"
+  </source>
+  <dest>
+    *: "Memória"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_APP_MEMORY
+  desc: label: RAM that apps can use
+  user: core
+  <source>
+    *: "Memory for apps"
+  </source>
+  <dest>
+    *: "Memória para apps"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SCREEN
+  desc: label
+  user: core
+  <source>
+    *: "Screen"
+  </source>
+  <dest>
+    *: "Ecrã"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CARD
+  desc: label: the memory card
+  user: core
+  <source>
+    *: "Card"
+  </source>
+  <dest>
+    *: "Cartão"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DATABASE
+  desc: label: Rockbox's music database
+  user: core
+  <source>
+    *: "Database"
+  </source>
+  <dest>
+    *: "Base de dados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SETTINGS
+  desc: label
+  user: core
+  <source>
+    *: "Settings"
+  </source>
+  <dest>
+    *: "Opções"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FEATURES
+  desc: label: what this player can do
+  user: core
+  <source>
+    *: "Features"
+  </source>
+  <dest>
+    *: "Funções"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LIST
+  desc: joins two parts of a list; also a title and an artist, a size and a place
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_TOUCH
+  desc: one of the features
+  user: core
+  <source>
+    *: "touch screen"
+  </source>
+  <dest>
+    *: "ecrã tátil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_BLUETOOTH
+  desc: one of the features
+  user: core
+  <source>
+    *: "Bluetooth"
+  </source>
+  <dest>
+    *: "~Bluetooth"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_RADIO
+  desc: one of the features
+  user: core
+  <source>
+    *: "radio"
+  </source>
+  <dest>
+    *: "rádio"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_RECORDING
+  desc: one of the features
+  user: core
+  <source>
+    *: "recording"
+  </source>
+  <dest>
+    *: "gravação"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_SPEAKER
+  desc: one of the features
+  user: core
+  <source>
+    *: "speaker"
+  </source>
+  <dest>
+    *: "altifalante"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_CLOCK
+  desc: one of the features
+  user: core
+  <source>
+    *: "clock"
+  </source>
+  <dest>
+    *: "relógio"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_DATABASE
+  desc: one of the features
+  user: core
+  <source>
+    *: "database"
+  </source>
+  <dest>
+    *: "base de dados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_ALBUM_ART
+  desc: one of the features
+  user: core
+  <source>
+    *: "album art"
+  </source>
+  <dest>
+    *: "capas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_VOICE
+  desc: one of the features: spoken menus
+  user: core
+  <source>
+    *: "voice"
+  </source>
+  <dest>
+    *: "voz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_PITCH
+  desc: one of the features
+  user: core
+  <source>
+    *: "pitch and speed"
+  </source>
+  <dest>
+    *: "tom e velocidade"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_USB
+  desc: one of the features
+  user: core
+  <source>
+    *: "USB"
+  </source>
+  <dest>
+    *: "~USB"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FREE_OF
+  desc: the card: {1} room left, {2} its size
+  user: core
+  <source>
+    *: "{1} free of {2}"
+  </source>
+  <dest>
+    *: "{1} livres de {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_BUILT
+  desc: value of Database: not made yet
+  user: core
+  <source>
+    *: "Not built"
+  </source>
+  <dest>
+    *: "Não criada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_COUNTED
+  desc: value of Database: ready, and how often songs are played is counted
+  user: core
+  <source>
+    *: "Ready, plays counted"
+  </source>
+  <dest>
+    *: "Pronta, com contagem"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_NOT_COUNTED_DB
+  desc: the same when plays are not counted
+  user: core
+  <source>
+    *: "Ready, plays not counted"
+  </source>
+  <dest>
+    *: "Pronta, sem contagem"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SCREEN_SIZE
+  desc: the screen: {1} and {2} pixels, {3} bits of colour
+  user: core
+  <source>
+    *: "{1} x {2}, {3}-bit colour"
+  </source>
+  <dest>
+    *: "{1} x {2}, cor de {3} bits"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SCREEN_COLOURS
+  desc: the screen of a player with few colours: {1} and {2} pixels, {3} colours
+  user: core
+  <source>
+    *: "{1} x {2}, {3} colours"
+  </source>
+  <dest>
+    *: "{1} x {2}, {3} cores"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHANGED_ONE
+  desc: value of Settings: how many are not as delivered
+  user: core
+  <source>
+    *: "%d changed"
+  </source>
+  <dest>
+    *: "%d alterada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHANGED_TWO
+  desc: value of Settings: how many are not as delivered
+  user: core
+  <source>
+    *: "%d changed"
+  </source>
+  <dest>
+    *: "%d alteradas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHANGED_FEW
+  desc: value of Settings: how many are not as delivered
+  user: core
+  <source>
+    *: "%d changed"
+  </source>
+  <dest>
+    *: "%d alteradas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHANGED_MANY
+  desc: value of Settings: how many are not as delivered
+  user: core
+  <source>
+    *: "%d changed"
+  </source>
+  <dest>
+    *: "%d alteradas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHANGED_OTHER
+  desc: value of Settings: how many are not as delivered
+  user: core
+  <source>
+    *: "%d changed"
+  </source>
+  <dest>
+    *: "%d alteradas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MUSIC
+  desc: a kind of file, and a short title of the screen about music. Short.
+  user: core
+  <source>
+    *: "Music"
+  </source>
+  <dest>
+    *: "Música"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PICTURES
+  desc: a kind of file
+  user: core
+  <source>
+    *: "Pictures"
+  </source>
+  <dest>
+    *: "Imagens"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_THEMES
+  desc: a kind of file: looks of Rockbox
+  user: core
+  <source>
+    *: "Themes"
+  </source>
+  <dest>
+    *: "Temas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FONTS
+  desc: a kind of file
+  user: core
+  <source>
+    *: "Fonts"
+  </source>
+  <dest>
+    *: "Fontes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ROCKBOX
+  desc: a kind of file: Rockbox's own
+  user: core
+  <source>
+    *: "Rockbox"
+  </source>
+  <dest>
+    *: "~Rockbox"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OTHER
+  desc: a kind of file: all else
+  user: core
+  <source>
+    *: "Other"
+  </source>
+  <dest>
+    *: "Outros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OTHER_MUSIC
+  desc: music in other formats
+  user: core
+  <source>
+    *: "Other music"
+  </source>
+  <dest>
+    *: "Outra música"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FILES
+  desc: row of counts
+  user: core
+  <source>
+    *: "Files"
+  </source>
+  <dest>
+    *: "Ficheiros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FOLDERS
+  desc: row of counts
+  user: core
+  <source>
+    *: "Folders"
+  </source>
+  <dest>
+    *: "Pastas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MUSIC_FILES
+  desc: row of counts
+  user: core
+  <source>
+    *: "Music files"
+  </source>
+  <dest>
+    *: "Ficheiros de música"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_VIDEOS
+  desc: row of counts
+  user: core
+  <source>
+    *: "Videos"
+  </source>
+  <dest>
+    *: "Vídeos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MOST_IN_FOLDER
+  desc: row of counts: the largest number of files in a folder
+  user: core
+  <source>
+    *: "Most in one folder"
+  </source>
+  <dest>
+    *: "Máximo numa pasta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNREADABLE
+  desc: row of counts: folders that could not be read
+  user: core
+  <source>
+    *: "Could not be read"
+  </source>
+  <dest>
+    *: "Não puderam ser lidas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_BATTERY_TEST
+  desc: title: the last test of how long the battery lasts
+  user: core
+  <source>
+    *: "Battery test"
+  </source>
+  <dest>
+    *: "Teste de bateria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TEST_REACHED
+  desc: result of a test: {1} is the battery level at its end, {2} the time it took. One line.
+  user: core
+  <source>
+    *: "To {1} in {2}"
+  </source>
+  <dest>
+    *: "Até {1} em {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FULL_CHARGE
+  desc: under it: how long a full battery would last, %d hours. One line.
+  user: core
+  <source>
+    *: "A full charge: about %d h"
+  </source>
+  <dest>
+    *: "Carga cheia: uns %d h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_START
+  desc: under the left end of a graph. Very short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "Início"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_TO_SHOW
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Nothing to show"
+  </source>
+  <dest>
+    *: "Nada a mostrar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_TEST_IN_LOG
+  desc: under it: why
+  user: core
+  <source>
+    *: "The log has no test in it, or only the start of one."
+  </source>
+  <dest>
+    *: "O registo não tem teste, ou só o início de um."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_MINUTES_ONE
+  desc: under a large number while a test log is read
+  user: core
+  <source>
+    *: "minutes"
+  </source>
+  <dest>
+    *: "minutos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_MINUTES_TWO
+  desc: under a large number while a test log is read
+  user: core
+  <source>
+    *: "minutes"
+  </source>
+  <dest>
+    *: "minutos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_MINUTES_FEW
+  desc: under a large number while a test log is read
+  user: core
+  <source>
+    *: "minutes"
+  </source>
+  <dest>
+    *: "minutos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_MINUTES_MANY
+  desc: under a large number while a test log is read
+  user: core
+  <source>
+    *: "minutes"
+  </source>
+  <dest>
+    *: "minutos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_MINUTES_OTHER
+  desc: under a large number while a test log is read
+  user: core
+  <source>
+    *: "minutes"
+  </source>
+  <dest>
+    *: "minutos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_IN_USE_FOR
+  desc: label: time since the last charge. Short.
+  user: core
+  <source>
+    *: "In use for"
+  </source>
+  <dest>
+    *: "Em uso há"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LONGEST
+  desc: label: the longest time on one charge. Short.
+  user: core
+  <source>
+    *: "Longest"
+  </source>
+  <dest>
+    *: "Recorde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOW
+  desc: under the right end of a graph. Very short.
+  user: core
+  <source>
+    *: "Now"
+  </source>
+  <dest>
+    *: "Agora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_GRAPH_LATER
+  desc: instead of the graph
+  user: core
+  <source>
+    *: "The graph starts when the player has been on for a few minutes."
+  </source>
+  <dest>
+    *: "O gráfico começa quando o leitor está ligado há alguns minutos."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MINUTES_AGO
+  desc: under the left end of a graph: %d minutes ago. Short.
+  user: core
+  <source>
+    *: "%d min ago"
+  </source>
+  <dest>
+    *: "há %d min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TEST
+  desc: button and bottom row: show the last battery test. One line.
+  user: core
+  <source>
+    *: "Last battery test"
+  </source>
+  <dest>
+    *: "Último teste de bateria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TEST_SHORT
+  desc: PLAYERINFO_LAST_TEST where that is too wide. Very short.
+  user: core
+  <source>
+    *: "Last test"
+  </source>
+  <dest>
+    *: "Último teste"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNTING
+  desc: title while something is counted
+  user: core
+  <source>
+    *: "Counting"
+  </source>
+  <dest>
+    *: "A contar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_READ
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "The card can't be read"
+  </source>
+  <dest>
+    *: "Cartão ilegível"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FILES_ONE
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "ficheiros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FILES_TWO
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "ficheiros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FILES_FEW
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "ficheiros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FILES_MANY
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "ficheiros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FILES_OTHER
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "ficheiros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FORMATS
+  desc: title, short form of BY_FORMAT
+  user: core
+  <source>
+    *: "Formats"
+  </source>
+  <dest>
+    *: "Formatos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_BY_FORMAT
+  desc: row and title: how much music of each file format. One line.
+  user: core
+  <source>
+    *: "Music by format"
+  </source>
+  <dest>
+    *: "Música por formato"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_MUSIC
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No music"
+  </source>
+  <dest>
+    *: "Sem música"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COPY_MUSIC
+  desc: under it
+  user: core
+  <source>
+    *: "Copy some to the card, then count again."
+  </source>
+  <dest>
+    *: "Copie alguma para o cartão e conte de novo."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNTS
+  desc: row and title: numbers of files, folders and so on
+  user: core
+  <source>
+    *: "Counts"
+  </source>
+  <dest>
+    *: "Contagens"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LARGEST
+  desc: row and title: the folders that take most room. One line.
+  user: core
+  <source>
+    *: "Largest folders"
+  </source>
+  <dest>
+    *: "Maiores pastas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNT_AGAIN
+  desc: row and bottom row. One line.
+  user: core
+  <source>
+    *: "Count again"
+  </source>
+  <dest>
+    *: "Contar de novo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNT_FILES
+  desc: button. One line.
+  user: core
+  <source>
+    *: "Count the files"
+  </source>
+  <dest>
+    *: "Contar os ficheiros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_COUNTED
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Not counted yet"
+  </source>
+  <dest>
+    *: "Ainda não contado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SEE_CARD
+  desc: under it
+  user: core
+  <source>
+    *: "See what fills the card."
+  </source>
+  <dest>
+    *: "Veja o que ocupa o cartão."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FILE_COUNT_ONE
+  desc: a number of files, alone or after a size
+  user: core
+  <source>
+    *: "%d file"
+  </source>
+  <dest>
+    *: "%d ficheiro"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FILE_COUNT_TWO
+  desc: a number of files, alone or after a size
+  user: core
+  <source>
+    *: "%d files"
+  </source>
+  <dest>
+    *: "%d ficheiros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FILE_COUNT_FEW
+  desc: a number of files, alone or after a size
+  user: core
+  <source>
+    *: "%d files"
+  </source>
+  <dest>
+    *: "%d ficheiros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FILE_COUNT_MANY
+  desc: a number of files, alone or after a size
+  user: core
+  <source>
+    *: "%d files"
+  </source>
+  <dest>
+    *: "%d ficheiros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FILE_COUNT_OTHER
+  desc: a number of files, alone or after a size
+  user: core
+  <source>
+    *: "%d files"
+  </source>
+  <dest>
+    *: "%d ficheiros"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TOO_DEEP
+  desc: short message: folders inside folders, no further. One line.
+  user: core
+  <source>
+    *: "This is as far as it goes"
+  </source>
+  <dest>
+    *: "Não vai mais fundo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_GONE
+  desc: short message: the folder was removed. One line.
+  user: core
+  <source>
+    *: "It isn't there any more"
+  </source>
+  <dest>
+    *: "Já não está lá"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOSE_FILES
+  desc: row: files directly in this folder. One line.
+  user: core
+  <source>
+    *: "Files in no folder"
+  </source>
+  <dest>
+    *: "Ficheiros fora de pastas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_EMPTY
+  desc: title of an empty folder. One line.
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "Vazia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_A_FOLDER
+  desc: short message: that row cannot be opened. One line.
+  user: core
+  <source>
+    *: "Files, not a folder"
+  </source>
+  <dest>
+    *: "São ficheiros, não pasta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_TRACKS_ONE
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "tracks"
+  </source>
+  <dest>
+    *: "faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_TRACKS_TWO
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "tracks"
+  </source>
+  <dest>
+    *: "faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_TRACKS_FEW
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "tracks"
+  </source>
+  <dest>
+    *: "faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_TRACKS_MANY
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "tracks"
+  </source>
+  <dest>
+    *: "faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_TRACKS_OTHER
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "tracks"
+  </source>
+  <dest>
+    *: "faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DATABASE_MUSIC
+  desc: label: the length of all music together
+  user: core
+  <source>
+    *: "Music in the database"
+  </source>
+  <dest>
+    *: "Música na base de dados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYED_FOR
+  desc: label: time listened
+  user: core
+  <source>
+    *: "Played for"
+  </source>
+  <dest>
+    *: "Tempo ouvido"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYED
+  desc: label over PLAYS_OF_TRACKS
+  user: core
+  <source>
+    *: "Played"
+  </source>
+  <dest>
+    *: "Reproduções"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_OF_TRACKS_ONE
+  desc: {1} is how often songs were played, {2} how many different tracks
+  user: core
+  <source>
+    *: "{1} times, {2} of the tracks"
+  </source>
+  <dest>
+    *: "{1} vezes, {2} das faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_OF_TRACKS_TWO
+  desc: {1} is how often songs were played, {2} how many different tracks
+  user: core
+  <source>
+    *: "{1} times, {2} of the tracks"
+  </source>
+  <dest>
+    *: "{1} vezes, {2} das faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_OF_TRACKS_FEW
+  desc: {1} is how often songs were played, {2} how many different tracks
+  user: core
+  <source>
+    *: "{1} times, {2} of the tracks"
+  </source>
+  <dest>
+    *: "{1} vezes, {2} das faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_OF_TRACKS_MANY
+  desc: {1} is how often songs were played, {2} how many different tracks
+  user: core
+  <source>
+    *: "{1} times, {2} of the tracks"
+  </source>
+  <dest>
+    *: "{1} vezes, {2} das faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_OF_TRACKS_OTHER
+  desc: {1} is how often songs were played, {2} how many different tracks
+  user: core
+  <source>
+    *: "{1} times, {2} of the tracks"
+  </source>
+  <dest>
+    *: "{1} vezes, {2} das faixas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_DATABASE
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No database"
+  </source>
+  <dest>
+    *: "Sem base de dados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_DATABASE_HERE
+  desc: under it
+  user: core
+  <source>
+    *: "Rockbox on this player has no music database."
+  </source>
+  <dest>
+    *: "O Rockbox deste leitor não tem base de dados de música."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DATABASE_NOT_BUILT
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "The database isn't built yet"
+  </source>
+  <dest>
+    *: "Base de dados por criar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_DATABASE_YET
+  desc: PLAYERINFO_DATABASE_NOT_BUILT for large fonts, a few words
+  user: core
+  <source>
+    *: "No database yet"
+  </source>
+  <dest>
+    *: "Ainda sem base de dados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_BUILD_DATABASE
+  desc: under it; the names are Rockbox's menu entries, as in its language files
+  user: core
+  <source>
+    *: "Open Database in the main menu, or Settings, General Settings, Database, Initialize Now."
+  </source>
+  <dest>
+    *: "Abra Base de Dados no menu principal, ou Opções, Opções Gerais, Base de Dados, Inicializar Agora."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OPEN_DATABASE
+  desc: PLAYERINFO_BUILD_DATABASE for large fonts, a few words
+  user: core
+  <source>
+    *: "Open Database in the main menu"
+  </source>
+  <dest>
+    *: "Abra Base de Dados no menu principal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STAYS_AT_ZERO
+  desc: under Not counted yet
+  user: core
+  <source>
+    *: "If it stays at 0, the database is empty: update it."
+  </source>
+  <dest>
+    *: "Se ficar em 0, a base de dados está vazia: atualize-a."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_NOT_COUNTED
+  desc: one line over a list: play counting is off. One line.
+  user: core
+  <source>
+    *: "Plays aren't counted"
+  </source>
+  <dest>
+    *: "Sem contar reproduções"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_SEE_HELP
+  desc: the same on a wider screen; Help is the menu entry
+  user: core
+  <source>
+    *: "Plays aren't counted, see Help"
+  </source>
+  <dest>
+    *: "Sem contagem, ver Ajuda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_SEE_HELP_SHORT
+  desc: the same, shorter. One line.
+  user: core
+  <source>
+    *: "Plays: see Help"
+  </source>
+  <dest>
+    *: "Contagem: ver Ajuda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_DELETED_ONE
+  desc: under a large number while files are deleted
+  user: core
+  <source>
+    *: "deleted"
+  </source>
+  <dest>
+    *: "eliminado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_DELETED_TWO
+  desc: under a large number while files are deleted
+  user: core
+  <source>
+    *: "deleted"
+  </source>
+  <dest>
+    *: "eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_DELETED_FEW
+  desc: under a large number while files are deleted
+  user: core
+  <source>
+    *: "deleted"
+  </source>
+  <dest>
+    *: "eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_DELETED_MANY
+  desc: under a large number while files are deleted
+  user: core
+  <source>
+    *: "deleted"
+  </source>
+  <dest>
+    *: "eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_DELETED_OTHER
+  desc: under a large number while files are deleted
+  user: core
+  <source>
+    *: "deleted"
+  </source>
+  <dest>
+    *: "eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETING
+  desc: title while files are deleted
+  user: core
+  <source>
+    *: "Deleting"
+  </source>
+  <dest>
+    *: "A eliminar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_CHOSEN
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Nothing is chosen"
+  </source>
+  <dest>
+    *: "Nada escolhido"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETE_ASK_ONE
+  desc: question: {1} files, {2} their size
+  user: core
+  <source>
+    *: "Delete {1} file, {2}?"
+  </source>
+  <dest>
+    *: "Eliminar {1} ficheiro, {2}?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETE_ASK_TWO
+  desc: question: {1} files, {2} their size
+  user: core
+  <source>
+    *: "Delete {1} files, {2}?"
+  </source>
+  <dest>
+    *: "Eliminar {1} ficheiros, {2}?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETE_ASK_FEW
+  desc: question: {1} files, {2} their size
+  user: core
+  <source>
+    *: "Delete {1} files, {2}?"
+  </source>
+  <dest>
+    *: "Eliminar {1} ficheiros, {2}?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETE_ASK_MANY
+  desc: question: {1} files, {2} their size
+  user: core
+  <source>
+    *: "Delete {1} files, {2}?"
+  </source>
+  <dest>
+    *: "Eliminar {1} ficheiros, {2}?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETE_ASK_OTHER
+  desc: question: {1} files, {2} their size
+  user: core
+  <source>
+    *: "Delete {1} files, {2}?"
+  </source>
+  <dest>
+    *: "Eliminar {1} ficheiros, {2}?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STOPPED_DELETED_ONE
+  desc: title after deleting was stopped
+  user: core
+  <source>
+    *: "Stopped: %d file deleted"
+  </source>
+  <dest>
+    *: "Parado: %d eliminado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STOPPED_DELETED_TWO
+  desc: title after deleting was stopped
+  user: core
+  <source>
+    *: "Stopped: %d files deleted"
+  </source>
+  <dest>
+    *: "Parado: %d eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STOPPED_DELETED_FEW
+  desc: title after deleting was stopped
+  user: core
+  <source>
+    *: "Stopped: %d files deleted"
+  </source>
+  <dest>
+    *: "Parado: %d eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STOPPED_DELETED_MANY
+  desc: title after deleting was stopped
+  user: core
+  <source>
+    *: "Stopped: %d files deleted"
+  </source>
+  <dest>
+    *: "Parado: %d eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STOPPED_DELETED_OTHER
+  desc: title after deleting was stopped
+  user: core
+  <source>
+    *: "Stopped: %d files deleted"
+  </source>
+  <dest>
+    *: "Parado: %d eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_ONE
+  desc: title after deleting
+  user: core
+  <source>
+    *: "%d file deleted"
+  </source>
+  <dest>
+    *: "%d ficheiro eliminado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_TWO
+  desc: title after deleting
+  user: core
+  <source>
+    *: "%d files deleted"
+  </source>
+  <dest>
+    *: "%d ficheiros eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_FEW
+  desc: title after deleting
+  user: core
+  <source>
+    *: "%d files deleted"
+  </source>
+  <dest>
+    *: "%d ficheiros eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_MANY
+  desc: title after deleting
+  user: core
+  <source>
+    *: "%d files deleted"
+  </source>
+  <dest>
+    *: "%d ficheiros eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_OTHER
+  desc: title after deleting
+  user: core
+  <source>
+    *: "%d files deleted"
+  </source>
+  <dest>
+    *: "%d ficheiros eliminados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_DELETED_ONE
+  desc: under that title: some things stayed
+  user: core
+  <source>
+    *: "%d thing could not be deleted. Try it on a computer."
+  </source>
+  <dest>
+    *: "%d coisa não se eliminou. Tente num computador."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_DELETED_TWO
+  desc: under that title: some things stayed
+  user: core
+  <source>
+    *: "%d things could not be deleted. Try it on a computer."
+  </source>
+  <dest>
+    *: "%d coisas não se eliminaram. Tente num computador."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_DELETED_FEW
+  desc: under that title: some things stayed
+  user: core
+  <source>
+    *: "%d things could not be deleted. Try it on a computer."
+  </source>
+  <dest>
+    *: "%d coisas não se eliminaram. Tente num computador."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_DELETED_MANY
+  desc: under that title: some things stayed
+  user: core
+  <source>
+    *: "%d things could not be deleted. Try it on a computer."
+  </source>
+  <dest>
+    *: "%d coisas não se eliminaram. Tente num computador."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_DELETED_OTHER
+  desc: under that title: some things stayed
+  user: core
+  <source>
+    *: "%d things could not be deleted. Try it on a computer."
+  </source>
+  <dest>
+    *: "%d coisas não se eliminaram. Tente num computador."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MORE_ROOM
+  desc: under that title; %s is a size: 3.7 MB
+  user: core
+  <source>
+    *: "%s more room."
+  </source>
+  <dest>
+    *: "Mais %s livres."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETE_SIZE
+  desc: button: delete what is chosen; %s is its size. One line.
+  user: core
+  <source>
+    *: "Delete %s"
+  </source>
+  <dest>
+    *: "Eliminar %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOSEN
+  desc: over the list of junk: {1} of {2} chosen. One line.
+  user: core
+  <source>
+    *: "{1} of {2} chosen"
+  </source>
+  <dest>
+    *: "{1} de {2} escolhidos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOSEN_MORE
+  desc: the same when the list is not complete. One line.
+  user: core
+  <source>
+    *: "{1} of {2} chosen; there is more"
+  </source>
+  <dest>
+    *: "{1} de {2} escolhidos; há mais"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOSEN_STOPPED
+  desc: the same when the search was stopped. One line.
+  user: core
+  <source>
+    *: "{1} of {2} chosen; stopped early"
+  </source>
+  <dest>
+    *: "{1}/{2} escolhidos; parou cedo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FOUND
+  desc: title: the junk that was found
+  user: core
+  <source>
+    *: "Found"
+  </source>
+  <dest>
+    *: "Encontrado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOOSE
+  desc: bottom row: choose. Very short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Escolher"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_FOUND
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Nothing found yet"
+  </source>
+  <dest>
+    *: "Nada encontrado ainda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STOPPED_EARLY
+  desc: under it
+  user: core
+  <source>
+    *: "It was stopped before the end."
+  </source>
+  <dest>
+    *: "Foi parada antes do fim."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_JUNK
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No junk"
+  </source>
+  <dest>
+    *: "Sem lixo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_TO_TIDY
+  desc: under it
+  user: core
+  <source>
+    *: "There is nothing to tidy up."
+  </source>
+  <dest>
+    *: "Não há nada a limpar."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FOUND_ONE
+  desc: under a large number while junk is looked for
+  user: core
+  <source>
+    *: "found"
+  </source>
+  <dest>
+    *: "achado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FOUND_TWO
+  desc: under a large number while junk is looked for
+  user: core
+  <source>
+    *: "found"
+  </source>
+  <dest>
+    *: "achados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FOUND_FEW
+  desc: under a large number while junk is looked for
+  user: core
+  <source>
+    *: "found"
+  </source>
+  <dest>
+    *: "achados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FOUND_MANY
+  desc: under a large number while junk is looked for
+  user: core
+  <source>
+    *: "found"
+  </source>
+  <dest>
+    *: "achados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FOUND_OTHER
+  desc: under a large number while junk is looked for
+  user: core
+  <source>
+    *: "found"
+  </source>
+  <dest>
+    *: "achados"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOKING
+  desc: title while junk is looked for
+  user: core
+  <source>
+    *: "Looking"
+  </source>
+  <dest>
+    *: "A procurar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_MEMORY
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Memória insuficiente"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_KINDS_OF_JUNK
+  desc: title, short form of WHAT_TO_LOOK_FOR
+  user: core
+  <source>
+    *: "Kinds of junk"
+  </source>
+  <dest>
+    *: "Tipos de lixo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_WHAT_TO_LOOK_FOR
+  desc: title of the choice of kinds of junk
+  user: core
+  <source>
+    *: "What to look for"
+  </source>
+  <dest>
+    *: "O que procurar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ON_OR_OFF
+  desc: bottom row: switch this on or off. One line.
+  user: core
+  <source>
+    *: "On or off"
+  </source>
+  <dest>
+    *: "Ligar/desligar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ASKS_FIRST
+  desc: under a title, short form of SEE_FIRST
+  user: core
+  <source>
+    *: "It asks before it deletes."
+  </source>
+  <dest>
+    *: "Pergunta antes de eliminar."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LEFT_BEHIND
+  desc: title: what Tidy up is about
+  user: core
+  <source>
+    *: "Files computers leave behind"
+  </source>
+  <dest>
+    *: "Restos de computadores"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SEE_FIRST
+  desc: under it
+  user: core
+  <source>
+    *: "You see what was found before anything is deleted."
+  </source>
+  <dest>
+    *: "Vê o que foi achado antes de eliminar."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TIME_ON
+  desc: title; %s is a date or a time. One line.
+  user: core
+  <source>
+    *: "Last time: %s"
+  </source>
+  <dest>
+    *: "Última vez: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TIME
+  desc: the same when the date is not known. One line.
+  user: core
+  <source>
+    *: "Last time"
+  </source>
+  <dest>
+    *: "Última vez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_SIZE_ONE
+  desc: under it: {1} files, {2} their size
+  user: core
+  <source>
+    *: "{1} file deleted, {2}"
+  </source>
+  <dest>
+    *: "{1} ficheiro eliminado, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_SIZE_TWO
+  desc: under it: {1} files, {2} their size
+  user: core
+  <source>
+    *: "{1} files deleted, {2}"
+  </source>
+  <dest>
+    *: "{1} ficheiros eliminados, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_SIZE_FEW
+  desc: under it: {1} files, {2} their size
+  user: core
+  <source>
+    *: "{1} files deleted, {2}"
+  </source>
+  <dest>
+    *: "{1} ficheiros eliminados, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_SIZE_MANY
+  desc: under it: {1} files, {2} their size
+  user: core
+  <source>
+    *: "{1} files deleted, {2}"
+  </source>
+  <dest>
+    *: "{1} ficheiros eliminados, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_SIZE_OTHER
+  desc: under it: {1} files, {2} their size
+  user: core
+  <source>
+    *: "{1} files deleted, {2}"
+  </source>
+  <dest>
+    *: "{1} ficheiros eliminados, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HOLD_MENU
+  desc: bottom row, alone in it: holding Select opens the menu. One line.
+  user: core
+  <source>
+    *: "Hold: menu"
+  </source>
+  <dest>
+    *: "Manter: menu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOK
+  desc: bottom row: look for junk. Very short.
+  user: core
+  <source>
+    *: "Look"
+  </source>
+  <dest>
+    *: "Procurar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LIST_MISSING
+  desc: title of an empty screen
+  user: core
+  <source>
+    *: "The list of junk is missing"
+  </source>
+  <dest>
+    *: "Falta a lista de lixo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COPY_LIST
+  desc: under it; the file and the folder stay
+  user: core
+  <source>
+    *: "Copy disktidy.config to .rockbox/rocks/apps again."
+  </source>
+  <dest>
+    *: "Copie disktidy.config de novo para .rockbox/rocks/apps."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOK_FOR_JUNK
+  desc: button. One line.
+  user: core
+  <source>
+    *: "Look for junk"
+  </source>
+  <dest>
+    *: "Procurar lixo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_KINDS_CHOSEN
+  desc: button: {1} of {2} kinds of junk are chosen. One line.
+  user: core
+  <source>
+    *: "Kinds: {1} of {2}"
+  </source>
+  <dest>
+    *: "Tipos: {1} de {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOOSE_KINDS
+  desc: button. One line.
+  user: core
+  <source>
+    *: "Choose kinds of junk"
+  </source>
+  <dest>
+    *: "Escolher tipos de lixo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -175,7 +175,7 @@ NeAACDecHandle NEAACDECAPI NeAACDecOpen(void)
 
     memset(hDecoder     , 0, sizeof(NeAACDecStruct));
     memset(s_fb_intermed, 0, sizeof(s_fb_intermed));
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
     random_reset();
 #endif
 #ifdef SSR_DEC

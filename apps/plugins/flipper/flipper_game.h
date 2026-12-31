@@ -4,8 +4,24 @@
  * plugin entry point, the start menu and the Furi/GUI services. */
 #ifndef FLIPPER_GAME_H
 #define FLIPPER_GAME_H
+#include "config.h"
 #include <stddef.h>
 #include <stdint.h>
+
+/* Words of a game's help: KEYS for a player with five keys, PAD for the
+ * on-screen pad, whose A is the game's OK and B its Back */
+#ifdef HAVE_ONSCREEN_PAD
+#define FLIPPER_HELP(keys, pad) pad
+#define FLIPPER_WRAP " "    /* see below */
+#else
+#define FLIPPER_HELP(keys, pad) keys
+#define FLIPPER_WRAP ,
+#endif
+/* FLIPPER_WRAP is between two lines of one sentence, broken for a narrow
+ * screen; on the pad's wider one the sentence runs on. */
+/* the pad's own help has its menu key */
+#define FLIPPER_HELP_MENU \
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open this menu (Quit is here).", "")
 
 enum flipper_back {
     FLIPPER_BACK_MENU,      /* Back is never sent by a key hold */

@@ -7,9 +7,9 @@ static const char *const help[] = {
     "Destroy the asteroids and do not get hit.",
     "",
     "LEFT / RIGHT turn the ship.",
-    "SELECT or UP: tap fires, hold thrusts.",
+    FLIPPER_HELP("SELECT or UP: tap fires, hold thrusts.", "A or UP: tap fires, hold thrusts."),
     "DOWN brakes.",
-    "Hold SELECT+UP for half a second to open this menu.",
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open this menu.", ""),
     NULL,
 };
 

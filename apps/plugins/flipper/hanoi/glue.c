@@ -7,9 +7,11 @@ int32_t flipper_game_hanoi_towers(void *p);
 static const char *const help[] = {
     "Move the whole stack of disks to the right-hand peg, one disk at a time, never putting a larger disk on a smaller one.",
     "",
-    "LEFT / RIGHT move the cursor, SELECT picks up and puts down a disk.",
-    "Hold SELECT for half a second: back to the game's menu.",
-    "Hold SELECT+UP for half a second to open the Rockbox menu (Quit is here).",
+    FLIPPER_HELP("LEFT / RIGHT move the cursor, SELECT picks up and puts down a disk.",
+                 "LEFT / RIGHT move the cursor, A picks up and puts down a disk."),
+    FLIPPER_HELP("Hold SELECT for half a second: back to the game's menu.",
+                 "B: back to the game's menu."),
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open the Rockbox menu (Quit is here).", ""),
     NULL,
 };
 
@@ -18,7 +20,6 @@ static const char *const credits[] = {
     "Copyright (c) 2023 Alexander Taran",
     "github.com/AlexTaran/flipperzero",
     "License: MIT.",
-    "Full text: rocks/games/hanoi/LICENSE.txt on the card.",
     NULL,
 };
 

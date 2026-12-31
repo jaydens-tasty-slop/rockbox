@@ -14,6 +14,10 @@ void lark_dac_dma_mode(void);       /* FIFO0 fed by 16-bit DMA */
  * while ON; off, the PLL follows the DAC's rate again */
 void lark_audio_pll_capture(bool on);
 
+/* pcm-lark.c, for capture-lark.c too: stops audio DMA channel CH once its
+ * transfer has ended (the caller has turned its refill off) */
+void lark_audio_dma_stop(int ch);
+
 /* A player with a speaker: pcm-lark.c says when the DAC starts and stops
  * playing (also from its interrupt), and audiohw-lark.c switches the
  * target's amplifier, lark_speaker_amp() */

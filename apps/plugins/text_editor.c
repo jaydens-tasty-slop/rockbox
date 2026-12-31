@@ -21,6 +21,15 @@
 #include "lib/playback_control.h"
 
 
+#ifdef HAVE_PLUGIN_REPAIRS
+#include "lib/ui/ui_files.h"
+#endif
+#ifdef HAVE_MODERN_PLUGINS
+#include "lang.h"
+#include "plugintexts/text_editor.h"
+#include "plugintexts/text_editor_english.h"
+#endif
+
 #if defined(DEBUG) || defined(SIMULATOR)
     #define logf(...) rb->debugf(__VA_ARGS__); rb->debugf("\n")
 #elif defined(ROCKBOX_HAS_LOGF)
@@ -47,6 +56,70 @@ static char eol[3];
 static bool newfile;
 static struct gui_synclist lists;
 
+#ifdef HAVE_TOUCHSCREEN
+#define HOW_TO_BEGIN "Tap here to write"
+#else
+#define HOW_TO_BEGIN "Press Select to write"
+#endif
+
+#ifdef HAVE_MODERN_PLUGINS
+/* The texts in the player's language, from lang/text_editor. They lie at the
+ * end of the plugin buffer; the text that is edited has the rest. */
+#define TEXT(id, english) ui_tr(id)
+#define ENTRY(id, english) id
+#define TEXT_MENU(name, title, ...) \
+    static const ui_text_id name[] = { title, __VA_ARGS__ }
+#define run_menu(name) run_text_menu(name, ARRAYLEN(name))
+
+/* The title, then the entries */
+static int run_text_menu(const ui_text_id *ids, int texts)
+{
+    enum { MOST_ENTRIES = 8 };
+    const int count = texts - 1;
+    const char *entries[MOST_ENTRIES];
+    const struct menu_callback_with_desc title = {
+        NULL, (unsigned char *)ui_tr(ids[0]), Icon_NOICON
+    };
+    const struct menu_item_ex menu = {
+        MT_RETURN_ID | MENU_HAS_DESC | MENU_ITEM_COUNT(count),
+        { .strings = entries }, { .callback_and_desc = &title }
+    };
+
+    ui_tr_all(entries, ids + 1, count);
+    return rb->do_menu(&menu, NULL, NULL, false);
+}
+
+static void *get_buffer(size_t *size)
+{
+    text_editor_texts.load(&text_editor_texts);
+    return ui_plugin_memory(size);
+}
+
+/* A file that fits only without the translation: rather that in English than
+ * the file not opened */
+static void make_room(size_t needed)
+{
+    size_t size;
+    void *whole_buffer = rb->plugin_get_buffer(&size);
+
+    if (buffer_size > needed || size <= needed)
+        return;
+    ui_texts_use_english(true);
+    buffer = whole_buffer;
+    buffer_size = size;
+}
+#else
+#define TEXT(id, english) english
+#define ENTRY(id, english) english
+#define TEXT_MENU(name, title, ...) \
+    MENUITEM_STRINGLIST(name, title, NULL, __VA_ARGS__)
+#define run_menu(name) rb->do_menu(&name, NULL, NULL, false)
+#define ui_tr(id) rb->str(id)           /* Rockbox's own */
+#define ui_tr_id(id) ID2P(id)
+#define get_buffer(size) rb->plugin_get_buffer(size)
+#define make_room(needed) do { } while (0)
+#endif
+
 #define ACTION_INSERT 0
 #define ACTION_GET    1
 #define ACTION_REMOVE 2
@@ -66,6 +139,14 @@ static char* _do_action(int action, char* str, int line)
 {
     int len, lennew;
     int i=0,c=0;
+#ifdef HAVE_PLUGIN_REPAIRS
+    /* No such line, as in an empty document: upstream's checks below let the
+     * line after the last one through, and move -1 bytes */
+    if (line >= line_count && (action == ACTION_REMOVE
+                               || action == ACTION_UPDATE
+                               || action == ACTION_CONCAT))
+        return NULL;
+#endif
     if (line>=last_action_line)
     {
         i = last_action_line;
@@ -138,6 +219,13 @@ static const char* list_get_name_cb(int selected_item, void* data,
                                     char* buf, size_t buf_len)
 {
     (void)data;
+#ifdef HAVE_PLUGIN_REPAIRS
+    if (!line_count)
+    {
+        rb->strlcpy(buf, TEXT(TEXT_EDITOR_BEGIN, HOW_TO_BEGIN), buf_len);
+        return buf;
+    }
+#endif
     char *b = do_action(ACTION_GET, 0, selected_item);
     /* strlcpy(dst, src, siz) returns strlen(src) */
     if (rb->strlcpy(buf, b, buf_len) >= buf_len)
@@ -163,7 +251,12 @@ static void get_eol_string(char* fn)
 
     while (1)
     {
+#ifdef HAVE_PLUGIN_REPAIRS
+        /* -1 when the card fails: that would go on for ever */
+        if (rb->read(fd,&t,1) != 1 || t == '\n')
+#else
         if (!rb->read(fd,&t,1) || t == '\n')
+#endif
         {
             break;
         }
@@ -180,10 +273,30 @@ static void get_eol_string(char* fn)
     return;
 }
 
+#ifdef HAVE_PLUGIN_REPAIRS
+/* false: the file on the card is as it was, unless the card has a fault */
+static bool save_lines(void)
+{
+    if (!ui_file_recover(filename) || !ui_file_begin(filename))
+        return false;
+    for (int i = 0; i < line_count; i++)
+    {
+        const char *line = do_action(ACTION_GET, 0, i);
+
+        ui_file_write(line, rb->strlen(line));
+        if (i < line_count - 1)     /* No EOL for last item */
+            ui_file_write(eol, rb->strlen(eol));
+    }
+    return ui_file_finish(true) == UI_FILE_SAVED;
+}
+#endif
+
 static bool save_changes(int overwrite)
 {
+#ifndef HAVE_PLUGIN_REPAIRS
     int fd;
     int i;
+#endif
 
     if (newfile || !overwrite)
     {
@@ -194,16 +307,24 @@ static bool save_changes(int overwrite)
         }
     }
 
+#ifdef HAVE_PLUGIN_REPAIRS
+    cpuboost(1);
+    const bool is_saved = save_lines();
+    cpuboost(0);
+    if (!is_saved)
+#else
     fd = rb->open(filename,O_WRONLY|O_CREAT|O_TRUNC, 0666);
     if (fd < 0)
+#endif
     {
         newfile = true;
-        rb->splash(HZ*2, "Changes NOT saved");
+        rb->splash(HZ*2, TEXT(TEXT_EDITOR_NOT_SAVED, "Changes NOT saved"));
         return false;
     }
 
     rb->lcd_clear_display();
 
+#ifndef HAVE_PLUGIN_REPAIRS
     cpuboost(1);
     for (i=0;i<line_count - 1;i++)
     {
@@ -214,6 +335,7 @@ static bool save_changes(int overwrite)
     cpuboost(0);
 
     rb->close(fd);
+#endif
 
     if (newfile || !overwrite)
         /* current directory may have changed */
@@ -223,10 +345,19 @@ static bool save_changes(int overwrite)
     return true;
 }
 
+static int row_count(void)
+{
+#ifdef HAVE_PLUGIN_REPAIRS
+    return MAX(line_count, 1);  /* without a line, one says what to do */
+#else
+    return line_count;
+#endif
+}
+
 static void setup_lists(struct gui_synclist *lists, int sel)
 {
     rb->gui_synclist_init(lists,list_get_name_cb,0, false, 1, NULL);
-    rb->gui_synclist_set_nb_items(lists,line_count);
+    rb->gui_synclist_set_nb_items(lists,row_count());
     rb->gui_synclist_select_item(lists, sel);
     rb->gui_synclist_draw(lists);
 }
@@ -239,14 +370,17 @@ enum {
 static int do_item_menu(int cur_sel)
 {
     int ret = MENU_RET_NO_UPDATE;
-    MENUITEM_STRINGLIST(menu, "Line Options", NULL,
-                        "Find",
-                        "Cut/Delete", "Copy",
-                        "Insert Above", "Insert Below",
-                        "Concat To Above",
-                        "Save", "Playback Control");
+    TEXT_MENU(menu, ENTRY(TEXT_EDITOR_LINE_OPTIONS, "Line Options"),
+              ENTRY(TEXT_EDITOR_FIND, "Find"),
+              ENTRY(TEXT_EDITOR_CUT, "Cut/Delete"),
+              ENTRY(LANG_COPY, "Copy"),
+              ENTRY(TEXT_EDITOR_INSERT_ABOVE, "Insert Above"),
+              ENTRY(TEXT_EDITOR_INSERT_BELOW, "Insert Below"),
+              ENTRY(TEXT_EDITOR_JOIN_ABOVE, "Concat To Above"),
+              ENTRY(LANG_SAVE, "Save"),
+              ENTRY(LANG_PLAYBACK_CONTROL, "Playback Control"));
 
-    switch (rb->do_menu(&menu, NULL, NULL, false))
+    switch (run_menu(menu))
     {
         case 0: /* find*/
         {
@@ -271,7 +405,7 @@ static int do_item_menu(int cur_sel)
                 if (TIME_AFTER(*(rb->current_tick), last_tick + HZ/4))
                 {
                     rb->splash_progress(i, line_count - i,
-                                    "%s (%s)", rb->str(LANG_SEARCH), rb->str(LANG_OFF_ABORT));
+                                    "%s (%s)", ui_tr(LANG_SEARCH), ui_tr(LANG_OFF_ABORT));
                     if (rb->action_userabort(TIMEOUT_NOBLOCK))
                         break;
                     last_tick = *(rb->current_tick);
@@ -285,18 +419,26 @@ static int do_item_menu(int cur_sel)
             }
             cpuboost(0);
             if (i >= line_count)
-                rb->splash(HZ * 2, ID2P(LANG_FAILED));
+                rb->splash(HZ * 2, ui_tr_id(LANG_FAILED));
             else
                 rb->gui_synclist_select_item(&lists, i);
             break;
         }
         case 1: /* cut */
+#ifdef HAVE_PLUGIN_REPAIRS
+            if (!line_count)
+                break;
+#endif
             rb->strlcpy(copy_buffer, do_action(ACTION_GET, 0, cur_sel),
                         MAX_LINE_LEN);
             do_action(ACTION_REMOVE, 0, cur_sel);
             ret = MENU_RET_UPDATE;
         break;
         case 2: /* copy */
+#ifdef HAVE_PLUGIN_REPAIRS
+            if (!line_count)
+                break;
+#endif
             rb->strlcpy(copy_buffer, do_action(ACTION_GET, 0, cur_sel),
                         MAX_LINE_LEN);
             ret = MENU_RET_NO_UPDATE;
@@ -331,7 +473,8 @@ static int do_item_menu(int cur_sel)
             if (!audio_buf)
                 playback_control(NULL);
             else
-                rb->splash(HZ, "Cannot restart playback");
+                rb->splash(HZ, TEXT(LANG_CANNOT_RESTART_PLAYBACK,
+                                    "Cannot restart playback"));
             ret = MENU_RET_NO_UPDATE;
         break;
         default:
@@ -390,7 +533,7 @@ enum plugin_status plugin_start(const void* parameter)
 #if LCD_DEPTH > 1
     rb->lcd_set_backdrop(NULL);
 #endif
-    buffer = rb->plugin_get_buffer(&buffer_size);
+    buffer = get_buffer(&buffer_size);
 
 
     cpuboost(1);
@@ -401,11 +544,21 @@ enum plugin_status plugin_start(const void* parameter)
         char *c = NULL;
 #endif
         rb->strlcpy(filename, (char*)parameter, MAX_PATH);
+#ifdef HAVE_PLUGIN_REPAIRS
+        /* a save that was cut off is completed or forgotten first */
+        if (ui_file_try_recover(filename) == UI_FILE_INCOMPLETE)
+        {
+            rb->splash(HZ*4, TEXT(TEXT_EDITOR_CARD_FAULT,
+                                  "Card fault: check it on a computer"));
+            return PLUGIN_ERROR;
+        }
+#endif
         get_eol_string(filename);
         fd = rb->open(filename,O_RDONLY);
         if (fd<0)
         {
-            rb->splashf(HZ*2, "Couldnt open file: %s", filename);
+            rb->splashf(HZ*2, TEXT(TEXT_EDITOR_CANT_OPEN,
+                                   "Couldnt open file: %s"), filename);
             return PLUGIN_ERROR;
         }
 #ifdef HAVE_LCD_COLOR
@@ -413,22 +566,39 @@ enum plugin_status plugin_start(const void* parameter)
         if (c && !rb->strcmp(c, ".colours"))
             edit_colors_file = true;
 #endif
+        make_room((size_t)rb->ffilesize(fd) + 0x400);
         if (buffer_size <= (size_t)rb->ffilesize(fd) + 0x400)
         {
             buffer = rb->plugin_get_audio_buffer(&buffer_size);
             audio_buf = true;
         }
         /* read in the file */
+#ifdef HAVE_PLUGIN_REPAIRS
+        int length;
+        while ((length = rb->read_line(fd,temp_line,MAX_LINE_LEN)) > 0)
+#else
         while (rb->read_line(fd,temp_line,MAX_LINE_LEN) > 0)
+#endif
         {
             if (!do_action(ACTION_INSERT,temp_line,line_count))
             {
-                rb->splashf(HZ*2,"Error reading file: %s",(char*)parameter);
+                rb->splashf(HZ*2, TEXT(TEXT_EDITOR_CANT_READ,
+                                       "Error reading file: %s"),
+                            (char*)parameter);
                 rb->close(fd);
                 return PLUGIN_ERROR;
             }
         }
         rb->close(fd);
+#ifdef HAVE_PLUGIN_REPAIRS
+        if (length < 0)         /* a save would lose the rest */
+        {
+            rb->splashf(HZ*2, TEXT(TEXT_EDITOR_CANT_READ,
+                                   "Error reading file: %s"),
+                        (char*)parameter);
+            return PLUGIN_ERROR;
+        }
+#endif
         newfile = false;
     }
     else
@@ -441,16 +611,43 @@ enum plugin_status plugin_start(const void* parameter)
 
     cpuboost(0);
 
+#ifdef HAVE_TOUCH_GESTURES
+    /* the theme's header: Back, the line's menu, and the swipe for Home */
+    rb->viewportmanager_theme_enable(SCREEN_MAIN, true, NULL);
+#endif
     /* now dump it in the list */
     setup_lists(&lists,0);
+#ifdef HAVE_PLUGIN_REPAIRS
+    rb->gui_synclist_set_title(&lists, newfile ?
+                               TEXT(TEXT_EDITOR_NAME, "Text Editor") :
+                               rb->strrchr(filename, '/') + 1, NOICON);
+#endif
     rb->lcd_update();
+#ifdef HAVE_TOUCH_FLING
+    /* taps on the lines, not the button grid */
+    rb->touchscreen_set_mode(rb->global_settings->touch_mode);
+#endif
+#ifdef HAVE_PLUGIN_REPAIRS
+    bool begins = newfile;
+#endif
     while (!exit)
     {
         rb->gui_synclist_draw(&lists);
         cur_sel = rb->gui_synclist_get_sel_pos(&lists);
+#ifdef HAVE_PLUGIN_REPAIRS
+        if (begins)
+        {
+            begins = false;
+            button = ACTION_STD_OK;     /* the keyboard */
+        }
+        else
+#endif
         button = rb->get_action(CONTEXT_LIST,TIMEOUT_BLOCK);
         if (rb->gui_synclist_do_button(&lists, &button))
             continue;
+#ifdef HAVE_TOUCH_FLING
+        cur_sel = rb->gui_synclist_get_sel_pos(&lists); /* a quick tap's own row */
+#endif
         switch (button)
         {
             case ACTION_STD_OK:
@@ -466,8 +663,9 @@ enum plugin_status plugin_start(const void* parameter)
                     int color, old_color;
                     bool temp_changed = false;
 
-                    MENUITEM_STRINGLIST(menu, "Edit What?", NULL,
-                                        "Extension", "Colour");
+                    TEXT_MENU(menu, ENTRY(TEXT_EDITOR_EDIT_WHAT, "Edit What?"),
+                              ENTRY(TEXT_EDITOR_EXTENSION, "Extension"),
+                              ENTRY(TEXT_EDITOR_COLOUR, "Colour"));
 
                     rb->settings_parseline(temp_line, &name, &value);
                     rb->strlcpy(extension, name, sizeof(extension));
@@ -476,7 +674,7 @@ enum plugin_status plugin_start(const void* parameter)
                     else
                         color = 0;
 
-                    switch (rb->do_menu(&menu, NULL, NULL, false))
+                    switch (run_menu(menu))
                     {
                         case 0:
                             temp_changed = !rb->kbd_input(extension, sizeof(extension), NULL);
@@ -513,7 +711,8 @@ enum plugin_status plugin_start(const void* parameter)
             case ACTION_STD_CONTEXT:
 /* These targets have unintuitive STD_MENU keymaps, so we use context keymap instead;
    We don't need the "delete line" action, since this can be done via the menu. */
-#if (CONFIG_KEYPAD != SAMSUNG_YH92X_PAD) && (CONFIG_KEYPAD != SAMSUNG_YH820_PAD)
+#if (CONFIG_KEYPAD != SAMSUNG_YH92X_PAD) && (CONFIG_KEYPAD != SAMSUNG_YH820_PAD) && \
+    !defined(HAVE_TOUCH_GESTURES) /* STD_MENU is Home there */
                 if (!line_count) break;
                 rb->strlcpy(copy_buffer, do_action(ACTION_GET, 0, cur_sel),
                             MAX_LINE_LEN);
@@ -539,16 +738,22 @@ enum plugin_status plugin_start(const void* parameter)
                 }
             }
             break;
+#ifdef HAVE_TOUCH_GESTURES
+            case ACTION_STD_MENU:
+#endif
             case ACTION_STD_CANCEL:
                 if (changed)
                 {
                     rb->gui_synclist_scroll_stop(&lists);
-                    MENUITEM_STRINGLIST(menu, "Text Editor", NULL,
-                                        "Return",
-                                        "Playback Control", "Save Changes",
-                                        "Save As...", "Save and Exit",
-                                        "Ignore Changes and Exit");
-                    switch (rb->do_menu(&menu, NULL, NULL, false))
+                    TEXT_MENU(menu, ENTRY(TEXT_EDITOR_NAME, "Text Editor"),
+                              ENTRY(TEXT_EDITOR_RETURN, "Return"),
+                              ENTRY(LANG_PLAYBACK_CONTROL, "Playback Control"),
+                              ENTRY(TEXT_EDITOR_SAVE_CHANGES, "Save Changes"),
+                              ENTRY(TEXT_EDITOR_SAVE_AS, "Save As..."),
+                              ENTRY(LANG_SAVE_EXIT, "Save and Exit"),
+                              ENTRY(TEXT_EDITOR_IGNORE,
+                                    "Ignore Changes and Exit"));
+                    switch (run_menu(menu))
                     {
                         case 0:
                         break;
@@ -556,7 +761,8 @@ enum plugin_status plugin_start(const void* parameter)
                             if (!audio_buf)
                                 playback_control(NULL);
                             else
-                                rb->splash(HZ, "Cannot restart playback");
+                                rb->splash(HZ, TEXT(LANG_CANNOT_RESTART_PLAYBACK,
+                                                    "Cannot restart playback"));
                         break;
                         case 2: //save to disk
                             if(save_changes(1))
@@ -578,9 +784,14 @@ enum plugin_status plugin_start(const void* parameter)
                 else exit=1;
             break;
         }
-        rb->gui_synclist_set_nb_items(&lists,line_count);
+        rb->gui_synclist_set_nb_items(&lists,row_count());
         if(line_count > 0 && line_count <= cur_sel)
             rb->gui_synclist_select_item(&lists,line_count-1);
     }
+#ifdef HAVE_TOUCH_GESTURES
+    rb->viewportmanager_theme_undo(SCREEN_MAIN, false);
+    if (button == ACTION_STD_MENU)
+        return PLUGIN_GOTO_ROOT;
+#endif
     return PLUGIN_OK;
 }

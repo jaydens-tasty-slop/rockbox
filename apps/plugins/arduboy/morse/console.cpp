@@ -347,7 +347,7 @@ static void lineFeed(void)
 {
     consoleX = 0;
     if (consoleY == CONSOLE_H - 1) {
-        memcpy(letters[0], letters[1], sizeof(letters[0]) * (CONSOLE_H - 1));
+        memmove(letters[0], letters[1], sizeof(letters[0]) * (CONSOLE_H - 1));
         memset(letters[CONSOLE_H - 1], 0, sizeof(letters[0]));
         isInvalid = true;
     } else {

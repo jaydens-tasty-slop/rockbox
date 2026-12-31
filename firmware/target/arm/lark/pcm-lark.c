@@ -13,6 +13,9 @@
 #include "nvic-arm.h"
 #include "gpio-lark.h"
 #include "dac-lark.h"
+#ifdef LARK_DEV
+#include "devlog.h"
+#endif
 
 #define DMA_CH      LARK_DMA_CH_PCM
 #define DMA_IRQ     LARK_IRQ_DMA(DMA_CH)
@@ -28,10 +31,36 @@ static void dma_start(const void *addr, size_t size)
     LARK_DMA_START(DMA_CH) |= LARK_DMA_GO;
 }
 
+/* Four of the 256-frame transfers both directions use, at 44.1 kHz */
+#define DMA_STOP_MAX_US 25000
+
+/* Clearing start while the channel transferred stopped the TS17's core for
+ * good, about once in 400 changes of rate: that write never ended. Start
+ * clears itself at the end of a transfer, so a stop waits for that and
+ * leaves start alone; only a transfer past DMA_STOP_MAX_US is stopped
+ * running, as before. The done interrupt the last transfer raised while
+ * masked is cleared at the NVIC too, so it isn't taken for the next. */
+void lark_audio_dma_stop(int ch)
+{
+    for (unsigned us = 0; LARK_DMA_START(ch) & LARK_DMA_GO; us += 10) {
+        if (us >= DMA_STOP_MAX_US) {
+            LARK_DMA_START(ch) &= ~LARK_DMA_GO;
+#ifdef LARK_DEV
+            static int forced;
+            dev_log("dma %d: still running after %d us, stopped (%d)",
+                    ch, DMA_STOP_MAX_US, ++forced);
+#endif
+            break;
+        }
+        udelay(10);
+    }
+    LARK_DMA_PEND = LARK_DMA_DONE(ch) | LARK_DMA_HALF(ch);
+    nvic_clear_pending_irq(LARK_IRQ_DMA(ch));
+}
+
 static void dma_stop(void)
 {
-    LARK_DMA_START(DMA_CH) &= ~LARK_DMA_GO;
-    LARK_DMA_PEND = LARK_DMA_DONE(DMA_CH) | LARK_DMA_HALF(DMA_CH);
+    lark_audio_dma_stop(DMA_CH);
 }
 
 void dma2_irq_handler(void)
@@ -92,7 +121,6 @@ static void sink_play(const void *addr, size_t size)
     playing = true;
     lark_dac_playing(true);
     dma_start(addr, size);
-    pcm_play_dma_status_callback(PCM_DMAST_STARTED);
 }
 
 static void sink_stop(void)

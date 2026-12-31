@@ -163,7 +163,7 @@ struct Sounds {
 
                     case Sounds::Effects::Die:
                         Audio::stop<0>();
-                        Audio::play<3>(sfx_02_Die, 255, 1);        
+                        Audio::play<2>(sfx_02_Die, 255, 1);        
                         break;
 
                     case Sounds::Effects::OneUp:

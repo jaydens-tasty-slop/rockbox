@@ -71,6 +71,12 @@
 #if !defined(HAS_BUTTON_HOLD)
 /* returns true if keys_locked and screen_has_lock */
 bool is_keys_locked(void);
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+/* Power's tap: lock with the screen out, or unlock and light it */
+void action_lock_screen_off(bool lock);
+/* BUTTON is down, and does nothing more until it is let go */
+void action_used_up(int button);
+#endif
 
 /* Enable selected actions to bypass a locked state
 * mask is combination of Selective action selection flags */
@@ -132,8 +138,14 @@ enum {
     CONTEXT_USB_HID_MODE_PRESENTATION,
     CONTEXT_USB_HID_MODE_BROWSER,
     CONTEXT_USB_HID_MODE_MOUSE,
+#ifdef HAVE_CONTEXT_JOB
+    CONTEXT_JOB,    /* a job's progress on the screen: ACTION_STD_CANCEL stops it */
+#endif
     LAST_CONTEXT_PLACEHOLDER,
 };
+#ifndef HAVE_CONTEXT_JOB
+#define CONTEXT_JOB CONTEXT_STD
+#endif
 
 
 enum {
@@ -393,6 +405,13 @@ struct button_mapping {
 /* custom button_mappings may "chain" to inbuilt CONTEXT's */
 int get_custom_action(int context,int timeout,
                       const struct button_mapping* (*get_context_map)(int));
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+/* get_action() and get_custom_action() for plugins: they read the buttons
+ * through plugin_lock.h */
+int plugin_get_action(int context, int timeout);
+int plugin_get_custom_action(int context, int timeout,
+                             const struct button_mapping* (*get_context_map)(int));
+#endif
 /* use if one of the standard CONTEXT_ mappings will work (ALL the core should be using this! */
 int get_action(int context, int timeout);
 
@@ -455,14 +474,22 @@ int action_get_touchscreen_press_in_vp(short *x1, short *y1, struct viewport *vp
 * from normal button events.
 */
 void action_wait_for_release(void);
+#ifdef HAVE_UI_TRANSITIONS
+/* the release came to a plugin that reads the buttons itself: ends the wait */
+void action_release_passed(void);
+#endif
 
 #ifdef HAVE_KEY_TEXT
 /* The target keymap's words for what does a thing on every screen, for
  * screens that teach it (the first-boot welcome, plugins' start screens) */
 enum key_text {
     KEY_TEXT_HOME,      /* the keys for Home, after "press": "Up + Left" */
-    KEY_TEXT_WELCOME,   /* the welcome's lines on Home (and the strokes
-                         * beside it), each of 34 characters at most */
+#ifdef HAVE_WELCOME
+    KEY_TEXT_WELCOME,   /* the welcome's lines on Home, each of 34
+                         * characters at most */
+    KEY_TEXT_HOME_NAMED, /* the key itself, for brackets after "Home":
+                         * "Up + Left", "tap Power" */
+#endif
     KEY_TEXT_MENU,      /* the key that stands for the keypad's Select + Up
                          * in plugins ("Vol+"), or "" where that chord is
                          * pressed as it is */

@@ -57,17 +57,29 @@ char element_count = 0;
 
 void level_element_add(char type, char x, char y, char state, char speed, char life)
 {
-      levelElements[element_count].id = element_count;
-      levelElements[element_count].type = type;
-      levelElements[element_count].x = x;
-      levelElements[element_count].y = y;
-      levelElements[element_count].step = 0;
-      levelElements[element_count].state = state;
-      levelElements[element_count].counter = COUNTER_START;
-      levelElements[element_count].speed = speed;
-      levelElements[element_count].speed_counter = 0;
-      levelElements[element_count].life = life;
-      element_count++;  
+      char slot = element_count;
+
+      if (slot == MAX_ELEMENT_RECORDS)
+      {
+        //the list is full: use the place of an element that is gone
+        for (slot = 0; slot < MAX_ELEMENT_RECORDS; slot++)
+          if (levelElements[slot].state == STATE_HIDDEN) break;
+        if (slot == MAX_ELEMENT_RECORDS) return;
+      }
+      else
+      {
+        levelElements[slot].id = element_count++;
+      }
+
+      levelElements[slot].type = type;
+      levelElements[slot].x = x;
+      levelElements[slot].y = y;
+      levelElements[slot].step = 0;
+      levelElements[slot].state = state;
+      levelElements[slot].counter = COUNTER_START;
+      levelElements[slot].speed = speed;
+      levelElements[slot].speed_counter = 0;
+      levelElements[slot].life = life;
 }
 
 //sort all of the used elements by x,y axis (help with collision detection)

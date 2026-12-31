@@ -15,8 +15,8 @@ static const char *const help[] = {
     "The cooties are attacking, and your shooting controls are bugged. "
     "Beat them all anyway.", "",
     "Directions: move.", "",
-    "Select: shoot / start (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: shoot / start (A).", "A: shoot / start."), "",
+    AB_HELP_MENU,
     NULL
 };
 

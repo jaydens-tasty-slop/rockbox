@@ -1,5 +1,6 @@
 /* Rockbox game description for Ardulem. */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 /* In the original B (action) is the common key and A + directions moves the
  * tool selection. SELECT tapped = B; SELECT held = A (then directions work
@@ -16,13 +17,17 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "Guide the lemmings to the exit. Left/Right/Up/Down move the cursor.", "",
-    "Tap Select: give the selected order to the lemming under the cursor "
-    "(the B button); also pause on the timer, abandon on the flag.", "",
-    "Hold Select (0.3 s): the A button. Press it once to select the next "
-    "tool, or keep holding and use the directions to move around the "
-    "toolbar, set the drop speed or switch Speedy mode.", "",
-    "Hold Select + Up for 1 s: pause menu (the 0.3 s hold is the A button "
-    "plus Up, so the menu takes longer).",
+    AB_HELP("Tap Select: give the selected order to the lemming under the cursor (the B "
+            "button); ",
+            "B: give the selected order to the lemming under the cursor; ")
+    "also pause on the timer, abandon on the flag.", "",
+    AB_HELP("Hold Select (0.3 s): the A button. Press it once to select the next tool, or keep "
+            "holding and use the directions to move around the toolbar, set the drop speed or "
+            "switch Speedy mode.",
+            "A: press it once to select the next tool, or keep holding and use the directions "
+            "to move around the toolbar, set the drop speed or switch Speedy mode."), "",
+    AB_HELP_LONG_MENU("the 0.3 s hold is the A button "
+                      "plus Up, so the menu takes longer"),
     NULL
 };
 
@@ -37,5 +42,6 @@ static const char *const credits[] = {
 extern "C" const struct ab_game ab_game = {
     "ardulem", "Ardulem", help, credits, keys,
     AB_P_SELECT | AB_P_UP, 1000, 300, 0, 0, NULL, 0,
-    "Tap=B  Hold=A|Hold Sel+Up=menu"
+    AB_KEYS_TEXT("Tap=B  Hold=A",
+                 "Back=B  Menu=A") "|Hold Sel+Up=menu"
 };

@@ -18,11 +18,13 @@ static const char *const help[] = {
     "Jean Raymond, a Cathar, hides in an old abbey. Find the twelve "
     "crosses and escape.", "",
     "Left/Right: run. Down: duck.", "",
-    "Select: jump (steer in the air).", "",
-    "Up: pause and read the hints.", "",
+    PK_HELP("Select", "A") ": jump (steer in the air).", "",
+    PK_HELP("Up", "Select") ": pause and read the hints.", "",
+#ifndef HAVE_ONSCREEN_PAD   /* there the whole screen fits */
     "The screen follows Jean in a window; the title and story screens are "
     "scaled down.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+#endif
+    PK_HELP_MENU,
     NULL
 };
 

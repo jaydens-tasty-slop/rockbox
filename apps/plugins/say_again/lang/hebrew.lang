@@ -1,0 +1,744 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# LANGUAGE_IS_RTL
+# Hebrew. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: SAY_AGAIN_NAME
+  desc: the app: header of its screen, and title of its menu. One line.
+  user: core
+  <source>
+    *: "Say Again"
+  </source>
+  <dest>
+    *: "תגיד שוב"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NO_MEMORY
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory to listen"
+  </source>
+  <dest>
+    *: "אין מספיק זיכרון להקשבה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAVED_AS
+  desc: a short notice at the bottom; %s is a file's name, obbo_0001.wav; may take two lines
+  user: core
+  <source>
+    *: "Saved as %s"
+  </source>
+  <dest>
+    *: "נשמר: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOT_SAVED
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Could not save it"
+  </source>
+  <dest>
+    *: "השמירה נכשלה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_VOICE
+  desc: menu entry, and title of the list of voices. One line.
+  user: core
+  <source>
+    *: "Voice"
+  </source>
+  <dest>
+    *: "קול"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_HEARING
+  desc: menu entry, and title of the list 'Only loud voices', 'Normal', 'Quiet voices too'. One line.
+  user: core
+  <source>
+    *: "How well it hears"
+  </source>
+  <dest>
+    *: "כמה טוב הוא שומע"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ONLY_LOUD
+  desc: in the list 'How well it hears'. One line.
+  user: core
+  <source>
+    *: "Only loud voices"
+  </source>
+  <dest>
+    *: "רק קולות חזקים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_QUIET_TOO
+  desc: in the list 'How well it hears'. One line.
+  user: core
+  <source>
+    *: "Quiet voices too"
+  </source>
+  <dest>
+    *: "גם קולות חלשים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BE_QUIET
+  desc: menu entry: the microphone goes off. One line.
+  user: core
+  <source>
+    *: "Be quiet"
+  </source>
+  <dest>
+    *: "שקט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTEN_TO_ME
+  desc: menu entry and a wide button: the microphone goes on. One line.
+  user: core
+  <source>
+    *: "Listen to me"
+  </source>
+  <dest>
+    *: "תקשיב לי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_KEEP_THIS
+  desc: menu entry: save what it said last as a file. One line.
+  user: core
+  <source>
+    *: "Keep this one"
+  </source>
+  <dest>
+    *: "לשמור את זה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAKY
+  desc: a voice, in a list and on a button; high and fast. Short.
+  user: core
+  <source>
+    *: "Squeaky"
+  </source>
+  <dest>
+    *: "צייצן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_GIANT
+  desc: a voice, in a list and on a button; low and slow. Short.
+  user: core
+  <source>
+    *: "Giant"
+  </source>
+  <dest>
+    *: "ענק"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ROBOT
+  desc: a voice, in a list and on a button. Short.
+  user: core
+  <source>
+    *: "Robot"
+  </source>
+  <dest>
+    *: "רובוט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WOBBLY
+  desc: a voice, in a list and on a button; the pitch goes up and down. Short.
+  user: core
+  <source>
+    *: "Wobbly"
+  </source>
+  <dest>
+    *: "רועד"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_REVERSE
+  desc: a voice, in a list and on a button; backwards. Short.
+  user: core
+  <source>
+    *: "Reverse"
+  </source>
+  <dest>
+    *: "הפוך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CAVE
+  desc: a voice, in a list and on a button; with an echo. Short.
+  user: core
+  <source>
+    *: "Cave"
+  </source>
+  <dest>
+    *: "מערה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_TRIO
+  desc: a voice, in a list and on a button; three at once. Short.
+  user: core
+  <source>
+    *: "Trio"
+  </source>
+  <dest>
+    *: "שלישייה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_MIXED
+  desc: a voice, in a list and on a button; another one each time. Short.
+  user: core
+  <source>
+    *: "Mixed"
+  </source>
+  <dest>
+    *: "מעורב"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAK
+  desc: SAY_AGAIN_SQUEAKY where there is little room. Very short.
+  user: core
+  <source>
+    *: "Squeak"
+  </source>
+  <dest>
+    *: "צייצן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_REWIND
+  desc: SAY_AGAIN_REVERSE where there is little room. Very short.
+  user: core
+  <source>
+    *: "Rewind"
+  </source>
+  <dest>
+    *: "הפוך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTEN
+  desc: header of a question, its 'yes' button, and a key hint beside the header. Short.
+  user: core
+  <source>
+    *: "Listen"
+  </source>
+  <dest>
+    *: "הקשבה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CHOOSE
+  desc: key hint. One line.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "בחירה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOT_NOW
+  desc: the 'no' button of the question. If it doesn't fit, Rockbox's 'No' is there and 'Yes' in place of 'Listen'. Short.
+  user: core
+  <source>
+    *: "Not now"
+  </source>
+  <dest>
+    *: "לא עכשיו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_STOP_MUSIC
+  desc: the question, while music plays; several lines
+  user: core
+  <source>
+    *: "Stop the music and listen?"
+  </source>
+  <dest>
+    *: "לעצור את המוזיקה ולהקשיב?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_USE_MICROPHONE
+  desc: the question; Obbo is a character's name; several lines
+  user: core
+  <source>
+    *: "Let Obbo use the microphone?"
+  </source>
+  <dest>
+    *: "להרשות ל-Obbo להשתמש במיקרופון?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WHAT_IT_DOES
+  desc: under the question; several lines
+  user: core
+  <source>
+    *: "It repeats what you say. Nothing is saved unless you choose Keep."
+  </source>
+  <dest>
+    *: "הוא חוזר על מה שאומרים. שום דבר לא נשמר אלא אם בוחרים שמירה."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOTHING_SAVED
+  desc: the second sentence of SAY_AGAIN_WHAT_IT_DOES by itself, with a large font.
+  user: core
+  <source>
+    *: "Nothing is saved unless you choose Keep."
+  </source>
+  <dest>
+    *: "שום דבר לא נשמר אלא אם בוחרים שמירה."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAKS
+  desc: under the character while it speaks with the voice 'Squeaky'. One line.
+  user: core
+  <source>
+    *: "Squeaks it again"
+  </source>
+  <dest>
+    *: "מצייץ את זה שוב"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BOOMS
+  desc: the same with the voice 'Giant'. One line.
+  user: core
+  <source>
+    *: "Booms it again"
+  </source>
+  <dest>
+    *: "מרעים את זה שוב"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_COMPUTES
+  desc: the same with the voice 'Robot'. One line.
+  user: core
+  <source>
+    *: "Computes it again"
+  </source>
+  <dest>
+    *: "מחשב את זה שוב"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WOBBLES
+  desc: the same with the voice 'Wobbly'. One line.
+  user: core
+  <source>
+    *: "Wobbles it again"
+  </source>
+  <dest>
+    *: "מרעיד את זה שוב"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BACKWARDS
+  desc: the same with the voice 'Reverse'. One line.
+  user: core
+  <source>
+    *: "Says it backwards"
+  </source>
+  <dest>
+    *: "אומר את זה הפוך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CALLS
+  desc: the same with the voice 'Cave'. One line.
+  user: core
+  <source>
+    *: "Calls it again"
+  </source>
+  <dest>
+    *: "קורא את זה שוב"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_IN_THREE
+  desc: the same with the voice 'Trio'. One line.
+  user: core
+  <source>
+    *: "Sings it in three"
+  </source>
+  <dest>
+    *: "שר את זה בשלושה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LIKES_MUSIC
+  desc: under the character while music plays. One line.
+  user: core
+  <source>
+    *: "Obbo likes this one"
+  </source>
+  <dest>
+    *: "Obbo אוהב את זה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BORED
+  desc: under the character: nothing has happened for a while. One line.
+  user: core
+  <source>
+    *: "Obbo is bored"
+  </source>
+  <dest>
+    *: "Obbo משועמם"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ALL_YOURS
+  desc: under the character: it waits to be played with. One line.
+  user: core
+  <source>
+    *: "Obbo is all yours"
+  </source>
+  <dest>
+    *: "Obbo כולו שלך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ASLEEP
+  desc: under the character. One line.
+  user: core
+  <source>
+    *: "Fast asleep"
+  </source>
+  <dest>
+    *: "ישן עמוק"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAY_SOMETHING
+  desc: under the character, beside an ear: it waits for you to speak. Up to 90 px.
+  user: core
+  <source>
+    *: "Say something"
+  </source>
+  <dest>
+    *: "להגיד משהו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_OBBO_LISTENS
+  desc: under the character, beside an ear: you are speaking. Up to 90 px.
+  user: core
+  <source>
+    *: "Obbo listens"
+  </source>
+  <dest>
+    *: "Obbo מקשיב"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAVING
+  desc: under the character: a file is written. One line.
+  user: core
+  <source>
+    *: "Saving it"
+  </source>
+  <dest>
+    *: "שומר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_KEEP
+  desc: button: save what it said last. Very short.
+  user: core
+  <source>
+    *: "Keep"
+  </source>
+  <dest>
+    *: "שמירה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_QUIET
+  desc: button: the microphone goes off. Very short.
+  user: core
+  <source>
+    *: "Quiet"
+  </source>
+  <dest>
+    *: "שקט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_PAT
+  desc: key hint after an arrow up: pat its head. Up to 30 px: three such words share the bottom row.
+  user: core
+  <source>
+    *: "Pat"
+  </source>
+  <dest>
+    *: "ראש"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_TICKLE
+  desc: key hint for Select: tickle its belly. Up to 35 px.
+  user: core
+  <source>
+    *: "Tickle"
+  </source>
+  <dest>
+    *: "בטן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_FEET
+  desc: key hint after an arrow down: tickle its feet. Up to 30 px.
+  user: core
+  <source>
+    *: "Feet"
+  </source>
+  <dest>
+    *: "רגל"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_HELP
+  desc: help, on players with a microphone; | starts a new paragraph; {1} is where SAY_AGAIN_LISTENING_HELP goes. 'Keep this one' is an entry of the menu.
+  user: core
+  <source>
+    *: "Let Obbo listen and say something. When you stop, it says it again in a voice of its own.|Right changes the voice.|Nothing you say is saved. Only Keep this one writes a file: what Obbo said last, as a WAV in the folder for recordings.{1}|Up pats its head, Select tickles its belly and Down its feet. Do it more than once. Hold Select for the menu. Left leaves.|Left alone it falls asleep."
+    touchscreen: "Let Obbo listen and say something. When you stop, it says it again in a voice of its own.|Tap the voice's name for another voice.|Nothing you say is saved. Only Keep this one writes a file: what Obbo said last, as a WAV in the folder for recordings.{1}|Tap or stroke its head, its belly or its feet, more than once.|Left alone it falls asleep."
+  </source>
+  <dest>
+    *: "תנו ל-Obbo להקשיב ואמרו משהו. כשמפסיקים, הוא אומר את זה שוב בקול משלו.|שמאלה מחליף את הקול.|שום דבר שנאמר לא נשמר. רק לשמור את זה כותב קובץ: מה ש-Obbo אמר לאחרונה, כ-WAV בתיקיית ההקלטות.{1}|למעלה מלטף את הראש, בחירה מדגדגת את הבטן ולמטה את הרגליים. כדאי יותר מפעם אחת. לחיצה ארוכה על בחירה פותחת את התפריט. ימינה יוצא.|כשעוזבים אותו לבד הוא נרדם."
+    touchscreen: "תנו ל-Obbo להקשיב ואמרו משהו. כשמפסיקים, הוא אומר את זה שוב בקול משלו.|הקשה על שם הקול מחליפה קול.|שום דבר שנאמר לא נשמר. רק לשמור את זה כותב קובץ: מה ש-Obbo אמר לאחרונה, כ-WAV בתיקיית ההקלטות.{1}|הקישו על הראש, הבטן או הרגליים או לטפו אותם, יותר מפעם אחת.|כשעוזבים אותו לבד הוא נרדם."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTENING_HELP
+  desc: a paragraph of SAY_AGAIN_HELP, on players that play music beside an app; starts with |. 'Be quiet' is an entry of the menu.
+  user: core
+  <source>
+    *: "|Listening stops the music. Be quiet turns the microphone off and the music goes on. While music plays, Obbo dances to it."
+  </source>
+  <dest>
+    *: "|הקשבה עוצרת את המוזיקה. שקט מכבה את המיקרופון והמוזיקה ממשיכה. כשמתנגנת מוזיקה, Obbo רוקד לצליליה."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NO_EAR_HELP
+  desc: help, on players without a microphone; | starts a new paragraph; {1} is where SAY_AGAIN_DANCES_HELP goes
+  user: core
+  <source>
+    *: "{1}|Up pats its head, Select tickles its belly and Down its feet. Do it more than once. Hold Select for the menu. Left leaves.|Left alone it falls asleep."
+    touchscreen: "{1}|Tap or stroke its head, its belly or its feet, more than once.|Left alone it falls asleep."
+  </source>
+  <dest>
+    *: "{1}|למעלה מלטף את הראש, בחירה מדגדגת את הבטן ולמטה את הרגליים. כדאי יותר מפעם אחת. לחיצה ארוכה על בחירה פותחת את התפריט. ימינה יוצא.|כשעוזבים אותו לבד הוא נרדם."
+    touchscreen: "{1}|הקישו על הראש, הבטן או הרגליים או לטפו אותם, יותר מפעם אחת.|כשעוזבים אותו לבד הוא נרדם."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_DANCES_HELP
+  desc: the first paragraph of SAY_AGAIN_NO_EAR_HELP, on players that play music beside an app
+  user: core
+  <source>
+    *: "While music plays, Obbo dances to it."
+  </source>
+  <dest>
+    *: "כשמתנגנת מוזיקה, Obbo רוקד לצליליה."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ABOUT
+  desc: credits and licence
+  user: core
+  <source>
+    *: "Say Again and Obbo, for Rockbox. Character, movements, voices and noises were made for it. GPL version 2 or later."
+  </source>
+  <dest>
+    *: "תגיד שוב ו-Obbo, עבור Rockbox. הדמות, התנועות, הקולות והרעשים נוצרו במיוחד. GPL גרסה 2 ומעלה."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

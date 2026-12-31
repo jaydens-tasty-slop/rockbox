@@ -5,12 +5,13 @@
 
 #include <storage/storage.h>
 
-#define FR_SCORE_DIR EXT_PATH("apps_data/fliprogue")
-#define FR_SCORE_PATH EXT_PATH("apps_data/fliprogue/hiscores.txt")
-#define FR_SETTINGS_PATH EXT_PATH("apps_data/fliprogue/settings.txt")
+/* Rockbox: the game's own folder, before it was one in the card's root */
+#define FR_OLD_DIR EXT_PATH("apps_data/fliprogue")
+#define FR_SCORE_DIR STORAGE_APP_DATA_PATH_PREFIX
+#define FR_SCORE_PATH APP_DATA_PATH("hiscores.txt")
+#define FR_SETTINGS_PATH APP_DATA_PATH("settings.txt")
 
 static void ensure_score_dir(Storage* storage) {
-    storage_common_mkdir(storage, EXT_PATH("apps_data"));
     storage_common_mkdir(storage, FR_SCORE_DIR);
 }
 
@@ -99,6 +100,7 @@ static void save_settings(AppContext* app, Storage* storage) {
 void load_score_store(AppContext* app) {
     Storage* storage = furi_record_open(RECORD_STORAGE);
     if(!storage) return;
+    storage_common_migrate(storage, FR_OLD_DIR, FR_SCORE_DIR);
     load_scores(app, storage);
     load_settings(app, storage);
     save_settings(app, storage);

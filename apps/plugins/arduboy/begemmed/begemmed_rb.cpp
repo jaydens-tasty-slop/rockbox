@@ -16,9 +16,10 @@ static const char *const help[] = {
     "or more.", "",
     "Directions: move the cursor; in swap mode they swap the gem in "
     "that direction.", "",
-    "Select: toggle swap mode (B); confirms in menus.", "",
-    "Select + Down: pause (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: toggle swap mode (B); confirms in menus.",
+            "B: toggle swap mode; confirms in menus."), "",
+    AB_HELP("Select + Down: pause (A).", "A: pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

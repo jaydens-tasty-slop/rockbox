@@ -16,9 +16,10 @@ static const char *const help[] = {
     "Browse the digits of pi (24,576 of them).", "",
     "Left/Right: move through digits (hold to go faster).", "",
     "Up: LED sparkle on/off. Down: sound on/off.", "",
-    "Select: the B button (play/stop auto scroll).", "",
-    "Select + Down: the A button (credits, when stopped at the start).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: the B button (play/stop auto scroll).", "B: play/stop auto scroll."), "",
+    AB_HELP("Select + Down: the A button (credits, when stopped at the start).",
+            "A: credits, when stopped at the start."), "",
+    AB_HELP_MENU,
     NULL
 };
 

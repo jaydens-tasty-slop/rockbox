@@ -11,6 +11,7 @@
  *   avrcp.c   AVCTP/AVRCP: passthrough keys, absolute volume
  *   rfcomm.c  RFCOMM: one multiplexer session, one data channel
  *   hfp.c     Hands-Free audio gateway: the headset's battery level
+ *   push.c    OBEX object push client: files we send
  *   hid.c     HID host: a game controller or keyboard as buttons
  *   media.c   PCM_SINK_BT and the media path (interrupt context)
  *   sbc_enc.c portable SBC encoder (bt_sbc.h), unless the target has one
@@ -25,7 +26,13 @@
  * There is one ACL link at a time (bt->link); every L2CAP channel runs on
  * it. Outgoing PDUs are built in bt->tx (thread) or bt->media.buf (media
  * tick) with the payload at BT_HDR, leaving room for the headers that
- * acl_send() writes in front. */
+ * acl_send() writes in front.
+ *
+ * Parts of the stack were written after 12/22/2026, when the Bluetooth host
+ * of the Zephyr project (https://github.com/zephyrproject-rtos/zephyr,
+ * subsys/bluetooth; Apache-2.0; Copyright (c) 2017-2025 Nordic Semiconductor
+ * ASA, (c) 2015-2016 Intel Corporation and others) was read to compare the
+ * two. None of its code was taken, and a later comparison found none. */
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -47,9 +54,16 @@
 #include "bluetooth.h"
 #include "bt_drv.h"
 #include "bt_sbc.h"
+#ifdef HAVE_BT_LINK
+#include "bt_link.h"
+#endif
+#ifdef HAVE_BT_REMOTE
+#include "bt_remote.h"
+#endif
 
 #define BT_STACK_SIZE   2560    /* thread stack, bytes */
 #define BT_RX_RING      2048    /* received H4 packets */
+#define BT_RX_PKT_MAX   (BT_RX_RING / 2)    /* larger ones are dropped */
 #define BT_MTU          672     /* our receive MTU on every channel */
 
 /* Header sizes; BT_HDR is all of them, in front of an L2CAP payload */
@@ -73,6 +87,9 @@
 #define PSM_HID_INTR    0x0013
 #define PSM_AVCTP       0x0017
 #define PSM_AVDTP       0x0019
+#define OPT_RFC_LEN     9       /* the option for a channel's mode (l2cap.c) */
+#define PSM_OBEX        0x2011  /* ours for object push (SDP record), beyond
+                                 * those link.c picks from */
 
 /* Thread messages */
 enum {
@@ -84,6 +101,27 @@ enum {
     BT_MSG_FORGET,          /* address in bt->forget_addr */
     BT_MSG_STREAM,          /* the PCM sink started or stopped (data) */
     BT_MSG_VOLUME,          /* the Rockbox volume changed (avrcp.c) */
+#ifdef HAVE_BT_FILES
+    BT_MSG_FILE,            /* the apps answered a file offer (obex.c) */
+    BT_MSG_DISCOVERABLE,    /* data: seconds, 0: end it */
+#endif
+#ifdef HAVE_BT_SEND
+    BT_MSG_PUSH,            /* push.c: the apps ask something, or a credit
+                             * came back */
+#endif
+#ifdef HAVE_BT_LINK
+    BT_MSG_LINK_OPEN,       /* link.c; its call's address in bt->connect_addr */
+    BT_MSG_LINK_CALL,
+    BT_MSG_LINK_HANG_UP,
+    BT_MSG_LINK_CLOSE,
+    BT_MSG_LINK_KICK,
+#endif
+#ifdef HAVE_BT_REMOTE
+    BT_MSG_REMOTE_OPEN,     /* remote.c; its call's address as above */
+    BT_MSG_REMOTE_CALL,
+    BT_MSG_REMOTE_CLOSE,
+    BT_MSG_REMOTE_KICK,
+#endif
 };
 
 /* Thread timers (bt->timers[]) */
@@ -100,6 +138,22 @@ enum {
     T_RESTART,              /* restart the controller: it kept a link */
 #ifdef BT_SCAN_REWRITE
     T_RESCAN,               /* write the page scan again (BT_SCAN_REWRITE) */
+#endif
+#ifdef HAVE_BT_FILES
+    T_OBEX,                 /* a file offer: post it again, or give up */
+    T_DISCOVER,             /* the discoverable time is over */
+#endif
+#ifdef HAVE_BT_TRANSFER
+    T_ERTM,                 /* our frame was not acknowledged */
+#endif
+#ifdef HAVE_BT_SEND
+    T_PUSH,                 /* a step of the sending takes too long */
+#endif
+#ifdef HAVE_BT_LINK
+    T_LINK,                 /* the player link's channel is not up */
+#endif
+#ifdef HAVE_BT_REMOTE
+    T_REMOTE,               /* the host's channels are not up */
 #endif
 #ifdef HAVE_BLUETOOTH_HID
     T_HID,                  /* the input device's channels are not up */
@@ -124,6 +178,8 @@ struct bt_link {
     uint8_t state;              /* LINK_* */
     uint8_t flags;              /* LF_* */
     uint8_t ident;              /* last L2CAP signalling identifier */
+    volatile uint8_t waited;    /* acl_send()'s waits since a buffer was free */
+    long next_wait;             /* when a packet allows one more of them */
     uint32_t cod;               /* class of device, 0 if unknown */
     char name[BT_NAME_MAX];     /* "" until known */
 };
@@ -133,9 +189,26 @@ enum { LINK_NONE, LINK_PAGING, LINK_UP, LINK_CLOSING };
 
 /* A paired device. bluetooth.dat holds the array as in memory, so a layout
  * change needs a new KEYS_MAGIC (bt.c). */
+#ifdef HAVE_BT_REMOTE
+#define BT_KEY_HOST     0x80    /* paired by remote.c: not for audio */
+#else
+#define BT_KEY_HOST     0
+#endif
+#ifdef HAVE_BT_TRANSFER
+#define BT_KEY_SENDER   0x40    /* paired for files, never had audio */
+#else
+#define BT_KEY_SENDER   0
+#endif
+#ifdef HAVE_BT_FILES
+#define BT_KEY_TRUSTED  0x20    /* the user connected to it, or took a file
+                                 * from it: while it waits for one, anyone
+                                 * can pair, unasked */
+#else
+#define BT_KEY_TRUSTED  0
+#endif
 struct bt_key {
     bt_addr_t addr;
-    uint8_t type;               /* HCI link key type */
+    uint8_t type;               /* HCI link key type, BT_KEY_* */
     uint8_t key[LINK_KEY_LEN];
     uint32_t cod;
     char name[BT_NAME_MAX];
@@ -147,6 +220,9 @@ struct bt_found {
     uint8_t psrm;               /* page scan repetition mode; bit 7: name
                                  * requested (hci.c) */
     uint16_t clock;             /* clock offset | valid flag (bit 15) */
+#ifdef HAVE_BT_LINK
+    int8_t rssi;                /* dBm, 0: not known */
+#endif
 };
 
 /* L2CAP channel */
@@ -166,6 +242,9 @@ struct l2cap_chan {
 enum { CH_W4_CONN, CH_W4_SEC, CH_CONFIG, CH_OPEN };
 #define CHF_OUT_DONE    0x01    /* our configuration accepted */
 #define CHF_IN_DONE     0x02    /* theirs accepted */
+#define CHF_PENDING     0x04    /* the remote asked us to wait for its answer */
+#define CHF_ERTM        0x08    /* the remote configured that mode */
+#define CHF_REFUSED     0x10    /* ...or another, which we refused */
 
 /* Upper layer events (l2cap -> sdp/avdtp/avrcp): configured both ways,
  * an SDU arrived (p, len), or closed (lcid is 0 by then) */
@@ -182,6 +261,8 @@ struct avdtp {
     uint8_t plabel;             /* its transaction label */
     uint8_t retries;            /* times it was sent again (queries, our
                                  * signalling channel request) */
+    uint8_t refused;            /* signalling channel requests since the sink
+                                 * refused one or opened none itself */
     uint8_t cand[16], ncand;    /* sink SEIDs still to try (discovery);
                                  * PipeWire lists more than 4 before SBC */
     bool want;                  /* the PCM sink is playing */
@@ -189,6 +270,7 @@ struct avdtp {
     volatile bool acked;        /* the state the apps acknowledged
                                  * (bt_audio_acknowledge(), UI thread) */
     uint8_t restarts;           /* STARTs after the sink suspended */
+    long started;               /* tick of the last START that was taken */
     uint8_t cfg[4];             /* SBC codec information in use */
     struct bt_sbc_params sbc;
 };
@@ -210,6 +292,7 @@ struct avrcp {
     bool play_reg;              /* the headset waits for a play status change */
     uint8_t play_label;         /* ...on this label */
     uint8_t play;               /* the play status it was told */
+    bool reopened;              /* the channel closed: connected once more */
 };
 
 /* RFCOMM (rfcomm.c): the session on its L2CAP channel (RS_*) and its one
@@ -239,6 +322,121 @@ struct hfp {
     char line[HFP_LINE_MAX];
 };
 
+#ifdef HAVE_BT_TRANSFER
+/* The channel with checksums and resending (ertm.c) */
+#define ERTM_WINDOW     32      /* frames the remote may have on their way */
+#define ERTM_MPS        (BT_MTU - 8)    /* bytes in one, beside its control
+                                         * field, SDU length and checksum */
+#define ERTM_MTU        0x7fff  /* the largest SDU, so OBEX packet */
+#define ERTM_TRANSMISSIONS 20   /* of one frame, then the remote gives up */
+#define ERTM_RETRANS_TIME 2000  /* ms, the least the spec allows */
+#define ERTM_MONITOR_TIME 12000
+struct ertm {
+    struct l2cap_chan *c;       /* NULL: none */
+    uint8_t rx_seq;             /* the frame expected next */
+    uint8_t rx_acked;           /* ...as the remote last heard */
+    uint8_t tx_seq;             /* our first unacknowledged frame's, else our
+                                 * next one's */
+    uint8_t answer_len;         /* our last frame's bytes, 0: acknowledged */
+    uint8_t answer[8];
+    uint8_t ack_after;          /* frames */
+    uint8_t polls;              /* sent for it, unanswered */
+    bool rejected;              /* we asked for rx_seq again */
+    bool busy;                  /* the remote was told to wait */
+    bool missed;                /* rx_seq came, but there was no room */
+    bool remote_busy;
+    uint16_t damaged, resent;   /* frames with a bad checksum; REJs */
+#ifdef HAVE_BT_SEND
+    uint8_t *tx;                /* push.c's packet being sent, NULL: none */
+    size_t tx_len, tx_at;       /* ...its bytes, those acknowledged */
+    uint8_t tx_out, tx_next;    /* frames unacknowledged; the next to send
+                                 * (below tx_out: again) */
+    uint8_t tx_tries;           /* the first one, sent again so often */
+    uint8_t tx_srej;            /* 1 + the frame sent again alone since our
+                                 * poll, 0: none */
+    uint16_t tx_part;           /* bytes in a frame */
+#endif
+    uint8_t window;             /* the remote's, while the channel opens
+                                 * (these stay when it does) */
+#ifdef HAVE_BT_SEND
+    uint8_t tx_limits[OPT_RFC_LEN]; /* ...and what it takes: its option */
+#endif
+};
+#endif
+
+#ifdef HAVE_BT_FILES
+
+/* OBEX object push server (obex.c): one connection, on the ERTM channel or
+ * RFCOMM's data channel. Requests are parsed as they arrive: only a
+ * packet's header (and Connect's fields) and the headers we use are kept,
+ * in pkt and buf. buf holds the offered file's name and the path it goes
+ * to, and the stage: body bytes on their way to the file. With no buf (no
+ * memory) the answer is "busy". */
+struct obex {
+    bool connected;
+    bool checked;               /* ...on the ERTM channel */
+    int handle;                 /* buflib handle of buf, 0: none */
+    uint8_t *buf;
+    int xfer;                   /* ...of the transfer buffer, 0: none */
+    uint8_t *stage;             /* body bytes to write: */
+    size_t stage_size, fill;    /* ...its size, the bytes in it, */
+    size_t chunk;               /* ...written once this many are */
+    uint8_t pkt[7];             /* the request: opcode, length, Connect's
+                                 * fields */
+    uint16_t len, got;          /* ...its length (0: not known yet), the
+                                 * bytes read */
+    uint8_t hstate, hi;         /* ...the header being read: HS_*, its
+                                 * identifier, */
+    uint16_t hlen, hat;         /* ...value bytes to come and read */
+    uint16_t name_len;          /* bytes of the Name header kept */
+    uint16_t held;              /* bytes after an offer's headers, kept */
+    bool paired;                /* the offer: struct bt_file's */
+    bool ready;                 /* the request is read, its answer due */
+    bool hold;                  /* reading stopped at an offer's body */
+    bool body, target, bad;     /* seen in the request */
+    uint8_t state;              /* OBEX_* (obex.c) */
+    uint8_t answer;             /* the apps' answer (BT_MSG_FILE) */
+    uint8_t stop;               /* OBEX_DROP: the answer at the packet's
+                                 * end */
+    uint8_t resp_len;           /* a response that waits to be sent */
+    uint8_t resp[7];
+    int fd;                     /* the file being written, -1: none */
+    unsigned int id;            /* the offer's (struct bt_file) */
+    uint32_t size, done;        /* bytes announced, received */
+    bool cancel;                /* the apps cancel it (BT_MSG_FILE) */
+    uint8_t last_state;         /* the last to end: BT_FILE_DONE, _FAILED, */
+    bool last_checked;
+    unsigned int last_id;       /* ...its offer's, */
+    uint32_t last_size, last_done;  /* ...its bytes */
+    long offered, heard;        /* ticks of the offer, of the last bytes */
+};
+#endif
+
+#ifdef HAVE_BT_SEND
+/* OBEX object push client (push.c): asked for; the link to the receiver
+ * being made (the headset's closed first), its SDP query, the data
+ * channel, OBEX Connect; ready for a file; its Put packets going, or
+ * their answer awaited; Abort, Disconnect sent; the link being closed */
+enum { PUSH_NONE, PUSH_START, PUSH_LINK, PUSH_SDP, PUSH_CHANNEL, PUSH_CONNECT,
+       PUSH_READY, PUSH_PUT, PUSH_ABORT, PUSH_END, PUSH_CLOSING };
+struct bt_sender {
+    volatile uint8_t phase;     /* PUSH_* */
+    uint8_t result;             /* enum bt_push_result */
+    bool mine;                  /* the ACL link is to the receiver */
+    bool back;                  /* connect to headset afterwards */
+    bool checked;               /* the data channel is ertm.c's */
+    uint8_t repages;            /* ...which was being paged again: so often */
+    volatile bool cancel, end;  /* the apps' requests */
+    volatile bool waiting;      /* a frame waits for a credit */
+    bt_addr_t addr, headset;
+    uint16_t files;             /* files whose result is in */
+    uint16_t psm;               /* the receiver's for ertm.c, 0: RFCOMM */
+    struct l2cap_chan *chan;    /* ...its channel, while it opens */
+    int handle;                 /* buflib handle of p, 0: none */
+    struct push *p;             /* while there is a connection */
+};
+#endif
+
 /* HID host (hid.c): the input device's channels and the keys it holds
  * (K_* bits) */
 struct hid {
@@ -248,6 +446,54 @@ struct hid {
     uint16_t stick;             /* held by the left stick */
 };
 
+#ifdef HAVE_BT_LINK
+/* Data link to another player (link.c) */
+struct bt_data_link {
+    const struct bt_link_callbacks *cb; /* NULL: closed */
+    struct l2cap_chan *chan;
+    struct semaphore closed;    /* bt_link_close() waits */
+    volatile uint8_t state;     /* enum bt_link_state */
+    uint8_t end;                /* enum bt_link_end, once ended is set */
+    bool ended;
+    bool mine;                  /* the ACL link is this link's */
+    volatile bool calling;      /* bt_link_connect() waits for its answer */
+    volatile bool posted;       /* BT_MSG_LINK_KICK queued */
+    volatile bool waiting;      /* messages wait for a credit */
+    /* bytes of the RX rings since the hellos (link.c) */
+    uint32_t sent, they_read;   /* mine to them */
+    uint32_t read, told_read;   /* theirs to me */
+    uint16_t psm;
+    uint8_t uuid[16];           /* of the service, for the inquiry response */
+    char name[BT_NAME_MAX];     /* ours */
+};
+#endif
+
+#ifdef HAVE_BT_REMOTE
+/* The player as a keyboard for a host (remote.c) */
+#define REMOTE_RING     8       /* reports waiting; a power of 2 */
+#define REMOTE_DESCRIPTOR_LEN 116   /* remote_descriptor.h */
+#define REPORT_KEYS     1       /* its report IDs */
+#define REPORT_MEDIA    2
+#define REPORT_MOUSE    3
+struct bt_remote_report {
+    uint8_t id;
+    uint8_t data[4];            /* keys: modifiers, key; media: usage;
+                                 * mouse: buttons, x, y, wheel */
+};
+struct bt_remote {
+    struct l2cap_chan *ctrl, *intr;
+    struct semaphore closed;    /* bt_remote_close() waits */
+    volatile uint8_t state;     /* enum bt_remote_state */
+    volatile bool open;
+    bool mine;                  /* the ACL link is with a host */
+    bool boot;                  /* the host asked for the boot protocol */
+    volatile bool waiting;      /* reports wait for a credit */
+    volatile uint8_t head, tail;    /* of ring, counting up */
+    struct bt_remote_report ring[REMOTE_RING];
+    char name[BT_NAME_MAX];     /* ours */
+};
+#endif
+
 /* Media path (media.c), shared with the tick task */
 struct bt_media {
     /* (the PCM sink's own state is in media.c statics: the sink may be
@@ -255,6 +501,9 @@ struct bt_media {
     volatile bool running;      /* tick task sends */
     long t0;                    /* pacing: samples sent since tick t0 */
     int32_t sent;
+#ifdef BT_MEDIA_LEAD_RAMP
+    int32_t lead;               /* samples ahead of real time, up to LEAD */
+#endif
     uint16_t seq;               /* RTP sequence number */
     uint32_t ts;                /* RTP timestamp */
     uint16_t cid;               /* the sink's media channel ID */
@@ -273,6 +522,11 @@ struct bt_media {
     uint32_t packets;           /* media packets sent */
     uint32_t waits;             /* ticks that waited for ACL buffers */
     uint16_t restarts;          /* clock restarts: fell too far behind */
+#ifdef HAVE_PLAYBACK_DIAG       /* bt_media_health() */
+    uint16_t steps_down;        /* bitpool lowered */
+    uint16_t low_len;           /* shortest frame_len and ... */
+    int32_t worst;              /* ... most samples behind since asked */
+#endif
 #ifdef BT_MEDIA_STATS
     long st_tick;               /* start of the summary period */
     int32_t st_behind;          /* most samples behind in it */
@@ -318,8 +572,26 @@ struct bt_state {
     struct avrcp avrcp;
     struct rfcomm rfcomm;
     struct hfp hfp;
+#ifdef HAVE_BT_TRANSFER
+    struct ertm ertm;
+#endif
+#ifdef HAVE_BT_FILES
+    struct obex obex;
+    bool discoverable;          /* inquiry scan on, until T_DISCOVER */
+    uint8_t *rx_buf;            /* the RX ring in use: rx_ring or lent */
+    size_t rx_size;
+#endif
+#ifdef HAVE_BT_SEND
+    struct bt_sender push;
+#endif
 #ifdef HAVE_BLUETOOTH_HID
     struct hid hid;
+#endif
+#ifdef HAVE_BT_LINK
+    struct bt_data_link dl;
+#endif
+#ifdef HAVE_BT_REMOTE
+    struct bt_remote remote;
 #endif
     struct l2cap_chan *sdp_query;   /* our SDP request's channel */
     char code[BT_CODE_MAX];     /* to type on a keyboard to pair, or "" */
@@ -333,7 +605,11 @@ struct bt_state {
     bool cal_dirty;             /* cal[] differs from the file */
 #endif
 
+#ifdef HAVE_BT_FILES
+    volatile size_t rx_head, rx_tail;   /* RX ring offsets (bt.c) */
+#else
     volatile uint16_t rx_head, rx_tail; /* RX ring offsets (bt.c) */
+#endif
     uint16_t rx_pdu_len, rx_pdu_want;   /* ACL reassembly */
     uint8_t rx_ring[BT_RX_RING];
     uint8_t rx_pdu[BT_MTU + L2CAP_HDR]; /* the L2CAP PDU being reassembled */
@@ -354,15 +630,27 @@ struct bt_key *bt_key_find(const bt_addr_t *addr);
 void bt_key_store(const bt_addr_t *addr, const uint8_t *key, uint8_t type);
 void bt_key_used(const bt_addr_t *addr);
 void bt_key_forget(const bt_addr_t *addr);
+#ifdef HAVE_BT_TRANSFER
+void bt_key_mark(const bt_addr_t *addr, uint8_t mark, bool on);
+#endif
 void bt_name_learned(const bt_addr_t *addr, const char *name, size_t max);
 const char *bt_name_of(const bt_addr_t *addr);
 
+#ifdef HAVE_BT_FILES
+void bt_rx_ring(uint8_t *buf, size_t size);     /* NULL: our own again */
+#endif
+
 /* hci.c */
 void hci_start(void);
+#ifdef HAVE_BT_FILES
+void hci_discoverable(int seconds);
+#endif
 void hci_event(const uint8_t *p, size_t len);
 void hci_acl(const uint8_t *p, size_t len);
 void hci_scan(bool start);
 void hci_connect(const bt_addr_t *addr);
+void hci_user_connect(const bt_addr_t *addr);
+void hci_user_disconnect(void);
 void hci_disconnect(void);
 void hci_drop_silent(void);         /* disconnect: the remote stopped answering */
 void hci_power_off(void);           /* disconnect: we are powering off */
@@ -391,7 +679,7 @@ void sdp_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len);
 void avdtp_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len);
 void avrcp_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len);
 void rfcomm_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len);
-void sdp_find_hf(void);
+void sdp_find_channel(void);
 bool avdtp_accept(void);
 bool avdtp_close(void);
 void avdtp_link_secured(void);
@@ -399,6 +687,7 @@ void avdtp_timer(int t);
 void avdtp_announce_timer(void);
 void avdtp_stream_want(bool play);
 #define REPAGE_STOP 20   /* re-pages of a lost link: about 5 minutes */
+#define REPAGE_PERIOD   (15 * HZ)   /* ...this often */
 void avrcp_timer(void);
 void avrcp_play_timer(void);
 void avrcp_volume(void);
@@ -409,6 +698,69 @@ void avrcp_volume(void);
 bool rfcomm_connect(uint8_t channel);
 uint8_t *rfcomm_data(void);
 void rfcomm_send(size_t len);
+
+#ifdef HAVE_BT_FILES
+/* ...or obex.c's: rfcomm_answer() is false, with nothing sent, without the
+ * remote's credits; rfcomm_credit() lets it send what obex.c takes now */
+bool rfcomm_answer(const uint8_t *p, size_t len);
+void rfcomm_credit(void);
+#define BT_RX_EVENT_ROOM 512    /* ring space ACL data leaves to events */
+/* Ring space a received packet of len bytes takes: its length (2 bytes),
+ * then the packet, rounded up to 2 bytes */
+#define BT_RX_ENTRY(len) (((len) + 2 + 1) & ~1u)
+#define BT_RX_FRAME     BT_RX_ENTRY(BT_HDR + BT_MTU)
+
+/* obex.c: the object push server; obex_run() does the work (file writes)
+ * at the thread's top level, after the received packets */
+#define OPP_CHANNEL     2       /* our RFCOMM server channel (SDP record) */
+bool obex_accept(void);             /* take a connection now? */
+void obex_open(bool checked);
+void obex_rx(const uint8_t *p, size_t len);
+bool obex_takes(size_t len);
+unsigned int obex_credits(void);
+void obex_writable(void);           /* an answer may go now */
+void obex_closed(void);
+void obex_run(void);
+void obex_timer(void);
+void obex_file_stop(void);          /* USB takes the disk, power-off */
+void obex_shutdown(void);
+#endif
+
+/* ertm.c, for either */
+#ifdef HAVE_BT_TRANSFER
+bool ertm_send(const uint8_t *p, size_t len);   /* false: not now */
+size_t ertm_packet(uint8_t *p, size_t len);
+void ertm_rx(const uint8_t *pdu, size_t len);
+void ertm_window(uint8_t frames);
+void ertm_event(struct l2cap_chan *c, int ev);
+void ertm_run(void);
+void ertm_timer(void);
+#endif
+
+/* push.c: the object push client; push_run() does the work (file reads)
+ * at the thread's top level */
+#ifdef HAVE_BT_SEND
+/* Room for a frame's headers, HCI's on, and what they add to an SDU */
+#define RFCOMM_HEADROOM (BT_HDR + 5)
+#define RFCOMM_OVERHEAD (5 + 1)
+bool rfcomm_send_frame(uint8_t *data, size_t len);  /* RFCOMM_HEADROOM bytes
+                                 * before and one after data are used */
+#define push_active()   (bt->push.phase > PUSH_START)
+#define push_mine()     (bt->push.mine)
+bool push_unwanted(void);
+void push_secured(void);
+void push_gone(void);
+void push_run(void);
+void push_timer(void);
+void push_stop(bool off);
+#else
+#define push_active()   false
+#define push_mine()     false
+#endif
+void push_sdp_done(void);
+void push_open(void);
+void push_rx(const uint8_t *p, size_t len);
+void push_closed(void);
 
 /* hfp.c */
 #define HFP_AG_CHANNEL  1       /* our RFCOMM server channel (SDP record) */
@@ -431,6 +783,46 @@ void hid_timer(void);
 #else
 #define hid_device()        false
 #define HID_KEYBOARD(cod)   false
+#endif
+
+/* link.c */
+#ifdef HAVE_BT_LINK
+#define link_open()     (bt->dl.cb != NULL)
+#define link_mine()     (bt->dl.mine)
+const uint8_t *link_uuid(void);
+void link_message(long id);
+void link_start(void);
+void link_secured(void);
+bool link_accept(uint16_t psm);
+void link_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len);
+void link_pump(void);
+void link_closed_by(bool lost);
+void link_gone(void);
+void link_timer(void);
+#else
+#define link_open()     false
+#define link_mine()     false
+#endif
+
+/* remote.c */
+#ifdef HAVE_BT_REMOTE
+#define remote_open()   (bt->remote.open)
+#define remote_mine()   (bt->remote.mine)
+void remote_message(long id);
+void remote_start(void);
+void remote_secured(void);
+bool remote_accept(uint16_t psm);
+void remote_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len);
+void remote_pump(void);
+void remote_gone(void);
+void remote_timer(void);
+#else
+#define remote_open()   false
+#define remote_mine()   false
+#endif
+#if defined(HAVE_BT_LINK) || defined(HAVE_BT_REMOTE)
+#define BT_ANNOUNCES
+void hci_announce(void);            /* hci.c: be found, or not any more */
 #endif
 
 /* media.c */

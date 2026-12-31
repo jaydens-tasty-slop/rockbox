@@ -7,9 +7,10 @@ static const char *const help[] = {
     "overworld and dungeons, talk to people, and fight turn-based battles "
     "with your party.", "",
     "Directions: move, choose.", "",
-    "Select: the A button (confirm, talk, attack).", "",
-    "Select + Down: the B button (menu / inventory, back in battles).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: the A button (confirm, talk, attack).", "A: confirm, talk, attack."), "",
+    AB_HELP("Select + Down: the B button (menu / inventory, back in battles).",
+            "B: menu / inventory, back in battles."), "",
+    AB_HELP_MENU,
     NULL
 };
 

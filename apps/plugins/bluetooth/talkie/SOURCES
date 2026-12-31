@@ -1,0 +1,15 @@
+talkie.c
+conversation.c
+sound.c
+talk.c
+voice.c
+jitter.c
+packet.c
+adpcm.c
+resample.c
+#if defined(TALKIE_TEST) && TALKIE_TEST
+test_signal.c
+#endif
+#ifdef SIMULATOR
+sim_microphone.c
+#endif

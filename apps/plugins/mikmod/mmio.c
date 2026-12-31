@@ -165,7 +165,11 @@ static int _mm_FileReader_Seek(MREADER* reader,long offset,int whence)
 static long _mm_FileReader_Tell(MREADER* reader)
 {
 	//return ftell(((MFILEREADER*)reader)->file)-reader->iobase;
+#ifdef HAVE_MODERN_PLUGINS
+	return lseek(((MFILEREADER*)reader)->file, 0, SEEK_CUR)-reader->iobase;
+#else
 	return lseek( (((MFILEREADER*)reader)->file)-reader->iobase, 0, SEEK_CUR );
+#endif
 }
 
 MREADER *_mm_new_file_reader(int fp)

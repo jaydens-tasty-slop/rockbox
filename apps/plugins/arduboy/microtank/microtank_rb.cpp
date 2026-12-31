@@ -15,10 +15,10 @@ static const char *const help[] = {
     "Drive your tank, shoot enemies, collect coins and upgrade in the "
     "tank shop.", "",
     "Directions: drive.", "",
-    "Select: fire (A).", "",
-    "Select + Down: B.", "",
-    "Select + Left: special attack (A+B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire (A).", "A: fire."), "",
+    AB_HELP("Select + Down: B.", "B: tank shop and back."), "",
+    AB_HELP("Select + Left: special attack (A+B).", "A + B: special attack."), "",
+    AB_HELP_MENU,
     NULL
 };
 

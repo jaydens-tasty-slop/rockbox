@@ -4,7 +4,10 @@ CELESTE_SRC := $(call preprocess, $(CELESTE_SRCDIR)/SOURCES)
 CELESTE_CPP := $(CELESTE_SRCDIR)/rockbox/engine.cpp $(CELESTE_SRCDIR)/rockbox/graphics.cpp
 CELESTE_OBJ := $(call c2obj, $(CELESTE_SRC) $(CELESTE_CPP))
 OTHER_SRC += $(CELESTE_SRC)
+# The Blu-ray target's compiler has no C++ frontend
+ifneq ($(MODELNAME),bdj)
 ROCKS += $(CELESTE_BUILDDIR)/celeste.rock
+endif
 $(CELESTE_BUILDDIR)/celeste.rock: $(CELESTE_OBJ)
 
 # Rockbox's C link rule is retained; these objects require only libgcc.

@@ -33,10 +33,10 @@ static const struct pk_keys *current_keys()
 static const char *const help[] = {
     "Falling blocks: complete rows to clear them.", "",
     "Left/Right: move the block. Down: drop it faster.", "",
-    "Select: rotate the block.", "",
-    "Select+Down: store the block and swap it with the stored one.", "",
+    PK_HELP("Select", "A") ": rotate the block.", "",
+    PK_HELP("Select+Down", "B") ": store the block and swap it with the stored one.", "",
     "Title and game over screens: Select starts.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP_MENU,
     NULL
 };
 

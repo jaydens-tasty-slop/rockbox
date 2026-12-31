@@ -1,0 +1,1034 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Greek. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: KEYBOX_HELP
+  desc: help; | starts a new paragraph. "Show" is KEYBOX_SHOW, "Other characters" is KEYBOX_OTHER_CHARACTERS.
+  user: core
+  <source>
+    *: "Keybox keeps your passwords in a file that only the master password opens.|If you forget the master password, nobody can bring the list back.|Select opens an entry and presses buttons. Hold Select for the menu. Left goes back; on the keyboard, hold it.|Letters that the keyboard doesn't have are in the menu, under Other characters.|It locks when you leave, and when the display has been dark for a minute. A change that you haven't saved is kept then, unless you plug in a cable.|The protection is simple: it stops someone who picks up the player, not an expert who has the file. Keep a copy of the list somewhere safe."
+    touchscreen: "Keybox keeps your passwords in a file that only the master password opens.|If you forget the master password, nobody can bring the list back.|Tap an entry to see it, and Show for its password. To leave, tap the arrow at the top or swipe up from the bottom.|Letters that the keyboard doesn't have are in the menu, under Other characters.|It locks when you leave, and when the display has been dark for a minute. A change that you haven't saved is kept then, unless you plug in a cable.|The protection is simple: it stops someone who picks up the player, not an expert who has the file. Keep a copy of the list somewhere safe."
+  </source>
+  <dest>
+    *: "Οι Κωδικοί κρατούν τους κωδικούς σας σε αρχείο που ανοίγει μόνο με τον κύριο κωδικό.|Αν ξεχάσετε τον κύριο κωδικό, κανείς δεν μπορεί να ανακτήσει τη λίστα.|Το Select ανοίγει μια εγγραφή και πατά κουμπιά. Κρατήστε Select για το μενού. Το Αριστερά πάει πίσω, στο πληκτρολόγιο, κρατήστε το.|Τα γράμματα που δεν έχει το πληκτρολόγιο είναι στο μενού, στο Άλλοι χαρακτήρες.|Κλειδώνει όταν βγαίνετε, και όταν η οθόνη μένει σβηστή ένα λεπτό. Μια μη αποθηκευμένη αλλαγή κρατιέται τότε, εκτός αν συνδέσετε καλώδιο.|Η προστασία είναι απλή: σταματά όποιον πάρει τη συσκευή, όχι έναν ειδικό που έχει το αρχείο. Κρατήστε αντίγραφο της λίστας κάπου ασφαλές."
+    touchscreen: "Οι Κωδικοί κρατούν τους κωδικούς σας σε αρχείο που ανοίγει μόνο με τον κύριο κωδικό.|Αν ξεχάσετε τον κύριο κωδικό, κανείς δεν μπορεί να ανακτήσει τη λίστα.|Πατήστε μια εγγραφή για να τη δείτε, και Εμφάνιση για τον κωδικό της. Για έξοδο, πατήστε το βέλος πάνω ή σύρετε προς τα πάνω από κάτω.|Τα γράμματα που δεν έχει το πληκτρολόγιο είναι στο μενού, στο Άλλοι χαρακτήρες.|Κλειδώνει όταν βγαίνετε, και όταν η οθόνη μένει σβηστή ένα λεπτό. Μια μη αποθηκευμένη αλλαγή κρατιέται τότε, εκτός αν συνδέσετε καλώδιο.|Η προστασία είναι απλή: σταματά όποιον πάρει τη συσκευή, όχι έναν ειδικό που έχει το αρχείο. Κρατήστε αντίγραφο της λίστας κάπου ασφαλές."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ABOUT
+  desc: about page; | starts a new paragraph. The names, keybox.dat and the folder stay as they are.
+  user: core
+  <source>
+    *: "The list is the file keybox.dat in the folder /.rockbox/rocks/apps. The Keybox of earlier versions opens it too.|It is encrypted with the Tiny Encryption Algorithm of David Wheeler and Roger Needham, with an MD5 key. That is old and simple.|From Keybox by Nils Wallménius. MD5 by the VideoLAN team. GPL."
+  </source>
+  <dest>
+    *: "Η λίστα είναι το αρχείο keybox.dat στον φάκελο /.rockbox/rocks/apps. Την ανοίγουν και οι Κωδικοί παλαιότερων εκδόσεων.|Κρυπτογραφείται με τον Tiny Encryption Algorithm των David Wheeler και Roger Needham, με κλειδί MD5. Είναι παλιός και απλός.|Από το Keybox του Nils Wallménius. MD5 της ομάδας VideoLAN. GPL."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET_ASK
+  desc: question above KEYBOX_KEEP and KEYBOX_DELETE_ALL
+  user: core
+  <source>
+    *: "Delete all passwords?"
+  </source>
+  <dest>
+    *: "Διαγραφή όλων των κωδικών;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_KEEP
+  desc: its first answer. Short.
+  user: core
+  <source>
+    *: "No, keep them"
+  </source>
+  <dest>
+    *: "Όχι, κράτημα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DELETE_ALL
+  desc: its other answer. Short.
+  user: core
+  <source>
+    *: "Delete all"
+  </source>
+  <dest>
+    *: "Διαγραφή όλων"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ALL_DELETED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "All deleted"
+  </source>
+  <dest>
+    *: "Διαγράφηκαν όλα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_DELETED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Not deleted: the card has a fault"
+  </source>
+  <dest>
+    *: "Δεν διαγράφηκε: βλάβη στην κάρτα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_DELETED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Card fault: not deleted"
+  </source>
+  <dest>
+    *: "Βλάβη κάρτας: όχι σβήσ."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SAVE_DAMAGED
+  desc: question: the end of the file on the card is damaged, and saving writes the file without it
+  user: core
+  <source>
+    *: "Save without the damaged part?"
+  </source>
+  <dest>
+    *: "Αποθήκευση χωρίς το χαλασμένο μέρος;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_SAVED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Δεν αποθηκεύτηκε. Γεμάτη κάρτα;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_SAVED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Not saved: card full?"
+  </source>
+  <dest>
+    *: "Όχι αποθήκ.: γεμάτη;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HALF_SAVED
+  desc: message for a moment: whether the change was saved is seen at the next start. One line.
+  user: core
+  <source>
+    *: "The card failed: look at the next start"
+  </source>
+  <dest>
+    *: "Βλάβη κάρτας: δείτε σε νέο άνοιγμα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HALF_SAVED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Card failed: look again"
+  </source>
+  <dest>
+    *: "Σφάλμα: δείτε ξανά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "The card has a fault: nothing is saved"
+  </source>
+  <dest>
+    *: "Βλάβη κάρτας: καμία αποθήκευση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY_SHORT
+  desc: the same on a small screen, and above the list there: at most 25 letters
+  user: core
+  <source>
+    *: "Card fault: no changes"
+  </source>
+  <dest>
+    *: "Βλάβη: χωρίς αλλαγές"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY_LIST
+  desc: above the list of entries; several lines
+  user: core
+  <source>
+    *: "The card has a fault. Nothing can be changed"
+  </source>
+  <dest>
+    *: "Η κάρτα έχει βλάβη. Τίποτα δεν αλλάζει"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_CHANGED
+  desc: message for a moment: a computer has changed the file meanwhile. One line.
+  user: core
+  <source>
+    *: "Not saved: the file has changed"
+  </source>
+  <dest>
+    *: "Δεν αποθηκεύτηκε: το αρχείο άλλαξε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_CHANGED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "File changed: not saved"
+  </source>
+  <dest>
+    *: "Άλλαξε το αρχείο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DISCARD_ASK
+  desc: question when an entry that was changed is left without saving
+  user: core
+  <source>
+    *: "Discard the changes?"
+  </source>
+  <dest>
+    *: "Απόρριψη αλλαγών;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_USER_NAME
+  desc: label of a field, and of a row with the name at its end
+  user: core
+  <source>
+    *: "User name"
+  </source>
+  <dest>
+    *: "Όνομα χρήστη"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_USER_NAME_SHORT
+  desc: the same on a small screen: at most 9 letters
+  user: core
+  <source>
+    *: "User"
+  </source>
+  <dest>
+    *: "Χρήστης"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_PASSWORD
+  desc: label of a field; also a title where KEYBOX_MASTER_PASSWORD doesn't fit
+  user: core
+  <source>
+    *: "Password"
+  </source>
+  <dest>
+    *: "Κωδικός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOTHING
+  desc: in place of a user name or password that is empty
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Κανένας"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_ENTRY
+  desc: title. Short.
+  user: core
+  <source>
+    *: "New entry"
+  </source>
+  <dest>
+    *: "Νέα εγγραφή"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_GIVE_TITLE
+  desc: message for a moment: an entry needs a title before it is saved. One line.
+  user: core
+  <source>
+    *: "Give it a title"
+  </source>
+  <dest>
+    *: "Δώστε τίτλο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NO_TITLE
+  desc: in the list, in place of a title that is empty
+  user: core
+  <source>
+    *: "No title"
+  </source>
+  <dest>
+    *: "Χωρίς τίτλο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HIDE_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Hide password"
+  </source>
+  <dest>
+    *: "Απόκρυψη κωδικού"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HIDE
+  desc: button beside the password that is typed, and KEYBOX_HIDE_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Hide"
+  </source>
+  <dest>
+    *: "Απόκρ."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SHOW_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Show password"
+  </source>
+  <dest>
+    *: "Εμφάνιση κωδικού"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SHOW
+  desc: button beside the password that is typed, and KEYBOX_SHOW_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Show"
+  </source>
+  <dest>
+    *: "Προβολή"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DELETE_ASK
+  desc: question; %s is the title of the entry
+  user: core
+  <source>
+    *: "Delete %s?"
+  </source>
+  <dest>
+    *: "Διαγραφή: %s;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CUT_OFF
+  desc: above the list of entries; several lines
+  user: core
+  <source>
+    *: "The file is damaged. Its last entries are lost"
+  </source>
+  <dest>
+    *: "Το αρχείο είναι χαλασμένο. Οι τελευταίες εγγραφές χάθηκαν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CUT_OFF_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Damaged: some are lost"
+  </source>
+  <dest>
+    *: "Βλάβη: χάθηκαν μερικοί"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_EMPTY
+  desc: in place of the list; title
+  user: core
+  <source>
+    *: "No passwords yet"
+  </source>
+  <dest>
+    *: "Κανένας κωδικός ακόμα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ADD_FIRST
+  desc: below KEYBOX_EMPTY; the button Add is at the bottom
+  user: core
+  <source>
+    *: "Add the first one"
+  </source>
+  <dest>
+    *: "Προσθέστε τον πρώτο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHANGE_MASTER
+  desc: menu entry
+  user: core
+  <source>
+    *: "Change master password"
+  </source>
+  <dest>
+    *: "Αλλαγή κύριου κωδικού"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LOCK
+  desc: menu entry: the list closes until the master password is typed
+  user: core
+  <source>
+    *: "Lock"
+  </source>
+  <dest>
+    *: "Κλείδωμα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET
+  desc: menu entry: deletes all entries and the master password, after a question
+  user: core
+  <source>
+    *: "Reset Keybox"
+  </source>
+  <dest>
+    *: "Επαναφορά Κωδικών"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FULL
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Keybox is full"
+  </source>
+  <dest>
+    *: "Οι Κωδικοί γέμισαν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NO_MATCH
+  desc: KEYBOX_DIFFERENT where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "No match"
+  </source>
+  <dest>
+    *: "Διαφέρουν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_WRONG
+  desc: KEYBOX_WRONG_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Wrong"
+  </source>
+  <dest>
+    *: "Λάθος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_MASTER_PASSWORD
+  desc: title of the screen where it is typed. Short.
+  user: core
+  <source>
+    *: "Master password"
+  </source>
+  <dest>
+    *: "Κύριος κωδικός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OLD_PASSWORD
+  desc: title: the master password until now. Short.
+  user: core
+  <source>
+    *: "Old password"
+  </source>
+  <dest>
+    *: "Παλιός κωδικός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OLD_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Old one"
+  </source>
+  <dest>
+    *: "Παλιός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_PASSWORD
+  desc: title: a new master password is chosen. Short.
+  user: core
+  <source>
+    *: "New password"
+  </source>
+  <dest>
+    *: "Νέος κωδικός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "New one"
+  </source>
+  <dest>
+    *: "Νέος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_REPEAT_PASSWORD
+  desc: title: the new password is typed once more. Short.
+  user: core
+  <source>
+    *: "Repeat it"
+  </source>
+  <dest>
+    *: "Επαναλάβετε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_REPEAT_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Repeat"
+  </source>
+  <dest>
+    *: "Ξανά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TOO_LONG
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "No longer than 31 letters"
+  </source>
+  <dest>
+    *: "Το πολύ 31 γράμματα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_WRONG_PASSWORD
+  desc: in the field, in place of what was typed. Short.
+  user: core
+  <source>
+    *: "Wrong password"
+  </source>
+  <dest>
+    *: "Λάθος κωδικός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_UNREADABLE
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "The file can't be read. Try again"
+  </source>
+  <dest>
+    *: "Σφάλμα ανάγνωσης. Δοκιμάστε ξανά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_UNREADABLE_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Can't read the file"
+  </source>
+  <dest>
+    *: "Δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TYPE_FIRST
+  desc: message for a moment: OK was pressed with nothing typed. One line.
+  user: core
+  <source>
+    *: "Type a password first"
+  </source>
+  <dest>
+    *: "Πρώτα γράψτε κωδικό"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DIFFERENT
+  desc: in the field: the second password isn't as the first; both are to be typed again
+  user: core
+  <source>
+    *: "They don't match. Again"
+  </source>
+  <dest>
+    *: "Δεν ταιριάζουν. Ξανά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DIFFERENT_SHORT
+  desc: the same on a small screen: at most 20 letters
+  user: core
+  <source>
+    *: "They don't match"
+  </source>
+  <dest>
+    *: "Δεν ταιριάζουν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHANGED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Password changed"
+  </source>
+  <dest>
+    *: "Ο κωδικός άλλαξε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SAVED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Password saved"
+  </source>
+  <dest>
+    *: "Ο κωδικός αποθηκεύτηκε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OTHER_ASK
+  desc: question before Rockbox's own keyboard opens, which doesn't hide what is typed
+  user: core
+  <source>
+    *: "The next keyboard shows the password. Open it?"
+  </source>
+  <dest>
+    *: "Το επόμενο πληκτρολόγιο δείχνει τον κωδικό. Άνοιγμα;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OTHER_CHARACTERS
+  desc: menu entry: opens a keyboard with more characters. The help names it.
+  user: core
+  <source>
+    *: "Other characters"
+  </source>
+  <dest>
+    *: "Άλλοι χαρακτήρες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LOCK_ASK
+  desc: question: Keybox asks for the password again over an entry that is being changed, and Back was pressed
+  user: core
+  <source>
+    *: "Your unsaved change will be lost. Lock?"
+  </source>
+  <dest>
+    *: "Η μη αποθηκευμένη αλλαγή θα χαθεί. Κλείδωμα;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_START
+  desc: first screen, before there is a list; title
+  user: core
+  <source>
+    *: "Keep your passwords here"
+  </source>
+  <dest>
+    *: "Κρατήστε εδώ τους κωδικούς σας"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ONE_OPENS_ALL
+  desc: below KEYBOX_START
+  user: core
+  <source>
+    *: "One master password opens them all"
+  </source>
+  <dest>
+    *: "Ένας κύριος κωδικός τους ανοίγει όλους"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ONE_OPENS_ALL_SHORT
+  desc: the same on a small screen: at most two lines
+  user: core
+  <source>
+    *: "One password opens all"
+  </source>
+  <dest>
+    *: "Ένας κωδικός για όλους"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHOOSE_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Choose a password"
+  </source>
+  <dest>
+    *: "Επιλογή κωδικού"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHOOSE
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Επιλογή"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_DAMAGED
+  desc: first screen; title
+  user: core
+  <source>
+    *: "The file is damaged"
+  </source>
+  <dest>
+    *: "Το αρχείο είναι χαλασμένο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOTHING_READ
+  desc: below KEYBOX_FILE_DAMAGED
+  user: core
+  <source>
+    *: "Nothing in it can be read"
+  </source>
+  <dest>
+    *: "Τίποτα δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET_BUTTON
+  desc: button beside Back: starts anew with an empty list, after a question. Very short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "Μηδέν"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CARD_FAULT
+  desc: first screen; title
+  user: core
+  <source>
+    *: "The card has a fault"
+  </source>
+  <dest>
+    *: "Η κάρτα έχει βλάβη"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LIST_UNREADABLE
+  desc: below KEYBOX_CARD_FAULT
+  user: core
+  <source>
+    *: "The list can't be read. A computer can repair the card"
+  </source>
+  <dest>
+    *: "Η λίστα δεν διαβάζεται. Ένας υπολογιστής μπορεί να διορθώσει την κάρτα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TRY_AGAIN
+  desc: button beside Back
+  user: core
+  <source>
+    *: "Try again"
+  </source>
+  <dest>
+    *: "Δοκιμή ξανά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_AGAIN
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Again"
+  </source>
+  <dest>
+    *: "Ξανά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SPACE
+  desc: the space bar of the keyboard. Very short.
+  user: core
+  <source>
+    *: "Space"
+  </source>
+  <dest>
+    *: "Κενό"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

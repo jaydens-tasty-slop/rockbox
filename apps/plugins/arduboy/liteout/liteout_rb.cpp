@@ -15,9 +15,9 @@ static const char *const help[] = {
     "Turn off all the lights: flipping a square also flips its four "
     "neighbours.", "",
     "Directions: move the cursor.", "",
-    "Select: flip (A) and start.", "",
-    "Select + Down: give up (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: flip (A) and start.", "A: flip and start."), "",
+    AB_HELP("Select + Down: give up (B).", "B: give up."), "",
+    AB_HELP_MENU,
     NULL
 };
 

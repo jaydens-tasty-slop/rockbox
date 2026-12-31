@@ -20,6 +20,7 @@
 #include "lib/highscore.h"
 #include "lib/playback_control.h"
 #include "lib/display_text.h"
+#include "lib/game_touch.h"
 
 
 
@@ -155,6 +156,13 @@
 #elif CONFIG_KEYPAD == TS28_PAD
 #define CLIX_BUTTON_QUIT    BUTTON_BACK
 #define CLIX_BUTTON_CLICK   BUTTON_MENU
+#if defined(USE_GAME_TOUCH) && defined(HAVE_PAD_BUTTONS)
+#define CLIX_HAS_CURSOR     /* a game controller's directions */
+#define CLIX_BUTTON_UP      BUTTON_PAD_UP
+#define CLIX_BUTTON_DOWN    BUTTON_PAD_DOWN
+#define CLIX_BUTTON_LEFT    BUTTON_PAD_LEFT
+#define CLIX_BUTTON_RIGHT   BUTTON_PAD_RIGHT
+#endif
 
 #elif (CONFIG_KEYPAD == ONDAVX777_PAD)
 #define CLIX_BUTTON_QUIT    BUTTON_POWER
@@ -376,7 +384,13 @@ struct highscore highscores[NUM_SCORES];
 #define BOARD_HEIGHT 18
 #endif
 
-#if (LCD_WIDTH>=480)
+#ifdef USE_GAME_TOUCH
+/* What is over the board: the score, what a tap does, and the menu button */
+#define HEADER_HEIGHT GAME_TOUCH_BUTTON
+#define CELL_SIZE (MIN(LCD_WIDTH / BOARD_WIDTH, \
+                       (LCD_HEIGHT - HEADER_HEIGHT) / BOARD_HEIGHT) - 1)
+
+#elif (LCD_WIDTH>=480)
 #if (LCD_WIDTH/BOARD_WIDTH) > (LCD_HEIGHT/BOARD_HEIGHT)
 #define CELL_SIZE (LCD_HEIGHT/BOARD_HEIGHT)
 #else
@@ -410,7 +424,12 @@ struct highscore highscores[NUM_SCORES];
 
 #define XYPOS(x,y) ((y) * BOARD_WIDTH + x)
 #define XOFS LCD_WIDTH/2-(BOARD_WIDTH * (CELL_SIZE + 1)/2)
+#ifdef USE_GAME_TOUCH
+#define YOFS HEADER_HEIGHT + (LCD_HEIGHT - HEADER_HEIGHT - \
+                              BOARD_HEIGHT * (CELL_SIZE + 1)) / 2
+#else
 #define YOFS (LCD_HEIGHT+10)/2-(BOARD_HEIGHT * (CELL_SIZE + 1)/2)
+#endif
 
 
 struct clix_game_state_t {
@@ -423,6 +442,9 @@ struct clix_game_state_t {
     int selected_count;
     int status;
     bool blink; /* true if selected CELLS are currently white */
+#ifdef USE_GAME_TOUCH
+    bool finger_marked; /* they stay white: no cursor has to be seen on them */
+#endif
 };
 
 /* game state enum */
@@ -447,35 +469,40 @@ enum {
     CC_DARK_GREEN
 };
 
-/*  recursive function to check if a neighbour cell is of the same color
-    if so call the function with the neighbours position
-*/
+/* Select a cell if it has this color and is not selected yet; it goes to the
+ * end of the list of cells whose neighbours have to be looked at */
+static void clix_select_cell(struct clix_game_state_t* state, const int x,
+                             const int y, const int color, uint8_t* cells)
+{
+    const int cell = XYPOS( x, y);
+
+    if( x < 0 || x >= BOARD_WIDTH || y < 0 || y >= BOARD_HEIGHT ||
+        state->board[cell] != color || state->board_selected[cell])
+        return;
+    state->board_selected[cell] = true;
+    cells[state->selected_count++] = cell;
+}
+
+/* Select all cells of the same color that are connected to this one. The list
+ * takes a byte for each cell of the board; recursion took much more stack. */
 static void clix_set_selected(struct clix_game_state_t* state,
                                 const int x, const int y)
 {
-    state->selected_count++;
-    state->board_selected[ XYPOS( x, y)] = true;
-    int current_color = state->board[ XYPOS( x, y)];
+    uint8_t cells[BOARD_WIDTH * BOARD_HEIGHT];
+    const int color = state->board[ XYPOS( x, y)];
+    int i;
 
-    if( (x - 1) >= 0 &&
-        state->board[ XYPOS( x - 1, y)] == current_color &&
-        state->board_selected[ XYPOS(x - 1, y)] == false)
-        clix_set_selected( state, x - 1, y);
+    clix_select_cell( state, x, y, color, cells);
+    for( i = 0; i < state->selected_count; ++i)
+    {
+        const int cell_x = cells[i] % BOARD_WIDTH;
+        const int cell_y = cells[i] / BOARD_WIDTH;
 
-    if( (y + 1) < BOARD_HEIGHT &&
-        state->board[ XYPOS( x, y + 1)] == current_color &&
-        state->board_selected[ XYPOS(x, y + 1)] == false)
-        clix_set_selected( state, x, y + 1);
-
-    if( (x + 1) < BOARD_WIDTH &&
-        state->board[ XYPOS( x + 1, y)] == current_color &&
-        state->board_selected[ XYPOS(x + 1, y)] == false)
-        clix_set_selected( state, x + 1, y);
-
-    if( (y - 1) >= 0 &&
-        state->board[ XYPOS( x, y - 1)] == current_color &&
-        state->board_selected[ XYPOS(x, y - 1)] == false)
-        clix_set_selected( state, x, y - 1);
+        clix_select_cell( state, cell_x - 1, cell_y, color, cells);
+        clix_select_cell( state, cell_x, cell_y + 1, color, cells);
+        clix_select_cell( state, cell_x + 1, cell_y, color, cells);
+        clix_select_cell( state, cell_x, cell_y - 1, color, cells);
+    }
 }
 
 /* updates "blinking" cells by finding out which one is a valid neighbours */
@@ -489,7 +516,10 @@ static void clix_update_selected(struct clix_game_state_t* state)
     }
     state->selected_count = 0;
 
-    /* recursion starts here */
+#ifdef USE_GAME_TOUCH
+    if( state->x < 0)   /* nothing is marked until a finger marks it */
+        return;
+#endif
     clix_set_selected( state, state->x, state->y);
 }
 
@@ -501,7 +531,9 @@ static void clix_init_new_level(struct clix_game_state_t* state)
 
     state->y = BOARD_HEIGHT / 2;
     state->x = BOARD_WIDTH / 2;
-
+#ifdef USE_GAME_TOUCH
+    state->x = -1;
+#endif
 
     /* create a random colored board, according to the current level */
     for(i = 0; i < BOARD_HEIGHT * BOARD_WIDTH; ++i)
@@ -517,6 +549,9 @@ static void clix_init(struct clix_game_state_t* state)
     state->level = 1;
     state->score = 0;
     state->blink = false;
+#ifdef USE_GAME_TOUCH
+    state->finger_marked = false;
+#endif
     state->status = CLIX_CONTINUE;
 
     clix_init_new_level(state);
@@ -533,7 +568,13 @@ static void clix_draw_cell(struct clix_game_state_t* state, const int x, const i
     realx += x * (CELL_SIZE + 1);
     realy += y * (CELL_SIZE + 1);
 
-    if (state->blink && state->board_selected[ XYPOS( x, y)]) {
+#ifdef USE_GAME_TOUCH
+    const bool white = state->blink || state->finger_marked;
+#else
+    const bool white = state->blink;
+#endif
+
+    if (white && state->board_selected[ XYPOS( x, y)]) {
         rb->lcd_set_foreground(LCD_WHITE);
     } else {
         switch (state->board[ XYPOS( x, y)])
@@ -583,6 +624,22 @@ static void clix_draw_cell(struct clix_game_state_t* state, const int x, const i
     }
 }
 
+#ifdef USE_GAME_TOUCH
+/* What a tap does now */
+static void clix_draw_hint(const struct clix_game_state_t* state)
+{
+    const int y = MARGIN + 14;
+
+    if (state->selected_count == 0)
+        rb->lcd_putsxy( MARGIN, y, "Tap a group of blocks");
+    else if (state->selected_count == 1)
+        rb->lcd_putsxy( MARGIN, y, "A single block stays");
+    else
+        rb->lcd_putsxyf( MARGIN, y, "Tap again: +%d",
+                         state->selected_count * state->level);
+}
+#endif
+
 /* main function of drawing the whole board and score... */
 static void clix_draw(struct clix_game_state_t* state)
 {
@@ -601,6 +658,10 @@ static void clix_draw(struct clix_game_state_t* state)
     rb->lcd_putsxy( 75, MARGIN, "Level:");
     rb->lcd_putsxyf( 113, MARGIN, "%d", state->level);
 #endif
+#ifdef USE_GAME_TOUCH
+    clix_draw_hint(state);
+    game_touch_draw_button();
+#endif
     for( i = 0; i < BOARD_WIDTH; ++i)
     {
         for( j = 0; j < BOARD_HEIGHT; ++j)
@@ -613,6 +674,7 @@ static void clix_draw(struct clix_game_state_t* state)
     rb->lcd_set_foreground(LCD_WHITE);
 }
 
+#if !defined(USE_GAME_TOUCH) || defined(CLIX_HAS_CURSOR)
 static void clix_move_cursor(struct clix_game_state_t* state, const bool left)
 {
     int x, y;
@@ -644,6 +706,7 @@ static void clix_move_cursor(struct clix_game_state_t* state, const bool left)
         }
     } while ( y != state->y);
 }
+#endif
 
 /* returns the color of the given position, if out of bounds return CC_BLACK */
 static int clix_get_color(struct clix_game_state_t* state, const int x, const int y)
@@ -746,7 +809,11 @@ static int clix_clear_selected(struct clix_game_state_t* state)
 
         /* set cursor to the right position */
         if (state->status == CLIX_CONTINUE) {
+#ifdef USE_GAME_TOUCH
+            state->x = -1;
+#else
             clix_move_cursor( state, true);
+#endif
             clix_update_selected( state);
         }
     }
@@ -762,11 +829,19 @@ static bool clix_help(void)
         "the", "next", "level.", "You", "can", "only", "remove", "blocks,",
         "if", "at", "least", "two", "blocks", "with", "the", "same", "color",
         "have", "a", "direct", "connection.", "The", "more", "blocks", "you",
-        "remove", "per", "turn,", "the", "more", "points", "you", "get."
+        "remove", "per", "turn,", "the", "more", "points", "you", "get.",
+#ifdef USE_GAME_TOUCH
+        "", "", "Controls", "",
+        "Tap", "a", "group", "to", "mark", "it,", "and", "tap", "it", "again",
+        "to", "remove", "it.", GAME_TOUCH_MENU_WORDS
+#endif
     };
     static struct style_text formation[]={
         { 0, TEXT_CENTER|TEXT_UNDERLINE },
         { 2, C_RED },
+#ifdef USE_GAME_TOUCH
+        { 47, C_RED },
+#endif
         LAST_STYLE_ITEM
     };
 
@@ -791,6 +866,8 @@ static int clix_menu_cb(int action,
     return action;
 }
 
+static enum plugin_status clix_left_with = PLUGIN_OK;
+
 static int clix_menu(struct clix_game_state_t* state, bool ingame)
 {
     rb->button_clear_queue();
@@ -810,7 +887,7 @@ static int clix_menu(struct clix_game_state_t* state, bool ingame)
 
     while (!leave_menu) {
 
-        switch (rb->do_menu(&main_menu, &choice, NULL, false)) {
+        switch (plugin_do_menu_home(&main_menu, &choice, NULL, false)) {
             case 0:
                 leave_menu=true;
                 ret = 0;
@@ -837,10 +914,28 @@ static int clix_menu(struct clix_game_state_t* state, bool ingame)
                 leave_menu=true;
                 ret = 1;
                 break;
+#ifdef HAVE_TOUCH_GESTURES
+            case GO_TO_ROOT:        /* Home: the same, but to the main menu */
+                if (!ingame)
+                    clix_left_with = PLUGIN_GOTO_ROOT;
+                leave_menu=true;
+                ret = ingame ? 0 : 1;
+                break;
+#endif
+#ifdef PLUGIN_MENU_BACK
+            case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the
+                                     * swipe): the game resumed, or left */
+                leave_menu=true;
+                ret = ingame ? 0 : 1;
+                break;
+#endif
             default:
                 break;
         }
     }
+#ifdef USE_GAME_TOUCH
+    game_touch_begin();
+#endif
 
     return ret;
 }
@@ -891,6 +986,45 @@ static int clix_click(struct clix_game_state_t* state)
     return 0;
 }
 
+#ifdef USE_GAME_TOUCH
+
+/* The first tap on a group marks it and the second takes it. Returns the key
+ * that a touch stands for, or BUTTON_NONE. */
+static int clix_tap(struct clix_game_state_t* state, int x, int y)
+{
+    const bool above = x < (XOFS) || y < (YOFS);
+
+    x = (x - (XOFS)) / (CELL_SIZE + 1);
+    y = (y - (YOFS)) / (CELL_SIZE + 1);
+    if (above || clix_get_color( state, x, y) == CC_BLACK)
+        x = y = -1;
+    else if (state->board_selected[XYPOS( x, y)])
+        return CLIX_BUTTON_CLICK;
+    state->x = x;
+    state->y = y;
+    clix_update_selected( state);
+    state->finger_marked = true;
+    return BUTTON_NONE;
+}
+
+/* false: the touch changed nothing */
+static bool clix_touch(struct clix_game_state_t* state, int* button)
+{
+    switch (game_touch_event( *button))
+    {
+        case GAME_TOUCH_TAP:
+            *button = clix_tap( state, game_touch.x, game_touch.y);
+            return true;
+        case GAME_TOUCH_MENU:
+        case GAME_TOUCH_HOME:       /* a game left is lost: ask */
+            *button = CLIX_BUTTON_QUIT;
+            return true;
+        default:
+            return false;
+    }
+}
+#endif
+
 static int clix_handle_game(struct clix_game_state_t* state)
 {
     int button;
@@ -899,7 +1033,9 @@ static int clix_handle_game(struct clix_game_state_t* state)
     int time;
     int start;
     int end;
+#ifndef USE_GAME_TOUCH
     int oldx, oldy;
+#endif
 
     if (clix_menu(state, 0))
         return 1;
@@ -916,11 +1052,19 @@ static int clix_handle_game(struct clix_game_state_t* state)
         end = start + time;
         while(TIME_BEFORE(*rb->current_tick, end))
         {
+#ifndef USE_GAME_TOUCH
             oldx = state->x;
             oldy = state->y;
+#endif
 
             button = rb->button_get_w_tmo(end - *rb->current_tick);
-#ifdef HAVE_TOUCHSCREEN
+#ifdef USE_GAME_TOUCH
+            if (!IS_SYSEVENT(button) && (button & BUTTON_TOUCHSCREEN))
+            {
+                if (!clix_touch( state, &button))
+                    continue;
+            }
+#elif defined(HAVE_TOUCHSCREEN)
             if(button & BUTTON_TOUCHSCREEN)
             {
                 int x = rb->button_get_data() >> 16;
@@ -947,9 +1091,18 @@ static int clix_handle_game(struct clix_game_state_t* state)
                 }
             }
 #endif
+#ifdef CLIX_HAS_CURSOR
+            if (!IS_SYSEVENT(button) &&
+                button & (CLIX_BUTTON_UP | CLIX_BUTTON_DOWN |
+                          CLIX_BUTTON_LEFT | CLIX_BUTTON_RIGHT)) {
+                state->finger_marked = false;
+                if (state->x < 0)
+                    state->x = state->y = 0;    /* the first press shows it */
+            }
+#endif
             switch( button)
             {
-#ifndef HAVE_TOUCHSCREEN
+#if !defined(HAVE_TOUCHSCREEN) || defined(CLIX_HAS_CURSOR)
 #ifdef CLIX_BUTTON_SCROLL_BACK
                 case CLIX_BUTTON_SCROLL_BACK:
                 case CLIX_BUTTON_SCROLL_BACK|BUTTON_REPEAT:
@@ -1005,7 +1158,7 @@ static int clix_handle_game(struct clix_game_state_t* state)
                     clix_move_cursor(state, true);
                 break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_A:
 #endif
                 case CLIX_BUTTON_CLICK:
@@ -1013,7 +1166,7 @@ static int clix_handle_game(struct clix_game_state_t* state)
                         return 1;
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_MENU:
                 case BUTTON_PAD_HOME:
 #endif
@@ -1024,10 +1177,15 @@ static int clix_handle_game(struct clix_game_state_t* state)
                     }
                 break;
                 default:
+#ifdef HAVE_MODERN_PLUGINS
+                    if (rb->default_event_handler(button) == SYS_USB_CONNECTED)
+                        return 1;
+#endif
 
                 break;
             }
 
+#ifndef USE_GAME_TOUCH
             if( (oldx != state->x || oldy != state->y) &&
                 state->board_selected[ XYPOS( oldx, oldy)] !=
                 state->board_selected[ XYPOS( state->x, state->y)]
@@ -1035,6 +1193,7 @@ static int clix_handle_game(struct clix_game_state_t* state)
             {
                 clix_update_selected(state);
             }
+#endif
             clix_draw(state);
             rb->sleep(time);
         }
@@ -1056,10 +1215,14 @@ enum plugin_status plugin_start(const void* parameter)
 
     highscore_load(SCORE_FILE, highscores, NUM_SCORES);
 
-    struct clix_game_state_t state;
+    static struct clix_game_state_t state;
     clix_handle_game( &state);
 
     highscore_save(SCORE_FILE, highscores, NUM_SCORES);
 
+#ifdef USE_GAME_TOUCH
+    return clix_left_with;
+#else
     return PLUGIN_OK;
+#endif
 }

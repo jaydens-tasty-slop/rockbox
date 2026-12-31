@@ -44,6 +44,7 @@
 #include "devlog.h"
 #include "dev_shell.h"
 #endif
+#include "playback_diag.h"
 
 /* 2 channels * 2 bytes/sample, interleaved */
 #define PCMBUF_SAMPLE_SIZE   (2 * 2)
@@ -155,7 +156,12 @@ static size_t chunk_widx;
 
 static size_t pcmbuf_bytes_waiting;
 static struct chunkdesc *current_desc;
+#ifdef TARGET_AUDIO_BUFFER_CAP
+/* A start can fail for want of memory before the first pcmbuf_init() */
+static size_t chunk_transidx = INVALID_BUF_INDEX;
+#else
 static size_t chunk_transidx;
+#endif
 
 static size_t pcmbuf_watermark = 0;
 
@@ -681,6 +687,7 @@ size_t pcmbuf_heap_allocation_size(void)
 void pcmbuf_forget(void)
 {
     pcmbuf_descriptors = NULL;
+    chunk_transidx = INVALID_BUF_INDEX;
 }
 #endif
 
@@ -935,6 +942,10 @@ static void pcmbuf_pcm_callback(const void **start, size_t *size)
     if (index == chunk_widx && !fade_out_complete)
         dev_pcm_starved(track_change);  /* ran dry: an underrun, or a track's end */
 #endif
+#ifdef HAVE_PLAYBACK_DIAG
+    if (index == chunk_widx && !fade_out_complete)
+        playback_diag_pcm_starved(track_change);
+#endif
     if (index != chunk_widx && !fade_out_complete)
     {
         current_desc = desc = index_chunkdesc(index);
@@ -943,6 +954,9 @@ static void pcmbuf_pcm_callback(const void **start, size_t *size)
         *size = desc->size;
 #ifdef HAVE_DEVLOG
         dev_chunks_played++;
+#endif
+#ifdef HAVE_PLAYBACK_DIAG
+        playback_diag_pcm_fed();
 #endif
 
         if (desc->pos_key != 0)
@@ -1007,6 +1021,9 @@ void pcmbuf_play_stop(void)
     mixer_channel_stop(PCM_MIXER_CHAN_PLAYBACK);
 #ifdef HAVE_DEVLOG
     dev_pcm_stopped();
+#endif
+#ifdef HAVE_PLAYBACK_DIAG
+    playback_diag_pcm_stopped();
 #endif
 
     /* Reset buffer */

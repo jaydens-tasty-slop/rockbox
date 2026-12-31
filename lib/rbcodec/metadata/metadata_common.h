@@ -42,6 +42,9 @@ struct ogg_file
 {
     int fd;
     bool packet_ended;
+#ifdef OGG_SKIP_LARGE_COMMENTS
+    off_t page;             /* where the last page read starts */
+#endif
     long packet_remaining;
 };
 

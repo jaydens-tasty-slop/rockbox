@@ -18,10 +18,10 @@ static const struct pk_keys *current_keys() { return &keys; }
 
 static const char *const help[] = {
     "Steer your ship home through asteroids and hostile ships.", "",
-    "Select: fire the laser. Firing also changes your direction.", "",
+    PK_HELP("Select", "A") ": fire the laser. Firing also changes your direction.", "",
     "Up/Down on the title screen: sound (both, music, effects, off).", "",
-    "On the score screen hold Select+Down to clear the high scores.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    "On the score screen hold " PK_HELP("Select+Down", "Select") " to clear the high scores.", "",
+    PK_HELP_MENU,
     NULL
 };
 

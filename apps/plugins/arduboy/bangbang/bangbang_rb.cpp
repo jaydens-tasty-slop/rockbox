@@ -14,8 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Two players take turns lobbing cannon shots over random terrain "
     "until one cannon is hit.", "",
-    "Up/Down: aim angle. Left/Right: power. Select (A): fire.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Up/Down: aim angle. Left/Right: power. "
+    AB_HELP("Select (A): fire.", "A: fire."), "",
+    AB_HELP_MENU,
     NULL
 };
 

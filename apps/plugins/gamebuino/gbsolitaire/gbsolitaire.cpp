@@ -5,9 +5,9 @@
 static const char *const help[] = {
     "Klondike solitaire. Build the four foundations up by suit from ace "
     "to king; tableau piles alternate colours, descending.", "",
-    "Arrows move the cursor. SELECT (A) picks up and drops; SELECT+DOWN "
-    "(B) opens the game menu. Statistics are saved.", "",
-    "Hold SELECT+UP for 0.5 s for this pause menu.",
+    "Arrows move the cursor. " GB_HELP("SELECT (A)", "A") " picks up and "
+    "drops; " GB_HELP("SELECT+DOWN (B)", "B") " opens the game menu. Statistics are saved.", "",
+    GB_HELP_MENU,
     NULL
 };
 
@@ -15,8 +15,7 @@ static const char *const credits[] = {
     "Solitaire", "",
     "Gamebuino Classic Solitaire by Andy O'Neill.",
     "github.com/ArduboyCollection/gamebuino-solitaire",
-    "License: MIT; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/gbsolitaire/.",
+    "License: MIT.",
     NULL
 };
 

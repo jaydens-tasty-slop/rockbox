@@ -1,0 +1,149 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Japanese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: STAR_LABEL_LEVEL
+  desc: label over the number of the level, in a narrow column of 48 pixels. Very short.
+  user: core
+  <source>
+    *: "Level"
+  </source>
+  <dest>
+    *: "レベル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_LABEL_STARS
+  desc: label over the number of stars still to take, in a narrow column of about 48 pixels. Very short.
+  user: core
+  <source>
+    *: "Stars"
+  </source>
+  <dest>
+    *: "星"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_RETRY
+  desc: button in the same column: begin the level again. Very short.
+  user: core
+  <source>
+    *: "Retry"
+  </source>
+  <dest>
+    *: "再挑戦"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_CONGRATULATIONS
+  desc: title after the last level. Short.
+  user: core
+  <source>
+    *: "Congratulations!"
+  </source>
+  <dest>
+    *: "おめでとう!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_ALL_SOLVED
+  desc: below "Congratulations!"
+  user: core
+  <source>
+    *: "You have solved all the levels. Tap to start again."
+  </source>
+  <dest>
+    *: "全レベルをクリアしました。タップで最初から。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_LEVEL_NUMBER
+  desc: the level one plays, or reached. Short.
+  user: core
+  <source>
+    *: "Level %d"
+  </source>
+  <dest>
+    *: "レベル%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_CHOOSE_LEVEL
+  desc: entry of the menu, and title of the list of levels
+  user: core
+  <source>
+    *: "Choose level"
+  </source>
+  <dest>
+    *: "レベル選択"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_RESTART_LEVEL
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Restart level"
+  </source>
+  <dest>
+    *: "レベルをやり直す"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters.
+  user: core
+  <source>
+    *: "Take all the stars to go to the next level.|Swipe, or tap beside the ball: it rolls that way until something stops it.|Tap the green block to move that instead, as a wall where you need one. It can't take stars. The button with the ball or the block changes between them too."
+  </source>
+  <dest>
+    *: "すべての星を取ると次のレベルに進みます。|スワイプするかボールの隣をタップすると、何かに当たるまで転がります。|緑のブロックをタップすると、そちらを動かして好きな場所の壁にできます。ブロックは星を取れません。ボールかブロックの絵のボタンでも切り替えられます。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Star|By Frederic Dang Ngoc.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Star|作: Frederic Dang Ngoc。|フリーソフトウェアです: GNU GPL バージョン2以降。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -416,8 +416,12 @@ void xlcd_gray_bitmap(const unsigned char *src, int x, int y, int width,
 void xlcd_color_bitmap_part(const unsigned char *src, int src_x, int src_y,
                             int stride, int x, int y, int width, int height)
 {
+#ifdef HAVE_LCD_PALETTE
+    fb_data row[LCD_WIDTH];
+#else
     size_t dst_stride;
     fb_data *lcd_fb = get_framebuffer(NULL, &dst_stride);
+#endif
 
     const unsigned char *src_end;
     fb_data *dst;
@@ -447,7 +451,11 @@ void xlcd_color_bitmap_part(const unsigned char *src, int src_x, int src_y,
 
     src    += 3 * (stride * src_y + src_x); /* move starting point */
     src_end = src + 3 * stride * height;
+#ifdef HAVE_LCD_PALETTE
+    dst     = row;
+#else
     dst     = lcd_fb + dst_stride * y + x;
+#endif
 
     do
     {
@@ -474,7 +482,11 @@ void xlcd_color_bitmap_part(const unsigned char *src, int src_x, int src_y,
         while (src_row < row_end);
 
         src +=  3 * stride;
+#ifdef HAVE_LCD_PALETTE
+        rb->lcd_bitmap(row, x, y++, width, 1);
+#else
         dst += dst_stride;
+#endif
     }
     while (src < src_end);
 }

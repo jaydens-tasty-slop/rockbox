@@ -14,9 +14,11 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Set up a tire launcher, rev the engine and send the tire as far as it will go.", "",
     "Up / Down: change the setting on each setup screen.", "",
-    "Select (B): next screen; at the start line hold to rev, release to launch; after a run, go again.", "",
-    "Select + Down (A): back one screen; after a run, back to the title.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select (B): ", "B: ")
+    "next screen; at the start line hold to rev, release to launch; after a run, go again.", "",
+    AB_HELP("Select + Down (A): ", "A: ")
+    "back one screen; after a run, back to the title.", "",
+    AB_HELP_MENU,
     NULL
 };
 

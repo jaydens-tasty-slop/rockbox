@@ -1149,6 +1149,9 @@ static void free_game(game_state *state)
     }
     sfree(state->pencil);
     sfree(state->sequence);
+#ifdef PUZZLES_LITTLE_MEMORY
+    sfree(state->dividers);     /* upstream forgets them */
+#endif
     sfree(state);
 }
 

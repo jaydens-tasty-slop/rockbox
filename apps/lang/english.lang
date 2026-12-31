@@ -332,7 +332,7 @@
   <source>
     *: "PLAY = Yes"
     cowond2*: "MENU, or top-right = Yes"
-    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3: "SELECT = Yes"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4,m7: "SELECT = Yes"
     iriverh100,iriverh120,iriverh300: "NAVI = Yes"
     mrobe500: "PLAY, POWER, or top-right = Yes"
     vibe500: "OK = Yes"
@@ -340,7 +340,7 @@
   <dest>
     *: "PLAY = Yes"
     cowond2*: "MENU, or top-right = Yes"
-    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3: "SELECT = Yes"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4,m7: "SELECT = Yes"
     iriverh100,iriverh120,iriverh300: "NAVI = Yes"
     mrobe500: "PLAY, POWER, or top-right = Yes"
     vibe500: "OK = Yes"
@@ -2075,14 +2075,18 @@
   user: core
   <source>
     *: "Building database... %d found (OFF to return)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*,yp3: "Building database... %d found (LEFT to return)"
+    d30,yp3t28m: "Building database... %d found (POWER to return)"
+    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*,yp3,yp3access,ts17,yp4,m7: "Building database... %d found (LEFT to return)"
+    ts28: "Building database... %d found (BACK to return)"
     gogearsa9200: "Building database... %d found (REW to return)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Building database... %d found (PREV to return)"
     iriverh100,iriverh120,iriverh300: "Building database... %d found (STOP to return)"
   </source>
   <dest>
     *: "Building database... %d found (OFF to return)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*,yp3: "Building database... %d found (LEFT to return)"
+    d30,yp3t28m: "Building database... %d found (POWER to return)"
+    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*,yp3,yp3access,ts17,yp4,m7: "Building database... %d found (LEFT to return)"
+    ts28: "Building database... %d found (BACK to return)"
     gogearsa9200: "Building database... %d found (REW to return)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Building database... %d found (PREV to return)"
     iriverh100,iriverh120,iriverh300: "Building database... %d found (STOP to return)"
@@ -2162,6 +2166,40 @@
   </dest>
   <voice>
     *: "Update Now"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MAKE_ALL_COVERS
+  desc: question after a database update that added albums; above LANG_ABOUT_MINUTES. Short.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "Make all covers now?"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "Make all covers now?"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: "Make all covers now?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ABOUT_MINUTES
+  desc: how long it takes, under LANG_MAKE_ALL_COVERS. %d is 1 or more; no plural forms.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "About %d min"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "About %d min"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: ""
   </voice>
 </phrase>
 <phrase>
@@ -3627,22 +3665,24 @@
   <source>
     *: none
     rtc: "ON = Set"
-    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*: "PLAY = Set"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Set"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*,ts17,ts28: "PLAY = Set"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4,m7: "SELECT = Set"
     iriverh100,iriverh120,iriverh300: "NAVI = Set"
     mpiohd300: "ENTER = Set"
     mrobe500: "HEART = Set"
     vibe500: "OK = Set"
+    yp3t28m,d30: "[Set]"
   </source>
   <dest>
     *: none
     rtc: "ON = Set"
-    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*: "PLAY = Set"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Set"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,xduoox3*,ts17,ts28: "PLAY = Set"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4,m7: "SELECT = Set"
     iriverh100,iriverh120,iriverh300: "NAVI = Set"
     mpiohd300: "ENTER = Set"
     mrobe500: "HEART = Set"
     vibe500: "OK = Set"
+    yp3t28m,d30: "[Set]"
   </dest>
   <voice>
     *: none
@@ -3655,8 +3695,8 @@
   <source>
     *: none
     rtc: "OFF = Revert"
-    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*: "BACK = Revert"
-    gigabeatfx,mrobe500: "POWER = Revert"
+    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*,yp4,m7,ts28: "BACK = Revert"
+    gigabeatfx,mrobe500,ts17: "POWER = Revert"
     gogearsa9200: "LEFT = Revert"
     iaudiom5,iaudiox5: "RECORD = Revert"
     ipod*,mpiohd300,sansac200*: "MENU = Revert"
@@ -3665,12 +3705,14 @@
     mrobe100: "DISPLAY = Revert"
     samsungyh*: "REW = Revert"
     vibe500: "CANCEL = Revert"
+    yp3,yp3access: "Long LEFT = Revert"
+    yp3t28m,d30: "[Revert]"
   </source>
   <dest>
     *: none
     rtc: "OFF = Revert"
-    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*: "BACK = Revert"
-    gigabeatfx,mrobe500: "POWER = Revert"
+    aigoerosq,erosqnative,gigabeats,sansafuzeplus,xduoox3*,yp4,m7,ts28: "BACK = Revert"
+    gigabeatfx,mrobe500,ts17: "POWER = Revert"
     gogearsa9200: "LEFT = Revert"
     iaudiom5,iaudiox5: "RECORD = Revert"
     ipod*,mpiohd300,sansac200*: "MENU = Revert"
@@ -3679,6 +3721,8 @@
     mrobe100: "DISPLAY = Revert"
     samsungyh*: "REW = Revert"
     vibe500: "CANCEL = Revert"
+    yp3,yp3access: "Long LEFT = Revert"
+    yp3t28m,d30: "[Revert]"
   </dest>
   <voice>
     *: none
@@ -7223,19 +7267,21 @@
   user: core
   <source>
     *: none
-    iaudiom5,iaudiox5: "The disk is full. Press POWER to continue."
+    iaudiom5,iaudiox5,d30,yp3t28m: "The disk is full. Press POWER to continue."
     iriverh100,iriverh120,iriverh300: "The disk is full. Press STOP to continue."
     recording: "The disk is full. Press OFF to continue."
-    samsungyh*: "Disk full. Press LEFT to continue."
+    samsungyh*,yp3,yp3access,ts17,yp4,m7: "Disk full. Press LEFT to continue."
     sansac200*,sansae200*,vibe500: "The disk is full. Press PREV to continue."
+    ts28: "The disk is full. Press BACK to continue."
   </source>
   <dest>
     *: none
-    iaudiom5,iaudiox5: "The disk is full. Press POWER to continue."
+    iaudiom5,iaudiox5,d30,yp3t28m: "The disk is full. Press POWER to continue."
     iriverh100,iriverh120,iriverh300: "The disk is full. Press STOP to continue."
     recording: "The disk is full. Press OFF to continue."
-    samsungyh*: "Disk full. Press LEFT to continue."
+    samsungyh*,yp3,yp3access,ts17,yp4,m7: "Disk full. Press LEFT to continue."
     sansac200*,sansae200*,vibe500: "The disk is full. Press PREV to continue."
+    ts28: "The disk is full. Press BACK to continue."
   </dest>
   <voice>
     *: none
@@ -7276,23 +7322,23 @@
   user: core
   <source>
     *: "OFF to abort"
-    gigabeatfx: "POWER to abort"
-    gigabeats,sansafuzeplus: "BACK to abort"
+    d30,gigabeatfx,yp3t28m: "POWER to abort"
+    gigabeats,sansafuzeplus,ts28: "BACK to abort"
     iaudiom5,iaudiox5: "Long PLAY to abort"
     ipod*: "PLAY/PAUSE to abort"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV to abort"
     iriverh100,iriverh120,iriverh300: "STOP to abort"
-    yp3: "LEFT to abort"
+    yp3,yp3access,ts17,yp4,m7: "LEFT to abort"
   </source>
   <dest>
     *: "OFF to abort"
-    gigabeatfx: "POWER to abort"
-    gigabeats,sansafuzeplus: "BACK to abort"
+    d30,gigabeatfx,yp3t28m: "POWER to abort"
+    gigabeats,sansafuzeplus,ts28: "BACK to abort"
     iaudiom5,iaudiox5: "Long PLAY to abort"
     ipod*: "PLAY/PAUSE to abort"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV to abort"
     iriverh100,iriverh120,iriverh300: "STOP to abort"
-    yp3: "LEFT to abort"
+    yp3,yp3access,ts17,yp4,m7: "LEFT to abort"
   </dest>
   <voice>
     *: ""
@@ -11300,6 +11346,57 @@
   </dest>
   <voice>
     *: "open picture flow"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_IN_COVERS
+  desc: in the menus of a song or an album: opens the Covers app at the album. Covers is the app's name.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Show in Covers"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Show in Covers"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Show in Covers"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_COVER
+  desc: in the database's first menu, below Album: opens the Covers app
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Albums by Cover"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Albums by Cover"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Albums by Cover"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COVERS_STOPS_MUSIC
+  desc: question before the Covers app is opened, on players where an app stops the music. Short.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Stop the music and open Covers?"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "Stop the music and open Covers?"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "Stop the music and open Covers?"
   </voice>
 </phrase>
 <phrase>
@@ -17293,11 +17390,11 @@
   user: core
   <source>
     *: "Not enough memory for the database menus. Stop playback and try again."
-    yp3: "Not enough memory for the database menus. Try a lighter theme."
+    yp3*,yp4,m7,d30: "Not enough memory for the database menus. Try a lighter theme."
   </source>
   <dest>
     *: "Not enough memory for the database menus. Stop playback and try again."
-    yp3: "Not enough memory for the database menus. Try a lighter theme."
+    yp3*,yp4,m7,d30: "Not enough memory for the database menus. Try a lighter theme."
   </dest>
   <voice>
     *: "Not enough memory"
@@ -17309,15 +17406,15 @@
   user: core
   <source>
     *: none
-    bluetooth: "Bluetooth"
+    bluetooth,yp4,m7,d30: "Bluetooth"
   </source>
   <dest>
     *: none
-    bluetooth: "Bluetooth"
+    bluetooth,yp4,m7,d30: "Bluetooth"
   </dest>
   <voice>
     *: none
-    bluetooth: "Bluetooth"
+    bluetooth,yp4,m7,d30: "Bluetooth"
   </voice>
 </phrase>
 <phrase>
@@ -17595,15 +17692,15 @@
   user: core
   <source>
     *: none
-    yp3: "Not enough memory for the database while music plays. Stop playback? A lighter theme also helps."
+    yp3*,yp4,m7,d30: "Not enough memory for the database while music plays. Stop playback? A lighter theme also helps."
   </source>
   <dest>
     *: none
-    yp3: "Not enough memory for the database while music plays. Stop playback? A lighter theme also helps."
+    yp3*,yp4,m7,d30: "Not enough memory for the database while music plays. Stop playback? A lighter theme also helps."
   </dest>
   <voice>
     *: none
-    yp3: "Stop playback?"
+    yp3*,yp4,m7,d30: "Stop playback?"
   </voice>
 </phrase>
 <phrase>
@@ -17612,15 +17709,15 @@
   user: core
   <source>
     *: none
-    yp3: "Shut Down"
+    yp3,yp3access,yp4,m7: "Shut Down"
   </source>
   <dest>
     *: none
-    yp3: "Shut Down"
+    yp3,yp3access,yp4,m7: "Shut Down"
   </dest>
   <voice>
     *: none
-    yp3: "Shut Down"
+    yp3,yp3access,yp4,m7: "Shut Down"
   </voice>
 </phrase>
 <phrase>
@@ -17629,15 +17726,15 @@
   user: core
   <source>
     *: none
-    yp3: "This theme leaves little memory: playback or the database may fail. Try a lighter theme."
+    yp3*,yp4,m7,d30: "This theme leaves little memory: playback or the database may fail. Try a lighter theme."
   </source>
   <dest>
     *: none
-    yp3: "This theme leaves little memory: playback or the database may fail. Try a lighter theme."
+    yp3*,yp4,m7,d30: "This theme leaves little memory: playback or the database may fail. Try a lighter theme."
   </dest>
   <voice>
     *: none
-    yp3: "Low memory"
+    yp3*,yp4,m7,d30: "Low memory"
   </voice>
 </phrase>
 <phrase>
@@ -17646,15 +17743,16 @@
   user: core
   <source>
     *: none
-    yp3: "Hold: Sel=OK R=Del L=Quit"
+    yp3,yp3access,ts17,yp4,m7: "Hold: Sel=OK R=Del L=Quit"
   </source>
   <dest>
     *: none
-    yp3: "Hold: Sel=OK R=Del L=Quit"
+    yp3,yp3access,ts17,yp4,m7: "Hold: Sel=OK R=Del L=Quit"
   </dest>
   <voice>
     *: none
-    yp3: ""
+    yp3,ts17: ""
+    yp3access,yp4,m7: "Hold select for OK, right to delete, left to quit"
   </voice>
 </phrase>
 <phrase>
@@ -17710,19 +17808,19 @@
 </phrase>
 <phrase>
   id: LANG_REC_NO_MEMORY
-  desc: the recording buffer does not fit in free memory (yp3, ts28: a theme or Bluetooth holds too much)
+  desc: the recording buffer does not fit in free memory (yp3, ts17, ts28: a theme or Bluetooth holds too much)
   user: core
   <source>
     *: none
-    yp3,ts28: "Not enough memory to record. Try a lighter theme."
+    yp3*,ts17,ts28,yp4,m7,d30: "Not enough memory to record. Try a lighter theme."
   </source>
   <dest>
     *: none
-    yp3,ts28: "Not enough memory to record. Try a lighter theme."
+    yp3*,ts17,ts28,yp4,m7,d30: "Not enough memory to record. Try a lighter theme."
   </dest>
   <voice>
     *: none
-    yp3,ts28: "Not enough memory"
+    yp3*,ts17,ts28,yp4,m7,d30: "Not enough memory"
   </voice>
 </phrase>
 <phrase>
@@ -17799,14 +17897,2292 @@
   user: core
   <source>
     *: none
-    yp3: "Database full: %d of %d tracks"
+    yp3*,yp4,m7,d30: "Database full: %d of %d tracks"
   </source>
   <dest>
     *: none
-    yp3: "Database full: %d of %d tracks"
+    yp3*,yp4,m7,d30: "Database full: %d of %d tracks"
   </dest>
   <voice>
     *: none
-    yp3: "Database full"
+    yp3*,yp4,m7,d30: "Database full"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_LAYOUT
+  desc: in the system menu: the on-screen keyboard's layout
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Keyboard Layout"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Keyboard Layout"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Keyboard Layout"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_CLASSIC
+  desc: keyboard layout setting: the classic on-screen keyboard (a grid of characters)
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Classic Grid"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "Classic Grid"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "Classic Grid"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_FILE
+  desc: keyboard layout setting: the layout of the .kbd file last opened
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "From File"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "From File"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "From File"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_DIAG
+  desc: in playback settings: log of formats, errors and stutters for bug reports
+  user: core
+  <source>
+    *: none
+    playback_diag: "Diagnostic Log"
+  </source>
+  <dest>
+    *: none
+    playback_diag: "Diagnostic Log"
+  </dest>
+  <voice>
+    *: none
+    playback_diag: "Diagnostic Log"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LYRICS
+  desc: in the context menu of Now Playing: opens the Lyrics app with the song's words
+  user: core
+  <source>
+    *: none
+    modern_plugins: "Lyrics"
+  </source>
+  <dest>
+    *: none
+    modern_plugins: "Lyrics"
+  </dest>
+  <voice>
+    *: none
+    modern_plugins: "Lyrics"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CODECS_MISSING
+  desc: playback refused: neither the flash nor the card has this build's codec for the file
+  user: core
+  <source>
+    *: none
+    yp4,m7,d30: "Codecs missing: install Rockbox again"
+  </source>
+  <dest>
+    *: none
+    yp4,m7,d30: "Codecs missing: install Rockbox again"
+  </dest>
+  <voice>
+    *: none
+    yp4,m7,d30: "Codecs missing: install Rockbox again"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_MIDDLE_FOR_MENU
+  desc: the image viewer opened for the first time on a touchscreen
+  user: core
+  <source>
+    *: none
+    yp3t28m: "Hold the middle for the menu"
+  </source>
+  <dest>
+    *: none
+    yp3t28m: "Hold the middle for the menu"
+  </dest>
+  <voice>
+    *: none
+    yp3t28m: "Hold the middle for the menu"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SONG_NOT_OPENED
+  desc: a song isn't played, as too many files are open at the moment; it may play later
+  user: core
+  <source>
+    *: none
+    load_messages: "Can't open this song right now"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Can't open this song right now"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Can't open this song right now"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OGG_PAGES_TOO_LARGE
+  desc: an Ogg Vorbis or Opus song can't be played: its pages (blocks of the file) need too much memory
+  user: core
+  <source>
+    *: none
+    load_messages: "Ogg pages too large"
+  </source>
+  <dest>
+    *: none
+    load_messages: "Ogg pages too large"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "Ogg pages too large"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_OPEN
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Open"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_HELP
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Help"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_ABOUT
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "About"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_START
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Start"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_STOP
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Stop"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_CHANGE
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Change"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_CHOOSE
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Choose"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SET
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Set"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_NEW
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "New"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_UNDO
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Undo"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_REDO
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Redo"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SAVED
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Saved"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_HISTORY
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "History"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_RECORDS
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Records"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SCORE
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Score"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_LEVEL
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Level"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_NONE
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "None"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_EMPTY
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Empty"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_CLEAR
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Clear"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_TIMER
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Timer"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_ALARM
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Alarm"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SOUND
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Sound"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_PLAYERS
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Players"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SONG
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Song"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SONGS
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Songs"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_TEXT
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Text"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_PICTURE
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Picture"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_CAMERA
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Camera"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_COUNT
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Count"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_LEAVE
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Leave"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_APPEARANCE
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Appearance"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_PLAYBACK
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Playback"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SAY_THE_SCREEN
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Say the screen"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_NOTHING_TO_UNDO
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Nothing to undo"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_OUT_OF_MEMORY
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Out of memory"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_THE_CARD_IS_FULL
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "The card is full"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SOLVED
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Solved"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_YOU_WON
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "You won"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_YOU_LOST
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "You lost"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_A_DRAW
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "A draw"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_TODAY
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Today"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_TOMORROW
+  desc: spoken only: a text of the plugins
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Tomorrow"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SUNDAY
+  desc: spoken only: a weekday in the plugins (LANG_WEEKDAY_SUNDAY has no voice)
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Sunday"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_MONDAY
+  desc: spoken only: a weekday in the plugins (LANG_WEEKDAY_MONDAY has no voice)
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Monday"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_TUESDAY
+  desc: spoken only: a weekday in the plugins (LANG_WEEKDAY_TUESDAY has no voice)
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Tuesday"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_WEDNESDAY
+  desc: spoken only: a weekday in the plugins (LANG_WEEKDAY_WEDNESDAY has no voice)
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Wednesday"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_THURSDAY
+  desc: spoken only: a weekday in the plugins (LANG_WEEKDAY_THURSDAY has no voice)
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Thursday"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_FRIDAY
+  desc: spoken only: a weekday in the plugins (LANG_WEEKDAY_FRIDAY has no voice)
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Friday"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SATURDAY
+  desc: spoken only: a weekday in the plugins (LANG_WEEKDAY_SATURDAY has no voice)
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "Saturday"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_THE
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "the"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_TO
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "to"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_AND
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "and"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_IS
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "is"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_IN
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "in"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_IT
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "it"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_FOR
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "for"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_NOT
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "not"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_UP
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "up"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_DOWN
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "down"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_THIS
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "this"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_AGAIN
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "again"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_YET
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "yet"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_HOLD
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "hold"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_NOBODY
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "nobody"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_GO
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "go"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_MENU
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "menu"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_HERE
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "here"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_COMPUTER
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "computer"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_CANT
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "can't"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_BE
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "be"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_TOO
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "too"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_LONG
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "long"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_RED
+  desc: spoken only: the colour, and "read" as in "can't be read"
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "red"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_WRITTEN
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "written"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_MISSING
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "missing"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_CARD
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "card"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_ROOM
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "room"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_MEMORY
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "memory"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_FULL
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "full"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_GAME
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "game"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_OVER
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "over"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_WON
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "won"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_LOST
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "lost"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_DRAW
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "draw"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_YOUR
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "your"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_TURN
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "turn"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_CHECK
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "check"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_CHECKMATE
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "checkmate"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_BUST
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "bust"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_DEALER
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "dealer"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_HIT
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "hit"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_MISS
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "miss"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_READY
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "ready"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SELECT
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "select"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_NOTHING
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "nothing"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_FIRST
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "first"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_MORE
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "more"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_RESET
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "reset"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_STAND
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "stand"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_DOUBLE
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "double"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_APPS_SAVING
+  desc: spoken only: a word of the plugins' English texts
+  user: core
+  <source>
+    *: none
+    spoken_words: ""
+  </source>
+  <dest>
+    *: none
+    spoken_words: ""
+  </dest>
+  <voice>
+    *: none
+    spoken_words: "saving"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_FOR_USB
+  desc: the USB cable was plugged in, but the open plugin needs all the memory: it has to be left first
+  user: core
+  <source>
+    *: none
+    usb_after_plugin: "Quit this to connect USB"
+  </source>
+  <dest>
+    *: none
+    usb_after_plugin: "Quit this to connect USB"
+  </dest>
+  <voice>
+    *: none
+    usb_after_plugin: "Quit this to connect USB"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE
+  desc: Bluetooth menu: let devices that search find the player for a while
+  user: core
+  <source>
+    *: none
+    bt_files: "Make Discoverable"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Make Discoverable"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Make Discoverable"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE_FOR
+  desc: Bluetooth: the player is discoverable; %d is the time in minutes
+  user: core
+  <source>
+    *: none
+    bt_files: "Discoverable for %d minutes"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Discoverable for %d minutes"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_ACCEPT
+  desc: Bluetooth: a file is offered; %s is its name
+  user: core
+  <source>
+    *: none
+    bt_files: "Accept %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Accept %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_FROM
+  desc: Bluetooth: a file is offered; %s is the device sending it
+  user: core
+  <source>
+    *: none
+    bt_files: "from %s?"
+  </source>
+  <dest>
+    *: none
+    bt_files: "from %s?"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_RATE
+  desc: Bluetooth: a file arriving or sent; %s is the rate (e.g. 60 KiB), then minutes and seconds left
+  user: core
+  <source>
+    *: none
+    bt_files,bt_send: "%s/s, %d:%02d left"
+  </source>
+  <dest>
+    *: none
+    bt_files,bt_send: "%s/s, %d:%02d left"
+  </dest>
+  <voice>
+    *: none
+    bt_files,bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_SAVED
+  desc: Bluetooth: a file arrived; %s is where it was saved
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved to %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Saved to %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_UNCHECKED
+  desc: Bluetooth: a file arrived from a sender that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Saved, but not checked for errors"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTO_ACCEPT
+  desc: Bluetooth setting: take files from paired devices without asking
+  user: core
+  <source>
+    *: none
+    bt_files: "Auto-Accept Files from Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bt_files: "Auto-Accept Files from Paired Devices"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "Auto accept files from paired devices"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_STOPS
+  desc: Bluetooth file transfer: in the question whether to accept a file, while a song plays
+  user: core
+  <source>
+    *: none
+    bt_files: "Playback will stop."
+  </source>
+  <dest>
+    *: none
+    bt_files: "Playback will stop."
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND
+  desc: Bluetooth: file browser context menu, send the file or folder to a device
+  user: core
+  <source>
+    *: none
+    bt_send: "Send via Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Send via Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "Send via Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_TO
+  desc: Bluetooth: title of the list of devices to send files to
+  user: core
+  <source>
+    *: none
+    bt_send: "Send to"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Send to"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "Send to"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_WAITING
+  desc: Bluetooth: a file is sent, the receiver has not taken it yet; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Waiting for %s to accept"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Waiting for %s to accept"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DONE
+  desc: Bluetooth: the file was sent; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Sent to %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_UNCHECKED
+  desc: Bluetooth: files were sent to a device that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Sent, but not checked for errors"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_FILES_DONE
+  desc: Bluetooth: files were sent; %d is how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%d files sent to %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_SOME_DONE
+  desc: Bluetooth: files were sent, others refused; %d are how many, of how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d of %d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%d of %d files sent to %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DECLINED
+  desc: Bluetooth: the receiving device refused the file; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Declined by %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Declined by %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_LOST
+  desc: Bluetooth: the connection to the receiving device was lost
+  user: core
+  <source>
+    *: none
+    bt_send: "Connection lost"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Connection lost"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_SERVICE
+  desc: Bluetooth: the device does not take files; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%s does not take files"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%s does not take files"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_MEMORY
+  desc: Bluetooth: too little memory to send a file
+  user: core
+  <source>
+    *: none
+    bt_send: "Not enough memory"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Not enough memory"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_EMPTY
+  desc: Bluetooth: the folder to send has no files
+  user: core
+  <source>
+    *: none
+    bt_send: "No files to send"
+  </source>
+  <dest>
+    *: none
+    bt_send: "No files to send"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_BUSY
+  desc: Bluetooth: files are being sent or received already
+  user: core
+  <source>
+    *: none
+    bt_send: "Bluetooth is busy"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Bluetooth is busy"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_UNPLUG
+  desc: Shut Down was chosen with a charger or the USB cable in: the player can't switch off then
+  user: core
+  <source>
+    *: none
+    shutdown_unplug: "Unplug the cable to shut down"
+  </source>
+  <dest>
+    *: none
+    shutdown_unplug: "Unplug the cable to shut down"
+  </dest>
+  <voice>
+    *: none
+    shutdown_unplug: "Unplug the cable to shut down"
   </voice>
 </phrase>

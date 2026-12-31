@@ -315,7 +315,7 @@ static void tv_change_viewport(void)
 static bool tv_set_font(const unsigned char *font)
 {
     unsigned char path[MAX_PATH];
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
     /* "-" is the settings' "no font" (a theme on the system font, such as
      * rockbox_failsafe): keep the current one, as for no name, not "-.fnt" */
     if (font != NULL && *font != '\0' && *font != '-')

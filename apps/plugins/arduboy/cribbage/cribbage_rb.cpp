@@ -5,9 +5,9 @@
 static const char *const help[] = {
     "The card game Cribbage against the computer.", "",
     "Directions: move, choose.", "",
-    "Select: the A button.", "",
-    "Select + Down: the B button.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: the A button.", ""), "",
+    AB_HELP("Select + Down: the B button.", ""), "",
+    AB_HELP_MENU,
     NULL
 };
 

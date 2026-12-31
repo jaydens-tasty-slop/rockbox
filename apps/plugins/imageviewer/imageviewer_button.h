@@ -260,6 +260,10 @@
 #elif CONFIG_KEYPAD == TS28_PAD
 #define IMGVIEW_MENU        BUTTON_MENU
 #define IMGVIEW_QUIT        BUTTON_BACK     /* as the TS28's other plugins */
+#ifdef YP3_VARIANT_T28M     /* it has no menu button */
+#define IMGVIEW_RC_MENU     (BUTTON_CENTER|BUTTON_REPEAT)   /* a tap would be a swipe too */
+#define IMGVIEW_MENU_HINT   LANG_HOLD_MIDDLE_FOR_MENU
+#endif
 #elif CONFIG_KEYPAD == ONDAVX777_PAD
 
 #elif CONFIG_KEYPAD == SAMSUNG_YH92X_PAD

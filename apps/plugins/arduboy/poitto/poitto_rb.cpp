@@ -14,8 +14,8 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "An action puzzle game: reach the goal of each stage, using "
     "springs, arrows and switches.", "",
-    "Left/Right: move. Select: jump (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Left/Right: move. Select: jump (A).", "Left/Right: move. A: jump."), "",
+    AB_HELP_MENU,
     NULL
 };
 

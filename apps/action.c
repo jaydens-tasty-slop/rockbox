@@ -33,6 +33,7 @@
 #include "appevents.h"
 #include "button.h"
 #include "action.h"
+#include "plugin_lock.h"
 #include "kernel.h"
 #include "core_alloc.h"
 
@@ -315,6 +316,10 @@ static void action_handle_backlight(bool backlight, bool ignore_next)
 
 #endif /*defined(HAVE_BACKLIGHT) || !defined(HAS_BUTTON_HOLD) HELPER FUNCTIONS*/
 
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+static bool for_plugin;     /* plugin_get_action() */
+#endif
+
 /******************************************************************
 * action_poll_button filters button presses for get_action_worker;
 * if button_get_w_tmo returns...
@@ -331,7 +336,12 @@ static inline bool action_poll_button(action_last_t *last, action_cur_t *cur)
 #ifdef HAVE_UI_TRANSITIONS
     transition_commit();    /* the screen is drawn: a change prepared runs */
 #endif
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+    *button = for_plugin ? plugin_lock_button_get(cur->timeout)
+                         : button_get_w_tmo(cur->timeout);
+#else
     *button = button_get_w_tmo(cur->timeout);
+#endif
 
    /* ********************************************************
     * Can return button immediately, sys_event & multimedia
@@ -444,7 +454,11 @@ static inline bool get_action_touchscreen(action_last_t *last, action_cur_t *cur
     if (has_flag(cur->button, BUTTON_TOUCHSCREEN))
     {
         intptr_t data = button_get_data();
+#ifdef HAVE_TOUCH_FLING
+        long now = button_get_tick();
+#else
         long now = current_tick;
+#endif
         last->repeated = false;
 
         if (has_flag(last->button, BUTTON_TOUCHSCREEN) &&
@@ -522,6 +536,13 @@ static inline void button_flip_horizontally(int context, int *button)
     {
         return;
     }
+
+#ifdef RTL_CHORD_BUTTON
+    if (*button & RTL_CHORD_BUTTON)
+    {
+        return;
+    }
+#endif
 
 #if defined(BUTTON_LEFT) && defined(BUTTON_RIGHT)
     newbutton &= ~(BUTTON_LEFT | BUTTON_RIGHT);
@@ -638,7 +659,7 @@ static inline int action_code_worker(action_last_t *last,
     return ret;
 }
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 const struct button_mapping *get_pad_mapping(int context);  /* keymap-pad.c */
 #endif
 
@@ -731,7 +752,7 @@ static inline void action_code_lookup(action_last_t *last, action_cur_t *cur)
         {
             cur->items = cur->get_context_map(context);
         }
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         else if (cur->button & BUTTON_PAD_ALL)
         {
             /* a game controller's buttons: alike on every target */
@@ -778,6 +799,9 @@ static inline void do_key_lock(bool lock)
     action_last.keys_locked = lock;
     action_last.button = BUTTON_NONE;
     button_clear_queue();
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+    button_keylock_screen_off(lock);
+#endif
 #if defined(HAVE_TOUCHPAD) || defined(HAVE_TOUCHSCREEN)
  /* disable touch device on keylock if std behavior or selected disable touch */
     if (!has_flag(action_last.softlock_mask, SEL_ACTION_ENABLED) ||
@@ -877,6 +901,25 @@ static inline int do_auto_softlock(action_last_t *last, action_cur_t *cur)
 
 #endif /* HAS_BUTTON_HOLD */
 
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+/* The last button is a bare release: the unlocking press's own release then
+ * follows no Power to lock again, and a screen change while locked eats no
+ * press (action_poll_button()) */
+void action_lock_screen_off(bool lock)
+{
+    do_key_lock(lock);
+#ifndef BOOTLOADER
+    skin_request_update_locked(lock);
+#endif
+    if (lock)
+        backlight_off();
+    else
+        action_handle_backlight(true, false);
+    action_last.button = BUTTON_REL;
+    button_clear_queue();
+}
+#endif
+
 /*****************************************************
 * do_softlock Handles softlock once action is known
 * selective softlock allows user selected actions to
@@ -913,7 +956,7 @@ static inline void do_softlock(action_last_t *last, action_cur_t *cur)
     if ((action == ACTION_STD_KEYLOCK)
          || (last->keys_locked && last->unlock_combo == cur->button)
 #ifdef HAVE_KEYLOCK_SCREEN_OFF
-         || (last->keys_locked && cur->button == BUTTON_POWER)
+         || (last->keys_locked && cur->button == KEYLOCK_SCREEN_OFF_BUTTON)
 #endif
        )
     {
@@ -926,26 +969,16 @@ static inline void do_softlock(action_last_t *last, action_cur_t *cur)
 	}
 #endif
         last->unlock_combo = cur->button;
-        do_key_lock(!last->keys_locked);
 #ifdef HAVE_KEYLOCK_SCREEN_OFF
         /* Power as a phone's: locking puts the screen out, and Power's
-         * press unlocks and lights it, neither with a splash. The last
-         * button is a bare release: the unlocking press's own release
-         * then follows no Power to lock again, and a screen change while
-         * locked eats no press (action_poll_button()). On a dark screen
-         * Power only lights it (button.c) */
-#ifndef BOOTLOADER
-        skin_request_update_locked(last->keys_locked);
-#endif
-        if (last->keys_locked)
-            backlight_off();
-        else
-            action_handle_backlight(true, false);
+         * press unlocks and lights it, neither with a splash. On a dark
+         * screen Power only lights it (button.c) */
+        action_lock_screen_off(!last->keys_locked);
         cur->button = BUTTON_REL;
         cur->action = ACTION_REDRAW;
-        button_clear_queue();
         return;
 #else
+        do_key_lock(!last->keys_locked);
         notify_user = true;
 #endif
     }
@@ -984,6 +1017,11 @@ static inline void do_softlock(action_last_t *last, action_cur_t *cur)
 #ifdef BUTTON_POWER /*always notify if power button pressed while keys locked*/
     notify_user |= (has_flag(cur->button, BUTTON_POWER|BUTTON_REL)
                     && last->keys_locked);
+#endif
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+    /* a locked key leaves the screen as it is, as a phone's: no light (a
+     * plugin's "always on" timeout would keep it lit), no "Buttons Locked" */
+    notify_user = false;
 #endif
 
     if (notify_user)
@@ -1101,7 +1139,11 @@ static inline int do_backlight(action_last_t *last, action_cur_t *cur, int actio
 #else
     if (!has_flag(last->backlight_mask, SEL_ACTION_ENABLED)
         || (action & (SYS_EVENT|BUTTON_MULTIMEDIA)) != 0
-        || action == ACTION_REDRAW)
+        || action == ACTION_REDRAW
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+        || last->keys_locked    /* locked: the screen stays as it is */
+#endif
+        )
     {
         return action;
     }
@@ -1296,10 +1338,32 @@ int action_get_touchscreen_press_in_vp(short *x1, short *y1, struct viewport *vp
 }
 #endif
 
+#ifdef HAVE_TOUCH_GESTURES
+/* Does this touch end a wait: Back's and Home's swipes do, the theme's Back
+ * too. A tap does, but not to work that only looks in between
+ * (TIMEOUT_NOBLOCK) */
+static bool touch_aborts(int timeout)
+{
+    struct gesture_event g;
+    int action = sb_touch_to_button(CONTEXT_STD);
+    if (action == ACTION_TOUCHSCREEN)
+        action = transition_swipe_back();
+    if (action == ACTION_STD_MENU)
+        transition_ask_home();
+    return action == ACTION_STD_MENU || action == ACTION_STD_CANCEL ||
+           (action == ACTION_TOUCHSCREEN && timeout != TIMEOUT_NOBLOCK &&
+            action_gesture_get_event(&g) && g.id == GESTURE_TAP);
+}
+#endif
+
 bool action_userabort(int timeout)
 {
-    int  action = get_custom_action(CONTEXT_STD, timeout, NULL);
+    int  action = get_custom_action(CONTEXT_JOB, timeout, NULL);
     bool ret    = (action == ACTION_STD_CANCEL);
+#ifdef HAVE_TOUCH_GESTURES
+    if (action == ACTION_TOUCHSCREEN)
+        ret = touch_aborts(timeout);
+#endif
     if (!ret)
     {
         default_event_handler(action);
@@ -1314,6 +1378,17 @@ void action_wait_for_release(void)
         action_last.wait_for_release = true;
     button_clear_pressed();
 }
+
+#ifdef HAVE_UI_TRANSITIONS
+void action_release_passed(void)
+{
+    if (action_last.wait_for_release)
+    {
+        action_last.wait_for_release = false;
+        action_last.button |= BUTTON_REL;
+    }
+}
+#endif
 
 int get_action(int context, int timeout)
 {
@@ -1341,6 +1416,31 @@ int get_action(int context, int timeout)
 
     return action;
 }
+
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+void action_used_up(int button)
+{
+    action_last.button = button;
+    action_last.wait_for_release = true;
+}
+
+int plugin_get_action(int context, int timeout)
+{
+    for_plugin = true;
+    int action = get_action(context, timeout);
+    for_plugin = false;
+    return action;
+}
+
+int plugin_get_custom_action(int context, int timeout,
+                             const struct button_mapping* (*get_context_map)(int))
+{
+    for_plugin = true;
+    int action = get_custom_action(context, timeout, get_context_map);
+    for_plugin = false;
+    return action;
+}
+#endif
 
 int action_set_keymap(struct button_mapping* core_keymap, int count)
 {

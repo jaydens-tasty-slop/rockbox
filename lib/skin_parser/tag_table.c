@@ -94,7 +94,8 @@ static const struct tag_info legal_tags[] =
     TAG(SKIN_TOKEN_BATTERY_CHARGING,      "bc", "", SKIN_REFRESH_DYNAMIC),
     TAG(SKIN_TOKEN_BATTERY_CHARGER_CONNECTED, "bp", "", SKIN_REFRESH_DYNAMIC),
     TAG(SKIN_TOKEN_USB_INSERTED,          "bu", "", SKIN_REFRESH_DYNAMIC),
-#if !defined(ROCKBOX) || defined(HAVE_BLUETOOTH)
+#if !defined(ROCKBOX) || defined(HAVE_BLUETOOTH) || \
+    defined(HAVE_BLUETOOTH_TAGS)
     TAG(SKIN_TOKEN_BLUETOOTH_STATUS,      "Bt", "", SKIN_REFRESH_DYNAMIC),
     TAG(SKIN_TOKEN_BLUETOOTH_BATTERY,     "Bb", "", SKIN_REFRESH_DYNAMIC),
 #endif

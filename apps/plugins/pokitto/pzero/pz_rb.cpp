@@ -37,11 +37,11 @@ static const char *const help[] = {
     "Race six computer-controlled ships on an F-Zero style track, or "
     "run a time trial.", "",
     "Left/Right: steer.", "",
-    "Select (hold): accelerate.", "",
-    "Down: brake and reverse.", "",
-    "Up: open the game menu (track, pilot, laps). Up/Down move in the "
-    "menu and Select chooses.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP("Select (hold)", "A (hold)") ": accelerate.", "",
+    PK_HELP("Down", "B") ": brake and reverse.", "",
+    PK_HELP("Up", "Select") ": open the game menu (track, pilot, laps). Up/Down move in the "
+    "menu and " PK_HELP("Select", "A") " chooses.", "",
+    PK_HELP_MENU,
     NULL
 };
 

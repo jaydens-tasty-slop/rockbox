@@ -21,6 +21,173 @@
 # - Rani Hod
 # - Tomer Shalev
 # - Sasha Khamkov
+#
+# Machine translations (Claude, 2026-12), not checked by a speaker.
+# Correct any of them freely, and take the ID off this list once a
+# person has checked it. Everything else in this file is people's work.
+# LANG_SHOW_IN_COVERS LANG_ALBUMS_BY_COVER
+# LANG_COVERS_STOPS_MUSIC
+# LANG_MAKE_ALL_COVERS LANG_ABOUT_MINUTES
+# LANG_QUIT_FOR_USB
+# LANG_CONFIRM_WITH_BUTTON LANG_CROSSFEED LANG_RESET_EQUALIZER
+# LANG_EQUALIZER_BAND_PEAK LANG_DITHERING LANG_REPLAYGAIN
+# LANG_DISPLAY_TITLEALBUM_FROMTAGS LANG_DISPLAY_TITLE_FROMTAGS
+# LANG_BUILDING_DATABASE LANG_RANDOM_SHUFFLE_RANDOM_SELECTIVE_SONGS_SUMMARY
+# LANG_BACKLIGHT_ON_BUTTON_HOLD LANG_DISPLAY_SPECIAL_CHARACTER LANG_PM_LINEAR
+# LANG_TIME_SET_BUTTON LANG_TIME_REVERT LANG_VOICE_DIR_HOVER LANG_BITRATE
+# LANG_LINE_IN LANG_DISK_NAME_INTERNAL LANG_DISK_NAME_MMC LANG_ID3_BITRATE
+# LANG_ID3_ALBUMARTISTS LANG_ADD_CURRENT_TO_FAVES LANG_OFF_ABORT
+# VOICE_PM_UNITS_PER_TICK VOICE_OCLOCK VOICE_OH LANG_TALK_MIXER_LEVEL
+# LANG_BASS_CUTOFF LANG_TREBLE_CUTOFF LANG_DEADZONE LANG_RECORDING_AGC_PRESET
+# LANG_RECORDING_AGC_CLIPTIME LANG_RECORDING_AGC_MAXGAIN LANG_USB_DAC
+# LANG_WHILE_USB_CHARGE_ONLY LANG_WHILE_MASS_STORAGE_USB_ONLY
+# LANG_USB_DAC_ACTIVE LANG_COMPRESSOR LANG_COMPRESSOR_ATTACK LANG_SKIP_OUTRO
+# LANG_DISC LANG_BASE_SKIN LANG_REMOTE_BASE_SKIN LANG_MAIN_SCREEN
+# LANG_HISTOGRAM_INTERVAL LANG_HOTKEY LANG_HOTKEY_WPS LANG_HOTKEY_FILE_BROWSER
+# LANG_RESUME_REWIND VOICE_EXT_FMS VOICE_EXT_RFMS LANG_HW_EQ_TONE_CONTROLS
+# LANG_HW_EQ_TONE_CONTROLS_ADVANCED LANG_HW_EQ_GAIN LANG_HW_EQ_FREQUENCY
+# LANG_HW_EQ_WIDTH LANG_HW_EQ_WIDTH_NARROW LANG_HW_EQ_WIDTH_WIDE LANG_DEPTH_3D
+# LANG_TAGNAVI_UNTAGGED LANG_RADIOSCREEN LANG_FORCE LANG_ONPLAY_PICTUREFLOW
+# LANG_RESET_START_DIR LANG_FM_RSSI LANG_AUTORESUME LANG_AUTORESUME_AUTOMATIC
+# LANG_AUTORESUME_CUSTOM LANG_PAUSE_REWIND LANG_RESET_PLAYLISTCAT_DIR
+# LANG_CURRENT_PLAYLIST LANG_SAVE_CHANGES LANG_USB_SKIP_FIRST_DRIVE
+# LANG_LIST_LINE_PADDING LANG_SLEEP_TIMER_DURATION
+# LANG_SLEEP_TIMER_ON_POWER_UP LANG_SLEEP_TIMER_CANCEL_CURRENT
+# LANG_LIST_SEPARATOR LANG_LIST_SEPARATOR_COLOR LANG_SHORTCUTS
+# LANG_KEYCLICK_SOFTWARE LANG_KEYCLICK_HARDWARE LANG_GLYPHS
+# LANG_STARTUP_SHUTDOWN LANG_KEYPRESS_RESTARTS_SLEEP_TIMER
+# LANG_CONSTRAIN_NEXT_FOLDER LANG_USE_SHORTCUTS_INSTEAD_OF_QS
+# LANG_SLEEP_TIMER_START_CURRENT LANG_CODEPAGE_WESTERN_EUROPEAN
+# LANG_CROSSFEED_MEIER LANG_CROSSFEED_CUSTOM LANG_SELECT_FOLDER
+# LANG_SELECT_DATABASE_DIRS LANG_FILTER_ROLL_OFF LANG_FILTER_SHARP
+# LANG_FILTER_SLOW LANG_FILTER_SHORT_SHARP LANG_FILTER_SHORT_SLOW
+# LANG_FILTER_SUPER_SLOW LANG_FILTER_SHORT LANG_FILTER_BYPASS
+# LANG_FILTER_LINEAR_FAST LANG_FILTER_LINEAR_SLOW LANG_FILTER_MINIMUM_FAST
+# LANG_FILTER_MINIMUM_SLOW LANG_FILTER_APODIZING_1 LANG_FILTER_APODIZING_2
+# LANG_FILTER_HYBRID_FAST LANG_FILTER_BRICK_WALL LANG_DAC_POWER_MODE
+# LANG_DAC_POWER_HIGH LANG_DAC_POWER_LOW LANG_VOLUME_LIMIT LANG_PBE LANG_AFR
+# LANG_SURROUND LANG_SURROUND_METHOD2 LANG_SURROUND_MIX
+# LANG_IBASSO_FREQ_SCALING_GOVERNOR LANG_USB_MODE LANG_USB_MODE_MASS_STORAGE
+# LANG_USB_MODE_CHARGE LANG_USB_MODE_ADB LANG_ACTION_ENABLED LANG_ACTION_PLAY
+# LANG_ACTION_SEEK LANG_ACTION_SKIP LANG_BACKLIGHT_SELECTIVE
+# LANG_ACTION_DISABLE_EXT_POWER LANG_ACTION_DISABLE_UNMAPPED
+# LANG_SOFTLOCK_SELECTIVE LANG_ACTION_AUTOLOCK_ON LANG_ACTION_AUTOLOCK_OFF
+# LANG_ACTION_DISABLE_NOTIFY LANG_ACTION_DISABLE_TOUCH
+# LANG_BOOKMARK_SETTINGS_ONE_PER_PLAYLIST LANG_BOOKMARK_SETTINGS_ONE_PER_TRACK
+# VOICE_TRACK_TO_MOVE VOICE_QUEUED VOICE_BAD_TRACK VOICE_MOVING_TRACK
+# LANG_NEVER LANG_PLAYTIME_ELAPSED LANG_PLAYTIME_TRK_ELAPSED
+# LANG_PLAYTIME_TRK_REMAINING LANG_PLAYTIME_TRACK LANG_PLAYTIME_STORAGE
+# VOICE_PLAYTIME_DONE LANG_PLAYTIME_AVG_TRACK_SIZE LANG_PLAYTIME_AVG_BITRATE
+# LANG_PLAYING_TIME LANG_CAR_ADAPTER_MODE_DELAY VOICE_PITCH_ABSOLUTE_MODE
+# VOICE_PITCH_SEMITONE_MODE VOICE_PITCH_TIMESTRETCH_MODE LANG_REMOTE_CONTROL
+# LANG_NO_REM_CONTROL LANG_OUT_OF_CONTROL LANG_2_KEY_CONTROL
+# LANG_4_KEY_CONTROL LANG_PLAY_WORMLET LANG_NUMBER_OF_WORMS
+# LANG_WORM_GROWTH_PER_FOOD LANG_WORM_SPEED LANG_ARGHS_PER_FOOD LANG_ARGH_SIZE
+# LANG_FOOD_SIZE LANG_NUMBER_OF_PLAYERS LANG_CONTROL_STYLE
+# LANG_REVERT_TO_DEFAULT_SETTINGS LANG_MENU_QUIT LANG_MENU_DISPLAY_OPTIONS
+# LANG_PREVTRACK LANG_PLAYPAUSE LANG_STOP_PLAYBACK LANG_NEXTTRACK
+# LANG_CHANGE_VOLUME LANG_CHANGE_SHUFFLE_MODE LANG_CHANGE_REPEAT_MODE
+# LANG_PLAYBACK_CONTROL LANG_CHESSBOX_CHECKMATE LANG_CHESSBOX_ILLEGAL_MOVE
+# LANG_CHESSBOX_MENU_NEW_GAME LANG_CHESSBOX_MENU_RESUME_GAME
+# LANG_CHESSBOX_MENU_SAVE_GAME LANG_CHESSBOX_MENU_RESTORE_GAME
+# LANG_CHESSBOX_MENU_RESTART_GAME LANG_CHESSBOX_MENU_SELECT_OTHER_GAME
+# LANG_CHESSBOX_LEVEL_1 LANG_CHESSBOX_LEVEL_2 LANG_CHESSBOX_LEVEL_3
+# LANG_CHESSBOX_LEVEL_4 LANG_CHESSBOX_LEVEL_5 LANG_CHESSBOX_LEVEL_6
+# LANG_CHESSBOX_LEVEL_7 LANG_CHESSBOX_PGN_PARSE_ERROR LANG_CHESSBOX_NO_GAMES
+# LANG_CHESSBOX_GAME_BEGINNING LANG_CHESSBOX_GAME_END VOICE_PLAYER
+# VOICE_GNUCHESS VOICE_MARKED VOICE_UNMARKED VOICE_WHITE VOICE_BLACK
+# VOICE_CHESSBOX_CHECK VOICE_CHESSBOX_CAPTURES VOICE_CHESSBOX_CASTLE
+# VOICE_CHESSBOX_KINGSIDE VOICE_CHESSBOX_QUEENSIDE VOICE_PAWN VOICE_KNIGHT
+# VOICE_BISHOP VOICE_ROOK VOICE_QUEEN VOICE_KING LANG_CHESSBOX_GAMES
+# LANG_CHESSBOX_SAVING_POSITION LANG_CHESSBOX_LOADING_POSITION
+# LANG_CHESSBOX_THINKING VOICE_BATTERY_BENCH_IS_ALREADY_RUNNING
+# VOICE_BAT_BENCH_KEYS LANG_CANNOT_RESTART_PLAYBACK LANG_ORDERED
+# LANG_DIFFUSION LANG_GRAYSCALE LANG_SLIDESHOW_MODE LANG_SLIDESHOW_TIME
+# LANG_RETURN LANG_REC_DIR LANG_CHESSBOX_MENU_VIEW_GAMES
+# LANG_MENU_AUDIO_OPTIONS LANG_MENU_RESUME_OPTIONS LANG_MENU_PLAY_MODE
+# LANG_SINGLE LANG_USE_SOUND_SETTING LANG_RESTART_PLAYBACK
+# LANG_SET_RESUME_TIME LANG_DISPLAY_FPS LANG_LIMIT_FPS LANG_SKIP_FRAMES
+# LANG_BACKLIGHT_BRIGHTNESS LANG_USE_COMMON_SETTING LANG_TONE_CONTROLS
+# LANG_FORCE_START_MENU LANG_CONDITIONAL_START_MENU LANG_AUTO_RESUME
+# LANG_CLEAR_ALL_RESUMES LANG_UNAVAILABLE LANG_MOVE_ITEM_UP
+# LANG_MOVE_ITEM_DOWN LANG_LOAD_DEFAULT_CONFIGURATION LANG_SAVE_EXIT
+# LANG_PROPERTIES_PATH LANG_PROPERTIES_FILENAME LANG_PROPERTIES_SIZE
+# LANG_PROPERTIES_DATE LANG_PROPERTIES_TIME LANG_PROPERTIES_SUBDIRS
+# LANG_PROPERTIES_FILES LANG_PROPERTIES_DIRECTORY_PROPERTIES
+# LANG_PROPERTIES_FILE_PROPERTIES LANG_PROPERTIES_FAIL LANG_SWAP_CHANNELS
+# LANG_PANNING_SEPARATION LANG_REVERBERATION LANG_INTERPOLATION
+# LANG_MIKMOD_SURROUND LANG_MIKMOD_HQMIXER LANG_MIKMOD_SAMPLERATE
+# LANG_CPU_BOOST LANG_SPACING LANG_CENTRE_MARGIN LANG_NUMBER_OF_SLIDES
+# LANG_ZOOM LANG_SHOW_ALBUM_TITLE LANG_RESIZE_COVERS LANG_REBUILD_CACHE
+# LANG_WPS_INTEGRATION LANG_GOTO_WPS LANG_HIDE_ALBUM_TITLE
+# LANG_SHOW_AT_THE_BOTTOM LANG_SHOW_AT_THE_TOP LANG_DIRECT LANG_VIA_TRACK_LIST
+# LANG_ALWAYS_ON LANG_NO_ALBUMART_FOUND LANG_ERROR_WRITING_CONFIG
+# LANG_NOT_A_VBR_FILE LANG_FILE_ERROR LANG_UPDATE_CACHE LANG_HIDE_INFO
+# LANG_SHOW_AT_THE_BOTTOM_NEW LANG_SHOW_AT_THE_TOP_NEW
+# LANG_SHOW_ALL_AT_THE_TOP LANG_SHOW_ALL_AT_THE_BOTTOM LANG_ACTION_STD_CANCEL
+# LANG_DATE LANG_CLEAR_ALL LANG_CANCEL_0 LANG_SAVE LANG_TIMEOUT LANG_TRACK
+# LANG_ELAPSED LANG_ANNOUNCEMENT_FMT LANG_ANNOUNCE_STATUS LANG_REMAIN
+# LANG_GROUPING LANG_ANNOUNCE_ON LANG_TRACK_CHANGE LANG_HOLD_FOR_SETTINGS
+# LANG_OPEN_PLUGIN LANG_OPEN_PLUGIN_NOT_A_PLUGIN LANG_SET_CONTEXT_ITEM
+# LANG_PARAMETER LANG_NAME LANG_ADD LANG_BACK LANG_EDIT LANG_RUN LANG_EXPORT
+# LANG_BROWSE LANG_ENTER_USB_STORAGE_MODE_QUERY LANG_QUEUE_MENU
+# LANG_SHOW_QUEUE_OPTIONS LANG_SHOW_SHUFFLED_ADDING_OPTIONS LANG_IN_SUBMENU
+# LANG_SOFTLOCK_DISABLE_ALL_NOTIFY LANG_ACTION_VOLUME
+# LANG_ACTION_ALWAYSAUTOLOCK LANG_LIST_WRAPAROUND LANG_SHOW_SHUTDOWN_MESSAGE
+# LANG_LIST_ORDER LANG_ASCENDING LANG_DESCENDING LANG_ALBUM_ART
+# LANG_PREFER_EMBEDDED LANG_PREFER_IMAGE_FILE LANG_FM_SYNC_RDS_TIME
+# LANG_SORT_ALBUMS_BY LANG_ARTIST_PLUS_NAME LANG_ARTIST_PLUS_YEAR
+# LANG_YEAR_SORT_ORDER LANG_SHOW_YEAR_IN_ALBUM_TITLE LANG_WAIT_FOR_CACHE
+# LANG_TRACK_INFO LANG_PLAY LANG_PLAY_SHUFFLED
+# LANG_KEEP_CURRENT_TRACK_ON_REPLACE LANG_CLEAR_SETTINGS_ON_HOLD
+# LANG_REWIND_ACROSS_TRACKS LANG_SET_AS LANG_PLAYLIST_DIR LANG_START_DIR
+# LANG_RECORDING_DIR LANG_ADD_TO_PL LANG_ADD_TO_EXISTING_PL LANG_PLAYING_NEXT
+# LANG_PLAY_NEXT LANG_ADD_SHUFFLED LANG_PLAY_LAST LANG_PLAY_LAST_SHUFFLED
+# LANG_VOLUME_ADJUST_MODE LANG_VOLUME_ADJUST_NORM_STEPS LANG_PERCEPTUAL
+# LANG_SHOW_TRACKS_WHILE_BROWSING LANG_GOTO_LAST_ALBUM LANG_DATABASE_DIR
+# LANG_REMOVE_QUEUED_TRACKS LANG_QUICK_IGNORE_DIRACHE LANG_SET_MAZE_SIZE
+# LANG_VIEW_MAP LANG_SHOW_COMPASS LANG_SHOW_MAP LANG_REMEMBER_PATH
+# LANG_USE_LARGE_TILES LANG_SHOW_SOLUTION LANG_QUIT_WITHOUT_SAVING
+# LANG_GENERATING_MAZE LANG_YOU_WIN LANG_YOU_CHEATED LANG_DIFFICULTY_EASY
+# LANG_DIFFICULTY_MEDIUM LANG_DIFFICULTY_HARD LANG_DIFFICULTY_EXPERT
+# LANG_LEGAL_NOTICES LANG_ERROR_FORMATSTR LANG_MIKMOD_SETTINGS
+# VOICE_INVALID_VOICE_FILE VOICE_LANG_NAME LANG_CHOOSE_FILE
+# LANG_DISABLE_MAINMENU_SCROLLING LANG_REMAINING LANG_SHOW_FIRST_LETTER
+# LANG_SHOW_BY_FIRST_LETTER LANG_SHOW_ARTISTS_BY_FIRST_LETTER
+# LANG_SHOW_ALBUM_ARTISTS_BY_FIRST_LETTER LANG_SHOW_ALBUMS_BY_FIRST_LETTER
+# LANG_SHOW_TRACKS_BY_FIRST_LETTER LANG_ARTISTS LANG_ALBUMS LANG_TRACKS
+# LANG_SHUFFLE_SONGS LANG_FILENAME LANG_TITLE_WITH_DURATION LANG_USER_RATING
+# LANG_SEARCH LANG_SEARCH_BY LANG_RECENTLY_ADDED LANG_PLAYBACK_HISTORY
+# LANG_CUSTOM_MENU LANG_SAME_AS_CURRENT LANG_DIRECTORY LANG_ALBUMS_BY_YEAR
+# LANG_ALBUMS_BETWEEN_YEARS LANG_ARTISTS_BETWEEN_YEARS
+# LANG_HISTORY_MOST_PLAYED LANG_HISTORY_RECENTLY_PLAYED_TRACKS
+# LANG_HISTORY_NEVER_PLAYED_TRACKS LANG_HISTORY_FAVOURITE_ARTISTS
+# LANG_HISTORY_FAVOURITE_ALBUMS LANG_HISTORY_RECENT_FAVOURITES
+# LANG_HISTORY_NEW_FAVOURITES LANG_HISTORY_FORGOTTEN_FAVOURITES LANG_TRACKS_BY
+# LANG_VIEW_ALBUMART LANG_TAGNAVI_ALL_TRACKS_SORTED_BY_ALBUM LANG_HP_LO_SELECT
+# LANG_HEADPHONE LANG_LINEOUT LANG_FONT_LOAD_ERROR LANG_LOGGING LANG_VIEWLOG
+# LANG_REPLAY_FINISHED_PLAYLIST LANG_SORT_PLAYLISTS LANG_USE_LED_INDICATORS
+# LANG_KEEP_DIRECTORY LANG_USB_MENU LANG_FILE_NOT_FOUND LANG_SHOW_IN_FILES
+# LANG_CHANNEL_SWAP LANG_COUNTDOWN_TIMER_SET LANG_COUNTDOWN_TIMER_RUNNING
+# LANG_COUNTDOWN_TIMER_PAUSED LANG_COUNTDOWN_TIMER_OVERTIME
+# LANG_COUNTDOWN_TIMER_FINISHED LANG_EQUALIZER_BAND LANG_EQUALIZER_FILTER_TYPE
+# LANG_COMPOSITE_VIDEO_OUTPUT LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+# LANG_RECORDING_SCREEN VOICE_EXT_WRS LANG_REMOTE_RECORDING_SCREEN
+# VOICE_EXT_RWRS LANG_TAGCACHE_NO_MEMORY LANG_BLUETOOTH
+# LANG_BLUETOOTH_AUTOCONNECT LANG_BLUETOOTH_SCAN LANG_BLUETOOTH_SCANNING
+# LANG_BLUETOOTH_PAIRED LANG_BLUETOOTH_CONNECT LANG_BLUETOOTH_FORGET
+# LANG_BLUETOOTH_DISCONNECT LANG_BLUETOOTH_CONNECTING
+# LANG_BLUETOOTH_NOT_CONNECTED LANG_BLUETOOTH_CONNECTED
+# LANG_BLUETOOTH_STREAMING LANG_BLUETOOTH_TURNING_ON
+# LANG_BLUETOOTH_UNAVAILABLE LANG_BLUETOOTH_NO_DEVICES
+# LANG_BLUETOOTH_CONNECT_FAILED LANG_AUDIO_NO_MEMORY
+# LANG_TAGCACHE_STOP_PLAYBACK LANG_SHUTDOWN_ITEM LANG_THEME_LOW_MEMORY
+# LANG_KBD_HINT LANG_BLUETOOTH_BATTERY LANG_CHARGE_LIMIT
+# LANG_BLUETOOTH_TYPE_CODE LANG_REC_NO_MEMORY LANG_UI_TRANSITIONS
+# LANG_UI_TRANSITION_SLIDE LANG_UI_TRANSITION_CUBE LANG_UI_TRANSITION_TILES
+# LANG_DATABASE_FULL LANG_CODECS_MISSING LANG_HOLD_MIDDLE_FOR_MENU
+# LANG_SONG_NOT_OPENED LANG_OGG_PAGES_TOO_LARGE
+# (end of machine translations)
 <phrase>
   id: LANG_SET_BOOL_YES
   desc: bool true representation
@@ -158,7 +325,7 @@
     *: "טוען... %d%% נטען (%s)"
   </dest>
   <voice>
-    *: ""
+    *: "טוען... %d%% נטען (%s)"
   </voice>
 </phrase>
 <phrase>
@@ -251,18 +418,16 @@
   user: core
   <source>
     *: "PLAY = Yes"
-    archosplayer: "(PLAY/STOP)"
     cowond2*: "MENU, or top-right = Yes"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Yes"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Yes"
     iriverh100,iriverh120,iriverh300: "NAVI = Yes"
     mrobe500: "PLAY, POWER, or top-right = Yes"
     vibe500: "OK = Yes"
   </source>
   <dest>
     *: "כן = PLAY"
-    archosplayer: "(PLAY/STOP)"
     cowond2*: "או פינה ימנית-עליונה = כן MENU"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansae200*,sansafuze*: "כן = SELECT"
+    creativezen*,gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "כן = SELECT"
     iriverh100,iriverh120,iriverh300: "כן = NAVI"
     mrobe500: "או פינה ימנית-עליונה = כן Power, Play"
     vibe500: "כן = OK"
@@ -277,15 +442,12 @@
   user: core
   <source>
     *: "Any Other = No"
-    archosplayer: none
   </source>
   <dest>
     *: "כל כפתור אחר = לא"
-    archosplayer: none
   </dest>
   <voice>
     *: ""
-    archosplayer: none
   </voice>
 </phrase>
 <phrase>
@@ -374,7 +536,7 @@
 </phrase>
 <phrase>
   id: LANG_SETTINGS
-  desc:  in main menu and visual confirmation after settings reset
+  desc: in main menu and visual confirmation after settings reset
   user: core
   <source>
     *: "Settings"
@@ -422,7 +584,7 @@
 </phrase>
 <phrase>
   id: LANG_PLAYLISTS
-  desc: in the main menu and file view setting
+  desc: in the main menu and Playlist settings menu
   user: core
   <source>
     *: "Playlists"
@@ -544,20 +706,6 @@
   </dest>
   <voice>
     *: "המשך"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BOOKMARK_CONTEXT_DELETE
-  desc: bookmark context menu, delete this bookmark
-  user: core
-  <source>
-    *: "Delete"
-  </source>
-  <dest>
-    *: "מחק"
-  </dest>
-  <voice>
-    *: "מחק"
   </voice>
 </phrase>
 <phrase>
@@ -702,7 +850,7 @@
 </phrase>
 <phrase>
   id: LANG_CHANNEL_STEREO
-  desc: in sound_settings
+  desc: in sound_settings and radio screen
   user: core
   <source>
     *: "Stereo"
@@ -716,7 +864,7 @@
 </phrase>
 <phrase>
   id: LANG_CHANNEL_MONO
-  desc: in sound_settings
+  desc: in sound_settings and radio screen
   user: core
   <source>
     *: "Mono"
@@ -823,10 +971,10 @@
     *: "Crossfeed"
   </source>
   <dest>
-    *: "Crossfeed"
+    *: "הזנה צולבת"
   </dest>
   <voice>
-    *: "Crossfeed"
+    *: "הזנה צולבת"
   </voice>
 </phrase>
 <phrase>
@@ -998,20 +1146,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_EQUALIZER_EDIT_MODE
-  desc: in the equalizer settings menu
-  user: core
-  <source>
-    *: "Edit mode: %s"
-  </source>
-  <dest>
-    *: "מצב עריכה: %s"
-  </dest>
-  <voice>
-    *: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_EQUALIZER_GAIN_ITEM
   desc: in the equalizer settings menu
   user: core
@@ -1044,10 +1178,10 @@
   desc: in the equalizer settings menu
   user: core
   <source>
-    *: "Peak Filter %d"
+    *: "Peak Filter"
   </source>
   <dest>
-    *: "%d מסנן פסגה"
+    *: "מסנן פסגה"
   </dest>
   <voice>
     *: "מסנן פסגה"
@@ -1111,169 +1245,16 @@
 </phrase>
 <phrase>
   id: LANG_DITHERING
-  desc: in the sound settings menu
+  desc: in the sound settings and some other menus
   user: core
   <source>
     *: "Dithering"
   </source>
   <dest>
-    *: "Dithering"
+    *: "דיתרינג"
   </dest>
   <voice>
-    *: "Dithering"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_LOUDNESS
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "Loudness"
-  </source>
-  <dest>
-    *: none
-    masf: "עוצמה מוגברת"
-  </dest>
-  <voice>
-    *: none
-    masf: "עוצמה מוגברת"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_AUTOVOL
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "Auto Volume"
-  </source>
-  <dest>
-    *: none
-    masf: "עוצמת קול אוטומטית"
-  </dest>
-  <voice>
-    *: none
-    masf: "עוצמת קול אוטומטית"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_DECAY
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    masf: "AV Decay Time"
-  </source>
-  <dest>
-    *: none
-    masf: "זמן דעיכת עוצמת קול אוטומטית"
-  </dest>
-  <voice>
-    *: none
-    masf: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SUPERBASS
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "Super Bass"
-  </source>
-  <dest>
-    *: none
-    masf: "סופר-בס"
-  </dest>
-  <voice>
-    *: none
-    masf: "סופר-בס"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_ENABLE
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Enable"
-  </source>
-  <dest>
-    *: none
-    masf: "MDB פעיל"
-  </dest>
-  <voice>
-    *: none
-    masf: "MDB פעיל"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_STRENGTH
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Strength"
-  </source>
-  <dest>
-    *: none
-    masf: "חוזק MDB"
-  </dest>
-  <voice>
-    *: none
-    masf: "חוזק MDB"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_HARMONICS
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Harmonics"
-  </source>
-  <dest>
-    *: none
-    masf: "הרמוניות MDB"
-  </dest>
-  <voice>
-    *: none
-    masf: "הרמוניות MDB"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_CENTER
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Centre Frequency"
-  </source>
-  <dest>
-    *: none
-    masf: "תדירות מרכזית MDB"
-  </dest>
-  <voice>
-    *: none
-    masf: "תדירות מרכזית MDB"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MDB_SHAPE
-  desc: in sound settings
-  user: core
-  <source>
-    *: none
-    masf: "MDB Shape"
-  </source>
-  <dest>
-    *: none
-    masf: "צורת MDB"
-  </dest>
-  <voice>
-    *: none
-    masf: "צורת MDB"
+    *: "דיתרינג"
   </voice>
 </phrase>
 <phrase>
@@ -1667,10 +1648,10 @@
     *: "Replaygain"
   </source>
   <dest>
-    *: "Replaygain"
+    *: "הגברה חוזרת"
   </dest>
   <voice>
-    *: "Replaygain"
+    *: "הגברה חוזרת"
   </voice>
 </phrase>
 <phrase>
@@ -1860,10 +1841,10 @@
 </phrase>
 <phrase>
   id: LANG_AUDIOSCROBBLER
-  desc: "Last.fm Log" in the playback menu
+  desc: "Last.fm Logger" in Plugin/apps/scrobbler
   user: core
   <source>
-    *: "Last.fm Log"
+    *: "Last.fm Logger"
   </source>
   <dest>
     *: "Last.fm יומן"
@@ -1918,23 +1899,6 @@
   <voice>
     *: none
     headphone_detection: "הפסק והמשך"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_HEADPHONE_UNPLUG_RW
-  desc: in pause_phones_menu.
-  user: core
-  <source>
-    *: none
-    headphone_detection: "Duration to Rewind"
-  </source>
-  <dest>
-    *: none
-    headphone_detection: "משך זמן להעברה מהירה אחורה"
-  </dest>
-  <voice>
-    *: none
-    headphone_detection: "משך זמן להעברה מהירה אחורה"
   </voice>
 </phrase>
 <phrase>
@@ -2170,17 +2134,21 @@
   user: core
   <source>
     *: "Building database... %d found (OFF to return)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "Building database... %d found (LEFT to return)"
+    d30,yp3t28m: "Building database... %d found (POWER to return)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "Building database... %d found (LEFT to return)"
     gogearsa9200: "Building database... %d found (REW to return)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "Building database... %d found (PREV to return)"
     iriverh100,iriverh120,iriverh300: "Building database... %d found (STOP to return)"
+    ts28: "Building database... %d found (BACK to return)"
   </source>
   <dest>
     *: "בונה מסד נתונים... %d נמצאו (OFF כדי לחזור)"
-    gigabeat*,iaudiom5,iaudiox5,mrobe100,samsungyh*: "בונה מסד נתונים... %d נמצאו (LEFT כדי לחזור)"
+    d30,yp3t28m: "בונה מסד נתונים... %d נמצאו (POWER כדי לחזור)"
+    gigabeat*,iaudiom5,iaudiox5,m7,mrobe100,samsungyh*,ts17,yp3,yp3access,yp4: "בונה מסד נתונים... %d נמצאו (LEFT כדי לחזור)"
     gogearsa9200: "בונה מסד נתונים... %d נמצאו (REW כדי לחזור)"
     ipod*,iriverh10,iriverh10_5gb,sansac200*,sansae200*,sansafuze*,vibe500: "בונה מסד נתונים... %d נמצאו (PREV כדי לחזור)"
     iriverh100,iriverh120,iriverh300: "בונה מסד נתונים... %d נמצאו (STOP כדי לחזור)"
+    ts28: "בונה מסד נתונים... %d נמצאו (BACK כדי לחזור)"
   </dest>
   <voice>
     *: "רשומות נמצאו עבור מסד הנתונים"
@@ -2243,6 +2211,40 @@
   </dest>
   <voice>
     *: "עדכן עכשיו"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MAKE_ALL_COVERS
+  desc: question after a database update that added albums; above LANG_ABOUT_MINUTES. Short.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "Make all covers now?"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "ליצור את כל העטיפות?"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: "ליצור את כל העטיפות?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ABOUT_MINUTES
+  desc: how long it takes, under LANG_MAKE_ALL_COVERS. %d is 1 or more; no plural forms.
+  user: core
+  <source>
+    *: none
+    albumart_cache: "About %d min"
+  </source>
+  <dest>
+    *: none
+    albumart_cache: "בערך %d דק'"
+  </dest>
+  <voice>
+    *: none
+    albumart_cache: ""
   </voice>
 </phrase>
 <phrase>
@@ -2452,15 +2454,15 @@
   desc: in lcd settings
   user: core
   <source>
-    *: none
+    *: "Backlight on Lock"
     hold_button: "Backlight on Hold"
   </source>
   <dest>
-    *: none
+    *: "תאורת מסך בנעילה"
     hold_button: "תאורת מסך בנעילת מקשים"
   </dest>
   <voice>
-    *: none
+    *: "תאורת מסך בנעילה"
     hold_button: "תאורת מסך בנעילת מקשים"
   </voice>
 </phrase>
@@ -2548,16 +2550,13 @@
   desc: in lcd settings
   user: core
   <source>
-    *: none
-    lcd_sleep: "Never"
+    *: "Never"
   </source>
   <dest>
-    *: none
-    lcd_sleep: "אף פעם"
+    *: "אף פעם"
   </dest>
   <voice>
-    *: none
-    lcd_sleep: "אף פעם"
+    *: "אף פעם"
   </voice>
 </phrase>
 <phrase>
@@ -2814,7 +2813,7 @@
   </dest>
   <voice>
     *: none
-    remote: "Remote LCD settings"
+    remote: "הגדרות מסך השלט"
   </voice>
 </phrase>
 <phrase>
@@ -2831,7 +2830,7 @@
   </dest>
   <voice>
     *: none
-    remote_ticking: "Reduce Ticking"
+    remote_ticking: "הפחת צלילי תיקתוק"
   </voice>
 </phrase>
 <phrase>
@@ -3082,23 +3081,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BUTTON_BAR
-  desc: in settings menu
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Button Bar"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "שורת כפתורים"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: "שורת כפתורים"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_VOLUME_DISPLAY
   desc: Volume type title
   user: core
@@ -3160,15 +3142,12 @@
   user: core
   <source>
     *: "Peak Meter"
-    masd: none
   </source>
   <dest>
     *: "מחוון עוצמה"
-    masd: none
   </dest>
   <voice>
     *: "מחוון עוצמה"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3177,15 +3156,12 @@
   user: core
   <source>
     *: "Clip Hold Time"
-    masd: none
   </source>
   <dest>
     *: "זמן החזקה לאחר עיוות"
-    masd: none
   </dest>
   <voice>
     *: "זמן החזקה לאחר עיוות"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3194,15 +3170,12 @@
   user: core
   <source>
     *: "Peak Hold Time"
-    masd: none
   </source>
   <dest>
     *: "זמן החזקה על שיא העוצמה"
-    masd: none
   </dest>
   <voice>
     *: "זמן החזקה על שיא העוצמה"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3211,15 +3184,12 @@
   user: core
   <source>
     *: "Eternal"
-    masd: none
   </source>
   <dest>
     *: "אין-סופי"
-    masd: none
   </dest>
   <voice>
     *: "אין-סופי"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3228,15 +3198,12 @@
   user: core
   <source>
     *: "Peak Release"
-    masd: none
   </source>
   <dest>
     *: "שחרור משיא העוצמה"
-    masd: none
   </dest>
   <voice>
     *: "שחרור משיא העוצמה"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3245,15 +3212,12 @@
   user: core
   <source>
     *: "Scale"
-    masd: none
   </source>
   <dest>
     *: "קנה מידה"
-    masd: none
   </dest>
   <voice>
     *: "קנה מידה"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3262,15 +3226,12 @@
   user: core
   <source>
     *: "Logarithmic (dB)"
-    masd: none
   </source>
   <dest>
     *: "(dB) לוגריתמי"
-    masd: none
   </dest>
   <voice>
     *: "לוגריתמי דציבל"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3279,15 +3240,12 @@
   user: core
   <source>
     *: "Linear (%)"
-    masd: none
   </source>
   <dest>
-    *: "(%) ליניארי"
-    masd: none
+    *: "ליניארי (%)"
   </dest>
   <voice>
     *: "ליניארי אחוזים"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3296,15 +3254,12 @@
   user: core
   <source>
     *: "Minimum of Range"
-    masd: none
   </source>
   <dest>
     *: "מינימום בטווח"
-    masd: none
   </dest>
   <voice>
     *: "מינימום בטווח"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3313,15 +3268,12 @@
   user: core
   <source>
     *: "Maximum of Range"
-    masd: none
   </source>
   <dest>
     *: "מקסימום בטווח"
-    masd: none
   </dest>
   <voice>
     *: "מקסימום בטווח"
-    masd: none
   </voice>
 </phrase>
 <phrase>
@@ -3628,57 +3580,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BATTERY_TYPE
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "Battery Type"
-  </source>
-  <dest>
-    *: none
-    battery_types: "סוג סוללה"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "סוג סוללה"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TYPE_1
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "Alkaline"
-  </source>
-  <dest>
-    *: none
-    battery_types: "אלקליין"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "אלקליין"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TYPE_2
-  desc: in battery settings
-  user: core
-  <source>
-    *: none
-    battery_types: "NiMH"
-  </source>
-  <dest>
-    *: none
-    battery_types: "NiMH"
-  </dest>
-  <voice>
-    *: none
-    battery_types: "ניקל מטאל היידריד"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_DISK_MENU
   desc: in the system sub menu
   user: core
@@ -3808,27 +3709,28 @@
   user: core
   <source>
     *: none
-    rtc: "ON = Set"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*: "SELECT = Set"
-    gogearsa9200,samsungyh*: "PLAY = Set"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "PLAY = Set"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "SELECT = Set"
     iriverh100,iriverh120,iriverh300: "NAVI = Set"
     mpiohd300: "ENTER = Set"
     mrobe500: "HEART = Set"
+    rtc: "ON = Set"
     vibe500: "OK = Set"
+    yp3t28m,d30: "[Set]"
   </source>
   <dest>
     *: none
-    rtc: "קבע = ON"
-    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,mrobe100,sansac200*,sansaclip*,sansae200*,sansafuze*: "קבע = SELECT"
-    gogearsa9200,samsungyh*: "קבע = PLAY"
+    aigoerosq,erosqnative,gogearsa9200,samsungyh*,ts17,ts28,xduoox3*: "קבע = PLAY"
+    gigabeat*,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh10_5gb,m7,mrobe100,sansac200*,sansaclip*,sansaconnect,sansae200*,sansafuze*,yp3,yp3access,yp4: "קבע = SELECT"
     iriverh100,iriverh120,iriverh300: "קבע = NAVI"
     mpiohd300: "קבע = ENTER"
     mrobe500: "קבע = HEART"
+    rtc: "קבע = ON"
     vibe500: "קבע = OK"
+    yp3t28m,d30: "[קבע]"
   </dest>
   <voice>
     *: none
-    gigabeat*,gogearsa9200,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh100,iriverh10_5gb,iriverh120,iriverh300,mrobe100,rtc,samsungyh*,sansac200*,sansae200*: ""
   </voice>
 </phrase>
 <phrase>
@@ -3837,35 +3739,38 @@
   user: core
   <source>
     *: none
-    rtc: "OFF = Revert"
-    gigabeatfx,mrobe500: "POWER = Revert"
-    gigabeats,sansafuzeplus: "BACK = Revert"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "BACK = Revert"
+    gigabeatfx,mrobe500,ts17: "POWER = Revert"
     gogearsa9200: "LEFT = Revert"
     iaudiom5,iaudiox5: "RECORD = Revert"
     ipod*,mpiohd300,sansac200*: "MENU = Revert"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "PREV = Revert"
     iriverh100,iriverh120,iriverh300: "STOP = Revert"
     mrobe100: "DISPLAY = Revert"
+    rtc: "OFF = Revert"
     samsungyh*: "REW = Revert"
     vibe500: "CANCEL = Revert"
+    yp3,yp3access: "Long LEFT = Revert"
+    yp3t28m,d30: "[Revert]"
   </source>
   <dest>
     *: none
-    rtc: "החזר = OFF"
-    gigabeatfx,mrobe500: "החזר = POWER"
-    gigabeats: "החזר = BACK"
+    aigoerosq,erosqnative,gigabeats,m7,sansafuzeplus,ts28,xduoox3*,yp4: "החזר = BACK"
+    gigabeatfx,mrobe500,ts17: "החזר = POWER"
     gogearsa9200: "החזר = LEFT"
     iaudiom5,iaudiox5: "החזר = RECORD"
     ipod*,mpiohd300,sansac200*: "החזר = MENU"
     iriverh10,iriverh10_5gb,sansae200*,sansafuze*: "החזר = PREV"
     iriverh100,iriverh120,iriverh300: "החזר = STOP"
     mrobe100: "החזר = DISPLAY"
+    rtc: "החזר = OFF"
     samsungyh*: "החזר = Revert"
     vibe500: "החזר = C"
+    yp3,yp3access: "החזר = Long LEFT"
+    yp3t28m,d30: "[החזר]"
   </dest>
   <voice>
     *: none
-    gigabeat*,gogearsa9200,iaudiom5,iaudiox5,ipod*,iriverh10,iriverh100,iriverh10_5gb,iriverh120,iriverh300,mrobe100,rtc,sansac200*,sansae200*: ""
   </voice>
 </phrase>
 <phrase>
@@ -4311,23 +4216,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_ALARM_MOD_SHUTDOWN
-  desc: The text that tells the user that the alarm time is ok and the device shuts off (for the RTC alarm mod).
-  user: core
-  <source>
-    *: none
-    alarm: "Alarm Set"
-  </source>
-  <dest>
-    *: none
-    alarm: "שעון מעורר נקבע"
-  </dest>
-  <voice>
-    *: none
-    alarm: "שעון מעורר נקבע"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ALARM_MOD_ERROR
   desc: The text that tells that the time is incorrect (for the RTC alarm mod).
   user: core
@@ -4342,34 +4230,6 @@
   <voice>
     *: none
     alarm: "שעת ההשכמה מוקדמת מדי!"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_ALARM_MOD_KEYS
-  desc: Shown key functions in alarm menu (for the RTC alarm mod).
-  user: core
-  <source>
-    *: none
-    alarm: "PLAY=Set OFF=Cancel"
-    gigabeats: "SELECT=Set POWER=Cancel"
-    ipod*: "SELECT=Set MENU=Cancel"
-    iriverh10,iriverh10_5gb: "SELECT=Set PREV=Cancel"
-    mpiohd300: "ENTER=Set MENU=Cancel"
-    sansafuzeplus: "SELECT=Set  BACK=Cancel"
-    vibe500: "OK=Set C=Cancel"
-  </source>
-  <dest>
-    *: none
-    alarm: "ביטול=OFF קבע=PLAY"
-    gigabeats: "ביטול=POWER קבע=SELECT"
-    ipod*: "ביטול=MENU קבע=SELECT"
-    iriverh10,iriverh10_5gb: "ביטול=PREV קבע=SELECT"
-    mpiohd300: "ביטול=MENU קבע=ENTER"
-    vibe500: "ביטול=C קבע=OK"
-  </dest>
-  <voice>
-    *: none
-    alarm,ipod*: ""
   </voice>
 </phrase>
 <phrase>
@@ -4471,20 +4331,6 @@
   </dest>
   <voice>
     *: "האם לתחזק רשימה של סימניות אחרונות?"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BOOKMARK_SETTINGS_UNIQUE_ONLY
-  desc: Save only on bookmark for each playlist in recent bookmarks
-  user: core
-  <source>
-    *: "Unique only"
-  </source>
-  <dest>
-    *: "ייחודי בלבד"
-  </dest>
-  <voice>
-    *: "ייחודי בלבד"
   </voice>
 </phrase>
 <phrase>
@@ -4635,7 +4481,7 @@
     *: ".talk Clip"
   </source>
   <dest>
-    *: ".talk Clip"
+    *: "קטע דיבור .talk"
   </dest>
   <voice>
     *: ".talk Clip"
@@ -4904,57 +4750,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BUTTONBAR_MENU
-  desc: in button bar
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Menu"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "תפריט"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_EXIT
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Exit"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "יציאה"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_ACTION
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Action"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "פעולה"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
   id: LANG_PRESET
   desc: in button bar and radio screen / menu
   user: core
@@ -4969,40 +4764,6 @@
   <voice>
     *: none
     radio: "תחנה קבועה"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_ADD
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Add"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "הוסף"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_FM_BUTTONBAR_RECORD
-  desc: in radio screen
-  user: core
-  <source>
-    *: none
-    radio_screen_button_bar: "Record"
-  </source>
-  <dest>
-    *: none
-    radio_screen_button_bar: "הקלט"
-  </dest>
-  <voice>
-    *: none
-    radio_screen_button_bar: ""
   </voice>
 </phrase>
 <phrase>
@@ -5087,7 +4848,7 @@
   </dest>
   <voice>
     *: none
-    radio: ""
+    radio: "%d.%02d MHz סורק"
   </voice>
 </phrase>
 <phrase>
@@ -5403,11 +5164,11 @@
   </source>
   <dest>
     *: none
-    recording: "Bitrate"
+    recording: "קצב סיביות"
   </dest>
   <voice>
     *: none
-    recording: "Bitrate"
+    recording: "קצב סיביות"
   </voice>
 </phrase>
 <phrase>
@@ -5425,23 +5186,6 @@
   <voice>
     *: none
     recording: "אין הגדרות זמינות"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_RECORDING_QUALITY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Quality"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "איכות"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "איכות"
   </voice>
 </phrase>
 <phrase>
@@ -5542,28 +5286,11 @@
   </source>
   <dest>
     *: none
-    recording: "Line In"
+    recording: "כניסת קו"
   </dest>
   <voice>
     *: none
-    recording: "Line In"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_RECORDING_EDITABLE
-  desc: Editable recordings setting
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Independent Frames"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "Independent Frames"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "Independent Frames"
+    recording: "כניסת קו"
   </voice>
 </phrase>
 <phrase>
@@ -5700,40 +5427,6 @@
   <voice>
     *: none
     recording: "זמן הקלטה מראש"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_RECORD_DIRECTORY
-  desc: in recording settings_menu
-  user: core
-  <source>
-    *: none
-    recording: "Directory"
-  </source>
-  <dest>
-    *: none
-    recording: "ספריה"
-  </dest>
-  <voice>
-    *: none
-    recording: "ספריה"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SET_AS_REC_DIR
-  desc: used in the onplay menu to set a recording dir
-  user: core
-  <source>
-    *: none
-    recording: "Set as Recording Directory"
-  </source>
-  <dest>
-    *: none
-    recording: "קבע כספרית הקלטות"
-  </dest>
-  <voice>
-    *: none
-    recording: "קבע כספרית הקלטות"
   </voice>
 </phrase>
 <phrase>
@@ -6268,20 +5961,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_CATALOG
-  desc: in onplay menu
-  user: core
-  <source>
-    *: "Playlist Catalogue"
-  </source>
-  <dest>
-    *: "קטלוג רשימות שירים"
-  </dest>
-  <voice>
-    *: "קטלוג רשימות שירים"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_RECURSE_DIRECTORY
   desc: In playlist menu
   user: core
@@ -6338,23 +6017,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SHUTDOWN
-  desc: in main menu
-  user: core
-  <source>
-    *: none
-    soft_shutdown: "Shut down"
-  </source>
-  <dest>
-    *: none
-    soft_shutdown: "כיבוי"
-  </dest>
-  <voice>
-    *: none
-    soft_shutdown: "כיבוי"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_ROCKBOX_INFO
   desc: displayed topmost on the info screen and in the info menu
   user: core
@@ -6374,11 +6036,9 @@
   user: core
   <source>
     *: "Buffer:"
-    archosplayer: "Buf:"
   </source>
   <dest>
     *: "חוצץ:"
-    archosplayer: "חצץ:"
   </dest>
   <voice>
     *: "גודל חוצץ"
@@ -6391,12 +6051,10 @@
   <source>
     *: "Battery: %d%% %dh %dm"
     ipodmini1g,ipodmini2g,iriverh10: "Batt: %d%% %dh %dm"
-    iriverifp7xx: "%d%% %dh %dm"
   </source>
   <dest>
     *: "סוללה: %d%% %dh %dm"
     ipodmini1g,ipodmini2g,iriverh10: "סולל: %d%% %dh %dm"
-    iriverifp7xx: "%d%% %dh %dm"
   </dest>
   <voice>
     *: "רמת סוללה"
@@ -6436,41 +6094,44 @@
   user: core
   <source>
     *: "Int:"
+    hibylinux: "mSD:"
     xduoox3: "mSD1:"
   </source>
   <dest>
     *: "פנימי:"
+    hibylinux: "~mSD:"
     xduoox3: "MSD1:"
   </dest>
   <voice>
     *: "פנימי"
-    xduoox3: "micro S D 1"
+    hibylinux: "מיקרו אס די"
+    xduoox3: "MSD1:"
   </voice>
 </phrase>
 <phrase>
   id: LANG_DISK_NAME_MMC
-  desc: in info menu;  name for external disk with multivolume (Ondio; keep short!)
+  desc: in info menu;  name for external disk with multivolume (keep short!)
   user: core
   <source>
     *: none
-    archosondio*: "MMC:"
-    multivolume: "HD1"
+    hibylinux: "USB:"
+    multivolume: "HD1:"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "mSD:"
     xduoox3: "mSD2:"
   </source>
   <dest>
     *: none
-    archosondio*: "MMC:"
+    hibylinux: "~USB:"
     multivolume: "HD1"
     sansac200*,sansaclipplus,sansae200*,sansafuze*: "MSD:"
     xduoox3: "MSD2:"
   </dest>
   <voice>
     *: none
-    archosondio*: "M M C"
-    multivolume: "H D 1"
-    sansac200*,sansaclipplus,sansae200*,sansafuze*: "micro S D"
-    xduoox3: "micro S D 2"
+    hibylinux: "U S B"
+    multivolume: "HD1"
+    sansac200*,sansaclipplus,sansae200*,sansafuze*: "MSD:"
+    xduoox3: "MSD2:"
   </voice>
 </phrase>
 <phrase>
@@ -6558,62 +6219,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_INSERT
-  desc: in onplay menu.  insert a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert"
-  </source>
-  <dest>
-    *: "הכנס"
-  </dest>
-  <voice>
-    *: "הכנס"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_FIRST
-  desc: in onplay menu.  insert a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert Next"
-  </source>
-  <dest>
-    *: "הכנס הבא"
-  </dest>
-  <voice>
-    *: "הכנס הבא"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_LAST
-  desc: in onplay menu.  append a track/playlist into dynamic playlist.
-  user: core
-  <source>
-    *: "Insert Last"
-  </source>
-  <dest>
-    *: "הכנס אחרון"
-  </dest>
-  <voice>
-    *: "הכנס אחרון"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_SHUFFLED
-  desc: in onplay menu.  insert a track/playlist randomly into dynamic playlist
-  user: core
-  <source>
-    *: "Insert Shuffled"
-  </source>
-  <dest>
-    *: "הכנס במעורבב"
-  </dest>
-  <voice>
-    *: "הכנס במעורבב"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_QUEUE
   desc: The verb/action Queue
   user: core
@@ -6667,20 +6272,6 @@
   </dest>
   <voice>
     *: "הכנס לתור במעורבב"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_REPLACE
-  desc: in onplay menu.  Replace the current playlist with a new one.
-  user: core
-  <source>
-    *: "Play Next"
-  </source>
-  <dest>
-    *: "נגן הבא"
-  </dest>
-  <voice>
-    *: "נגן הבא"
   </voice>
 </phrase>
 <phrase>
@@ -6750,7 +6341,7 @@
     *: "מחפש... %d נמצאו (%s)"
   </dest>
   <voice>
-    *: ""
+    *: "מחפש... %d נמצאו (%s)"
   </voice>
 </phrase>
 <phrase>
@@ -6765,34 +6356,6 @@
   </dest>
   <voice>
     *: "ערבוב מחדש"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CATALOG_VIEW
-  desc: in onplay playlist catalogue submenu
-  user: core
-  <source>
-    *: "View Catalogue"
-  </source>
-  <dest>
-    *: "הצג קטלוג"
-  </dest>
-  <voice>
-    *: "הצג קטלוג"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CATALOG_ADD_TO
-  desc: in onplay playlist catalogue submenu
-  user: core
-  <source>
-    *: "Add to Playlist"
-  </source>
-  <dest>
-    *: "הוסף לרשימת שירים"
-  </dest>
-  <voice>
-    *: "הוסף לרשימת שירים"
   </voice>
 </phrase>
 <phrase>
@@ -7055,7 +6618,7 @@
     *: "Bitrate"
   </source>
   <dest>
-    *: "Bitrate"
+    *: "קצב סיביות"
   </dest>
   <voice>
     *: "Bitrate"
@@ -7143,20 +6706,6 @@
   </dest>
   <voice>
     *: "הגברת שיר"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_ID3_ALBUM_GAIN
-  desc: in tag viewer
-  user: core
-  <source>
-    *: "Album Gain"
-  </source>
-  <dest>
-    *: "הגברת אלבום"
-  </dest>
-  <voice>
-    *: "הגברת אלבום"
   </voice>
 </phrase>
 <phrase>
@@ -7533,11 +7082,9 @@
   user: core
   <source>
     *: "End of Song List"
-    archosplayer: "End of List"
   </source>
   <dest>
     *: "סוף רשימת השירים"
-    archosplayer: "סוף הרשימה"
   </dest>
   <voice>
     *: "סוף רשימת השירים"
@@ -7569,20 +7116,6 @@
   </dest>
   <voice>
     *: "אין רשימת שירים לחזור אליה"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_PLAYLIST_CONTROL_UPDATE_ERROR
-  desc: Playlist error
-  user: core
-  <source>
-    *: "Error updating playlist control file"
-  </source>
-  <dest>
-    *: "שגיאה בעדכון קובץ שליטה ברשימת השירים"
-  </dest>
-  <voice>
-    *: "שגיאה בעדכון קובץ שליטה ברשימת השירים"
   </voice>
 </phrase>
 <phrase>
@@ -7751,74 +7284,25 @@
   user: core
   <source>
     *: none
-    iaudiom5,iaudiox5: "The disk is full. Press POWER to continue."
+    d30,iaudiom5,iaudiox5,yp3t28m: "The disk is full. Press POWER to continue."
     iriverh100,iriverh120,iriverh300: "The disk is full. Press STOP to continue."
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "Disk full. Press LEFT to continue."
     recording: "The disk is full. Press OFF to continue."
-    samsungyh*: "Disk full. Press LEFT to continue."
     sansac200*,sansae200*,vibe500: "The disk is full. Press PREV to continue."
+    ts28: "The disk is full. Press BACK to continue."
   </source>
   <dest>
     *: none
-    iaudiom5,iaudiox5: "הכונן מלא. לחץ על POWER כדי להמשיך"
+    d30,iaudiom5,iaudiox5,yp3t28m: "הכונן מלא. לחץ על POWER כדי להמשיך"
     iriverh100,iriverh120,iriverh300: "הכונן מלא. לחץ על STOP כדי להמשיך"
+    m7,samsungyh*,ts17,yp3,yp3access,yp4: "הכונן מלא. לחץ על LEFT כדי להמשיך"
     recording: "הכונן מלא. לחץ על OFF כדי להמשיך"
-    samsungyh*: "הכונן מלא. לחץ על LEFT כדי להמשיך"
     sansac200*,sansae200*,vibe500: "הכונן מלא. לחץ על PREV כדי להמשיך"
+    ts28: "הכונן מלא. לחץ על BACK כדי להמשיך"
   </dest>
   <voice>
     *: none
-    iaudiom5,iaudiox5,iriverh100,iriverh120,iriverh300,recording,sansac200*,sansae200*: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_DB_INF
-  desc: -inf db for values below measurement
-  user: core
-  <source>
-    *: none
-    recording: "-inf"
-  </source>
-  <dest>
-    *: none
-    recording: "-inf"
-  </dest>
-  <voice>
-    *: none
-    recording: "מינוס אינסוף"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_CONFIRM_SHUTDOWN
-  desc: in shutdown screen
-  user: core
-  <source>
-    *: none
-    soft_shutdown: "Press OFF to shut down"
-  </source>
-  <dest>
-    *: none
-    soft_shutdown: "לחץ על OFF כדי לכבות"
-  </dest>
-  <voice>
-    *: none
-    soft_shutdown: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_REMOVE_MMC
-  desc: before acknowledging usb in case an MMC is inserted (Ondio)
-  user: core
-  <source>
-    *: none
-    archosondio*: "Please remove inserted MMC"
-  </source>
-  <dest>
-    *: none
-    archosondio*: "MMC אנא הסר כרטיס"
-  </dest>
-  <voice>
-    *: none
-    archosondio*: "אנא הסר כרטיס מולטימדיה"
+    iaudiom5,iaudiox5,iriverh100,iriverh120,iriverh300,recording,samsungyh*,sansac200*,sansae200*,vibe500: ""
   </voice>
 </phrase>
 <phrase>
@@ -7851,25 +7335,27 @@
 </phrase>
 <phrase>
   id: LANG_OFF_ABORT
-  desc: Used on archosrecorder models
+  desc: Used on many models
   user: core
   <source>
     *: "OFF to abort"
-    gigabeatfx: "POWER to abort"
-    gigabeats,sansafuzeplus: "BACK to abort"
+    d30,gigabeatfx,yp3t28m: "POWER to abort"
+    gigabeats,sansafuzeplus,ts28: "BACK to abort"
     iaudiom5,iaudiox5: "Long PLAY to abort"
     ipod*: "PLAY/PAUSE to abort"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "PREV to abort"
     iriverh100,iriverh120,iriverh300: "STOP to abort"
+    m7,ts17,yp3,yp3access,yp4: "LEFT to abort"
   </source>
   <dest>
     *: "כדי לבטל OFF"
-    gigabeatfx: "כדי לבטל POWER"
-    gigabeats: "כדי לבטל BACK"
+    d30,gigabeatfx,yp3t28m: "כדי לבטל POWER"
+    gigabeats,sansafuzeplus,ts28: "כדי לבטל BACK"
     iaudiom5,iaudiox5: "PLAY ארוך כדי לבטל"
     ipod*: "כדי לבטל PLAY/PAUSE"
     iriverh10,iriverh10_5gb,sansac200*,sansae200*,vibe500: "כדי לבטל PREV"
     iriverh100,iriverh120,iriverh300: "כדי לבטל STOP"
+    m7,ts17,yp3,yp3access,yp4: "כדי לבטל LEFT"
   </dest>
   <voice>
     *: ""
@@ -7914,7 +7400,7 @@
     *: "%s לא ניתן לפתוח את"
   </dest>
   <voice>
-    *: ""
+    *: "%s לא ניתן לפתוח את"
   </voice>
 </phrase>
 <phrase>
@@ -7928,12 +7414,12 @@
     *: "%s נכשלה הקריאה של"
   </dest>
   <voice>
-    *: ""
+    *: "%s נכשלה הקריאה של"
   </voice>
 </phrase>
 <phrase>
   id: LANG_PLUGIN_WRONG_MODEL
-  desc: The plugin is not compatible with the archos model trying to run it
+  desc: The plugin is not compatible with the player model trying to run it
   user: core
   <source>
     *: "Incompatible model"
@@ -7942,7 +7428,7 @@
     *: "דגם לא מתאים"
   </dest>
   <voice>
-    *: ""
+    *: "דגם לא מתאים"
   </voice>
 </phrase>
 <phrase>
@@ -7956,7 +7442,7 @@
     *: "גרסה לא מתאימה"
   </dest>
   <voice>
-    *: ""
+    *: "גרסה לא מתאימה"
   </voice>
 </phrase>
 <phrase>
@@ -7970,7 +7456,7 @@
     *: "התוסף החזיר שגיאה"
   </dest>
   <voice>
-    *: ""
+    *: "התוסף החזיר שגיאה"
   </voice>
 </phrase>
 <phrase>
@@ -8047,40 +7533,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_BATTERY_TOPOFF_CHARGE
-  desc: in info display, shows that top off charge is running Only for V1 archosrecorder
-  user: core
-  <source>
-    *: none
-    archosrecorder: "Battery: Top-Off Chg"
-  </source>
-  <dest>
-    *: none
-    archosrecorder: "סוללה: Top-Off Chg"
-  </dest>
-  <voice>
-    *: none
-    archosrecorder: "Top off charge"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_BATTERY_TRICKLE_CHARGE
-  desc: in info display, shows that trickle charge is running
-  user: core
-  <source>
-    *: none
-    charging: "Battery: Trickle Chg"
-  </source>
-  <dest>
-    *: none
-    charging: "סוללה: Trickle Chg"
-  </dest>
-  <voice>
-    *: none
-    charging: "Trickle charge"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_WARNING_BATTERY_LOW
   desc: general warning
   user: core
@@ -8120,48 +7572,6 @@
   </dest>
   <voice>
     *: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_KILOBYTE
-  desc: a unit postfix, also voiced
-  user: core
-  <source>
-    *: "KB"
-  </source>
-  <dest>
-    *: "KB"
-  </dest>
-  <voice>
-    *: "קילו-בית"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_MEGABYTE
-  desc: a unit postfix, also voiced
-  user: core
-  <source>
-    *: "MB"
-  </source>
-  <dest>
-    *: "MB"
-  </dest>
-  <voice>
-    *: "מגה-בית"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_GIGABYTE
-  desc: a unit postfix, also voiced
-  user: core
-  <source>
-    *: "GB"
-  </source>
-  <dest>
-    *: "GB"
-  </dest>
-  <voice>
-    *: "ג'יגה-בית"
   </voice>
 </phrase>
 <phrase>
@@ -9487,255 +8897,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SYSFONT_GAIN
-  desc: in the equalizer settings menu
-  user: core
-  <source>
-    *: "Gain"
-  </source>
-  <dest>
-    *: "הגברה"
-  </dest>
-  <voice>
-    *: "הגברה"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_MODE
-  desc: in wps F2 pressed
-  user: core
-  <source>
-    *: "Mode:"
-  </source>
-  <dest>
-    *: ":מצב"
-  </dest>
-  <voice>
-    *: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F1
-  desc: in dir browser, F1 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Menu"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "תפריט"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F2
-  desc: in dir browser, F2 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "Option"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "אפשרות"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_DIRBROWSE_F3
-  desc: in dir browser, F3 button bar text
-  user: core
-  <source>
-    *: none
-    recorder_pad: "LCD"
-  </source>
-  <dest>
-    *: none
-    recorder_pad: "מסך"
-  </dest>
-  <voice>
-    *: none
-    recorder_pad: ""
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_CHANNEL_STEREO
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    recording: "Stereo"
-  </source>
-  <dest>
-    *: none
-    recording: "סטריאו"
-  </dest>
-  <voice>
-    *: none
-    recording: "סטריאו"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_CHANNEL_MONO
-  desc: in sound_settings
-  user: core
-  <source>
-    *: none
-    recording: "Mono"
-  </source>
-  <dest>
-    *: none
-    recording: "מונו"
-  </dest>
-  <voice>
-    *: none
-    recording: "מונו"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_QUALITY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording_hwcodec: "Quality"
-  </source>
-  <dest>
-    *: none
-    recording_hwcodec: "איכות"
-  </dest>
-  <voice>
-    *: none
-    recording_hwcodec: "איכות"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_FREQUENCY
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Frequency"
-  </source>
-  <dest>
-    *: none
-    recording: "תדירות"
-  </dest>
-  <voice>
-    *: none
-    recording: "תדירות"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SOURCE
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Source"
-  </source>
-  <dest>
-    *: none
-    recording: "מקור"
-  </dest>
-  <voice>
-    *: none
-    recording: "מקור"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SRC_MIC
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Int. Mic"
-  </source>
-  <dest>
-    *: none
-    recording: "מיק. פנימי"
-  </dest>
-  <voice>
-    *: none
-    recording: "מיקרופון פנימי"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_LINE_IN
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Line In"
-  </source>
-  <dest>
-    *: none
-    recording: "Line In"
-  </dest>
-  <voice>
-    *: none
-    recording: "Line In"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORDING_SRC_DIGITAL
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Digital"
-  </source>
-  <dest>
-    *: none
-    recording: "דיגיטלי"
-  </dest>
-  <voice>
-    *: none
-    recording: "דיגיטלי"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_CHANNELS
-  desc: in the recording settings
-  user: core
-  <source>
-    *: none
-    recording: "Channels"
-  </source>
-  <dest>
-    *: none
-    recording: "ערוצים"
-  </dest>
-  <voice>
-    *: none
-    recording: "ערוצים"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SYSFONT_RECORD_TRIGGER
-  desc: in recording settings_menu
-  user: core
-  <source>
-    *: none
-    recording: "Trigger"
-  </source>
-  <dest>
-    *: none
-    recording: "הדק"
-  </dest>
-  <voice>
-    *: none
-    recording: "הדק"
-  </voice>
-</phrase>
-<phrase>
   id: VOICE_OF
   desc: spoken only, as in 3/8 => 3 of 8
   user: core
@@ -9858,7 +9019,7 @@
     *: ""
   </dest>
   <voice>
-    *: "units per tick"
+    *: "יחידות לפעימה"
   </voice>
 </phrase>
 <phrase>
@@ -9872,7 +9033,7 @@
     *: ""
   </dest>
   <voice>
-    *: ""
+    *: "בדיוק"
   </voice>
 </phrase>
 <phrase>
@@ -9914,7 +9075,7 @@
     *: ""
   </dest>
   <voice>
-    *: "oh"
+    *: "אפס"
   </voice>
 </phrase>
 <phrase>
@@ -10174,15 +9335,15 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Bass Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Bass Cutoff"
   </source>
   <dest>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "חיתוך בס"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "חיתוך בס"
   </dest>
   <voice>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "חיתוך בס"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "חיתוך בס"
   </voice>
 </phrase>
 <phrase>
@@ -10191,15 +9352,15 @@
   user: core
   <source>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "Treble Cutoff"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "Treble Cutoff"
   </source>
   <dest>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "חיתוך טרבל"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "חיתוך טרבל"
   </dest>
   <voice>
     *: none
-    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100: "חיתוך טרבל"
+    gigabeatfx,ipod6g,ipodnano3g,ipodnano4g,ipodvideo,mpiohd200,mpiohd300,mrobe100,samsungypcp3: "חיתוך טרבל"
   </voice>
 </phrase>
 <phrase>
@@ -10616,7 +9777,7 @@
   </dest>
   <voice>
     *: none
-    agc: "Automatic gain control"
+    agc: "בקרת הגברה אוטומטית"
   </voice>
 </phrase>
 <phrase>
@@ -10629,11 +9790,11 @@
   </source>
   <dest>
     *: none
-    agc: "AGC clip time"
+    agc: "זמן עיוות AGC"
   </dest>
   <voice>
     *: none
-    agc: "AGC clip time"
+    agc: "זמן עיוות AGC"
   </voice>
 </phrase>
 <phrase>
@@ -10646,11 +9807,11 @@
   </source>
   <dest>
     *: none
-    agc: "AGC max. gain"
+    agc: "הגברה מרבית AGC"
   </dest>
   <voice>
     *: none
-    agc: "AGC maximum gain"
+    agc: "הגברה מרבית של בקרת הגברה אוטומטית"
   </voice>
 </phrase>
 <phrase>
@@ -11258,20 +10419,6 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_SCROLLBAR_POSITION
-  desc: in Settings -> General -> Display -> Status-/Scrollbar
-  user: core
-  <source>
-    *: "Scroll Bar Position"
-  </source>
-  <dest>
-    *: "מיקום פס גלילה"
-  </dest>
-  <voice>
-    *: "מיקום פס גלילה"
-  </voice>
-</phrase>
-<phrase>
   id: LANG_COMPRESSOR
   desc: in sound settings
   user: core
@@ -11279,10 +10426,10 @@
     *: "Compressor"
   </source>
   <dest>
-    *: "Compressor"
+    *: "מדחס"
   </dest>
   <voice>
-    *: "Compressor"
+    *: "מדחס"
   </voice>
 </phrase>
 <phrase>
@@ -11526,24 +10673,10 @@
     *: "Skip to Outro"
   </source>
   <dest>
-    *: "Skip to Outro"
+    *: "דלג לסיום השיר"
   </dest>
   <voice>
-    *: "Skip to Outro"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_STATUSBAR_CUSTOM
-  desc: if this translation is compatible with LANG_CHANNEL_CUSTOM, then please use the same translation. it can be combined later then
-  user: core
-  <source>
-    *: "Custom"
-  </source>
-  <dest>
-    *: "מותאם אישית"
-  </dest>
-  <voice>
-    *: "מותאם אישית"
+    *: "דלג לסיום השיר"
   </voice>
 </phrase>
 <phrase>
@@ -11592,20 +10725,6 @@
   <voice>
     *: none
     usb_hid: "USB התקן ממשק אנושי"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_INSERT_LAST_SHUFFLED
-  desc: in onplay menu.  insert a playlist randomly at end of dynamic playlist
-  user: core
-  <source>
-    *: "Insert Last Shuffled"
-  </source>
-  <dest>
-    *: "הכנס אחרון ובמעורבב"
-  </dest>
-  <voice>
-    *: "הכנס אחרון ובמעורבב"
   </voice>
 </phrase>
 <phrase>
@@ -11706,10 +10825,10 @@
     *: "Base Skin"
   </source>
   <dest>
-    *: "Base Skin"
+    *: "מעטפת בסיס"
   </dest>
   <voice>
-    *: "Base Skin"
+    *: "מעטפת בסיס"
   </voice>
 </phrase>
 <phrase>
@@ -11720,10 +10839,10 @@
     *: "Remote Base Skin"
   </source>
   <dest>
-    *: "Remote Base Skin"
+    *: "מעטפת בסיס בשלט"
   </dest>
   <voice>
-    *: "Remote Base Skin"
+    *: "מעטפת בסיס בשלט"
   </voice>
 </phrase>
 <phrase>
@@ -11753,11 +10872,11 @@
   </source>
   <dest>
     *: none
-    hotkey: "WPS Hotkey"
+    hotkey: "מקש קיצור WPS"
   </dest>
   <voice>
     *: none
-    hotkey: "WPS Hotkey"
+    hotkey: "מקש קיצור WPS"
   </voice>
 </phrase>
 <phrase>
@@ -11783,32 +10902,15 @@
   user: core
   <source>
     *: none
-    gigabeats: "Band %d Gain"
+    gigabeats,samsungypr1: "Band %d Gain"
   </source>
   <dest>
     *: none
-    gigabeats: "Band %d Gain"
+    gigabeats,samsungypr1: "הגברת רצועה %d"
   </dest>
   <voice>
     *: none
-    gigabeats: "Band Gain"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_LINEOUT_ONOFF
-  desc: in system settings menu
-  user: core
-  <source>
-    *: none
-    lineout_poweroff: "Line Out"
-  </source>
-  <dest>
-    *: none
-    lineout_poweroff: "Line Out"
-  </dest>
-  <voice>
-    *: none
-    lineout_poweroff: "Line Out"
+    gigabeats,samsungypr1: "הגברת רצועה"
   </voice>
 </phrase>
 <phrase>
@@ -11825,7 +10927,7 @@
   </dest>
   <voice>
     *: none
-    radio: ""
+    radio: "מעטפת מסך רדיו"
   </voice>
 </phrase>
 <phrase>
@@ -11834,15 +10936,15 @@
   user: core
   <source>
     *: none
-    gigabeats: "Wide"
+    gigabeats,samsungypr1: "Wide"
   </source>
   <dest>
     *: none
-    gigabeats: "רחב"
+    gigabeats,samsungypr1: "רחב"
   </dest>
   <voice>
     *: none
-    gigabeats: "רחב"
+    gigabeats,samsungypr1: "רחב"
   </voice>
 </phrase>
 <phrase>
@@ -11890,7 +10992,7 @@
   </dest>
   <voice>
     *: none
-    radio_remote: ""
+    radio_remote: "מעטפת מסך רדיו בשלט"
   </voice>
 </phrase>
 <phrase>
@@ -11916,15 +11018,15 @@
   user: core
   <source>
     *: none
-    gigabeats: "Narrow"
+    gigabeats,samsungypr1: "Narrow"
   </source>
   <dest>
     *: none
-    gigabeats: "צר"
+    gigabeats,samsungypr1: "צר"
   </dest>
   <voice>
     *: none
-    gigabeats: "צר"
+    gigabeats,samsungypr1: "צר"
   </voice>
 </phrase>
 <phrase>
@@ -11937,11 +11039,11 @@
   </source>
   <dest>
     *: none
-    hotkey: "File Browser Hotkey"
+    hotkey: "מקש קיצור בסייר הקבצים"
   </dest>
   <voice>
     *: none
-    hotkey: "File Browser Hotkey"
+    hotkey: "מקש קיצור בסייר הקבצים"
   </voice>
 </phrase>
 <phrase>
@@ -11952,10 +11054,10 @@
     *: "Rewind Before Resume"
   </source>
   <dest>
-    *: "Rewind Before Resume"
+    *: "הרץ אחורה לפני המשך"
   </dest>
   <voice>
-    *: "Rewind before resume"
+    *: "הרץ אחורה לפני המשך"
   </voice>
 </phrase>
 <phrase>
@@ -11966,10 +11068,10 @@
     *: "[Untagged]"
   </source>
   <dest>
-    *: "[Untagged]"
+    *: "[ללא תג]"
   </dest>
   <voice>
-    *: "Untagged"
+    *: "ללא תג"
   </voice>
 </phrase>
 <phrase>
@@ -11978,15 +11080,15 @@
   user: core
   <source>
     *: none
-    gigabeats: "Advanced Tone Control Settings"
+    gigabeats,samsungypr1: "Advanced Tone Control Settings"
   </source>
   <dest>
     *: none
-    gigabeats: "Advanced Tone Control Settings"
+    gigabeats,samsungypr1: "הגדרות בקרת צליל מתקדמות"
   </dest>
   <voice>
     *: none
-    gigabeats: "Advanced Tone Control Settings"
+    gigabeats,samsungypr1: "הגדרות בקרת צליל מתקדמות"
   </voice>
 </phrase>
 <phrase>
@@ -11995,15 +11097,15 @@
   user: core
   <source>
     *: none
-    gigabeats,mpiohd200,mpiohd300: "3-D Enhancement"
+    depth_3d: "3-D Enhancement"
   </source>
   <dest>
     *: none
-    gigabeats,mpiohd200,mpiohd300: "3-D Enhancement"
+    depth_3d: "הדגשת תלת-ממד"
   </dest>
   <voice>
     *: none
-    gigabeats,mpiohd200,mpiohd300: "3-D Enhancement"
+    depth_3d: "הדגשת תלת-ממד"
   </voice>
 </phrase>
 <phrase>
@@ -12045,10 +11147,10 @@
     *: "Start File Browser at /"
   </source>
   <dest>
-    *: "Start File Browser at /"
+    *: "פתח סייר קבצים ב- /"
   </dest>
   <voice>
-    *: "Start File Browser at root"
+    *: "פתח סייר קבצים בספריית השורש"
   </voice>
 </phrase>
 <phrase>
@@ -12057,15 +11159,15 @@
   user: core
   <source>
     *: none
-    gigabeats: "Band %d Frequency"
+    gigabeats,samsungypr1: "Band %d Frequency"
   </source>
   <dest>
     *: none
-    gigabeats: "Band %d Frequency"
+    gigabeats,samsungypr1: "תדירות רצועה %d"
   </dest>
   <voice>
     *: none
-    gigabeats: "Band Frequency"
+    gigabeats,samsungypr1: "תדירות רצועה"
   </voice>
 </phrase>
 <phrase>
@@ -12074,15 +11176,15 @@
   user: core
   <source>
     *: none
-    gigabeats: "Band %d Width"
+    gigabeats,samsungypr1: "Band %d Width"
   </source>
   <dest>
     *: none
-    gigabeats: "Band %d Width"
+    gigabeats,samsungypr1: "רוחב רצועה %d"
   </dest>
   <voice>
     *: none
-    gigabeats: "Band Width"
+    gigabeats,samsungypr1: "רוחב רצועה"
   </voice>
 </phrase>
 <phrase>
@@ -12112,7 +11214,7 @@
   </source>
   <dest>
     *: none
-    radio: "Radio Screen"
+    radio: "מסך רדיו"
   </dest>
   <voice>
     *: none
@@ -12129,7 +11231,7 @@
   </source>
   <dest>
     *: none
-    remote: "Main Screen"
+    remote: "מסך ראשי"
   </dest>
   <voice>
     *: none
@@ -12147,7 +11249,58 @@
     *: "PictureFlow"
   </dest>
   <voice>
-    *: "open picture flow"
+    *: "פתח פיקצ'ר פלו"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_IN_COVERS
+  desc: in the menus of a song or an album: opens the Covers app at the album. Covers is the app's name.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Show in Covers"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "הצגה בעטיפות"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "הצגה בעטיפות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_COVER
+  desc: in the database's first menu, below Album: opens the Covers app
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Albums by Cover"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "אלבומים לפי עטיפה"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "אלבומים לפי עטיפה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COVERS_STOPS_MUSIC
+  desc: question before the Covers app is opened, on players where an app stops the music. Short.
+  user: core
+  <source>
+    *: none
+    covers_shortcuts: "Stop the music and open Covers?"
+  </source>
+  <dest>
+    *: none
+    covers_shortcuts: "לעצור את המוזיקה ולפתוח את עטיפות?"
+  </dest>
+  <voice>
+    *: none
+    covers_shortcuts: "לעצור את המוזיקה ולפתוח את עטיפות?"
   </voice>
 </phrase>
 <phrase>
@@ -12158,10 +11311,10 @@
     *: "Force"
   </source>
   <dest>
-    *: "Force"
+    *: "כפה"
   </dest>
   <voice>
-    *: "Force"
+    *: "כפה"
   </voice>
 </phrase>
 <phrase>
@@ -12170,15 +11323,15 @@
   user: core
   <source>
     *: none
-    gigabeats: "Tone Controls"
+    gigabeats,samsungypr1: "Tone Controls"
   </source>
   <dest>
     *: none
-    gigabeats: "Tone Controls"
+    gigabeats,samsungypr1: "בקרת צליל"
   </dest>
   <voice>
     *: none
-    gigabeats: "Tone Controls"
+    gigabeats,samsungypr1: "בקרת צליל"
   </voice>
 </phrase>
 <phrase>
@@ -12191,25 +11344,11 @@
   </source>
   <dest>
     *: none
-    hotkey: "Hotkey"
+    hotkey: "מקש קיצור"
   </dest>
   <voice>
     *: none
-    hotkey: "Hotkey"
-  </voice>
-</phrase>
-<phrase>
-  id: LANG_SET_AS_START_DIR
-  desc: used in the onplay menu to set a starting browser dir
-  user: core
-  <source>
-    *: "Start File Browser Here"
-  </source>
-  <dest>
-    *: "Start File Browser Here"
-  </dest>
-  <voice>
-    *: "Start File Browser Here"
+    hotkey: "מקש קיצור"
   </voice>
 </phrase>
 <phrase>
@@ -12222,11 +11361,11 @@
   </source>
   <dest>
     *: none
-    histogram: "Histogram interval"
+    histogram: "מרווח היסטוגרמה"
   </dest>
   <voice>
     *: none
-    histogram: "Histogram interval"
+    histogram: "מרווח היסטוגרמה"
   </voice>
 </phrase>
 <phrase>
@@ -12241,5 +11380,7193 @@
   </dest>
   <voice>
     *: "גודל קובץ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESET_EQUALIZER
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Reset EQ"
+  </source>
+  <dest>
+    *: "אפס אקולייזר"
+  </dest>
+  <voice>
+    *: "אפס אקולייזר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_TITLEALBUM_FROMTAGS
+  desc: track display options
+  user: core
+  <source>
+    *: "Title & Album from ID3 tags"
+  </source>
+  <dest>
+    *: "כותרת ואלבום מתגי ID3"
+  </dest>
+  <voice>
+    *: "כותרת ואלבום מהתגים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_TITLE_FROMTAGS
+  desc: track display options
+  user: core
+  <source>
+    *: "Title from ID3 tags"
+  </source>
+  <dest>
+    *: "כותרת מתגי ID3"
+  </dest>
+  <voice>
+    *: "כותרת מהתגים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RANDOM_SHUFFLE_RANDOM_SELECTIVE_SONGS_SUMMARY
+  desc: a summary splash screen that appear on the database browser when you try to create a playlist from the database browser that exceeds your system limit
+  user: core
+  <source>
+    *: "Selection too big, %d random tracks will be selected"
+  </source>
+  <dest>
+    *: "הבחירה גדולה מדי, ייבחרו %d שירים אקראיים"
+  </dest>
+  <voice>
+    *: "הבחירה גדולה מדי, ייבחרו פחות שירים אקראיים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_SPECIAL_CHARACTER
+  desc: Special character (japanese, accents, etc)
+  user: core
+  <source>
+    *: "Special character"
+  </source>
+  <dest>
+    *: "תו מיוחד"
+  </dest>
+  <voice>
+    *: "תו מיוחד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ID3_ALBUMARTISTS
+  desc: in tag viewer
+  user: core
+  <source>
+    *: "Album Artists"
+  </source>
+  <dest>
+    *: "אמני אלבום"
+  </dest>
+  <voice>
+    *: "אמני אלבום"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_CURRENT_TO_FAVES
+  desc:
+  user: core
+  <source>
+    *: "Add Current to Shortcuts"
+  </source>
+  <dest>
+    *: "הוסף נוכחי לקיצורים"
+  </dest>
+  <voice>
+    *: "הוסף נוכחי לקיצורים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TALK_MIXER_LEVEL
+  desc: Relative volume of voice prompts
+  user: core
+  <source>
+    *: "Voice Prompt Volume"
+  </source>
+  <dest>
+    *: "עוצמת הנחיות קוליות"
+  </dest>
+  <voice>
+    *: "עוצמת הנחיות קוליות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DEADZONE
+  desc: touchpad deadzone setting
+  user: core
+  <source>
+    *: none
+    sansafuzeplus: "Touchpad Dead Zone"
+  </source>
+  <dest>
+    *: none
+    sansafuzeplus: "אזור מת במשטח מגע"
+  </dest>
+  <voice>
+    *: none
+    sansafuzeplus: "אזור מת במשטח מגע"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_DAC
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "USB-DAC"
+  </source>
+  <dest>
+    *: none
+    usbdac: "~USB-DAC"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "~USB-DAC"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WHILE_USB_CHARGE_ONLY
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "While In USB Charge-Only Mode"
+  </source>
+  <dest>
+    *: none
+    usbdac: "במצב USB טעינה בלבד"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "במצב USB טעינה בלבד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WHILE_MASS_STORAGE_USB_ONLY
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    usbdac: "While In USB Mass-Storage Mode"
+  </source>
+  <dest>
+    *: none
+    usbdac: "במצב USB אחסון"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "במצב USB אחסון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_DAC_ACTIVE
+  desc: for splash
+  user: core
+  <source>
+    *: none
+    usbdac: "USB-DAC Active"
+  </source>
+  <dest>
+    *: none
+    usbdac: "USB-DAC פעיל"
+  </dest>
+  <voice>
+    *: none
+    usbdac: "USB-DAC פעיל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPRESSOR_ATTACK
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Attack Time"
+  </source>
+  <dest>
+    *: "זמן תגובה"
+  </dest>
+  <voice>
+    *: "זמן תגובה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISC
+  desc: Shown in WPS (for multidisc albums)
+  user: core
+  <source>
+    *: "Disc"
+  </source>
+  <dest>
+    *: "דיסק"
+  </dest>
+  <voice>
+    *: "דיסק"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FM_RSSI
+  desc: Signal strength of a received FM station
+  user: core
+  <source>
+    *: none
+    radio: "Signal strength:"
+  </source>
+  <dest>
+    *: none
+    radio: "עוצמת אות:"
+  </dest>
+  <voice>
+    *: none
+    radio: "עוצמת אות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUTORESUME
+  desc: resume settings menu
+  user: core
+  <source>
+    *: "Automatic Resume"
+  </source>
+  <dest>
+    *: "המשך אוטומטי"
+  </dest>
+  <voice>
+    *: "המשך אוטומטי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUTORESUME_AUTOMATIC
+  desc: resume on automatic track change
+  user: core
+  <source>
+    *: "Resume on automatic track change"
+  </source>
+  <dest>
+    *: "המשך בהחלפה אוטומטית של שיר"
+  </dest>
+  <voice>
+    *: "המשך בהחלפה אוטומטית של שיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUTORESUME_CUSTOM
+  desc: enable customization of resume on automatic track change
+  user: core
+  <source>
+    *: "In custom directories only"
+  </source>
+  <dest>
+    *: "רק בספריות מותאמות"
+  </dest>
+  <voice>
+    *: "רק בספריות מותאמות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PAUSE_REWIND
+  desc: Seconds to rewind when rewind on pause is enabled.
+  user: core
+  <source>
+    *: "Rewind on Pause"
+  </source>
+  <dest>
+    *: "הרץ אחורה בהפסקה"
+  </dest>
+  <voice>
+    *: "הרץ אחורה בהפסקה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESET_PLAYLISTCAT_DIR
+  desc:
+  user: core
+  <source>
+    *: "Reset Playlist Catalogue Directory"
+  </source>
+  <dest>
+    *: "אפס ספריית קטלוג רשימות שירים"
+  </dest>
+  <voice>
+    *: "אפס ספריית קטלוג רשימות שירים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CURRENT_PLAYLIST
+  desc: Used when you need to say playlist, also voiced
+  user: core
+  <source>
+    *: "Current Playlist"
+  </source>
+  <dest>
+    *: "רשימת שירים נוכחית"
+  </dest>
+  <voice>
+    *: "רשימת שירים נוכחית"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAVE_CHANGES
+  desc: When you try to exit screens to confirm save
+  user: core
+  <source>
+    *: "Save Changes?"
+  </source>
+  <dest>
+    *: "לשמור שינויים?"
+  </dest>
+  <voice>
+    *: "לשמור שינויים?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_SKIP_FIRST_DRIVE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    multidrive_usb: "USB Hide Internal Drive"
+  </source>
+  <dest>
+    *: none
+    multidrive_usb: "USB: הסתר כונן פנימי"
+  </dest>
+  <voice>
+    *: none
+    multidrive_usb: "USB הסתר כונן פנימי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_LINE_PADDING
+  desc: list padding, in display settings
+  user: core
+  <source>
+    *: none
+    touchscreen: "Line Padding in Lists"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ריווח שורות ברשימות"
+  </dest>
+  <voice>
+    *: none
+    touchscreen: "ריווח שורות ברשימות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLEEP_TIMER_DURATION
+  desc: default sleep timer duration in minutes
+  user: core
+  <source>
+    *: "Default Sleep Timer Duration"
+  </source>
+  <dest>
+    *: "משך ברירת מחדל לטיימר שינה"
+  </dest>
+  <voice>
+    *: "משך ברירת מחדל לטיימר שינה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLEEP_TIMER_ON_POWER_UP
+  desc: whether sleep timer starts on power up
+  user: core
+  <source>
+    *: "Start Sleep Timer on Boot"
+  </source>
+  <dest>
+    *: "הפעל טיימר שינה באתחול"
+  </dest>
+  <voice>
+    *: "הפעל טיימר שינה באתחול"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLEEP_TIMER_CANCEL_CURRENT
+  desc: shown instead of sleep timer when it's running
+  user: core
+  <source>
+    *: "Cancel Sleep Timer"
+  </source>
+  <dest>
+    *: "בטל טיימר שינה"
+  </dest>
+  <voice>
+    *: "בטל טיימר שינה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_SEPARATOR
+  desc: line between lines in lists
+  user: core
+  <source>
+    *: "Line Separator"
+  </source>
+  <dest>
+    *: "קו מפריד"
+  </dest>
+  <voice>
+    *: "קו מפריד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_SEPARATOR_COLOR
+  desc: line between lines in lists
+  user: core
+  <source>
+    *: "Line Separator Colour"
+  </source>
+  <dest>
+    *: "צבע קו מפריד"
+  </dest>
+  <voice>
+    *: "צבע קו מפריד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHORTCUTS
+  desc: Title in the shortcuts menu
+  user: core
+  <source>
+    *: "Shortcuts"
+  </source>
+  <dest>
+    *: "קיצורים"
+  </dest>
+  <voice>
+    *: "קיצורים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYCLICK_SOFTWARE
+  desc: in keyclick settings menu
+  user: core
+  <source>
+    *: none
+    hardware_click: "Headphone Keyclick"
+  </source>
+  <dest>
+    *: none
+    hardware_click: "צליל לחיצה באוזניות"
+  </dest>
+  <voice>
+    *: none
+    hardware_click: "צליל לחיצה באוזניות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYCLICK_HARDWARE
+  desc: in keyclick settings menu
+  user: core
+  <source>
+    *: none
+    hardware_click: "Speaker Keyclick"
+  </source>
+  <dest>
+    *: none
+    hardware_click: "צליל לחיצה ברמקול"
+  </dest>
+  <voice>
+    *: none
+    hardware_click: "צליל לחיצה ברמקול"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GLYPHS
+  desc: in settings_menu
+  user: core
+  <source>
+    *: "Glyphs To Cache"
+  </source>
+  <dest>
+    *: "תווים במטמון"
+  </dest>
+  <voice>
+    *: "תווים במטמון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_STARTUP_SHUTDOWN
+  desc: in the general settings menu
+  user: core
+  <source>
+    *: "Startup/Shutdown"
+  </source>
+  <dest>
+    *: "הפעלה/כיבוי"
+  </dest>
+  <voice>
+    *: "הפעלה/כיבוי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYPRESS_RESTARTS_SLEEP_TIMER
+  desc: whether to restart running sleep timer on keypress
+  user: core
+  <source>
+    *: "Restart Sleep Timer on Keypress"
+  </source>
+  <dest>
+    *: "אתחל טיימר שינה בלחיצה"
+  </dest>
+  <voice>
+    *: "אתחל טיימר שינה בלחיצה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CONSTRAIN_NEXT_FOLDER
+  desc: in settings_menu. Whether LANG_NEXT_FOLDER should be constrained to directories within LANG_SET_AS_START_DIR
+  user: core
+  <source>
+    *: "Constrain Auto-Change"
+  </source>
+  <dest>
+    *: "הגבל החלפה אוטומטית"
+  </dest>
+  <voice>
+    *: "הגבל החלפה אוטומטית"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_SHORTCUTS_INSTEAD_OF_QS
+  desc: in settings_menu.
+  user: core
+  <source>
+    *: none
+    quickscreen: "Use Shortcuts Menu Instead of Quick Screen"
+  </source>
+  <dest>
+    *: none
+    quickscreen: "תפריט קיצורים במקום מסך מהיר"
+  </dest>
+  <voice>
+    *: none
+    quickscreen: "תפריט קיצורים במקום מסך מהיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLEEP_TIMER_START_CURRENT
+  desc: shown when a sleep timer isn't running
+  user: core
+  <source>
+    *: "Start Sleep Timer"
+  </source>
+  <dest>
+    *: "הפעל טיימר שינה"
+  </dest>
+  <voice>
+    *: "הפעל טיימר שינה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CODEPAGE_WESTERN_EUROPEAN
+  desc: in codepage setting menu
+  user: core
+  <source>
+    *: "Western European (CP1252)"
+  </source>
+  <dest>
+    *: "מערב-אירופה (CP1252)"
+  </dest>
+  <voice>
+    *: "מערב אירופה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CROSSFEED_MEIER
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Simple (Meier)"
+  </source>
+  <dest>
+    *: "פשוט (Meier)"
+  </dest>
+  <voice>
+    *: "פשוט"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CROSSFEED_CUSTOM
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Custom"
+  </source>
+  <dest>
+    *: "מותאם אישית"
+  </dest>
+  <voice>
+    *: "מותאם אישית"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SELECT_FOLDER
+  desc: in settings_menu
+  user: core
+  <source>
+    *: "Select one or more directories"
+  </source>
+  <dest>
+    *: "בחר ספריה אחת או יותר"
+  </dest>
+  <voice>
+    *: "בחר ספריה אחת או יותר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SELECT_DATABASE_DIRS
+  desc: in settings_menu
+  user: core
+  <source>
+    *: "Select directories to scan"
+  </source>
+  <dest>
+    *: "בחר ספריות לסריקה"
+  </dest>
+  <voice>
+    *: "בחר ספריות לסריקה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_ROLL_OFF
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "DAC filter roll-off"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "דעיכת מסנן DAC"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "דעיכת מסנן DAC"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHARP
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Sharp"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "חד"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "חד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "איטי"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "איטי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT_SHARP
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Short Sharp"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "קצר חד"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "קצר חד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Short Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "קצר איטי"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "קצר איטי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SUPER_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    filter_roll_off: "Super Slow"
+  </source>
+  <dest>
+    *: none
+    filter_roll_off: "איטי במיוחד"
+  </dest>
+  <voice>
+    *: none
+    filter_roll_off: "איטי במיוחד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_SHORT
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9018: "Short"
+  </source>
+  <dest>
+    *: none
+    es9018: "קצר"
+  </dest>
+  <voice>
+    *: none
+    es9018: "קצר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_BYPASS
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9018: "Bypass"
+  </source>
+  <dest>
+    *: none
+    es9018: "עקיפה"
+  </dest>
+  <voice>
+    *: none
+    es9018: "עקיפה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_LINEAR_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Linear Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "ליניארי מהיר"
+  </dest>
+  <voice>
+    *: none
+    es9218: "ליניארי מהיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_LINEAR_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Linear Slow"
+  </source>
+  <dest>
+    *: none
+    es9218: "ליניארי איטי"
+  </dest>
+  <voice>
+    *: none
+    es9218: "ליניארי איטי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_MINIMUM_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Minimum Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "מינימלי מהיר"
+  </dest>
+  <voice>
+    *: none
+    es9218: "מינימלי מהיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_MINIMUM_SLOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Minimum Slow"
+  </source>
+  <dest>
+    *: none
+    es9218: "מינימלי איטי"
+  </dest>
+  <voice>
+    *: none
+    es9218: "מינימלי איטי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_APODIZING_1
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Apodizing type 1"
+  </source>
+  <dest>
+    *: none
+    es9218: "אפודיזציה סוג 1"
+  </dest>
+  <voice>
+    *: none
+    es9218: "אפודיזציה סוג 1"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_APODIZING_2
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Apodizing type 2"
+  </source>
+  <dest>
+    *: none
+    es9218: "אפודיזציה סוג 2"
+  </dest>
+  <voice>
+    *: none
+    es9218: "אפודיזציה סוג 2"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_HYBRID_FAST
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Hybrid Fast"
+  </source>
+  <dest>
+    *: none
+    es9218: "היברידי מהיר"
+  </dest>
+  <voice>
+    *: none
+    es9218: "היברידי מהיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILTER_BRICK_WALL
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    es9218: "Brick Wall"
+  </source>
+  <dest>
+    *: none
+    es9218: "קיר לבנים"
+  </dest>
+  <voice>
+    *: none
+    es9218: "קיר לבנים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_MODE
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "DAC power mode"
+    es9218: "DAC output level"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "מצב צריכת חשמל DAC"
+    es9218: "רמת יציאת DAC"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "מצב צריכת חשמל DAC"
+    es9218: "רמת יציאת DAC"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_HIGH
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "High performance"
+    es9218: "High Gain (2 Vrms)"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "ביצועים גבוהים"
+    es9218: "הגברה גבוהה (2 Vrms)"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "ביצועים גבוהים"
+    es9218: "הגברה גבוהה (2 Vrms)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DAC_POWER_LOW
+  desc: in sound settings
+  user: core
+  <source>
+    *: none
+    dac_power_mode: "Save battery"
+    es9218: "Low Gain (1 Vrms)"
+  </source>
+  <dest>
+    *: none
+    dac_power_mode: "חסוך בסוללה"
+    es9218: "הגברה נמוכה (1 Vrms)"
+  </dest>
+  <voice>
+    *: none
+    dac_power_mode: "חסוך בסוללה"
+    es9218: "הגברה נמוכה (1 Vrms)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_LIMIT
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Maximum Volume Limit"
+  </source>
+  <dest>
+    *: "מגבלת עוצמת קול"
+  </dest>
+  <voice>
+    *: "מגבלת עוצמת קול"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PBE
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Perceptual Bass Enhancement"
+  </source>
+  <dest>
+    *: "הדגשת בס תפיסתית"
+  </dest>
+  <voice>
+    *: "הדגשת בס תפיסתית"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AFR
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Auditory Fatigue Reduction"
+  </source>
+  <dest>
+    *: "הפחתת עייפות שמיעתית"
+  </dest>
+  <voice>
+    *: "הפחתת עייפות שמיעתית"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SURROUND
+  desc: in the sound settings menu
+  user: core
+  <source>
+    *: "Haas Surround"
+  </source>
+  <dest>
+    *: "סראונד Haas"
+  </dest>
+  <voice>
+    *: "סראונד Haas"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SURROUND_FX1
+  desc: in sound settings
+  user: core
+  <source>
+    *: "f(x1)"
+  </source>
+  <dest>
+    *: "f(x1)"
+  </dest>
+  <voice>
+    *: "f(x1)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SURROUND_FX2
+  desc: in sound settings
+  user: core
+  <source>
+    *: "f(x2)"
+  </source>
+  <dest>
+    *: "f(x2)"
+  </dest>
+  <voice>
+    *: "f(x2)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SURROUND_METHOD2
+  desc: in sound settings
+  user: core
+  <source>
+    *: "SIDE ONLY"
+  </source>
+  <dest>
+    *: "צדדים בלבד"
+  </dest>
+  <voice>
+    *: "צדדים בלבד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SURROUND_MIX
+  desc: in sound settings
+  user: core
+  <source>
+    *: "Dry / Wet Mix"
+  </source>
+  <dest>
+    *: "מיקס יבש / רטוב"
+  </dest>
+  <voice>
+    *: "מיקס יבש / רטוב"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_IBASSO_FREQ_SCALING_GOVERNOR
+  desc: in Settings -> General -> System -> Freq Scaling Governor
+  user: core
+  <source>
+    *: none
+    ibassodx50,ibassodx90: "Freq Scaling Governor"
+  </source>
+  <dest>
+    *: none
+    ibassodx50,ibassodx90: "בקרת תדירות מעבד"
+  </dest>
+  <voice>
+    *: none
+    ibassodx50,ibassodx90: "בקרת תדירות מעבד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE
+  desc: in Settings -> General -> System -> USB
+  user: core
+  <source>
+    *: "USB Mode"
+  </source>
+  <dest>
+    *: "מצב USB"
+  </dest>
+  <voice>
+    *: "מצב USB"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE_MASS_STORAGE
+  desc: in Settings -> General -> System -> USB Mode: Mass Storage
+  user: core
+  <source>
+    *: "Mass Storage"
+  </source>
+  <dest>
+    *: "אחסון"
+  </dest>
+  <voice>
+    *: "אחסון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE_CHARGE
+  desc: in Settings -> General -> System -> USB Mode: Charge Only
+  user: core
+  <source>
+    *: "Charge Only"
+  </source>
+  <dest>
+    *: "טעינה בלבד"
+  </dest>
+  <voice>
+    *: "טעינה בלבד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MODE_ADB
+  desc: in Settings -> General -> System -> USB Mode: Android Debug Bridge
+  user: core
+  <source>
+    *: "Android Debug Bridge"
+  </source>
+  <dest>
+    *: "~Android Debug Bridge"
+  </dest>
+  <voice>
+    *: "~Android Debug Bridge"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_ENABLED
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Enabled"
+  </source>
+  <dest>
+    *: "מאופשר"
+  </dest>
+  <voice>
+    *: "מאופשר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_PLAY
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Play"
+  </source>
+  <dest>
+    *: "החרג השמעה"
+  </dest>
+  <voice>
+    *: "החרג השמעה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_SEEK
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Seek"
+  </source>
+  <dest>
+    *: "החרג העברה בשיר"
+  </dest>
+  <voice>
+    *: "החרג העברה בשיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_SKIP
+  desc: Selective Actions
+  user: core
+  <source>
+    *: "Exempt Skip"
+  </source>
+  <dest>
+    *: "החרג דילוג"
+  </dest>
+  <voice>
+    *: "החרג דילוג"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACKLIGHT_SELECTIVE
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Backlight Exemptions"
+  </source>
+  <dest>
+    *: "החרגות תאורת מסך"
+  </dest>
+  <voice>
+    *: "החרגות תאורת מסך"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_EXT_POWER
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Disable on External Power"
+  </source>
+  <dest>
+    *: "בטל בחיבור לחשמל"
+  </dest>
+  <voice>
+    *: "בטל בחיבור לחשמל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_UNMAPPED
+  desc: Backlight behaviour setting
+  user: core
+  <source>
+    *: "Disable Unmapped Keys"
+  </source>
+  <dest>
+    *: "בטל מקשים ללא תפקיד"
+  </dest>
+  <voice>
+    *: "בטל מקשים ללא תפקיד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SOFTLOCK_SELECTIVE
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Advanced Key Lock"
+  </source>
+  <dest>
+    *: "נעילת מקשים מתקדמת"
+  </dest>
+  <voice>
+    *: "נעילת מקשים מתקדמת"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_AUTOLOCK_ON
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Autolock On"
+  </source>
+  <dest>
+    *: "נעילה אוטומטית פועלת"
+  </dest>
+  <voice>
+    *: "נעילה אוטומטית פועלת"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_AUTOLOCK_OFF
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Autolock Off"
+  </source>
+  <dest>
+    *: "נעילה אוטומטית כבויה"
+  </dest>
+  <voice>
+    *: "נעילה אוטומטית כבויה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_NOTIFY
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Disable Locked Reminders"
+  </source>
+  <dest>
+    *: "בטל תזכורות נעילה"
+  </dest>
+  <voice>
+    *: "בטל תזכורות נעילה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_DISABLE_TOUCH
+  desc: Softlock behaviour setting
+  user: core
+  <source>
+    *: "Disable Touch"
+  </source>
+  <dest>
+    *: "בטל מגע"
+  </dest>
+  <voice>
+    *: "בטל מגע"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KIBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "KiB"
+  </source>
+  <dest>
+    *: "KiB"
+  </dest>
+  <voice>
+    *: "kibibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MEBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "MiB"
+  </source>
+  <dest>
+    *: "MiB"
+  </dest>
+  <voice>
+    *: "mebibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GIBIBYTE
+  desc: a unit postfix, also voiced
+  user: core
+  <source>
+    *: "GiB"
+  </source>
+  <dest>
+    *: "GiB"
+  </dest>
+  <voice>
+    *: "gibibyte"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BOOKMARK_SETTINGS_ONE_PER_PLAYLIST
+  desc: Save only one bookmark for a playlist in recent bookmarks
+  user: core
+  <source>
+    *: "One per playlist"
+  </source>
+  <dest>
+    *: "אחת לכל רשימת שירים"
+  </dest>
+  <voice>
+    *: "אחת לכל רשימת שירים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BOOKMARK_SETTINGS_ONE_PER_TRACK
+  desc: Save only one bookmark for a combination (playlist,track) in recent bookmarks
+  user: core
+  <source>
+    *: "One per track"
+  </source>
+  <dest>
+    *: "אחת לכל שיר"
+  </dest>
+  <voice>
+    *: "אחת לכל שיר"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_TRACK_TO_MOVE
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "שיר להעברה"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_QUEUED
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "בתור"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BAD_TRACK
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "שיר פגום"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_MOVING_TRACK
+  desc: playlist viewer
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "מעביר שיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_ELAPSED
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Playlist elapsed:"
+  </source>
+  <dest>
+    *: "חלף מהרשימה:"
+  </dest>
+  <voice>
+    *: "חלף מהרשימה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRK_ELAPSED
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track elapsed:"
+  </source>
+  <dest>
+    *: "חלף מהשיר:"
+  </dest>
+  <voice>
+    *: "חלף מהשיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRK_REMAINING
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track remaining:"
+  </source>
+  <dest>
+    *: "נותר מהשיר:"
+  </dest>
+  <voice>
+    *: "נותר מהשיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_TRACK
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Track:"
+  </source>
+  <dest>
+    *: "שיר:"
+  </dest>
+  <voice>
+    *: "שיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_STORAGE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Storage (Done / Remaining):"
+  </source>
+  <dest>
+    *: "נפח (הושמע / נותר):"
+  </dest>
+  <voice>
+    *: "נפח"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PLAYTIME_DONE
+  desc: playing time screen
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "הושמע"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_AVG_TRACK_SIZE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Average track size:"
+  </source>
+  <dest>
+    *: "גודל שיר ממוצע:"
+  </dest>
+  <voice>
+    *: "גודל שיר ממוצע"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYTIME_AVG_BITRATE
+  desc: playing time screen
+  user: core
+  <source>
+    *: "Average bitrate:"
+  </source>
+  <dest>
+    *: "קצב סיביות ממוצע:"
+  </dest>
+  <voice>
+    *: "קצב סיביות ממוצע"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYING_TIME
+  desc: onplay menu
+  user: core
+  <source>
+    *: "Playing time"
+  </source>
+  <dest>
+    *: "זמן השמעה"
+  </dest>
+  <voice>
+    *: "זמן השמעה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CAR_ADAPTER_MODE_DELAY
+  desc: Displayed for setting car adapter mode delay
+  user: core
+  <source>
+    *: none
+    charging: "Delay Before Resume"
+  </source>
+  <dest>
+    *: none
+    charging: "השהיה לפני המשך"
+  </dest>
+  <voice>
+    *: none
+    charging: "השהיה לפני המשך"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_ABSOLUTE_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "מצב מוחלט"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_SEMITONE_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "מצב חצאי טונים"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PITCH_TIMESTRETCH_MODE
+  desc: spoken only
+  user: core
+  <source>
+    *: none
+    pitchscreen: ""
+  </source>
+  <dest>
+    *: none
+    pitchscreen: ""
+  </dest>
+  <voice>
+    *: none
+    pitchscreen: "מתיחת זמן"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "Remote Control"
+  </source>
+  <dest>
+    *: "שלט רחוק"
+  </dest>
+  <voice>
+    *: "שלט רחוק"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NO_REM_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "No Rem. Control"
+  </source>
+  <dest>
+    *: "ללא שלט רחוק"
+  </dest>
+  <voice>
+    *: "ללא שלט רחוק"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OUT_OF_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "Out of Control"
+  </source>
+  <dest>
+    *: "ללא שליטה"
+  </dest>
+  <voice>
+    *: "ללא שליטה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_2_KEY_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "2 Key Control"
+  </source>
+  <dest>
+    *: "שליטה ב-2 מקשים"
+  </dest>
+  <voice>
+    *: "שליטה ב-2 מקשים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_4_KEY_CONTROL
+  desc: Item for menus
+  user: core
+  <source>
+    *: "4 Key Control"
+  </source>
+  <dest>
+    *: "שליטה ב-4 מקשים"
+  </dest>
+  <voice>
+    *: "שליטה ב-4 מקשים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_WORMLET
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Play Wormlet!"
+  </source>
+  <dest>
+    *: "שחק Wormlet!"
+  </dest>
+  <voice>
+    *: "שחק Wormlet!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_WORMS
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Number of Worms"
+  </source>
+  <dest>
+    *: "מספר תולעים"
+  </dest>
+  <voice>
+    *: "מספר תולעים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WORM_GROWTH_PER_FOOD
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Worm Growth Per Food"
+  </source>
+  <dest>
+    *: "גדילת תולעת לכל מזון"
+  </dest>
+  <voice>
+    *: "גדילת תולעת לכל מזון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WORM_SPEED
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Worm Speed"
+  </source>
+  <dest>
+    *: "מהירות תולעת"
+  </dest>
+  <voice>
+    *: "מהירות תולעת"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARGHS_PER_FOOD
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Arghs Per Food"
+  </source>
+  <dest>
+    *: "מספר ארג לכל מזון"
+  </dest>
+  <voice>
+    *: "מספר ארג לכל מזון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARGH_SIZE
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Argh Size"
+  </source>
+  <dest>
+    *: "גודל ארג"
+  </dest>
+  <voice>
+    *: "גודל ארג"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FOOD_SIZE
+  desc: For wormlet menu
+  user: core
+  <source>
+    *: "Food Size"
+  </source>
+  <dest>
+    *: "גודל מזון"
+  </dest>
+  <voice>
+    *: "גודל מזון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_PLAYERS
+  desc: For game menus
+  user: core
+  <source>
+    *: "Number of Players"
+  </source>
+  <dest>
+    *: "מספר שחקנים"
+  </dest>
+  <voice>
+    *: "מספר שחקנים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CONTROL_STYLE
+  desc: In various menus
+  user: core
+  <source>
+    *: "Control Style"
+  </source>
+  <dest>
+    *: "סגנון שליטה"
+  </dest>
+  <voice>
+    *: "סגנון שליטה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REVERT_TO_DEFAULT_SETTINGS
+  desc: In various menus
+  user: core
+  <source>
+    *: "Revert to Default Settings"
+  </source>
+  <dest>
+    *: "חזור לברירות המחדל"
+  </dest>
+  <voice>
+    *: "חזור לברירות המחדל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_QUIT
+  desc: in various menus
+  user: core
+  <source>
+    *: "Quit"
+  </source>
+  <dest>
+    *: "יציאה"
+  </dest>
+  <voice>
+    *: "יציאה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_DISPLAY_OPTIONS
+  desc: in various menus
+  user: core
+  <source>
+    *: "Display Options"
+  </source>
+  <dest>
+    *: "אפשרויות תצוגה"
+  </dest>
+  <voice>
+    *: "אפשרויות תצוגה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREVTRACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Previous Track"
+  </source>
+  <dest>
+    *: "השיר הקודם"
+  </dest>
+  <voice>
+    *: "השיר הקודם"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYPAUSE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Pause / Play"
+  </source>
+  <dest>
+    *: "הפסק / נגן"
+  </dest>
+  <voice>
+    *: "הפסק / נגן"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_STOP_PLAYBACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Stop Playback"
+  </source>
+  <dest>
+    *: "עצור השמעה"
+  </dest>
+  <voice>
+    *: "עצור השמעה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NEXTTRACK
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Next Track"
+  </source>
+  <dest>
+    *: "השיר הבא"
+  </dest>
+  <voice>
+    *: "השיר הבא"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_VOLUME
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Change Volume"
+  </source>
+  <dest>
+    *: "שנה עוצמת קול"
+  </dest>
+  <voice>
+    *: "שנה עוצמת קול"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_SHUFFLE_MODE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Shuffle Mode"
+  </source>
+  <dest>
+    *: "מצב ערבוב"
+  </dest>
+  <voice>
+    *: "מצב ערבוב"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANGE_REPEAT_MODE
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Change Repeat Mode"
+  </source>
+  <dest>
+    *: "שנה מצב חזרה"
+  </dest>
+  <voice>
+    *: "שנה מצב חזרה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_CONTROL
+  desc: in playback control menu
+  user: core
+  <source>
+    *: "Playback Control"
+  </source>
+  <dest>
+    *: "בקרת השמעה"
+  </dest>
+  <voice>
+    *: "בקרת השמעה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_CHECKMATE
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Checkmate!"
+  </source>
+  <dest>
+    *: "שחמט!"
+  </dest>
+  <voice>
+    *: "שחמט!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_ILLEGAL_MOVE
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Illegal move!"
+  </source>
+  <dest>
+    *: "מהלך לא חוקי!"
+  </dest>
+  <voice>
+    *: "מהלך לא חוקי!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_NEW_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "New Game"
+  </source>
+  <dest>
+    *: "משחק חדש"
+  </dest>
+  <voice>
+    *: "משחק חדש"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESUME_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Resume Game"
+  </source>
+  <dest>
+    *: "המשך משחק"
+  </dest>
+  <voice>
+    *: "המשך משחק"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_SAVE_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Save Game"
+  </source>
+  <dest>
+    *: "שמור משחק"
+  </dest>
+  <voice>
+    *: "שמור משחק"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESTORE_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Restore Game"
+  </source>
+  <dest>
+    *: "שחזר משחק"
+  </dest>
+  <voice>
+    *: "שחזר משחק"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_RESTART_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Restart Game"
+  </source>
+  <dest>
+    *: "התחל משחק מחדש"
+  </dest>
+  <voice>
+    *: "התחל משחק מחדש"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_SELECT_OTHER_GAME
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "Select Other Game"
+  </source>
+  <dest>
+    *: "בחר משחק אחר"
+  </dest>
+  <voice>
+    *: "בחר משחק אחר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_1
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 1: 60 moves / 5 min"
+  </source>
+  <dest>
+    *: "רמה 1: 60 מהלכים / 5 דק'"
+  </dest>
+  <voice>
+    *: "רמה 1, 60 מהלכים לכל 5 דקות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_2
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 2: 60 moves / 15 min"
+  </source>
+  <dest>
+    *: "רמה 2: 60 מהלכים / 15 דק'"
+  </dest>
+  <voice>
+    *: "רמה 2, 60 מהלכים לכל 15 דקות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_3
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 3: 60 moves / 30 min"
+  </source>
+  <dest>
+    *: "רמה 3: 60 מהלכים / 30 דק'"
+  </dest>
+  <voice>
+    *: "רמה 3, 60 מהלכים לכל 30 דקות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_4
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 4: 40 moves / 30 min"
+  </source>
+  <dest>
+    *: "רמה 4: 40 מהלכים / 30 דק'"
+  </dest>
+  <voice>
+    *: "רמה 4, 40 מהלכים לכל 30 דקות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_5
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 5: 40 moves / 60 min"
+  </source>
+  <dest>
+    *: "רמה 5: 40 מהלכים / 60 דק'"
+  </dest>
+  <voice>
+    *: "רמה 5, 40 מהלכים לכל 60 דקות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_6
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 6: 40 moves / 120 min"
+  </source>
+  <dest>
+    *: "רמה 6: 40 מהלכים / 120 דק'"
+  </dest>
+  <voice>
+    *: "רמה 6, 40 מהלכים לכל 120 דקות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LEVEL_7
+  desc: in the chessbox game level selection
+  user: core
+  <source>
+    *: "Level 7: 40 moves / 240 min"
+  </source>
+  <dest>
+    *: "רמה 7: 40 מהלכים / 240 דק'"
+  </dest>
+  <voice>
+    *: "רמה 7, 40 מהלכים לכל 240 דקות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_PGN_PARSE_ERROR
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "Error parsing game !"
+  </source>
+  <dest>
+    *: "שגיאה בפענוח המשחק!"
+  </dest>
+  <voice>
+    *: "שגיאה בפענוח המשחק!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_NO_GAMES
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "No games found !"
+  </source>
+  <dest>
+    *: "לא נמצאו משחקים!"
+  </dest>
+  <voice>
+    *: "לא נמצאו משחקים!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAME_BEGINNING
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "At the beginning of the game"
+  </source>
+  <dest>
+    *: "בתחילת המשחק"
+  </dest>
+  <voice>
+    *: "בתחילת המשחק"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAME_END
+  desc: in the chessbox game viewer
+  user: core
+  <source>
+    *: "At the end of the game"
+  </source>
+  <dest>
+    *: "בסוף המשחק"
+  </dest>
+  <voice>
+    *: "בסוף המשחק"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PLAYER
+  desc: spoken only, for announcing player's id
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "שחקן"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_GNUCHESS
+  desc: spoken only, for announcing player's id
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "גנו צ'ס"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_MARKED
+  desc: spoken only, for announcing chess piece marking
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "מסומן"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_UNMARKED
+  desc: spoken only, for announcing chess piece unmarking
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "לא מסומן"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_WHITE
+  desc: spoken only, for announcing chess piece color
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "לבן"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BLACK
+  desc: spoken only, for announcing chess piece color
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "שחור"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CHECK
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "שח!"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CAPTURES
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "מכה"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_CASTLE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "הצרחה"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_KINGSIDE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "אגף המלך"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_CHESSBOX_QUEENSIDE
+  desc: spoken only, for announcing chess moves
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "אגף המלכה"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_PAWN
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "רגלי"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_KNIGHT
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "פרש"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BISHOP
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "רץ"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_ROOK
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "צריח"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_QUEEN
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "מלכה"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_KING
+  desc: spoken only, for announcing chess piece names
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "מלך"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_GAMES
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Games"
+  </source>
+  <dest>
+    *: "משחקים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_SAVING_POSITION
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Saving position"
+  </source>
+  <dest>
+    *: "שומר עמדה"
+  </dest>
+  <voice>
+    *: "שומר עמדה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_LOADING_POSITION
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Loading position"
+  </source>
+  <dest>
+    *: "טוען עמדה"
+  </dest>
+  <voice>
+    *: "טוען עמדה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_THINKING
+  desc: in chessbox
+  user: core
+  <source>
+    *: "Thinking..."
+  </source>
+  <dest>
+    *: "חושב..."
+  </dest>
+  <voice>
+    *: "חושב"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BATTERY_BENCH_IS_ALREADY_RUNNING
+  desc: Spoken if battery bench is already running
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "בדיקת הסוללה כבר פועלת"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_BAT_BENCH_KEYS
+  desc: Battery bench start up message
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "לחץ על נגן כדי להפעיל את בדיקת הסוללה או על עצור כדי לבטל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CANNOT_RESTART_PLAYBACK
+  desc: cannot restart playback splash in imageviewer
+  user: core
+  <source>
+    *: "Cannot restart playback"
+  </source>
+  <dest>
+    *: "לא ניתן לחדש את ההשמעה"
+  </dest>
+  <voice>
+    *: "לא ניתן לחדש את ההשמעה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ORDERED
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Ordered"
+  </source>
+  <dest>
+    *: "סדור"
+  </dest>
+  <voice>
+    *: "סדור"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFUSION
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Diffusion"
+  </source>
+  <dest>
+    *: "פיזור"
+  </dest>
+  <voice>
+    *: "פיזור"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GRAYSCALE
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Grayscale"
+  </source>
+  <dest>
+    *: "גווני אפור"
+  </dest>
+  <voice>
+    *: "גווני אפור"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLIDESHOW_MODE
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Toggle Slideshow Mode"
+  </source>
+  <dest>
+    *: "הפעל/כבה מצגת"
+  </dest>
+  <voice>
+    *: "הפעל או כבה מצגת"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SLIDESHOW_TIME
+  desc: in the imageviewer settings menu
+  user: core
+  <source>
+    *: "Slideshow Time"
+  </source>
+  <dest>
+    *: "זמן שקופית במצגת"
+  </dest>
+  <voice>
+    *: "זמן שקופית במצגת"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RETURN
+  desc: in various plugin menus
+  user: core
+  <source>
+    *: "Return"
+  </source>
+  <dest>
+    *: "חזרה"
+  </dest>
+  <voice>
+    *: "חזרה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REC_DIR
+  desc: used in the info screen to show a recording dir
+  user: core
+  <source>
+    *: none
+    recording: "Recording Directory"
+  </source>
+  <dest>
+    *: none
+    recording: "ספריית הקלטות"
+  </dest>
+  <voice>
+    *: none
+    recording: "ספריית הקלטות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHESSBOX_MENU_VIEW_GAMES
+  desc: in the chessbox menu
+  user: core
+  <source>
+    *: "View Played Games"
+  </source>
+  <dest>
+    *: "הצג משחקים ששוחקו"
+  </dest>
+  <voice>
+    *: "הצג משחקים ששוחקו"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_AUDIO_OPTIONS
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Audio Options"
+    lowmem: none
+  </source>
+  <dest>
+    *: "אפשרויות שמע"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "אפשרויות שמע"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_RESUME_OPTIONS
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Resume Options"
+    lowmem: none
+  </source>
+  <dest>
+    *: "אפשרויות המשך"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "אפשרויות המשך"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MENU_PLAY_MODE
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Play Mode"
+    lowmem: none
+  </source>
+  <dest>
+    *: "מצב השמעה"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "מצב השמעה"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SINGLE
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Single"
+    lowmem: none
+  </source>
+  <dest>
+    *: "יחיד"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "יחיד"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_SOUND_SETTING
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Use sound setting"
+    lowmem: none
+  </source>
+  <dest>
+    *: "השתמש בהגדרת הצליל"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "השתמש בהגדרת הצליל"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESTART_PLAYBACK
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Play from beginning"
+    lowmem: none
+  </source>
+  <dest>
+    *: "נגן מההתחלה"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "נגן מההתחלה"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_RESUME_TIME
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Set resume time (min)"
+    lowmem: none
+  </source>
+  <dest>
+    *: "קבע זמן המשך (דק')"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "קבע זמן המשך"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISPLAY_FPS
+  desc: in the mpegplayer and pictureflow settings menus
+  user: core
+  <source>
+    *: "Display FPS"
+  </source>
+  <dest>
+    *: "הצג FPS"
+  </dest>
+  <voice>
+    *: "הצג FPS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIMIT_FPS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Limit FPS"
+    lowmem: none
+  </source>
+  <dest>
+    *: "הגבל FPS"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "הגבל FPS"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SKIP_FRAMES
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Skip frames"
+    lowmem: none
+  </source>
+  <dest>
+    *: "דלג על פריימים"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "דלג על פריימים"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACKLIGHT_BRIGHTNESS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Backlight brightness"
+    lowmem: none
+  </source>
+  <dest>
+    *: "בהירות תאורת מסך"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "בהירות תאורת מסך"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_COMMON_SETTING
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Use common setting"
+    lowmem: none
+  </source>
+  <dest>
+    *: "השתמש בהגדרה משותפת"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "השתמש בהגדרה משותפת"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TONE_CONTROLS
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Tone controls"
+    lowmem: none
+  </source>
+  <dest>
+    *: "בקרת צליל"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "בקרת צליל"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FORCE_START_MENU
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Start menu"
+    lowmem: none
+  </source>
+  <dest>
+    *: "תפריט התחלה"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "תפריט התחלה"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CONDITIONAL_START_MENU
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Start menu if not completed"
+    lowmem: none
+  </source>
+  <dest>
+    *: "תפריט התחלה אם לא הושלם"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "תפריט התחלה אם לא הושלם"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUTO_RESUME
+  desc: in mpegplayer menus
+  user: core
+  <source>
+    *: "Resume automatically"
+    lowmem: none
+  </source>
+  <dest>
+    *: "המשך אוטומטית"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "המשך אוטומטית"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_ALL_RESUMES
+  desc: in the mpegplayer settings menu
+  user: core
+  <source>
+    *: "Clear all resumes"
+    lowmem: none
+  </source>
+  <dest>
+    *: "נקה את כל נקודות ההמשך"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "נקה את כל נקודות ההמשך"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UNAVAILABLE
+  desc: in mpegplayer settings
+  user: core
+  <source>
+    *: "Unavailable"
+    lowmem: none
+  </source>
+  <dest>
+    *: "לא זמין"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "לא זמין"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TOGGLE_ITEM
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MOVE_ITEM_UP
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Move Item Up"
+  </source>
+  <dest>
+    *: "העבר פריט למעלה"
+  </dest>
+  <voice>
+    *: "העבר פריט למעלה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MOVE_ITEM_DOWN
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Move Item Down"
+  </source>
+  <dest>
+    *: "העבר פריט למטה"
+  </dest>
+  <voice>
+    *: "העבר פריט למטה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LOAD_DEFAULT_CONFIGURATION
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Load Default Configuration"
+  </source>
+  <dest>
+    *: "טען תצורת ברירת מחדל"
+  </dest>
+  <voice>
+    *: "טען תצורת ברירת מחדל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAVE_EXIT
+  desc: in main_menu_config
+  user: core
+  <source>
+    *: "Save and Exit"
+  </source>
+  <dest>
+    *: "שמור וצא"
+  </dest>
+  <voice>
+    *: "שמור וצא"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MAIN_MENU_ORDER
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_PATH
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Path]"
+  </source>
+  <dest>
+    *: "[נתיב]"
+  </dest>
+  <voice>
+    *: "נתיב"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILENAME
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Filename]"
+  </source>
+  <dest>
+    *: "[שם קובץ]"
+  </dest>
+  <voice>
+    *: "שם קובץ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_SIZE
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Size]"
+  </source>
+  <dest>
+    *: "[גודל]"
+  </dest>
+  <voice>
+    *: "גודל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_DATE
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Date]"
+  </source>
+  <dest>
+    *: "[תאריך]"
+  </dest>
+  <voice>
+    *: "תאריך"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_TIME
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Time]"
+  </source>
+  <dest>
+    *: "[שעה]"
+  </dest>
+  <voice>
+    *: "שעה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_SUBDIRS
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Subdirs]"
+  </source>
+  <dest>
+    *: "[תתי-ספריות]"
+  </dest>
+  <voice>
+    *: "תתי-ספריות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "[Files]"
+  </source>
+  <dest>
+    *: "[קבצים]"
+  </dest>
+  <voice>
+    *: "קבצים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_DIRECTORY_PROPERTIES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "Directory properties"
+  </source>
+  <dest>
+    *: "מאפייני ספריה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FILE_PROPERTIES
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "File properties"
+  </source>
+  <dest>
+    *: "מאפייני קובץ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PROPERTIES_FAIL
+  desc: in properties plugin
+  user: core
+  <source>
+    *: "Failed to gather information"
+  </source>
+  <dest>
+    *: "איסוף המידע נכשל"
+  </dest>
+  <voice>
+    *: "איסוף המידע נכשל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SWAP_CHANNELS
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Swap Channels"
+  </source>
+  <dest>
+    *: "החלף ערוצים"
+  </dest>
+  <voice>
+    *: "החלף ערוצים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PANNING_SEPARATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Panning Separation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "הפרדת ערוצים"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "הפרדת ערוצים"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REVERBERATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Reverberation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "הדהוד"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "הדהוד"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_INTERPOLATION
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Interpolation"
+    lowmem: none
+  </source>
+  <dest>
+    *: "אינטרפולציה"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "אינטרפולציה"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SURROUND
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Surround"
+    lowmem: none
+  </source>
+  <dest>
+    *: "סראונד"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "סראונד"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_HQMIXER
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "HQ Mixer"
+    lowmem: none
+  </source>
+  <dest>
+    *: "מיקסר HQ"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "מיקסר באיכות גבוהה"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SAMPLERATE
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "Sample Rate"
+    lowmem: none
+  </source>
+  <dest>
+    *: "קצב דגימה"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "קצב דגימה"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CPU_BOOST
+  desc: in mikmod settings menu
+  user: core
+  <source>
+    *: "CPU Boost"
+    lowmem: none
+  </source>
+  <dest>
+    *: "האצת מעבד"
+    lowmem: none
+  </dest>
+  <voice>
+    *: "האצת מעבד"
+    lowmem: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SPACING
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Spacing"
+  </source>
+  <dest>
+    *: "ריווח"
+  </dest>
+  <voice>
+    *: "ריווח"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CENTRE_MARGIN
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Centre margin"
+  </source>
+  <dest>
+    *: "שוליים במרכז"
+  </dest>
+  <voice>
+    *: "שוליים במרכז"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NUMBER_OF_SLIDES
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Number of slides"
+  </source>
+  <dest>
+    *: "מספר שקופיות"
+  </dest>
+  <voice>
+    *: "מספר שקופיות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ZOOM
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Zoom"
+  </source>
+  <dest>
+    *: "זום"
+  </dest>
+  <voice>
+    *: "זום"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUM_TITLE
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Show album title"
+  </source>
+  <dest>
+    *: "הצג שם אלבום"
+  </dest>
+  <voice>
+    *: "הצג שם אלבום"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RESIZE_COVERS
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Resize Covers"
+  </source>
+  <dest>
+    *: "שנה גודל עטיפות"
+  </dest>
+  <voice>
+    *: "שנה גודל עטיפות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REBUILD_CACHE
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Rebuild cache"
+  </source>
+  <dest>
+    *: "בנה מטמון מחדש"
+  </dest>
+  <voice>
+    *: "בנה מטמון מחדש"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WPS_INTEGRATION
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "WPS Integration"
+  </source>
+  <dest>
+    *: "שילוב WPS"
+  </dest>
+  <voice>
+    *: "שילוב WPS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GOTO_WPS
+  desc: in the pictureflow main menu
+  user: core
+  <source>
+    *: "Go to WPS"
+  </source>
+  <dest>
+    *: "עבור אל WPS"
+  </dest>
+  <voice>
+    *: "עבור אל WPS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HIDE_ALBUM_TITLE
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Hide album title"
+  </source>
+  <dest>
+    *: "הסתר שם אלבום"
+  </dest>
+  <voice>
+    *: "הסתר שם אלבום"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_BOTTOM
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show at the bottom"
+  </source>
+  <dest>
+    *: "הצג למטה"
+  </dest>
+  <voice>
+    *: "הצג למטה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_TOP
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show at the top"
+  </source>
+  <dest>
+    *: "הצג למעלה"
+  </dest>
+  <voice>
+    *: "הצג למעלה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIRECT
+  desc: in the pictureflow settings, also a volume adjustment mode
+  user: core
+  <source>
+    *: "Direct"
+  </source>
+  <dest>
+    *: "ישיר"
+  </dest>
+  <voice>
+    *: "ישיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIA_TRACK_LIST
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Via Track list"
+  </source>
+  <dest>
+    *: "דרך רשימת השירים"
+  </dest>
+  <voice>
+    *: "דרך רשימת השירים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALWAYS_ON
+  desc: in the pictureflow settings menu
+  user: core
+  <source>
+    *: "Always On"
+  </source>
+  <dest>
+    *: "תמיד פועל"
+  </dest>
+  <voice>
+    *: "תמיד פועל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NO_ALBUMART_FOUND
+  desc: in the pictureflow splash messages
+  user: core
+  <source>
+    *: "No album art found"
+  </source>
+  <dest>
+    *: "לא נמצאה עטיפת אלבום"
+  </dest>
+  <voice>
+    *: "לא נמצאה עטיפת אלבום"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ERROR_WRITING_CONFIG
+  desc: in the pictureflow splash messages
+  user: core
+  <source>
+    *: "Error writing config"
+  </source>
+  <dest>
+    *: "שגיאה בכתיבת הגדרות"
+  </dest>
+  <voice>
+    *: "שגיאה בכתיבת הגדרות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NOT_A_VBR_FILE
+  desc: in vbrfix plugin
+  user: core
+  <source>
+    *: "Not a VBR file"
+  </source>
+  <dest>
+    *: "לא קובץ VBR"
+  </dest>
+  <voice>
+    *: "לא קובץ VBR"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILE_ERROR
+  desc: in vbrfix plugin
+  user: core
+  <source>
+    *: "File error: %d"
+  </source>
+  <dest>
+    *: "שגיאת קובץ: %d"
+  </dest>
+  <voice>
+    *: "שגיאת קובץ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UPDATE_CACHE
+  desc: in pictureflow
+  user: core
+  <source>
+    *: "Update cache"
+  </source>
+  <dest>
+    *: "עדכן מטמון"
+  </dest>
+  <voice>
+    *: "עדכן מטמון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HIDE_INFO
+  desc: Hide Information
+  user: core
+  <source>
+    *: "Hide Information"
+  </source>
+  <dest>
+    *: "הסתר מידע"
+  </dest>
+  <voice>
+    *: "הסתר מידע"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_BOTTOM_NEW
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album at the bottom"
+  </source>
+  <dest>
+    *: "הצג אלבום למטה"
+  </dest>
+  <voice>
+    *: "הצג אלבום למטה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_AT_THE_TOP_NEW
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album at the top"
+  </source>
+  <dest>
+    *: "הצג אלבום למעלה"
+  </dest>
+  <voice>
+    *: "הצג אלבום למעלה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALL_AT_THE_TOP
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album and artist at the top"
+  </source>
+  <dest>
+    *: "הצג אלבום ואמן למעלה"
+  </dest>
+  <voice>
+    *: "הצג אלבום ואמן למעלה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALL_AT_THE_BOTTOM
+  desc: in the pictureflow settings
+  user: core
+  <source>
+    *: "Show album and artist at the bottom"
+  </source>
+  <dest>
+    *: "הצג אלבום ואמן למטה"
+  </dest>
+  <voice>
+    *: "הצג אלבום ואמן למטה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_STD_CANCEL
+  desc: standard press x to cancel string
+  user: core
+  <source>
+    *: "Press LEFT to cancel."
+    android,hifietma*: "Press BACK to cancel."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "Press POWER to cancel."
+    ihifi760,ihifi960: "Double tap RETURN to cancel."
+    ihifi770,ihifi770c,ihifi800: "Press HOME to cancel."
+    iriverh10,samsungyh*: "Double tap LEFT to cancel."
+    mpiohd200: "Double tap REC to cancel."
+    mpiohd300: "Double tap MENU to cancel."
+    rx27generic: "Press VOLUME to cancel."
+    sonynwza860: "Keymaps incomplete."
+    touchscreen: "Press Middle Left to cancel."
+    vibe500: "Press PREV to cancel."
+    xduoox20,xduoox3,xduoox3ii: "Double tap HOME to cancel."
+  </source>
+  <dest>
+    *: "לביטול לחץ על LEFT."
+    android,hifietma*: "לביטול לחץ על BACK."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "לביטול לחץ על POWER."
+    ihifi760,ihifi960: "לביטול לחץ פעמיים על RETURN."
+    ihifi770,ihifi770c,ihifi800: "לביטול לחץ על HOME."
+    iriverh10,samsungyh*: "לביטול לחץ פעמיים על LEFT."
+    mpiohd200: "לביטול לחץ פעמיים על REC."
+    mpiohd300: "לביטול לחץ פעמיים על MENU."
+    rx27generic: "לביטול לחץ על VOLUME."
+    sonynwza860: "מיפוי המקשים לא שלם."
+    touchscreen: "לביטול לחץ באמצע משמאל."
+    vibe500: "לביטול לחץ על PREV."
+    xduoox20,xduoox3,xduoox3ii: "לביטול לחץ פעמיים על HOME."
+  </dest>
+  <voice>
+    *: "לביטול לחץ על LEFT."
+    android,hifietma*: "לביטול לחץ על BACK."
+    cowond2,creativezenxfi2,ibassodx50,ibassodx90,mrobe500,ondavx747: "לביטול לחץ על POWER."
+    ihifi760,ihifi960: "לביטול לחץ פעמיים על RETURN."
+    ihifi770,ihifi770c,ihifi800: "לביטול לחץ על HOME."
+    iriverh10,samsungyh*: "לביטול לחץ פעמיים על LEFT."
+    mpiohd200: "לביטול לחץ פעמיים על REC."
+    mpiohd300: "לביטול לחץ פעמיים על MENU."
+    rx27generic: "לביטול לחץ על VOLUME."
+    touchscreen: "לביטול לחץ באמצע משמאל."
+    vibe500: "לביטול לחץ על PREV."
+    xduoox20,xduoox3,xduoox3ii: "לביטול לחץ פעמיים על HOME."
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATE
+  desc: for constructing time and date announcements
+  user: core
+  <source>
+    *: "Date"
+  </source>
+  <dest>
+    *: "תאריך"
+  </dest>
+  <voice>
+    *: "תאריך"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_ALL
+  desc:
+  user: core
+  <source>
+    *: "Clear all"
+  </source>
+  <dest>
+    *: "נקה הכל"
+  </dest>
+  <voice>
+    *: "נקה הכל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CANCEL_0
+  desc: CANCEL.
+  user: core
+  <source>
+    *: "Cancel"
+  </source>
+  <dest>
+    *: "ביטול"
+  </dest>
+  <voice>
+    *: "ביטול"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAVE
+  desc:
+  user: core
+  <source>
+    *: "Save"
+  </source>
+  <dest>
+    *: "שמור"
+  </dest>
+  <voice>
+    *: "שמור"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TIMEOUT
+  desc:
+  user: core
+  <source>
+    *: "Timeout"
+  </source>
+  <dest>
+    *: "זמן קצוב"
+  </dest>
+  <voice>
+    *: "זמן קצוב"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK
+  desc: used in track x of y constructs
+  user: core
+  <source>
+    *: "Track"
+  </source>
+  <dest>
+    *: "שיר"
+  </dest>
+  <voice>
+    *: "שיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ELAPSED
+  desc: prefix for elapsed playtime announcement
+  user: core
+  <source>
+    *: "Elapsed"
+  </source>
+  <dest>
+    *: "חלף"
+  </dest>
+  <voice>
+    *: "חלף"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCEMENT_FMT
+  desc: format for wps hotkey announcement
+  user: core
+  <source>
+    *: none
+    hotkey: "Announcement format"
+  </source>
+  <dest>
+    *: none
+    hotkey: "תבנית הכרזה"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "תבנית הכרזה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCE_STATUS
+  desc: announnnce_status plugin
+  user: core
+  <source>
+    *: "Announce Status"
+  </source>
+  <dest>
+    *: "הכרז מצב"
+  </dest>
+  <voice>
+    *: "הכרז מצב"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMAIN
+  desc: for constructs such as number of tracks remaining etc
+  user: core
+  <source>
+    *: none
+    hotkey: "Remain"
+  </source>
+  <dest>
+    *: none
+    hotkey: "נותרו"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "נותרו"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GROUPING
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Grouping"
+  </source>
+  <dest>
+    *: none
+    hotkey: "קיבוץ"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "קיבוץ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ANNOUNCE_ON
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Announce on"
+  </source>
+  <dest>
+    *: none
+    hotkey: "הכרז בעת"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "הכרז בעת"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK_CHANGE
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Track change"
+  </source>
+  <dest>
+    *: none
+    hotkey: "החלפת שיר"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "החלפת שיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_FOR_SETTINGS
+  desc:
+  user: core
+  <source>
+    *: none
+    hotkey: "Hold for settings"
+  </source>
+  <dest>
+    *: none
+    hotkey: "לחץ ארוכות להגדרות"
+  </dest>
+  <voice>
+    *: none
+    hotkey: "לחץ ארוכות להגדרות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OPEN_PLUGIN
+  desc: onplay open plugin
+  user: core
+  <source>
+    *: "Open Plugin"
+  </source>
+  <dest>
+    *: "פתח תוסף"
+  </dest>
+  <voice>
+    *: "פתח תוסף"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OPEN_PLUGIN_NOT_A_PLUGIN
+  desc: open plugin module
+  user: core
+  <source>
+    *: "Not a plugin: %s"
+  </source>
+  <dest>
+    *: "לא תוסף: %s"
+  </dest>
+  <voice>
+    *: "לא תוסף"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_CONTEXT_ITEM
+  desc: WPS context item
+  user: core
+  <source>
+    *: "Set Context Item"
+  </source>
+  <dest>
+    *: "קבע פריט תפריט הקשר"
+  </dest>
+  <voice>
+    *: "קבע פריט תפריט הקשר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PARAMETER
+  desc:
+  user: core
+  <source>
+    *: "Parameter"
+  </source>
+  <dest>
+    *: "פרמטר"
+  </dest>
+  <voice>
+    *: "פרמטר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_NAME
+  desc:
+  user: core
+  <source>
+    *: "Name"
+  </source>
+  <dest>
+    *: "שם"
+  </dest>
+  <voice>
+    *: "שם"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD
+  desc:
+  user: core
+  <source>
+    *: "Add"
+  </source>
+  <dest>
+    *: "הוסף"
+  </dest>
+  <voice>
+    *: "הוסף"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BACK
+  desc:
+  user: core
+  <source>
+    *: "Back"
+  </source>
+  <dest>
+    *: "חזרה"
+  </dest>
+  <voice>
+    *: "חזרה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EDIT
+  desc:
+  user: core
+  <source>
+    *: "Edit"
+  </source>
+  <dest>
+    *: "ערוך"
+  </dest>
+  <voice>
+    *: "ערוך"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RUN
+  desc:
+  user: core
+  <source>
+    *: "Run"
+  </source>
+  <dest>
+    *: "הפעל"
+  </dest>
+  <voice>
+    *: "הפעל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EXPORT
+  desc:
+  user: core
+  <source>
+    *: "Export"
+  </source>
+  <dest>
+    *: "ייצא"
+  </dest>
+  <voice>
+    *: "ייצא"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BROWSE
+  desc:
+  user: core
+  <source>
+    *: "Browse"
+  </source>
+  <dest>
+    *: "עיון"
+  </dest>
+  <voice>
+    *: "עיון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ENTER_USB_STORAGE_MODE_QUERY
+  desc: upon plugging in USB
+  user: core
+  <source>
+    *: "Enter USB mass storage mode?"
+  </source>
+  <dest>
+    *: "לעבור למצב אחסון USB?"
+  </dest>
+  <voice>
+    *: "לעבור למצב אחסון USB?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUEUE_MENU
+  desc: in onplay menu
+  user: core
+  <source>
+    *: "Queue..."
+  </source>
+  <dest>
+    *: "תור..."
+  </dest>
+  <voice>
+    *: "תור"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_QUEUE_OPTIONS
+  desc: in Current Playlist settings
+  user: core
+  <source>
+    *: "Show Queue Options"
+  </source>
+  <dest>
+    *: "הצג אפשרויות תור"
+  </dest>
+  <voice>
+    *: "הצג אפשרויות תור"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SHUFFLED_ADDING_OPTIONS
+  desc: in Current Playlist settings
+  user: core
+  <source>
+    *: "Show Shuffled Adding Options"
+  </source>
+  <dest>
+    *: "הצג אפשרויות הוספה במעורבב"
+  </dest>
+  <voice>
+    *: "הצג אפשרויות הוספה במעורבב"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_IN_SUBMENU
+  desc: in Settings
+  user: core
+  <source>
+    *: "In Submenu"
+  </source>
+  <dest>
+    *: "בתת-תפריט"
+  </dest>
+  <voice>
+    *: "בתת-תפריט"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SOFTLOCK_DISABLE_ALL_NOTIFY
+  desc: disable all softlock notifications
+  user: core
+  <source>
+    *: "Disable All Lock Notifications"
+  </source>
+  <dest>
+    *: "בטל את כל הודעות הנעילה"
+  </dest>
+  <voice>
+    *: "בטל את כל הודעות הנעילה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_VOLUME
+  desc: exempt volume from softlock
+  user: core
+  <source>
+    *: "Exempt Volume"
+  </source>
+  <dest>
+    *: "החרג עוצמת קול"
+  </dest>
+  <voice>
+    *: "החרג עוצמת קול"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ACTION_ALWAYSAUTOLOCK
+  desc: always prime autolock
+  user: core
+  <source>
+    *: "Always Autolock"
+  </source>
+  <dest>
+    *: "נעל אוטומטית תמיד"
+  </dest>
+  <voice>
+    *: "נעל אוטומטית תמיד"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_NUMERIC_TENS_SWAP_SEPARATOR
+  desc: voice only, for speaking numbers in languages that swap the tens and ones fields. Leave blank for languages that do not need it, such as English ("231" => "two hundred thirty one") but other languages may speak it as "two hundred one [AND] thirty"
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOICED_DATE_FORMAT
+  desc: format string for how dates will be read back. Y == 4-digit year (grouped), y == 4-digit year (numeric), A == month name, m == numeric month, d == numeric day. For example, for 2021-01-05, "AdY" will be voiced as "January 5 twenty twenty-one" and "dmy" will be voiced as "5 1 two thousand twenty one
+  user: core
+  <source>
+    *: "dAY"
+  </source>
+  <dest>
+    *: "dAY"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_WRAPAROUND
+  desc: in Settings
+  user: core
+  <source>
+    *: "List Wraparound"
+  </source>
+  <dest>
+    *: "גלילה מעגלית ברשימות"
+  </dest>
+  <voice>
+    *: "גלילה מעגלית ברשימות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SHUTDOWN_MESSAGE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Show Shutdown Message"
+  </source>
+  <dest>
+    *: "הצג הודעת כיבוי"
+  </dest>
+  <voice>
+    *: "הצג הודעת כיבוי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LIST_ORDER
+  desc: in Settings
+  user: core
+  <source>
+    *: "List Order"
+  </source>
+  <dest>
+    *: "סדר הרשימה"
+  </dest>
+  <voice>
+    *: "סדר הרשימה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ASCENDING
+  desc: in Settings
+  user: core
+  <source>
+    *: "Ascending"
+  </source>
+  <dest>
+    *: "עולה"
+  </dest>
+  <voice>
+    *: "עולה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DESCENDING
+  desc: in Settings
+  user: core
+  <source>
+    *: "Descending"
+  </source>
+  <dest>
+    *: "יורד"
+  </dest>
+  <voice>
+    *: "יורד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUM_ART
+  desc: in Settings
+  user: core
+  <source>
+    *: "Album Art"
+  </source>
+  <dest>
+    *: "עטיפת אלבום"
+  </dest>
+  <voice>
+    *: "עטיפת אלבום"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREFER_EMBEDDED
+  desc: in Settings
+  user: core
+  <source>
+    *: "Prefer Embedded"
+  </source>
+  <dest>
+    *: "העדף מוטמעת"
+  </dest>
+  <voice>
+    *: "העדף מוטמעת"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PREFER_IMAGE_FILE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Prefer Image File"
+  </source>
+  <dest>
+    *: "העדף קובץ תמונה"
+  </dest>
+  <voice>
+    *: "העדף קובץ תמונה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FM_SYNC_RDS_TIME
+  desc: in radio screen and Settings
+  user: core
+  <source>
+    *: none
+    rds: "Sync RDS Time"
+  </source>
+  <dest>
+    *: none
+    rds: "סנכרן שעת RDS"
+  </dest>
+  <voice>
+    *: none
+    rds: "סנכרן שעת RDS"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SORT_ALBUMS_BY
+  desc: in Settings
+  user: core
+  <source>
+    *: "Sort albums by"
+  </source>
+  <dest>
+    *: "מיין אלבומים לפי"
+  </dest>
+  <voice>
+    *: "מיין אלבומים לפי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTIST_PLUS_NAME
+  desc: in Settings
+  user: core
+  <source>
+    *: "Artist + Name"
+  </source>
+  <dest>
+    *: "אמן + שם"
+  </dest>
+  <voice>
+    *: "אמן ושם"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTIST_PLUS_YEAR
+  desc: in Settings
+  user: core
+  <source>
+    *: "Artist + Year"
+  </source>
+  <dest>
+    *: "אמן + שנה"
+  </dest>
+  <voice>
+    *: "אמן ושנה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YEAR_SORT_ORDER
+  desc: in Settings
+  user: core
+  <source>
+    *: "Year sort order"
+  </source>
+  <dest>
+    *: "סדר מיון שנים"
+  </dest>
+  <voice>
+    *: "סדר מיון שנים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_YEAR_IN_ALBUM_TITLE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Show year in album title"
+  </source>
+  <dest>
+    *: "הצג שנה בשם האלבום"
+  </dest>
+  <voice>
+    *: "הצג שנה בשם האלבום"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_WAIT_FOR_CACHE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Cache needs to finish updating first!"
+  </source>
+  <dest>
+    *: "עדכון המטמון צריך להסתיים קודם!"
+  </dest>
+  <voice>
+    *: "עדכון המטמון צריך להסתיים קודם!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACK_INFO
+  desc: Track Info Title
+  user: core
+  <source>
+    *: "Track Info"
+  </source>
+  <dest>
+    *: "מידע שיר"
+  </dest>
+  <voice>
+    *: "מידע שיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY
+  desc: play selected file/directory, in playlist context menu
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "נגן"
+  </dest>
+  <voice>
+    *: "נגן"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_SHUFFLED
+  desc: play selected files in shuffled order, in playlist context menu
+  user: core
+  <source>
+    *: "Play Shuffled"
+  </source>
+  <dest>
+    *: "נגן במעורבב"
+  </dest>
+  <voice>
+    *: "נגן במעורבב"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEEP_CURRENT_TRACK_ON_REPLACE
+  desc: used in the playlist settings menu
+  user: core
+  <source>
+    *: "Keep Current Track When Replacing Playlist"
+  </source>
+  <dest>
+    *: "שמור על השיר הנוכחי בהחלפת רשימה"
+  </dest>
+  <voice>
+    *: "שמור על השיר הנוכחי בהחלפת רשימה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CLEAR_SETTINGS_ON_HOLD
+  desc: in the system sub menu
+  user: core
+  <source>
+    *: none
+    clear_settings_on_hold,iriverh10: "Clear settings when reset button is held during startup"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "Clear settings when hold switch is on during startup"
+  </source>
+  <dest>
+    *: none
+    clear_settings_on_hold,iriverh10: "נקה הגדרות אם כפתור האיפוס לחוץ בהפעלה"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "נקה הגדרות אם מתג הנעילה פעיל בהפעלה"
+  </dest>
+  <voice>
+    *: none
+    clear_settings_on_hold,iriverh10: "נקה הגדרות אם כפתור האיפוס לחוץ בהפעלה"
+    ipod4g,ipodcolor,ipodmini1g,ipodmini2g,ipodnano1g,ipodvideo: "נקה הגדרות אם מתג הנעילה פעיל בהפעלה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REWIND_ACROSS_TRACKS
+  desc: in playback settings menu
+  user: core
+  <source>
+    *: "Rewind Across Tracks"
+  </source>
+  <dest>
+    *: "הרצה אחורה בין שירים"
+  </dest>
+  <voice>
+    *: "הרצה אחורה בין שירים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_AS
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Set As..."
+  </source>
+  <dest>
+    *: "קבע כ..."
+  </dest>
+  <voice>
+    *: "קבע כ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYLIST_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Playlist Directory"
+  </source>
+  <dest>
+    *: "ספריית רשימות שירים"
+  </dest>
+  <voice>
+    *: "ספריית רשימות שירים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_START_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Start Directory"
+  </source>
+  <dest>
+    *: "ספריית התחלה"
+  </dest>
+  <voice>
+    *: "ספריית התחלה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECORDING_DIR
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: none
+    recording: "Recording Directory"
+  </source>
+  <dest>
+    *: none
+    recording: "ספריית הקלטות"
+  </dest>
+  <voice>
+    *: none
+    recording: "ספריית הקלטות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_TO_PL
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add to Playlist..."
+  </source>
+  <dest>
+    *: "הוסף לרשימת שירים..."
+  </dest>
+  <voice>
+    *: "הוסף לרשימת שירים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_TO_EXISTING_PL
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add to Existing Playlist"
+  </source>
+  <dest>
+    *: "הוסף לרשימה קיימת"
+  </dest>
+  <voice>
+    *: "הוסף לרשימה קיימת"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYING_NEXT
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Playing Next..."
+  </source>
+  <dest>
+    *: "ניגון הבא..."
+  </dest>
+  <voice>
+    *: "ניגון הבא"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_NEXT
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Next"
+  </source>
+  <dest>
+    *: "נגן הבא"
+  </dest>
+  <voice>
+    *: "נגן הבא"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ADD_SHUFFLED
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Add Shuffled"
+  </source>
+  <dest>
+    *: "הוסף במעורבב"
+  </dest>
+  <voice>
+    *: "הוסף במעורבב"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_LAST
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Last"
+  </source>
+  <dest>
+    *: "נגן אחרון"
+  </dest>
+  <voice>
+    *: "נגן אחרון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAY_LAST_SHUFFLED
+  desc: used in the onplay menu
+  user: core
+  <source>
+    *: "Play Last Shuffled"
+  </source>
+  <dest>
+    *: "נגן אחרון במעורבב"
+  </dest>
+  <voice>
+    *: "נגן אחרון במעורבב"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_ADJUST_MODE
+  desc: in system settings
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Volume Adjustment Mode"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "מצב כוונון עוצמת קול"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "מצב כוונון עוצמת קול"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VOLUME_ADJUST_NORM_STEPS
+  desc: in system settings
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Number of Volume Steps"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "מספר דרגות עוצמה"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "מספר דרגות עוצמה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PERCEPTUAL
+  desc: in system settings -> volume adjustment mode
+  user: core
+  <source>
+    *: none
+    perceptual_volume: "Perceptual"
+  </source>
+  <dest>
+    *: none
+    perceptual_volume: "תפיסתי"
+  </dest>
+  <voice>
+    *: none
+    perceptual_volume: "תפיסתי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_TRACKS_WHILE_BROWSING
+  desc: in PictureFlow Main Menu
+  user: core
+  <source>
+    *: "Show Tracks While Browsing"
+  </source>
+  <dest>
+    *: "הצג שירים בזמן עיון"
+  </dest>
+  <voice>
+    *: "הצג שירים בזמן עיון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GOTO_LAST_ALBUM
+  desc: in PictureFlow Main Menu
+  user: core
+  <source>
+    *: "Go to Last Album"
+  </source>
+  <dest>
+    *: "עבור לאלבום האחרון"
+  </dest>
+  <voice>
+    *: "עבור לאלבום האחרון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_DIR
+  desc: in database settings menu
+  user: core
+  <source>
+    *: "Database Directory"
+  </source>
+  <dest>
+    *: "ספריית מסד הנתונים"
+  </dest>
+  <voice>
+    *: "ספריית מסד הנתונים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOVE_QUEUED_TRACKS
+  desc: Confirmation dialog
+  user: core
+  <source>
+    *: "Remove Queued Tracks?"
+  </source>
+  <dest>
+    *: "להסיר שירים שבתור?"
+  </dest>
+  <voice>
+    *: "להסיר שירים שבתור?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUICK_IGNORE_DIRACHE
+  desc: in Settings
+  user: core
+  <source>
+    *: "Quick (Ignore Directory Cache)"
+  </source>
+  <dest>
+    *: "מהיר (התעלם ממטמון ספריות)"
+  </dest>
+  <voice>
+    *: "מהיר (התעלם ממטמון ספריות)"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DEFAULT_BROWSER
+  desc: deprecated
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SET_MAZE_SIZE
+  desc: Maze size in Amaze game
+  user: core
+  <source>
+    *: "Set Maze Size"
+  </source>
+  <dest>
+    *: "קבע גודל מבוך"
+  </dest>
+  <voice>
+    *: "קבע גודל מבוך"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEW_MAP
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "View Map"
+  </source>
+  <dest>
+    *: "הצג מפה"
+  </dest>
+  <voice>
+    *: "הצג מפה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_COMPASS
+  desc: Compass in Amaze game
+  user: core
+  <source>
+    *: "Show Compass"
+  </source>
+  <dest>
+    *: "הצג מצפן"
+  </dest>
+  <voice>
+    *: "הצג מצפן"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_MAP
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Show Map"
+  </source>
+  <dest>
+    *: "הצג מפה"
+  </dest>
+  <voice>
+    *: "הצג מפה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMEMBER_PATH
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Remember Path"
+  </source>
+  <dest>
+    *: "זכור מסלול"
+  </dest>
+  <voice>
+    *: "זכור מסלול"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_LARGE_TILES
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Use Large Tiles"
+  </source>
+  <dest>
+    *: "השתמש באריחים גדולים"
+  </dest>
+  <voice>
+    *: "השתמש באריחים גדולים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_SOLUTION
+  desc: Map in Amaze game
+  user: core
+  <source>
+    *: "Show Solution"
+  </source>
+  <dest>
+    *: "הצג פתרון"
+  </dest>
+  <voice>
+    *: "הצג פתרון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_WITHOUT_SAVING
+  desc:
+  user: core
+  <source>
+    *: "Quit without saving"
+  </source>
+  <dest>
+    *: "צא בלי לשמור"
+  </dest>
+  <voice>
+    *: "צא בלי לשמור"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_GENERATING_MAZE
+  desc: Amaze game
+  user: core
+  <source>
+    *: "Generating maze..."
+  </source>
+  <dest>
+    *: "יוצר מבוך..."
+  </dest>
+  <voice>
+    *: "יוצר מבוך"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YOU_WIN
+  desc: Success in game
+  user: core
+  <source>
+    *: "You win!"
+  </source>
+  <dest>
+    *: "ניצחת!"
+  </dest>
+  <voice>
+    *: "ניצחת!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_YOU_CHEATED
+  desc: Cheated in game
+  user: core
+  <source>
+    *: "You cheated!"
+  </source>
+  <dest>
+    *: "רימית!"
+  </dest>
+  <voice>
+    *: "רימית!"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_EASY
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Easy"
+  </source>
+  <dest>
+    *: "קל"
+  </dest>
+  <voice>
+    *: "קל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_MEDIUM
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "בינוני"
+  </dest>
+  <voice>
+    *: "בינוני"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_HARD
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Hard"
+  </source>
+  <dest>
+    *: "קשה"
+  </dest>
+  <voice>
+    *: "קשה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIFFICULTY_EXPERT
+  desc: Game difficulty
+  user: core
+  <source>
+    *: "Expert"
+  </source>
+  <dest>
+    *: "מומחה"
+  </dest>
+  <voice>
+    *: "מומחה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LEGAL_NOTICES
+  desc: in system menu
+  user: core
+  <source>
+    *: "Legal Notices"
+  </source>
+  <dest>
+    *: "הודעות משפטיות"
+  </dest>
+  <voice>
+    *: "הודעות משפטיות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ERROR_FORMATSTR
+  desc: for general use
+  user: core
+  <source>
+    *: "Error: %s"
+  </source>
+  <dest>
+    *: "שגיאה: %s"
+  </dest>
+  <voice>
+    *: "שגיאה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_MIKMOD_SETTINGS
+  desc: mikmod plugin
+  user: core
+  <source>
+    *: "Mikmod Settings"
+  </source>
+  <dest>
+    *: "הגדרות Mikmod"
+  </dest>
+  <voice>
+    *: "הגדרות מיק מוד"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_INVALID_VOICE_FILE
+  desc: played if the voice file fails to load
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "קובץ הקראה לא תקין"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_LANG_NAME
+  desc: Spoken name of the language
+  user: core
+  <source>
+    *: ""
+  </source>
+  <dest>
+    *: ""
+  </dest>
+  <voice>
+    *: "עברית"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PERCENT_FORMAT
+  desc: percent formatting ( `10%` is default ,  for `10 %` use '%ld %%' , for `%10` use '%%%ld' and so on)
+  user: core
+  <source>
+    *: "%ld%%"
+  </source>
+  <dest>
+    *: "%ld%%"
+  </dest>
+  <voice>
+    *: none
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHOOSE_FILE
+  desc: file_picker plugin ask user to select a file
+  user: core
+  <source>
+    *: "Choose File"
+  </source>
+  <dest>
+    *: "בחר קובץ"
+  </dest>
+  <voice>
+    *: "בחר קובץ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DISABLE_MAINMENU_SCROLLING
+  desc: Disable main menu scrolling
+  user: core
+  <source>
+    *: "Disable main menu scrolling"
+  </source>
+  <dest>
+    *: "בטל גלילה בתפריט הראשי"
+  </dest>
+  <voice>
+    *: "בטל גלילה בתפריט הראשי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMAINING
+  desc: Playing Time
+  user: core
+  <source>
+    *: "Remaining"
+  </source>
+  <dest>
+    *: "נותר"
+  </dest>
+  <voice>
+    *: "נותר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "First Letter"
+  </source>
+  <dest>
+    *: "אות ראשונה"
+  </dest>
+  <voice>
+    *: "אות ראשונה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "By First Letter..."
+  </source>
+  <dest>
+    *: "לפי אות ראשונה..."
+  </dest>
+  <voice>
+    *: "לפי אות ראשונה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ARTISTS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists by First Letter"
+  </source>
+  <dest>
+    *: "אמנים לפי אות ראשונה"
+  </dest>
+  <voice>
+    *: "אמנים לפי אות ראשונה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUM_ARTISTS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Album Artists by First Letter"
+  </source>
+  <dest>
+    *: "אמני אלבום לפי אות ראשונה"
+  </dest>
+  <voice>
+    *: "אמני אלבום לפי אות ראשונה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_ALBUMS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums by First Letter"
+  </source>
+  <dest>
+    *: "אלבומים לפי אות ראשונה"
+  </dest>
+  <voice>
+    *: "אלבומים לפי אות ראשונה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_TRACKS_BY_FIRST_LETTER
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks by First Letter"
+  </source>
+  <dest>
+    *: "שירים לפי אות ראשונה"
+  </dest>
+  <voice>
+    *: "שירים לפי אות ראשונה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTISTS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists"
+  </source>
+  <dest>
+    *: "אמנים"
+  </dest>
+  <voice>
+    *: "אמנים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums"
+  </source>
+  <dest>
+    *: "אלבומים"
+  </dest>
+  <voice>
+    *: "אלבומים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks"
+  </source>
+  <dest>
+    *: "שירים"
+  </dest>
+  <voice>
+    *: "שירים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUFFLE_SONGS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Shuffle Songs"
+  </source>
+  <dest>
+    *: "ערבב שירים"
+  </dest>
+  <voice>
+    *: "ערבב שירים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILENAME
+  desc: Database and recording menus
+  user: core
+  <source>
+    *: "Filename"
+  </source>
+  <dest>
+    *: "שם קובץ"
+  </dest>
+  <voice>
+    *: "שם קובץ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TITLE_WITH_DURATION
+  desc: Database menu
+  user: core
+  <source>
+    *: "Title (with track duration)"
+  </source>
+  <dest>
+    *: "כותרת (עם אורך השיר)"
+  </dest>
+  <voice>
+    *: "כותרת עם אורך השיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USER_RATING
+  desc: Database menu
+  user: core
+  <source>
+    *: "User Rating"
+  </source>
+  <dest>
+    *: "דירוג משתמש"
+  </dest>
+  <voice>
+    *: "דירוג משתמש"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SEARCH
+  desc: Database menu
+  user: core
+  <source>
+    *: "Search"
+  </source>
+  <dest>
+    *: "חיפוש"
+  </dest>
+  <voice>
+    *: "חיפוש"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SEARCH_BY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Search by..."
+  </source>
+  <dest>
+    *: "חיפוש לפי..."
+  </dest>
+  <voice>
+    *: "חיפוש לפי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECENTLY_ADDED
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recently Added"
+  </source>
+  <dest>
+    *: "נוספו לאחרונה"
+  </dest>
+  <voice>
+    *: "נוספו לאחרונה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_HISTORY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Playback History"
+  </source>
+  <dest>
+    *: "היסטוריית השמעה"
+  </dest>
+  <voice>
+    *: "היסטוריית השמעה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CUSTOM_MENU
+  desc: Database menu
+  user: core
+  <source>
+    *: "Custom menu"
+  </source>
+  <dest>
+    *: "תפריט מותאם אישית"
+  </dest>
+  <voice>
+    *: "תפריט מותאם אישית"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SAME_AS_CURRENT
+  desc: Database menu
+  user: core
+  <source>
+    *: "Same as currently played track"
+  </source>
+  <dest>
+    *: "כמו השיר המתנגן"
+  </dest>
+  <voice>
+    *: "כמו השיר המתנגן"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DIRECTORY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Directory"
+  </source>
+  <dest>
+    *: "ספריה"
+  </dest>
+  <voice>
+    *: "ספריה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BY_YEAR
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums by Year"
+  </source>
+  <dest>
+    *: "אלבומים לפי שנה"
+  </dest>
+  <voice>
+    *: "אלבומים לפי שנה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ALBUMS_BETWEEN_YEARS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Albums between Years"
+  </source>
+  <dest>
+    *: "אלבומים בין שנים"
+  </dest>
+  <voice>
+    *: "אלבומים בין שנים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_ARTISTS_BETWEEN_YEARS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Artists between Years"
+  </source>
+  <dest>
+    *: "אמנים בין שנים"
+  </dest>
+  <voice>
+    *: "אמנים בין שנים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_MOST_PLAYED
+  desc: Database menu
+  user: core
+  <source>
+    *: "Most played (Plays|Score)"
+  </source>
+  <dest>
+    *: "הושמעו הכי הרבה (השמעות|ניקוד)"
+  </dest>
+  <voice>
+    *: "הושמעו הכי הרבה לפי השמעות ואז לפי ניקוד"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_RECENTLY_PLAYED_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recently played tracks"
+  </source>
+  <dest>
+    *: "שירים שהושמעו לאחרונה"
+  </dest>
+  <voice>
+    *: "שירים שהושמעו לאחרונה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_NEVER_PLAYED_TRACKS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Never played tracks"
+  </source>
+  <dest>
+    *: "שירים שלא הושמעו"
+  </dest>
+  <voice>
+    *: "שירים שלא הושמעו"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FAVOURITE_ARTISTS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Favourite artists"
+  </source>
+  <dest>
+    *: "אמנים מועדפים"
+  </dest>
+  <voice>
+    *: "אמנים מועדפים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FAVOURITE_ALBUMS
+  desc: Database menu
+  user: core
+  <source>
+    *: "Favourite albums"
+  </source>
+  <dest>
+    *: "אלבומים מועדפים"
+  </dest>
+  <voice>
+    *: "אלבומים מועדפים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_RECENT_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "Recent favourites"
+  </source>
+  <dest>
+    *: "מועדפים אחרונים"
+  </dest>
+  <voice>
+    *: "מועדפים אחרונים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_NEW_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "New favourites"
+  </source>
+  <dest>
+    *: "מועדפים חדשים"
+  </dest>
+  <voice>
+    *: "מועדפים חדשים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HISTORY_FORGOTTEN_FAVOURITES
+  desc: Database menu
+  user: core
+  <source>
+    *: "Forgotten favourites"
+  </source>
+  <dest>
+    *: "מועדפים נשכחים"
+  </dest>
+  <voice>
+    *: "מועדפים נשכחים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TRACKS_BY
+  desc: Database menu
+  user: core
+  <source>
+    *: "Tracks by"
+  </source>
+  <dest>
+    *: "שירים לפי"
+  </dest>
+  <voice>
+    *: "שירים לפי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEW_ALBUMART
+  desc: WPS context menu
+  user: core
+  <source>
+    *: "View Album Art"
+  </source>
+  <dest>
+    *: "הצג עטיפת אלבום"
+  </dest>
+  <voice>
+    *: "הצג עטיפת אלבום"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGNAVI_ALL_TRACKS_SORTED_BY_ALBUM
+  desc: "[By album]" entry in tag browser
+  user: core
+  <source>
+    *: "[By album]"
+  </source>
+  <dest>
+    *: "[לפי אלבום]"
+  </dest>
+  <voice>
+    *: "כל השירים ממוינים לפי אלבום"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HP_LO_SELECT
+  desc: Output Select
+  user: core
+  <source>
+    *: none
+    erosqnative: "Output Select"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "בחירת יציאה"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "בחירת יציאה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HEADPHONE
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    erosqnative: "Headphone"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "אוזניות"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "אוזניות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LINEOUT
+  desc: in settings_menu
+  user: core
+  <source>
+    *: none
+    erosqnative,lineout_poweroff: "Line Out"
+  </source>
+  <dest>
+    *: none
+    erosqnative,lineout_poweroff: "יציאת קו"
+  </dest>
+  <voice>
+    *: none
+    erosqnative,lineout_poweroff: "יציאת קו"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FONT_LOAD_ERROR
+  desc: Displayed when font loading fails
+  user: core
+  <source>
+    *: "Unable to load font: (%s)"
+  </source>
+  <dest>
+    *: "לא ניתן לטעון גופן: (%s)"
+  </dest>
+  <voice>
+    *: "לא ניתן לטעון גופן"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LOGGING
+  desc: playback logging
+  user: core
+  <source>
+    *: "Logging"
+  </source>
+  <dest>
+    *: "רישום ביומן"
+  </dest>
+  <voice>
+    *: "רישום ביומן"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_VIEWLOG
+  desc: view Log
+  user: core
+  <source>
+    *: "View log"
+  </source>
+  <dest>
+    *: "הצג יומן"
+  </dest>
+  <voice>
+    *: "הצג יומן"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REPLAY_FINISHED_PLAYLIST
+  desc: Resume playback of finished playlist
+  user: core
+  <source>
+    *: "Playlist finished. Play again?"
+  </source>
+  <dest>
+    *: "רשימת השירים הסתיימה. לנגן שוב?"
+  </dest>
+  <voice>
+    *: "רשימת השירים הסתיימה. לנגן שוב?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SORT_PLAYLISTS
+  desc: playlists sorting setting
+  user: core
+  <source>
+    *: "Sort Playlists"
+  </source>
+  <dest>
+    *: "מיין רשימות שירים"
+  </dest>
+  <voice>
+    *: "מיין רשימות שירים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USE_LED_INDICATORS
+  desc: LED indicators setting
+  user: core
+  <source>
+    *: none
+    general_purpose_led: "Use LED indicators"
+  </source>
+  <dest>
+    *: none
+    general_purpose_led: "השתמש בנוריות LED"
+  </dest>
+  <voice>
+    *: none
+    general_purpose_led: "השתמש בנוריות LED"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEEP_DIRECTORY
+  desc: file browser setting
+  user: core
+  <source>
+    *: "Always remember last folder"
+  </source>
+  <dest>
+    *: "זכור תמיד ספריה אחרונה"
+  </dest>
+  <voice>
+    *: "זכור תמיד ספריה אחרונה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_USB_MENU
+  desc: in settings_menu
+  user: core
+  <source>
+    *: "USB"
+  </source>
+  <dest>
+    *: "~USB"
+  </dest>
+  <voice>
+    *: "U S B"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_FILE_NOT_FOUND
+  desc: When file does not exist
+  user: core
+  <source>
+    *: "File not found"
+  </source>
+  <dest>
+    *: "הקובץ לא נמצא"
+  </dest>
+  <voice>
+    *: "הקובץ לא נמצא"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHOW_IN_FILES
+  desc: Reveal item in File Browser
+  user: core
+  <source>
+    *: "Show in Files"
+  </source>
+  <dest>
+    *: "הצג בקבצים"
+  </dest>
+  <voice>
+    *: "הצג בקבצים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHANNEL_SWAP
+  desc: in sound_settings
+  user: core
+  <source>
+    *: "Swap Left & Right"
+  </source>
+  <dest>
+    *: "החלף שמאל וימין"
+  </dest>
+  <voice>
+    *: "החלף שמאל וימין"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_SET
+  desc: countdown_timer plugin - header shown on the setup screen where the user enters the countdown duration
+  user: core
+  <source>
+    *: "SET TIMER"
+  </source>
+  <dest>
+    *: "כוון טיימר"
+  </dest>
+  <voice>
+    *: "כוון טיימר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_RUNNING
+  desc: countdown_timer plugin - status label shown while the countdown is active
+  user: core
+  <source>
+    *: "RUNNING"
+  </source>
+  <dest>
+    *: "פועל"
+  </dest>
+  <voice>
+    *: "פועל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_PAUSED
+  desc: countdown_timer plugin - status label shown while the countdown is paused
+  user: core
+  <source>
+    *: "PAUSED"
+  </source>
+  <dest>
+    *: "מושהה"
+  </dest>
+  <voice>
+    *: "מושהה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_OVERTIME
+  desc: countdown_timer plugin - status label shown when the countdown has passed zero and is counting up
+  user: core
+  <source>
+    *: "OVERTIME"
+  </source>
+  <dest>
+    *: "חריגה מהזמן"
+  </dest>
+  <voice>
+    *: "חריגה מהזמן"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COUNTDOWN_TIMER_FINISHED
+  desc: countdown_timer plugin - status label shown at the moment the countdown expires
+  user: core
+  <source>
+    *: "FINISHED"
+  </source>
+  <dest>
+    *: "הסתיים"
+  </dest>
+  <voice>
+    *: "הסתיים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_BAND
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter %d"
+  </source>
+  <dest>
+    *: "מסנן %d"
+  </dest>
+  <voice>
+    *: "מסנן"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_EQUALIZER_FILTER_TYPE
+  desc: in the equalizer settings menu
+  user: core
+  <source>
+    *: "Filter Type"
+  </source>
+  <dest>
+    *: "סוג מסנן"
+  </dest>
+  <voice>
+    *: "סוג מסנן"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_COMPOSITE_VIDEO_OUTPUT
+  desc: Enables composite video framebuffer mirroring on supported targets
+  user: core
+  <source>
+    *: none
+    videoout: "Composite Video Output"
+  </source>
+  <dest>
+    *: none
+    videoout: "יציאת וידאו מרוכב"
+  </dest>
+  <voice>
+    *: none
+    videoout: "יציאת וידאו מרוכב"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TOUCHSCREEN_FLICK_SHORTCUTS
+  desc: in settings menu
+  user: core
+  <source>
+    *: none
+    touchscreen: "Touchscreen Flick Shortcuts"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "קיצורי החלקה במסך-מגע"
+  </dest>
+  <voice>
+    *: none
+    touchscreen: "קיצורי החלקה במסך-מגע"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_RECORDING_SCREEN
+  desc: in the theme menu: browse recording screen skins
+  user: core
+  <source>
+    *: none
+    recording: "Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording: "מסך הקלטה"
+  </dest>
+  <voice>
+    *: none
+    recording: "מסך הקלטה"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_WRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording: ""
+  </source>
+  <dest>
+    *: none
+    recording: ""
+  </dest>
+  <voice>
+    *: none
+    recording: "מעטפת מסך הקלטה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REMOTE_RECORDING_SCREEN
+  desc: in the theme menu: browse remote recording screen skins
+  user: core
+  <source>
+    *: none
+    recording_remote: "Remote Recording Screen"
+  </source>
+  <dest>
+    *: none
+    recording_remote: "מסך הקלטה בשלט"
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "מסך הקלטה בשלט"
+  </voice>
+</phrase>
+<phrase>
+  id: VOICE_EXT_RWRS
+  desc: spoken only, for file extension
+  user: core
+  <source>
+    *: none
+    recording_remote: ""
+  </source>
+  <dest>
+    *: none
+    recording_remote: ""
+  </dest>
+  <voice>
+    *: none
+    recording_remote: "מעטפת מסך הקלטה בשלט"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_NO_MEMORY
+  desc: database menus do not fit in free memory (low-memory targets, usually while playing)
+  user: core
+  <source>
+    *: "Not enough memory for the database menus. Stop playback and try again."
+    d30,m7,yp3*,yp4: "Not enough memory for the database menus. Try a lighter theme."
+  </source>
+  <dest>
+    *: "אין די זיכרון לתפריטי מסד הנתונים. עצור את ההשמעה ונסה שוב."
+    d30,m7,yp3*,yp4: "אין די זיכרון לתפריטי מסד הנתונים. נסה ערכת נושא קלה יותר."
+  </dest>
+  <voice>
+    *: "אין די זיכרון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH
+  desc: Bluetooth setting and menu
+  user: core
+  <source>
+    *: none
+    bluetooth,d30,m7,yp4: "Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bluetooth,d30,m7,yp4: "~Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTOCONNECT
+  desc: Bluetooth: connect to the most recent paired device at power-on
+  user: core
+  <source>
+    *: none
+    bluetooth: "Auto-Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "התחברות אוטומטית"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "התחברות אוטומטית"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCAN
+  desc: Bluetooth menu: search for devices and connect to one
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scan and Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "סרוק והתחבר"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "סרוק והתחבר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SCANNING
+  desc: Bluetooth: title while searching for devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Scanning..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "סורק..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "סורק"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_PAIRED
+  desc: Bluetooth menu: list of paired devices
+  user: core
+  <source>
+    *: none
+    bluetooth: "Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "התקנים מותאמים"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "התקנים מותאמים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT
+  desc: Bluetooth: connect to the selected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "התחבר"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "התחבר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FORGET
+  desc: Bluetooth: remove the selected paired device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Forget"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "שכח"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "שכח"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCONNECT
+  desc: Bluetooth menu: disconnect the connected device
+  user: core
+  <source>
+    *: none
+    bluetooth: "Disconnect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "התנתק"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "התנתק"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTING
+  desc: Bluetooth: splash and status while connecting
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connecting..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "מתחבר..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "מתחבר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NOT_CONNECTED
+  desc: Bluetooth menu: status line, no device connected
+  user: core
+  <source>
+    *: none
+    bluetooth: "Not Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "לא מחובר"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "לא מחובר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECTED
+  desc: Bluetooth menu: status line, followed by the device name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Connected"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "מחובר"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "מחובר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_STREAMING
+  desc: Bluetooth menu: status line, playing to the device; followed by its name
+  user: core
+  <source>
+    *: none
+    bluetooth: "Streaming"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "מזרים"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "מזרים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TURNING_ON
+  desc: Bluetooth: splash while the radio starts
+  user: core
+  <source>
+    *: none
+    bluetooth: "Turning on Bluetooth..."
+  </source>
+  <dest>
+    *: none
+    bluetooth: "מפעיל Bluetooth..."
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "מפעיל Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_UNAVAILABLE
+  desc: Bluetooth: power-on failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Bluetooth not available"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "Bluetooth לא זמין"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "Bluetooth לא זמין"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_NO_DEVICES
+  desc: Bluetooth: scan found nothing
+  user: core
+  <source>
+    *: none
+    bluetooth: "No devices found"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "לא נמצאו התקנים"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "לא נמצאו התקנים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CONNECT_FAILED
+  desc: Bluetooth: connecting to a device failed
+  user: core
+  <source>
+    *: none
+    bluetooth: "Could not connect"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "ההתחברות נכשלה"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "ההתחברות נכשלה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_AUDIO_NO_MEMORY
+  desc: the playback buffer does not fit in free memory (low-memory targets, e.g. a theme with large fonts)
+  user: core
+  <source>
+    *: "Not enough memory to play. Try a lighter theme."
+  </source>
+  <dest>
+    *: "אין די זיכרון להשמעה. נסה ערכת נושא קלה יותר."
+  </dest>
+  <voice>
+    *: "אין די זיכרון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_TAGCACHE_STOP_PLAYBACK
+  desc: database menus do not fit while playing: stop playback to free its buffer?
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Not enough memory for the database while music plays. Stop playback? A lighter theme also helps."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "אין די זיכרון למסד הנתונים בזמן השמעה. לעצור את ההשמעה? גם ערכת נושא קלה יותר תעזור."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "לעצור את ההשמעה?"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_ITEM
+  desc: main menu entry: power the player off
+  user: core
+  <source>
+    *: none
+    m7,yp3,yp3access,yp4: "Shut Down"
+  </source>
+  <dest>
+    *: none
+    m7,yp3,yp3access,yp4: "כיבוי"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3,yp3access,yp4: "כיבוי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_THEME_LOW_MEMORY
+  desc: after loading a theme: it leaves too little memory for playback or the database
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "This theme leaves little memory: playback or the database may fail. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "ערכת הנושא משאירה מעט זיכרון: ההשמעה או מסד הנתונים עלולים להיכשל. נסה ערכת נושא קלה יותר."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "מעט זיכרון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KBD_HINT
+  desc: virtual keyboard footer on five-key players: hold Select = done, hold Right = delete, hold Left = cancel
+  user: core
+  <source>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "Hold: Sel=OK R=Del L=Quit"
+  </source>
+  <dest>
+    *: none
+    m7,ts17,yp3,yp3access,yp4: "~Hold: Sel=OK R=Del L=Quit"
+  </dest>
+  <voice>
+    *: none
+    m7,yp3access,yp4: "לחיצה ארוכה על בחירה לאישור, ימינה למחיקה, שמאלה ליציאה"
+    ts17,yp3: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_BATTERY
+  desc: Bluetooth menu: the connected headset's battery level; followed by a percentage
+  user: core
+  <source>
+    *: none
+    bluetooth: "Headset battery"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "סוללת האוזניות"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: "סוללת האוזניות"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CHARGE_LIMIT
+  desc: in battery settings: charging stops at this battery level
+  user: core
+  <source>
+    *: none
+    charge_limit: "Charge Limit"
+  </source>
+  <dest>
+    *: none
+    charge_limit: "מגבלת טעינה"
+  </dest>
+  <voice>
+    *: none
+    charge_limit: "מגבלת טעינה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_TYPE_CODE
+  desc: Bluetooth: pairing a keyboard; %s is the code to type on it
+  user: core
+  <source>
+    *: none
+    bluetooth: "Type %s and Enter on the keyboard"
+  </source>
+  <dest>
+    *: none
+    bluetooth: "הקלד %s ואז Enter במקלדת"
+  </dest>
+  <voice>
+    *: none
+    bluetooth: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_REC_NO_MEMORY
+  desc: the recording buffer does not fit in free memory (yp3, ts17, ts28: a theme or Bluetooth holds too much)
+  user: core
+  <source>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "Not enough memory to record. Try a lighter theme."
+  </source>
+  <dest>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "אין די זיכרון להקלטה. נסה ערכת נושא קלה יותר."
+  </dest>
+  <voice>
+    *: none
+    d30,m7,ts17,ts28,yp3*,yp4: "אין די זיכרון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITIONS
+  desc: in display settings: how one screen changes to the next
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Screen Transitions"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "מעברי מסך"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "מעברי מסך"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_SLIDE
+  desc: screen transitions: the new screen slides over
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Slide"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "החלקה"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "החלקה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_CUBE
+  desc: screen transitions: the screens turn as a cube's faces
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Cube"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "קובייה"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "קובייה"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_UI_TRANSITION_TILES
+  desc: screen transitions: tiles flip over from the touch
+  user: core
+  <source>
+    *: none
+    ui_transitions: "Tiles"
+  </source>
+  <dest>
+    *: none
+    ui_transitions: "אריחים"
+  </dest>
+  <voice>
+    *: none
+    ui_transitions: "אריחים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_DATABASE_FULL
+  desc: after a database build that had no RAM for every track: tracks kept, tracks found
+  user: core
+  <source>
+    *: none
+    d30,m7,yp3*,yp4: "Database full: %d of %d tracks"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp3*,yp4: "מסד הנתונים מלא: %d מתוך %d שירים"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp3*,yp4: "מסד הנתונים מלא"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_LYRICS
+  desc: in the context menu of Now Playing: opens the Lyrics app with the song's words
+  user: core
+  <source>
+    *: none
+    modern_plugins: "Lyrics"
+  </source>
+  <dest>
+    *: none
+    modern_plugins: "מילות השיר"
+  </dest>
+  <voice>
+    *: none
+    modern_plugins: "מילות השיר"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_PLAYBACK_DIAG
+  desc: in playback settings: log of formats, errors and stutters for bug reports
+  user: core
+  <source>
+    *: none
+    playback_diag: "Diagnostic Log"
+  </source>
+  <dest>
+    *: none
+    playback_diag: "יומן אבחון"
+  </dest>
+  <voice>
+    *: none
+    playback_diag: "יומן אבחון"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_LAYOUT
+  desc: in the system menu: the on-screen keyboard's layout
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Keyboard Layout"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "פריסת מקלדת"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "פריסת מקלדת"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_CLASSIC
+  desc: keyboard layout setting: the classic on-screen keyboard (a grid of characters)
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "Classic Grid"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "רשת קלאסית"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "רשת קלאסית"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_KEYBOARD_FILE
+  desc: keyboard layout setting: the layout of the .kbd file last opened
+  user: core
+  <source>
+    *: none
+    modern_keyboard: "From File"
+  </source>
+  <dest>
+    *: none
+    modern_keyboard: "מקובץ"
+  </dest>
+  <voice>
+    *: none
+    modern_keyboard: "מקובץ"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_CODECS_MISSING
+  desc: playback refused: neither the flash nor the card has this build's codec for the file
+  user: core
+  <source>
+    *: none
+    d30,m7,yp4: "Codecs missing: install Rockbox again"
+  </source>
+  <dest>
+    *: none
+    d30,m7,yp4: "חסרים מקודדים: יש להתקין שוב את Rockbox"
+  </dest>
+  <voice>
+    *: none
+    d30,m7,yp4: "חסרים מקודדים יש להתקין שוב את Rockbox"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_HOLD_MIDDLE_FOR_MENU
+  desc: the image viewer opened for the first time on a touchscreen
+  user: core
+  <source>
+    *: none
+    yp3t28m: "Hold the middle for the menu"
+  </source>
+  <dest>
+    *: none
+    yp3t28m: "לחיצה ארוכה באמצע פותחת את התפריט"
+  </dest>
+  <voice>
+    *: none
+    yp3t28m: "לחיצה ארוכה באמצע פותחת את התפריט"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SONG_NOT_OPENED
+  desc: a song isn't played, as too many files are open at the moment; it may play later
+  user: core
+  <source>
+    *: none
+    load_messages: "Can't open this song right now"
+  </source>
+  <dest>
+    *: none
+    load_messages: "אי אפשר לפתוח את השיר הזה כרגע"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "אי אפשר לפתוח את השיר הזה כרגע"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_OGG_PAGES_TOO_LARGE
+  desc: an Ogg Vorbis or Opus song can't be played: its pages (blocks of the file) need too much memory
+  user: core
+  <source>
+    *: none
+    load_messages: "Ogg pages too large"
+  </source>
+  <dest>
+    *: none
+    load_messages: "דפי Ogg גדולים מדי"
+  </dest>
+  <voice>
+    *: none
+    load_messages: "דפי Ogg גדולים מדי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_QUIT_FOR_USB
+  desc: the USB cable was plugged in, but the open plugin needs all the memory: it has to be left first
+  user: core
+  <source>
+    *: none
+    usb_after_plugin: "Quit this to connect USB"
+  </source>
+  <dest>
+    *: none
+    usb_after_plugin: "יש לצאת מכאן כדי לחבר USB"
+  </dest>
+  <voice>
+    *: none
+    usb_after_plugin: "יש לצאת מכאן כדי לחבר USB"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE
+  desc: Bluetooth menu: let devices that search find the player for a while
+  user: core
+  <source>
+    *: none
+    bt_files: "Make Discoverable"
+  </source>
+  <dest>
+    *: none
+    bt_files: "הפוך לגלוי"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "הפוך לגלוי"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_DISCOVERABLE_FOR
+  desc: Bluetooth: the player is discoverable; %d is the time in minutes
+  user: core
+  <source>
+    *: none
+    bt_files: "Discoverable for %d minutes"
+  </source>
+  <dest>
+    *: none
+    bt_files: "גלוי למשך %d דקות"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_ACCEPT
+  desc: Bluetooth: a file is offered; %s is its name
+  user: core
+  <source>
+    *: none
+    bt_files: "Accept %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "לקבל את %s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_FROM
+  desc: Bluetooth: a file is offered; %s is the device sending it
+  user: core
+  <source>
+    *: none
+    bt_files: "from %s?"
+  </source>
+  <dest>
+    *: none
+    bt_files: "מאת %s?"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_RATE
+  desc: Bluetooth: a file arriving or sent; %s is the rate (e.g. 60 KiB), then minutes and seconds left
+  user: core
+  <source>
+    *: none
+    bt_files,bt_send: "%s/s, %d:%02d left"
+  </source>
+  <dest>
+    *: none
+    bt_files,bt_send: "%s/ש', נותרו %d:%02d"
+  </dest>
+  <voice>
+    *: none
+    bt_files,bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_SAVED
+  desc: Bluetooth: a file arrived; %s is where it was saved
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved to %s"
+  </source>
+  <dest>
+    *: none
+    bt_files: "נשמר ב-%s"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_UNCHECKED
+  desc: Bluetooth: a file arrived from a sender that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_files: "Saved, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_files: "נשמר, אך לא נבדק לשגיאות"
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTO_ACCEPT
+  desc: Bluetooth setting: take files from paired devices without asking
+  user: core
+  <source>
+    *: none
+    bt_files: "Auto-Accept Files from Paired Devices"
+  </source>
+  <dest>
+    *: none
+    bt_files: "קבל תמיד קבצים מהתקנים מותאמים"
+  </dest>
+  <voice>
+    *: none
+    bt_files: "קבל תמיד קבצים מהתקנים מותאמים"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_FILE_STOPS
+  desc: Bluetooth file transfer: in the question whether to accept a file, while a song plays
+  user: core
+  <source>
+    *: none
+    bt_files: "Playback will stop."
+  </source>
+  <dest>
+    *: none
+    bt_files: "הניגון ייפסק."
+  </dest>
+  <voice>
+    *: none
+    bt_files: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND
+  desc: Bluetooth: file browser context menu, send the file or folder to a device
+  user: core
+  <source>
+    *: none
+    bt_send: "Send via Bluetooth"
+  </source>
+  <dest>
+    *: none
+    bt_send: "שלח ב-Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "שלח ב-Bluetooth"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_TO
+  desc: Bluetooth: title of the list of devices to send files to
+  user: core
+  <source>
+    *: none
+    bt_send: "Send to"
+  </source>
+  <dest>
+    *: none
+    bt_send: "שלח אל"
+  </dest>
+  <voice>
+    *: none
+    bt_send: "שלח אל"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_WAITING
+  desc: Bluetooth: a file is sent, the receiver has not taken it yet; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Waiting for %s to accept"
+  </source>
+  <dest>
+    *: none
+    bt_send: "ממתין לאישור של %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DONE
+  desc: Bluetooth: the file was sent; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "נשלח אל %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_UNCHECKED
+  desc: Bluetooth: files were sent to a device that does not use checksums
+  user: core
+  <source>
+    *: none
+    bt_send: "Sent, but not checked for errors"
+  </source>
+  <dest>
+    *: none
+    bt_send: "נשלח, אך לא נבדק לשגיאות"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_FILES_DONE
+  desc: Bluetooth: files were sent; %d is how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%d קבצים נשלחו אל %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_SOME_DONE
+  desc: Bluetooth: files were sent, others refused; %d are how many, of how many, %s the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%d of %d files sent to %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%d מתוך %d קבצים נשלחו אל %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_DECLINED
+  desc: Bluetooth: the receiving device refused the file; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "Declined by %s"
+  </source>
+  <dest>
+    *: none
+    bt_send: "נדחה על ידי %s"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_LOST
+  desc: Bluetooth: the connection to the receiving device was lost
+  user: core
+  <source>
+    *: none
+    bt_send: "Connection lost"
+  </source>
+  <dest>
+    *: none
+    bt_send: "החיבור אבד"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_SERVICE
+  desc: Bluetooth: the device does not take files; %s is the device
+  user: core
+  <source>
+    *: none
+    bt_send: "%s does not take files"
+  </source>
+  <dest>
+    *: none
+    bt_send: "%s לא מקבל קבצים"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_NO_MEMORY
+  desc: Bluetooth: too little memory to send a file
+  user: core
+  <source>
+    *: none
+    bt_send: "Not enough memory"
+  </source>
+  <dest>
+    *: none
+    bt_send: "אין מספיק זיכרון"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_EMPTY
+  desc: Bluetooth: the folder to send has no files
+  user: core
+  <source>
+    *: none
+    bt_send: "No files to send"
+  </source>
+  <dest>
+    *: none
+    bt_send: "אין קבצים לשליחה"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_SEND_BUSY
+  desc: Bluetooth: files are being sent or received already
+  user: core
+  <source>
+    *: none
+    bt_send: "Bluetooth is busy"
+  </source>
+  <dest>
+    *: none
+    bt_send: "Bluetooth עסוק"
+  </dest>
+  <voice>
+    *: none
+    bt_send: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_SHUTDOWN_UNPLUG
+  desc: Shut Down was chosen with a charger or the USB cable in: the player can't switch off then
+  user: core
+  <source>
+    *: none
+    shutdown_unplug: "Unplug the cable to shut down"
+  </source>
+  <dest>
+    *: none
+    shutdown_unplug: "נתקו את הכבל כדי לכבות"
+  </dest>
+  <voice>
+    *: none
+    shutdown_unplug: "נתקו את הכבל כדי לכבות"
   </voice>
 </phrase>

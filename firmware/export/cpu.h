@@ -68,6 +68,8 @@
 #include "lark.h"
 #elif CONFIG_CPU == X86_64_UEFI
 #include "x86_64-uefi.h"
+#elif CONFIG_CPU == BDJ_VM
+#include "bdj.h"
 #endif
 
 #if (CONFIG_PLATFORM & PLATFORM_NATIVE) && (defined(CPU_ARM) || defined(CPU_MIPS))

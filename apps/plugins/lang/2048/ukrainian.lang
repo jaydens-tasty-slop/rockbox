@@ -1,0 +1,233 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Ukrainian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: P2048_SCORE
+  desc: label beside or over the number of points. Very short.
+  user: core
+  <source>
+    *: "Score"
+  </source>
+  <dest>
+    *: "Рахунок"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_BEST
+  desc: label beside the best score so far. Very short.
+  user: core
+  <source>
+    *: "Best"
+  </source>
+  <dest>
+    *: "Рекорд"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NO_MORE_MOVES
+  desc: why the game has ended. One line in a card.
+  user: core
+  <source>
+    *: "No more moves"
+  </source>
+  <dest>
+    *: "Ходів більше немає"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NEW_RECORD
+  desc: after a game: the most points so far. One line in a card.
+  user: core
+  <source>
+    *: "A new high score!"
+  </source>
+  <dest>
+    *: "Новий рекорд!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_GAME_OVER
+  desc: the game has ended. One line in a card.
+  user: core
+  <source>
+    *: "Game over"
+  </source>
+  <dest>
+    *: "Гру закінчено"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Нова гра"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_YOU_WIN
+  desc: message: a tile with 2048 is there, and the game goes on
+  user: core
+  <source>
+    *: "You win! Go on if you like"
+  </source>
+  <dest>
+    *: "Перемога! Можна грати далі"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_HIGH_SCORES
+  desc: entry of the menu, and title of the list
+  user: core
+  <source>
+    *: "High scores"
+  </source>
+  <dest>
+    *: "Рекорди"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NO_SCORES
+  desc: instead of the list of high scores while it is empty. One line.
+  user: core
+  <source>
+    *: "No scores yet"
+  </source>
+  <dest>
+    *: "Рекордів ще немає"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_PLAY_A_GAME
+  desc: below "No scores yet": what to do about it
+  user: core
+  <source>
+    *: "Play a game"
+  </source>
+  <dest>
+    *: "Зіграйте в гру"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_TILE
+  desc: in the list of high scores, at the end of a row: the largest tile of that game. Short.
+  user: core
+  <source>
+    *: "Tile %d"
+  </source>
+  <dest>
+    *: "Плитка %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_RESUME_GAME
+  desc: entry of the menu: go on with the game that was kept
+  user: core
+  <source>
+    *: "Resume game"
+  </source>
+  <dest>
+    *: "Продовжити гру"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_START_NEW_GAME
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Start new game"
+  </source>
+  <dest>
+    *: "Почати нову гру"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_GIVE_UP
+  desc: question before a new game, or before leaving without saving
+  user: core
+  <source>
+    *: "Give up the current game?"
+  </source>
+  <dest>
+    *: "Перервати поточну гру?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters.
+  user: core
+  <source>
+    *: "Swipe on the board to slide all the tiles that way. Two tiles with the same number become one when they meet.|Join them until you have a 2048.|A game is kept when you leave."
+  </source>
+  <dest>
+    *: "Проведіть пальцем по полю, щоб зсунути всі плитки в той бік. Дві плитки з однаковим числом під час зустрічі стають однією.|З'єднуйте їх, поки не отримаєте 2048.|Під час виходу гра зберігається."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "2048 for Rockbox. Copyright 2014 Franklin Wei. After the game by Gabriele Cirulli.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "2048 для Rockbox. Copyright 2014 Franklin Wei. За грою Gabriele Cirulli.|Вільна програма: GNU GPL версії 2 або новішої."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

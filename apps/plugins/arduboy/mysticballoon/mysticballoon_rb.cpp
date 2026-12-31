@@ -17,9 +17,11 @@ static const char *const help[] = {
     "Guide the wizard Pip through 39 levels: find the key, collect the "
     "coins and reach the exit. Your balloons are your health.", "",
     "Left/Right: walk. Up/Down: look around.", "",
-    "Select: jump (B). Hold it in the air to float on the balloon.", "",
-    "Select + Down: suck in the wind (A, hold). Confirms in menus too.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: jump (B). ", "B: jump. ")
+    "Hold it in the air to float on the balloon.", "",
+    AB_HELP("Select + Down: suck in the wind (A, hold). ", "A: suck in the wind (hold). ")
+    "Confirms in menus too.", "",
+    AB_HELP_MENU,
     NULL
 };
 

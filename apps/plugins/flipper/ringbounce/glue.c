@@ -7,8 +7,9 @@ static const char *const help[] = {
     "Roll the ball, jump, collect every ring to open the exit.",
     "Avoid thorns and spikers.",
     "",
-    "LEFT / RIGHT roll, UP or SELECT jump. SELECT starts and confirms.",
-    "Hold SELECT+UP for half a second to open this menu (Quit is here).",
+    FLIPPER_HELP("LEFT / RIGHT roll, UP or SELECT jump. SELECT starts and confirms.",
+                 "LEFT / RIGHT roll, UP or A jump. A starts and confirms."),
+    FLIPPER_HELP_MENU,
     NULL,
 };
 
@@ -17,7 +18,6 @@ static const char *const credits[] = {
     "Copyright (c) 2026 Tom Varghese",
     "github.com/tomxposed/flipper-bounce",
     "License: MIT.",
-    "Full text: rocks/games/ringbounce/LICENSE.txt on the card.",
     NULL,
 };
 

@@ -14,10 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Collect creatures (pawns), build a team and win chess-like battles.", "",
     "Directions: move and choose.", "",
-    "Select: B (back / cancel).", "",
-    "Select + Down: A (confirm / act).", "",
+    AB_HELP("Select: B (back / cancel).", "B: back / cancel."), "",
+    AB_HELP("Select + Down: A (confirm / act).", "A: confirm / act."), "",
     "Progress is saved by the game.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

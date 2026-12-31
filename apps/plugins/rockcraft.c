@@ -3,9 +3,6 @@
  * Based on commit b515543c69a72ab995a31461a96dc93e6039261b (MIT).
  * Rockbox adaptation, 2026. This source is distributed under the MIT license.
  *
- * INSTALL: Copy this one file to apps/plugins/rockcraft.c. Add rockcraft.c
- * to apps/plugins/SOURCES inside an LCD_WIDTH >= 96 && LCD_HEIGHT
- * >= 64 guard. Build with your target's normal Rockbox toolchain.
  * No external artwork, heap, audio buffer, threads, floats or FPU required.
  *
  * Bitmap LCDs >=96x64: scales 16x15-pixel isometric blocks with the display.
@@ -21,13 +18,18 @@
  * Rockbox still needs its own framebuffer: 40,960 bytes at 128x160 RGB565,
  * 5,120 bytes at 2 bpp, or 2,560 bytes at 1 bpp, plus any driver buffers.
  * Shadows are traced only for visible triangles. Repaint only after input;
- * this favors low RAM over upstream's cached scrolling speed.
+ * this favors low RAM over upstream's cached scrolling speed. With touch,
+ * scrolling moves the framebuffer and traces the edges that come into view.
  *
  * OPTIONS (before includes, or compiler -D):
  *   ROCKCRAFT_COLOR=1 (default on HAVE_LCD_COLOR): native color.
  *   ROCKCRAFT_COLOR=0: grayscale/dither; works on mono/gray/color LCDs.
  *   ROCKCRAFT_SHADOWS=0: omit cast shadows for slower CPUs (default 1).
  * Color cannot remove a framebuffer allocated by the Rockbox LCD driver.
+ *
+ * TOUCH: tap a block to aim, tap again (or the lit control) to place or
+ *   remove; drag from the cursor for a row, drag elsewhere to move the view.
+ *   Screens and menus are the plugin UI library's (lib/ui).
  *
  * CONTROLS (only D-pad and center; long-center remains reserved):
  *   Directions: move along X/Z. Up=+X, down=-X, left=+Z, right=-Z.
@@ -47,12 +49,10 @@
  *     the grid cancels (also reachable by pressing up from its first row).
  *   Long center/repeat and its release have NO game action in any screen.
  * Camera follows the cursor. All gestures work without button combinations.
- * Standard targets use pluginlib_actions, including wheels/remotes and 3x3
- * touchscreen buttons. Wheel detents move/scroll, never count as double taps.
+ * Standard targets use pluginlib_actions, including wheels/remotes. Wheel
+ * detents move/scroll, never count as double taps.
  * YP3_PAD has an explicit five-button context; PORT_CENTER_BUTTON overrides
  * its center mask if needed. Long-center remains unbound in the game.
- * ROCKCRAFT_RAW_INPUT optionally bypasses pluginlib on custom boards; then
- * ROCKCRAFT_UP/DOWN/LEFT/RIGHT/CENTER override the five raw BUTTON_* masks.
  * Device-reserved actions stay with the Rockbox driver/default_event_handler.
  *
  * SAVES: five slots, rockcraft-a.bin ... rockcraft-e.bin in
@@ -60,8 +60,6 @@
  * Saves use a temporary file and rename; failed writes leave the old save.
  * Explicit Save / Save and quit. USB exits without saving; save first.
  * TI AppVar worlds are not directly compatible. No undo buffer is allocated.
- * Trial port: compile with your real target to obtain its exact .rock RAM
- * size and validate input/LCD speed. Native simulator size is only a guide.
  */
 
 /*
@@ -89,11 +87,21 @@ SOFTWARE.
 */
 
 #include "plugin.h"
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define ROCKCRAFT_TOUCH
+#include "lib/display_text.h"
+#include "lang.h"
+#include "lib/ui/ui.h"
+#include "lib/xlcd.h"
+#include "plugintexts/rockcraft.h"
+#include "plugintexts/rockcraft_english.h"
+#else
 #include "lib/helper.h"
 #include "lib/playback_control.h"
 #include "lib/pluginlib_actions.h"
 #if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
+#endif
 #endif
 
 #ifndef ROCKCRAFT_COLOR
@@ -129,37 +137,10 @@ enum { AIR, WATER, STONE, GRASS, DIRT, COBBLE, PLANKS, BRICKS, SLABS,
 static uint8_t world_bits[WORLD_BYTES];
 static struct { int x, y, z; uint8_t material; bool height; } player;
 static uint32_t rng = 1;
-static bool usb, dirty;
+static bool usb, dirty, ready;
 static int slot;
 
-#ifdef ROCKCRAFT_RAW_INPUT
-/* Override these five raw button masks for a new target. No extra keys,
- * button combinations or game bindings for long-center are required. */
-#ifndef ROCKCRAFT_UP
-#define ROCKCRAFT_UP BUTTON_UP
-#endif
-#ifndef ROCKCRAFT_DOWN
-#define ROCKCRAFT_DOWN BUTTON_DOWN
-#endif
-#ifndef ROCKCRAFT_LEFT
-#define ROCKCRAFT_LEFT BUTTON_LEFT
-#endif
-#ifndef ROCKCRAFT_RIGHT
-#define ROCKCRAFT_RIGHT BUTTON_RIGHT
-#endif
-#ifndef ROCKCRAFT_CENTER
-#if defined(BUTTON_SELECT)
-#define ROCKCRAFT_CENTER BUTTON_SELECT
-#elif defined(BUTTON_PLAY)
-#define ROCKCRAFT_CENTER BUTTON_PLAY
-#elif defined(BUTTON_OK)
-#define ROCKCRAFT_CENTER BUTTON_OK
-#else
-#error "Define ROCKCRAFT_CENTER to your center button mask"
-#endif
-#endif
-#define CONTROL_MASK (ROCKCRAFT_UP|ROCKCRAFT_DOWN|ROCKCRAFT_LEFT|ROCKCRAFT_RIGHT|ROCKCRAFT_CENTER)
-#endif
+#ifndef ROCKCRAFT_TOUCH
 enum { INPUT_NONE, INPUT_UP, INPUT_DOWN, INPUT_LEFT, INPUT_RIGHT, INPUT_TAP,
        INPUT_DOUBLE_UP, INPUT_DOUBLE_DOWN, INPUT_DOUBLE_LEFT, INPUT_DOUBLE_RIGHT,
        INPUT_BACK, INPUT_MENU,
@@ -167,52 +148,6 @@ enum { INPUT_NONE, INPUT_UP, INPUT_DOWN, INPUT_LEFT, INPUT_RIGHT, INPUT_TAP,
 static struct { unsigned held, suppress; long since; bool used; } input;
 static struct { long when; uint8_t direction, phase, x,y,z; } gesture;
 
-#ifdef ROCKCRAFT_RAW_INPUT
-static int direction(unsigned buttons)
-{
-    return buttons & ROCKCRAFT_UP ? INPUT_UP :
-           buttons & ROCKCRAFT_DOWN ? INPUT_DOWN :
-           buttons & ROCKCRAFT_LEFT ? INPUT_LEFT :
-           buttons & ROCKCRAFT_RIGHT ? INPUT_RIGHT : INPUT_NONE;
-}
-
-static int read_input(void)
-{
-    int b=rb->button_get_w_tmo(HZ/30 > 0 ? HZ/30 : 1);
-    if (b==BUTTON_NONE) return INPUT_NONE;
-    if (rb->default_event_handler(b)==SYS_USB_CONNECTED) {
-        usb=true; return INPUT_NONE;
-    }
-    unsigned buttons=b & CONTROL_MASK;
-    if (!buttons) return INPUT_NONE;
-    if (b & BUTTON_REL) {
-        bool center=(input.held & ROCKCRAFT_CENTER) && (buttons & ROCKCRAFT_CENTER);
-        input.held &= ~buttons;
-        if (buttons & input.suppress) { input.suppress &= ~buttons; return INPUT_NONE; }
-        if (!center) {
-            int dir=direction(buttons);
-            return dir ? dir|INPUT_RELEASE : INPUT_NONE;
-        }
-        if (input.used) return INPUT_NONE;
-        return ((unsigned long)*rb->current_tick-(unsigned long)input.since) >= (unsigned)(HZ*3/5)
-            ? INPUT_NONE : INPUT_TAP;
-    }
-    bool pressed_center=(buttons & ROCKCRAFT_CENTER) && !(input.held & ROCKCRAFT_CENTER);
-    input.held=buttons;
-    if (buttons & input.suppress) return INPUT_NONE;
-    if (pressed_center) { input.since=*rb->current_tick; input.used=false; }
-    int dir=direction(buttons);
-    if (buttons & ROCKCRAFT_CENTER) {
-        /* Repeat/long-center belongs to the device, including its release.
-         * Also suppress accidental clicks from unsupported button combos. */
-        if (dir || (b & BUTTON_REPEAT)) input.used=true;
-        return INPUT_NONE;
-    }
-    if (dir) return dir | ((b & BUTTON_REPEAT) ? INPUT_REPEAT : 0);
-    return INPUT_NONE;
-}
-
-#else
 /* YP3: only four directions and center. Long-center is device-reserved.
  * Override PORT_CENTER_BUTTON if the board header uses a different name. */
 #if defined(YP3_PAD) && CONFIG_KEYPAD == YP3_PAD
@@ -252,7 +187,7 @@ static const struct button_mapping yp3_context[]={
 #define PORT_MAIN_CONTEXT pla_main_ctx
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* Game controller: A taps, B cancels (block picker), Options opens the menu */
 static const struct button_mapping pad_context[]={
     {PLA_SELECT,BUTTON_PAD_A,BUTTON_NONE},
@@ -265,7 +200,7 @@ static const struct button_mapping pad_context[]={
 };
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 static const struct button_mapping *contexts[]={pad_context, PORT_MAIN_CONTEXT,
 #else
 static const struct button_mapping *contexts[]={PORT_MAIN_CONTEXT,
@@ -312,7 +247,6 @@ static int read_input(void)
     if (!repeat) input.suppress=0;
     return d | (repeat ? INPUT_REPEAT : 0);
 }
-#endif
 
 /* Menus retain ordinary D-pad navigation. Gestures apply only to the world. */
 static int action(void)
@@ -358,9 +292,6 @@ static int game_action(void)
             gesture.phase=0; return dir;
         }
         if (gesture.phase==2 && gesture.direction==dir && elapsed<=ROCKCRAFT_DOUBLE_TICKS) {
-            #ifdef ROCKCRAFT_RAW_INPUT
-            static const unsigned masks[]={ROCKCRAFT_UP,ROCKCRAFT_DOWN,ROCKCRAFT_LEFT,ROCKCRAFT_RIGHT};
-#endif
             player.x=gesture.x; player.y=gesture.y; player.z=gesture.z;
             /* Vertical shortcuts latch until release: hold the second tap
              * to climb rapidly. Menu/picker shortcuts swallow their held
@@ -368,20 +299,12 @@ static int game_action(void)
             if (dir<=INPUT_DOWN) gesture.phase=3;
             else {
                 gesture.phase=0;
-#ifdef ROCKCRAFT_RAW_INPUT
-                input.suppress=masks[dir-INPUT_UP];
-#else
                 input.suppress=dir;
-#endif
             }
             return INPUT_DOUBLE_UP+dir-INPUT_UP;
         }
         gesture.direction=dir;
-#ifdef ROCKCRAFT_RAW_INPUT
-        gesture.phase=1;
-#else
         gesture.phase=2; /* PLA directions have press/repeat but no release. */
-#endif
         gesture.when=*rb->current_tick;
         gesture.x=player.x; gesture.y=player.y; gesture.z=player.z;
         return dir;
@@ -389,6 +312,7 @@ static int game_action(void)
     if (a==INPUT_TAP || a==INPUT_BACK || a==INPUT_MENU) gesture.phase=0;
     return a;
 }
+#endif /* !ROCKCRAFT_TOUCH */
 
 static const uint8_t block_tex[23 * 6][24] = {
     {0x85, 0x50, 0x8, 0x85, 0x51, 0x18, 0x87, 0x51, 0x18, 0x85, 0x70, 0x14, 0x86, 0x51, 0x18, 0x47, 0x51, 0x14, 0x82, 0x20, 0x18, 0x42, 0x51, 0x14},
@@ -813,6 +737,19 @@ static int row_width(int r)
 
 static int row_offset(int r) { return row_width(r)/2-r-1; }
 
+/* A triangle's vertical side, across from the world's origin at x */
+static int triangle_x(int x, int row, int index, bool *right)
+{
+    *right=((index-row_offset(row))&1)!=0;
+    return x-row_width(row)*4+8+index*8-(*right ? 8 : 0);
+}
+
+/* ... and its width on one of its 7 lines */
+static int triangle_width(int line)
+{
+    return line<4 ? 2*(line+1) : 2*(7-line);
+}
+
 struct hit { int x,y,z,depth; unsigned block, face; };
 
 /* Upstream's isometric inverse, with bounded, signed arithmetic. Trace only
@@ -824,6 +761,11 @@ static bool trace(int row, int idx, int start, int stop, bool light,
                   unsigned skip, struct hit *h)
 {
     int b = idx-row_offset(row), p = (b & 1) ? 4 : 2;
+    /* Only the depths where the line is inside the volume: x, z >= 0 and
+     * 0 <= y < 16 */
+    int enters=MAX(2*row-3*b,3*b-p-4*row);
+    start=MAX(start,MAX(row-32,15+((enters+1)>>1)));
+    stop=MIN(stop,row+15);
     for (int d=start; d<=stop; ++d) {
         int c = d-15;
         int nx = -2*row+3*b+2*c, ny = 2*row-2*c;
@@ -894,6 +836,28 @@ static void rgb(unsigned index, unsigned *r, unsigned *g, unsigned *b)
     *r=((v>>10)&31)*255/31; *g=((v>>5)&31)*255/31; *b=(v&31)*255/31;
 }
 
+#ifdef ROCKCRAFT_TOUCH
+/* Screen pixels to one of the artwork's; a block is 16 of those wide */
+#define SMALL_BLOCKS 2
+#define LARGE_BLOCKS 3          /* a finger's size: 48 px */
+
+/* Where the artwork's pixel 0,0 is on the screen, and the scale */
+static struct { int x, y, scale; } canvas;
+
+static void span(int x, int y, const uint8_t *pixels, int n)
+{
+    fb_data line[8*LARGE_BLOCKS], *out=line;
+
+    for (int i=0; i<n; ++i) {
+        unsigned r,g,b;
+        rgb(pixels[i],&r,&g,&b);
+        for (int j=0; j<canvas.scale; ++j) *out++=FB_RGBPACK(r,g,b);
+    }
+    /* no stride: the same line all the way down */
+    ui_image((struct rect){canvas.x+x*canvas.scale,canvas.y+y*canvas.scale,
+                           n*canvas.scale,canvas.scale},line,0);
+}
+#else
 /* Draw directly into Rockbox's existing framebuffer. At most 8 pixels of
  * native output are on the stack, irrespective of screen dimensions. */
 static void span(int x, int y, const uint8_t *pixels, int n)
@@ -934,6 +898,7 @@ x=x*ROCKCRAFT_SCALE+(LCD_WIDTH-RB_WIDTH*ROCKCRAFT_SCALE)/2;
     for (int j=0;j<ROCKCRAFT_SCALE;++j) rb->lcd_mono_bitmap(out,x,y+j,n,1);
 #endif
 }
+#endif /* ROCKCRAFT_TOUCH */
 
 static void triangle(int x, int y, bool right, unsigned block, unsigned face,
                      unsigned shadow, unsigned water)
@@ -941,7 +906,7 @@ static void triangle(int x, int y, bool right, unsigned block, unsigned face,
     unsigned tri=face*2+right, k=0;
     uint32_t sm=shadow_bits[shadow][tri], wm=water_bits[water][tri];
     for (int r=0; r<7; ++r) {
-        int w=r<4 ? 2*(r+1) : 2*(7-r);
+        int w=triangle_width(r);
         uint8_t line[8];
         for (int i=0; i<w; ++i,++k)
             line[i]=(block>=STONE ? texel(block,tri,k) : 0) |
@@ -950,6 +915,57 @@ static void triangle(int x, int y, bool right, unsigned block, unsigned face,
     }
 }
 
+#ifndef ROCKCRAFT_TOUCH
+static const char *const material_names[25]={
+    "Air", "Water", "Stone", "Grass", "Dirt", "Cobblestone", "Planks",
+    "Bricks", "Slabs", "Wood", "Leaves", "Sand", "Bookshelf", "TNT",
+    "Crafting table", "Furnace", "Jukebox", "Sponge", "Gravel", "Moss stone",
+    "Coal ore", "Iron ore", "Bedrock", "Iron", "Gold"
+};
+#endif
+
+/* What to draw: the world's origin and the edges of the part that is needed,
+ * in the artwork's pixels */
+struct world_view { int x, y, left, top, right, bottom; };
+
+static void draw_world(const struct world_view *view)
+{
+    for (int row=0; row<ROW_COUNT; ++row) {
+        int sy=view->y+8-row*4;
+        if (sy+7<=view->top || sy>=view->bottom) continue;
+        int width=row_width(row);
+        for (int i=0; i<width; ++i) {
+            bool right;
+            int sx=triangle_x(view->x,row,i,&right);
+            if (sx+(right ? 8 : 0)<=view->left ||
+                sx-(right ? 0 : 8)>=view->right) continue;
+            struct hit h, solid;
+            unsigned water=0, shadow=0, block=AIR, face=0;
+            if (trace(row,i,0,MAX_DEPTH,false,AIR,&h)) {
+                if (h.block == WATER) {
+                    water=water_at(&h,row,right);
+                    if (trace(row,i,h.depth+1,MAX_DEPTH,false,WATER,&solid)) h=solid;
+                }
+                if (h.block >= STONE) {
+                    block=h.block; face=h.face; shadow=shadow_at(&h);
+                }
+            }
+            triangle(sx,sy,right,block,face,shadow,water);
+        }
+        rb->yield();
+    }
+}
+
+/* One block on its own, 16 x 16 */
+static void draw_block(int x, int y, unsigned block)
+{
+    unsigned w=block==WATER ? 2 : 0;
+    triangle(x+8,y,false,block,2,0,w); triangle(x+8,y,true,block,2,0,w);
+    triangle(x+8,y+8,false,block,0,0,w); triangle(x,y+4,true,block,0,0,w);
+    triangle(x+16,y+4,false,block,1,0,w); triangle(x+8,y+8,true,block,1,0,w);
+}
+
+#ifndef ROCKCRAFT_TOUCH
 static void ui_colors(void)
 {
 #if LCD_DEPTH > 1
@@ -958,13 +974,6 @@ static void ui_colors(void)
 #endif
     rb->lcd_set_drawmode(DRMODE_SOLID);
 }
-
-static const char *const material_names[25]={
-    "Air", "Water", "Stone", "Grass", "Dirt", "Cobblestone", "Planks",
-    "Bricks", "Slabs", "Wood", "Leaves", "Sand", "Bookshelf", "TNT",
-    "Crafting table", "Furnace", "Jukebox", "Sponge", "Gravel", "Moss stone",
-    "Coal ore", "Iron ore", "Bedrock", "Iron", "Gold"
-};
 
 static void hud(void)
 {
@@ -981,37 +990,18 @@ static void hud(void)
 
 static void render(void)
 {
-    int cx=RB_WIDTH/2-8*player.x+8*player.z;
-    int cy=VIEW_HEIGHT/2-8+4*player.x+4*player.z+8*player.y;
+    struct world_view view={
+        .x=RB_WIDTH/2-8*player.x+8*player.z,
+        .y=VIEW_HEIGHT/2-8+4*player.x+4*player.z+8*player.y,
+        .right=RB_WIDTH, .bottom=VIEW_HEIGHT
+    };
     ui_colors();
 #if ROCKCRAFT_COLOR
     unsigned r,g,b; rgb(0,&r,&g,&b);
     rb->lcd_set_background(LCD_RGBPACK(r,g,b));
 #endif
     rb->lcd_clear_display();
-    for (int row=0; row<ROW_COUNT; ++row) {
-        int sy=cy+8-row*4;
-        if (sy+7<=0 || sy>=VIEW_HEIGHT) continue;
-        int width=row_width(row), off=row_offset(row);
-        for (int i=0; i<width; ++i) {
-            bool right=((i-off)&1)!=0;
-            int sx=cx-width*4+8+i*8-(right ? 8 : 0);
-            if (sx+(right ? 8 : 0)<=0 || sx-(right ? 0 : 8)>=RB_WIDTH) continue;
-            struct hit h, solid;
-            unsigned water=0, shadow=0, block=AIR, face=0;
-            if (trace(row,i,0,MAX_DEPTH,false,AIR,&h)) {
-                if (h.block == WATER) {
-                    water=water_at(&h,row,right);
-                    if (trace(row,i,h.depth+1,MAX_DEPTH,false,WATER,&solid)) h=solid;
-                }
-                if (h.block >= STONE) {
-                    block=h.block; face=h.face; shadow=shadow_at(&h);
-                }
-            }
-            triangle(sx,sy,right,block,face,shadow,water);
-        }
-        rb->yield();
-    }
+    draw_world(&view);
     /* Always-visible cursor: dark outline and white wireframe. It identifies
      * the exact editable voxel even when that voxel is hidden by a wall. */
     int x=RB_WIDTH/2, y=VIEW_HEIGHT/2-8;
@@ -1045,10 +1035,7 @@ static void picker(void)
         for (int i=first; i<24 && i<first+page_size; ++i) {
             int x=2+((i-first)%cols)*20;
             int y=(16+ROCKCRAFT_SCALE-1)/ROCKCRAFT_SCALE+((i-first)/cols)*22;
-            unsigned block=i+1, w=block==WATER ? 2 : 0;
-            triangle(x+8,y,false,block,2,0,w); triangle(x+8,y,true,block,2,0,w);
-            triangle(x+8,y+8,false,block,0,0,w); triangle(x,y+4,true,block,0,0,w);
-            triangle(x+16,y+4,false,block,1,0,w); triangle(x+8,y+8,true,block,1,0,w);
+            draw_block(x,y,i+1);
             if (i==p) {
                 ui_colors(); rb->lcd_drawrect((x-1)*ROCKCRAFT_SCALE,(y-1)*ROCKCRAFT_SCALE,
                                               19*ROCKCRAFT_SCALE,18*ROCKCRAFT_SCALE);
@@ -1068,6 +1055,8 @@ static void picker(void)
     }
 }
 
+#endif /* !ROCKCRAFT_TOUCH */
+
 static uint32_t hash_bytes(uint32_t h, const uint8_t *p, size_t n)
 {
     while (n--) h=(h^*p++)*UINT32_C(16777619);
@@ -1083,10 +1072,10 @@ static void write32(uint8_t *p, uint32_t v)
     for (int i=0;i<4;++i) p[i]=v>>(i*8);
 }
 #define SAVE_PATH_SIZE (sizeof(PLUGIN_GAMES_DATA_DIR) + sizeof("/rockcraft-a.bin"))
-static void save_path(char *p, bool temp)
+static void save_path(char *p, int world, bool temp)
 {
     rb->snprintf(p,SAVE_PATH_SIZE,PLUGIN_GAMES_DATA_DIR "/rockcraft-%c.%s",
-                 'a'+slot,temp ? "tmp" : "bin");
+                 'a'+world,temp ? "tmp" : "bin");
 }
 static bool transfer(int fd, void *data, size_t n, bool writing)
 {
@@ -1108,7 +1097,7 @@ static bool save_world(void)
     write32(head+16,WORLD_BYTES);
     uint32_t hash=hash_bytes(UINT32_C(2166136261),head,20);
     write32(head+20,hash_bytes(hash,world_bits,WORLD_BYTES));
-    save_path(path,false); save_path(temp,true);
+    save_path(path,slot,false); save_path(temp,slot,true);
     int fd=rb->open(temp,O_WRONLY|O_CREAT|O_TRUNC,0666);
     if (fd<0) return false;
     bool ok=transfer(fd,head,sizeof(head),true) &&
@@ -1125,7 +1114,7 @@ static bool save_world(void)
 static int load_world(void)
 {
     char path[SAVE_PATH_SIZE]; uint8_t h[32], extra;
-    save_path(path,false);
+    save_path(path,slot,false);
     if (!rb->file_exists(path)) return 0;
     int fd=rb->open(path,O_RDONLY);
     if (fd<0) return -1;
@@ -1150,12 +1139,13 @@ static int load_world(void)
     return 1;
 }
 
-static bool new_world(void)
+static void generate_world(int kind)
 {
-    MENUITEM_STRINGLIST(kinds_menu,"New World",NULL,"Natural","Flat","Demo structures");
-    int kind=rb->do_menu(&kinds_menu,NULL,NULL,false);
-    if (kind<0 || kind>2 || usb) return false;
+#ifdef ROCKCRAFT_TOUCH
+    ui_splash(0,ui_tr(ROCKCRAFT_GENERATING));
+#else
     rb->splash(0,"Generating...");
+#endif
     rb->memset(world_bits,0,sizeof(world_bits));
     player.material=STONE; player.height=false;
     rng=(uint32_t)*rb->current_tick | 1;
@@ -1163,6 +1153,752 @@ static bool new_world(void)
     else if (kind==1) generate_flat();
     else generate_demo();
     dirty=true;
+}
+
+#ifdef ROCKCRAFT_TOUCH
+/* ---- touch: the world and a bar of controls ---- */
+
+/* A tap aims: the cursor goes to the free cell in front of the face that was
+ * touched (Place) or to the block itself (Remove). A tap on the cursor, or on
+ * the lit control, then acts. A drag that starts on the cursor repeats the
+ * act along its way; any other drag moves the view. */
+
+#define PAN_HZ 30
+#define CURSOR_WIDTH 2
+
+enum {
+    ID_MATERIALS=1,             /* the picker's: material 1 is 1 */
+    ID_PLACE=100, ID_REMOVE, ID_RAISE, ID_LOWER, ID_MATERIAL, ID_UNDO
+};
+
+struct cell { int x,y,z; };
+
+static enum { PLACE, REMOVE } tool;
+static int block_scale;
+/* Where cell 0,0,0 is in the view, in the artwork's pixels */
+static int camera_x, camera_y;
+
+/* What the last tap aimed at: either tool's cell, to change over */
+static struct { bool valid; struct cell block, front; } aim;
+
+static struct {
+    enum { DRAG_NONE, DRAG_VIEW, DRAG_ROW } kind;
+    int x, y;                   /* DRAG_VIEW: the view has followed to here */
+    int finger_x, finger_y;
+    struct cell from;           /* DRAG_ROW: the cell the finger started on */
+    bool laid;                  /* DRAG_ROW: it has changed a block */
+} drag;
+
+struct layout { struct rect header, view, bar; };
+
+static struct layout get_layout(void)
+{
+    struct rect screen={0,0,LCD_WIDTH,LCD_HEIGHT};
+    struct layout layout;
+    int gap=ui_metrics.gap/2;
+
+    layout.header=rect_inset(rect_cut_top(&screen,ui_metrics.header),gap,0);
+    rect_cut_bottom(&screen,ui_metrics.margin); /* the Home swipe's */
+    layout.bar=rect_inset(rect_cut_bottom(&screen,ui_metrics.button),gap,0);
+    rect_cut_bottom(&screen,gap);
+    layout.view=screen;
+    return layout;
+}
+
+static struct rect view_area(void) { return get_layout().view; }
+
+static struct cell cursor_cell(void)
+{
+    return (struct cell){player.x,player.y,player.z};
+}
+
+/* The square on the screen that a cell's six sides fill */
+static struct rect cell_area(struct cell c)
+{
+    struct rect view=view_area();
+    int x=camera_x+8*c.x-8*c.z, y=camera_y-4*c.x-4*c.z-8*c.y;
+
+    return (struct rect){view.x+(x-8)*block_scale,view.y+y*block_scale,
+                         16*block_scale,16*block_scale};
+}
+
+/* ---- what can be taken back ---- */
+
+struct edit { uint8_t x, y, z, block : 7, first : 1; }; /* first of its act */
+
+static struct edit undo[64];
+static int undo_count;
+
+static void remember_edit(struct cell c, unsigned block, bool first)
+{
+    if (undo_count==ARRAYLEN(undo))
+        memmove(undo,undo+1,--undo_count*sizeof(undo[0]));
+    undo[undo_count++]=(struct edit){c.x,c.y,c.z,block,first};
+}
+
+/* ---- drawing ---- */
+
+static void draw_cursor(void)
+{
+    static const int8_t edges[9][4]={
+        {8,0,0,4},{8,0,16,4},{0,4,8,8},{16,4,8,8},
+        {0,4,0,12},{16,4,16,12},{8,8,8,16},{0,12,8,16},{16,12,8,16}
+    };
+    struct rect r=cell_area(cursor_cell());
+    ui_color colors[]={0x000000,tool==PLACE ? 0xffffff : 0xff6040};
+
+    for (int pass=0; pass<2; ++pass)
+        for (unsigned i=0; i<ARRAYLEN(edges); ++i)
+            ui_line(r.x+edges[i][0]*block_scale,r.y+edges[i][1]*block_scale,
+                    r.x+edges[i][2]*block_scale,r.y+edges[i][3]*block_scale,
+                    pass ? CURSOR_WIDTH : CURSOR_WIDTH*2,colors[pass]);
+}
+
+/* The part of the world that the clip shows */
+static void draw_view(void)
+{
+    struct rect view=view_area(), clip=ui_clip(view);
+    struct rect seen=rect_intersection(clip,view);
+
+    if (!rect_is_empty(seen)) {
+        unsigned r,g,b;
+        rgb(0,&r,&g,&b);
+        ui_fill(seen,r<<16|g<<8|b);
+        canvas.x=view.x; canvas.y=view.y; canvas.scale=block_scale;
+        draw_world(&(struct world_view){
+            .x=camera_x, .y=camera_y,
+            .left=(seen.x-view.x)/block_scale,
+            .top=(seen.y-view.y)/block_scale,
+            .right=(rect_right(seen)-view.x+block_scale-1)/block_scale,
+            .bottom=(rect_bottom(seen)-view.y+block_scale-1)/block_scale,
+        });
+        draw_cursor();
+    }
+    ui_clip_restore(clip);
+}
+
+/* A material as a block in the middle of r */
+static void draw_material(struct rect r, unsigned material)
+{
+    r=rect_centered(r,16*SMALL_BLOCKS,16*SMALL_BLOCKS);
+    canvas.x=r.x; canvas.y=r.y; canvas.scale=SMALL_BLOCKS;
+    draw_block(0,0,material);
+}
+
+static bool is_open(unsigned block) { return block==AIR || block==WATER; }
+
+static unsigned cursor_block(void)
+{
+    return get_block(player.x,player.y,player.z);
+}
+
+/* Would a tap on the cursor do something? Placing on a block that is there
+ * is left to the control, so that a tap on it aims at its sides. */
+static bool cursor_acts(void)
+{
+    unsigned block=cursor_block();
+
+    return tool==PLACE ? is_open(block) && block!=player.material
+                       : block!=AIR;
+}
+
+static const char *tap_hint(void)
+{
+    bool acts=cursor_acts();
+
+    if (tool==REMOVE)
+        return ui_tr(acts ? ROCKCRAFT_TAP_REMOVES : ROCKCRAFT_TAP_BLOCK);
+    if (acts) return ui_tr(ROCKCRAFT_TAP_PLACES);
+    return ui_tr(cursor_block()==player.material ? ROCKCRAFT_DRAG_ROW
+                                                 : ROCKCRAFT_TAP_BLOCK);
+}
+
+static void draw_header(struct rect r)
+{
+    char title[64];
+
+    ui_icon_button(rect_inset(rect_cut_right(&r,r.h),2,2),UI_ICON_MORE,
+                   UI_SECONDARY,UI_ID_MENU);
+    struct rect undo=rect_inset(rect_cut_right(&r,r.h),2,2);
+    if (undo_count)
+        ui_icon_button(undo,UI_ICON_UNDO,UI_SECONDARY,ID_UNDO);
+    r=rect_inset(r,ui_metrics.gap/2,0);
+    rb->snprintf(title,sizeof(title),
+                 ui_tr(player.height ? ROCKCRAFT_LEVEL_UP_DOWN
+                                     : ROCKCRAFT_LEVEL),player.y);
+    ui_text(rect_row(r,0,2,0),title,ui_colors.text,UI_LEFT);
+    ui_text(rect_row(r,1,2,0),tap_hint(),ui_colors.text_dim,UI_LEFT);
+}
+
+static void draw_bar(struct rect r)
+{
+    static const struct { enum ui_icon icon; int id; } buttons[]={
+        {UI_ICON_PLUS,ID_PLACE}, {UI_ICON_TRASH,ID_REMOVE},
+        {UI_ICON_UP,ID_RAISE}, {UI_ICON_DOWN,ID_LOWER},
+    };
+    int count=ARRAYLEN(buttons)+1, gap=ui_metrics.gap/2;
+
+    for (unsigned i=0; i<ARRAYLEN(buttons); ++i) {
+        int id=buttons[i].id;
+        bool lit=id==(tool==PLACE ? ID_PLACE : ID_REMOVE);
+        ui_icon_button(rect_column(r,i,count,gap),buttons[i].icon,
+                       lit ? UI_PRIMARY : UI_SECONDARY,id);
+    }
+    r=rect_column(r,count-1,count,gap);
+    ui_card(r,ID_MATERIAL);
+    draw_material(r,player.material);
+}
+
+static void craft_draw(void)
+{
+    struct layout layout=get_layout();
+
+    if (!ready) return;
+    draw_header(layout.header);
+    draw_view();
+    draw_bar(layout.bar);
+}
+
+/* ---- what changed ---- */
+
+static void redraw_view_part(struct rect r)
+{
+    ui_redraw_rect(rect_intersection(r,view_area()));
+}
+
+static void redraw_cursor(void)
+{
+    redraw_view_part(rect_inset(cell_area(cursor_cell()),
+                                -2*CURSOR_WIDTH,-2*CURSOR_WIDTH));
+    ui_redraw_rect(get_layout().header);
+}
+
+/* A block's shadow falls along x+1, y-1, z-1, on what is there down to the
+ * first whole block that way: that one is covered all the same. Water next to
+ * the block changes its edge. */
+static void redraw_block(struct cell c)
+{
+    struct rect changed=cell_area(c);
+    int edge=8*block_scale;
+
+    changed=rect_inset(changed,-edge,-edge);
+    do {
+        ++c.x; --c.y; --c.z;
+        changed=rect_union(changed,cell_area(c));
+    } while (is_open(get_block(c.x,c.y,c.z)) && in_world(c.x,c.y,c.z));
+    redraw_view_part(changed);
+}
+
+/* ---- moving the view ---- */
+
+static void scroll_view(int units_x, int units_y)
+{
+    ui_scroll_rect(view_area(),units_x*block_scale,units_y*block_scale);
+    camera_x+=units_x; camera_y+=units_y;
+}
+
+/* The middle of the view stays over the world */
+static void pan_view(int dx, int dy)
+{
+    struct rect view=view_area();
+    int middle_x=view.w/block_scale/2, middle_y=view.h/block_scale/2;
+    int side=8*(WORLD_SIZE-1), depth=8*(WORLD_SIZE-1)+8*(WORLD_HEIGHT-1);
+
+    dx=MAX(middle_x-side,MIN(middle_x+side,camera_x+dx))-camera_x;
+    dy=MAX(middle_y,MIN(middle_y+depth,camera_y+dy))-camera_y;
+    scroll_view(dx,dy);
+}
+
+static void center_on_cursor(void)
+{
+    struct rect view=view_area();
+
+    camera_x=view.w/block_scale/2-8*player.x+8*player.z;
+    camera_y=view.h/block_scale/2-8+4*player.x+4*player.z+8*player.y;
+}
+
+/* How far to move a span so that it lies within 0..size */
+static int into_view(int start, int length, int size)
+{
+    return start<0 ? -start : start+length>size ? size-start-length : 0;
+}
+
+static void show_cursor(void)
+{
+    struct rect view=view_area(), r=cell_area(cursor_cell());
+    int margin=8;
+
+    scroll_view(into_view((r.x-view.x)/block_scale-margin,16+2*margin,
+                          view.w/block_scale),
+                into_view((r.y-view.y)/block_scale-margin,16+2*margin,
+                          view.h/block_scale));
+}
+
+static void set_cursor(struct cell c)
+{
+    redraw_cursor();
+    player.x=c.x; player.y=c.y; player.z=c.z;
+    redraw_cursor();
+}
+
+/* One step by a control; keeps the cursor in view */
+static void step_cursor(int dx, int dy, int dz)
+{
+    struct cell c={player.x+dx,player.y+dy,player.z+dz};
+
+    if (!in_world(c.x,c.y,c.z)) return;
+    aim.valid=false;
+    set_cursor(c);
+    show_cursor();
+}
+
+/* ---- building ---- */
+
+/* true: it was another block */
+static bool change_block(struct cell c, unsigned block, bool first)
+{
+    unsigned before=get_block(c.x,c.y,c.z);
+
+    if (before==block) return false;
+    remember_edit(c,before,first);
+    put_block(c.x,c.y,c.z,block);
+    dirty=true;
+    aim.valid=false;
+    redraw_block(c);
+    ui_redraw_rect(get_layout().header);
+    return true;
+}
+
+static void act(void)
+{
+    change_block(cursor_cell(),tool==PLACE ? player.material : AIR,true);
+}
+
+static void select_tool(int new_tool)
+{
+    tool=new_tool;
+    if (aim.valid) set_cursor(tool==PLACE ? aim.front : aim.block);
+    redraw_cursor();
+    ui_redraw_rect(get_layout().bar);
+}
+
+/* A row's cells: the finger's way over the cursor's level, one step along x
+ * or z at a time so that there are no gaps */
+static void lay_row(int x, int y)
+{
+    unsigned block=tool==PLACE ? player.material : AIR;
+    int across=(x-drag.x)/block_scale, up=2*(drag.y-y)/block_scale;
+    struct cell c=cursor_cell();
+    int to_x=drag.from.x+((across+up+8)>>4);
+    int to_z=drag.from.z+((up-across+8)>>4);
+
+    to_x=MAX(0,MIN(WORLD_SIZE-1,to_x));
+    to_z=MAX(0,MIN(WORLD_SIZE-1,to_z));
+    while (true) {
+        if ((tool==REMOVE || is_open(get_block(c.x,c.y,c.z))) &&
+            change_block(c,block,!drag.laid))
+            drag.laid=true;
+        if (c.x!=to_x) c.x+=c.x<to_x ? 1 : -1;
+        else if (c.z!=to_z) c.z+=c.z<to_z ? 1 : -1;
+        else break;
+    }
+    if (c.x!=player.x || c.z!=player.z) set_cursor(c);
+}
+
+static void undo_edit(void)
+{
+    struct edit edit;
+
+    if (!undo_count) return;
+    do {
+        edit=undo[--undo_count];
+        put_block(edit.x,edit.y,edit.z,edit.block);
+        redraw_block((struct cell){edit.x,edit.y,edit.z});
+    } while (!edit.first && undo_count);
+    dirty=true;
+    aim.valid=false;
+    set_cursor((struct cell){edit.x,edit.y,edit.z});
+    show_cursor();
+}
+
+/* ---- the finger on the world ---- */
+
+static bool on_cursor(int x, int y)
+{
+    struct rect r=cell_area(cursor_cell());
+    int from_middle=abs(x-rect_mid_x(r));
+
+    return rect_contains(view_area(),x,y) && from_middle<r.w/2 &&
+           y>=r.y+from_middle/2 && y<rect_bottom(r)-from_middle/2;
+}
+
+/* The triangle of the picture at a point, in the artwork's pixels */
+static bool find_triangle(int x, int y, int *row, int *index)
+{
+    for (*row=0; *row<ROW_COUNT; ++*row) {
+        int line=y-(camera_y+8-*row*4);
+        if (line<0 || line>=7) continue;
+        for (*index=0; *index<row_width(*row); ++*index) {
+            bool right;
+            int start=triangle_x(camera_x,*row,*index,&right);
+            int width=triangle_width(line);
+            if (!right) start-=width;
+            if (x>=start && x<start+width) return true;
+        }
+    }
+    return false;
+}
+
+static void aim_at(int x, int y)
+{
+    static const struct cell faces[]={{-1,0,0},{0,0,-1},{0,1,0}};
+    struct rect view=view_area();
+    struct hit hit;
+    int row, index;
+
+    if (!rect_contains(view,x,y) ||
+        !find_triangle((x-view.x)/block_scale,(y-view.y)/block_scale,
+                       &row,&index) ||
+        !trace(row,index,0,MAX_DEPTH,false,AIR,&hit))
+        return;
+    aim.block=aim.front=(struct cell){hit.x,hit.y,hit.z};
+    struct cell front={hit.x+faces[hit.face].x,hit.y+faces[hit.face].y,
+                       hit.z+faces[hit.face].z};
+    /* building on water takes the place of its surface */
+    if (hit.block!=WATER && in_world(front.x,front.y,front.z))
+        aim.front=front;
+    aim.valid=true;
+    set_cursor(tool==PLACE ? aim.front : aim.block);
+}
+
+static void tap_world(int x, int y)
+{
+    if (on_cursor(x,y) && cursor_acts()) act();
+    else aim_at(x,y);
+}
+
+static void drag_world(const struct ui_event *event)
+{
+    if (drag.kind==DRAG_NONE) {
+        if (!rect_contains(view_area(),event->start_x,event->start_y)) return;
+        drag.kind=on_cursor(event->start_x,event->start_y) ? DRAG_ROW
+                                                           : DRAG_VIEW;
+        drag.x=event->start_x; drag.y=event->start_y;
+        drag.from=cursor_cell();
+        drag.laid=false;
+        ui_set_tick_rate(PAN_HZ);
+    }
+    drag.finger_x=event->x; drag.finger_y=event->y;
+}
+
+/* Once a frame, however many points the panel sent */
+static void follow_finger(void)
+{
+    if (drag.kind==DRAG_ROW)
+        lay_row(drag.finger_x,drag.finger_y);
+    else if (drag.kind==DRAG_VIEW) {
+        int dx=(drag.finger_x-drag.x)/block_scale;
+        int dy=(drag.finger_y-drag.y)/block_scale;
+        drag.x+=dx*block_scale; drag.y+=dy*block_scale;
+        pan_view(dx,dy);
+    }
+}
+
+static void lift_finger(const struct ui_event *event)
+{
+    if (drag.kind==DRAG_NONE) { /* held still */
+        if (event->x==event->start_x && event->y==event->start_y)
+            tap_world(event->x,event->y);
+        return;
+    }
+    follow_finger();
+    drag.kind=DRAG_NONE;
+    ui_set_tick_rate(0);
+}
+
+/* ---- the picker ---- */
+
+static void materials_enter(void) { ui_set_focus(player.material); }
+
+static const char *material_name(unsigned material)
+{
+    _Static_assert(ROCKCRAFT_GOLD-ROCKCRAFT_WATER==GOLD-WATER,
+                   "a text for each material");
+    return ui_tr(ROCKCRAFT_WATER+material-WATER);
+}
+
+static void materials_draw(void)
+{
+    const int columns=4, rows=GOLD/columns;
+    struct rect area=ui_screen_area();
+
+    ui_header(&area,material_name(player.material),false);
+    for (int i=0; i<GOLD; ++i) {
+        struct rect r=rect_cell(area,i%columns,columns,i/columns,rows,
+                                ui_metrics.gap/2);
+        unsigned material=ID_MATERIALS+i;
+        ui_card(r,material);
+        if (material==player.material)
+            ui_outline_round(r,ui_metrics.radius,3,ui_colors.accent);
+        draw_material(r,material);
+    }
+}
+
+static bool materials_event(const struct ui_event *event)
+{
+    if (event->type!=UI_ACTIVATE) return false;
+    player.material=event->target;
+    ui_pop();
+    select_tool(PLACE);
+    return true;
+}
+
+static const struct ui_screen materials_screen={
+    .name="materials", .enter=materials_enter, .draw=materials_draw,
+    .event=materials_event,
+};
+
+/* ---- the menu ---- */
+
+static int menu_row;            /* the menu opens where it was left */
+
+static void start_world(void)
+{
+    ready=true;
+    undo_count=0;
+    aim.valid=false;
+    tool=PLACE;
+    menu_row=0;
+    center_on_cursor();
+}
+
+static void create_world(int new_slot)
+{
+    const char *const kinds[]={ui_tr(ROCKCRAFT_NATURAL),ui_tr(ROCKCRAFT_FLAT),
+                               ui_tr(ROCKCRAFT_DEMO)};
+    int kind=ui_choose(ui_tr(ROCKCRAFT_NEW_WORLD),kinds,ARRAYLEN(kinds),0);
+
+    if (kind<0) return;
+    slot=new_slot;
+    generate_world(kind);
+    start_world();
+}
+
+static void open_world(void)
+{
+    static const char *const letters[]={"A","B","C","D","E"};
+    char worlds[ARRAYLEN(letters)][32];
+    const char *names[ARRAYLEN(letters)];
+    char path[SAVE_PATH_SIZE];
+
+    for (unsigned i=0; i<ARRAYLEN(letters); ++i) {
+        rb->snprintf(worlds[i],sizeof(worlds[i]),ui_tr(ROCKCRAFT_WORLD),
+                     letters[i]);
+        names[i]=worlds[i];
+    }
+    int chosen=ui_choose(ui_tr(ROCKCRAFT_OPEN_WORLD),names,ARRAYLEN(names),
+                         slot);
+
+    if (chosen<0 || (dirty && !ui_confirm(ui_tr(ROCKCRAFT_DISCARD)))) return;
+    save_path(path,chosen,false);
+    if (!rb->file_exists(path)) {
+        create_world(chosen);
+        return;
+    }
+    dirty=false; ready=false;
+    slot=chosen;
+    if (load_world()==1) start_world();
+    else ui_splash(HZ*2,ui_tr(ROCKCRAFT_UNREADABLE));
+}
+
+static void replace_world(void)
+{
+    if (ui_confirm(ui_tr(ROCKCRAFT_REPLACE))) create_world(slot);
+}
+
+static void save_now(void)
+{
+    if (save_world()) ui_splash(HZ,ui_tr(ROCKCRAFT_SAVED));
+    else ui_splash(HZ*2,ui_tr(ROCKCRAFT_SAVE_FAILED));
+}
+
+static void show_about(void)
+{
+    static char *words[]={
+        "Rockcraft","","",
+        "A","port","of","Blocks-TI-84","by","The","Science","Elf,","MIT",
+        "license.","","",
+        "Build","in","a","world","of","48","x","48","x","16","blocks.","","",
+        "On","GitHub:","TheScienceElf/Blocks-TI-84"
+    };
+
+    if (display_text(ARRAYLEN(words),words,NULL,NULL,true)) {
+        usb=true;
+        ui_quit();
+    }
+}
+
+static void change_block_size(void)
+{
+    block_scale=block_scale==LARGE_BLOCKS ? SMALL_BLOCKS : LARGE_BLOCKS;
+    center_on_cursor();
+}
+
+static void resume(void) { }
+
+static void show_materials(void) { ui_push(&materials_screen); }
+
+static void quit_without_saving(void)
+{
+    dirty=false;
+    ui_quit();
+}
+
+static const struct { ui_text_id name; void (*run)(void); bool in_world; }
+menu_entries[]={
+    {ROCKCRAFT_RESUME,resume,true},
+    {ROCKCRAFT_OPEN_WORLD,open_world,false},
+    {ROCKCRAFT_NEW_WORLD,replace_world,true},
+    {ROCKCRAFT_MATERIALS,show_materials,true},
+    {LANG_SAVE,save_now,true},
+    {ROCKCRAFT_BLOCK_SIZE,change_block_size,true},
+    {UI_ABOUT,show_about,false},
+    {LANG_QUIT_WITHOUT_SAVING,quit_without_saving,true},
+};
+
+static void open_menu(void)
+{
+    const char *names[ARRAYLEN(menu_entries)];
+    void (*actions[ARRAYLEN(menu_entries)])(void);
+    int count=0;
+
+    for (unsigned i=0; i<ARRAYLEN(menu_entries); ++i) {
+        if (menu_entries[i].in_world && !ready) continue;
+        names[count]=ui_tr(menu_entries[i].name);
+        actions[count++]=menu_entries[i].run;
+    }
+    int chosen=ui_app_menu(&(struct ui_app_menu){
+        .title="Rockcraft", .entries=names, .count=count,
+        .help=ui_tr(ROCKCRAFT_HELP),
+        .selected=&menu_row,
+    });
+
+    if (chosen>=0) actions[chosen]();
+    else if (!ready) ui_quit();
+    /* without a world the menu comes back */
+    ui_set_tick_rate(ready ? 0 : PAN_HZ);
+}
+
+/* ---- the world's screen ---- */
+
+static void press_control(int id)
+{
+    switch (id) {
+    case ID_PLACE: case ID_REMOVE:
+        if (tool==(id==ID_PLACE ? PLACE : REMOVE)) act();
+        else select_tool(id==ID_PLACE ? PLACE : REMOVE);
+        break;
+    case ID_RAISE: step_cursor(0,1,0); break;
+    case ID_LOWER: step_cursor(0,-1,0); break;
+    case ID_MATERIAL: show_materials(); break;
+    case ID_UNDO: undo_edit(); break;
+    }
+}
+
+/* A game controller: the direction keys move the cursor (up and down change
+ * the level instead once Select has been held), Select places or removes */
+static bool controller_event(enum ui_event_type type)
+{
+    int up=type==UI_KEY_UP ? 1 : -1;
+
+    switch (type) {
+    case UI_KEY_UP: case UI_KEY_DOWN:
+        if (player.height) step_cursor(0,up,0);
+        else step_cursor(up,0,0);
+        return true;
+    case UI_KEY_LEFT: step_cursor(0,0,1); return true;
+    case UI_KEY_RIGHT: step_cursor(0,0,-1); return true;
+    case UI_KEY_SELECT:
+        aim.valid=false;
+        select_tool(is_open(cursor_block()) ? PLACE : REMOVE);
+        act();
+        return true;
+    case UI_KEY_SELECT_LONG:
+        player.height=!player.height;
+        ui_redraw_rect(get_layout().header);
+        return true;
+    default: return false;
+    }
+}
+
+static bool craft_event(const struct ui_event *event)
+{
+    if (!ready) return false;
+    switch (event->type) {
+    case UI_ACTIVATE: case UI_ACTIVATE_LONG:
+        press_control(event->target);
+        return false;           /* it has said what to redraw */
+    case UI_TOUCH_TAP: tap_world(event->x,event->y); return false;
+    case UI_TOUCH_DRAG: drag_world(event); return false;
+    case UI_TOUCH_UP: lift_finger(event); return false;
+    case UI_KEY_MENU: case UI_KEY_BACK: open_menu(); return true;
+    default: return controller_event(event->type);
+    }
+}
+
+/* For a palette (lib/ui/README.md): what the blocks look like from afar, the
+ * ones that fill a natural world first */
+static const ui_color block_colors[]={
+    0x66ae45, 0x8b6449, 0x483a28,       /* grass, dirt, dirt in the shade */
+    0x627bff, 0xded6a4, 0x888a88,       /* water, sand, stone */
+    0x28701e, 0xb68056, 0xc5f6ff,       /* leaves, planks, sky */
+    0xa96454, 0xfcf246, 0xc55a42, 0x557660, 0x555555
+};
+
+static void craft_enter(void)
+{
+    ui_use_colors(block_colors,ARRAYLEN(block_colors));
+    if (!ready) ui_set_tick_rate(PAN_HZ);
+}
+
+static void craft_tick(void)
+{
+    if (ready) follow_finger();
+    else open_menu();
+}
+
+static void craft_leave(enum plugin_status status)
+{
+    bool may_speak=status!=PLUGIN_USB_CONNECTED && status!=PLUGIN_POWEROFF;
+
+    if (dirty && !save_world() && may_speak)
+        ui_splash(HZ*2,ui_tr(ROCKCRAFT_SAVE_FAILED));
+}
+
+enum plugin_status plugin_start(const void *parameter)
+{
+    static const struct ui_screen craft_screen={
+        .name="craft", .enter=craft_enter, .draw=craft_draw,
+        .event=craft_event, .tick=craft_tick,
+    };
+    static const struct ui_app craft={
+        .name="rockcraft", .first=&craft_screen, .leave=craft_leave,
+        .texts=&rockcraft_texts,
+    };
+
+    (void)parameter;
+    block_scale=LARGE_BLOCKS;
+    enum plugin_status status=ui_run(&craft);
+    return usb ? PLUGIN_USB_CONNECTED : status;
+}
+
+#else /* !ROCKCRAFT_TOUCH */
+static bool new_world(void)
+{
+    MENUITEM_STRINGLIST(kinds_menu,"New World",NULL,"Natural","Flat","Demo structures");
+    int kind=rb->do_menu(&kinds_menu,NULL,NULL,false);
+    if (kind<0 || kind>2 || usb) return false;
+    generate_world(kind);
     return true;
 }
 
@@ -1173,7 +1909,6 @@ static void edit(void)
     put_block(player.x,player.y,player.z,b); dirty=true;
 }
 
-static bool ready;
 static int sel_slot;
 
 static int menu_cb(int action, const struct menu_item_ex *this_item,
@@ -1306,3 +2041,4 @@ enum plugin_status plugin_start(const void *parameter)
 #endif
     return usb ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
 }
+#endif /* ROCKCRAFT_TOUCH */

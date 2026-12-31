@@ -631,6 +631,7 @@ void generateWorld()
 		while(getTile(x, y).id != TILE_NOTHING);
 		for(int room = 0; room < num; room++)
 		{
+			if(y + 6 > game.WORLD_HEIGHT) break;	/* no room below */
 			width = randRange(10, 20);
 			box(x, y, width, 6, TILE_WOOD, 0.9, TILE_NOTHING);
 			tempX = randRange(x + 1, x + width - 5);

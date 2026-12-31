@@ -6,8 +6,8 @@ static const char *const help[] = {
     "Artillery duel: set your cannon's angle and force, then fire to dig "
     "into the terrain. Destroy the right-hand cannon to win.", "",
     "Up/Down raise or lower the cannon, Left/Right shorten or lengthen the "
-    "shot. SELECT (A) fires and restarts after a win.", "",
-    "Hold SELECT+UP for 0.5 s for this pause menu.",
+    "shot. " GB_HELP("SELECT (A)", "A") " fires and restarts after a win.", "",
+    GB_HELP_MENU,
     NULL
 };
 
@@ -15,8 +15,7 @@ static const char *const credits[] = {
     "Bang! Bang!", "",
     "Gamebuino Classic artillery game by Thomas Pietrzak.",
     "github.com/ArduboyCollection/gamebuino-bangbang",
-    "License: GPL-3.0; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/gbbangbang/.",
+    "License: GPL-3.0.",
     NULL
 };
 

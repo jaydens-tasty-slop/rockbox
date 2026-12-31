@@ -65,7 +65,8 @@ static inline void stats_late(int32_t late_ms, uint32_t frame_ms)
 static inline void stats_sound_left(uint32_t frames) { (void)frames; }
 static inline void stats_underrun(void) {}
 #define stats_report(...) do { } while (0)    /* (arguments unevaluated) */
-static inline void stats_seek(uint32_t ms, uint32_t pic_ms, int skipped, uint32_t t0)
+static inline void stats_seek(uint32_t ms, uint32_t pic_ms, int skipped,
+                              uint32_t t0)
     { (void)ms; (void)pic_ms; (void)skipped; (void)t0; }
 #endif
 

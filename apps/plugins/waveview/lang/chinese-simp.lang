@@ -1,0 +1,404 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Simplified Chinese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: WAVEVIEW_NAME
+  desc: the app: header without a file, and title of its menu. One line.
+  user: core
+  <source>
+    *: "Wave Viewer"
+  </source>
+  <dest>
+    *: "波形查看器"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SILENCE
+  desc: in place of a level in decibels: no sound at all. Short.
+  user: core
+  <source>
+    *: "Silence"
+  </source>
+  <dest>
+    *: "静音"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_FILE_DETAILS
+  desc: menu entry and header: the length, rate and so on of the file. One line.
+  user: core
+  <source>
+    *: "File details"
+  </source>
+  <dest>
+    *: "文件详情"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_RATE
+  desc: a row of the file's details, before '44100 Hz'. Short.
+  user: core
+  <source>
+    *: "Rate"
+  </source>
+  <dest>
+    *: "采样率"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_BITS
+  desc: a row of the file's details, before a number: bits of a sample. Short.
+  user: core
+  <source>
+    *: "Bits"
+  </source>
+  <dest>
+    *: "位数"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_FLOAT
+  desc: the value after 'Bits': samples are floating point numbers of %d bits. Up to 80 px.
+  user: core
+  <source>
+    *: "%d, float"
+  </source>
+  <dest>
+    *: "%d，浮点"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SIZE
+  desc: a row of the file's details, before '1234 KB'. Short.
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "大小"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_LOUDEST_SEEN
+  desc: a row of the file's details, before '-12.3 dB': the loudest that was read so far. Up to 80 px.
+  user: core
+  <source>
+    *: "Loudest seen"
+  </source>
+  <dest>
+    *: "已知最大音量"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_READ
+  desc: under the wave at the left: %d percent of what shows is read. Short.
+  user: core
+  <source>
+    *: "%d%% read"
+  </source>
+  <dest>
+    *: "已读取 %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SAMPLED
+  desc: under the wave at the left: not every sample was looked at. Short.
+  user: core
+  <source>
+    *: "Sampled"
+  </source>
+  <dest>
+    *: "抽样"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_PEAK
+  desc: beside the marker's time; %s is '-12.3 dB' or 'Silence'. Up to 100 px.
+  user: core
+  <source>
+    *: "Peak %s"
+  </source>
+  <dest>
+    *: "峰值 %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_AVERAGE
+  desc: under it; %s is '-12.3 dB' or 'Silence'. Up to 110 px.
+  user: core
+  <source>
+    *: "Average %s"
+  </source>
+  <dest>
+    *: "平均 %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MIX
+  desc: a button: both channels are shown as one wave; for two waves it says L R. Very short.
+  user: core
+  <source>
+    *: "Mix"
+  </source>
+  <dest>
+    *: "混合"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_OTHER
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "It can't be read as a .wav file."
+  </source>
+  <dest>
+    *: "无法作为 .wav 文件读取。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_PACKED
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "Its sound is packed. Only plain samples of 8 to 32 bits can be shown."
+  </source>
+  <dest>
+    *: "其声音经过压缩。只能显示 8 到 32 位的普通采样。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_EMPTY
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "There is no sound in it."
+  </source>
+  <dest>
+    *: "其中没有声音。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_NO_RECORDING
+  desc: title of a message: the app was opened without a file; several lines
+  user: core
+  <source>
+    *: "No recording"
+  </source>
+  <dest>
+    *: "没有录音"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_HOW_TO_OPEN
+  desc: under it; several lines. 'Files' is Rockbox's file browser, 'Open With' an entry of its menu.
+  user: core
+  <source>
+    *: "In Files, hold a .wav file, then choose Open With."
+  </source>
+  <dest>
+    *: "在文件浏览中按住一个 .wav 文件，然后选择打开方式。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_NOTHING_TO_SHOW
+  desc: title of a message: the file can't be shown; several lines
+  user: core
+  <source>
+    *: "Nothing to show"
+  </source>
+  <dest>
+    *: "没有可显示的内容"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_PLAY
+  desc: key hint: Select plays from the marker. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "播放"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MOVE
+  desc: key hint: Left and Right move the marker. Short.
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "移动"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_ZOOM_HINT
+  desc: a short notice at the bottom when the app opens, on players with keys; may take two lines
+  user: core
+  <source>
+    *: "Up and Down zoom"
+  </source>
+  <dest>
+    *: "上键和下键缩放"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SHOW_ALL
+  desc: menu entry: the whole recording in the picture. One line.
+  user: core
+  <source>
+    *: "Show all of it"
+  </source>
+  <dest>
+    *: "显示全部"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SHOW_BOTH
+  desc: menu entry: a wave for each channel. One line.
+  user: core
+  <source>
+    *: "Show left and right"
+  </source>
+  <dest>
+    *: "分别显示左右声道"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MERGE
+  desc: menu entry: both channels as one wave. One line.
+  user: core
+  <source>
+    *: "Mix to one wave"
+  </source>
+  <dest>
+    *: "混合为一个波形"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_HELP
+  desc: help; | starts a new paragraph; {1} is where WAVEVIEW_KEYS_HELP goes. 'Sampled' is a word on the screen.
+  user: core
+  <source>
+    *: "The strong colour is the average level, the pale one the peaks. The picture shows at once and gets better while you look. When it says Sampled, short peaks may be missing: come closer to see every one.|{1}|Levels are in decibels below the loudest a file can hold: 0 dB is the limit. Your file is never changed."
+  </source>
+  <dest>
+    *: "深色是平均电平，浅色是峰值。图像立即显示，并在查看时逐渐变精确。显示抽样时，可能缺少短暂的峰值：放大即可看到全部。|{1}|电平以分贝表示，低于文件所能容纳的最大音量：0 dB 为上限。你的文件不会被更改。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_KEYS_HELP
+  desc: the middle of the help; | starts a new paragraph
+  user: core
+  <source>
+    *: "Left and Right move the marker, faster when held. Up comes closer, Down goes back out. Select plays from the marker. Hold Select for the menu.|Left at the very start leaves the app, and so does Quit in the menu."
+    touchscreen: "Tap to set the marker. Drag to move along. Tap twice to come closer, or use - and +. The strip below is the whole recording: drag the frame in it.|Play starts at the marker. Pause puts the marker where it stopped."
+  </source>
+  <dest>
+    *: "左键和右键移动标记，按住则更快。上键放大，下键缩小。选择键从标记处播放。按住选择键打开菜单。|在最开头按左键可退出应用，也可用菜单中的退出。"
+    touchscreen: "点按设置标记。拖动可移动画面。点按两次可放大，也可用 - 和 +。下方的长条是整段录音：可拖动其中的方框。|播放从标记处开始。暂停时标记会移到停止的位置。"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_ABOUT
+  desc: credits and licence; | starts a new paragraph
+  user: core
+  <source>
+    *: "Wave Viewer is part of Rockbox. It takes the place of a viewer by Peter D'Hoye.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "波形查看器是 Rockbox 的一部分。它取代了 Peter D'Hoye 的查看器。|自由软件：GNU 通用公共许可证第 2 版或更新版本。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

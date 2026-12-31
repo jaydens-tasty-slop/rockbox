@@ -6,10 +6,10 @@
 static const char *const help[] = {
     "Catch the parachutists dropped by the helicopter in your boat before "
     "they reach the sharks. Three misses end the game.", "",
-    "Hold the player turned clockwise: LEFT and RIGHT steer the boat along "
-    "the screen. SELECT (A) starts the game and pauses or resumes it.", "",
+    GB_HELP_TURNED "LEFT and RIGHT steer the boat along "
+    "the screen. " GB_HELP("SELECT (A)", "A") " starts the game and pauses or resumes it.", "",
     "Sound effects and clips mix with Rockbox music, which keeps playing. "
-    "Hold SELECT+UP for 0.5 s for this pause menu.",
+    GB_HELP_MENU,
     NULL
 };
 
@@ -17,8 +17,7 @@ static const char *const credits[] = {
     "Parachute", "",
     "Game by Jicehel, after Nintendo's Game & Watch Parachute.",
     "github.com/jicehel/Parachute_Meta",
-    "License: MIT (c) 2019 Stephane Calderoni; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/parachute/.",
+    "License: MIT (c) 2019 Stephane Calderoni.",
     NULL
 };
 
@@ -26,7 +25,7 @@ extern "C" const struct gb_game gb_game = {
     "parachute", "Parachute", help, credits,
     NULL, 0, 0, 0, 0,
     GB_VIEW_ROT90, GB_RGB565, 160, 128, NULL,
-    "Hold turned clockwise|Left/Right=move  Sel=A|Hold Sel+Up=menu"
+    GB_SIDEWAYS_HINT "Left/Right=move  Sel=A|Hold Sel+Up=menu"
 };
 
 /* Streamed WAV clips (8-bit mono, in the game's card directory) play through

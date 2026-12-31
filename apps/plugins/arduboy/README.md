@@ -9,7 +9,7 @@ and the FX data image that go on the SD card (`yp3dev/rocks.sh`).
 
 ## Library (`lib/`)
 - `ArdVoice.h`: stand-in for ArdVoice (8 kHz PCM through the AVR speaker timer); `playVoice` and friends are no-ops, there is no PCM path.
-- `ArdBitmap.h`: ArdBitmap 2.0.3 (full version incl. drawCompressed), Ignacio Vina (github.com/igvina/ArdBitmap), Apache-2.0 (licence in the header). Unmodified, header only; the game defines `ARDBITMAP_SBUF` (the screen buffer) before including it.
+- `ArdBitmap.h`: ArdBitmap 2.0.3 (full version incl. drawCompressed), Ignacio Vina (github.com/igvina/ArdBitmap), Apache-2.0 (licence in the header). One change: the row below an image partly above the screen is found in 16 bits, as on the AVR. Header only; the game defines `ARDBITMAP_SBUF` (the screen buffer) before including it.
 - `Arduboy2.*`, `Sprites*`, `Arduboy2Audio.*`, `Arduboy2Data.cpp`: the real
   Arduboy2 library (MLXXXp/Arduboy2, BSD-3-Clause). Changes: AVR asm replaced
   by C, no boot logo, `nextFrame()` paced against an accumulated deadline (the
@@ -26,7 +26,7 @@ and the FX data image that go on the SD card (`yp3dev/rocks.sh`).
   source (`ab_tunes_fill`) is used by Playtune scores (Ardulem) and FX tone
   streams. The start-menu Sound setting is the master switch.
 - `ArduboyV1.h` (`Arduboy.h`, `Arglib.h`): compatibility shim for games written against the old Arduboy v1 library or Team a.r.g.'s Arglib fork: an `Arduboy` class on Arduboy2 (`start`, `clearDisplay`, `drawSprite`, `tunes.tone/playScore`...), `SimpleButtons`, and `Sprites(arduboy)`. The game's own copy of the old library is not compiled.
-- `ab_new.cpp`: opt-in operator new/delete (small static pool, per-size free lists) for the few sketches that allocate objects (ab_cxx.cpp's no-op deletes are weak); `Tinyfont.*` (Botond Kis, BSD-3-Clause), `Print.*`, `Arduino.h`,
+- `ab_new.cpp`: opt-in operator new/delete (small static pool, per-size free lists) for the few sketches that allocate objects (ab_cxx.cpp's no-op deletes are weak); `Tinyfont.*` (Botond Kis, BSD-3-Clause; doesn't draw below the screen), `Print.*`, `Arduino.h`,
   `avr/pgmspace.h` (PROGMEM is plain memory), `EEPROM.h`, `ab_libc.c`,
   `ab_cxx.cpp` (the few libc/C++ runtime symbols a plugin lacks).
 - `ab_glue.c`: the only file that includes `plugin.h`: plugin entry (`setup()`
@@ -97,7 +97,7 @@ licence/data to `CARDFILES`.
 - `bananonsense/` Bananonsense, OBONO (ArduboyWorks @ d4b1f04), MIT. The .incbin data becomes assembler data in generated bindata.cpp; the 8-bit PWM banana sample plays through ArduboyPlaytune::playWave. Keys as samegame.
 - `morse/` Morse Code Trainer, OBONO (ArduboyWorks @ d4b1f04), MIT. Select = B (straight key), Left/Right = paddle, Select+Down = A. USB HID keyboard output dropped (FakeKeyboard is a no-op); tone via MyArduboy2Audio.inc (stopTone).
 - `undertower/` Under the Tower, wuuff (github.com/wuuff/under-the-tower-arduboy @ b510e66), GPL-3.0 (art: part of the same repository, same licence). Sketch concatenated with prototypes; Arduino `Bxxxxxxxx` constants converted. No sound upstream. Select = A, Select+Down = B (menu outside battles).
-- `shatteredlands/` Shattered Lands: Towers of Perdition and `shatteredlands2/` Sea of Despair (the latter reuses shatteredlands/SLEngine with its own data.h), tuxinator2009 (github.com/tuxinator2009/ShatteredLands @ 2b67b47), GPL-3.0-or-later (code and art). SLTones replaced by ArduboyTones (music wired); exitToBootloader/UPLOAD removed (QUIT GAME leaves the plugin, game over/story end go back to the title); NULL-chunk read at map edges guarded; part two starts a new game as HERO when no save exists (SL_FRESH_START). Keys: Select = B, Select+Down = A.
+- `shatteredlands/` Shattered Lands: Towers of Perdition and `shatteredlands2/` Sea of Despair (the latter reuses shatteredlands/SLEngine with its own data.h), tuxinator2009 (github.com/tuxinator2009/ShatteredLands @ 2b67b47), MIT (changed from GPL-3.0-or-later in 2b67b47; the source files still name the GPL). SLTones replaced by ArduboyTones (music wired); exitToBootloader/UPLOAD removed (QUIT GAME leaves the plugin, game over/story end go back to the title); NULL-chunk read at map edges guarded; part two starts a new game as HERO when no save exists (SL_FRESH_START). Keys: Select = B, Select+Down = A.
 - `trollyfish/` Trolly Fish, TEAM a.r.g. (github.com/Team-ARG-Museum/ID-36-Trolly-Fish @ ddaf606), MIT, code and art (c) TEAM a.r.g. Designated Rect initialisers turned into constructor calls. Sound: ArduboyTones effects.
 - `blobattack/` Blob Attack, TEAM a.r.g. (github.com/Team-ARG-Museum/ID-28-Blob-Attack @ 71d33c8), MIT, code and art (c) TEAM a.r.g. Sound: ArduboyTones effects.
 - `shadowrunner/` Shadow Runner, TEAM a.r.g. (github.com/Team-ARG-Museum/ID-15-Shadow-Runner @ 25f2775), MIT, code and art (c) TEAM a.r.g. Type-less functions made void (falling off the end crashed); Rect initialisers as constructors. Sound: ArduboyTones effects.
@@ -280,7 +280,7 @@ Cursed Mansion 1300, ImMrShrike (github.com/ImMrShrike/Cursed-Mansion-1300 @ 908
 Pocket Othello, Wang Renxin (github.com/ArduboyCollection/pocket_othello @ 5a03e05), CC BY-SA 4.0 as stated in its README
 RUND.INO (offline dinosaur runner), Flaki (github.com/ArduboyCollection/arduboy-rund-ino @ ff8615f), ISC as declared in its package.json
 RUND.INO Halloween edition, Flaki (github.com/ArduboyCollection/arduboy-rund-ino @ ff8615f, halloweend), ISC as declared in its package.json
-Defenduino, Alex McChessers (bitbucket.org/alexmcchessers/defenduino, v1.2 sources), BSD-3-Clause. Uses lib/ArdBitmap.h; Sel = fire, Sel+Down = smart bomb, hold Sel = hyperspace.
+Defenduino, Alex McChesney (bitbucket.org/alexmcchessers/defenduino, v1.2 sources), BSD-3-Clause. Uses lib/ArdBitmap.h; Sel = fire, Sel+Down = smart bomb, hold Sel = hyperspace.
 Pyoro, Thesola10 (github.com/Thesola10/Pyoro), GPL-3.0. Uses lib/ArdBitmap.h; Sel = A (tongue). The upstream Up+B hi-score reset is not reachable.
 Harambe's Revenge, Molly Carpenter and Danielle Lapis (github.com/ArduboyCollection/Harambe-s-Revenge), zlib. Select = B (menus, dash). The optional ArdVoice dash sample is compiled out (the game falls back to tones); local _crc_ibutton_update.
 Kung Fu Escape, MrSazazel (github.com/MrSazazel/Kung_Fu_Escape), MIT. Uses lib/ArdBitmap.h (drawCompressed). Tap Select = B (punch), hold Select 0.4 s = A (kick), with Down held the crouching variants. The title jingle is below ArduboyTones' 250 Hz limit, so it is silent as on a real Arduboy.

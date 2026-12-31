@@ -1,23 +1,94 @@
 /* For all targets */
 shortcuts
+#ifdef HAVE_READER /* opens text files too */
+reader
+#else
 text_viewer
+#endif
 
 /* For various targets... */
 
+#ifdef HAVE_MODERN_PLUGINS
+#if defined(HAVE_USB_REMOTE) || defined(HAVE_BT_REMOTE) || defined(SIMULATOR)
+remote
+#endif
+calendarapp
+calc
+beat
+#if defined(HAVE_RECORDING) && (defined(HAVE_LINE_IN) || defined(HAVE_MIC_IN))
+say_again
+tuner
+#endif
+cards
+bluetooth
+game_records
+chess_games
+go_games
+tabletop
+#endif
+
+/* the simulators have a camera of their own */
+#if defined(HAVE_MODERN_PLUGINS) && \
+    (defined(HAVE_CAMERA) || defined(SIMULATOR))
+camera
+#endif
+
+/* also for the simulator of a player without, for its screen size */
+#if defined(HAVE_MODERN_PLUGINS) && \
+    (defined(HAVE_PITCHCONTROL) || defined(SIMULATOR))
+pitch
+#endif
+
 #if CONFIG_RTC
+#ifdef HAVE_AUTHENTICATOR
+authenticator
+#endif
+#ifdef HAVE_MODERN_PLUGINS
+clockapp
+#elif !defined(YP4_SL6806) && !defined(D30_SL6806)
+/* Not on the YP4 and D30: at 240 px its faces outgrow the 128 KB plugin
+ * arena by ~100 KB */
 clock
+#endif
+#endif
+
+#ifdef HAVE_MODERN_PLUGINS
+#ifdef HAVE_BACKLIGHT
+ambient
+#endif
+#ifdef HAVE_TAGCACHE
+covers
+#endif
+keybox
+lyrics
+notes
+periodic_table
+playerinfo
+filetools
+waveview
+#endif
+
+#if defined(HAVE_MODERN_PLUGINS) && defined(HAVE_ACCELEROMETER)
+tilt
 #endif
 
 /* color horizontal-stride LCDs */
 #if defined(HAVE_LCD_COLOR) && (LCD_STRIDEFORMAT == HORIZONTAL_STRIDE)
+#ifndef HAVE_LCD_PALETTE /* takes 860 KB of audio buffer */
+#if !defined(HAVE_MODERN_PLUGINS) || MEMORYSIZE > 2 /* it takes 610 KB */
 xworld
+#endif
+#endif
 
 /* for duke3d, wolf3d and quake */
 #if (PLUGIN_BUFFER_SIZE > 0x14000) && (CONFIG_PLATFORM & (PLATFORM_NATIVE|PLATFORM_HOSTED)) && (defined(CPU_ARM) || defined(CPU_MIPS)) && !defined(RG_NANO) && !defined(SONY_PSP) && !defined(N3DS) \
-    && (CONFIG_CPU != LARK) /* no Lark keymaps; duke3d's bss is over 1 MiB */
+    && (CONFIG_CPU != LARK) /* no Lark keymaps; duke3d's bss is over 1 MiB */ \
+    && !defined(SL6801_FAMILY) /* 1.5-3.8 MB over the 128 KiB plugin buffer */
 sdl
 #endif
 
+/* they draw in colour, with a cursor that only these have; so not on the
+ * one-bit screen of the YP3 for blind users */
 puzzles
 #endif
 
@@ -26,28 +97,41 @@ puzzles
     && (LCD_PIXELFORMAT != HORIZONTAL_PACKING) /* TODO */ \
     && (LCD_PIXELFORMAT != VERTICAL_INTERLEAVED) /* TODO */ \
     && (defined(HAVE_LCD_COLOR) || ((LCD_HEIGHT > 64) && (LCD_DEPTH >= 2)))
-#ifndef N3DS
+#if !defined(N3DS) && !defined(HAVE_LCD_PALETTE) /* writes the framebuffer */
 rockboy
 #endif
 #endif
 
 #if defined(HAVE_TAGCACHE)
+/* PictureFlow writes the framebuffer (not with a palette), and wants 4
+ * screens in its buffer: on the YP4 and D30 (240x296) 555 KB, on the M7
+ * 164 KB, against their 128 KB arena */
+#if !defined(HAVE_LCD_PALETTE) && !defined(YP4_SL6806) && \
+    !defined(M7_SL6806) && !defined(D30_SL6806)
 pictureflow
+#endif
 tagcache
 #endif
 
-#if PLUGIN_BUFFER_SIZE > 0x20000
+#if defined(HAVE_MODERN_PLUGINS) && \
+    (!defined(HAVE_SHARED_CODEC_PLUGIN_BUFFER) || defined(SIMULATOR))
+visualizer /* needs music beside a plugin; for fft and two in SOURCES */
+#elif PLUGIN_BUFFER_SIZE > 0x20000
 fft
 #endif
 
+#ifndef HAVE_MODERN_PLUGINS /* bluetooth/chess replaces it, with its engine */
 chessbox
+#endif
 fractals
 imageviewer
+#if !defined(YP3_SL6801) || defined(HAVE_LCD_COLOR) /* no 1-bit bitmaps this size */
 sudoku
+#endif
 reversi
 goban
 
-#ifndef OLYMPUS_MROBE_500
+#if !defined(OLYMPUS_MROBE_500) && !defined(HAVE_LCD_PALETTE) /* as rockboy */
 #if PLUGIN_BUFFER_SIZE > 0x40000 || PLUGIN_BUFFER_SIZE <= 0x20000 /* overlay */
 zxbox
 #endif
@@ -57,7 +141,9 @@ zxbox
 #if defined(HAVE_LCD_COLOR) && ( (LCD_HEIGHT >= 90 && LCD_WIDTH >=116) \
                               || (LCD_HEIGHT >= 96 && LCD_WIDTH >=75) ) \
  || defined(IRIVER_H100_SERIES) || defined(IAUDIO_M5)
+#if !defined(SL6801_FAMILY) || defined(HAVE_LCD_PALETTE) /* over 70 KiB over the plugin buffer */
 pacbox
+#endif
 #endif
 
 #if (defined(HAVE_LCD_COLOR) || defined(MROBE_100) || defined(SANSA_CLIPPLUS) \
@@ -67,7 +153,9 @@ pacbox
 doom
 #endif
 
-#if MEMORYSIZE > 2 /* we need a lot of RAM for instruments */
+#if defined(HAVE_MODERN_PLUGINS) && (MEMORYSIZE > 2 || defined(SIMULATOR))
+tunes /* midi.rock and mikmod.rock */
+#elif MEMORYSIZE > 2 /* we need a lot of RAM for instruments */
 #ifndef TS17_LARK /* no YP3_PAD keymap */
 midi
 #endif
@@ -84,7 +172,9 @@ mikmod
 pdbox
 #endif
 
-#if !defined(RB_PROFILE) && MEMORYSIZE > 2  /* mpegplayer allocates at least 2MB of RAM */
+/* mpegplayer allocates at least 2MB of RAM. The Video Player plays its files
+ * where it has HAVE_VIDEOPLAYER_MPG. */
+#if !defined(RB_PROFILE) && MEMORYSIZE > 2 && !defined(HAVE_VIDEOPLAYER_MPG)
 mpegplayer
 #endif
 
@@ -104,46 +194,55 @@ xrick
 #endif
 
 #if LCD_WIDTH >= 96 && LCD_HEIGHT >= 64
-/* its keys: the YP3's and the TS17's d-pad; no touch controls */
-#if CONFIG_KEYPAD == YP3_PAD
+/* its keys: the YP3's and the TS17's d-pad, or a pad on the screen */
+#if CONFIG_KEYPAD == YP3_PAD || defined(HAVE_ONSCREEN_PAD)
 anarch
 #endif
 celeste
 #endif
 
-#if defined(YP3_SL6801) || defined(TS17_LARK) || defined(TS28_LARK)
+#if (defined(YP3_SL6801) && defined(HAVE_LCD_COLOR)) || \
+    defined(TS17_LARK) || defined(TS28_LARK)
 videoplayer
 #endif
-#if defined(YP3_SL6801) || defined(TS17_LARK) || defined(TS28_LARK)
+#if (defined(YP3_SL6801) && defined(HAVE_LCD_COLOR)) || \
+    defined(TS17_LARK) || defined(TS28_LARK)
 rockgpt
 #endif
 
-/* RockTrack tracker (rocktrack/DESIGN.md); only tried on the YP3 so far */
-#if defined(YP3_SL6801) || defined(TS17_LARK) || defined(ROCKTRACK_ANY_TARGET)
+#ifdef HAVE_ROCKTRACK
 rocktrack
 #endif
 
-/* YP3 research ports (newplugins/research.txt): d-pad games that read the
- * YP3's keys (the YP3's, the TS17's); no touch controls */
+/* the YP3's keys, or a pad on the screen */
 #if defined(HAVE_LCD_COLOR) && LCD_WIDTH >= 128 && LCD_HEIGHT >= 128 \
-    && CONFIG_KEYPAD == YP3_PAD
-saf
-s3l
-ardurogue
-cgl
-flipper
+    && (CONFIG_KEYPAD == YP3_PAD || defined(HAVE_ONSCREEN_PAD))
 arduboy
-pokitto
-fxdemos
+flipper
+saf
+cgl
 gamebuino
+pokitto
+ardurogue
+#ifndef HAVE_LCD_PALETTE /* writes the framebuffer */
 prizmracing
-terrario
-#if CONFIG_RTC /* its clock */
-gotchi
 #endif
-ebt
 rumblo
+terrario
 #if LCD_HEIGHT >= 160
 tanks
+#endif
+#endif
+
+/* the YP3's keys, or touch with lib/ui */
+#if defined(HAVE_LCD_COLOR) && LCD_WIDTH >= 128 && LCD_HEIGHT >= 128 \
+    && (CONFIG_KEYPAD == YP3_PAD || \
+        (defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)))
+#ifndef HAVE_LCD_PALETTE /* writes the framebuffer */
+fxdemos
+#endif
+s3l
+#if CONFIG_RTC /* its clock */
+gotchi
 #endif
 #endif

@@ -1,0 +1,17 @@
+waveview.c
+
+/* the file and its columns; tests/ runs these on a PC */
+overview.c
+view.c
+wave.c
+
+/* what the app knows and does */
+playing.c
+recording.c
+saved.c
+texts.c
+
+/* what shows */
+plot.c
+screen_details.c
+screen_wave.c

@@ -126,7 +126,34 @@ EOF
 }' SOURCES.games
 
     cat <<EOF >> SOURCES
-/* rockbox frontend sources, from SOURCES.rockbox */
+/* rockbox frontend sources: the front end for the player's kind, and the
+ * rest from SOURCES.rockbox */
+#if defined(HAVE_MODERN_PLUGINS) && defined(HAVE_TOUCHSCREEN)
+touch/board.c
+touch/drawing.c
+touch/finger.c
+touch/game_menu.c
+touch/game_words.c
+touch/games.c
+touch/icon_bar.c
+touch/lettering.c
+touch/main.c
+touch/memory.c
+touch/palette.c
+touch/screen_board.c
+touch/stack.c
+touch/surface.c
+#else
+rockbox.c
+#ifdef HAVE_MODERN_PLUGINS
+touch/drawing.c
+touch/lettering.c
+touch/memory.c
+touch/speech.c
+touch/stack.c
+touch/surface.c
+#endif
+#endif
 EOF
     cat SOURCES.rockbox | cpp | grep -vE "^#" | sed '/^$/d' >> SOURCES
 

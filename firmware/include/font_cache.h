@@ -41,6 +41,9 @@ struct font_cache_entry
 {
     ucschar_t _char_code;
     unsigned char width;
+#ifdef HAVE_FONT_FALLBACK
+    bool missing;            /* holds the default glyph in its place */
+#endif
     unsigned char bitmap[1]; /* place holder */
 };
 

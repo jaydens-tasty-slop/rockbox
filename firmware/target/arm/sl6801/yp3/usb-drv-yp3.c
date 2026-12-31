@@ -14,6 +14,8 @@ struct yp3_usb_stats yp3_usb_stats;
 #endif
 #include "usb-pio-yp3.h"
 #include "usb-regs-yp3.h"
+#include "irq-yp3.h"
+#include "mmio-sl6801.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -35,13 +37,14 @@ enum { EP1_DMA_NONE, EP1_DMA_OUT, EP1_DMA_IN };
 #define USB_ADDRESS_MASK 0x7fu     /* device addresses are 7 bits */
 #define EP0_MAX_TRANSFER 0xffff    /* wLength is 16 bits */
 #define TRANSFER_TIMEOUT (HZ * 5)  /* blocking send/recv give up after 5 s */
-/* Bound on CSR polls while waiting for a flush or an EP0 ack to land; an
- * access budget, not a measured silicon time. */
+/* Bound on CSR polls while waiting for a flush to land; an access budget,
+ * not a measured silicon time. */
 #define FLUSH_POLL_LIMIT 10000u
-/* driver_error bits. RETIREMENT: a FIFO could not be flushed or acked, so
+#define EP0_ACK_LOOKS 8u        /* ep0_ack_out */
+/* driver_error bits. RETIREMENT: a FIFO could not be flushed, so
  * the driver shuts itself off (interrupt sources masked, every call
- * refused). It is sticky: usb_drv_init refuses while it is set, and only
- * usb_drv_startup() clears it.
+ * refused) until the host resets the bus or the player is unplugged and
+ * plugged in again; both set the endpoints up afresh.
  * REQUEST records a rejected API call (bad endpoint/type) and is cleared by
  * the next successful init. */
 #define DRIVER_ERROR_RETIREMENT 0x01
@@ -71,6 +74,9 @@ static bool ep0_zlp_pending;
 static uint8_t driver_error;
 static uint8_t ep1_dma;          /* EP1_DMA_*: direction DMA owns */
 static uintptr_t ep1_dma_start;
+#if SL6801_CHIP == 6806
+static volatile bool ep1_out_waits;
+#endif
 
 static void latch_request_error(void)
 {
@@ -132,10 +138,26 @@ static uint32_t ICODE_ATTR ep1_dma_end(void)
     if (ep1_dma == EP1_DMA_IN)
         YP3_USB_WRITE8(R_TXCSRH, INCSR_PIO_MODE >> 8);
     else
-        YP3_USB_WRITE8(R_RXCSRH, 0);
+        YP3_USB_WRITE8(R_RXCSRH, OUTCSR_PIO_MODE >> 8);
     index_leave(old);
     ep1_dma = EP1_DMA_NONE;
     return moved;
+}
+
+/* A short packet waits in EP1's OUT FIFO, which the DMA doesn't take. The
+ * count falls while a full packet is taken, and OUTPKTRDY may fall a little
+ * later: the DMA has to stand still, on a packet's end, and the packet to be
+ * there afterwards. If not, a short packet's interrupt is still to come. */
+static bool ICODE_ATTR ep1_dma_met_short(void)
+{
+    uint32_t address = YP3_USB_READ32(R_DMA_ADDR);
+    uint8_t old = index_enter(1);
+    bool is_short = YP3_USB_READ16(R_RXCOUNT) < YP3_USB_MPS &&
+                    !((address - (uint32_t)ep1_dma_start) % YP3_USB_MPS) &&
+                    YP3_USB_READ32(R_DMA_ADDR) == address &&
+                    (YP3_USB_READ16(R_RXCSR) & OUTCSR_OUTPKTRDY);
+    index_leave(old);
+    return is_short;
 }
 
 static void drain_signal(struct yp3_dir_state *s)
@@ -161,25 +183,30 @@ static bool wait_done(struct yp3_dir_state *s)
     return false;
 }
 
-static void retirement_failed(void)
+static void retirement_failed(const char *where)
 {
     if (driver_error & DRIVER_ERROR_RETIREMENT) return;
     driver_error |= DRIVER_ERROR_RETIREMENT;
+    dev_log("usb: the driver shuts itself off: %s", where);
+    (void)where;
     /* Do not service/rearm an uncertain FIFO or leave its IRQ source spinning.
-     * Recovery requires a fresh cold startup and board ownership, not a new
-     * request or an unrelated successful endpoint flush. */
+     * Recovery is not for a new request or an unrelated successful endpoint
+     * flush: only a bus reset (usb_drv_int) or usb_drv_init. */
     YP3_USB_WRITE8(R_INTRTXE, 0);
     YP3_USB_WRITE8(R_INTRRXE, 0);
-    YP3_USB_WRITE8(R_INTRUSBE, 0);
-    usb_drv_int_enable(false);
+    YP3_USB_WRITE8(R_INTRUSBE, driver_ready ? INTRUSB_RESET : 0);
+    if (!driver_ready) usb_drv_int_enable(false);
 }
 
-static bool flush_ep(unsigned ep, bool in)
+/* usb_drv_drop_out(): a host with data to send leaves no such gap. */
+#define DROP_QUIET_US 5000u
+
+static bool flush_fifo(unsigned ep, bool in, bool toggle)
 {
     uint8_t old = index_enter(ep);
     uint16_t command = in ?
-        (INCSR_PIO_MODE | INCSR_FLUSHFIFO | INCSR_CLEARDT) :
-        (OUTCSR_FLUSHFIFO | OUTCSR_CLEARDT);
+        (INCSR_PIO_MODE | INCSR_FLUSHFIFO | (toggle ? INCSR_CLEARDT : 0)) :
+        (OUTCSR_PIO_MODE | OUTCSR_FLUSHFIFO | (toggle ? OUTCSR_CLEARDT : 0));
     uint16_t reg = in ? R_TXCSR : R_RXCSR;
     /* Written twice (MUSB's recipe for double-buffered FIFOs; the ROM, 0x4cf4/
      * 0x4d14, writes once). Kept as-is; works on hardware. */
@@ -198,22 +225,28 @@ static bool flush_ep(unsigned ep, bool in)
     return idle;
 }
 
-/* Caller owns INDEX=0. ROM 0x50e8/0x50b8 wait for OUTPKTRDY to clear after
- * SVDOUT.
- * A later packet can reassert READY before it is sampled: do not acknowledge
- * it again here. An ambiguous timeout stops the driver, never reports success.
- * This poll cap is a finite access budget, not a measured silicon deadline. */
-static bool ep0_ack_out(uint16_t command)
+static bool flush_ep(unsigned ep, bool in)
 {
-    YP3_USB_WRITE16(R_TXCSR, command);
-    if (!(command & CSR0_SVDOUT)) return true;
-    for (unsigned i = 0; i < FLUSH_POLL_LIMIT; ++i)
-        if (!(YP3_USB_READ16(R_TXCSR) & CSR0_OUTPKTRDY)) return true;
-    retirement_failed();
-    return false;
+    return flush_fifo(ep, in, true);
 }
 
-static bool flush_ep0(uint16_t csr)
+/* Caller owns INDEX=0. ROM 0x50e8/0x50b8 wait for OUTPKTRDY to clear after
+ * SVDOUT; a second SVDOUT before that could acknowledge a packet nobody has
+ * read. The player clears it before the first look. The host's next packet
+ * sets it again, though: 20 us after the write that was so a third of the
+ * times. So nothing may come between the write and the looks, and if it is
+ * still set after them, that is the next packet, whose interrupt is pending. */
+static void ep0_ack_out(uint16_t command)
+{
+    int irq = disable_irq_save();
+    YP3_USB_WRITE16(R_TXCSR, command);
+    if (command & CSR0_SVDOUT)
+        for (unsigned i = 0; i < EP0_ACK_LOOKS; ++i)
+            if (!(YP3_USB_READ16(R_TXCSR) & CSR0_OUTPKTRDY)) break;
+    restore_irq(irq);
+}
+
+static void flush_ep0(uint16_t csr)
 {
     uint8_t old = index_enter(0);
     /* The IRQ owner supplies its classified snapshot. A fresh status sample
@@ -222,9 +255,8 @@ static bool flush_ep0(uint16_t csr)
     uint16_t command = 0;
     if (csr & CSR0_OUTPKTRDY) command |= CSR0_SVDOUT;
     if (csr & CSR0_SETUPEND) command |= CSR0_SVDSETUP;
-    bool ok = !command || ep0_ack_out(command);
-    index_leave(old);
-    return ok; /* No separate EP0 FIFO-flush bit is established. */
+    if (command) ep0_ack_out(command);
+    index_leave(old); /* No separate EP0 FIFO-flush bit is established. */
 }
 
 static void discard_state(struct yp3_dir_state *s, bool wake)
@@ -244,6 +276,10 @@ static void discard_state(struct yp3_dir_state *s, bool wake)
     drain_signal(s);
 }
 
+/* SETUP of a request without data stage, not yet acknowledged (see
+ * setup_irq). */
+static bool ep0_setup_ack_pending;
+
 static void discard_ep0(void)
 {
     discard_state(&ep0_in, true);
@@ -255,7 +291,8 @@ static void discard_ep0(void)
 static void cancel_ep0(uint16_t csr)
 {
     discard_ep0();
-    (void)flush_ep0(csr);
+    flush_ep0(csr);
+    ep0_setup_ack_pending = false;
 }
 
 /* Drop the EP1/EP2 requests and flush their FIFOs; a FIFO that will not
@@ -269,7 +306,7 @@ static bool reset_data_endpoints(void)
     if (driver_error & DRIVER_ERROR_RETIREMENT) return false;
     bool ok_in = flush_ep(1,true), ok_out = flush_ep(1,false);
     if (!flush_ep(2,true)) ok_in = false;
-    if (!ok_in || !ok_out) retirement_failed();
+    if (!ok_in || !ok_out) retirement_failed("reset_data_endpoints");
     return true;
 }
 
@@ -283,20 +320,19 @@ static void cancel_ep0_request(void)
     int old = disable_irq_save();
     bool active = ep0_in.active || ep0_out.active;
     discard_ep0();
-    if (active) retirement_failed();
+    if (active) retirement_failed("cancel_ep0_request");
     restore_irq(old);
 }
 
 /* SETUP packet layout (USB 2.0 9.3): byte fields, then three 16-bit
  * little-endian fields. */
-static bool setup_request(uint8_t *bytes, struct usb_ctrlrequest *req)
+static void setup_request(uint8_t *bytes, struct usb_ctrlrequest *req)
 {
     req->bRequestType = bytes[0];
     req->bRequest = bytes[1];
     req->wValue = (uint16_t)bytes[2] | ((uint16_t)bytes[3] << 8);
     req->wIndex = (uint16_t)bytes[4] | ((uint16_t)bytes[5] << 8);
     req->wLength = (uint16_t)bytes[6] | ((uint16_t)bytes[7] << 8);
-    return true;
 }
 
 /* MUSB handles EP0 status stages in hardware: the zero-length OUT that
@@ -306,10 +342,6 @@ static bool ep0_out_data_expected(void)
 {
     return ep0_out.active && ep0_out.length != 0;
 }
-
-/* SETUP of a request without data stage, not yet acknowledged (see
- * setup_irq). */
-static bool ep0_setup_ack_pending;
 
 static bool queue_ep0_packet(struct yp3_dir_state *s)
 {
@@ -398,7 +430,7 @@ static void setup_irq(uint16_t csr)
     bool no_data = count == SETUP_PACKET_SIZE &&
                    bytes[SETUP_WLENGTH_LO] == 0 &&
                    bytes[SETUP_WLENGTH_HI] == 0;
-    bool retired = no_data || ep0_ack_out(CSR0_SVDOUT);
+    if (!no_data) ep0_ack_out(CSR0_SVDOUT);
     ep0_setup_ack_pending = no_data;
     index_leave(old);
 
@@ -408,7 +440,6 @@ static void setup_irq(uint16_t csr)
      * while discarding the old software request. */
     discard_ep0();
     usb_core_control_cancelled();
-    if (!retired) return;
     if (count != SETUP_PACKET_SIZE) {
         usb_drv_stall(EP_CONTROL, true, true);
         return;
@@ -441,16 +472,25 @@ static void ep0_out_irq(void)
         setup_irq(csr);
         return;
     }
+    /* This SETUP was taken already, by the interrupt before: it came between
+     * that one's status read and its CSR read, so it raised another. Its
+     * acknowledge goes out with the reply (setup_irq). On its own, now, it
+     * would tell the host that the request is done, and the next request's data
+     * could come before anything is armed for it. */
+    if (ep0_setup_ack_pending && count == 0) {
+        index_leave(old);
+        return;
+    }
     if (!s->active) {
         unsigned drain = count < YP3_USB_MPS ? count : YP3_USB_MPS;
         yp3_usb_pio_fifo_read(0, NULL, 0, drain);
-        (void)ep0_ack_out(CSR0_SVDOUT);
+        ep0_ack_out(CSR0_SVDOUT);
         index_leave(old);
         return;
     }
     if (count > YP3_USB_MPS) {
         yp3_usb_pio_fifo_read(0, NULL, 0, YP3_USB_MPS);
-        (void)ep0_ack_out(CSR0_SVDOUT);
+        ep0_ack_out(CSR0_SVDOUT);
         index_leave(old);
         complete_dir(0, false, s, -1, s->progress);
         return;
@@ -460,9 +500,9 @@ static void ep0_out_irq(void)
     uint8_t *dst = s->buffer ? (uint8_t *)s->buffer + s->progress : NULL;
     yp3_usb_pio_fifo_read(0, dst, copy, count);
     s->progress += copy;
-    bool retired = ep0_ack_out(CSR0_SVDOUT);
+    ep0_ack_out(CSR0_SVDOUT);
     index_leave(old);
-    if (!retired || count > remain ||
+    if (count > remain ||
         (count < YP3_USB_MPS && s->progress < s->length))
         complete_dir(0, false, s, -1, s->progress);
     else if (s->progress == s->length)
@@ -505,8 +545,12 @@ static void ICODE_ATTR endpoint_irq(unsigned ep, bool in)
     if (ep == 1 && ep1_dma == (in ? EP1_DMA_IN : EP1_DMA_OUT)) {
         /* IN: packets of a DMA transfer; the DMA IRQ completes it. */
         if (in) return;
-        /* OUT: a short packet ended the transfer early. PIO takes it from
-         * where the DMA stopped. */
+        /* OUT: the packet that start_transfer() took itself has left its
+         * interrupt behind, and the DMA goes on. */
+        if (!ep1_dma_met_short())
+            return;
+        /* A short packet ended the transfer early. PIO takes it from where
+         * the DMA stopped. */
         uint32_t moved = ep1_dma_end();
         s->out.buffer = (uint8_t *)ep1_dma_start;
         s->out.capacity = s->length;
@@ -526,8 +570,9 @@ static void ICODE_ATTR endpoint_irq(unsigned ep, bool in)
         uint32_t count = in ? s->in.queued : s->out.received;
         if (!in && (result == YP3_USB_PIO_BAD_COUNT ||
                     result == YP3_USB_PIO_OVERFLOW) &&
-            !flush_ep(ep, false))
-            retirement_failed();
+            /* the host's toggle goes on */
+            !flush_fifo(ep, false, SL6801_CHIP != 6806))
+            retirement_failed("endpoint_irq");
         complete_dir(ep, in, s, -1, count);
     }
 }
@@ -556,9 +601,17 @@ void usb_drv_startup(void)
     semaphore_init(&ep2_in.done, 1, 0);
 }
 
+static void enable_endpoint_irqs(void)
+{
+    /* EP2 only after allocation */
+    YP3_USB_WRITE8(R_INTRTXE, (uint8_t)(IRQ_EP0 | IRQ_EP1));
+    /* EP0 uses TX status for both directions */
+    YP3_USB_WRITE8(R_INTRRXE, (uint8_t)IRQ_EP1);
+}
+
 void usb_drv_init(void)
 {
-    if (driver_ready || (driver_error & DRIVER_ERROR_RETIREMENT)) return;
+    if (driver_ready) return;
     if (!yp3_usb_board_prepare()) {
         driver_ready = false;
         latch_request_error();
@@ -575,20 +628,15 @@ void usb_drv_init(void)
     YP3_USB_WRITE8(USB_REG_POWER,
                    (uint8_t)(YP3_USB_READ8(USB_REG_POWER) &
                              ~USB_POWER_SOFTCONN));
-    if (!yp3_usb_board_controller_stage(YP3_USB_CONTROLLER_DISCONNECTED)) {
-        retirement_failed();
-        return;
-    }
+    yp3_usb_board_controller_stage(YP3_USB_CONTROLLER_DISCONNECTED);
     discard_state(&ep0_in, false); discard_state(&ep0_out, false);
     discard_state(&ep1_in, false); discard_state(&ep1_out, false);
     discard_state(&ep2_in, false);
     uint8_t old = index_enter(0);
     YP3_USB_WRITE16(R_TXMAXP, YP3_USB_MPS);
     YP3_USB_WRITE16(R_RXMAXP, YP3_USB_MPS);
-    if (!ep0_ack_out(CSR0_SVDOUT | CSR0_SVDSETUP)) {
-        index_leave(old);
-        return;
-    }
+    ep0_ack_out(CSR0_SVDOUT | CSR0_SVDSETUP);
+    ep0_setup_ack_pending = false;
     index_leave(old);
     old = index_enter(1);
     YP3_USB_WRITE16(R_TXMAXP, YP3_USB_MPS);
@@ -596,22 +644,16 @@ void usb_drv_init(void)
     index_leave(old);
     /* Keep sources masked until the bounded initial retirement succeeds. */
     if (!flush_ep(1,true) || !flush_ep(1,false) || !flush_ep(2,true)) {
-        retirement_failed();
+        retirement_failed("usb_drv_init");
         return;
     }
-    if (!yp3_usb_board_controller_stage(YP3_USB_CONTROLLER_FLUSHED)) {
-        retirement_failed();
-        return;
-    }
+    yp3_usb_board_controller_stage(YP3_USB_CONTROLLER_FLUSHED);
     /* ROM 0x4d6a drains each clear-on-read status byte before enabling
      * sources. */
     (void)YP3_USB_READ8(R_INTRUSB);
     (void)YP3_USB_READ8(R_INTRRX);
     (void)YP3_USB_READ8(R_INTRTX);
-    /* EP2 only after allocation */
-    YP3_USB_WRITE8(R_INTRTXE, (uint8_t)(IRQ_EP0 | IRQ_EP1));
-    /* EP0 uses TX status for both directions */
-    YP3_USB_WRITE8(R_INTRRXE, (uint8_t)IRQ_EP1);
+    enable_endpoint_irqs();
     YP3_USB_WRITE8(R_INTRUSBE, INTRUSB_RESET); /* no SOF/DMA/suspend enables */
     driver_ready = true;
     usb_drv_int_enable(true);
@@ -620,8 +662,8 @@ void usb_drv_init(void)
 
 void usb_drv_exit(void)
 {
-    bool was_ready = driver_ready;
-    if (!was_ready) return;
+    /* retired in usb_drv_init, it still holds the board */
+    if (!driver_ready && !(driver_error & DRIVER_ERROR_RETIREMENT)) return;
     YP3_USB_WRITE8(R_INTRTXE, 0);
     YP3_USB_WRITE8(R_INTRRXE, 0);
     YP3_USB_WRITE8(R_INTRUSBE, 0);
@@ -629,8 +671,7 @@ void usb_drv_exit(void)
     yp3_usb_drop_softconn();
     /* Unplugged mid-transfer, EP0 can still own a request. The controller
      * is going down, so drop it in software alone: cancel_ep0_request()
-     * would retire the driver, which keeps the board powered and refuses
-     * every later init until a reboot. */
+     * would retire the driver. */
     int irq = disable_irq_save();
     discard_ep0();
     restore_irq(irq);
@@ -639,7 +680,8 @@ void usb_drv_exit(void)
     discard_state(&ep1_in, true); discard_state(&ep1_out, true);
     discard_state(&ep2_in, true);
     driver_ready = false;
-    if (!(driver_error & DRIVER_ERROR_RETIREMENT)) yp3_usb_board_release();
+    yp3_usb_board_release();
+    driver_error &= ~DRIVER_ERROR_RETIREMENT;   /* it holds the board no more */
 }
 
 void usb_attach(void)
@@ -702,19 +744,33 @@ void yp3_usb_dev_in_state(char *buf, size_t size)
 }
 #endif
 
+/* The host starts over with a bus reset, and so does the driver: usb_drv_int
+ * flushes the endpoints next, which may retire it again. Rare, so not in RAM
+ * with its caller. */
+static void __attribute__((noinline)) revive(void)
+{
+    driver_error &= ~DRIVER_ERROR_RETIREMENT;
+    enable_endpoint_irqs();
+    dev_log("usb: back after a bus reset");
+}
+
 void ICODE_ATTR usb_drv_int(void)
 {
 #ifdef YP3_DEV
     yp3_usb_stats.irqs++;
     yp3_usb_stats.error = driver_error;
 #endif
-    if (!driver_ready || (driver_error & DRIVER_ERROR_RETIREMENT)) return;
+    if (!driver_ready) return;
     /* These status reads are consuming on this controller family: take each
      * exactly once, then process reset/setup before any stale endpoint
      * bits. */
     uint8_t global = YP3_USB_READ8(R_INTRUSB);
     uint8_t rx = YP3_USB_READ8(R_INTRRX);
     uint8_t tx = YP3_USB_READ8(R_INTRTX);
+    if (driver_error & DRIVER_ERROR_RETIREMENT) {
+        if (!(global & INTRUSB_RESET)) return;
+        revive();
+    }
 #ifdef YP3_DEV
     if (global & INTRUSB_RESET) yp3_usb_stats.resets++;
     if (tx & IRQ_EP0) yp3_usb_stats.ep0++;
@@ -755,6 +811,12 @@ void ICODE_ATTR usb_drv_int(void)
         else ep0_in_irq();
     }
     if (driver_error & DRIVER_ERROR_RETIREMENT) return;
+#if SL6801_CHIP == 6806
+    if (ep1_out_waits) {
+        ep1_out_waits = false;
+        rx |= IRQ_EP1;
+    }
+#endif
     if (rx & IRQ_EP1) endpoint_irq(1,false);
     if (driver_error & DRIVER_ERROR_RETIREMENT) return;
     if (tx & IRQ_EP1) endpoint_irq(1,true);
@@ -788,10 +850,13 @@ static int start_transfer(int endpoint, void *ptr, int length, bool in,
     enum yp3_usb_pio_result r;
     uint8_t index = index_enter(ep);
     /* DMA: EP1 only, whole packets, a word-aligned buffer, and (OUT) large
-     * enough not to end on an unannounced short packet. */
+     * enough not to end on an unannounced short packet. None for OUT on the
+     * SL6806: it never sees the packets that wait at its start, and can't
+     * tell when the controller has lost one (usb-pio-yp3.c). */
     bool dma = ep == 1 && length && !(length % YP3_USB_MPS) &&
                !((uintptr_t)ptr & 3u) &&
-               (in || (uint32_t)length >= EP1_DMA_MIN_OUT) &&
+               (in || (SL6801_CHIP != 6806 &&
+                       (uint32_t)length >= EP1_DMA_MIN_OUT)) &&
                ep1_dma == EP1_DMA_NONE;
     uint32_t done = 0;
     /* DMA only from an idle FIFO: a queued PIO packet would interleave. */
@@ -842,13 +907,22 @@ static int start_transfer(int endpoint, void *ptr, int length, bool in,
      * already and still waits in the FIFO: service it now. */
     if (ep == 1 && !in && !dma) {
         uint8_t i1 = index_enter(1);
-        bool pending = YP3_USB_READ16(R_RXCSR) & OUTCSR_OUTPKTRDY;
+        bool pending = yp3_usb_pio_out_waits() != -1;
         index_leave(i1);
+#if SL6801_CHIP == 6806
+        /* All of the transfer is PIO, 13 ms for 16 KB: not in here, with the
+         * interrupts off. */
+        if (pending) {
+            ep1_out_waits = true;
+            yp3_irq_pend(USB_IRQ);
+        }
+#else
         if (pending) {
             i1 = index_enter(1);
             endpoint_irq(1, false);
             index_leave(i1);
         }
+#endif
     }
     restore_irq(old);
     if (blocking && !wait_done(s)) {
@@ -892,7 +966,7 @@ void usb_drv_reset_endpoint(int endpoint, bool send)
     uint32_t count = send ? s->in.queued : s->out.received;
     discard_state(s, true);
     bool ok = !(driver_error & DRIVER_ERROR_RETIREMENT) && flush_ep(ep,send);
-    if (!ok) retirement_failed();
+    if (!ok) retirement_failed("usb_drv_reset_endpoint");
     restore_irq(irq);
     /* Retire software ownership before notifying core. A failed/uncertain
      * hardware flush is still an error completion; it is never success. */
@@ -929,7 +1003,7 @@ void usb_drv_ep_init(const struct usb_drv_ep_alloc_ctx *ctx, int endpoint)
             YP3_USB_WRITE16(R_RXMAXP, (uint16_t)mps);
         if (ep == 2) {
             if (!flush_ep(2,true)) {
-                retirement_failed();
+                retirement_failed("usb_drv_ep_init");
                 index_leave(old);
                 return;
             }
@@ -954,6 +1028,31 @@ void usb_drv_ep_deinit(const struct usb_drv_ep_alloc_ctx *ctx, int endpoint)
     }
 }
 
+#ifdef USB_STORAGE_FAILED_WRITE_IN_STEP
+/* No OUT transfer is armed: takes what the host still sends, up to length
+ * bytes, and drops it. Ends when nothing has come for a while. */
+void usb_drv_drop_out(uint32_t length)
+{
+    uint32_t since = REG(SL6801_COUNTER_LO), dropped = 0;
+    while (dropped < length && REG(SL6801_COUNTER_LO) - since < DROP_QUIET_US) {
+        int irq = disable_irq_save();
+        uint8_t old = index_enter(1);
+        int waits = yp3_usb_pio_out_waits();
+        if (waits == YP3_USB_PIO_OUT_LOST) {
+            flush_fifo(1, false, false);
+        } else if (waits >= 0) {
+            uint32_t count = MIN((uint32_t)waits, YP3_USB_MPS);
+            dropped += count;
+            yp3_usb_pio_out_take(NULL, 0, count, dropped < length);
+        }
+        index_leave(old);
+        restore_irq(irq);
+        if (waits != -1)
+            since = REG(SL6801_COUNTER_LO);
+    }
+}
+#endif
+
 bool usb_drv_stalled(int endpoint, bool in)
 {
     unsigned ep = (unsigned)EP_NUM(endpoint);
@@ -973,6 +1072,9 @@ void usb_drv_stall(int endpoint, bool stall, bool in)
     if (ep == 0) {
         if (stall) cancel_ep0_request();
         if (driver_error & DRIVER_ERROR_RETIREMENT) return;
+        /* no new SETUP between the test and the write: it would be
+         * acknowledged unread */
+        int irq = disable_irq_save();
         uint8_t old = index_enter(0);
         /* Do not consume READY/SETUPEND when changing halt state. Writing zero
          * to clear SENDSTALL is a candidate CSR rule, still a physical gate.
@@ -984,6 +1086,7 @@ void usb_drv_stall(int endpoint, bool stall, bool in)
         }
         YP3_USB_WRITE16(R_TXCSR, command);
         index_leave(old);
+        restore_irq(irq);
     } else {
         int irq = disable_irq_save();
         if (driver_error & DRIVER_ERROR_RETIREMENT) {
@@ -995,13 +1098,15 @@ void usb_drv_stall(int endpoint, bool stall, bool in)
         uint32_t count = in ? s->in.queued : s->out.received;
         discard_state(s,true);
         bool ok = flush_ep(ep,in);
-        if (!ok) retirement_failed();
+        if (!ok) retirement_failed("usb_drv_stall");
         else {
             uint8_t old = index_enter(ep);
             uint16_t csr = in ? R_TXCSR : R_RXCSR;
             uint16_t command = stall ?
-                (in ? INCSR_PIO_MODE | INCSR_SENDSTALL : OUTCSR_SENDSTALL) :
-                (in ? INCSR_PIO_MODE | INCSR_CLEARDT : OUTCSR_CLEARDT);
+                (in ? INCSR_PIO_MODE | INCSR_SENDSTALL :
+                      OUTCSR_PIO_MODE | OUTCSR_SENDSTALL) :
+                (in ? INCSR_PIO_MODE | INCSR_CLEARDT :
+                      OUTCSR_PIO_MODE | OUTCSR_CLEARDT);
             YP3_USB_WRITE16(csr, command);
             index_leave(old);
         }
@@ -1021,5 +1126,10 @@ bool usb_drv_connected(void)
 }
 /* this profile is full-speed only */
 int usb_drv_port_speed(void) { return 0; }
+#if SL6801_CHIP == 6806
+/* The last frame a host started; it stands still without one */
+unsigned usb_drv_frame(void)
+{ return driver_ready ? YP3_USB_READ16(R_FRAME) : 0; }
+#endif
 void usb_drv_set_test_mode(int mode)
 { (void)mode; latch_request_error(); }

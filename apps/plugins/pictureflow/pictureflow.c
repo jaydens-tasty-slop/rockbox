@@ -183,7 +183,7 @@ const struct button_mapping pf_context_buttons[] =
     {PF_CONTEXT,      BUTTON_MENU|BUTTON_REL,     BUTTON_MENU},
     {PF_TRACKLIST,    BUTTON_MENU|BUTTON_REPEAT,  BUTTON_MENU},
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* A, B, L1/R1 (jump) and Y (WPS) come from the core pad map */
     {PF_MENU,         BUTTON_PAD_MENU,            BUTTON_NONE},
     {PF_QUIT,         BUTTON_PAD_HOME,            BUTTON_NONE},
@@ -5066,12 +5066,19 @@ static int pictureflow_main(void)
                 if (show_tracks_while_browsing)
                     show_tracks_while_browsing = false;
 #if PF_PLAYBACK_CAPABLE
+#ifdef HAVE_SHARED_CODEC_PLUGIN_BUFFER
+                else {  /* music can't play beside a plugin */
+                    if (start_playback(true))
+                        return PLUGIN_GOTO_WPS;
+                }
+#else
                 else if(pf_cfg.auto_wps != 0) {
                     if (start_playback(true))
                         return PLUGIN_GOTO_WPS;
                 }
                 else
                     start_playback(false);
+#endif
 #endif
             }
             break;

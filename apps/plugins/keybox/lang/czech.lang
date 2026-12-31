@@ -1,0 +1,1034 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Czech. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: KEYBOX_HELP
+  desc: help; | starts a new paragraph. "Show" is KEYBOX_SHOW, "Other characters" is KEYBOX_OTHER_CHARACTERS.
+  user: core
+  <source>
+    *: "Keybox keeps your passwords in a file that only the master password opens.|If you forget the master password, nobody can bring the list back.|Select opens an entry and presses buttons. Hold Select for the menu. Left goes back; on the keyboard, hold it.|Letters that the keyboard doesn't have are in the menu, under Other characters.|It locks when you leave, and when the display has been dark for a minute. A change that you haven't saved is kept then, unless you plug in a cable.|The protection is simple: it stops someone who picks up the player, not an expert who has the file. Keep a copy of the list somewhere safe."
+    touchscreen: "Keybox keeps your passwords in a file that only the master password opens.|If you forget the master password, nobody can bring the list back.|Tap an entry to see it, and Show for its password. To leave, tap the arrow at the top or swipe up from the bottom.|Letters that the keyboard doesn't have are in the menu, under Other characters.|It locks when you leave, and when the display has been dark for a minute. A change that you haven't saved is kept then, unless you plug in a cable.|The protection is simple: it stops someone who picks up the player, not an expert who has the file. Keep a copy of the list somewhere safe."
+  </source>
+  <dest>
+    *: "Hesla uchovávají vaše hesla v souboru, který otevře jen hlavní heslo.|Zapomenete-li hlavní heslo, seznam už nikdo nevrátí.|Select otevírá položky a mačká tlačítka. Podržený Select otevře menu. Left jde zpět; na klávesnici ho podržte.|Písmena, která klávesnice nemá, jsou v menu pod Jiné znaky.|Zamkne se, když odejdete a když je displej minutu zhasnutý. Neuložená změna se přitom podrží, pokud nezapojíte kabel.|Ochrana je jednoduchá: zastaví toho, kdo vezme přehrávač do ruky, ne odborníka se souborem. Kopii seznamu si uložte na bezpečném místě."
+    touchscreen: "Hesla uchovávají vaše hesla v souboru, který otevře jen hlavní heslo.|Zapomenete-li hlavní heslo, seznam už nikdo nevrátí.|Klepnutím na položku ji zobrazíte, přes Ukázat její heslo. Odejdete klepnutím na šipku nahoře nebo přejetím zdola nahoru.|Písmena, která klávesnice nemá, jsou v menu pod Jiné znaky.|Zamkne se, když odejdete a když je displej minutu zhasnutý. Neuložená změna se přitom podrží, pokud nezapojíte kabel.|Ochrana je jednoduchá: zastaví toho, kdo vezme přehrávač do ruky, ne odborníka se souborem. Kopii seznamu si uložte na bezpečném místě."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ABOUT
+  desc: about page; | starts a new paragraph. The names, keybox.dat and the folder stay as they are.
+  user: core
+  <source>
+    *: "The list is the file keybox.dat in the folder /.rockbox/rocks/apps. The Keybox of earlier versions opens it too.|It is encrypted with the Tiny Encryption Algorithm of David Wheeler and Roger Needham, with an MD5 key. That is old and simple.|From Keybox by Nils Wallménius. MD5 by the VideoLAN team. GPL."
+  </source>
+  <dest>
+    *: "Seznam je soubor keybox.dat ve složce /.rockbox/rocks/apps. Otevře ho i Keybox z dřívějších verzí.|Je šifrován algoritmem Tiny Encryption Algorithm, jehož autory jsou David Wheeler a Roger Needham, s klíčem MD5. Je to staré a jednoduché.|Z pluginu Keybox od Nils Wallménius. MD5 od týmu VideoLAN. GPL."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET_ASK
+  desc: question above KEYBOX_KEEP and KEYBOX_DELETE_ALL
+  user: core
+  <source>
+    *: "Delete all passwords?"
+  </source>
+  <dest>
+    *: "Smazat všechna hesla?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_KEEP
+  desc: its first answer. Short.
+  user: core
+  <source>
+    *: "No, keep them"
+  </source>
+  <dest>
+    *: "Ne, ponechat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DELETE_ALL
+  desc: its other answer. Short.
+  user: core
+  <source>
+    *: "Delete all"
+  </source>
+  <dest>
+    *: "Smazat vše"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ALL_DELETED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "All deleted"
+  </source>
+  <dest>
+    *: "Vše smazáno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_DELETED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Not deleted: the card has a fault"
+  </source>
+  <dest>
+    *: "Nesmazáno: karta má chybu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_DELETED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Card fault: not deleted"
+  </source>
+  <dest>
+    *: "Chyba karty: nesmazáno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SAVE_DAMAGED
+  desc: question: the end of the file on the card is damaged, and saving writes the file without it
+  user: core
+  <source>
+    *: "Save without the damaged part?"
+  </source>
+  <dest>
+    *: "Uložit bez poškozené části?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_SAVED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Neuloženo. Není karta plná?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_SAVED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Not saved: card full?"
+  </source>
+  <dest>
+    *: "Neuloženo: karta plná?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HALF_SAVED
+  desc: message for a moment: whether the change was saved is seen at the next start. One line.
+  user: core
+  <source>
+    *: "The card failed: look at the next start"
+  </source>
+  <dest>
+    *: "Karta selhala: ověřte při dalším spuštění"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HALF_SAVED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Card failed: look again"
+  </source>
+  <dest>
+    *: "Chyba karty: ověřte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "The card has a fault: nothing is saved"
+  </source>
+  <dest>
+    *: "Karta má chybu: nic se neukládá"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY_SHORT
+  desc: the same on a small screen, and above the list there: at most 25 letters
+  user: core
+  <source>
+    *: "Card fault: no changes"
+  </source>
+  <dest>
+    *: "Chyba karty: beze změn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY_LIST
+  desc: above the list of entries; several lines
+  user: core
+  <source>
+    *: "The card has a fault. Nothing can be changed"
+  </source>
+  <dest>
+    *: "Karta má chybu. Nic nelze měnit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_CHANGED
+  desc: message for a moment: a computer has changed the file meanwhile. One line.
+  user: core
+  <source>
+    *: "Not saved: the file has changed"
+  </source>
+  <dest>
+    *: "Neuloženo: soubor se změnil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_CHANGED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "File changed: not saved"
+  </source>
+  <dest>
+    *: "Soubor jiný: neuloženo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DISCARD_ASK
+  desc: question when an entry that was changed is left without saving
+  user: core
+  <source>
+    *: "Discard the changes?"
+  </source>
+  <dest>
+    *: "Zahodit změny?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_USER_NAME
+  desc: label of a field, and of a row with the name at its end
+  user: core
+  <source>
+    *: "User name"
+  </source>
+  <dest>
+    *: "Uživatelské jméno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_USER_NAME_SHORT
+  desc: the same on a small screen: at most 9 letters
+  user: core
+  <source>
+    *: "User"
+  </source>
+  <dest>
+    *: "Uživatel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_PASSWORD
+  desc: label of a field; also a title where KEYBOX_MASTER_PASSWORD doesn't fit
+  user: core
+  <source>
+    *: "Password"
+  </source>
+  <dest>
+    *: "Heslo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOTHING
+  desc: in place of a user name or password that is empty
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Žádné"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_ENTRY
+  desc: title. Short.
+  user: core
+  <source>
+    *: "New entry"
+  </source>
+  <dest>
+    *: "Nová položka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_GIVE_TITLE
+  desc: message for a moment: an entry needs a title before it is saved. One line.
+  user: core
+  <source>
+    *: "Give it a title"
+  </source>
+  <dest>
+    *: "Zadejte název"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NO_TITLE
+  desc: in the list, in place of a title that is empty
+  user: core
+  <source>
+    *: "No title"
+  </source>
+  <dest>
+    *: "Bez názvu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HIDE_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Hide password"
+  </source>
+  <dest>
+    *: "Skrýt heslo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HIDE
+  desc: button beside the password that is typed, and KEYBOX_HIDE_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Hide"
+  </source>
+  <dest>
+    *: "Skrýt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SHOW_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Show password"
+  </source>
+  <dest>
+    *: "Ukázat heslo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SHOW
+  desc: button beside the password that is typed, and KEYBOX_SHOW_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Show"
+  </source>
+  <dest>
+    *: "Ukázat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DELETE_ASK
+  desc: question; %s is the title of the entry
+  user: core
+  <source>
+    *: "Delete %s?"
+  </source>
+  <dest>
+    *: "Smazat %s?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CUT_OFF
+  desc: above the list of entries; several lines
+  user: core
+  <source>
+    *: "The file is damaged. Its last entries are lost"
+  </source>
+  <dest>
+    *: "Soubor je poškozený. Poslední položky jsou ztraceny"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CUT_OFF_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Damaged: some are lost"
+  </source>
+  <dest>
+    *: "Poškozeno: část chybí"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_EMPTY
+  desc: in place of the list; title
+  user: core
+  <source>
+    *: "No passwords yet"
+  </source>
+  <dest>
+    *: "Zatím žádná hesla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ADD_FIRST
+  desc: below KEYBOX_EMPTY; the button Add is at the bottom
+  user: core
+  <source>
+    *: "Add the first one"
+  </source>
+  <dest>
+    *: "Přidejte první"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHANGE_MASTER
+  desc: menu entry
+  user: core
+  <source>
+    *: "Change master password"
+  </source>
+  <dest>
+    *: "Změnit hlavní heslo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LOCK
+  desc: menu entry: the list closes until the master password is typed
+  user: core
+  <source>
+    *: "Lock"
+  </source>
+  <dest>
+    *: "Zamknout"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET
+  desc: menu entry: deletes all entries and the master password, after a question
+  user: core
+  <source>
+    *: "Reset Keybox"
+  </source>
+  <dest>
+    *: "Vynulovat Hesla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FULL
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Keybox is full"
+  </source>
+  <dest>
+    *: "Seznam hesel je plný"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NO_MATCH
+  desc: KEYBOX_DIFFERENT where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "No match"
+  </source>
+  <dest>
+    *: "Neshoda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_WRONG
+  desc: KEYBOX_WRONG_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Wrong"
+  </source>
+  <dest>
+    *: "Chyba"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_MASTER_PASSWORD
+  desc: title of the screen where it is typed. Short.
+  user: core
+  <source>
+    *: "Master password"
+  </source>
+  <dest>
+    *: "Hlavní heslo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OLD_PASSWORD
+  desc: title: the master password until now. Short.
+  user: core
+  <source>
+    *: "Old password"
+  </source>
+  <dest>
+    *: "Staré heslo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OLD_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Old one"
+  </source>
+  <dest>
+    *: "Staré"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_PASSWORD
+  desc: title: a new master password is chosen. Short.
+  user: core
+  <source>
+    *: "New password"
+  </source>
+  <dest>
+    *: "Nové heslo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "New one"
+  </source>
+  <dest>
+    *: "Nové"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_REPEAT_PASSWORD
+  desc: title: the new password is typed once more. Short.
+  user: core
+  <source>
+    *: "Repeat it"
+  </source>
+  <dest>
+    *: "Zopakujte ho"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_REPEAT_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Repeat"
+  </source>
+  <dest>
+    *: "Znovu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TOO_LONG
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "No longer than 31 letters"
+  </source>
+  <dest>
+    *: "Nejvýše 31 znaků"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_WRONG_PASSWORD
+  desc: in the field, in place of what was typed. Short.
+  user: core
+  <source>
+    *: "Wrong password"
+  </source>
+  <dest>
+    *: "Špatné heslo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_UNREADABLE
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "The file can't be read. Try again"
+  </source>
+  <dest>
+    *: "Soubor nelze načíst. Zkuste to znovu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_UNREADABLE_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Can't read the file"
+  </source>
+  <dest>
+    *: "Soubor nelze načíst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TYPE_FIRST
+  desc: message for a moment: OK was pressed with nothing typed. One line.
+  user: core
+  <source>
+    *: "Type a password first"
+  </source>
+  <dest>
+    *: "Nejdřív napište heslo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DIFFERENT
+  desc: in the field: the second password isn't as the first; both are to be typed again
+  user: core
+  <source>
+    *: "They don't match. Again"
+  </source>
+  <dest>
+    *: "Neshodují se. Znovu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DIFFERENT_SHORT
+  desc: the same on a small screen: at most 20 letters
+  user: core
+  <source>
+    *: "They don't match"
+  </source>
+  <dest>
+    *: "Neshodují se"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHANGED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Password changed"
+  </source>
+  <dest>
+    *: "Heslo změněno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SAVED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Password saved"
+  </source>
+  <dest>
+    *: "Heslo uloženo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OTHER_ASK
+  desc: question before Rockbox's own keyboard opens, which doesn't hide what is typed
+  user: core
+  <source>
+    *: "The next keyboard shows the password. Open it?"
+  </source>
+  <dest>
+    *: "Další klávesnice heslo ukáže. Otevřít?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OTHER_CHARACTERS
+  desc: menu entry: opens a keyboard with more characters. The help names it.
+  user: core
+  <source>
+    *: "Other characters"
+  </source>
+  <dest>
+    *: "Jiné znaky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LOCK_ASK
+  desc: question: Keybox asks for the password again over an entry that is being changed, and Back was pressed
+  user: core
+  <source>
+    *: "Your unsaved change will be lost. Lock?"
+  </source>
+  <dest>
+    *: "Neuložená změna bude ztracena. Zamknout?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_START
+  desc: first screen, before there is a list; title
+  user: core
+  <source>
+    *: "Keep your passwords here"
+  </source>
+  <dest>
+    *: "Uchovávejte si zde hesla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ONE_OPENS_ALL
+  desc: below KEYBOX_START
+  user: core
+  <source>
+    *: "One master password opens them all"
+  </source>
+  <dest>
+    *: "Jedno hlavní heslo je otevře všechna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ONE_OPENS_ALL_SHORT
+  desc: the same on a small screen: at most two lines
+  user: core
+  <source>
+    *: "One password opens all"
+  </source>
+  <dest>
+    *: "Jedno heslo otevře vše"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHOOSE_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Choose a password"
+  </source>
+  <dest>
+    *: "Zvolit heslo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHOOSE
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Zvolit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_DAMAGED
+  desc: first screen; title
+  user: core
+  <source>
+    *: "The file is damaged"
+  </source>
+  <dest>
+    *: "Soubor je poškozený"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOTHING_READ
+  desc: below KEYBOX_FILE_DAMAGED
+  user: core
+  <source>
+    *: "Nothing in it can be read"
+  </source>
+  <dest>
+    *: "Nelze z něj nic načíst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET_BUTTON
+  desc: button beside Back: starts anew with an empty list, after a question. Very short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "Obnovit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CARD_FAULT
+  desc: first screen; title
+  user: core
+  <source>
+    *: "The card has a fault"
+  </source>
+  <dest>
+    *: "Karta má chybu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LIST_UNREADABLE
+  desc: below KEYBOX_CARD_FAULT
+  user: core
+  <source>
+    *: "The list can't be read. A computer can repair the card"
+  </source>
+  <dest>
+    *: "Seznam nelze načíst. Kartu může opravit počítač"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TRY_AGAIN
+  desc: button beside Back
+  user: core
+  <source>
+    *: "Try again"
+  </source>
+  <dest>
+    *: "Zkusit znovu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_AGAIN
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Again"
+  </source>
+  <dest>
+    *: "Znovu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SPACE
+  desc: the space bar of the keyboard. Very short.
+  user: core
+  <source>
+    *: "Space"
+  </source>
+  <dest>
+    *: "Mezera"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -105,7 +105,7 @@ void PlayGameState::createPuzzle(uint8_t level) {
 
                 Point cell = { r % gridSize, r / gridSize };
                 
-                toggleCell(gridSize, cell, true);
+                toggleCell(level, cell, true);
                 this->create[r / gridSize][r % gridSize] = 1;
                 break;
                 

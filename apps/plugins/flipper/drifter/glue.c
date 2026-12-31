@@ -8,8 +8,8 @@ static const char *const help[] = {
     "",
     "LEFT / RIGHT: push the boat; the longer you hold, the stronger.",
     "DOWN: switch between a moving boat and moving banks.",
-    "SELECT restarts after a crash.",
-    "Hold SELECT+UP for half a second to open this menu (Quit is here).",
+    FLIPPER_HELP("SELECT restarts after a crash.", "A restarts after a crash."),
+    FLIPPER_HELP_MENU,
     NULL,
 };
 
@@ -18,7 +18,6 @@ static const char *const credits[] = {
     "Copyright (C) Jed Lejosne",
     "github.com/jean-edouard/flipperzero-drifter",
     "License: GPL v3.",
-    "Full text: rocks/games/drifter/LICENSE.txt on the card.",
     NULL,
 };
 

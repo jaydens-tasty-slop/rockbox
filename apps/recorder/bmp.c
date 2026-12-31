@@ -59,6 +59,9 @@
 #ifndef __PCTOOL__
 #include "config.h"
 #include "resize.h"
+#if defined(HAVE_ALBUMART_CACHE) && !defined(PLUGIN)
+#include "albumart_cache.h"
+#endif
 #else
 #undef DEBUGF
 #define DEBUGF(...)
@@ -197,6 +200,7 @@ struct bmp_args {
      * of the bitmap. Initalize to 0x80 before calling */
     unsigned char first_alpha_byte;
 };
+
 
 static unsigned int read_part_line(struct bmp_args *ba)
 {
@@ -365,6 +369,10 @@ static struct img_part *store_part_bmp(void *args)
 {
     struct bmp_args *ba = (struct bmp_args *)args;
 
+#if defined(HAVE_ALBUMART_CACHE) && !defined(PLUGIN) && !defined(__PCTOOL__)
+    if (albumart_cache_cancelled())
+        return NULL;
+#endif
     ba->part.len = read_part_line(ba);
 #ifdef HAVE_LCD_COLOR
     ba->part.buf = (struct uint8_rgb *)ba->buf;
@@ -497,6 +505,27 @@ void output_row_8_native(uint32_t row, void * row_in,
 }
 #endif
 
+/* Damaged files: without this their numbers are believed. */
+#ifdef HAVE_PICTURE_CHECKS
+/* Before the sizes are cut to shorts: 70000 became 4464 */
+static bool is_bad_bmp_size(const struct bmp_header *header)
+{
+    const int32_t width = letoh32(header->width);
+    const int32_t height = letoh32(header->height);
+    return width > 32767 || height > 32767 || height < -32767;
+}
+
+static bool is_bad_bmp(const struct dim *size, int depth)
+{
+    bool known_depth = depth == 1 || depth == 4 || depth == 8 || depth == 15
+                    || depth == 16 || depth == 24 || depth == 32;
+    return !known_depth || size->width <= 0 || size->height <= 0;
+}
+#else
+#define is_bad_bmp(size, depth) false
+#define is_bad_bmp_size(header) false
+#endif
+
 /******************************************************************************
  * read_bmp_fd()
  *
@@ -567,6 +596,8 @@ int read_bmp_fd(int fd,
         return -3;
     }
 
+    if (is_bad_bmp_size(&bmph))
+        return -6;
     src_dim.width = letoh32(bmph.width);
     src_dim.height = letoh32(bmph.height);
     if (src_dim.height < 0) {     /* Top-down BMP file */
@@ -577,6 +608,8 @@ int read_bmp_fd(int fd,
     }
 
     depth = letoh16(bmph.bit_count);
+    if (is_bad_bmp(&src_dim, depth))
+        return -6;
     /* 4-byte boundary aligned */
     read_width = ((src_dim.width * (depth == 15 ? 16 : depth) + 7) >> 3);
     padded_width = (read_width + 3) & ~3;

@@ -15,9 +15,10 @@ static const char *const help[] = {
     "Flood the whole board with one pattern within 20 moves; 999 "
     "levels.", "",
     "Directions: choose a pattern.", "",
-    "Select: flood with the chosen pattern (A); starts the game.", "",
-    "Select + Down: back to the title (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: flood with the chosen pattern (A); starts the game.",
+            "A: flood with the chosen pattern; starts the game."), "",
+    AB_HELP("Select + Down: back to the title (B).", "B: back to the title."), "",
+    AB_HELP_MENU,
     NULL
 };
 

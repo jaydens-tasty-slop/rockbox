@@ -24,7 +24,7 @@
 
 /* to be #included by lcd-16bit*.c */
 
-#if !defined(ROW_INC) || !defined(COL_INC)
+#if (!defined(ROW_INC) || !defined(COL_INC)) && !defined(HAVE_LCD_PALETTE)
 #error ROW_INC or COL_INC not defined
 #endif
 
@@ -35,8 +35,14 @@ enum fill_opt {
 };
 
 /*** globals ***/
+#ifdef HAVE_LCD_PALETTE
+/* lcd-palette.c reads up to two bytes past the last pixel */
+static unsigned char lcd_static_framebuffer[LCD_FBHEIGHT * LCD_FBWIDTH + 2]
+    IRAM_LCDFRAMEBUFFER CACHEALIGN_AT_LEAST_ATTR(16);
+#else
 static fb_data lcd_static_framebuffer[LCD_FBHEIGHT][LCD_FBWIDTH]
     IRAM_LCDFRAMEBUFFER CACHEALIGN_AT_LEAST_ATTR(16);
+#endif
 
 static void *lcd_frameaddress_default(int x, int y);
 
@@ -46,11 +52,19 @@ static long lcd_backdrop_offset IDATA_ATTR = 0;
 /* shouldn't be changed unless you want system-wide framebuffer changes! */
 struct frame_buffer_t lcd_framebuffer_default =
 {
+#ifdef HAVE_LCD_PALETTE
+    {
+        .data       = lcd_static_framebuffer
+    },
+    .get_address_fn = &lcd_frameaddress_default,
+    .stride         = LCD_FBWIDTH,      /* bytes */
+#else
     {
         .fb_ptr     = &lcd_static_framebuffer[0][0]
     },
     .get_address_fn = &lcd_frameaddress_default,
     .stride         = STRIDE_MAIN(LCD_WIDTH, LCD_HEIGHT),
+#endif
     .elems          = (LCD_FBWIDTH*LCD_FBHEIGHT),
 };
 
@@ -70,22 +84,68 @@ static struct viewport default_vp =
 
 struct viewport* lcd_current_viewport IDATA_ATTR;
 
+#ifdef HAVE_PLUGIN_CANVAS
+/* The same pixels, from the canvas's top left corner on */
+struct frame_buffer_t lcd_framebuffer_canvas =
+{
+    {
+        .fb_ptr     = &lcd_static_framebuffer[PLUGIN_CANVAS_Y][PLUGIN_CANVAS_X]
+    },
+    .get_address_fn = &lcd_frameaddress_default,
+    .stride         = STRIDE_MAIN(LCD_WIDTH, LCD_HEIGHT),
+    .elems          = LCD_FBWIDTH * PLUGIN_CANVAS_HEIGHT - PLUGIN_CANVAS_X,
+};
+
+static struct viewport canvas_vp;
+static bool canvas_on;
+
+void lcd_set_canvas(bool on)
+{
+    struct viewport *from = on ? &default_vp : &canvas_vp;
+    struct viewport *to = on ? &canvas_vp : &default_vp;
+
+    canvas_on = on;
+    if (on && !canvas_vp.buffer)
+    {
+        canvas_vp = default_vp;
+        canvas_vp.width = PLUGIN_CANVAS_WIDTH;
+        canvas_vp.height = PLUGIN_CANVAS_HEIGHT;
+        canvas_vp.buffer = &lcd_framebuffer_canvas;
+    }
+    if (lcd_current_viewport == from)
+        lcd_set_viewport(to);
+}
+
+bool lcd_canvas_is_on(void)
+{
+    return canvas_on;
+}
+#endif
+
 static void *lcd_frameaddress_default(int x, int y)
 {
     /* the default expects a buffer the same size as the screen */
     struct frame_buffer_t *fb = lcd_current_viewport->buffer;
 
+#ifdef HAVE_LCD_PALETTE
+    (void)x;        /* its row: a pixel has no address of its own */
+    return fb->ch_ptr + y * fb->stride;
+#else
 #if LCD_STRIDEFORMAT == VERTICAL_STRIDE
     size_t element = (x * LCD_NATIVE_STRIDE(fb->stride)) + y;
 #else
     size_t element = (y * LCD_NATIVE_STRIDE(fb->stride)) + x;
 #endif
     return fb->fb_ptr + element;/*(element % fb->elems);*/
+#endif
 }
 
 /* LCD init */
 void lcd_init(void)
 {
+#ifdef HAVE_LCD_PALETTE
+    lcd_set_palette(NULL, 0);
+#endif
     /* Initialize the viewport */
     lcd_set_viewport(NULL);
 
@@ -101,7 +161,11 @@ void lcd_clear_display(void)
 {
     struct viewport* old_vp = lcd_current_viewport;
 
+#ifdef HAVE_PLUGIN_CANVAS
+    lcd_current_viewport = lcd_init_viewport(NULL);
+#else
     lcd_current_viewport = &default_vp;
+#endif
 
     lcd_clear_viewport();
 
@@ -131,6 +195,15 @@ unsigned lcd_get_background(void)
 }
 
 
+#ifdef HAVE_LCD_PALETTE
+/* a backdrop is a second framebuffer, packed as the screen's */
+void lcd_set_backdrop(fb_data* backdrop)
+{
+    lcd_backdrop = backdrop;
+    lcd_backdrop_offset = backdrop ? (intptr_t)backdrop -
+                          (intptr_t)lcd_current_viewport->buffer->data : 0;
+}
+#else
 void lcd_set_backdrop(fb_data* backdrop)
 {
     lcd_backdrop = backdrop;
@@ -145,6 +218,7 @@ void lcd_set_backdrop(fb_data* backdrop)
         lcd_fastpixelfuncs = lcd_fastpixelfuncs_bgcolor;
     }
 }
+#endif
 
 fb_data* lcd_get_backdrop(void)
 {
@@ -223,6 +297,7 @@ static inline int clamp(int val, int min, int max)
     return val;
 }
 
+#ifndef HAVE_LCD_PALETTE /* it writes RGB565 */
 #ifndef _WIN32
 /*
  * weak attribute doesn't work for win32 as of gcc 4.6.2 and binutils 2.21.52
@@ -410,6 +485,8 @@ void lcd_blit_yuv(unsigned char * const src[3],
     lcd_update_rect(LCD_WIDTH - dst_y - height, dst_x, height, width);
 #endif
 }
+
+#endif /* !HAVE_LCD_PALETTE */
 
 /* Fill a rectangle with a gradient. This function draws only the partial
  * gradient. It assumes the original gradient is src_height high and skips

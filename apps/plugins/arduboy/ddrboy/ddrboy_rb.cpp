@@ -15,10 +15,11 @@ static const char *const help[] = {
     "A rhythm game: press the matching button as each note scrolls past "
     "in time with the beat.", "",
     "Up, Down, Left, Right: the four arrow notes.", "",
-    "Select: the A note (also starts the game).", "",
-    "Select + Down: the B note (also toggles sound on the title; hold "
-    "it 3 s there to reset the high score).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: the A note (also starts the game).",
+            "A: the A note (also starts the game)."), "",
+    AB_HELP("Select + Down: ", "B: ")
+    "the B note (also toggles sound on the title; hold it 3 s there to reset the high score).", "",
+    AB_HELP_MENU,
     NULL
 };
 

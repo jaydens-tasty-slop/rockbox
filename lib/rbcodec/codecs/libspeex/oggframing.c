@@ -225,6 +225,35 @@ int spx_ogg_stream_destroy(spx_ogg_stream_state *os){
 /* Helpers for spx_ogg_stream_encode; this keeps the structure and
    what's happening fairly clear */
 
+#ifdef SPEEX_OGG_ALLOC_CHECKED
+/* -1 when the codec's memory has no room: the stream stays as it was (a NULL
+   buffer took the next copy to the address of its fill count) */
+static int _os_body_expand(spx_ogg_stream_state *os,int needed){
+  if(os->body_storage<=os->body_fill+needed){
+    long storage=os->body_storage+needed+1024;
+    unsigned char *data=_spx_ogg_realloc(os->body_data,storage*sizeof(*os->body_data));
+    if(!data)return(-1);
+    os->body_data=data;
+    os->body_storage=storage;
+  }
+  return(0);
+}
+
+static int _os_lacing_expand(spx_ogg_stream_state *os,int needed){
+  if(os->lacing_storage<=os->lacing_fill+needed){
+    long storage=os->lacing_storage+needed+32;
+    int *lacing=_spx_ogg_realloc(os->lacing_vals,storage*sizeof(*os->lacing_vals));
+    spx_ogg_int64_t *granule;
+    if(!lacing)return(-1);
+    os->lacing_vals=lacing;
+    granule=_spx_ogg_realloc(os->granule_vals,storage*sizeof(*os->granule_vals));
+    if(!granule)return(-1);
+    os->granule_vals=granule;
+    os->lacing_storage=storage;
+  }
+  return(0);
+}
+#else
 static void _os_body_expand(spx_ogg_stream_state *os,int needed){
   if(os->body_storage<=os->body_fill+needed){
     os->body_storage+=(needed+1024);
@@ -239,6 +268,7 @@ static void _os_lacing_expand(spx_ogg_stream_state *os,int needed){
     os->granule_vals=_spx_ogg_realloc(os->granule_vals,os->lacing_storage*sizeof(*os->granule_vals));
   }
 }
+#endif
 
 /* checksum the page */
 /* Direct table CRC; note that this will be faster in the future if we
@@ -724,7 +754,11 @@ int spx_ogg_stream_pagein(spx_ogg_stream_state *os, spx_ogg_page *og){
   if(serialno!=os->serialno)return(-1);
   if(version>0)return(-1);
 
+#ifdef SPEEX_OGG_ALLOC_CHECKED
+  if(_os_lacing_expand(os,segments+1))return(-1);
+#else
   _os_lacing_expand(os,segments+1);
+#endif
 
   /* are we in sequence? */
   if(pageno!=os->pageno){
@@ -761,7 +795,11 @@ int spx_ogg_stream_pagein(spx_ogg_stream_state *os, spx_ogg_page *og){
   }
   
   if(bodysize){
+#ifdef SPEEX_OGG_ALLOC_CHECKED
+    if(_os_body_expand(os,bodysize))return(-1);
+#else
     _os_body_expand(os,bodysize);
+#endif
     memcpy(os->body_data+os->body_fill,body,bodysize);
     os->body_fill+=bodysize;
   }

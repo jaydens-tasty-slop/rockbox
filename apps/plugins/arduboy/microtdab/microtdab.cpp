@@ -953,17 +953,19 @@ public:
 
         if (getAttackProgress() == 0) // attack finished
         {
-          hitCreep(&creepArray[mTarget],money);
+          uint8_t hit = mTarget; // a killed one is no target anymore
+
+          hitCreep(&creepArray[hit],money);
 
           if (getTypeIndex() == TOWER_CANNON || getTypeIndex() == TOWER_FIRE)
           {
             // do splash damage
 
-            BytePosition p = creepArray[mTarget].getPixelPosition(creepPaths);
+            BytePosition p = creepArray[hit].getPixelPosition(creepPaths);
 
             for (uint8_t i = 0; i < creepArraySize; ++i)
             {
-              if (i == mTarget)
+              if (i == hit)
                 continue;
 
               CreepInstance *c = &creepArray[i];

@@ -21,10 +21,10 @@ static const char *const help[] = {
     "A solo dungeon crawl on a board of rooms: fight monsters, "
     "dodge traps, trade with merchants and descend through the areas.", "",
     "Directions: move the cursor, choose items and skill level.", "",
-    "Select: confirm, roll the dice, act.", "",
-    "Select+Down: leave the merchant and go on to the next room.", "",
-    "Select+Left: on the game over screen, clear the high score.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP("Select", "A") ": confirm, roll the dice, act.", "",
+    PK_HELP("Select+Down", "B") ": leave the merchant and go on to the next room.", "",
+    PK_HELP("Select+Left", "Select") ": on the game over screen, clear the high score.", "",
+    PK_HELP_MENU,
     NULL
 };
 

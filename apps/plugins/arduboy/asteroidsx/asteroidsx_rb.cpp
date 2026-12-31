@@ -15,10 +15,10 @@ static const char *const help[] = {
     "Shoot the asteroids, dodge the rocks, and use hyperspace in an "
     "emergency.", "",
     "Left/Right: turn. Up: thrust. Down: hyperspace.", "",
-    "Select: shoot (B).", "",
-    "Select + Down: pause (A); while paused Select resumes and Select + "
-    "Down exits.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: shoot (B).", "B: shoot."), "",
+    AB_HELP("Select + Down: pause (A); while paused Select resumes and Select + Down exits.",
+            "A: pause; while paused B resumes and A exits."), "",
+    AB_HELP_MENU,
     NULL
 };
 

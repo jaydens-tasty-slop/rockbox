@@ -1,5 +1,6 @@
 /* Rockbox game description for Shroom Knight. */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 /* Jump (A) and attack (B) must work while running, and Left/Right cannot be
  * combined with each other, so: UP = jump (A), SELECT = attack (B),
@@ -18,10 +19,10 @@ static const char *const help[] = {
     "Escape the testing facility.", "",
     "Left/Right: run. Up: jump (hold for height; press twice for the "
     "double jump skill).", "",
-    "Select: attack (sword, later the gun).", "",
-    "Down: look down. Select + Down: look up.", "",
-    "Hold Select + Up for 1 s: pause menu (Select + Up is also attack "
-    "while jumping, hence the longer hold).",
+    AB_HELP("Select: attack (sword, later the gun).", "B: attack (sword, later the gun)."), "",
+    AB_HELP("Down: look down. Select + Down: look up.", "Down: look down. Up: look up."), "",
+    AB_HELP_LONG_MENU("Select + Up is also attack "
+                      "while jumping, hence the longer hold"),
     NULL
 };
 

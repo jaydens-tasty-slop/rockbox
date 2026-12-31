@@ -1,0 +1,1320 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Estonian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: TILT_STEER_WITH
+  desc: menu entry, and title of the list of TILT_BY_TILT and TILT_BY_KEYS
+  user: core
+  <source>
+    *: "Steer with"
+  </source>
+  <dest>
+    *: "Juhtimine"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_BY_TILT
+  desc: in the list TILT_STEER_WITH: by tilting the player
+  user: core
+  <source>
+    *: "Tilt"
+  </source>
+  <dest>
+    *: "Kallutamine"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_BY_KEYS
+  desc: in the list TILT_STEER_WITH: not by tilting
+  user: core
+  <source>
+    *: "Direction keys"
+    touchscreen: "Keys or a finger"
+  </source>
+  <dest>
+    *: "Suunanupud"
+    touchscreen: "Nupud või sõrm"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEVEL_NOW
+  desc: menu entry and button: as the player is held now is level from here on
+  user: core
+  <source>
+    *: "Level now"
+  </source>
+  <dest>
+    *: "Praegu on loodis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_IS_LEVEL_NOW
+  desc: short message after TILT_LEVEL_NOW
+  user: core
+  <source>
+    *: "This is level now"
+  </source>
+  <dest>
+    *: "See on nüüd loodis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SET_UP
+  desc: menu entry: find out how the motion sensor sits in the case
+  user: core
+  <source>
+    *: "Set up tilt"
+  </source>
+  <dest>
+    *: "Seadista kalle"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NO_SENSOR_STEER
+  desc: line on the first screen of a game
+  user: core
+  <source>
+    *: "No sensor: use the keys"
+    touchscreen: "No motion sensor: drag to steer"
+  </source>
+  <dest>
+    *: "Andurit pole: kasuta nuppe"
+    touchscreen: "Liikumisandurit pole: lohista"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEVELS
+  desc: button of the first screen, and header of the list of a game's levels
+  user: core
+  <source>
+    *: "Levels"
+  </source>
+  <dest>
+    *: "Tasemed"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_START
+  desc: button of the first screen, half the screen wide: to a toy that isn't won or lost
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "Alusta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_PLAY
+  desc: button of the first screen: begin a game
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Mängi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_FOR_MENU
+  desc: key hint: Select, held, opens the menu
+  user: core
+  <source>
+    *: "Hold for the menu"
+  </source>
+  <dest>
+    *: "Menüü: hoia all"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_MENU
+  desc: the same as TILT_HOLD_FOR_MENU on a small screen: very short
+  user: core
+  <source>
+    *: "Hold: menu"
+  </source>
+  <dest>
+    *: "Hoia: menüü"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_LEVEL
+  desc: on a card before a game begins: hold the player level
+  user: core
+  <source>
+    *: "Hold it level"
+  </source>
+  <dest>
+    *: "Hoia loodis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_READY
+  desc: on a card before a game begins or goes on
+  user: core
+  <source>
+    *: "Ready"
+  </source>
+  <dest>
+    *: "Valmis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOW_TO_PAUSE
+  desc: on a card before a game begins, under TILT_READY
+  user: core
+  <source>
+    *: "Select: pause"
+    touchscreen: "Tap to pause"
+  </source>
+  <dest>
+    *: "Select: paus"
+    touchscreen: "Puuduta pausiks"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_PAUSED
+  desc: header of the screen with a paused game
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "Pausil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_GO_ON
+  desc: button and key hint: out of the pause
+  user: core
+  <source>
+    *: "Go on"
+  </source>
+  <dest>
+    *: "Jätka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_START_AGAIN
+  desc: button of a paused game: a new one
+  user: core
+  <source>
+    *: "Start again"
+  </source>
+  <dest>
+    *: "Alusta uuesti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MENU
+  desc: button of a paused game
+  user: core
+  <source>
+    *: "Menu"
+  </source>
+  <dest>
+    *: "Menüü"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEAVE
+  desc: button, half the screen wide: to the game's first screen
+  user: core
+  <source>
+    *: "Leave"
+  </source>
+  <dest>
+    *: "Välju"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_AGAIN
+  desc: button, half the screen wide: the same once more
+  user: core
+  <source>
+    *: "Again"
+  </source>
+  <dest>
+    *: "Uuesti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NEXT
+  desc: button, half the screen wide: the next level
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "Järgmine"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NEW_BEST
+  desc: above the result of a game that is better than any before
+  user: core
+  <source>
+    *: "A new best"
+  </source>
+  <dest>
+    *: "Uus rekord"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_STILL_TITLE
+  desc: setting up the sensor, 1st step: header
+  user: core
+  <source>
+    *: "Hold still"
+  </source>
+  <dest>
+    *: "Hoia paigal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_STILL
+  desc: setting up the sensor, 1st step: what to do
+  user: core
+  <source>
+    *: "Hold the player as you like to play."
+  </source>
+  <dest>
+    *: "Hoia mängijat nii, nagu sulle mängida meeldib."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_RIGHT_TITLE
+  desc: setting up the sensor, 2nd step: header
+  user: core
+  <source>
+    *: "Tilt right"
+  </source>
+  <dest>
+    *: "Kalluta paremale"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_RIGHT_SIDE
+  desc: setting up the sensor, 2nd step: what to do
+  user: core
+  <source>
+    *: "Lower the right side."
+  </source>
+  <dest>
+    *: "Langeta paremat külge."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_AWAY_TITLE
+  desc: setting up the sensor, 3rd step: header
+  user: core
+  <source>
+    *: "Tilt away"
+  </source>
+  <dest>
+    *: "Kalluta eemale"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TOP_EDGE
+  desc: setting up the sensor, 3rd step: what to do
+  user: core
+  <source>
+    *: "Lower the top edge."
+  </source>
+  <dest>
+    *: "Langeta ülemist serva."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TRY_TITLE
+  desc: setting up the sensor, last step: header
+  user: core
+  <source>
+    *: "Try it"
+  </source>
+  <dest>
+    *: "Proovi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TRY
+  desc: setting up the sensor, last step: a ball rolls about under this
+  user: core
+  <source>
+    *: "Does the ball roll the right way?"
+  </source>
+  <dest>
+    *: "Kas pall veereb õigesse suunda?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NO_SENSOR_TITLE
+  desc: header when the sensor doesn't answer
+  user: core
+  <source>
+    *: "No motion sensor"
+  </source>
+  <dest>
+    *: "Liikumisandurit pole"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NO_SENSOR
+  desc: under TILT_NO_SENSOR_TITLE
+  user: core
+  <source>
+    *: "It does not answer. The direction keys steer."
+  </source>
+  <dest>
+    *: "See ei vasta. Juhivad suunanupud."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_POINTS_ONE
+  desc: how many points a level gave, 1 to 3; for one
+  user: core
+  <source>
+    *: "%d point"
+  </source>
+  <dest>
+    *: "%d punkt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_POINTS_OTHER
+  desc: how many points a level gave, 1 to 3; for other numbers
+  user: core
+  <source>
+    *: "%d points"
+  </source>
+  <dest>
+    *: "%d punkti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_FALLS_ONE
+  desc: how often the marble fell into a hole; for one
+  user: core
+  <source>
+    *: "%d fall"
+  </source>
+  <dest>
+    *: "%d kukkumine"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_FALLS_OTHER
+  desc: how often the marble fell into a hole; for other numbers
+  user: core
+  <source>
+    *: "%d falls"
+  </source>
+  <dest>
+    *: "%d kukkumist"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_RINGS_ONE
+  desc: Canyon Kite: under a large number: rings the kite flew through; the number isn't in it; for one
+  user: core
+  <source>
+    *: "ring"
+  </source>
+  <dest>
+    *: "rõngas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_RINGS_OTHER
+  desc: Canyon Kite: under a large number: rings the kite flew through; the number isn't in it; for other numbers
+  user: core
+  <source>
+    *: "rings"
+  </source>
+  <dest>
+    *: "rõngast"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_BEST_ONE
+  desc: Canyon Kite: line on the first screen; for one
+  user: core
+  <source>
+    *: "Best: %d ring"
+  </source>
+  <dest>
+    *: "Parim: %d rõngas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_BEST_OTHER
+  desc: Canyon Kite: line on the first screen; for other numbers
+  user: core
+  <source>
+    *: "Best: %d rings"
+  </source>
+  <dest>
+    *: "Parim: %d rõngast"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_NAME
+  desc: a game's name, header and title: a drop of dew bounces up from leaf to leaf. May be translated.
+  user: dewpoint
+  <source>
+    *: "Dew Point"
+  </source>
+  <dest>
+    *: "Kastepunkt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_HOW
+  desc: how to play, on the first screen: two lines
+  user: dewpoint
+  <source>
+    *: "Tilt left and right. Bounce as high as you can."
+  </source>
+  <dest>
+    *: "Kalluta vasakule ja paremale. Põrka nii kõrgele kui saad."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters.
+  user: dewpoint
+  <source>
+    *: "A drop of dew bounces by itself. Tilt the player to the left or right to steer it to the next leaf. The sides of the garden meet: leave at one, come in at the other.|Brown leaves break after one bounce. A closed bud opens and throws you up. Beetles walk.|Rain makes the drop larger, thorns make it smaller. Without water it is over. A dandelion seed carries you for a while.|Without tilt the direction keys steer, or a finger that drags.|Pause with Select or a tap; leave from there."
+  </source>
+  <dest>
+    *: "Kastepiisk põrkab ise. Kalluta mängijat vasakule või paremale, et juhtida see järgmisele lehele. Aia küljed on ühendatud: ühest välja minnes tuled teisest sisse.|Pruunid lehed murduvad pärast üht põrget. Suletud pung avaneb ja viskab su üles. Mardikad kõnnivad.|Vihm teeb piisa suuremaks, okkad väiksemaks. Ilma veeta on kõik. Võilille seeme kannab sind veidi aega.|Ilma kalleta juhivad suunanupud või lohistav sõrm.|Peata Selecti või puudutusega; sealt saab väljuda."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_ABOUT
+  desc: about text; | starts a new paragraph
+  user: dewpoint
+  <source>
+    *: "Dew Point, a game for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "Kastepunkt, mäng Rockboxile.|GPL 2 või uuem."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_FELL
+  desc: header of the result: the game is over
+  user: dewpoint
+  <source>
+    *: "The drop fell"
+  </source>
+  <dest>
+    *: "Piisk kukkus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_DRIED
+  desc: header of the result: the game is over, for the drop has no water left
+  user: dewpoint
+  <source>
+    *: "All dried up"
+  </source>
+  <dest>
+    *: "Kõik kuivas ära"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_METRES
+  desc: under a large number, how high the drop came: 12.34
+  user: dewpoint
+  <source>
+    *: "metres"
+  </source>
+  <dest>
+    *: "meetrit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_METRES_BEST
+  desc: the same with the best before it; {1}: 23.45
+  user: dewpoint
+  <source>
+    *: "metres, best {1}"
+  </source>
+  <dest>
+    *: "meetrit, parim {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_BEST_METRES
+  desc: line on the first screen; {1}: 23.45
+  user: dewpoint
+  <source>
+    *: "Best: {1} m"
+  </source>
+  <dest>
+    *: "Parim: {1} m"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_NAME
+  desc: a game's name, header and title: roll a marble past the holes of a wooden tray. May be translated.
+  user: marbletray
+  <source>
+    *: "Marble Tray"
+  </source>
+  <dest>
+    *: "Kuulikese alus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_HOW
+  desc: how to play, on the first screen: two lines
+  user: marbletray
+  <source>
+    *: "Tilt the tray. Roll the marble to the green ring."
+  </source>
+  <dest>
+    *: "Kalluta alust. Veereta kuul rohelise rõngani."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters.
+  user: marbletray
+  <source>
+    *: "Tilt the player and the marble rolls. Bring it to the green ring, past the holes: one that falls in starts again, and the clock goes on.|Where a hole takes up half the way, keep the marble against the wall across from it.|Every level can be solved, and all are open from the start. They get longer and have more holes. Three points are for the time a careful player takes.|Without tilt the direction keys lean the tray, or a finger that drags.|Pause with Select or a tap."
+  </source>
+  <dest>
+    *: "Kalluta mängijat ja kuul veereb. Vii see aukudest mööda rohelise rõngani: auku kukkunu alustab uuesti ja kell käib edasi.|Kui auk võtab enda alla pool teed, hoia kuuli vastu vastasseina.|Kõik tasemed on lahendatavad ja algusest peale avatud. Need lähevad pikemaks ja auke tuleb juurde. Kolm punkti saab aja eest, mis kulub hoolikal mängijal.|Ilma kalleta kallutavad alust suunanupud või lohistav sõrm.|Peata Selecti või puudutusega."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_ABOUT
+  desc: about text; | starts a new paragraph
+  user: marbletray
+  <source>
+    *: "Marble Tray, a game for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "Kuulikese alus, mäng Rockboxile.|GPL 2 või uuem."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SOLVED
+  desc: line on the first screen: how many of a game's levels are solved
+  user: marbletray
+  <source>
+    *: "{1} of {2} solved"
+  </source>
+  <dest>
+    *: "Lahendatud {1}/{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEVEL
+  desc: a level of a game; {1} is its number. Beside the time and in a list: short.
+  user: marbletray
+  <source>
+    *: "Level {1}"
+  </source>
+  <dest>
+    *: "Tase {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_POINTS_AND_FALLS
+  desc: under the time a level took: {1} is TILT_POINTS with its number, {2} TILT_FALLS
+  user: marbletray
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_NAME
+  desc: a game's name, header and title: a kite flies through rings in a canyon. May be translated.
+  user: canyonkite
+  <source>
+    *: "Canyon Kite"
+  </source>
+  <dest>
+    *: "Lohe kanjonis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_HOW
+  desc: how to play, on the first screen: two lines
+  user: canyonkite
+  <source>
+    *: "Tilt to steer. Fly through the rings."
+  </source>
+  <dest>
+    *: "Juhi kallutades. Lenda läbi rõngaste."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. Timed and Free are TILT_KITE_TIMED and TILT_KITE_FREE.
+  user: canyonkite
+  <source>
+    *: "The kite flies by itself. Tilt the player left or right to steer, towards you to climb and away from you to dive.|Each ring winds up the clock. The yellow one is next. A wall costs a second. The kite gets faster with every ring.|Timed or Free, on the first screen: Free has no clock, to fly for the view.|Without tilt the direction keys steer, or a finger that drags.|Pause with Select or a tap; leave from there."
+  </source>
+  <dest>
+    *: "Lohe lendab ise. Juhtimiseks kalluta mängijat vasakule või paremale, tõusmiseks enda poole ja sööstuks endast eemale.|Iga rõngas keerab kella üles. Kollane on järgmine. Sein maksab sekundi. Iga rõngaga lendab lohe kiiremini.|Ajaga või Vaba, avakuval: Vabas pole kella, lenda vaate nautimiseks.|Ilma kalleta juhivad suunanupud või lohistav sõrm.|Peata Selecti või puudutusega; sealt saab väljuda."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_ABOUT
+  desc: about text; | starts a new paragraph. Names and licences stay.
+  user: canyonkite
+  <source>
+    *: "Canyon Kite, a game for Rockbox.|GPL 2 or later.|Its 3D is drawn by small3dlib by Miloslav Ciz (drummyfish), CC0 1.0."
+  </source>
+  <dest>
+    *: "Lohe kanjonis, mäng Rockboxile.|GPL 2 või uuem.|Selle 3D joonistab small3dlib, autor Miloslav Ciz (drummyfish), CC0 1.0."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_OVER
+  desc: header of the result: the game is over
+  user: canyonkite
+  <source>
+    *: "Time is up"
+  </source>
+  <dest>
+    *: "Aeg on läbi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_RINGS_BEST
+  desc: the same with the best before it: {1} is TILT_KITE_RINGS, {2} a number
+  user: canyonkite
+  <source>
+    *: "{1}, best {2}"
+  </source>
+  <dest>
+    *: "{1}, parim {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_TIMED
+  desc: button of the first screen, half the screen wide: flying against the clock
+  user: canyonkite
+  <source>
+    *: "Timed"
+  </source>
+  <dest>
+    *: "Ajaga"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_FREE
+  desc: button of the first screen, half the screen wide: flying without a clock
+  user: canyonkite
+  <source>
+    *: "Free"
+  </source>
+  <dest>
+    *: "Vaba"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_NAME
+  desc: a toy's name, header and title: coloured sand runs between two panes of glass. May be translated.
+  user: sandpicture
+  <source>
+    *: "Sand Picture"
+  </source>
+  <dest>
+    *: "Liivapilt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_HOW
+  desc: what to do, on the first screen: two lines
+  user: sandpicture
+  <source>
+    *: "Tilt it and the sand runs. Shake it to mix."
+  </source>
+  <dest>
+    *: "Kalluta ja liiv voolab. Segamiseks raputa."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters.
+  user: sandpicture
+  <source>
+    *: "Coloured sand between two panes of glass. Tilt the player any way, or turn it upside down, and the sand runs there. Lay it flat and the sand rests.|Shake the player to mix the colours.|The first button on the first screen changes what is in the frame.|Without tilt the direction keys, or a finger that drags, say which way is down.|Pause with Select or a tap."
+  </source>
+  <dest>
+    *: "Värviline liiv kahe klaasi vahel. Kalluta mängijat ükskõik kuhupoole või pööra see tagurpidi ja liiv voolab sinna. Pane pikali ja liiv puhkab.|Värvide segamiseks raputa mängijat.|Avakuva esimene nupp muudab seda, mis raamis on.|Ilma kalleta näitavad suunanupud või lohistav sõrm, kus on all.|Peata Selecti või puudutusega."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_ABOUT
+  desc: about text; | starts a new paragraph
+  user: sandpicture
+  <source>
+    *: "Sand Picture, a toy for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "Liivapilt, mänguasi Rockboxile.|GPL 2 või uuem."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_FRAME
+  desc: button of the first screen, half the screen wide: an empty frame with sand
+  user: sandpicture
+  <source>
+    *: "Frame"
+  </source>
+  <dest>
+    *: "Raam"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_HOURGLASS
+  desc: button of the first screen, half the screen wide: sand in an hourglass
+  user: sandpicture
+  <source>
+    *: "Hourglass"
+  </source>
+  <dest>
+    *: "Liivakell"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_SHELVES
+  desc: button of the first screen, half the screen wide: sand falls over shelves
+  user: sandpicture
+  <source>
+    *: "Shelves"
+  </source>
+  <dest>
+    *: "Riiulid"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_PEGS
+  desc: button of the first screen, half the screen wide: sand falls between pegs
+  user: sandpicture
+  <source>
+    *: "Pegs"
+  </source>
+  <dest>
+    *: "Pulgad"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_NAME
+  desc: an app's name, header and title: the tool with a bubble
+  user: spiritlevel
+  <source>
+    *: "Spirit Level"
+  </source>
+  <dest>
+    *: "Vesilood"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. Calibrate is TILT_CALIBRATE.
+  user: spiritlevel
+  <source>
+    *: "Lay the player on its back and the round glass shows which way is up: the bubble floats there. Stand it on an edge and a vial shows whether that edge is level.|Select, or a tap, holds the reading.|Calibrate once: two readings on a table, the second with the player turned half round, tell the sensor's own error from the table's slope. It is for the player on its back.|A hundred percent are 45 degrees."
+  </source>
+  <dest>
+    *: "Pane mängija selili ja ümmargune klaas näitab, kuspool on üleval: mull ujub sinna. Pane see servale ja toruke näitab, kas see serv on loodis.|Select või puudutus jätab näidu seisma.|Kalibreeri üks kord: kaks näitu laual, teine mängija pool pööret pööratuna, eraldavad anduri enda vea laua kaldest. See käib selili mängija kohta.|Sada protsenti on 45 kraadi."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_ABOUT
+  desc: about text; | starts a new paragraph
+  user: spiritlevel
+  <source>
+    *: "Spirit Level for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "Vesilood Rockboxile.|GPL 2 või uuem."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_UNIT
+  desc: menu entry, and title of the list of the three units
+  user: spiritlevel
+  <source>
+    *: "Unit"
+  </source>
+  <dest>
+    *: "Ühik"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEGREES
+  desc: unit, in a list and under a large number: 1.5
+  user: spiritlevel
+  <source>
+    *: "degrees"
+  </source>
+  <dest>
+    *: "kraadi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_PERCENT
+  desc: unit, in a list and under a large number: 2.6
+  user: spiritlevel
+  <source>
+    *: "percent"
+  </source>
+  <dest>
+    *: "protsenti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MM_PER_METRE
+  desc: unit, in a list and under a large number: 26
+  user: spiritlevel
+  <source>
+    *: "mm per metre"
+  </source>
+  <dest>
+    *: "mm meetri kohta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HELD
+  desc: under a large number, in place of the unit: the reading is held
+  user: spiritlevel
+  <source>
+    *: "Held"
+  </source>
+  <dest>
+    *: "Seisab"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_IS_LEVEL
+  desc: under a large number, in place of the unit: it lies level
+  user: spiritlevel
+  <source>
+    *: "Level"
+  </source>
+  <dest>
+    *: "Loodis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_READING
+  desc: key hint: Select holds the reading. Short.
+  user: spiritlevel
+  <source>
+    *: "Hold"
+  </source>
+  <dest>
+    *: "Hoia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_NO_SENSOR
+  desc: title in the middle of the screen
+  user: spiritlevel
+  <source>
+    *: "No sensor"
+  </source>
+  <dest>
+    *: "Andurit pole"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_NO_ANSWER
+  desc: under TILT_SPIRIT_NO_SENSOR
+  user: spiritlevel
+  <source>
+    *: "This player's motion sensor doesn't answer."
+  </source>
+  <dest>
+    *: "Selle mängija liikumisandur ei vasta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATE
+  desc: menu entry, and header of the screen that does it
+  user: spiritlevel
+  <source>
+    *: "Calibrate"
+  </source>
+  <dest>
+    *: "Kalibreeri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATE_FIRST
+  desc: calibrating, 1st step: what to do
+  user: spiritlevel
+  <source>
+    *: "Lay the player on a table, on its back."
+  </source>
+  <dest>
+    *: "Pane mängija lauale selili."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATE_SECOND
+  desc: calibrating, 2nd step: what to do
+  user: spiritlevel
+  <source>
+    *: "Turn it half round on the same spot, top to where the bottom was."
+  </source>
+  <dest>
+    *: "Pööra seda samal kohal pool pööret, ülaots sinna, kus oli alaots."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TURN_ROUND
+  desc: spoken after the 1st step
+  user: spiritlevel
+  <source>
+    *: "Turn it half round"
+  </source>
+  <dest>
+    *: "Pööra pool pööret"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MEASURE
+  desc: button: begin to measure
+  user: spiritlevel
+  <source>
+    *: "Measure"
+  </source>
+  <dest>
+    *: "Mõõda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KEEP_STILL
+  desc: in the place of TILT_MEASURE while it measures
+  user: spiritlevel
+  <source>
+    *: "Keep still..."
+  </source>
+  <dest>
+    *: "Hoia paigal..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATED
+  desc: short message at the end
+  user: spiritlevel
+  <source>
+    *: "Calibrated"
+  </source>
+  <dest>
+    *: "Kalibreeritud"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_ON_ITS_BACK
+  desc: short message: the player wasn't on its back while measuring
+  user: spiritlevel
+  <source>
+    *: "Lay it on its back"
+  </source>
+  <dest>
+    *: "Pane see selili"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

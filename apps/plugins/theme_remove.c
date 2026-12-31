@@ -553,6 +553,10 @@ static int remove_theme(void)
 }
 
 static bool option_changed = false;
+#ifdef HAVE_MODERN_PLUGINS
+static bool home;       /* Home left a menu: on to the main menu */
+#endif
+
 static bool option_menu(void)
 {
     MENUITEM_STRINGLIST(option_menu, "Remove Options", NULL,
@@ -605,7 +609,12 @@ static bool option_menu(void)
         else if (result == MENU_ATTACHED_USB)
             return true;
         else
+        {
+#ifdef HAVE_MODERN_PLUGINS
+            home = result == GO_TO_ROOT;
+#endif
             return false;
+        }
     }
 
     return false;
@@ -670,7 +679,18 @@ enum plugin_status plugin_start(const void* parameter)
             case 1:
                 if (option_menu())
                     return PLUGIN_USB_CONNECTED;
+#ifdef HAVE_MODERN_PLUGINS
+                exit = home;
+#endif
                 break;
+#ifdef HAVE_MODERN_PLUGINS
+            case GO_TO_ROOT:
+                home = true;
+                exit = true;
+                break;
+            case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the
+                                     * swipe): as Quit */
+#endif
             case 2:
                 exit = true;
                 break;
@@ -683,5 +703,9 @@ enum plugin_status plugin_start(const void* parameter)
     }
     if(option_changed)
         configfile_save(CONFIG_FILENAME, config, nb_config, 0);
+#ifdef HAVE_MODERN_PLUGINS
+    if (home)
+        return PLUGIN_GOTO_ROOT;
+#endif
     return PLUGIN_OK;
 }

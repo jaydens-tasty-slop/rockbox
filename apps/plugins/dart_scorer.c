@@ -52,7 +52,7 @@
 #define MAX_UNDO 100
 #define CENTRE_X (LCD_WIDTH/2)
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* B and Options: pause menu, X: undo, PS: save & quit */
 #define DARTS_PAD_MENU LAST_PLUGINLIB_ACTION
 #define DARTS_PAD_UNDO (LAST_PLUGINLIB_ACTION + 1)
@@ -452,7 +452,7 @@ static enum plugin_status do_game(bool newgame)
                 &btn_col, 0, BUTTON_COLS);
             break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case DARTS_PAD_UNDO:
             undo();
             break;
@@ -521,6 +521,10 @@ static int do_dart_scorer_pause_menu(void)
     {
         switch (rb->do_menu(&menu, &sel, NULL, false))
         {
+#ifdef PLUGIN_MENU_BACK
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Resume Game */
+#endif
         case 0:
         {
             rb->splash(HZ * 2, "Resume");
@@ -614,6 +618,10 @@ static enum plugin_status do_dart_scorer_menu(void)
             if (confirm_quit())
                 return PLUGIN_OK;
             break;
+#ifdef PLUGIN_MENU_BACK
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Quit */
+#endif
         case 5:
             if (loaded)
                 save_game();

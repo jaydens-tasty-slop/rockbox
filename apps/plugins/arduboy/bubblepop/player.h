@@ -101,11 +101,13 @@ void updateMovingBall() {
     }
     if (fd != 255) {
       byte indx = getBallIndex((byte)aBallX, (byte)aBallY);
-      setBallType(indx, aBall);
-      bitSet(balls[indx].state, ACTIVE_BIT);
-      bitClear(balls[indx].state, ROOT_BIT);
+      if (indx != 255) {
+        setBallType(indx, aBall);
+        bitSet(balls[indx].state, ACTIVE_BIT);
+        bitClear(balls[indx].state, ROOT_BIT);
+      }
       aBall = 255;
-      if (checkSurrounding(indx)) {
+      if (indx != 255 && checkSurrounding(indx)) {
         falling = true;
         checkRoots();
       }
@@ -119,7 +121,7 @@ void updateMovingBall() {
         bitClear(balls[indx].state, ROOT_BIT);
       }
       aBall = 255;
-      if (checkSurrounding(indx)) {
+      if (indx != 255 && checkSurrounding(indx)) {
         falling = true;
         checkRoots();
       }

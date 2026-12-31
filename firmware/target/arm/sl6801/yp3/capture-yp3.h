@@ -2,6 +2,8 @@
 #ifndef CAPTURE_YP3_H
 #define CAPTURE_YP3_H
 
+#include "config.h"
+
 /* ADC capture of the aux (FM) inputs, looped to the DAC via the mixer. */
 void yp3_capture_start(void);
 void yp3_capture_stop(void);
@@ -9,6 +11,10 @@ void yp3_capture_start_nomonitor(void);
 void yp3_capture_set_gain(unsigned left, unsigned right);
 void yp3_capture_set_mic_gain(unsigned gain);
 void yp3_capture_levels(int *peak_l, int *peak_r, int *avg_l, int *avg_r);
+#if SL6801_CHIP == 6806
+/* The audio block's interrupt: the input side's part (pcm-yp4.c) */
+void yp3_capture_irq(void);
+#endif
 extern struct yp3_capture_stats {
     unsigned long periods, consumed, overruns, underruns;
 #ifdef YP3_DEV

@@ -288,6 +288,21 @@ static bool op_entry_set_name(void)
     return false;
 }
 
+#ifdef HAVE_TOUCH_GESTURES
+/* Home leaves from the file browser too, not only that */
+static bool go_home = false;
+
+static int browse_card(struct browse_context *browse)
+{
+    int ret = rb->rockbox_browse(browse);
+    go_home = (ret == GO_TO_ROOT);
+    return ret;
+}
+#else
+#define go_home false
+#define browse_card(browse) rb->rockbox_browse(browse)
+#endif
+
 static int op_entry_set_path(void)
 {
     int ret = 0;
@@ -306,7 +321,7 @@ static int op_entry_set_path(void)
         .bufsize = sizeof(tmp_buf),
     };
 
-    if (rb->rockbox_browse(&browse) == GO_TO_PREVIOUS)
+    if (browse_card(&browse) == GO_TO_PREVIOUS)
     {
         ret = rb->strlcpy(op_entry.path, tmp_buf, OPEN_PLUGIN_BUFSZ);
         if (ret > OPEN_PLUGIN_BUFSZ)
@@ -335,7 +350,7 @@ static int op_entry_set_param_path(void)
         .bufsize = sizeof(tmp_buf),
     };
 
-    if (rb->rockbox_browse(&browse) == GO_TO_PREVIOUS)
+    if (browse_card(&browse) == GO_TO_PREVIOUS)
     {
         ret = rb->strlcpy(op_entry.param, tmp_buf, OPEN_PLUGIN_BUFSZ);
         if (ret > OPEN_PLUGIN_BUFSZ)
@@ -348,6 +363,8 @@ static void op_entry_set_param(void)
 {
     if (_yesno_pop(ID2P(LANG_BROWSE)))
         op_entry_set_param_path();
+    if (go_home)
+        return;
 
     char tmp_buf[OPEN_PLUGIN_BUFSZ+1];
     rb->strlcpy(tmp_buf, op_entry.param, OPEN_PLUGIN_BUFSZ);
@@ -491,7 +508,7 @@ static bool browse_configs(void)
         .bufsize = sizeof(tmp_buf),
     };
 
-    if (rb->rockbox_browse(&browse) == GO_TO_PREVIOUS)
+    if (browse_card(&browse) == GO_TO_PREVIOUS)
     {
         logf("import from %s\n", tmp_buf);
         if(rb->filetype_get_attr(tmp_buf) == FILE_ATTR_CFG)
@@ -943,7 +960,7 @@ static void edit_menu(int selection)
     synclist_set(MENU_ID_EDIT, 2, 8, 2);
     rb->gui_synclist_draw(&lists);
 
-    while (!exit)
+    while (!exit && !go_home)
     {
         action = rb->get_action(CONTEXT_LIST,TIMEOUT_BLOCK);
 
@@ -975,6 +992,11 @@ static void edit_menu(int selection)
 
                 rb->gui_synclist_draw(&lists);
                 break;
+#ifdef HAVE_TOUCH_GESTURES
+            case ACTION_STD_MENU:
+                go_home = true;
+                break;
+#endif
             case ACTION_STD_CANCEL:
                 exit = true;
                 break;
@@ -1013,6 +1035,10 @@ static int context_menu(int selection)
 
         selected_item =  rb->do_menu(&menu, 0, NULL, false);
         logf("%s %d", __func__, selected_item);
+#ifdef HAVE_TOUCH_GESTURES
+        if (selected_item == GO_TO_ROOT)
+            go_home = true;
+#endif
         switch (selected_item)
         {
             case 0: /*run*/
@@ -1354,6 +1380,11 @@ enum plugin_status plugin_start(const void* parameter)
 
     const int creat_flags = O_RDWR | O_CREAT;
 
+#ifdef HAVE_TOUCH_FLING
+    /* taps on the rows, not the button grid */
+    rb->touchscreen_set_mode(rb->global_settings->touch_mode);
+#endif
+
 reopen_datfile:
 
     fd_dat = rb->open(OPEN_PLUGIN_DAT, creat_flags, 0666);
@@ -1475,7 +1506,7 @@ reopen_datfile:
         synclist_set(MENU_ID_MAIN, selection, items + 1, 1);
         rb->gui_synclist_draw(&lists);
 
-        while (!exit && fd_dat >= 0)
+        while (!exit && !go_home && fd_dat >= 0)
         {
             action = rb->get_action(CONTEXT_LIST,TIMEOUT_BLOCK);
 
@@ -1513,8 +1544,14 @@ reopen_datfile:
                         exit = true;
                     }
                     break;
-                case ACTION_STD_CANCEL:
+#ifdef HAVE_TOUCH_GESTURES
                 case ACTION_STD_MENU:
+                    go_home = true;
+                    break;
+#else
+                case ACTION_STD_MENU:
+#endif
+                case ACTION_STD_CANCEL:
                 {
                     selection = -2;
                     exit = true;
@@ -1535,6 +1572,8 @@ reopen_datfile:
     }
 
     rb->close(fd_dat);
+    if (go_home)
+        return PLUGIN_GOTO_ROOT;
     if (ret != PLUGIN_OK)
         return ret;
     else

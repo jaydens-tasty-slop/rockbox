@@ -1,0 +1,3579 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: BT_IS_OFF
+  desc: the lobby, one line in red under the list. About 20 letters
+  user: core
+  <source>
+    *: "Bluetooth is off"
+  </source>
+  <dest>
+    *: "블루투스가 꺼져 있음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_BUSY
+  desc: the lobby, one line in red: headphones hold the Bluetooth. Short
+  user: core
+  <source>
+    *: "Disconnect your headphones first"
+  </source>
+  <dest>
+    *: "먼저 헤드폰 연결을 해제하세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_UNUSABLE
+  desc: the lobby, one line in red. Short
+  user: core
+  <source>
+    *: "Can't use Bluetooth now"
+  </source>
+  <dest>
+    *: "지금은 블루투스 사용 불가"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_NO_ANSWER
+  desc: the lobby, one line in red: the player that was called didn't answer
+  user: core
+  <source>
+    *: "No answer"
+  </source>
+  <dest>
+    *: "응답 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_OTHER_VERSION
+  desc: the lobby, one line in red: the two players have different versions of the game. Short
+  user: core
+  <source>
+    *: "Both need the same version"
+  </source>
+  <dest>
+    *: "양쪽 버전이 같아야 합니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THEY_LEFT
+  desc: the lobby, one line in red. Short
+  user: core
+  <source>
+    *: "The other player left"
+  </source>
+  <dest>
+    *: "상대가 나갔습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_WAS_LOST
+  desc: the lobby, one line in red. Short
+  user: core
+  <source>
+    *: "The connection was lost"
+  </source>
+  <dest>
+    *: "연결이 끊어졌습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SAVED_UNREAD
+  desc: message over the screen, several lines: the kept game can't be read because the card is busy or faulty
+  user: core
+  <source>
+    *: "That game can't be read now. Come back later: until then none is kept"
+  </source>
+  <dest>
+    *: "지금은 그 게임을 읽을 수 없습니다. 나중에 다시 오세요. 그때까지는 게임이 저장되지 않습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SAVED_BAD
+  desc: message over the screen: the kept game doesn't make sense any more
+  user: core
+  <source>
+    *: "That game can't go on"
+  </source>
+  <dest>
+    *: "그 게임은 이어갈 수 없습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_NO_LINK
+  desc: the lobby of a player without this kind of connection, small lines. "Player": the device
+  user: core
+  <source>
+    *: "This player can't connect to another one so far"
+  </source>
+  <dest>
+    *: "이 플레이어는 아직 다른 기기와 연결할 수 없습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CONTINUE
+  desc: button in the lobby: go on with the kept game
+  user: core
+  <source>
+    *: "Continue"
+  </source>
+  <dest>
+    *: "이어하기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PLAY_COMPUTER
+  desc: button in the lobby and title of the next page: play against the computer. At most 20 letters
+  user: core
+  <source>
+    *: "Play the computer"
+  </source>
+  <dest>
+    *: "컴퓨터와 대결"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_COMPUTER
+  desc: the opponent's name, and the button above where there is little room. Short
+  user: core
+  <source>
+    *: "Computer"
+  </source>
+  <dest>
+    *: "컴퓨터"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TWO_HERE
+  desc: button in the lobby and title of the next page: two people play on this one device. At most 20 letters
+  user: core
+  <source>
+    *: "Two players here"
+  </source>
+  <dest>
+    *: "여기서 둘이 하기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TWO
+  desc: the same button where there is little room. Short
+  user: core
+  <source>
+    *: "Two players"
+  </source>
+  <dest>
+    *: "2인용"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_LOOKING
+  desc: the lobby, one line; dots that move come after it
+  user: core
+  <source>
+    *: "Looking for players"
+  </source>
+  <dest>
+    *: "상대 찾는 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_LOOKING_SHORT
+  desc: the same where there is little room; dots that move come after it
+  user: core
+  <source>
+    *: "Looking"
+  </source>
+  <dest>
+    *: "찾는 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_OPEN_THERE
+  desc: the lobby while nobody is found, two or three lines. %s: the game's name
+  user: core
+  <source>
+    *: "Open %s on the other player too"
+  </source>
+  <dest>
+    *: "상대 플레이어에서도 %s 앱을 여세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_NOBODY
+  desc: the lobby while nobody is found, as a title above the text before. Short
+  user: core
+  <source>
+    *: "Nobody yet"
+  </source>
+  <dest>
+    *: "아직 아무도 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PLAY
+  desc: hint on the bottom line, what the middle key does: play with the one chosen. One word
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "시작"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SELECT
+  desc: hint on the bottom line, what the middle key does: choose. One word
+  user: core
+  <source>
+    *: "Select"
+  </source>
+  <dest>
+    *: "선택"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_MENU
+  desc: hint on the bottom line, what the right key does: opens the menu. One word
+  user: core
+  <source>
+    *: "Menu"
+  </source>
+  <dest>
+    *: "메뉴"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_MODE
+  desc: hint on the bottom line of the walkie-talkie: the key changes the mode. One word
+  user: core
+  <source>
+    *: "Mode"
+  </source>
+  <dest>
+    *: "모드"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_ASKING
+  desc: one line while another player is called; dots that move come after it. %s: the player's name
+  user: core
+  <source>
+    *: "Asking %s"
+  </source>
+  <dest>
+    *: "%s 님에게 요청 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CONNECTING
+  desc: one line; dots that move come after it
+  user: core
+  <source>
+    *: "Connecting"
+  </source>
+  <dest>
+    *: "연결 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CANCEL
+  desc: button: stop calling
+  user: core
+  <source>
+    *: "Cancel"
+  </source>
+  <dest>
+    *: "취소"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_START
+  desc: button: start the match
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "시작"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THEY_START
+  desc: one line where the button "Start" is for the other one; dots that move come after it. %s: the other player's name
+  user: core
+  <source>
+    *: "%s starts"
+  </source>
+  <dest>
+    *: "%s 님이 시작"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_YOUR_NAME
+  desc: menu entry: change the name that others see
+  user: core
+  <source>
+    *: "Your name"
+  </source>
+  <dest>
+    *: "내 이름"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_LEAVE
+  desc: button: leave the match
+  user: core
+  <source>
+    *: "Leave"
+  </source>
+  <dest>
+    *: "나가기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RECONNECTING
+  desc: one line; dots that move come after it
+  user: core
+  <source>
+    *: "Reconnecting"
+  </source>
+  <dest>
+    *: "다시 연결 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_OUT_OF_RANGE
+  desc: one line under the other player's name: the two devices are too far apart
+  user: core
+  <source>
+    *: "Out of range"
+  </source>
+  <dest>
+    *: "범위를 벗어남"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_AGAIN
+  desc: button after a match
+  user: core
+  <source>
+    *: "Play again"
+  </source>
+  <dest>
+    *: "다시 하기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THEY_RESTART
+  desc: one line after a match; dots that move come after it. %s: the other player's name
+  user: core
+  <source>
+    *: "%s can start again"
+  </source>
+  <dest>
+    *: "%s 님이 다시 시작 가능"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SAVE_GAME
+  desc: button and menu entry: write the game to the card
+  user: core
+  <source>
+    *: "Save the game"
+  </source>
+  <dest>
+    *: "게임 저장"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_ASK_LEAVE
+  desc: question with Yes and No
+  user: core
+  <source>
+    *: "Leave?"
+  </source>
+  <dest>
+    *: "나갈까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_ASK_LEAVE_GAME
+  desc: question with Yes and No
+  user: core
+  <source>
+    *: "Leave the game?"
+  </source>
+  <dest>
+    *: "게임에서 나갈까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CARD_FULL
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full"
+  </source>
+  <dest>
+    *: "카드가 가득 참"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CARD_FAILED
+  desc: short message
+  user: core
+  <source>
+    *: "Can't write to the card"
+  </source>
+  <dest>
+    *: "카드에 쓸 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_YOU_WON
+  desc: result, large. Short
+  user: core
+  <source>
+    *: "You won!"
+  </source>
+  <dest>
+    *: "승리!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_YOU_LOST
+  desc: result, large. Short
+  user: core
+  <source>
+    *: "You lost"
+  </source>
+  <dest>
+    *: "패배"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DRAW
+  desc: result, large: nobody won. Short
+  user: core
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "무승부"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_POINTS
+  desc: points of both players, or games won. Only signs
+  user: core
+  <source>
+    *: "{1} : {2}"
+  </source>
+  <dest>
+    *: "~{1} : {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_EASY
+  desc: how well the computer plays
+  user: core
+  <source>
+    *: "Easy"
+  </source>
+  <dest>
+    *: "쉬움"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_MEDIUM
+  desc: how well the computer plays
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "중간"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_HARD
+  desc: how well the computer plays
+  user: core
+  <source>
+    *: "Hard"
+  </source>
+  <dest>
+    *: "어려움"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_LEVEL
+  desc: label of a choice: how well the computer plays
+  user: core
+  <source>
+    *: "Level"
+  </source>
+  <dest>
+    *: "난이도"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SPEED
+  desc: label of a choice: how fast the game is
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "속도"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SLOW
+  desc: a choice for the speed
+  user: core
+  <source>
+    *: "Slow"
+  </source>
+  <dest>
+    *: "느림"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_NORMAL
+  desc: a choice for the speed
+  user: core
+  <source>
+    *: "Normal"
+  </source>
+  <dest>
+    *: "보통"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_FAST
+  desc: a choice for the speed
+  user: core
+  <source>
+    *: "Fast"
+  </source>
+  <dest>
+    *: "빠름"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_HOLD_CENTRE
+  desc: short message when a match begins: how to leave. The centre key is the round one in the middle
+  user: core
+  <source>
+    *: "Hold the centre key to leave"
+  </source>
+  <dest>
+    *: "가운데 키를 길게 누르면 나가기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RESIGN
+  desc: menu entry: give up the game
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "Resign"
+  </source>
+  <dest>
+    *: "기권"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_LEAVE_GAME
+  desc: menu entry
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "Leave the game"
+  </source>
+  <dest>
+    *: "게임에서 나가기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_ASK_RESIGN
+  desc: question with Yes and No
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "Resign this game?"
+  </source>
+  <dest>
+    *: "이 게임을 기권할까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_YOU_RESIGNED
+  desc: why the game is over, a line under the result
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "You resigned"
+  </source>
+  <dest>
+    *: "기권했습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THEY_RESIGNED
+  desc: why the game is over, a line under the result. {1}: the other player's name
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "{1} resigned"
+  </source>
+  <dest>
+    *: "{1} 님이 기권"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_COMPUTER_WON
+  desc: result, large. Short
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "The computer won"
+  </source>
+  <dest>
+    *: "컴퓨터 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CANT_MOVE
+  desc: short message: this piece has no move
+  user: btcheckers,chessbox
+  <source>
+    *: "It can't move"
+  </source>
+  <dest>
+    *: "움직일 수 없는 말입니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THINKING
+  desc: the line above the board: the computer works out its move
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "Thinking"
+  </source>
+  <dest>
+    *: "생각 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_YOUR_MOVE
+  desc: the line above the board: it is your turn
+  user: btcheckers,chessbox
+  <source>
+    *: "Your move"
+  </source>
+  <dest>
+    *: "내 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THEIR_MOVE
+  desc: the line above the board: it is the other one's turn. %s: their name
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "%s's move"
+  </source>
+  <dest>
+    *: "%s 님의 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_WHITE_WON
+  desc: result, large, when two people play on one device: the white side. Short
+  user: chessbox
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "백 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_BLACK_WON
+  desc: result, large: the black side. Short
+  user: chessbox
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "흑 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_WHITE_TO_MOVE
+  desc: the line above the board: it is the white side's turn
+  user: chessbox
+  <source>
+    *: "White to move"
+  </source>
+  <dest>
+    *: "백 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_BLACK_TO_MOVE
+  desc: the line above the board
+  user: chessbox
+  <source>
+    *: "Black to move"
+  </source>
+  <dest>
+    *: "흑 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_WHITE_RESIGNED
+  desc: why the game is over, a line under the result
+  user: chessbox
+  <source>
+    *: "White resigned"
+  </source>
+  <dest>
+    *: "백 기권"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_BLACK_RESIGNED
+  desc: why the game is over
+  user: chessbox
+  <source>
+    *: "Black resigned"
+  </source>
+  <dest>
+    *: "흑 기권"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_WHITE_WON
+  desc: result, large, when two people play on one device: the white side. Short
+  user: btgo
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "백 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_BLACK_WON
+  desc: result, large: the black side. Short
+  user: btgo
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "흑 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_WHITE_TO_MOVE
+  desc: the line above the board: it is the white side's turn
+  user: btgo
+  <source>
+    *: "White to move"
+  </source>
+  <dest>
+    *: "백 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_BLACK_TO_MOVE
+  desc: the line above the board
+  user: btgo
+  <source>
+    *: "Black to move"
+  </source>
+  <dest>
+    *: "흑 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_WHITE_RESIGNED
+  desc: why the game is over, a line under the result
+  user: btgo
+  <source>
+    *: "White resigned"
+  </source>
+  <dest>
+    *: "백 기권"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_BLACK_RESIGNED
+  desc: why the game is over
+  user: btgo
+  <source>
+    *: "Black resigned"
+  </source>
+  <dest>
+    *: "흑 기권"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_DRAW
+  desc: result, large: the chess word for a draw. Short
+  user: chessbox
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "무승부"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG
+  desc: the game's name; as it is
+  user: btpong
+  <source>
+    *: "Pong"
+  </source>
+  <dest>
+    *: "~Pong"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG_LOWER_WON
+  desc: result, large, when two people play on one device: the one whose bat is at the bottom
+  user: btpong
+  <source>
+    *: "The lower side won"
+  </source>
+  <dest>
+    *: "아래쪽 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG_UPPER_WON
+  desc: result, large: the one whose bat is at the top
+  user: btpong
+  <source>
+    *: "The upper side won"
+  </source>
+  <dest>
+    *: "위쪽 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG_POINTS
+  desc: label of a choice: who has so many points has won
+  user: btpong
+  <source>
+    *: "Points"
+  </source>
+  <dest>
+    *: "목표 점수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG_HELP
+  desc: the help. {1} is where one of the two next texts goes, or nothing: keep it right after the first sentence
+  user: btpong
+  <source>
+    *: "Left and Right move your bat.{1}|The further from its middle you hit the ball, the more it is turned aside.|Hold the centre key to leave."
+    touchscreen: "Slide a finger in the lower half to move your bat.|Two players here: each has a half of the screen.{1}|The further from its middle you hit the ball, the more it is turned aside.|Swipe back to leave."
+  </source>
+  <dest>
+    *: "왼쪽/오른쪽으로 라켓을 움직입니다.{1}|라켓 가운데에서 먼 곳으로 칠수록 공이 더 꺾입니다.|가운데 키를 길게 누르면 나갑니다."
+    touchscreen: "화면 아래쪽 절반에서 손가락을 밀어 라켓을 움직입니다.|둘이 할 때는 화면을 반씩 씁니다.{1}|라켓 가운데에서 먼 곳으로 칠수록 공이 더 꺾입니다.|뒤로 쓸면 나갑니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG_HELP_TWO
+  desc: part of the help of players on which two can play; the sign | begins a paragraph. "Two players here" is the button
+  user: btpong
+  <source>
+    *: "|Two players here: Up and Down move the upper bat, Up to the left."
+    touchscreen: " Lift your finger once you have hit the ball."
+  </source>
+  <dest>
+    *: "|여기서 둘이 하기: 위/아래로 위쪽 라켓을 움직이며, 위가 왼쪽입니다."
+    touchscreen: " 공을 친 뒤에는 손가락을 떼세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL
+  desc: the game's name; falling blocks for two. "Rockblox" stays
+  user: blockduel
+  <source>
+    *: "Rockblox duel"
+  </source>
+  <dest>
+    *: "Rockblox 대결"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_CLEARED
+  desc: a line under the result. {1}: how many lines the player removed
+  user: blockduel
+  <source>
+    *: "Lines cleared: {1}"
+  </source>
+  <dest>
+    *: "지운 줄: {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_NEXT
+  desc: above the piece that comes next, in a very narrow column: at most 6 letters
+  user: blockduel
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "다음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_LINES
+  desc: above the number of lines removed, in a very narrow column: at most 6 letters
+  user: blockduel
+  <source>
+    *: "Lines"
+  </source>
+  <dest>
+    *: "줄"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_HELP
+  desc: the help. {1}: one of the next two texts; keep it where it is
+  user: blockduel
+  <source>
+    *: "Left and Right move, {1} Hold the centre key to leave.|Two lines or more at once send rubble to the other player. The red bar is what comes to you; clear lines to stop it."
+    touchscreen: "Slide sideways to move a piece and down to hurry it. Tap to turn it, flick down to drop it.|Two lines or more at once send rubble to the other player. The red bar is what comes to you; clear lines to stop it."
+  </source>
+  <dest>
+    *: "왼쪽/오른쪽으로 이동, {1} 가운데 키를 길게 누르면 나갑니다.|한 번에 두 줄 이상 지우면 상대에게 방해 블록을 보냅니다. 빨간 막대는 나에게 올 양이며, 줄을 지우면 막을 수 있습니다."
+    touchscreen: "옆으로 밀어 블록을 옮기고 아래로 밀면 빨리 내립니다. 탭하면 회전, 아래로 튕기면 바로 떨어뜨립니다.|한 번에 두 줄 이상 지우면 상대에게 방해 블록을 보냅니다. 빨간 막대는 나에게 올 양이며, 줄을 지우면 막을 수 있습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_KEYS
+  desc: part of the help, in the middle of its first sentence and to the end of that. Names of keys
+  user: blockduel
+  <source>
+    *: "Up turns, Down hurries, Select drops."
+  </source>
+  <dest>
+    *: "위는 회전, 아래는 빨리 내리기, 선택은 바로 떨어뜨리기."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_KEYS_AB
+  desc: the same for players with the keys Back and Menu
+  user: blockduel
+  <source>
+    *: "Up or Back turns, Down hurries, Menu drops."
+  </source>
+  <dest>
+    *: "위나 뒤로는 회전, 아래는 빨리 내리기, 메뉴는 바로 떨어뜨리기."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_ABOUT
+  desc: credits
+  user: blockduel
+  <source>
+    *: "The rules and pieces are Rockblox's, by Eli Sherer and Björn Stenberg.|GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "규칙과 블록은 Eli Sherer와 Björn Stenberg의 Rockblox에서 가져왔습니다.|GNU 일반 공중 사용 허가서 버전 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS
+  desc: the game's name: each player steers a ribbon that grows
+  user: ribbons
+  <source>
+    *: "Ribbons"
+  </source>
+  <dest>
+    *: "리본"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_YOU
+  desc: your points, beside the other one's. %d: a number
+  user: ribbons
+  <source>
+    *: "You %d"
+  </source>
+  <dest>
+    *: "나 %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_READY
+  desc: large over the field before a round begins. Short
+  user: ribbons
+  <source>
+    *: "Ready"
+  </source>
+  <dest>
+    *: "준비"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_YOURS
+  desc: large over the field: you won this round. Short
+  user: ribbons
+  <source>
+    *: "Your round"
+  </source>
+  <dest>
+    *: "라운드 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_THEIRS
+  desc: large over the field: the other one won this round. Short
+  user: ribbons
+  <source>
+    *: "Their round"
+  </source>
+  <dest>
+    *: "상대의 라운드"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_BOTH
+  desc: large over the field: both ribbons ran into something. Short
+  user: ribbons
+  <source>
+    *: "Both crashed"
+  </source>
+  <dest>
+    *: "둘 다 충돌"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_ROUNDS
+  desc: label of a choice: who has won so many rounds has won
+  user: ribbons
+  <source>
+    *: "Rounds to win"
+  </source>
+  <dest>
+    *: "승리 라운드 수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_HELP
+  desc: the help
+  user: ribbons
+  <source>
+    *: "Your ribbon grows from the bottom. The arrows turn it. Don't touch the edge, the other ribbon or your own.|Hold the centre key to leave."
+    touchscreen: "Your ribbon grows from the bottom. Swipe to turn it. Don't touch the edge, the other ribbon or your own.|The finger may stay down for the next turn."
+  </source>
+  <dest>
+    *: "내 리본은 아래에서 자라납니다. 방향키로 방향을 바꿉니다. 가장자리, 상대 리본, 내 리본에 닿지 마세요.|가운데 키를 길게 누르면 나갑니다."
+    touchscreen: "내 리본은 아래에서 자라납니다. 쓸어서 방향을 바꿉니다. 가장자리, 상대 리본, 내 리본에 닿지 마세요.|다음 회전까지 손가락을 대고 있어도 됩니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA
+  desc: the game's name: sink the other fleet, squares on paper. Your language's usual name for this game
+  user: broadside
+  <source>
+    *: "Broadside"
+  </source>
+  <dest>
+    *: "해전 게임"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_YOU_SANK
+  desc: one line. %d: how many squares long the ship was. Short
+  user: broadside
+  <source>
+    *: "You sank a ship of %d!"
+  </source>
+  <dest>
+    *: "%d칸 배를 격침!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_THEY_SANK
+  desc: one line. %d: how many squares long your ship was. Short
+  user: broadside
+  <source>
+    *: "They sank your ship of %d"
+  </source>
+  <dest>
+    *: "내 %d칸 배가 격침됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_HIT
+  desc: one line: the shot hit
+  user: broadside
+  <source>
+    *: "Hit!"
+  </source>
+  <dest>
+    *: "명중!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_MISS
+  desc: one line: the shot missed
+  user: broadside
+  <source>
+    *: "Miss"
+  </source>
+  <dest>
+    *: "빗나감"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_SHIP_SUNK
+  desc: one line where there is little room
+  user: broadside
+  <source>
+    *: "Ship sunk"
+  </source>
+  <dest>
+    *: "격침"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_THEIRS_SUNK
+  desc: a line under the result. {1}: the other player's name
+  user: broadside
+  <source>
+    *: "{1}'s fleet is sunk"
+  </source>
+  <dest>
+    *: "{1} 님의 함대 전멸"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_YOURS_SUNK
+  desc: a line under the result. {1}: the other player's name
+  user: broadside
+  <source>
+    *: "{1} sank your fleet"
+  </source>
+  <dest>
+    *: "{1} 님이 내 함대를 격침"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_COMPUTERS_SUNK
+  desc: the same against the computer
+  user: broadside
+  <source>
+    *: "The computer's fleet is sunk"
+  </source>
+  <dest>
+    *: "컴퓨터의 함대 전멸"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_COMPUTER_SANK
+  desc: the same against the computer
+  user: broadside
+  <source>
+    *: "The computer sank your fleet"
+  </source>
+  <dest>
+    *: "컴퓨터가 내 함대를 격침"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_YOUR_FLEET
+  desc: title above the board while you place your ships
+  user: broadside
+  <source>
+    *: "Your fleet"
+  </source>
+  <dest>
+    *: "내 함대"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_WAITING
+  desc: title above the board: the other one isn't ready
+  user: broadside
+  <source>
+    *: "Waiting"
+  </source>
+  <dest>
+    *: "대기 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_YOUR_SHOT
+  desc: title above the board: it is your turn to fire
+  user: broadside
+  <source>
+    *: "Your shot"
+  </source>
+  <dest>
+    *: "내 사격"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_THEY_FIRE
+  desc: title above the board: it is their turn. %s: the other player's name
+  user: broadside
+  <source>
+    *: "%s fires"
+  </source>
+  <dest>
+    *: "%s 님이 사격"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_COMPUTER_FIRES
+  desc: the same against the computer
+  user: broadside
+  <source>
+    *: "The computer fires"
+  </source>
+  <dest>
+    *: "컴퓨터가 사격"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_PICK
+  desc: one line: what to do
+  user: broadside
+  <source>
+    *: "Pick a ship to move it"
+  </source>
+  <dest>
+    *: "옮길 배를 고르세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_PICK_SHORT
+  desc: the same where there is little room
+  user: broadside
+  <source>
+    *: "Pick a ship"
+  </source>
+  <dest>
+    *: "배 고르기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_PLACE
+  desc: one line: what to do with the ship picked
+  user: broadside
+  <source>
+    *: "Choose a place, or turn it"
+  </source>
+  <dest>
+    *: "자리를 고르거나 돌리세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_PLACE_SHORT
+  desc: the same where there is little room
+  user: broadside
+  <source>
+    *: "Place or turn"
+  </source>
+  <dest>
+    *: "배치 또는 회전"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_THEY_PLACE
+  desc: one line: the other one isn't ready
+  user: broadside
+  <source>
+    *: "They still place their ships"
+  </source>
+  <dest>
+    *: "상대가 아직 배치 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_THEY_PLACE_SHORT
+  desc: the same where there is little room
+  user: broadside
+  <source>
+    *: "Please wait"
+  </source>
+  <dest>
+    *: "기다리세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_SQUARE
+  desc: one line: what to do
+  user: broadside
+  <source>
+    *: "Choose a square"
+  </source>
+  <dest>
+    *: "칸을 고르세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_FIRE
+  desc: one line: a second touch fires at the square
+  user: broadside
+  <source>
+    *: "Tap again to fire"
+  </source>
+  <dest>
+    *: "다시 탭하면 발사"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_SHUFFLE
+  desc: button: place the ships by chance. At most 9 letters
+  user: broadside
+  <source>
+    *: "Shuffle"
+  </source>
+  <dest>
+    *: "무작위"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_READY
+  desc: button: my ships are placed. At most 9 letters
+  user: broadside
+  <source>
+    *: "Ready"
+  </source>
+  <dest>
+    *: "준비 완료"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_NO_TURN
+  desc: short message
+  user: broadside
+  <source>
+    *: "No room to turn it here"
+  </source>
+  <dest>
+    *: "여기서는 돌릴 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_NO_FIT
+  desc: short message
+  user: broadside
+  <source>
+    *: "It doesn't fit there"
+  </source>
+  <dest>
+    *: "그 자리에는 안 들어감"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_AFTER_HIT
+  desc: label of a choice: who fires after a hit
+  user: broadside
+  <source>
+    *: "After a hit"
+  </source>
+  <dest>
+    *: "명중 후"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_FIRE_AGAIN
+  desc: a choice for it: the same one fires again. Short
+  user: broadside
+  <source>
+    *: "Fire again"
+  </source>
+  <dest>
+    *: "한 번 더"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_TAKE_TURNS
+  desc: a choice for it: always one after the other. Short
+  user: broadside
+  <source>
+    *: "Take turns"
+  </source>
+  <dest>
+    *: "번갈아"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_HELP
+  desc: the help
+  user: broadside
+  <source>
+    *: "Find and sink the other fleet before yours is gone. A cross is a hit, a ring is a miss.|To move a ship, choose it, then its new place. Choose it twice to turn it.|Hold Left to leave."
+    touchscreen: "Find and sink the other fleet before yours is gone. A cross is a hit, a ring is a miss.|To move a ship, choose it, then its new place. Choose it twice to turn it."
+  </source>
+  <dest>
+    *: "내 함대가 사라지기 전에 상대 함대를 찾아 격침하세요. 가위표는 명중, 동그라미는 빗나감입니다.|배를 옮기려면 배를 고른 뒤 새 자리를 고르세요. 두 번 고르면 돌아갑니다.|왼쪽을 길게 누르면 나갑니다."
+    touchscreen: "내 함대가 사라지기 전에 상대 함대를 찾아 격침하세요. 가위표는 명중, 동그라미는 빗나감입니다.|배를 옮기려면 배를 고른 뒤 새 자리를 고르세요. 두 번 고르면 돌아갑니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS
+  desc: the game's name: checkers or draughts on 8 x 8 squares
+  user: btcheckers
+  <source>
+    *: "Checkers"
+  </source>
+  <dest>
+    *: "체커"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_DARK_WON
+  desc: result, large, when two people play on one device: the side with the dark pieces. Short
+  user: btcheckers
+  <source>
+    *: "Dark won"
+  </source>
+  <dest>
+    *: "어두운 쪽 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_LIGHT_WON
+  desc: result, large: the side with the light pieces. Short
+  user: btcheckers
+  <source>
+    *: "Light won"
+  </source>
+  <dest>
+    *: "밝은 쪽 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_40
+  desc: why it is a draw, two lines. A man is a piece that isn't a king
+  user: btcheckers
+  <source>
+    *: "40 moves each without a man moving or a piece taken"
+  </source>
+  <dest>
+    *: "말이 전진하거나 잡히지 않고 각자 40수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_DARK_STUCK
+  desc: why the game is over
+  user: btcheckers
+  <source>
+    *: "Dark can't move"
+  </source>
+  <dest>
+    *: "어두운 쪽이 못 움직임"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_LIGHT_STUCK
+  desc: why the game is over
+  user: btcheckers
+  <source>
+    *: "Light can't move"
+  </source>
+  <dest>
+    *: "밝은 쪽이 못 움직임"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_DARK_RESIGNED
+  desc: why the game is over
+  user: btcheckers
+  <source>
+    *: "Dark resigned"
+  </source>
+  <dest>
+    *: "어두운 쪽 기권"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_LIGHT_RESIGNED
+  desc: why the game is over
+  user: btcheckers
+  <source>
+    *: "Light resigned"
+  </source>
+  <dest>
+    *: "밝은 쪽 기권"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_MUST_TAKE
+  desc: short message: another piece can take, and that is compulsory
+  user: btcheckers
+  <source>
+    *: "You must take a piece"
+  </source>
+  <dest>
+    *: "말을 잡아야 합니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_TAKE
+  desc: the line above the board: it is your turn, and you have to take. Short
+  user: btcheckers
+  <source>
+    *: "Your move: take"
+  </source>
+  <dest>
+    *: "내 차례: 잡기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_YOU_DARK
+  desc: the line above the board: it is your turn, you have the dark pieces
+  user: btcheckers
+  <source>
+    *: "Your move (dark)"
+  </source>
+  <dest>
+    *: "내 차례(어두운 말)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_YOU_LIGHT
+  desc: the line above the board: you have the light pieces
+  user: btcheckers
+  <source>
+    *: "Your move (light)"
+  </source>
+  <dest>
+    *: "내 차례(밝은 말)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_DARK_TO_MOVE
+  desc: the line above the board when two people play on one device
+  user: btcheckers
+  <source>
+    *: "Dark to move"
+  </source>
+  <dest>
+    *: "어두운 쪽 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_LIGHT_TO_MOVE
+  desc: the line above the board
+  user: btcheckers
+  <source>
+    *: "Light to move"
+  </source>
+  <dest>
+    *: "밝은 쪽 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_DARK_TAKES
+  desc: the line above the board: the dark side's turn, and it has to take. Short
+  user: btcheckers
+  <source>
+    *: "Dark must take"
+  </source>
+  <dest>
+    *: "어두운 쪽이 잡을 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_LIGHT_TAKES
+  desc: the line above the board: the light side's turn, and it has to take. Short
+  user: btcheckers
+  <source>
+    *: "Light must take"
+  </source>
+  <dest>
+    *: "밝은 쪽이 잡을 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_HELP
+  desc: the help. Resign and Leave are the menu's entries. A man is a piece that isn't a king
+  user: btcheckers
+  <source>
+    *: "Move the cursor to one of your pieces and press Select, then on the square it goes to. A jump over more than one piece goes one landing at a time.|Men move forward, kings both ways. Taking is compulsory; a man that reaches the far side is crowned.|Who can't move loses.|Hold Select for the menu: Resign and Leave. Holding Left leaves too."
+    touchscreen: "Tap one of your pieces, then the square it goes to. A jump over more than one piece goes one landing at a time.|Men move forward, kings both ways. Taking is compulsory; a man that reaches the far side is crowned.|Who can't move loses.|The menu has Resign and Leave."
+  </source>
+  <dest>
+    *: "커서를 내 말로 옮겨 선택을 누른 다음 갈 칸에서 누르세요. 말을 여러 개 넘을 때는 착지할 곳을 하나씩 지정합니다.|일반 말은 앞으로, 킹은 양쪽으로 움직입니다. 잡기는 의무이며, 끝줄에 닿은 말은 킹이 됩니다.|움직일 수 없으면 집니다.|선택을 길게 누르면 메뉴: 기권과 나가기. 왼쪽을 길게 눌러도 나갑니다."
+    touchscreen: "내 말을 탭한 다음 갈 칸을 탭하세요. 말을 여러 개 넘을 때는 착지할 곳을 하나씩 지정합니다.|일반 말은 앞으로, 킹은 양쪽으로 움직입니다. 잡기는 의무이며, 끝줄에 닿은 말은 킹이 됩니다.|움직일 수 없으면 집니다.|메뉴에는 기권과 나가기가 있습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS
+  desc: the program's name; the translation is the one in apps/plugins/names
+  user: chessbox
+  <source>
+    *: "Chessbox"
+  </source>
+  <dest>
+    *: "체스박스"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_CHECKMATE
+  desc: why the game is over, a line under the result
+  user: chessbox
+  <source>
+    *: "Checkmate"
+  </source>
+  <dest>
+    *: "체크메이트"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_STALEMATE
+  desc: why it is a draw
+  user: chessbox
+  <source>
+    *: "Stalemate"
+  </source>
+  <dest>
+    *: "스테일메이트"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_50
+  desc: why it is a draw, two lines
+  user: chessbox
+  <source>
+    *: "50 moves without a capture or pawn move"
+  </source>
+  <dest>
+    *: "잡기나 폰 이동 없이 50수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_REPEATED
+  desc: why it is a draw
+  user: chessbox
+  <source>
+    *: "The same position three times"
+  </source>
+  <dest>
+    *: "같은 형세 세 번 반복"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_NO_MATERIAL
+  desc: why it is a draw: too few pieces on both sides
+  user: chessbox
+  <source>
+    *: "Neither can mate"
+  </source>
+  <dest>
+    *: "양쪽 모두 체크메이트 불가"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_AGREED
+  desc: why it is a draw: both agreed
+  user: chessbox
+  <source>
+    *: "Agreed"
+  </source>
+  <dest>
+    *: "합의"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_LOST_TRACK
+  desc: the game had to be stopped, an error in the program
+  user: chessbox
+  <source>
+    *: "The computer lost track of the game"
+  </source>
+  <dest>
+    *: "컴퓨터가 게임을 놓쳤습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_NO_MEMORY
+  desc: the game can't start against the computer
+  user: chessbox
+  <source>
+    *: "No memory for the computer"
+  </source>
+  <dest>
+    *: "컴퓨터용 메모리 부족"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_SAVED
+  desc: short message. Chess Games is a program; its translated name is in apps/plugins/names
+  user: chessbox
+  <source>
+    *: "Saved: see Chess Games"
+  </source>
+  <dest>
+    *: "저장됨: 체스 기보에서 확인"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_PROMOTE
+  desc: title of a list with the next four: what the pawn becomes
+  user: chessbox
+  <source>
+    *: "Promote to"
+  </source>
+  <dest>
+    *: "승진할 말"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_QUEEN
+  desc: a chess piece
+  user: chessbox
+  <source>
+    *: "Queen"
+  </source>
+  <dest>
+    *: "퀸"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_ROOK
+  desc: a chess piece
+  user: chessbox
+  <source>
+    *: "Rook"
+  </source>
+  <dest>
+    *: "룩"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_BISHOP
+  desc: a chess piece
+  user: chessbox
+  <source>
+    *: "Bishop"
+  </source>
+  <dest>
+    *: "비숍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_KNIGHT
+  desc: a chess piece
+  user: chessbox
+  <source>
+    *: "Knight"
+  </source>
+  <dest>
+    *: "나이트"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_IN_CHECK
+  desc: short message: that move isn't possible, because
+  user: chessbox
+  <source>
+    *: "Your king is in check"
+  </source>
+  <dest>
+    *: "킹이 체크 상태입니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_YOU_IN_CHECK
+  desc: the line above the board: check, and it is your turn
+  user: chessbox
+  <source>
+    *: "Check! Your move"
+  </source>
+  <dest>
+    *: "체크! 내 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_WHITE_IN_CHECK
+  desc: the line above the board
+  user: chessbox
+  <source>
+    *: "Check! White to move"
+  </source>
+  <dest>
+    *: "체크! 백 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_BLACK_IN_CHECK
+  desc: the line above the board
+  user: chessbox
+  <source>
+    *: "Check! Black to move"
+  </source>
+  <dest>
+    *: "체크! 흑 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_OFFERED
+  desc: the line above the board. %s: the other player's name
+  user: chessbox
+  <source>
+    *: "%s offers a draw"
+  </source>
+  <dest>
+    *: "%s 님이 무승부 제안"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_ACCEPT
+  desc: menu entry
+  user: chessbox
+  <source>
+    *: "Accept the draw"
+  </source>
+  <dest>
+    *: "무승부 수락"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_AGREE
+  desc: menu entry when two people play on one device: both want a draw
+  user: chessbox
+  <source>
+    *: "Agree a draw"
+  </source>
+  <dest>
+    *: "무승부 합의"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_OFFER
+  desc: menu entry
+  user: chessbox
+  <source>
+    *: "Offer a draw"
+  </source>
+  <dest>
+    *: "무승부 제안"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_OFFER_SENT
+  desc: short message
+  user: chessbox
+  <source>
+    *: "Draw offered"
+  </source>
+  <dest>
+    *: "무승부를 제안함"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_SWAP
+  desc: menu entry: the computer goes on with my pieces, I with its
+  user: chessbox
+  <source>
+    *: "Swap sides"
+  </source>
+  <dest>
+    *: "편 바꾸기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_1_MIN
+  desc: how long the computer thinks, a choice for its level. At most 14 letters
+  user: chessbox
+  <source>
+    *: "1 min a move"
+  </source>
+  <dest>
+    *: "한 수에 1분"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_3_MIN
+  desc: the same
+  user: chessbox
+  <source>
+    *: "3 min a move"
+  </source>
+  <dest>
+    *: "한 수에 3분"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_HELP
+  desc: the help. Chess Games is a program (names in apps/plugins/names), My games an entry in it; Swap sides is in the menu
+  user: chessbox
+  <source>
+    *: "Move the cursor to one of your pieces and press Select, then on the square it goes to.|Hold Select for the menu: Resign, a draw and Leave. Holding Left leaves too.|A game that is over is saved: Chess Games shows it, under My games. The menu saves one that isn't.|Against the computer (GNU Chess) a pawn always becomes a queen. While it thinks, any key makes it move at once. On your move, Swap sides in the menu gives it your pieces."
+    touchscreen: "Tap one of your pieces, then the square it goes to. The menu has Resign, a draw and Leave.|A game that is over is saved: Chess Games shows it, under My games. The menu saves one that isn't.|Against the computer (GNU Chess) a pawn always becomes a queen. While it thinks, a tap makes it move at once. On your move, Swap sides in the menu gives it your pieces."
+  </source>
+  <dest>
+    *: "커서를 내 말로 옮겨 선택을 누른 다음 갈 칸에서 누르세요.|선택을 길게 누르면 메뉴: 기권, 무승부, 나가기. 왼쪽을 길게 눌러도 나갑니다.|끝난 게임은 저장되어 체스 기보의 내 게임에서 볼 수 있습니다. 끝나지 않은 게임은 메뉴에서 저장합니다.|컴퓨터(GNU Chess)와 둘 때 폰은 항상 퀸이 됩니다. 컴퓨터가 생각하는 중에 아무 키나 누르면 바로 둡니다. 내 차례에 메뉴의 편 바꾸기를 하면 컴퓨터가 내 말을 잡습니다."
+    touchscreen: "내 말을 탭한 다음 갈 칸을 탭하세요. 메뉴에는 기권, 무승부, 나가기가 있습니다.|끝난 게임은 저장되어 체스 기보의 내 게임에서 볼 수 있습니다. 끝나지 않은 게임은 메뉴에서 저장합니다.|컴퓨터(GNU Chess)와 둘 때 폰은 항상 퀸이 됩니다. 컴퓨터가 생각하는 중에 탭하면 바로 둡니다. 내 차례에 메뉴의 편 바꾸기를 하면 컴퓨터가 내 말을 잡습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_ABOUT
+  desc: credits; the copyright lines stay in English
+  user: chessbox
+  <source>
+    *: "The computer is GNU Chess, as in the old Chessbox: Copyright (C) 1986, 1987, 1988 Free Software Foundation, Inc. and Copyright (c) 1988 John Stanback, under the CHESS General Public License, without any warranty.|The board, the rules and the pieces: GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "컴퓨터는 예전 Chessbox와 같은 GNU Chess입니다: Copyright (C) 1986, 1987, 1988 Free Software Foundation, Inc. and Copyright (c) 1988 John Stanback, CHESS 일반 공중 사용 허가서에 따르며 어떠한 보증도 없습니다.|판, 규칙, 말: GNU 일반 공중 사용 허가서 버전 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO
+  desc: the board game Go, by your language's usual name
+  user: btgo
+  <source>
+    *: "Go"
+  </source>
+  <dest>
+    *: "바둑"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_COUNT
+  desc: the line above the board and the one under the result: points of both sides
+  user: btgo
+  <source>
+    *: "Black {1}, White {2}"
+  </source>
+  <dest>
+    *: "흑 {1}, 백 {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_DONE_COUNT
+  desc: the same once you have agreed to it. Short
+  user: btgo
+  <source>
+    *: "Done. Black {1}, White {2}"
+  </source>
+  <dest>
+    *: "종료. 흑 {1}, 백 {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_SAVED
+  desc: short message. Go Games is a program; its translated name is in apps/plugins/names
+  user: btgo
+  <source>
+    *: "Saved: see Go Games"
+  </source>
+  <dest>
+    *: "저장됨: 바둑 기보에서 확인"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_DEAD_MARKED
+  desc: short message: the computer marked the dead stones
+  user: btgo
+  <source>
+    *: "Dead stones marked"
+  </source>
+  <dest>
+    *: "사석을 표시함"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_NONE_DEAD
+  desc: short message
+  user: btgo
+  <source>
+    *: "No dead stones"
+  </source>
+  <dest>
+    *: "사석 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_COMPUTER_PASSES
+  desc: short message
+  user: btgo
+  <source>
+    *: "The computer passes"
+  </source>
+  <dest>
+    *: "컴퓨터가 한 수 쉼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_MARK
+  desc: message after two passes. Done is a menu entry or button
+  user: btgo
+  <source>
+    *: "Mark the dead groups, then Done in the menu"
+    touchscreen: "Tap the dead groups, then Done"
+  </source>
+  <dest>
+    *: "죽은 돌 무리를 표시한 뒤 메뉴에서 완료"
+    touchscreen: "죽은 돌 무리를 탭한 뒤 완료"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_NO_LIBERTIES
+  desc: short message: a stone there would be taken at once
+  user: btgo
+  <source>
+    *: "No liberties there"
+  </source>
+  <dest>
+    *: "활로가 없습니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_KO
+  desc: short message: the rule called ko forbids that move
+  user: btgo
+  <source>
+    *: "Ko: play elsewhere first"
+  </source>
+  <dest>
+    *: "패: 다른 곳에 먼저 두세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_COUNTING
+  desc: the line above the board: the computer looks for dead stones
+  user: btgo
+  <source>
+    *: "Counting"
+  </source>
+  <dest>
+    *: "계가 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_MOVING
+  desc: the line above the board: the computer was told to hurry
+  user: btgo
+  <source>
+    *: "Moving"
+  </source>
+  <dest>
+    *: "착수 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_YOU_BLACK
+  desc: the line above the board: your turn, you have black
+  user: btgo
+  <source>
+    *: "Your move (black)"
+  </source>
+  <dest>
+    *: "내 차례(흑)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_YOU_WHITE
+  desc: the line above the board: your turn, you have white
+  user: btgo
+  <source>
+    *: "Your move (white)"
+  </source>
+  <dest>
+    *: "내 차례(백)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_PASSED_YOU_BLACK
+  desc: the same after the other one passed. Short
+  user: btgo
+  <source>
+    *: "Passed. Your move (black)"
+  </source>
+  <dest>
+    *: "상대 쉼. 내 차례(흑)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_PASSED_YOU_WHITE
+  desc: the same after the other one passed. Short
+  user: btgo
+  <source>
+    *: "Passed. Your move (white)"
+  </source>
+  <dest>
+    *: "상대 쉼. 내 차례(백)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_PASSED_BLACK
+  desc: the line above the board, two people on one device: the other side passed
+  user: btgo
+  <source>
+    *: "Passed. Black to move"
+  </source>
+  <dest>
+    *: "상대 쉼. 흑 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_PASSED_WHITE
+  desc: the same
+  user: btgo
+  <source>
+    *: "Passed. White to move"
+  </source>
+  <dest>
+    *: "상대 쉼. 백 차례"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_PASS
+  desc: button and menu entry: give up this turn
+  user: btgo
+  <source>
+    *: "Pass"
+  </source>
+  <dest>
+    *: "한 수 쉼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_MOVE_NOW
+  desc: button and menu entry: the computer stops thinking and moves
+  user: btgo
+  <source>
+    *: "Move now"
+  </source>
+  <dest>
+    *: "지금 두기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_DONE
+  desc: button and menu entry: the dead stones are marked. At most 9 letters
+  user: btgo
+  <source>
+    *: "Done"
+  </source>
+  <dest>
+    *: "완료"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_RESUME
+  desc: button: play on. At most 9 letters
+  user: btgo
+  <source>
+    *: "Resume"
+  </source>
+  <dest>
+    *: "계속"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_RESUME_PLAY
+  desc: menu entry: play on
+  user: btgo
+  <source>
+    *: "Resume play"
+  </source>
+  <dest>
+    *: "대국 계속"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_BOARD
+  desc: label of a choice: 9 x 9, 13 x 13 or 19 x 19
+  user: btgo
+  <source>
+    *: "Board"
+  </source>
+  <dest>
+    *: "바둑판"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_KOMI
+  desc: label of a choice: points that White gets for moving second. The usual word
+  user: btgo
+  <source>
+    *: "Komi"
+  </source>
+  <dest>
+    *: "덤"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_HANDICAP
+  desc: label of a choice: stones that Black has on the board before play
+  user: btgo
+  <source>
+    *: "Handicap"
+  </source>
+  <dest>
+    *: "접바둑"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_NO_HANDICAP
+  desc: a choice for it
+  user: btgo
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_THINKS
+  desc: label of a choice: how many seconds the computer thinks
+  user: btgo
+  <source>
+    *: "Thinking"
+  </source>
+  <dest>
+    *: "생각 시간"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_HELP
+  desc: the help. Pass, Resign, Save, Leave, Done, Resume and Move now are the menu's entries; Go Games is a program (names in apps/plugins/names), My games an entry in it
+  user: btgo
+  <source>
+    *: "Move the cursor and press Select to play. Hold Select for the menu: Pass, Resign, Save and Leave.|A game that is over is saved: Go Games shows it, under My games.|After two passes, select the groups that are dead, then Done in the menu when you both agree, or Resume play.|The score is the area: your living stones and the empty points only they reach. White has komi.|A handicap puts Black's stones on the star points before play, and White moves first; komi 0.5 suits it.|The computer plays on 9 x 9. It thinks for the time chosen; Move now in the menu makes it play sooner. After two passes it marks the dead groups: change any, then Done."
+    touchscreen: "Tap a point to play there; where the points are small, tap it again to confirm. Pass is under the board.|After two passes, tap the groups that are dead, then Done when you both agree, or Resume to play on.|The score is the area: your living stones and the empty points only they reach. White has komi.|A game that is over is saved: Go Games shows it, under My games. The menu saves one that isn't.|A handicap puts Black's stones on the star points before play, and White moves first; komi 0.5 suits it.|The computer plays on 9 x 9. It thinks for the time chosen; Move now makes it play sooner. After two passes it marks the dead groups: change any, then Done."
+  </source>
+  <dest>
+    *: "커서를 옮기고 선택을 눌러 둡니다. 선택을 길게 누르면 메뉴: 한 수 쉼, 기권, 게임 저장, 나가기.|끝난 게임은 저장되어 바둑 기보의 내 게임에서 볼 수 있습니다.|양쪽이 한 수씩 쉬면 죽은 돌 무리를 선택한 뒤, 둘 다 동의하면 메뉴에서 완료를, 아니면 대국 계속을 고르세요.|점수는 영역입니다. 살아 있는 돌과 그 돌만 닿는 빈 점을 셉니다. 백은 덤을 받습니다.|접바둑은 두기 전에 흑돌을 화점에 놓고 백이 먼저 둡니다. 덤 0.5가 알맞습니다.|컴퓨터는 9 x 9에서 둡니다. 선택한 시간만큼 생각하며, 메뉴의 지금 두기로 더 빨리 두게 할 수 있습니다. 양쪽이 쉬면 죽은 돌 무리를 표시합니다. 고칠 것이 있으면 고친 뒤 완료하세요."
+    touchscreen: "둘 점을 탭하세요. 점이 작으면 한 번 더 탭해 확정합니다. 한 수 쉼은 바둑판 아래에 있습니다.|양쪽이 한 수씩 쉬면 죽은 돌 무리를 탭한 뒤, 둘 다 동의하면 완료를, 계속 두려면 계속을 누르세요.|점수는 영역입니다. 살아 있는 돌과 그 돌만 닿는 빈 점을 셉니다. 백은 덤을 받습니다.|끝난 게임은 저장되어 바둑 기보의 내 게임에서 볼 수 있습니다. 끝나지 않은 게임은 메뉴에서 저장합니다.|접바둑은 두기 전에 흑돌을 화점에 놓고 백이 먼저 둡니다. 덤 0.5가 알맞습니다.|컴퓨터는 9 x 9에서 둡니다. 선택한 시간만큼 생각하며, 지금 두기로 더 빨리 두게 할 수 있습니다. 양쪽이 쉬면 죽은 돌 무리를 표시합니다. 고칠 것이 있으면 고친 뒤 완료하세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT
+  desc: the program's name; as it is
+  user: rocktochat
+  <source>
+    *: "Rocktochat"
+  </source>
+  <dest>
+    *: "~Rocktochat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_CAME
+  desc: short message. %s: the other player's name
+  user: rocktochat
+  <source>
+    *: "Note from %s"
+  </source>
+  <dest>
+    *: "%s 님의 쪽지"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_YOU
+  desc: above your own notes, like the other one's name above theirs
+  user: rocktochat
+  <source>
+    *: "You"
+  </source>
+  <dest>
+    *: "나"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_NO_LINK
+  desc: the title: the connection is away. %s: the other player's name. Short
+  user: rocktochat
+  <source>
+    *: "%s: no link"
+  </source>
+  <dest>
+    *: "%s: 연결 끊김"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_THEY_DRAW
+  desc: the title: they are drawing a note. %s: the other player's name. Short
+  user: rocktochat
+  <source>
+    *: "%s draws..."
+  </source>
+  <dest>
+    *: "%s 님이 그리는 중..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_DRAW_ON
+  desc: hint on the bottom line: draw on a copy of this note. Short
+  user: rocktochat
+  <source>
+    *: "Draw on it"
+  </source>
+  <dest>
+    *: "덧그리기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_NEW
+  desc: button and title: a new note, drawn by hand
+  user: rocktochat
+  <source>
+    *: "New note"
+  </source>
+  <dest>
+    *: "새 쪽지"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_NEW_NO_LINK
+  desc: the same title while the connection is away. Short
+  user: rocktochat
+  <source>
+    *: "New note (no link)"
+  </source>
+  <dest>
+    *: "새 쪽지(연결 없음)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_NONE
+  desc: as a title in the middle of the empty page
+  user: rocktochat
+  <source>
+    *: "No notes yet"
+  </source>
+  <dest>
+    *: "아직 쪽지 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_NONE_HINT
+  desc: the line under it
+  user: rocktochat
+  <source>
+    *: "Draw or write one"
+  </source>
+  <dest>
+    *: "그리거나 써 보세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_PEN
+  desc: hint on the bottom line: the thin pen is chosen. Short
+  user: rocktochat
+  <source>
+    *: "Pen"
+  </source>
+  <dest>
+    *: "펜"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_THICK_PEN
+  desc: hint: the thick pen is chosen. Short
+  user: rocktochat
+  <source>
+    *: "Thick pen"
+  </source>
+  <dest>
+    *: "굵은 펜"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_ERASER
+  desc: hint: the eraser is chosen. Short
+  user: rocktochat
+  <source>
+    *: "Eraser"
+  </source>
+  <dest>
+    *: "지우개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_LETTERS
+  desc: on the button that writes text with the keyboard: two letters of your alphabet, large and small
+  user: rocktochat
+  <source>
+    *: "Ab"
+  </source>
+  <dest>
+    *: "가나"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_LIFT
+  desc: hint on the bottom line: Select lifts the pen; held, it goes to the tools. Short
+  user: rocktochat
+  <source>
+    *: "Lift, hold: tools"
+  </source>
+  <dest>
+    *: "펜 떼기, 길게: 도구"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_PEN_DOWN
+  desc: hint: Select puts the pen on the paper. Short
+  user: rocktochat
+  <source>
+    *: "Pen down"
+  </source>
+  <dest>
+    *: "펜 대기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_DRAW
+  desc: hint: what Select does, one word
+  user: rocktochat
+  <source>
+    *: "Draw"
+  </source>
+  <dest>
+    *: "그리기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_WRITE
+  desc: hint: what Select does, one word: write text
+  user: rocktochat
+  <source>
+    *: "Write"
+  </source>
+  <dest>
+    *: "쓰기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_UNDO
+  desc: hint: what Select does, one word
+  user: rocktochat
+  <source>
+    *: "Undo"
+  </source>
+  <dest>
+    *: "실행 취소"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_CLEAR
+  desc: hint: what Select does, one word: empties the paper
+  user: rocktochat
+  <source>
+    *: "Clear"
+  </source>
+  <dest>
+    *: "지우기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_SEND
+  desc: hint: what Select does, one word
+  user: rocktochat
+  <source>
+    *: "Send"
+  </source>
+  <dest>
+    *: "보내기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_EMPTY
+  desc: short message: the paper is empty
+  user: rocktochat
+  <source>
+    *: "Draw something first"
+  </source>
+  <dest>
+    *: "먼저 무언가 그리세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_SENDING
+  desc: short message
+  user: rocktochat
+  <source>
+    *: "Still sending the last one"
+  </source>
+  <dest>
+    *: "마지막 것을 보내는 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_HELP
+  desc: the help. "Ab" is the text on a button: as you translated it. The sign \" is a quotation mark; use those of your language or none
+  user: rocktochat
+  <source>
+    *: "The arrows move over the paper. Select puts the pen down and lifts it.|Hold Select, or go down past the paper's edge, for the tools: pen, text, undo, clear, send.|Select a note in the chat to draw on a copy of it."
+    touchscreen: "Draw with a finger. The first button changes the pen: thin, thick, eraser. Ab writes text.|Undo twice brings back what it took away.|Tap a note in the chat to draw on a copy of it."
+  </source>
+  <dest>
+    *: "방향키로 종이 위를 움직입니다. 선택으로 펜을 대고 뗍니다.|선택을 길게 누르거나 종이 아래 가장자리를 넘어가면 도구: 펜, 텍스트, 실행 취소, 지우기, 보내기.|대화에서 쪽지를 선택하면 그 사본에 덧그립니다."
+    touchscreen: "손가락으로 그립니다. 첫 번째 버튼은 펜을 바꿉니다: 가는 펜, 굵은 펜, 지우개. ‘가나’는 글자를 씁니다.|실행 취소를 두 번 하면 취소한 것이 돌아옵니다.|대화에서 쪽지를 탭하면 그 사본에 덧그립니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK
+  desc: the program's name, a walkie-talkie; as it is
+  user: bttalkie
+  <source>
+    *: "Rockie Talkie"
+  </source>
+  <dest>
+    *: "~Rockie Talkie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_LINK_LOST
+  desc: status, large. Short
+  user: bttalkie
+  <source>
+    *: "Link lost"
+  </source>
+  <dest>
+    *: "연결 끊김"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_NOT_THROUGH
+  desc: status, large: what you say doesn't arrive. Short
+  user: bttalkie
+  <source>
+    *: "Not getting through"
+  </source>
+  <dest>
+    *: "전달되지 않음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_BREAKS_UP
+  desc: status, large: their voice has gaps. %s: the other player's name
+  user: bttalkie
+  <source>
+    *: "%s breaks up"
+  </source>
+  <dest>
+    *: "%s 님 음성 끊김"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_BOTH
+  desc: status, large. Short
+  user: bttalkie
+  <source>
+    *: "Both talking"
+  </source>
+  <dest>
+    *: "동시에 말함"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_YOU
+  desc: status, large. Short
+  user: bttalkie
+  <source>
+    *: "You are talking"
+  </source>
+  <dest>
+    *: "내가 말하는 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_THEY
+  desc: status, large. %s: the other player's name
+  user: bttalkie
+  <source>
+    *: "%s is talking"
+  </source>
+  <dest>
+    *: "%s 님이 말하는 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_MIC_OFF
+  desc: status, large. Short
+  user: bttalkie
+  <source>
+    *: "Microphone off"
+  </source>
+  <dest>
+    *: "마이크 꺼짐"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_READY
+  desc: status, large. Short
+  user: bttalkie
+  <source>
+    *: "Ready"
+  </source>
+  <dest>
+    *: "준비"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HOW_PUSH
+  desc: the line under the status. Right: the key
+  user: bttalkie
+  <source>
+    *: "Press or hold Right"
+    touchscreen: "Tap or hold to talk"
+  </source>
+  <dest>
+    *: "오른쪽을 누르거나 길게 누르기"
+    touchscreen: "탭하거나 길게 눌러 말하기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HOW_PUSH_SELECT
+  desc: the same for players on which it is the key Select
+  user: bttalkie
+  <source>
+    *: "Press or hold Select"
+  </source>
+  <dest>
+    *: "선택을 누르거나 길게 누르기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HOW_OPEN
+  desc: the line under the status: the microphone is open while you speak
+  user: bttalkie
+  <source>
+    *: "Speak, one at a time"
+  </source>
+  <dest>
+    *: "한 사람씩 말하세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HOW_PHONE
+  desc: the line under the status: both can speak at once, with headphones
+  user: bttalkie
+  <source>
+    *: "Both at once, headphones on"
+  </source>
+  <dest>
+    *: "동시 통화, 헤드폰 착용"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HOW_PHONE_SHORT
+  desc: the same where there is little room
+  user: bttalkie
+  <source>
+    *: "With headphones on"
+  </source>
+  <dest>
+    *: "헤드폰 착용 시"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_STOP
+  desc: the line under the status
+  user: bttalkie
+  <source>
+    *: "Press again to stop"
+    touchscreen: "Tap again to stop"
+  </source>
+  <dest>
+    *: "다시 누르면 정지"
+    touchscreen: "다시 탭하면 정지"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_TURN_ON
+  desc: the line under the status: how the microphone goes on again. Right: the key
+  user: bttalkie
+  <source>
+    *: "Right turns it on"
+    touchscreen: "Tap to turn it on"
+  </source>
+  <dest>
+    *: "오른쪽을 누르면 켜짐"
+    touchscreen: "탭하면 켜짐"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_TURN_ON_SELECT
+  desc: the same for players on which it is the key Select
+  user: bttalkie
+  <source>
+    *: "Select turns it on"
+  </source>
+  <dest>
+    *: "선택을 누르면 켜짐"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_LET_GO
+  desc: the line under the status: release the key or button
+  user: bttalkie
+  <source>
+    *: "Let go to listen"
+  </source>
+  <dest>
+    *: "손을 떼면 듣기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_PUSH
+  desc: one of three buttons side by side, the mode in which one presses to talk. At most 6 letters
+  user: bttalkie
+  <source>
+    *: "Push"
+  </source>
+  <dest>
+    *: "눌러"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_OPEN
+  desc: one of three buttons: the microphone is open. At most 6 letters
+  user: bttalkie
+  <source>
+    *: "Open"
+  </source>
+  <dest>
+    *: "열림"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_PHONE
+  desc: one of three buttons: both talk at once, as on the telephone. At most 7 letters
+  user: bttalkie
+  <source>
+    *: "Phone"
+  </source>
+  <dest>
+    *: "전화"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_TALK
+  desc: hint on the bottom line, what the key does. One word
+  user: bttalkie
+  <source>
+    *: "Talk"
+  </source>
+  <dest>
+    *: "말하기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_MUTE
+  desc: hint: the key turns the microphone off. One word
+  user: bttalkie
+  <source>
+    *: "Mute"
+  </source>
+  <dest>
+    *: "음소거"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_UNMUTE
+  desc: hint: the key turns the microphone on. One word
+  user: bttalkie
+  <source>
+    *: "Unmute"
+  </source>
+  <dest>
+    *: "해제"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HELP
+  desc: the help. Names of keys: Right, Select, Up, Down, Left. Phone is the button
+  user: bttalkie
+  <source>
+    *: "Press Right to talk and press again to listen, or hold it while you talk.|Select changes the mode. Open mic sends while you speak, one of you at a time; Right turns your microphone off.|The third mode is for when both of you wear headphones: you can talk at the same time.|Up and Down set the volume, Left leaves."
+    touchscreen: "Tap the large button to talk and tap again to listen, or hold it while you talk.|Open mic sends while you speak, one of you at a time. Tap the button to turn your microphone off.|Phone is for when both of you wear headphones: you can talk at the same time."
+  </source>
+  <dest>
+    *: "오른쪽을 눌러 말하고 다시 눌러 듣거나, 누른 채 말하세요.|선택으로 모드를 바꿉니다. 열린 마이크는 말하는 동안 보내며 한 번에 한 사람만 됩니다. 오른쪽으로 마이크를 끕니다.|세 번째 모드는 둘 다 헤드폰을 썼을 때 쓰며, 동시에 말할 수 있습니다.|위/아래는 볼륨, 왼쪽은 나가기."
+    touchscreen: "큰 버튼을 탭해 말하고 다시 탭해 듣거나, 누른 채 말하세요.|열린 마이크는 말하는 동안 보내며 한 번에 한 사람만 됩니다. 버튼을 탭하면 마이크가 꺼집니다.|전화는 둘 다 헤드폰을 썼을 때 쓰며, 동시에 말할 수 있습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HELP_SELECT
+  desc: the same for players on which the keys Select and Right have changed places
+  user: bttalkie
+  <source>
+    *: "Press Select to talk and press again to listen, or hold it while you talk.|Right changes the mode. Open mic sends while you speak, one of you at a time; Select turns your microphone off.|The third mode is for when both of you wear headphones: you can talk at the same time.|Up and Down set the volume, Left leaves."
+  </source>
+  <dest>
+    *: "선택을 눌러 말하고 다시 눌러 듣거나, 누른 채 말하세요.|오른쪽으로 모드를 바꿉니다. 열린 마이크는 말하는 동안 보내며 한 번에 한 사람만 됩니다. 선택으로 마이크를 끕니다.|세 번째 모드는 둘 다 헤드폰을 썼을 때 쓰며, 동시에 말할 수 있습니다.|위/아래는 볼륨, 왼쪽은 나가기."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

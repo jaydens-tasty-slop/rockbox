@@ -25,6 +25,15 @@
 
 #include "plugin.h"
 #include "lib/pluginlib_actions.h"
+#include "lib/gamepad_game.h"
+
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad */
+#include "lib/pad_game.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT ONSCREEN_PAD_CANVAS_H
+#define plugin_start game_start
+#endif
 
 const struct button_mapping *plugin_contexts[] = { pla_main_ctx };
 
@@ -1315,10 +1324,21 @@ int menu(void)
             );
 
     clearscreen();
+#ifdef HAVE_ONSCREEN_PAD
+    pad_game_home_waits_for(&ingame);   /* Home saves the game and leaves */
+#endif
 
     while(!exit_menu)
     {
-        result = rb->do_menu(&menu, &selection, NULL, false);
+        result = plugin_do_menu_home(&menu, &selection, NULL, false);
+#ifdef PLUGIN_MENU_BACK
+        if (result == GO_TO_PREVIOUS)   /* Back (the key, the theme's, the
+                                         * swipe): as Resume in a game,
+                                         * else as Quit */
+            result = ingame ? 0 : 10;
+        else if (result == GO_TO_ROOT)  /* Home: the game is kept */
+            result = 10;
+#endif
         switch(result)
         {
         case 0:     /* resume */
@@ -1617,3 +1637,11 @@ enum plugin_status plugin_start(const void *parameter)
 
     return PLUGIN_OK;
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif

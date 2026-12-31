@@ -1,6 +1,7 @@
 /* Rockbox game description for Space Cab. */
 #include "Pokitto.h"
 #include "src/SpaceCab.h"
+#include "lib/licenses.h"
 
 extern Game game;
 
@@ -36,9 +37,9 @@ static const char *const help[] = {
     "Fly the space taxi: pick up passengers, take them to their "
     "platform before the fuel runs out, and land gently.", "",
     "Left/Right: steer.", "",
-    "Select (hold): thrust.", "",
-    "Down: lower or raise the landing gear (lower it before touching down).", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP("Select (hold)", "A (hold)") ": thrust.", "",
+    PK_HELP("Down", "B") ": lower or raise the landing gear (lower it before touching down).", "",
+    PK_HELP_MENU,
     NULL
 };
 
@@ -46,7 +47,7 @@ static const char *const credits[] = {
     "Space Cab", "",
     "Original game by Press Play On Tape (bloggingadeadhorse).", "",
     "https://github.com/Press-Play-On-Tape/SpaceCab_Pokitto", "",
-    "License: GPL-3.0 (full text with the game data on the card).", "",
+    "License: GPL-3.0 (full text: LICENSE.txt in " LICENSES_DIR " games/ pokitto_spacecab/).", "",
     "Font 3x5: Gamebuino, (c) 2014 Aurelien Rodot, LGPL-3.0 or later.", "",
     "Speech and level files are on the card (rocks/games/pokitto_spacecab/). "
     "The level designer is not included in this port.",

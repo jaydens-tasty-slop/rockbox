@@ -22,6 +22,7 @@
 #include "lib/playback_control.h"
 #include "lib/helper.h"
 #include "lib/pluginlib_exit.h"
+#include "lib/swipe_leave.h"
 
 
 
@@ -698,7 +699,7 @@ static void change_volume(int delta) {
 
 static bool vu_meter_menu(void)
 {
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
     int selection = 0;  /* do_menu opens on it: not on a stray item */
 #else
     int selection;
@@ -1052,7 +1053,7 @@ enum plugin_status plugin_start(const void* parameter)
 #ifdef VUMETER_RC_QUIT
             case VUMETER_RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_HOME:
 #endif
             case VUMETER_QUIT:
@@ -1087,7 +1088,7 @@ enum plugin_status plugin_start(const void* parameter)
                     return PLUGIN_OK;
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R2:
             case BUTTON_PAD_R2 | BUTTON_REPEAT:
 #endif
@@ -1096,7 +1097,7 @@ enum plugin_status plugin_start(const void* parameter)
                 change_volume(1);
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L2:
             case BUTTON_PAD_L2 | BUTTON_REPEAT:
 #endif
@@ -1105,7 +1106,7 @@ enum plugin_status plugin_start(const void* parameter)
                 change_volume(-1);
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
             case BUTTON_PAD_MENU:
                 if(vu_meter_menu())

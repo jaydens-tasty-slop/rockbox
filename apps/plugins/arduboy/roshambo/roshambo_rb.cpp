@@ -4,8 +4,8 @@
 static const char *const help[] = {
     "Rock, paper, scissors against the computer, in a console window.", "",
     "Up/Down: choose rock, paper or scissors.", "",
-    "Select: confirm.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: confirm.", "A: confirm."), "",
+    AB_HELP_MENU,
     NULL
 };
 

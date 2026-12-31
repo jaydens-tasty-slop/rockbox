@@ -1,0 +1,726 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Hungarian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PITCH_NAME
+  desc: the app: header of its first screen and title of its menu. One line; if it is wider than 100 px, the header has PITCH_PITCH with a large font.
+  user: core
+  <source>
+    *: "Pitch and Speed"
+  </source>
+  <dest>
+    *: "Hangmagasság és tempó"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_PITCH
+  desc: how high the music sounds: name over a number, and title of a list. Short.
+  user: core
+  <source>
+    *: "Pitch"
+  </source>
+  <dest>
+    *: "Magasság"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SPEED
+  desc: how fast the music plays: name over a number, and title of a list. Short.
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "Tempó"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SPEED_COSTS
+  desc: in place of PITCH_SPEED where there is room, when time stretch works; beside it stands '1.25x'. Up to 150 px on a player 240 px wide.
+  user: core
+  <source>
+    *: "Speed, more battery"
+  </source>
+  <dest>
+    *: "Tempó, több akku"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SEMITONES
+  desc: beside the name 'Pitch'; %s is a number such as +2 or -0.50. Up to 100 px.
+  user: core
+  <source>
+    *: "%s semitones"
+  </source>
+  <dest>
+    *: "%s félhang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SEMITONES_SHORT
+  desc: the same where there is little room. Short.
+  user: core
+  <source>
+    *: "%s st"
+  </source>
+  <dest>
+    *: "%s fh"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_AT_THE_LIMIT
+  desc: beside the name of a value: it can't go further. Short.
+  user: core
+  <source>
+    *: "At the limit"
+  </source>
+  <dest>
+    *: "Határon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_OCTAVE_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "Octave up"
+  </source>
+  <dest>
+    *: "Oktávval fel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_2_SEMITONES_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "2 semitones up"
+  </source>
+  <dest>
+    *: "2 félhanggal fel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_1_SEMITONE_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "1 semitone up"
+  </source>
+  <dest>
+    *: "1 félhanggal fel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_1_SEMITONE_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "1 semitone down"
+  </source>
+  <dest>
+    *: "1 félhanggal le"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_2_SEMITONES_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "2 semitones down"
+  </source>
+  <dest>
+    *: "2 félhanggal le"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_OCTAVE_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "Octave down"
+  </source>
+  <dest>
+    *: "Oktávval le"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_ALLOW_STRETCH
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Turn on time stretch? It uses more battery."
+  </source>
+  <dest>
+    *: "Bekapcsolja az időnyújtást? Több akkut használ."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_MEMORY
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Nincs elég memória"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NOW_APART
+  desc: a short notice at the bottom: speed and pitch are set apart now; may take two lines
+  user: core
+  <source>
+    *: "Apart: more battery use"
+  </source>
+  <dest>
+    *: "Külön: nagyobb akkuhasználat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NOW_TOGETHER
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Pitch follows speed"
+  </source>
+  <dest>
+    *: "A magasság követi a tempót"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_APART
+  desc: button on small players: speed and pitch are set apart. Short.
+  user: core
+  <source>
+    *: "Apart"
+  </source>
+  <dest>
+    *: "Külön"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_TOGETHER
+  desc: button on small players: the pitch follows the speed. Short.
+  user: core
+  <source>
+    *: "Together"
+  </source>
+  <dest>
+    *: "Együtt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_A_B_REPEAT
+  desc: header and menu entry: a part of the song plays over and over; and a button, which says A-B if this doesn't fit. One line.
+  user: core
+  <source>
+    *: "A-B repeat"
+  </source>
+  <dest>
+    *: "A-B ismétlés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_A_B_IS_ON
+  desc: the same button while a part is repeated. Up to 50 px.
+  user: core
+  <source>
+    *: "A-B is on"
+  </source>
+  <dest>
+    *: "A-B aktív"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LIST
+  desc: key hint: Select opens a list of values. Short.
+  user: core
+  <source>
+    *: "List"
+  </source>
+  <dest>
+    *: "Lista"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LOCK
+  desc: key hint: put speed and pitch together. Short.
+  user: core
+  <source>
+    *: "Lock"
+  </source>
+  <dest>
+    *: "Zárás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_UNLOCK
+  desc: key hint: set speed and pitch apart. Short.
+  user: core
+  <source>
+    *: "Unlock"
+  </source>
+  <dest>
+    *: "Oldás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_RESET
+  desc: key hint: speed and pitch back to normal. Short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "Alapra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HOLD
+  desc: key hint: Select is to be held. Short.
+  user: core
+  <source>
+    *: "Hold"
+  </source>
+  <dest>
+    *: "Tartsa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET
+  desc: key hint: use this value. Short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Kész"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_IN_PERCENT
+  desc: menu entry. One line on a player 240 px wide.
+  user: core
+  <source>
+    *: "Show pitch in percent"
+  </source>
+  <dest>
+    *: "Magasság százalékban"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_IN_SEMITONES
+  desc: menu entry. One line on a player 240 px wide.
+  user: core
+  <source>
+    *: "Show pitch in semitones"
+  </source>
+  <dest>
+    *: "Magasság félhangokban"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LARGE_STEPS
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Large steps"
+  </source>
+  <dest>
+    *: "Nagy lépések"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_FINE_STEPS
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Fine steps"
+  </source>
+  <dest>
+    *: "Finom lépések"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HOLD_TO_NUDGE
+  desc: a short notice at the bottom: the button -2% or +2% was only pressed; may take two lines
+  user: core
+  <source>
+    *: "Hold it to nudge"
+  </source>
+  <dest>
+    *: "Tartsa nyomva az igazításhoz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_END
+  desc: after the letter B, in place of a time: the end of the song. Very short.
+  user: core
+  <source>
+    *: "end"
+  </source>
+  <dest>
+    *: "vége"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A_THEN_B
+  desc: under the song's bar where there is little room. One line.
+  user: core
+  <source>
+    *: "Set A, then B"
+  </source>
+  <dest>
+    *: "Jelölje: A, majd B"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A_THEN_B_LONG
+  desc: the same with more room; two lines
+  user: core
+  <source>
+    *: "Set A, then B. It repeats until you leave."
+  </source>
+  <dest>
+    *: "Jelölje ki: A, majd B. Addig ismétlődik, amíg ki nem lép."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A
+  desc: button: the part begins here. Up to 35 px.
+  user: core
+  <source>
+    *: "Set A"
+  </source>
+  <dest>
+    *: "A pont"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_B
+  desc: button: the part ends here. Up to 35 px.
+  user: core
+  <source>
+    *: "Set B"
+  </source>
+  <dest>
+    *: "B pont"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_CLEAR
+  desc: button and key hint: no part any more. Up to 35 px.
+  user: core
+  <source>
+    *: "Clear"
+  </source>
+  <dest>
+    *: "Törlés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_PLAY_PAUSE
+  desc: key hint. One line.
+  user: core
+  <source>
+    *: "Play, pause"
+  </source>
+  <dest>
+    *: "Indít, szünet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SKIP
+  desc: key hint: go 5 seconds back or on. One line.
+  user: core
+  <source>
+    *: "Skip"
+  </source>
+  <dest>
+    *: "Ugrás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_MARK
+  desc: key hint: set the mark A or B to this moment. One line.
+  user: core
+  <source>
+    *: "Mark"
+  </source>
+  <dest>
+    *: "Jelölés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_MARK_OR_MOVE
+  desc: key hint: Select sets the mark anew, Up and Down move it. If it doesn't fit there is PITCH_SET_OR_MOVE.
+  user: core
+  <source>
+    *: "Mark, or Up/Down"
+  </source>
+  <dest>
+    *: "Jelölés, vagy Fel/Le"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_OR_MOVE
+  desc: the same, shorter. One line.
+  user: core
+  <source>
+    *: "Set, Up/Down"
+  </source>
+  <dest>
+    *: "Jelöl, Fel/Le"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_SONG
+  desc: title of a message; several lines
+  user: core
+  <source>
+    *: "No song is playing"
+  </source>
+  <dest>
+    *: "Nem szól zene"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_SONG_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Start one, then come back here."
+  </source>
+  <dest>
+    *: "Indítson el egyet, majd jöjjön vissza."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_STRETCH_IS_ON
+  desc: a short notice before the app opens, for a shortcut; may take two lines
+  user: core
+  <source>
+    *: "Time stretch is on"
+  </source>
+  <dest>
+    *: "Az időnyújtás be van kapcsolva"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_STRETCH_IS_OFF
+  desc: a short notice before the app opens, for a shortcut; may take two lines
+  user: core
+  <source>
+    *: "Time stretch is off"
+  </source>
+  <dest>
+    *: "Az időnyújtás ki van kapcsolva"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_UNKNOWN_SWITCH
+  desc: a short notice: a shortcut has a letter that means nothing; may take two lines
+  user: core
+  <source>
+    *: "Unknown switch '%c'"
+  </source>
+  <dest>
+    *: "Ismeretlen kapcsoló: '%c'"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HELP
+  desc: help; | starts a new paragraph; {1} is where PITCH_KEYS_HELP goes. 'Together' and 'Apart' are what the lock or a button says.
+  user: core
+  <source>
+    *: "Together, a faster song is also higher, as on a turntable. This costs nothing.|Apart, time stretch keeps the pitch when you change the speed. It works the processor harder: the battery lasts less long, and large files may stutter on small players.|{1}|A-B repeat plays a part of the song over and over, for as long as this app is open."
+  </source>
+  <dest>
+    *: "Együtt: a gyorsabb szám magasabb is, mint a lemezjátszón. Ez nem kerül semmibe.|Külön: az időnyújtás megtartja a hangmagasságot, amikor a tempót változtatja. Jobban terheli a processzort: az akku rövidebb ideig tart, és a nagy fájlok kis lejátszókon akadozhatnak.|{1}|Az A-B ismétlés a szám egy részét játssza újra meg újra, amíg ez az alkalmazás nyitva van."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_KEYS_HELP
+  desc: the middle of the help; | starts a new paragraph
+  user: core
+  <source>
+    *: "Up and Down change the number with the frame. Select lists common values. Right goes on to the next thing, Left back, and out from the first.|Hold Select on -2% or +2% to bring the song in step with another."
+    touchscreen: "Drag a ruler, or tap - and +. Tap a number to choose from a list. The lock puts the two together or apart.|Hold -2% or +2% to bring the song in step with another.|The arrow that appears at the top sets all back to normal."
+  </source>
+  <dest>
+    *: "A Fel és Le a bekeretezett számot módosítja. A Select a szokásos értékeket sorolja fel. A Jobb a következő elemre lép, a Bal vissza, az elsőről pedig ki.|Tartsa nyomva a -2% vagy +2% gombon a Select gombot, hogy a számot egy másikhoz igazítsa."
+    touchscreen: "Húzzon egy skálát, vagy koppintson a - és + jelre. Koppintson egy számra, hogy listából válasszon. A lakat összekapcsolja vagy szétválasztja a kettőt.|Tartsa a -2% vagy +2% gombot, hogy a számot egy másikhoz igazítsa.|A fent megjelenő nyíl mindent alaphelyzetbe állít."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_ABOUT
+  desc: credits and licence; | starts a new paragraph
+  user: core
+  <source>
+    *: "Pitch and Speed is part of Rockbox, after its pitch screen by Bjorn Stenberg and others.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "A Hangmagasság és tempó a Rockbox része, Bjorn Stenberg és mások hangmagasság-képernyője alapján.|Szabad szoftver: GNU General Public License, 2. vagy újabb változat."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

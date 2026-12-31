@@ -108,7 +108,14 @@ enum metronome_errors
 #define METRONOME_PAUSE         PLA_CANCEL
 #define METRONOME_PLAY          PLA_SELECT_REPEAT
 
+#if CONFIG_KEYPAD == YP3_PAD
+/* A long Select quits and Left is PLA_LEFT: a short Select starts and
+ * stops in both modes (no tap tempo) */
+#define METRONOME_TOGGLE
+#define METRONOME_START         PLA_SELECT_REL
+#else
 #define METRONOME_START         PLA_SELECT
+#endif
 
 #ifdef MET_SYNC
 enum{ METRONOME_SYNC  = LAST_PLUGINLIB_ACTION+1 };
@@ -913,6 +920,8 @@ static void metronome_draw(struct screen* display, int state)
         {
 #ifdef MET_SYNC
             display->puts(0, 5, "Select=TAP Rec=SYNC");
+#elif defined(METRONOME_TOGGLE)
+            display->puts(0, 5, "L/R=BPM hold Sel=quit");
 #else
             display->puts(0, 5, "Select=TAP");
 #endif
@@ -933,8 +942,13 @@ static void metronome_draw(struct screen* display, int state)
         display->puts(0,3, buffer);
 
         display->hline(0, 111, 12);
+#ifdef METRONOME_TOGGLE
+        if(sound_paused) display->puts(0,2,"start: select");
+        else             display->puts(0,2,"stop : select");
+#else
         if(sound_paused) display->puts(0,2,"start: hold select");
         else             display->puts(0,2,"stop : cancel");
+#endif
 
     } /* !track_mode */
 
@@ -1661,10 +1675,22 @@ enum plugin_status plugin_start(const void* file)
                     if(sound_paused) metronome_unpause();
                     break;
                 case METRONOME_TAP:
+#ifdef METRONOME_TOGGLE
+                    /* stop, or start on the beat without tapping a tempo */
+                    if(!sound_paused)
+                    {
+                        metronome_pause();
+                        break;
+                    }
+#endif
                     if(last_button != METRONOME_PLAY)
                     {
                         if(sound_paused) metronome_unpause();
                         tap();
+#ifdef METRONOME_TOGGLE
+                        /* a lone tap holds the beat back until the next */
+                        tap_count = 0;
+#endif
                     }
                     break;
                 case METRONOME_LEFT:

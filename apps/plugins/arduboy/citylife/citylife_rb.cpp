@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A little life simulation: earn money, shop, play the lottery and "
     "keep the customers happy.", "",
     "Directions: move the cursor / character.", "",
-    "Select: confirm (A).", "",
-    "Select + Down: back (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: confirm (A).", "A: confirm."), "",
+    AB_HELP("Select + Down: back (B).", "B: back."), "",
+    AB_HELP_MENU,
     NULL
 };
 

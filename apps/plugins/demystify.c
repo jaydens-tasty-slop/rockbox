@@ -25,6 +25,7 @@
 
 #include "lib/pluginlib_actions.h"
 #include "lib/helper.h"
+#include "lib/swipe_leave.h"
 
 
 #define DEFAULT_WAIT_TIME 3

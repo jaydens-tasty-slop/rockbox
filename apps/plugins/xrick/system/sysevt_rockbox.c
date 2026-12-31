@@ -91,7 +91,7 @@ void sysevt_poll(void)
     }
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     if (currentKey & (BUTTON_PAD_MENU | BUTTON_PAD_HOME))
     {
         sysmenu_exec();
@@ -112,7 +112,7 @@ void sysevt_poll(void)
 
     checkKey(currentKey, XRICK_BTN_FIRE, Control_FIRE);
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* controller: A stick, B shoot (up+fire), X bomb (down+fire), Y pause */
     if (currentKey & BUTTON_PAD_A)
         control_set(Control_FIRE);

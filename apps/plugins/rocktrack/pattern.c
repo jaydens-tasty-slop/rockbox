@@ -21,192 +21,11 @@
  ****************************************************************************/
 #include "rt.h"
 
-enum { F_GUTTER = -1, F_NOTE, F_INS, F_VOL, F_FX, F_PARAM, F_COUNT };
-
-static const char note_names[12][3] = {
-    "C-", "C#", "D-", "D#", "E-", "F-", "F#", "G-", "G#", "A-", "A#", "B-",
-};
-static const char hexd[] = "0123456789ABCDEF";
-static const char fx_chars[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 /* effect types in edit order */
 static const uint8_t fx_order[] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
     16, 17, 20, 21, 25, 27, 29, 33,
 };
-static const char vol_cmd[] = "-+DUSVPLRM";
-
-/* ---- formatting ---- */
-
-void fmt_note(char *b, int note)
-{
-    if (note == NOTE_OFF) {
-        rb->strcpy(b, "OFF");
-    } else if (note >= 1 && note <= 96) {
-        b[0] = note_names[(note - 1) % 12][0];
-        b[1] = note_names[(note - 1) % 12][1];
-        b[2] = '0' + (note - 1) / 12;
-        b[3] = 0;
-    } else {
-        rb->strcpy(b, "\x01\x01\x01");
-    }
-}
-
-void fmt_hex2(char *b, int v)
-{
-    b[0] = hexd[(v >> 4) & 15];
-    b[1] = hexd[v & 15];
-    b[2] = 0;
-}
-
-void fmt_vol(char *b, int v)
-{
-    if (!v) {
-        rb->strcpy(b, "\x01\x01");
-    } else if (v >= 0x10 && v <= 0x50) {
-        fmt_hex2(b, v - 0x10);
-    } else if (v >= 0x60) {
-        b[0] = vol_cmd[(v >> 4) - 6];
-        b[1] = hexd[v & 15];
-        b[2] = 0;
-    } else {
-        rb->strcpy(b, "??");
-    }
-}
-
-void fmt_fx(char *b, int fx, int param)
-{
-    if (!fx && !param) {
-        rb->strcpy(b, "\x01\x01\x01");
-        return;
-    }
-    b[0] = fx_chars[fx % 36];
-    fmt_hex2(b + 1, param);
-}
-
-void describe_vol(char *b, size_t len, int v)
-{
-    static const char *const names[10] = {
-        "Volume slide down", "Volume slide up", "Fine volume down",
-        "Fine volume up", "Vibrato speed", "Vibrato", "Pan",
-        "Pan slide left", "Pan slide right", "Glide",
-    };
-    if (!v)
-        rb->strlcpy(b, "No volume", len);
-    else if (v >= 0x10 && v <= 0x50)
-        rb->snprintf(b, len, "Volume %d of 64", v - 0x10);
-    else if (v >= 0x60)
-        rb->snprintf(b, len, "%s %d", names[(v >> 4) - 6], v & 15);
-    else
-        rb->strlcpy(b, "Unused value", len);
-}
-
-void describe_fx(char *b, size_t len, int fx, int p)
-{
-    int x = p >> 4, y = p & 15;
-    switch (fx) {
-    case 0:
-        if (!p)
-            rb->strlcpy(b, "No effect", len);
-        else
-            rb->snprintf(b, len, "Arpeggio +%d +%d%s", x, y,
-                         (x == 4 && y == 7) ? " major" :
-                         (x == 3 && y == 7) ? " minor" : "");
-        break;
-    case 1: rb->snprintf(b, len, "Slide up %d", p); break;
-    case 2: rb->snprintf(b, len, "Slide down %d", p); break;
-    case 3: rb->snprintf(b, len, "Glide to note, speed %d", p); break;
-    case 4: rb->snprintf(b, len, "Vibrato speed %d depth %d", x, y); break;
-    case 5: rb->snprintf(b, len, "Glide + volume slide"); break;
-    case 6: rb->snprintf(b, len, "Vibrato + volume slide"); break;
-    case 7: rb->snprintf(b, len, "Tremolo speed %d depth %d", x, y); break;
-    case 8:
-        rb->snprintf(b, len, "Pan %s%d", p < 128 ? "L" : p > 128 ? "R" : "",
-                     ABS(p - 128));
-        break;
-    case 9: rb->snprintf(b, len, "Start sample at %d", p * 256); break;
-    case 10:
-        if (x)
-            rb->snprintf(b, len, "Volume slide up %d", x);
-        else
-            rb->snprintf(b, len, "Volume slide down %d", y);
-        break;
-    case 11: rb->snprintf(b, len, "Jump to position %d", p); break;
-    case 12: rb->snprintf(b, len, "Set volume %d", MIN(p, 64)); break;
-    case 13: rb->snprintf(b, len, "Next pattern at row %d", x * 10 + y); break;
-    case 14: {
-        static const char *const e[16] = {
-            "Unused", "Fine slide up", "Fine slide down", "Glissando",
-            "Vibrato wave", "Finetune", "Loop", "Tremolo wave", "Unused",
-            "Retrigger every", "Fine volume up", "Fine volume down",
-            "Cut note at tick", "Delay note by", "Repeat row",
-            "Unused",
-        };
-        if (x == 6 && !y)
-            rb->strlcpy(b, "Loop start", len);
-        else
-            rb->snprintf(b, len, "%s %d", e[x], y);
-        break;
-    }
-    case 15:
-        if (p >= 0x20)
-            rb->snprintf(b, len, "Tempo %d BPM", p);
-        else
-            rb->snprintf(b, len, "Speed %d ticks per row", p);
-        break;
-    case 16: rb->snprintf(b, len, "Global volume %d", MIN(p, 64)); break;
-    case 17: rb->snprintf(b, len, "Global volume slide"); break;
-    case 20: rb->snprintf(b, len, "Key off at tick %d", p); break;
-    case 21: rb->snprintf(b, len, "Envelope position %d", p); break;
-    case 25: rb->snprintf(b, len, "Pan slide"); break;
-    case 27: rb->snprintf(b, len, "Retrigger every %d, vol %d", y, x); break;
-    case 29: rb->snprintf(b, len, "Tremor on %d off %d", x + 1, y + 1); break;
-    case 33: rb->snprintf(b, len, "Extra fine slide %s %d",
-                          x == 1 ? "up" : "down", y); break;
-    default: rb->strlcpy(b, "Unknown effect", len); break;
-    }
-}
-
-/* ---- song positions ---- */
-
-/* Step (ord, row) by d rows across order positions; false off the song. */
-static bool pos_step(int *ord, int *row, int d)
-{
-    int o = *ord, r = *row;
-    while (d > 0) {
-        int rows = pattern_rows(o);
-        if (r + d < rows) {
-            r += d;
-            d = 0;
-        } else {
-            d -= rows - r;
-            if (++o >= song.nord)
-                return false;
-            r = 0;
-        }
-    }
-    while (d < 0) {
-        if (r + d >= 0) {
-            r += d;
-            d = 0;
-        } else {
-            d += r + 1;
-            if (--o < 0)
-                return false;
-            r = pattern_rows(o) - 1;
-        }
-    }
-    *ord = o;
-    *row = r;
-    return true;
-}
-
-void pattern_clamp(void)
-{
-    app.ord = CLAMP(app.ord, 0, song.nord - 1);
-    app.row = CLAMP(app.row, 0, pattern_rows(app.ord) - 1);
-    app.ch = CLAMP(app.ch, 0, song.nch - 1);
-    app.field = CLAMP(app.field, F_GUTTER, F_PARAM);
-}
 
 static int cur_pat(void)
 {
@@ -302,15 +121,6 @@ static void layout(void)
 
 /* ---- drawing ---- */
 
-static bool in_mark(int ord, int row, int ch)
-{
-    if (!app.marking || ord != app.mark_ord)
-        return false;
-    int r0 = MIN(app.mark_row0, app.row), r1 = MAX(app.mark_row0, app.row);
-    int c0 = MIN(app.mark_ch0, app.ch), c1 = MAX(app.mark_ch0, app.ch);
-    return row >= r0 && row <= r1 && ch >= c0 && ch <= c1;
-}
-
 static void draw_field(int x, int y, const char *s, int n, unsigned c,
                        bool cursor)
 {
@@ -405,12 +215,12 @@ void pattern_draw(void)
 
     /* the top line's song position; lines before the song stay empty */
     int o = app.ord, r = app.row, back = 0;
-    while (back < L.center && pos_step(&o, &r, -1))
+    while (back < L.center && song_step(&o, &r, -1))
         back++;
     int k0 = L.center - back;
     int ty = (fnt.line - fnt.h) / 2;
     for (int k = k0; k < L.nrows; k++) {
-        if (k > k0 && !pos_step(&o, &r, 1))
+        if (k > k0 && !song_step(&o, &r, 1))
             break;
         int d = k - L.center;
         int y = L.grid_y + k * fnt.line;
@@ -444,7 +254,7 @@ void pattern_draw(void)
         int pat = song.ord[o];
         for (int i = 0; i < L.nvis; i++) {
             int ch = L.first + i;
-            if (in_mark(o, r, ch))
+            if (pattern_in_mark(o, r, ch))
                 fill(L.sx[i] + 1, y, L.sw[i] - 1, fnt.line, colour[C_MARK]);
             vline(L.sx[i], y, y + fnt.line - 1, colour[C_HEAD]);
             draw_cell(i, y + ty, cell_at(pat, r, ch), cur_line,
@@ -534,44 +344,6 @@ void pattern_hint(char *b, size_t len)
 
 /* ---- editing ---- */
 
-static void set_cell(int pat, int row, int ch, const struct cell *v)
-{
-    struct cell *c = cell_w(pat, row, ch);
-    if (!c) {
-        app_message("Out of memory");
-        return;
-    }
-    undo_cell(pat, row, ch, c, v);
-    *c = *v;
-    app_changed();
-}
-
-static struct cell get_cell(int pat, int row, int ch)
-{
-    const struct cell *c = cell_at(pat, row, ch);
-    struct cell v = { 0 };
-    return c ? *c : v;
-}
-
-static void move_rows(int d)
-{
-    int o = app.ord, r = app.row;
-    if (app.marking) {
-        app.row = CLAMP(app.row + d, 0, pattern_rows(app.ord) - 1);
-        return;
-    }
-    if (!pos_step(&o, &r, d)) {
-        if (d > 0) {
-            o = song.nord - 1;
-            r = pattern_rows(o) - 1;
-        } else {
-            o = r = 0;
-        }
-    }
-    app.ord = o;
-    app.row = r;
-}
-
 static void move_field(int dir, bool rep)
 {
     int f = app.field, c = app.ch;
@@ -614,23 +386,6 @@ static void move_field(int dir, bool rep)
     app.ch = c;
 }
 
-static int vol_index(int v)
-{
-    if (v >= 0x10 && v <= 0x50)
-        return v - 0x10;
-    if (v >= 0x60)
-        return 65 + ((v >> 4) - 6) * 16 + (v & 15);
-    return 64;
-}
-
-static int vol_value(int i)
-{
-    if (i <= 64)
-        return 0x10 + i;
-    i -= 65;
-    return ((i / 16) + 6) << 4 | (i % 16);
-}
-
 static int fx_pos(int fx)
 {
     for (unsigned i = 0; i < sizeof(fx_order); i++)
@@ -643,7 +398,7 @@ static void edit(int dir)
 {
     static const int big[4] = { 1, -1, 0, 0 }, small[4] = { 0, 0, -1, 1 };
     int pat = cur_pat();
-    struct cell e = get_cell(pat, app.row, app.ch);
+    struct cell e = pattern_get_cell(pat, app.row, app.ch);
     int coarse = big[dir], fine = small[dir];
 
     switch (app.field) {
@@ -653,10 +408,7 @@ static void edit(int dir)
             app.ord = o;
             app.row = MIN(app.row, pattern_rows(o) - 1);
         } else {
-            int old = song.ord[app.ord];
-            int v = CLAMP(old + fine, 0, MAX_PAT - 1);
-            undo_order(U_ORDER, app.ord, old, v);
-            song.ord[app.ord] = v;
+            order_set_pattern(app.ord, song.ord[app.ord] + fine);
             app.row = MIN(app.row, pattern_rows(app.ord) - 1);
             app_changed();
         }
@@ -696,9 +448,9 @@ static void edit(int dir)
         break;
     }
     case F_VOL: {
-        int i = e.vol ? vol_index(e.vol) : vol_index(app.pen_vol);
+        int i = e.vol ? volume_index(e.vol) : volume_index(app.pen_vol);
         i = CLAMP(i + coarse * 16 + fine, 0, 65 + 10 * 16 - 1);
-        e.vol = vol_value(i);
+        e.vol = volume_value(i);
         app.pen_vol = e.vol;
         break;
     }
@@ -725,7 +477,7 @@ static void edit(int dir)
         break;
     }
     }
-    set_cell(pat, app.row, app.ch, &e);
+    pattern_set_cell(pat, app.row, app.ch, &e);
 }
 
 static int tap_serial = -1;
@@ -735,7 +487,7 @@ static bool tap_modified;
 static void tap(void)
 {
     int pat = cur_pat();
-    struct cell e = get_cell(pat, app.row, app.ch);
+    struct cell e = pattern_get_cell(pat, app.row, app.ch);
     bool placed = false;
     tap_ord = app.ord;
     tap_row = app.row;
@@ -791,12 +543,12 @@ static void tap(void)
         }
         break;
     }
-    set_cell(pat, app.row, app.ch, &e);
+    pattern_set_cell(pat, app.row, app.ch, &e);
     tap_serial = undo_serial();
     if (placed && e.note && e.note != NOTE_OFF)
         app_preview(e.ins, e.note);
     if (placed && cfg.editstep)
-        move_rows(cfg.editstep);
+        pattern_move_rows(cfg.editstep);
     undo_begin();
 }
 
@@ -822,159 +574,17 @@ void pattern_follow(void)
     }
 }
 
-void pattern_note_off(void)
-{
-    struct cell e = get_cell(cur_pat(), app.row, app.ch);
-    e.note = NOTE_OFF;
-    e.ins = 0;
-    undo_begin();
-    set_cell(cur_pat(), app.row, app.ch, &e);
-    undo_begin();
-}
-
-/* Insert (dir 1) or delete (dir -1) a row in the cursor's channel. */
-void pattern_insert_row(int dir)
-{
-    int pat = cur_pat(), rows = song.pat[pat].rows;
-    undo_begin();
-    if (dir > 0) {
-        for (int r = rows - 1; r > app.row; r--) {
-            struct cell v = get_cell(pat, r - 1, app.ch);
-            set_cell(pat, r, app.ch, &v);
-        }
-        struct cell z = { 0 };
-        set_cell(pat, app.row, app.ch, &z);
-    } else {
-        for (int r = app.row; r < rows - 1; r++) {
-            struct cell v = get_cell(pat, r + 1, app.ch);
-            set_cell(pat, r, app.ch, &v);
-        }
-        struct cell z = { 0 };
-        set_cell(pat, rows - 1, app.ch, &z);
-    }
-    undo_begin();
-}
-
-/* ---- marks and the clipboard ---- */
-
-static struct {
-    int w, h;
-    struct cell *c;
-} clip;
-
-static void mark_rect(int *r0, int *r1, int *c0, int *c1)
-{
-    if (app.marking) {
-        *r0 = MIN(app.mark_row0, app.row);
-        *r1 = MAX(app.mark_row0, app.row);
-        *c0 = MIN(app.mark_ch0, app.ch);
-        *c1 = MAX(app.mark_ch0, app.ch);
-    } else {                    /* no mark: the whole pattern */
-        *r0 = 0;
-        *r1 = pattern_rows(app.ord) - 1;
-        *c0 = 0;
-        *c1 = song.nch - 1;
-    }
-}
-
-enum { MK_COPY, MK_CUT, MK_CLEAR, MK_PASTE, MK_UP1, MK_DOWN1, MK_UP12,
-       MK_DOWN12, MK_INTERP, MK_SETINS };
-
-bool pattern_mark_op(int op)
-{
-    int pat = cur_pat(), r0, r1, c0, c1;
-    mark_rect(&r0, &r1, &c0, &c1);
-    if (op == MK_PASTE) {
-        if (!clip.c) {
-            app_message("Clipboard is empty");
-            return false;
-        }
-        undo_begin();
-        if (app.marking) {
-            app.row = r0;
-            app.ch = c0;
-        }
-        for (int r = 0; r < clip.h; r++)
-            for (int c = 0; c < clip.w; c++) {
-                int rr = app.row + r, cc = app.ch + c;
-                if (rr < song.pat[pat].rows && cc < song.nch)
-                    set_cell(pat, rr, cc, &clip.c[r * clip.w + c]);
-            }
-        undo_begin();
-        app.marking = false;
-        return true;
-    }
-    if (op == MK_COPY || op == MK_CUT) {
-        int w = c1 - c0 + 1, h = r1 - r0 + 1;
-        pool_free(clip.c);
-        clip.c = pool_alloc(w * h * sizeof(struct cell));
-        if (!clip.c) {
-            app_message("Out of memory");
-            return false;
-        }
-        clip.w = w;
-        clip.h = h;
-        for (int r = 0; r < h; r++)
-            for (int c = 0; c < w; c++)
-                clip.c[r * w + c] = get_cell(pat, r0 + r, c0 + c);
-        app_message("Copied %d x %d", w, h);
-        if (op == MK_COPY) {
-            app.marking = false;
-            return true;
-        }
-    }
-    undo_begin();
-    for (int c = c0; c <= c1; c++) {
-        struct cell first = get_cell(pat, r0, c), last = get_cell(pat, r1, c);
-        for (int r = r0; r <= r1; r++) {
-            struct cell v = get_cell(pat, r, c);
-            switch (op) {
-            case MK_CUT:
-            case MK_CLEAR:
-                rb->memset(&v, 0, sizeof(v));
-                break;
-            case MK_UP1: case MK_DOWN1: case MK_UP12: case MK_DOWN12: {
-                static const int8_t d[4] = { 1, -1, 12, -12 };
-                if (v.note >= 1 && v.note <= 96)
-                    v.note = CLAMP(v.note + d[op - MK_UP1], 1, 96);
-                break;
-            }
-            case MK_INTERP:
-                if (r1 > r0) {
-                    int t = r - r0, n = r1 - r0;
-                    if (first.vol >= 0x10 && first.vol <= 0x50 &&
-                        last.vol >= 0x10 && last.vol <= 0x50)
-                        v.vol = first.vol + (last.vol - first.vol) * t / n;
-                    if (first.fx == last.fx && (first.fx || first.param))
-                    {
-                        v.fx = first.fx;
-                        v.param = first.param +
-                                  (last.param - first.param) * t / n;
-                    }
-                }
-                break;
-            case MK_SETINS:
-                if (v.note && v.note != NOTE_OFF)
-                    v.ins = app.cur_ins;
-                break;
-            }
-            if (cell_at(pat, r, c) || !cell_empty(&v))
-                set_cell(pat, r, c, &v);
-        }
-    }
-    undo_begin();
-    app.marking = false;
-    return true;
-}
-
 static void mark_menu(void)
 {
-    MENUITEM_STRINGLIST(menu, "Marked block", NULL, "Copy", "Cut", "Clear",
-                        "Paste", "Transpose +1", "Transpose -1",
-                        "Transpose +12", "Transpose -12", "Interpolate",
-                        "Set instrument", "Cancel");
+    static const ui_text_id entries[] = {
+        LANG_COPY, LANG_CUT, ROCKTRACK_CLEAR, LANG_PASTE,
+        ROCKTRACK_SEMITONE_UP, ROCKTRACK_SEMITONE_DOWN, ROCKTRACK_OCTAVE_UP,
+        ROCKTRACK_OCTAVE_DOWN, ROCKTRACK_INTERPOLATE, ROCKTRACK_USE_SOUND,
+        LANG_CANCEL_0,
+    };
     int sel = 0;
-    int r = rb->do_menu(&menu, &sel, NULL, false);
+    int r = app_menu(ui_tr(ROCKTRACK_MARKED_BLOCK), entries, ARRAYLEN(entries),
+                     &sel);
     if (r >= 0 && r <= MK_SETINS)
         pattern_mark_op(r);
     else
@@ -987,17 +597,17 @@ void pattern_event(const struct ev *ev)
     switch (ev->type) {
     case EV_MOVE:
         if (ev->dir == DIR_UP || ev->dir == DIR_DOWN)
-            move_rows(ev->dir == DIR_UP ? -1 : 1);
+            pattern_move_rows(ev->dir == DIR_UP ? -1 : 1);
         else
             move_field(ev->dir == DIR_RIGHT ? 1 : -1, ev->rep);
         break;
     case EV_WHEEL:
-        move_rows(ev->dir == DIR_UP ? -1 : 1);
+        pattern_move_rows(ev->dir == DIR_UP ? -1 : 1);
         break;
     case EV_EDIT:
         if (app.marking) {
             if (ev->dir == DIR_UP || ev->dir == DIR_DOWN)
-                move_rows(ev->dir == DIR_UP ? -1 : 1);
+                pattern_move_rows(ev->dir == DIR_UP ? -1 : 1);
             else
                 move_field(ev->dir == DIR_RIGHT ? 1 : -1, true);
             break;

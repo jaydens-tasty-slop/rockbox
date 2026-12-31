@@ -15,10 +15,11 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Fly Glorb's saucer through one long course into the mothership. Touch anything and it is over.", "",
     "Left / Right: tilt the saucer.", "",
-    "Hold Select: propel (tap to hover).", "",
-    "Select + Down: spin a quarter turn.", "",
-    "After a crash: Select tries again, Select + Down goes home.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Hold Select: propel (tap to hover).", "Hold B: propel (tap to hover)."), "",
+    AB_HELP("Select + Down: spin a quarter turn.", "A: spin a quarter turn."), "",
+    AB_HELP("After a crash: Select tries again, Select + Down goes home.",
+            "After a crash: B tries again, A goes home."), "",
+    AB_HELP_MENU,
     NULL
 };
 

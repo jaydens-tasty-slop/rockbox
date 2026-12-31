@@ -1,0 +1,827 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: REMOTE_NAME
+  desc: the app: header of its first screen and title of its menu
+  user: core
+  <source>
+    *: "Remote control"
+  </source>
+  <dest>
+    *: "원격 제어"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. Mouse, More and Slides are pages of the app (REMOTE_PAGE_...). Right-to-left languages: it is the Right key that leaves.
+  user: core
+  <source>
+    *: "The player works as a keyboard, media remote and mouse.|Hold Select for the next page. Hold Left to leave, but not on the page Mouse.|Slides: Up hides the picture and brings it back. Down begins the show in PowerPoint and Impress, and the time again.|Mouse: hold a direction to move, Select clicks. The right button is on the page More.|To copy files afterwards, unplug the cable and plug it in again."
+    touchscreen: "The player works as a keyboard, media remote and mouse.|Slides: Black and White hide the picture and bring it back. Start begins the show in PowerPoint and Impress, and the time again.|Mouse: slide over the pad to move, tap to click. Tap and then slide to drag. The strip at the right scrolls.|To copy files afterwards, unplug the cable and plug it in again."
+  </source>
+  <dest>
+    *: "플레이어가 키보드, 미디어 리모컨, 마우스로 작동합니다.|선택을 길게 눌러 다음 페이지로 갑니다. 왼쪽을 길게 눌러 나가지만, 마우스 페이지에서는 안 됩니다.|슬라이드: 위는 화면을 가렸다가 다시 보입니다. 아래는 PowerPoint와 Impress에서 쇼를 시작하고 시간을 다시 잽니다.|마우스: 방향을 길게 눌러 이동하고, 선택으로 클릭합니다. 오른쪽 버튼은 더보기 페이지에 있습니다.|나중에 파일을 복사하려면 케이블을 뽑았다가 다시 꽂으세요."
+    touchscreen: "플레이어가 키보드, 미디어 리모컨, 마우스로 작동합니다.|슬라이드: 검정과 흰색은 화면을 가렸다가 다시 보입니다. 시작은 PowerPoint와 Impress에서 쇼를 시작하고 시간을 다시 잽니다.|마우스: 패드를 밀어 이동하고 눌러 클릭합니다. 누른 뒤 밀면 끌기입니다. 오른쪽 띠는 스크롤입니다.|나중에 파일을 복사하려면 케이블을 뽑았다가 다시 꽂으세요."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_MENU
+  desc: key hint of the first screen: what the Right key opens (the Left key in right-to-left languages). Very short.
+  user: core
+  <source>
+    *: "Menu"
+  </source>
+  <dest>
+    *: "메뉴"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PLUG_IN
+  desc: title in the middle of the first screen, before the USB cable is in
+  user: core
+  <source>
+    *: "Plug in the cable"
+  </source>
+  <dest>
+    *: "케이블을 연결하세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PLUG_IN_WHY
+  desc: under REMOTE_PLUG_IN, four lines on the smallest screen
+  user: core
+  <source>
+    *: "The computer gets a keyboard and a mouse. It doesn't see your files while this is open."
+  </source>
+  <dest>
+    *: "컴퓨터에는 키보드와 마우스로 보입니다. 열려 있는 동안 파일은 보이지 않습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_WAITING
+  desc: title in the middle of the first screen: the cable is in, and the computer hasn't answered yet
+  user: core
+  <source>
+    *: "Waiting for the computer"
+  </source>
+  <dest>
+    *: "컴퓨터를 기다리는 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_WAITING_HELP
+  desc: under REMOTE_WAITING, three lines on the smallest screen
+  user: core
+  <source>
+    *: "If nothing happens, try another cable: some only charge."
+  </source>
+  <dest>
+    *: "아무 일도 없으면 다른 케이블을 써 보세요. 충전 전용도 있습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_COMPUTER
+  desc: header while connected, on players with a touchscreen: what is being controlled
+  user: core
+  <source>
+    *: "Computer"
+  </source>
+  <dest>
+    *: "컴퓨터"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_SLIDES
+  desc: a page: tab or header. A slide show's slides. Very short.
+  user: core
+  <source>
+    *: "Slides"
+  </source>
+  <dest>
+    *: "슬라이드"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_MEDIA
+  desc: a page: tab or header. Keys for music and films. Very short.
+  user: core
+  <source>
+    *: "Media"
+  </source>
+  <dest>
+    *: "미디어"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_MOUSE
+  desc: a page: tab or header. Very short.
+  user: core
+  <source>
+    *: "Mouse"
+  </source>
+  <dest>
+    *: "마우스"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_KEYS
+  desc: a page: tab or header. Keys of a computer's keyboard. Very short.
+  user: core
+  <source>
+    *: "Keys"
+  </source>
+  <dest>
+    *: "키"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_MORE
+  desc: a page: header. What had no room on the other pages. Very short.
+  user: core
+  <source>
+    *: "More"
+  </source>
+  <dest>
+    *: "더보기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_SLIDES_TIME
+  desc: header of the page Slides on players with keys; {1}: how long the show has been going, 12:34
+  user: core
+  <source>
+    *: "Slides {1}"
+  </source>
+  <dest>
+    *: "슬라이드 {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_NEXT_PAGE
+  desc: key hint: Select, held, opens the next page
+  user: core
+  <source>
+    *: "Hold: next page"
+  </source>
+  <dest>
+    *: "길게: 다음 쪽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_NEXT_SLIDE
+  desc: button, a third of the screen wide: the next slide. Very short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "다음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PREVIOUS_SLIDE
+  desc: button, a third of the screen wide: the slide before. Very short.
+  user: core
+  <source>
+    *: "Back"
+  </source>
+  <dest>
+    *: "이전"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_BLACK
+  desc: button, a quarter of the screen wide: make the screen black during a slide show. Very short.
+  user: core
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "검정"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_WHITE
+  desc: button, a quarter of the screen wide: make the screen white during a slide show. Very short.
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "흰색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_START_SHOW
+  desc: button, a quarter of the screen wide: begin the slide show. Very short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "시작"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_END_SHOW
+  desc: button, a quarter of the screen wide: end the slide show. Very short.
+  user: core
+  <source>
+    *: "End"
+  </source>
+  <dest>
+    *: "끝"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PLAY
+  desc: button, a third of the screen wide: play music or a film, or pause it. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "재생"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PREVIOUS_TRACK
+  desc: button, a third of the screen wide: the song before. Very short.
+  user: core
+  <source>
+    *: "Back"
+  </source>
+  <dest>
+    *: "이전"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_NEXT_TRACK
+  desc: button, a third of the screen wide: the next song. Very short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "다음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_MUTE
+  desc: button, a quarter of the screen wide: the computer's sound off or on. Very short.
+  user: core
+  <source>
+    *: "Mute"
+  </source>
+  <dest>
+    *: "음소거"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_VOLUME_DOWN
+  desc: button, a quarter of the screen wide: the computer's volume down. Very short.
+  user: core
+  <source>
+    *: "Vol -"
+  </source>
+  <dest>
+    *: "볼륨 -"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_VOLUME_UP
+  desc: button, a quarter of the screen wide: the computer's volume up. Very short.
+  user: core
+  <source>
+    *: "Vol +"
+  </source>
+  <dest>
+    *: "볼륨 +"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_UP
+  desc: button, a third of the screen wide: the key Page Up, as it is written on keyboards. Very short.
+  user: core
+  <source>
+    *: "PgUp"
+  </source>
+  <dest>
+    *: "~PgUp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAGE_DOWN
+  desc: button, a third of the screen wide: the key Page Down, as it is written on keyboards. Very short.
+  user: core
+  <source>
+    *: "PgDn"
+  </source>
+  <dest>
+    *: "~PgDn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_ESCAPE
+  desc: button, a third of the screen wide: the key Escape, as it is written on keyboards. Very short.
+  user: core
+  <source>
+    *: "Escape"
+  </source>
+  <dest>
+    *: "Esc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_START_MENU
+  desc: button, a third of the screen wide: the Windows key, which opens the Start menu. Very short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "시작"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_F10
+  desc: button, a third of the screen wide: the key F10
+  user: core
+  <source>
+    *: "F10"
+  </source>
+  <dest>
+    *: "~F10"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_RIGHT_CLICK
+  desc: button, a third of the screen wide: click with the right mouse button. Very short.
+  user: core
+  <source>
+    *: "R click"
+  </source>
+  <dest>
+    *: "우클릭"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_CLICK
+  desc: in the middle of the page Mouse, a third of the screen wide: Select clicks. Very short.
+  user: core
+  <source>
+    *: "Click"
+  </source>
+  <dest>
+    *: "클릭"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_LEFT_BUTTON
+  desc: button, half the screen wide: the left mouse button
+  user: core
+  <source>
+    *: "Left"
+  </source>
+  <dest>
+    *: "왼쪽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_RIGHT_BUTTON
+  desc: button, half the screen wide: the right mouse button
+  user: core
+  <source>
+    *: "Right"
+  </source>
+  <dest>
+    *: "오른쪽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REMOTE_PAD
+  desc: in the middle of the pad on the page Mouse, at most three lines
+  user: core
+  <source>
+    *: "Tap to click. Tap, then slide to drag."
+  </source>
+  <dest>
+    *: "눌러 클릭. 누른 뒤 밀면 끌기."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_SELECT
+  desc: Clicker, the remote control over Bluetooth: what the Select key does, at the foot of the first screen. Very short.
+  user: core
+  <source>
+    *: "Select"
+  </source>
+  <dest>
+    *: "선택"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_OFF
+  desc: Clicker, the remote control over Bluetooth: headline. One line.
+  user: core
+  <source>
+    *: "Bluetooth is off"
+  </source>
+  <dest>
+    *: "블루투스 꺼짐"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_TURN_ON
+  desc: Clicker, the remote control over Bluetooth: button below that headline. One line.
+  user: core
+  <source>
+    *: "Turn it on"
+  </source>
+  <dest>
+    *: "켜기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_IN_USE
+  desc: Clicker, the remote control over Bluetooth: headline. One line.
+  user: core
+  <source>
+    *: "Bluetooth is in use"
+  </source>
+  <dest>
+    *: "블루투스 사용 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_IN_USE_BY
+  desc: Clicker, the remote control over Bluetooth: below that headline: what uses it. Two or three lines.
+  user: core
+  <source>
+    *: "By a headset, a controller or another player"
+  </source>
+  <dest>
+    *: "헤드셋, 컨트롤러 또는 다른 플레이어가 사용 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_DISCONNECT
+  desc: Clicker, the remote control over Bluetooth: button below that: end the connection. One line.
+  user: core
+  <source>
+    *: "Disconnect"
+  </source>
+  <dest>
+    *: "연결 끊기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_CONNECTING
+  desc: Clicker, the remote control over Bluetooth: headline over the name of a computer or phone. One line.
+  user: core
+  <source>
+    *: "Connecting"
+  </source>
+  <dest>
+    *: "연결 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_CONNECTED
+  desc: Clicker, the remote control over Bluetooth: in place of the name of a computer or phone that gave none. Short.
+  user: core
+  <source>
+    *: "Connected"
+  </source>
+  <dest>
+    *: "연결됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_DISCONNECTED
+  desc: Clicker, the remote control over Bluetooth: how the last connection ended. One line.
+  user: core
+  <source>
+    *: "Disconnected"
+  </source>
+  <dest>
+    *: "연결 끊김"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_NO_ANSWER
+  desc: Clicker, the remote control over Bluetooth: the computer or phone that was called didn't answer. One line.
+  user: core
+  <source>
+    *: "No answer"
+  </source>
+  <dest>
+    *: "응답 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_UNKNOWN
+  desc: Clicker, the remote control over Bluetooth: in place of the name of a computer or phone that gave none. One line.
+  user: core
+  <source>
+    *: "Unknown device"
+  </source>
+  <dest>
+    *: "알 수 없는 장치"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_PAIR_FIRST
+  desc: Clicker, the remote control over Bluetooth: headline: no computer or phone knows the player yet. One line.
+  user: core
+  <source>
+    *: "Pair it first"
+  </source>
+  <dest>
+    *: "먼저 페어링"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_PAIR_HOW
+  desc: Clicker, the remote control over Bluetooth: below that headline; %s is the player's name. At most six lines.
+  user: core
+  <source>
+    *: "On your computer or phone, open the Bluetooth settings, add a device and choose "%s"."
+  </source>
+  <dest>
+    *: "컴퓨터나 휴대폰의 블루투스 설정에서 기기를 추가하고 ‘%s’ 항목을 선택하세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_CONNECT
+  desc: Clicker, the remote control over Bluetooth: headline over buttons with the names of computers and phones. One line.
+  user: core
+  <source>
+    *: "Connect"
+  </source>
+  <dest>
+    *: "연결"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_CONNECT_HOW
+  desc: Clicker, the remote control over Bluetooth: between that headline and the buttons; %s is the player's name. At most four lines.
+  user: core
+  <source>
+    *: "Pick one below, or add "%s" in the Bluetooth settings of another."
+  </source>
+  <dest>
+    *: "아래에서 고르거나, 다른 기기의 블루투스 설정에서 ‘%s’ 항목을 추가하세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_TURNING_ON
+  desc: Clicker, the remote control over Bluetooth: message for a second or two. One or two lines.
+  user: core
+  <source>
+    *: "Turning Bluetooth on"
+  </source>
+  <dest>
+    *: "블루투스 켜는 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_NOT_STARTED
+  desc: Clicker, the remote control over Bluetooth: message for two seconds. One or two lines.
+  user: core
+  <source>
+    *: "Bluetooth didn't start"
+  </source>
+  <dest>
+    *: "블루투스를 켜지 못함"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_YOUR_NAME
+  desc: Clicker, the remote control over Bluetooth: menu entry: change the player's name, by which others see it. One line.
+  user: core
+  <source>
+    *: "Your name"
+  </source>
+  <dest>
+    *: "내 이름"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_FORGET
+  desc: Clicker, the remote control over Bluetooth: menu entry: remove a computer or phone. One line.
+  user: core
+  <source>
+    *: "Forget a device"
+  </source>
+  <dest>
+    *: "기기 삭제"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_FORGET_WHICH
+  desc: Clicker, the remote control over Bluetooth: title of the list of them. One line.
+  user: core
+  <source>
+    *: "Forget which?"
+  </source>
+  <dest>
+    *: "어느 기기를 삭제?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLICKER_HELP
+  desc: Clicker, the remote control over Bluetooth: help; | starts a paragraph. REMOTE_HELP without its last one, and Left only disconnects. At most 1000 characters.
+  user: core
+  <source>
+    *: "The player works as a keyboard, media remote and mouse.|Hold Select for the next page. Hold Left to disconnect, but not on the page Mouse.|Slides: Up hides the picture and brings it back. Down begins the show in PowerPoint and Impress, and the time again.|Mouse: hold a direction to move, Select clicks. The right button is on the page More."
+    touchscreen: "The player works as a keyboard, media remote and mouse.|Slides: Black and White hide the picture and bring it back. Start begins the show in PowerPoint and Impress, and the time again.|Mouse: slide over the pad to move, tap to click. Tap and then slide to drag. The strip at the right scrolls."
+  </source>
+  <dest>
+    *: "플레이어가 키보드, 미디어 리모컨, 마우스로 작동합니다.|선택을 길게 눌러 다음 페이지로 갑니다. 왼쪽을 길게 눌러 연결을 끊지만, 마우스 페이지에서는 안 됩니다.|슬라이드: 위는 화면을 가렸다가 다시 보입니다. 아래는 PowerPoint와 Impress에서 쇼를 시작하고 시간을 다시 잽니다.|마우스: 방향을 길게 눌러 이동하고, 선택으로 클릭합니다. 오른쪽 버튼은 더보기 페이지에 있습니다."
+    touchscreen: "플레이어가 키보드, 미디어 리모컨, 마우스로 작동합니다.|슬라이드: 검정과 흰색은 화면을 가렸다가 다시 보입니다. 시작은 PowerPoint와 Impress에서 쇼를 시작하고 시간을 다시 잽니다.|마우스: 패드를 밀어 이동하고 눌러 클릭합니다. 누른 뒤 밀면 끌기입니다. 오른쪽 띠는 스크롤입니다."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>

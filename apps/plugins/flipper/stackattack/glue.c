@@ -6,10 +6,14 @@ int32_t stack_attack_app(void *p);
 static const char *const help[] = {
     "Push crates, fill rows, don't get crushed.",
     "",
-    "Left/Right walk and push a crate; SELECT or UP jumps. A full row",
-    "clears and brings another crane. Holding SELECT pauses (Continue,",
-    "Options, Menu); in Options SELECT switches a setting, hold SELECT to",
-    "go back. Hold SELECT+UP for half a second to open this menu.",
+    FLIPPER_HELP("Left/Right walk and push a crate; SELECT or UP jumps. ",
+                 "Left/Right walk and push a crate; A or UP jumps. ")
+    "A full row" FLIPPER_WRAP
+    "clears and brings another crane. "
+    FLIPPER_HELP("Holding SELECT pauses (Continue,", "B pauses (Continue,") FLIPPER_WRAP
+    FLIPPER_HELP("Options, Menu); in Options SELECT switches a setting, hold SELECT to",
+                 "Options, Menu); in Options A switches a setting, press B to") FLIPPER_WRAP
+    FLIPPER_HELP("go back. Hold SELECT+UP for half a second to open this menu.", "go back."),
     NULL,
 };
 
@@ -17,7 +21,7 @@ static const char *const credits[] = {
     "Stack Attack",
     "Copyright (c) 2026 Evgeny Ugreninov.",
     "github.com/Negenii/flipper-stack-attack",
-    "License: MIT. Full text: rocks/games/stackattack/LICENSE.txt on the card.",
+    "License: MIT.",
     NULL,
 };
 

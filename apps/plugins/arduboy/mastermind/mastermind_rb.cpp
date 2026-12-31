@@ -14,9 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Crack the secret code of four different numbers (1-6) in nine tries.", "",
     "Up / Down: pick a pawn.  Left / Right: change its number.", "",
-    "Select + Down: submit the guess.  Select: new game.", "",
+    AB_HELP("Select + Down: submit the guess.  Select: new game.",
+            "A: submit the guess.  B: new game."), "",
     "Black = right number, right place.  White = right number, wrong place.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

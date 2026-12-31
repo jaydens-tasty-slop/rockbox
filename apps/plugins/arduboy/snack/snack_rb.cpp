@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A snake game: eat the pieces, grow, and avoid your own tail and "
     "the walls.", "",
     "Directions: steer.", "",
-    "Select: start (B).", "",
+    AB_HELP("Select: start (B).", "B: start."), "",
     "Title: Left = sound on, Right = sound off.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

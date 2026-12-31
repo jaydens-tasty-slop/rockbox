@@ -13,8 +13,9 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "Keep out of people's way as long as you can!", "",
-    "Left/Right: move. Select: start and pause (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Left/Right: move. "
+    AB_HELP("Select: start and pause (A).", "A: start and pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

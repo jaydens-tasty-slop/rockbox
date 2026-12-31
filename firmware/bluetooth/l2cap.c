@@ -56,10 +56,13 @@
 #define OPT_FLUSH_TO    0x02    /* flush timeout */
 #define OPT_QOS         0x03
 #define OPT_RFC         0x04    /* retransmission and flow control */
+#define OPT_FCS         0x05
 #define OPT_EXT_WINDOW  0x07    /* extended window size */
 #define OPT_MTU_LEN     2
-#define OPT_RFC_LEN     9
 #define RFC_BASIC       0x00    /* RFC mode */
+#define RFC_ERTM        0x03
+#define FEAT_ERTM       0x08    /* extended features: this mode, */
+#define FEAT_FCS        0x20    /* and the option to leave out checksums */
 
 /* Information requests */
 #define INFO_HDR        4       /* response: type, result */
@@ -98,9 +101,32 @@ static uint8_t next_ident(void)
     return bt->link.ident;
 }
 
+/* ertm.c's channels: ours for object push, or the receiver's that push.c
+ * opens (its link has no others but SDP's and RFCOMM's) */
+static bool ertm_chan(const struct l2cap_chan *c)
+{
+#ifdef HAVE_BT_FILES
+    if (c->psm == PSM_OBEX)
+        return true;
+#endif
+    return push_mine() && c->psm != PSM_SDP && c->psm != PSM_RFCOMM;
+}
+
 /* Hand a channel event to the layer that owns the PSM */
 static void chan_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len)
 {
+#ifdef HAVE_BT_REMOTE
+    if (remote_mine() && c->psm != PSM_SDP) {
+        remote_event(c, ev, p, len);
+        return;
+    }
+#endif
+#ifdef HAVE_BT_TRANSFER
+    if (ertm_chan(c)) {
+        ertm_event(c, ev);
+        return;
+    }
+#endif
     switch (c->psm) {
     case PSM_SDP:
         sdp_event(c, ev, p, len);
@@ -118,6 +144,11 @@ static void chan_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t le
     case PSM_HID_CTRL:
     case PSM_HID_INTR:
         hid_event(c, ev, p, len);
+        break;
+#endif
+#ifdef HAVE_BT_LINK
+    default:
+        link_event(c, ev, p, len);
         break;
 #endif
     }
@@ -173,18 +204,42 @@ static void send_conn_rsp(uint8_t ident, uint16_t lcid, uint16_t rcid,
     sig_send(SIG_CONN_RSP, ident, 8);
 }
 
-/* Our configuration: just the MTU */
+#ifdef HAVE_BT_TRANSFER
+/* The option for ertm.c's mode at out, in our request (window, transmissions
+ * and MPS are what the remote may use), or in our answer to the remote's
+ * (its own, but the times, which are ours to set); returns its end */
+static uint8_t *put_ertm(uint8_t *out, const uint8_t *theirs)
+{
+    out[0] = OPT_RFC;
+    out[1] = OPT_RFC_LEN;
+    out[2] = RFC_ERTM;
+    out[3] = theirs ? theirs[1] : ERTM_WINDOW;
+    out[4] = theirs ? theirs[2] : ERTM_TRANSMISSIONS;
+    put_le16(out + 5, theirs ? ERTM_RETRANS_TIME : 0);
+    put_le16(out + 7, theirs ? ERTM_MONITOR_TIME : 0);
+    put_le16(out + 9, theirs ? get_le16(theirs + 7) : ERTM_MPS);
+    return out + OPT_HDR + OPT_RFC_LEN;
+}
+#else
+#define put_ertm(out, theirs) (out)
+#define ERTM_MTU        BT_MTU
+#endif
+
+/* Our configuration: the MTU, and ertm.c's mode for its channel. Checksums
+ * are on as long as one side does not ask to leave them out. */
 static void send_conf_req(struct l2cap_chan *c)
 {
-    uint8_t *d = sig_data();
+    uint8_t *d = sig_data(), *end = d + CONF_REQ_HDR + OPT_HDR + OPT_MTU_LEN;
     c->state = CH_CONFIG;
     put_le16(d, c->rcid);
     put_le16(d + 2, 0);
     d[4] = OPT_MTU;
     d[5] = OPT_MTU_LEN;
-    put_le16(d + 6, BT_MTU);
+    put_le16(d + 6, ertm_chan(c) ? ERTM_MTU : BT_MTU);
+    if (ertm_chan(c))
+        end = put_ertm(end, NULL);
     c->ident = next_ident();
-    sig_send(SIG_CONF_REQ, c->ident, CONF_REQ_HDR + OPT_HDR + OPT_MTU_LEN);
+    sig_send(SIG_CONF_REQ, c->ident, end - d);
 }
 
 /* Accept the remote's connection request and start configuring */
@@ -197,6 +252,12 @@ static void accept_chan(struct l2cap_chan *c)
 /* Do we take an inbound channel for this PSM now? */
 static bool psm_wanted(uint16_t psm)
 {
+#ifdef HAVE_BT_REMOTE
+    if (remote_mine() && psm != PSM_SDP)
+        return remote_accept(psm);
+#endif
+    if (push_mine())
+        return psm == PSM_SDP;
     switch (psm) {
     case PSM_SDP:
         return true;
@@ -210,6 +271,14 @@ static bool psm_wanted(uint16_t psm)
     case PSM_HID_CTRL:
     case PSM_HID_INTR:
         return hid_accept(psm);
+#endif
+#ifdef HAVE_BT_FILES
+    case PSM_OBEX:
+        return !link_mine() && !bt->ertm.c && obex_accept();
+#endif
+#ifdef HAVE_BT_LINK
+    default:
+        return link_accept(psm);
 #endif
     }
     return false;
@@ -252,7 +321,7 @@ static void check_open(struct l2cap_chan *c)
 }
 
 /* The remote's configuration request. We take its MTU (at least
- * MIN_MTU) and anything that keeps basic mode; the response lists the
+ * MIN_MTU) and anything that keeps the channel's mode; the response lists the
  * unknown options, else the values we want instead (each once, however
  * often the request repeats an option). */
 static void conf_req(uint8_t id, const uint8_t *d, size_t n)
@@ -260,7 +329,8 @@ static void conf_req(uint8_t id, const uint8_t *d, size_t n)
     struct l2cap_chan *c = chan_find(get_le16(d));
     uint16_t flags = get_le16(d + 2), result = CONF_SUCCESS;
     uint8_t *o = sig_data(), *out = o + CONF_RSP_HDR;
-    bool mtu_low = false, not_basic = false;
+    bool mtu_low = false, not_basic = false, refused = false;
+    const uint8_t *ertm = NULL;
 
     if (!c || c->state != CH_CONFIG) {
         /* data: the CID asked for, and the remote's (not known here) */
@@ -283,10 +353,15 @@ static void conf_req(uint8_t id, const uint8_t *d, size_t n)
         case OPT_FLUSH_TO:
         case OPT_QOS:                   /* best effort is fine */
         case OPT_EXT_WINDOW:            /* ERTM and streaming mode only */
+#ifdef HAVE_BT_TRANSFER
+        case OPT_FCS:                   /* both must ask for none: we do not */
+#endif
             break;
         case OPT_RFC:
             if (opt[1] >= 1)
                 not_basic = opt[2] != RFC_BASIC;
+            if (opt[1] >= OPT_RFC_LEN && opt[2] == RFC_ERTM)
+                ertm = opt + OPT_HDR;
             break;
         default:
             if (!(opt[0] & OPT_HINT) && out < o + CONF_RSP_MAX) {
@@ -295,6 +370,25 @@ static void conf_req(uint8_t id, const uint8_t *d, size_t n)
             }
             break;
         }
+    }
+    if (ertm_chan(c)) {
+        /* the mode may come in a later part of the request, but must */
+        not_basic = false;
+        if (ertm) {
+            c->flags |= CHF_ERTM;
+#ifdef HAVE_BT_SEND
+            memcpy(bt->ertm.tx_limits, ertm, OPT_RFC_LEN);
+#endif
+        } else if (!(flags & CONF_CONT) && !(c->flags & CHF_ERTM) && !result) {
+            result = CONF_UNACCEPT;
+            out = put_ertm(out, NULL);
+            if (push_mine()) {
+                refused = c->flags & CHF_REFUSED;
+                c->flags |= CHF_REFUSED;
+            }
+        }
+        if (ertm && !result && !mtu_low)
+            out = put_ertm(out, ertm);
     }
     if (!result && (mtu_low || not_basic)) {
         result = CONF_UNACCEPT;
@@ -318,16 +412,28 @@ static void conf_req(uint8_t id, const uint8_t *d, size_t n)
     if (!result && !(flags & CONF_CONT)) {
         c->flags |= CHF_IN_DONE;
         check_open(c);
+    } else if (refused) {
+        l2cap_close(c);                 /* it insists: push.c uses RFCOMM */
     }
 }
 
-/* The response to our configuration request: [SCID][flags][result] */
-static void conf_rsp(const uint8_t *d)
+/* The response to our configuration request: [SCID][flags][result],
+ * options */
+static void conf_rsp(const uint8_t *d, size_t n)
 {
     struct l2cap_chan *c = chan_find(get_le16(d));
     if (!c || c->state != CH_CONFIG)
         return;
     if (get_le16(d + 4) == CONF_SUCCESS) {
+#ifdef HAVE_BT_TRANSFER
+        for (size_t i = CONF_RSP_HDR; ertm_chan(c) && i + OPT_HDR <= n &&
+                                      i + OPT_HDR + d[i + 1] <= n;
+             i += OPT_HDR + d[i + 1])
+            if (d[i] == OPT_RFC && d[i + 1] >= OPT_RFC_LEN && !bt->ertm.c)
+                ertm_window(d[i + 3]);
+#else
+        (void)n;
+#endif
         c->flags |= CHF_OUT_DONE;
         check_open(c);
     } else {
@@ -346,8 +452,11 @@ static void info_req(uint8_t id, uint16_t type)
         put_le16(o + 4, MIN_MTU);
         n += 2;
         break;
-    case INFO_FEATURES:                 /* none */
+    case INFO_FEATURES:
         memset(o + 4, 0, 4);
+#ifdef HAVE_BT_TRANSFER
+        o[4] = FEAT_ERTM | FEAT_FCS;
+#endif
         n += 4;
         break;
     case INFO_FIXED_CH:                 /* signalling only */
@@ -379,7 +488,10 @@ static void sig_command(uint8_t code, uint8_t id, const uint8_t *d, size_t n)
         if (get_le16(d + 4) == CONN_OK) {
             c->rcid = get_le16(d);
             send_conf_req(c);
-        } else if (get_le16(d + 4) != CONN_PENDING) {
+        } else if (get_le16(d + 4) == CONN_PENDING) {
+            c->rcid = get_le16(d);
+            c->flags |= CHF_PENDING;
+        } else {
             logf("bt: l2cap psm %04x refused: %u", c->psm, get_le16(d + 4));
             chan_free(c);
         }
@@ -390,7 +502,7 @@ static void sig_command(uint8_t code, uint8_t id, const uint8_t *d, size_t n)
         break;
     case SIG_CONF_RSP:
         if (n >= CONF_RSP_HDR)
-            conf_rsp(d);
+            conf_rsp(d, n);
         break;
     case SIG_DISC_REQ:              /* [DCID][SCID], echoed in the response */
         if (n < 4)
@@ -448,8 +560,15 @@ void l2cap_rx(const uint8_t *pdu, size_t len)
         return;
     }
     struct l2cap_chan *c = chan_find(cid);
-    if (c && c->state == CH_OPEN)
-        chan_event(c, CHAN_DATA, pdu, len);
+    if (!c || c->state != CH_OPEN)
+        return;
+#ifdef HAVE_BT_TRANSFER
+    if (ertm_chan(c)) {                 /* the checksum covers the header */
+        ertm_rx(pdu - L2CAP_HDR, len + L2CAP_HDR);
+        return;
+    }
+#endif
+    chan_event(c, CHAN_DATA, pdu, len);
 }
 
 /* Open a channel to the remote's PSM; CHAN_OPEN or CHAN_CLOSED follows */
@@ -473,7 +592,9 @@ void l2cap_close(struct l2cap_chan *c)
 {
     if (!c->lcid)
         return;
-    if (c->state >= CH_CONFIG) {
+    /* a remote that said "pending" has its end of the channel already, and
+     * may refuse the next request while it does (Linux) */
+    if (c->state >= CH_CONFIG || (c->state == CH_W4_CONN && c->rcid)) {
         uint8_t *d = sig_data();
         put_le16(d, c->rcid);
         put_le16(d + 2, c->lcid);
@@ -513,6 +634,18 @@ void l2cap_link_secured(bool ok)
     }
     if (!ok)
         hci_disconnect();
+#ifdef HAVE_BT_LINK
+    else if (link_mine())
+        link_secured();
+#endif
+#ifdef HAVE_BT_REMOTE
+    else if (remote_mine())
+        remote_secured();
+#endif
+#ifdef HAVE_BT_SEND
+    else if (push_mine())
+        push_secured();
+#endif
 #ifdef HAVE_BLUETOOTH_HID
     else if (hid_device())
         hid_link_secured();

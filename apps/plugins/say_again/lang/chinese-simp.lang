@@ -1,0 +1,743 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Simplified Chinese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: SAY_AGAIN_NAME
+  desc: the app: header of its screen, and title of its menu. One line.
+  user: core
+  <source>
+    *: "Say Again"
+  </source>
+  <dest>
+    *: "再说一遍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NO_MEMORY
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory to listen"
+  </source>
+  <dest>
+    *: "内存不足，无法聆听"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAVED_AS
+  desc: a short notice at the bottom; %s is a file's name, obbo_0001.wav; may take two lines
+  user: core
+  <source>
+    *: "Saved as %s"
+  </source>
+  <dest>
+    *: "已保存为 %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOT_SAVED
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Could not save it"
+  </source>
+  <dest>
+    *: "无法保存"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_VOICE
+  desc: menu entry, and title of the list of voices. One line.
+  user: core
+  <source>
+    *: "Voice"
+  </source>
+  <dest>
+    *: "声音"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_HEARING
+  desc: menu entry, and title of the list 'Only loud voices', 'Normal', 'Quiet voices too'. One line.
+  user: core
+  <source>
+    *: "How well it hears"
+  </source>
+  <dest>
+    *: "听力灵敏度"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ONLY_LOUD
+  desc: in the list 'How well it hears'. One line.
+  user: core
+  <source>
+    *: "Only loud voices"
+  </source>
+  <dest>
+    *: "只听大声"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_QUIET_TOO
+  desc: in the list 'How well it hears'. One line.
+  user: core
+  <source>
+    *: "Quiet voices too"
+  </source>
+  <dest>
+    *: "也听小声"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BE_QUIET
+  desc: menu entry: the microphone goes off. One line.
+  user: core
+  <source>
+    *: "Be quiet"
+  </source>
+  <dest>
+    *: "安静"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTEN_TO_ME
+  desc: menu entry and a wide button: the microphone goes on. One line.
+  user: core
+  <source>
+    *: "Listen to me"
+  </source>
+  <dest>
+    *: "听我说"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_KEEP_THIS
+  desc: menu entry: save what it said last as a file. One line.
+  user: core
+  <source>
+    *: "Keep this one"
+  </source>
+  <dest>
+    *: "保留这一句"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAKY
+  desc: a voice, in a list and on a button; high and fast. Short.
+  user: core
+  <source>
+    *: "Squeaky"
+  </source>
+  <dest>
+    *: "尖细"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_GIANT
+  desc: a voice, in a list and on a button; low and slow. Short.
+  user: core
+  <source>
+    *: "Giant"
+  </source>
+  <dest>
+    *: "巨人"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ROBOT
+  desc: a voice, in a list and on a button. Short.
+  user: core
+  <source>
+    *: "Robot"
+  </source>
+  <dest>
+    *: "机器人"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WOBBLY
+  desc: a voice, in a list and on a button; the pitch goes up and down. Short.
+  user: core
+  <source>
+    *: "Wobbly"
+  </source>
+  <dest>
+    *: "颤抖"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_REVERSE
+  desc: a voice, in a list and on a button; backwards. Short.
+  user: core
+  <source>
+    *: "Reverse"
+  </source>
+  <dest>
+    *: "倒放"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CAVE
+  desc: a voice, in a list and on a button; with an echo. Short.
+  user: core
+  <source>
+    *: "Cave"
+  </source>
+  <dest>
+    *: "山洞"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_TRIO
+  desc: a voice, in a list and on a button; three at once. Short.
+  user: core
+  <source>
+    *: "Trio"
+  </source>
+  <dest>
+    *: "三重唱"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_MIXED
+  desc: a voice, in a list and on a button; another one each time. Short.
+  user: core
+  <source>
+    *: "Mixed"
+  </source>
+  <dest>
+    *: "随机"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAK
+  desc: SAY_AGAIN_SQUEAKY where there is little room. Very short.
+  user: core
+  <source>
+    *: "Squeak"
+  </source>
+  <dest>
+    *: "尖细"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_REWIND
+  desc: SAY_AGAIN_REVERSE where there is little room. Very short.
+  user: core
+  <source>
+    *: "Rewind"
+  </source>
+  <dest>
+    *: "倒放"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTEN
+  desc: header of a question, its 'yes' button, and a key hint beside the header. Short.
+  user: core
+  <source>
+    *: "Listen"
+  </source>
+  <dest>
+    *: "聆听"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CHOOSE
+  desc: key hint. One line.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "选择"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOT_NOW
+  desc: the 'no' button of the question. If it doesn't fit, Rockbox's 'No' is there and 'Yes' in place of 'Listen'. Short.
+  user: core
+  <source>
+    *: "Not now"
+  </source>
+  <dest>
+    *: "以后再说"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_STOP_MUSIC
+  desc: the question, while music plays; several lines
+  user: core
+  <source>
+    *: "Stop the music and listen?"
+  </source>
+  <dest>
+    *: "停止音乐并开始聆听？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_USE_MICROPHONE
+  desc: the question; Obbo is a character's name; several lines
+  user: core
+  <source>
+    *: "Let Obbo use the microphone?"
+  </source>
+  <dest>
+    *: "允许 Obbo 使用麦克风吗？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WHAT_IT_DOES
+  desc: under the question; several lines
+  user: core
+  <source>
+    *: "It repeats what you say. Nothing is saved unless you choose Keep."
+  </source>
+  <dest>
+    *: "它会重复你说的话。除非选择保留，否则不会保存任何内容。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOTHING_SAVED
+  desc: the second sentence of SAY_AGAIN_WHAT_IT_DOES by itself, with a large font.
+  user: core
+  <source>
+    *: "Nothing is saved unless you choose Keep."
+  </source>
+  <dest>
+    *: "除非选择保留，否则不会保存任何内容。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAKS
+  desc: under the character while it speaks with the voice 'Squeaky'. One line.
+  user: core
+  <source>
+    *: "Squeaks it again"
+  </source>
+  <dest>
+    *: "尖声再说一遍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BOOMS
+  desc: the same with the voice 'Giant'. One line.
+  user: core
+  <source>
+    *: "Booms it again"
+  </source>
+  <dest>
+    *: "低沉地再说一遍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_COMPUTES
+  desc: the same with the voice 'Robot'. One line.
+  user: core
+  <source>
+    *: "Computes it again"
+  </source>
+  <dest>
+    *: "重新计算一遍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WOBBLES
+  desc: the same with the voice 'Wobbly'. One line.
+  user: core
+  <source>
+    *: "Wobbles it again"
+  </source>
+  <dest>
+    *: "颤抖着再说一遍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BACKWARDS
+  desc: the same with the voice 'Reverse'. One line.
+  user: core
+  <source>
+    *: "Says it backwards"
+  </source>
+  <dest>
+    *: "倒着说一遍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CALLS
+  desc: the same with the voice 'Cave'. One line.
+  user: core
+  <source>
+    *: "Calls it again"
+  </source>
+  <dest>
+    *: "再喊一遍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_IN_THREE
+  desc: the same with the voice 'Trio'. One line.
+  user: core
+  <source>
+    *: "Sings it in three"
+  </source>
+  <dest>
+    *: "三个声部一起唱"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LIKES_MUSIC
+  desc: under the character while music plays. One line.
+  user: core
+  <source>
+    *: "Obbo likes this one"
+  </source>
+  <dest>
+    *: "Obbo 喜欢这首"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BORED
+  desc: under the character: nothing has happened for a while. One line.
+  user: core
+  <source>
+    *: "Obbo is bored"
+  </source>
+  <dest>
+    *: "Obbo 很无聊"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ALL_YOURS
+  desc: under the character: it waits to be played with. One line.
+  user: core
+  <source>
+    *: "Obbo is all yours"
+  </source>
+  <dest>
+    *: "Obbo 等你来玩"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ASLEEP
+  desc: under the character. One line.
+  user: core
+  <source>
+    *: "Fast asleep"
+  </source>
+  <dest>
+    *: "睡得正香"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAY_SOMETHING
+  desc: under the character, beside an ear: it waits for you to speak. Up to 90 px.
+  user: core
+  <source>
+    *: "Say something"
+  </source>
+  <dest>
+    *: "说点什么"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_OBBO_LISTENS
+  desc: under the character, beside an ear: you are speaking. Up to 90 px.
+  user: core
+  <source>
+    *: "Obbo listens"
+  </source>
+  <dest>
+    *: "Obbo 在听"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAVING
+  desc: under the character: a file is written. One line.
+  user: core
+  <source>
+    *: "Saving it"
+  </source>
+  <dest>
+    *: "正在保存"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_KEEP
+  desc: button: save what it said last. Very short.
+  user: core
+  <source>
+    *: "Keep"
+  </source>
+  <dest>
+    *: "保留"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_QUIET
+  desc: button: the microphone goes off. Very short.
+  user: core
+  <source>
+    *: "Quiet"
+  </source>
+  <dest>
+    *: "安静"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_PAT
+  desc: key hint after an arrow up: pat its head. Up to 30 px: three such words share the bottom row.
+  user: core
+  <source>
+    *: "Pat"
+  </source>
+  <dest>
+    *: "摸头"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_TICKLE
+  desc: key hint for Select: tickle its belly. Up to 35 px.
+  user: core
+  <source>
+    *: "Tickle"
+  </source>
+  <dest>
+    *: "挠痒"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_FEET
+  desc: key hint after an arrow down: tickle its feet. Up to 30 px.
+  user: core
+  <source>
+    *: "Feet"
+  </source>
+  <dest>
+    *: "脚"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_HELP
+  desc: help, on players with a microphone; | starts a new paragraph; {1} is where SAY_AGAIN_LISTENING_HELP goes. 'Keep this one' is an entry of the menu.
+  user: core
+  <source>
+    *: "Let Obbo listen and say something. When you stop, it says it again in a voice of its own.|Right changes the voice.|Nothing you say is saved. Only Keep this one writes a file: what Obbo said last, as a WAV in the folder for recordings.{1}|Up pats its head, Select tickles its belly and Down its feet. Do it more than once. Hold Select for the menu. Left leaves.|Left alone it falls asleep."
+    touchscreen: "Let Obbo listen and say something. When you stop, it says it again in a voice of its own.|Tap the voice's name for another voice.|Nothing you say is saved. Only Keep this one writes a file: what Obbo said last, as a WAV in the folder for recordings.{1}|Tap or stroke its head, its belly or its feet, more than once.|Left alone it falls asleep."
+  </source>
+  <dest>
+    *: "让 Obbo 聆听，然后说点什么。你停下后，它会用自己的声音再说一遍。|右键更换声音。|你说的话不会被保存。只有保留这一句会写入文件：Obbo 最后说的话，以 WAV 格式存入录音文件夹。{1}|上键摸它的头，选择键挠它的肚子，下键挠它的脚。多试几次。按住选择键打开菜单。左键退出。|没人理它时，它会睡着。"
+    touchscreen: "让 Obbo 聆听，然后说点什么。你停下后，它会用自己的声音再说一遍。|点按声音名称可更换声音。|你说的话不会被保存。只有保留这一句会写入文件：Obbo 最后说的话，以 WAV 格式存入录音文件夹。{1}|点按或抚摸它的头、肚子或脚，多试几次。|没人理它时，它会睡着。"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTENING_HELP
+  desc: a paragraph of SAY_AGAIN_HELP, on players that play music beside an app; starts with |. 'Be quiet' is an entry of the menu.
+  user: core
+  <source>
+    *: "|Listening stops the music. Be quiet turns the microphone off and the music goes on. While music plays, Obbo dances to it."
+  </source>
+  <dest>
+    *: "|聆听时音乐会停止。安静会关闭麦克风，音乐继续播放。播放音乐时，Obbo 会随之起舞。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NO_EAR_HELP
+  desc: help, on players without a microphone; | starts a new paragraph; {1} is where SAY_AGAIN_DANCES_HELP goes
+  user: core
+  <source>
+    *: "{1}|Up pats its head, Select tickles its belly and Down its feet. Do it more than once. Hold Select for the menu. Left leaves.|Left alone it falls asleep."
+    touchscreen: "{1}|Tap or stroke its head, its belly or its feet, more than once.|Left alone it falls asleep."
+  </source>
+  <dest>
+    *: "{1}|上键摸它的头，选择键挠它的肚子，下键挠它的脚。多试几次。按住选择键打开菜单。左键退出。|没人理它时，它会睡着。"
+    touchscreen: "{1}|点按或抚摸它的头、肚子或脚，多试几次。|没人理它时，它会睡着。"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_DANCES_HELP
+  desc: the first paragraph of SAY_AGAIN_NO_EAR_HELP, on players that play music beside an app
+  user: core
+  <source>
+    *: "While music plays, Obbo dances to it."
+  </source>
+  <dest>
+    *: "播放音乐时，Obbo 会随之起舞。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ABOUT
+  desc: credits and licence
+  user: core
+  <source>
+    *: "Say Again and Obbo, for Rockbox. Character, movements, voices and noises were made for it. GPL version 2 or later."
+  </source>
+  <dest>
+    *: "再说一遍和 Obbo，为 Rockbox 制作。角色、动作、声音和音效均为其专门制作。GPL 第 2 版或更新版本。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

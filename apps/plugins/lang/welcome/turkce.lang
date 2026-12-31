@@ -1,0 +1,247 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Turkish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: WELCOME_TITLE
+  desc: the first-start screen's heading, over its texts, in one or two lines of about 20 letters. 'Unofficial Rockbox' is the program's name and stays as it is.
+  user: core
+  <source>
+    *: "Welcome to Unofficial Rockbox"
+  </source>
+  <dest>
+    *: "Unofficial Rockbox’a hoş geldiniz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_HOME
+  desc: first paragraph: what "Home" does, on whatever key it is. Choose one word for Home and use it in WELCOME_CONTINUE_... too; those name the key. At most three lines of about 20 letters.
+  user: core
+  <source>
+    *: "Home takes you back to the main menu."
+  </source>
+  <dest>
+    *: "Ana ekran tuşu ana menüye döndürür."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_FILES
+  desc: a tip about two keys pressed together, the centre one and Up; {1} is Rockbox's own name for the screen Now Playing. Must say: there, these keys lead back to the list of files. At most four lines of about 20 letters.
+  user: core
+  <source>
+    *: "In {1}, Select+Up goes back to your files."
+  </source>
+  <dest>
+    *: "{1}: Orta+Yukarı dosyalarınıza döndürür."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_FILES_POWER
+  desc: the same on a player where the keys are Power and Up
+  user: core
+  <source>
+    *: "In {1}, Power+Up goes back to your files."
+  </source>
+  <dest>
+    *: "{1}: Power+Yukarı dosyalarınıza döndürür."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_POWER_HELD
+  desc: a tip on a player where a short press of the key Power is Home: held for some seconds it switches the player off. At most three lines of about 20 letters.
+  user: core
+  <source>
+    *: "Holding Power switches the player off."
+  </source>
+  <dest>
+    *: "Power’ı basılı tutmak oynatıcıyı kapatır."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_ON_OFF_HELD
+  desc: the same on a player whose key is called on/off
+  user: core
+  <source>
+    *: "Holding on/off switches the player off."
+  </source>
+  <dest>
+    *: "on/off’u basılı tutmak oynatıcıyı kapatır."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_M_TAPPED
+  desc: a tip on a player where the key M, held, is Home: a short press goes back one step. At most three lines of about 20 letters.
+  user: core
+  <source>
+    *: "A short tap of M goes back one step."
+  </source>
+  <dest>
+    *: "M’ye kısa basış bir adım geri gider."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_VOLUME_KEYS
+  desc: a tip on a player without keys for up and down: in apps and games the volume keys, which are marked Vol+ and Vol-, do that. At most four lines of about 20 letters. Right-to-left languages say 'the volume keys' instead: the signs + and - would land on the wrong side.
+  user: core
+  <source>
+    *: "In apps and games, Vol+ and Vol- are up and down."
+  </source>
+  <dest>
+    *: "Uygulama ve oyunlarda Vol+ ve Vol- yukarı ve aşağıdır."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_LOOK
+  desc: where another look (theme) is chosen. {1}, {2} and {3} are the names of the menus one after the other, in Rockbox's own words: Settings > Theme Settings > Browse Theme Files. They fill three lines, so the words before them are one line of about 20 letters at most.
+  user: core
+  <source>
+    *: "Change the look: {1} > {2} > {3}"
+  </source>
+  <dest>
+    *: "Görünüm: {1} > {2} > {3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_BUGS
+  desc: where to report faults of the program; the address stays as it is and has a line of its own. The rest is one line of about 20 letters.
+  user: core
+  <source>
+    *: "Report bugs: rockslop.jayd.ml"
+  </source>
+  <dest>
+    *: "Hata bildir: rockslop.jayd.ml"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_CONTINUE_UP_LEFT
+  desc: button at the bottom, the only way on: press Home, and in brackets the keys that are Home, here Up and Left together. Must name both. Write the two keys without a space between them, so that they stay together. '|' starts the second line; each of the two has about 19 letters. Where all of it fits one line, as in Chinese, leave '|' out.
+  user: core
+  <source>
+    *: "Continue: press Home|(Up+Left)"
+  </source>
+  <dest>
+    *: "Devam: Ana ekran|(Yukarı+Sol)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_CONTINUE_UP_RIGHT
+  desc: the same on a player where Home is Up and Right together
+  user: core
+  <source>
+    *: "Continue: press Home|(Up+Right)"
+  </source>
+  <dest>
+    *: "Devam: Ana ekran|(Yukarı+Sağ)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_CONTINUE_POWER
+  desc: the same on a player where Home is a short press of the key Power
+  user: core
+  <source>
+    *: "Continue: press Home|(tap Power)"
+  </source>
+  <dest>
+    *: "Devam: Ana ekran|(Power’a kısa bas)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_CONTINUE_ON_OFF
+  desc: the same on a player where Home is a short press of the key on/off
+  user: core
+  <source>
+    *: "Continue: press Home|(tap on/off)"
+  </source>
+  <dest>
+    *: "Devam: Ana ekran|(on/off’a kısa bas)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_CONTINUE_M
+  desc: the same on a player where Home is the key M, held
+  user: core
+  <source>
+    *: "Continue: press Home|(hold M)"
+  </source>
+  <dest>
+    *: "Devam: Ana ekran|(M’yi basılı tut)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_MORE
+  desc: a line over the button at the bottom while there is another page of text: the key Down shows it. Only one line, about 20 letters.
+  user: core
+  <source>
+    *: "More: press Down"
+  </source>
+  <dest>
+    *: "Devamı: Aşağı’ya basın"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WELCOME_MORE_VOLUME
+  desc: the same on a player without a key Down, where it is the volume key marked Vol-; right-to-left languages name it in words
+  user: core
+  <source>
+    *: "More: press Vol-"
+  </source>
+  <dest>
+    *: "Devamı: Vol-’ye basın"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

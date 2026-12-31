@@ -8,6 +8,24 @@
 
 #include <tlsf.h>
 
+#ifdef HAVE_MODERN_PLUGINS
+/* The midend can free old states of the puzzle, and make them again */
+#define PUZZLES_LITTLE_MEMORY
+
+/* The games' own settings for a player: thin empty edges, also with keys... */
+#ifndef PUZZLES_LARGE_PRESETS
+#define SMALL_SCREEN
+#endif
+/* ... and with touch, whose front end is in touch/: one finger can do what
+ * takes two mouse buttons */
+#ifdef HAVE_TOUCHSCREEN
+#define PUZZLES_TOUCH
+#define STYLUS_BASED
+#else
+#define PUZZLES_UI_DRAWING      /* rockbox.c with touch/'s drawing */
+#endif
+#endif
+
 #undef STR
 
 int sprintf_wrapper(char *str, const char *fmt, ...);

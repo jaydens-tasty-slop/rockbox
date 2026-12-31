@@ -1,0 +1,3078 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Hungarian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: TUNES_MIDI_NAME
+  desc: the app MIDI Player: header while no song is open, and title of its menu
+  user: core
+  <source>
+    *: "MIDI Player"
+  </source>
+  <dest>
+    *: "MIDI lejátszó"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_MODULE_NAME
+  desc: the app Module Player: header while no song is open, and title of its menu. Modules are music files of trackers.
+  user: core
+  <source>
+    *: "Module Player"
+  </source>
+  <dest>
+    *: "Modullejátszó"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHOOSE_MIDI
+  desc: under TUNES_NO_SONG_YET. Files is the entry of Rockbox's main menu.
+  user: core
+  <source>
+    *: "Choose a .mid file in Files"
+  </source>
+  <dest>
+    *: "Válasszon egy .mid fájlt a Fájlokban"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHOOSE_MODULE
+  desc: under TUNES_NO_SONG_YET. Files is the entry of Rockbox's main menu.
+  user: core
+  <source>
+    *: "Choose a .mod, .xm, .s3m or .it file in Files"
+  </source>
+  <dest>
+    *: "Válasszon .mod, .xm, .s3m vagy .it fájlt a Fájlokban"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NO_SONG_YET
+  desc: title in the middle of the screen: no song was opened
+  user: core
+  <source>
+    *: "No song yet"
+  </source>
+  <dest>
+    *: "Még nincs szám"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_OPENING
+  desc: title in the middle of the screen while a file is read; its name is below
+  user: core
+  <source>
+    *: "Opening"
+  </source>
+  <dest>
+    *: "Megnyitás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. Settings, Repeat and Shuffle are named. Right-to-left languages: it is Right that goes back. {1} is TUNES_HELP_SWIPE, or nothing.
+  user: core
+  <source>
+    *: "Select does what has the frame. Left and Right move along a row, Up and Down to another.|The bar shows the place in the song: go to it, then Left and Right move through the song.|Each coloured field is a channel. Select silences it. Hold Select to hear only that one; hold it again for all.|Hold Select elsewhere for this menu.|Left goes back once nothing is further left.|Songs of a folder play one after the other. Settings has repeat and shuffle."
+    touchscreen: "The buttons at the bottom are previous song, play or pause, and next song. Drag the bar above them to go to another place.|Each coloured field is a channel. Tap it to silence the channel. Hold it to hear only that one; hold it again for all. Drag the fields sideways if there are more of them.|The volume keys work as always.|{1}Songs of a folder play one after the other. Settings has repeat and shuffle."
+  </source>
+  <dest>
+    *: "A Select azt működteti, ami keretben van. A Bal és Jobb a sorban lép, a Fel és Le a sorok között.|A csík a számban elfoglalt helyet mutatja: lépjen rá, majd a Bal és Jobb mozog a számban.|Minden színes mező egy csatorna. A Select elnémítja. Tartsa nyomva a Select gombot, hogy csak azt hallja; újra nyomva tartva mind szól.|Máshol a Select nyomva tartása ezt a menüt nyitja.|A Bal visszalép, ha balra már nincs semmi.|A mappa számai egymás után szólnak. A Beállításokban van az Ismétlés és a Véletlenszerű."
+    touchscreen: "Alul az előző szám, a lejátszás vagy szünet és a következő szám gombja. A fölöttük lévő csíkot húzva máshová ugorhat.|Minden színes mező egy csatorna. Koppintson rá a némításához. Tartsa nyomva, hogy csak azt hallja; újra nyomva tartva mind szól. Ha több mező van, húzza őket oldalra.|A hangerőgombok a szokásos módon működnek.|{1}A mappa számai egymás után szólnak. A Beállításokban van az Ismétlés és a Véletlenszerű."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_HELP_SWIPE
+  desc: a paragraph of the help, on players with touch gestures; keep the | at its end
+  user: core
+  <source>
+    *: "Swipe up from the bottom edge to leave.|"
+  </source>
+  <dest>
+    *: "Kilépéshez húzzon fel az alsó szélről.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SONGS
+  desc: menu entry and header: the list of the songs in the folder
+  user: core
+  <source>
+    *: "Songs in this folder"
+  </source>
+  <dest>
+    *: "A mappa számai"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SONGS_SHORT
+  desc: TUNES_SONGS where that is too wide. Very short.
+  user: core
+  <source>
+    *: "Songs"
+  </source>
+  <dest>
+    *: "Számok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ABOUT_SONG
+  desc: menu entry and header: what the file says of itself
+  user: core
+  <source>
+    *: "About this song"
+  </source>
+  <dest>
+    *: "Erről a számról"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_STOP_MUSIC
+  desc: question, yes or no, before the app opens while music plays
+  user: core
+  <source>
+    *: "Stop the music to play this?"
+  </source>
+  <dest>
+    *: "Leállítja a zenét, és ezt játssza le?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NO_MEMORY
+  desc: message before the app closes again
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Nincs elég memória"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_VOLUME
+  desc: message when the volume keys are used: %d a number, %s its unit (dB)
+  user: core
+  <source>
+    *: "Volume %d %s"
+  </source>
+  <dest>
+    *: "Hangerő %d %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ON_OR_OFF
+  desc: key hint: Select silences the channel or lets it be heard. Very short.
+  user: core
+  <source>
+    *: "On or off"
+  </source>
+  <dest>
+    *: "Be vagy ki"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ONLY_THIS
+  desc: key hint: the Right key (Left in right-to-left languages) lets only this channel be heard. Very short.
+  user: core
+  <source>
+    *: "Only this"
+  </source>
+  <dest>
+    *: "Csak ez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ALL_ON
+  desc: button: all channels are heard again
+  user: core
+  <source>
+    *: "All on"
+  </source>
+  <dest>
+    *: "Mind be"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CELL_OFF
+  desc: in a field of the row of channels, as wide as 'G#4': the channel is silent. At most 3 letters.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "Ki"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CELL_ON
+  desc: the other word to TUNES_CELL_OFF: a channel or an option that is on. Very short.
+  user: core
+  <source>
+    *: "On"
+  </source>
+  <dest>
+    *: "Be"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_REPEAT
+  desc: a setting; its value is TUNES_REPEAT_SONG, TUNES_REPEAT_FOLDER or Off
+  user: core
+  <source>
+    *: "Repeat"
+  </source>
+  <dest>
+    *: "Ismétlés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_REPEAT_SONG
+  desc: value of TUNES_REPEAT, beside it. Short.
+  user: core
+  <source>
+    *: "One song"
+  </source>
+  <dest>
+    *: "Egy szám"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_REPEAT_FOLDER
+  desc: value of TUNES_REPEAT, beside it. Short.
+  user: core
+  <source>
+    *: "Folder"
+  </source>
+  <dest>
+    *: "Mappa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SHUFFLE
+  desc: a setting, on or off: the songs of the folder in random order. Short.
+  user: core
+  <source>
+    *: "Shuffle"
+  </source>
+  <dest>
+    *: "Véletlenszerű"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUNDS
+  desc: a setting of MIDI Player, where the sounds of the instruments come from; also the tab of the page that says it. Short.
+  user: core
+  <source>
+    *: "Sounds"
+  </source>
+  <dest>
+    *: "Hangminták"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CARD_FIRST
+  desc: value of TUNES_SOUNDS: those on the card, where there are any. Short.
+  user: core
+  <source>
+    *: "Card first"
+  </source>
+  <dest>
+    *: "Kártya előbb"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_BUILT_IN
+  desc: value of TUNES_SOUNDS: those the app makes itself. Short.
+  user: core
+  <source>
+    *: "Built in"
+  </source>
+  <dest>
+    *: "Beépített"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SMOOTH
+  desc: a setting of Module Player, on or off: interpolation, less hiss. Short.
+  user: core
+  <source>
+    *: "Smooth sound"
+  </source>
+  <dest>
+    *: "Simított hang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_STEREO_NARROW
+  desc: value of Stereo: how far left and right are apart. Short.
+  user: core
+  <source>
+    *: "Narrow"
+  </source>
+  <dest>
+    *: "Keskeny"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_STEREO_MEDIUM
+  desc: value of Stereo: how far left and right are apart. Short.
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "Közepes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_STEREO_WIDE
+  desc: value of Stereo: how far left and right are apart. Short.
+  user: core
+  <source>
+    *: "Wide"
+  </source>
+  <dest>
+    *: "Széles"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_STEREO_FULL
+  desc: value of Stereo: left and right fully apart. Short.
+  user: core
+  <source>
+    *: "Full"
+  </source>
+  <dest>
+    *: "Teljes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ECHO
+  desc: a setting of Module Player; its value is Off or one of the three after this
+  user: core
+  <source>
+    *: "Echo"
+  </source>
+  <dest>
+    *: "Visszhang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ECHO_LITTLE
+  desc: value of TUNES_ECHO. Short.
+  user: core
+  <source>
+    *: "A little"
+  </source>
+  <dest>
+    *: "Kevés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ECHO_MEDIUM
+  desc: value of TUNES_ECHO. Short.
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "Közepes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ECHO_LOT
+  desc: value of TUNES_ECHO. Short.
+  user: core
+  <source>
+    *: "A lot"
+  </source>
+  <dest>
+    *: "Erős"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SWAP
+  desc: a setting of Module Player, on or off
+  user: core
+  <source>
+    *: "Swap left/right"
+  </source>
+  <dest>
+    *: "Bal/jobb csere"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SURROUND
+  desc: a setting of Module Player, on or off: some songs ask for this effect. Short.
+  user: core
+  <source>
+    *: "Surround"
+  </source>
+  <dest>
+    *: "Térhatás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_FINE
+  desc: a setting of Module Player: a better mixer that takes more time. Short.
+  user: core
+  <source>
+    *: "Fine mixing"
+  </source>
+  <dest>
+    *: "Finom keverés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_FINE_CHANNELS
+  desc: value of TUNES_FINE: only for songs with four channels or fewer. Short.
+  user: core
+  <source>
+    *: "Up to 4 channels"
+  </source>
+  <dest>
+    *: "4 csatornáig"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_DRUMS
+  desc: the name of the drums' channel, also in a field as wide as 'Strings'. Very short.
+  user: core
+  <source>
+    *: "Drums"
+  </source>
+  <dest>
+    *: "Dob"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHANNEL
+  desc: name of a channel in the list of channels: %d is its number
+  user: core
+  <source>
+    *: "Channel %d"
+  </source>
+  <dest>
+    *: "%d. csatorna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PAGE_SONG
+  desc: tab, a quarter of the screen wide: title and counts. Very short.
+  user: core
+  <source>
+    *: "Song"
+  </source>
+  <dest>
+    *: "Szám"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PAGE_SAMPLES
+  desc: tab, a quarter of the screen wide: the names of the samples. Very short.
+  user: core
+  <source>
+    *: "Samples"
+  </source>
+  <dest>
+    *: "Minták"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PAGE_INSTRUMENTS
+  desc: tab, a quarter of the screen wide: the names of the instruments. Very short.
+  user: core
+  <source>
+    *: "Instr."
+  </source>
+  <dest>
+    *: "Hangsz."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PAGE_TEXT
+  desc: tab, a quarter of the screen wide: the author's message. Very short.
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Szöveg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PAGE_WORDS
+  desc: tab, a third of the screen wide: what is sung. Very short.
+  user: core
+  <source>
+    *: "Words"
+  </source>
+  <dest>
+    *: "Szavak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHANNELS_ONE
+  desc: line of a page of text, or a part of one: how many channels a song has; for one
+  user: core
+  <source>
+    *: "%d channel"
+  </source>
+  <dest>
+    *: "%d csatorna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHANNELS_OTHER
+  desc: line of a page of text, or a part of one: how many channels a song has; for other numbers
+  user: core
+  <source>
+    *: "%d channels"
+  </source>
+  <dest>
+    *: "%d csatorna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_POSITIONS_ONE
+  desc: line of a page of text, or a part of one: how many places the list of patterns has: a song is a list of positions, each playing a pattern; for one
+  user: core
+  <source>
+    *: "%d position"
+  </source>
+  <dest>
+    *: "%d pozíció"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_POSITIONS_OTHER
+  desc: line of a page of text, or a part of one: how many places the list of patterns has: a song is a list of positions, each playing a pattern; for other numbers
+  user: core
+  <source>
+    *: "%d positions"
+  </source>
+  <dest>
+    *: "%d pozíció"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PATTERNS_ONE
+  desc: line of a page of text, or a part of one: how many patterns, short pieces of notes, a song has; for one
+  user: core
+  <source>
+    *: "%d pattern"
+  </source>
+  <dest>
+    *: "~%d pattern"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PATTERNS_OTHER
+  desc: line of a page of text, or a part of one: how many patterns, short pieces of notes, a song has; for other numbers
+  user: core
+  <source>
+    *: "%d patterns"
+  </source>
+  <dest>
+    *: "%d pattern"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_POSITIONS_AND_PATTERNS
+  desc: line of a page of text: {1} is TUNES_POSITIONS with its number, {2} TUNES_PATTERNS
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_INSTRUMENTS_ONE
+  desc: line of a page of text, or a part of one: how many instruments a song has; for one
+  user: core
+  <source>
+    *: "%d instrument"
+  </source>
+  <dest>
+    *: "%d hangszer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_INSTRUMENTS_OTHER
+  desc: line of a page of text, or a part of one: how many instruments a song has; for other numbers
+  user: core
+  <source>
+    *: "%d instruments"
+  </source>
+  <dest>
+    *: "%d hangszer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SAMPLES_ONE
+  desc: line of a page of text, or a part of one: how many samples, recorded sounds, a song has; for one
+  user: core
+  <source>
+    *: "%d sample"
+  </source>
+  <dest>
+    *: "%d minta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SAMPLES_OTHER
+  desc: line of a page of text, or a part of one: how many samples, recorded sounds, a song has; for other numbers
+  user: core
+  <source>
+    *: "%d samples"
+  </source>
+  <dest>
+    *: "%d minta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOTES_ONE
+  desc: line of a page of text, or a part of one: how many notes a song has; for one
+  user: core
+  <source>
+    *: "%d note"
+  </source>
+  <dest>
+    *: "%d hang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOTES_OTHER
+  desc: line of a page of text, or a part of one: how many notes a song has; for other numbers
+  user: core
+  <source>
+    *: "%d notes"
+  </source>
+  <dest>
+    *: "%d hang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOTES_ON_CHANNELS
+  desc: line of a page of text: {1} is TUNES_NOTES with its number, {2} TUNES_CHANNELS
+  user: core
+  <source>
+    *: "{1} on {2}"
+  </source>
+  <dest>
+    *: "{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_FROM_CARD
+  desc: line of the page Sounds: {1} is an instrument or TUNES_DRUMS; its sound comes from the card
+  user: core
+  <source>
+    *: "{1}: from the card"
+  </source>
+  <dest>
+    *: "{1}: a kártyáról"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_MADE_HERE
+  desc: line of the page Sounds: {1} is an instrument; the app makes its sound, with the kind of sound {2} (Strings, Bass)
+  user: core
+  <source>
+    *: "{1}: built in ({2})"
+  </source>
+  <dest>
+    *: "{1}: beépített ({2})"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_DRUMS_BUILT_IN
+  desc: line of the page Sounds: the app makes the sounds of the drums
+  user: core
+  <source>
+    *: "Drums: built in"
+  </source>
+  <dest>
+    *: "Dob: beépített"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_DRUMS_BOTH
+  desc: line of the page Sounds: some of the drums come from the card, the others are built in
+  user: core
+  <source>
+    *: "Drums: both"
+  </source>
+  <dest>
+    *: "Dob: mindkettő"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PATCH_SET
+  desc: last lines of the page Sounds. Gravis patches are files with sounds of instruments. The folder's name stays.
+  user: core
+  <source>
+    *: "A set of Gravis patches in /.rockbox/patchset on the card is used if there is one."
+  </source>
+  <dest>
+    *: "Ha van Gravis patch-készlet a kártya /.rockbox/patchset mappájában, azt használja."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CANT_OPEN
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "The file can't be opened"
+  </source>
+  <dest>
+    *: "A fájl nem nyitható meg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CANT_READ
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "The file can't be read"
+  </source>
+  <dest>
+    *: "A fájl nem olvasható"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_TOO_LARGE
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "This song is too large for the player's memory"
+  </source>
+  <dest>
+    *: "Ez a szám túl nagy a lejátszó memóriájához"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOT_MIDI
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "This isn't a MIDI file, or it is damaged"
+  </source>
+  <dest>
+    *: "Ez nem MIDI-fájl, vagy sérült"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NO_NOTES
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "There are no notes in this file"
+  </source>
+  <dest>
+    *: "Ebben a fájlban nincsenek hangok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOT_MODULE
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "This file is damaged or of an unknown kind"
+  </source>
+  <dest>
+    *: "Ez a fájl sérült vagy ismeretlen fajtájú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_PIANO
+  desc: a kind of sound, in a field as wide as 'Strings'. At most 8 letters, as the others of these.
+  user: core
+  <source>
+    *: "Piano"
+  </source>
+  <dest>
+    *: "Zongora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_ELECTRIC_PIANO
+  desc: a kind of sound, very short: electric piano
+  user: core
+  <source>
+    *: "E. piano"
+  </source>
+  <dest>
+    *: "E-zong."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_HARPSICHORD
+  desc: a kind of sound, very short: harpsichord
+  user: core
+  <source>
+    *: "Harpsi."
+  </source>
+  <dest>
+    *: "Csembaló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_BELLS
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Bells"
+  </source>
+  <dest>
+    *: "Harang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_MALLETS
+  desc: a kind of sound, very short: vibraphone, marimba and the like
+  user: core
+  <source>
+    *: "Mallets"
+  </source>
+  <dest>
+    *: "Ütősök"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_ORGAN
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Organ"
+  </source>
+  <dest>
+    *: "Orgona"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_ACCORDION
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Accordion"
+  </source>
+  <dest>
+    *: "Harmonik"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_GUITAR
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Guitar"
+  </source>
+  <dest>
+    *: "Gitár"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_ELECTRIC_GUITAR
+  desc: a kind of sound, very short: electric guitar
+  user: core
+  <source>
+    *: "El. guitar"
+  </source>
+  <dest>
+    *: "El.gitár"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_BASS
+  desc: a kind of sound, very short: bass guitar or synthesizer bass
+  user: core
+  <source>
+    *: "Bass"
+  </source>
+  <dest>
+    *: "Basszus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_STRINGS
+  desc: a kind of sound, very short: bowed strings
+  user: core
+  <source>
+    *: "Strings"
+  </source>
+  <dest>
+    *: "Vonósok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_PLUCKED
+  desc: a kind of sound, very short: plucked strings, harp
+  user: core
+  <source>
+    *: "Plucked"
+  </source>
+  <dest>
+    *: "Pengetős"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_CHOIR
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Choir"
+  </source>
+  <dest>
+    *: "Kórus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_BRASS
+  desc: a kind of sound, very short: trumpets, trombones
+  user: core
+  <source>
+    *: "Brass"
+  </source>
+  <dest>
+    *: "Rezek"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_REEDS
+  desc: a kind of sound, very short: saxophones, oboe, clarinet
+  user: core
+  <source>
+    *: "Reeds"
+  </source>
+  <dest>
+    *: "Nádsípos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_FLUTE
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Flute"
+  </source>
+  <dest>
+    *: "Fuvola"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_LEAD
+  desc: a kind of sound, very short: a synthesizer that plays the melody
+  user: core
+  <source>
+    *: "Lead"
+  </source>
+  <dest>
+    *: "Szóló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_PAD
+  desc: a kind of sound, very short: a soft synthesizer in the background
+  user: core
+  <source>
+    *: "Pad"
+  </source>
+  <dest>
+    *: "Szőnyeg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_001
+  desc: instrument 1 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Grand piano"
+  </source>
+  <dest>
+    *: "Hangversenyzongora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_002
+  desc: instrument 2 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bright piano"
+  </source>
+  <dest>
+    *: "Fényes zongora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_003
+  desc: instrument 3 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Electric grand"
+  </source>
+  <dest>
+    *: "Elektromos zongora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_004
+  desc: instrument 4 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Honky-tonk piano"
+  </source>
+  <dest>
+    *: "Honky-tonk zongora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_005
+  desc: instrument 5 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Electric piano 1"
+  </source>
+  <dest>
+    *: "Elektromos zongora 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_006
+  desc: instrument 6 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Electric piano 2"
+  </source>
+  <dest>
+    *: "Elektromos zongora 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_007
+  desc: instrument 7 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Harpsichord"
+  </source>
+  <dest>
+    *: "Csembaló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_008
+  desc: instrument 8 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Clavinet"
+  </source>
+  <dest>
+    *: "Klavinét"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_009
+  desc: instrument 9 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Celesta"
+  </source>
+  <dest>
+    *: "Cseleszta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_010
+  desc: instrument 10 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Glockenspiel"
+  </source>
+  <dest>
+    *: "Harangjáték"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_011
+  desc: instrument 11 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Music box"
+  </source>
+  <dest>
+    *: "Zenélő doboz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_012
+  desc: instrument 12 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Vibraphone"
+  </source>
+  <dest>
+    *: "Vibrafon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_013
+  desc: instrument 13 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Marimba"
+  </source>
+  <dest>
+    *: "~Marimba"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_014
+  desc: instrument 14 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Xylophone"
+  </source>
+  <dest>
+    *: "Xilofon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_015
+  desc: instrument 15 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tubular bells"
+  </source>
+  <dest>
+    *: "Csőharang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_016
+  desc: instrument 16 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Dulcimer"
+  </source>
+  <dest>
+    *: "Cimbalom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_017
+  desc: instrument 17 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Drawbar organ"
+  </source>
+  <dest>
+    *: "Drawbar orgona"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_018
+  desc: instrument 18 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Percussive organ"
+  </source>
+  <dest>
+    *: "Ütős orgona"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_019
+  desc: instrument 19 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Rock organ"
+  </source>
+  <dest>
+    *: "Rockorgona"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_020
+  desc: instrument 20 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Church organ"
+  </source>
+  <dest>
+    *: "Templomi orgona"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_021
+  desc: instrument 21 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Reed organ"
+  </source>
+  <dest>
+    *: "Harmónium"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_022
+  desc: instrument 22 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Accordion"
+  </source>
+  <dest>
+    *: "Harmonika"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_023
+  desc: instrument 23 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Harmonica"
+  </source>
+  <dest>
+    *: "Szájharmonika"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_024
+  desc: instrument 24 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tango accordion"
+  </source>
+  <dest>
+    *: "Tangóharmonika"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_025
+  desc: instrument 25 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Nylon guitar"
+  </source>
+  <dest>
+    *: "Nejlonhúros gitár"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_026
+  desc: instrument 26 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Steel guitar"
+  </source>
+  <dest>
+    *: "Acélhúros gitár"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_027
+  desc: instrument 27 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Jazz guitar"
+  </source>
+  <dest>
+    *: "Dzsesszgitár"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_028
+  desc: instrument 28 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Clean guitar"
+  </source>
+  <dest>
+    *: "Tiszta gitár"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_029
+  desc: instrument 29 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Muted guitar"
+  </source>
+  <dest>
+    *: "Tompított gitár"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_030
+  desc: instrument 30 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Overdriven guitar"
+  </source>
+  <dest>
+    *: "Overdrive gitár"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_031
+  desc: instrument 31 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Distorted guitar"
+  </source>
+  <dest>
+    *: "Torzított gitár"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_032
+  desc: instrument 32 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Harmonics"
+  </source>
+  <dest>
+    *: "Gitárüveghang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_033
+  desc: instrument 33 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Acoustic bass"
+  </source>
+  <dest>
+    *: "Akusztikus basszus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_034
+  desc: instrument 34 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Fingered bass"
+  </source>
+  <dest>
+    *: "Ujjal pengetett b."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_035
+  desc: instrument 35 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Picked bass"
+  </source>
+  <dest>
+    *: "Pengetős basszus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_036
+  desc: instrument 36 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Fretless bass"
+  </source>
+  <dest>
+    *: "Bund nélküli basszus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_037
+  desc: instrument 37 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Slap bass 1"
+  </source>
+  <dest>
+    *: "Slap basszus 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_038
+  desc: instrument 38 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Slap bass 2"
+  </source>
+  <dest>
+    *: "Slap basszus 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_039
+  desc: instrument 39 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth bass 1"
+  </source>
+  <dest>
+    *: "Szintibasszus 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_040
+  desc: instrument 40 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth bass 2"
+  </source>
+  <dest>
+    *: "Szintibasszus 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_041
+  desc: instrument 41 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Violin"
+  </source>
+  <dest>
+    *: "Hegedű"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_042
+  desc: instrument 42 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Viola"
+  </source>
+  <dest>
+    *: "Brácsa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_043
+  desc: instrument 43 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Cello"
+  </source>
+  <dest>
+    *: "Cselló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_044
+  desc: instrument 44 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Contrabass"
+  </source>
+  <dest>
+    *: "Nagybőgő"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_045
+  desc: instrument 45 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tremolo strings"
+  </source>
+  <dest>
+    *: "Tremoló vonósok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_046
+  desc: instrument 46 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Pizzicato strings"
+  </source>
+  <dest>
+    *: "Pizzicato vonósok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_047
+  desc: instrument 47 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Harp"
+  </source>
+  <dest>
+    *: "Hárfa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_048
+  desc: instrument 48 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Timpani"
+  </source>
+  <dest>
+    *: "Üstdob"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_049
+  desc: instrument 49 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Strings 1"
+  </source>
+  <dest>
+    *: "Vonósok 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_050
+  desc: instrument 50 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Strings 2"
+  </source>
+  <dest>
+    *: "Vonósok 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_051
+  desc: instrument 51 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth strings 1"
+  </source>
+  <dest>
+    *: "Szintivonósok 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_052
+  desc: instrument 52 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth strings 2"
+  </source>
+  <dest>
+    *: "Szintivonósok 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_053
+  desc: instrument 53 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Choir aahs"
+  </source>
+  <dest>
+    *: "Kórus áá"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_054
+  desc: instrument 54 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Voice oohs"
+  </source>
+  <dest>
+    *: "Ének úú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_055
+  desc: instrument 55 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth voice"
+  </source>
+  <dest>
+    *: "Szintiének"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_056
+  desc: instrument 56 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Orchestra hit"
+  </source>
+  <dest>
+    *: "Zenekari ütés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_057
+  desc: instrument 57 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Trumpet"
+  </source>
+  <dest>
+    *: "Trombita"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_058
+  desc: instrument 58 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Trombone"
+  </source>
+  <dest>
+    *: "Harsona"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_059
+  desc: instrument 59 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tuba"
+  </source>
+  <dest>
+    *: "~Tuba"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_060
+  desc: instrument 60 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Muted trumpet"
+  </source>
+  <dest>
+    *: "Szordínós trombita"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_061
+  desc: instrument 61 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "French horn"
+  </source>
+  <dest>
+    *: "Vadászkürt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_062
+  desc: instrument 62 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Brass section"
+  </source>
+  <dest>
+    *: "Rézfúvósok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_063
+  desc: instrument 63 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth brass 1"
+  </source>
+  <dest>
+    *: "Szintirezek 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_064
+  desc: instrument 64 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth brass 2"
+  </source>
+  <dest>
+    *: "Szintirezek 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_065
+  desc: instrument 65 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Soprano sax"
+  </source>
+  <dest>
+    *: "Szopránszaxofon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_066
+  desc: instrument 66 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Alto sax"
+  </source>
+  <dest>
+    *: "Altszaxofon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_067
+  desc: instrument 67 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tenor sax"
+  </source>
+  <dest>
+    *: "Tenorszaxofon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_068
+  desc: instrument 68 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Baritone sax"
+  </source>
+  <dest>
+    *: "Baritonszaxofon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_069
+  desc: instrument 69 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Oboe"
+  </source>
+  <dest>
+    *: "Oboa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_070
+  desc: instrument 70 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "English horn"
+  </source>
+  <dest>
+    *: "Angolkürt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_071
+  desc: instrument 71 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bassoon"
+  </source>
+  <dest>
+    *: "Fagott"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_072
+  desc: instrument 72 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Clarinet"
+  </source>
+  <dest>
+    *: "Klarinét"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_073
+  desc: instrument 73 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Piccolo"
+  </source>
+  <dest>
+    *: "Pikoló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_074
+  desc: instrument 74 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Flute"
+  </source>
+  <dest>
+    *: "Fuvola"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_075
+  desc: instrument 75 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Recorder"
+  </source>
+  <dest>
+    *: "Blockflöte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_076
+  desc: instrument 76 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Pan flute"
+  </source>
+  <dest>
+    *: "Pánsíp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_077
+  desc: instrument 77 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Blown bottle"
+  </source>
+  <dest>
+    *: "Üvegfúvás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_078
+  desc: instrument 78 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Shakuhachi"
+  </source>
+  <dest>
+    *: "Sakuhacsi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_079
+  desc: instrument 79 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Whistle"
+  </source>
+  <dest>
+    *: "Fütty"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_080
+  desc: instrument 80 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Ocarina"
+  </source>
+  <dest>
+    *: "Okarina"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_081
+  desc: instrument 81 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Square lead"
+  </source>
+  <dest>
+    *: "Négyszög szóló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_082
+  desc: instrument 82 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Sawtooth lead"
+  </source>
+  <dest>
+    *: "Fűrészfog szóló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_083
+  desc: instrument 83 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Calliope lead"
+  </source>
+  <dest>
+    *: "Kalliope szóló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_084
+  desc: instrument 84 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Chiff lead"
+  </source>
+  <dest>
+    *: "Chiff szóló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_085
+  desc: instrument 85 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Charang lead"
+  </source>
+  <dest>
+    *: "Charang szóló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_086
+  desc: instrument 86 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Voice lead"
+  </source>
+  <dest>
+    *: "Énekszóló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_087
+  desc: instrument 87 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Fifths lead"
+  </source>
+  <dest>
+    *: "Kvint szóló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_088
+  desc: instrument 88 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bass and lead"
+  </source>
+  <dest>
+    *: "Basszus és szóló"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_089
+  desc: instrument 89 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "New age pad"
+  </source>
+  <dest>
+    *: "New age szőnyeg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_090
+  desc: instrument 90 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Warm pad"
+  </source>
+  <dest>
+    *: "Meleg szőnyeg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_091
+  desc: instrument 91 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Polysynth pad"
+  </source>
+  <dest>
+    *: "Poliszinti szőnyeg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_092
+  desc: instrument 92 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Choir pad"
+  </source>
+  <dest>
+    *: "Kórusszőnyeg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_093
+  desc: instrument 93 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bowed pad"
+  </source>
+  <dest>
+    *: "Vonós szőnyeg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_094
+  desc: instrument 94 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Metallic pad"
+  </source>
+  <dest>
+    *: "Fémes szőnyeg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_095
+  desc: instrument 95 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Halo pad"
+  </source>
+  <dest>
+    *: "Glória szőnyeg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_096
+  desc: instrument 96 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Sweep pad"
+  </source>
+  <dest>
+    *: "Söprő szőnyeg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_097
+  desc: instrument 97 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Rain"
+  </source>
+  <dest>
+    *: "Eső"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_098
+  desc: instrument 98 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Soundtrack"
+  </source>
+  <dest>
+    *: "Filmzene"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_099
+  desc: instrument 99 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Crystal"
+  </source>
+  <dest>
+    *: "Kristály"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_100
+  desc: instrument 100 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Atmosphere"
+  </source>
+  <dest>
+    *: "Atmoszféra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_101
+  desc: instrument 101 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Brightness"
+  </source>
+  <dest>
+    *: "Fényesség"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_102
+  desc: instrument 102 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Goblins"
+  </source>
+  <dest>
+    *: "Koboldok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_103
+  desc: instrument 103 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Echoes"
+  </source>
+  <dest>
+    *: "Visszhangok"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_104
+  desc: instrument 104 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Science fiction"
+  </source>
+  <dest>
+    *: "Sci-fi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_105
+  desc: instrument 105 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Sitar"
+  </source>
+  <dest>
+    *: "Szitár"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_106
+  desc: instrument 106 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Banjo"
+  </source>
+  <dest>
+    *: "Bendzsó"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_107
+  desc: instrument 107 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Shamisen"
+  </source>
+  <dest>
+    *: "Samiszen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_108
+  desc: instrument 108 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Koto"
+  </source>
+  <dest>
+    *: "~Koto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_109
+  desc: instrument 109 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Kalimba"
+  </source>
+  <dest>
+    *: "~Kalimba"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_110
+  desc: instrument 110 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bagpipe"
+  </source>
+  <dest>
+    *: "Duda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_111
+  desc: instrument 111 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Fiddle"
+  </source>
+  <dest>
+    *: "Népi hegedű"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_112
+  desc: instrument 112 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Shanai"
+  </source>
+  <dest>
+    *: "Sahnai"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_113
+  desc: instrument 113 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tinkle bell"
+  </source>
+  <dest>
+    *: "Csengő"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_114
+  desc: instrument 114 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Agogo"
+  </source>
+  <dest>
+    *: "Agogó"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_115
+  desc: instrument 115 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Steel drums"
+  </source>
+  <dest>
+    *: "Acéldob"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_116
+  desc: instrument 116 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Woodblock"
+  </source>
+  <dest>
+    *: "Fadob"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_117
+  desc: instrument 117 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Taiko drum"
+  </source>
+  <dest>
+    *: "Taiko dob"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_118
+  desc: instrument 118 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Melodic tom"
+  </source>
+  <dest>
+    *: "Dallamos tom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_119
+  desc: instrument 119 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth drum"
+  </source>
+  <dest>
+    *: "Szintidob"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_120
+  desc: instrument 120 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Reverse cymbal"
+  </source>
+  <dest>
+    *: "Fordított cintányér"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_121
+  desc: instrument 121 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Fret noise"
+  </source>
+  <dest>
+    *: "Bundzaj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_122
+  desc: instrument 122 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Breath noise"
+  </source>
+  <dest>
+    *: "Lélegzetzaj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_123
+  desc: instrument 123 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Seashore"
+  </source>
+  <dest>
+    *: "Tengerpart"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_124
+  desc: instrument 124 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bird"
+  </source>
+  <dest>
+    *: "Madár"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_125
+  desc: instrument 125 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Telephone"
+  </source>
+  <dest>
+    *: "Telefon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_126
+  desc: instrument 126 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Helicopter"
+  </source>
+  <dest>
+    *: "Helikopter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_127
+  desc: instrument 127 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Applause"
+  </source>
+  <dest>
+    *: "Taps"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_128
+  desc: instrument 128 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Gunshot"
+  </source>
+  <dest>
+    *: "Lövés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_MIDI_ABOUT
+  desc: about text of MIDI Player; | starts a new paragraph. Names and licence stay.
+  user: midi
+  <source>
+    *: "Plays MIDI files: notes, and which instrument is to play them. The sounds themselves are made by the player, or come from a set of Gravis patches on the card.|The synthesizer is by Stepan Moskovchenko and others. The built-in sounds are calculated; nothing in them is a recording.|All of it is part of Rockbox, under the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "MIDI-fájlokat játszik le: hangokat, és hogy melyik hangszer szólaltassa meg őket. Magukat a hangszíneket a lejátszó állítja elő, vagy a kártyán lévő Gravis patch-készletből jönnek.|A szintetizátort Stepan Moskovchenko és mások készítették. A beépített hangok számítottak; egyik sem felvétel.|Mindez a Rockbox része, a GNU General Public License 2. vagy újabb változata alatt."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_MODULE_ABOUT
+  desc: about text of Module Player; | starts a new paragraph. Names and licences stay.
+  user: mikmod
+  <source>
+    *: "Plays the music of trackers: patterns of notes and the samples they are played with.|The sound is made by libmikmod, by Jean-Paul Mikkers, Jake Stine, Miodrag Vallat, Shlomi Fish and others, under the GNU Lesser General Public License.|Everything else is part of Rockbox, under the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Trackerek zenéjét játssza le: hangmintázatokat és a hozzájuk tartozó mintákat.|A hangot a libmikmod állítja elő (Jean-Paul Mikkers, Jake Stine, Miodrag Vallat, Shlomi Fish és mások), a GNU Lesser General Public License alatt.|Minden más a Rockbox része, a GNU General Public License 2. vagy újabb változata alatt."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -567,15 +567,17 @@ bool bots = 0;                                    // reset collision detectie (b
  bitje = manY % 8;                                // bepaal bit positie Y in RAM adres
  for (byte a=0; a<2; a++){                        // loep 2x
   for (byte b=0; b<16; b++){                      // loep loop alle pixels plaatje man af
+   if (adres+b >= 1024) {break;}                  // onder het scherm is geen video geheugen
+   bool lager = adres+b+128 < 1024;               // is er nog een regel lager
    video1 = Arduboy2Base::sBuffer[adres+b];       // Haal video data vanaf RAM adres
-   video2 = Arduboy2Base::sBuffer[adres+b+128];   // Haal video data RAM adres 1 regel lager
+   video2 = lager ? Arduboy2Base::sBuffer[adres+b+128] : 0; // Haal video data RAM adres 1 regel lager
    video3 = pgm_read_byte (& man[nr*32+a*16+b]);  // Lees bit patroon man uit flash geheugen
    video4 = video3<<bitje;                        // verplaats patroon zodat het in RAM past
    video5 = video3>>(8-bitje);                    // verplaats patroon zodat het in RAM past
    if ((video1 & video4) > 0) {bots = 1;}         // bots als patroon en RAM op zelfde plaats
    if ((video2 & video5) > 0) {bots = 1;}         // bots als patroon en RAM op zelfde plaats
    Arduboy2Base::sBuffer[adres+b] = video1 | video4;      // sla patroon op in video RAM
-   Arduboy2Base::sBuffer[adres+b+128] = video2 | video5;  // sla patroon op in video RAM
+   if (lager) {Arduboy2Base::sBuffer[adres+b+128] = video2 | video5;} // sla patroon op in video RAM
   }
   adres=adres+128;                                // Ga naar volgende regel en herhaal alles
  }

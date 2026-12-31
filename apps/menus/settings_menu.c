@@ -132,9 +132,63 @@ int mask = global_settings.bt_selective_softlock_actions_mask;
 /*    TAGCACHE MENU                */
 #ifdef HAVE_TAGCACHE
 
+#ifdef HAVE_COVERS_QUESTION
+/* an album in Covers, about: its own picture and the theme's cover */
+#if CONFIG_CPU == LARK
+#define COVER_SECONDS  1
+#else
+#define COVER_SECONDS  3
+#endif
+
+int database_build(bool rebuild)
+{
+    int before = tagcache_album_count();
+    tagcache_build_now(rebuild);
+    int albums = tagcache_album_count(), added = albums - before;
+    int missing = 0;
+
+    /* a database built anew may be of albums whose covers are there already */
+    if (added > 0)
+        missing = albumart_cache_missing(albums, before > 0 ? added : 0);
+
+    if (missing <= 0 || !file_exists(COVERS_PLUGIN))
+        return 0;
+
+    char time[64];
+    snprintf(time, sizeof(time), str(LANG_ABOUT_MINUTES),
+             (missing * COVER_SECONDS + 59) / 60);
+    const char *lines[] = {ID2P(LANG_MAKE_ALL_COVERS), time};
+    const struct text_message message = {lines, 2};
+
+    if (gui_syncyesno_run(&message, NULL, NULL) != YESNO_YES)
+        return 0;
+    switch (plugin_load(COVERS_PLUGIN, "all"))
+    {
+        case PLUGIN_GOTO_WPS:
+            return GO_TO_WPS;
+        case PLUGIN_GOTO_ROOT:
+        case PLUGIN_USB_CONNECTED:
+            return GO_TO_ROOT;
+        default:
+            return 0;
+    }
+}
+
+static int tagcache_rebuild_with_splash(void)
+{
+    return database_build(true);
+}
+
+static int tagcache_update_with_splash(void)
+{
+    return database_build(false);
+}
+
+#define DATABASE_FLAGS  MENU_FUNC_CHECK_RETVAL
+#else
 static void tagcache_rebuild_with_splash(void)
 {
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
     tagcache_build_now(true);
 #else
     tagcache_rebuild();
@@ -144,13 +198,16 @@ static void tagcache_rebuild_with_splash(void)
 
 static void tagcache_update_with_splash(void)
 {
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
     tagcache_build_now(false);
 #else
     tagcache_update();
     splash(HZ*2, ID2P(LANG_TAGCACHE_FORCE_UPDATE_SPLASH));
 #endif
 }
+
+#define DATABASE_FLAGS  0
+#endif /* HAVE_COVERS_QUESTION */
 
 static int dirs_to_scan(void)
 {
@@ -167,7 +224,11 @@ static int dirs_to_scan(void)
         static const struct text_message message = {lines, 2};
 
         if (gui_syncyesno_run(&message, NULL, NULL) == YESNO_YES)
+#ifdef HAVE_COVERS_QUESTION
+            return tagcache_rebuild_with_splash();
+#else
             tagcache_rebuild_with_splash();
+#endif
     }
     return 0;
 }
@@ -176,9 +237,9 @@ static int dirs_to_scan(void)
 MENUITEM_SETTING(tagcache_ram, &global_settings.tagcache_ram, NULL);
 #endif
 MENUITEM_SETTING(tagcache_autoupdate, &global_settings.tagcache_autoupdate, NULL);
-MENUITEM_FUNCTION(tc_init, 0, ID2P(LANG_TAGCACHE_FORCE_UPDATE),
+MENUITEM_FUNCTION(tc_init, DATABASE_FLAGS, ID2P(LANG_TAGCACHE_FORCE_UPDATE),
                   (int(*)(void))tagcache_rebuild_with_splash, NULL, Icon_NOICON);
-MENUITEM_FUNCTION(tc_update, 0, ID2P(LANG_TAGCACHE_UPDATE),
+MENUITEM_FUNCTION(tc_update, DATABASE_FLAGS, ID2P(LANG_TAGCACHE_UPDATE),
                   (int(*)(void))tagcache_update_with_splash, NULL, Icon_NOICON);
 MENUITEM_SETTING(runtimedb, &global_settings.runtimedb, NULL);
 #ifndef TAGCACHE_LOWMEM
@@ -190,7 +251,7 @@ MENUITEM_FUNCTION(tc_import, 0, ID2P(LANG_TAGCACHE_IMPORT),
                   tagtree_import,
                   NULL, Icon_NOICON);
 #endif
-MENUITEM_FUNCTION(tc_paths, 0, ID2P(LANG_SELECT_DATABASE_DIRS),
+MENUITEM_FUNCTION(tc_paths, DATABASE_FLAGS, ID2P(LANG_SELECT_DATABASE_DIRS),
                   dirs_to_scan, NULL, Icon_NOICON);
 
 MAKE_MENU(tagcache_menu, ID2P(LANG_TAGCACHE), 0, Icon_NOICON,
@@ -407,6 +468,10 @@ MENUITEM_SETTING(usb_audio, &global_settings.usb_audio, NULL);
 MENUITEM_SETTING(usb_skip_first_drive, &global_settings.usb_skip_first_drive, NULL);
 #endif
 
+#ifdef HAVE_MODERN_KEYBOARD
+MENUITEM_SETTING(keyboard_layout, &global_settings.keyboard_layout, NULL);
+#endif
+
 #ifdef HAVE_MORSE_INPUT
 MENUITEM_SETTING(morse_input, &global_settings.morse_input, NULL);
 #endif
@@ -480,6 +545,9 @@ MAKE_MENU(system_menu, ID2P(LANG_SYSTEM),
 #endif
 #ifdef HAVE_QUICKSCREEN
             &shortcuts_replaces_quickscreen,
+#endif
+#ifdef HAVE_MODERN_KEYBOARD
+            &keyboard_layout,
 #endif
 #ifdef HAVE_MORSE_INPUT
             &morse_input,

@@ -25,10 +25,9 @@
 
 #define MAX_RADIUS 32
 
-/* One corner's coverage as the LCD's 4-bit alpha (two pixels a byte, even
- * column in the low nibble, 0 = opaque), 4x4 samples a pixel. (fx, fy)
- * flips the quarter: 0,0 is the top left corner. */
-static void corner_mask(unsigned char *mask, int r, int fx, int fy)
+/* The top left corner's coverage as the LCD's 4-bit alpha (two pixels a
+ * byte, even column in the low nibble, 0 = opaque), 4x4 samples a pixel */
+static void corner_mask(unsigned char *mask, int r)
 {
     int stride = (r + 1) / 2;
     memset(mask, 0, stride * r);
@@ -62,10 +61,36 @@ static void corner_mask(unsigned char *mask, int r, int fx, int fy)
                 }
             }
             int a = 15 - (inside * 15 + 8) / 16;     /* negated alpha */
-            int mx = fx ? r - 1 - px : px;
-            int my = fy ? r - 1 - py : py;
-            unsigned char *b = &mask[my * stride + mx / 2];
-            *b |= (mx & 1) ? (a << 4) : a;
+            mask[py * stride + px / 2] |= (px & 1) ? (a << 4) : a;
+        }
+    }
+}
+
+static void mirror_columns(unsigned char *mask, int r)
+{
+    for (int y = 0; y < r; y++, mask += (r + 1) / 2)
+    {
+        for (int l = 0, m = r - 1; l < m; l++, m--)
+        {
+            const int ls = (l & 1) * 4, ms = (m & 1) * 4;
+            const int diff = ((mask[l / 2] >> ls) ^ (mask[m / 2] >> ms)) & 0xf;
+            mask[l / 2] ^= diff << ls;
+            mask[m / 2] ^= diff << ms;
+        }
+    }
+}
+
+static void mirror_rows(unsigned char *mask, int r)
+{
+    const int stride = (r + 1) / 2;
+    unsigned char *top = mask, *bottom = mask + (r - 1) * stride;
+    for (; top < bottom; top += stride, bottom -= stride)
+    {
+        for (int i = 0; i < stride; i++)
+        {
+            unsigned char b = top[i];
+            top[i] = bottom[i];
+            bottom[i] = b;
         }
     }
 }
@@ -79,6 +104,7 @@ void fill_rounded_rect(struct viewport *vp, int x, int y, int w, int h,
                        int r, unsigned colour, bool over_bg)
 {
     static unsigned char mask[((MAX_RADIUS + 1) / 2) * MAX_RADIUS];
+    static int mask_r;                  /* the radius it holds */
     unsigned fg = vp->fg_pattern;
     int mode = vp->drawmode;
 
@@ -91,9 +117,18 @@ void fill_rounded_rect(struct viewport *vp, int x, int y, int w, int h,
     if (r > 0)
     {
         int stride = ((r + 1) / 2) * 2;     /* in pixels */
+        /* The shape is worked out once a radius, each next corner is its
+         * mirror image: top left, top right, bottom right, bottom left */
+        if (mask_r != r)
+            corner_mask(mask, r);
+        mask_r = r;
         for (int c = 0; c < 4; c++)
         {
-            int fx = c & 1, fy = c >> 1;
+            int fx = c == 1 || c == 2, fy = c >= 2;
+            if (c == 2)
+                mirror_rows(mask, r);
+            else if (c)
+                mirror_columns(mask, r);
             if (over_bg)
             {
                 /* what's behind the corner: the backdrop where there is
@@ -102,10 +137,10 @@ void fill_rounded_rect(struct viewport *vp, int x, int y, int w, int h,
                 lcd_fillrect(fx ? x + w - r : x, fy ? y + h - r : y, r, r);
                 vp->drawmode = DRMODE_FG;
             }
-            corner_mask(mask, r, fx, fy);
             lcd_alpha_bitmap_part(mask, 0, 0, stride,
                                   fx ? x + w - r : x, fy ? y + h - r : y, r, r);
         }
+        mirror_rows(mask, r);           /* top left again */
     }
     vp->fg_pattern = fg;
     vp->drawmode = mode;

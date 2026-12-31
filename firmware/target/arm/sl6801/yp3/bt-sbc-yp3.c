@@ -36,8 +36,8 @@
 #ifdef HAVE_BLUETOOTH_SBC_ENCODER
 /* ---- boot ROM SBC codec (ROM functions are Thumb: call with bit 0 set) - */
 /* void *open(const struct rom_sbc_params *p): context, or NULL when an
- * allocation failed (ROM 0x1dbfc). */
-#define ROM_SBC_OPEN            0x0001dbfc
+ * allocation failed (ROM 0x1dbfc; the SL6806's: Y4-F-0167). */
+#define ROM_SBC_OPEN            BT_ROM_HOST(0x0001dbfc, 0x5b0b0)
 /* int encode(void *ctx, const int16_t *pcm[channels], int *samples,
  *            uint8_t **frame, int *frame_bytes) (ROM 0x1e358): pcm is
  * planar, one pointer per channel, advanced past the samples taken;
@@ -46,7 +46,7 @@
  * and *frame_bytes is its length (0 while a frame is still incomplete).
  * Returns 0, or -1 when frame packing failed (ROM 0x1daea refuses a
  * bitpool above the mode's limit). */
-#define ROM_SBC_ENCODE          0x0001e358
+#define ROM_SBC_ENCODE          BT_ROM_HOST(0x0001e358, 0x5b80c)
 /* What open allocates (ROM 0x1dc00, 0x1dc34, 0x1dc8e): the context (fixed
  * 0x490 bytes; it holds 16 blocks x 2 channels x 8 subbands of int32
  * subband samples from +0x90), the frame buffer (frame length) and the
@@ -62,8 +62,8 @@
  * (via 0x1dbda) when its second or third allocation fails. The other slots
  * (0x8009a8 raw alloc, 0x8009b0/b4 largest block, 0x8009c8 free space) are
  * not used by the codec. */
-#define ROM_MALLOC_HOOK         0x008009ac
-#define ROM_FREE_HOOK           0x008009b8
+#define ROM_MALLOC_HOOK         BT_HOOK(0x008009ac)
+#define ROM_FREE_HOOK           BT_HOOK(0x008009b8)
 /* ROM malloc rounds every request up to a word (ROM 0x11020). */
 #define ROM_ALLOC_ALIGN         4u
 /* The ROM's bitpool limit per subband (ROM 0x1db30): mono and dual channel

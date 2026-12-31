@@ -1,0 +1,1570 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Croatian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: NOTES_NAME
+  desc: the app: title of its first screen and of its menu. Short.
+  user: core
+  <source>
+    *: "Notes"
+  </source>
+  <dest>
+    *: "Bilješke"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTE
+  desc: title of the menu of the open note. Short.
+  user: core
+  <source>
+    *: "Note"
+  </source>
+  <dest>
+    *: "Bilješka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HELP
+  desc: help; | starts a new paragraph. "Notes" after "folder" is the folder's name; "- [ ]", "- [x]", "# Shop" and ".shopper" are file formats and stay.
+  user: core
+  <source>
+    *: "Select ticks an item or changes a text. Right has more: change, move, delete.|Hold Select for the menu. It can take back the last change.|The keyboard comes again for the next item until you leave it empty.|Notes are text files in the folder Notes. On a computer, write an item as '- [ ] milk', a ticked one as '- [x] milk' and a heading as '# Shop'.|Shopping lists (.shopper) open here too: what isn't to buy is ticked.|All is saved as you go."
+    touchscreen: "Tap an item to tick it. Hold it, or tap the lines at its right, to change it. Drag it by those lines to move it.|Tap a text to change it.|The arrow at the top right takes back the last change.|The keyboard comes again for the next item until you leave it empty.|Notes are text files in the folder Notes. On a computer, write an item as '- [ ] milk', a ticked one as '- [x] milk' and a heading as '# Shop'.|Shopping lists (.shopper) open here too: what isn't to buy is ticked.|All is saved as you go."
+  </source>
+  <dest>
+    *: "Select označava stavku ili mijenja tekst. Right nudi više: izmjenu, pomicanje, brisanje.|Držite Select za izbornik. Njime se može poništiti zadnja promjena.|Tipkovnica se ponovo otvara za sljedeću stavku dok je ne ostavite praznom.|Bilješke su tekstne datoteke u mapi Notes. Na računalu stavku pišite kao „- [ ] mlijeko“, označenu kao „- [x] mlijeko“, a naslov kao „# Trgovina“.|Ovdje se otvaraju i popisi za kupnju (.shopper): ono što ne treba kupiti je označeno.|Sve se sprema usput."
+    touchscreen: "Dodirnite stavku da je označite. Držite je ili dodirnite crtice s desne strane da je izmijenite. Povucite te crtice da je pomaknete.|Dodirnite tekst da ga izmijenite.|Strelica gore desno poništava zadnju promjenu.|Tipkovnica se ponovo otvara za sljedeću stavku dok je ne ostavite praznom.|Bilješke su tekstne datoteke u mapi Notes. Na računalu stavku pišite kao „- [ ] mlijeko“, označenu kao „- [x] mlijeko“, a naslov kao „# Trgovina“.|Ovdje se otvaraju i popisi za kupnju (.shopper): ono što ne treba kupiti je označeno.|Sve se sprema usput."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NEW_NOTE
+  desc: menu entry, title of the choice, and the last row of the list. One line.
+  user: core
+  <source>
+    *: "New note"
+  </source>
+  <dest>
+    *: "Nova bilješka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETED_NOTES
+  desc: menu entry and title of the screen with deleted notes. Short.
+  user: core
+  <source>
+    *: "Deleted notes"
+  </source>
+  <dest>
+    *: "Obrisane bilješke"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CHECKLIST
+  desc: kind of a new note: items to tick. One line.
+  user: core
+  <source>
+    *: "Checklist"
+  </source>
+  <dest>
+    *: "Popis zadataka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TEXT
+  desc: kind of a new note: plain text. One line.
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Tekst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FIRST_TITLE
+  desc: shown briefly before the keyboard opens for a new note's title. One line.
+  user: core
+  <source>
+    *: "First its title"
+  </source>
+  <dest>
+    *: "Najprije naslov"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_NOTE_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete this note?"
+  </source>
+  <dest>
+    *: "Obrisati ovu bilješku?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_IN_DELETED
+  desc: short message after a note was deleted: it is in the folder of deleted notes. One line.
+  user: core
+  <source>
+    *: "In the Deleted folder"
+  </source>
+  <dest>
+    *: "U mapi obrisanih"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_MOVED
+  desc: short message: the file couldn't be moved. One line.
+  user: core
+  <source>
+    *: "It can't be moved"
+  </source>
+  <dest>
+    *: "Ne može se premjestiti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PIN
+  desc: menu entry for a note in the list: keep it first. One line.
+  user: core
+  <source>
+    *: "Pin to the top"
+  </source>
+  <dest>
+    *: "Prikvači na vrh"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNPIN
+  desc: menu entry: undo the pinning. One line.
+  user: core
+  <source>
+    *: "Unpin"
+  </source>
+  <dest>
+    *: "Otkvači"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PIN_OR_UNPIN
+  desc: menu entry of the open note. One line.
+  user: core
+  <source>
+    *: "Pin or unpin"
+  </source>
+  <dest>
+    *: "Prikvači ili otkvači"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PINNED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Pinned to the top"
+  </source>
+  <dest>
+    *: "Prikvačeno na vrh"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNPINNED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "No longer pinned"
+  </source>
+  <dest>
+    *: "Više nije prikvačeno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BOOKMARK
+  desc: spoken only: the sign beside a pinned note
+  user: core
+  <source>
+    *: "Bookmark"
+  </source>
+  <dest>
+    *: "Zabilješka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_NEW
+  desc: bottom row: what Select does: a new note. Very short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "Novo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_MORE
+  desc: bottom row: what the Right key does: more to choose from. Very short.
+  user: core
+  <source>
+    *: "More"
+  </source>
+  <dest>
+    *: "Više"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_TICK
+  desc: bottom row: what Select does: check the item off, or uncheck it. Very short.
+  user: core
+  <source>
+    *: "Tick"
+  </source>
+  <dest>
+    *: "Označi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_CHOOSE
+  desc: bottom row: what Select does: choose the focused row. Very short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Odaberi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_EMPTY
+  desc: bottom row and button: delete all the deleted notes for good. Very short.
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "Isprazni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NONE_YET
+  desc: on an empty screen, over how to add one. One line.
+  user: core
+  <source>
+    *: "No notes yet"
+  </source>
+  <dest>
+    *: "Još nema bilješki"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HOW_TO_ADD
+  desc: under that; + is a button at the top. "Notes" is the folder's name.
+  user: core
+  <source>
+    *: "They are files in the folder Notes."
+    touchscreen: "Tap + for a checklist or a text. Notes are files in the folder Notes on the card."
+  </source>
+  <dest>
+    *: "To su datoteke u mapi Notes."
+    touchscreen: "Dodirnite + za popis zadataka ili tekst. Bilješke su datoteke u mapi Notes na kartici."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTY_NOTE
+  desc: in the list, under the title of a note with nothing more in it. One line.
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "Prazno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ALL_DONE
+  desc: every item is ticked: in the list, and beside the progress bar. Short.
+  user: core
+  <source>
+    *: "All done"
+  </source>
+  <dest>
+    *: "Sve gotovo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_ONE
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "Još %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_FEW
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "Još %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_MANY
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "Još %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_OTHER
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "Još %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TOO_MANY
+  desc: short message: the folder has more notes than the memory holds
+  user: core
+  <source>
+    *: "Too many notes to show all"
+  </source>
+  <dest>
+    *: "Previše bilješki za prikaz svih"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_UNREADABLE
+  desc: short message: a note can't be read; the card's file system may be damaged
+  user: core
+  <source>
+    *: "It can't be read. A computer can repair the card"
+  </source>
+  <dest>
+    *: "Ne može se pročitati. Računalo može popraviti karticu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_UNREADABLE_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Can't be read: card fault?"
+  </source>
+  <dest>
+    *: "Nečitljivo: kvar kartice?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNREADABLE
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "It can't be read"
+  </source>
+  <dest>
+    *: "Ne može se pročitati"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_SAVED
+  desc: short message and a line over the note: saving failed
+  user: core
+  <source>
+    *: "Not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Nije spremljeno. Je li kartica puna?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_SAVED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Not saved: card full?"
+  </source>
+  <dest>
+    *: "Nije spremljeno: puna kartica?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVED_APART
+  desc: short message: something else had changed the file, so this went to a new one
+  user: core
+  <source>
+    *: "Its file has changed: saved as a new one"
+  </source>
+  <dest>
+    *: "Datoteka je promijenjena: spremljeno kao nova"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVED_APART_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Saved as a new note"
+  </source>
+  <dest>
+    *: "Spremljeno kao nova"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TOO_BIG_HERE
+  desc: short message on trying to change a very large note. One line.
+  user: core
+  <source>
+    *: "Too big to change here"
+  </source>
+  <dest>
+    *: "Preveliko za izmjenu ovdje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_PLAIN_TEXT
+  desc: short message and a line over the note. One line.
+  user: core
+  <source>
+    *: "Not plain text: read only"
+  </source>
+  <dest>
+    *: "Nije čisti tekst: samo čitanje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NAME_TOO_LONG
+  desc: short message: the note can't be changed. One line.
+  user: core
+  <source>
+    *: "Its file's name is too long"
+  </source>
+  <dest>
+    *: "Ime datoteke je predugo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_FAULT
+  desc: short message: the note can't be changed. One line.
+  user: core
+  <source>
+    *: "The card has a fault"
+  </source>
+  <dest>
+    *: "Kartica ima grešku"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK_FIRST
+  desc: short message on trying to change a deleted note. One line.
+  user: core
+  <source>
+    *: "Put it back first"
+  </source>
+  <dest>
+    *: "Najprije je vratite"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVE_AS_UTF8
+  desc: question: the file is in an old character set
+  user: core
+  <source>
+    *: "Old encoding. Save this note as UTF-8?"
+  </source>
+  <dest>
+    *: "Staro kodiranje. Spremiti bilješku kao UTF-8?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BIG_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "Too big to change: read only"
+  </source>
+  <dest>
+    *: "Preveliko: samo čitanje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BIG_READ_ONLY_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Big: read only"
+  </source>
+  <dest>
+    *: "Veliko: samo čitanje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LONG_NAME_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "Read only: long file name"
+  </source>
+  <dest>
+    *: "Samo čitanje: dugo ime datoteke"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FAULT_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "The card has a fault: read only"
+  </source>
+  <dest>
+    *: "Greška kartice: samo čitanje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FAULT_READ_ONLY_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Card fault: read only"
+  </source>
+  <dest>
+    *: "Greška kartice: samo čitanje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETED_READ_ONLY
+  desc: line over a deleted note. One line.
+  user: core
+  <source>
+    *: "Deleted: read only"
+  </source>
+  <dest>
+    *: "Obrisano: samo čitanje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_ITEMS
+  desc: button and menu entry: write new checklist items. One line.
+  user: core
+  <source>
+    *: "Add items"
+  </source>
+  <dest>
+    *: "Dodaj stavke"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_TEXT
+  desc: button and menu entry. One line.
+  user: core
+  <source>
+    *: "Add text"
+  </source>
+  <dest>
+    *: "Dodaj tekst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_HEADING
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Add a heading"
+  </source>
+  <dest>
+    *: "Dodaj naslov"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTHING_HERE_YET
+  desc: on an open note with nothing in it. One line.
+  user: core
+  <source>
+    *: "Nothing here yet"
+  </source>
+  <dest>
+    *: "Ovdje još nema ničega"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEAVE_UNSAVED_ASK
+  desc: question on leaving a note that can't be saved
+  user: core
+  <source>
+    *: "It can't be saved. Leave and lose the changes?"
+  </source>
+  <dest>
+    *: "Ne može se spremiti. Izaći i izgubiti promjene?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FULL
+  desc: short message: no memory for more lines. One line.
+  user: core
+  <source>
+    *: "This note is full"
+  </source>
+  <dest>
+    *: "Bilješka je puna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FULL_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "No room for more"
+  </source>
+  <dest>
+    *: "Nema više mjesta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADDING_ENDS
+  desc: shown once, before the keyboard opens for new items
+  user: core
+  <source>
+    *: "The keyboard comes again for more. Leave it empty to end."
+  </source>
+  <dest>
+    *: "Tipkovnica se ponovo otvara za još. Ostavite je praznom za kraj."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LINE_TOO_LONG
+  desc: short message: a line too long for the keyboard. One line.
+  user: core
+  <source>
+    *: "This line is too long to edit"
+  </source>
+  <dest>
+    *: "Redak je predug za uređivanje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LINE_TOO_LONG_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Too long to edit"
+  </source>
+  <dest>
+    *: "Predugo za uređivanje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ROW_DELETED
+  desc: short message after a line was deleted: how to get it back
+  user: core
+  <source>
+    *: "Deleted. Undo: menu"
+    touchscreen: "Deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "Obrisano. Poništi: izbornik"
+    touchscreen: "Obrisano. Strelica poništava"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_ONE
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "%d obrisana"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_FEW
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "%d obrisane"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_MANY
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "%d obrisanih"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_OTHER
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "%d obrisanih"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_ONE
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "%d obrisana. Poništi: izbornik"
+    touchscreen: "%d obrisana. Strelica poništava"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_FEW
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "%d obrisane. Poništi: izbornik"
+    touchscreen: "%d obrisane. Strelica poništava"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_MANY
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "%d obrisanih. Poništi: izbornik"
+    touchscreen: "%d obrisanih. Strelica poništava"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_OTHER
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "%d obrisanih. Poništi: izbornik"
+    touchscreen: "%d obrisanih. Strelica poništava"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_BELOW
+  desc: menu entry for a line: write new lines under it. One line.
+  user: core
+  <source>
+    *: "Add below"
+  </source>
+  <dest>
+    *: "Dodaj ispod"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MAKE_TEXT
+  desc: menu entry: turn a checklist item into plain text. One line.
+  user: core
+  <source>
+    *: "Make it a text"
+  </source>
+  <dest>
+    *: "Pretvori u tekst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MAKE_ITEM
+  desc: menu entry: turn plain text into a checklist item. One line.
+  user: core
+  <source>
+    *: "Make it an item"
+  </source>
+  <dest>
+    *: "Pretvori u stavku"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_JOIN_ABOVE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Join to the line above"
+  </source>
+  <dest>
+    *: "Spoji s retkom iznad"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TAKEN_BACK
+  desc: short message after Undo. One line.
+  user: core
+  <source>
+    *: "Taken back"
+  </source>
+  <dest>
+    *: "Poništeno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DONE_AGAIN
+  desc: short message after Redo. One line.
+  user: core
+  <source>
+    *: "Done again"
+  </source>
+  <dest>
+    *: "Ponovljeno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_ITEMS
+  desc: menu entry and title: what happens to checked-off items. One line.
+  user: core
+  <source>
+    *: "Ticked items"
+  </source>
+  <dest>
+    *: "Označene stavke"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_SINK
+  desc: choice under NOTES_TICKED_ITEMS: they move to the end. One line.
+  user: core
+  <source>
+    *: "Sink to the end"
+  </source>
+  <dest>
+    *: "Idu na kraj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_STAY
+  desc: choice: they stay where they are. One line.
+  user: core
+  <source>
+    *: "Stay in place"
+  </source>
+  <dest>
+    *: "Ostaju na mjestu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_HIDE
+  desc: choice: they are not shown. One line.
+  user: core
+  <source>
+    *: "Are hidden"
+  </source>
+  <dest>
+    *: "Skrivaju se"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_TICKED_ASK
+  desc: question before deleting all checked items of a shopping list
+  user: core
+  <source>
+    *: "Delete all that is ticked?"
+  </source>
+  <dest>
+    *: "Obrisati sve označeno?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_FOUND
+  desc: short message: the searched words are not in the note. One line.
+  user: core
+  <source>
+    *: "Not found"
+  </source>
+  <dest>
+    *: "Nije pronađeno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNDO
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Undo"
+  </source>
+  <dest>
+    *: "Poništi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_REDO
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Redo"
+  </source>
+  <dest>
+    *: "Ponovi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNTICK_ALL
+  desc: menu entry: uncheck every item. One line.
+  user: core
+  <source>
+    *: "Untick all"
+  </source>
+  <dest>
+    *: "Odznači sve"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_TICKED
+  desc: menu entry: delete the checked items. One line.
+  user: core
+  <source>
+    *: "Delete ticked"
+  </source>
+  <dest>
+    *: "Obriši označene"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICK_ALL
+  desc: menu entry: check every item. One line.
+  user: core
+  <source>
+    *: "Tick all"
+  </source>
+  <dest>
+    *: "Označi sve"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CATEGORIES
+  desc: menu entry for shopping lists: show or hide the category headings. One line.
+  user: core
+  <source>
+    *: "Categories on/off"
+  </source>
+  <dest>
+    *: "Kategorije uklj./isklj."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FIND
+  desc: menu entry: search in the note. One line.
+  user: core
+  <source>
+    *: "Find"
+  </source>
+  <dest>
+    *: "Nađi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CHANGE_TITLE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Change the title"
+  </source>
+  <dest>
+    *: "Promijeni naslov"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_THE_NOTE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Delete the note"
+  </source>
+  <dest>
+    *: "Obriši bilješku"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_UNSAVED_ASK
+  desc: question before deleting a note whose last changes can't be saved
+  user: core
+  <source>
+    *: "It can't be saved. Delete it without the last changes?"
+  </source>
+  <dest>
+    *: "Ne može se spremiti. Obrisati bez zadnjih promjena?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_ONE
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d označena, skrivena"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_FEW
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d označene, skrivene"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_MANY
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d označenih, skrivenih"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_OTHER
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d označenih, skrivenih"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDE_TICKED
+  desc: the same row while they are shown. One line.
+  user: core
+  <source>
+    *: "Hide ticked items"
+  </source>
+  <dest>
+    *: "Sakrij označene stavke"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NEXT_PART
+  desc: row at the end of a part of a very large note. One line.
+  user: core
+  <source>
+    *: "Next part"
+  </source>
+  <dest>
+    *: "Sljedeći dio"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PART_BEFORE
+  desc: row to go to the part before. One line.
+  user: core
+  <source>
+    *: "Part before"
+  </source>
+  <dest>
+    *: "Prethodni dio"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PART_OF
+  desc: beside NOTES_NEXT_PART: {1} the number of the next part, {2} how many parts. Short.
+  user: core
+  <source>
+    *: "{1} of {2}"
+  </source>
+  <dest>
+    *: "{1} od {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MORE_LINES
+  desc: last row when a note has more lines than can be listed. One line.
+  user: core
+  <source>
+    *: "More lines than fit here"
+  </source>
+  <dest>
+    *: "Ima više redaka nego što stane"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_FOR_GOOD_ASK
+  desc: question, for a deleted note
+  user: core
+  <source>
+    *: "Delete it for good?"
+  </source>
+  <dest>
+    *: "Obrisati zauvijek?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_DELETED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "It can't be deleted"
+  </source>
+  <dest>
+    *: "Ne može se obrisati"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTY_ASK
+  desc: question before deleting every deleted note
+  user: core
+  <source>
+    *: "Delete all of these for good?"
+  </source>
+  <dest>
+    *: "Obrisati sve ovo zauvijek?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTIED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Emptied"
+  </source>
+  <dest>
+    *: "Ispražnjeno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SOME_NOT_DELETED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Some can't be deleted"
+  </source>
+  <dest>
+    *: "Neke se ne mogu obrisati"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LOOK_AT_IT
+  desc: menu entry for a deleted note: open it to read. One line.
+  user: core
+  <source>
+    *: "Look at it"
+  </source>
+  <dest>
+    *: "Pogledaj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK
+  desc: menu entry: restore the deleted note. One line.
+  user: core
+  <source>
+    *: "Put it back"
+  </source>
+  <dest>
+    *: "Vrati"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_FOR_GOOD
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Delete for good"
+  </source>
+  <dest>
+    *: "Obriši zauvijek"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK_DONE
+  desc: short message: the note is restored. One line.
+  user: core
+  <source>
+    *: "Back in your notes"
+  </source>
+  <dest>
+    *: "Vraćeno u bilješke"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTHING_HERE
+  desc: on the screen of deleted notes when there are none. One line.
+  user: core
+  <source>
+    *: "Nothing here"
+  </source>
+  <dest>
+    *: "Ovdje nema ničega"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -15,9 +15,10 @@ static const char *const help[] = {
     "A falling-block puzzle: complete lines to clear them. Speed rises "
     "with the level.", "",
     "Left/Right: move. Down: soft drop. Up: hard drop.", "",
-    "Select: rotate clockwise (B).", "",
-    "Select + Down: rotate counter-clockwise (A); on the title, start.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: rotate clockwise (B).", "B: rotate clockwise."), "",
+    AB_HELP("Select + Down: rotate counter-clockwise (A); on the title, start.",
+            "A: rotate counter-clockwise; on the title, start."), "",
+    AB_HELP_MENU,
     NULL
 };
 

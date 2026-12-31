@@ -21,8 +21,17 @@
 ****************************************************************************/
 
 #include "plugin.h"
-#include "lib/display_text.h"
 #include "lib/highscore.h"
+
+/* Touch players with the plugin UI library: drag a jewel (below) */
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define NATIVE_TOUCH
+#include "lib/ui/ui.h"
+#include "lang.h"
+#include "plugintexts/jewels.h"
+#include "plugintexts/jewels_english.h"
+#else
+#include "lib/display_text.h"
 #include "lib/playback_control.h"
 #include "pluginbitmaps/jewels.h"
 
@@ -410,8 +419,13 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define JEWELS_RIGHT    BUTTON_RIGHT
 #define JEWELS_SELECT   (BUTTON_SELECT | BUTTON_REL)
 #define JEWELS_CANCEL   (BUTTON_SELECT | BUTTON_REPEAT)
+#ifdef HAVE_GAME_KEYS
+#define HK_SELECT       "MENU"
+#define HK_CANCEL       "Hold CENTER"
+#else
 #define HK_SELECT       "SELECT release"
 #define HK_CANCEL       "Long SELECT"
+#endif
 
 #elif CONFIG_KEYPAD == PSP_PAD
 #define JEWELS_UP     BUTTON_UP
@@ -459,6 +473,7 @@ CONFIG_KEYPAD == MROBE500_PAD
 #else
 #define YOFS        0
 #endif
+#endif /* !NATIVE_TOUCH */
 
 #define NUM_SCORES  5
 
@@ -475,11 +490,13 @@ CONFIG_KEYPAD == MROBE500_PAD
 /* next level threshold */
 #define LEVEL_PTS 100
 
+#ifndef NATIVE_TOUCH
 /* animation frame rate */
 #define MAX_FPS 20
 
 /* text margin */
 #define MARGIN 5
+#endif
 
 /* Game types */
 enum game_type {
@@ -487,6 +504,7 @@ enum game_type {
     GAME_TYPE_PUZZLE
 };
 
+#ifndef NATIVE_TOUCH
 /* external bitmaps */
 extern const fb_data jewels[];
 
@@ -497,6 +515,7 @@ static const unsigned jewels_bkgd[2] = {
     LCD_RGBPACK(83, 44, 44)
 };
 #endif
+#endif /* !NATIVE_TOUCH */
 
 /* the tile struct
  * type is the jewel number 0-7
@@ -585,6 +604,7 @@ struct puzzle_level puzzle_levels[NUM_PUZZLE_LEVELS] = {
 #define SCORE_FILE PLUGIN_GAMES_DATA_DIR "/jewels.score"
 struct highscore highscores[NUM_SCORES];
 
+#ifndef NATIVE_TOUCH
 static bool resume_file = false;
 
 /*****************************************************************************
@@ -595,6 +615,26 @@ static inline void jewels_setcolors(void) {
     rb->lcd_set_background(LCD_RGBPACK(49, 26, 26));
     rb->lcd_set_foreground(LCD_RGBPACK(210, 181, 181));
 #endif
+}
+#endif
+
+/*****************************************************************************
+* jewels_isvalid() checks what a file on the card said.
+******************************************************************************/
+static bool jewels_isvalid(const struct game_context* bj)
+{
+    unsigned int levels = bj->type == GAME_TYPE_PUZZLE ? NUM_PUZZLE_LEVELS
+                                                       : INT_MAX / LEVEL_PTS;
+
+    for(int i=0; i<BJ_HEIGHT; i++) {
+        for(int j=0; j<BJ_WIDTH; j++) {
+            int type = bj->playboard[i][j].type;
+            if(type < 0 || type > MAX_NUM_JEWELS+15) return false;
+        }
+    }
+    return bj->type <= GAME_TYPE_PUZZLE && bj->tmp_type <= GAME_TYPE_PUZZLE &&
+           bj->num_jewels >= 1 && bj->num_jewels <= MAX_NUM_JEWELS &&
+           bj->level >= 1 && bj->level <= levels;
 }
 
 /*****************************************************************************
@@ -617,8 +657,9 @@ static bool jewels_loadgame(struct game_context* bj)
         if(rb->read(fd, &bj->level, sizeof(bj->level)) <= 0) break;
         if(rb->read(fd, &bj->segments, sizeof(bj->segments)) <= 0) break;
         if(rb->read(fd, &bj->num_jewels, sizeof(bj->num_jewels)) <= 0) break;
-        if(rb->read(fd, bj->playboard, sizeof(bj->playboard)) <= 0) break;
-        loaded = true;
+        if(rb->read(fd, bj->playboard, sizeof(bj->playboard)) <
+           (ssize_t)sizeof(bj->playboard)) break;
+        loaded = jewels_isvalid(bj);
         break;
     }
 
@@ -645,6 +686,28 @@ static void jewels_savegame(struct game_context* bj)
     rb->write(fd, &bj->num_jewels, sizeof(bj->num_jewels));
     rb->write(fd, bj->playboard, sizeof(bj->playboard));
     rb->close(fd);
+}
+
+#ifdef NATIVE_TOUCH
+/* The board is drawn, and its moves animated, by the game's screen (below) */
+static void jewels_drawboard(struct game_context* bj) {
+    (void)bj;
+    ui_redraw();
+}
+
+static void jewels_animatefall(struct game_context* bj) {
+    (void)bj;
+}
+
+static void jewels_showlevel(struct game_context* bj) {
+    char text[32];
+
+    rb->snprintf(text, sizeof(text), ui_tr(JEWELS_LEVEL), bj->level);
+    ui_toast(text);
+}
+#else
+static void jewels_showlevel(struct game_context* bj) {
+    rb->splashf(HZ*2, "Level %d", bj->level);
 }
 
 /*****************************************************************************
@@ -826,132 +889,144 @@ static void jewels_drawboard(struct game_context* bj) {
 }
 
 /*****************************************************************************
+* jewels_animatefall() moves the marked jewels one row down on the screen.
+******************************************************************************/
+static void jewels_animatefall(struct game_context* bj) {
+    int i, j, k;
+    long lasttick, currenttick;
+
+    /* animate falling jewels */
+    lasttick = *rb->current_tick;
+
+    for(k=1; k<=8; k++) {
+        for(i=BJ_HEIGHT-2; i>=0; i--) {
+            for(j=0; j<BJ_WIDTH; j++) {
+                if(bj->playboard[i][j].falling &&
+                   bj->playboard[i][j].type != 0) {
+                    /* clear old position */
+#ifdef HAVE_LCD_COLOR
+                    if(i == 0 && YOFS) {
+                        rb->lcd_set_foreground(rb->lcd_get_background());
+                    } else {
+                        rb->lcd_set_foreground(jewels_bkgd[(i-1+j)%2]);
+                    }
+                    rb->lcd_fillrect(j*TILE_WIDTH, (i-1)*TILE_HEIGHT+YOFS,
+                                        TILE_WIDTH, TILE_HEIGHT);
+                    if(bj->playboard[i+1][j].type == 0) {
+                        rb->lcd_set_foreground(jewels_bkgd[(i+j)%2]);
+                        rb->lcd_fillrect(j*TILE_WIDTH, i*TILE_HEIGHT+YOFS,
+                                        TILE_WIDTH, TILE_HEIGHT);
+                    }
+#else
+                    rb->lcd_set_drawmode(DRMODE_SOLID|DRMODE_INVERSEVID);
+                    rb->lcd_fillrect(j*TILE_WIDTH, (i-1)*TILE_HEIGHT+YOFS,
+                                        TILE_WIDTH, TILE_HEIGHT);
+                    if(bj->playboard[i+1][j].type == 0) {
+                        rb->lcd_fillrect(j*TILE_WIDTH, i*TILE_HEIGHT+YOFS,
+                                        TILE_WIDTH, TILE_HEIGHT);
+                    }
+                    rb->lcd_set_drawmode(DRMODE_SOLID);
+#endif
+
+                    /* draw new position */
+#ifdef HAVE_LCD_COLOR
+                    rb->lcd_bitmap_transparent_part(jewels, 0,
+                                   TILE_HEIGHT*(bj->playboard[i][j].type),
+                                   STRIDE(  SCREEN_MAIN,
+                                            BMPWIDTH_jewels,
+                                            BMPHEIGHT_jewels),
+                                   j*TILE_WIDTH,
+                                   (i-1)*TILE_HEIGHT+YOFS+
+                                       ((((TILE_HEIGHT<<10)*k)/8)>>10),
+                                   TILE_WIDTH, TILE_HEIGHT);
+#else
+                    rb->lcd_bitmap_part(jewels, 0,
+                                   TILE_HEIGHT*(bj->playboard[i][j].type),
+                                   STRIDE(  SCREEN_MAIN,
+                                            BMPWIDTH_jewels,
+                                            BMPHEIGHT_jewels),
+                                   j*TILE_WIDTH,
+                                   (i-1)*TILE_HEIGHT+YOFS+
+                                       ((((TILE_HEIGHT<<10)*k)/8)>>10),
+                                   TILE_WIDTH, TILE_HEIGHT);
+#endif
+                }
+            }
+        }
+
+        rb->lcd_update_rect(0, 0, TILE_WIDTH*8, LCD_HEIGHT);
+        jewels_setcolors();
+
+        /* framerate limiting */
+        currenttick = *rb->current_tick;
+        if(currenttick-lasttick < HZ/MAX_FPS) {
+            rb->sleep((HZ/MAX_FPS)-(currenttick-lasttick));
+        } else {
+            rb->yield();
+        }
+        lasttick = currenttick;
+    }
+}
+#endif /* !NATIVE_TOUCH */
+
+/*****************************************************************************
+* jewels_markfalling() marks the jewels with an empty spot below them and adds
+* new random jewels in the hidden top row; false if none has to fall.
+******************************************************************************/
+static bool jewels_markfalling(struct game_context* bj) {
+    int i, j;
+    bool mark, any = false;
+
+    for(j=0; j<BJ_WIDTH; j++) {
+        mark = false;
+        if(bj->playboard[1][j].type == 0) {
+            bj->playboard[0][j].type = rb->rand()%bj->num_jewels+1;
+        }
+        for(i=BJ_HEIGHT-2; i>=0; i--) {
+            if(bj->playboard[i+1][j].type == 0) mark = true;
+            if(mark) bj->playboard[i][j].falling = any = true;
+        }
+    }
+
+    return any;
+}
+
+/*****************************************************************************
+* jewels_dropfalling() moves the marked jewels one row down on the board.
+******************************************************************************/
+static void jewels_dropfalling(struct game_context* bj) {
+    int i, j;
+
+    /* shift jewels down */
+    for(j=0; j<BJ_WIDTH; j++) {
+        for(i=BJ_HEIGHT-1; i>=1; i--) {
+            if(bj->playboard[i-1][j].falling) {
+                bj->playboard[i][j].type = bj->playboard[i-1][j].type;
+            }
+        }
+    }
+
+    /* clear out top row */
+    for(j=0; j<BJ_WIDTH; j++) {
+        bj->playboard[0][j].type = 0;
+    }
+
+    /* mark everything not falling */
+    for(i=0; i<BJ_HEIGHT; i++) {
+        for(j=0; j<BJ_WIDTH; j++) {
+            bj->playboard[i][j].falling = false;
+        }
+    }
+}
+
+/*****************************************************************************
 * jewels_putjewels() makes the jewels fall to fill empty spots and adds
 * new random jewels at the empty spots at the top of each row.
 ******************************************************************************/
 static void jewels_putjewels(struct game_context* bj){
-    int i, j, k;
-    bool mark, done;
-    long lasttick, currenttick;
-
-    /* loop to make all the jewels fall */
-    while(true) {
-        /* mark falling jewels and add new jewels to hidden top row*/
-        mark = false;
-        done = true;
-        for(j=0; j<BJ_WIDTH; j++) {
-            if(bj->playboard[1][j].type == 0) {
-                bj->playboard[0][j].type = rb->rand()%bj->num_jewels+1;
-            }
-            for(i=BJ_HEIGHT-2; i>=0; i--) {
-                if(!mark && bj->playboard[i+1][j].type == 0) {
-                    mark = true;
-                    done = false;
-                }
-                if(mark) bj->playboard[i][j].falling = true;
-            }
-            /*if(bj->playboard[1][j].falling) {
-                bj->playboard[0][j].type = rb->rand()%bj->num_jewels+1;
-                bj->playboard[0][j].falling = true;
-            }*/
-            mark = false;
-        }
-
-        /* break if there are no falling jewels */
-        if(done) break;
-
-        /* animate falling jewels */
-        lasttick = *rb->current_tick;
-
-        for(k=1; k<=8; k++) {
-            for(i=BJ_HEIGHT-2; i>=0; i--) {
-                for(j=0; j<BJ_WIDTH; j++) {
-                    if(bj->playboard[i][j].falling &&
-                       bj->playboard[i][j].type != 0) {
-                        /* clear old position */
-#ifdef HAVE_LCD_COLOR
-                        if(i == 0 && YOFS) {
-                            rb->lcd_set_foreground(rb->lcd_get_background());
-                        } else {
-                            rb->lcd_set_foreground(jewels_bkgd[(i-1+j)%2]);
-                        }
-                        rb->lcd_fillrect(j*TILE_WIDTH, (i-1)*TILE_HEIGHT+YOFS,
-                                            TILE_WIDTH, TILE_HEIGHT);
-                        if(bj->playboard[i+1][j].type == 0) {
-                            rb->lcd_set_foreground(jewels_bkgd[(i+j)%2]);
-                            rb->lcd_fillrect(j*TILE_WIDTH, i*TILE_HEIGHT+YOFS,
-                                            TILE_WIDTH, TILE_HEIGHT);
-                        }
-#else
-                        rb->lcd_set_drawmode(DRMODE_SOLID|DRMODE_INVERSEVID);
-                        rb->lcd_fillrect(j*TILE_WIDTH, (i-1)*TILE_HEIGHT+YOFS,
-                                            TILE_WIDTH, TILE_HEIGHT);
-                        if(bj->playboard[i+1][j].type == 0) {
-                            rb->lcd_fillrect(j*TILE_WIDTH, i*TILE_HEIGHT+YOFS,
-                                            TILE_WIDTH, TILE_HEIGHT);
-                        }
-                        rb->lcd_set_drawmode(DRMODE_SOLID);
-#endif
-
-                        /* draw new position */
-#ifdef HAVE_LCD_COLOR
-                        rb->lcd_bitmap_transparent_part(jewels, 0,
-                                       TILE_HEIGHT*(bj->playboard[i][j].type),
-                                       STRIDE(  SCREEN_MAIN,
-                                                BMPWIDTH_jewels,
-                                                BMPHEIGHT_jewels),
-                                       j*TILE_WIDTH,
-                                       (i-1)*TILE_HEIGHT+YOFS+
-                                           ((((TILE_HEIGHT<<10)*k)/8)>>10),
-                                       TILE_WIDTH, TILE_HEIGHT);
-#else
-                        rb->lcd_bitmap_part(jewels, 0,
-                                       TILE_HEIGHT*(bj->playboard[i][j].type),
-                                       STRIDE(  SCREEN_MAIN,
-                                                BMPWIDTH_jewels,
-                                                BMPHEIGHT_jewels),
-                                       j*TILE_WIDTH,
-                                       (i-1)*TILE_HEIGHT+YOFS+
-                                           ((((TILE_HEIGHT<<10)*k)/8)>>10),
-                                       TILE_WIDTH, TILE_HEIGHT);
-#endif
-                    }
-                }
-            }
-
-            rb->lcd_update_rect(0, 0, TILE_WIDTH*8, LCD_HEIGHT);
-            jewels_setcolors();
-
-            /* framerate limiting */
-            currenttick = *rb->current_tick;
-            if(currenttick-lasttick < HZ/MAX_FPS) {
-                rb->sleep((HZ/MAX_FPS)-(currenttick-lasttick));
-            } else {
-                rb->yield();
-            }
-            lasttick = currenttick;
-        }
-
-        /* shift jewels down */
-        for(j=0; j<BJ_WIDTH; j++) {
-            for(i=BJ_HEIGHT-1; i>=1; i--) {
-                if(bj->playboard[i-1][j].falling) {
-                    bj->playboard[i][j].type = bj->playboard[i-1][j].type;
-                }
-            }
-        }
-
-        /* clear out top row */
-        for(j=0; j<BJ_WIDTH; j++) {
-            bj->playboard[0][j].type = 0;
-        }
-
-        /* mark everything not falling */
-        for(i=0; i<BJ_HEIGHT; i++) {
-            for(j=0; j<BJ_WIDTH; j++) {
-                bj->playboard[i][j].falling = false;
-            }
-        }
+    while(jewels_markfalling(bj)) {
+        jewels_animatefall(bj);
+        jewels_dropfalling(bj);
     }
 }
 
@@ -1050,6 +1125,20 @@ static unsigned int jewels_runboard(struct game_context* bj) {
     return points;
 }
 
+/*****************************************************************************
+* jewels_exchange() lets a jewel and its neighbour change places.
+******************************************************************************/
+static void jewels_exchange(struct game_context* bj, int x, int y,
+                            int horzmod, int vertmod) {
+    struct tile *tile = &bj->playboard[y+1][x];
+    struct tile *neighbour = &bj->playboard[y+1+vertmod][x+horzmod];
+    int temp = tile->type;
+
+    tile->type = neighbour->type;
+    neighbour->type = temp;
+}
+
+#ifndef NATIVE_TOUCH
 /*****************************************************************************
 * jewels_swapjewels() swaps two jewels as long as it results in points and
 *     returns points earned.
@@ -1183,10 +1272,7 @@ static unsigned int jewels_swapjewels(struct game_context* bj,
         }
 
         /* swap jewels */
-        int temp = bj->playboard[y+1][x].type;
-        bj->playboard[y+1][x].type =
-            bj->playboard[y+1+vertmod][x+horzmod].type;
-        bj->playboard[y+1+vertmod][x+horzmod].type = temp;
+        jewels_exchange(bj, x, y, horzmod, vertmod);
 
         if(undo) break;
 
@@ -1200,6 +1286,8 @@ static unsigned int jewels_swapjewels(struct game_context* bj,
 
     return points;
 }
+
+#endif /* !NATIVE_TOUCH */
 
 /*****************************************************************************
 * jewels_movesavail() uses pattern matching to see if there are any
@@ -1393,7 +1481,9 @@ static void jewels_init(struct game_context* bj) {
     bj->score = 0;
     bj->segments = 0;
 
+#ifndef NATIVE_TOUCH
     jewels_setcolors();
+#endif
 
     /* clear playing board */
     rb->memset(bj->playboard, 0, sizeof(bj->playboard));
@@ -1416,7 +1506,7 @@ static void jewels_nextlevel(struct game_context* bj) {
             while(bj->score >= LEVEL_PTS) {
                 bj->score -= LEVEL_PTS;
                 bj->level++;
-                rb->splashf(HZ*2, "Level %d", bj->level);
+                jewels_showlevel(bj);
                 jewels_drawboard(bj);
             }
 
@@ -1434,7 +1524,7 @@ static void jewels_nextlevel(struct game_context* bj) {
 
         case GAME_TYPE_PUZZLE:
             bj->level++;
-            rb->splashf(HZ*2, "Level %d", bj->level);
+            jewels_showlevel(bj);
             break;
     }
 
@@ -1442,6 +1532,7 @@ static void jewels_nextlevel(struct game_context* bj) {
     bj->score += points;
 }
 
+#ifndef NATIVE_TOUCH
 static bool jewels_help(void)
 {
     static char *help_text[] = {
@@ -1514,7 +1605,15 @@ static int jewels_game_menu(struct game_context* bj, bool ingame)
                              "Quit");
 
     while (1) {
-        switch (rb->do_menu(&main_menu, &choice, NULL, false)) {
+        int result = plugin_do_menu(&main_menu, &choice, NULL, false);
+#ifdef PLUGIN_MENU_BACK
+        if (result == GO_TO_PREVIOUS)   /* Back (the key, the theme's, the
+                                         * swipe): as Resume in a game (not
+                                         * one saved on the card), else as
+                                         * Quit */
+            result = (ingame && !resume_file) ? 0 : 7;
+#endif
+        switch (result) {
             case 0:
                 jewels_setcolors();
                 if(resume_file)
@@ -1647,7 +1746,7 @@ static int jewels_main(struct game_context* bj) {
                 break;
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:            /* toggle selected */
 #endif
             case JEWELS_SELECT:           /* toggle selected */
@@ -1657,7 +1756,7 @@ static int jewels_main(struct game_context* bj) {
 #ifdef JEWELS_RC_CANCEL
             case JEWELS_RC_CANCEL:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:         /* game menu */
             case BUTTON_PAD_HOME:
 #endif
@@ -1739,3 +1838,745 @@ enum plugin_status plugin_start(const void* parameter)
 
     return PLUGIN_OK;
 }
+
+#else /* NATIVE_TOUCH */
+
+enum { ID_NEW_GAME = 1 };
+
+enum {
+    TICK_HZ = 30,               /* while something moves */
+    SWAP_TICKS = HZ * 15 / 100,
+    CLEAR_TICKS = HZ * 14 / 100,
+    FALL_TICKS = HZ * 8 / 100,  /* for each row */
+};
+
+static struct game_context game;
+static bool playing;            /* past the start menu */
+static bool have_game;          /* one that can be gone on with, and saved */
+static ui_text_id over_text;    /* the game is over, and why; or 0 */
+static bool new_record;
+
+/* A swap, a fall or a cleared line takes its time; until it is done the
+ * board takes no other move */
+static enum phase {
+    IDLE, SWAPPING, RETURNING, CLEARING, FALLING
+} phase;
+static struct ui_anim motion;   /* pixels, or percent for CLEARING */
+
+/* The two jewels of a swap: the one at x, y and its neighbour at dx, dy.
+ * `motion` (or the finger) says how far apart from their places they are. */
+static struct { int x, y, dx, dy; } pair;
+static struct { int x, y; } selected = { -1, -1 };
+static bool dragging;
+static signed char clearing[BJ_HEIGHT][BJ_WIDTH];   /* types on their way out */
+
+/* ---- jewels ---- */
+
+/* Every kind has a shape of its own: half its width at some heights, both in
+ * percent of the jewel's box, with straight lines between them */
+struct outline_point { signed char y, half_width; };
+#define MAX_POINTS 5
+
+static const struct {
+    ui_color color;
+    struct outline_point points[MAX_POINTS];    /* none: a disc */
+} jewel_looks[MAX_NUM_JEWELS] = {
+    { 0xD8343F, { { 0, 0 } } },
+    { 0x2F7FE0, { { 0, 0 }, { 50, 48 }, { 100, 0 } } },
+    { 0x2FA85A, { { 4, 0 }, { 94, 50 } } },
+    { 0xF0A818, { { 9, 41 }, { 91, 41 } } },
+    { 0x9A4FD0, { { 1, 25 }, { 50, 50 }, { 99, 25 } } },
+    { 0x2DBFC9, { { 0, 0 }, { 34, 15 }, { 50, 50 }, { 66, 15 }, { 100, 0 } } },
+    { 0xF07FB4, { { 12, 27 }, { 38, 50 }, { 98, 0 } } },
+};
+
+/* Half the width at a height, in 1/16 px; -1 above and below the shape */
+static int half_width_at(const struct outline_point *points, int size,
+                         int y_sub)
+{
+    int y = y_sub * 100 / size;         /* 1/16 percent */
+
+    for (int i = 0; i < MAX_POINTS - 1; i++) {
+        int top = points[i].y * 16, bottom = points[i + 1].y * 16;
+        int from = points[i].half_width, to = points[i + 1].half_width;
+
+        if (bottom <= top)
+            break;
+        if (y >= top && y <= bottom)
+            return (from * 16 + (to - from) * 16 * (y - top) /
+                    (bottom - top)) * size / 100;
+    }
+    return -1;
+}
+
+static void draw_shape(struct rect r, int kind, ui_color color)
+{
+    const struct outline_point *points = jewel_looks[kind].points;
+    int middle = UI_SUBPIXELS(r.x) + UI_SUBPIXELS(r.w) / 2;
+
+    if (points[1].y == 0) {
+        ui_circle_sub(middle, UI_SUBPIXELS(r.y) + UI_SUBPIXELS(r.h) / 2,
+                      UI_SUBPIXELS(r.w) / 2, color, 255);
+        return;
+    }
+    for (int row = 0; row < r.h; row++) {
+        int half = half_width_at(points, r.h, UI_SUBPIXELS(row) + 8);
+        int y = r.y + row, left = middle - half, right = middle + half;
+        int first = (left + 15) / 16, last = right / 16;
+
+        if (half < 0)
+            continue;
+        ui_fill((struct rect){ first, y, last - first, 1 }, color);
+        /* the pixels its edges go through */
+        ui_fill_alpha((struct rect){ first - 1, y, 1, 1 }, color,
+                      (first * 16 - left) * 255 / 16);
+        ui_fill_alpha((struct rect){ last, y, 1, 1 }, color,
+                      (right - last * 16) * 255 / 16);
+    }
+}
+
+/* A palette has no room for a rim and a facet of each colour */
+#ifdef HAVE_LCD_PALETTE
+#define RIM_COLOR(color)    ((ui_color)0x1B2026)
+#define FACET_COLOR(color)  ((ui_color)0xFFFFFF)
+#else
+#define RIM_COLOR(color)    ui_mix(color, 0x000000, 45)
+#define FACET_COLOR(color)  ui_mix(color, 0xFFFFFF, 45)
+#endif
+
+static void share_colors(void)
+{
+    ui_color colors[MAX_NUM_JEWELS];
+
+    for (int i = 0; i < MAX_NUM_JEWELS; i++)
+        colors[i] = jewel_looks[i].color;
+    ui_use_colors(colors, MAX_NUM_JEWELS);
+}
+
+/* A dark rim, the jewel and a lit facet */
+static void draw_jewel(struct rect cell, int kind, int percent)
+{
+    ui_color color = jewel_looks[kind].color;
+    int size = (cell.w - 3) * percent / 100;
+
+    draw_shape(rect_centered(cell, size, size), kind, RIM_COLOR(color));
+    size -= 4;
+    draw_shape(rect_centered(cell, size, size), kind, color);
+    size = size * 45 / 100;
+    draw_shape(rect_centered(cell, size, size), kind, FACET_COLOR(color));
+}
+
+/* A part of a puzzle: a plate with pipes to the sides that have to meet */
+static void draw_puzzle_tile(struct rect cell, int sides)
+{
+    struct rect plate = rect_inset(cell, 1, 1);
+    int x = rect_mid_x(cell), y = rect_mid_y(cell), width = cell.w / 4;
+    ui_color pipe = 0xF2C64B;
+
+    ui_fill_round(plate, 4, 0x3A4654);
+    if (sides & PUZZLE_TILE_UP)
+        ui_fill((struct rect){ x - width / 2, cell.y, width, y - cell.y },
+                pipe);
+    if (sides & PUZZLE_TILE_DOWN)
+        ui_fill((struct rect){ x - width / 2, y, width,
+                               rect_bottom(cell) - y }, pipe);
+    if (sides & PUZZLE_TILE_LEFT)
+        ui_fill((struct rect){ cell.x, y - width / 2, x - cell.x, width },
+                pipe);
+    if (sides & PUZZLE_TILE_RIGHT)
+        ui_fill((struct rect){ x, y - width / 2, rect_right(cell) - x,
+                               width }, pipe);
+    ui_circle(x, y, width, pipe);
+    ui_circle(x, y, width / 2, 0x3A4654);
+}
+
+static void draw_piece(struct rect cell, int type, int percent)
+{
+    if (type == 0 || !ui_visible(cell))
+        return;
+    if (type > MAX_NUM_JEWELS)
+        draw_puzzle_tile(cell, type - MAX_NUM_JEWELS);
+    else
+        draw_jewel(cell, type - 1, percent);
+}
+
+/* ---- the board ---- */
+
+struct layout { struct rect board, status; int cell; };
+
+static struct layout make_layout(void)
+{
+    struct rect area = ui_screen_area();
+    struct layout layout;
+
+    rect_cut_top(&area, ui_metrics.header + 2);
+    layout.cell = (LCD_WIDTH - 8) / BJ_WIDTH;
+    int size = BJ_WIDTH * layout.cell;
+    layout.board = (struct rect){ (LCD_WIDTH - size) / 2, area.y, size, size };
+    rect_cut_top(&area, size + 4);
+    layout.status = area;
+    return layout;
+}
+
+/* The rows are those one sees: 0 is the one below the hidden row */
+static struct rect cell_rect(const struct layout *layout, int x, int y)
+{
+    return (struct rect){ layout->board.x + x * layout->cell,
+                          layout->board.y + y * layout->cell,
+                          layout->cell, layout->cell };
+}
+
+static struct rect pair_rect(const struct layout *layout)
+{
+    return rect_union(cell_rect(layout, pair.x, pair.y),
+                      cell_rect(layout, pair.x + pair.dx, pair.y + pair.dy));
+}
+
+/* What the present phase moves */
+static struct rect moving_rect(const struct layout *layout)
+{
+    struct rect moving = { 0, 0, 0, 0 };
+
+    if (phase == SWAPPING || phase == RETURNING)
+        return pair_rect(layout);
+    for (int y = -1; y < BJ_HEIGHT - 1; y++)
+        for (int x = 0; x < BJ_WIDTH; x++) {
+            struct rect r = cell_rect(layout, x, y);
+
+            if (phase == FALLING ? !game.playboard[y + 1][x].falling
+                                 : !clearing[y + 1][x])
+                continue;
+            if (phase == FALLING)
+                r.h *= 2;
+            moving = rect_is_empty(moving) ? r : rect_union(moving, r);
+        }
+    return rect_intersection(moving, layout->board);
+}
+
+static bool pair_moves(void)
+{
+    return dragging || phase == SWAPPING || phase == RETURNING;
+}
+
+static void draw_at(const struct layout *layout, int x, int y)
+{
+    const struct tile *tile = &game.playboard[y + 1][x];
+    struct rect r = cell_rect(layout, x, y);
+    int moved = ui_anim_value(&motion);
+
+    if (phase == CLEARING && clearing[y + 1][x]) {
+        draw_piece(r, clearing[y + 1][x], moved);
+        return;
+    }
+    if (phase == FALLING && tile->falling)
+        r.y += moved;
+    else if (pair_moves() && x == pair.x && y == pair.y)
+        r = rect_offset(r, pair.dx * moved, pair.dy * moved);
+    else if (pair_moves() && x == pair.x + pair.dx && y == pair.y + pair.dy)
+        r = rect_offset(r, -pair.dx * moved, -pair.dy * moved);
+    draw_piece(r, tile->type, 100);
+}
+
+static void draw_board(const struct layout *layout)
+{
+    struct rect previous = ui_clip(layout->board);
+
+    for (int y = 0; y < BJ_HEIGHT - 1; y++)
+        for (int x = 0; x < BJ_WIDTH; x++)
+            ui_fill(cell_rect(layout, x, y),
+                    (x + y) % 2 ? ui_colors.surface : ui_colors.surface_high);
+    if (selected.x >= 0)
+        ui_outline_round(cell_rect(layout, selected.x, selected.y), 4, 2,
+                         ui_colors.accent);
+    for (int y = -1; y < BJ_HEIGHT - 1; y++)
+        for (int x = 0; x < BJ_WIDTH; x++)
+            if (y >= 0 || phase == FALLING)
+                draw_at(layout, x, y);
+    ui_clip_restore(previous);
+    if (phase != IDLE && ui_anim_running(&motion))
+        ui_animate(moving_rect(layout));
+}
+
+static void draw_status(struct rect area)
+{
+    bool normal = game.type == GAME_TYPE_NORMAL;
+    struct rect line = rect_cut_top(&area, ui_metrics.text);
+    int permille = normal ? game.score * 1000 / LEVEL_PTS
+                          : game.level * 1000 / NUM_PUZZLE_LEVELS;
+    char text[48], number[12], of[12];
+
+    if (normal)
+        rb->snprintf(text, sizeof(text), ui_tr(JEWELS_LEVEL), game.level);
+    else {
+        rb->snprintf(number, sizeof(number), "%d", game.level);
+        rb->snprintf(of, sizeof(of), "%d", NUM_PUZZLE_LEVELS);
+        ui_format(text, sizeof(text), ui_tr(JEWELS_PUZZLE_NUMBER), number, of);
+    }
+    ui_text(line, text, ui_colors.text_dim, UI_LEFT);
+    if (normal) {
+        rb->snprintf(text, sizeof(text), ui_tr(JEWELS_SCORE),
+                     (game.level - 1) * LEVEL_PTS + game.score);
+        ui_text(line, text, ui_colors.text, UI_RIGHT);
+    }
+    rect_cut_top(&area, 2);
+    ui_progress(rect_cut_top(&area, 6), MIN(permille, 1000),
+                ui_colors.accent);
+}
+
+static void draw_game_over(struct rect board)
+{
+    int gap = ui_metrics.gap;
+    struct rect card = rect_centered(board, board.w - 4 * gap,
+                                     2 * ui_metrics.text + ui_metrics.button +
+                                     4 * gap);
+
+    ui_fill_alpha(board, ui_colors.background, 140);
+    ui_card(card, 0);
+    card = rect_inset(card, gap, gap);
+    ui_text(rect_cut_top(&card, ui_metrics.text), ui_tr(over_text),
+            ui_colors.text, UI_CENTER);
+    rect_cut_top(&card, gap);
+    ui_text(rect_cut_top(&card, ui_metrics.text),
+            ui_tr(new_record ? JEWELS_NEW_RECORD : JEWELS_GAME_OVER),
+            new_record ? ui_colors.positive : ui_colors.text_dim, UI_CENTER);
+    ui_button(rect_cut_bottom(&card, ui_metrics.button),
+              ui_tr(JEWELS_NEW_GAME), UI_PRIMARY, ID_NEW_GAME);
+}
+
+static void board_draw(void)
+{
+    struct rect area = ui_screen_area();
+    struct layout layout = make_layout();
+
+    ui_header(&area, "Jewels", true);
+    draw_board(&layout);
+    draw_status(layout.status);
+    if (over_text)
+        draw_game_over(layout.board);
+}
+
+/* ---- the course of a move ---- */
+
+static void redraw_board(void)
+{
+    struct layout layout = make_layout();
+
+    ui_redraw_rect(layout.board);
+    ui_redraw_rect(layout.status);
+}
+
+static void start_phase(enum phase next, int from, int to, int ticks,
+                        enum ui_easing easing)
+{
+    phase = next;
+    ui_anim_start(&motion, from, to, ticks, easing);
+    ui_set_tick_rate(TICK_HZ);
+    redraw_board();
+}
+
+static void finish_game(ui_text_id why)
+{
+    int score = (game.level - 1) * LEVEL_PTS + game.score;
+
+    over_text = why;
+    have_game = false;
+    new_record = game.type == GAME_TYPE_NORMAL &&
+                 highscore_update(score, game.level, "", highscores,
+                                  NUM_SCORES) == 0;
+}
+
+/* The board is at rest: has the player done it? */
+static void check_board(void)
+{
+    if (game.type == GAME_TYPE_NORMAL) {
+        if (game.score >= LEVEL_PTS)
+            jewels_nextlevel(&game);
+    } else if (jewels_puzzle_is_finished(&game)) {
+        if (game.level == NUM_PUZZLE_LEVELS) {
+            finish_game(JEWELS_ALL_SOLVED);
+            return;
+        }
+        jewels_nextlevel(&game);
+    }
+    if (!jewels_movesavail(&game))
+        finish_game(JEWELS_NO_MORE_MOVES);
+}
+
+static void come_to_rest(void)
+{
+    phase = IDLE;
+    ui_set_tick_rate(0);
+    redraw_board();
+}
+
+/* Clear what is in line; false if nothing is */
+static bool clear_lines(void)
+{
+    for (int y = 0; y < BJ_HEIGHT; y++)
+        for (int x = 0; x < BJ_WIDTH; x++)
+            clearing[y][x] = game.playboard[y][x].type;
+
+    unsigned int points = jewels_clearjewels(&game);
+    if (points == 0)
+        return false;
+    game.score += points;
+    for (int y = 0; y < BJ_HEIGHT; y++)
+        for (int x = 0; x < BJ_WIDTH; x++)
+            if (game.playboard[y][x].type)
+                clearing[y][x] = 0;
+    start_phase(CLEARING, 100, 0, CLEAR_TICKS, UI_EASE_LINEAR);
+    return true;
+}
+
+/* A row further down, or the lines the last fall made, or the end */
+static void fall_or_clear(void)
+{
+    if (jewels_markfalling(&game)) {
+        start_phase(FALLING, 0, make_layout().cell, FALL_TICKS,
+                    UI_EASE_LINEAR);
+    } else if (!clear_lines()) {
+        come_to_rest();
+        check_board();
+    }
+}
+
+static void board_tick(void)
+{
+    if (ui_anim_running(&motion))
+        return;
+    switch (phase) {
+    case SWAPPING:
+        game.segments = 0;
+        if (clear_lines())
+            break;
+        /* nothing in line: they go back */
+        jewels_exchange(&game, pair.x, pair.y, pair.dx, pair.dy);
+        start_phase(RETURNING, make_layout().cell, 0, SWAP_TICKS,
+                    UI_EASE_IN_OUT);
+        break;
+    case FALLING:
+        jewels_dropfalling(&game);
+        fall_or_clear();
+        break;
+    case CLEARING:
+        fall_or_clear();
+        break;
+    default:
+        come_to_rest();
+        break;
+    }
+}
+
+/* Without the animation: the board is about to be saved */
+static void settle_at_once(void)
+{
+    if (phase == SWAPPING)
+        jewels_exchange(&game, pair.x, pair.y, pair.dx, pair.dy);
+    if (phase == FALLING)
+        jewels_dropfalling(&game);
+    if (phase == FALLING || phase == CLEARING) {
+        jewels_putjewels(&game);
+        game.score += jewels_runboard(&game);
+    }
+    phase = IDLE;
+}
+
+/* ---- high scores ---- */
+
+static void scores_draw(void)
+{
+    struct rect area = ui_screen_area();
+    char score[24], level[32];
+
+    ui_header(&area, ui_tr(JEWELS_HIGH_SCORES), false);
+    if (!highscores[0].score) {
+        ui_message(area, UI_ICON_STAR, ui_tr(JEWELS_NO_SCORES),
+                   ui_tr(JEWELS_PLAY_NORMAL));
+        return;
+    }
+    for (int i = 0; i < NUM_SCORES && highscores[i].score; i++) {
+        rb->snprintf(score, sizeof(score), "%d.  %d", i + 1,
+                     highscores[i].score);
+        rb->snprintf(level, sizeof(level), ui_tr(JEWELS_LEVEL),
+                     highscores[i].level);
+        ui_list_row(rect_cut_top(&area, ui_metrics.row), UI_ICON_NONE, score,
+                    level);
+    }
+}
+
+static const struct ui_screen scores_screen = {
+    .name = "scores", .draw = scores_draw,
+};
+
+/* ---- the menu ---- */
+
+static void start_game(bool new_game)
+{
+    phase = IDLE;
+    dragging = false;
+    selected.x = -1;
+    playing = have_game = true;
+    over_text = 0;
+    if (new_game)
+        jewels_init(&game);
+    rb->remove(SAVE_FILE);
+    check_board();              /* it may have been saved in mid-move */
+}
+
+static void choose_mode(void)
+{
+    const char *const names[] = { ui_tr(JEWELS_NORMAL), ui_tr(JEWELS_PUZZLE) };
+    int chosen = ui_choose(ui_tr(JEWELS_MODE), names, ARRAYLEN(names),
+                           game.tmp_type);
+
+    if (chosen >= 0)
+        game.tmp_type = chosen;
+}
+
+/* false: the menu is done */
+static bool run_menu(void)
+{
+    enum { RESUME, NEW_GAME, MODE, SCORES, QUIT_WITHOUT_SAVING, ENTRIES };
+    const char *const names[ENTRIES] = {
+        ui_tr(JEWELS_RESUME_GAME), ui_tr(JEWELS_START_NEW_GAME),
+        ui_tr(game.tmp_type == GAME_TYPE_PUZZLE ? JEWELS_MODE_PUZZLE
+                                                : JEWELS_MODE_NORMAL),
+        ui_tr(JEWELS_HIGH_SCORES), ui_tr(LANG_QUIT_WITHOUT_SAVING),
+    };
+    int first = have_game ? RESUME : NEW_GAME;
+    const struct ui_app_menu menu = {
+        .title = "Jewels", .entries = names + first,
+        .count = (have_game ? ENTRIES : QUIT_WITHOUT_SAVING) - first,
+        .help = ui_tr(JEWELS_HELP), .about = ui_tr(JEWELS_ABOUT),
+    };
+    int chosen = ui_app_menu(&menu);
+
+    switch (chosen < 0 ? chosen : chosen + first) {
+    case RESUME:
+        if (!playing)
+            start_game(false);
+        return false;
+    case NEW_GAME:
+        if (have_game && !ui_confirm(ui_tr(JEWELS_GIVE_UP)))
+            return true;
+        start_game(true);
+        return false;
+    case MODE:
+        choose_mode();
+        return true;
+    case SCORES:
+        ui_push(&scores_screen);
+        return false;
+    case QUIT_WITHOUT_SAVING:
+        have_game = false;
+        ui_quit();
+        return false;
+    default:
+        if (!playing)
+            ui_quit();
+        return false;
+    }
+}
+
+static void open_menu(void)
+{
+    while (run_menu())
+        ;
+}
+
+static void board_enter(void)
+{
+    share_colors();
+    if (!playing)
+        open_menu();
+    else if (phase != IDLE)
+        ui_set_tick_rate(TICK_HZ);
+}
+
+/* ---- events ---- */
+
+static bool on_board(int x, int y)
+{
+    return x >= 0 && x < BJ_WIDTH && y >= 0 && y < BJ_HEIGHT - 1;
+}
+
+/* The pair changes places from where it is on the screen now */
+static void start_swap(int moved)
+{
+    selected.x = -1;
+    dragging = false;
+    jewels_exchange(&game, pair.x, pair.y, pair.dx, pair.dy);
+    start_phase(SWAPPING, make_layout().cell - moved, 0, SWAP_TICKS,
+                UI_EASE_OUT);
+}
+
+/* The jewel under the finger goes with it, up to its neighbour's place, and
+ * the neighbour the other way */
+static void drag(const struct ui_event *event)
+{
+    struct layout layout = make_layout();
+    int across = event->x - event->start_x, down = event->y - event->start_y;
+    bool sideways = abs(across) > abs(down);
+
+    if (!rect_contains(layout.board, event->start_x, event->start_y))
+        return;
+    if (dragging)
+        ui_redraw_rect(pair_rect(&layout));
+    pair.x = (event->start_x - layout.board.x) / layout.cell;
+    pair.y = (event->start_y - layout.board.y) / layout.cell;
+    pair.dx = sideways ? (across > 0 ? 1 : -1) : 0;
+    pair.dy = sideways ? 0 : down > 0 ? 1 : -1;
+    dragging = on_board(pair.x + pair.dx, pair.y + pair.dy);
+    if (!dragging)
+        return;
+    int moved = MIN(MAX(abs(across), abs(down)), layout.cell);
+    ui_anim_start(&motion, moved, moved, 0, UI_EASE_LINEAR);
+    ui_redraw_rect(pair_rect(&layout));
+}
+
+static void end_drag(void)
+{
+    int moved = ui_anim_value(&motion);
+
+    if (moved >= make_layout().cell * 2 / 5) {
+        start_swap(moved);
+        return;
+    }
+    dragging = false;
+    start_phase(RETURNING, moved, 0, SWAP_TICKS / 2, UI_EASE_OUT);
+}
+
+static void tap(int touch_x, int touch_y)
+{
+    struct layout layout = make_layout();
+
+    if (!rect_contains(layout.board, touch_x, touch_y))
+        return;
+    int x = (touch_x - layout.board.x) / layout.cell;
+    int y = (touch_y - layout.board.y) / layout.cell;
+    int dx = x - selected.x, dy = y - selected.y;
+
+    ui_redraw_rect(layout.board);
+    if (selected.x < 0 || abs(dx) + abs(dy) > 1) {
+        selected.x = x;
+        selected.y = y;
+    } else if (dx == 0 && dy == 0) {
+        selected.x = -1;
+    } else {
+        pair.x = selected.x;
+        pair.y = selected.y;
+        pair.dx = dx;
+        pair.dy = dy;
+        start_swap(0);
+    }
+}
+
+static bool touch_event(const struct ui_event *event)
+{
+    if (phase != IDLE || over_text)
+        return false;
+    switch (event->type) {
+    case UI_TOUCH_DRAG:
+        drag(event);
+        break;
+    case UI_TOUCH_UP:
+        if (dragging)
+            end_drag();
+        else if (event->x == event->start_x && event->y == event->start_y)
+            tap(event->x, event->y);    /* a slow one */
+        break;
+    case UI_TOUCH_TAP:
+        tap(event->x, event->y);
+        break;
+    default:
+        break;
+    }
+    return false;                       /* they redraw what changed */
+}
+
+/* A game controller moves the mark; Select, then a direction, swaps */
+static bool controller_event(const struct ui_event *event)
+{
+    static bool picked;
+    int dx = event->type == UI_KEY_RIGHT ? 1 : event->type == UI_KEY_LEFT ? -1
+                                                                         : 0;
+    int dy = event->type == UI_KEY_DOWN ? 1 : event->type == UI_KEY_UP ? -1
+                                                                       : 0;
+
+    if (event->type == UI_KEY_SELECT)
+        picked = selected.x >= 0 && !picked;
+    else if (dx == 0 && dy == 0)
+        return false;
+    if (phase != IDLE || over_text)
+        return !over_text;
+    if (selected.x < 0) {
+        selected.x = selected.y = 0;
+        picked = false;
+    } else if (on_board(selected.x + dx, selected.y + dy) && (dx || dy)) {
+        if (picked) {
+            pair.x = selected.x;
+            pair.y = selected.y;
+            pair.dx = dx;
+            pair.dy = dy;
+            picked = false;
+            start_swap(0);
+            return true;
+        }
+        selected.x += dx;
+        selected.y += dy;
+    }
+    return true;
+}
+
+static bool board_event(const struct ui_event *event)
+{
+    switch (event->type) {
+    case UI_ACTIVATE:
+        start_game(true);
+        return true;
+    case UI_KEY_MENU:
+        open_menu();
+        return true;
+    default:
+        return controller_event(event) || touch_event(event);
+    }
+}
+
+static bool board_owns_drag(int x, int y)
+{
+    return x >= UI_BACK_EDGE && rect_contains(make_layout().board, x, y);
+}
+
+static void leave(enum plugin_status status)
+{
+    (void)status;
+    if (playing && have_game) {
+        settle_at_once();
+        jewels_savegame(&game);
+    }
+    highscore_save(SCORE_FILE, highscores, NUM_SCORES);
+}
+
+static const struct ui_screen board_screen = {
+    .name = "board", .enter = board_enter, .draw = board_draw,
+    .event = board_event, .owns_drag = board_owns_drag, .tick = board_tick,
+};
+
+enum plugin_status plugin_start(const void *parameter)
+{
+    static const struct ui_app jewels = {
+        .name = "jewels", .first = &board_screen, .leave = leave,
+        .texts = &jewels_texts,
+    };
+
+    (void)parameter;
+    highscore_load(SCORE_FILE, highscores, NUM_SCORES);
+    have_game = jewels_loadgame(&game);
+    if (!have_game) {
+        memset(&game, 0, sizeof(game));
+        game.tmp_type = GAME_TYPE_NORMAL;
+    }
+    return ui_run(&jewels);
+}
+
+#endif /* NATIVE_TOUCH */

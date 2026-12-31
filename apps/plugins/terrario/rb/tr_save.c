@@ -8,6 +8,7 @@
 #include "world.h"
 #include "npc.h"
 #include "tr_game.h"
+#include "lib/ui/ui_saved.h"
 
 #define MAGIC 0x31525254 /* "TRR1" */
 
@@ -37,12 +38,10 @@ struct HousingSave {
 static int fd;
 static uint8_t iobuf[512];
 static int iolen;
-static bool ioerr;
 
 static void flush(void)
 {
-	if (iolen && rb->write(fd, iobuf, iolen) != iolen)
-		ioerr = true;
+	ui_file_write(iobuf, iolen);
 	iolen = 0;
 }
 
@@ -68,7 +67,9 @@ static bool get(void *data, int n)
 
 bool getSave(void)
 {
-	return rb->file_exists(TR_SAVE_PATH);
+	ui_saved_take_over(TR_SAVE_PATH, ".tmp");
+	/* a card that fails for a moment has a world: it may not be replaced */
+	return !ui_file_recover(TR_SAVE_PATH) || !ui_file_is_missing(TR_SAVE_PATH);
 }
 
 bool tr_save_peek(int *width, int *height)
@@ -125,14 +126,12 @@ void saveGame(void)
 
 	save.error = -99;
 	rb->mkdir(TR_DIR);
-	fd = rb->open(TR_SAVE_PATH ".tmp", O_WRONLY | O_CREAT | O_TRUNC, 0666);
-	if (fd < 0)
+	if (!ui_file_recover(TR_SAVE_PATH) || !ui_file_begin(TR_SAVE_PATH))
 	{
 		save.error = -3;
 		return;
 	}
 	iolen = 0;
-	ioerr = false;
 	put(&h, sizeof h);
 	put(&ps, sizeof ps);
 	put(world.chests.chests, h.numChests * sizeof(struct Chest));
@@ -167,16 +166,8 @@ void saveGame(void)
 		i += run;
 	}
 	flush();
-	if (rb->close(fd) < 0)
-		ioerr = true;
-	if (ioerr)
-	{
-		rb->remove(TR_SAVE_PATH ".tmp");
+	if (ui_file_finish(true) != UI_FILE_SAVED)
 		save.error = -3;
-		return;
-	}
-	rb->remove(TR_SAVE_PATH);
-	rb->rename(TR_SAVE_PATH ".tmp", TR_SAVE_PATH);
 }
 
 void loadSave(void)

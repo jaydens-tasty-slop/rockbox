@@ -15,9 +15,9 @@ static const char *const help[] = {
     "Block puzzle after 1010!: place the three offered pieces on the "
     "10x10 board; full rows and columns clear.", "",
     "Left/Right: pick a piece. Directions: move it.", "",
-    "Select: choose / place (A).", "",
-    "Select + Down: back to the piece choice (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: choose / place (A).", "A: choose / place."), "",
+    AB_HELP("Select + Down: back to the piece choice (B).", "B: back to the piece choice."), "",
+    AB_HELP_MENU,
     NULL
 };
 

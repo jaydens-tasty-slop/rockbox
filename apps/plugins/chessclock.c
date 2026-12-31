@@ -700,14 +700,14 @@ static int run_timer(int nr)
         button = rb->button_get(false);
         switch (button) {
             /* OFF/ON key to exit */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_HOME:
 #endif
             case CHC_QUIT:
                 return CHCL_CANCEL; /* Indicate exit */
 
             /* PLAY = Stop/Start toggle */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case CHC_STARTSTOP:
@@ -716,7 +716,7 @@ static int run_timer(int nr)
                 break;
 
             /* LEFT = Reset timer */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_X:
 #endif
             case CHC_RESET:
@@ -724,7 +724,7 @@ static int run_timer(int nr)
                 break;
 
                 /* MENU  */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
 #endif
             case CHC_MENU:
@@ -791,7 +791,7 @@ static int run_timer(int nr)
             break;
 
             /* UP (RIGHT/+) = Scroll Lap timer up */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
 #endif
             case CHC_SETTINGS_INC:
@@ -800,7 +800,7 @@ static int run_timer(int nr)
                 break;
 
             /* DOWN (LEFT/-) = Scroll Lap timer down */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L1:
 #endif
             case CHC_SETTINGS_DEC:
@@ -849,7 +849,7 @@ static int chessclock_set_int(char* string,
         switch(button) {
             case CHC_SETTINGS_INC:
             case CHC_SETTINGS_INC | BUTTON_REPEAT:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
             case BUTTON_PAD_R1 | BUTTON_REPEAT:
 #endif
@@ -858,14 +858,14 @@ static int chessclock_set_int(char* string,
 
             case CHC_SETTINGS_DEC:
             case CHC_SETTINGS_DEC | BUTTON_REPEAT:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L1:
             case BUTTON_PAD_L1 | BUTTON_REPEAT:
 #endif
                 *variable -= step;
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case CHC_SETTINGS_OK:
@@ -875,7 +875,7 @@ static int chessclock_set_int(char* string,
                 done = true;
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B:
             case BUTTON_PAD_HOME:
 #endif

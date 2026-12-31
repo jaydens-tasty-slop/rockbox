@@ -3,9 +3,9 @@
 # card data (music, speech, images, levels) from: one for each game with a
 # tools/<game>_data.py. A checkout already at its commit is left alone.
 #   tools/fetch_upstream.sh [DIR]     default: POKITTO_UPSTREAM's default,
-#                                     build/np/src next to the rockbox tree
+#                                     ~/.cache/rockbox/pokitto
 set -e
-DIR=${1:-$(cd "$(dirname "$0")/../../../../.." && pwd)/build/np/src}
+DIR=${1:-${XDG_CACHE_HOME:-$HOME/.cache}/rockbox/pokitto}
 mkdir -p "$DIR"
 while read -r name url commit; do
     if [ "$(git -C "$DIR/$name" rev-parse -q --verify HEAD 2>/dev/null)" != "$commit" ]; then

@@ -560,6 +560,27 @@
 #define UI_LCD_POSX 0
 #define UI_LCD_POSY 0
 
+#elif defined(YP4_SL6806)
+#define UI_TITLE "YP4 SL6806 (experimental)"
+#define UI_WIDTH LCD_WIDTH
+#define UI_HEIGHT LCD_HEIGHT
+#define UI_LCD_POSX 0
+#define UI_LCD_POSY 0
+
+#elif defined(M7_SL6806)
+#define UI_TITLE "M7 SL6806 (experimental)"
+#define UI_WIDTH LCD_WIDTH
+#define UI_HEIGHT LCD_HEIGHT
+#define UI_LCD_POSX 0
+#define UI_LCD_POSY 0
+
+#elif defined(D30_SL6806)
+#define UI_TITLE "D30 SL6806 (experimental)"
+#define UI_WIDTH LCD_WIDTH
+#define UI_HEIGHT LCD_HEIGHT
+#define UI_LCD_POSX 0
+#define UI_LCD_POSY 0
+
 #elif defined(SIMULATOR)
 #error no UI defines
 #endif

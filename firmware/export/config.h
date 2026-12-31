@@ -88,6 +88,7 @@
 #define N10480H     10480
 #define TACHYON     4000
 #define X86_64_UEFI 8664
+#define BDJ_VM      1410 /* MIPS I virtual machine on a Blu-ray player */
 
 /* platforms
  * bit fields to allow PLATFORM_HOSTED to be OR'ed e.g. with a
@@ -287,6 +288,7 @@
 #define LCD_YP3           75 /* Experimental low-memory logical display */
 #define LCD_TENGSEN       76 /* Tengsen players' DCS panels on the Lark LCD controller */
 #define LCD_UEFI          77 /* UEFI GOP framebuffer */
+#define LCD_BDJ           78 /* Blu-ray player graphics plane */
 
 /* LCD_PIXELFORMAT */
 #define HORIZONTAL_PACKING 1
@@ -374,6 +376,7 @@ Lyre prototype 1 */
 #define RTC_SL6801   29 /* SL6801 PMU calendar */
 #define RTC_LARK     30 /* Actions Lark RTC_0 */
 #define RTC_UEFI     31 /* UEFI runtime services */
+#define RTC_BDJ      32 /* the player's clock */
 
 /* USB On-the-go */
 #define USBOTG_M66591   6591 /* M:Robe 500 */
@@ -596,12 +599,22 @@ Lyre prototype 1 */
 #include "config/erosqnative.h"
 #elif defined(ECHO_R1)
 #include "config/echor1.h"
+#elif defined(YP3_SL6801_T28M)
+#include "config/yp3t28m.h"
+#elif defined(YP3_SL6801_ACCESS)
+#include "config/yp3access.h"
 #elif defined(YP3_SL6801)
 #include "config/yp3.h"
 #elif defined(TS17_LARK)
 #include "config/ts17.h"
 #elif defined(TS28_LARK)
 #include "config/ts28.h"
+#elif defined(YP4_SL6806)
+#include "config/yp4.h"
+#elif defined(M7_SL6806)
+#include "config/m7.h"
+#elif defined(D30_SL6806)
+#include "config/d30.h"
 #elif defined(SURFANS_F28)
 #include "config/surfansf28.h"
 #elif defined(RG_NANO)
@@ -620,8 +633,39 @@ Lyre prototype 1 */
 #include "config/hibyr1native.h"
 #elif defined(UEFI_X64)
 #include "config/uefix64.h"
+#elif defined(BDJ)
+#include "config/bdj.h"
 #else
 #error "unknown hardware platform!"
+#endif
+
+/* The SL6801 family's players (the YP3 on the SL6801, the YP4, M7 and
+ * D30 on the SL6806): one switch for the fixes and the small-RAM policy their
+ * shared code keeps, set in their simulators too (CONFIG_CPU is not SL6801
+ * there) */
+#if defined(YP3_SL6801) || defined(YP4_SL6806) || defined(M7_SL6806) || \
+    defined(D30_SL6806)
+#define SL6801_FAMILY
+#endif
+
+/* Behind round corners plugins get a smaller screen, the canvas, which lies
+ * clear of them (apps/plugin_canvas.c): it is their LCD_WIDTH x LCD_HEIGHT.
+ * A plugin in apps/plugins/FULL_PANEL has the whole panel. */
+#if defined(HAVE_LCD_ROUNDED_CORNERS) && LCD_WIDTH == 240 && LCD_HEIGHT == 296
+#define HAVE_PLUGIN_CANVAS
+#define PLUGIN_CANVAS_X 16
+#define PLUGIN_CANVAS_Y 20
+#define PLUGIN_CANVAS_WIDTH 208
+#define PLUGIN_CANVAS_HEIGHT 256
+#if (defined(PLUGIN) && !defined(PLUGIN_FULL_PANEL)) || defined(PLUGIN_BITMAPS)
+#define LCD_FBWIDTH 240     /* the framebuffer's rows stay the panel's */
+#undef LCD_WIDTH
+#define LCD_WIDTH PLUGIN_CANVAS_WIDTH
+#undef LCD_HEIGHT
+#define LCD_HEIGHT PLUGIN_CANVAS_HEIGHT
+#undef HAVE_LCD_ROUNDED_CORNERS
+#undef LCD_CORNER_RADIUS
+#endif
 #endif
 
 #ifndef CONFIG_CPU
@@ -681,12 +725,16 @@ Lyre prototype 1 */
 # endif
 #endif
 
-#if CONFIG_BINFMT == BINFMT_ROCK
+#if CONFIG_BINFMT == BINFMT_ROCK && CONFIG_CPU != BDJ_VM
 # define HAVE_LC_OPEN_FROM_MEM
 #endif
 
-/* Codec buffering requires the ability to load code from RAM */
-#if defined(HAVE_LC_OPEN_FROM_MEM)
+/* Codec buffering requires the ability to load code from RAM. Not with a
+ * capped buffer that loads the next track ahead: the few KB are for audio,
+ * and a load tried again when that did not fit left the codec's first copy
+ * in the buffer for good. */
+#if defined(HAVE_LC_OPEN_FROM_MEM) && \
+    !defined(TARGET_AUDIO_BUFFER_CAP_LOAD_AHEAD)
 # define HAVE_CODEC_BUFFERING
 #endif
 
@@ -722,6 +770,11 @@ Lyre prototype 1 */
 /* define for all cpus from TCC780 family */
 #if (CONFIG_CPU == TCC7801)
 #define CPU_TCC780X
+#endif
+
+/* Covers in the playback buffer, unless they stay on the card */
+#if defined(HAVE_ALBUMART) && !defined(HAVE_ALBUMART_CACHE)
+#define HAVE_BUFFERED_ALBUMART
 #endif
 
 /* Dev builds (HAVE_DEVLOG, devlog.h): Home on the main menu selects its
@@ -1031,7 +1084,7 @@ Lyre prototype 1 */
  * plenty of RAM. Both features can be enabled independently. */
 #if (MEMORYSIZE >= 8) && !defined(BOOTLOADER) && (defined(CHECKWPS) || !defined(__PCTOOL__)) \
     && !defined(APPLICATION)
-#ifndef SIMULATOR
+#if !defined(SIMULATOR) && !defined(HAVE_SYSCALL_FILESYSTEM)
 #define HAVE_DIRCACHE
 #endif
 #ifdef HAVE_TAGCACHE
@@ -1392,6 +1445,18 @@ Lyre prototype 1 */
 #define HAVE_TOUCH_GESTURES
 #endif
 
+#if defined(HAVE_TOUCH_GESTURES) && defined(HAVE_KEYLOCK_SCREEN_OFF) && \
+    defined(HAVE_BACKLIGHT) && !defined(BOOTLOADER)
+/* A touch that lands on a dark screen only lights it: nobody sees what is
+ * under the finger then (firmware/drivers/button.c) */
+#define HAVE_WAKING_TOUCH
+#endif
+
+#if defined(HAVE_KEYLOCK_SCREEN_OFF) || defined(HAVE_WAKING_TOUCH)
+/* backlight_is_shown(): the light itself, whoever switched it */
+#define HAVE_BACKLIGHT_SHOWN
+#endif
+
 #if defined(HAVE_USB_CHARGING_ENABLE) && defined(HAVE_USBSTACK)
 /* USB charging support in the USB stack requires timeout objects */
 #define INCLUDE_TIMEOUT_API
@@ -1488,6 +1553,19 @@ Lyre prototype 1 */
 #endif /* BOOTLOADER */
 
 #endif /* HAVE_USBSTACK */
+
+/* HAVE_USB_REMOTE, a target's choice (config/ts17.h): the player as a USB
+ * keyboard and mouse while a plugin is open that wants it (usb_remote.h). On
+ * its own where the stack's HID driver isn't built. */
+#ifdef HAVE_USB_REMOTE
+#if !defined(HAVE_USBSTACK) || !defined(HAVE_MODERN_PLUGINS) \
+    || !defined(HAVE_USB_POWER) || defined(USB_ENABLE_HID) \
+    || defined(BOOTLOADER) || defined(SIMULATOR)
+#undef HAVE_USB_REMOTE
+#elif !defined(USB_REMOTE_PRODUCT_ID)   /* Windows remembers a driver for each */
+#define USB_REMOTE_PRODUCT_ID 0x0010
+#endif
+#endif
 
 /* AVRCP keys from Bluetooth headsets */
 #if defined(HAVE_BLUETOOTH) && !defined(BOOTLOADER) && !defined(HAVE_MULTIMEDIA_KEYS)
@@ -1588,6 +1666,124 @@ Lyre prototype 1 */
 
 #if defined(PCM_NATIVE_BITDEPTH) && (PCM_NATIVE_BITDEPTH > 16)
 #define WANT_SWVOL_32
+#endif
+
+#if defined(HAVE_BLUETOOTH_HID) && !defined(HAVE_PAD_BUTTONS)
+/* A Bluetooth game controller's buttons are the BUTTON_PAD_* codes; a touch
+ * target without it defines HAVE_PAD_BUTTONS itself for an on-screen pad.
+ * Keymaps and plugins act on the codes under HAVE_PAD_BUTTONS. */
+#define HAVE_PAD_BUTTONS
+#endif
+
+#if defined(HAVE_BLUETOOTH_HID) && defined(HAVE_TOUCH_GESTURES) && \
+    !defined(HAVE_ONSCREEN_PAD)
+/* A touch player with no pad on its screen: games that only take a d-pad ask
+ * for a gamepad (apps/plugins/lib/gamepad_game.h) */
+#define HAVE_GAMEPAD_GAMES
+#endif
+
+/* The Reader (apps/plugins/reader) opens text files in place of text_viewer
+ * and speedread. With its unpacking buffer it takes up to 121 KiB. */
+#if defined(HAVE_MODERN_PLUGINS) && PLUGIN_BUFFER_SIZE >= 0x1e800
+#define HAVE_READER
+#endif
+
+/* Ways into Covers (apps/plugins/covers) from the database and from a song's
+ * menus, there in the place of PictureFlow. */
+#if defined(HAVE_MODERN_PLUGINS) && defined(HAVE_TAGCACHE)
+#define HAVE_COVERS_SHORTCUTS
+#endif
+
+/* RockTrack (apps/plugins/rocktrack), which also opens songs from the file
+ * browser. Its touch views need the plugin UI library. */
+#if (defined(YP3_SL6801) || defined(TS17_LARK) || defined(TS28_LARK) || \
+     defined(ROCKTRACK_ANY_TARGET)) && \
+    (!defined(HAVE_TOUCHSCREEN) || defined(HAVE_MODERN_PLUGINS))
+#define HAVE_ROCKTRACK
+#endif
+
+#if defined(SIMULATOR) && defined(HAVE_MODERN_PLUGINS) && \
+    !defined(HAVE_ACCELEROMETER)
+/* The tilt apps (apps/plugins/tilt) can be tried in the simulator of a player
+ * that has no motion sensor: the mouse tilts it (accelerometer-sdl.c) */
+#define HAVE_ACCELEROMETER
+#endif
+
+/* The core tells a plugin that the player switches off (SYS_EVENT_POWEROFF),
+ * whoever was given the event: also from the core's menus and keyboard. */
+#if defined(HAVE_MODERN_PLUGINS) || defined(HAVE_ROCKTRACK)
+#define HAVE_POWEROFF_EVENT
+#endif
+
+/* The image viewers' jpeg and png decoders that reduce a picture while they
+ * read it, for players without the memory for a whole one */
+#ifdef HAVE_MODERN_PLUGINS
+#define HAVE_SMALL_PICTURES
+#endif
+
+/* The image viewer on the plugin UI library. It writes 16 bit pixels into the
+ * framebuffer, so a display with a palette keeps the viewer before it. */
+#if defined(HAVE_MODERN_PLUGINS) && !defined(HAVE_LCD_PALETTE)
+#define HAVE_MODERN_IMAGEVIEWER
+#endif
+
+/* Authenticator (apps/plugins/authenticator) in the place of otp.c: in
+ * simulators, dev builds, and where a build asks for it with
+ * -DHAVE_AUTHENTICATOR. For releases remove the condition's second line. */
+#if defined(HAVE_MODERN_PLUGINS) && CONFIG_RTC && !defined(HAVE_AUTHENTICATOR) && \
+    (defined(SIMULATOR) || defined(HAVE_DEVLOG))
+#define HAVE_AUTHENTICATOR
+#endif
+
+/* A data link between two players (bt_link.h): a build asks for it with
+ * -DHAVE_BT_LINK */
+#if defined(HAVE_BT_LINK) && (!defined(HAVE_BLUETOOTH) || defined(BOOTLOADER))
+#undef HAVE_BT_LINK
+#endif
+
+/* The player as a Bluetooth remote control (bt_remote.h): a build asks for it
+ * with -DHAVE_BT_REMOTE */
+#if defined(HAVE_BT_REMOTE) && (!defined(HAVE_BLUETOOTH) || defined(BOOTLOADER))
+#undef HAVE_BT_REMOTE
+#endif
+
+/* Files that a computer or phone sends over Bluetooth (bt_file_info()): a
+ * build asks for them with -DHAVE_BT_FILES. No target defines it: tested only
+ * against Linux computers so far, not with a phone or by hand */
+#if defined(HAVE_BT_FILES) && (!defined(HAVE_BLUETOOTH) || defined(BOOTLOADER))
+#undef HAVE_BT_FILES
+#endif
+
+/* Files sent to a computer or phone over Bluetooth (bt_push_start()): a
+ * build asks for them with -DHAVE_BT_SEND. No target defines it, for the
+ * same reason */
+#if defined(HAVE_BT_SEND) && (!defined(HAVE_BLUETOOTH) || defined(BOOTLOADER))
+#undef HAVE_BT_SEND
+#endif
+
+#if defined(HAVE_BT_FILES) || defined(HAVE_BT_SEND)
+#define HAVE_BT_TRANSFER
+#endif
+
+/* The main menu's Shut Down (HAVE_SELECT_POWER_KEY) where the power can't go
+ * off on a charger: it says to unplug the cable */
+#if defined(HAVE_SELECT_POWER_KEY) && CONFIG_CHARGING && \
+    !defined(HAVE_POWEROFF_WHILE_CHARGING)
+#define HAVE_SHUTDOWN_UNPLUG
+#endif
+
+/* Plugins that talk to another player (player_link.h): over that link, or
+ * between simulators */
+#if defined(HAVE_BT_LINK) || \
+    (defined(SIMULATOR) && defined(HAVE_MODERN_PLUGINS) && defined(__linux__))
+#define HAVE_PLAYER_LINK
+#endif
+
+/* const for a table that is only read but was never declared so */
+#ifdef CONST_TABLES_IN_FLASH
+#define FLASH_CONST const
+#else
+#define FLASH_CONST
 #endif
 
 #endif /* __CONFIG_H__ */

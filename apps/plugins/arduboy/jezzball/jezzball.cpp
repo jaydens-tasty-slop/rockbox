@@ -75,8 +75,8 @@ void preparelevel()
   int numballs = constrain(level, 1, Ball::maxballs);
 
   //each board has at least one ball
-  //there cannot be more boards than balls
-  boards = (Board **)::operator new(numballs * sizeof(Board *));
+  //there cannot be more boards than balls, but split() adds an empty one for a moment
+  boards = (Board **)::operator new((numballs + 1) * sizeof(Board *));
   nbboards = 1;
   memset(boards, 0, sizeof(boards));
   boards[0] = new Board(0, 0, BOARDWIDTH, BOARDHEIGHT);

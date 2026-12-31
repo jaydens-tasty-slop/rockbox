@@ -29,11 +29,11 @@ static void (*job)(void);
 
 #ifndef WORKER_CPU1
 
-bool worker_start(void (*fn)(void), void *stack, size_t size)
+bool worker_start(void (*function)(void), void *stack, size_t size)
 {
     (void)stack;
     (void)size;
-    job = fn;
+    job = function;
     return false;
 }
 
@@ -94,7 +94,7 @@ static struct {
     bool ipc_set;                       /* the FIFO is set up for CPU1 */
     uint32_t ctrl;                      /* its setting before */
     bool ipc_was_on;
-} w;
+} worker;
 
 static bool gate_on(unsigned id)
 {
@@ -131,7 +131,7 @@ static bool gate_is_on(unsigned id)
 
 static void __attribute__((used, noinline)) fault_body(const uint32_t *frame)
 {
-    w.fault_pc = frame[EXC_FRAME_PC] | 1;
+    worker.fault_pc = frame[EXC_FRAME_PC] | 1;
     for (;;)
         __asm__ volatile ("wfi");
 }
@@ -163,22 +163,22 @@ static void __attribute__((noreturn)) serve(void)
     for (;;)
     {
         wake_ack();
-        if (w.stop)
+        if (worker.stop)
         {
             REG(IPC_IRQ_EN1) &= ~IPC_BIT1;
-            w.parked = true;
+            worker.parked = true;
             for (;;)
                 __asm__ volatile ("wfi");
         }
-        if (w.seq != seen)
+        if (worker.seq != seen)
         {
-            seen = w.seq;
+            seen = worker.seq;
             worker_barrier();
-            uint32_t t0 = sl6801_us();
+            uint32_t started = sl6801_us();
             job();
-            w.busy_us += sl6801_us() - t0;
+            worker.busy_us += sl6801_us() - started;
             worker_barrier();
-            w.done = seen;
+            worker.done = seen;
             continue;
         }
         __asm__ volatile ("wfi");
@@ -188,8 +188,9 @@ static void __attribute__((noreturn)) serve(void)
 static void entry(void)
 {
     REG(SCB_VTOR) = (uint32_t)vectors;
-    REG(SCB_CPACR) |= 0x00f00000;       /* FPU access, as stock grants it */
-    REG(0x40000060) = 8;                /* as stock does (meaning unknown) */
+    /* CPU1 sets bit 3 here once before its main code in every known
+     * firmware (F-0310); what the bit does is not known, so it is kept */
+    REG(0x40000060) = 8;
     REG(IPC_IRQ_EN1) |= IPC_BIT1;
     REG(NVIC_ISER(IPC_IRQ)) = NVIC_BIT(IPC_IRQ);
     __asm__ volatile ("dsb\n\tisb" ::: "memory");
@@ -222,89 +223,91 @@ static void wake(void)
     }
 }
 
-bool worker_start(void (*fn)(void), void *stack, size_t size)
+bool worker_start(void (*function)(void), void *stack, size_t size)
 {
-    job = fn;
-    rb->memset((void *)&w, 0, sizeof(w));
+    job = function;
+    rb->memset((void *)&worker, 0, sizeof(worker));
     if (!stack || !gate_on(SPI_GATE))
         return false;
-    w.ipc_was_on = gate_is_on(IPC_GATE);
+    worker.ipc_was_on = gate_is_on(IPC_GATE);
     if (!gate_on(IPC_GATE))
         return false;
-    w.ctrl = REG(IPC_CTRL);
-    w.ipc_set = true;
-    REG(IPC_CTRL) = (w.ctrl & ~IPC_CTRL_RX1) | IPC_CTRL_CPU1;
+    worker.ctrl = REG(IPC_CTRL);
+    worker.ipc_set = true;
+    REG(IPC_CTRL) = (worker.ctrl & ~IPC_CTRL_RX1) | IPC_CTRL_CPU1;
     while (REG(IPC_COUNT1) & 7)
         (void)REG(IPC_DATA1);
 
-    uint32_t t = (uint32_t)trampoline | 1, e = (uint32_t)entry | 1;
-    uint32_t sp = ((uintptr_t)stack + size) & ~7u;
-    REG(BOOT_TRAMPOLINE) = t;
-    REG(BOOT_SP) = sp;
-    REG(BOOT_ENTRY) = e;
+    const uint32_t launch = (uint32_t)trampoline | 1;
+    const uint32_t start = (uint32_t)entry | 1;
+    uint32_t stack_top = ((uintptr_t)stack + size) & ~7u;
+    REG(BOOT_TRAMPOLINE) = launch;
+    REG(BOOT_SP) = stack_top;
+    REG(BOOT_ENTRY) = start;
     __asm__ volatile ("dsb" ::: "memory");
-    if (REG(BOOT_TRAMPOLINE) != t || REG(BOOT_SP) != sp ||
-        REG(BOOT_ENTRY) != e)
+    if (REG(BOOT_TRAMPOLINE) != launch || REG(BOOT_SP) != stack_top ||
+        REG(BOOT_ENTRY) != start)
     {
         worker_stop();
         return false;
     }
     gate_off(CPU1_GATE);
     __asm__ volatile ("dsb" ::: "memory");
-    w.on = gate_on(CPU1_GATE);
-    if (!w.on)
+    worker.on = gate_on(CPU1_GATE);
+    if (!worker.on)
         worker_stop();
-    return w.on;
+    return worker.on;
 }
 
 void worker_stop(void)
 {
-    if (w.on)
+    if (worker.on)
     {
-        w.stop = true;
+        worker.stop = true;
         wake();
         long until = *rb->current_tick + STOP_WAIT;
-        while (!w.parked && TIME_BEFORE(*rb->current_tick, until))
+        while (!worker.parked && TIME_BEFORE(*rb->current_tick, until))
             ;
-        w.on = false;
+        worker.on = false;
     }
-    if (!w.ipc_set)
+    if (!worker.ipc_set)
         return;
     gate_off(CPU1_GATE);
-    REG(IPC_CTRL) = w.ctrl;
-    if (!w.ipc_was_on)
+    REG(IPC_CTRL) = worker.ctrl;
+    if (!worker.ipc_was_on)
         gate_off(IPC_GATE);
-    w.ipc_set = false;
+    worker.ipc_set = false;
 }
 
 void worker_run(void)
 {
-    if (!w.on)
+    if (!worker.on)
     {
         job();
         return;
     }
-    w.started = *rb->current_tick;
+    worker.started = *rb->current_tick;
     worker_barrier();
-    w.seq++;
+    worker.seq++;
     wake();
 }
 
 bool worker_busy(void)
 {
-    if (!w.on)
+    if (!worker.on)
         return false;
-    if (w.done != w.seq)
+    if (worker.done != worker.seq)
     {
-        if (!w.fault_pc && TIME_BEFORE(*rb->current_tick, w.started + RUN_TIMEOUT))
+        if (!worker.fault_pc &&
+            TIME_BEFORE(*rb->current_tick, worker.started + RUN_TIMEOUT))
             return true;
 #ifdef HAVE_DEVLOG
         rb->dev_msg("video", "cpu1 stopped (fault pc %08lx)",
-                        (unsigned long)w.fault_pc);
+                        (unsigned long)worker.fault_pc);
 #endif
         /* this core does the work from now on */
         gate_off(CPU1_GATE);
-        w.on = false;
+        worker.on = false;
         return false;
     }
     worker_barrier();
@@ -313,7 +316,7 @@ bool worker_busy(void)
 
 uint32_t worker_busy_us(void)
 {
-    return w.busy_us;
+    return worker.busy_us;
 }
 
 #endif /* WORKER_CPU1 */

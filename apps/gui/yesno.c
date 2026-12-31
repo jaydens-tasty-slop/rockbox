@@ -32,6 +32,9 @@
 #include "splash.h"
 #include "backlight.h"
 #include "statusbar-skinned.h"
+#include "font.h"
+#include "rbunicode.h"
+#include "line.h"
 #ifdef HAVE_DEVLOG
 #include "dev_shell.h"
 #endif
@@ -42,6 +45,15 @@
 #ifdef HAVE_UI_TRANSITIONS
 #include "transition.h"
 #endif
+#ifdef HAVE_YESNO_FIT
+#ifdef HAVE_YESNO_WORDWRAP
+/* set for yesno_pop()'s question: rows that end at spaces, no scrolling */
+static bool wrap_question;
+#endif
+#define ROW_MARGIN 4        /* a wrapped row leaves this free */
+#define BUTTON_MIN_H 44     /* a button to tap: a finger's height */
+#define KEY_ROWS 2          /* that say which key is Yes and which is No */
+#endif
 
 struct gui_yesno
 {
@@ -49,12 +61,22 @@ struct gui_yesno
     const struct text_message * main_message;
     struct screen * display;
     int vp_lines;
+#ifdef HAVE_YESNO_FIT
+    bool wrap;          /* rows end at spaces */
+    bool full;          /* the theme's list area is too small for it: on the
+                         * whole screen, every row wrapped */
+    int row_w;          /* a wrapped row's width */
+    int rows, space;    /* the question's rows, and how many are shown */
+    int button_y;       /* the plain question's buttons on a touchscreen */
+    long start_tick;
+#endif
     /* timeout data */
     long end_tick;
     enum yesno_res tmo_default_res;
 #ifdef YESNO_ALERT
     /* the alert card's buttons, viewport relative, for the hit test */
     bool drawn;
+    int pad, inset, text_x, text_y, first;
     int btn_y, btn_h, btn_w, no_x, yes_x;
 #endif
 };
@@ -73,6 +95,18 @@ static void talk_text_message(const struct text_message * message, bool enqueue)
     }
 }
 
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+/* a line of text, line y of the viewport, clear of the panel's rounded
+ * corners */
+static void put_text_line(struct screen *display, int y, const char *text)
+{
+    struct line_desc line = LINE_DESC_DEFINIT;
+    line.scroll = true;
+    line.clear_corners = true;
+    display->put_line(0, y * display->getcharheight(), &line, "$t", text);
+}
+#endif
+
 static int put_message(struct screen *display,
                         const struct text_message * message,
                         int start, int max_y)
@@ -81,52 +115,246 @@ static int put_message(struct screen *display,
     int ct = MIN(message->nb_lines, max_y - start);
     for(i=0; i < ct; i++)
     {
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+        put_text_line(display, i+start,
+                      P2STR((unsigned char *)message->message_lines[i]));
+#else
         display->puts_scroll(0, i+start,
                              P2STR((unsigned char *)message->message_lines[i]));
+#endif
     }
     return i;
 }
 
-#ifdef YESNO_ALERT
-#define BUTTON_MIN_H 44     /* a pill or text button: a finger's height */
-
-/* wrap s at spaces to maxw; returns the number of lines added (none once
- * the buffer is full: plugins can ask with any number of long lines) */
-static int wrap_lines(struct screen *display, const char *s, int maxw,
-                      char **bufp, char *end, const char **lines, int max)
+#ifdef HAVE_YESNO_FIT
+static inline bool is_alert(const struct gui_yesno *yn)
 {
-    int n = 0;
-    char *p = *bufp;
-    if (end - p < 2)
-        return 0;
-    strlcpy(p, s, end - p);
-    *bufp = p + strlen(p) + 1;
-    while (*p && n < max)
-    {
-        char *fit = NULL, *q;
-        lines[n++] = p;
-        for (q = p;; q++)
-        {
-            if (*q != ' ' && *q != '\0')
-                continue;
-            char c = *q;
-            int w;
-            *q = '\0';
-            display->getstringsize(p, &w, NULL);
-            *q = c;
-            if (w > maxw && fit)
-                break;
-            fit = q;
-            if (!c)
-                break;
-        }
-        if (*fit)
-            *fit++ = '\0';
-        p = fit;
-    }
-    return n;
+#ifdef YESNO_ALERT
+    return yn->display->screen_type == SCREEN_MAIN && yn->display->depth >= 16;
+#else
+    (void)yn;
+    return false;
+#endif
 }
 
+/* The row s starts with, at most yn->row_w wide: its length in bytes, and in
+ * *next where the row after it starts. A row ends at a space. A longer word
+ * scrolls in the theme's list area; elsewhere it goes on in the next row. */
+static int row_length(const struct gui_yesno *yn, const char *s, const char **next)
+{
+    int len = font_measurestring(s, -1, yn->row_w, NULL, NULL, yn->vp.font);
+    if (s[len])
+    {
+        int end = len;
+        while (end > 0 && s[end] != ' ')
+            end--;
+        if (end > 0)
+            len = end;
+        else if (!yn->full && !is_alert(yn))
+            len += strcspn(s + len, " ");
+        else if (len == 0)
+        {
+            ucschar_t ch;
+            len = (const char *)utf8decode(s, &ch) - s;
+        }
+    }
+    *next = s + len + (s[len] == ' ');
+    return len;
+}
+
+static void put_row(struct gui_yesno *yn, int y, const char *text)
+{
+    struct screen *display = yn->display;
+#ifdef YESNO_ALERT
+    if (is_alert(yn))
+    {
+        display->putsxy(yn->text_x, yn->text_y + y * display->getcharheight(), text);
+        return;
+    }
+#endif
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+    put_text_line(display, y, text);
+#else
+    display->puts_scroll(0, y, text);
+#endif
+}
+
+/* The rows of s, the first of them row number row. Draws rows first to
+ * end - 1, row first in line y. Returns the number after its last row. */
+static int put_rows(struct gui_yesno *yn, const char *s, int row,
+                    int first, int end, int y)
+{
+    static char text[200];
+    if (!*s && is_alert(yn))
+        return row;
+    do
+    {
+        const char *next = s + strlen(s);
+        int len = next - s;
+        if (yn->wrap || yn->full || is_alert(yn))
+            len = row_length(yn, s, &next);
+        if (row >= first && row < end)
+        {
+            if (s[len])
+                strlcpy(text, s, MIN(len + 1, (int)sizeof(text)));
+            put_row(yn, y + row - first, s[len] ? text : s);
+        }
+        row++;
+        s = next;
+    }
+    while (*s);
+    return row;
+}
+
+/* The same for the whole question: returns its number of rows */
+static int put_question(struct gui_yesno *yn, int first, int end, int y)
+{
+    const struct text_message *msg = yn->main_message;
+    int row = 0;
+    for (int i = 0; i < msg->nb_lines; i++)
+        row = put_rows(yn, P2STR((const unsigned char *)msg->message_lines[i]),
+                       row, first, end, y);
+    return row;
+}
+
+/* The first row to show: a question too long even for the whole screen moves
+ * up row by row, and starts again after its end */
+static int first_row(const struct gui_yesno *yn)
+{
+    int more = yn->rows - yn->space;
+    if (more <= 0)
+        return 0;
+    return MIN(more, (current_tick - yn->start_tick) / (2 * HZ) % (more + 2));
+}
+
+#ifndef HAVE_TOUCHSCREEN
+/* The lines that say which key is Yes and which is No, the countdown beside
+ * the default */
+static const char *key_line(const struct gui_yesno *yn, bool yes, char *buf, int size)
+{
+    const char *text = yes ? str(LANG_CONFIRM_WITH_BUTTON) : str(LANG_CANCEL_WITH_ANY);
+    if (yn->tmo_default_res != (yes ? YESNO_YES : YESNO_NO))
+        return text;
+    snprintf(buf, size, "%s (%02d)", text,
+             (int)(yn->end_tick - current_tick) / 100);
+    return buf;
+}
+
+/* One row each, which scrolls if it is too long */
+static void put_keys(struct gui_yesno *yn, int y)
+{
+    char buf[80];
+    put_row(yn, y, key_line(yn, true, buf, sizeof(buf)));
+    put_row(yn, y + 1, key_line(yn, false, buf, sizeof(buf)));
+}
+#endif /* !HAVE_TOUCHSCREEN */
+
+/* Counts the question's rows and finds the room for them in yn->vp; false if
+ * something of the question or of the answers has no place */
+static bool measure(struct gui_yesno *yn)
+{
+    struct viewport *vp = &yn->vp;
+    int fh = font_get(vp->font)->height;
+    yn->vp_lines = vp->height / fh;
+    yn->row_w = vp->width - ROW_MARGIN;
+#ifdef YESNO_ALERT
+    if (is_alert(yn))
+    {
+        bool pills = global_settings.alert_style == ALERT_STYLE_PILL;
+        bool frame = global_settings.alert_style >= ALERT_STYLE_FRAME;
+        yn->pad = MAX(14, fh * 3 / 4);
+        yn->inset = frame ? yn->pad / 2 + 4 : 14;
+        yn->btn_h = frame ? MAX(36, fh + 16) : MAX(BUTTON_MIN_H, fh * 2 + 6);
+        yn->row_w = vp->width - 2 * (vp->width / 10) - 2 * yn->pad;
+        yn->rows = put_question(yn, 0, 0, 0);
+        yn->space = MAX(1, (vp->height - yn->pad - (pills ? yn->pad : yn->pad / 2)
+                            - yn->btn_h - yn->inset) / fh);
+        return yn->rows <= yn->space;
+    }
+#endif
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+    if (!yn->full)
+    {
+        /* the first line, the nearest to the panel's top corners, sets it */
+        int left, right;
+        viewport_corner_insets(vp->y, fh, &left, &right);
+        yn->row_w -= MAX(left - vp->x, 0)
+                     + MAX(right - (LCD_WIDTH - vp->x - vp->width), 0);
+    }
+#endif
+    yn->rows = put_question(yn, 0, 0, 0);
+#ifdef HAVE_TOUCHSCREEN
+    /* the buttons have the lower half, or less for a longer question */
+    int button_h = vp->height / 2;
+    if (yn->full)
+        button_h = MAX(MIN(button_h, vp->height - yn->rows * fh),
+                       MIN(button_h, MAX(BUTTON_MIN_H, fh + 8)));
+    yn->button_y = yn->full ? vp->height - button_h : button_h;
+    yn->space = MAX(1, yn->button_y / fh);
+    return yn->rows + (!yn->full && yn->rows + 3 < yn->vp_lines) <= yn->space;
+#else
+    yn->space = MAX(1, yn->vp_lines - KEY_ROWS);
+    return yn->rows <= yn->space && yn->vp_lines > KEY_ROWS;
+#endif
+}
+
+/* What doesn't fit the theme's list area takes the whole screen, clear of
+ * the panel's rounded corners, in the list's font and colours */
+static void fit_question(struct gui_yesno *yn)
+{
+    struct viewport *vp = &yn->vp;
+    int margin = 0;
+    yn->full = false;
+    yn->start_tick = current_tick;
+    if (measure(yn))
+        return;
+    viewportmanager_theme_enable(yn->display->screen_type, false, NULL);
+    yn->full = true;
+    vp->x = vp->y = 0;
+    vp->width = yn->display->lcdwidth;
+    vp->height = yn->display->lcdheight;
+    if (!is_alert(yn))
+    {
+        struct viewport *last_vp = yn->display->set_viewport(vp);
+        yn->display->clear_viewport();
+        yn->display->update_viewport();
+        yn->display->set_viewport(last_vp);
+    }
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+    int left, right;
+    do
+    {
+        margin++;
+        viewport_corner_insets(margin, LCD_HEIGHT - 2 * margin, &left, &right);
+    }
+    while (MAX(left, right) > margin);
+#endif
+    vp->x += margin;
+    vp->y += margin;
+    vp->width -= 2 * margin;
+    vp->height -= 2 * margin;
+    measure(yn);
+}
+
+/* back to the theme's list area, for the answer's message. The theme draws the
+ * rest of the screen only when that has gone, so the question goes first */
+static void unfit_question(struct gui_yesno *yn)
+{
+    if (!yn->full)
+        return;
+    yn->display->scroll_stop_viewport(&yn->vp);
+    viewportmanager_theme_undo(yn->display->screen_type, false);
+    struct viewport *last_vp = yn->display->set_viewport(NULL);
+    yn->display->clear_viewport();
+    yn->display->update_viewport();
+    yn->display->set_viewport(last_vp);
+    viewport_set_defaults(&yn->vp, yn->display->screen_type);
+    yn->vp_lines = viewport_get_nb_lines(&yn->vp);
+    yn->full = false;
+}
+#endif /* HAVE_YESNO_FIT */
+
+#ifdef YESNO_ALERT
 /* an outlined rounded rectangle (Breeze's frames): line, then fill 1 px in */
 static void framed_rect(struct viewport *vp, int x, int y, int w, int h,
                         int r, unsigned line, unsigned fill)
@@ -163,7 +391,10 @@ static void alert_button(struct gui_yesno *yn, int x, const char *label,
     display->getstringsize(buf, &w, &h);
     vp->fg_pattern = text;
     vp->drawmode = DRMODE_FG;
-    display->putsxy(x + (yn->btn_w - w) / 2, yn->btn_y + (yn->btn_h - h) / 2, buf);
+    int text_x = x + (yn->btn_w - w) / 2;
+    if (VP_IS_RTL(vp))      /* putsxy() counts from the right there */
+        text_x = vp->width - w - text_x;
+    display->putsxy(text_x, yn->btn_y + (yn->btn_h - h) / 2, buf);
 }
 
 /* an alert: the list dimmed, a rounded card with the message left-aligned.
@@ -173,12 +404,11 @@ static void alert_button(struct gui_yesno *yn, int x, const char *label,
  * Breeze): an outlined card, outlined buttons at the bottom right in KDE's
  * order (Yes, then No), Yes the default button (accent outline, tinted).
  * block: the same layout, square: a hairline card, No outlined, Yes a solid
- * block in the accent. */
+ * block in the accent. All of it mirrored in a right-to-left language. */
 static void gui_yesno_draw_alert(struct gui_yesno *yn)
 {
     struct screen *display = yn->display;
     struct viewport *vp = &yn->vp;
-    const struct text_message *msg = yn->main_message;
     unsigned fg = vp->fg_pattern, bg = vp->bg_pattern;
     unsigned card = mix_native(bg, fg, 28);
     unsigned second = mix_native(bg, fg, 54);
@@ -188,20 +418,10 @@ static void gui_yesno_draw_alert(struct gui_yesno *yn)
     bool pills = global_settings.alert_style == ALERT_STYLE_PILL;
     bool block = global_settings.alert_style == ALERT_STYLE_BLOCK;
     bool frame = global_settings.alert_style == ALERT_STYLE_FRAME || block;
-    int pad = MAX(14, fh * 3 / 4), inset = frame ? pad / 2 + 4 : 14;
-    static char buf[256];
-    char *bp = buf;
-    const char *lines[8];
-    int n = 0;
-
-    for (int i = 0; i < msg->nb_lines && n < (int)ARRAYLEN(lines); i++)
-        n += wrap_lines(display, P2STR((unsigned char *)msg->message_lines[i]),
-                        cw - 2 * pad, &bp, buf + sizeof(buf), lines + n,
-                        ARRAYLEN(lines) - n);
-    n = MIN(n, MAX(1, (vp->height - 3 * pad - BUTTON_MIN_H) / fh));
+    int pad = yn->pad, inset = yn->inset;
+    int n = MIN(yn->rows, yn->space), first = first_row(yn);
 
     unsigned line = mix_native(bg, fg, 64);
-    yn->btn_h = frame ? MAX(36, fh + 16) : MAX(BUTTON_MIN_H, fh * 2 + 6);
     if (pills)
         yn->btn_w = (cw - 2 * inset - 8) / 2;
     else
@@ -225,6 +445,11 @@ static void gui_yesno_draw_alert(struct gui_yesno *yn)
         yn->yes_x = cx + cw - inset - yn->btn_w;
         yn->no_x = pills ? cx + inset : yn->yes_x - 8 - yn->btn_w;
     }
+    if (VP_IS_RTL(vp))
+    {
+        yn->no_x = vp->width - yn->btn_w - yn->no_x;
+        yn->yes_x = vp->width - yn->btn_w - yn->yes_x;
+    }
 
     if (!yn->drawn)
     {
@@ -238,10 +463,21 @@ static void gui_yesno_draw_alert(struct gui_yesno *yn)
         else
             fill_rounded_rect(vp, cx, cy, cw, ch, pills ? MIN(32, cw / 10) : MIN(28, cw / 7),
                               card, false);
+    }
+    if (!yn->drawn || first != yn->first)
+    {
+        yn->text_x = cx + pad;
+        yn->text_y = cy + pad;
+        yn->first = first;
+        if (yn->drawn)      /* it moved up: the rows before go */
+        {
+            vp->fg_pattern = card;
+            vp->drawmode = DRMODE_SOLID;
+            display->fillrect(cx + pad, cy + pad, cw - 2 * pad, n * fh);
+        }
         vp->fg_pattern = fg;
         vp->drawmode = DRMODE_FG;
-        for (int i = 0; i < n; i++)
-            display->putsxy(cx + pad, cy + pad + i * fh, lines[i]);
+        put_question(yn, first, first + n, 0);
     }
     if (!yn->drawn || yn->tmo_default_res != YESNO_TMO)
     {
@@ -278,6 +514,21 @@ static void gui_yesno_draw_alert(struct gui_yesno *yn)
 }
 #endif
 
+#ifdef HAVE_TOUCHSCREEN
+/* The plain question's halves: Yes left, No right. The labels, drawn with
+ * putsxy(), change sides in a right-to-left language, and the boxes and the
+ * taps go with them. */
+static inline bool yes_is_right(const struct viewport *vp)
+{
+#ifdef HAVE_RTL_REPAIRS
+    return VP_IS_RTL(vp);
+#else
+    (void)vp;
+    return false;
+#endif
+}
+#endif
+
 /*
  * Draws the yesno
  *  - yn : the yesno structure
@@ -286,9 +537,13 @@ static void gui_yesno_draw(struct gui_yesno * yn)
 {
     struct screen * display=yn->display;
     struct viewport *vp = &yn->vp;
+#ifndef HAVE_YESNO_FIT
     int vp_lines = yn->vp_lines;
-    enum yesno_res def_res = yn->tmo_default_res;
     const struct text_message *main_message = yn->main_message;
+#endif
+#if !defined(HAVE_YESNO_FIT) || defined(HAVE_TOUCHSCREEN)
+    enum yesno_res def_res = yn->tmo_default_res;
+#endif
     int line_shift = 0;
     struct viewport *last_vp = display->set_viewport_ex(vp, VP_FLAG_VP_SET_CLEAN);
 
@@ -308,10 +563,27 @@ static void gui_yesno_draw(struct gui_yesno * yn)
     display->fillrect(0, 0, vp->width, vp->height);
     vp->drawmode = oldmode;
 
+#ifdef HAVE_YESNO_FIT
+    int first = first_row(yn);
+#ifdef HAVE_TOUCHSCREEN
+    if (yn->rows + 3 < yn->vp_lines && yn->rows < yn->space)
+        line_shift = 1;
+    put_question(yn, first, first + yn->space, line_shift);
+#else
+    if (yn->rows + KEY_ROWS + 1 < yn->vp_lines)
+        line_shift = 1;
+    put_question(yn, first, first + yn->space, line_shift);
+    line_shift += MIN(yn->rows, yn->space);
+    if (line_shift + KEY_ROWS + 1 <= yn->vp_lines)
+        line_shift++;
+    put_keys(yn, line_shift);
+#endif
+#else
     if(main_message->nb_lines + 3 < vp_lines)
         line_shift = 1;
 
     line_shift += put_message(display, main_message, line_shift, vp_lines);
+#endif
 
 #ifdef HAVE_TOUCHSCREEN
     if (display->screen_type == SCREEN_MAIN)
@@ -320,9 +592,16 @@ static void gui_yesno_draw(struct gui_yesno * yn)
         int tm_rem = 0;
         const char *btn_fmt;
         int rect_w = vp->width/2, rect_h = vp->height/2;
+#ifdef HAVE_YESNO_FIT
+        int rect_y = yn->button_y;
+        rect_h = vp->height - rect_y;
+#else
+        int rect_y = rect_h;
+#endif
+        int yes_x = yes_is_right(vp) ? rect_w : 0, no_x = rect_w - yes_x;
         int old_pattern = vp->fg_pattern;
         vp->fg_pattern = LCD_RGBPACK(0,255,0);
-        display->drawrect(0, rect_h, rect_w, rect_h);
+        display->drawrect(yes_x, rect_y, rect_w, rect_h);
         display->getstringsize(str(LANG_SET_BOOL_YES), &w, &h);
 
         if (def_res == YESNO_YES)
@@ -337,11 +616,11 @@ static void gui_yesno_draw(struct gui_yesno * yn)
             tmo_w = 0;
         }
 
-        display->putsxyf((rect_w-(w+tmo_w))/2, rect_h+(rect_h-h)/2,
+        display->putsxyf((rect_w-(w+tmo_w))/2, rect_y+(rect_h-h)/2,
                          btn_fmt, str(LANG_SET_BOOL_YES), tm_rem);
 
         vp->fg_pattern = LCD_RGBPACK(255,0,0);
-        display->drawrect(rect_w, rect_h, rect_w, rect_h);
+        display->drawrect(no_x, rect_y, rect_w, rect_h);
         display->getstringsize(str(LANG_SET_BOOL_NO), &w, &h);
 
         if (def_res == YESNO_NO)
@@ -356,19 +635,24 @@ static void gui_yesno_draw(struct gui_yesno * yn)
             tmo_w = 0;
         }
 
-        display->putsxyf(rect_w + (rect_w-(w+tmo_w))/2, rect_h+(rect_h-h)/2,
+        display->putsxyf(rect_w + (rect_w-(w+tmo_w))/2, rect_y+(rect_h-h)/2,
                          btn_fmt, str(LANG_SET_BOOL_NO), tm_rem);
 
         vp->fg_pattern = old_pattern;
     }
-#else
+#elif !defined(HAVE_YESNO_FIT)
     /* Space remaining for yes / no text ? */
     if(line_shift + 2 <= vp_lines)
     {
         if(line_shift + 3 <= vp_lines)
             line_shift++;
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+        put_text_line(display, line_shift, str(LANG_CONFIRM_WITH_BUTTON));
+        put_text_line(display, line_shift+1, str(LANG_CANCEL_WITH_ANY));
+#else
         display->puts(0, line_shift, str(LANG_CONFIRM_WITH_BUTTON));
         display->puts(0, line_shift+1, str(LANG_CANCEL_WITH_ANY));
+#endif
 
         if (def_res == YESNO_YES || def_res == YESNO_NO)
         {
@@ -457,7 +741,11 @@ enum yesno_res gui_syncyesno_run_w_tmo(int ticks, enum yesno_res tmo_default_res
 {
     #define YESNO_NONE (-1)
     int action;
+#ifdef HAVE_YESNO_FIT
+    bool backlight_on = is_backlight_on(false);
+#else
     bool backlight_on;
+#endif
     bool talk_menu = global_settings.talk_menu;
     int result = YESNO_NONE;
     struct gui_yesno yn[NB_SCREENS];
@@ -490,7 +778,18 @@ enum yesno_res gui_syncyesno_run_w_tmo(int ticks, enum yesno_res tmo_default_res
         viewportmanager_theme_enable(i, true, &(yn[i].vp));
 
         yn[i].vp_lines = viewport_get_nb_lines(&(yn[i].vp));
+#ifdef HAVE_YESNO_FIT
+#ifdef HAVE_YESNO_WORDWRAP
+        yn[i].wrap = wrap_question;
+#else
+        yn[i].wrap = false;
+#endif
+        fit_question(&yn[i]);
+#endif
     }
+#if defined(HAVE_YESNO_FIT) && defined(HAVE_YESNO_WORDWRAP)
+    wrap_question = false;
+#endif
 
 #ifdef HAVE_TOUCHSCREEN
     /* switch to point mode because that's more intuitive */
@@ -519,7 +818,15 @@ enum yesno_res gui_syncyesno_run_w_tmo(int ticks, enum yesno_res tmo_default_res
             talked_tick = current_tick + (HZ*5);
             talk_text_message(main_message, false);
         }
+#ifdef HAVE_YESNO_FIT
+        /* A press during the drawing has turned the light on already: what
+         * counts is the light before it */
+        bool light = is_backlight_on(false);
+        if (button_queue_empty())
+            backlight_on = light;
+#else
         backlight_on = is_backlight_on(false);
+#endif
         action = get_action(CONTEXT_YESNOSCREEN, HZ / 2); /* for statubar and tmo */
         switch (action)
         {
@@ -546,9 +853,13 @@ enum yesno_res gui_syncyesno_run_w_tmo(int ticks, enum yesno_res tmo_default_res
                     }
                     else
 #endif
+#ifdef HAVE_YESNO_FIT
+                    if (gevent.y > yn[0].button_y)
+#else
                     if (gevent.y > yn[0].vp.height/2)
+#endif
                     {
-                        if (gevent.x <= yn[0].vp.width/2)
+                        if ((gevent.x <= yn[0].vp.width/2) != yes_is_right(&yn[0].vp))
                             result = YESNO_YES;
                         else
                             result = YESNO_NO;
@@ -580,12 +891,23 @@ enum yesno_res gui_syncyesno_run_w_tmo(int ticks, enum yesno_res tmo_default_res
         }
 
         if (!backlight_on)
+        {
+#ifdef HAVE_YESNO_FIT
+            /* The key's release comes with the light on, and is a No */
+            if (result != YESNO_NONE)
+                action_wait_for_release();
+#endif
             result = YESNO_NONE; /* don't allow results if the screen is off */
+        }
     }
 
 exit:
 
     /*remove_event_ex(GUI_EVENT_NEED_UI_UPDATE, gui_yesno_ui_update, &yn[0]);*/
+#ifdef HAVE_YESNO_FIT
+    FOR_NB_SCREENS(i)
+        unfit_question(&yn[i]);
+#endif
 
     if (result == YESNO_YES || result == YESNO_NO)
     {
@@ -663,41 +985,11 @@ static bool yesno_pop_lines(const char *lines[], int line_cnt)
 /* YES/NO dialog, uses text parameter as prompt */
 bool yesno_pop(const char* text)
 {
-#ifdef HAVE_YESNO_WORDWRAP
-    /* Narrow screen: wrap the prompt at spaces instead of scrolling it. */
-    static char buf[200];
-    const char *lines[8];
-    int n = 0, maxw = screens[SCREEN_MAIN].getwidth() - 4;
-    char *p = buf;
-    strlcpy(buf, P2STR((const unsigned char *)text), sizeof(buf));
-    while (*p && n < (int)ARRAYLEN(lines))
-    {
-        char *fit = NULL, *q;
-        lines[n++] = p;
-        for (q = p;; q++)
-        {
-            if (*q != ' ' && *q != '\0')
-                continue;
-            char c = *q;
-            int w;
-            *q = '\0';
-            screens[SCREEN_MAIN].getstringsize(p, &w, NULL);
-            *q = c;
-            if (w > maxw && fit)
-                break;
-            fit = q;
-            if (!c)
-                break;
-        }
-        if (*fit)
-            *fit++ = '\0';
-        p = fit;
-    }
-    return yesno_pop_lines(lines, n);
-#else
     const char *lines[]= {text};
-    return yesno_pop_lines(lines, 1);
+#ifdef HAVE_YESNO_WORDWRAP
+    wrap_question = true;
 #endif
+    return yesno_pop_lines(lines, 1);
 }
 
 /* YES/NO dialog, asks "Are you sure?", displays

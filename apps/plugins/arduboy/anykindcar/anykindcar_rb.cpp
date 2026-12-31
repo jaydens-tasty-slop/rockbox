@@ -14,8 +14,8 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Make randomly dimensioned vehicles and move them around.", "",
     "Left/Right: drive. Up: jump. Down: crouch.", "",
-    "Select: new vehicle. Sel+Down: toggle title.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: new vehicle. Sel+Down: toggle title.", "B: new vehicle. A: toggle title."), "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -1,0 +1,745 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Greek. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: ROCKCRAFT_WATER
+  desc: a material for a block, title of the choice of materials; so are the 23 after it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Water"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Νερό"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_STONE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Stone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Πέτρα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GRASS
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Grass"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Γρασίδι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DIRT
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Dirt"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Χώμα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_COBBLESTONE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Cobblestone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Λιθόστρωτο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_PLANKS
+  desc: a material: wooden boards
+  user: core
+  <source>
+    *: none
+    touchscreen: "Planks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Σανίδες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BRICKS
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bricks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Τούβλα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SLABS
+  desc: a material: slabs of stone
+  user: core
+  <source>
+    *: none
+    touchscreen: "Slabs"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Πλάκες"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_WOOD
+  desc: a material: a tree's trunk
+  user: core
+  <source>
+    *: none
+    touchscreen: "Wood"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ξύλο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEAVES
+  desc: a material: a tree's
+  user: core
+  <source>
+    *: none
+    touchscreen: "Leaves"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Φύλλα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAND
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Sand"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Άμμος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BOOKSHELF
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bookshelf"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Βιβλιοθήκη"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TNT
+  desc: a material: the explosive
+  user: core
+  <source>
+    *: none
+    touchscreen: "TNT"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~TNT"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_CRAFTING_TABLE
+  desc: a material: a workbench
+  user: core
+  <source>
+    *: none
+    touchscreen: "Crafting table"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Πάγκος εργασίας"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_FURNACE
+  desc: a material: a stove
+  user: core
+  <source>
+    *: none
+    touchscreen: "Furnace"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Φούρνος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_JUKEBOX
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Jukebox"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Τζουκ μποξ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SPONGE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Sponge"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Σφουγγάρι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GRAVEL
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Gravel"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Χαλίκι"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_MOSS_STONE
+  desc: a material: stone with moss on it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Moss stone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Πέτρα με βρύα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_COAL_ORE
+  desc: a material: stone with coal in it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Coal ore"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Μετάλλευμα άνθρακα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_IRON_ORE
+  desc: a material: stone with iron in it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Iron ore"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Σιδηρομετάλλευμα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BEDROCK
+  desc: a material: the rock below everything
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bedrock"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Μητρικό πέτρωμα"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_IRON
+  desc: a material: a block of iron
+  user: core
+  <source>
+    *: none
+    touchscreen: "Iron"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Σίδερο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GOLD
+  desc: a material, the last of them
+  user: core
+  <source>
+    *: none
+    touchscreen: "Gold"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Χρυσός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GENERATING
+  desc: message while a new world is made
+  user: core
+  <source>
+    *: none
+    touchscreen: "Generating..."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Δημιουργία..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_REMOVES
+  desc: hint at the top: a second tap takes the block away. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap again: remove"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ξανά: αφαίρεση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_PLACES
+  desc: hint at the top: a second tap puts a block there. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap again: place"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ξανά: τοποθέτηση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DRAG_ROW
+  desc: hint at the top: a drag from the outline lays a row of blocks. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Drag it for a row"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Σύρετε για σειρά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_BLOCK
+  desc: hint at the top. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a block"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Πατήστε έναν κύβο"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEVEL
+  desc: at the top: how high the outline is, %d from 0 to 15. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Level %d"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Επίπεδο %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEVEL_UP_DOWN
+  desc: the same while a game controller's up and down keys change the level. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Level %d, up/down"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Επίπ. %d, πάνω/κάτω"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_NATURAL
+  desc: a kind of new world: with hills and trees
+  user: core
+  <source>
+    *: none
+    touchscreen: "Natural"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Φυσικός"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_FLAT
+  desc: a kind of new world: a plain
+  user: core
+  <source>
+    *: none
+    touchscreen: "Flat"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Επίπεδος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DEMO
+  desc: a kind of new world: with some buildings to look at
+  user: core
+  <source>
+    *: none
+    touchscreen: "Demo structures"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Δείγματα κτισμάτων"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_WORLD
+  desc: one of the five worlds: %s is its letter, A to E
+  user: core
+  <source>
+    *: none
+    touchscreen: "World %s"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Κόσμος %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_OPEN_WORLD
+  desc: menu entry and the title of its list
+  user: core
+  <source>
+    *: none
+    touchscreen: "Open world"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Άνοιγμα κόσμου"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_NEW_WORLD
+  desc: menu entry and the title of its list
+  user: core
+  <source>
+    *: none
+    touchscreen: "New world"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Νέος κόσμος"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_RESUME
+  desc: menu entry: play on
+  user: core
+  <source>
+    *: none
+    touchscreen: "Resume"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Συνέχιση"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_MATERIALS
+  desc: menu entry: choose what to build with
+  user: core
+  <source>
+    *: none
+    touchscreen: "Materials"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Υλικά"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BLOCK_SIZE
+  desc: menu entry: draws the blocks larger or smaller
+  user: core
+  <source>
+    *: none
+    touchscreen: "Block size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Μέγεθος κύβων"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DISCARD
+  desc: question before another world is opened
+  user: core
+  <source>
+    *: none
+    touchscreen: "Discard changes?"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Απόρριψη αλλαγών;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_REPLACE
+  desc: question before a new world takes the place of this one
+  user: core
+  <source>
+    *: none
+    touchscreen: "Replace this world?"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Αντικατάσταση του κόσμου;"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_UNREADABLE
+  desc: message: the saved world can't be read
+  user: core
+  <source>
+    *: none
+    touchscreen: "Save unreadable"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ο κόσμος δεν διαβάζεται"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAVED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Saved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Αποθηκεύτηκε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAVE_FAILED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Save failed"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Δεν αποθηκεύτηκε"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_HELP
+  desc: help. '|' starts a paragraph. At most 1400 bytes. What is at the right is at the left where one reads from the right
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a block to aim: the outline shows where the next block goes. Tap the outline, or the lit + button, to place it.|To build a row, start on the outline and drag. Dragging anywhere else moves the view.|The bin button changes to removing: tap a block, then tap it again. Drag from it to clear a row. + changes back.|The arrows move the outline up and down. The block at the right is the material: tap it to choose another.|The curved arrow at the top takes back the last change.|Your world is saved when you leave."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Πατήστε κύβο για σημάδι: το περίγραμμα δείχνει πού πάει ο επόμενος. Πατήστε το, ή το αναμμένο +, για τοποθέτηση.|Για σειρά, ξεκινήστε από το περίγραμμα και σύρετε. Σύρσιμο αλλού κινεί τη θέα.|Ο κάδος αλλάζει σε αφαίρεση: πατήστε κύβο και ξανά. Σύρετε από αυτόν για σειρά. Το + γυρίζει πίσω.|Τα βέλη πάνε το περίγραμμα πάνω-κάτω. Ο κύβος δεξιά είναι το υλικό: πατήστε για άλλο.|Το καμπύλο βέλος πάνω αναιρεί την τελευταία αλλαγή.|Ο κόσμος αποθηκεύεται όταν βγαίνετε."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

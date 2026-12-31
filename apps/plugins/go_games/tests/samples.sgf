@@ -1,0 +1,17 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]
+PB[Kaori]BR[3k]PW[Ben, the Elder]WR[1d]
+EV[Tea house evening]PC[Kyoto]DT[2026-05-02]RE[W+3.5]KM[6.5]RU[Japanese]
+GN[Three ways]C[A small game that was made up for this viewer.
+
+It has marks, letters and some variations.]
+;B[ee]C[The middle. On a small board that is worth a lot.]
+;W[ec];B[cd]LB[gc:A][gf:B][dc:C]C[White can play at A, B or C.]
+(;W[gc]N[Quiet];B[gf];W[dc];B[ff]TR[ee][ff][gf])
+(;W[gf]C[Solid \[and slow\]: here a \\ stands for itself.];B[ge]
+(;W[fe];B[fd];W[ff];B[he])
+(;W[ff];B[fe];W[he]CR[he]MA[ge]SQ[fe]))
+(;W[dc];B[gc];W[gd];B[fc];W[fd];B[eb];W[dd]))
+(;GM[1]FF[4]SZ[9]AB[cc][dd][ce][be]AW[dc][ed][de]PB[Problem]PW[Black to play]
+C[Stones that were set up. Black should save the stone at D6.]
+;B[ec]C[Quiet, and too slow];W[cd]C[White takes it.])
+(;GM[1]FF[4]SZ[13:9]PB[Wide]PW[Board]RE[B+R];B[jd];W[dd];B[];W[tt])

@@ -41,6 +41,9 @@ struct touch_edges
     bool down;                  /* a finger is on the glass */
     short x, y;                 /* where it last was */
     enum touch_edge edge;       /* the edge swipe the drag is, if any */
+    long gtick;                 /* the gesture's clock (touch_edges_feed) */
+    long read_tick;             /* when the last event was read */
+    bool more_waited;           /* and others waited behind it */
 };
 
 /* Forget a finger's state */

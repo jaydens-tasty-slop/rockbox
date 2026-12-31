@@ -70,6 +70,12 @@ bool skin_backdrops_preload(void);
 void skin_backdrop_show(int backdrop_id);
 void skin_backdrop_load_setting(void);
 void skin_backdrop_unload(int backdrop_id);
+#ifdef HAVE_BACKDROP_YIELD
+size_t skin_backdrops_yieldable(void);
+bool skin_backdrops_yield_one(void);
+bool skin_backdrops_wait_loaded(void);
+bool skin_backdrops_take_change(void);
+#endif
 #define BACKDROP_BUFFERNAME "#backdrop_buffer#"
 void skin_backdrop_set_buffer(int backdrop_id, struct skin_viewport *svp);
 
@@ -80,13 +86,20 @@ struct gui_wps *skin_get_gwps(enum skinnable_screens skin, enum screen_type scre
 /* Whether a skin file was loaded for the screen - false when it has none, or
  * only a built-in default */
 bool skin_has_file(enum skinnable_screens skin, enum screen_type screen);
+#ifdef HAVE_ALBUMART_CACHE
+struct dim;
+/* The size of the skin's cover; false if it is not loaded or shows none */
+bool skin_get_albumart_size(enum skinnable_screens skin,
+                            enum screen_type screen, struct dim *dim);
+#endif
 /* The area a skin sets aside for the screen's own list, %Vi(-,...), or NULL
  * if it has none */
 struct viewport *skin_get_info_vp(enum skinnable_screens skin,
                                   enum screen_type screen);
 void gui_sync_skin_init(void);
-#ifdef HAVE_SKIN_UNLOAD_FMS
-void skin_unload(enum skinnable_screens skin);
+#ifdef HAVE_SKIN_UNLOAD
+/* the skins loaded on the first visit of their screen, not at boot */
+void skin_unload_visited(void);
 #endif
 
 bool skin_do_full_update(enum skinnable_screens skin, enum screen_type screen);

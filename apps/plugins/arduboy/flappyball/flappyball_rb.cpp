@@ -13,9 +13,9 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "Bounce the ball between the pipes.", "",
-    "Select: flap (B).", "",
+    AB_HELP("Select: flap (B).", "B: flap."), "",
     "Left: sound on/off.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

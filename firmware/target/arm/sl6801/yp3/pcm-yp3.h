@@ -20,6 +20,19 @@ void yp3_audiohw_pcm_active(bool active);
 enum { YP3_CODEC_OUTPUT = 1, YP3_CODEC_CAPTURE = 2 };
 void yp3_audiohw_use(unsigned user, bool use);
 
+#if SL6801_CHIP == 6806
+/* The block's level fields, left and right (audiohw-yp4.c); Rockbox's
+ * 0 dB (Y4-F-0133) */
+#define YP4_LEVEL_0DB   0x1feu
+void yp4_audio_levels(unsigned left, unsigned right);
+#endif
+
+#if defined(YP3_DEV) && SL6801_CHIP == 6806
+/* TODO(cleanup): the dev "tone=" check's first half, from the early dev
+ * checks (button-yp4.c) */
+void yp4_pcm_dev_tone(void);
+#endif
+
 #ifdef YP3_DEV
 /* Late period starts ([0] from the IRQ, [1] after a stall). */
 struct yp3_pcm_late {

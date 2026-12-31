@@ -18,8 +18,8 @@ static const char *const help[] = {
     "Left: same position.", "",
     "Right: same letter.", "",
     "Down: all different.", "",
-    "Select: none of these / start.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: none of these / start.", "B: none of these / start."), "",
+    AB_HELP_MENU,
     NULL
 };
 

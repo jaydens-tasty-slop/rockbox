@@ -1,5 +1,11 @@
+#ifdef HAVE_SMALL_PICTURES
+png_file.c
+png_rows.c
+png_reduced.c
+#else
 crc32.c
 tinflate.c
 tinfzlib.c
 png_decoder.c
 png.c
+#endif

@@ -3,12 +3,16 @@
  * Not fully tested. In case of any issues try FILEGETC (see SOURCES)
  * */
 #include "rb_glue.h"
+#include "../imageviewer.h"
 
 static int fd;
 static unsigned char buff[256]; //TODO: Adjust it...
 static int length = 0;
 static int cur_buff_pos = 0;
 static int file_pos = 0;
+#ifdef HAVE_SMALL_PICTURES
+static int file_size;
+#endif
 /* Past the end of the file. Overlays are loaded without clearing their
    .bss, so these are set in OPEN() rather than relied on to start at 0. */
 static bool at_eof; /* read() found the end: don't call it again */
@@ -18,6 +22,11 @@ extern int GETC(void)
 {
     if (cur_buff_pos >= length)
     {
+#ifdef HAVE_SMALL_PICTURES
+        iv->cb_progress(file_pos, file_size);
+        if (iv->stop)
+            at_eof = true;      /* which ends every loop of the decoder */
+#endif
         length = at_eof ? 0 : rb->read(fd, buff, sizeof(buff));
         cur_buff_pos = 0;
         if (length <= 0)
@@ -83,6 +92,14 @@ extern int TELL(void)
     return file_pos + cur_buff_pos - length;
 }
 
+#ifdef HAVE_PICTURE_CHECKS
+// GETC() has made up at least one byte
+extern int PAST_END(void)
+{
+    return at_eof;
+}
+#endif
+
 // OPEN/CLOSE file
 
 extern void *OPEN(char *f)
@@ -99,6 +116,9 @@ extern void *OPEN(char *f)
         printf("Error opening %s\n", f);
         return NULL;
     }
+#ifdef HAVE_SMALL_PICTURES
+    file_size = rb->ffilesize(fd);
+#endif
 
     return &fd;
 }

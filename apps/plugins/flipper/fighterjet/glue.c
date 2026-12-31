@@ -6,8 +6,10 @@ int fighterjet_app(void *p);
 static const char *const help[] = {
     "Dogfight: fly the jet, shoot down every enemy plane in each round.",
     "",
-    "LEFT / RIGHT turn. SELECT fires. DOWN brakes.",
-    "Hold SELECT+UP for half a second to open the Rockbox menu (Quit is here).",
+    "LEFT / RIGHT turn. "
+    FLIPPER_HELP("SELECT fires. ", "A fires. ")
+    "DOWN brakes.",
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open the Rockbox menu (Quit is here).", ""),
     NULL,
 };
 
@@ -16,7 +18,6 @@ static const char *const credits[] = {
     "Copyright (c) 2025 Eero Prittinen",
     "github.com/Erbonator3000/flipper-fighter-jet",
     "License: MIT.",
-    "Full text: rocks/games/fighterjet/LICENSE.txt on the card.",
     NULL,
 };
 

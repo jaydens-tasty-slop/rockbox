@@ -34,6 +34,8 @@
 #define DE_NIL                  0
 #define DE_UINT                 1
 #define DE_UUID                 3
+#define DE_TEXT                 4
+#define DE_BOOL                 5
 #define DE_SEQ                  6
 #define DE_SIZE_1               0
 #define DE_SIZE_2               1
@@ -45,6 +47,8 @@
 #define DE_UINT16               DE_HDR(DE_UINT, DE_SIZE_2)
 #define DE_UINT32               DE_HDR(DE_UINT, DE_SIZE_4)
 #define DE_UUID16               DE_HDR(DE_UUID, DE_SIZE_2)
+#define DE_TEXT8                DE_HDR(DE_TEXT, DE_SIZE_LEN8)
+#define DE_BOOL8                DE_HDR(DE_BOOL, DE_SIZE_1)
 #define DE_SEQ8                 DE_HDR(DE_SEQ, DE_SIZE_LEN8)
 #define DE_SEQ16                DE_HDR(DE_SEQ, DE_SIZE_LEN16)
 #define SEQ16_HDR               3       /* DE_SEQ16 and its length */
@@ -63,22 +67,40 @@
 #define ATTR_PROTOCOL_LIST      0x0004  /* ProtocolDescriptorList */
 #define ATTR_BROWSE_GROUP_LIST  0x0005  /* BrowseGroupList */
 #define ATTR_PROFILE_LIST       0x0009  /* BluetoothProfileDescriptorList */
+#define ATTR_GOEP_PSM           0x0200  /* GoepL2capPsm */
 #define ATTR_NETWORK            0x0301  /* Network (HFP: call rejection) */
+#define ATTR_FORMATS            0x0303  /* SupportedFormatsList (OPP) */
 #define ATTR_FEATURES           0x0311  /* SupportedFeatures */
+#define ATTR_LANGUAGES          0x0006  /* LanguageBaseAttributeIDList */
+#define ATTR_MORE_PROTOCOLS     0x000d  /* AdditionalProtocolDescriptorLists */
+#define ATTR_NAME               0x0100  /* ServiceName, in the language above */
+#define ATTR_HID_PARSER         0x0201
+#define ATTR_HID_SUBCLASS       0x0202
+#define ATTR_HID_COUNTRY        0x0203
+#define ATTR_HID_VIRTUAL_CABLE  0x0204
+#define ATTR_HID_RECONNECTS     0x0205
+#define ATTR_HID_DESCRIPTORS    0x0206
+#define ATTR_HID_LANGUAGES      0x0207
+#define ATTR_HID_BOOT           0x020e
+#define HID_REPORT_DESCRIPTOR   0x22
 #define ATTR_ID_LEN             3       /* U16(attribute ID) */
 
 /* 16-bit UUIDs (Assigned Numbers) */
 #define UUID_RFCOMM             0x0003
+#define UUID_OBEX               0x0008
+#define UUID_HIDP               0x0011
 #define UUID_AVCTP              0x0017
 #define UUID_AVDTP              0x0019
 #define UUID_L2CAP              0x0100
 #define UUID_PUBLIC_BROWSE      0x1002  /* PublicBrowseRoot */
+#define UUID_OBEX_PUSH          0x1105  /* OBEXObjectPush */
 #define UUID_AUDIO_SOURCE       0x110a
 #define UUID_AV_REMOTE_TARGET   0x110c  /* A/V_RemoteControlTarget */
 #define UUID_A2DP               0x110d  /* AdvancedAudioDistribution */
 #define UUID_AV_REMOTE          0x110e  /* A/V_RemoteControl */
 #define UUID_HANDSFREE          0x111e
 #define UUID_HANDSFREE_AG       0x111f  /* HandsfreeAudioGateway */
+#define UUID_HID                0x1124
 #define UUID_GENERIC_AUDIO      0x1203
 
 /* Protocol and profile versions, major << 8 | minor */
@@ -88,7 +110,10 @@
 #define VER_AVRCP               0x0103  /* play status */
 #define VER_AVCTP_CT            0x0103  /* with AVRCP 1.4 */
 #define VER_AVRCP_CT            0x0104  /* absolute volume */
+#define VER_HID                 0x0101
+#define VER_HID_PARSER          0x0111
 #define VER_HFP                 0x0107  /* HF indicators */
+#define VER_OPP                 0x0102  /* with GOEP 2.0 */
 
 /* SupportedFeatures: A2DP source player; AVRCP category 1, the controller
  * also category 2 (absolute volume); the audio gateway none */
@@ -101,7 +126,10 @@
 #define HANDLE_AVRCP_TG         0x00010002
 #define HANDLE_AVRCP_CT         0x00010003
 #define HANDLE_HFP_AG           0x00010004
+#define HANDLE_HID              0x00010005
+#define HANDLE_OPP              0x00010006
 #define HANDLE_LEN              4
+#define FORMAT_ANY              0xff    /* OPP: any type of object */
 #define REC_HANDLE  (ATTR_ID_LEN + 1)   /* offset of a record's handle */
 
 /* Each record: attribute ID / value pairs in ascending ID order. Sequence
@@ -144,11 +172,61 @@ static const uint8_t rec_hfp_ag[] = {
     U16(ATTR_FEATURES), U16(FEAT_HFP_AG),
 };
 
+#ifdef HAVE_BT_FILES
+/* Object push (obex.c): on RFCOMM, or with checksums on an L2CAP channel
+ * of its own (GOEP 2.0), which a client that knows it prefers */
+static const uint8_t rec_opp[] = {
+    U16(ATTR_RECORD_HANDLE), U32(HANDLE_OPP),
+    U16(ATTR_CLASS_ID_LIST), SEQ(3), UUID16(UUID_OBEX_PUSH),
+    U16(ATTR_PROTOCOL_LIST), SEQ(17),
+        SEQ(3), UUID16(UUID_L2CAP),
+        SEQ(5), UUID16(UUID_RFCOMM), U8(OPP_CHANNEL),
+        SEQ(3), UUID16(UUID_OBEX),
+    U16(ATTR_BROWSE_GROUP_LIST), SEQ(3), UUID16(UUID_PUBLIC_BROWSE),
+    U16(ATTR_PROFILE_LIST), SEQ(8), SEQ(6), UUID16(UUID_OBEX_PUSH),
+        U16(VER_OPP),
+    U16(ATTR_GOEP_PSM), U16(PSM_OBEX),
+    U16(ATTR_FORMATS), SEQ(2), U8(FORMAT_ANY),
+};
+#endif
+
+#ifdef HAVE_BT_REMOTE
+/* HID device (remote.c): what the host needs to use a keyboard. It is the
+ * only record while the remote is open: a computer would else take us for
+ * an audio source as well. */
+#define BOOL(v)     DE_BOOL8, (v)
+static const uint8_t rec_hid[] = {
+    U16(ATTR_RECORD_HANDLE), U32(HANDLE_HID),
+    U16(ATTR_CLASS_ID_LIST), SEQ(3), UUID16(UUID_HID),
+    U16(ATTR_PROTOCOL_LIST), SEQ(13),
+        SEQ(6), UUID16(UUID_L2CAP), U16(PSM_HID_CTRL),
+        SEQ(3), UUID16(UUID_HIDP),
+    U16(ATTR_BROWSE_GROUP_LIST), SEQ(3), UUID16(UUID_PUBLIC_BROWSE),
+    U16(ATTR_LANGUAGES), SEQ(9), U16(0x656e), U16(0x006a), U16(0x0100),
+    U16(ATTR_PROFILE_LIST), SEQ(8), SEQ(6), UUID16(UUID_HID), U16(VER_HID),
+    U16(ATTR_MORE_PROTOCOLS), SEQ(15), SEQ(13),
+        SEQ(6), UUID16(UUID_L2CAP), U16(PSM_HID_INTR),
+        SEQ(3), UUID16(UUID_HIDP),
+    U16(ATTR_NAME), DE_TEXT8, 7, 'R', 'o', 'c', 'k', 'b', 'o', 'x',
+    U16(ATTR_HID_PARSER), U16(VER_HID_PARSER),
+    U16(ATTR_HID_SUBCLASS), U8(0xc0),       /* keyboard and mouse */
+    U16(ATTR_HID_COUNTRY), U8(0),
+    U16(ATTR_HID_VIRTUAL_CABLE), BOOL(1),
+    U16(ATTR_HID_RECONNECTS), BOOL(1),
+    U16(ATTR_HID_DESCRIPTORS), SEQ(REMOTE_DESCRIPTOR_LEN + 6),
+        SEQ(REMOTE_DESCRIPTOR_LEN + 4), U8(HID_REPORT_DESCRIPTOR),
+        DE_TEXT8, REMOTE_DESCRIPTOR_LEN,
+#include "remote_descriptor.h"
+    U16(ATTR_HID_LANGUAGES), SEQ(8), SEQ(6), U16(0x0409), U16(0x0100),
+    U16(ATTR_HID_BOOT), BOOL(1),
+};
+#endif
+
 #define RECORD_UUIDS 6
 
 static const struct {
     const uint8_t *attrs;
-    uint8_t len;
+    uint16_t len;
     uint16_t uuids[RECORD_UUIDS];   /* every UUID in the record */
 } records[] = {
     { rec_a2dp, sizeof rec_a2dp,
@@ -162,12 +240,34 @@ static const struct {
     { rec_hfp_ag, sizeof rec_hfp_ag,
       { UUID_HANDSFREE_AG, UUID_GENERIC_AUDIO, UUID_L2CAP, UUID_RFCOMM,
         UUID_PUBLIC_BROWSE, UUID_HANDSFREE } },
+#ifdef HAVE_BT_FILES
+    { rec_opp, sizeof rec_opp,
+      { UUID_OBEX_PUSH, UUID_L2CAP, UUID_RFCOMM, UUID_OBEX,
+        UUID_PUBLIC_BROWSE } },
+#endif
+#ifdef HAVE_BT_REMOTE
+    { rec_hid, sizeof rec_hid,      /* the last: record_shown() */
+      { UUID_HID, UUID_L2CAP, UUID_HIDP, UUID_PUBLIC_BROWSE } },
+#endif
 };
 #define NRECORDS ((int)(sizeof records / sizeof records[0]))
 
+#ifdef HAVE_BT_REMOTE
+static bool record_shown(int r)
+{
+    return (r == NRECORDS - 1) == remote_open();
+}
+#else
+#define record_shown(r) true
+#endif
+
 #define MAX_UUIDS   12      /* in a service search pattern */
 #define MAX_RANGES  8       /* in an attribute ID list */
-#define LIST_SIZE   320     /* every record with every attribute fits */
+#ifdef HAVE_BT_FILES
+#define LIST_SIZE   384     /* every record with every attribute fits */
+#else
+#define LIST_SIZE   320
+#endif
 
 /* Our continuation state: 2 bytes, the offset reached in the list */
 #define CONT_LEN    2
@@ -242,6 +342,8 @@ static int parse_uuids(const uint8_t *p, size_t len, uint32_t *uuids)
 /* Every UUID of the pattern is in the record */
 static bool record_matches(int r, const uint32_t *uuids, int n)
 {
+    if (!record_shown(r))
+        return false;
     for (int i = 0; i < n; i++) {
         int j = 0;
         while (j < RECORD_UUIDS && records[r].uuids[j] != uuids[i])
@@ -408,7 +510,8 @@ static void sdp_request(struct l2cap_chan *c, const uint8_t *p, size_t len)
     if (pdu == SDP_ATTR_REQ) {
         uint32_t handle = get_be32(p);
         for (r = 0; r < NRECORDS; r++)
-            if (get_be32(records[r].attrs + REC_HANDLE) == handle)
+            if (record_shown(r) &&
+                get_be32(records[r].attrs + REC_HANDLE) == handle)
                 break;
         if (r == NRECORDS) {
             sdp_error(c, tid, ERR_BAD_HANDLE);
@@ -431,12 +534,14 @@ bad:
 }
 
 /* Client: a service search attribute request for the hands-free service's
- * protocol descriptor list; its RFCOMM channel is all we take from the
- * answer (one part is enough), then the channel closes */
+ * (or on push.c's link, object push's) protocol descriptor list; its RFCOMM
+ * channel (and object push's L2CAP PSM) is all we take from the answer (one
+ * part is enough), then the channel closes */
 #define QUERY_TID   1
 #define QUERY_MAX   0x0100      /* attribute bytes we take */
+#define QUERY_ATTRS 8           /* the attribute list's length in it */
 
-void sdp_find_hf(void)
+void sdp_find_channel(void)
 {
     if (!bt->sdp_query)
         bt->sdp_query = l2cap_open(PSM_SDP);
@@ -450,8 +555,19 @@ static void query_send(struct l2cap_chan *c)
         SEQ(3), U16(ATTR_PROTOCOL_LIST),
         0,                              /* no continuation state */
     };
-    memcpy(bt->tx + BT_HDR + SDP_HDR, req, sizeof req);
-    sdp_send(c, SDP_SEARCH_ATTR_REQ, QUERY_TID, sizeof req);
+    size_t len = sizeof req;
+    uint8_t *o = bt->tx + BT_HDR + SDP_HDR;
+    memcpy(o, req, len);
+#ifdef HAVE_BT_SEND
+    if (push_mine()) {
+        static const uint8_t more[] = { U16(ATTR_GOEP_PSM), 0 };
+        put_be16(o + 3, UUID_OBEX_PUSH);
+        o[QUERY_ATTRS] += sizeof more - 1;
+        memcpy(o + len - 1, more, sizeof more);
+        len += sizeof more - 1;
+    }
+#endif
+    sdp_send(c, SDP_SEARCH_ATTR_REQ, QUERY_TID, len);
 }
 
 /* The RFCOMM protocol descriptor: its UUID, then the channel (uint8) */
@@ -462,6 +578,12 @@ static void query_rsp(const uint8_t *p, size_t len)
         logf("bt: hfp sdp answer %02x", len ? p[0] : 0);
         return;
     }
+#ifdef HAVE_BT_SEND
+    static const uint8_t goep[] = { U16(ATTR_GOEP_PSM), DE_UINT16 };
+    for (size_t i = SDP_HDR; push_mine() && i + sizeof goep + 2 <= len; i++)
+        if (!bt->push.psm && !memcmp(p + i, goep, sizeof goep))
+            bt->push.psm = get_be16(p + i + sizeof goep);
+#endif
     for (size_t i = SDP_HDR; i + sizeof rfcomm < len; i++) {
         if (!memcmp(p + i, rfcomm, sizeof rfcomm)) {
             bt->hfp.hf_channel = p[i + sizeof rfcomm];
@@ -489,7 +611,10 @@ void sdp_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len)
         break;
     case CHAN_CLOSED:
         bt->sdp_query = NULL;
-        hfp_sdp_done();
+        if (push_mine())
+            push_sdp_done();
+        else
+            hfp_sdp_done();
         break;
     }
 }

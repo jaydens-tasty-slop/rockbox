@@ -3,7 +3,7 @@
 arm/ffs.S
 #endif
 arm/memset16.S
-#elif defined(CPU_MIPS)
+#elif defined(CPU_MIPS) && CONFIG_CPU != BDJ_VM /* clz is MIPS32 */
 mips/ffs.S
 memset16.c
 #elif defined(CPU_COLDFIRE)

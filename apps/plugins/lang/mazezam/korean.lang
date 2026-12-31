@@ -1,0 +1,205 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: MAZEZAM_LABEL_LEVEL
+  desc: label over the number of the level, in a narrow column of 48 pixels. Very short.
+  user: core
+  <source>
+    *: "Level"
+  </source>
+  <dest>
+    *: "레벨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_LABEL_LIVES
+  desc: label over the number of tries left, in the same column. Very short.
+  user: core
+  <source>
+    *: "Lives"
+  </source>
+  <dest>
+    *: "목숨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_RETRY
+  desc: button in the same column, 48 pixels wide: begin the level again. Very short.
+  user: core
+  <source>
+    *: "Retry"
+  </source>
+  <dest>
+    *: "다시"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_GAME_OVER
+  desc: title when no life is left. Short.
+  user: core
+  <source>
+    *: "Game Over"
+  </source>
+  <dest>
+    *: "게임 오버"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_FROM_CHECKPOINT
+  desc: below "Game Over"
+  user: core
+  <source>
+    *: "Tap to play from the checkpoint."
+  </source>
+  <dest>
+    *: "탭하면 체크포인트부터 시작합니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_PLAY_AGAIN
+  desc: below "Game Over"
+  user: core
+  <source>
+    *: "Tap to play again."
+  </source>
+  <dest>
+    *: "탭하면 다시 시작합니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_ESCAPED
+  desc: title after the last level. Short.
+  user: core
+  <source>
+    *: "You have escaped!"
+  </source>
+  <dest>
+    *: "탈출 성공!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_LAST_LEVEL
+  desc: below "You have escaped!"
+  user: core
+  <source>
+    *: "That was the last level. Tap to play again."
+  </source>
+  <dest>
+    *: "마지막 레벨이었습니다. 탭하면 다시 시작합니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_CHECKPOINT
+  desc: message: from here a new game can start
+  user: core
+  <source>
+    *: "Checkpoint reached"
+  </source>
+  <dest>
+    *: "체크포인트 도달"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_RETRY_LEVEL
+  desc: question after a press on "Retry"
+  user: core
+  <source>
+    *: "Retry this level? It costs a life."
+  </source>
+  <dest>
+    *: "이 레벨을 다시 할까요? 목숨 하나가 줄어듭니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_START_NEW_GAME
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Start New Game"
+  </source>
+  <dest>
+    *: "새 게임 시작"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_CONTINUE
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Play from checkpoint"
+  </source>
+  <dest>
+    *: "체크포인트부터"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. "Retry" is the button.
+  user: core
+  <source>
+    *: "Cross each room to the arrow.|Tap a free square to walk there. Swipe to take a step, and hold to go on. A step against a block pushes all the blocks in its row, if they have room.|Retry starts the level again and costs a life. Some levels are checkpoints: a new game can start there."
+  </source>
+  <dest>
+    *: "방마다 화살표까지 가세요.|빈 칸을 탭하면 걸어갑니다. 쓸면 한 걸음, 누르고 있으면 계속 갑니다. 블록 쪽으로 걸으면 그 줄의 블록이 모두 밀립니다. 빈자리가 있어야 합니다.|다시를 누르면 레벨을 처음부터 시작하며 목숨 하나가 듭니다. 체크포인트 레벨에서는 새 게임을 시작할 수 있습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MAZEZAM_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "MazezaM|By Malcolm Tyrrell, after the ZX Spectrum game of 2002.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "MazezaM|제작: Malcolm Tyrrell, 2002년 ZX Spectrum 게임을 따름.|자유 소프트웨어: GNU GPL 버전 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

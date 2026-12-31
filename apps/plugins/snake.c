@@ -36,6 +36,21 @@ dir is the current direction of the snake - 0=up, 1=right, 2=down, 3=left;
 #include "lib/configfile.h"
 #include "lib/highscore.h"
 #include "lib/playback_control.h"
+#ifdef HAVE_MODERN_PLUGINS
+#include "lib/ui/ui_saved.h"
+#endif
+#include "lib/gamepad_game.h"
+
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad: a canvas of whole 4 px cells */
+#include "lib/pad_game.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT 204
+#define plugin_start game_start
+#if LCD_HEIGHT > ONSCREEN_PAD_CANVAS_H
+#error "the pad leaves less height than this game's canvas"
+#endif
+#endif
 
 
 
@@ -384,7 +399,7 @@ dir is the current direction of the snake - 0=up, 1=right, 2=down, 3=left;
 #define SCORE_FILE PLUGIN_GAMES_DATA_DIR "/snake.score"
 #define NUM_SCORES 5
 
-#ifdef YP3_SL6801
+#ifdef SL6801_FAMILY
 /* Ages need -1..board area, so two bytes per cell are sufficient. */
 _Static_assert(BOARD_WIDTH * BOARD_HEIGHT + 2 <= INT16_MAX,
                "Snake board ages exceed int16_t");
@@ -401,6 +416,53 @@ static struct highscore highscores[NUM_SCORES];
 static struct configdata config[] = {
     {TYPE_INT, 1, 9, { .int_p = &level }, "level", NULL},
 };
+
+#ifdef HAVE_MODERN_PLUGINS
+/* The game goes on at the next start */
+static struct { int is_going_on, length, score, dir, has_apple; } kept;
+static struct ui_saved kept_file = {
+    .path = PLUGIN_GAMES_DATA_DIR "/snake.save",
+    .parts = { { &kept, sizeof(kept) }, { board, sizeof(board) } },
+};
+
+static void snake_keep_game (void *unused)
+{
+    (void)unused;
+    rb->memset(&kept, 0, sizeof(kept));
+    if (ingame) {
+        kept.is_going_on = true;
+        kept.length = snakelength;
+        kept.score = score;
+        kept.dir = dir;
+        kept.has_apple = apple;
+    }
+    ui_saved_store(&kept_file);
+}
+
+static bool snake_has_one_head (void)
+{
+    int heads = 0;
+
+    for (int x = 0; x < BOARD_WIDTH; x++)
+        for (int y = 0; y < BOARD_HEIGHT; y++)
+            heads += board[x][y] == 1;
+    return heads == 1;
+}
+
+/* false: there is none. The board may have changed then. */
+static bool snake_load_game (void)
+{
+    if (!ui_saved_load(&kept_file) || !kept.is_going_on ||
+        kept.dir < 0 || kept.dir > 3 || !snake_has_one_head())
+        return false;
+    snakelength = kept.length;
+    score = kept.score;
+    dir = kept.dir;
+    apple = kept.has_apple;
+    dead = false;
+    return true;
+}
+#endif
 
 static void snake_die (void)
 {
@@ -557,10 +619,15 @@ static int snake_game_menu(void)
                         "Quit");
     int selected = 0;
 
+#ifdef HAVE_MODERN_PLUGINS
+    /* whichever way the menu is left */
+    if (ingame)
+        snake_keep_game(NULL);
+#endif
     rb->button_clear_queue();
 
     while (true) {
-        switch (rb->do_menu(&main_menu, &selected, NULL, false)) {
+        switch (plugin_do_menu(&main_menu, &selected, NULL, false)) {
             case 0:
                 snake_redraw();
                 return 0;
@@ -582,11 +649,28 @@ static int snake_game_menu(void)
                 return 1;
             case MENU_ATTACHED_USB:
                 return 1;
+#ifdef PLUGIN_MENU_BACK
+            case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the
+                                     * swipe): the game resumed, or left */
+                if (ingame)
+                {
+                    snake_redraw();
+                    return 0;
+                }
+                return 1;
+#endif
             default:
                 break;
         }
     }
 }
+
+/* A frame when it is due and every key as it comes: one key a frame lagged
+ * a second a key at the slowest speed. The on-screen pad draws a press at
+ * the game's reads, so it needs them as keys come too */
+#if CONFIG_CPU == LARK || defined(HAVE_ONSCREEN_PAD)
+#define SNAKE_EVERY_KEY
+#endif
 
 static int snake_game_loop (void) {
     int button;
@@ -597,7 +681,7 @@ static int snake_game_loop (void) {
         return 1;
 
     ingame = true;
-#if CONFIG_CPU == LARK
+#ifdef SNAKE_EVERY_KEY
     long next_frame = *rb->current_tick;
     int heading = dir;      /* the last frame's: two keys in a frame never reverse */
 #define SNAKE_HEADING heading
@@ -605,10 +689,8 @@ static int snake_game_loop (void) {
 #define SNAKE_HEADING dir
 #endif
     while (true) {
-#if CONFIG_CPU == LARK
-        /* a frame when it is due and every key as it comes: one key a
-         * frame lagged a second a key at the slowest speed (a tap's
-         * release is one too) */
+#ifdef SNAKE_EVERY_KEY
+        /* a tap's release is a key too */
         if (!pause && !TIME_BEFORE(*rb->current_tick, next_frame)) {
 #else
         if (!pause) {
@@ -616,6 +698,9 @@ static int snake_game_loop (void) {
             snake_frame();
             if (dead) {
                 ingame = false;
+#ifdef HAVE_MODERN_PLUGINS
+                snake_keep_game(NULL);
+#endif
                 return 0;
             }
             if (!apple) {
@@ -629,7 +714,7 @@ static int snake_game_loop (void) {
                 rb->lcd_fillrect(x*4,(y*4)+1,4,2);
             }
 
-#if CONFIG_CPU == LARK
+#ifdef SNAKE_EVERY_KEY
             next_frame = *rb->current_tick + HZ/level;
             heading = dir;
         }
@@ -642,7 +727,7 @@ static int snake_game_loop (void) {
             rb->sleep(HZ/level);
         }
 
-#if defined(YP3_SL6801)
+#if defined(SL6801_FAMILY)
         /* Paused, wait for a key: polling here never yielded, which starved
          * every other thread (the recovery watchdog reset the player). */
         button=rb->button_get(pause);
@@ -668,7 +753,7 @@ static int snake_game_loop (void) {
             case SNAKE_LEFT:
                 if (SNAKE_HEADING!=1) dir=3;
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case SNAKE_PLAYPAUSE:
@@ -681,7 +766,7 @@ static int snake_game_loop (void) {
 #ifdef SNAKE_RC_QUIT
             case SNAKE_RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
 #endif
@@ -689,7 +774,12 @@ static int snake_game_loop (void) {
                 return 0;
                 break;
             default:
+#ifdef HAVE_MODERN_PLUGINS
+                if (rb->default_event_handler_ex(button, snake_keep_game,
+                                                 NULL) == SYS_USB_CONNECTED)
+#else
                 if (rb->default_event_handler (button) == SYS_USB_CONNECTED)
+#endif
                     return 1;
                 break;
         }
@@ -703,10 +793,22 @@ enum plugin_status plugin_start(const void* parameter)
     configfile_load(CONFIG_FILE_NAME, config, 1, 0);
     highscore_load(SCORE_FILE, highscores, NUM_SCORES);
     rb->lcd_clear_display();
+#ifdef HAVE_MODERN_PLUGINS
+    ingame = snake_load_game();
+#else
     ingame = false;
+#endif
     while(snake_game_loop() == 0)
         ;
     configfile_save(CONFIG_FILE_NAME, config, 1, 0);
     highscore_save(SCORE_FILE, highscores, NUM_SCORES);
     return PLUGIN_OK;
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif

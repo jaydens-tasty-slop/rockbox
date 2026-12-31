@@ -1,0 +1,743 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Dutch. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: SAY_AGAIN_NAME
+  desc: the app: header of its screen, and title of its menu. One line.
+  user: core
+  <source>
+    *: "Say Again"
+  </source>
+  <dest>
+    *: "Zeg het nog eens"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NO_MEMORY
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory to listen"
+  </source>
+  <dest>
+    *: "Te weinig geheugen om te luisteren"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAVED_AS
+  desc: a short notice at the bottom; %s is a file's name, obbo_0001.wav; may take two lines
+  user: core
+  <source>
+    *: "Saved as %s"
+  </source>
+  <dest>
+    *: "Opgeslagen: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOT_SAVED
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Could not save it"
+  </source>
+  <dest>
+    *: "Opslaan is niet gelukt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_VOICE
+  desc: menu entry, and title of the list of voices. One line.
+  user: core
+  <source>
+    *: "Voice"
+  </source>
+  <dest>
+    *: "Stem"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_HEARING
+  desc: menu entry, and title of the list 'Only loud voices', 'Normal', 'Quiet voices too'. One line.
+  user: core
+  <source>
+    *: "How well it hears"
+  </source>
+  <dest>
+    *: "Hoe goed hij hoort"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ONLY_LOUD
+  desc: in the list 'How well it hears'. One line.
+  user: core
+  <source>
+    *: "Only loud voices"
+  </source>
+  <dest>
+    *: "Alleen luide stemmen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_QUIET_TOO
+  desc: in the list 'How well it hears'. One line.
+  user: core
+  <source>
+    *: "Quiet voices too"
+  </source>
+  <dest>
+    *: "Ook zachte stemmen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BE_QUIET
+  desc: menu entry: the microphone goes off. One line.
+  user: core
+  <source>
+    *: "Be quiet"
+  </source>
+  <dest>
+    *: "Niet luisteren"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTEN_TO_ME
+  desc: menu entry and a wide button: the microphone goes on. One line.
+  user: core
+  <source>
+    *: "Listen to me"
+  </source>
+  <dest>
+    *: "Luister naar mij"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_KEEP_THIS
+  desc: menu entry: save what it said last as a file. One line.
+  user: core
+  <source>
+    *: "Keep this one"
+  </source>
+  <dest>
+    *: "Deze bewaren"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAKY
+  desc: a voice, in a list and on a button; high and fast. Short.
+  user: core
+  <source>
+    *: "Squeaky"
+  </source>
+  <dest>
+    *: "Piepstem"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_GIANT
+  desc: a voice, in a list and on a button; low and slow. Short.
+  user: core
+  <source>
+    *: "Giant"
+  </source>
+  <dest>
+    *: "Reus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ROBOT
+  desc: a voice, in a list and on a button. Short.
+  user: core
+  <source>
+    *: "Robot"
+  </source>
+  <dest>
+    *: "~Robot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WOBBLY
+  desc: a voice, in a list and on a button; the pitch goes up and down. Short.
+  user: core
+  <source>
+    *: "Wobbly"
+  </source>
+  <dest>
+    *: "Wiebelig"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_REVERSE
+  desc: a voice, in a list and on a button; backwards. Short.
+  user: core
+  <source>
+    *: "Reverse"
+  </source>
+  <dest>
+    *: "Achteruit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CAVE
+  desc: a voice, in a list and on a button; with an echo. Short.
+  user: core
+  <source>
+    *: "Cave"
+  </source>
+  <dest>
+    *: "Grot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_TRIO
+  desc: a voice, in a list and on a button; three at once. Short.
+  user: core
+  <source>
+    *: "Trio"
+  </source>
+  <dest>
+    *: "~Trio"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_MIXED
+  desc: a voice, in a list and on a button; another one each time. Short.
+  user: core
+  <source>
+    *: "Mixed"
+  </source>
+  <dest>
+    *: "Gemengd"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAK
+  desc: SAY_AGAIN_SQUEAKY where there is little room. Very short.
+  user: core
+  <source>
+    *: "Squeak"
+  </source>
+  <dest>
+    *: "Piep"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_REWIND
+  desc: SAY_AGAIN_REVERSE where there is little room. Very short.
+  user: core
+  <source>
+    *: "Rewind"
+  </source>
+  <dest>
+    *: "Terug"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTEN
+  desc: header of a question, its 'yes' button, and a key hint beside the header. Short.
+  user: core
+  <source>
+    *: "Listen"
+  </source>
+  <dest>
+    *: "Luisteren"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CHOOSE
+  desc: key hint. One line.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Kiezen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOT_NOW
+  desc: the 'no' button of the question. If it doesn't fit, Rockbox's 'No' is there and 'Yes' in place of 'Listen'. Short.
+  user: core
+  <source>
+    *: "Not now"
+  </source>
+  <dest>
+    *: "Niet nu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_STOP_MUSIC
+  desc: the question, while music plays; several lines
+  user: core
+  <source>
+    *: "Stop the music and listen?"
+  </source>
+  <dest>
+    *: "De muziek stoppen en luisteren?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_USE_MICROPHONE
+  desc: the question; Obbo is a character's name; several lines
+  user: core
+  <source>
+    *: "Let Obbo use the microphone?"
+  </source>
+  <dest>
+    *: "Mag Obbo de microfoon gebruiken?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WHAT_IT_DOES
+  desc: under the question; several lines
+  user: core
+  <source>
+    *: "It repeats what you say. Nothing is saved unless you choose Keep."
+  </source>
+  <dest>
+    *: "Hij herhaalt wat je zegt. Er wordt niets opgeslagen, tenzij je Bewaar kiest."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOTHING_SAVED
+  desc: the second sentence of SAY_AGAIN_WHAT_IT_DOES by itself, with a large font.
+  user: core
+  <source>
+    *: "Nothing is saved unless you choose Keep."
+  </source>
+  <dest>
+    *: "Er wordt niets opgeslagen, tenzij je Bewaar kiest."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAKS
+  desc: under the character while it speaks with the voice 'Squeaky'. One line.
+  user: core
+  <source>
+    *: "Squeaks it again"
+  </source>
+  <dest>
+    *: "Piept het na"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BOOMS
+  desc: the same with the voice 'Giant'. One line.
+  user: core
+  <source>
+    *: "Booms it again"
+  </source>
+  <dest>
+    *: "Bromt het na"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_COMPUTES
+  desc: the same with the voice 'Robot'. One line.
+  user: core
+  <source>
+    *: "Computes it again"
+  </source>
+  <dest>
+    *: "Rekent het na"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WOBBLES
+  desc: the same with the voice 'Wobbly'. One line.
+  user: core
+  <source>
+    *: "Wobbles it again"
+  </source>
+  <dest>
+    *: "Wiebelt het na"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BACKWARDS
+  desc: the same with the voice 'Reverse'. One line.
+  user: core
+  <source>
+    *: "Says it backwards"
+  </source>
+  <dest>
+    *: "Zegt het achterstevoren"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CALLS
+  desc: the same with the voice 'Cave'. One line.
+  user: core
+  <source>
+    *: "Calls it again"
+  </source>
+  <dest>
+    *: "Roept het na"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_IN_THREE
+  desc: the same with the voice 'Trio'. One line.
+  user: core
+  <source>
+    *: "Sings it in three"
+  </source>
+  <dest>
+    *: "Zingt het driestemmig"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LIKES_MUSIC
+  desc: under the character while music plays. One line.
+  user: core
+  <source>
+    *: "Obbo likes this one"
+  </source>
+  <dest>
+    *: "Obbo vindt dit leuk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BORED
+  desc: under the character: nothing has happened for a while. One line.
+  user: core
+  <source>
+    *: "Obbo is bored"
+  </source>
+  <dest>
+    *: "Obbo verveelt zich"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ALL_YOURS
+  desc: under the character: it waits to be played with. One line.
+  user: core
+  <source>
+    *: "Obbo is all yours"
+  </source>
+  <dest>
+    *: "Obbo is helemaal van jou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ASLEEP
+  desc: under the character. One line.
+  user: core
+  <source>
+    *: "Fast asleep"
+  </source>
+  <dest>
+    *: "In diepe slaap"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAY_SOMETHING
+  desc: under the character, beside an ear: it waits for you to speak. Up to 90 px.
+  user: core
+  <source>
+    *: "Say something"
+  </source>
+  <dest>
+    *: "Zeg eens iets"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_OBBO_LISTENS
+  desc: under the character, beside an ear: you are speaking. Up to 90 px.
+  user: core
+  <source>
+    *: "Obbo listens"
+  </source>
+  <dest>
+    *: "Obbo luistert"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAVING
+  desc: under the character: a file is written. One line.
+  user: core
+  <source>
+    *: "Saving it"
+  </source>
+  <dest>
+    *: "Opslaan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_KEEP
+  desc: button: save what it said last. Very short.
+  user: core
+  <source>
+    *: "Keep"
+  </source>
+  <dest>
+    *: "Bewaar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_QUIET
+  desc: button: the microphone goes off. Very short.
+  user: core
+  <source>
+    *: "Quiet"
+  </source>
+  <dest>
+    *: "Stil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_PAT
+  desc: key hint after an arrow up: pat its head. Up to 30 px: three such words share the bottom row.
+  user: core
+  <source>
+    *: "Pat"
+  </source>
+  <dest>
+    *: "Aai"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_TICKLE
+  desc: key hint for Select: tickle its belly. Up to 35 px.
+  user: core
+  <source>
+    *: "Tickle"
+  </source>
+  <dest>
+    *: "Kietel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_FEET
+  desc: key hint after an arrow down: tickle its feet. Up to 30 px.
+  user: core
+  <source>
+    *: "Feet"
+  </source>
+  <dest>
+    *: "Tenen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_HELP
+  desc: help, on players with a microphone; | starts a new paragraph; {1} is where SAY_AGAIN_LISTENING_HELP goes. 'Keep this one' is an entry of the menu.
+  user: core
+  <source>
+    *: "Let Obbo listen and say something. When you stop, it says it again in a voice of its own.|Right changes the voice.|Nothing you say is saved. Only Keep this one writes a file: what Obbo said last, as a WAV in the folder for recordings.{1}|Up pats its head, Select tickles its belly and Down its feet. Do it more than once. Hold Select for the menu. Left leaves.|Left alone it falls asleep."
+    touchscreen: "Let Obbo listen and say something. When you stop, it says it again in a voice of its own.|Tap the voice's name for another voice.|Nothing you say is saved. Only Keep this one writes a file: what Obbo said last, as a WAV in the folder for recordings.{1}|Tap or stroke its head, its belly or its feet, more than once.|Left alone it falls asleep."
+  </source>
+  <dest>
+    *: "Laat Obbo luisteren en zeg iets. Als je stopt, zegt hij het na met een eigen stem.|Rechts verandert de stem.|Niets van wat je zegt wordt opgeslagen. Alleen Deze bewaren schrijft een bestand: wat Obbo het laatst zei, als WAV in de map voor opnamen.{1}|Omhoog aait zijn hoofd, Kiezen kietelt zijn buik en Omlaag zijn voeten. Doe het vaker dan één keer. Houd Kiezen vast voor het menu. Links sluit af.|Alleen gelaten valt hij in slaap."
+    touchscreen: "Laat Obbo luisteren en zeg iets. Als je stopt, zegt hij het na met een eigen stem.|Tik op de naam van de stem voor een andere.|Niets van wat je zegt wordt opgeslagen. Alleen Deze bewaren schrijft een bestand: wat Obbo het laatst zei, als WAV in de map voor opnamen.{1}|Tik op zijn hoofd, buik of voeten, of aai ze, vaker dan één keer.|Alleen gelaten valt hij in slaap."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTENING_HELP
+  desc: a paragraph of SAY_AGAIN_HELP, on players that play music beside an app; starts with |. 'Be quiet' is an entry of the menu.
+  user: core
+  <source>
+    *: "|Listening stops the music. Be quiet turns the microphone off and the music goes on. While music plays, Obbo dances to it."
+  </source>
+  <dest>
+    *: "|Luisteren stopt de muziek. Niet luisteren zet de microfoon uit en de muziek gaat verder. Als er muziek speelt, danst Obbo erop."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NO_EAR_HELP
+  desc: help, on players without a microphone; | starts a new paragraph; {1} is where SAY_AGAIN_DANCES_HELP goes
+  user: core
+  <source>
+    *: "{1}|Up pats its head, Select tickles its belly and Down its feet. Do it more than once. Hold Select for the menu. Left leaves.|Left alone it falls asleep."
+    touchscreen: "{1}|Tap or stroke its head, its belly or its feet, more than once.|Left alone it falls asleep."
+  </source>
+  <dest>
+    *: "{1}|Omhoog aait zijn hoofd, Kiezen kietelt zijn buik en Omlaag zijn voeten. Doe het vaker dan één keer. Houd Kiezen vast voor het menu. Links sluit af.|Alleen gelaten valt hij in slaap."
+    touchscreen: "{1}|Tik op zijn hoofd, buik of voeten, of aai ze, vaker dan één keer.|Alleen gelaten valt hij in slaap."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_DANCES_HELP
+  desc: the first paragraph of SAY_AGAIN_NO_EAR_HELP, on players that play music beside an app
+  user: core
+  <source>
+    *: "While music plays, Obbo dances to it."
+  </source>
+  <dest>
+    *: "Als er muziek speelt, danst Obbo erop."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ABOUT
+  desc: credits and licence
+  user: core
+  <source>
+    *: "Say Again and Obbo, for Rockbox. Character, movements, voices and noises were made for it. GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Zeg het nog eens en Obbo, voor Rockbox. Figuur, bewegingen, stemmen en geluiden zijn ervoor gemaakt. GPL versie 2 of later."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

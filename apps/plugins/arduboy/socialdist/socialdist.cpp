@@ -44,7 +44,7 @@ int activePedestrians = 0;
 
 // addPedestrians initializes
 void addPedestrians(int i) {
-  if (activePedestrians < MAX_PEDESTRIANS) {
+  if (i >= 0 && activePedestrians < MAX_PEDESTRIANS) {
     int side = random(0, 2);
     pedestrians[i].x = (side == 1) ? WIDTH : 0;
     int lane = random(1, 4);

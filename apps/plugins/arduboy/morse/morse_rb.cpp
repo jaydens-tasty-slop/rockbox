@@ -15,10 +15,12 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Decode Morse code to Alphabet or Japanese letters.", "",
     "Up: backspace, Down: new line.", "",
-    "Select: the B button: the straight key (hold = dash, tap = dot), also confirm.", "",
+    AB_HELP("Select: the B button: ", "B: ")
+    "the straight key (hold = dash, tap = dot), also confirm.", "",
     "Left / Right: the iambic paddle (dot / dash); the two cannot be squeezed on this player.", "",
-    "Select + Down: the A button (cancel, menu, sound on/off in menus).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select + Down: the A button (cancel, menu, sound on/off in menus).",
+            "A: cancel, menu, sound on/off in menus."), "",
+    AB_HELP_MENU,
     NULL
 };
 

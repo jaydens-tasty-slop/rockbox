@@ -1,0 +1,1842 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Basque. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CLOCK_NAME
+  desc: the app: title of its first screen while the time isn't set, and of its menu
+  user: core
+  <source>
+    *: "Clock"
+  </source>
+  <dest>
+    *: "Erlojua"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP
+  desc: help; | starts a new paragraph. {1} is CLOCK_HELP_SWIPES or CLOCK_HELP_ARROW.
+  user: core
+  <source>
+    *: "Up and Down move, or change a value. Hold them to go faster.|Right goes to the next value, or does what the bottom row says.|Hold Select for a screen's menu.|Left goes back, and leaves Clock from its first screen.|On the clock face Up and Down change the look.|Alarms ring only while Clock is open."
+    touchscreen: "{1}|Drag a wheel to set a value, or tap the number above or below.|On the clock face swipe left or right to change the look, and tap to show the buttons.|Alarms ring only while Clock is open."
+  </source>
+  <dest>
+    *: "Up eta Down teklek mugitu edo balioa aldatzen dute. Eutsi azkarrago joateko.|Right teklak hurrengo balioa hautatzen du, edo beheko lerroak dioena egiten du.|Eduki Select pantaila baten menurako.|Left teklak atzera egiten du, eta lehen pantailatik Erlojua ixten du.|Erloju-pantailan Up eta Down teklek itxura aldatzen dute.|Alarmek Erlojua irekita dagoenean soilik jotzen dute."
+    touchscreen: "{1}|Arrastatu gurpil bat balioa ezartzeko, edo ukitu goiko edo beheko zenbakia.|Erloju-pantailan pasatu hatza ezkerrera edo eskuinera itxura aldatzeko, eta ukitu botoiak ikusteko.|Alarmek Erlojua irekita dagoenean soilik jotzen dute."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP_SWIPES
+  desc: where CLOCK_HELP begins, on a touchscreen that knows swipes from its edges; | starts a new paragraph. "Clock" is the app's name.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a tile to open it. The arrow at the top left goes back, and so does a swipe in from the left edge.|Swipe up from the bottom edge to leave Clock.|Pull down from the top edge for Now Playing."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ukitu lauki bat irekitzeko. Goian ezkerreko geziak atzera egiten du, eta ezker-ertzetik hatza pasatzeak ere bai.|Pasatu hatza beheko ertzetik gora Erlojua ixteko.|Tira goiko ertzetik behera Orain Jotzen ikusteko."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP_ARROW
+  desc: the same, on one that doesn't
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a tile to open it. The arrow at the top left goes back."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ukitu lauki bat irekitzeko. Goian ezkerreko geziak atzera egiten du."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_NEED_APP
+  desc: warning on leaving the app with an alarm on
+  user: core
+  <source>
+    *: "Alarms ring only while Clock is open"
+  </source>
+  <dest>
+    *: "Alarmek Erlojua irekita dagoenean soilik jotzen dute"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ENDS
+  desc: under a timer: the time of day when it is over, "Ends 22:52"
+  user: core
+  <source>
+    *: "Ends {1}"
+  </source>
+  <dest>
+    *: "Amaiera {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_TIME
+  desc: button, title and menu entry: set the player's clock
+  user: core
+  <source>
+    *: "Set the time"
+  </source>
+  <dest>
+    *: "Ezarri ordua"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_SETTINGS
+  desc: menu entry
+  user: core
+  <source>
+    *: "Clock face settings"
+  </source>
+  <dest>
+    *: "Erloju-pantailaren aukerak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS
+  desc: tile and title: the list of alarms. Short.
+  user: core
+  <source>
+    *: "Alarms"
+  </source>
+  <dest>
+    *: "Alarmak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_OFF
+  desc: beside CLOCK_ALARMS on the first screen: none is on. It has to agree with that word. Short.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "Ez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_STOPWATCH
+  desc: tile and title. Short.
+  user: core
+  <source>
+    *: "Stopwatch"
+  </source>
+  <dest>
+    *: "Kronometroa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER
+  desc: tile and title: counts down. Short.
+  user: core
+  <source>
+    *: "Timer"
+  </source>
+  <dest>
+    *: "Tenporizadorea"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_GAME_CLOCK
+  desc: tile and title: a chess clock, for up to 10 players. Short.
+  user: core
+  <source>
+    *: "Game clock"
+  </source>
+  <dest>
+    *: "Joko-erlojua"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_GAME_CLOCK_SHORT
+  desc: the same where a large font has no room for it: tile and row. Very short.
+  user: core
+  <source>
+    *: "Game"
+  </source>
+  <dest>
+    *: "Jokoa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RUNNING
+  desc: state of a timer. Short.
+  user: core
+  <source>
+    *: "Running"
+  </source>
+  <dest>
+    *: "Martxan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PAUSED
+  desc: state of a timer or a game. Short.
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "Pausatuta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_UP
+  desc: state of a timer that has run out. Short.
+  user: core
+  <source>
+    *: "Time's up"
+  </source>
+  <dest>
+    *: "Denbora agortu da"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_EVERY_DAY
+  desc: when an alarm rings
+  user: core
+  <source>
+    *: "Every day"
+  </source>
+  <dest>
+    *: "Egunero"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_WORKDAYS
+  desc: when an alarm rings: Monday to Friday. Short.
+  user: core
+  <source>
+    *: "Mon-Fri"
+  </source>
+  <dest>
+    *: "Al-Or"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ONCE
+  desc: an alarm rings only one time
+  user: core
+  <source>
+    *: "Once"
+  </source>
+  <dest>
+    *: "Behin"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MISSED
+  desc: under an alarm, and beside CLOCK_ALARMS on the first screen: it was due while Clock couldn't ring. Short.
+  user: core
+  <source>
+    *: "Missed"
+  </source>
+  <dest>
+    *: "Galduta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ONCE_ON
+  desc: an alarm rings only one time: {1} is the short name of the weekday
+  user: core
+  <source>
+    *: "Once, {1}"
+  </source>
+  <dest>
+    *: "Behin, {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_NEED_TIME
+  desc: over the list of alarms: no alarm rings before the time is set. One line.
+  user: core
+  <source>
+    *: "Alarms need the time"
+  </source>
+  <dest>
+    *: "Alarmek ordua behar dute"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_ALARM_ON
+  desc: over the list of alarms
+  user: core
+  <source>
+    *: "No alarm is on"
+  </source>
+  <dest>
+    *: "Alarmarik ez piztuta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_DAYS
+  desc: over the list of alarms: days and hours until the next. One line.
+  user: core
+  <source>
+    *: "Next: in %d d %d h"
+  </source>
+  <dest>
+    *: "Hurrengoa: %d e %d h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_HOURS
+  desc: the same, hours and minutes
+  user: core
+  <source>
+    *: "Next: in %d h %d min"
+  </source>
+  <dest>
+    *: "Hurrengoa: %d h %d min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_MINUTES
+  desc: the same, minutes
+  user: core
+  <source>
+    *: "Next: in %d min"
+  </source>
+  <dest>
+    *: "Hurrengoa: %d min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_ALARM
+  desc: row and menu entry
+  user: core
+  <source>
+    *: "New alarm"
+  </source>
+  <dest>
+    *: "Alarma berria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_ALARMS
+  desc: in the empty list
+  user: core
+  <source>
+    *: "No alarms"
+  </source>
+  <dest>
+    *: "Alarmarik ez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TAP_TO_ADD
+  desc: under that; + is a button at the top
+  user: core
+  <source>
+    *: "Tap + to add one"
+  </source>
+  <dest>
+    *: "Ukitu + bat gehitzeko"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOST_ALARMS
+  desc: no room for a new alarm
+  user: core
+  <source>
+    *: "Eight alarms at most"
+  </source>
+  <dest>
+    *: "Zortzi alarma gehienez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALL
+  desc: menu entry: all alarms
+  user: core
+  <source>
+    *: "Delete all"
+  </source>
+  <dest>
+    *: "Ezabatu denak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALL_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete all alarms?"
+  </source>
+  <dest>
+    *: "Alarma guztiak ezabatu?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_SET
+  desc: bottom row, and a button: what Select does, set the time. Short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Ezarri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_NEW
+  desc: bottom row: what Select does, a new alarm. Short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "Berria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_ON_OFF
+  desc: bottom row: what Select does with an alarm or a day. Short.
+  user: core
+  <source>
+    *: "On/off"
+  </source>
+  <dest>
+    *: "Bai/ez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARM
+  desc: title of one alarm, and when it rings
+  user: core
+  <source>
+    *: "Alarm"
+  </source>
+  <dest>
+    *: "Alarma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_MONDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "M"
+  </source>
+  <dest>
+    *: "A"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_TUESDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "T"
+  </source>
+  <dest>
+    *: "A"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_WEDNESDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "W"
+  </source>
+  <dest>
+    *: "A"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_THURSDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "T"
+  </source>
+  <dest>
+    *: "O"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_FRIDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "F"
+  </source>
+  <dest>
+    *: "O"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SATURDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "L"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SUNDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "I"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALARM
+  desc: row
+  user: core
+  <source>
+    *: "Delete alarm"
+  </source>
+  <dest>
+    *: "Ezabatu alarma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALARM_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete this alarm?"
+  </source>
+  <dest>
+    *: "Alarma hau ezabatu?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE
+  desc: setting, and bottom row: the alarm rings again some minutes later. Short.
+  user: core
+  <source>
+    *: "Snooze"
+  </source>
+  <dest>
+    *: "Atzeratu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE_OFF
+  desc: beside CLOCK_SNOOZE in an alarm, in place of its minutes. It has to agree with that word. Short.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "Ez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MINUTES
+  desc: a length of time. Short.
+  user: core
+  <source>
+    *: "%d min"
+  </source>
+  <dest>
+    *: "~%d min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE_MINUTES
+  desc: button of an alarm that rings
+  user: core
+  <source>
+    *: "Snooze %d min"
+  </source>
+  <dest>
+    *: "Atzeratu %d min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SOUND
+  desc: setting of an alarm. Short.
+  user: core
+  <source>
+    *: "Sound"
+  </source>
+  <dest>
+    *: "Soinua"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BEEP
+  desc: value of that. Short.
+  user: core
+  <source>
+    *: "Beep"
+  </source>
+  <dest>
+    *: "Bip"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_TO_STOP
+  desc: under a round button
+  user: core
+  <source>
+    *: "Hold to stop"
+  </source>
+  <dest>
+    *: "Eutsi gelditzeko"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_SELECT
+  desc: an alarm rings; Select is the middle key. One line of 128 pixels.
+  user: core
+  <source>
+    *: "Hold Select to stop"
+  </source>
+  <dest>
+    *: "Eduki Select gelditzeko"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_SELECT_SHORT
+  desc: the same with a large font. Some 12 letters.
+  user: core
+  <source>
+    *: "Hold to stop"
+  </source>
+  <dest>
+    *: "Eutsi: gelditu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_STOP
+  desc: bottom row: what Select does with an alarm that rings. Short.
+  user: core
+  <source>
+    *: "Stop"
+  </source>
+  <dest>
+    *: "Gelditu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE
+  desc: title: the settings of the full-screen clock
+  user: core
+  <source>
+    *: "Clock face"
+  </source>
+  <dest>
+    *: "Erloju-pantaila"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LOOK
+  desc: setting: which clock face
+  user: core
+  <source>
+    *: "Look"
+  </source>
+  <dest>
+    *: "Itxura"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_MONOLINE
+  desc: clock face: thin digits in a row
+  user: core
+  <source>
+    *: "Digital: Monoline"
+  </source>
+  <dest>
+    *: "Digitala: fina"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_STACKED
+  desc: clock face: hours above minutes
+  user: core
+  <source>
+    *: "Digital: Stacked"
+  </source>
+  <dest>
+    *: "Digitala: pilatua"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_DIAL
+  desc: clock face: hands on a round dial
+  user: core
+  <source>
+    *: "Analog: Dial"
+  </source>
+  <dest>
+    *: "Analogikoa: esfera"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_FRAME
+  desc: clock face: hands in a frame as large as the screen
+  user: core
+  <source>
+    *: "Analog: Frame"
+  </source>
+  <dest>
+    *: "Analogikoa: markoa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_COLUMNS
+  desc: clock face: dots in columns that are bits
+  user: core
+  <source>
+    *: "Binary: Columns"
+  </source>
+  <dest>
+    *: "Bitarra: zutabeak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_ROWS
+  desc: clock face: dots in rows that are bits
+  user: core
+  <source>
+    *: "Binary: Rows"
+  </source>
+  <dest>
+    *: "Bitarra: errenkadak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_ROWS_DIGITS
+  desc: the same with the numbers beside them
+  user: core
+  <source>
+    *: "Binary: Rows, digits"
+  </source>
+  <dest>
+    *: "Bitarra: lerroak, zifrak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_FORMAT
+  desc: setting
+  user: core
+  <source>
+    *: "Date format"
+  </source>
+  <dest>
+    *: "Data-formatua"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_DATE
+  desc: value of that
+  user: core
+  <source>
+    *: "No date"
+  </source>
+  <dest>
+    *: "Datarik ez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_US
+  desc: value of that: the order month, day, year, with the first letters of these words; no country
+  user: core
+  <source>
+    *: "MM/DD/YYYY"
+  </source>
+  <dest>
+    *: "HH/EE/UUUU"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_EUROPEAN
+  desc: value of that: the order day, month, year, with the signs of CLOCK_DAY_MONTH_YEAR
+  user: core
+  <source>
+    *: "DD/MM/YYYY"
+  </source>
+  <dest>
+    *: "EE/HH/UUUU"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_JAPANESE
+  desc: value of that: the order year, month, day
+  user: core
+  <source>
+    *: "YYYY/MM/DD"
+  </source>
+  <dest>
+    *: "UUUU/HH/EE"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SECONDS
+  desc: setting: the clock face shows them
+  user: core
+  <source>
+    *: "Seconds"
+  </source>
+  <dest>
+    *: "Segundoak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BLINKING_COLON
+  desc: setting: the : of the time
+  user: core
+  <source>
+    *: "Blinking colon"
+  </source>
+  <dest>
+    *: "Bi puntu keinukariak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DAY_MONTH_YEAR
+  desc: a date in digits, in CLOCK_DATE_EUROPEAN's order
+  user: core
+  <source>
+    *: "%02d/%02d/%d"
+  </source>
+  <dest>
+    *: "~%02d/%02d/%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_DATE
+  desc: setting: a clock face with hands shows the date
+  user: core
+  <source>
+    *: "Dial: date"
+  </source>
+  <dest>
+    *: "Esfera: data"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_SECONDS
+  desc: setting: a clock face with hands shows seconds
+  user: core
+  <source>
+    *: "Dial: seconds"
+  </source>
+  <dest>
+    *: "Esfera: segundoak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_BORDER
+  desc: setting: a clock face with hands has a border
+  user: core
+  <source>
+    *: "Dial: border"
+  </source>
+  <dest>
+    *: "Esfera: ertza"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BACKLIGHT
+  desc: setting: the screen's light while the clock face shows. Short.
+  user: core
+  <source>
+    *: "Backlight"
+  </source>
+  <dest>
+    *: "Atzeko argia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALWAYS_OFF
+  desc: value of Backlight
+  user: core
+  <source>
+    *: "Always off"
+  </source>
+  <dest>
+    *: "Beti itzalita"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SYSTEM_SETTING
+  desc: value of Backlight: as in Rockbox's settings
+  user: core
+  <source>
+    *: "System setting"
+  </source>
+  <dest>
+    *: "Sistemaren aukera"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_IDLE_POWER_OFF
+  desc: setting: the player may switch itself off while the clock face shows
+  user: core
+  <source>
+    *: "Idle power-off"
+  </source>
+  <dest>
+    *: "Itzaltze automatikoa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE
+  desc: row: those of the clock face
+  user: core
+  <source>
+    *: "Reset these settings"
+  </source>
+  <dest>
+    *: "Berrezarri aukera hauek"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE_SHORT
+  desc: the same with a large font. One word.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "Berrezarri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Reset the clock face's settings?"
+  </source>
+  <dest>
+    *: "Erloju-pantailaren aukerak berrezarri?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_HOURS
+  desc: one letter before a row of dots: hours
+  user: core
+  <source>
+    *: "H"
+  </source>
+  <dest>
+    *: "O"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_MINUTES
+  desc: one letter before a row of dots: minutes
+  user: core
+  <source>
+    *: "M"
+  </source>
+  <dest>
+    *: "~M"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SECONDS
+  desc: one letter before a row of dots: seconds
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "~S"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_IS_OUT
+  desc: game clock: the player has no time left
+  user: core
+  <source>
+    *: "Time is out"
+  </source>
+  <dest>
+    *: "Denbora agortu da"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_IS_OVER
+  desc: game clock: the time for this move has passed
+  user: core
+  <source>
+    *: "The move is over"
+  </source>
+  <dest>
+    *: "Jokaldiaren denbora joan da"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_LEFT
+  desc: game clock: {1} is the time left for this move
+  user: core
+  <source>
+    *: "Move {1} left"
+  </source>
+  <dest>
+    *: "Jokaldiko {1} geratzen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_THIS_MOVE
+  desc: game clock: {1} is the time this move has taken
+  user: core
+  <source>
+    *: "This move {1}"
+  </source>
+  <dest>
+    *: "Jokaldi hau {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER_TO_MOVE
+  desc: game clock: whose turn it is
+  user: core
+  <source>
+    *: "Player %d to move"
+  </source>
+  <dest>
+    *: "%d. jokalariaren txanda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER
+  desc: game clock
+  user: core
+  <source>
+    *: "Player %d"
+  </source>
+  <dest>
+    *: "%d. jokalaria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER_SHORT
+  desc: game clock: Player %d, very short
+  user: core
+  <source>
+    *: "P%d"
+  </source>
+  <dest>
+    *: "%d. J"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PREVIOUS
+  desc: button of the game clock: back to the player before
+  user: core
+  <source>
+    *: "Previous"
+  </source>
+  <dest>
+    *: "Aurrekoa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PAUSE
+  desc: button and bottom row: the game or the timer stands still. Short.
+  user: core
+  <source>
+    *: "Pause"
+  </source>
+  <dest>
+    *: "Pausa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESUME
+  desc: button: the game or the timer goes on. Short.
+  user: core
+  <source>
+    *: "Resume"
+  </source>
+  <dest>
+    *: "Jarraitu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_PLAYER_ASK
+  desc: question: the player to move is out of the game
+  user: core
+  <source>
+    *: "Delete this player?"
+  </source>
+  <dest>
+    *: "Jokalari hau ezabatu?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_GAME_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Start a new game?"
+  </source>
+  <dest>
+    *: "Partida berria hasi?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESTART_MOVE
+  desc: menu entry: this move's time counts from its start again
+  user: core
+  <source>
+    *: "Restart move"
+  </source>
+  <dest>
+    *: "Berrabiarazi jokaldia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_PLAYER
+  desc: menu entry
+  user: core
+  <source>
+    *: "Delete player"
+  </source>
+  <dest>
+    *: "Ezabatu jokalaria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_MOVE_TIME
+  desc: menu entry: the time that each move may take
+  user: core
+  <source>
+    *: "Set move time"
+  </source>
+  <dest>
+    *: "Ezarri jokaldi-denbora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_TOTAL_TIME
+  desc: menu entry: the time the player has left
+  user: core
+  <source>
+    *: "Set total time"
+  </source>
+  <dest>
+    *: "Ezarri denbora osoa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_START
+  desc: button and bottom row: a timer, a game, the stopwatch. Short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "Hasi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYERS
+  desc: new game: how many. Short.
+  user: core
+  <source>
+    *: "Players"
+  </source>
+  <dest>
+    *: "Jokalariak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TOTAL_TIME
+  desc: new game: each player's time for the whole game. Short.
+  user: core
+  <source>
+    *: "Total"
+  </source>
+  <dest>
+    *: "Osoa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_TIME
+  desc: new game: the most time for one move. Short.
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "Jokaldia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_LIMIT
+  desc: under that: a move may take any time. Short.
+  user: core
+  <source>
+    *: "No limit"
+    touchscreen: "No limit"
+  </source>
+  <dest>
+    *: "Mugarik ez"
+    touchscreen: "Mugarik ez"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_PER_MOVE
+  desc: title
+  user: core
+  <source>
+    *: "Time per move"
+  </source>
+  <dest>
+    *: "Jokaldiko denbora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_LEFT
+  desc: title: the player's
+  user: core
+  <source>
+    *: "Time left"
+  </source>
+  <dest>
+    *: "Geratzen den denbora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_FAILED
+  desc: error
+  user: core
+  <source>
+    *: "Could not set the time"
+  </source>
+  <dest>
+    *: "Ezin izan da ordua ezarri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_DATE
+  desc: title
+  user: core
+  <source>
+    *: "Set the date"
+  </source>
+  <dest>
+    *: "Ezarri data"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FORGETS_TIME
+  desc: note where the time is set
+  user: core
+  <source>
+    *: "This player forgets the time when switched off"
+  </source>
+  <dest>
+    *: "Erreproduktore honek ordua ahazten du itzaltzean"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LAP_NUMBER
+  desc: stopwatch, in the list of laps. Short.
+  user: core
+  <source>
+    *: "Lap %d"
+  </source>
+  <dest>
+    *: "%d. itzulia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LAP
+  desc: stopwatch: button for a new lap, and heading of the laps' times. Short.
+  user: core
+  <source>
+    *: "Lap"
+  </source>
+  <dest>
+    *: "Itzulia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TOTAL
+  desc: stopwatch: heading of the time since the start. Short.
+  user: core
+  <source>
+    *: "Total"
+  </source>
+  <dest>
+    *: "Osoa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_LAPS
+  desc: stopwatch
+  user: core
+  <source>
+    *: "No laps yet"
+  </source>
+  <dest>
+    *: "Itzulirik ez oraindik"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_STOP
+  desc: button: the stopwatch, or a timer that has run out. Short.
+  user: core
+  <source>
+    *: "Stop"
+  </source>
+  <dest>
+    *: "Gelditu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET
+  desc: button: the stopwatch to zero. Short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "Zerora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER_OVER
+  desc: under a timer that has run out: {1} is how long it was, 5:00
+  user: core
+  <source>
+    *: "{1} timer"
+  </source>
+  <dest>
+    *: "{1}-ko tenporizadorea"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ADD_MINUTE
+  desc: button of a timer: a minute more
+  user: core
+  <source>
+    *: "+1:00"
+  </source>
+  <dest>
+    *: "~+1:00"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESTART
+  desc: button of a timer that has run out: once more from the start. Short.
+  user: core
+  <source>
+    *: "Restart"
+  </source>
+  <dest>
+    *: "Berrekin"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER_NUMBER
+  desc: title: one of several timers
+  user: core
+  <source>
+    *: "Timer %d"
+  </source>
+  <dest>
+    *: "%d. tenporizadorea"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMERS
+  desc: title: the list of timers
+  user: core
+  <source>
+    *: "Timers"
+  </source>
+  <dest>
+    *: "Tenporizadoreak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_TIMER
+  desc: row and menu entry
+  user: core
+  <source>
+    *: "New timer"
+  </source>
+  <dest>
+    *: "Tenporizadore berria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_CANCEL_ALL
+  desc: menu entry
+  user: core
+  <source>
+    *: "Cancel all timers"
+  </source>
+  <dest>
+    *: "Utzi tenporizadore guztiak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_CANCEL_ALL_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Cancel all timers?"
+  </source>
+  <dest>
+    *: "Tenporizadore guztiak utzi?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOST_TIMERS
+  desc: no room for a new timer
+  user: core
+  <source>
+    *: "Four timers at most"
+  </source>
+  <dest>
+    *: "Lau tenporizadore gehienez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PRESET
+  desc: small button: a timer of so many minutes. Very short.
+  user: core
+  <source>
+    *: "%d m"
+    touchscreen: "%d m"
+  </source>
+  <dest>
+    *: "~%d m"
+    touchscreen: "~%d m"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PRESET_SHORT
+  desc: the same with a large font: as short as can be, without a space
+  user: core
+  <source>
+    *: "%dm"
+  </source>
+  <dest>
+    *: "~%dm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_UNREAD
+  desc: shown for 4 seconds when Clock opens and the card has a fault
+  user: core
+  <source>
+    *: "The alarms can't be read now. Changes won't be saved"
+  </source>
+  <dest>
+    *: "Ezin dira orain alarmak irakurri. Aldaketak ez dira gordeko"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

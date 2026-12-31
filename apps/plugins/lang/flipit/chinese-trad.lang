@@ -1,0 +1,121 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Chinese (traditional). Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: FLIPIT_FLIPS
+  desc: above the board, how many flips so far; the state is at the other side. Half a line.
+  user: core
+  <source>
+    *: "Flips: %d"
+  </source>
+  <dest>
+    *: "翻轉：%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_SOLVED
+  desc: above the board: the puzzle is solved. Half a line.
+  user: core
+  <source>
+    *: "Solved!"
+  </source>
+  <dest>
+    *: "解開了！"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_ALL_TO_GOLD
+  desc: above the board: what to do. A little over half a line.
+  user: core
+  <source>
+    *: "Turn all to gold"
+  </source>
+  <dest>
+    *: "全部翻成金色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_SHUFFLE
+  desc: button, and entry of the menu: mix the pieces and begin anew. Short.
+  user: core
+  <source>
+    *: "Shuffle"
+  </source>
+  <dest>
+    *: "打亂"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_STEP
+  desc: button, a third of the screen wide: one move of the solution. Very short.
+  user: core
+  <source>
+    *: "Step"
+  </source>
+  <dest>
+    *: "一步"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_SOLVE
+  desc: button, a third of the screen wide: all moves of the solution. Very short.
+  user: core
+  <source>
+    *: "Solve"
+  </source>
+  <dest>
+    *: "求解"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. "Step" and "Solve" are the buttons.
+  user: core
+  <source>
+    *: "Turn every token to its gold side. A tap turns a token over, and the ones above, below and beside it with it.|Step makes one move of the solution, and Solve all of them.|When you leave, the game waits for you."
+  </source>
+  <dest>
+    *: "把所有棋子翻到金色面。點一下棋子會翻轉它，以及它上下左右的棋子。|「一步」走解法中的一步，「求解」走完全部。|離開後，遊戲會等你回來。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Flipit for Rockbox. Copyright 2002 Vicentini Martin.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Rockbox 版 Flipit。Copyright 2002 Vicentini Martin。|自由軟體：GNU GPL 第 2 版或更新版本。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

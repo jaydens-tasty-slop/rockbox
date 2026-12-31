@@ -133,7 +133,7 @@ void anim() {
           }
       }
 
-    for (uint8_t i = 0; i < 10; i++) {
+    for (uint8_t i = 0; i < maxTargets; i++) {
       if(arduboy.everyXFrames(8)) {
         cootie[i].frame++;
       }

@@ -1,0 +1,830 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: VISUALIZER_NAME
+  desc: the app: title of its menu
+  user: core
+  <source>
+    *: "Visualizer"
+  </source>
+  <dest>
+    *: "비주얼라이저"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_METERS
+  desc: a view, name in the header: two level meters, one for each channel. One line.
+  user: core
+  <source>
+    *: "Meters"
+  </source>
+  <dest>
+    *: "미터"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_SCOPE
+  desc: a view, name in the header: an oscilloscope. One line.
+  user: core
+  <source>
+    *: "Scope"
+  </source>
+  <dest>
+    *: "오실로스코프"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_SPECTRUM
+  desc: a view, name in the header. One line.
+  user: core
+  <source>
+    *: "Spectrum"
+  </source>
+  <dest>
+    *: "스펙트럼"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_SPECTROGRAM
+  desc: a view, name in the header. One line.
+  user: core
+  <source>
+    *: "Spectrogram"
+  </source>
+  <dest>
+    *: "스펙트로그램"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_TIDE
+  desc: a view, name in the header: hills of sound that roll like water. One line.
+  user: core
+  <source>
+    *: "Tide"
+  </source>
+  <dest>
+    *: "물결"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_BLOOM
+  desc: a view, name in the header: a flower whose petals are the 12 notes. One line.
+  user: core
+  <source>
+    *: "Bloom"
+  </source>
+  <dest>
+    *: "꽃"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_NEEDLES
+  desc: a style of 'Meters', on a button. Short.
+  user: core
+  <source>
+    *: "Needles"
+  </source>
+  <dest>
+    *: "바늘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_BARS
+  desc: a style of 'Meters' and 'Spectrum', on a button. Short.
+  user: core
+  <source>
+    *: "Bars"
+  </source>
+  <dest>
+    *: "막대"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_WAVE
+  desc: a style of 'Scope', on a button: the wave itself. Short.
+  user: core
+  <source>
+    *: "Wave"
+  </source>
+  <dest>
+    *: "파형"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_HISTORY
+  desc: a style of 'Scope', on a button: how loud the last seconds were. Short.
+  user: core
+  <source>
+    *: "History"
+  </source>
+  <dest>
+    *: "이력"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_X_Y
+  desc: a style of 'Scope', on a button: one channel across, the other up. Short.
+  user: core
+  <source>
+    *: "X-Y"
+  </source>
+  <dest>
+    *: "~X-Y"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_LINE
+  desc: a style of 'Spectrum', on a button. Short.
+  user: core
+  <source>
+    *: "Line"
+  </source>
+  <dest>
+    *: "선"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_SCROLL
+  desc: a style of 'Spectrogram', on a button: the picture moves to the left. Short.
+  user: core
+  <source>
+    *: "Scroll"
+  </source>
+  <dest>
+    *: "흐름"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_SWEEP
+  desc: a style of 'Spectrogram', on a button: the picture stays, and a line runs over it. Short.
+  user: core
+  <source>
+    *: "Sweep"
+  </source>
+  <dest>
+    *: "훑기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_LEFT_CHANNEL
+  desc: at the end of the scope's axis across: the left channel. Short.
+  user: core
+  <source>
+    *: "left"
+  </source>
+  <dest>
+    *: "왼쪽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_RIGHT_CHANNEL
+  desc: over the scope's upright axis: the right channel. Short.
+  user: core
+  <source>
+    *: "right"
+  </source>
+  <dest>
+    *: "오른쪽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_RADIO
+  desc: in place of a song's title while the radio plays. One line.
+  user: core
+  <source>
+    *: "Radio"
+  </source>
+  <dest>
+    *: "라디오"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_HINT_VIEWS
+  desc: in place of the artist, the first time. One line.
+  user: core
+  <source>
+    *: "Up, Down: more views"
+    touchscreen: "Swipe for more views"
+  </source>
+  <dest>
+    *: "위아래: 다른 보기"
+    touchscreen: "밀어서 다른 보기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_HINT_VIEWS_SHORT
+  desc: VISUALIZER_HINT_VIEWS for players with keys, with a large font. Short.
+  user: core
+  <source>
+    *: "Up, Down: views"
+  </source>
+  <dest>
+    *: "위아래: 보기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_GO_ON
+  desc: key hint: the picture moves again. Short.
+  user: core
+  <source>
+    *: "Go on"
+  </source>
+  <dest>
+    *: "계속"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_FREEZE
+  desc: key hint: the picture stands still, the music goes on. Short.
+  user: core
+  <source>
+    *: "Freeze"
+  </source>
+  <dest>
+    *: "정지"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_STYLE
+  desc: key hint: another style of the same view. Very short.
+  user: core
+  <source>
+    *: "Style"
+  </source>
+  <dest>
+    *: "스타일"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_NOTHING_PLAYS
+  desc: title of a message; several lines
+  user: core
+  <source>
+    *: "Nothing is playing"
+  </source>
+  <dest>
+    *: "재생 중인 것 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_NOTHING_PLAYS_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Play a song, then come back. Left: leave"
+    touchscreen: "Play a song or the radio, then come back"
+  </source>
+  <dest>
+    *: "노래를 재생한 뒤 돌아오세요. 왼쪽: 나가기"
+    touchscreen: "노래나 라디오를 재생한 뒤 돌아오세요"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_SPEED
+  desc: a setting: how fast things fall and scroll; a menu entry with a value behind it, and title of a list
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "속도"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_DECIBELS
+  desc: a value of 'Scale'
+  user: core
+  <source>
+    *: "Decibels"
+  </source>
+  <dest>
+    *: "데시벨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_LINEAR
+  desc: a value of 'Scale' and of 'Frequencies'
+  user: core
+  <source>
+    *: "Linear"
+  </source>
+  <dest>
+    *: "선형"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_RANGE
+  desc: a setting: from the loudest to the softest that is shown; a menu entry with a value behind it, and title of a list
+  user: core
+  <source>
+    *: "Range"
+  </source>
+  <dest>
+    *: "범위"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_48_DB
+  desc: a value of 'Range'
+  user: core
+  <source>
+    *: "48 dB"
+  </source>
+  <dest>
+    *: "~48 dB"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_72_DB
+  desc: a value of 'Range'
+  user: core
+  <source>
+    *: "72 dB"
+  </source>
+  <dest>
+    *: "~72 dB"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_96_DB
+  desc: a value of 'Range'
+  user: core
+  <source>
+    *: "96 dB"
+  </source>
+  <dest>
+    *: "~96 dB"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_FREQUENCIES
+  desc: a setting: their scale; a menu entry with a value behind it, and title of a list
+  user: core
+  <source>
+    *: "Frequencies"
+  </source>
+  <dest>
+    *: "주파수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_LOGARITHMIC
+  desc: a value of 'Frequencies'
+  user: core
+  <source>
+    *: "Logarithmic"
+  </source>
+  <dest>
+    *: "로그"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_WINDOW
+  desc: a setting: the window function of the Fourier transform; a menu entry with a value behind it, and title of a list
+  user: core
+  <source>
+    *: "Window"
+  </source>
+  <dest>
+    *: "창 함수"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_HANN
+  desc: a value of 'Window', a person's name
+  user: core
+  <source>
+    *: "Hann"
+  </source>
+  <dest>
+    *: "~Hann"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_HAMMING
+  desc: a value of 'Window', a person's name
+  user: core
+  <source>
+    *: "Hamming"
+  </source>
+  <dest>
+    *: "~Hamming"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_BLACKMAN
+  desc: a value of 'Window', a person's name
+  user: core
+  <source>
+    *: "Blackman"
+  </source>
+  <dest>
+    *: "~Blackman"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_FLAT_TOP
+  desc: a value of 'Window'
+  user: core
+  <source>
+    *: "Flat top"
+  </source>
+  <dest>
+    *: "플랫톱"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_SCOPE_TIME
+  desc: a setting: how much time the scope shows; a menu entry with a value behind it, and title of a list. One line.
+  user: core
+  <source>
+    *: "Scope time"
+  </source>
+  <dest>
+    *: "스코프 시간"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_5_MS
+  desc: a value of 'Scope time'
+  user: core
+  <source>
+    *: "5 ms"
+  </source>
+  <dest>
+    *: "~5 ms"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_10_MS
+  desc: a value of 'Scope time'
+  user: core
+  <source>
+    *: "10 ms"
+  </source>
+  <dest>
+    *: "~10 ms"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_20_MS
+  desc: a value of 'Scope time'
+  user: core
+  <source>
+    *: "20 ms"
+  </source>
+  <dest>
+    *: "~20 ms"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_SCOPE_HEIGHT
+  desc: a setting: how much the scope enlarges the wave; a menu entry with a value behind it, and title of a list. One line.
+  user: core
+  <source>
+    *: "Scope height"
+  </source>
+  <dest>
+    *: "스코프 높이"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_AUTOMATIC
+  desc: a value of 'Scope height'
+  user: core
+  <source>
+    *: "Automatic"
+  </source>
+  <dest>
+    *: "자동"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_X1
+  desc: a value of 'Scope height'
+  user: core
+  <source>
+    *: "x1"
+  </source>
+  <dest>
+    *: "~x1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_X2
+  desc: a value of 'Scope height'
+  user: core
+  <source>
+    *: "x2"
+  </source>
+  <dest>
+    *: "~x2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_X4
+  desc: a value of 'Scope height'
+  user: core
+  <source>
+    *: "x4"
+  </source>
+  <dest>
+    *: "~x4"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_X8
+  desc: a value of 'Scope height'
+  user: core
+  <source>
+    *: "x8"
+  </source>
+  <dest>
+    *: "~x8"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_COLOURS
+  desc: a setting; a menu entry with a value behind it, and title of a list
+  user: core
+  <source>
+    *: "Colours"
+  </source>
+  <dest>
+    *: "색상"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_AMBER
+  desc: a set of colours, a value of 'Colours': orange
+  user: core
+  <source>
+    *: "Amber"
+  </source>
+  <dest>
+    *: "호박색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_LAGOON
+  desc: a set of colours, a value of 'Colours': blue and green
+  user: core
+  <source>
+    *: "Lagoon"
+  </source>
+  <dest>
+    *: "석호"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_ORCHID
+  desc: a set of colours, a value of 'Colours': violet and pink
+  user: core
+  <source>
+    *: "Orchid"
+  </source>
+  <dest>
+    *: "난초"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_MEADOW
+  desc: a set of colours, a value of 'Colours': green
+  user: core
+  <source>
+    *: "Meadow"
+  </source>
+  <dest>
+    *: "초원"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_PLAIN
+  desc: a set of colours, a value of 'Colours': only the player's own
+  user: core
+  <source>
+    *: "Plain"
+  </source>
+  <dest>
+    *: "기본"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_SCREEN_STAYS_ON
+  desc: a setting, yes or no; a menu entry with the value behind it, and title of a list. One line.
+  user: core
+  <source>
+    *: "Screen stays on"
+  </source>
+  <dest>
+    *: "화면 켜 두기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_HELP
+  desc: help; | starts a new paragraph; {1} is where VISUALIZER_KEYS_HELP goes. The words before the colons are the names of views and settings; X-Y is a style.
+  user: core
+  <source>
+    *: "{1}|Meters: the bright part is the average level, the mark is the highest peak. 0 dB is the loudest the format can hold.|Scope: the wave starts where it rises, so that a steady note stands still. X-Y draws left across and right up.|Spectrum: low notes at the left. The label is the strongest frequency.|Tide: each hill is a part of the sound, bass in front. Beats roll out from the middle.|Bloom: a petal for each of the 12 notes, whatever the octave.|Window: Hann suits music. Flat top shows exact levels, Blackman separates loud from quiet."
+  </source>
+  <dest>
+    *: "{1}|미터: 밝은 부분은 평균 레벨, 표시는 최고 피크입니다. 0 dB는 형식이 담을 수 있는 가장 큰 값입니다.|오실로스코프: 파형은 올라가는 곳에서 시작해 일정한 음은 멈춰 보입니다. X-Y는 왼쪽을 가로, 오른쪽을 세로로 그립니다.|스펙트럼: 낮은 음이 왼쪽입니다. 표시는 가장 강한 주파수입니다.|물결: 언덕은 각각 소리의 한 부분이며 저음이 앞입니다. 박자는 가운데서 퍼집니다.|꽃: 옥타브와 상관없이 12개 음마다 꽃잎 하나입니다.|창 함수: Hann은 음악에 맞습니다. 플랫톱은 정확한 레벨을, Blackman은 큰 소리와 작은 소리를 구분합니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VISUALIZER_KEYS_HELP
+  desc: the first paragraph of the help
+  user: core
+  <source>
+    *: "Up and Down: another view. Right: another style. Select: freeze. Left: leave. Select held: this menu."
+    touchscreen: "Swipe left or right for another view. Tap for the controls: the button at the left changes the view's style, the one at the right freezes it."
+  </source>
+  <dest>
+    *: "위아래: 다른 보기. 오른쪽: 다른 스타일. 선택: 정지. 왼쪽: 나가기. 선택 길게: 이 메뉴."
+    touchscreen: "왼쪽이나 오른쪽으로 밀어 다른 보기를 봅니다. 눌러 버튼을 띄웁니다. 왼쪽 버튼은 스타일을 바꾸고 오른쪽 버튼은 정지합니다."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>

@@ -1,0 +1,615 @@
+# plugin,name,input: what the plugin lists show (tools/pluginfo.pl). Input is
+# touch (made for touch), pad (plays well on the on-screen pad) or keys. A
+# folder of plugins ends in /; one without a name isn't listed: another plugin
+# lists what is in it.
+2048,2048,touch
+alarmclock,Alarm Clock,keys
+alpine_cdc,Alpine CD Changer,keys
+amaze,Amaze,pad
+amazeab,A-Maze,pad
+amigademo,Amiga Demo,touch
+anarch,Anarch,pad
+announce_status,Announce Status,touch
+anykindcar,Any Kind of Car,pad
+apara,APara,pad
+apollo,Apollo,pad
+applegrabber,Apple Grabber,pad
+ardecipher,ARDecipher,pad
+ardrivin,Ard-Drivin',pad
+ardubloxx,ArduBloxx,pad
+arduboy/,Arduboy,folder
+arduboy1010,1010,pad
+arduboydash,Ardu Dash,pad
+ardubuggy,Ardu Buggy,pad
+ardubullets,ARDUBULLETs,pad
+arduel,Arduel,pad
+ardugo,ArduGo,pad
+ardugolf,ArduGolf,pad
+ardulem,Ardulem,pad
+ardulo,ArduLO,pad
+arduman,Ardu-man,pad
+ardunback,Ardu N-Back,pad
+arduroad,ARDUROAD,pad
+ardurogue,ArduRogue,pad
+arduskiing,ArduSkiing,pad
+ardusnake,ArduSnake,pad
+ardusweeper,Ardusweeper,pad
+ardutan,Ardutan,pad
+arduwars,Arduwars,pad
+arduwhack,Ardu-Whack,pad
+arenafight,Arena Fight,pad
+arkanoid,Arkanoid,pad
+armageddon,Armageddon,pad
+asteroids,Asteroids,pad
+asteroidsx,Asteroids,pad
+athleticboy,Athletic Boy,pad
+autostart,Autostart,keys
+backtojungle,Back to the Jungle,pad
+bananonsense,Bananonsense,pad
+bangbang,Bang! Bang!,pad
+bangi,Bangi,pad
+batgame,BAT-GAME,pad
+battery_bench,Battery Bench,keys
+beamemup,Beam 'Em Up,pad
+begemmed,Begemmed,pad
+bench_mem_jpeg,JPEG Benchmark,keys
+bench_scaler,Scaler Benchmark,touch
+bibleblaster,Bible Blaster,pad
+blackjack,Blackjack,touch
+bladerunner,Blade Runner,pad
+blobattack,Blob Attack,pad
+blockduel,Rockblox duel,touch
+blockspush,Blocks,pad
+blockstacker,Block Stacker,pad
+bmp,BMP Viewer,keys
+bomberduck,Bomber Duck,pad
+boneshakers,Bone Shakers,pad
+boomshine,Boomshine,touch
+boris,Boris Goes Skiing,pad
+bounce,Bounce,touch
+bounceab,The Bounce,pad
+breakouthiro,Breakout (Hiroshi),pad
+breakouttv,Breakout (Vlad),pad
+brickmania,Brickmania,touch
+broadside,Broadside,touch
+btcheckers,Checkers,touch
+btgo,Go,touch
+btpong,Pong,touch
+bttalkie,Rockie Talkie,touch
+bubblepop,Bubble PoP,pad
+bubbles,Bubbles,touch
+bumblebots,Bumble Bots,pad
+buttonstrail,Buttons Trail,pad
+calculate,Calculate,pad
+calculator,Calculator,touch
+calendar,Calendar,touch
+calldungeon,Call of Dungeon,pad
+camera,Camera,touch
+candlelight,Candlelight,pad
+cannonfather,Cannon Father,pad
+canyonkite,Canyon Kite,touch
+castleboy,CastleBoy,pad
+catacombs,Catacombs of the Damned,pad
+celeste,Celeste,pad
+cgl,Crisp Games,touch
+cgl/,,folder
+cgl_balltour,Ball Tour,touch
+cgl_castn,Cast N,touch
+cgl_colorroll,Color Roll,touch
+cgl_fracave,Fracave,touch
+cgl_froooog,Froooog,touch
+cgl_grapplingh,Grappling H,touch
+cgl_hexmin,Hexmin,pad
+cgl_intow,In Tow,touch
+cgl_ladderdrop,Ladder Drop,touch
+cgl_pakupaku,Paku Paku,pad
+cgl_pinclimb,Pin Climb,touch
+cgl_reflector,Reflector,touch
+cgl_rwheel,R Wheel,touch
+cgl_survivor,Survivor,touch
+cgl_thunder,Thunder,pad
+cgl_timbertest,Timber Test,touch
+chess_games,Chess Games,touch
+chessbox,Chessbox,touch
+chessclock,Chess Clock,keys
+chickenx,Chicken Cross,pad
+chiemagari,Chie Magari Ita,pad
+chip8,CHIP-8,pad
+choplifter,Choplifter,pad
+chopper,Chopper,pad
+chribocchi,Chri-Bocchi Cat,pad
+citybloxx,City Bloxx,pad
+citylife,City Life,pad
+clicker,Clicker,touch
+clix,Clix,touch
+clock,Clock,touch
+codebuster,Codebuster,touch
+coinrush,Coin Rush,pad
+cooties,Cooties Attack,pad
+cosmicpods,CosmicPods,pad
+countdown_timer,Countdown Timer,keys
+covers,Covers,touch
+crateconfusion,Crate Confusion,pad
+crates3d,Crates 3D,pad
+creapawn,Creapawn,pad
+credits,Credits,touch
+cribbage,Cribbage,pad
+crypt_firmware,Firmware Crypt,keys
+cube,Cube,touch
+cue_playlist,Cue Sheet Playlist,touch
+cursedmansion,Cursed Mansion 1300,pad
+cyberhack,Cyberhack,pad
+darkunder,Dark & Under,pad
+dart_scorer,Scoreboard,touch
+db_commit,Database Update,touch
+db_folder_select,Database Folders,touch
+ddrboy,DDRBOY,pad
+defenduino,Defenduino,pad
+demoeffects,Demo Effects,touch
+demystify,Demystify,touch
+dewpoint,Dew Point,touch
+diamonds,Diamonds,pad
+dice,Dice,touch
+dicefate,DICE of FATE,pad
+dict,Dictionary,touch
+disktidy,Disk Tidy,touch
+dominoes,Dominoes,pad
+doom,Doom,keys
+drifter,Drifter,pad
+duke3d,Duke Nukem 3D,keys
+dungeons2,Dungeons 2,pad
+easterpanic,Easter Panic,pad
+ecomd,Epic Crates,pad
+eggmaster,Egg Master Pro 2020,pad
+escapefromearth,Escape From Earth,pad
+etch,Etch A Sketch,pad
+euroconverter,Euro Converter,keys
+evade,Evade,pad
+evasion,Evasion,pad
+fantasyrampage,Fantasy Rampage,pad
+farkle,Farkle,pad
+fft,Spectrum Analyzer,keys
+fidgetspinner,Fidget Spinner,pad
+fighterjet,Fighter Jet,pad
+file_picker,File Picker,touch
+fire,Fire,touch
+firebox,Firebox,pad
+firepanic,Fire Panic,pad
+fireworks,Fireworks,touch
+firmware_flash,Firmware Flasher,keys
+flappyball,FlappyBall,pad
+flappybird,Flappy Bird,pad
+flightassault,Flight Assault,pad
+flipit,Flipit,touch
+flipper/,Flipper Zero,folder
+flipperhero,Flipper Hero,pad
+fliprogue,FlipRogue,pad
+floodfill,Flood Fill,pad
+fourinrow,Four in Row,pad
+fractals,Fractals,pad
+frogger,Frogger,pad
+furiousbirds,Furious Birds,pad
+fzsudoku,Sudoku,pad
+galaxion,Galaxion,pad
+gamebuino/,Gamebuino,folder
+gbbangbang,Bang! Bang!,pad
+gbjezzball,JezzBall,pad
+gbminesweeper,Minesweeper,pad
+gbpong,Pong,pad
+gbsokoban,Sokoban,pad
+gbsolitaire,Solitaire,pad
+germanwhist,German Whist,pad
+gif,GIF Viewer,keys
+glitch,gLiTcH,pad
+glove,Glove,pad
+go_games,Go Games,touch
+goban,Goban,touch
+gohome,Go Home,pad
+gosencho,I want 5 quadrillion yen!,pad
+gotchi,Tamagotchi,touch
+greyscale,Greyscale,touch
+gruniozerca,Gruniozerca,pad
+guessdots,Guess Dots,pad
+h264_player,H.264 Player,keys
+hangman,Hangman,pad
+hanoi,Hanoi Towers,pad
+harambe,Harambe's Revenge,pad
+helii,Helii,pad
+hellocmd,Hello Commander,pad
+helloworld,Hello World,touch
+helmetshordes,Helmets and Hordes,pad
+hippodrome,Hippodrome,pad
+hollow,Hollow Seeker,pad
+hopper,Hopper,pad
+humanityrevenge,Humanity Revenge DC,pad
+hunt,HUNT!,pad
+imageviewer,Image Viewer,touch
+invadrox,Invadrox,pad
+iriver_flash,iRiver Flasher,keys
+iriverify,iRiver Playlists,keys
+ironwyrm,IRONWYRM,pad
+jackpot,Jackpot,touch
+jetisland,Jet Island,touch
+jewels,Jewels,touch
+jezzball,JezzBall,pad
+joustish,Joustish,pad
+jpeg,JPEG Viewer,keys
+jpegp,Progressive JPEG,keys
+jpegsmall,Small JPEGs,keys
+jumpboy,JumpBoy,pad
+jumpboy2,JumpBoy 2,pad
+jumpingjack,Jumping Jack,pad
+junofirst,Juno First,pad
+keybox,Keybox,touch
+keykatit,KeyKat IT,pad
+keyremap,Key Remap,keys
+knightmove,Knight Move,pad
+kong,Kong,pad
+kong2,Kong II,pad
+kube,KUBE,pad
+kungfuescape,Kung Fu Escape,pad
+lamp,Lamp,touch
+lasermaze,Laser Maze,pad
+lasers,Lasers,pad
+lastfm_scrobbler,Last.fm Scrobbler,touch
+lastfm_scrobbler_viewer,Last.fm Log Viewer,touch
+late,LATE,pad
+layingpipe,Laying Pipe,pad
+leword,LeWord,pad
+lion,Lion,pad
+liteout,Lite Out,pad
+littlebeluga,Little Beluga,pad
+logix,Logix,pad
+logo,Rockbox Logo,touch
+loverush,LoveRush,pad
+lrcplayer,Lyrics,touch
+lua,Lua,keys
+lua_scripts/,Lua Scripts,folder
+magic8ball,Magic 8 Ball,pad
+main_menu_config,Main Menu Editor,touch
+marbletray,Marble Tray,touch
+mastermind,Mastermind,pad
+matrix,Matrix,touch
+maze,Maze,pad
+mazezam,MazezaM,touch
+md5sum,MD5 Checksum,touch
+mem_mon,Memory Monitor,keys
+metarace,MetaRace,pad
+metawarfare,Meta Warfare,pad
+metronome,Metronome,touch
+microcity,MicroCity,touch
+microcityab,MicroCity,pad
+microflight,MicroFlight,pad
+microtank,MicroTank,pad
+microtd,MicroTD,pad
+microtdab,MicroTD,pad
+midi,MIDI Player,touch
+midi2wav,MIDI to WAV,keys
+mikmod,Module Player,touch
+militaryaviator,Military Aviator,pad
+minesweeper,Minesweeper,touch
+minigames,Minigames,pad
+minigolf,Mini Golf,pad
+minirogue,Mini Rogue,pad
+minotaur,Minotaur,pad
+montana,Montana,pad
+morse,Morse Code Trainer,pad
+mosaique,Mosaique,touch
+mouseescape,Mouse Escape,pad
+mp3_encoder,MP3 Encoder,keys
+mpegplayer,MPEG Player,touch
+multiboot_select,Multiboot Select,touch
+mystic,Mystic Balloon,pad
+mysticballoon,Mystic Balloon,pad
+n43,Nineteen43,pad
+n44,Nineteen44,pad
+newblocks,New Blocks on the Kid,pad
+nielk,Nielk,pad
+nightraid,Night Raid,pad
+nim,Nim,pad
+notes,Notes,touch
+nupogodi,Nu pogodi,pad
+nwcrawl,NW Crawl,pad
+obreversi,Reversi,pad
+octopus,Octopus,pad
+ohmummy,Oh Mummy,pad
+oilpanic,Oil Panic,pad
+omegachase,Omega Chase,pad
+open_plugins,Open Plugins,touch
+oregontrail,Oregon Trail,pad
+oscilloscope,Oscilloscope,keys
+othelloab,Pocket Othello,pad
+otp,One-Time Passwords,touch
+outpostdefense,Outpost Defense,pad
+pacbox,Pacbox,pad
+paperplane,Paper Plane,pad
+parachute,Parachute,pad
+particles,Particles' Segregation,pad
+pdbox,Pdbox,keys
+pegbox,Pegbox,touch
+pegsolitaire,Peg Solitaire,pad
+periodic_table,Periodic Table,touch
+pi24k,Pi 24k,pad
+picoracers,Pico Racers,pad
+picross,Picross,pad
+pictureflow,PictureFlow,touch
+pinball,Pinball,pad
+pitch_detector,Instrument Tuner,keys
+pitch_screen,Pitch and Speed,touch
+pixel-painter,Pixel Painter,pad
+plasma,Plasma,touch
+playerinfo,My Player,touch
+playing_time,Playing Time,touch
+png,PNG Viewer,keys
+pocketrocket,Pocket Rocket,pad
+poitto,POITTO,pad
+pokitto/,Pokitto,folder
+pokitto_abbaye,L'Abbaye des Morts,pad
+pokitto_astarok,Trials of Astarok,pad
+pokitto_ballbust,Ball Bust,pad
+pokitto_buttonstrail,Dark Trails,pad
+pokitto_darkritual,Dark Ritual,pad
+pokitto_fireworks,FireWorks,pad
+pokitto_galaxyfighter,GalaxyFighter,pad
+pokitto_leword,LeWord,pad
+pokitto_lightsout,Lights Out,pad
+pokitto_linez,Linez,pad
+pokitto_minesweeper,MineSweeper,pad
+pokitto_minirogue,Mini Rogue,pad
+pokitto_noughts,Noughts and Crosses,pad
+pokitto_nvader,1nvader,pad
+pokitto_obs,One Button Shooter,pad
+pokitto_picross,PiCross,pad
+pokitto_pzero,Pokitto Grand Prix,pad
+pokitto_roadtrip,RoadTrip,pad
+pokitto_rogue,Rogue,pad
+pokitto_scopa,Scopa,pad
+pokitto_scrambler,Scrambler,pad
+pokitto_spacecab,Space Cab,pad
+pokitto_stackshift,StackShift,pad
+pong,Pong Classic,touch
+pongab,Pong,pad
+ponghauki,PongHauKi,pad
+poopanic,Poop Panic!,pad
+ppblackjack,Blackjack,pad
+ppm,PPM Viewer,keys
+pppicross,PiCross,pad
+prizmracing,PRIZM Racing,pad
+properties,Properties,touch
+psicolo,Psi Colo,pad
+pyoro,Pyoro,pad
+quadfall,Quadfall,pad
+quadrastic,Quadrastic,pad
+quake,Quake,keys
+quarth,Space Quarth,pad
+quarto,Quarto!,pad
+questtruth,The Quest for Truth,pad
+racegame,Race Game,pad
+randocity,Randocity,pad
+random_folder_advance_config,Random Folders,touch
+ravine,Ravine Despoiler,pad
+reader,Reader,touch
+raytrace,Raytracer,touch
+rb_info,Rockbox Info,touch
+reaction,Reaction Game,pad
+remote_control,USB Remote Control,touch
+repair,Bumble Bots Re-Pair,touch
+resistor,Resistor Calculator,touch
+reversi,Reversi,touch
+rhombus,Rhombus,pad
+ribbons,Ribbons,touch
+ringbounce,Ring Bounce,pad
+ringpuzzle,Ring Puzzle,pad
+rmh,Reverse Mermaid Hockey,pad
+roadtrip,Road Trip,pad
+robotfindskitten,Robot Finds Kitten,pad
+rock88,Rock88,touch
+rockblox,Rockblox,pad
+rockblox1d,Rockblox 1D,touch
+rockbox_flash,Rockbox Flasher,keys
+rockboy,Rockboy,pad
+rockcraft,RockCraft,touch
+rockgpt,RockGPT,touch
+rocklife,Rocklife,pad
+rockpaint,Rockpaint,touch
+rocktochat,Rocktochat,touch
+rocktrack,RockTrack,touch
+rooftop,Rooftop Rescue,pad
+roshambo,Roshambo,pad
+rowfarm,Row Farm,pad
+rps,Pixel RPS,pad
+rumblo,RUMBLO,pad
+rundhalloween,RUND.INO Halloween,pad
+rundino,RUND.INO,pad
+rysk,RYSK,pad
+s3l/,S3L,folder
+s3l_city,City,touch
+s3l_level,Level,touch
+s3l_viewer,Model Viewer,touch
+saf/,SAF,folder
+samegame,SameGame,pad
+sandpicture,Sand Picture,touch
+say_again,Say Again,touch
+scorchedtanks,Scorched Tanks,pad
+search,Find Files,touch
+searchengine,Database Search,touch
+settings_dumper,Settings Dump,touch
+sfcave,SFCave,pad
+sgt-blackbox,Black Box,touch
+sgt-bridges,Bridges,touch
+sgt-cube,Cube,touch
+sgt-dominosa,Dominosa,touch
+sgt-fifteen,Fifteen,touch
+sgt-filling,Filling,touch
+sgt-flip,Flip,touch
+sgt-flood,Flood,touch
+sgt-galaxies,Galaxies,touch
+sgt-group,Group,touch
+sgt-guess,Guess,touch
+sgt-inertia,Inertia,touch
+sgt-keen,Keen,touch
+sgt-lightup,Light Up,touch
+sgt-loopy,Loopy,touch
+sgt-magnets,Magnets,touch
+sgt-map,Map,touch
+sgt-mines,Mines,touch
+sgt-mosaic,Mosaic,touch
+sgt-net,Net,touch
+sgt-netslide,Netslide,touch
+sgt-palisade,Palisade,touch
+sgt-pattern,Pattern,touch
+sgt-pearl,Pearl,touch
+sgt-pegs,Pegs,touch
+sgt-puzzles,Puzzles,pad
+sgt-range,Range,touch
+sgt-rect,Rectangles,touch
+sgt-samegame,Same Game,touch
+sgt-separate,Separate,pad
+sgt-signpost,Signpost,touch
+sgt-singles,Singles,touch
+sgt-sixteen,Sixteen,touch
+sgt-slant,Slant,touch
+sgt-slide,Slide,pad
+sgt-sokoban,Sokoban (Puzzles),touch
+sgt-solo,Solo,touch
+sgt-tents,Tents,touch
+sgt-towers,Towers,touch
+sgt-tracks,Tracks,touch
+sgt-twiddle,Twiddle,touch
+sgt-undead,Undead,touch
+sgt-unequal,Unequal,touch
+sgt-unruly,Unruly,touch
+sgt-untangle,Untangle,touch
+sgt_puzzles/,Puzzles,folder
+shadowrunner,Shadow Runner,pad
+shatteredlands,Shattered Lands,pad
+shatteredlands2,Shattered Lands 2,pad
+shooter,Shooter,pad
+shopper,Shopping List,touch
+shortcuts_append,Add Shortcut,touch
+shortcuts_view,Shortcuts,touch
+shroom,Shroom Knight,pad
+simonsays,Simon Says,pad
+sirene,Sirene,pad
+slidexl,Slide-XL,pad
+sliding_puzzle,Sliding Puzzle,touch
+snack,Snack,pad
+snake,Snake,pad
+snake2,Snake 2,pad
+snakecdr,Snake,pad
+snow,Snow,touch
+socialdist,Social Distance Game,pad
+sokoban,Sokoban,touch
+solitaire,Solitaire,touch
+solitairegb,Solitaire,pad
+sort,Sort Lines,touch
+spacecab,Space Cab,pad
+spacefighter,Space Fighter,pad
+spacerocks,Spacerocks,pad
+spaceshooter,Space Shooter,pad
+spacewads,Space Wads,pad
+speedread,Speed Reader,keys
+spiritlevel,Spirit Level,touch
+splitedit,Split Editor,keys
+spout,Spout,pad
+stackattack,Stack Attack,pad
+stackgame,3D Stack,pad
+star,Star,touch
+starfield,Starfield,touch
+starflight,Star Flight,pad
+starhonor,Star Honor,pad
+stats,Library Statistics,touch
+stellarimpact,Stellar Impact,pad
+stopwatch,Stopwatch,touch
+streetracer,Street Racer,pad
+submarine,Submarine Shmup,pad
+sudoku,Sudoku,touch
+sunfire,Sunfire,pad
+supercrate,Super Crate Box,pad
+supercratebuino,Super Crate Buino,pad
+superdom,Super Domination,touch
+sweetvalentine,Sweet Valentine,pad
+tamaguino,Tamaguino,pad
+tangram,Tangram,pad
+tanks,Tanks!,pad
+technomonkey,TechnoMonkey,pad
+teenytank,TeenyTank,pad
+terrario,Terrario,pad
+test_boost,CPU Boost Test,touch
+test_codec,Codec Test,touch
+test_core_jpeg,Core JPEG Test,keys
+test_cyc,CPU Cycle Test,touch
+test_disk,Disk Test,touch
+test_fps,Frame Rate Test,touch
+test_gfx,Graphics Test,touch
+test_grey,Greyscale Test,keys
+test_greylib_bitmap_scale,Grey Scaling Test,keys
+test_kbd,Keyboard Test,touch
+test_mem,Memory Test,touch
+test_mem_jpeg,Memory JPEG Test,keys
+test_resize,Resize Test,keys
+test_sampr,Sample Rate Test,keys
+test_scanrate,Scan Rate Test,keys
+test_touchscreen,Touchscreen Test,touch
+test_usb,USB Test,touch
+test_viewports,Viewport Test,touch
+text_editor,Text Editor,touch
+text_viewer,Text Viewer,keys
+thefall,The Fall,pad
+theme_remove,Theme Remover,touch
+tilesfv,Tiles,pad
+tiny2048,Tiny 2048,pad
+tinyasteroids,Tiny Asteroids,pad
+tinydash,Tiny Dash,pad
+tinydepth,Tiny Depth,pad
+tinydungeon,Tiny Dungeon,pad
+tinyinvader,Tiny Digital Invader,pad
+tinynstower,Tiny NS-Tower,pad
+tiretester,Tire Tester,pad
+towerofpain,Tower Of Pain,pad
+toyokumono,Toyokumono,pad
+tpe_car,Car,touch
+tpe_cubes,Cubes,touch
+trenchrun,Trench Run,pad
+tres,Tres,pad
+trexrunner,T-Rex Runner,pad
+trialsofastarok,Trials of Astarok,pad
+trianglewave,Triangle Wave,pad
+trollyfish,Trolly Fish,pad
+tronduboy,Tronduboy,pad
+tuner,Tuner,touch
+tunnelfighter,Tunnel Fighter,pad
+tunnelterror,Tunnel Terror,pad
+turtlebridge,Turtle Bridge,pad
+uforace,UFO Race,pad
+ui_gallery,UI Gallery,touch
+ultrahop,Ultra Hop,pad
+undertower,Under the Tower,pad
+unicorndash,Unicorn Dash,pad
+vbrfix,VBR Fix,touch
+video,Video,keys
+videoplayer,Video Player,touch
+view_text,Text Popup,touch
+viewer,Viewer,keys
+virus,Virus LQP-79,pad
+visualizer,Visualizer,touch
+vu_meter,VU Meter,touch
+waternet,Waternet,pad
+waternetab,Waternet,pad
+wav2wv,WAV to WavPack,touch
+wavegame,Wave,pad
+wavplay,WAV Player,keys
+wavrecord,WAV Recorder,keys
+wavview,Wave Viewer,touch
+welcome,Welcome,touch
+windows_lnk,Windows Shortcuts,touch
+wires,Connect Wires,pad
+wolf3d,Wolfenstein 3D,keys
+wontsurvive,You Won't Survive,pad
+wormlet,Wormlet,pad
+xmasgame,Happy Little Packer,pad
+xobox,Xobox,pad
+xrick,xrick,pad
+xworld,XWorld,pad
+zuthsrah,Battle for Zuthsrah,pad
+zxbox,ZXBox,keys

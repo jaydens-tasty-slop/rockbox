@@ -25,6 +25,22 @@
 #include "lib/highscore.h"
 #include "lib/playback_control.h"
 #include "lib/mylcd.h"
+#ifdef HAVE_MODERN_PLUGINS
+#include "lib/ui/ui_files.h"
+#endif
+#include "lib/gamepad_game.h"
+
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad: its 240x200 layout, the screen drawn */
+#include "lib/pad_game.h"
+#define ROCKBLOX_DRAWN_BACKGROUND
+#undef LCD_HEIGHT
+#define LCD_HEIGHT 200
+#define plugin_start game_start
+#if LCD_HEIGHT > ONSCREEN_PAD_CANVAS_H
+#error "the pad leaves less height than this game's canvas"
+#endif
+#endif
 
 
 
@@ -675,21 +691,37 @@
 #define HIGH_SCORE_Y   163
 #define HIGH_LEVEL_Y   172
 
-#elif (LCD_WIDTH == 240) && (LCD_HEIGHT == 240)
+#elif (LCD_WIDTH == 240) && (LCD_HEIGHT == 200)
 
+/* above the on-screen pad: no room for the best scores beside the well */
+#define BLOCK_WIDTH 10
+#define BLOCK_HEIGHT 10
+#define BOARD_X 22
+#define BOARD_Y 0
+#define PREVIEW_X 166
+#define PREVIEW_Y 148
+#define LABEL_X 142
+#define SCORE_Y 20
+#define LEVEL_Y 62
+#define LINES_Y 104
+
+#elif (LCD_WIDTH == 240) && ((LCD_HEIGHT == 240) || (LCD_HEIGHT == 296))
+
+/* 240x296: the 240x240 layout, centred (a 240x320 board is too tall) */
+#define LAYOUT_Y ((LCD_HEIGHT - 240) / 2)
 #define BLOCK_WIDTH 12
 #define BLOCK_HEIGHT 12
 #define BOARD_X 20
-#define BOARD_Y 0
+#define BOARD_Y (LAYOUT_Y + 0)
 #define PREVIEW_X 176
-#define PREVIEW_Y 187
+#define PREVIEW_Y (LAYOUT_Y + 187)
 #define LABEL_X 172
-#define SCORE_Y 19
-#define LEVEL_Y 51
-#define LINES_Y 84
+#define SCORE_Y (LAYOUT_Y + 19)
+#define LEVEL_Y (LAYOUT_Y + 51)
+#define LINES_Y (LAYOUT_Y + 84)
 #define HIGH_LABEL_X 172
-#define HIGH_SCORE_Y 122
-#define HIGH_LEVEL_Y 172
+#define HIGH_SCORE_Y (LAYOUT_Y + 122)
+#define HIGH_LEVEL_Y (LAYOUT_Y + 172)
 
 #elif (LCD_WIDTH == 220) && (LCD_HEIGHT == 176)
 
@@ -717,24 +749,28 @@
 #define LEVEL_Y 49
 #define LINES_Y 81
 
-#elif (LCD_WIDTH == 176) && (LCD_HEIGHT == 220)
+#elif (LCD_WIDTH >= 176) && (LCD_HEIGHT >= 220)
+
+/* centred on a larger screen that has none of its own */
+#define LAYOUT_X ((LCD_WIDTH - 176) / 2)
+#define LAYOUT_Y ((LCD_HEIGHT - 220) / 2)
 
 /* no room for the space in the highscore list */
 #define HIGHSCORE_SPACE ""
 
 #define BLOCK_WIDTH 10
 #define BLOCK_HEIGHT 10
-#define BOARD_X 6
-#define BOARD_Y 10
-#define PREVIEW_X 124
-#define PREVIEW_Y 174
-#define LABEL_X 117
-#define SCORE_Y 18
-#define LEVEL_Y 52
-#define LINES_Y 85
-#define HIGH_SCORE_Y 119
-#define HIGH_LEVEL_Y 126
-#define HIGH_LABEL_X 114
+#define BOARD_X (LAYOUT_X + 6)
+#define BOARD_Y (LAYOUT_Y + 10)
+#define PREVIEW_X (LAYOUT_X + 124)
+#define PREVIEW_Y (LAYOUT_Y + 174)
+#define LABEL_X (LAYOUT_X + 117)
+#define SCORE_Y (LAYOUT_Y + 18)
+#define LEVEL_Y (LAYOUT_Y + 52)
+#define LINES_Y (LAYOUT_Y + 85)
+#define HIGH_SCORE_Y (LAYOUT_Y + 119)
+#define HIGH_LEVEL_Y (LAYOUT_Y + 126)
+#define HIGH_LABEL_X (LAYOUT_X + 114)
 
 #elif (LCD_WIDTH == 160) && (LCD_HEIGHT == 128)
 
@@ -875,6 +911,49 @@ extern const fb_data rockblox_background[];
 #ifndef LAYOUT_X
 #define LAYOUT_X 0
 #endif
+#ifndef LAYOUT_Y
+#define LAYOUT_Y 0
+#endif
+
+#if defined(YP3_VARIANT_T28M) || defined(ROCKBLOX_DRAWN_BACKGROUND)
+/* The 240x320 background bitmap (150 KiB) is past the T28M's 64 KiB plugin
+ * buffer, and a build in a canvas above an on-screen pad has none of its
+ * size (it defines ROCKBLOX_DRAWN_BACKGROUND): the screen is drawn instead,
+ * in colours of its own */
+#ifndef ROCKBLOX_DRAWN_BACKGROUND
+#define ROCKBLOX_DRAWN_BACKGROUND
+#endif
+#define BG_INK      LCD_RGBPACK(22, 27, 38)
+#define BG_DOTS     LCD_RGBPACK(46, 54, 70)
+#define BG_GAP      LCD_RGBPACK(7, 9, 13)
+#define BG_ACCENT   LCD_RGBPACK(63, 184, 168)
+#define BG_PAPER    LCD_RGBPACK(236, 232, 221)
+#define BG_LABEL    LCD_RGBPACK(107, 115, 133)
+#define DETAILS_BG  BG_PAPER
+
+/* a card for a figure from row Y0 to Y1 (inclusive), LABEL at its top */
+static void draw_card(int y0, int y1, const char *label)
+{
+    const int x0 = LABEL_X - 4, x1 = LCD_WIDTH - 6;
+    rb->lcd_set_foreground(BG_PAPER);
+    rb->lcd_fillrect(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+    rb->lcd_set_foreground(BG_INK);         /* corners a pixel round */
+    rb->lcd_drawpixel(x0, y0);
+    rb->lcd_drawpixel(x1, y0);
+    rb->lcd_drawpixel(x0, y1);
+    rb->lcd_drawpixel(x1, y1);
+    rb->lcd_set_foreground(BG_ACCENT);
+    rb->lcd_fillrect(x0, y0 + 3, 2, y1 - y0 - 5);
+    rb->lcd_set_foreground(BG_LABEL);
+    rb->lcd_set_background(BG_PAPER);
+    rb->lcd_putsxy(LABEL_X, y0 + 3, label);
+    rb->lcd_set_background(BG_INK);
+}
+#endif
+
+#ifndef DETAILS_BG
+#define DETAILS_BG LCD_WHITE
+#endif
 
 /* the background, which spans the layout - not the screen, when the
  * layout is a smaller one centred */
@@ -888,11 +967,41 @@ static void draw_background(void)
     rb->lcd_putsxy(LABEL_X, SCORE_Y - 10, "Score");
     rb->lcd_putsxy(LABEL_X, LEVEL_Y - 10, "Level");
     rb->lcd_putsxy(LABEL_X, LINES_Y - 10, "Lines");
+#elif defined(ROCKBLOX_DRAWN_BACKGROUND)
+    /* ink with a dotted grid, the well lit round its edge, paper cards */
+    rb->lcd_set_background(BG_INK);
+    rb->lcd_clear_display();
+    rb->lcd_set_foreground(BG_DOTS);
+    for (int y = 3; y < LCD_HEIGHT; y += 6)
+        for (int x = 3; x < LCD_WIDTH; x += 6)
+            rb->lcd_drawpixel(x, y);
+    const int well_w = BOARD_WIDTH * BLOCK_WIDTH;
+    const int well_b = BOARD_Y + BOARD_HEIGHT * BLOCK_HEIGHT;
+    rb->lcd_set_foreground(BG_GAP);
+    rb->lcd_fillrect(BOARD_X - 3, 0, well_w + 6, well_b + 3);
+    rb->lcd_fillrect(PREVIEW_X - 3, PREVIEW_Y - 3,
+                     4 * BLOCK_WIDTH + 6, 4 * BLOCK_HEIGHT + 6);
+    rb->lcd_set_foreground(BG_ACCENT);
+    rb->lcd_vline(BOARD_X - 2, 0, well_b + 1);
+    rb->lcd_vline(BOARD_X + well_w + 1, 0, well_b + 1);
+    rb->lcd_hline(BOARD_X - 2, BOARD_X + well_w + 1, well_b + 1);
+    rb->lcd_drawrect(PREVIEW_X - 2, PREVIEW_Y - 2,
+                     4 * BLOCK_WIDTH + 4, 4 * BLOCK_HEIGHT + 4);
+    draw_card(SCORE_Y - 15, SCORE_Y + 15, "Score");
+    draw_card(LEVEL_Y - 15, LEVEL_Y + 15, "Level");
+    draw_card(LINES_Y - 16, LINES_Y + 14, "Lines");
+#ifdef HIGH_SCORE_Y
+    draw_card(HIGH_SCORE_Y - 28, HIGH_SCORE_Y + 63, "Best"); /* 5 rows */
+#endif
 #else
-    if (LAYOUT_X > 0)
+    if (LAYOUT_X > 0 || LAYOUT_Y > 0) {
+#if LCD_DEPTH >= 2
+        rb->lcd_set_background(LCD_BLACK);  /* show_details() left its own */
+#endif
         rb->lcd_clear_display();
-    rb->lcd_bitmap(rockblox_background, LAYOUT_X, 0,
-                   LCD_WIDTH - 2 * LAYOUT_X, LCD_HEIGHT);
+    }
+    rb->lcd_bitmap(rockblox_background, LAYOUT_X, LAYOUT_Y,
+                   LCD_WIDTH - 2 * LAYOUT_X, LCD_HEIGHT - 2 * LAYOUT_Y);
 #endif
 }
 
@@ -1104,7 +1213,7 @@ static void show_details (void)
 {
 #if LCD_DEPTH >= 2
     rb->lcd_set_foreground (LCD_BLACK);
-    rb->lcd_set_background (LCD_WHITE);
+    rb->lcd_set_background (DETAILS_BG);
 #endif
     rb->lcd_putsxyf (LABEL_X, SCORE_Y, "%d", rockblox_status.score);
     rb->lcd_putsxyf (LEVEL_X, LEVEL_Y, "%d", rockblox_status.level);
@@ -1128,6 +1237,9 @@ static void load_game(void)
 
     resume = false;
 
+#ifdef HAVE_MODERN_PLUGINS
+    ui_file_recover(RESUME_FILE);
+#endif
     fd = rb->open(RESUME_FILE, O_RDONLY);
     if (fd < 0) return;
 
@@ -1144,6 +1256,26 @@ static void load_game(void)
     return;
 }
 
+#ifdef HAVE_MODERN_PLUGINS
+static bool save_game(void)
+{
+    return ui_file_save(RESUME_FILE, &rockblox_status,
+                        sizeof(rockblox_status)) == UI_FILE_SAVED;
+}
+
+static void dump_resume(void)
+{
+    if (!save_game())
+        rb->splash(HZ/2, "Saving failed");
+}
+
+/* The player gives the card to USB, or switches off, in a game */
+static void save_before(void *unused)
+{
+    (void)unused;
+    save_game();
+}
+#else
 static void dump_resume(void)
 {
     int fd;
@@ -1165,6 +1297,7 @@ fail:
     rb->splash(HZ/2, "Saving failed");
     return;
 }
+#endif
 
 static void init_rockblox (bool resume)
 {
@@ -1578,14 +1711,40 @@ static int rockblox_menu(void)
                         "Quit without Saving", "Quit");
 
     rb->button_clear_queue();
+#ifdef HAVE_MODERN_PLUGINS
+    /* A paused game is on the card while the menu is open, in case the player
+     * is switched off or left by Home here */
+    bool is_paused = resume && !resume_file;
+
+    if (is_paused)
+        resume_file = save_game();
+#endif
+#ifdef PLUGIN_MENU_BACK
+    static bool shown;  /* the first menu is the start menu, also with a
+                         * saved game to resume (resume_file stays set) */
+    bool in_play = resume && shown;
+    shown = true;
+#endif
     while (true) {
-        switch (rb->do_menu(&main_menu, &selected, NULL, false)) {
+        int result = plugin_do_menu(&main_menu, &selected, NULL, false);
+#ifdef PLUGIN_MENU_BACK
+        if (result == GO_TO_PREVIOUS)   /* Back (the key, the theme's, the
+                                         * swipe): as Resume in a game, else
+                                         * as Quit without Saving (a saved
+                                         * game stays on the card) */
+            result = in_play ? 0 : 5;
+#endif
+        switch (result) {
         case 0:
             if(resume_file)
                 rb->remove(RESUME_FILE);
             init_rockblox(true);
             return 0;
         case 1:
+#ifdef HAVE_MODERN_PLUGINS
+            if (is_paused && resume_file)
+                rb->remove(RESUME_FILE);
+#endif
             init_rockblox(false);
             return 0;
         case 2:
@@ -1600,6 +1759,10 @@ static int rockblox_menu(void)
                 return 1;
             break;
         case 5:
+#ifdef HAVE_MODERN_PLUGINS
+            if (is_paused && resume_file)
+                rb->remove(RESUME_FILE);
+#endif
             return 1;
         case 6:
             if (resume) {
@@ -1659,7 +1822,7 @@ static int rockblox_loop (void)
 #ifdef ROCKBLOX_RC_OFF
         case ROCKBLOX_RC_OFF:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_MENU:
         case BUTTON_PAD_HOME:
 #endif
@@ -1689,7 +1852,7 @@ static int rockblox_loop (void)
                 /* fallback */
             case ROCKBLOX_ROTATE_CCW2:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L1:
             case BUTTON_PAD_X:
 #endif
@@ -1708,7 +1871,7 @@ static int rockblox_loop (void)
                 /* fallback */
             case ROCKBLOX_ROTATE_CW2:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
             case BUTTON_PAD_B:
 #endif
@@ -1737,7 +1900,7 @@ static int rockblox_loop (void)
             if (lastbutton != ROCKBLOX_DROP_PRE)
                 break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_A:
 #endif
             while (canMoveTo (rockblox_status.cx, rockblox_status.cy + 1, rockblox_status.co))
@@ -1752,7 +1915,12 @@ static int rockblox_loop (void)
 #endif
 
         default:
+#ifdef HAVE_MODERN_PLUGINS
+            if (rb->default_event_handler_ex(button, save_before, NULL) ==
+                SYS_USB_CONNECTED)
+#else
             if (rb->default_event_handler (button) == SYS_USB_CONNECTED)
+#endif
                 return PLUGIN_USB_CONNECTED;
             break;
         }
@@ -1882,3 +2050,11 @@ enum plugin_status plugin_start (const void *parameter)
 
     return PLUGIN_OK;
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif

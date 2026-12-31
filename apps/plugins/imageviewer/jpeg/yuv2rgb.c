@@ -266,9 +266,14 @@ void yuv_bitmap_part(unsigned char *src[3], int csub_x, int csub_y,
                      int x, int y, int width, int height,
                      int colour_mode, int dither_mode)
 {
+#ifdef HAVE_LCD_PALETTE
+    static fb_data line[LCD_WIDTH];
+    fb_data *dst = line;
+#else
     struct viewport *vp_main = *(rb->screens[SCREEN_MAIN]->current_viewport);
     fb_data *lcd_fb = vp_main->buffer->fb_ptr;
     fb_data *dst, *dst_end;
+#endif
     fb_data (*pixel_func)(void);
     struct rgb_pixel px;
     int dst_inc;
@@ -289,8 +294,10 @@ void yuv_bitmap_part(unsigned char *src[3], int csub_x, int csub_y,
 
     pixel = &px;
 
+#ifndef HAVE_LCD_PALETTE
     dst = LCDADDR(x, y);
     dst_end = LCDADDR(x, y+height);
+#endif
 
     if (colour_mode == COLOURMODE_GRAY)
         csub_y = 0; /* Ignore Cb, Cr */
@@ -408,7 +415,13 @@ void yuv_bitmap_part(unsigned char *src[3], int csub_x, int csub_y,
         }
 
         src_y++;
+#ifdef HAVE_LCD_PALETTE
+        rb->lcd_bitmap(line, x, y++, width, 1);
+    }
+    while (--height > 0);
+#else
         dst += ROWOFFSET;
     }
     while (dst < dst_end);
+#endif
 }

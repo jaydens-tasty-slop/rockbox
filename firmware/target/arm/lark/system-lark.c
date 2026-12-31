@@ -12,6 +12,9 @@
 #include "gpio-lark.h"
 #include "regs/cortex-m/cm_systick.h"
 #include "boot-lark.h"
+#ifdef HAVE_STUCK_UI_TRIP
+#include "button.h"
+#endif
 #ifdef LARK_DEV
 #include "devlog.h"
 #include "dev-lark.h"
@@ -156,6 +159,22 @@ static void watchdog_tick(void)
 #endif
         return;
     }
+#ifdef HAVE_STUCK_UI_TRIP
+    /* A deadlock leaves the heartbeat running: a key press nothing served
+     * for long stops the feeds as well */
+    long stuck = button_ui_stuck();
+    if (stuck) {
+#ifdef LARK_DEV
+        static bool stuck_logged;
+        if (!stuck_logged) {
+            stuck_logged = true;
+            dev_log("STUCK UI: a press unserved for %ld s, watchdog feeds stopped",
+                    stuck);
+        }
+#endif
+        return;
+    }
+#endif
     lark_watchdog_feed();
 }
 #endif
@@ -366,6 +385,16 @@ void system_reboot(void)
     LARK_WDT_CTL = LARK_WDT_ENABLE | LARK_WDT_PERIOD(LARK_WDT_RESET_NOW);
     while (1);
 }
+
+#ifdef HAVE_REBOOT_RECOVERY
+/* USB download mode on the host's request (usb.c), as the debug menu's
+ * entry does it: a flasher gets in without the key chord */
+void system_reboot_recovery(void)
+{
+    lark_next_boot_download_mode();
+    system_reboot();
+}
+#endif
 
 void system_exception_wait(void)
 {

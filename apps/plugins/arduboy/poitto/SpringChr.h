@@ -8,7 +8,7 @@
 class SpringChr : public MapChr
 {
   public:
-  AChr* hitChrs[4]; // memory
+  AChr* hitChrs[8]; // memory, every character can stand here
   byte hitChrsIndex = 0;
   MyChr* myChr;
 

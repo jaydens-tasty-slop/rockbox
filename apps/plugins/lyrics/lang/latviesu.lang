@@ -1,0 +1,869 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Latvian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: LYRICS_NAME
+  desc: the app: header of its screens and title of its menu
+  user: core
+  <source>
+    *: "Lyrics"
+  </source>
+  <dest>
+    *: "Dziesmu vārdi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAY
+  desc: button: play the song that was played last; and a key hint: go on after a pause. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Atskaņot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_BACK_TO_SONG
+  desc: button and key hint: leave the app, the song goes on. Up to 100 px on the smallest player. One line.
+  user: core
+  <source>
+    *: "Back to the song"
+  </source>
+  <dest>
+    *: "Atpakaļ pie dziesmas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_MUSIC_STOPS
+  desc: under 'Lyrics to read', the first time, on players that can't play while an app is open; several lines
+  user: core
+  <source>
+    *: "Music stops while an app is open. It goes on where it was."
+  </source>
+  <dest>
+    *: "Kamēr lietotne atvērta, mūzika apstājas. Tā turpinās no tās pašas vietas."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TO_READ
+  desc: title over LYRICS_MUSIC_STOPS: here one reads the words without the music. One line.
+  user: core
+  <source>
+    *: "Lyrics to read"
+  </source>
+  <dest>
+    *: "Lasāmi dziesmu vārdi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_FOUND
+  desc: under a song's title and artist; several lines
+  user: core
+  <source>
+    *: "No lyrics. Put a .lrc file with the song's name beside it"
+  </source>
+  <dest>
+    *: "Nav dziesmas vārdu. Ielieciet blakus .lrc failu ar dziesmas nosaukumu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_FOUND_FOLDER
+  desc: the same; %s is the path of the lyrics folder, such as /Lyrics
+  user: core
+  <source>
+    *: "No lyrics. Put a .lrc file with the song's name beside it or in %s"
+  </source>
+  <dest>
+    *: "Nav dziesmas vārdu. Ielieciet .lrc failu ar dziesmas nosaukumu tai blakus vai mapē %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LOOKING
+  desc: while the song's lyrics are looked for; may take two lines
+  user: core
+  <source>
+    *: "Looking for lyrics"
+  </source>
+  <dest>
+    *: "Meklē dziesmas vārdus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_SONG
+  desc: title of a message: no song was played yet; may take two lines
+  user: core
+  <source>
+    *: "No song yet"
+  </source>
+  <dest>
+    *: "Vēl nav dziesmas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_SONG_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Play one, and its lyrics show here"
+  </source>
+  <dest>
+    *: "Atskaņojiet kādu, un te parādīsies vārdi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_MEMORY
+  desc: the app can't start; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Nepietiek atmiņas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_SMALL
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Small"
+  </source>
+  <dest>
+    *: "Mazs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_MEDIUM
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "Vidējs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_LARGE
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Large"
+  </source>
+  <dest>
+    *: "Liels"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_CENTRE
+  desc: lines in the middle of the screen, beside Rockbox's own 'Left' and 'Right'; after 'Alignment:'
+  user: core
+  <source>
+    *: "Centre"
+  </source>
+  <dest>
+    *: "Centrā"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_WORDS
+  desc: in a list and after 'Fill:': only lines whose words have times are filled with colour as they are sung
+  user: core
+  <source>
+    *: "Timed words"
+  </source>
+  <dest>
+    *: "Laikoti vārdi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_LINES
+  desc: in a list and after 'Fill:': every line is filled with colour as it is sung
+  user: core
+  <source>
+    *: "Every line"
+  </source>
+  <dest>
+    *: "Katra rinda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_WITH_COLOUR
+  desc: title of the list with Rockbox's 'Off', 'Timed words' and 'Every line'. One line.
+  user: core
+  <source>
+    *: "Fill with colour"
+  </source>
+  <dest>
+    *: "Iekrāsot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL
+  desc: the same as a menu entry; a value follows, 'Fill: Every line'
+  user: core
+  <source>
+    *: "Fill"
+  </source>
+  <dest>
+    *: "Iekrāsot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAYERS_ENCODING
+  desc: in a list and after 'Encoding:': the one that is set for the player
+  user: core
+  <source>
+    *: "The player's"
+  </source>
+  <dest>
+    *: "Atskaņotāja"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ENCODING
+  desc: a setting: the code page of text files; title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Encoding"
+  </source>
+  <dest>
+    *: "Kodējums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TEXT_SIZE
+  desc: a setting: title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Text size"
+  </source>
+  <dest>
+    *: "Teksta izmērs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ALIGNMENT
+  desc: a setting: lines at the left, in the middle or at the right; title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Alignment"
+  </source>
+  <dest>
+    *: "Līdzinājums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SCREEN_STAYS_ON
+  desc: a setting: title of a yes/no question, and a menu entry with yes or no behind it. One line.
+  user: core
+  <source>
+    *: "Screen stays on"
+  </source>
+  <dest>
+    *: "Ekrāns paliek ieslēgts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FOLDER
+  desc: a setting: the folder with lyrics; a menu entry with a path behind it
+  user: core
+  <source>
+    *: "Folder"
+  </source>
+  <dest>
+    *: "Mape"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_IN_TAGS
+  desc: a setting: read the lyrics that are in a song's tag; title of a yes/no question, and a menu entry with yes or no behind it. One line.
+  user: core
+  <source>
+    *: "Lyrics in tags"
+  </source>
+  <dest>
+    *: "Vārdi no birkām"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HELP
+  desc: help; | starts a new paragraph; {1} is where LYRICS_FOLLOW_HELP or LYRICS_ONLY_READ_HELP goes. The words with a full stop before them are file endings.
+  user: core
+  <source>
+    *: "{1}|Files are .lrc, .lrc8, .snc or .txt with the name of the song's file or its title. They can be beside the song, in a folder above it, or in the lyrics folder. Lyrics in an MP3's tag work too."
+  </source>
+  <dest>
+    *: "{1}|Faili ir .lrc, .lrc8, .snc vai .txt ar dziesmas faila vai tās nosaukumu. Tie var būt blakus dziesmai, mapē virs tās vai dziesmu vārdu mapē. Der arī vārdi MP3 birkā."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FOLLOW_HELP
+  desc: the first paragraphs of the help, on players that play music beside an app; | starts a new paragraph. 'Timing' and 'Tap along' are entries of the menu.
+  user: core
+  <source>
+    *: "Up and Down: look around; Select plays from there, Left goes back to the song. Select: pause. Right: the controls, where Up and Down change the volume. Select held: this menu.|Timing moves the lyrics of this song, or one line. Tap along gives each line its time while you listen. Both write a .lrc file."
+    touchscreen: "Tap for the controls. Drag to look around, then tap a line to play from there. The arrow goes back to the song.|Timing moves the lyrics of this song, or one line. Tap along gives each line its time while you listen. Both write a .lrc file."
+  </source>
+  <dest>
+    *: "Up un Down: apskatīties; Select atskaņo no turienes, Left atgriežas pie dziesmas. Select: pauze. Right: vadīklas, kur Up un Down maina skaļumu. Turēts Select: šī izvēlne.|Nobīde pārbīda šīs dziesmas vai vienas rindas vārdus. Uzsist līdzi dod katrai rindai laiku, kamēr klausāties. Abas ieraksta .lrc failu."
+    touchscreen: "Pieskarieties, lai parādītu vadīklas. Velciet, lai apskatītos, tad pieskarieties rindai, lai atskaņotu no turienes. Bulta ved atpakaļ pie dziesmas.|Nobīde pārbīda šīs dziesmas vai vienas rindas vārdus. Uzsist līdzi dod katrai rindai laiku, kamēr klausāties. Abas ieraksta .lrc failu."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ONLY_READ_HELP
+  desc: the first paragraph of the help, on players that can't play while an app is open
+  user: core
+  <source>
+    *: "This player can't play music while an app is open, so Lyrics is for reading. The song goes on where it was when you go back to it."
+  </source>
+  <dest>
+    *: "Šis atskaņotājs nevar atskaņot mūziku, kamēr atvērta lietotne, tāpēc Dziesmu vārdi ir lasīšanai. Atgriežoties dziesma turpinās no tās pašas vietas."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_VOLUME
+  desc: over the song's bar while the volume is changed; %d is 0 to 100. One line.
+  user: core
+  <source>
+    *: "Volume %d%%"
+  </source>
+  <dest>
+    *: "Skaļums %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HINT_CONTROLS
+  desc: over the song's bar, the first time the controls are shown. One line; with a touchscreen it can be half as long again.
+  user: core
+  <source>
+    *: "Up, Down: volume"
+    touchscreen: "Drag the words to look around"
+  </source>
+  <dest>
+    *: "Up, Down: skaļums"
+    touchscreen: "Velciet vārdus, lai apskatītos"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HINT_DRAG
+  desc: touchscreen only: LYRICS_HINT_CONTROLS with a large font. Short.
+  user: core
+  <source>
+    *: "Drag to look around"
+  </source>
+  <dest>
+    *: "Velciet, lai apskatītos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_CUT_OFF
+  desc: a short notice at the bottom: the lyrics are longer than the memory; may take two lines
+  user: core
+  <source>
+    *: "Too long: the end is missing"
+  </source>
+  <dest>
+    *: "Par garu: beigu trūkst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAY_FROM
+  desc: key hint: Select plays from the marked line; %s is a time, 1:23. One line.
+  user: core
+  <source>
+    *: "Play from %s"
+  </source>
+  <dest>
+    *: "Atskaņot no %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TIMING
+  desc: menu entry and header: show the lyrics earlier or later. One line.
+  user: core
+  <source>
+    *: "Timing"
+  </source>
+  <dest>
+    *: "Nobīde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SPEED
+  desc: menu entry and header: how fast lyrics without times scroll. One line.
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "Ātrums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TAP_ALONG
+  desc: menu entry and header: tap as each line starts, and it gets that time. One line.
+  user: core
+  <source>
+    *: "Tap along"
+  </source>
+  <dest>
+    *: "Uzsist līdzi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SAVE_TIMES
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Save these times?"
+  </source>
+  <dest>
+    *: "Saglabāt šos laikus?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PAUSED
+  desc: under the lyrics in 'Tap along': the song is paused. One line.
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "Pauzēts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TAP_AS_IT_STARTS
+  desc: under the lyrics in 'Tap along': tap when the marked line begins. One line.
+  user: core
+  <source>
+    *: "Tap as it starts"
+  </source>
+  <dest>
+    *: "Uzsitiet, kad sākas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOW
+  desc: button and key hint in 'Tap along': the line begins now. Very short.
+  user: core
+  <source>
+    *: "Now"
+  </source>
+  <dest>
+    *: "Tagad"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FROM_BEGINNING
+  desc: in the list 'Tap along': start with the first line. One line.
+  user: core
+  <source>
+    *: "From the beginning"
+  </source>
+  <dest>
+    *: "No sākuma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FROM_HERE
+  desc: in the list 'Tap along': start where the song is now. One line.
+  user: core
+  <source>
+    *: "From here"
+  </source>
+  <dest>
+    *: "No šejienes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TOO_LONG_TO_TIME
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Too long to give it times"
+  </source>
+  <dest>
+    *: "Par garu, lai laikotu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_WHOLE_SONG
+  desc: in 'Timing', button and key hint: all lines are moved. Short.
+  user: core
+  <source>
+    *: "Whole song"
+  </source>
+  <dest>
+    *: "Visa dziesma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_THIS_LINE
+  desc: in 'Timing', button and key hint: only one line is moved. Short.
+  user: core
+  <source>
+    *: "This line"
+  </source>
+  <dest>
+    *: "Šī rinda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_UNCHANGED
+  desc: under the lyrics in 'Timing': the song's lyrics were not moved. One line.
+  user: core
+  <source>
+    *: "Song: unchanged"
+  </source>
+  <dest>
+    *: "Dziesma: nemainīta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_LATER
+  desc: the same: the song's lyrics come %s seconds later, such as 1.5. One line.
+  user: core
+  <source>
+    *: "Song: %s s later"
+  </source>
+  <dest>
+    *: "Dziesma: %s s vēlāk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_SOONER
+  desc: the same: the song's lyrics come %s seconds sooner. One line.
+  user: core
+  <source>
+    *: "Song: %s s sooner"
+  </source>
+  <dest>
+    *: "Dziesma: %s s agrāk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_UNCHANGED
+  desc: the same for one line. One line.
+  user: core
+  <source>
+    *: "Line: unchanged"
+  </source>
+  <dest>
+    *: "Rinda: nemainīta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_LATER
+  desc: the same: the line comes %s seconds later. One line.
+  user: core
+  <source>
+    *: "Line: %s s later"
+  </source>
+  <dest>
+    *: "Rinda: %s s vēlāk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_SOONER
+  desc: the same: the line comes %s seconds sooner. One line.
+  user: core
+  <source>
+    *: "Line: %s s sooner"
+  </source>
+  <dest>
+    *: "Rinda: %s s agrāk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_MOVED_BY
+  desc: with a large font, all that is said of how far the words were moved. %s is a number with its sign; s for seconds. Very short.
+  user: core
+  <source>
+    *: "%s s"
+  </source>
+  <dest>
+    *: "~%s s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SPEED_IS
+  desc: under the lyrics in 'Speed'; %d is 25 to 400. One line.
+  user: core
+  <source>
+    *: "Speed %d%%"
+  </source>
+  <dest>
+    *: "Ātrums %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SOONER
+  desc: button in 'Timing': the words come sooner. Short.
+  user: core
+  <source>
+    *: "Sooner"
+  </source>
+  <dest>
+    *: "Agrāk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LATER
+  desc: button in 'Timing': the words come later. Short.
+  user: core
+  <source>
+    *: "Later"
+  </source>
+  <dest>
+    *: "Vēlāk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SLOWER
+  desc: button in 'Speed'. Short.
+  user: core
+  <source>
+    *: "Slower"
+  </source>
+  <dest>
+    *: "Lēnāk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FASTER
+  desc: button in 'Speed'. Short.
+  user: core
+  <source>
+    *: "Faster"
+  </source>
+  <dest>
+    *: "Ātrāk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_REPLACE
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Replace the .lrc file that is there?"
+  </source>
+  <dest>
+    *: "Aizstāt esošo .lrc failu?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SAVED
+  desc: a short notice at the bottom. One line.
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "Saglabāts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_SAVED
+  desc: a short notice at the bottom. One line.
+  user: core
+  <source>
+    *: "Couldn't save"
+  </source>
+  <dest>
+    *: "Neizdevās saglabāt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

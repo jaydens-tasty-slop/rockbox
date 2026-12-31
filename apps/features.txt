@@ -24,6 +24,22 @@ backlight_brightness
 bluetooth
 #endif
 
+#if defined(HAVE_BT_FILES)
+bt_files
+#endif
+
+#if defined(HAVE_BT_SEND)
+bt_send
+#endif
+
+#if defined(HAVE_SHUTDOWN_UNPLUG)
+shutdown_unplug
+#endif
+
+#if defined(HAVE_PLAYBACK_DIAG)
+playback_diag
+#endif
+
 #if defined(HAVE_GENERAL_PURPOSE_LED)
 general_purpose_led
 #endif
@@ -84,6 +100,26 @@ lcd_sleep
 
 #if defined(HAVE_MORSE_INPUT)
 morse_input
+#endif
+
+#if defined(HAVE_MODERN_KEYBOARD)
+modern_keyboard
+#endif
+
+#if defined(HAVE_MODERN_PLUGINS)
+modern_plugins
+#endif
+
+#if defined(HAVE_COVERS_SHORTCUTS)
+covers_shortcuts
+#endif
+
+#if defined(HAVE_LOAD_MESSAGES)
+load_messages
+#endif
+
+#if defined(HAVE_SPOKEN_WORDS)
+spoken_words
 #endif
 
 #if defined(HAVE_KBD_POINT_MODE)
@@ -345,4 +381,12 @@ videoout
 
 #if defined(HAVE_FLASH_LANGUAGE)
 flash_language
+#endif
+
+#if defined(HAVE_ALBUMART_CACHE)
+albumart_cache
+#endif
+
+#if defined(HAVE_USB_AFTER_PLUGIN)
+usb_after_plugin
 #endif

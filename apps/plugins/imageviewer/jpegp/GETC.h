@@ -48,6 +48,7 @@ extern int GETDli(void);	// little-endian
 // positioning
 extern void SEEK(int);	// move relative to current
 extern void POS(int);	// move absolute position (TIFF)
+extern int PAST_END(void);	// the last bytes were made up
 extern int TELL(void);		// read actual position 
 
 

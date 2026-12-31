@@ -540,6 +540,7 @@ struct guess {
 };
 
 static bool next_list(struct guess *g, int pos) {
+    let_time_pass();
 
     if (pos == 0) {
         if ((g->guess[pos] == 1 && g->possible[pos] == 1) || 

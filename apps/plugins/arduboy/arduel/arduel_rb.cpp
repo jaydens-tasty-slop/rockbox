@@ -15,7 +15,7 @@ static const char *const help[] = {
     "A small platform game: climb the platforms and avoid the enemies.", "",
     "Directions: move.", "",
     "The game uses no other buttons.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -85,6 +85,9 @@ struct scaler_context {
     struct img_part* (*store_part)(void *);
     void (*output_row)(uint32_t,void*,struct scaler_context*);
     bool (*h_scaler)(void*,struct scaler_context*, bool);
+#ifdef HAVE_ALBUMART_CACHE
+    intptr_t code_moved; /* how far the scaler's copy is from it (row_code.h) */
+#endif
 };
 
 #if defined(HAVE_LCD_COLOR)
@@ -101,7 +104,19 @@ struct custom_format {
     void (*output_row_32)(uint32_t,void*, struct scaler_context*);
 #endif
     unsigned int (*get_size)(struct bitmap *bm);
+#ifdef HAVE_SMALL_PICTURES
+    bool (*must_stop)(void); /* or NULL. Asked all the time by the JPEG
+                              * loader, which fails when it is true. */
+#endif
 };
+
+/* Rows of buffer the scaler takes: the vertical area scaler (shrinking)
+ * makes no use of the third, which matters where RAM is short */
+#ifdef HAVE_ALBUMART_CACHE
+#define SC_BUF_ROWS(src_height, dst_height) ((src_height) > (dst_height) ? 2 : 3)
+#else
+#define SC_BUF_ROWS(src_height, dst_height) 3
+#endif
 
 struct rowset;
 

@@ -15,8 +15,8 @@ static const char *const help[] = {
     "Collect twenty coins while the floorboards disappear one by one "
     "with every jump.", "",
     "Left/Right: move. Up: jump.", "",
-    "Select: start (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start (B).", "B: start."), "",
+    AB_HELP_MENU,
     NULL
 };
 

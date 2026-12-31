@@ -4,11 +4,18 @@
 #include <stdint.h>
 #include <tlsf.h>
 
+#ifdef HAVE_DEVLOG
+/* hundreds of lines at a track's start push all others out of its ring */
+#define OGG_DEBUGF(...) do {} while (0)
+#else
+#define OGG_DEBUGF DEBUGF
+#endif
+
 static inline void ogg_malloc_init(void)
 {
     size_t bufsize;
     void* buf = ci->codec_get_buffer(&bufsize);
-#if CONFIG_CPU == SL6801 || CONFIG_CPU == LARK
+#if defined(SL6801_FAMILY) || CONFIG_CPU == LARK
     /* RAM survives a reset, and with it the pool of a track that one cut
      * off: init_memory_pool() would take it for initialised */
     destroy_memory_pool(buf);
@@ -32,27 +39,27 @@ static inline void ogg_malloc_destroy(void)
 static inline void *_ogg_malloc(size_t size)
 {
     void* x = tlsf_malloc(size);
-    DEBUGF("ogg_malloc %zu = %p\n", size, x);
+    OGG_DEBUGF("ogg_malloc %zu = %p\n", size, x);
     return x;
 }
 
 static inline void *_ogg_calloc(size_t nmemb, size_t size)
 {
     void *x = tlsf_calloc(nmemb, size);
-    DEBUGF("ogg_calloc %zu %zu\n", nmemb, size);
+    OGG_DEBUGF("ogg_calloc %zu %zu\n", nmemb, size);
     return x;
 }
 
 static inline void *_ogg_realloc(void *ptr, size_t size)
 {
     void *x = tlsf_realloc(ptr, size);
-    DEBUGF("ogg_realloc %p %zu = %p\n", ptr, size, x);
+    OGG_DEBUGF("ogg_realloc %p %zu = %p\n", ptr, size, x);
     return x;
 }
 
 static inline void _ogg_free(void* ptr)
 {
-    DEBUGF("ogg_free %p\n", ptr);
+    OGG_DEBUGF("ogg_free %p\n", ptr);
     tlsf_free(ptr);
 }
 

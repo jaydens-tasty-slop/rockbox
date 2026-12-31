@@ -15,10 +15,10 @@ static const char *const help[] = {
     "Minesweeper on a 15 x 9 grid with three difficulties and saved "
     "best times.", "",
     "Directions: move the cursor.", "",
-    "Select: open the tile (A).", "",
-    "Select + Down: flag / unflag (B); on an open tile in fast mode it "
-    "opens the neighbours.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: open the tile (A).", "A: open the tile."), "",
+    AB_HELP("Select + Down: flag / unflag (B); ", "B: flag / unflag; ")
+    "on an open tile in fast mode it opens the neighbours.", "",
+    AB_HELP_MENU,
     NULL
 };
 

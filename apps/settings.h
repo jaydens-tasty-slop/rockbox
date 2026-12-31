@@ -299,6 +299,9 @@ void sound_settings_apply(void);
 void settings_apply_skins(void);
 
 void settings_apply(bool read_disk);
+#ifdef HAVE_LCD_PALETTE
+void settings_apply_palette(void);
+#endif
 void settings_apply_pm_range(void);
 #ifdef HAVE_COMPOSITE_VIDEO_OUT
 void settings_apply_videoout(int mode);
@@ -378,6 +381,26 @@ struct system_status
     int volume_is_bt;  /* `volume` is the Bluetooth one */
 #endif
 };
+
+#ifdef HAVE_MODERN_KEYBOARD
+enum kbd_layout_id {            /* the "keyboard layout" setting */
+    KBD_LAYOUT_CLASSIC,         /* the classic keyboard; the rest, the modern */
+    KBD_LAYOUT_QWERTY,
+    KBD_LAYOUT_QWERTZ,
+    KBD_LAYOUT_AZERTY,
+    KBD_LAYOUT_RUSSIAN,
+    KBD_LAYOUT_UKRAINIAN,
+    KBD_LAYOUT_GREEK,
+    KBD_LAYOUT_HEBREW,
+    KBD_LAYOUT_ARABIC,
+    KBD_LAYOUT_KOREAN,
+    KBD_LAYOUT_FILE,            /* the loaded .kbd file */
+    KBD_LAYOUT_COUNT
+};
+/* their names, from QWERTY to Korean */
+#define KBD_LAYOUT_NAMES "QWERTY", "QWERTZ", "AZERTY", "Russian", \
+    "Ukrainian", "Greek", "Hebrew", "Arabic", "Korean"
+#endif
 
 #ifdef HAVE_SKIN_FX
 enum alert_style {              /* the "alert style" setting */
@@ -554,6 +577,9 @@ struct user_settings
 #ifdef HAVE_BLUETOOTH
     bool bt_enabled;     /* Bluetooth powered (apps/bluetooth_policy.c) */
     bool bt_autoconnect; /* connect to the last paired device at power-on */
+#ifdef HAVE_BT_FILES
+    bool bt_auto_accept; /* take files from paired devices without asking */
+#endif
 #endif
 
 #ifdef HAVE_QUICKSCREEN
@@ -676,6 +702,12 @@ struct user_settings
 #endif
 
 #ifdef HAVE_LCD_COLOR
+#ifdef HAVE_LCD_PALETTE
+    struct lcd_palette_setting {    /* the theme's colours for the screen */
+        int count;
+        fb_data colors[LCD_PALETTE_COLORS];
+    } lcd_palette;
+#endif
     int bg_color; /* background color native format */
     int fg_color; /* foreground color native format */
     int lss_color; /* background color for the selector or start color for the gradient */
@@ -761,6 +793,9 @@ struct user_settings
     unsigned char remote_font_file[MAX_FILENAME+1]; /* last font */
 #endif
     unsigned char kbd_file[MAX_FILENAME+1];  /* last keyboard */
+#ifdef HAVE_MODERN_KEYBOARD
+    int keyboard_layout;      /* enum kbd_layout_id */
+#endif
     int  backlight_timeout;  /* backlight off timeout:  -1=never,
                                 0=always, or time in seconds */
     bool caption_backlight; /* turn on backlight at end and start of track */
@@ -984,6 +1019,9 @@ struct user_settings
     int hp_lo_select; /* indicates automatic, headphone-only, or lineout-only operation */
 #endif
     bool playback_log; /* ROCKBOX_DIR/playback.log for tracks played */
+#ifdef HAVE_PLAYBACK_DIAG
+    bool playback_diag; /* playback_diag.h */
+#endif
 #if defined(HAVE_GENERAL_PURPOSE_LED)
     bool use_led_indicators;
 #endif

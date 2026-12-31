@@ -14,7 +14,8 @@
 
 POKITTO_SRCDIR := $(APPSDIR)/plugins/pokitto
 POKITTO_BUILDDIR := $(BUILDDIR)/apps/plugins/pokitto
-POKITTO_UPSTREAM ?= $(ROOTDIR)/../build/np/src
+# as in tools/fetch_upstream.sh, which fills it
+POKITTO_UPSTREAM ?= $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/rockbox/pokitto
 
 POKITTO_LIB_C := $(POKITTO_SRCDIR)/lib/pk_glue.c
 POKITTO_LIB_CPP := $(addprefix $(POKITTO_SRCDIR)/lib/, pk_core.cpp \
@@ -175,16 +176,25 @@ $$(POKITTO_BUILDDIR)/pokitto_$(1).rock: $$(POKITTO_$(1)_OBJ) $$(POKITTO_$(1)_COB
 		-lgcc $$(filter-out -Wl%.map, $$(PLUGINLDFLAGS)) -Wl,$$(LDMAP_OPT),$$(POKITTO_BUILDDIR)/pokitto_$(1).map
 	$$(SILENT)$$(call objcopy_plugin,$$(POKITTO_BUILDDIR)/pokitto_$(1).elf,$$@)
 
-# Card data; a missing upstream checkout only skips the extraction.
+# Card data. Without the upstream checkout the game builds, but there is no
+# stamp: the next make tries again, and tools/yp3/rocks.sh lays out no card.
 $$(POKITTO_BUILDDIR)/$(1)-data.stamp: $$(wildcard $$(POKITTO_SRCDIR)/tools/$(1)_data.py)
 	$$(SILENT)mkdir -p $$(POKITTO_BUILDDIR)/$(1)-data
-	$$(SILENT)if [ ! -f $$(POKITTO_SRCDIR)/tools/$(1)_data.py ]; then :; \
-	elif [ -d $$(POKITTO_UPSTREAM)/$$(POKITTO_$(1)_UPSTREAM) ]; then \
-	  python3 -I $$(POKITTO_SRCDIR)/tools/$(1)_data.py $$(POKITTO_UPSTREAM)/$$(POKITTO_$(1)_UPSTREAM) $$(POKITTO_BUILDDIR)/$(1)-data/; \
-	else echo "pokitto: no upstream $$(POKITTO_$(1)_UPSTREAM), $(1) data not extracted (tools/fetch_upstream.sh)"; fi
-	$$(SILENT)touch $$@
+	$$(SILENT)if [ ! -f $$(POKITTO_SRCDIR)/tools/$(1)_data.py ] || \
+	  { [ -d $$(POKITTO_UPSTREAM)/$$(POKITTO_$(1)_UPSTREAM) ] && \
+	  python3 -I $$(POKITTO_SRCDIR)/tools/$(1)_data.py $$(POKITTO_UPSTREAM)/$$(POKITTO_$(1)_UPSTREAM) $$(POKITTO_BUILDDIR)/$(1)-data/ \
+	    2> $$(POKITTO_BUILDDIR)/$(1)-data.log; }; \
+	then touch $$@; \
+	else echo "WARNING: pokitto_$(1) has no card data: $$(POKITTO_UPSTREAM)/$$(POKITTO_$(1)_UPSTREAM) is missing or damaged"; fi
 endef
 $(foreach g,$(POKITTO_GAMES),$(eval $(call POKITTO_GAME_RULE,$(g))))
+
+# Said once more at the very end, where it is seen
+build rocks:
+	$(SILENT)lack=; for g in $(POKITTO_GAMES); do \
+	  [ -f $(POKITTO_BUILDDIR)/$$g-data.stamp ] || lack="$$lack $$g"; done; \
+	[ -z "$$lack" ] || printf '\n*** WARNING: these Pokitto games lack their music, pictures or levels:%s\n*** Fetch them, then make again: %s\n\n' \
+	  "$$lack" "sh $(POKITTO_SRCDIR)/tools/fetch_upstream.sh $(POKITTO_UPSTREAM)"
 # Abbaye's float maths is written with double literals; keep it single.
 $(POKITTO_abbaye_OBJ): PLUGINFLAGS += -fsingle-precision-constant
 

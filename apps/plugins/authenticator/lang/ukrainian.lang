@@ -1,0 +1,2476 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Ukrainian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: AUTHENTICATOR_NAME
+  desc: the app's name: the title of its menu, and of its screen while there is no account
+  user: core
+  <source>
+    *: "Authenticator"
+  </source>
+  <dest>
+    *: "Автентифікатор"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HELP
+  desc: help; | starts a new paragraph. "Add an account" is AUTHENTICATOR_ADD, "Next code" is AUTHENTICATOR_NEXT_CODE. {1} is AUTHENTICATOR_HELP_VOICE or nothing: it stays between the same two paragraphs, without a | after it.
+  user: core
+  <source>
+    *: "Each account shows the code to type in after your password.|Anyone who has the player or its card can read the codes and the secret keys.|Select shows a code large, Up and Down the next one. Hold Select for the menu.|To add accounts, copy a text file to the player. Its lines are the text in the sites' QR codes; Add an account shows how one looks. Or copy a picture of a QR code, as JPEG or BMP. Both keep the secrets: delete them when the player offers to. Deleting only takes the name off the card: with the right program the rest may still be found.|Keep a copy of the text file somewhere safe, not on the player: it can add the accounts again.|If the power fails while saving, open this app once before you use the older One-Time Passwords again.|{1}Codes need the right time zone, and the clock right to 20 seconds. Change the zone for summer time.|An account with a counter makes a code when you choose Next code."
+    touchscreen: "Each account shows the code to type in after your password.|Anyone who has the player or its card can read the codes and the secret keys.|Tap an account to see its code large. Swipe there for the next one.|To add accounts, copy a text file to the player. Its lines are the text in the sites' QR codes; Add an account shows how one looks. Or copy a picture of a QR code, as JPEG or BMP. Both keep the secrets: delete them when the player offers to. Deleting only takes the name off the card: with the right program the rest may still be found.|Keep a copy of the text file somewhere safe, not on the player: it can add the accounts again.|If the power fails while saving, open this app once before you use the older One-Time Passwords again.|{1}Codes need the right time zone, and the clock right to 20 seconds. Change the zone for summer time.|An account with a counter makes a code when you choose Next code."
+  </source>
+  <dest>
+    *: "Кожен обліковий запис показує код, який треба ввести після пароля.|Кожен, хто має плеєр або його картку, може прочитати коди та секретні ключі.|Select показує код великим, Вгору й Вниз – наступний. Утримуйте Select для меню.|Щоб додати записи, скопіюйте на плеєр текстовий файл. Його рядки – це текст із QR-кодів сайтів; «Додати обліковий запис» показує, який вигляд має рядок. Або скопіюйте зображення QR-коду у форматі JPEG чи BMP. Обидва містять секрети: видаліть їх, коли плеєр це запропонує. Видалення лише прибирає назву з картки: відповідною програмою решту ще, можливо, вдасться знайти.|Зберігайте копію текстового файлу в безпечному місці, не на плеєрі: з неї можна додати записи знову.|Якщо живлення зникне під час збереження, відкрийте цю програму один раз, перш ніж знову користуватися старішою «Одноразові паролі».|{1}Для кодів потрібні правильний часовий пояс і годинник з точністю до 20 секунд. Змінюйте пояс при переході на літній час.|Запис із лічильником створює код, коли ви обираєте «Наступний код»."
+    touchscreen: "Кожен обліковий запис показує код, який треба ввести після пароля.|Кожен, хто має плеєр або його картку, може прочитати коди та секретні ключі.|Торкніться запису, щоб побачити код великим. Проведіть пальцем, щоб перейти до наступного.|Щоб додати записи, скопіюйте на плеєр текстовий файл. Його рядки – це текст із QR-кодів сайтів; «Додати обліковий запис» показує, який вигляд має рядок. Або скопіюйте зображення QR-коду у форматі JPEG чи BMP. Обидва містять секрети: видаліть їх, коли плеєр це запропонує. Видалення лише прибирає назву з картки: відповідною програмою решту ще, можливо, вдасться знайти.|Зберігайте копію текстового файлу в безпечному місці, не на плеєрі: з неї можна додати записи знову.|Якщо живлення зникне під час збереження, відкрийте цю програму один раз, перш ніж знову користуватися старішою «Одноразові паролі».|{1}Для кодів потрібні правильний часовий пояс і годинник з точністю до 20 секунд. Змінюйте пояс при переході на літній час.|Запис із лічильником створює код, коли ви обираєте «Наступний код»."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HELP_VOICE
+  desc: the paragraph of the help for players with voice menus. It ends with its own |.
+  user: core
+  <source>
+    *: "With voice menus the player says a secret key aloud when you open it to change it.|"
+  </source>
+  <dest>
+    *: "З голосовими меню плеєр промовляє секретний ключ уголос, коли ви відкриваєте його для зміни.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ABOUT
+  desc: about page; | starts a new paragraph. Names, files, the folder and the licences stay as they are. "Delete all accounts" is AUTHENTICATOR_DELETE_ALL.
+  user: core
+  <source>
+    *: "Anyone who has the player or its card can read the codes and the secret keys: they are on the card as they are, not encrypted.|They are in the file otp.dat in the folder /.rockbox/rocks/apps. Keep a copy somewhere safe. A damaged file that was set aside is there too, as otp-damaged-1.dat, and has keys in it. Delete all accounts deletes both.|Codes as in RFC 4226 and RFC 6238, with SHA-1.|From One-Time Passwords by Franklin Wei. SHA-1 by Scott G. Miller and HMAC by Simon Josefsson, from GNU gnulib, GPL. Base32 by Markus Gutschke, Google Inc., Apache License 2.0. QR codes are read with parts of quirc by Daniel Beer, ISC licence."
+  </source>
+  <dest>
+    *: "Кожен, хто має плеєр або його картку, може прочитати коди та секретні ключі: вони лежать на картці як є, без шифрування.|Вони у файлі otp.dat у папці /.rockbox/rocks/apps. Зберігайте копію в безпечному місці. Відкладений пошкоджений файл теж там, як otp-damaged-1.dat, і в ньому є ключі. «Видалити всі записи» видаляє обидва.|Коди за RFC 4226 та RFC 6238, із SHA-1.|На основі One-Time Passwords від Franklin Wei. SHA-1 від Scott G. Miller та HMAC від Simon Josefsson, з GNU gnulib, GPL. Base32 від Markus Gutschke, Google Inc., Apache License 2.0. QR-коди читаються частинами quirc від Daniel Beer, ліцензія ISC."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SAVED
+  desc: message for a moment: a change was not saved
+  user: core
+  <source>
+    *: "Not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Не збережено. Картка повна?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SAVED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Not saved: card full?"
+  </source>
+  <dest>
+    *: "Не збережено: повна?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HALF_SAVED
+  desc: message for a moment: the card failed during a save, and what is in the file is only known when the app is opened again
+  user: core
+  <source>
+    *: "The card failed: look at the next start"
+  </source>
+  <dest>
+    *: "Збій картки: гляньте при запуску"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HALF_SAVED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Card failed: look again"
+  </source>
+  <dest>
+    *: "Збій картки: гляньте ще"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_READ_ONLY
+  desc: message for a moment: the accounts can't be changed
+  user: core
+  <source>
+    *: "Can't be changed now"
+  </source>
+  <dest>
+    *: "Зараз змінити не можна"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_CHANGED
+  desc: message for a moment: another program had changed the accounts file, which was read again; nothing was saved
+  user: core
+  <source>
+    *: "The file had changed: look again"
+  </source>
+  <dest>
+    *: "Файл змінився: перевірте знову"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_CHANGED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "File changed: look again"
+  </source>
+  <dest>
+    *: "Файл змінено: гляньте"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FULL
+  desc: message for a moment: there are as many accounts as the memory holds
+  user: core
+  <source>
+    *: "No room for another"
+  </source>
+  <dest>
+    *: "Немає місця для ще одного"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CODES
+  desc: title of the list of accounts with their codes. Very short.
+  user: core
+  <source>
+    *: "Codes"
+  </source>
+  <dest>
+    *: "Коди"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SECONDS
+  desc: a number of seconds beside a bar, and a period. Very short.
+  user: core
+  <source>
+    *: "%u s"
+  </source>
+  <dest>
+    *: "%u с"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SECONDS_LEFT
+  desc: under a code: how long it is still good. Short.
+  user: core
+  <source>
+    *: "%d s left"
+  </source>
+  <dest>
+    *: "Ще %d с"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COMING_CODE
+  desc: under a code: the one that follows it, digits
+  user: core
+  <source>
+    *: "Next: %s"
+  </source>
+  <dest>
+    *: "Далі: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ONCE_HOW
+  desc: of an account with a counter, before its first code
+  user: core
+  <source>
+    *: "Each code works once. Make one when a site asks for it."
+  </source>
+  <dest>
+    *: "Кожен код діє раз. Створіть, коли сайт попросить."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ONCE
+  desc: the same, where there is no room for it
+  user: core
+  <source>
+    *: "Each code works once"
+  </source>
+  <dest>
+    *: "Кожен код діє раз"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ONCE_SHORT
+  desc: the same, shorter still
+  user: core
+  <source>
+    *: "Works once"
+  </source>
+  <dest>
+    *: "Діє раз"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CODE_NUMBER
+  desc: under a code of an account with a counter: how far it has counted
+  user: core
+  <source>
+    *: "Code number %s"
+  </source>
+  <dest>
+    *: "Код номер %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEXT_CODE
+  desc: button: an account with a counter makes its next code
+  user: core
+  <source>
+    *: "Next code"
+  </source>
+  <dest>
+    *: "Наступний код"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEXT_CODE_SHORT
+  desc: the same on a narrow button. Very short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "Далі"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_CODE
+  desc: in place of the code in the list: an account with a counter has not made one
+  user: core
+  <source>
+    *: "No code yet"
+  </source>
+  <dest>
+    *: "Коду ще нема"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_MISSING
+  desc: in place of the code: the account's name, secret key or a number is missing or can't be used
+  user: core
+  <source>
+    *: "Something is missing: edit it"
+  </source>
+  <dest>
+    *: "Чогось бракує: змініть"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CLOCK_NOT_SET
+  desc: in place of the code or the time
+  user: core
+  <source>
+    *: "The clock isn't set"
+  </source>
+  <dest>
+    *: "Годинник не налаштовано"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD
+  desc: title of a menu, an entry in it and a button
+  user: core
+  <source>
+    *: "Add an account"
+  </source>
+  <dest>
+    *: "Додати обліковий запис"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD_SHORT
+  desc: the last row but one of the list. Short.
+  user: core
+  <source>
+    *: "Add account"
+  </source>
+  <dest>
+    *: "Додати запис"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN
+  desc: button and title: read a QR code with the camera. In Arabic and Hebrew without Latin letters: the scanner can't put them in order.
+  user: core
+  <source>
+    *: "Scan QR code"
+  </source>
+  <dest>
+    *: "Сканувати QR-код"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FROM_FILE
+  desc: button and title: add accounts from a text file on the card
+  user: core
+  <source>
+    *: "From a text file"
+  </source>
+  <dest>
+    *: "З текстового файлу"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FROM_PICTURE
+  desc: button and title: add an account from a picture of a QR code
+  user: core
+  <source>
+    *: "From a picture"
+  </source>
+  <dest>
+    *: "Із зображення"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TYPE_IN
+  desc: button: add an account with the keyboard
+  user: core
+  <source>
+    *: "Type it in"
+  </source>
+  <dest>
+    *: "Ввести вручну"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LINE_LOOK
+  desc: above an example of a line of the text file
+  user: core
+  <source>
+    *: "One line for each account, like this:"
+  </source>
+  <dest>
+    *: "По рядку на запис, ось так:"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LINE_LOOK_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Each line:"
+  </source>
+  <dest>
+    *: "Кожен рядок:"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEW
+  desc: title: an account that is being typed in
+  user: core
+  <source>
+    *: "New account"
+  </source>
+  <dest>
+    *: "Новий запис"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_EDIT
+  desc: title of the menu while an account is changed
+  user: core
+  <source>
+    *: "Edit account"
+  </source>
+  <dest>
+    *: "Змінити запис"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SECRET
+  desc: row: the account's secret key. Very short.
+  user: core
+  <source>
+    *: "Secret"
+  </source>
+  <dest>
+    *: "Ключ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TYPE
+  desc: row and title: whether an account's codes go by the time or by a counter. Very short.
+  user: core
+  <source>
+    *: "Type"
+  </source>
+  <dest>
+    *: "Тип"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PERIOD
+  desc: row and title: how many seconds a code is good. Very short.
+  user: core
+  <source>
+    *: "Period"
+  </source>
+  <dest>
+    *: "Період"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DIGITS
+  desc: row and title: how many digits a code has. Very short.
+  user: core
+  <source>
+    *: "Digits"
+  </source>
+  <dest>
+    *: "Цифри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NONE_YET
+  desc: value in the row of the name and in that of the secret key: it was not typed in yet. Very short.
+  user: core
+  <source>
+    *: "None yet"
+  </source>
+  <dest>
+    *: "Ще нема"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HIDDEN
+  desc: value in the row of the secret key: there is one, and it isn't shown. Very short.
+  user: core
+  <source>
+    *: "Hidden"
+  </source>
+  <dest>
+    *: "Сховано"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIMED
+  desc: type of an account: its codes go by the time. Very short.
+  user: core
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "Час"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COUNTED
+  desc: type of an account: its codes go by a counter. Very short.
+  user: core
+  <source>
+    *: "Counter"
+  </source>
+  <dest>
+    *: "Лічильник"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEXT_COUNTER
+  desc: row: the number that the next code is made with. Short.
+  user: core
+  <source>
+    *: "Next counter"
+  </source>
+  <dest>
+    *: "Наступний лічильник"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NAME_TAKEN
+  desc: message for a moment: another account has this name
+  user: core
+  <source>
+    *: "That name is taken"
+  </source>
+  <dest>
+    *: "Така назва вже є"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_A_KEY
+  desc: message for a moment: what was typed in is no secret key. Its characters are the letters A to Z and the digits 2 to 7.
+  user: core
+  <source>
+    *: "Not a whole key of A to Z and 2 to 7"
+  </source>
+  <dest>
+    *: "Не цілий ключ із A–Z та 2–7"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_A_KEY_SHORT
+  desc: the same on a small screen: part of it is missing or wrong
+  user: core
+  <source>
+    *: "Not a whole key"
+  </source>
+  <dest>
+    *: "Ключ неповний"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOSE_COUNTER
+  desc: question, before the type is changed: the number that the account has counted to is lost
+  user: core
+  <source>
+    *: "Lose the counter?"
+  </source>
+  <dest>
+    *: "Втратити лічильник?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NUMBER_WRONG
+  desc: message for a moment: a number that was typed in
+  user: core
+  <source>
+    *: "That number can't be used"
+  </source>
+  <dest>
+    *: "Це число не підходить"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_30_SECONDS
+  desc: choice of a period
+  user: core
+  <source>
+    *: "30 seconds"
+  </source>
+  <dest>
+    *: "30 секунд"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_60_SECONDS
+  desc: choice of a period
+  user: core
+  <source>
+    *: "60 seconds"
+  </source>
+  <dest>
+    *: "60 секунд"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_NUMBER
+  desc: choice below AUTHENTICATOR_60_SECONDS: type one in
+  user: core
+  <source>
+    *: "Another number"
+  </source>
+  <dest>
+    *: "Інше число"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COUNT_DIGITS_ONE
+  desc: choice of how long a code is, 1 to 9
+  user: core
+  <source>
+    *: "%d digit"
+  </source>
+  <dest>
+    *: "%d цифра"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COUNT_DIGITS_FEW
+  desc: choice of how long a code is, 1 to 9
+  user: core
+  <source>
+    *: "%d digits"
+  </source>
+  <dest>
+    *: "%d цифри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COUNT_DIGITS_MANY
+  desc: choice of how long a code is, 1 to 9
+  user: core
+  <source>
+    *: "%d digits"
+  </source>
+  <dest>
+    *: "%d цифр"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_COUNT_DIGITS_OTHER
+  desc: choice of how long a code is, 1 to 9
+  user: core
+  <source>
+    *: "%d digits"
+  </source>
+  <dest>
+    *: "%d цифр"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_MOVE_UP
+  desc: row: the account goes one place up in the list
+  user: core
+  <source>
+    *: "Move up"
+  </source>
+  <dest>
+    *: "Перемістити вгору"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_MOVE_DOWN
+  desc: row: the account goes one place down in the list
+  user: core
+  <source>
+    *: "Move down"
+  </source>
+  <dest>
+    *: "Перемістити вниз"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FIRST
+  desc: message for a moment: the account can't move up
+  user: core
+  <source>
+    *: "It is the first one"
+  </source>
+  <dest>
+    *: "Це перший"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LAST
+  desc: message for a moment: the account can't move down
+  user: core
+  <source>
+    *: "It is the last one"
+  </source>
+  <dest>
+    *: "Це останній"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PLACE
+  desc: message for a moment: the account was moved; {1} is its place in the list, {2} how many there are
+  user: core
+  <source>
+    *: "Now {1} of {2}"
+  </source>
+  <dest>
+    *: "Тепер {1} з {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_ASK
+  desc: question; %s is the account's name
+  user: core
+  <source>
+    *: "Delete %s?"
+  </source>
+  <dest>
+    *: "Видалити %s?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETED
+  desc: message for a moment: one account was deleted
+  user: core
+  <source>
+    *: "Deleted"
+  </source>
+  <dest>
+    *: "Видалено"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD_IT
+  desc: button: save the new account
+  user: core
+  <source>
+    *: "Add it"
+  </source>
+  <dest>
+    *: "Додати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NAME_FIRST
+  desc: message for a moment: a new account can't be saved without a name
+  user: core
+  <source>
+    *: "Give it a name first"
+  </source>
+  <dest>
+    *: "Спершу дайте назву"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NEEDS_KEY
+  desc: message for a moment: a new account can't be saved without its secret key
+  user: core
+  <source>
+    *: "It needs its secret key"
+  </source>
+  <dest>
+    *: "Потрібен секретний ключ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DISCARD_ASK
+  desc: question, on leaving an account that was typed in and not saved
+  user: core
+  <source>
+    *: "Throw it away?"
+  </source>
+  <dest>
+    *: "Відкинути?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADD_ASK
+  desc: title above an account read from a QR code
+  user: core
+  <source>
+    *: "Add this account?"
+  </source>
+  <dest>
+    *: "Додати цей запис?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DONT_ADD
+  desc: button: its other answer. Short.
+  user: core
+  <source>
+    *: "Don't add"
+  </source>
+  <dest>
+    *: "Не додавати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KIND_TIMED
+  desc: what kind of account it is; {1} is a number from 1 to 9, {2} a number of seconds
+  user: core
+  <source>
+    *: "{1} digits, a new code every {2} seconds"
+  </source>
+  <dest>
+    *: "Цифр: {1}, новий код кожні {2} с"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KIND_COUNTED
+  desc: what kind of account it is; {1} is a number from 1 to 9
+  user: core
+  <source>
+    *: "{1} digits, with a counter"
+  </source>
+  <dest>
+    *: "Цифр: {1}, з лічильником"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_PICTURE
+  desc: title: a question about the picture that the account was read from
+  user: core
+  <source>
+    *: "Delete the picture?"
+  </source>
+  <dest>
+    *: "Видалити зображення?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_HAS_KEY
+  desc: the text under it: why to delete the picture
+  user: core
+  <source>
+    *: "The account is saved. The picture still has its secret key."
+  </source>
+  <dest>
+    *: "Запис збережено. На зображенні досі є його секретний ключ."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KEEP_IT
+  desc: button: the picture stays on the card. Short.
+  user: core
+  <source>
+    *: "Keep it"
+  </source>
+  <dest>
+    *: "Лишити"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_IT
+  desc: button: the picture is deleted. Short.
+  user: core
+  <source>
+    *: "Delete it"
+  </source>
+  <dest>
+    *: "Видалити"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_DELETED
+  desc: message for a moment: the picture or the text file was deleted
+  user: core
+  <source>
+    *: "File deleted"
+  </source>
+  <dest>
+    *: "Файл видалено"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_NOT_DELETED
+  desc: message for a moment: the picture or the text file is still there
+  user: core
+  <source>
+    *: "The file can't be deleted"
+  </source>
+  <dest>
+    *: "Файл не вдається видалити"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_NO_ACCOUNT
+  desc: a QR code was read, and it is something else
+  user: core
+  <source>
+    *: "This QR code has no account"
+  </source>
+  <dest>
+    *: "У цьому QR-коді нема запису"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_KIND
+  desc: a QR code was read: its account has a type that the app doesn't know
+  user: core
+  <source>
+    *: "This kind of account isn't supported"
+  </source>
+  <dest>
+    *: "Такий тип запису не підтримується"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_NO_NAME
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "The account in this QR code has no name"
+  </source>
+  <dest>
+    *: "Запис у цьому QR-коді без назви"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_BAD_KEY
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "The secret key in this QR code is damaged"
+  </source>
+  <dest>
+    *: "Секретний ключ у цьому QR-коді пошкоджений"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_BAD_NUMBER
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "A number in this QR code can't be used"
+  </source>
+  <dest>
+    *: "Число в цьому QR-коді не підходить"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_TWO
+  desc: a QR code was read and can't be used
+  user: core
+  <source>
+    *: "This QR code has two accounts"
+  </source>
+  <dest>
+    *: "У цьому QR-коді два записи"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_NOT_SHA1
+  desc: a QR code was read and can't be used: the account needs another method than SHA-1
+  user: core
+  <source>
+    *: "Only SHA-1 is supported, and this account needs another"
+  </source>
+  <dest>
+    *: "Підтримується лише SHA-1, а цьому запису потрібен інший"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_OTHER_TYPE
+  desc: an account from a QR code is in the list already, but not the same: "type" is AUTHENTICATOR_TYPE
+  user: core
+  <source>
+    *: "This account is here with another type"
+  </source>
+  <dest>
+    *: "Цей запис уже є з іншим типом"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_OTHER_DIGITS
+  desc: the same: "digits" is AUTHENTICATOR_DIGITS
+  user: core
+  <source>
+    *: "This account is here with other digits"
+  </source>
+  <dest>
+    *: "Цей запис уже є з іншими цифрами"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_OTHER_PERIOD
+  desc: the same: "period" is AUTHENTICATOR_PERIOD
+  user: core
+  <source>
+    *: "This account is here with another period"
+  </source>
+  <dest>
+    *: "Цей запис уже є з іншим періодом"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_LOWER_COUNTER
+  desc: the same: the account in the list has not counted as far as the one in the QR code
+  user: core
+  <source>
+    *: "This account is here with a lower counter"
+  </source>
+  <dest>
+    *: "Цей запис уже є з меншим лічильником"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_HERE
+  desc: an account from a QR code is in the list already
+  user: core
+  <source>
+    *: "This account is here already"
+  </source>
+  <dest>
+    *: "Цей запис уже є"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_QR_MOVES
+  desc: a QR code was read that authenticator apps on phones show to move all accounts to another phone
+  user: core
+  <source>
+    *: "This QR code moves accounts between phone apps, which isn't supported here. Use the sites' own QR codes"
+  </source>
+  <dest>
+    *: "Цей QR-код переносить записи між програмами телефонів, що тут не підтримується. Скористайтеся QR-кодами самих сайтів"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_UNKNOWN_TYPE
+  desc: row about a line of the text file that was left out: why. Beside "Line 12": short.
+  user: core
+  <source>
+    *: "Unknown type"
+  </source>
+  <dest>
+    *: "Невідомий тип"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_NAME
+  desc: the same
+  user: core
+  <source>
+    *: "No name"
+  </source>
+  <dest>
+    *: "Без назви"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_BAD_KEY
+  desc: the same
+  user: core
+  <source>
+    *: "Bad secret key"
+  </source>
+  <dest>
+    *: "Поганий ключ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_BAD_NUMBER
+  desc: the same
+  user: core
+  <source>
+    *: "Bad number"
+  </source>
+  <dest>
+    *: "Погане число"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TWO_IN_LINE
+  desc: the same: there are two accounts in the line
+  user: core
+  <source>
+    *: "Two in a line"
+  </source>
+  <dest>
+    *: "Два в рядку"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SHA1
+  desc: the same: the account needs another method than SHA-1
+  user: core
+  <source>
+    *: "Not SHA-1"
+  </source>
+  <dest>
+    *: "Не SHA-1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TOO_LONG
+  desc: the same
+  user: core
+  <source>
+    *: "Too long"
+  </source>
+  <dest>
+    *: "Задовгий"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_TEXT
+  desc: the same: there are characters in the line that no text has
+  user: core
+  <source>
+    *: "Not plain text"
+  </source>
+  <dest>
+    *: "Не простий текст"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_ROOM
+  desc: the same: there are as many accounts as the memory holds
+  user: core
+  <source>
+    *: "No room"
+  </source>
+  <dest>
+    *: "Нема місця"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_TYPE
+  desc: the same: this account is in the list with another type
+  user: core
+  <source>
+    *: "Other type"
+  </source>
+  <dest>
+    *: "Інший тип"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_DIGITS
+  desc: the same: this account is in the list with another number of digits
+  user: core
+  <source>
+    *: "Other digits"
+  </source>
+  <dest>
+    *: "Інші цифри"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_PERIOD
+  desc: the same: this account is in the list with another period
+  user: core
+  <source>
+    *: "Other period"
+  </source>
+  <dest>
+    *: "Інший період"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HIGHER_COUNTER
+  desc: the same: this account is in the list, and the line has a higher counter
+  user: core
+  <source>
+    *: "Higher counter"
+  </source>
+  <dest>
+    *: "Вищий лічильник"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_OTHER_TYPE
+  desc: AUTHENTICATOR_OTHER_TYPE where there is room for more
+  user: core
+  <source>
+    *: "Here with another type"
+  </source>
+  <dest>
+    *: "Тут з іншим типом"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_OTHER_DIGITS
+  desc: AUTHENTICATOR_OTHER_DIGITS where there is room for more
+  user: core
+  <source>
+    *: "Here with other digits"
+  </source>
+  <dest>
+    *: "Тут з іншими цифрами"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_OTHER_PERIOD
+  desc: AUTHENTICATOR_OTHER_PERIOD where there is room for more
+  user: core
+  <source>
+    *: "Here with another period"
+  </source>
+  <dest>
+    *: "Тут з іншим періодом"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE_LOWER_COUNTER
+  desc: AUTHENTICATOR_HIGHER_COUNTER where there is room for more: seen from the account in the list
+  user: core
+  <source>
+    *: "Here with a lower counter"
+  </source>
+  <dest>
+    *: "Тут з меншим лічильником"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LINE
+  desc: row: the number of a line of the text file. Very short.
+  user: core
+  <source>
+    *: "Line %d"
+  </source>
+  <dest>
+    *: "Рядок %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_HERE
+  desc: row: how many accounts of the text file were in the list already; the number is at its end
+  user: core
+  <source>
+    *: "Here already"
+  </source>
+  <dest>
+    *: "Вже є"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_UNREADABLE
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "The file can't be read"
+  </source>
+  <dest>
+    *: "Файл не вдається прочитати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_IMPORT_HALF_SAVED
+  desc: after reading a text file: the card failed while the accounts were saved
+  user: core
+  <source>
+    *: "The card failed. Start the app again and look which accounts are here"
+  </source>
+  <dest>
+    *: "Збій картки. Запустіть програму знову й перевірте, які записи тут є"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_IMPORT_NOT_SAVED
+  desc: after reading a text file: the accounts could not be saved
+  user: core
+  <source>
+    *: "Nothing was added: the card may be full"
+  </source>
+  <dest>
+    *: "Нічого не додано: можливо, картка повна"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_IMPORT_NOTHING
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "No new accounts in this file"
+  </source>
+  <dest>
+    *: "У файлі нема нових записів"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADDED_ONE
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "%d account added"
+  </source>
+  <dest>
+    *: "Додано %d запис"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADDED_FEW
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "%d accounts added"
+  </source>
+  <dest>
+    *: "Додано %d записи"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADDED_MANY
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "%d accounts added"
+  </source>
+  <dest>
+    *: "Додано %d записів"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ADDED_OTHER
+  desc: after reading a text file
+  user: core
+  <source>
+    *: "%d accounts added"
+  </source>
+  <dest>
+    *: "Додано %d записів"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LEFT_OUT
+  desc: under it, where there is no room for the lines themselves: how many lines could not be used
+  user: core
+  <source>
+    *: "Lines left out: %d"
+  </source>
+  <dest>
+    *: "Пропущено рядків: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_HAS_KEYS
+  desc: question above AUTHENTICATOR_KEEP and AUTHENTICATOR_DELETE_FILE: all accounts of the text file are in the app now
+  user: core
+  <source>
+    *: "The text file still has the secrets. Delete it?"
+  </source>
+  <dest>
+    *: "У текстовому файлі досі є секрети. Видалити його?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_NEEDED
+  desc: instead of it: some accounts of the text file were not added
+  user: core
+  <source>
+    *: "The text file is still needed: keep it."
+  </source>
+  <dest>
+    *: "Текстовий файл ще потрібен: збережіть його."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_FILE
+  desc: button: the text file is deleted. Short.
+  user: core
+  <source>
+    *: "Delete"
+  </source>
+  <dest>
+    *: "Видалити"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_KEEP
+  desc: button: the text file stays on the card; also: the time zone stays as it is. Short.
+  user: core
+  <source>
+    *: "Keep"
+  </source>
+  <dest>
+    *: "Лишити"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_FILE_DAMAGED
+  desc: at the top of the list. Set aside: the file gets another name, and the app starts with a new one.
+  user: core
+  <source>
+    *: "The accounts file is damaged. Set it aside?"
+  </source>
+  <dest>
+    *: "Файл записів пошкоджений. Відкласти його?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_ASIDE_ASK
+  desc: question after a press on AUTHENTICATOR_FILE_DAMAGED
+  user: core
+  <source>
+    *: "Set the file aside?"
+  </source>
+  <dest>
+    *: "Відкласти файл?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ACCOUNTS_UNREADABLE
+  desc: at the top of the list: the card has a fault
+  user: core
+  <source>
+    *: "The accounts file can't be read. A computer can repair the card"
+  </source>
+  <dest>
+    *: "Файл записів не читається. Комп'ютер може полагодити картку"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TOO_MANY
+  desc: at the top of the list: more accounts are in the file than the memory holds
+  user: core
+  <source>
+    *: "Too many accounts: they can't be changed"
+  </source>
+  <dest>
+    *: "Забагато записів: їх не можна змінити"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CARD_FAULT
+  desc: at the top of the list
+  user: core
+  <source>
+    *: "The card has a fault. Codes may be wrong, and nothing can be changed"
+  </source>
+  <dest>
+    *: "Картка несправна. Коди можуть бути хибні, і нічого не можна змінити"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CARD_FAULT_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Card fault: codes may be wrong"
+  </source>
+  <dest>
+    *: "Збій картки: коди можуть бути хибні"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_CLOCK_FIRST
+  desc: at the top of the list
+  user: core
+  <source>
+    *: "The clock isn't set. Set it to see codes"
+  </source>
+  <dest>
+    *: "Годинник не налаштовано. Налаштуйте, щоб бачити коди"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CHOOSE_ZONE
+  desc: at the top of the list
+  user: core
+  <source>
+    *: "Choose your time zone, or codes are wrong"
+  </source>
+  <dest>
+    *: "Оберіть часовий пояс, інакше коди хибні"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_EMPTY
+  desc: the list, before the first account
+  user: core
+  <source>
+    *: "No accounts yet"
+  </source>
+  <dest>
+    *: "Записів ще нема"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_EMPTY_HOW
+  desc: under it: them is the accounts
+  user: core
+  <source>
+    *: "Add them from a QR code or a text file, or type one in"
+  </source>
+  <dest>
+    *: "Додайте їх із QR-коду чи текстового файлу або введіть вручну"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIME
+  desc: the last row of the list, with the time at its end, and the title of the screen that it opens. Very short.
+  user: core
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "Час"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NOT_SET
+  desc: in that row in place of the time: the clock. Very short.
+  user: core
+  <source>
+    *: "Not set"
+  </source>
+  <dest>
+    *: "Нема"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIME_AND_ZONE
+  desc: entry of the menu, and the title of that screen's menu
+  user: core
+  <source>
+    *: "Time and zone"
+  </source>
+  <dest>
+    *: "Час і пояс"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_ALL
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Delete all accounts"
+  </source>
+  <dest>
+    *: "Видалити всі записи"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_ALL_ASK
+  desc: question; %s is the number of accounts
+  user: core
+  <source>
+    *: "Delete all %s?"
+  </source>
+  <dest>
+    *: "Видалити всі %s?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DELETE_DAMAGED_ASK
+  desc: question, when there are no accounts but files that were set aside
+  user: core
+  <source>
+    *: "Delete damaged files?"
+  </source>
+  <dest>
+    *: "Видалити пошкоджені файли?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOSE_ALL_ASK
+  desc: question after either of them: secrets are the secret keys of all accounts
+  user: core
+  <source>
+    *: "Lose all secrets?"
+  </source>
+  <dest>
+    *: "Втратити всі секрети?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ALL_DELETED
+  desc: message for a moment: all accounts and the files that were set aside
+  user: core
+  <source>
+    *: "All deleted"
+  </source>
+  <dest>
+    *: "Усе видалено"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_DAMAGED_LEFT
+  desc: message for a moment: the accounts were deleted, but not every file that was set aside
+  user: core
+  <source>
+    *: "A damaged file is left"
+  </source>
+  <dest>
+    *: "Лишився пошкоджений файл"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_TIME_ZONE
+  desc: title
+  user: core
+  <source>
+    *: "Time zone"
+  </source>
+  <dest>
+    *: "Часовий пояс"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ZONE
+  desc: row: the time zone, whose name is at its end. Very short.
+  user: core
+  <source>
+    *: "Zone"
+  </source>
+  <dest>
+    *: "Пояс"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ZONE_ASK
+  desc: question; %s is a time zone, such as UTC+1:00
+  user: core
+  <source>
+    *: "Is your time zone %s?"
+  </source>
+  <dest>
+    *: "Ваш часовий пояс %s?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_ZONE_REASON
+  desc: the text under it; %s is a time zone
+  user: core
+  <source>
+    *: "An older version may have saved %s wrongly."
+  </source>
+  <dest>
+    *: "Старіша версія могла зберегти %s неправильно."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CHOOSE
+  desc: button: choose the time zone in a list. Short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Обрати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_WORLD_TIME
+  desc: on the screen with the time; %s is a time. The same in every time zone.
+  user: core
+  <source>
+    *: "World time (UTC): %s"
+  </source>
+  <dest>
+    *: "Всесвітній час (UTC): %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SUMMER_TIME
+  desc: advice on the screen with the time
+  user: core
+  <source>
+    *: "Change the zone when summer time begins or ends."
+  </source>
+  <dest>
+    *: "Змінюйте пояс на початку й наприкінці літнього часу."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_CLOCK
+  desc: row and title of a menu
+  user: core
+  <source>
+    *: "Set the clock"
+  </source>
+  <dest>
+    *: "Налаштувати годинник"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_CLOCK_SHORT
+  desc: title on the screen. Short.
+  user: core
+  <source>
+    *: "Set clock"
+  </source>
+  <dest>
+    *: "Годинник"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET
+  desc: button there: the clock starts with the time shown. Very short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Задати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_NOTE
+  desc: note there: on a press of the button "Set" the clock starts at the full minute
+  user: core
+  <source>
+    *: "Set starts the minute at 0 seconds"
+  </source>
+  <dest>
+    *: "«Задати» пускає хвилину з 0 секунд"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SET_NOTE_SHORT
+  desc: the same with large letters
+  user: core
+  <source>
+    *: "Set: at 0 seconds"
+  </source>
+  <dest>
+    *: "Задати: з 0 секунд"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CLOCK_FAILED
+  desc: message for a moment
+  user: core
+  <source>
+    *: "Could not set the time"
+  </source>
+  <dest>
+    *: "Не вдалося задати час"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOOKING
+  desc: while a picture is searched
+  user: core
+  <source>
+    *: "Looking for a QR code..."
+  </source>
+  <dest>
+    *: "Шукаю QR-код..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_LOOKING_STOPS_MUSIC
+  desc: question before a picture is searched
+  user: core
+  <source>
+    *: "Looking for a QR code stops the music. Go on?"
+  </source>
+  <dest>
+    *: "Пошук QR-коду зупинить музику. Далі?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_OTHER_PICTURE
+  desc: button, after AUTHENTICATOR_NO_QR and the like
+  user: core
+  <source>
+    *: "Another picture"
+  </source>
+  <dest>
+    *: "Інше зображення"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_QR
+  desc: after a picture was searched; it is the QR code
+  user: core
+  <source>
+    *: "No QR code found. It should fill much of the picture, and be sharp"
+  </source>
+  <dest>
+    *: "QR-код не знайдено. Він має займати більшу частину зображення й бути чітким"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_QR_COARSE
+  desc: after a picture was searched: a progressive JPEG shows few details here
+  user: core
+  <source>
+    *: "No QR code found. This is a progressive JPEG, which is read coarsely: save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "QR-код не знайдено. Це прогресивний JPEG, він читається грубо: збережіть як звичайний JPEG чи BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_UNREADABLE
+  desc: the card can't read the file
+  user: core
+  <source>
+    *: "This picture can't be read"
+  </source>
+  <dest>
+    *: "Це зображення не читається"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_PNG
+  desc: the file is a PNG picture
+  user: core
+  <source>
+    *: "PNG pictures can't be read. Save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "PNG не читається. Збережіть як звичайний JPEG чи BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_SAVE_PLAIN
+  desc: a JPEG or BMP picture of a kind that the player can't read
+  user: core
+  <source>
+    *: "This picture can't be read. Save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "Це зображення не читається. Збережіть як звичайний JPEG чи BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_NO_PICTURE
+  desc: the file is something else
+  user: core
+  <source>
+    *: "This is no picture that can be read. Save it as a plain JPEG or BMP"
+  </source>
+  <dest>
+    *: "Це не зображення, яке можна прочитати. Збережіть як звичайний JPEG чи BMP"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_PICTURE_MEMORY
+  desc: instead of the search
+  user: core
+  <source>
+    *: "Not enough memory for a picture"
+  </source>
+  <dest>
+    *: "Бракує пам'яті для зображення"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_STARTS
+  desc: before the camera's picture is there
+  user: core
+  <source>
+    *: "Starting the camera..."
+  </source>
+  <dest>
+    *: "Запуск камери..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCANNING_STOPS_MUSIC
+  desc: question before the camera starts
+  user: core
+  <source>
+    *: "Scanning stops the music. Go on?"
+  </source>
+  <dest>
+    *: "Сканування зупинить музику. Далі?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_HINT
+  desc: one line under the camera's picture: hold the QR code so that it fills the frame. Very short. In Arabic and Hebrew only their own letters.
+  user: core
+  <source>
+    *: "Fill the frame"
+  </source>
+  <dest>
+    *: "Заповніть кадр"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_CLOSER
+  desc: the same place: the QR code is too small. Very short.
+  user: core
+  <source>
+    *: "Come closer"
+  </source>
+  <dest>
+    *: "Ближче"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_STILL
+  desc: the same place: the picture is shaken. Very short.
+  user: core
+  <source>
+    *: "Hold still"
+  </source>
+  <dest>
+    *: "Не рухайте"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_OTHER_CODE
+  desc: the same place: a QR code was read, and it is something else. Very short.
+  user: core
+  <source>
+    *: "Not an account code"
+  </source>
+  <dest>
+    *: "Це не код запису"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_AGAIN
+  desc: button after AUTHENTICATOR_SCAN_NO_QR and the like
+  user: core
+  <source>
+    *: "Scan again"
+  </source>
+  <dest>
+    *: "Сканувати знову"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCAN_NO_QR
+  desc: the camera was on for a while; it is the QR code
+  user: core
+  <source>
+    *: "No QR code found. Hold it so that it fills the frame, in good light"
+  </source>
+  <dest>
+    *: "QR-код не знайдено. Тримайте так, щоб він заповнив кадр, при доброму світлі"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_SILENT
+  desc: after the scan
+  user: core
+  <source>
+    *: "The camera doesn't answer"
+  </source>
+  <dest>
+    *: "Камера не відповідає"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_MEMORY
+  desc: after the scan
+  user: core
+  <source>
+    *: "Not enough memory for the camera"
+  </source>
+  <dest>
+    *: "Бракує пам'яті для камери"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_CAMERA_STOPPED
+  desc: after the scan
+  user: core
+  <source>
+    *: "The camera stopped"
+  </source>
+  <dest>
+    *: "Камера зупинилася"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AUTHENTICATOR_SCANNER_MISSING
+  desc: after the scan: a file of Rockbox is missing on the card or from another version
+  user: core
+  <source>
+    *: "The scanner didn't start. Copy Rockbox to the card again"
+  </source>
+  <dest>
+    *: "Сканер не запустився. Скопіюйте Rockbox на картку знову"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -45,51 +45,63 @@ void loadMapConfig()
   TurnCount = MapConfig.substring(9,10).toInt();
 }
 
+/* rockbox: the maps are packed */
+void unpackMap(const MapTile board[][16])
+{
+  for(int i=0;i<16;i++)
+    for(int j=0;j<16;j++)
+    {
+      const MapTile t=board[i][j];
+      const unsigned int unit=t.unitId ? 1 : 0;
+      CurrentBoard[i][j]={t.terrainTexture,t.player,t.unitId,unit*10,unit,0,t.playerBuilding,0,t.keyTile};
+    }
+}
+
 bool loadMap()
 {
   bool result=false;
   switch(MapId)
   {
     case 1:
-      memcpy(CurrentBoard, TutorialBoard1, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(TutorialBoard1); result=true; break;
     case 2:
-      memcpy(CurrentBoard, TutorialBoard2, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(TutorialBoard2); result=true; break;
     case 3:
-      memcpy(CurrentBoard, Board1, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(Board1); result=true; break;
     case 4:
-      memcpy(CurrentBoard, Board2, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(Board2); result=true; break;
     case 5:
-      memcpy(CurrentBoard, Board3, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(Board3); result=true; break;
     case 6:
-      memcpy(CurrentBoard, Board4, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(Board4); result=true; break;
     case 7:
-      memcpy(CurrentBoard, Board5, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(Board5); result=true; break;
     case 8:
-      memcpy(CurrentBoard, Board6, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(Board6); result=true; break;
     case 9:
-      memcpy(CurrentBoard, Board7, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(Board7); result=true; break;
     case 10:
-      memcpy(CurrentBoard, CampaignBoard1, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(CampaignBoard1); result=true; break;
     case 11:
-      memcpy(CurrentBoard, CampaignBoard2, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(CampaignBoard2); result=true; break;
     case 12:
-      memcpy(CurrentBoard, CampaignBoard3, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(CampaignBoard3); result=true; break;
     case 13:
-      memcpy(CurrentBoard, CampaignBoard4, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(CampaignBoard4); result=true; break;
     case 14:
-      memcpy(CurrentBoard, CampaignBoard5, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(CampaignBoard5); result=true; break;
     case 15:
-      memcpy(CurrentBoard, CampaignBoard6, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(CampaignBoard6); result=true; break;
     case 16:
-      memcpy(CurrentBoard, CampaignBoard7, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(CampaignBoard7); result=true; break;
     case 17:
-      memcpy(CurrentBoard, SkirmishBoard1, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(SkirmishBoard1); result=true; break;
     case 18:
-      memcpy(CurrentBoard, SkirmishBoard2, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(SkirmishBoard2); result=true; break;
     case 19:
-      memcpy(CurrentBoard, SkirmishBoard3, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(SkirmishBoard3); result=true; break;
     case 20:
-      memcpy(CurrentBoard, SkirmishBoard4, sizeof(CurrentBoard)); result=true; break;
+      unpackMap(SkirmishBoard4); result=true; break;
     default:
       result=false; break;
   }

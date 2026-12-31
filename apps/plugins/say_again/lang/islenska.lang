@@ -1,0 +1,743 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Icelandic. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: SAY_AGAIN_NAME
+  desc: the app: header of its screen, and title of its menu. One line.
+  user: core
+  <source>
+    *: "Say Again"
+  </source>
+  <dest>
+    *: "Segðu aftur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NO_MEMORY
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory to listen"
+  </source>
+  <dest>
+    *: "Ekki nóg minni til að hlusta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAVED_AS
+  desc: a short notice at the bottom; %s is a file's name, obbo_0001.wav; may take two lines
+  user: core
+  <source>
+    *: "Saved as %s"
+  </source>
+  <dest>
+    *: "Vistað sem %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOT_SAVED
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Could not save it"
+  </source>
+  <dest>
+    *: "Ekki tókst að vista"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_VOICE
+  desc: menu entry, and title of the list of voices. One line.
+  user: core
+  <source>
+    *: "Voice"
+  </source>
+  <dest>
+    *: "Rödd"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_HEARING
+  desc: menu entry, and title of the list 'Only loud voices', 'Normal', 'Quiet voices too'. One line.
+  user: core
+  <source>
+    *: "How well it hears"
+  </source>
+  <dest>
+    *: "Hve vel það heyrir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ONLY_LOUD
+  desc: in the list 'How well it hears'. One line.
+  user: core
+  <source>
+    *: "Only loud voices"
+  </source>
+  <dest>
+    *: "Bara háar raddir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_QUIET_TOO
+  desc: in the list 'How well it hears'. One line.
+  user: core
+  <source>
+    *: "Quiet voices too"
+  </source>
+  <dest>
+    *: "Lágar raddir líka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BE_QUIET
+  desc: menu entry: the microphone goes off. One line.
+  user: core
+  <source>
+    *: "Be quiet"
+  </source>
+  <dest>
+    *: "Hafðu hljótt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTEN_TO_ME
+  desc: menu entry and a wide button: the microphone goes on. One line.
+  user: core
+  <source>
+    *: "Listen to me"
+  </source>
+  <dest>
+    *: "Hlustaðu á mig"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_KEEP_THIS
+  desc: menu entry: save what it said last as a file. One line.
+  user: core
+  <source>
+    *: "Keep this one"
+  </source>
+  <dest>
+    *: "Geyma þetta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAKY
+  desc: a voice, in a list and on a button; high and fast. Short.
+  user: core
+  <source>
+    *: "Squeaky"
+  </source>
+  <dest>
+    *: "Skræk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_GIANT
+  desc: a voice, in a list and on a button; low and slow. Short.
+  user: core
+  <source>
+    *: "Giant"
+  </source>
+  <dest>
+    *: "Risi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ROBOT
+  desc: a voice, in a list and on a button. Short.
+  user: core
+  <source>
+    *: "Robot"
+  </source>
+  <dest>
+    *: "Vélmenni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WOBBLY
+  desc: a voice, in a list and on a button; the pitch goes up and down. Short.
+  user: core
+  <source>
+    *: "Wobbly"
+  </source>
+  <dest>
+    *: "Flöktandi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_REVERSE
+  desc: a voice, in a list and on a button; backwards. Short.
+  user: core
+  <source>
+    *: "Reverse"
+  </source>
+  <dest>
+    *: "Aftur á bak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CAVE
+  desc: a voice, in a list and on a button; with an echo. Short.
+  user: core
+  <source>
+    *: "Cave"
+  </source>
+  <dest>
+    *: "Hellir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_TRIO
+  desc: a voice, in a list and on a button; three at once. Short.
+  user: core
+  <source>
+    *: "Trio"
+  </source>
+  <dest>
+    *: "Tríó"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_MIXED
+  desc: a voice, in a list and on a button; another one each time. Short.
+  user: core
+  <source>
+    *: "Mixed"
+  </source>
+  <dest>
+    *: "Blandað"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAK
+  desc: SAY_AGAIN_SQUEAKY where there is little room. Very short.
+  user: core
+  <source>
+    *: "Squeak"
+  </source>
+  <dest>
+    *: "Skræk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_REWIND
+  desc: SAY_AGAIN_REVERSE where there is little room. Very short.
+  user: core
+  <source>
+    *: "Rewind"
+  </source>
+  <dest>
+    *: "Öfugt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTEN
+  desc: header of a question, its 'yes' button, and a key hint beside the header. Short.
+  user: core
+  <source>
+    *: "Listen"
+  </source>
+  <dest>
+    *: "Hlusta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CHOOSE
+  desc: key hint. One line.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Velja"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOT_NOW
+  desc: the 'no' button of the question. If it doesn't fit, Rockbox's 'No' is there and 'Yes' in place of 'Listen'. Short.
+  user: core
+  <source>
+    *: "Not now"
+  </source>
+  <dest>
+    *: "Ekki núna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_STOP_MUSIC
+  desc: the question, while music plays; several lines
+  user: core
+  <source>
+    *: "Stop the music and listen?"
+  </source>
+  <dest>
+    *: "Stöðva tónlistina og hlusta?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_USE_MICROPHONE
+  desc: the question; Obbo is a character's name; several lines
+  user: core
+  <source>
+    *: "Let Obbo use the microphone?"
+  </source>
+  <dest>
+    *: "Má Obbo nota hljóðnemann?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WHAT_IT_DOES
+  desc: under the question; several lines
+  user: core
+  <source>
+    *: "It repeats what you say. Nothing is saved unless you choose Keep."
+  </source>
+  <dest>
+    *: "Það endurtekur það sem þú segir. Ekkert er vistað nema þú veljir Geyma."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NOTHING_SAVED
+  desc: the second sentence of SAY_AGAIN_WHAT_IT_DOES by itself, with a large font.
+  user: core
+  <source>
+    *: "Nothing is saved unless you choose Keep."
+  </source>
+  <dest>
+    *: "Ekkert er vistað nema þú veljir Geyma."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SQUEAKS
+  desc: under the character while it speaks with the voice 'Squeaky'. One line.
+  user: core
+  <source>
+    *: "Squeaks it again"
+  </source>
+  <dest>
+    *: "Skrækir það aftur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BOOMS
+  desc: the same with the voice 'Giant'. One line.
+  user: core
+  <source>
+    *: "Booms it again"
+  </source>
+  <dest>
+    *: "Drynur það aftur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_COMPUTES
+  desc: the same with the voice 'Robot'. One line.
+  user: core
+  <source>
+    *: "Computes it again"
+  </source>
+  <dest>
+    *: "Reiknar það aftur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_WOBBLES
+  desc: the same with the voice 'Wobbly'. One line.
+  user: core
+  <source>
+    *: "Wobbles it again"
+  </source>
+  <dest>
+    *: "Vaggar því aftur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BACKWARDS
+  desc: the same with the voice 'Reverse'. One line.
+  user: core
+  <source>
+    *: "Says it backwards"
+  </source>
+  <dest>
+    *: "Segir það aftur á bak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_CALLS
+  desc: the same with the voice 'Cave'. One line.
+  user: core
+  <source>
+    *: "Calls it again"
+  </source>
+  <dest>
+    *: "Kallar það aftur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_IN_THREE
+  desc: the same with the voice 'Trio'. One line.
+  user: core
+  <source>
+    *: "Sings it in three"
+  </source>
+  <dest>
+    *: "Syngur það þríraddað"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LIKES_MUSIC
+  desc: under the character while music plays. One line.
+  user: core
+  <source>
+    *: "Obbo likes this one"
+  </source>
+  <dest>
+    *: "Obbo líkar þetta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_BORED
+  desc: under the character: nothing has happened for a while. One line.
+  user: core
+  <source>
+    *: "Obbo is bored"
+  </source>
+  <dest>
+    *: "Obbo leiðist"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ALL_YOURS
+  desc: under the character: it waits to be played with. One line.
+  user: core
+  <source>
+    *: "Obbo is all yours"
+  </source>
+  <dest>
+    *: "Obbo bíður þín"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ASLEEP
+  desc: under the character. One line.
+  user: core
+  <source>
+    *: "Fast asleep"
+  </source>
+  <dest>
+    *: "Steinsofandi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAY_SOMETHING
+  desc: under the character, beside an ear: it waits for you to speak. Up to 90 px.
+  user: core
+  <source>
+    *: "Say something"
+  </source>
+  <dest>
+    *: "Segðu eitthvað"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_OBBO_LISTENS
+  desc: under the character, beside an ear: you are speaking. Up to 90 px.
+  user: core
+  <source>
+    *: "Obbo listens"
+  </source>
+  <dest>
+    *: "Obbo hlustar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_SAVING
+  desc: under the character: a file is written. One line.
+  user: core
+  <source>
+    *: "Saving it"
+  </source>
+  <dest>
+    *: "Vista"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_KEEP
+  desc: button: save what it said last. Very short.
+  user: core
+  <source>
+    *: "Keep"
+  </source>
+  <dest>
+    *: "Geyma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_QUIET
+  desc: button: the microphone goes off. Very short.
+  user: core
+  <source>
+    *: "Quiet"
+  </source>
+  <dest>
+    *: "Hljótt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_PAT
+  desc: key hint after an arrow up: pat its head. Up to 30 px: three such words share the bottom row.
+  user: core
+  <source>
+    *: "Pat"
+  </source>
+  <dest>
+    *: "Klapp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_TICKLE
+  desc: key hint for Select: tickle its belly. Up to 35 px.
+  user: core
+  <source>
+    *: "Tickle"
+  </source>
+  <dest>
+    *: "Kitla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_FEET
+  desc: key hint after an arrow down: tickle its feet. Up to 30 px.
+  user: core
+  <source>
+    *: "Feet"
+  </source>
+  <dest>
+    *: "Fætur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_HELP
+  desc: help, on players with a microphone; | starts a new paragraph; {1} is where SAY_AGAIN_LISTENING_HELP goes. 'Keep this one' is an entry of the menu.
+  user: core
+  <source>
+    *: "Let Obbo listen and say something. When you stop, it says it again in a voice of its own.|Right changes the voice.|Nothing you say is saved. Only Keep this one writes a file: what Obbo said last, as a WAV in the folder for recordings.{1}|Up pats its head, Select tickles its belly and Down its feet. Do it more than once. Hold Select for the menu. Left leaves.|Left alone it falls asleep."
+    touchscreen: "Let Obbo listen and say something. When you stop, it says it again in a voice of its own.|Tap the voice's name for another voice.|Nothing you say is saved. Only Keep this one writes a file: what Obbo said last, as a WAV in the folder for recordings.{1}|Tap or stroke its head, its belly or its feet, more than once.|Left alone it falls asleep."
+  </source>
+  <dest>
+    *: "Leyfðu Obbo að hlusta og segðu eitthvað. Þegar þú hættir segir það þetta aftur með eigin rödd.|Right skiptir um rödd.|Ekkert sem þú segir vistast. Aðeins Geyma þetta skrifar skrá: það sem Obbo sagði síðast, sem WAV í upptökumöppuna.{1}|Up klappar á kollinn, Select kitlar magann og Down fæturna. Gerðu það oftar en einu sinni. Haltu Select fyrir valmyndina. Left hættir.|Ef það er látið vera sofnar það."
+    touchscreen: "Leyfðu Obbo að hlusta og segðu eitthvað. Þegar þú hættir segir það þetta aftur með eigin rödd.|Ýttu á heiti raddarinnar til að fá aðra rödd.|Ekkert sem þú segir vistast. Aðeins Geyma þetta skrifar skrá: það sem Obbo sagði síðast, sem WAV í upptökumöppuna.{1}|Ýttu á eða strjúktu kollinn, magann eða fæturna, oftar en einu sinni.|Ef það er látið vera sofnar það."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_LISTENING_HELP
+  desc: a paragraph of SAY_AGAIN_HELP, on players that play music beside an app; starts with |. 'Be quiet' is an entry of the menu.
+  user: core
+  <source>
+    *: "|Listening stops the music. Be quiet turns the microphone off and the music goes on. While music plays, Obbo dances to it."
+  </source>
+  <dest>
+    *: "|Hlustun stöðvar tónlistina. Hafðu hljótt slekkur á hljóðnemanum og tónlistin heldur áfram. Á meðan tónlist spilast dansar Obbo við hana."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_NO_EAR_HELP
+  desc: help, on players without a microphone; | starts a new paragraph; {1} is where SAY_AGAIN_DANCES_HELP goes
+  user: core
+  <source>
+    *: "{1}|Up pats its head, Select tickles its belly and Down its feet. Do it more than once. Hold Select for the menu. Left leaves.|Left alone it falls asleep."
+    touchscreen: "{1}|Tap or stroke its head, its belly or its feet, more than once.|Left alone it falls asleep."
+  </source>
+  <dest>
+    *: "{1}|Up klappar á kollinn, Select kitlar magann og Down fæturna. Gerðu það oftar en einu sinni. Haltu Select fyrir valmyndina. Left hættir.|Ef það er látið vera sofnar það."
+    touchscreen: "{1}|Ýttu á eða strjúktu kollinn, magann eða fæturna, oftar en einu sinni.|Ef það er látið vera sofnar það."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_DANCES_HELP
+  desc: the first paragraph of SAY_AGAIN_NO_EAR_HELP, on players that play music beside an app
+  user: core
+  <source>
+    *: "While music plays, Obbo dances to it."
+  </source>
+  <dest>
+    *: "Á meðan tónlist spilast dansar Obbo við hana."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SAY_AGAIN_ABOUT
+  desc: credits and licence
+  user: core
+  <source>
+    *: "Say Again and Obbo, for Rockbox. Character, movements, voices and noises were made for it. GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Segðu aftur og Obbo, fyrir Rockbox. Persónan, hreyfingarnar, raddirnar og hljóðin voru gerð fyrir það. GPL útgáfa 2 eða nýrri."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

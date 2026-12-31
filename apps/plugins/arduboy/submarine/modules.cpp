@@ -28,7 +28,7 @@ void Echo::add(const int left, const char top, const char bottom) {
   const byte e = bottom / ECHO_GRID_SIZE;
   byte newInte = (byte)((FIELD_WIDTH - dist) / ECHO_HORI_RESO) + 3; // +3 for display soon
   
-  for(byte i = b; i <= e; ++i) {
+  for(byte i = b; i <= e && i < ECHO_VERT_RESO; ++i) {
     if(newInte > intensities[i]) {
       intensities[i] = newInte; // update
     }

@@ -26,6 +26,8 @@
 #include "backdrop.h"
 #include "line.h"
 
+struct line_desc;   /* line.h includes this file first */
+
 #if defined(HAVE_REMOTE_LCD) && !defined (ROCKBOX_HAS_LOGF)
 #define NB_SCREENS 2
 void screen_helper_remote_setfont(int font);

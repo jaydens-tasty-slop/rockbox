@@ -1,0 +1,303 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: REVERSI_NAME
+  desc: the game's name; as it is, or your language's usual name
+  user: core
+  <source>
+    *: "Reversi"
+  </source>
+  <dest>
+    *: "리버시"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_YOU
+  desc: who plays a side, beside its disc. Short
+  user: core
+  <source>
+    *: "You"
+  </source>
+  <dest>
+    *: "나"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_EASY_ROBOT
+  desc: who plays a side: a computer that plays badly
+  user: core
+  <source>
+    *: "Easy robot"
+  </source>
+  <dest>
+    *: "쉬운 로봇"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_ROBOT
+  desc: who plays a side: the computer. Short
+  user: core
+  <source>
+    *: "Robot"
+  </source>
+  <dest>
+    *: "로봇"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK
+  desc: title of the list who plays the black side
+  user: core
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "흑"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE
+  desc: title of the list who plays the white side
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "백"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_PASSES
+  desc: short message
+  user: core
+  <source>
+    *: "Black can't move and passes"
+  </source>
+  <dest>
+    *: "흑은 둘 곳이 없어 넘김"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_PASSES
+  desc: short message
+  user: core
+  <source>
+    *: "White can't move and passes"
+  </source>
+  <dest>
+    *: "백은 둘 곳이 없어 넘김"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_NOT_THERE
+  desc: short message: only squares with a dot are allowed
+  user: core
+  <source>
+    *: "Tap a square with a dot"
+  </source>
+  <dest>
+    *: "점이 있는 칸을 누르세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_DRAW
+  desc: the line under the board: nobody won. Short
+  user: core
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "무승부"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_WON
+  desc: the line under the board, beside a button. Short
+  user: core
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "흑 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_WON
+  desc: the line under the board, beside a button. Short
+  user: core
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "백 승리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_THINKS
+  desc: the line under the board: the computer has black
+  user: core
+  <source>
+    *: "Black is thinking"
+  </source>
+  <dest>
+    *: "흑이 생각 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_THINKS
+  desc: the line under the board: the computer has white
+  user: core
+  <source>
+    *: "White is thinking"
+  </source>
+  <dest>
+    *: "백이 생각 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_TAP
+  desc: the line under the board: black's turn
+  user: core
+  <source>
+    *: "Black: tap a dot"
+  </source>
+  <dest>
+    *: "흑 차례: 점을 누르세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_TAP
+  desc: the line under the board: white's turn
+  user: core
+  <source>
+    *: "White: tap a dot"
+  </source>
+  <dest>
+    *: "백 차례: 점을 누르세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_NEW_GAME
+  desc: button and menu entry
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "새 게임"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHO_BLACK
+  desc: menu entry: who plays the black side
+  user: core
+  <source>
+    *: "Who plays black"
+  </source>
+  <dest>
+    *: "흑을 두는 쪽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHO_WHITE
+  desc: menu entry: who plays the white side
+  user: core
+  <source>
+    *: "Who plays white"
+  </source>
+  <dest>
+    *: "백을 두는 쪽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_HELP
+  desc: the help
+  user: core
+  <source>
+    *: "Tap a square with a dot to place a disc. It turns all discs of the other colour that are in a line between it and another of yours.|Who can't turn any passes. The game ends when nobody can; the most discs win.|The menu sets who plays: you, two people in turn, or a robot."
+  </source>
+  <dest>
+    *: "점이 있는 칸을 눌러 돌을 놓습니다. 새 돌과 내 다른 돌 사이에 일직선으로 있는 상대 돌이 모두 뒤집힙니다.|뒤집을 수 없으면 차례를 넘깁니다. 둘 다 둘 수 없으면 끝나며, 돌이 많은 쪽이 이깁니다.|메뉴에서 누가 둘지 정합니다: 나, 두 사람이 번갈아, 또는 로봇."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_ABOUT
+  desc: credits
+  user: core
+  <source>
+    *: "By Alexander Levin, with the robots by Antoine Cellerier.|GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Alexander Levin 제작, 로봇은 Antoine Cellerier.|GNU General Public License, 버전 2 이상."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

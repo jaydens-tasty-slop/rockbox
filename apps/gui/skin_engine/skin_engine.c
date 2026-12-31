@@ -84,6 +84,10 @@ static struct gui_skin {
     struct skin_stats   stats;
     bool                failsafe_loaded;
     bool                needs_full_update;
+#ifdef SL6801_FAMILY
+    bool                loading;
+    bool                failed;     /* no skin, nor a default: see RETRY_TICKS */
+#endif
 } skins[SKINNABLE_SCREENS_COUNT][NB_SCREENS];
 
 int skin_get_num_skins(void)
@@ -101,6 +105,9 @@ static void gui_skin_reset(struct gui_skin *skin)
     struct wps_data *data;
     skin->failsafe_loaded = false;
     skin->needs_full_update = true;
+#ifdef SL6801_FAMILY
+    skin->failed = false;
+#endif
     skin->gui_wps.data = data = &skin->data;
 #ifdef HAVE_ALBUMART
     struct skin_albumart *aa_save;
@@ -160,7 +167,7 @@ void gui_sync_skin_init(void)
 static void skin_reset_buffers(int item, int screen)
 {
     skin_data_free_buflib_allocs(&skins[item][screen].data);
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
     if (skins[item][screen].data.playback_aa_slot >= 0)
         playback_release_aa_slot(skins[item][screen].data.playback_aa_slot);
 #endif
@@ -170,17 +177,29 @@ static void skin_reset_buffers(int item, int screen)
 #endif
 }
 
-#ifdef HAVE_SKIN_UNLOAD_FMS
+#ifdef HAVE_SKIN_UNLOAD
 /* Free one skin on every screen; skin_get_gwps() loads it again on use.
  * Fonts are reference counted by path: those another skin uses stay. */
-void skin_unload(enum skinnable_screens skin)
+static void skin_unload(enum skinnable_screens skin)
 {
     FOR_NB_SCREENS(i)
     {
+        if (!skins[skin][i].data.wps_loaded)
+            continue;
         skin_reset_buffers(skin, i);
         gui_skin_reset(&skins[skin][i]);
         skins[skin][i].gui_wps.display = &screens[i];
     }
+}
+
+void skin_unload_visited(void)
+{
+#if CONFIG_TUNER
+    skin_unload(FM_SCREEN);
+#endif
+#ifdef HAVE_RECORDING
+    skin_unload(RECORDING_SCREEN);
+#endif
 }
 #endif
 
@@ -355,6 +374,12 @@ static char* get_skin_filename(enum skinnable_screens skin, enum screen_type scr
     return buf;
 }
 
+#ifdef SL6801_FAMILY
+/* A skin that didn't load waits this long for the next try: a recording holds
+ * the memory for hours, and each redraw would read the file from the card */
+#define RETRY_TICKS (5*HZ)
+#endif
+
 struct gui_wps *skin_get_gwps(enum skinnable_screens skin, enum screen_type screen)
 {
     if (skin == CUSTOM_STATUSBAR && !skins_initialised)
@@ -362,24 +387,28 @@ struct gui_wps *skin_get_gwps(enum skinnable_screens skin, enum screen_type scre
 
     if (skins[skin][screen].data.wps_loaded == false)
     {
-#ifdef YP3_SL6801
+#ifdef SL6801_FAMILY
         /* A status bar that fails to load (low memory: the default too)
          * redraws on the way out (sb_process -> viewportmanager_theme_undo
          * -> sb_skin_update), which asks for it here again: each retry
          * nested in the last until the UI stack ran off into the thread
          * table. A load already in progress is left to finish. */
-        static bool loading[SKINNABLE_SCREENS_COUNT][NB_SCREENS];
-        if (loading[skin][screen])
-            return &skins[skin][screen].gui_wps;
-        loading[skin][screen] = true;
+        static long retry_tick;     /* one for all skins */
+        struct gui_skin *s = &skins[skin][screen];
+        if (s->loading || (s->failed && TIME_BEFORE(current_tick, retry_tick)))
+            return &s->gui_wps;
+        s->loading = true;
 #endif
         char buf[MAX_PATH];
         const char *filename = get_skin_filename(skin, screen, buf, sizeof buf);
         cpu_boost(true);
         skin_load(skin, screen, filename);
         cpu_boost(false);
-#ifdef YP3_SL6801
-        loading[skin][screen] = false;
+#ifdef SL6801_FAMILY
+        s->loading = false;
+        s->failed = !s->data.wps_loaded;
+        if (s->failed)
+            retry_tick = current_tick + RETRY_TICKS;
 #endif
     }
     return &skins[skin][screen].gui_wps;
@@ -391,6 +420,25 @@ bool skin_has_file(enum skinnable_screens skin, enum screen_type screen)
 
     return s->data.wps_loaded && !s->failsafe_loaded;
 }
+
+#ifdef HAVE_ALBUMART_CACHE
+bool skin_get_albumart_size(enum skinnable_screens skin,
+                            enum screen_type screen, struct dim *dim)
+{
+    struct wps_data *data = &skins[skin][screen].data;
+
+    if (!data->wps_loaded)
+        return false;
+    struct skin_albumart *aa =
+        SKINOFFSETTOPTR(get_skin_buffer(data), data->albumart);
+    if (!aa || aa->width <= 0 || aa->height <= 0 ||
+        aa->width > LCD_WIDTH || aa->height > LCD_HEIGHT)
+        return false;
+    dim->width = aa->width;
+    dim->height = aa->height;
+    return true;
+}
+#endif
 
 struct viewport *skin_get_info_vp(enum skinnable_screens skin,
                                   enum screen_type screen)

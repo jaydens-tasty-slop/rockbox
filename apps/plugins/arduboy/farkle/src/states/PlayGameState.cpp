@@ -751,7 +751,7 @@ uint16_t PlayGameState::calculateScore(boolean checkForFarkle) {
 				
 				// Remove items from collection if they have been added to score ..
 
-				for (int8_t iRemove = diceCount; iRemove >= 0; iRemove--) {
+				for (int8_t iRemove = diceCount - 1; iRemove >= 0; iRemove--) {
 				
 					if (dice[iRemove] == i) {
 					

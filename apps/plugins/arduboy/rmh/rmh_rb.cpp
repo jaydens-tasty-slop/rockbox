@@ -15,9 +15,10 @@ static const char *const help[] = {
     "Air-hockey with a mermaid: score against the computer opponent "
     "before it scores on you.", "",
     "Directions: move your mermaid.", "",
-    "Select: launch the ball (B); confirms in menus.", "",
-    "Select + Down: pause (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: launch the ball (B); confirms in menus.",
+            "B: launch the ball; confirms in menus."), "",
+    AB_HELP("Select + Down: pause (A).", "A: pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

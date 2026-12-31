@@ -15,9 +15,9 @@ static const char *const help[] = {
     "Classic snake for one to three players on one screen. Eat food to "
     "grow; do not hit walls or snakes.", "",
     "Directions: steer the snake (player 1).", "",
-    "Select: choose a title option or pause (B).", "",
-    "Select + Down: player 2 turn / pause (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: choose a title option or pause (B).", "B: choose a title option or pause."), "",
+    AB_HELP("Select + Down: player 2 turn / pause (A).", "A: player 2 turn / pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

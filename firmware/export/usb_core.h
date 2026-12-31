@@ -54,6 +54,10 @@ enum {
 struct usb_class_driver;
 
 void usb_core_init(void);
+#ifdef HAVE_USB_ONLY_START
+/* NAME in place of the product name, before usb_init() */
+void usb_core_set_product(const struct usb_string_descriptor *name);
+#endif
 void usb_core_exit(void);
 /* IRQ context, after both EP0 directions and their stale completions have
  * been cancelled. Does not release a request buffer still owned by a handler. */

@@ -74,6 +74,7 @@ my $viewericon;
 my $showicons;
 my $remoteviewericon;
 my $lineselecttextcolor;
+my $lcdpalette;
 my $filetylecolor;
 my $listviewport;
 my $remotelistviewport;
@@ -315,6 +316,7 @@ MOO
         # list separator actually depends on HAVE_TOUCSCREEN
         push @out, "list separator height: $sep\n"                    if($sep);
         push @out, "list separator color: $sepcolor\n"                if($sepcolor);
+        push @out, "lcd palette: $lcdpalette\n"                       if($lcdpalette);
     }
 
     push @out, "font: $font\n"                  if (defined($font));
@@ -357,6 +359,7 @@ $has_remote = 1 if ($remote_height && $remote_width && $remote_depth);
 # 1) setting: value (handled above)
 # 2) setting.128x96x2: value
 # 3) setting.128x96x2&touchscreen: value
+# 4) setting.128x96x2@model: value (that model's only, e.g. @yp3t28m)
 # The resolution pattern can be a perl-comatible regex
 sub check_res_feature {
     my ($line, $string, $remote) = @_;
@@ -377,6 +380,11 @@ sub check_res_feature {
         if ($substr =~ /&([a-z0-9_]+)/) {
             $feature = $1;
             $substr =~ s/&$feature//;
+        }
+
+        # a model constraint (@model): that target's own setting
+        if ($substr =~ s/\@([a-z0-9_]+)//) {
+            return "" if ($1 ne $modelname);
         }
 
         if ($size_str =~ /$substr$/) {
@@ -473,6 +481,7 @@ while(<WPS>) {
         undef $showicons;
         undef $remoteviewericon;
         undef $lineselecttextcolor;
+        undef $lcdpalette;
         undef $filetylecolor;
         undef $listviewport;
         undef $remotelistviewport;
@@ -543,6 +552,9 @@ while(<WPS>) {
             }
             elsif($_ = check_res_feature($l, "list separator color")) {
                 $sepcolor = $_;
+            }
+            elsif($_ = check_res_feature($l, "lcd palette")) {
+                $lcdpalette = $_;
             }
             elsif($_ = check_res_feature($l, "list separator height")) {
                 $sep = $_;
@@ -652,6 +664,8 @@ while(<WPS>) {
             $wrs = '';
         }
         $wrs = '' unless (defined($wrs));
+        # a size's (or model's) "-": none, the built-in screen
+        $wrs = '' if ($wrs eq '-');
 
         # now check for remote skin files (use main screen's extension)
         if ($has_remote) {

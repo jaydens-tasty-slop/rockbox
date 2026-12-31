@@ -36,6 +36,17 @@
 #define BUTTON_MAIN (BUTTON_POWER | BUTTON_BACK | BUTTON_PLAY | BUTTON_MENU | \
                      BUTTON_VOL_UP | BUTTON_VOL_DOWN)
 
+/* The on-screen pad's buttons (button.h). Keys and the grid use bits 0-14 and
+ * the modifiers 25-29, so A..VIEW take the ten free bits 15-24 and Home the
+ * last free one, 30; there are no spare bits left for the directions, which
+ * are the grid cells that pluginlib's touch table already reads as them. */
+#define BUTTON_PAD_SHIFT    15
+#define BUTTON_PAD_HOME     0x40000000
+#define BUTTON_PAD_UP       BUTTON_TOPMIDDLE
+#define BUTTON_PAD_DOWN     BUTTON_BOTTOMMIDDLE
+#define BUTTON_PAD_LEFT     BUTTON_MIDLEFT
+#define BUTTON_PAD_RIGHT    BUTTON_MIDRIGHT
+
 #define POWEROFF_BUTTON BUTTON_POWER
 #define POWEROFF_COUNT  30
 

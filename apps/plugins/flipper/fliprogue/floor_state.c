@@ -122,12 +122,13 @@ void fr_apply_saved_floor_state(FrGame* game, uint8_t floor_id) {
         }
     }
     for(uint8_t i = 0; i < floor->tile_delta_count; i++) {
-        uint16_t pos = floor->tile_delta_pos[i];
+        const FrTileDelta* delta = &floor->tile_deltas[i];
+        uint16_t pos = delta->pos;
         uint8_t x = (uint8_t)(pos % FR_MAP_W);
         uint8_t y = (uint8_t)(pos / FR_MAP_W);
         game->tiles[y][x] =
             (uint8_t)((game->tiles[y][x] & ~(FR_TILE_TERRAIN_MASK | FR_TILE_HIDDEN_DOOR)) |
-                      floor->tile_delta_tile[i]);
+                      delta->terrain | (delta->hidden_door ? FR_TILE_HIDDEN_DOOR : 0));
     }
     for(uint16_t pos = 0; pos < FR_FLOOR_EXPLORED_W * FR_FLOOR_EXPLORED_H; pos++) {
         if((floor->explored[pos / 8] & (uint8_t)(1u << (pos % 8))) != 0) {

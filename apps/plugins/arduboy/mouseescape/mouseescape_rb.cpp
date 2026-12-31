@@ -14,9 +14,9 @@ static const char *const help[] = {
     "You are a field mouse: collect food, dodge the snakes and get back "
     "home.", "",
     "Directions: move the mouse.", "",
-    "Select: start / pause (A).", "",
+    AB_HELP("Select: start / pause (A).", "A: start / pause."), "",
     "Ten pieces of food give an extra life.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

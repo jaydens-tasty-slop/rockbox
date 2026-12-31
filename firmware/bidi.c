@@ -23,12 +23,14 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
+#include "system.h"
 #include "file.h"
 #include "lcd.h"
 #include "rbunicode.h"
 #include "arabjoin.h"
 #include "scroll_engine.h"
 #include "bidi.h"
+#include "invisible_chars.h"
 
 /* #define _HEB_BUFFER_LENGTH (MAX_PATH + LCD_WIDTH/2 + 3 + 2 + 2) * 2 */
 #define _HEB_BLOCK_TYPE_ENG 1
@@ -156,6 +158,57 @@ static void arabjoin(ucschar_t *stringprt, int length)
         }
     }
 }
+
+#ifdef HAVE_RTL_REPAIRS
+/* As arabjoin(): the two letters are drawn as one piece */
+static bool arab_connects(const arab_t *letter, const arab_t *next)
+{
+    return letter && next && letter->initial && next->final;
+}
+
+/* The ligature that LAM and the letter after it become, if they do */
+static const arab_t * arab_ligature(const arab_t *lam, const arab_t *next)
+{
+    static const ucschar_t alephs[] = { 0xfe8d, 0xfe87, 0xfe83, 0xfe81 };
+    if (!lam || !next || lam->isolated != 0xfedd)
+        return NULL;
+    for (unsigned int i = 0; i < ARRAYLEN(alephs); i++)
+        if (next->isolated == alephs[i])
+            return &lamaleph[i];
+    return NULL;
+}
+
+ucschar_t arab_drawn_letter(ucschar_t before, ucschar_t letter, ucschar_t after)
+{
+    const arab_t *prev = arab_lookup(before);
+    const arab_t *cur = arab_lookup(letter);
+    const arab_t *next = arab_lookup(after);
+    if (!cur)
+        return letter;
+    if (arab_ligature(prev, cur))
+        return 0;
+    const arab_t *ligature = arab_ligature(cur, next);
+    if (ligature)
+        return arab_connects(prev, cur) ? ligature->final : ligature->isolated;
+    if (arab_connects(prev, cur))
+        return arab_connects(cur, next) ? cur->medial : cur->final;
+    return arab_connects(cur, next) ? cur->initial : cur->isolated;
+}
+#endif /* HAVE_RTL_REPAIRS */
+
+#ifdef HAVE_INVISIBLE_CHARS
+/* Takes them out of the text, which has their places in font_get_width() as
+ * well. Returns its new length. */
+static int NO_INLINE drop_invisible(ucschar_t *text, int length)
+{
+    int kept = 0;
+    for (int i = 0; i < length; i++)
+        if (!is_invisible_char(text[i]))
+            text[kept++] = text[i];
+    text[kept] = 0;
+    return kept;
+}
+#endif
 #endif /* !BOOTLOADER */
 
 ucschar_t *bidi_l2v(const unsigned char *str, int orientation)
@@ -190,6 +243,13 @@ ucschar_t *bidi_l2v(const unsigned char *str, int orientation)
 
     /* properly join any arabic chars */
     arabjoin(utf_buf, length);
+
+#ifdef HAVE_INVISIBLE_CHARS
+    /* Only now: some of them say which letters join. */
+    length = drop_invisible(utf_buf, length);
+    if (!length)
+        return utf_buf;
+#endif
 
     block_start=block_end=block_length=0;
 

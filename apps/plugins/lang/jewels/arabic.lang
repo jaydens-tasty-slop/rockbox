@@ -1,0 +1,304 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# LANGUAGE_IS_RTL
+# Arabic. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: JEWELS_LEVEL
+  desc: the level one plays, or reached. Short.
+  user: core
+  <source>
+    *: "Level %d"
+  </source>
+  <dest>
+    *: "المستوى %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_PUZZLE_NUMBER
+  desc: below the board: which puzzle, {1}, of how many, {2}. One line.
+  user: core
+  <source>
+    *: "Puzzle {1} of {2}"
+  </source>
+  <dest>
+    *: "اللغز {1} من {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_SCORE
+  desc: the points so far. Short.
+  user: core
+  <source>
+    *: "Score %d"
+  </source>
+  <dest>
+    *: "النقاط %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_NEW_RECORD
+  desc: after a game: the most points so far. One line in a card.
+  user: core
+  <source>
+    *: "A new high score!"
+  </source>
+  <dest>
+    *: "رقم قياسي جديد!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_GAME_OVER
+  desc: the game has ended. One line in a card.
+  user: core
+  <source>
+    *: "Game over"
+  </source>
+  <dest>
+    *: "انتهت اللعبة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "لعبة جديدة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_NO_MORE_MOVES
+  desc: why the game has ended. One line in a card.
+  user: core
+  <source>
+    *: "No more moves"
+  </source>
+  <dest>
+    *: "لا نقلات متبقية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_ALL_SOLVED
+  desc: why the game has ended: the last puzzle is done. One line in a card.
+  user: core
+  <source>
+    *: "All the puzzles are solved!"
+  </source>
+  <dest>
+    *: "حُلت كل الألغاز!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_HIGH_SCORES
+  desc: entry of the menu, and title of the list
+  user: core
+  <source>
+    *: "High scores"
+  </source>
+  <dest>
+    *: "أعلى النتائج"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_NO_SCORES
+  desc: instead of the list of high scores while it is empty. One line.
+  user: core
+  <source>
+    *: "No scores yet"
+  </source>
+  <dest>
+    *: "لا نتائج بعد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_PLAY_NORMAL
+  desc: below "No scores yet": what to do about it; puzzles have no points
+  user: core
+  <source>
+    *: "Play a normal game"
+  </source>
+  <dest>
+    *: "العب لعبة عادية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_MODE
+  desc: title of the choice between "Normal" and "Puzzle"
+  user: core
+  <source>
+    *: "Mode"
+  </source>
+  <dest>
+    *: "النمط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_NORMAL
+  desc: a mode: the usual game. Short.
+  user: core
+  <source>
+    *: "Normal"
+  </source>
+  <dest>
+    *: "عادي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_PUZZLE
+  desc: a mode: puzzles. Short.
+  user: core
+  <source>
+    *: "Puzzle"
+  </source>
+  <dest>
+    *: "ألغاز"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_MODE_NORMAL
+  desc: entry of the menu that opens that choice
+  user: core
+  <source>
+    *: "Mode: Normal"
+  </source>
+  <dest>
+    *: "النمط: عادي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_MODE_PUZZLE
+  desc: entry of the menu that opens that choice
+  user: core
+  <source>
+    *: "Mode: Puzzle"
+  </source>
+  <dest>
+    *: "النمط: ألغاز"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_RESUME_GAME
+  desc: entry of the menu: go on with the game that was kept
+  user: core
+  <source>
+    *: "Resume game"
+  </source>
+  <dest>
+    *: "متابعة اللعبة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_START_NEW_GAME
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Start new game"
+  </source>
+  <dest>
+    *: "بدء لعبة جديدة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_GIVE_UP
+  desc: question before a new game, or before leaving without saving
+  user: core
+  <source>
+    *: "Give up the current game?"
+  </source>
+  <dest>
+    *: "هل تترك اللعبة الحالية؟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters.
+  user: core
+  <source>
+    *: "Drag a jewel to its neighbour's place to swap them, or tap one and then the other. They have to make a line of three or more of a kind, which then goes.|The game ends when no swap is left.|In a puzzle, bring the plates together so that all their pipes meet. The mode counts for the next new game."
+  </source>
+  <dest>
+    *: "اسحب جوهرة إلى مكان جارتها لتبديلهما، أو انقر الأولى ثم الأخرى. يجب أن يتكون خط من ثلاث جواهر متشابهة أو أكثر، فيختفي.|تنتهي اللعبة عندما لا يبقى تبديل ممكن.|في الألغاز، اجمع الألواح بحيث تلتقي كل أنابيبها. يسري النمط من اللعبة الجديدة التالية."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JEWELS_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Jewels for Rockbox. Copyright 2005 Adam Boot.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Jewels لـ Rockbox. Copyright 2005 Adam Boot.|برنامج حر: رخصة GNU GPL، الإصدار 2 أو أحدث."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

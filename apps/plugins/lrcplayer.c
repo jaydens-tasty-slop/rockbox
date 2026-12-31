@@ -2132,6 +2132,10 @@ static int timetag_editor(void)
                     save_changes();
                     exit = true;
                     break;
+#ifdef HAVE_TOUCH_GESTURES
+                case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the
+                                         * swipe): as No, changes kept */
+#endif
                 case 1:
                     sort_lrcs();
                     exit = true;

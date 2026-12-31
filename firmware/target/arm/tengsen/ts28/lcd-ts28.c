@@ -54,3 +54,11 @@ const uint8_t lcd_panel_init[] =
  * transitions' frames (19.4 ms at most) still make every refresh. */
 const unsigned long lcd_panel_refresh_us = 20360;
 #endif
+
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+const uint8_t lcd_panel_normal[] =
+    { 0xfd, 2, 0x06, 0x08, 0xb1, 3, 0x5f, 0x1f, 0x01, 0xfd, 2, 0xfa, 0xfc, 0 };
+/* 59.9 Hz */
+const uint8_t lcd_panel_fast[] =
+    { 0xfd, 2, 0x06, 0x08, 0xb1, 3, 0x5f, 0x12, 0x00, 0xfd, 2, 0xfa, 0xfc, 0 };
+#endif

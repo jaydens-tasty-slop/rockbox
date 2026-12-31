@@ -1,0 +1,303 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Ukrainian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: REVERSI_NAME
+  desc: the game's name; as it is, or your language's usual name
+  user: core
+  <source>
+    *: "Reversi"
+  </source>
+  <dest>
+    *: "Реверсі"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_YOU
+  desc: who plays a side, beside its disc. Short
+  user: core
+  <source>
+    *: "You"
+  </source>
+  <dest>
+    *: "Ви"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_EASY_ROBOT
+  desc: who plays a side: a computer that plays badly
+  user: core
+  <source>
+    *: "Easy robot"
+  </source>
+  <dest>
+    *: "Простий робот"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_ROBOT
+  desc: who plays a side: the computer. Short
+  user: core
+  <source>
+    *: "Robot"
+  </source>
+  <dest>
+    *: "Робот"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK
+  desc: title of the list who plays the black side
+  user: core
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "Чорні"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE
+  desc: title of the list who plays the white side
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "Білі"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_PASSES
+  desc: short message
+  user: core
+  <source>
+    *: "Black can't move and passes"
+  </source>
+  <dest>
+    *: "Чорні не можуть ходити й пасують"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_PASSES
+  desc: short message
+  user: core
+  <source>
+    *: "White can't move and passes"
+  </source>
+  <dest>
+    *: "Білі не можуть ходити й пасують"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_NOT_THERE
+  desc: short message: only squares with a dot are allowed
+  user: core
+  <source>
+    *: "Tap a square with a dot"
+  </source>
+  <dest>
+    *: "Торкніться клітинки з крапкою"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_DRAW
+  desc: the line under the board: nobody won. Short
+  user: core
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "Нічия"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_WON
+  desc: the line under the board, beside a button. Short
+  user: core
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "Перемогли чорні"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_WON
+  desc: the line under the board, beside a button. Short
+  user: core
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "Перемогли білі"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_THINKS
+  desc: the line under the board: the computer has black
+  user: core
+  <source>
+    *: "Black is thinking"
+  </source>
+  <dest>
+    *: "Чорні думають"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_THINKS
+  desc: the line under the board: the computer has white
+  user: core
+  <source>
+    *: "White is thinking"
+  </source>
+  <dest>
+    *: "Білі думають"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_TAP
+  desc: the line under the board: black's turn
+  user: core
+  <source>
+    *: "Black: tap a dot"
+  </source>
+  <dest>
+    *: "Чорні: на крапку"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_TAP
+  desc: the line under the board: white's turn
+  user: core
+  <source>
+    *: "White: tap a dot"
+  </source>
+  <dest>
+    *: "Білі: на крапку"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_NEW_GAME
+  desc: button and menu entry
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Нова гра"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHO_BLACK
+  desc: menu entry: who plays the black side
+  user: core
+  <source>
+    *: "Who plays black"
+  </source>
+  <dest>
+    *: "Хто грає чорними"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHO_WHITE
+  desc: menu entry: who plays the white side
+  user: core
+  <source>
+    *: "Who plays white"
+  </source>
+  <dest>
+    *: "Хто грає білими"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_HELP
+  desc: the help
+  user: core
+  <source>
+    *: "Tap a square with a dot to place a disc. It turns all discs of the other colour that are in a line between it and another of yours.|Who can't turn any passes. The game ends when nobody can; the most discs win.|The menu sets who plays: you, two people in turn, or a robot."
+  </source>
+  <dest>
+    *: "Торкніться клітинки з крапкою, щоб поставити фішку. Вона перевертає всі фішки іншого кольору, що стоять в лінію між нею та вашою іншою.|Хто не може перевернути жодної, пасує. Гра закінчується, коли не може ніхто; виграє той, у кого більше фішок.|Меню задає, хто грає: ви, двоє по черзі чи робот."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_ABOUT
+  desc: credits
+  user: core
+  <source>
+    *: "By Alexander Levin, with the robots by Antoine Cellerier.|GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Автор: Alexander Levin, роботи: Antoine Cellerier.|GNU General Public License, версії 2 або новішої."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

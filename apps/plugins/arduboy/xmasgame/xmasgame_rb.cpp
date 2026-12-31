@@ -2,6 +2,7 @@
  * the piece), SELECT + DOWN = B (change piece), hold SELECT + DOWN for 1 s =
  * A + B (restart the level). */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 static const struct ab_rule keys[] = {
     {AB_P_SELECT | AB_P_DOWN | AB_P_LONG, AB_B_A | AB_B_B},
@@ -17,10 +18,11 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Pack Santa's presents: fit the pieces into the board.", "",
     "Directions: move the piece.", "",
-    "Select: place the piece.", "",
-    "Select + Down: change the piece.", "",
-    "Hold Select + Down for 1 s: restart the level.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: place the piece.", "A: place the piece."), "",
+    AB_HELP("Select + Down: change the piece.", "B: change the piece."), "",
+    AB_HELP(AB_KEYS_TEXT("Hold Select + Down for 1 s", "Center") ": restart the level.",
+            "A + B: restart the level."), "",
+    AB_HELP_MENU,
     NULL
 };
 
@@ -36,5 +38,6 @@ static const char *const credits[] = {
 extern "C" const struct ab_game ab_game = {
     "xmasgame", "Santa's Happy Little Packer", help, credits, keys,
     AB_P_SELECT | AB_P_UP, 500, 1000, 0, 0, NULL, 0,
-    "Sel=place  Sel+Down=change|Hold Sel+Down=restart"
+    AB_KEYS_TEXT("Sel=place  Sel+Down=change|Hold Sel+Down=restart",
+                 "Menu=place Back=change|Center=restart|Hold Center=menu")
 };

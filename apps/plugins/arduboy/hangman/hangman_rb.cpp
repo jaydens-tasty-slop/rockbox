@@ -15,9 +15,9 @@ static const char *const help[] = {
     "Guess the word one letter at a time before the hangman is "
     "complete.", "",
     "Directions: choose a letter.", "",
-    "Select: pick the letter (A) and confirm.", "",
-    "Select + Down: pause (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: pick the letter (A) and confirm.", "A: pick the letter and confirm."), "",
+    AB_HELP("Select + Down: pause (B).", "B: pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -6,11 +6,12 @@ static const char *const help[] = {
     "is scattered through space and time. Find the cells and put them back "
     "in the container next to the teleporter, in the right order "
     "(yellow, red, green, violet). Apples are a bonus.", "",
-    "Left and right walk, UP walks through a door. SELECT (A) jumps; press "
+    "Left and right walk, UP walks through a door. "
+    GB_HELP("SELECT (A)", "A") " jumps; press "
     "it again while jumping to cling on and climb, with left or right. "
-    "SELECT+DOWN (B) picks up or drops an object, or puts a cell into the "
+    GB_HELP("SELECT+DOWN (B)", "B") " picks up or drops an object, or puts a cell into the "
     "container.", "",
-    "Hold SELECT+UP for 0.5 s for this pause menu.",
+    GB_HELP_MENU,
     NULL
 };
 
@@ -18,8 +19,7 @@ static const char *const credits[] = {
     "gLiTcH", "",
     "Game by Pierre Jarriges.",
     "github.com/Codnpix/Glitch_META",
-    "License: MIT (c) 2019 Pierre Jarriges; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/glitch/.",
+    "License: MIT (c) 2019 Pierre Jarriges.",
     NULL
 };
 

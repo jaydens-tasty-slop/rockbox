@@ -22,7 +22,7 @@
 #include "lib/pluginlib_actions.h"
 #include "lib/pluginlib_exit.h"
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* Options and PS leave from any state */
 #define PAD_QUIT LAST_PLUGINLIB_ACTION
 static const struct button_mapping pad_ctx[] = {
@@ -172,7 +172,7 @@ enum plugin_status plugin_start(const void *parameter)
 
         draw(&ctx);
         button = get_button();
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         if (button == PAD_QUIT)
             return PLUGIN_OK;
 #endif

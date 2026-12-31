@@ -569,7 +569,7 @@ The bottom right displays the number of moves taken, the number of moves used by
             "Help", "Quit without saving", "Quit"}
         local item = rb.do_menu("Pixel Painter", options, nil, false)
 
-        if item == 0 then
+        if item <= 0 and item > -5 then --left by Back or Home too (GO_TO_ROOT .. GO_TO_PREVIOUS_MUSIC)
             redraw_game(game_state, highscores)
         elseif item == 1 then
             os.remove(SAVE_FILE)

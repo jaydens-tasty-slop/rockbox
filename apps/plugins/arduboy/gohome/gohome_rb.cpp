@@ -15,10 +15,11 @@ static const char *const help[] = {
     "Slide your three friends home (the white squares); they all move "
     "the same way.", "",
     "Directions: slide.", "",
-    "Select: undo (A); new game on the title.", "",
-    "Select + Down: restart the level (B); continue on the title.", "",
+    AB_HELP("Select: undo (A); new game on the title.", "A: undo; new game on the title."), "",
+    AB_HELP("Select + Down: restart the level (B); continue on the title.",
+            "B: restart the level; continue on the title."), "",
     "60 levels.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

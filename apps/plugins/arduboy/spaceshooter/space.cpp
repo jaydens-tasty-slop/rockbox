@@ -128,7 +128,8 @@ void DrawFrame()
               {
                 if(projs[p].X >= enemies[i].X && (projs[p].X <= (enemies[i].X + enemies[i].W)) && projs[p].Y >= enemies[i].Y && (projs[p].Y <= (enemies[i].Y + enemies[i].H)))
                 {
-                  projs[i].Active = false;
+                  // i counts the enemies, of which there are more
+                  if (i < maxProjs) projs[i].Active = false;
                   enemies[i].Active = false;
                   enemies[i].ExFrames = 40;
                   continue;
@@ -311,7 +312,7 @@ void loop() {
     arduboy.setCursor(20, 40);  
     arduboy.print("Score ");
   
-    char scoreBuff[5];
+    char scoreBuff[12];
     sprintf(scoreBuff, "%05d", score);
     
     arduboy.print(scoreBuff);

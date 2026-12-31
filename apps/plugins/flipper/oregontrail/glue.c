@@ -7,10 +7,13 @@ int32_t oregon_trail_app(void *p);
 static const char *const help[] = {
     "Travel the Oregon Trail: keep your party alive for 2000 miles.",
     "",
-    "Direction keys choose and act (on the trail: Right hunts, Down shows",
-    "the map, Left rests). Tap SELECT to confirm or travel a day; hold",
-    "SELECT to go back or open the exit prompt. Hold SELECT+UP for half a",
-    "second to open this menu (Quit is here).",
+    "Direction keys choose and act (on the trail: Right hunts, Down shows" FLIPPER_WRAP
+    "the map, Left rests). "
+    FLIPPER_HELP("Tap SELECT to confirm or travel a day; hold",
+                 "Press A to confirm or travel a day; press B") FLIPPER_WRAP
+    FLIPPER_HELP("SELECT to go back or open the exit prompt. Hold SELECT+UP for half a",
+                 "to go back or open the exit prompt.") FLIPPER_WRAP
+    FLIPPER_HELP("second to open this menu (Quit is here).", ""),
     NULL,
 };
 
@@ -18,7 +21,7 @@ static const char *const credits[] = {
     "Oregon Trail",
     "Copyright (c) 2026 jlaughter.",
     "github.com/xMasterX/all-the-plugins, non_catalog_apps/oregon_trail",
-    "License: MIT. Full text: rocks/games/oregontrail/LICENSE.txt on the card.",
+    "License: MIT.",
     NULL,
 };
 

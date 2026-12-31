@@ -62,6 +62,9 @@
 #include "viewport.h"
 #include "pathfuncs.h"
 #include "shortcuts.h"
+#ifdef HAVE_BT_SEND
+#include "bluetooth_transfer.h"
+#endif
 #include "misc.h"
 #ifdef HAVE_DISK_STORAGE
 #include "storage.h"
@@ -78,7 +81,7 @@ extern struct menu_item_ex file_menu; /* settings_menu.c  */
 
 /* redefine MAKE_MENU so the MENU_EXITAFTERTHISMENU flag can be added easily */
 #define MAKE_ONPLAYMENU( name, str, callback, icon, ... )               \
-    static const struct menu_item_ex *name##_[]  = {__VA_ARGS__};       \
+    static const struct menu_item_ex * FLASH_CONST name##_[] = {__VA_ARGS__}; \
     static const struct menu_callback_with_desc name##__ = {callback,str,icon};\
     static const struct menu_item_ex name =                             \
         {MT_MENU|MENU_HAS_DESC|MENU_EXITAFTERTHISMENU|                  \
@@ -922,6 +925,12 @@ static bool list_viewers(void)
     int ret = filetype_list_viewers(selected_file.path);
     if (ret == PLUGIN_USB_CONNECTED)
         onplay_result = ONPLAY_RELOAD_DIR;
+#ifdef HAVE_MODERN_PLUGINS /* apps that play or go Home are opened from here */
+    else if (ret == PLUGIN_GOTO_WPS)
+        onplay_result = ONPLAY_START_PLAY;
+    else if (ret == PLUGIN_GOTO_ROOT)
+        onplay_result = ONPLAY_MAINMENU;
+#endif
     return false;
 }
 
@@ -963,13 +972,8 @@ static bool prepare_database_sel(void *param)
 }
 #endif
 
-static bool onplay_load_plugin(void *param)
+static void set_plugin_result(int ret)
 {
-#ifdef HAVE_TAGCACHE
-    if (!prepare_database_sel(param))
-        return false;
-#endif
-    int ret = filetype_load_plugin((const char*)param, selected_file.path);
     if (ret == PLUGIN_USB_CONNECTED)
         onplay_result = ONPLAY_RELOAD_DIR;
     else if (ret == PLUGIN_GOTO_PLUGIN)
@@ -978,8 +982,72 @@ static bool onplay_load_plugin(void *param)
         onplay_result = ONPLAY_START_PLAY;
     else if (ret == PLUGIN_GOTO_ROOT)
         onplay_result = ONPLAY_MAINMENU;
+}
+
+static bool onplay_load_plugin(void *param)
+{
+#ifdef HAVE_TAGCACHE
+    if (!prepare_database_sel(param))
+        return false;
+#endif
+    set_plugin_result(filetype_load_plugin((const char*)param,
+                                           selected_file.path));
     return false;
 }
+
+#ifdef HAVE_MODERN_PLUGINS
+/* Back from an app that was opened for the song now playing leads to that song,
+ * also where the music had to stop for the app, but not to one that has ended
+ * meanwhile */
+static int back_to_song(int plugin_ret)
+{
+    if (plugin_ret == PLUGIN_OK && global_status.resume_index != -1)
+        return PLUGIN_GOTO_WPS;
+    return plugin_ret;
+}
+#endif
+
+#ifdef HAVE_COVERS_SHORTCUTS
+bool covers_is_usable(void)
+{
+    return tagcache_is_usable() && file_exists(COVERS_PLUGIN);
+}
+
+bool covers_may_open(void)
+{
+#ifdef HAVE_SHARED_CODEC_PLUGIN_BUFFER
+    if (audio_status() == AUDIO_STATUS_PLAY)    /* not paused */
+        return yesno_pop(ID2P(LANG_COVERS_STOPS_MUSIC));
+#endif
+    return true;
+}
+
+static bool show_in_covers(void)
+{
+    if (!prepare_database_sel(NULL) || !covers_may_open())
+        return false;
+    int ret = plugin_load(COVERS_PLUGIN, selected_file.path);
+    set_plugin_result(selected_file.context == CONTEXT_WPS ? back_to_song(ret)
+                                                           : ret);
+    return false;
+}
+
+/* A song or an album that Covers may know is selected */
+static bool can_show_in_covers(void)
+{
+    if (!covers_is_usable())
+        return false;
+    if (selected_file.context == CONTEXT_ID3DB)
+        return tagtree_is_at_album(tree_get_context());
+    if (selected_file.context == CONTEXT_WPS)
+    {
+        const struct mp3entry *id3 = audio_current_track();
+        return id3 && id3->album && id3->album[0];
+    }
+    return selected_file.path &&
+           (selected_file.attr & FILE_ATTR_MASK) == FILE_ATTR_AUDIO;
+}
+#endif
 
 static char *onplay_get_plugin_name(bool reload)
 {
@@ -1032,10 +1100,22 @@ MENUITEM_FUNCTION_W_PARAM(properties_item, 0, ID2P(LANG_PROPERTIES),
 MENUITEM_FUNCTION_W_PARAM(track_info_item, 0, ID2P(LANG_MENU_SHOW_ID3_INFO),
                   onplay_load_plugin, (void *)"properties",
                   clipboard_callback, Icon_NOICON);
-#ifdef HAVE_PICTUREFLOW_INTEGRATION
+#ifdef HAVE_COVERS_SHORTCUTS
+MENUITEM_FUNCTION(show_in_covers_item, 0, ID2P(LANG_SHOW_IN_COVERS),
+                  show_in_covers, clipboard_callback, Icon_NOICON);
+#elif defined(HAVE_PICTUREFLOW_INTEGRATION)
 MENUITEM_FUNCTION_W_PARAM(pictureflow_item, 0, ID2P(LANG_ONPLAY_PICTUREFLOW),
                   onplay_load_plugin, (void *)"pictureflow",
                   clipboard_callback, Icon_NOICON);
+#endif
+#ifdef HAVE_BT_SEND
+static int bluetooth_send_selected(void)
+{
+    bluetooth_send(selected_file.path);
+    return 0;
+}
+MENUITEM_FUNCTION(bluetooth_send_item, 0, ID2P(LANG_BLUETOOTH_SEND),
+                  bluetooth_send_selected, clipboard_callback, Icon_NOICON);
 #endif
 static bool onplay_add_to_shortcuts(void)
 {
@@ -1147,6 +1227,10 @@ static int clipboard_callback(int action,
     switch (action)
     {
         case ACTION_REQUEST_MENUITEM:
+#ifdef HAVE_COVERS_SHORTCUTS
+            if (this_item == &show_in_covers_item)
+                return can_show_in_covers() ? action : ACTION_EXIT_MENUITEM;
+#endif
 #ifdef HAVE_MULTIVOLUME
             /* no rename+delete for volumes */
             if ((selected_file.attr & ATTR_VOLUME) &&
@@ -1156,11 +1240,24 @@ static int clipboard_callback(int action,
                  this_item == &list_viewers_item))
                 return ACTION_EXIT_MENUITEM;
 #endif
+#ifdef HAVE_PLUGIN_INFO
+            /* a plugin that is listed here but is in another folder */
+            if ((this_item == &rename_file_item ||
+                 this_item == &clipboard_cut_item) && selected_file.path &&
+                *tree_get_context()->dirfilter == SHOW_PLUGINS &&
+                !strstr(selected_file.path, tree_get_context()->currdir))
+                return ACTION_EXIT_MENUITEM;
+#endif
 #ifdef HAVE_TAGCACHE
             if (selected_file.context == CONTEXT_ID3DB)
             {
+#ifdef HAVE_PLUGIN_REPAIRS
+                if (this_item == &track_info_item &&
+                    !tagtree_has_songs(tree_get_context()))
+                    return ACTION_EXIT_MENUITEM;
+#endif
                 if (this_item == &track_info_item ||
-#ifdef HAVE_PICTUREFLOW_INTEGRATION
+#if defined(HAVE_PICTUREFLOW_INTEGRATION) && !defined(HAVE_COVERS_SHORTCUTS)
                     this_item == &pictureflow_item ||
 #endif
                     this_item == &reveal_item)
@@ -1188,6 +1285,9 @@ static int clipboard_callback(int action,
                         return action;
                 }
                 else if (this_item == &rename_file_item ||
+#ifdef HAVE_BT_SEND
+                    this_item == &bluetooth_send_item ||
+#endif
                     (this_item == &track_info_item &&
                         (selected_file.attr & FILE_ATTR_MASK) == FILE_ATTR_AUDIO) ||
                     (this_item == &properties_item &&
@@ -1256,6 +1356,9 @@ MAKE_ONPLAYMENU( wps_onplay_menu, ID2P(LANG_ONPLAY_MENU_TITLE),
 #endif
            &bookmark_menu,
            &view_cue_item,
+#ifdef HAVE_COVERS_SHORTCUTS
+           &show_in_covers_item,
+#endif
 #ifndef HAVE_HOTKEY
            &context_item_0,
 #endif
@@ -1293,8 +1396,13 @@ MAKE_ONPLAYMENU( tree_onplay_menu, ID2P(LANG_ONPLAY_MENU_TITLE),
            &rename_file_item, &clipboard_cut_item, &clipboard_copy_item,
            &clipboard_paste_item, &delete_file_item, &delete_dir_item,
            &list_viewers_item, &create_dir_item, &properties_item, &track_info_item,
+#ifdef HAVE_BT_SEND
+           &bluetooth_send_item,
+#endif
            &reveal_item,
-#ifdef HAVE_PICTUREFLOW_INTEGRATION
+#ifdef HAVE_COVERS_SHORTCUTS
+           &show_in_covers_item,
+#elif defined(HAVE_PICTUREFLOW_INTEGRATION)
            &pictureflow_item,
 #endif
 #if LCD_DEPTH > 1
@@ -1396,16 +1504,39 @@ static int hotkey_tree_run_plugin(void *param)
     return ONPLAY_RELOAD_DIR;
 }
 
-static int hotkey_wps_run_plugin(void)
+#ifdef HAVE_MODERN_PLUGINS
+/* Where an app that was opened from Now Playing wants to go */
+static int wps_plugin_result(int plugin_ret)
 {
-    if (get_current_activity() == ACTIVITY_CONTEXTMENU)
-        open_plugin_run(ID2P(LANG_ONPLAY_MENU_TITLE));
-#ifdef HAVE_HOTKEY
-    else
-        open_plugin_run(ID2P(LANG_HOTKEY_WPS));
-#endif
+    if (plugin_ret == PLUGIN_GOTO_WPS)
+        return ONPLAY_START_PLAY;
+    if (plugin_ret == PLUGIN_GOTO_ROOT)
+        return ONPLAY_MAINMENU;
     return ONPLAY_OK;
 }
+#else
+#define wps_plugin_result(plugin_ret) ((void)(plugin_ret), ONPLAY_OK)
+#endif
+
+static int hotkey_wps_run_plugin(void)
+{
+    int ret = PLUGIN_OK;
+    if (get_current_activity() == ACTIVITY_CONTEXTMENU)
+        ret = open_plugin_run(ID2P(LANG_ONPLAY_MENU_TITLE));
+#ifdef HAVE_HOTKEY
+    else
+        ret = open_plugin_run(ID2P(LANG_HOTKEY_WPS));
+#endif
+    return wps_plugin_result(ret);
+}
+
+#ifdef HAVE_MODERN_PLUGINS
+static int hotkey_lyrics(void)
+{
+    return wps_plugin_result(back_to_song(
+                filetype_load_plugin("lrcplayer", selected_file.path)));
+}
+#endif
 
 static int hotkey_execute_menu(void)
 {
@@ -1509,6 +1640,14 @@ static const struct hotkey_assignment hotkey_items[] = {
       .return_code = ONPLAY_FUNC_RETURN,
       .flags = HOTKEY_FLAG_WPS | HOTKEY_FLAG_TREE,
       .icon = Icon_Submenu},
+#ifdef HAVE_MODERN_PLUGINS
+   { .action = HOTKEY_LYRICS,
+      .lang_id = LANG_LYRICS,
+      .func = HOTKEY_FUNC(hotkey_lyrics, NULL),
+      .return_code = ONPLAY_FUNC_RETURN,
+      .flags = HOTKEY_FLAG_WPS | HOTKEY_FLAG_NOSBS,
+      .icon = Icon_Plugin},
+#endif
 #ifdef HAVE_ALBUMART
     { .action = HOTKEY_ALBUMART,
       .lang_id = LANG_VIEW_ALBUMART,

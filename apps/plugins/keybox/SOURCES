@@ -1,0 +1,16 @@
+keybox.c
+
+/* what it knows: lib/tests/vault_test.c checks these on a PC */
+crypt.c
+vault.c
+
+/* what several screens draw */
+field.c
+keyboard.c
+
+/* a file for each screen */
+screen_start.c
+screen_password.c
+screen_list.c
+screen_entry.c
+screen_edit.c

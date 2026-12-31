@@ -30,6 +30,7 @@
 #include "lib/mylcd.h" /* MYLCD_CFG_GREYLIB or MYLCD_CFG_PGFX */
 #endif
 #include "lib/xlcd.h"
+#include "lib/swipe_leave.h"
 
 /* Loops that the values are displayed */
 #define DISP_TIME 30
@@ -909,7 +910,7 @@ enum plugin_status plugin_start(const void* parameter)
                 redraw = true;
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
 #endif
             case CUBE_NEXT:
@@ -918,7 +919,7 @@ enum plugin_status plugin_start(const void* parameter)
                 t_disp = DISP_TIME;
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L1:
 #endif
             case CUBE_PREV:
@@ -927,12 +928,12 @@ enum plugin_status plugin_start(const void* parameter)
                 t_disp = DISP_TIME;
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_Y:
 #endif
             case CUBE_MODE:
 #ifdef CUBE_MODE_PRE
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 if (lastbutton != CUBE_MODE_PRE && button != BUTTON_PAD_Y)
 #else
                 if (lastbutton != CUBE_MODE_PRE)
@@ -948,12 +949,12 @@ enum plugin_status plugin_start(const void* parameter)
                 redraw = true;
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case CUBE_PAUSE:
 #ifdef CUBE_PAUSE_PRE
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 if (lastbutton != CUBE_PAUSE_PRE && button != BUTTON_PAD_A)
 #else
                 if (lastbutton != CUBE_PAUSE_PRE)
@@ -963,12 +964,12 @@ enum plugin_status plugin_start(const void* parameter)
                 paused = !paused;
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_X:
 #endif
             case CUBE_HIGHSPEED:
 #ifdef CUBE_HIGHSPEED_PRE
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 if (lastbutton != CUBE_HIGHSPEED_PRE && button != BUTTON_PAD_X)
 #else
                 if (lastbutton != CUBE_HIGHSPEED_PRE)
@@ -982,13 +983,13 @@ enum plugin_status plugin_start(const void* parameter)
 #ifdef CUBE_RC_QUIT
             case CUBE_RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
 #endif
             case CUBE_QUIT:
 #ifdef CUBE_QUIT_PRE
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 if (lastbutton != CUBE_QUIT_PRE && button != BUTTON_PAD_MENU
                     && button != BUTTON_PAD_HOME)
 #else

@@ -17,7 +17,8 @@ bool TrackImporter::ReadFromFileAndValidateTrack(
     mygame.display.setColor(2,1);
 
     // Read the track ascii file from SD
-    char myTrack1[mapTotalSizeinFile*2] = {0};
+    static char myTrack1[mapTotalSizeinFile*2]; // not on the small stack
+    memset(myTrack1, 0, sizeof(myTrack1));
     //uint8_t blockMapRAM2[mapWidth*mapHeight];
     char filePathAndName[128] = {0};
     strcpy(filePathAndName, trackPath);
@@ -52,9 +53,6 @@ bool TrackImporter::ReadFromROMAndValidateTrack(
     mygame.display.setColor(1,1);
     mygame.display.fillRect(0, 0, screenW, screenH);
     mygame.display.setColor(2,1);
-
-    // Read the track ascii file from SD
-    char myTrack1[mapTotalSizeinFile*2] = {0};
 
     // Read and validate the track.
     return ReadAndValidateTrack( (char*)track_txt, strlen(track_txt), "rom", "rom", /*OUT*/myTrack2, /*OUT*/trackName, /*OUT*/authorName );
@@ -230,7 +228,8 @@ bool TrackImporter::ReadAndValidateTrack( char* myTrack1, uint16_t len, char* tr
 bool TrackImporter::ReadTrackObjectsFromFile( char* trackPath, char* trackDirName )
 {
     const int32_t blockSize = 1024;
-    char buffer[blockSize+1] = {0};
+    static char buffer[blockSize+1]; // not on the small stack
+    memset(buffer, 0, sizeof(buffer));
     char filePathAndName[128] = {0};
     strcpy(filePathAndName, trackPath);
     #ifndef POK_SIM

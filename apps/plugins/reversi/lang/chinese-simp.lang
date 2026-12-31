@@ -1,0 +1,303 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Chinese (simplified). Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: REVERSI_NAME
+  desc: the game's name; as it is, or your language's usual name
+  user: core
+  <source>
+    *: "Reversi"
+  </source>
+  <dest>
+    *: "黑白棋"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_YOU
+  desc: who plays a side, beside its disc. Short
+  user: core
+  <source>
+    *: "You"
+  </source>
+  <dest>
+    *: "你"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_EASY_ROBOT
+  desc: who plays a side: a computer that plays badly
+  user: core
+  <source>
+    *: "Easy robot"
+  </source>
+  <dest>
+    *: "简单机器人"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_ROBOT
+  desc: who plays a side: the computer. Short
+  user: core
+  <source>
+    *: "Robot"
+  </source>
+  <dest>
+    *: "机器人"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK
+  desc: title of the list who plays the black side
+  user: core
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "黑方"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE
+  desc: title of the list who plays the white side
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "白方"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_PASSES
+  desc: short message
+  user: core
+  <source>
+    *: "Black can't move and passes"
+  </source>
+  <dest>
+    *: "黑方无处可下，跳过"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_PASSES
+  desc: short message
+  user: core
+  <source>
+    *: "White can't move and passes"
+  </source>
+  <dest>
+    *: "白方无处可下，跳过"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_NOT_THERE
+  desc: short message: only squares with a dot are allowed
+  user: core
+  <source>
+    *: "Tap a square with a dot"
+  </source>
+  <dest>
+    *: "请点按有圆点的格子"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_DRAW
+  desc: the line under the board: nobody won. Short
+  user: core
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "平局"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_WON
+  desc: the line under the board, beside a button. Short
+  user: core
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "黑方胜"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_WON
+  desc: the line under the board, beside a button. Short
+  user: core
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "白方胜"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_THINKS
+  desc: the line under the board: the computer has black
+  user: core
+  <source>
+    *: "Black is thinking"
+  </source>
+  <dest>
+    *: "黑方思考中"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_THINKS
+  desc: the line under the board: the computer has white
+  user: core
+  <source>
+    *: "White is thinking"
+  </source>
+  <dest>
+    *: "白方思考中"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_TAP
+  desc: the line under the board: black's turn
+  user: core
+  <source>
+    *: "Black: tap a dot"
+  </source>
+  <dest>
+    *: "黑方：请点圆点"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_TAP
+  desc: the line under the board: white's turn
+  user: core
+  <source>
+    *: "White: tap a dot"
+  </source>
+  <dest>
+    *: "白方：请点圆点"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_NEW_GAME
+  desc: button and menu entry
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "新游戏"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHO_BLACK
+  desc: menu entry: who plays the black side
+  user: core
+  <source>
+    *: "Who plays black"
+  </source>
+  <dest>
+    *: "谁执黑"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHO_WHITE
+  desc: menu entry: who plays the white side
+  user: core
+  <source>
+    *: "Who plays white"
+  </source>
+  <dest>
+    *: "谁执白"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_HELP
+  desc: the help
+  user: core
+  <source>
+    *: "Tap a square with a dot to place a disc. It turns all discs of the other colour that are in a line between it and another of yours.|Who can't turn any passes. The game ends when nobody can; the most discs win.|The menu sets who plays: you, two people in turn, or a robot."
+  </source>
+  <dest>
+    *: "点按有圆点的格子放下棋子。它与你的另一枚棋子连成一线时，夹在中间的对方棋子全部翻转。|无子可翻的一方跳过。双方都无子可翻时游戏结束，棋子多的一方获胜。|菜单可设置由谁来下：你、两人轮流或机器人。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_ABOUT
+  desc: credits
+  user: core
+  <source>
+    *: "By Alexander Levin, with the robots by Antoine Cellerier.|GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "作者 Alexander Levin，机器人由 Antoine Cellerier 编写。|GNU 通用公共许可证第 2 版或更高版本。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

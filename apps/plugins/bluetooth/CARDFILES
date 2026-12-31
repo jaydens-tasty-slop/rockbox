@@ -1,0 +1,2 @@
+# <source> <destination under .rockbox/rocks> [plugin] (tools/yp3/rocks.sh)
+build/chess/chess.book bluetooth/chess.book bluetooth/chessbox

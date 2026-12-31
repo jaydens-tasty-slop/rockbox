@@ -24,6 +24,6 @@ $(ROCKTRACKBUILDDIR)/engine.o: ROCKTRACKFLAGS = $(filter-out -O%,$(PLUGINFLAGS))
 
 $(ROCKTRACKBUILDDIR)/rocktrack.rock: $(ROCKTRACK_OBJ)
 
-$(ROCKTRACKBUILDDIR)/%.o: $(ROCKTRACKSRCDIR)/%.c $(ROCKTRACKSRCDIR)/rt.h $(ROCKTRACKSRCDIR)/rocktrack.make
+$(ROCKTRACKBUILDDIR)/%.o: $(ROCKTRACKSRCDIR)/%.c $(ROCKTRACKSRCDIR)/rt.h $(ROCKTRACKSRCDIR)/touch.h $(ROCKTRACKSRCDIR)/rocktrack.make
 	$(SILENT)mkdir -p $(dir $@)
 	$(call PRINTS,CC $(subst $(ROOTDIR)/,,$<))$(CC) -I$(dir $<) $(ROCKTRACKFLAGS) -c $< -o $@

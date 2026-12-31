@@ -67,6 +67,9 @@ struct menu_func {
 #define MENU_FUNC_USEPARAM 0x80
 #define MENU_FUNC_CHECK_RETVAL 0x100
 
+/* a line between this item and the one above it (HAVE_PLUGIN_INFO) */
+#define MENU_ITEM_DIVIDER 0x200
+
 #define MENU_COUNT_MASK 0xFFF
 #define MENU_COUNT_SHIFT 12
 #define MENU_ITEM_COUNT(c) ((c&MENU_COUNT_MASK)<<MENU_COUNT_SHIFT)
@@ -242,7 +245,7 @@ int do_menu(const struct menu_item_ex *menu, int *start_selected,
     to any of the above macro'd variables. 
     (It can also have other menus in the list.) */
 #define MAKE_MENU( name, str, callback, icon, ... )                            \
-    static const struct menu_item_ex *name##_[]  = {__VA_ARGS__};              \
+    static const struct menu_item_ex * FLASH_CONST name##_[] = {__VA_ARGS__};  \
     static const struct menu_callback_with_desc name##__ = {callback,str,icon};\
     const struct menu_item_ex name =                                           \
         {MT_MENU|MENU_HAS_DESC|                                                \

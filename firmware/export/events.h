@@ -106,6 +106,12 @@ enum {
     /* USB_EXTRACTED
        data = NULL */
     SYS_EVENT_USB_EXTRACTED,
+#ifdef HAVE_POWEROFF_EVENT
+    /* POWEROFF: the power goes off or the player restarts, nothing stops it
+       any more. Audio has stopped, the card can still be written.
+       data = NULL */
+    SYS_EVENT_POWEROFF,
+#endif
 };
 
 #endif

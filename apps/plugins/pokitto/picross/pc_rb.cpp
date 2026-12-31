@@ -7,7 +7,11 @@
  * menu gesture). Two quick taps (patched in PlayGameState_Update.cpp) open
  * the game's own menu (C). */
 static const struct pk_rule rules[] = {
+#ifdef HAVE_GAME_KEYS   /* A and B have keys of their own */
+    {PK_P_SELECT, PK_B_C},
+#else
     {PK_P_SELECT, PK_B_A},
+#endif
     {PK_P_UP,     PK_B_UP},
     {PK_P_DOWN,   PK_B_DOWN},
     {PK_P_LEFT,   PK_B_LEFT},
@@ -23,13 +27,14 @@ static const char *const help[] = {
     "matching its clues. Marked cells (crosses) are cells you know are "
     "empty.", "",
     "Directions: move the cursor.", "",
-    "Select (tap): fill or clear the cell.", "",
-    "Select (hold): mark or unmark the cell; also goes back in menus.", "",
-    "Select held with Left, Right or Down: drag to paint the cells you "
-    "pass over (start at the top or left end of a line; dragging up is "
-    "not possible).", "",
-    "Select twice quickly: the game's menu (hint, leave).", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HOLD_HELP("Select (tap)", "A") ": fill or clear the cell.", "",
+    PK_HOLD_HELP("Select (hold)", "B") ": mark or unmark the cell; also goes back in menus.", "",
+    PK_HOLD_HELP("Select held with Left, Right or Down: drag to paint the cells you "
+            "pass over (start at the top or left end of a line; dragging up is "
+            "not possible).",
+            "A or B held with a direction: paint the cells you pass over."), "",
+    PK_HOLD_HELP("Select twice quickly", "Select") ": the game's menu (hint, leave).", "",
+    PK_HELP_MENU,
     NULL
 };
 
@@ -46,5 +51,6 @@ static const char *const credits[] = {
 extern "C" const struct pk_game pk_game = {
     "pokitto_picross", "PiCross", help, credits, current_keys,
     PK_P_SELECT | PK_P_UP, 500, 1,
-    "Sel=fill  Hold Sel=mark|Sel+Dir=drag  2xSel=menu|Hold Sel+Up=menu"
+    PK_HOLD_HELP("Sel=fill  Hold Sel=mark|Sel+Dir=drag  2xSel=menu",
+                 "Menu=fill  Back=mark|Center=game menu") "|Hold Sel+Up=menu"
 };

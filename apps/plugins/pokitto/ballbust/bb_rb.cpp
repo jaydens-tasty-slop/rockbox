@@ -18,9 +18,9 @@ static const struct pk_keys *current_keys() { return &keys; }
 static const char *const help[] = {
     "Kick the ball into the enemies and stay alive.", "",
     "Left/Right: run.", "",
-    "Select: jump (hold to jump higher), kick the ball.", "",
-    "Select+Down: start the game, pause it, play again after game over.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP("Select", "A") ": jump (hold to jump higher), kick the ball.", "",
+    PK_HELP("Select+Down", "B") ": start the game, pause it, play again after game over.", "",
+    PK_HELP_MENU,
     NULL
 };
 

@@ -54,6 +54,11 @@ extern void gui_scrollbar_draw(struct screen * screen, int x, int y,
                                int width, int height, int items,
                                int min_shown, int max_shown,
                                unsigned flags);
+#ifdef HAVE_LCD_VSCROLL
+extern void gui_scrollbar_knob(int height, int items, int min_shown,
+                               int max_shown, unsigned flags, int *start,
+                               int *size);
+#endif
 extern void gui_bitmap_scrollbar_draw(struct screen * screen, struct bitmap *bm,
                             int x, int y,
                             int width, int height, int items,

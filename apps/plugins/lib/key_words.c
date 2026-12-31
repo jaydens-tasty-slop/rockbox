@@ -19,6 +19,7 @@
  ****************************************************************************/
 #include "key_words.h"
 
+#ifndef HAVE_GAME_KEYS          /* else game_keys.c has them all */
 /* the chord's spellings in plugin text, longest first */
 static const char *const chord_words[] = {
     "Select + Up", "Select+Up", "Sel+Up", "Up + Center", "Up+Select",
@@ -59,6 +60,7 @@ const char *menu_key_words(const char *text, char *buf, size_t size)
     buf[pos] = '\0';
     return changed ? buf : text;
 }
+#endif
 
 void menu_key_words_list(char **words, size_t count, char *buf, size_t size)
 {

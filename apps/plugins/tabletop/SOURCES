@@ -1,0 +1,32 @@
+/* what both apps share */
+safe_file.c
+
+/* Dice */
+dice.c
+dice_draw.c
+dice_polygon.c
+dice_random.c
+dice_screen_coin.c
+dice_screen_lists.c
+dice_screen_number.c
+dice_screen_roll.c
+dice_screen_set.c
+dice_set.c
+dice_solid.c
+dice_solid_data.c
+dice_state.c
+dice_tray.c
+
+/* Scoreboard */
+score.c
+score_checkout.c
+score_darts.c
+score_game.c
+score_screen_darts.c
+score_screen_game.c
+score_screen_home.c
+score_screen_names.c
+score_screen_number.c
+score_screen_setup.c
+score_screen_table.c
+score_state.c

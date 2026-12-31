@@ -14,10 +14,11 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Helena fights wave after wave of monsters; pick up helmets for new "
     "powers.", "",
-    "Select: jump (B); confirms in menus.", "",
-    "Select + Down: attack (A). With the thief helmet, attack twice.", "",
+    AB_HELP("Select: jump (B); confirms in menus.", "B: jump; confirms in menus."), "",
+    AB_HELP("Select + Down: attack (A). ", "A: attack. ")
+    "With the thief helmet, attack twice.", "",
     "Up or Right: pause the game. Left: back to the title screen.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -1,13 +1,16 @@
-/* Rockbox display, five-button input and scheduling. CC0-1.0. */
+/* Rockbox display, input (five keys or the on-screen pad) and scheduling. CC0-1.0. */
 #include "port.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
 #include "lib/pluginlib_actions.h"
-#if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
-#include "lib/key_words.h"
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/pad_game.h"
+#include "lib/pad_keys.h"
 #endif
 
+static bool usb;
+#ifndef HAVE_ONSCREEN_PAD
 /* Use the shared Rockbox maps for physical keys, wheel and touchscreen.
  * Read raw releases too: PLA intentionally omits many direction releases. */
 #if defined(YP3_PAD) && CONFIG_KEYPAD == YP3_PAD
@@ -45,14 +48,16 @@ static const struct button_mapping *const maps[]={MAIN_CONTEXT,
     pla_remote_ctx,
 #endif
 };
-static bool usb, firing, center_armed, center_used;
+static bool firing, center_armed, center_used;
 static unsigned long center_since, tap_at;
 static unsigned center_mask, held[4], suppressed;
-static unsigned pulses, tap_direction;
-static uint8_t pulse_frames[16];
-#ifdef HAVE_BLUETOOTH_HID
+static unsigned tap_direction;
+#ifdef HAVE_PAD_BUTTONS
 static unsigned pad_prev; /* game controller buttons already down */
 #endif
+#endif /* !HAVE_ONSCREEN_PAD */
+static unsigned pulses;
+static uint8_t pulse_frames[16];
 #ifdef HAVE_LCD_COLOR
 static fb_data native_palette[256];
 #else
@@ -87,7 +92,7 @@ static void present(void)
     static const uint8_t bayer[4][4]={{0,8,2,10},{12,4,14,6},{3,11,1,9},{15,7,13,5}};
 #endif
     int ox=(LCD_WIDTH-ANARCH_W*ANARCH_SCALE)/2;
-    int oy=(LCD_HEIGHT-ANARCH_H*ANARCH_SCALE)/2;
+    int oy=(ANARCH_ROWS-ANARCH_H*ANARCH_SCALE)/2;
     for(int y=0;y<ANARCH_H;++y) {
         for(int x=0;x<ANARCH_W;++x) {
             unsigned c=anarch_pixels[y][x];
@@ -113,6 +118,65 @@ static void present(void)
     }
     rb->lcd_update();
 }
+static void pulse(unsigned key)
+{ pulses|=1u<<key;pulse_frames[key]=1; }
+
+#ifdef HAVE_ONSCREEN_PAD
+/* The pad has two buttons for the game and two for the rest, a finger for each
+ * thumb: A fires, Select takes the next weapon, and B does what the original's
+ * second button does while it is held (left and right strafe; with Shear on, up
+ * and down look), and jumps when it is only tapped. */
+enum { JUMP_TAP=HZ*3/10 };
+static bool leave;
+static unsigned latched, previous; /* pressed since the last frame; down in it */
+static unsigned long b_since;
+static bool b_strafed;
+
+static void clear_input(void)
+{
+    rb->memset(pulse_frames,0,sizeof(pulse_frames));
+    pulses=latched=0;anarch_keys=0;b_strafed=true;
+    previous=rb->button_status(); /* not a press of the game's */
+}
+static void input_event(int raw)
+{
+    if(raw==BUTTON_NONE)return;
+    if(rb->default_event_handler(raw)==SYS_USB_CONNECTED)usb=true;
+    else if(!IS_SYSEVENT(raw) && !(raw&(BUTTON_REL|BUTTON_REPEAT)))latched|=raw;
+}
+static void sample_play(unsigned status,unsigned fresh,unsigned released)
+{
+    unsigned sideways=pad_directions(status,0,0,1,1);
+    unsigned long now=*rb->current_tick;
+
+    if(fresh&BUTTON_PAD_B){b_since=now;b_strafed=false;}
+    if((status&BUTTON_PAD_B) && sideways)b_strafed=true;
+    if((released&BUTTON_PAD_B) && !b_strafed && now-b_since<=JUMP_TAP)pulse(K_JUMP);
+    if(fresh&(BUTTON_PAD_Y|BUTTON_PAD_R1))pulse(K_NEXT);
+    if(fresh&BUTTON_PAD_L1)pulse(K_PREV);
+    if(fresh&BUTTON_PAD_MENU)pulse(K_MENU);
+    if(status&BUTTON_PAD_B)anarch_keys|=1u<<K_BACK;
+    if(status&BUTTON_PAD_L2)anarch_keys|=1u<<K_STRAFE_LEFT;
+    if(status&BUTTON_PAD_R2)anarch_keys|=1u<<K_STRAFE_RIGHT;
+}
+static void sample_keys(void)
+{
+    unsigned status=rb->button_status()|latched;
+    unsigned fresh=status&~previous,released=previous&~status;
+
+    previous=status;latched=0;
+    if(fresh&BUTTON_PAD_HOME)leave=true;
+    anarch_keys=pad_directions(status,1u<<K_UP,1u<<K_DOWN,1u<<K_LEFT,1u<<K_RIGHT);
+    if(anarch_playing()) {
+        if(status&BUTTON_PAD_A)anarch_keys|=1u<<K_FIRE;
+        sample_play(status,fresh,released);
+    } else if(anarch_map()) {
+        if(fresh&(BUTTON_PAD_A|BUTTON_PAD_B|BUTTON_PAD_MENU))pulse(K_BACK);
+    } else if(fresh&(BUTTON_PAD_A|BUTTON_PAD_B|BUTTON_PAD_MENU))pulse(K_FIRE);
+    anarch_keys|=pulses;
+}
+static bool auto_fire(void) { return false; }
+#else /* !HAVE_ONSCREEN_PAD */
 static int decode(unsigned raw)
 {
     unsigned base=raw&~(BUTTON_REL|BUTTON_REPEAT);
@@ -143,13 +207,12 @@ static bool wheel_button(unsigned base)
 #endif
     (void)base;return false;
 }
-static void pulse(unsigned key)
-{ pulses|=1u<<key;pulse_frames[key]=1; }
 static void clear_input(void)
 {
+    firing=false;
     rb->memset(held,0,sizeof(held));rb->memset(pulse_frames,0,sizeof(pulse_frames));
     pulses=suppressed=tap_direction=0;center_armed=center_used=false;anarch_keys=0;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     pad_prev=0;
 #endif
 }
@@ -157,7 +220,7 @@ static void input_event(int raw)
 {
     if(raw==BUTTON_NONE)return;
     if(rb->default_event_handler(raw)==SYS_USB_CONNECTED){usb=true;return;}
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* Game controller: A fires (held), B jumps (back on the map), L1/R1
        change weapon, L2/R2 strafe and Y shows the map (held), Options or PS
        opens the menu. An event carries every button held: split the
@@ -281,7 +344,7 @@ static void sample_keys(void)
         if(held[d] && !(suppressed&(1u<<d)))anarch_keys|=1u<<d;
     }
     if(anarch_playing()&&firing)anarch_keys|=1u<<K_FIRE;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     if(anarch_playing()) {
         if(status&BUTTON_PAD_A)anarch_keys|=1u<<K_FIRE;
         if(status&BUTTON_PAD_Y)anarch_keys|=1u<<K_MAP;
@@ -290,6 +353,8 @@ static void sample_keys(void)
     }
 #endif
 }
+static bool auto_fire(void) { return firing && anarch_playing(); }
+#endif /* HAVE_ONSCREEN_PAD */
 static void consumed_frame(void)
 {
     for(unsigned k=0;k<16;++k)if(pulse_frames[k] && !--pulse_frames[k])pulses&=~(1u<<k);
@@ -304,15 +369,35 @@ static int menu_cb(int action,const struct menu_item_ex *this_item,struct gui_sy
         return ACTION_EXIT_MENUITEM;
     return action;
 }
+#ifdef HAVE_ONSCREEN_PAD
+#define HELP "The pad below the game has its keys.\n\n" \
+    "Up and down walk, left and right turn. A fires.\n\n" \
+    "Tap B to jump. Hold B and use left and right to step sideways, or up " \
+    "and down to look if Shear is on.\n\n" \
+    "Select takes the next weapon you have ammunition for.\n\n" \
+    PAD_HELP_MENU " The map is there.\n\n" PAD_HELP_LEAVE
+#elif defined(HAVE_GAME_KEYS)
+#define HELP "Hold Up/Down: move. Hold Left/Right: turn. Menu: fire. Back or " \
+    "double Up: jump. Double Left/Right: change weapon. Center: fire " \
+    "on/off. Double Down or hold Center: menu."
+#else
+#define HELP "Hold Up/Down: move. Hold Left/Right: turn. Double Up: jump. " \
+    "Double Left/Right: change weapon. Double Down or hold Select+Up: menu. " \
+    "Centre click: fire on/off."
+#endif
+#define ABOUT "Anarch by Miloslav Ciz (drummyfish), a free " \
+    "first-person shooter.\n\ngitlab.com/drummyfish/anarch\n\n" \
+    "The game, its pictures and its sounds are CC0 1.0: public domain."
+
 /* Native Rockbox menu replacing the engine's own. Returns -1 to quit, else
  * the engine menu item to confirm (picked into the engine here). */
-static int native_menu(void)
+static int run_menu(void)
 {
     static const struct opt_items sounds[]={
         {"Off",-1},{"Effects",-1},{"Music",-1},{"Effects and Music",-1}};
     static const struct opt_items shears[]={{"0",-1},{"1",-1},{"2",-1}};
     MENUITEM_STRINGLIST(m,"Anarch",menu_cb,"Continue","Map","Start New Game","Level",
-        "Load Game","Sound","Shear","Help","Playback Control","Quit");
+        "Load Game","Sound","Shear","Help","About","Playback Control","Quit");
     static int selected;
     int result=-2;
     /* Paused, it opens on Continue (Select resumes, Up wraps to Quit), not
@@ -343,16 +428,11 @@ static int native_menu(void)
             anarch_set_setting(1,v==2?3:v);
             break;
         }
-        case 7: {
-            static char keys[192];
-            rb->splash(0, menu_key_words("Hold Up/Down: move. Hold Left/Right: turn. Double Up: jump. "
-                "Double Left/Right: change weapon. Double Down or hold Select+Up: menu. Centre click: fire on/off.",
-                keys, sizeof(keys)));
-            break;
-        }
-        case 8:playback_control(NULL);break;
+        case 7:usb=text_screen(HELP);break;
+        case 8:usb=text_screen(ABOUT);break;
+        case 9:playback_control(NULL);break;
         case MENU_ATTACHED_USB:usb=true;break;
-        case 9:result=-1;break;
+        case 10:result=-1;break;
         default:result=anarch_has_level()?0:-1;break;
         }
     }
@@ -362,6 +442,17 @@ static int native_menu(void)
 #endif
     rb->lcd_clear_display();
     return usb?-1:result;
+}
+static int native_menu(void)
+{
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_begin();
+    int item=run_menu();
+    pad_full_ui_end();
+    return item;
+#else
+    return run_menu();
+#endif
 }
 enum plugin_status plugin_start(const void *parameter)
 {
@@ -373,6 +464,11 @@ enum plugin_status plugin_start(const void *parameter)
     if(!anarch_assets_open(path)) {
         rb->splash(3*HZ,"Anarch: missing/invalid anarch.dat");return PLUGIN_ERROR;
     }
+#ifdef HAVE_ONSCREEN_PAD
+    if(!pad_game_begin(ONSCREEN_PAD_CANVAS_H)) {
+        anarch_assets_close();return PLUGIN_ERROR;
+    }
+#endif
     int old_mode=rb->lcd_get_drawmode();
 #if LCD_DEPTH>1
     unsigned old_fg=rb->lcd_get_foreground(),old_bg=rb->lcd_get_background();
@@ -380,7 +476,7 @@ enum plugin_status plugin_start(const void *parameter)
 #if LCD_DEPTH>=16
     fb_data *old_backdrop=rb->lcd_get_backdrop();rb->lcd_set_backdrop(NULL);
 #endif
-#ifdef HAVE_TOUCHSCREEN
+#if defined(HAVE_TOUCHSCREEN) && !defined(HAVE_ONSCREEN_PAD)
     int old_touch=rb->touchscreen_get_mode();rb->touchscreen_set_mode(TOUCHSCREEN_BUTTON);
 #endif
     rb->lcd_set_viewport(NULL);rb->lcd_set_drawmode(DRMODE_SOLID);
@@ -391,7 +487,7 @@ enum plugin_status plugin_start(const void *parameter)
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(true);
 #endif
-    usb=firing=false;clear_input();rb->button_clear_queue();
+    usb=false;clear_input();rb->button_clear_queue();
     anarch_audio_init();anarch_init();video_init();
     unsigned long last=*rb->current_tick;
     unsigned remainder=0,pending=0;
@@ -419,13 +515,16 @@ enum plugin_status plugin_start(const void *parameter)
         if(pending<40)continue;
         pending-=40;anarch_time+=40;
         sample_keys();
+#ifdef HAVE_ONSCREEN_PAD
+        if(leave)break;
+#endif
         bool was_playing=anarch_playing();
         if(!anarch_frame())break;
         picked=false;
         consumed_frame();
-        if(was_playing&&!anarch_playing()){firing=false;clear_input();}
+        if(was_playing&&!anarch_playing())clear_input();
         if(anarch_io_error)break;
-        if(firing&&anarch_playing())anarch_label("FIRE");
+        if(auto_fire())anarch_label("FIRE");
         present();
     }
     anarch_audio_close();anarch_assets_close();
@@ -439,7 +538,9 @@ enum plugin_status plugin_start(const void *parameter)
 #if LCD_DEPTH>=16
     rb->lcd_set_backdrop(old_backdrop);
 #endif
-#ifdef HAVE_TOUCHSCREEN
+#ifdef HAVE_ONSCREEN_PAD
+    pad_game_end();
+#elif defined(HAVE_TOUCHSCREEN)
     rb->touchscreen_set_mode(old_touch);
 #endif
     if(anarch_io_error)rb->splash(3*HZ,"Anarch: level read/checksum failed");

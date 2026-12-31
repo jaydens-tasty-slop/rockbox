@@ -2,6 +2,7 @@
 /* Dev shell "bt PART ARGS" (YP3_DEV builds): hands ARGS to the part's own
  * handler. "bt stack ..." is the shared shell's (apps/dev_shell.c). */
 #include <string.h>
+#include "config.h"
 #include "bt-yp3.h"
 
 /* "bt PART ...": the handler for each PART, given the rest of the line */
@@ -9,10 +10,12 @@ static const struct {
     const char *name;
     bool (*handler)(char *arg);
 } parts[] = {
+#ifndef YP3_VARIANT_T28M     /* its flash has no room for the bring-up parts */
     { "rf",   bt_rf_yp3_dev },
     { "sbc",  bt_sbc_yp3_dev },
-    { "ctrl", bt_ctrl_yp3_dev },
     { "hci",  bt_hci_yp3_dev },
+#endif
+    { "ctrl", bt_ctrl_yp3_dev },
 };
 
 /* Split off PART and dispatch; false for an unknown PART or bad usage. */

@@ -39,6 +39,7 @@ enum ecolor { STANDARD, C_YELLOW, C_RED, C_BLUE, C_GREEN , C_ORANGE };
 #define TEXT_COLOR_MASK 0x00ff
 #define TEXT_CENTER     0x0100
 #define TEXT_UNDERLINE  0x0200
+#define TEXT_RIGHT      0x0400      /* a word that is a whole line */
 #define LAST_STYLE_ITEM { -1, 0 }
 
 struct style_text {
@@ -57,5 +58,15 @@ struct style_text {
  */
 bool display_text(unsigned short words, char** text, struct style_text* style,
                   struct viewport* vp_text, bool wait_key);
+
+#ifdef HAVE_MODERN_PLUGINS
+/* How it waits for a key; true: USB. Weak: the UI library has another for the
+ * apps that must be able to end the wait (ui/ui_interrupt.c). */
+bool display_text_wait(void);
+
+/* For that: does this button end the wait? Back (the key, the swipe from the
+ * left edge) and the Home swipe also end the text, at any of its pages. */
+bool display_text_answered(long button);
+#endif
 
 #endif /*  _DISPLAY_TEXT_H */

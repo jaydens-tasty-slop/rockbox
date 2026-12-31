@@ -1,0 +1,1393 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Vietnamese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: NOTES_NAME
+  desc: the app: title of its first screen and of its menu. Short.
+  user: core
+  <source>
+    *: "Notes"
+  </source>
+  <dest>
+    *: "Ghi chú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTE
+  desc: title of the menu of the open note. Short.
+  user: core
+  <source>
+    *: "Note"
+  </source>
+  <dest>
+    *: "Ghi chú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HELP
+  desc: help; | starts a new paragraph. "Notes" after "folder" is the folder's name; "- [ ]", "- [x]", "# Shop" and ".shopper" are file formats and stay.
+  user: core
+  <source>
+    *: "Select ticks an item or changes a text. Right has more: change, move, delete.|Hold Select for the menu. It can take back the last change.|The keyboard comes again for the next item until you leave it empty.|Notes are text files in the folder Notes. On a computer, write an item as '- [ ] milk', a ticked one as '- [x] milk' and a heading as '# Shop'.|Shopping lists (.shopper) open here too: what isn't to buy is ticked.|All is saved as you go."
+    touchscreen: "Tap an item to tick it. Hold it, or tap the lines at its right, to change it. Drag it by those lines to move it.|Tap a text to change it.|The arrow at the top right takes back the last change.|The keyboard comes again for the next item until you leave it empty.|Notes are text files in the folder Notes. On a computer, write an item as '- [ ] milk', a ticked one as '- [x] milk' and a heading as '# Shop'.|Shopping lists (.shopper) open here too: what isn't to buy is ticked.|All is saved as you go."
+  </source>
+  <dest>
+    *: "Select đánh dấu một mục hoặc sửa văn bản. Phím Phải có thêm: sửa, di chuyển, xóa.|Nhấn giữ Select để mở menu. Menu có thể hoàn tác thay đổi gần nhất.|Bàn phím lại hiện cho mục tiếp theo cho đến khi bạn để trống.|Ghi chú là tệp văn bản trong thư mục Notes. Trên máy tính, viết một mục là '- [ ] milk', mục đã đánh dấu là '- [x] milk' và tiêu đề là '# Shop'.|Danh sách mua sắm (.shopper) cũng mở được ở đây: thứ không cần mua được đánh dấu.|Mọi thứ được lưu ngay khi làm."
+    touchscreen: "Chạm một mục để đánh dấu. Nhấn giữ, hoặc chạm các vạch bên phải, để sửa. Kéo các vạch đó để di chuyển.|Chạm văn bản để sửa.|Mũi tên ở góc trên bên phải hoàn tác thay đổi gần nhất.|Bàn phím lại hiện cho mục tiếp theo cho đến khi bạn để trống.|Ghi chú là tệp văn bản trong thư mục Notes. Trên máy tính, viết một mục là '- [ ] milk', mục đã đánh dấu là '- [x] milk' và tiêu đề là '# Shop'.|Danh sách mua sắm (.shopper) cũng mở được ở đây: thứ không cần mua được đánh dấu.|Mọi thứ được lưu ngay khi làm."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NEW_NOTE
+  desc: menu entry, title of the choice, and the last row of the list. One line.
+  user: core
+  <source>
+    *: "New note"
+  </source>
+  <dest>
+    *: "Ghi chú mới"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETED_NOTES
+  desc: menu entry and title of the screen with deleted notes. Short.
+  user: core
+  <source>
+    *: "Deleted notes"
+  </source>
+  <dest>
+    *: "Ghi chú đã xóa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CHECKLIST
+  desc: kind of a new note: items to tick. One line.
+  user: core
+  <source>
+    *: "Checklist"
+  </source>
+  <dest>
+    *: "Danh sách việc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TEXT
+  desc: kind of a new note: plain text. One line.
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Văn bản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FIRST_TITLE
+  desc: shown briefly before the keyboard opens for a new note's title. One line.
+  user: core
+  <source>
+    *: "First its title"
+  </source>
+  <dest>
+    *: "Trước hết là tiêu đề"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_NOTE_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete this note?"
+  </source>
+  <dest>
+    *: "Xóa ghi chú này?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_IN_DELETED
+  desc: short message after a note was deleted: it is in the folder of deleted notes. One line.
+  user: core
+  <source>
+    *: "In the Deleted folder"
+  </source>
+  <dest>
+    *: "Đã vào thư mục Đã xóa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_MOVED
+  desc: short message: the file couldn't be moved. One line.
+  user: core
+  <source>
+    *: "It can't be moved"
+  </source>
+  <dest>
+    *: "Không di chuyển được"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PIN
+  desc: menu entry for a note in the list: keep it first. One line.
+  user: core
+  <source>
+    *: "Pin to the top"
+  </source>
+  <dest>
+    *: "Ghim lên đầu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNPIN
+  desc: menu entry: undo the pinning. One line.
+  user: core
+  <source>
+    *: "Unpin"
+  </source>
+  <dest>
+    *: "Bỏ ghim"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PIN_OR_UNPIN
+  desc: menu entry of the open note. One line.
+  user: core
+  <source>
+    *: "Pin or unpin"
+  </source>
+  <dest>
+    *: "Ghim hoặc bỏ ghim"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PINNED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Pinned to the top"
+  </source>
+  <dest>
+    *: "Đã ghim lên đầu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNPINNED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "No longer pinned"
+  </source>
+  <dest>
+    *: "Đã bỏ ghim"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BOOKMARK
+  desc: spoken only: the sign beside a pinned note
+  user: core
+  <source>
+    *: "Bookmark"
+  </source>
+  <dest>
+    *: "Dấu trang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_NEW
+  desc: bottom row: what Select does: a new note. Very short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "Mới"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_MORE
+  desc: bottom row: what the Right key does: more to choose from. Very short.
+  user: core
+  <source>
+    *: "More"
+  </source>
+  <dest>
+    *: "Thêm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_TICK
+  desc: bottom row: what Select does: check the item off, or uncheck it. Very short.
+  user: core
+  <source>
+    *: "Tick"
+  </source>
+  <dest>
+    *: "Đánh dấu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_CHOOSE
+  desc: bottom row: what Select does: choose the focused row. Very short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Chọn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_EMPTY
+  desc: bottom row and button: delete all the deleted notes for good. Very short.
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "Dọn sạch"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NONE_YET
+  desc: on an empty screen, over how to add one. One line.
+  user: core
+  <source>
+    *: "No notes yet"
+  </source>
+  <dest>
+    *: "Chưa có ghi chú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HOW_TO_ADD
+  desc: under that; + is a button at the top. "Notes" is the folder's name.
+  user: core
+  <source>
+    *: "They are files in the folder Notes."
+    touchscreen: "Tap + for a checklist or a text. Notes are files in the folder Notes on the card."
+  </source>
+  <dest>
+    *: "Ghi chú là tệp trong thư mục Notes."
+    touchscreen: "Chạm + để tạo danh sách hoặc văn bản. Ghi chú là tệp trong thư mục Notes trên thẻ."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTY_NOTE
+  desc: in the list, under the title of a note with nothing more in it. One line.
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "Trống"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ALL_DONE
+  desc: every item is ticked: in the list, and beside the progress bar. Short.
+  user: core
+  <source>
+    *: "All done"
+  </source>
+  <dest>
+    *: "Xong hết"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_OTHER
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "còn %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TOO_MANY
+  desc: short message: the folder has more notes than the memory holds
+  user: core
+  <source>
+    *: "Too many notes to show all"
+  </source>
+  <dest>
+    *: "Quá nhiều ghi chú để hiện hết"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_UNREADABLE
+  desc: short message: a note can't be read; the card's file system may be damaged
+  user: core
+  <source>
+    *: "It can't be read. A computer can repair the card"
+  </source>
+  <dest>
+    *: "Không đọc được. Máy tính có thể sửa thẻ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_UNREADABLE_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Can't be read: card fault?"
+  </source>
+  <dest>
+    *: "Không đọc được: lỗi thẻ?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNREADABLE
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "It can't be read"
+  </source>
+  <dest>
+    *: "Không đọc được"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_SAVED
+  desc: short message and a line over the note: saving failed
+  user: core
+  <source>
+    *: "Not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Chưa lưu được. Thẻ đầy?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_SAVED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Not saved: card full?"
+  </source>
+  <dest>
+    *: "Chưa lưu: thẻ đầy?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVED_APART
+  desc: short message: something else had changed the file, so this went to a new one
+  user: core
+  <source>
+    *: "Its file has changed: saved as a new one"
+  </source>
+  <dest>
+    *: "Tệp đã bị thay đổi: đã lưu thành tệp mới"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVED_APART_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Saved as a new note"
+  </source>
+  <dest>
+    *: "Đã lưu thành ghi chú mới"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TOO_BIG_HERE
+  desc: short message on trying to change a very large note. One line.
+  user: core
+  <source>
+    *: "Too big to change here"
+  </source>
+  <dest>
+    *: "Quá lớn, không sửa được ở đây"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_PLAIN_TEXT
+  desc: short message and a line over the note. One line.
+  user: core
+  <source>
+    *: "Not plain text: read only"
+  </source>
+  <dest>
+    *: "Không phải văn bản thuần: chỉ đọc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NAME_TOO_LONG
+  desc: short message: the note can't be changed. One line.
+  user: core
+  <source>
+    *: "Its file's name is too long"
+  </source>
+  <dest>
+    *: "Tên tệp quá dài"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_FAULT
+  desc: short message: the note can't be changed. One line.
+  user: core
+  <source>
+    *: "The card has a fault"
+  </source>
+  <dest>
+    *: "Thẻ bị lỗi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK_FIRST
+  desc: short message on trying to change a deleted note. One line.
+  user: core
+  <source>
+    *: "Put it back first"
+  </source>
+  <dest>
+    *: "Hãy khôi phục trước"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVE_AS_UTF8
+  desc: question: the file is in an old character set
+  user: core
+  <source>
+    *: "Old encoding. Save this note as UTF-8?"
+  </source>
+  <dest>
+    *: "Bảng mã cũ. Lưu ghi chú dạng UTF-8?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BIG_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "Too big to change: read only"
+  </source>
+  <dest>
+    *: "Quá lớn để sửa: chỉ đọc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BIG_READ_ONLY_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Big: read only"
+  </source>
+  <dest>
+    *: "Quá lớn: chỉ đọc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LONG_NAME_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "Read only: long file name"
+  </source>
+  <dest>
+    *: "Chỉ đọc: tên tệp dài"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FAULT_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "The card has a fault: read only"
+  </source>
+  <dest>
+    *: "Thẻ bị lỗi: chỉ đọc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FAULT_READ_ONLY_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Card fault: read only"
+  </source>
+  <dest>
+    *: "Lỗi thẻ: chỉ đọc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETED_READ_ONLY
+  desc: line over a deleted note. One line.
+  user: core
+  <source>
+    *: "Deleted: read only"
+  </source>
+  <dest>
+    *: "Đã xóa: chỉ đọc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_ITEMS
+  desc: button and menu entry: write new checklist items. One line.
+  user: core
+  <source>
+    *: "Add items"
+  </source>
+  <dest>
+    *: "Thêm mục"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_TEXT
+  desc: button and menu entry. One line.
+  user: core
+  <source>
+    *: "Add text"
+  </source>
+  <dest>
+    *: "Thêm văn bản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_HEADING
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Add a heading"
+  </source>
+  <dest>
+    *: "Thêm tiêu đề"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTHING_HERE_YET
+  desc: on an open note with nothing in it. One line.
+  user: core
+  <source>
+    *: "Nothing here yet"
+  </source>
+  <dest>
+    *: "Chưa có gì ở đây"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEAVE_UNSAVED_ASK
+  desc: question on leaving a note that can't be saved
+  user: core
+  <source>
+    *: "It can't be saved. Leave and lose the changes?"
+  </source>
+  <dest>
+    *: "Không lưu được. Thoát và bỏ thay đổi?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FULL
+  desc: short message: no memory for more lines. One line.
+  user: core
+  <source>
+    *: "This note is full"
+  </source>
+  <dest>
+    *: "Ghi chú này đã đầy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FULL_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "No room for more"
+  </source>
+  <dest>
+    *: "Hết chỗ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADDING_ENDS
+  desc: shown once, before the keyboard opens for new items
+  user: core
+  <source>
+    *: "The keyboard comes again for more. Leave it empty to end."
+  </source>
+  <dest>
+    *: "Bàn phím lại hiện để thêm. Để trống để kết thúc."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LINE_TOO_LONG
+  desc: short message: a line too long for the keyboard. One line.
+  user: core
+  <source>
+    *: "This line is too long to edit"
+  </source>
+  <dest>
+    *: "Dòng này quá dài để sửa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LINE_TOO_LONG_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Too long to edit"
+  </source>
+  <dest>
+    *: "Quá dài để sửa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ROW_DELETED
+  desc: short message after a line was deleted: how to get it back
+  user: core
+  <source>
+    *: "Deleted. Undo: menu"
+    touchscreen: "Deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "Đã xóa. Hoàn tác: menu"
+    touchscreen: "Đã xóa. Mũi tên để hoàn tác"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_OTHER
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "Đã xóa %d mục"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_OTHER
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "Đã xóa %d. Hoàn tác: menu"
+    touchscreen: "Đã xóa %d. Mũi tên để hoàn tác"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_BELOW
+  desc: menu entry for a line: write new lines under it. One line.
+  user: core
+  <source>
+    *: "Add below"
+  </source>
+  <dest>
+    *: "Thêm bên dưới"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MAKE_TEXT
+  desc: menu entry: turn a checklist item into plain text. One line.
+  user: core
+  <source>
+    *: "Make it a text"
+  </source>
+  <dest>
+    *: "Chuyển thành văn bản"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MAKE_ITEM
+  desc: menu entry: turn plain text into a checklist item. One line.
+  user: core
+  <source>
+    *: "Make it an item"
+  </source>
+  <dest>
+    *: "Chuyển thành mục"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_JOIN_ABOVE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Join to the line above"
+  </source>
+  <dest>
+    *: "Nối vào dòng trên"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TAKEN_BACK
+  desc: short message after Undo. One line.
+  user: core
+  <source>
+    *: "Taken back"
+  </source>
+  <dest>
+    *: "Đã hoàn tác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DONE_AGAIN
+  desc: short message after Redo. One line.
+  user: core
+  <source>
+    *: "Done again"
+  </source>
+  <dest>
+    *: "Đã làm lại"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_ITEMS
+  desc: menu entry and title: what happens to checked-off items. One line.
+  user: core
+  <source>
+    *: "Ticked items"
+  </source>
+  <dest>
+    *: "Mục đã đánh dấu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_SINK
+  desc: choice under NOTES_TICKED_ITEMS: they move to the end. One line.
+  user: core
+  <source>
+    *: "Sink to the end"
+  </source>
+  <dest>
+    *: "Xuống cuối"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_STAY
+  desc: choice: they stay where they are. One line.
+  user: core
+  <source>
+    *: "Stay in place"
+  </source>
+  <dest>
+    *: "Giữ nguyên chỗ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_HIDE
+  desc: choice: they are not shown. One line.
+  user: core
+  <source>
+    *: "Are hidden"
+  </source>
+  <dest>
+    *: "Ẩn đi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_TICKED_ASK
+  desc: question before deleting all checked items of a shopping list
+  user: core
+  <source>
+    *: "Delete all that is ticked?"
+  </source>
+  <dest>
+    *: "Xóa tất cả mục đã đánh dấu?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_FOUND
+  desc: short message: the searched words are not in the note. One line.
+  user: core
+  <source>
+    *: "Not found"
+  </source>
+  <dest>
+    *: "Không tìm thấy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNDO
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Undo"
+  </source>
+  <dest>
+    *: "Hoàn tác"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_REDO
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Redo"
+  </source>
+  <dest>
+    *: "Làm lại"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNTICK_ALL
+  desc: menu entry: uncheck every item. One line.
+  user: core
+  <source>
+    *: "Untick all"
+  </source>
+  <dest>
+    *: "Bỏ đánh dấu tất cả"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_TICKED
+  desc: menu entry: delete the checked items. One line.
+  user: core
+  <source>
+    *: "Delete ticked"
+  </source>
+  <dest>
+    *: "Xóa mục đã đánh dấu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICK_ALL
+  desc: menu entry: check every item. One line.
+  user: core
+  <source>
+    *: "Tick all"
+  </source>
+  <dest>
+    *: "Đánh dấu tất cả"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CATEGORIES
+  desc: menu entry for shopping lists: show or hide the category headings. One line.
+  user: core
+  <source>
+    *: "Categories on/off"
+  </source>
+  <dest>
+    *: "Bật/tắt nhóm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FIND
+  desc: menu entry: search in the note. One line.
+  user: core
+  <source>
+    *: "Find"
+  </source>
+  <dest>
+    *: "Tìm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CHANGE_TITLE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Change the title"
+  </source>
+  <dest>
+    *: "Đổi tiêu đề"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_THE_NOTE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Delete the note"
+  </source>
+  <dest>
+    *: "Xóa ghi chú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_UNSAVED_ASK
+  desc: question before deleting a note whose last changes can't be saved
+  user: core
+  <source>
+    *: "It can't be saved. Delete it without the last changes?"
+  </source>
+  <dest>
+    *: "Không lưu được. Xóa mà bỏ thay đổi cuối?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_OTHER
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d mục đã đánh dấu, đang ẩn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDE_TICKED
+  desc: the same row while they are shown. One line.
+  user: core
+  <source>
+    *: "Hide ticked items"
+  </source>
+  <dest>
+    *: "Ẩn mục đã đánh dấu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NEXT_PART
+  desc: row at the end of a part of a very large note. One line.
+  user: core
+  <source>
+    *: "Next part"
+  </source>
+  <dest>
+    *: "Phần sau"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PART_BEFORE
+  desc: row to go to the part before. One line.
+  user: core
+  <source>
+    *: "Part before"
+  </source>
+  <dest>
+    *: "Phần trước"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PART_OF
+  desc: beside NOTES_NEXT_PART: {1} the number of the next part, {2} how many parts. Short.
+  user: core
+  <source>
+    *: "{1} of {2}"
+  </source>
+  <dest>
+    *: "{1}/{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MORE_LINES
+  desc: last row when a note has more lines than can be listed. One line.
+  user: core
+  <source>
+    *: "More lines than fit here"
+  </source>
+  <dest>
+    *: "Còn dòng nhưng không hiện hết"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_FOR_GOOD_ASK
+  desc: question, for a deleted note
+  user: core
+  <source>
+    *: "Delete it for good?"
+  </source>
+  <dest>
+    *: "Xóa vĩnh viễn?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_DELETED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "It can't be deleted"
+  </source>
+  <dest>
+    *: "Không xóa được"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTY_ASK
+  desc: question before deleting every deleted note
+  user: core
+  <source>
+    *: "Delete all of these for good?"
+  </source>
+  <dest>
+    *: "Xóa vĩnh viễn tất cả?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTIED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Emptied"
+  </source>
+  <dest>
+    *: "Đã dọn sạch"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SOME_NOT_DELETED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Some can't be deleted"
+  </source>
+  <dest>
+    *: "Một số không xóa được"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LOOK_AT_IT
+  desc: menu entry for a deleted note: open it to read. One line.
+  user: core
+  <source>
+    *: "Look at it"
+  </source>
+  <dest>
+    *: "Xem thử"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK
+  desc: menu entry: restore the deleted note. One line.
+  user: core
+  <source>
+    *: "Put it back"
+  </source>
+  <dest>
+    *: "Khôi phục"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_FOR_GOOD
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Delete for good"
+  </source>
+  <dest>
+    *: "Xóa vĩnh viễn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK_DONE
+  desc: short message: the note is restored. One line.
+  user: core
+  <source>
+    *: "Back in your notes"
+  </source>
+  <dest>
+    *: "Đã trở lại ghi chú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTHING_HERE
+  desc: on the screen of deleted notes when there are none. One line.
+  user: core
+  <source>
+    *: "Nothing here"
+  </source>
+  <dest>
+    *: "Không có gì"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

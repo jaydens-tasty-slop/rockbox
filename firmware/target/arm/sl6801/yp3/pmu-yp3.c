@@ -15,6 +15,14 @@
 #define PMU_STATUS  REG(PMU_BRIDGE_STATUS)
 #define PMU_BUSY    PMU_BRIDGE_START    /* START reads back set while busy */
 
+/* The SL6806's power-off calls the accessors after it moves the NOR
+ * clock: there they run from SRAM (yp4/poweroff-yp4.c) */
+#if SL6801_CHIP == 6806
+#define PMU_CODE ICODE_ATTR
+#else
+#define PMU_CODE
+#endif
+
 #define POLL_INTERVAL_US  500u      /* between busy polls (see pmu_command) */
 #define POLL_BUDGET_MAX   64u       /* cap: 64 * 500 us = 32 ms per command */
 
@@ -43,7 +51,7 @@ void yp3_pmu_unlock(void)
  * clears returned the previous transaction's data.
  * budget = maximum number of polls. On completion the command word reads
  * back without START; anything else is treated as a failure. */
-static bool command_start(uint32_t command)
+PMU_CODE static bool command_start(uint32_t command)
 {
     if (PMU_COMMAND & PMU_BUSY)
         return false;
@@ -54,13 +62,13 @@ static bool command_start(uint32_t command)
     return true;
 }
 
-static uint32_t command_word(uint8_t index, bool write)
+PMU_CODE static uint32_t command_word(uint8_t index, bool write)
 {
     return ((uint32_t)index << PMU_BRIDGE_CMD_INDEX_SHIFT) |
            (write ? PMU_BRIDGE_CMD_WRITE : PMU_BRIDGE_CMD_READ);
 }
 
-static bool pmu_command(uint32_t command, uint32_t budget)
+PMU_CODE static bool pmu_command(uint32_t command, uint32_t budget)
 {
     if (!command_start(command))
         return false;
@@ -75,16 +83,29 @@ static bool pmu_command(uint32_t command, uint32_t budget)
     return false;
 }
 
-bool yp3_pmu_read(uint8_t index, uint32_t poll_budget, uint8_t *value)
+/* A poll of the centre key may run when a crash or the tick comes for the
+ * charger or the power-off: the bridge takes no command until it is over, and
+ * a write under way could get the next one's value */
+PMU_CODE static void bridge_idle(void)
 {
+#if SL6801_CHIP == 6806
+    for (int i = POLL_BUDGET_MAX; i && (PMU_COMMAND & PMU_BUSY); i--)
+        sl6801_udelay(POLL_INTERVAL_US);
+#endif
+}
+
+PMU_CODE bool yp3_pmu_read(uint8_t index, uint32_t poll_budget, uint8_t *value)
+{
+    bridge_idle();
     if (!pmu_command(command_word(index, false), poll_budget))
         return false;
     *value = (uint8_t)PMU_RDATA;
     return !(PMU_STATUS & PMU_BRIDGE_STATUS_ERROR);
 }
 
-bool yp3_pmu_write(uint8_t index, uint32_t value, uint32_t poll_budget)
+PMU_CODE bool yp3_pmu_write(uint8_t index, uint32_t value, uint32_t poll_budget)
 {
+    bridge_idle();
     PMU_WDATA = value;
     if (!pmu_command(command_word(index, true), poll_budget))
         return false;

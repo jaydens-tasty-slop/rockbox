@@ -6,9 +6,11 @@ static const char *const help[] = {
     "Junior must reach the keys across the vines and bring them to the "
     "locks. Dodge the birds and sparks, and the clappers.", "",
     "Left/Right: run. Up/Down: climb vines.", "",
-    "Select: jump (also starts an easy game on the title screen).", "",
-    "Select + Down: pause (starts a hard game on the title screen).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: ", "A: ")
+    "jump (also starts an easy game on the title screen).", "",
+    AB_HELP("Select + Down: ", "B: ")
+    "pause (starts a hard game on the title screen).", "",
+    AB_HELP_MENU,
     NULL
 };
 

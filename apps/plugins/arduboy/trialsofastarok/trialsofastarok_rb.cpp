@@ -5,15 +5,16 @@
 static const char *const help[] = {
     "A top-down action adventure.", "",
     "Directions: move, choose.", "",
-    "Select: the A button.", "",
-    "Select + Down: the B button.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: the A button.", ""), "",
+    AB_HELP("Select + Down: the B button.", ""), "",
+    AB_HELP_MENU,
     NULL
 };
 
 static const char *const credits[] = {
     "Trials of Astarok", "",
-    "Press Play On Tape.", "",
+    "Press Play On Tape (Vampirics and Filmote).", "",
+    "Particle effect after New Blocks on the Kid by Kevin Bates.", "",
     "https://github.com/Press-Play-On-Tape/TrialsOfAstarok", "",
     "License: BSD-3-Clause.",
     NULL

@@ -28,9 +28,9 @@
 #define RTP_PT      96              /* dynamic payload type, marker 0 */
 #define RTP_SSRC    1
 #define SBC_HDR     1               /* not fragmented | number of frames */
-/* SBC frames per media packet at most (the count has 4 bits): 5, as stock
- * sends, one EDR 2-DH5 baseband packet up to bitpool 53; at the range edge
- * they streamed with fewer clock restarts than 10-14 */
+/* SBC frames per media packet at most (the count has 4 bits): 5 fit one
+ * EDR 2-DH5 baseband packet up to bitpool 53, so a lost one costs little;
+ * measured near the range limit: fewer clock restarts than with 12-14 */
 #define SBC_MAX_FRAMES 5u
 #define MEDIA_HDR   (RTP_HDR + SBC_HDR)
 #define PCM_FRAME   4               /* bytes: one 16-bit stereo sample */
@@ -46,7 +46,7 @@
  * step back up while the link keeps up. Small steps: big ones dropped
  * 35 -> 18 in 3 s at the edge of range and took ~100 s to come back, and
  * sounded worse there than steps of 4 (XM3 walks 10-23). */
-#define BP_START    35              /* stock's highest bitpool */
+#define BP_START    35              /* 229 kbit/s: room to retransmit */
 #define BP_DOWN     4
 #define BP_UP       4
 #define BP_FLOOR    24              /* lowest bitpool we step down to */
@@ -173,6 +173,10 @@ static void media_bitpool(struct bt_media *m, int bitpool)
     m->bitpool = bitpool;
     m->bp_tick = current_tick;
     media_size(m);
+#ifdef HAVE_PLAYBACK_DIAG
+    m->steps_down += !up;
+    m->low_len = MIN(m->low_len, m->frame_len);
+#endif
     logf("bt: bitpool %d, %u frames of %u bytes per packet", bitpool,
          m->frames, m->frame_len);
 }
@@ -228,15 +232,34 @@ static void media_tick(void)
         m->t0 += HZ;
         m->sent -= RATE;
     }
-    int32_t due = (now - m->t0) * RATE / HZ + LEAD;
+#ifdef BT_MEDIA_LEAD_RAMP
+    /* The lead builds at 1/BT_MEDIA_LEAD_RAMP of real time after each
+     * clock start: taken at once, at TICK_FRAMES a tick, it emptied the PCM
+     * ring just as a track started, and left a slow codec no time to fill
+     * it again */
+    if (m->lead < LEAD)
+        m->lead = MIN(LEAD, m->lead + RATE / HZ / BT_MEDIA_LEAD_RAMP);
+    const int32_t lead = m->lead;
+#else
+    const int32_t lead = LEAD;
+#endif
+    int32_t due = (now - m->t0) * RATE / HZ + lead;
     if (due - m->sent > MAX_BEHIND) {
 #ifdef BT_MEDIA_STATS
         m->st_behind = MAX(m->st_behind, due - m->sent);
 #endif
+#ifdef HAVE_PLAYBACK_DIAG
+        m->worst = MAX(m->worst, due - m->sent);
+#endif
         m->restarts++;
         m->t0 = now;
         m->sent = 0;
+#ifdef BT_MEDIA_LEAD_RAMP
+        m->lead = 0;
+        due = 0;
+#else
         due = LEAD;
+#endif
     }
     /* encode frames only as they fall due, so the mixer is drained at the
      * pace of real time, ~3-4 frames a tick (a live source such as FM
@@ -269,6 +292,9 @@ static void media_tick(void)
     int32_t behind = due - m->sent - m->nframes * m->frame_samples;
     m->behind = behind;
     m->waits += waited;
+#ifdef HAVE_PLAYBACK_DIAG
+    m->worst = MAX(m->worst, behind);
+#endif
 #ifdef BT_MEDIA_STATS
     media_stats(m, now, behind);
 #endif
@@ -346,6 +372,9 @@ void media_start(void)
     m->cid = c->rcid;
     m->t0 = m->bp_tick = m->calm = m->busy = current_tick;
     m->sent = 0;
+#ifdef BT_MEDIA_LEAD_RAMP
+    m->lead = 0;
+#endif
     m->behind = 0;
 #ifdef BT_MEDIA_STATS
     media_stats_start(m, current_tick);
@@ -366,6 +395,32 @@ void media_stop(void)
         cpu_boost(false);
     }
 }
+
+#ifdef HAVE_PLAYBACK_DIAG
+bool bt_media_health(struct bt_media_health *h)
+{
+    static const char *const modes[] = { "mono", "dual", "stereo", "joint" };
+    int irq = disable_irq_save();   /* the tick task writes these */
+    bool ok = bt && sbc_ready && bt->media.frame_samples;
+    if (ok) {
+        struct bt_media *m = &bt->media;
+        unsigned per_byte = 8 * RATE / m->frame_samples;    /* bit/s */
+        h->packets = m->packets;
+        h->waits = m->waits;
+        h->restarts = m->restarts;
+        h->steps_down = m->steps_down;
+        h->behind_ms = m->worst / (RATE / 1000);
+        h->kbps = m->frame_len * per_byte / 1000;
+        h->low_kbps = MIN(m->low_len, m->frame_len) * per_byte / 1000;
+        h->max_bitpool = m->bp_max;
+        h->mode = modes[bt->av.sbc.mode & 3];
+        m->worst = 0;
+        m->low_len = m->frame_len;
+    }
+    restore_irq(irq);
+    return ok;
+}
+#endif
 
 /* PCM sink: the mixer's play/stop/lock calls only update the statics
  * above (and wake the thread); the tick task pulls the data */
@@ -403,6 +458,9 @@ static void sink_play(const void *addr, size_t size)
     if (bt) {
         bt->media.t0 = current_tick;
         bt->media.sent = 0;
+#ifdef BT_MEDIA_LEAD_RAMP
+        bt->media.lead = 0;
+#endif
     }
     restore_irq(irq);
     if (bt)

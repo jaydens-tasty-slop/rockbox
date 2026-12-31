@@ -115,11 +115,20 @@ bool ogg_skip_packet(off_t page, const char *next)
     {
         /* A leap can land in the packet after it, if that is as large as a
          * page (a Vorbis setup header): then page by page */
-        for (int leap = 1; leap >= 0; leap--)
+        for (int leap = 2; leap >= 0; leap--)
         {
             char start[7];
 
-            if (!find_end(&first, &last, leap))
+            /* first the page where the tag reader saw them end */
+            if (leap == 2)
+            {
+                if (ci->id3->id3v2len <= (unsigned long)page ||
+                    !read_page(ci->id3->id3v2len, &last) ||
+                    last.serial != first.serial || !last.continued ||
+                    !last.ends)
+                    continue;
+            }
+            else if (!find_end(&first, &last, leap))
                 continue;
             if (!last.starts && (!read_page(last.pos + last.len, &last) ||
                                  last.continued))

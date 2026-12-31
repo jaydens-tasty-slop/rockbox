@@ -1,0 +1,247 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Simplified Chinese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CODEBUSTER_INTRO
+  desc: in place of the tried guesses, before the first one
+  user: core
+  <source>
+    *: "Find the hidden colours and their order. A colour may be there more than once."
+  </source>
+  <dest>
+    *: "找出隐藏的颜色及其顺序。同一颜色可能出现多次。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "新游戏"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_TRY
+  desc: button: compare this guess with the code. Short.
+  user: core
+  <source>
+    *: "Try"
+  </source>
+  <dest>
+    *: "试一试"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_WELL_DONE
+  desc: above the button "New game": the code was found
+  user: core
+  <source>
+    *: "Well done!"
+  </source>
+  <dest>
+    *: "干得好！"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_THIS_WAS_IT
+  desc: above the button "New game", below the code: no guess was right
+  user: core
+  <source>
+    *: "This was the code"
+  </source>
+  <dest>
+    *: "这就是答案"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_RIGHT_PLACE
+  desc: beside a full dot, what it means. One line.
+  user: core
+  <source>
+    *: "right colour and place"
+  </source>
+  <dest>
+    *: "颜色和位置都对"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_ELSEWHERE
+  desc: beside a ring, what it means. One line.
+  user: core
+  <source>
+    *: "right colour elsewhere"
+  </source>
+  <dest>
+    *: "颜色对，位置不对"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_SOLVED
+  desc: header after a game. Short.
+  user: core
+  <source>
+    *: "Solved"
+  </source>
+  <dest>
+    *: "已破解"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_NOT_SOLVED
+  desc: header after a game. Short.
+  user: core
+  <source>
+    *: "Not solved"
+  </source>
+  <dest>
+    *: "未破解"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_GUESS
+  desc: header: which guess, {1}, of how many, {2}. Short.
+  user: core
+  <source>
+    *: "Guess {1} of {2}"
+  </source>
+  <dest>
+    *: "第 {1}/{2} 次"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_COLOURS
+  desc: entry of the settings, and title of the choice of a number
+  user: core
+  <source>
+    *: "Number of colours"
+  </source>
+  <dest>
+    *: "颜色数量"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_PEGS
+  desc: the same: how many colours the code has in a row
+  user: core
+  <source>
+    *: "Number of pegs"
+  </source>
+  <dest>
+    *: "棋子数量"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_GUESSES
+  desc: the same: how many guesses one has
+  user: core
+  <source>
+    *: "Number of guesses"
+  </source>
+  <dest>
+    *: "猜测次数"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_NUMBERS
+  desc: entry of the settings, and title of the choice of "No" or "Yes": a number on each peg
+  user: core
+  <source>
+    *: "Display numbers"
+  </source>
+  <dest>
+    *: "显示数字"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_FRAMES
+  desc: the same: a ring around each peg
+  user: core
+  <source>
+    *: "Display frames"
+  </source>
+  <dest>
+    *: "显示边框"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. "Try" is the button.
+  user: core
+  <source>
+    *: "Find the hidden colours and their order.|Tap a peg, then its colour. When all have one, tap Try.|A full dot is a peg of the right colour in the right place. A ring is a right colour that belongs elsewhere. A colour may be there more than once.|New numbers of colours, pegs and guesses count from the next game.|When you leave, the game waits for you."
+  </source>
+  <dest>
+    *: "找出隐藏的颜色及其顺序。|点按一个棋子，再点它的颜色。全部选好后，点按“试一试”。|实心圆点表示颜色和位置都对的棋子。圆环表示颜色对但应在别处。同一颜色可能出现多次。|新的颜色数量、棋子数量和猜测次数从下一局起生效。|退出后，游戏会保留进度，等你回来。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Codebuster|By Clément Pit--Claudel.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Codebuster|作者 Clément Pit--Claudel。|自由软件：GNU GPL 第 2 版或更高版本。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

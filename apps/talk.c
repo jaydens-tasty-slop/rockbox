@@ -33,6 +33,9 @@
 #include "splash.h"
 #include "voice_thread.h"
 #include "audio.h"
+#ifdef TALK_WAITS_FOR_AUDIO
+#include "pcm.h"
+#endif
 #include "lang.h"
 #include "language.h"
 #include "talk.h"
@@ -40,6 +43,9 @@
 /*#define LOGF_ENABLE*/
 #include "logf.h"
 #include "bitswap.h"
+#ifdef HAVE_SPOKEN_WORDS
+#include "crc32.h"
+#endif
 #include "plugin.h" /* plugin_get_buffer() */
 #include "debug.h"
 #include "panic.h"
@@ -121,20 +127,37 @@ static int sent; /* how many bytes handed over to playback, owned by ISR */
 static unsigned char curr_hd[3]; /* current frame header, for re-sync */
 static unsigned char last_lang[MAX_FILENAME+1]; /* name of last used lang file (in talk_init) */
 static bool talk_initialized; /* true if talk_init has been called */
+#ifndef HAVE_SPOKEN_WORDS
 static bool give_buffer_away; /* true if we should give the buffers away in shrink_callback if requested */
+#endif /* !HAVE_SPOKEN_WORDS */
 static int talk_temp_disable_count; /* if positive, temporarily disable voice UI (not saved) */
 
+#ifndef HAVE_SPOKEN_WORDS
  /* size of the voice data in the voice file and the actually allocated buffer
   * for it. voicebuf_size is always smaller or equal to voicefile_size */
 static unsigned long voicefile_size, voicebuf_size;
+#endif
 
 struct queue_entry /* one entry of the internal queue */
 {
+#ifdef HAVE_SPOKEN_WORDS
+    int thumb_fd;  /* a .talk file, closed after the clip; -1: voicefile */
+    int offset;    /* start of the clip in its file */
+#else
     int handle;    /* buflib handle to the clip data */
+#endif
     int length;    /* total length of the clip */
     int remaining; /* bytes that still need to be deoded */
 };
 
+#ifdef HAVE_SPOKEN_WORDS
+/* Clips are not kept in RAM: the voice thread reads each a commit_buffer at a
+ * time as it speaks, and a clip's place comes from the index in the file */
+static int voice_fd = -1;       /* the voicefile, kept open */
+#define MAX_OPEN_THUMBS 4       /* .talk clips queued at once */
+static int open_thumbs;
+static int cache_misses;         /* clips looked up in the file */
+#else
 static struct buflib_context clip_ctx;
 
 struct clip_cache_metadata {
@@ -145,12 +168,14 @@ struct clip_cache_metadata {
 static int metadata_table_handle;
 static unsigned max_clips;
 static int cache_hits, cache_misses;
+#endif /* HAVE_SPOKEN_WORDS */
 
 static struct queue_entry queue[QUEUE_SIZE]; /* queue of scheduled clips */
 static struct queue_entry silence, *last_clip;
 
 /***************** Private implementation *****************/
 
+#ifndef HAVE_SPOKEN_WORDS
 static int index_handle, talk_handle;
 
 static int move_callback(int handle, void *current, void *new)
@@ -160,15 +185,17 @@ static int move_callback(int handle, void *current, void *new)
         return BUFLIB_CB_CANNOT_MOVE;
     return BUFLIB_CB_OK;
 }
+#endif /* !HAVE_SPOKEN_WORDS */
 
 
-static struct mutex read_buffer_mutex;
+static struct mutex read_buffer_mutex; /* HAVE_SPOKEN_WORDS: voice_fd's position */
 
 static inline bool check_audio_status(void)
 {
     return true;
 }
 
+#ifndef HAVE_SPOKEN_WORDS
 /* ISR (voice_callback()) must not run during moving of the clip buffer,
  * because the MAS may get out-of-sync */
 static void sync_callback(int handle, bool sync_on)
@@ -248,6 +275,7 @@ static struct buflib_callbacks talk_ops = {
     .sync_callback = sync_callback,
     .shrink_callback = shrink_callback,
 };
+#endif /* !HAVE_SPOKEN_WORDS */
 
 
 static int open_voicefile(void)
@@ -296,6 +324,7 @@ static int id2index(int id)
     return index;
 }
 
+#ifndef HAVE_SPOKEN_WORDS
 #ifndef TALK_PROGRESSIVE_LOAD
 static int index2id(int index)
 {
@@ -502,7 +531,9 @@ static int get_clip(long id, struct queue_entry *q)
     q->remaining = clipsize;
     return 0;
 }
+#endif /* !HAVE_SPOKEN_WORDS */
 
+#ifndef HAVE_SPOKEN_WORDS
 static bool load_index_table(int fd, const struct voicefile_header *hdr)
 {
     ssize_t ret;
@@ -535,6 +566,7 @@ static bool load_index_table(int fd, const struct voicefile_header *hdr)
 
     return true;
 }
+#endif /* !HAVE_SPOKEN_WORDS */
 
 static bool load_header(int fd, struct voicefile_header *hdr)
 {
@@ -552,6 +584,7 @@ static bool load_header(int fd, struct voicefile_header *hdr)
     return true;
 }
 
+#ifndef HAVE_SPOKEN_WORDS
 static bool create_clip_buffer(size_t max_size)
 {
     /* just allocate, populate on an as-needed basis later */
@@ -575,6 +608,43 @@ static inline int load_voicefile_failure(int fd)
         close(fd);
     return -1;
 }
+#endif
+
+#ifdef HAVE_SPOKEN_WORDS
+/* Has the file the clips of this build? Its last bytes (tools/voice_ids.py)
+ * have the hash of its IDs and the CRC of its header and index: a file for
+ * other IDs would say wrong words, one that was cut short has another end, and
+ * one written half over an older one has another start. A hole in the middle
+ * isn't found: that would take reading all of it.
+ * Returns 1 or 0, or -1 if the card can't be read. */
+static int voicefile_fits(int fd)
+{
+    struct { char mark[8]; uint32_t ids, index; } end;
+    unsigned char buf[256];
+    uint32_t crc = 0xffffffff;
+    int left = sizeof(voicefile) +
+        (voicefile.id1_max + voicefile.id2_max) * sizeof(struct clip_entry);
+
+    lseek(fd, 0, SEEK_SET);
+    while (left > 0)
+    {
+        ssize_t got = read(fd, buf, MIN(left, (int)sizeof(buf)));
+        if (got <= 0)
+            return got;
+        crc = crc_32r(buf, got, crc);
+        left -= got;
+    }
+    if (lseek(fd, -(off_t)sizeof(end), SEEK_END) < 0)
+        return 0;
+    ssize_t got = read(fd, &end, sizeof(end));
+    if (got < 0)
+        return -1;
+    return got == sizeof(end) && !memcmp(end.mark, "VoiceIDs", 8) &&
+           betoh32(end.ids) == VOICE_ID_HASH &&
+           betoh32(end.index) == (crc ^ 0xffffffff) &&
+           lseek(fd, sizeof(voicefile), SEEK_SET) >= 0;
+}
+#endif
 
 /* load the voice file into the mp3 buffer */
 static bool load_voicefile_index(int fd)
@@ -592,6 +662,12 @@ static bool load_voicefile_index(int fd)
         return false;
     }
 
+#ifdef HAVE_SPOKEN_WORDS
+    /* a file that is refused stays so: don't look again for each clip */
+    bool had_voicefile = has_voicefile;
+    has_voicefile = false;
+#endif
+
     /* format check */
     if (voicefile.table == sizeof(struct voicefile_header))
     {
@@ -600,7 +676,19 @@ static bool load_voicefile_index(int fd)
             voicefile.id1_max == TALK_FINAL_ID &&
             voicefile.id2_max == TALK_FINAL_ID_VOICEONLY - VOICEONLY_DELIMITER - 1)
         {
+#ifdef HAVE_SPOKEN_WORDS
+            int fits = voicefile_fits(fd);
+            if (fits != 0)
+                has_voicefile = had_voicefile;
+            if (fits < 0) /* the card is gone: try again when it is back */
+            {
+                talk_status = TALK_STATUS_ERR_NOFILE;
+                return false;
+            }
+            if (fits)
+#else
             if (load_index_table(fd, &voicefile))
+#endif
                 return true;
         }
     }
@@ -615,6 +703,84 @@ static bool load_voicefile_index(int fd)
     return false;
 }
 
+#ifdef HAVE_SPOKEN_WORDS
+/* Read part of a file at a position. The UI's threads and the voice thread
+ * share voice_fd. */
+static bool read_at(int fd, int offset, void *buf, size_t count)
+{
+    mutex_lock(&read_buffer_mutex);
+    bool ok = lseek(fd, offset, SEEK_SET) == offset &&
+              read(fd, buf, count) == (ssize_t)count;
+    mutex_unlock(&read_buffer_mutex);
+    return ok;
+}
+
+static bool read_clip_entry(int index, struct clip_entry *entry)
+{
+    if (!read_at(voice_fd, voicefile.table + index * sizeof(*entry), entry,
+                 sizeof(*entry)))
+        return false;
+#ifdef ROCKBOX_LITTLE_ENDIAN
+    entry->offset = swap32(entry->offset);
+    entry->size = swap32(entry->size);
+#endif
+    return true;
+}
+
+static bool open_voice(void)
+{
+    if (voice_fd >= 0)
+        close(voice_fd);
+    voice_fd = -1;
+    /* the voice thread gets it when it is checked: it moves the position */
+    int fd = open_voicefile();
+    if (load_voicefile_index(fd))
+        voice_fd = fd;
+    else if (fd >= 0)
+        close(fd);
+    return voice_fd >= 0;
+}
+
+/* look a clip up in the voice file */
+static int get_clip(long id, struct queue_entry *q)
+{
+    struct clip_entry entry;
+    int index = id2index(id);
+    if (index == -1)
+        return -1;
+    /* the file is closed under us when the card goes (USB, removal) */
+    if ((voice_fd < 0 || !read_clip_entry(index, &entry)) &&
+        (!open_voice() || !read_clip_entry(index, &entry)))
+        return -1;
+    if (entry.size <= 0) /* clip not included in voicefile */
+        return -1;
+
+    cache_misses++;
+    q->thumb_fd = -1;
+    q->offset = entry.offset;
+    q->length = q->remaining = entry.size;
+    return 0;
+}
+
+/* A clip leaves the queue. Call with the queue locked. */
+static void finish_clip(struct queue_entry *qe)
+{
+    if (qe->thumb_fd >= 0)
+    {
+        close(qe->thumb_fd);
+        open_thumbs--;
+    }
+    qe->thumb_fd = -1;
+}
+
+/* Call with the queue locked. */
+static void empty_queue(void)
+{
+    for (; queue_read != queue_write; queue_read = (queue_read + 1) & QUEUE_MASK)
+        finish_clip(&queue[queue_read]);
+    queue_write = queue_read = 0;
+}
+#else
 /* this function caps the voicefile buffer and allocates it. It can
  * be called after talk_init(), e.g. when the voice was temporarily disabled.
  * The buffer size has to be capped again each time because the available
@@ -663,12 +829,35 @@ static bool load_voicefile_data(int fd)
 
     return true;
 }
+#endif /* HAVE_SPOKEN_WORDS */
 
 /* Use a static buffer to avoid difficulties with buflib during
  * buffer passing to the voice_thread (swcodec). Clips can be played
    in chunks so the size is not that important */
 static unsigned char commit_buffer[2<<10];
 
+#ifdef HAVE_SPOKEN_WORDS
+static void* commit_transfer(struct queue_entry *qe, size_t *size)
+{
+    sent = MIN((size_t)qe->remaining, sizeof(commit_buffer));
+    *size = sent;
+    if (!read_at(qe->thumb_fd >= 0 ? qe->thumb_fd : voice_fd,
+                 qe->offset + qe->length - qe->remaining, commit_buffer, sent))
+    {   /* the card went: say no more */
+        talk_queue_lock();
+        empty_queue();
+        talk_queue_unlock();
+        *size = 0;
+    }
+    return commit_buffer;
+}
+
+static inline bool is_silence(struct queue_entry *qe)
+{
+    return silence.length > 0 && qe->thumb_fd < 0 &&
+           qe->offset == silence.offset;
+}
+#else
 static void* commit_transfer(struct queue_entry *qe, size_t *size)
 {
     void *buf = NULL; /* shut up gcc */
@@ -691,11 +880,19 @@ static inline bool is_silence(struct queue_entry *qe)
     else
         return false;
 }
+#endif /* HAVE_SPOKEN_WORDS */
 
 /* called in ISR context (on HWCODEC) if mp3 data got consumed */
 static void mp3_callback(const void** start, size_t* size)
 {
     struct queue_entry *qe = &queue[queue_read];
+#ifdef HAVE_SPOKEN_WORDS
+    if (QUEUE_LEVEL == 0) /* emptied by a failed read */
+    {
+        *size = 0;
+        return;
+    }
+#endif
     /* voice_thread.c hints us how many of the buffer we provided it actually
      * consumed. Because buffers have to be frame-aligned for speex
      * it might be less than what we presented */
@@ -711,6 +908,9 @@ static void mp3_callback(const void** start, size_t* size)
 
     talk_queue_lock();
 
+#ifdef HAVE_SPOKEN_WORDS
+    finish_clip(qe);
+#endif
     /* increment read position for the just played clip */
     queue_read = (queue_read + 1) & QUEUE_MASK;
 
@@ -750,8 +950,36 @@ static bool talk_voice_required(void)
         || (global_settings.talk_file_clip);
 }
 
+#ifdef HAVE_MODERN_KEYBOARD
+bool talk_voice_loaded(void)
+{
+    return has_voicefile;
+}
+#endif
+
+#ifdef HAVE_SPOKEN_WORDS
+static bool card_away;  /* USB has it; the voice file may change */
+
+/* Call before USB gets the card: nothing is said from now on, and the file is
+ * closed, until talk_init() has checked and read it again. */
+void talk_card_away(void)
+{
+    if (!talk_initialized)
+        return;
+    card_away = true;
+    talk_force_shutup();    /* returns when the voice thread has stopped */
+    if (voice_fd >= 0)
+        close(voice_fd);
+    voice_fd = -1;
+}
+#endif /* HAVE_SPOKEN_WORDS */
+
 static bool talk_is_disabled(void)
 {
+#ifdef HAVE_SPOKEN_WORDS
+    if (card_away)
+        return true;
+#endif
     if (talk_temp_disable_count > 0 || (!check_audio_status()))
         return true;
     return false;
@@ -859,6 +1087,9 @@ void talk_force_shutup(void)
     /* Had nothing to do (was frame boundary or not our clip) */
     voice_play_stop();
     talk_queue_lock();
+#ifdef HAVE_SPOKEN_WORDS
+    empty_queue();
+#endif
     queue_write = queue_read = 0; /* reset the queue */
     thumbnail_buf_used = 0;
     talk_queue_unlock();
@@ -878,6 +1109,18 @@ static void queue_clip(struct queue_entry *clip, bool enqueue)
     struct queue_entry *qe;
     int queue_level;
 
+#ifdef TALK_WAITS_FOR_AUDIO
+    if (!pcm_is_initialized())
+    {
+#ifdef TALK_STREAM_CLIPS
+        talk_queue_lock();
+        finish_clip(clip);
+        talk_queue_unlock();
+#endif
+        return;
+    }
+#endif
+
     do_enqueue(enqueue);  /* cut off all the pending stuff */
 
     /* Something is being enqueued, force_enqueue_next override is no
@@ -895,6 +1138,10 @@ static void queue_clip(struct queue_entry *clip, bool enqueue)
         queue[queue_write] = *clip;
         queue_write = (queue_write + 1) & QUEUE_MASK;
     }
+#ifdef HAVE_SPOKEN_WORDS
+    else
+        finish_clip(clip);
+#endif
     talk_queue_unlock();
 
     if (queue_level == 0)
@@ -917,8 +1164,19 @@ static void queue_clip(struct queue_entry *clip, bool enqueue)
 
 void talk_init(void)
 {
+#ifndef HAVE_SPOKEN_WORDS
     int filehandle;
+#endif
     talk_temp_disable_count = 0;
+#ifdef HAVE_SPOKEN_WORDS
+    if (card_away)
+    {
+        /* the file may be another one, or one that fits at last */
+        card_away = false;
+        talk_status = TALK_STATUS_OK;
+    }
+    else
+#endif
     if (talk_initialized && !strcasecmp(last_lang, global_settings.lang_file))
     {
         /* not a new file, nothing to do */
@@ -941,6 +1199,20 @@ void talk_init(void)
     queue_write = queue_read = 0; /* reset the queue */
     memset(&voicefile, 0, sizeof(voicefile));
 
+#ifdef HAVE_SPOKEN_WORDS
+    /* pause clip not accessible; mp3_callback() may queue it all the same */
+    silence.thumb_fd = -1;
+    silence.length = silence.remaining = 0;
+    has_voicefile = open_voice();
+    if (has_voicefile)
+        get_clip(VOICE_PAUSE, &silence);
+    else if (talk_status == TALK_STATUS_ERR_INCOMPATIBLE)
+    {
+        if (global_settings.talk_menu)
+            splashf(HZ, ID2P(LANG_READ_FAILED), ".voice");
+        return;
+    }
+#else
     silence.handle = -1; /* pause clip not accessible */
     voicefile_size = has_voicefile = 0;
     /* need to free these as their size depends on the voice file, and
@@ -996,19 +1268,25 @@ void talk_init(void)
     voicefile_size += BUFLIB_ALLOC_OVERHEAD * max_clips + 64;
 
     load_voicefile_data(filehandle);
+#endif /* HAVE_SPOKEN_WORDS */
 
     /* Initialize the actual voice clip playback engine as well */
     if (talk_voice_required())
         voice_thread_init();
 
+#ifndef HAVE_SPOKEN_WORDS
 out:
     if (filehandle >= 0)
         close(filehandle); /* close again, this was just to detect presence */
+#endif
 }
 
 /* somebody else claims the mp3 buffer, e.g. for regular play/record */
 void talk_buffer_set_policy(int policy)
 {
+#ifdef HAVE_SPOKEN_WORDS
+    (void)policy; /* no buffer to give away */
+#else
 #ifdef DEBUG
     switch(policy)
     {
@@ -1019,6 +1297,7 @@ void talk_buffer_set_policy(int policy)
     }
 #else
     give_buffer_away = (policy == TALK_BUFFER_LOOSE);
+#endif
 #endif
 }
 
@@ -1035,6 +1314,7 @@ int talk_id(int32_t id, bool enqueue)
     if (talk_is_disabled())
         return -1;
 
+#ifndef HAVE_SPOKEN_WORDS
     if (talk_handle <= 0 || index_handle <= 0) /* reload needed? */
     {
         int fd = open_voicefile();
@@ -1043,6 +1323,7 @@ int talk_id(int32_t id, bool enqueue)
         isloaded = load_voicefile_data(fd);
         close(fd);
     }
+#endif
 
     if (id == -1 || !isloaded) /* -1 is an indication for silence */
         return -1;
@@ -1102,6 +1383,34 @@ void talk_force_enqueue_next(void)
 static int _talk_file(const char* filename,
                       const long *prefix_ids, bool enqueue)
 {
+#ifdef HAVE_SPOKEN_WORDS
+    if (talk_is_disabled())
+        return -1;
+
+    do_enqueue(enqueue);
+
+    if (open_thumbs >= MAX_OPEN_THUMBS)
+        return 0;
+    int fd = open(filename, O_RDONLY);
+    if (fd < 0)
+        return 0;
+    int size = ffilesize(fd);
+    if (size <= 0)
+    {
+        close(fd);
+        return size;
+    }
+    /* speak the prefix only now that we know there's a thumbnail after it */
+    if (prefix_ids)
+        talk_idarray(prefix_ids, true);
+    struct queue_entry clip = { .thumb_fd = fd, .length = size,
+                                .remaining = size };
+    talk_queue_lock();
+    open_thumbs++;
+    talk_queue_unlock();
+    queue_clip(&clip, true);
+    return size;
+#else
     int fd;
     int size;
     int handle = -1;
@@ -1162,6 +1471,7 @@ static int _talk_file(const char* filename,
         buflib_free(&clip_ctx, handle);
 
     return size;
+#endif /* HAVE_SPOKEN_WORDS */
 }
 
 int talk_file(const char *root, const char *dir, const char *file,
@@ -1512,6 +1822,7 @@ int talk_time_intervals(long time, int unit_idx, bool enqueue)
     if (talk_is_disabled())
         return -1;
 
+#ifndef HAVE_SPOKEN_WORDS
     if (talk_handle <= 0 || index_handle <= 0) /* reload needed? */
     {
         int fd = open_voicefile();
@@ -1520,6 +1831,7 @@ int talk_time_intervals(long time, int unit_idx, bool enqueue)
         load_voicefile_data(fd);
         close(fd);
     }
+#endif
 
     do_enqueue(enqueue); /* cut off all the pending stuff */
 
@@ -1653,10 +1965,12 @@ void talk_time(const struct tm *tm, bool enqueue)
 
 void talk_announce_voice_invalid(void)
 {
+#ifndef HAVE_SPOKEN_WORDS
     int voice_fd;
     int voice_sz;
     int buf_handle;
     struct queue_entry qe;
+#endif
 
     char talkfile[MAX_PATH];
     const char* const p_lang_def = DEFAULT_VOICE_LANG; /* default */
@@ -1674,6 +1988,16 @@ void talk_announce_voice_invalid(void)
         p_lang = p_lang_def;
     }
 
+#ifdef HAVE_SPOKEN_WORDS
+    /* no voice file at all is no invalid one */
+    if (global_settings.talk_menu && talk_status != TALK_STATUS_OK &&
+        talk_status != TALK_STATUS_ERR_NOFILE)
+    {
+        voice_thread_init();
+        if (_talk_file(talkfile, NULL, false) > 0)
+            voice_wait();
+    }
+#else
     if (global_settings.talk_menu && talk_status != TALK_STATUS_OK)
     {
         voice_fd = open(talkfile, O_RDONLY);
@@ -1711,12 +2035,15 @@ void talk_announce_voice_invalid(void)
         close(voice_fd);
         return;
     }
+#endif
 }
 
 bool talk_get_debug_data(struct talk_debug_data *data)
 {
     char* p_lang = DEFAULT_VOICE_LANG; /* default */
+#ifndef HAVE_SPOKEN_WORDS
     struct clip_cache_metadata *cc;
+#endif
 
     memset(data, 0, sizeof(*data));
 
@@ -1727,7 +2054,11 @@ bool talk_get_debug_data(struct talk_debug_data *data)
 
     strmemccpy(data->voicefile, p_lang, sizeof(data->voicefile));
 
+#ifdef HAVE_SPOKEN_WORDS
+    if (!has_voicefile || voice_fd < 0)
+#else
     if (!has_voicefile || index_handle <= 0)
+#endif
     {
         if (data->status == TALK_STATUS_OK)
             data->status = TALK_STATUS_ERR_NOFILE;
@@ -1735,8 +2066,10 @@ bool talk_get_debug_data(struct talk_debug_data *data)
         return false;
     }
 
+#ifndef HAVE_SPOKEN_WORDS
     struct clip_entry *clips = core_get_data(index_handle);
     int cached = 0;
+#endif
     int real_clips = 0;
 
     data->num_clips = voicefile.id1_max + voicefile.id2_max;
@@ -1744,7 +2077,12 @@ bool talk_get_debug_data(struct talk_debug_data *data)
     data->min_clipsize = INT_MAX;
     for(int i = 0; i < data->num_clips; i++)
     {
+#ifdef HAVE_SPOKEN_WORDS
+        struct clip_entry entry;
+        int size = read_clip_entry(i, &entry) ? entry.size : 0;
+#else
         int size = clips[i].size & (~LOADED_MASK);
+#endif
         if (!size) continue;
         real_clips += 1;
         if (size < data->min_clipsize)
@@ -1761,14 +2099,21 @@ bool talk_get_debug_data(struct talk_debug_data *data)
         return false;
     }
 
+#ifndef HAVE_SPOKEN_WORDS
     cc = buflib_get_data(&clip_ctx, metadata_table_handle);
     for (int i = 0; i < (int) max_clips; i++)
     {
         if (cc[i].handle > 0)
             cached += 1;
     }
+#endif
     data->avg_clipsize /= real_clips;
     data->num_empty_clips = data->num_clips - real_clips;
+#ifdef HAVE_SPOKEN_WORDS
+    data->memory_allocated = sizeof(commit_buffer) + sizeof(voicefile);
+    data->memory_used = data->memory_allocated;
+    data->cache_misses = cache_misses;
+#else
     data->memory_allocated = sizeof(commit_buffer) + sizeof(voicefile)
                          + data->num_clips * sizeof(struct clip_entry)
                          + voicebuf_size;
@@ -1778,6 +2123,7 @@ bool talk_get_debug_data(struct talk_debug_data *data)
     data->cached_clips = cached;
     data->cache_hits   = cache_hits;
     data->cache_misses = cache_misses;
+#endif
 
     return true;
 }

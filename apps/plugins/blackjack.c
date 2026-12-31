@@ -1176,12 +1176,12 @@ static unsigned int blackjack_get_yes_no(const char *message) {
             case (BJACK_RIGHT|BUTTON_REPEAT):
                 choice ^= 1;
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case BJACK_SELECT: breakout = true;
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B:
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
@@ -1302,7 +1302,7 @@ static signed int blackjack_get_amount(const char *message,
                 }
                 break;
 #ifdef BJACK_MAX
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
 #endif
             case BJACK_MAX :
@@ -1311,7 +1311,7 @@ static signed int blackjack_get_amount(const char *message,
                 break;
 #endif
 #ifdef BJACK_MIN
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L1:
 #endif
             case BJACK_MIN :
@@ -1319,7 +1319,7 @@ static signed int blackjack_get_amount(const char *message,
                 changed = true;
                 break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B:
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
@@ -1328,7 +1328,7 @@ static signed int blackjack_get_amount(const char *message,
                 breakout = true;
                 amount = 0;
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case BJACK_SELECT:
@@ -1484,7 +1484,7 @@ static unsigned int blackjack_menu(void) {
                         "Quit without Saving", "Quit");
 
     while(!breakout) {
-        switch(rb->do_menu(&menu, &selection, NULL, false)) {
+        switch(plugin_do_menu(&menu, &selection, NULL, false)) {
             case 0:
                 breakout = true;
                 if(resume_file)
@@ -1517,11 +1517,18 @@ static unsigned int blackjack_menu(void) {
             case MENU_ATTACHED_USB:
                 return BJ_USB;
 
-#if CONFIG_KEYPAD == YP3_PAD
+#ifdef PLUGIN_MENU_BACK
             /* Left leaves the menu as Quit does (a hand in play is saved):
              * the game's long-Select quit comes back to this menu, which
              * else only redraws on a cancel (TS17 torture 7 step 19) */
             case GO_TO_PREVIOUS:
+                /* Back (the key, the theme's, the swipe) resumes a hand in
+                 * play (not one saved on the card) */
+                if (resume && !resume_file)
+                {
+                    breakout = true;
+                    break;
+                }
                 return resume ? BJ_QUIT : BJ_QUIT_WITHOUT_SAVING;
 #endif
 
@@ -1641,7 +1648,7 @@ static int blackjack(struct game_context* bj) {
             button = rb->button_get(true);
 
             switch(button) {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_A:
 #endif
                 case BJACK_SELECT:
@@ -1667,13 +1674,13 @@ static int blackjack(struct game_context* bj) {
                     update_total(bj);
 
                     break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_B:
 #endif
                 case BJACK_STAY:
                     bj->end_hand = true;
                     break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_Y:
 #endif
                 case BJACK_DOUBLEDOWN:
@@ -1693,7 +1700,7 @@ static int blackjack(struct game_context* bj) {
                     }
                     break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_MENU:
                 case BUTTON_PAD_HOME:
 #endif

@@ -112,6 +112,7 @@ static inline void talk_buffer_set_policy(int policy) { (void)policy; }
 static inline void talk_init(void) {}
 static inline int talk_get_bufsize(void) { return 0; }
 static inline size_t talkbuf_init(char* bufstart) { (void)bufstart; return 0; }
+static inline bool talk_voice_loaded(void) { return false; }
 static inline bool is_voice_queued(void) { return false; }
 static inline int talk_id(int32_t id, bool enqueue)
     { (void)id; (void)enqueue; return 0; }
@@ -170,6 +171,9 @@ extern const char* const file_thumbnail_ext; /* ".talk" for file voicing */
 void talk_init(void);
 int talk_get_bufsize(void); /* get the loaded voice file size */
 size_t talkbuf_init(char* bufstart);
+#ifdef HAVE_MODERN_KEYBOARD
+bool talk_voice_loaded(void); /* the language's voice file is there to speak */
+#endif
 bool is_voice_queued(void); /* Are there more voice clips to be spoken? */
 int talk_id(int32_t id, bool enqueue); /* play a voice ID from voicefont */
 /* play a thumbnail from file */
@@ -259,6 +263,9 @@ struct talk_debug_data {
 
 #ifndef HAVE_NO_VOICE
 void talk_announce_voice_invalid(void);
+#endif
+#ifdef HAVE_SPOKEN_WORDS
+void talk_card_away(void);
 #endif
 
 #ifdef HAVE_NO_VOICE

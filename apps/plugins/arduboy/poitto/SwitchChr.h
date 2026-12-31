@@ -9,9 +9,9 @@ class SwitchChr : public MapChr
   public:
   char sGroup;
   Game* game;
-  Chr* preHitChrs[4]; // memory
+  Chr* preHitChrs[8]; // memory, every character can stand here
   byte preHitChrsIndex = 0;
-  Chr* hitChrs[4]; // memory
+  Chr* hitChrs[8]; // memory
   byte hitChrsIndex = 0;
   SwitchChr(byte px, byte py, byte pw, byte ph, Game* game);
   void hit(Chr* target);

@@ -62,6 +62,32 @@ struct line_desc_scroll {
     bool used;
 };
 
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+/* A line flagged clear_corners stays on the part of its row that the
+ * panel's rounded corners leave visible: it starts right of the left
+ * corner, and the viewport's width shrinks to clear the right one.
+ * Right-aligned (RTL) text starts at the right, so the narrower width
+ * clears its start; its far end can still meet the left corner. x may be
+ * NULL when the line's start is already placed. */
+static void clear_corners(struct screen *display, const struct viewport *vp,
+                          int y, const struct line_desc *line,
+                          int *x, int *width)
+{
+    if (line->clear_corners && display->screen_type == SCREEN_MAIN)
+    {
+        int height = line->height == -1 ? display->getcharheight()
+                                        : line->height;
+        int left, right;
+        viewport_corner_insets(vp->y + y, height, &left, &right);
+        if (x && !VP_IS_RTL(vp))
+            *x = MAX(*x, left - vp->x);
+        right -= LCD_WIDTH - (vp->x + vp->width);
+        if (right > 0)
+            *width = vp->width - right;
+    }
+}
+#endif
+
 /* Allocate MAX_LINES+1 because at the time get_line_desc() is called
  * the scroll engine did not yet determine that it ran out of lines
  * (because puts_scroll_func() wasn't called yet. Therefore we can
@@ -100,6 +126,16 @@ static void scroller(struct scrollinfo *s, struct screen *display)
     }
     else
     {
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+        /* draw into a narrowed copy: this runs in the scroll thread, and
+         * the UI thread owns the line's viewport */
+        struct viewport *vp = *display->current_viewport;
+        struct viewport clip = *vp;
+        clear_corners(display, vp,
+                      s->y - (line->desc.height/2 - display->getcharheight()/2),
+                      &line->desc, NULL, &clip.width);
+        display->set_viewport_ex(&clip, 0);
+#endif
 #ifdef ROUNDED_SELECTOR
         int y = s->y - (line->desc.height/2 - display->getcharheight()/2);
         int rounded = style_line(display, s->x, y, &line->desc);
@@ -109,6 +145,9 @@ static void scroller(struct scrollinfo *s, struct screen *display)
 #else
         style_line(display, s->x, s->y - (line->desc.height/2 - display->getcharheight()/2), &line->desc);
         put_text(display, s->x, s->y, &line->desc, s->line, true, s->offset);
+#endif
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+        display->set_viewport_ex(vp, 0);
 #endif
     }
 }
@@ -526,6 +565,12 @@ void vput_line(struct screen *display,
         bg = display->get_background();
     }
 #endif
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+    /* narrowed in place: a scrolling line keeps this viewport */
+    struct viewport *vp = *display->current_viewport;
+    int vp_width = vp->width;
+    clear_corners(display, vp, y, line, &x, &vp->width);
+#endif
 #ifdef ROUNDED_SELECTOR
     int rounded = style_line(display, x, y, line);
     print_line(display, x, y, line, fmt, ap);
@@ -534,6 +579,9 @@ void vput_line(struct screen *display,
 #else
     style_line(display, x, y, line);
     print_line(display, x, y, line, fmt, ap);
+#endif
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+    vp->width = vp_width;
 #endif
 #if (LCD_DEPTH > 1 || (defined(LCD_REMOTE_DEPTH) && LCD_REMOTE_DEPTH > 1))
     if (display->depth > 1 && line->style > STYLE_INVERT)

@@ -281,7 +281,12 @@ static int scrobbler_menu_action(int selection, bool has_log)
 
 static int scrobbler_menu(bool resume)
 {
-    int selection = resume ? 5 : 0; /* if resume we are returning from log view */
+    /* if resume we are returning from log view */
+#ifdef HAVE_MENU_SEPARATORS
+    int selection = resume ? 6 : 0; /* View log, not the empty line above */
+#else
+    int selection = resume ? 5 : 0;
+#endif
 
     struct viewport parentvp[NB_SCREENS];
     FOR_NB_SCREENS(l)

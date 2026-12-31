@@ -1,0 +1,9 @@
+pages.c
+touchpad.c
+reports.c
+#if defined(HAVE_USB_REMOTE) || defined(SIMULATOR)
+remote_control.c
+#endif
+#ifdef SIMULATOR
+fake_usb_remote.c
+#endif

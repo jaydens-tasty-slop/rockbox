@@ -11,10 +11,10 @@ PBMPINCDIR = $(BUILDDIR)/pluginbitmaps
 PFLAGS += -I$(PBMPINCDIR)
 
 ifneq ($(strip $(BMP2RB_MONO)),)
-PBMP = $(call preprocess, $(APPSDIR)/plugins/bitmaps/mono/SOURCES)
+PBMP = $(call preprocess, $(APPSDIR)/plugins/bitmaps/mono/SOURCES,-DPLUGIN_BITMAPS)
 endif
 ifneq ($(strip $(BMP2RB_NATIVE)),)
-PBMP += $(call preprocess, $(APPSDIR)/plugins/bitmaps/native/SOURCES)
+PBMP += $(call preprocess, $(APPSDIR)/plugins/bitmaps/native/SOURCES,-DPLUGIN_BITMAPS)
 endif
 ifneq ($(strip $(BMP2RB_REMOTEMONO)),)
 PBMP += $(call preprocess, $(APPSDIR)/plugins/bitmaps/remote_mono/SOURCES)

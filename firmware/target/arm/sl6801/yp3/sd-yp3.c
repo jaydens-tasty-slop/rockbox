@@ -1,10 +1,12 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /*
- * SL6801 (YP3) SD host driver: cold card discovery, then synchronous
+ * SL6801 / SL6806 (YP3 / YP4) SD host driver: cold card discovery, then synchronous
  * transfers on a 4-bit bus by descriptor DMA, up to 32 blocks per command
  * (CMD18/CMD25 with auto-stop). Buffers that are not word-aligned go
  * through a small aligned bounce buffer.
- * Polled, no interrupts.
+ * Polled, no interrupts. The SL6806 (YP4) has the same host at another base,
+ * block gate and clock register, and its own host set-up words; those are
+ * under SL6801_CHIP == 6806.
  */
 #include <stdint.h>
 #include <stdbool.h>
@@ -19,20 +21,34 @@
 #include "sdmmc.h"
 #include "storage.h"
 #include "button.h"
+#include "backlight.h"
 #include "lcd.h"
+#include "font.h"
+#include "usb.h"
 #include "power.h"
+#if SL6801_CHIP != 6806
 #include "gpio-yp3.h"
 #include "board-yp3.h"
+#else
+#include "board-sl6806.h"
+#include "gpio-yp3.h"
+#endif
 #include "mmio-sl6801.h"
 
 /* ------------------------------------------------------------------ */
-/* SD host controller at 0x40003000. Facts
+/* SD host controller (SD_BASE). Not from a datasheet (there is none): facts
  * come from stock firmware and our own testing. Many bit layouts (EVENT,
  * STATUS, command flags, the DMA block) also match the Synopsys
  * DesignWare MMC host, though the low register offsets differ; "DW:" notes give that role as a hint only. */
 
+#if SL6801_CHIP == 6806
+#define SD_CLOCK_SEL  CLK_SEL_12    /* clock 0x41 */
+#else
+#define SD_CLOCK_SEL  CLK_SEL_11
+#endif
+
 /* +0x00 control. */
-#define SD_CTRL       0x40003000u
+#define SD_CTRL       (SD_BASE + 0x00u)
 #define SD_CTRL_RESET_ALL  0x7u        /* bits 2:0 reset, set together at cold
                                           reset (DW: controller/FIFO/DMA) */
 #define SD_CTRL_BIT2       (1u << 2)   /* self-clears when the reset is done
@@ -45,8 +61,8 @@
 
 /* +0x04 command, +0x08 argument. Writing a command word with START set
  * issues it; START reads 1 until the controller has taken the command. */
-#define SD_CMD        0x40003004u
-#define SD_ARG        0x40003008u
+#define SD_CMD        (SD_BASE + 0x04u)
+#define SD_ARG        (SD_BASE + 0x08u)
 #define CMD_START      0x80000000u
 /* START | bit 21 (no index) is issued after a controller reconfiguration;
  * we issue it only after the cold reset, not after select_data_clock().
@@ -82,8 +98,12 @@
 #define CMD2_PACKED   (SD_CMD_INDEX(2) | SD_CMDF_STD | \
                        SD_CMDF_LONG)               /* 0x25c2 */
 #define CMD3_PACKED   (SD_CMD_INDEX(3) | SD_CMDF_STD)          /* 0x2543 */
+#if SL6801_CHIP == 6806
+#define ACMD6_PACKED  0x2546u   /* stock's command table (response CRC checked) */
+#else
 #define ACMD6_PACKED  (SD_CMD_INDEX(6) | SD_CMDF_RESP | SD_CMDF_BIT10 | \
                        SD_CMDF_BIT13)              /* 0x2446 */
+#endif
 #define CMD7_PACKED   (SD_CMD_INDEX(7) | SD_CMDF_STD)          /* 0x2547 */
 #define CMD8_PACKED   (SD_CMD_INDEX(8) | SD_CMDF_STD)          /* 0x2548 */
 #define CMD9_PACKED   (SD_CMD_INDEX(9) | SD_CMDF_STD | \
@@ -100,17 +120,21 @@
 /* +0x0c block length, +0x10 total byte count of the data phase, +0x14
  * timeout. Stock firmware writes 0xffffff40 (DW: data timeout 31:8, response
  * timeout 7:0); we write all ones. */
-#define SD_BLEN       0x4000300cu
-#define SD_BCNT       0x40003010u
-#define SD_TIMEOUT    0x40003014u
+#define SD_BLEN       (SD_BASE + 0x0cu)
+#define SD_BCNT       (SD_BASE + 0x10u)
+#define SD_TIMEOUT    (SD_BASE + 0x14u)
 #define SD_TIMEOUT_MAX 0xffffffffu
+#define SD_TIMEOUT_STOCK 0xffffff40u   /* stock's SL6806 value */
+/* SL6806 set-up words (stock's): +0x4c and +0x64. */
+#define SD_HOST_4C    (SD_BASE + 0x4cu)
+#define SD_HOST_64    (SD_BASE + 0x64u)
 
 /* +0x18 bus width: bit 0 = 4-bit data bus (set after ACMD6). */
-#define SD_WIDTH      0x40003018u
+#define SD_WIDTH      (SD_BASE + 0x18u)
 #define SD_WIDTH_4BIT  (1u << 0)
 
 /* +0x34 events, write 1 to clear. */
-#define SD_EVENT      0x40003034u
+#define SD_EVENT      (SD_BASE + 0x34u)
 #define SD_EVENT_CMD_DONE   (1u << 2)   /* command finished (response
                                            received, if one was expected;
                                            CMD0 waits on it too) */
@@ -123,6 +147,13 @@
 #define SD_EVENT_BIT16      (1u << 16)  /* DW: SDIO interrupt (DAT1 low
                                            outside a data phase); seen
                                            after a read was stopped */
+#if SL6801_CHIP == 6806
+/* It means nothing for a memory card, and latched between good transfers
+ * on the D30 (each cost a new card start) */
+#define SD_EVENT_NOT_BUSY   SD_EVENT_BIT16
+#else
+#define SD_EVENT_NOT_BUSY   0u
+#endif
 #define SD_EVENT_BIT31      (1u << 31)  /* role unknown; see below */
 #define EVENT_ERROR    (SD_EVENT_BIT8 | SD_EVENT_BIT9)
 /* Acknowledge-everything value: bits 1, 2, 6-13 and 15. */
@@ -139,21 +170,21 @@
 
 /* +0x38..+0x44 response words, most significant first: a short response
  * is RESP0, a 136-bit one runs from +0x44 (bits 127:96) down to +0x38. */
-#define SD_RESP0      0x40003038u
+#define SD_RESP0      (SD_BASE + 0x38u)
 
 /* +0x48 status. Bits 16:11 hold the index of the last response. */
-#define SD_STATUS     0x40003048u
+#define SD_STATUS     (SD_BASE + 0x48u)
 #define SD_STATUS_RESP_INDEX(v) (((v) >> 11) & 0x3fu)
 
 /* +0x80..+0x90: the block's own descriptor DMA. */
-#define SD_DMA_CTRL   0x40003080u
+#define SD_DMA_CTRL   (SD_BASE + 0x80u)
 #define SD_DMA_CTRL_ENABLE  (1u << 7)   /* cleared to stop */
 #define SD_DMA_CTRL_ON      0x83u       /* enable, plus bits 1:0 (F-0010;
                                            DW: soft reset + fixed burst) */
-#define SD_DMA_START  0x40003084u       /* write 1: fetch the descriptor */
-#define SD_DMA_STATUS 0x4000308cu       /* write 1 to clear */
-#define SD_DMA_DESC   0x40003088u       /* first descriptor (F-0010) */
-#define SD_DMA_IEN    0x40003090u       /* 3 (F-0010; DW: TX/RX done) */
+#define SD_DMA_START  (SD_BASE + 0x84u)       /* write 1: fetch the descriptor */
+#define SD_DMA_STATUS (SD_BASE + 0x8cu)       /* write 1 to clear */
+#define SD_DMA_DESC   (SD_BASE + 0x88u)       /* first descriptor (F-0010) */
+#define SD_DMA_IEN    (SD_BASE + 0x90u)       /* 3 (F-0010; DW: TX/RX done) */
 #define SD_DMA_IEN_TXRX 3u
 #define SD_DMA_STATUS_TX_DONE (1u << 0)
 #define SD_DMA_STATUS_RX_DONE (1u << 1)
@@ -163,11 +194,11 @@
 
 /* +0x100: bit 1 set by the cold setup and around DMA writes, clear
  * otherwise. Role unknown (DW: busy-clear interrupt). */
-#define SD_REG_100    0x40003100u
+#define SD_REG_100    (SD_BASE + 0x100u)
 #define SD_REG_100_BIT1 (1u << 1)
 
-/* Clock selector 0x11 (card clock) and clock gate 36 (the controller). */
-#define SD_CLOCK_SEL   CLK_SEL_11
+/* Card clock selector (0x11; 0x41 on the SL6806) and the controller's
+ * clock gate (CLK_GATE_ID_SD). */
 /* Selector 0x11 fields: bit 4 clear = source 10 (configured as
  * 24 MHz, unmeasured); divider field 19:16 plus bit 8, 7 + bit 8 = /64. */
 #define SD_CLK_SOURCE_BIT  (1u << 4)
@@ -187,6 +218,7 @@
 #define R1_STATE_TRAN  (4u << 9)    /* transfer state */
 #define R1_STATE(r)    (((r) >> 9) & 15u)
 #define R1_STATE_TRAN_VALUE 4u
+#define R1_STATE_STBY_VALUE 3u
 /* CMD8: voltage 2.7-3.6 V (bits 11:8 = 1), check pattern 0xaa; the card
  * echoes both in the low 12 bits. */
 #define CMD8_ARG       0x1aau
@@ -262,7 +294,12 @@ uint32_t read_op(struct op *op, uint32_t address)
 
 /* The YP3-A2's stock firmware uses the card on one line (F-0326); whether the
  * other three are wired is not known, so card_first_start() tries them. */
+#if SL6801_CHIP != 6806 && !defined(YP3_VARIANT_T28M)
+#define HAVE_ONE_BIT_BOARD
 static bool one_bit_bus;
+#else
+#define one_bit_bus false
+#endif
 
 static int wait_command(struct op *op)
 {
@@ -332,7 +369,8 @@ static inline __attribute__((always_inline)) bool controller_idle(void)
     return (REG(SD_CMD) & CMD_START) == 0u &&
            (REG(SD_DMA_CTRL) & SD_DMA_CTRL_ENABLE) == 0u &&
            (REG(SD_DMA_STATUS) & ~SD_DMA_STATUS_BIT13) == 0u &&
-           REG(SD_EVENT) == 0u && REG(SD_REG_100) == 0u;
+           (REG(SD_EVENT) & ~SD_EVENT_NOT_BUSY) == 0u &&
+           REG(SD_REG_100) == 0u;
 }
 
 /* ------------------------------------------------------------------ */
@@ -578,6 +616,31 @@ static __attribute__((naked, noinline)) void data_clock_settle(void)
                      "b 1b");
 }
 
+#if SL6801_CHIP == 6806
+/* Host words for the data rate: stock's, set after the card is selected and
+ * the bus width is set. */
+static int host_setup(uint32_t mode, uint32_t word4c);
+
+/* Stock's rate change: clock off, source clock 8 on (96 MHz here: root
+ * 0x40080030 bit 3 clear, bits 2:0 = 1), select source 8, n = 4 (24 MHz),
+ * 100 empty loop passes, clock on; then the host's data-rate words. */
+static int select_data_clock(void)
+{
+    uint32_t root = REG(CLK_ROOT), v;
+    dev_log("sd root clock %08lx", (unsigned long)root);
+    if ((root & 0xfu) != 1u)
+        return SD_E_STATE;
+    REG(SD_CLOCK_SEL) = REG(SD_CLOCK_SEL) & ~CLK_SEL_ENABLE;
+    REG(CLK_ROOT) = root | CLK_ROOT_SOURCE8_ENABLE;
+    v = REG(SD_CLOCK_SEL) | SD_CLK_SOURCE_BIT;
+    REG(SD_CLOCK_SEL) = (v & ~SD_CLK_DIV_MASK) | (3u << 16);   /* n = 4 */
+    data_clock_settle();
+    REG(SD_CLOCK_SEL) = REG(SD_CLOCK_SEL) | CLK_SEL_ENABLE;
+    int rc = host_setup(0xc0000000u, 0x1003000cu);
+    REG(SD_REG_100) &= ~SD_REG_100_BIT1;    /* idle for the transfers */
+    return rc;
+}
+#else
 static int select_data_clock(void)
 {
     uint32_t before = REG(SD_CLOCK_SEL), value;
@@ -598,11 +661,35 @@ static int select_data_clock(void)
     REG(SD_CLOCK_SEL) = value | CLK_SEL_ENABLE;                /* gate on */
     return REG(SD_CLOCK_SEL) == (before & ~SD_CLK_DIV_MASK) ? 0 : SD_E_STATE;
 }
+#endif
 
 /* ------------------------------------------------------------------ */
 /* Cold card discovery.                                                */
 
 
+#if SL6801_CHIP == 6806
+/* Pad descriptors, in the order the pads are set (Y4-F-0060) */
+static const uint32_t card_pads[6] = {
+    PIN_DESC(PAD_SD_0, 0x5b8), PIN_DESC(PAD_SD_1, 0x5ab),
+    PIN_DESC(PAD_SD_2, 0x5bb), PIN_DESC(PAD_SD_3, 0x5bb),
+    PIN_DESC(PAD_SD_4, 0x5bb), PIN_DESC(PAD_SD_5, 0x5b0),
+};
+
+static void pad_config(uint32_t desc)
+{
+    ((void (*)(uint32_t))ROM_PIN_CONFIG)(desc);
+}
+
+static void setup_clock_and_pins(void)
+{
+    /* Identification rate: source 0x3b (24 MHz, bit 4 clear), n = 64, then
+     * the clock on. */
+    uint32_t v = REG(SD_CLOCK_SEL) & ~(SD_CLK_DIV_MASK | SD_CLK_SOURCE_BIT);
+    REG(SD_CLOCK_SEL) = v | SD_CLK_DIV_64 | CLK_SEL_ENABLE;
+    for (unsigned i = 0; i < 6u; i++)
+        pad_config(card_pads[i]);
+}
+#else
 static void setup_clock_and_pins(void)
 {
     static const uint32_t pins[6] = {   
@@ -619,6 +706,7 @@ static void setup_clock_and_pins(void)
     for (unsigned i = 0; i < 6u; i++)
         yp3_pin_config(PIN_OWNER_SD, pins[i]);
 }
+#endif
 
 /* Gate 36 off, wait 5 ms (1000 counter ticks per ms), gate 36 on, check
  * ACK. */
@@ -646,6 +734,42 @@ static bool wait_cmd_idle(uint32_t limit)
     return false;
 }
 
+#if SL6801_CHIP == 6806
+/* Stock's host words, in its order: mode bits 31:30 (the second argument is
+ * ORed into 0x40000000), the bare command, events masked to bit 2, word
+ * 0x4c, 0x64 = 0xfff, +0x100 bit 1, timeout. */
+static int host_setup(uint32_t mode, uint32_t word4c)
+{
+    REG(SD_CTRL) = (REG(SD_CTRL) & 0x3fffffffu) | mode;
+    REG(SD_CMD) = CMD_START | SD_CMD_BIT21_ONLY;
+    if (!wait_cmd_idle(RST_BUDGET))
+        return SD_E_TIMEOUT;
+    REG(SD_EVENT) = REG(SD_EVENT) & 4u;
+    REG(SD_HOST_4C) = (REG(SD_HOST_4C) & 0x8000f000u) | word4c;
+    REG(SD_HOST_64) = 0xfffu;
+    REG(SD_REG_100) |= SD_REG_100_BIT1;
+    REG(SD_TIMEOUT) = SD_TIMEOUT_STOCK;
+    return 0;
+}
+
+static int controller_reset(void)
+{
+    uint32_t n;
+    REG(SD_CTRL) = REG(SD_CTRL) | SD_CTRL_RESET_ALL;
+    for (n = 0; n < RST_BUDGET; n++)
+        if ((REG(SD_CTRL) & SD_CTRL_RESET_ALL) == 0u)
+            break;
+    if (n == RST_BUDGET)
+        return SD_E_TIMEOUT;
+    n = host_setup(0x40000000u, 0x20070008u);
+    if (n)
+        return n;
+    REG(SD_WIDTH) &= ~SD_WIDTH_4BIT;
+    REG(SD_TIMEOUT) = SD_TIMEOUT_STOCK;
+    REG(SD_CTRL) = 0x40000000u;
+    return 0;
+}
+#else
 static int controller_reset(void)
 {
     uint32_t v, n;
@@ -670,6 +794,7 @@ static int controller_reset(void)
     REG(SD_TIMEOUT) = SD_TIMEOUT_MAX;
     return 0;
 }
+#endif
 
 static uint32_t packed_cmd(uint32_t id)
 {
@@ -792,6 +917,47 @@ static int csd_capacity(const uint32_t csd[4], uint32_t *sectors)
 
 /* Clock/pins, gate36 cycle, controller reset, CMD0/8/55+41/2/3/9/7 (/16),
  * CMD13. Fills the card info; performs no data transfer. */
+static bool card_out;           /* nothing is read or written any more */
+static bool ask_card;           /* a start after an error: is it still that card? */
+
+/* Whether the card has had power since it was started: it still answers to
+ * the address it got then. One that was out is idle, without an address. (So
+ * is one whose supply failed for a moment, and one that hangs until its supply
+ * is cut, as seen once on a YP4, may not answer either: they can't be told
+ * apart.) Only card_power_cycle() cuts the supply itself, and that comes
+ * later. The bus has just had an error, so one lost answer proves nothing.
+ * The controller sends nothing between its reset and the clock's setup, so
+ * this comes after both. */
+#define KEPT_STATE_TRIES 8u
+static bool card_kept_state(void)
+{
+    /* a card still busy with a write answers too: not held until it is done */
+    const uint32_t command = CMD13_PACKED & ~SD_CMDF_BIT13;
+    for (unsigned t = 0; t < KEPT_STATE_TRIES; t++) {
+        uint32_t event = 0;
+        if (t)
+            sleep(1);
+        REG(SD_EVENT) = REG(SD_EVENT) & ~SD_EVENT_BIT31;
+        if (!wait_cmd_idle(CMD_BUDGET))
+            continue;
+        REG(SD_ARG) = card_rca << RCA_SHIFT;
+        REG(SD_CMD) = command | CMD_START;
+        if (!wait_cmd_idle(CMD_BUDGET))
+            continue;
+        for (unsigned n = 0; n < CMD_BUDGET; n++) {
+            event = REG(SD_EVENT);
+            if (event & (SD_EVENT_CMD_DONE | SD_EVENT_BIT8))
+                break;
+        }
+        REG(SD_EVENT) = SD_EVENT_ACK_ALL;
+        if ((event & SD_EVENT_CMD_DONE) && !(event & SD_EVENT_ERRORS) &&
+            SD_STATUS_RESP_INDEX(REG(SD_STATUS)) == 13u &&
+            R1_STATE(REG(SD_RESP0)) >= R1_STATE_STBY_VALUE)
+            return true;
+    }
+    return false;
+}
+
 static int cold_prepare(void)
 {
     uint32_t response = 0, ocrstart, i, rca, ccs, ocr = 0, csd[4], cid[4], sectors;
@@ -803,6 +969,25 @@ static int cold_prepare(void)
     if (status) return status;
     status = controller_reset();
     if (status) return status;
+#if SL6801_CHIP == 6806
+    /* TODO(yp4): event bit 16 (role unknown) set from the first command on,
+     * after a restart that did not power the chip down (12/16), kept the
+     * host from idle: the card failed every retry. Not acknowledged by
+     * SD_EVENT_ACK_ALL; write it back to clear (the register is
+     * write-1-to-clear, Y4-F-0061's inference). Never set on a cold start. */
+    if (REG(SD_EVENT) & SD_EVENT_BIT16) {
+        uint32_t was = REG(SD_EVENT);
+        REG(SD_EVENT) = SD_EVENT_BIT16;
+        dev_log("sd: event %08lx after the reset; bit 16 written: %08lx",
+                (unsigned long)was, (unsigned long)REG(SD_EVENT));
+    }
+#endif
+    if (ask_card) {
+        ask_card = false;       /* CMD0 takes its address */
+        card_out = !card_kept_state();
+        if (card_out)
+            return SD_E_STATE;
+    }
     status = cold_command(0, 0, false, &response);
     if (status) return status;
     status = cold_command(8, CMD8_ARG, true, &response);
@@ -906,13 +1091,18 @@ static int bind_card(void)
 /* Rockbox storage API.                                                */
 
 static int card_init(void);
+static void card_was_out(void);
 
 /* A failed transfer (a CRC error, a timeout) leaves the card and the
  * controller in an unknown state: the controller may still be in the data
  * phase, raising events, and the card still sending or waiting for data.
  * Start both again as at boot and repeat the transfer. A card that still
  * fails gets -EIO for this request only; the next request starts the card
- * again first. */
+ * again first.
+ * Not a card that has been out of the player meanwhile, or another one: the
+ * filesystem's cached sectors, its place in the FAT and the open files are
+ * of the card as it was, and a write with them destroys what was put on it
+ * elsewhere. */
 #define TRANSFER_TRIES 3u
 
 static bool card_restart_due;
@@ -934,18 +1124,38 @@ static void controller_quiet(void)
 static int card_restart(void)
 {
     controller_quiet();
-    return card_init();
+
+    uint32_t cid[4];
+    for (unsigned i = 0; i < 4u; i++)
+        cid[i] = card_info.cid[i];
+    ask_card = true;
+    /* once asked, the card's state is lost, so one that doesn't start now
+     * may be out for any time until the next request */
+    for (unsigned t = 0; t < TRANSFER_TRIES && !card_out; t++) {
+        int rc = card_init();
+        if (rc == 0) {
+            card_out = memcmp(cid, card_info.cid, sizeof cid) != 0;
+            if (!card_out)
+                return 0;
+        }
+    }
+    dev_log("sd: the card was out");
+    card_out = true;
+    return SD_E_STATE;
 }
 
 static int transfer(uint32_t lba, uint8_t *buf, unsigned n, bool write)
 {
     int rc = 0;
     for (unsigned t = 0; t < TRANSFER_TRIES; t++) {
-        if (card_restart_due) {
-            rc = card_restart();
-            if (rc)
-                continue;
+        if (card_restart_due && !card_out && card_restart() == 0)
             card_restart_due = false;
+        if (card_out) {
+            /* a PC that has the card gets an error; the message comes with
+             * Rockbox's first access after it */
+            if (!usb_exclusive_storage())
+                card_was_out();
+            return SD_E_STATE;
         }
         rc = dma_transfer(lba, buf, n, write);
         if (rc == 0)
@@ -960,11 +1170,49 @@ static int transfer(uint32_t lba, uint8_t *buf, unsigned n, bool write)
     return rc;
 }
 
-static int card_init(void)
+#if SL6801_CHIP == 6806
+/* The card's supply, where the board switches it (board-sl6806.h). A card
+ * that answers CMD0 and CMD8 but stays busy in ACMD41 (the YP4's, 12/19,
+ * after a data timeout, through restarts and a chip reset) recovers only
+ * with its supply cut: no reset of the chip cuts it. While it is off the
+ * bus pads are driven low, so the card is not fed through its pins, and
+ * its clock is stopped; the identification set-up restores both. */
+#define CARD_OFF_TICKS  (HZ / 4)    /* GUESS: the supply's fall time */
+#define CARD_RAMP_TICKS (HZ / 20)   /* the SD spec's 35 ms ramp, then 1 ms */
+
+static bool card_power_cycle(void)
+{
+    unsigned pin = sl6806_board.sd_power_pin;
+    if (!pin || !irq_enabled() || !is_thread_context())
+        return false;
+    REG(SD_CLOCK_SEL) = REG(SD_CLOCK_SEL) & ~CLK_SEL_ENABLE;
+    for (unsigned i = 0; i < 6u; i++)
+        pad_config(PIN_DESC(card_pads[i] >> 11, PAD_OUT_LOW));
+    pad_config(PIN_DESC(pin, PAD_OUT_LOW));
+    sleep(CARD_OFF_TICKS);
+    pad_config(PIN_DESC(pin, PAD_OUT_HIGH));
+    sleep(CARD_RAMP_TICKS);
+    return true;
+}
+#endif
+
+static int card_start(void)
 {
     int rc = cold_prepare();
     if (rc == 0)
         rc = bind_card();
+    return rc;
+}
+
+static int card_init(void)
+{
+    int rc = card_start();
+#if SL6801_CHIP == 6806
+    /* a card that fails is started once more from no supply, where the
+     * board can cut it */
+    if (rc != 0 && !card_out && card_power_cycle())
+        rc = card_start();
+#endif
 #ifdef YP3_DEV
     if (rc != 0 && !sd_retrying)
         dev_log("sd init: rc %d", rc);
@@ -976,6 +1224,7 @@ static int card_init(void)
 static int card_first_start(void)
 {
     int rc = card_init();
+#ifdef HAVE_ONE_BIT_BOARD
     if (rc == 0 && yp3_board() == YP3_BOARD_YP3A2 && !one_bit_bus &&
         dma_transfer(0, (uint8_t *)bounce, 1, false) != 0) {
         one_bit_bus = true;
@@ -986,6 +1235,7 @@ static int card_first_start(void)
     if (rc == 0)
         dev_log("sd bus: %u bit", one_bit_bus ? 1 : 4);
 #endif
+#endif
     return rc;
 }
 
@@ -993,59 +1243,131 @@ static int card_first_start(void)
  * Say so and look for a card once a second; on battery, power off after
  * NO_CARD_OFF_S without one. */
 #define NO_CARD_OFF_S 300
+#if defined(YP3_DEV) && SL6801_CHIP == 6806
+/* A dev build waiting here has no shell and no USB, and one the host
+ * started with no return (torture) would wait for good: back to download
+ * mode after this, where the host finds it */
+#define DEV_NO_CARD_RETURN_S 60
+#endif
 
-/* "Insert a card" as a picture, as no translation is loaded this early: a
- * card seen from its contacts, contact end (with the cut corner) down, an
- * arrow down, the slot in the player's edge; an English line under it.
- * Black on white, in units of 1/32 of the screen width. */
-static void draw_insert_card(void)
+/* "Insert a card" as a picture, as no translation is loaded this early and
+ * later they may be on the card that is gone: a card seen from its contacts,
+ * contact end (with the cut corner) down, an arrow down, the slot in the
+ * player's edge; English lines under it.
+ * Black on white (white on black on a one-bit screen), in units of 1/32 of
+ * the screen width. */
+static void set_ink(bool ink)
+{
+#ifdef HAVE_LCD_COLOR
+    lcd_set_foreground(ink ? LCD_BLACK : LCD_WHITE);
+#else
+    lcd_set_drawmode(ink ? DRMODE_SOLID : DRMODE_SOLID | DRMODE_INVERSEVID);
+#endif
+}
+
+static void draw_insert_card(const char *text, const char *text2)
 {
     const int u = LCD_WIDTH / 32, cx = LCD_WIDTH / 2;
     const int x = cx - 4 * u, y = LCD_HEIGHT / 2 - 9 * u;
-    unsigned fg = lcd_get_foreground(), bg = lcd_get_background();
-    const unsigned char *text = "Insert SD card";
-    int w;
+    int w, h;
 
+#ifdef HAVE_LCD_COLOR
+    unsigned fg = lcd_get_foreground(), bg = lcd_get_background();
     lcd_set_background(LCD_WHITE);
+#endif
     lcd_clear_display();
-    lcd_set_foreground(LCD_BLACK);
+    set_ink(true);
     lcd_fillrect(x, y, 8 * u, 10 * u);                  /* the card */
     for (int r = 0; r < 2 * u; r++)                     /* the arrow */
         lcd_hline(cx - 2 * u + r, cx + 2 * u - 1 - r, y + 13 * u + r);
     lcd_fillrect(cx - u / 2, y + 11 * u, u, 2 * u);
     lcd_fillrect(cx - 7 * u, y + 16 * u, 14 * u, u);    /* the edge */
-    lcd_set_foreground(LCD_WHITE);
+    set_ink(false);
     for (int r = 0; r < 2 * u; r++)                     /* cut corner */
         lcd_hline(x + 6 * u + r, x + 8 * u - 1, y + 10 * u - 1 - r);
     for (int i = 0; i < 4; i++)                         /* contacts */
         lcd_fillrect(x + u + i * 3 * u / 2, y + 7 * u, MAX(u / 2, 1), 2 * u);
     lcd_fillrect(cx - 5 * u, y + 16 * u, 10 * u, MAX(u / 2, 1));   /* slot */
-    lcd_set_foreground(LCD_BLACK);
-    lcd_getstringsize(text, &w, NULL);
+    set_ink(true);
+    lcd_getstringsize(text, &w, &h);
     lcd_putsxy((LCD_WIDTH - w) / 2, y + 18 * u, text);
+    if (text2) {
+        lcd_getstringsize(text2, &w, NULL);
+        lcd_putsxy((LCD_WIDTH - w) / 2, y + 18 * u + h, text2);
+    }
     lcd_update();
+#ifdef HAVE_LCD_COLOR
     lcd_set_foreground(fg);
     lcd_set_background(bg);
+#endif
 }
 
 static void wait_for_card(void)
 {
     long off_tick = current_tick + NO_CARD_OFF_S * HZ;
-    draw_insert_card();
+#if defined(YP3_DEV) && SL6801_CHIP == 6806
+    long return_tick = current_tick + DEV_NO_CARD_RETURN_S * HZ;
+    bool returning = false;
+#endif
+    draw_insert_card("Insert SD card", NULL);
 #ifdef YP3_DEV
     sd_retrying = true;         /* the first failure is logged, not each */
 #endif
     do {
         sleep(HZ);
+#if defined(YP3_DEV) && SL6801_CHIP == 6806
+        if (!returning && TIME_AFTER(current_tick, return_tick)) {
+            returning = true;
+            dev_log("sd: no card for %d s: return", DEV_NO_CARD_RETURN_S);
+            dev_return();
+        }
+#endif
+#if CONFIG_CHARGING
         if (charger_inserted())
             off_tick = current_tick + NO_CARD_OFF_S * HZ;
-        else if (TIME_AFTER(current_tick, off_tick))
+        else
+#endif
+        if (TIME_AFTER(current_tick, off_tick))
             power_off();
     } while (card_first_start() != 0);
 #ifdef YP3_DEV
     sd_retrying = false;
 #endif
     button_clear_queue();
+}
+
+/* The card was out of the player while Rockbox ran. Everything Rockbox knows
+ * of it is out of date and its own files are on it, so only a restart helps:
+ * at a key press, or on battery a power-off after NO_CARD_OFF_S. This keeps
+ * the driver's lock, so no thread gets at the card any more; those that don't
+ * need it run on, hence the drawing again and again. */
+static void card_was_out(void)
+{
+    long off_tick = current_tick + NO_CARD_OFF_S * HZ;
+    bool released = false;
+
+    for (unsigned n = 0; ; n++) {
+        if (n % 5u == 0u) {
+            struct viewport *vp = lcd_set_viewport(NULL);
+            int font = lcd_getfont();
+            lcd_setfont(FONT_SYSFIXED);
+            draw_insert_card("Card was removed.", "Press a key.");
+            lcd_setfont(font);
+            lcd_set_viewport(vp);
+            backlight_on();
+        }
+        sleep(HZ / 10);
+        if (button_status() == BUTTON_NONE)
+            released = true;
+        else if (released)
+            system_reboot();
+#if CONFIG_CHARGING
+        if (charger_inserted())
+            off_tick = current_tick + NO_CARD_OFF_S * HZ;
+#endif
+        if (TIME_AFTER(current_tick, off_tick))
+            power_off();
+    }
 }
 
 int sd_init(void)

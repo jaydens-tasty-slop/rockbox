@@ -1,0 +1,38 @@
+lamp.c
+
+/* what the lamp knows */
+brightness.c
+light.c
+loudness.c
+sleep_timer.c
+state.c
+view.c
+
+/* what scenes are made with */
+canvas.c
+#ifndef HAVE_LCD_PALETTE
+few_colors.c
+#endif
+landscape.c
+motion.c
+scene_memory.c
+
+/* the screens */
+controls.c
+menu.c
+screen_scenes.c
+screen_show.c
+small_clock.c
+
+/* a file for each scene */
+scenes.c
+scene_aurora.c
+scene_city.c
+scene_drift.c
+scene_embers.c
+scene_fireworks.c
+scene_lava.c
+scene_rain.c
+scene_sea.c
+scene_silk.c
+scene_stars.c

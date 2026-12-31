@@ -15,9 +15,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Fire Father out of a cannon, bounce off everything and fly as far as you can.", "",
     "Up / Left: raise the cannon.  Down / Right: lower it.", "",
-    "Select: start, set the aim, fire (hit the top of the power bar for a perfect shot).", "",
-    "Hold Select + Down in the air to glide.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: ", "B: ")
+    "start, set the aim, fire (hit the top of the power bar for a perfect shot).", "",
+    AB_HELP("Hold Select + Down in the air to glide.", "Hold A in the air to glide."), "",
+    AB_HELP_MENU,
     NULL
 };
 

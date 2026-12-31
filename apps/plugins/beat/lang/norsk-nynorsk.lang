@@ -1,0 +1,1096 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Norwegian (Nynorsk). Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: BEAT_NAME
+  desc: the app: header of its first screen and title of its menu
+  user: core
+  <source>
+    *: "Metronome"
+  </source>
+  <dest>
+    *: "Metronom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_WIDEST_LABEL
+  desc: not shown: the sample that the column of labels is as wide as ('From 120', 'Beats 4', 'Triplets', 'Note'). Write the widest of your labels, with 000 for a number. Short.
+  user: core
+  <source>
+    *: "From 000"
+  </source>
+  <dest>
+    *: "Takter 000"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TAP
+  desc: button: tap tempo, one taps it in time with the music. Very short.
+  user: core
+  <source>
+    *: "Tap"
+  </source>
+  <dest>
+    *: "Tapp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_METER_HINT
+  desc: key hint: Select opens the time signature. One line.
+  user: core
+  <source>
+    *: "Meter"
+  </source>
+  <dest>
+    *: "Select: taktart"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TAP_HINT
+  desc: key hint: Select is tapped in time with the music. One line.
+  user: core
+  <source>
+    *: "Tap the beat"
+  </source>
+  <dest>
+    *: "Tapp takten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_STOP
+  desc: key hint: what Select does, and held. One line.
+  user: core
+  <source>
+    *: "Stop, hold: menu"
+  </source>
+  <dest>
+    *: "Stopp, hald: meny"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_START
+  desc: key hint: what Select does, and held. One line.
+  user: core
+  <source>
+    *: "Start, hold: menu"
+  </source>
+  <dest>
+    *: "Start, hald: meny"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PRACTICE_CAPTION
+  desc: under the beat while practising: the tempo rises from {1} to {2}. One line.
+  user: core
+  <source>
+    *: "Practice: {1} to {2}"
+  </source>
+  <dest>
+    *: "Øving: {1} til {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_METER_ACCENTS
+  desc: menu entry: time signature and accents
+  user: core
+  <source>
+    *: "Meter and accents"
+  </source>
+  <dest>
+    *: "Taktart og trykk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PRACTICE
+  desc: menu entry and title: the tempo rises step by step
+  user: core
+  <source>
+    *: "Practice"
+  </source>
+  <dest>
+    *: "Øving"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PRESETS
+  desc: menu entry and title: rhythms saved under a name
+  user: core
+  <source>
+    *: "Presets"
+  </source>
+  <dest>
+    *: "Førehandsval"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SOUND_LIGHT
+  desc: menu entry and title: the click's sound and the backlight
+  user: core
+  <source>
+    *: "Sound and light"
+  </source>
+  <dest>
+    *: "Lyd og lys"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LARGE_BEAT
+  desc: menu entry: the beat's number as large as the screen
+  user: core
+  <source>
+    *: "Large beat"
+  </source>
+  <dest>
+    *: "Stort slagtal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HELP
+  desc: help; | starts a new paragraph; {1} is where BEAT_HELP_MUSIC goes. 'Tap', 'Practice', 'Presets' and 'Files' (Rockbox's file browser) are names used on screens. .tempo is a file ending and stays.
+  user: core
+  <source>
+    *: "The light lands on each beat as you hear it. Tall marks are accents, rings are silent beats.|Tempo: drag the ruler or the number, or use Up and Down. Hold to go faster. Or tap the beat a few times on Tap.|Practice raises the tempo step by step while you play.|Presets keep tempo, meter and accents under a name.{1}|A .tempo file opened from Files plays as a track: a line for each part, with bars, meter and tempo, such as 8 3/4 90-120."
+  </source>
+  <dest>
+    *: "Lyset treffer kvart slag når du høyrer det. Høge strekar er trykksterke, ringar er stumme slag.|Tempo: dra linjalen eller talet, eller bruk Opp og Ned. Hald for å gå fortare. Eller tapp takten nokre gonger på Tapp.|Øving aukar tempoet stegvis medan du spelar.|Førehandsval tek vare på tempo, taktart og trykk under eit namn.{1}|Ei .tempo-fil som blir opna frå Filer, blir spela som eit spor: ei linje for kvar del, med takter, taktart og tempo, som 8 3/4 90-120."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HELP_MUSIC
+  desc: a paragraph of the help, on players that play music beside an app; starts with |
+  user: core
+  <source>
+    *: "|The clicks play along with your music. Start a song first."
+  </source>
+  <dest>
+    *: "|Klikka blir spela saman med musikken din. Start ein song først."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_METER_TITLE
+  desc: title of the time signature screen; %s is like 6/8
+  user: core
+  <source>
+    *: "Meter %s"
+  </source>
+  <dest>
+    *: "Taktart %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SET
+  desc: key hint: Select sets what has the focus. One line.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Vel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_METER_LEGEND
+  desc: line under the beats: what tall bars and rings are; with touch, what a tap does. One line.
+  user: core
+  <source>
+    *: "Tall: accent, ring: silent"
+    touchscreen: "Tap a beat to change it"
+  </source>
+  <dest>
+    *: "Høg: trykk, ring: stum"
+    touchscreen: "Trykk på eit slag for å endra"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BEATS_VALUE
+  desc: label of a slider: beats in a bar. Short.
+  user: core
+  <source>
+    *: "Beats %d"
+  </source>
+  <dest>
+    *: "Slag %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TAP_BEAT
+  desc: touch, small screen: below the bar's beats. One line, 200 pixels.
+  user: core
+  <source>
+    *: "Tap a beat to change it"
+  </source>
+  <dest>
+    *: "Trykk eit slag for å endra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HOW_ACCENTED
+  desc: how a beat sounds, after its number: '3: Accent'
+  user: core
+  <source>
+    *: "Accent"
+  </source>
+  <dest>
+    *: "Trykksterkt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HOW_NORMAL
+  desc: how a beat sounds, after its number: '3: On', not accented
+  user: core
+  <source>
+    *: "On"
+  </source>
+  <dest>
+    *: "På"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HOW_MUTED
+  desc: how a beat sounds, after its number: '3: Off', silent
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "Av"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NOTE
+  desc: label of a row: the note value of a beat (2, 4, 8, 16). Short.
+  user: core
+  <source>
+    *: "Note"
+  </source>
+  <dest>
+    *: "~Note"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PLAIN
+  desc: subdivision: none; label of its row. Short.
+  user: core
+  <source>
+    *: "Plain"
+  </source>
+  <dest>
+    *: "Enkel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HALVES
+  desc: subdivision: two to a beat. Short.
+  user: core
+  <source>
+    *: "Halves"
+  </source>
+  <dest>
+    *: "Todelt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TRIPLETS
+  desc: subdivision: three to a beat. Short.
+  user: core
+  <source>
+    *: "Triplets"
+  </source>
+  <dest>
+    *: "Triolar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_FOURTHS
+  desc: subdivision: four to a beat. Short.
+  user: core
+  <source>
+    *: "Fourths"
+  </source>
+  <dest>
+    *: "Firedelt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SWING
+  desc: subdivision: swing. Short.
+  user: core
+  <source>
+    *: "Swing"
+  </source>
+  <dest>
+    *: "~Swing"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_FROM
+  desc: label of a slider in Practice: the tempo to start at. Short.
+  user: core
+  <source>
+    *: "From %d"
+  </source>
+  <dest>
+    *: "Frå %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TO
+  desc: label of a slider in Practice: the tempo to end at. Short.
+  user: core
+  <source>
+    *: "To %d"
+  </source>
+  <dest>
+    *: "Til %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_STEP
+  desc: label of a slider in Practice: how much faster each time. Short.
+  user: core
+  <source>
+    *: "Step %d"
+  </source>
+  <dest>
+    *: "Steg %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BARS
+  desc: label of a slider in Practice: after how many bars it gets faster. Short.
+  user: core
+  <source>
+    *: "Bars %d"
+  </source>
+  <dest>
+    *: "Takter %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_START
+  desc: button and key hint: start practising. Very short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "~Start"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PICK_FASTER
+  desc: in Practice, in two lines at most: the end tempo is not above the start
+  user: core
+  <source>
+    *: "Choose a faster tempo to end at"
+  </source>
+  <dest>
+    *: "Vel eit høgare tempo å slutta på"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PRACTICE_PLAN_ONE
+  desc: in Practice, in two lines: {1} beats a minute faster every {2} bars (the plural goes by {2}), ending at tempo {3} after the time {4}
+  user: core
+  <source>
+    *: "{1} faster every {2} bars: at {3} after {4}"
+  </source>
+  <dest>
+    *: "{1} raskare for kvar {2} takt: {3} etter {4}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PRACTICE_PLAN_OTHER
+  desc: in Practice, in two lines: {1} beats a minute faster every {2} bars (the plural goes by {2}), ending at tempo {3} after the time {4}
+  user: core
+  <source>
+    *: "{1} faster every {2} bars: at {3} after {4}"
+  </source>
+  <dest>
+    *: "{1} raskare kvar {2}. takt: {3} etter {4}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_USE
+  desc: key hint on a saved rhythm: Select takes it, held changes it. One line.
+  user: core
+  <source>
+    *: "Use, hold: change"
+  </source>
+  <dest>
+    *: "Bruk, hald: endra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_USE_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Hold: change"
+  </source>
+  <dest>
+    *: "Hald: endra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SAVE_RHYTHM
+  desc: button: save the rhythm that is set now. One line.
+  user: core
+  <source>
+    *: "Save the present rhythm"
+  </source>
+  <dest>
+    *: "Lagra gjeldande rytme"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SAVE_RHYTHM_SHORT
+  desc: the same on small screens. One line.
+  user: core
+  <source>
+    *: "Save this rhythm"
+  </source>
+  <dest>
+    *: "Lagra rytmen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NO_PRESETS
+  desc: empty list of saved rhythms
+  user: core
+  <source>
+    *: "No presets yet"
+  </source>
+  <dest>
+    *: "Ingen førehandsval enno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NO_PRESETS_HINT
+  desc: under it: what the Save button does
+  user: core
+  <source>
+    *: "Save keeps tempo, meter and accents"
+  </source>
+  <dest>
+    *: "Lagra tek vare på tempo, taktart og trykk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NO_ROOM
+  desc: message for a moment: the list is full. At most 31 Arabic or Hebrew letters.
+  user: core
+  <source>
+    *: "No room: delete one first"
+  </source>
+  <dest>
+    *: "Fullt: slett ein først"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SAVED
+  desc: message for a moment: the rhythm is saved; with touch, holding its row renames it. At most 31 Arabic or Hebrew letters.
+  user: core
+  <source>
+    *: "Saved"
+    touchscreen: "Saved. Hold it to rename"
+  </source>
+  <dest>
+    *: "Lagra"
+    touchscreen: "Lagra. Hald for nytt namn"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_REPLACE
+  desc: choice for a saved rhythm: overwrite it with what is set now
+  user: core
+  <source>
+    *: "Replace with the present rhythm"
+  </source>
+  <dest>
+    *: "Byt ut med gjeldande rytme"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TOCK
+  desc: sound of the click: wood block. Very short.
+  user: core
+  <source>
+    *: "Tock"
+  </source>
+  <dest>
+    *: "Tokk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BELL
+  desc: sound of the click: bell. Very short.
+  user: core
+  <source>
+    *: "Bell"
+  </source>
+  <dest>
+    *: "Klokke"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BEEP
+  desc: sound of the click: beep. Very short.
+  user: core
+  <source>
+    *: "Beep"
+  </source>
+  <dest>
+    *: "Pip"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LOUD
+  desc: sound of the click: a loud one. Very short.
+  user: core
+  <source>
+    *: "Loud"
+  </source>
+  <dest>
+    *: "Høg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LIGHT_ON
+  desc: switch: the backlight stays on while it beats. One line.
+  user: core
+  <source>
+    *: "Light stays on"
+  </source>
+  <dest>
+    *: "Lyset blir på"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_CLICKS
+  desc: label of a slider: loudness of the clicks, with a percentage at its right. Short.
+  user: core
+  <source>
+    *: "Clicks"
+  </source>
+  <dest>
+    *: "Klikk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LEFT_OUT_ONE
+  desc: message for a moment: %d lines of the track file were not understood. At most 31 Arabic or Hebrew letters.
+  user: core
+  <source>
+    *: "Left out: %d of its lines"
+  </source>
+  <dest>
+    *: "Utelate: %d av linjene"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LEFT_OUT_OTHER
+  desc: message for a moment: %d lines of the track file were not understood. At most 31 Arabic or Hebrew letters.
+  user: core
+  <source>
+    *: "Left out: %d of its lines"
+  </source>
+  <dest>
+    *: "Utelate: %d av linjene"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LINE_ERROR
+  desc: why nothing plays: {1} is a line number, {2} what is wrong with it
+  user: core
+  <source>
+    *: "Line {1}: {2}"
+  </source>
+  <dest>
+    *: "Linje {1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NO_PARTS
+  desc: why nothing plays
+  user: core
+  <source>
+    *: "The file has no parts"
+  </source>
+  <dest>
+    *: "Fila har ingen delar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NOTHING
+  desc: large message: the track can't be played
+  user: core
+  <source>
+    *: "Nothing to play"
+  </source>
+  <dest>
+    *: "Ingenting å spela"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_MISSING
+  desc: what is wrong with a line of a track file
+  user: core
+  <source>
+    *: "bars or tempo missing"
+  </source>
+  <dest>
+    *: "takter eller tempo manglar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_TEMPO
+  desc: what is wrong with a line of a track file
+  user: core
+  <source>
+    *: "tempo not understood"
+  </source>
+  <dest>
+    *: "tempoet er uforståeleg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_METER
+  desc: what is wrong with a line of a track file
+  user: core
+  <source>
+    *: "meter not understood"
+  </source>
+  <dest>
+    *: "taktarten er uforståeleg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_PATTERN
+  desc: what is wrong with a line of a track file
+  user: core
+  <source>
+    *: "pattern doesn't fit the meter"
+  </source>
+  <dest>
+    *: "mønsteret passar ikkje taktarten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_VOLUME
+  desc: what is wrong with a line of a track file
+  user: core
+  <source>
+    *: "volume not understood"
+  </source>
+  <dest>
+    *: "volumet er uforståeleg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_LONG
+  desc: what is wrong with a track file
+  user: core
+  <source>
+    *: "the track is too long"
+  </source>
+  <dest>
+    *: "sporet er for langt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BAR
+  desc: where a track is: bar number %u
+  user: core
+  <source>
+    *: "Bar %u"
+  </source>
+  <dest>
+    *: "Takt %u"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BAR_OF
+  desc: where a track is: bar {1} of the {2} of this part; shares a line with BEAT_PART_OF. Short.
+  user: core
+  <source>
+    *: "Bar {1} of {2}"
+  </source>
+  <dest>
+    *: "Takt {1} av {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PART_OF
+  desc: where a track is: part {1} of {2}. Short.
+  user: core
+  <source>
+    *: "Part {1} of {2}"
+  </source>
+  <dest>
+    *: "Del {1} av {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_BACK
+  desc: key hint on the previous button: Select goes a bar back, held a part. One line.
+  user: core
+  <source>
+    *: "A bar back, hold: part"
+  </source>
+  <dest>
+    *: "Ein takt attende, hald: del"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_ON
+  desc: key hint on the next button: Select goes a bar on, held a part. One line.
+  user: core
+  <source>
+    *: "A bar on, hold: part"
+  </source>
+  <dest>
+    *: "Ein takt fram, hald: del"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TRACK_TITLE
+  desc: title of the menu while a track file is played
+  user: core
+  <source>
+    *: "Metronome track"
+  </source>
+  <dest>
+    *: "Metronomspor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TRACK_HELP
+  desc: help; | starts a new paragraph. 'Previous' and 'Next' are the buttons with arrows. X, x and the full stop are written in the file and stay; .tempo is a file ending.
+  user: core
+  <source>
+    *: "Previous and Next go a bar back or on; hold them for a whole part. Up and Down change the volume.|A track is a text file ending in .tempo. Each line is a part: a name and a colon, bars, meter, tempo, pattern and volume. All but bars and tempo may be left out.|Tempo: 120, or 90-150 to go from one to the other.|Pattern: X is an accent, x a beat, a full stop is silent."
+  </source>
+  <dest>
+    *: "Førre og Neste går ein takt attende eller fram; hald dei for ein heil del. Opp og Ned endrar volumet.|Eit spor er ei tekstfil som sluttar på .tempo. Kvar linje er ein del: namn og kolon, takter, taktart, tempo, mønster og volum. Alt utanom takter og tempo kan sløyfast.|Tempo: 120, eller 90-150 for å gå frå det eine til det andre.|Mønster: X er trykksterkt, x eit slag, punktum er stumt."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_REPEAT_ON
+  desc: menu entry: the track starts again after its end; it is on
+  user: core
+  <source>
+    *: "Repeat: on"
+  </source>
+  <dest>
+    *: "Gjenta: på"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_REPEAT_OFF
+  desc: the same, off
+  user: core
+  <source>
+    *: "Repeat: off"
+  </source>
+  <dest>
+    *: "Gjenta: av"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_REPEATS
+  desc: message for a moment after switching repeat on. At most 31 Arabic or Hebrew letters.
+  user: core
+  <source>
+    *: "It plays again and again"
+  </source>
+  <dest>
+    *: "Blir spela om og om att"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ONCE
+  desc: message for a moment after switching repeat off
+  user: core
+  <source>
+    *: "It plays once"
+  </source>
+  <dest>
+    *: "Blir spela éin gong"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_VOLUME_NOW
+  desc: message for a moment: the volume {1} and its unit {2}, such as -20 dB
+  user: core
+  <source>
+    *: "Volume {1} {2}"
+  </source>
+  <dest>
+    *: "Volum {1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BIG_BACK
+  desc: message for a moment on the large beat: how to leave it. One line.
+  user: core
+  <source>
+    *: "Left goes back"
+    touchscreen: "Tap to go back"
+  </source>
+  <dest>
+    *: "Venstre går attende"
+    touchscreen: "Trykk for å gå attende"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NOT_SAVED
+  desc: message while leaving: the saved rhythms couldn't be written to the card
+  user: core
+  <source>
+    *: "Presets may not be saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Førehandsval kanskje ikkje lagra. Er kortet fullt?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -16,7 +16,12 @@
 #define FX_ABOUT "Amiga Demo", "after the ESP32-C6", "Geek Amiga Demo by", "mcarey42 and Claude,", \
   "MIT licence.", "github.com/mcarey42/", "esp32-c6-geek-amiga-", "demo", "5x7 font: Adafruit", "GFX, BSD-2."
 
+#define TEXTS_FOR_amiga /* for touch players */
+#define FX_TOUCH_DEMO .tap = fx_next, .swipe = fx_swipe, \
+  .entries = scene_entries, .chosen = scene_chosen
+
 #define FX_STOP tune_stop
+#define FX_DONE close_silhouette
 
 #ifndef FX_HOST
 #include "amiga_tune.h"
@@ -25,9 +30,36 @@ static bool tune_hold;
 static void tune_start(void) {}
 static void tune_stop(void) {}
 #endif
+#ifdef FX_TOUCH
+static int scene_entries(const char **labels);
+static void scene_chosen(int entry);
+#endif
+static void close_silhouette(void);
 #include "fx_main.h"
 
 #define STEP_MS 33
+
+/* The machine, as the boot and the credits tell it */
+#if defined(YP3_SL6801) && !defined(FX_TOUCH)
+#define DEMO_TITLE "YP3 DEMO"
+#define DEMO_SYSTEM "YP3-DEMOSYSTEM V1.0"
+#define BOOT_MACHINE \
+  "CORTEX-M4 @ 192 MHZ", "MEMORY ... 512K OK", "LCD 128X160 ... OK"
+#define CREDITS_MACHINE "ROCKBOX PORT", "  YP3 SL6801", "",
+#else
+#define STRINGIFY_(x) #x
+#define STRINGIFY(x) STRINGIFY_(x)
+#define DEMO_TITLE "ROCKBOX DEMO"
+#define DEMO_SYSTEM "DEMOSYSTEM V1.0"
+#ifdef FX_TOUCH
+#define BOOT_INPUT "TOUCH SCREEN ... OK"
+#else
+#define BOOT_INPUT "BUTTONS ... OK"
+#endif
+#define BOOT_MACHINE BOOT_INPUT, "MEMORY ... OK", \
+  "LCD " STRINGIFY(LCD_WIDTH) "X" STRINGIFY(LCD_HEIGHT) " ... OK"
+#define CREDITS_MACHINE
+#endif
 #define SIL_FILE ROCKBOX_DIR "/rocks/demos/amiga/silhouette.bin"
 
 /* ---- small helpers ---- */
@@ -220,7 +252,7 @@ static union
 static void sc1_render(int t)
 {
   static const char *const post[] = {
-    "CORTEX-M4 @ 192 MHZ", "MEMORY ... 512K OK", "LCD 128X160 ... OK", "LOADING DEMO ..."
+    BOOT_MACHINE, "LOADING DEMO ..."
   };
 
   if (t < 2000)
@@ -228,11 +260,11 @@ static void sc1_render(int t)
     int n = iclamp(t / 400 + 1, 1, 4);
 
     fx_clear(fx_rgb(0, 0, 0));
-    fx_text(4, 4, "YP3-DEMOSYSTEM V1.0", fx_rgb(80, 200, 80));
+    fx_text(FX_LABEL_X + 2, FX_LABEL_Y + 2, DEMO_SYSTEM, fx_rgb(80, 200, 80));
     for (int i = 0; i < n; i++)
-      fx_text(4, 24 + i * 12, post[i], fx_rgb(200, 200, 200));
+      fx_text(FX_LABEL_X + 2, FX_LABEL_Y + 22 + i * 12, post[i], fx_rgb(200, 200, 200));
     if ((t / 250) & 1)
-      fx_text(4, 24 + n * 12, "_", fx_rgb(200, 200, 200));
+      fx_text(FX_LABEL_X + 2, FX_LABEL_Y + 22 + n * 12, "_", fx_rgb(200, 200, 200));
     return;
   }
   if (t < 3000)
@@ -243,9 +275,9 @@ static void sc1_render(int t)
   }
   copper_bands(6, 8000, 200, t);
   int y = FX_H / 2 - 14;
-  ctext(2, y + 2, "YP3 DEMO", fx_rgb(0, 0, 0));
-  ctext(1, y + 1, "YP3 DEMO", fx_rgb(255, 0, 200));
-  ctext(0, y, "YP3 DEMO", fx_rgb(255, 255, 255));
+  ctext(2, y + 2, DEMO_TITLE, fx_rgb(0, 0, 0));
+  ctext(1, y + 1, DEMO_TITLE, fx_rgb(255, 0, 200));
+  ctext(0, y, DEMO_TITLE, fx_rgb(255, 255, 255));
   label("PRESENTS", y + 16, fx_rgb(255, 255, 255));
   label("A TOUR THROUGH TIME", y + 28, fx_rgb(255, 255, 255));
 }
@@ -965,7 +997,7 @@ static void sc8_render(int t)
     }
 }
 
-static void sc8_done(void)
+static void close_silhouette(void)
 {
   if (sil_fd >= 0)
   {
@@ -1180,8 +1212,8 @@ static void sc11_render(int t)
 static void sc12_render(int t)
 {
   static const char *const credits[] = {
-    "YP3 DEMO", "", "A TOUR THROUGH TIME", "", "CODE & DESIGN", "  MCAREY42 + CLAUDE",
-    "", "ROCKBOX PORT", "  YP3 SL6801", "", "INSPIRED BY", "  SPACEBALLS", "  KEFRENS",
+    DEMO_TITLE, "", "A TOUR THROUGH TIME", "", "CODE & DESIGN", "  MCAREY42 + CLAUDE",
+    "", CREDITS_MACHINE "INSPIRED BY", "  SPACEBALLS", "  KEFRENS",
     "  SCOOPEX", "  SANITY", "  FUTURE CREW", "  TBL", "", "GREETZ TO ALL THE",
     "DEMOSCENE LEGENDS", "", "2026", "", "", "...AND THE LOOP", "BEGINS AGAIN",
   };
@@ -1239,7 +1271,7 @@ static const struct scene scenes[] = {
   { "Plasma", sc5_init, sc5_render, NULL, 25000, true },
   { "Metaballs and glenz", NULL, sc6_render, NULL, 25000, true },
   { "Rotozoomer", sc7_init, sc7_render, NULL, 20000, true },
-  { "Silhouette", sc8_init, sc8_render, sc8_done, 20000, true },
+  { "Silhouette", sc8_init, sc8_render, close_silhouette, 20000, true },
   { "Voxel landscape", sc9_init, sc9_render, NULL, 25000, true },
   { "Tunnel", sc10_init, sc10_render, NULL, 25000, false },
   { "Synthwave", NULL, sc11_render, NULL, 20000, true },
@@ -1273,6 +1305,20 @@ static void enter(int i)
   name_ms = 1500;
 }
 
+#ifdef FX_TOUCH
+static int scene_entries(const char **labels)
+{
+  labels[0] = ui_tr(show_name ? AMIGA_NAMES_ON : AMIGA_NAMES_OFF);
+  return 1;
+}
+
+static void scene_chosen(int entry)
+{
+  (void)entry;
+  show_name = !show_name;
+}
+#endif
+
 static bool demo_init(void)
 {
   cur = 0;
@@ -1289,14 +1335,14 @@ static void demo_start(void)
 
 static bool demo_frame(unsigned keys, unsigned edge, int dt_ms)
 {
-  if (edge & BUTTON_RIGHT)
+  if (edge & FX_RIGHT)
     enter(cur + 1);
-  else if (edge & BUTTON_LEFT)
+  else if (edge & FX_LEFT)
     enter(t_scene > 1500 ? cur : cur - 1);
-  if ((edge & BUTTON_UP) && !(keys & BUTTON_SELECT)) /* not the menu chord */
+  if ((edge & FX_UP) && !(keys & FX_SELECT)) /* not the menu chord */
     paused = !paused;
   tune_hold = paused;
-  if (edge & BUTTON_DOWN)
+  if (edge & FX_DOWN)
     show_name = !show_name;
 
   const struct scene *s = &scenes[cur];
@@ -1326,9 +1372,9 @@ static bool demo_frame(unsigned keys, unsigned edge, int dt_ms)
   {
     if (!paused)
       name_ms -= dt_ms;
-    fx_text_shadow(2, 2, s->name, fx_rgb(255, 255, 255));
+    fx_text_shadow(FX_LABEL_X, FX_LABEL_Y, s->name, fx_rgb(255, 255, 255));
   }
   if (paused)
-    fx_text_shadow(2, FX_H - 9, "PAUSED", fx_rgb(255, 255, 255));
+    fx_text_shadow(FX_LABEL_X, FX_H - 7 - FX_LABEL_Y, "PAUSED", fx_rgb(255, 255, 255));
   return false;
 }

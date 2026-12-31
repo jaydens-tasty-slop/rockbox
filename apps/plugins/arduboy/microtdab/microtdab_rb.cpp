@@ -14,9 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "A tower defense game: build towers along the path and stop the "
     "creeps over successive waves.", "",
-    "Directions: move the cursor. Select (A): confirm and build. "
-    "Sel+Down (B): cancel.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Directions: move the cursor. "
+    AB_HELP("Select (A): confirm and build. Sel+Down (B): cancel.",
+            "A: confirm and build. B: cancel."), "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -366,6 +366,18 @@ void res_allocMemBlock(struct Resource* res) {
      *  [String table buffer]
      */
     res->_memPtrStart = rb->plugin_get_audio_buffer(&sz);
+#ifdef HAVE_MODERN_PLUGINS
+    /* The TS28's heap has room for the VM's memory only, with its usual theme;
+     * the plugin buffer has some for the framebuffers */
+    size_t room, picture = 320 * 200 * sizeof(fb_data);
+
+    res->sys->picture = rb->plugin_get_buffer(&room);
+    if (sz < MEM_BLOCK_SIZE || room < picture + 4 * VID_PAGE_SIZE)
+        error("Not enough memory");
+    res->sys->pages = (uint8_t *)res->sys->picture + picture;
+    res->sys->membuf = res->_memPtrStart + MEM_BLOCK_SIZE;
+    res->sys->bytes_left = sz - MEM_BLOCK_SIZE;
+#else
     if(sz < MEM_BLOCK_SIZE + (4 * VID_PAGE_SIZE) + 320 * 200 * sizeof(fb_data))
     {
         warning("res_allocMemBlock: can't allocate enough memory!");
@@ -373,6 +385,7 @@ void res_allocMemBlock(struct Resource* res) {
 
     res->sys->membuf = res->_memPtrStart + ( MEM_BLOCK_SIZE + (4 * VID_PAGE_SIZE) + 320 * 200 * sizeof(fb_data));
     res->sys->bytes_left = sz - (MEM_BLOCK_SIZE + (4 * VID_PAGE_SIZE) + 320 * 200 * sizeof(fb_data));
+#endif
 
     debug(DBG_RES, "audiobuf is %d bytes in size (%d bytes left)", sz, res->sys->bytes_left);
 

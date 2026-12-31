@@ -17,7 +17,7 @@ SIMOBJ = $(call c2obj,$(SIMSRC))
 OTHER_SRC += $(SIMSRC)
 
 SIMLIB = $(BUILDDIR)/uisimulator/libuisimulator.a
-ifneq (,$(filter yp3 ts17 ts28,$(MODELNAME)))
+ifneq (,$(filter yp3 yp3access yp3t28m ts17 ts28 yp4 m7 d30,$(MODELNAME)))
 UIBMP=
 else ifeq (yes,$(APPLICATION))
 UIBMP=

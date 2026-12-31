@@ -179,7 +179,7 @@ void update() {
     --moveTick;
   } else {
     --spawnCount;
-    if ((spawnCount < 1) && (random(6 - (score / 200)) < 4)) {   // Check if we launch a new paatrooper
+    if ((nbParachutesLaunched < maxParachutes) && (spawnCount < 1) && (random(6 - (score / 200)) < 4)) {   // Check if we launch a new paatrooper
       uint8_t temp = random(0, 3);
       if (temp == 0) parachutes[nbParachutesLaunched] = firstSpriteColonne0;
       else if (temp == 1) parachutes[nbParachutesLaunched] = firstSpriteColonne1;

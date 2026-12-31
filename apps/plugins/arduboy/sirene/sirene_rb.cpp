@@ -15,10 +15,11 @@ static const char *const help[] = {
     "A mermaid shooter: swim through the stages, shoot the sea "
     "creatures and collect power-ups.", "",
     "Directions: swim.", "",
-    "Select: fire (B); hold to charge the magic weapon. Confirms in "
-    "menus.", "",
-    "Select + Down: switch weapon / pause (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire (B); hold to charge the magic weapon. ",
+            "B: fire; hold to charge the magic weapon. ")
+    "Confirms in menus.", "",
+    AB_HELP("Select + Down: switch weapon / pause (A).", "A: switch weapon / pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

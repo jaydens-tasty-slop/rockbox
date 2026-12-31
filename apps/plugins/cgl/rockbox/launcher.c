@@ -6,6 +6,7 @@
  ***************************************************************************/
 #include "plugin.h"
 #include "../../lib/key_words.h"
+#include "../../lib/licenses.h"
 
 static const struct {
     const char *title;
@@ -41,12 +42,19 @@ static const char *about_lines[] = {
     "(c) 2022 ABA Games",
     "Rockbox port: YP3",
     "Full text: LICENSE.txt",
-    "in rocks/games/cgl/",
+    "in " LICENSES_DIR,
+    "games/cgl/",
     "",
+#ifdef HAVE_ONSCREEN_PAD
+    "Touch a game in the list",
+    "to play it. Its Help says",
+    "how.",
+#else
     "SELECT: game button",
     "Arrows: directions",
     "SELECT+UP (hold):",
     "  pause menu",
+#endif
 };
 
 static bool about_mode;
@@ -78,7 +86,7 @@ enum plugin_status plugin_start(const void *param)
     for (;;) {
         about_mode = false;
         chosen = false;
-        rb->simplelist_info_init(&info, "Crisp Game Lib", GAME_COUNT + 1, NULL);
+        rb->simplelist_info_init(&info, "Crisp Games", GAME_COUNT + 1, NULL);
         info.get_name = get_name;
         info.action_callback = action_cb;
         info.selection = last;

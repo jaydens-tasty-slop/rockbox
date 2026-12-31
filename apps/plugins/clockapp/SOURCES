@@ -1,0 +1,40 @@
+clock.c
+
+/* what Clock knows */
+alarms.c
+calendar.c
+game.c
+running_time.c
+sound.c
+state.c
+stopwatch.c
+timers.c
+
+/* what several screens draw */
+action_bar.c
+bead.c
+big_time.c
+fuse.c
+tool_icons.c
+value_row.c
+
+/* the clock faces */
+faces.c
+face_analog.c
+face_binary.c
+face_digital.c
+
+/* a file for each screen */
+screen_alarm_edit.c
+screen_alarms.c
+screen_dashboard.c
+screen_face.c
+screen_face_settings.c
+screen_game_play.c
+screen_game_setup.c
+screen_ringing.c
+screen_set_time.c
+screen_stopwatch.c
+screen_timer.c
+screen_timer_list.c
+screen_timer_setup.c

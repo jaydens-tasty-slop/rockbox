@@ -19,9 +19,10 @@ static const char *const help[] = {
     "A small roguelike: explore 26 floors of dungeon, fight monsters, "
     "collect gold, food and gear, and find the stairs down.", "",
     "Directions: move; walking into a monster attacks it.", "",
-    "Select: confirm, pick up, go on.", "",
-    "Select+Down: inventory, save and quit (the game's menus say B).", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP("Select", "A") ": confirm, pick up, go on.", "",
+    PK_HELP("Select+Down: inventory, save and quit (the game's menus say B).",
+            "B: inventory, save and quit."), "",
+    PK_HELP_MENU,
     NULL
 };
 

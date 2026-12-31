@@ -105,7 +105,7 @@
 
 #define ARROWS  (RT_UP | RT_DOWN | RT_LEFT | RT_RIGHT)
 #define KEYS    (ARROWS | RT_SEL | RT_PLAY | RT_BACK | RT_MENU | RT_MARK)
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* A game controller: the d-pad is the arrows, A Select (input_get), B Back,
  * X play/stop, Y mark, Options the menu grid, PS back to the start menu */
 #define PAD_KEYS (BUTTON_PAD_B | BUTTON_PAD_X | BUTTON_PAD_Y | BUTTON_PAD_MENU | \
@@ -199,7 +199,7 @@ static void press(int keys, long now)
         sel_used = hint_sent = false;
         sel_t0 = now;
     }
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     if ((keys & BUTTON_PAD_HOME) && !sel_down) {
         while (rb->button_status() & BUTTON_PAD_HOME)   /* as RT_LEAVE */
             rb->sleep(HZ / 50);
@@ -322,7 +322,7 @@ bool input_get(struct ev *ev, int timeout)
             return true;
         }
         if (btn != BUTTON_NONE) {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             if (btn & BUTTON_PAD_A)             /* A is Select */
                 btn = (btn & ~BUTTON_PAD_A) | RT_SEL;
 #endif

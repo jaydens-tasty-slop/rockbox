@@ -43,6 +43,9 @@
 #include "dir.h"
 #include "presets.h"
 #include "core_alloc.h"
+#ifdef HAVE_SKIN_FX
+#include "skin_engine/skin_engine.h"
+#endif
 
 static int curr_preset = -1;
 
@@ -337,6 +340,25 @@ void radio_load_presets(const char *filename)
     presets_changed = false;
     presets_put(presets);
 }
+
+#ifdef HAVE_SKIN_UNLOAD
+void presets_unload(void)
+{
+    if (preset_handle <= 0 || presets_changed)
+        return;
+
+    /* A list from outside the preset folder isn't in the settings, so the
+     * radio wouldn't find it again */
+    struct fmstation_buf *presets = core_get_data(preset_handle);
+    if (num_presets > 0 && !strcasestr(presets->filepreset, FMPRESET_PATH))
+        return;
+
+    preset_handle = core_free(preset_handle);
+    num_presets = 0;
+    curr_preset = -1;
+    presets_loaded = false;
+}
+#endif
 
 int radio_get_preset_freq(int preset)
 {
@@ -698,6 +720,12 @@ int presets_scan(void *viewports)
         memset(presets->fmstation, 0, sizeof(presets->fmstation));
 
         tuner_set(RADIO_MUTE, 1);
+
+#ifdef HAVE_SKIN_FX
+        /* the question before this cleared the screen: the theme's frame
+         * whole again, what it draws only once too */
+        skin_request_full_update(CUSTOM_STATUSBAR);
+#endif
 
         while(curr_freq <= fmr->freq_max)
         {

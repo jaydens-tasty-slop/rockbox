@@ -28,6 +28,7 @@
 #include "lib/helper.h"
 #include "lib/pluginlib_actions.h"
 #include "lib/pluginlib_exit.h"
+#include "lib/swipe_leave.h"
 
 #ifndef HAVE_LCD_COLOR
 #include "lib/grey.h"
@@ -35,7 +36,11 @@
 
 
 /******************************* Globals ***********************************/
+#ifdef HAVE_LCD_PALETTE
+static fb_data row[LCD_WIDTH];
+#else
 static fb_data *lcd_fb;
+#endif
 
 
 static unsigned char wave_array[256];  /* Pre calculated wave array */
@@ -112,6 +117,12 @@ static void shades_generate(int time)
     }
 #if defined(HAVE_LCD_MODES) && (HAVE_LCD_MODES & LCD_MODE_PAL256)
     rb->lcd_pal256_update_pal(colours);
+#endif
+#ifdef HAVE_LCD_PALETTE
+    fb_data screen_colours[LCD_PALETTE_COLORS];
+    for (i = 0; i < LCD_PALETTE_COLORS; i++)
+        screen_colours[i] = colours[i * 256 / LCD_PALETTE_COLORS];
+    rb->lcd_set_palette(screen_colours, LCD_PALETTE_COLORS);
 #endif
 }
 #else
@@ -203,7 +214,7 @@ int main(void)
         shades_generate(time++); /* dynamically */
 #if defined(HAVE_LCD_MODES) && (HAVE_LCD_MODES & LCD_MODE_PAL256)
         ptr = (unsigned char*)lcd_fb;
-#else
+#elif !defined(HAVE_LCD_PALETTE)
         ptr = lcd_fb;
 #endif
 
@@ -216,6 +227,9 @@ int main(void)
         {
             t3=p3;
             t4=p4;
+#ifdef HAVE_LCD_PALETTE
+            ptr = row;
+#endif
             z0 = wave_array[t1] + wave_array[t2];
             for(x = 0; x < LCD_WIDTH; ++x)
             {
@@ -228,6 +242,11 @@ int main(void)
                 t3+=1;
                 t4+=2;
             }
+#ifdef HAVE_LCD_PALETTE
+            rb->lcd_bitmap(row, 0, y, LCD_WIDTH, 1);
+#elif defined(HAVE_LCD_COLOR) && !defined(HAVE_LCD_MODES)
+            ptr += LCD_FBWIDTH - LCD_WIDTH;
+#endif
             t1+=2;
             t2+=1;
             rb->yield();
@@ -336,8 +355,12 @@ enum plugin_status plugin_start(const void* parameter)
 #if defined(HAVE_LCD_MODES) && (HAVE_LCD_MODES & LCD_MODE_PAL256)
     rb->lcd_set_mode(LCD_MODE_PAL256);
 #endif
+#ifdef HAVE_LCD_PALETTE
+    rb->lcd_set_viewport(NULL);
+#else
     struct viewport *vp_main = rb->lcd_set_viewport(NULL);
     lcd_fb = vp_main->buffer->fb_ptr;
+#endif
 
     return main();
 }

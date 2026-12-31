@@ -736,6 +736,10 @@ static void edit_menu(int acct)
             save_accts();
             rb->splash(HZ, "Success.");
             break;
+#ifdef HAVE_TOUCH_GESTURES
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Back */
+#endif
         case 5:
             quit = true;
             break;
@@ -987,6 +991,10 @@ static void adv_menu(void)
 #else
         case 2:
 #endif
+#ifdef HAVE_TOUCH_GESTURES
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Back */
+#endif
             quit = 1;
             break;
         default:
@@ -1076,10 +1084,12 @@ enum plugin_status plugin_start(const void* parameter)
         case 4:
             quit = 1;
             break;
-#if CONFIG_KEYPAD == YP3_PAD
-        /* Left leaves as Quit does: else a cancel only redrew the menu, and
-         * an exit by keys had to find Quit (TS17 torture 19 step 19) */
+#if CONFIG_KEYPAD == YP3_PAD || defined(HAVE_TOUCH_GESTURES)
+        /* Left (touch builds: Back, the key, the theme's, the swipe) leaves
+         * as Quit does: else a cancel only redrew the menu, and an exit by
+         * keys had to find Quit (TS17 torture 19 step 19) */
         case GO_TO_PREVIOUS:
+        case GO_TO_ROOT:        /* Home; its swipe goes on to the main menu */
             quit = 1;
             break;
 #endif

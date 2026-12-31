@@ -1,0 +1,17 @@
+quirc reads QR codes. Copyright (C) 2010-2012 Daniel Beer, ISC licence: see
+LICENSE. It is the library (lib/) of https://github.com/dlbeer/quirc as of
+commit 92ebeb543024.
+
+What is changed here:
+- Codes of up to 77x77 cells (version 15) only, and the tables are bytes.
+  Text of more than 799 bytes is refused.
+- No memory is asked for: the caller has struct quirc, quirc_code and
+  quirc_data, so that no function needs much of a plugin's stack.
+- decode.c: the size is checked before anything is read, and no byte is
+  written past the code's own number of them. No character sets, no mirrored
+  codes.
+- identify.c: only the search for the capstones is left, in a picture that is
+  black and white already. A capstone's place is its middle, the mean of its
+  pixels, rather than its corners. ../qr_grid.c does the rest, in integers. That part is Rockbox's own:
+  quirc's authors neither wrote it nor answer for it.
+- quirc.c is gone, and what was left of quirc_internal.h is in quirc.h.

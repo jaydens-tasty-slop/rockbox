@@ -1,0 +1,1128 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# LANGUAGE_IS_RTL
+# Arabic. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: READER_NAME
+  desc: the app: header of its first screen and title of its menu. Short.
+  user: core
+  <source>
+    *: "Reader"
+  </source>
+  <dest>
+    *: "القارئ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_BOOKS
+  desc: first screen, large, while no book was opened yet
+  user: core
+  <source>
+    *: "No books yet"
+  </source>
+  <dest>
+    *: "لا كتب بعد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_BOOKS_HOW
+  desc: below READER_NO_BOOKS. Files is Rockbox's file browser, LANG_DIR_BROWSER.
+  user: core
+  <source>
+    *: "Open an .epub or text file from Files, and it will be here next time."
+  </source>
+  <dest>
+    *: "افتح ملف epub. أو ملفا نصيا من الملفات، وستجده هنا في المرة القادمة."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_READ
+  desc: bottom row, what Select does with the focused book: open it to read. Short.
+  user: core
+  <source>
+    *: "Read"
+  </source>
+  <dest>
+    *: "قراءة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LIBRARY_HELP
+  desc: help of the first screen, the list of books; | starts a new paragraph. Files is Rockbox's file browser.
+  user: core
+  <source>
+    *: "Open an .epub or text file from Files to read it.|The last books you read are here.|Hold a book to take it off this list. Its file stays on the card."
+  </source>
+  <dest>
+    *: "افتح ملف epub. أو ملفا نصيا من الملفات لقراءته.|هنا آخر الكتب التي قرأتها.|اضغط على كتاب مطولا لإزالته من القائمة. يبقى ملفه على البطاقة."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TAKE_OFF_ASK
+  desc: question; its file stays
+  user: core
+  <source>
+    *: "Take this book off the list?"
+  </source>
+  <dest>
+    *: "إزالة هذا الكتاب من القائمة؟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_SAVED
+  desc: short message: the list of books, or a bookmark
+  user: core
+  <source>
+    *: "It couldn't be saved"
+  </source>
+  <dest>
+    *: "تعذر الحفظ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FILE_GONE
+  desc: short message: that of a book in the list
+  user: core
+  <source>
+    *: "The file is gone"
+  </source>
+  <dest>
+    *: "الملف لم يعد موجودا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLACE_NOT_SAVED
+  desc: short message: the place in the book
+  user: core
+  <source>
+    *: "Your place couldn't be saved"
+  </source>
+  <dest>
+    *: "تعذر حفظ موضعك"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CONTENTS
+  desc: menu entry and header: the chapters of the book
+  user: core
+  <source>
+    *: "Contents"
+  </source>
+  <dest>
+    *: "المحتويات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FONT
+  desc: settings row and header. Short.
+  user: core
+  <source>
+    *: "Font"
+  </source>
+  <dest>
+    *: "الخط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHOOSE
+  desc: bottom row, what Select does. Short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "اختيار"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GO_TO
+  desc: menu entry and header: to a place in the book, set as a percentage
+  user: core
+  <source>
+    *: "Go to"
+  </source>
+  <dest>
+    *: "انتقال إلى"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GO
+  desc: button and bottom row: to the place that is set. Short.
+  user: core
+  <source>
+    *: "Go"
+  </source>
+  <dest>
+    *: "انتقال"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINKS
+  desc: header: the links on the page
+  user: core
+  <source>
+    *: "Links"
+  </source>
+  <dest>
+    *: "الروابط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_BOOKMARKS
+  desc: menu entry and header
+  user: core
+  <source>
+    *: "Bookmarks"
+  </source>
+  <dest>
+    *: "العلامات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_MARK_PAGE
+  desc: first row of the bookmarks: puts one here
+  user: core
+  <source>
+    *: "Mark this page"
+  </source>
+  <dest>
+    *: "وضع علامة هنا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_UNMARK_PAGE
+  desc: first row of the bookmarks: takes the one here away
+  user: core
+  <source>
+    *: "Unmark this page"
+  </source>
+  <dest>
+    *: "إزالة العلامة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVE_MARK_FIRST
+  desc: short message: there is no room for another one
+  user: core
+  <source>
+    *: "Remove a bookmark first"
+  </source>
+  <dest>
+    *: "أزل علامة أولا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVE_MARK_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Remove this bookmark?"
+  </source>
+  <dest>
+    *: "إزالة هذه العلامة؟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVED
+  desc: short message: a bookmark
+  user: core
+  <source>
+    *: "Removed"
+  </source>
+  <dest>
+    *: "أزيلت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ADDED
+  desc: short message: a bookmark
+  user: core
+  <source>
+    *: "Added"
+  </source>
+  <dest>
+    *: "أضيفت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_USING_PLAYERS_FONT
+  desc: short message: the book's font couldn't be used
+  user: core
+  <source>
+    *: "Using the player's font"
+  </source>
+  <dest>
+    *: "يُستخدم خط المشغل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLAYERS_FONT
+  desc: first in the list of fonts: that of the player's own screens. Short.
+  user: core
+  <source>
+    *: "Player's font"
+  </source>
+  <dest>
+    *: "خط المشغل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_STOP_OPENING
+  desc: under "Opening", while a long book is read: how to stop that. Left in every language.
+  user: core
+  <source>
+    *: "Left: stop"
+    touchscreen: "Tap to stop"
+  </source>
+  <dest>
+    *: "اليسار: إيقاف"
+    touchscreen: "المس للإيقاف"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HINT
+  desc: over the first page, until it is turned
+  user: core
+  <source>
+    *: "Left and Right turn pages. Select opens the menu, where you can also leave."
+    touchscreen: "Tap the left or right side to turn pages. Tap the middle for the menu and to leave."
+  </source>
+  <dest>
+    *: "اليسار واليمين يقلبان الصفحات. زر الاختيار يفتح القائمة، ومنها الخروج أيضا."
+    touchscreen: "المس الجانب الأيسر أو الأيمن لقلب الصفحات، والوسط للقائمة وللخروج."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HINT_SHORT
+  desc: the same with a large font. As short as can be.
+  user: core
+  <source>
+    *: "Left and Right turn pages. Select: menu"
+    touchscreen: "Tap a side to turn pages, the middle for the menu"
+  </source>
+  <dest>
+    *: "اليسار واليمين: الصفحات. الاختيار: القائمة"
+    touchscreen: "الجانبان: الصفحات. الوسط: القائمة"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_OPENING
+  desc: large, over the book's name, while it is read in
+  user: core
+  <source>
+    *: "Opening"
+  </source>
+  <dest>
+    *: "جار الفتح"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HELP
+  desc: help of the page; | starts a new paragraph. {1} is READER_HELP_PICTURES, with its own |, or nothing. Encoding, Text, Layout and As it is are READER_ENCODING, READER_TEXT, READER_LAYOUT and READER_AS_IT_IS. The page's keys and sides are the same in every language.
+  user: core
+  <source>
+    *: "Right and Down go on, Left and Up go back.|Select opens this menu.|Your place is kept in every book.|After a link or a note, Left goes back to where you were.|{1}If a text file shows the wrong letters, choose another Encoding under Text. For tables and logs, set Layout to As it is."
+    touchscreen: "Tap the right side of the page to go on, the left side to go back, or swipe.|Tap the middle for this menu.|Your place is kept in every book.|Tap a note's number or a link to go there, and the left side to return.|{1}If a text file shows the wrong letters, choose another Encoding under Text. For tables and logs, set Layout to As it is."
+  </source>
+  <dest>
+    *: "اليمين والأسفل للأمام، واليسار والأعلى للخلف.|زر الاختيار يفتح هذه القائمة.|يُحفظ موضعك في كل كتاب.|بعد رابط أو حاشية يعيدك اليسار إلى حيث كنت.|{1}إذا ظهرت حروف خاطئة في ملف نصي فاختر ترميزا آخر في النص. للجداول والسجلات اختر التخطيط كما هو."
+    touchscreen: "المس يمين الصفحة للتقدم ويسارها للرجوع، أو اسحب.|المس الوسط للقائمة.|يُحفظ موضعك في كل كتاب.|المس رقم حاشية أو رابطا لفتحه، واليسار للعودة.|{1}إن ظهرت حروف خاطئة في نص فاختر ترميزا آخر في النص. للجداول والسجلات اختر التخطيط كما هو."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HELP_PICTURES
+  desc: a paragraph of READER_HELP. It ends with |. The description is the text a book has for a picture.
+  user: core
+  <source>
+    *: "A picture's description is a link that shows it.|"
+  </source>
+  <dest>
+    *: "وصف الصورة رابط يعرضها.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINKS_ON_PAGE
+  desc: menu entry
+  user: core
+  <source>
+    *: "Links on this page"
+  </source>
+  <dest>
+    *: "روابط هذه الصفحة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ONE_WORD
+  desc: menu entry: fast reading, the words come one after the other in the same place
+  user: core
+  <source>
+    *: "One word at a time"
+  </source>
+  <dest>
+    *: "كلمة كلمة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TEXT
+  desc: menu entry and header: font, size, spacing...
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "النص"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DISPLAY_ON_YES
+  desc: menu entry: the light stays on while one reads. It shows the setting, and selecting it changes that.
+  user: core
+  <source>
+    *: "Keep display on: Yes"
+  </source>
+  <dest>
+    *: "إبقاء الشاشة: نعم"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DISPLAY_ON_NO
+  desc: the same, off
+  user: core
+  <source>
+    *: "Keep display on: No"
+  </source>
+  <dest>
+    *: "إبقاء الشاشة: لا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CLOSE_BOOK
+  desc: menu entry: back to the list of books
+  user: core
+  <source>
+    *: "Close the book"
+  </source>
+  <dest>
+    *: "إغلاق الكتاب"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_THE_END
+  desc: short message at the last page
+  user: core
+  <source>
+    *: "The end"
+  </source>
+  <dest>
+    *: "النهاية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FIRST_PAGE
+  desc: short message: there is none before it
+  user: core
+  <source>
+    *: "The first page"
+  </source>
+  <dest>
+    *: "الصفحة الأولى"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LEADS_OUT
+  desc: short message: a web address, for example
+  user: core
+  <source>
+    *: "This link leads out of the book"
+  </source>
+  <dest>
+    *: "هذا الرابط خارج الكتاب"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_PICTURE
+  desc: short message
+  user: core
+  <source>
+    *: "The picture wasn't opened"
+  </source>
+  <dest>
+    *: "لم تُفتح الصورة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TIGHT
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Tight"
+  </source>
+  <dest>
+    *: "ضيق"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NORMAL
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Normal"
+  </source>
+  <dest>
+    *: "عادي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WIDE
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Wide"
+  </source>
+  <dest>
+    *: "واسع"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_AUTOMATIC
+  desc: how a text file's lines or letters are understood: found out. Short.
+  user: core
+  <source>
+    *: "Automatic"
+  </source>
+  <dest>
+    *: "تلقائي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_JOINED
+  desc: layout of a text file: lines that belong together are one paragraph. Short.
+  user: core
+  <source>
+    *: "Joined lines"
+  </source>
+  <dest>
+    *: "موصولة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_AS_IT_IS
+  desc: layout of a text file: each line as in the file. Short.
+  user: core
+  <source>
+    *: "As it is"
+  </source>
+  <dest>
+    *: "كما هو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_SIZE
+  desc: settings row and title of the choice: of the letters. Short.
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "الحجم"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINES
+  desc: settings row: the space between the lines. Short.
+  user: core
+  <source>
+    *: "Lines"
+  </source>
+  <dest>
+    *: "التباعد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_STRAIGHT_EDGES
+  desc: settings row, On or Off: both edges of the text are straight, justified. Short.
+  user: core
+  <source>
+    *: "Straight edges"
+  </source>
+  <dest>
+    *: "محاذاة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LAYOUT
+  desc: settings row and title of the choice: READER_AUTOMATIC, READER_JOINED or READER_AS_IT_IS. Short.
+  user: core
+  <source>
+    *: "Layout"
+  </source>
+  <dest>
+    *: "التخطيط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ENCODING
+  desc: settings row and title of the choice: of a text file's letters. Short.
+  user: core
+  <source>
+    *: "Encoding"
+  </source>
+  <dest>
+    *: "الترميز"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FONT_FIRST
+  desc: short message: the player's own font has one size
+  user: core
+  <source>
+    *: "Choose a font first"
+  </source>
+  <dest>
+    *: "اختر خطا أولا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_A_MINUTE
+  desc: how fast the words come: %d words a minute. Short.
+  user: core
+  <source>
+    *: "%d a minute"
+  </source>
+  <dest>
+    *: "%d في الدقيقة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WORDS
+  desc: header: READER_ONE_WORD's screen
+  user: core
+  <source>
+    *: "Words"
+  </source>
+  <dest>
+    *: "الكلمات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_BACK_UP
+  desc: bottom row: goes back a sentence. Short.
+  user: core
+  <source>
+    *: "Back up"
+  </source>
+  <dest>
+    *: "للخلف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLAY
+  desc: what Select does while words come one by one: goes on. Beside READER_BACK_UP. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "تشغيل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PAUSE
+  desc: what Select does while words come one by one: waits. Beside READER_BACK_UP. Very short.
+  user: core
+  <source>
+    *: "Pause"
+  </source>
+  <dest>
+    *: "توقف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TOO_MANY_FILES
+  desc: instead of a book
+  user: core
+  <source>
+    *: "Too many files are open. Stop the music and try again."
+  </source>
+  <dest>
+    *: "ملفات مفتوحة كثيرة. أوقف الموسيقى وحاول مجددا."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CARD_PROBLEM
+  desc: instead of a book
+  user: core
+  <source>
+    *: "The card couldn't be read or written"
+  </source>
+  <dest>
+    *: "تعذرت القراءة من البطاقة أو الكتابة عليها"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_TEXT_IN_BOOK
+  desc: instead of a book
+  user: core
+  <source>
+    *: "There is no text in this book"
+  </source>
+  <dest>
+    *: "لا نص في هذا الكتاب"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_TEXT_IN_FILE
+  desc: instead of a text file
+  user: core
+  <source>
+    *: "There is no text in this file"
+  </source>
+  <dest>
+    *: "لا نص في هذا الملف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_A_BOOK
+  desc: instead of a book. Reader is READER_NAME.
+  user: core
+  <source>
+    *: "This isn't a book Reader can open"
+  </source>
+  <dest>
+    *: "لا يمكن فتح هذا الكتاب"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PROTECTED
+  desc: instead of a book
+  user: core
+  <source>
+    *: "This book is copy-protected"
+  </source>
+  <dest>
+    *: "هذا الكتاب محمي من النسخ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_ON_CARD
+  desc: instead of a book
+  user: core
+  <source>
+    *: "This book isn't on the card any more"
+  </source>
+  <dest>
+    *: "لم يعد هذا الكتاب على البطاقة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PART
+  desc: in the contents, for a chapter without a name
+  user: core
+  <source>
+    *: "Part %d"
+  </source>
+  <dest>
+    *: "الجزء %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DOS
+  desc: encoding: of old PCs. Keep it.
+  user: core
+  <source>
+    *: "DOS"
+  </source>
+  <dest>
+    *: "~DOS"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WESTERN
+  desc: encoding: of Western Europe
+  user: core
+  <source>
+    *: "Western"
+  </source>
+  <dest>
+    *: "غربي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CENTRAL
+  desc: encoding: of Central Europe
+  user: core
+  <source>
+    *: "Central European"
+  </source>
+  <dest>
+    *: "أوروبا الوسطى"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CENTRAL_ISO
+  desc: encoding: of Central Europe, the other one, ISO 8859-2
+  user: core
+  <source>
+    *: "Central Eur. (ISO)"
+  </source>
+  <dest>
+    *: "أوروبا الوسطى (ISO)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CYRILLIC
+  desc: encoding
+  user: core
+  <source>
+    *: "Cyrillic"
+  </source>
+  <dest>
+    *: "سيريلي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GREEK
+  desc: encoding
+  user: core
+  <source>
+    *: "Greek"
+  </source>
+  <dest>
+    *: "يوناني"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TURKISH
+  desc: encoding
+  user: core
+  <source>
+    *: "Turkish"
+  </source>
+  <dest>
+    *: "تركي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HEBREW
+  desc: encoding
+  user: core
+  <source>
+    *: "Hebrew"
+  </source>
+  <dest>
+    *: "عبري"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ARABIC
+  desc: encoding
+  user: core
+  <source>
+    *: "Arabic"
+  </source>
+  <dest>
+    *: "عربي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_THAI
+  desc: encoding
+  user: core
+  <source>
+    *: "Thai"
+  </source>
+  <dest>
+    *: "تايلاندي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_JAPANESE
+  desc: encoding
+  user: core
+  <source>
+    *: "Japanese"
+  </source>
+  <dest>
+    *: "ياباني"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHINESE_SIMPLIFIED
+  desc: encoding
+  user: core
+  <source>
+    *: "Chinese (simplified)"
+  </source>
+  <dest>
+    *: "صيني (مبسط)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHINESE_TRADITIONAL
+  desc: encoding
+  user: core
+  <source>
+    *: "Chinese (traditional)"
+  </source>
+  <dest>
+    *: "صيني (تقليدي)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_KOREAN
+  desc: encoding
+  user: core
+  <source>
+    *: "Korean"
+  </source>
+  <dest>
+    *: "كوري"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

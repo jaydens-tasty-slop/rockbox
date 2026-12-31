@@ -52,7 +52,12 @@ static const struct button_mapping *plugin_contexts[] = { pla_main_ctx };
 #define LCD_CENTER_Y (LCD_HEIGHT/2)
 #define Z_MAX_DIST 100
 
+#if defined(SL6801_FAMILY) && (LCD_WIDTH*LCD_HEIGHT > 128*160)
+/* its 128 KB plugin arena: as many stars as a 128x160 screen gets */
+#define MAX_STARS (128*160*20)/100
+#else
 #define MAX_STARS (LCD_WIDTH*LCD_HEIGHT*20)/100
+#endif
 #define INIT_STARS 200
 #define STARFIELD_INCREASE_STEP 50
 #define INIT_SPACE_SPEED 1

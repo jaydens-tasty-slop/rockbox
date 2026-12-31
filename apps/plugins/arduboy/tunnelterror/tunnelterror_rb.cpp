@@ -14,9 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "A tunnel RPG: find the three gold chalices, then beat Zarc.", "",
     "Directions: walk the corridors; Up opens doors.", "",
-    "Select: confirm / fight (A).", "",
-    "Select + Down: the other choice in battles (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: confirm / fight (A).", "A: confirm / fight."), "",
+    AB_HELP("Select + Down: the other choice in battles (B).", "B: the other choice in battles."), "",
+    AB_HELP_MENU,
     NULL
 };
 

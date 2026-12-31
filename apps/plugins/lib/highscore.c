@@ -19,8 +19,71 @@
  ****************************************************************************/
 #include "plugin.h"
 #include "highscore.h"
+#ifdef HAVE_MODERN_PLUGINS
+#include "ui/ui_files.h"
+#endif
 
 static bool highscore_updated = false;
+
+#ifdef HAVE_MODERN_PLUGINS
+
+static bool is_unread;          /* by highscore_load(): the scores may be on
+                                 * the card, and nothing is written over them */
+
+int highscore_save(char *filename, struct highscore *scores, int num_scores)
+{
+    char line[80];
+
+    if (!highscore_updated)
+        return 1;
+    if (is_unread || !ui_file_recover(filename) || !ui_file_begin(filename))
+        return -1;
+    for (int i = 0; i < num_scores; i++) {
+        rb->snprintf(line, sizeof(line), "%d:%d:%s\n", scores[i].score,
+                     scores[i].level, scores[i].name);
+        ui_file_write(line, rb->strlen(line));
+    }
+    if (ui_file_finish(true) != UI_FILE_SAVED)
+        return -2;
+    highscore_updated = false;
+    return 0;
+}
+
+static bool parse_score(char *line, struct highscore *entry)
+{
+    char *score, *level, *name;
+
+    if (!rb->settings_parseline(line, &score, &level) ||
+        !rb->settings_parseline(level, &level, &name))
+        return false;
+    entry->score = rb->atoi(score);
+    entry->level = rb->atoi(level);
+    rb->strlcpy(entry->name, name, sizeof(entry->name));
+    return true;
+}
+
+int highscore_load(char *filename, struct highscore *scores, int num_scores)
+{
+    char line[80];
+    int i = 0, length, fd;
+
+    rb->memset(scores, 0, sizeof(*scores) * num_scores);
+    highscore_updated = false;
+    is_unread = !ui_file_recover(filename);
+    fd = rb->open(filename, O_RDONLY);
+    if (fd < 0) {
+        is_unread |= !ui_file_is_missing(filename);
+        return -1;
+    }
+    while ((length = rb->read_line(fd, line, sizeof(line))) > 0 &&
+           i < num_scores)
+        i += parse_score(line, &scores[i]);
+    is_unread |= length < 0;
+    rb->close(fd);
+    return 0;
+}
+
+#else /* !HAVE_MODERN_PLUGINS */
 
 int highscore_save(char *filename, struct highscore *scores, int num_scores)
 {
@@ -84,6 +147,8 @@ int highscore_load(char *filename, struct highscore *scores, int num_scores)
     highscore_updated = false;
     return 0;
 }
+
+#endif /* HAVE_MODERN_PLUGINS */
 
 int highscore_update(int score, int level, const char *name,
                      struct highscore *scores, int num_scores)

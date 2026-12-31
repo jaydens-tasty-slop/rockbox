@@ -1,0 +1,1124 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Moldovan, from the Romanian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: BEAT_NAME
+  desc: the app: header of its first screen and title of its menu
+  user: core
+  <source>
+    *: "Metronome"
+  </source>
+  <dest>
+    *: "Metronom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_WIDEST_LABEL
+  desc: not shown: the sample that the column of labels is as wide as ('From 120', 'Beats 4', 'Triplets', 'Note'). Write the widest of your labels, with 000 for a number. Short.
+  user: core
+  <source>
+    *: "From 000"
+  </source>
+  <dest>
+    *: "Triolete 000"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TAP
+  desc: button: tap tempo, one taps it in time with the music. Very short.
+  user: core
+  <source>
+    *: "Tap"
+  </source>
+  <dest>
+    *: "Bate"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_METER_HINT
+  desc: key hint: Select opens the time signature. One line.
+  user: core
+  <source>
+    *: "Meter"
+  </source>
+  <dest>
+    *: "Select: măsura"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TAP_HINT
+  desc: key hint: Select is tapped in time with the music. One line.
+  user: core
+  <source>
+    *: "Tap the beat"
+  </source>
+  <dest>
+    *: "Bateți ritmul"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_STOP
+  desc: key hint: what Select does, and held. One line.
+  user: core
+  <source>
+    *: "Stop, hold: menu"
+  </source>
+  <dest>
+    *: "Oprire, ținut: meniu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_START
+  desc: key hint: what Select does, and held. One line.
+  user: core
+  <source>
+    *: "Start, hold: menu"
+  </source>
+  <dest>
+    *: "Pornire, ținut: meniu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PRACTICE_CAPTION
+  desc: under the beat while practising: the tempo rises from {1} to {2}. One line.
+  user: core
+  <source>
+    *: "Practice: {1} to {2}"
+  </source>
+  <dest>
+    *: "Exercițiu: {1} la {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_METER_ACCENTS
+  desc: menu entry: time signature and accents
+  user: core
+  <source>
+    *: "Meter and accents"
+  </source>
+  <dest>
+    *: "Măsură și accente"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PRACTICE
+  desc: menu entry and title: the tempo rises step by step
+  user: core
+  <source>
+    *: "Practice"
+  </source>
+  <dest>
+    *: "Exercițiu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PRESETS
+  desc: menu entry and title: rhythms saved under a name
+  user: core
+  <source>
+    *: "Presets"
+  </source>
+  <dest>
+    *: "Presetări"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SOUND_LIGHT
+  desc: menu entry and title: the click's sound and the backlight
+  user: core
+  <source>
+    *: "Sound and light"
+  </source>
+  <dest>
+    *: "Sunet și lumină"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LARGE_BEAT
+  desc: menu entry: the beat's number as large as the screen
+  user: core
+  <source>
+    *: "Large beat"
+  </source>
+  <dest>
+    *: "Bătaie mare"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HELP
+  desc: help; | starts a new paragraph; {1} is where BEAT_HELP_MUSIC goes. 'Tap', 'Practice', 'Presets' and 'Files' (Rockbox's file browser) are names used on screens. .tempo is a file ending and stays.
+  user: core
+  <source>
+    *: "The light lands on each beat as you hear it. Tall marks are accents, rings are silent beats.|Tempo: drag the ruler or the number, or use Up and Down. Hold to go faster. Or tap the beat a few times on Tap.|Practice raises the tempo step by step while you play.|Presets keep tempo, meter and accents under a name.{1}|A .tempo file opened from Files plays as a track: a line for each part, with bars, meter and tempo, such as 8 3/4 90-120."
+  </source>
+  <dest>
+    *: "Lumina cade pe fiecare bătaie când o auziți. Semnele înalte sunt accente, cercurile sunt bătăi mute.|Tempo: trageți rigla sau numărul, ori folosiți Sus și Jos. Țineți apăsat pentru mai repede. Sau bateți ritmul de câteva ori pe Bate.|Exercițiu crește tempoul treptat în timp ce cântați.|Presetări păstrează tempo, măsură și accente sub un nume.{1}|Un fișier .tempo deschis din Fișiere redă ca o piesă: un rând pentru fiecare parte, cu măsuri, măsură și tempo, ca 8 3/4 90-120."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HELP_MUSIC
+  desc: a paragraph of the help, on players that play music beside an app; starts with |
+  user: core
+  <source>
+    *: "|The clicks play along with your music. Start a song first."
+  </source>
+  <dest>
+    *: "|Clicurile merg odată cu muzica. Porniți întâi un cântec."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_METER_TITLE
+  desc: title of the time signature screen; %s is like 6/8
+  user: core
+  <source>
+    *: "Meter %s"
+  </source>
+  <dest>
+    *: "Măsura %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SET
+  desc: key hint: Select sets what has the focus. One line.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Setează"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_METER_LEGEND
+  desc: line under the beats: what tall bars and rings are; with touch, what a tap does. One line.
+  user: core
+  <source>
+    *: "Tall: accent, ring: silent"
+    touchscreen: "Tap a beat to change it"
+  </source>
+  <dest>
+    *: "Înalt: accent, cerc: mut"
+    touchscreen: "Atingeți o bătaie ca s-o schimbați"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BEATS_VALUE
+  desc: label of a slider: beats in a bar. Short.
+  user: core
+  <source>
+    *: "Beats %d"
+  </source>
+  <dest>
+    *: "Bătăi %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TAP_BEAT
+  desc: touch, small screen: below the bar's beats. One line, 200 pixels.
+  user: core
+  <source>
+    *: "Tap a beat to change it"
+  </source>
+  <dest>
+    *: "Atingeți o bătaie s-o schimbați"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HOW_ACCENTED
+  desc: how a beat sounds, after its number: '3: Accent'
+  user: core
+  <source>
+    *: "Accent"
+  </source>
+  <dest>
+    *: "~Accent"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HOW_NORMAL
+  desc: how a beat sounds, after its number: '3: On', not accented
+  user: core
+  <source>
+    *: "On"
+  </source>
+  <dest>
+    *: "Activă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HOW_MUTED
+  desc: how a beat sounds, after its number: '3: Off', silent
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "Mută"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NOTE
+  desc: label of a row: the note value of a beat (2, 4, 8, 16). Short.
+  user: core
+  <source>
+    *: "Note"
+  </source>
+  <dest>
+    *: "Notă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PLAIN
+  desc: subdivision: none; label of its row. Short.
+  user: core
+  <source>
+    *: "Plain"
+  </source>
+  <dest>
+    *: "Simplu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HALVES
+  desc: subdivision: two to a beat. Short.
+  user: core
+  <source>
+    *: "Halves"
+  </source>
+  <dest>
+    *: "Jumătăți"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TRIPLETS
+  desc: subdivision: three to a beat. Short.
+  user: core
+  <source>
+    *: "Triplets"
+  </source>
+  <dest>
+    *: "Triolete"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_FOURTHS
+  desc: subdivision: four to a beat. Short.
+  user: core
+  <source>
+    *: "Fourths"
+  </source>
+  <dest>
+    *: "Sferturi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SWING
+  desc: subdivision: swing. Short.
+  user: core
+  <source>
+    *: "Swing"
+  </source>
+  <dest>
+    *: "~Swing"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_FROM
+  desc: label of a slider in Practice: the tempo to start at. Short.
+  user: core
+  <source>
+    *: "From %d"
+  </source>
+  <dest>
+    *: "De la %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TO
+  desc: label of a slider in Practice: the tempo to end at. Short.
+  user: core
+  <source>
+    *: "To %d"
+  </source>
+  <dest>
+    *: "Până la %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_STEP
+  desc: label of a slider in Practice: how much faster each time. Short.
+  user: core
+  <source>
+    *: "Step %d"
+  </source>
+  <dest>
+    *: "Pas %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BARS
+  desc: label of a slider in Practice: after how many bars it gets faster. Short.
+  user: core
+  <source>
+    *: "Bars %d"
+  </source>
+  <dest>
+    *: "Măsuri %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_START
+  desc: button and key hint: start practising. Very short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "~Start"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PICK_FASTER
+  desc: in Practice, in two lines at most: the end tempo is not above the start
+  user: core
+  <source>
+    *: "Choose a faster tempo to end at"
+  </source>
+  <dest>
+    *: "Alegeți un tempo final mai rapid"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PRACTICE_PLAN_ONE
+  desc: in Practice, in two lines: {1} beats a minute faster every {2} bars (the plural goes by {2}), ending at tempo {3} after the time {4}
+  user: core
+  <source>
+    *: "{1} faster every {2} bars: at {3} after {4}"
+  </source>
+  <dest>
+    *: "+{1} la fiecare {2} măsură: {3} după {4}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PRACTICE_PLAN_FEW
+  desc: in Practice, in two lines: {1} beats a minute faster every {2} bars (the plural goes by {2}), ending at tempo {3} after the time {4}
+  user: core
+  <source>
+    *: "{1} faster every {2} bars: at {3} after {4}"
+  </source>
+  <dest>
+    *: "+{1} la fiecare {2} măsuri: {3} după {4}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PRACTICE_PLAN_OTHER
+  desc: in Practice, in two lines: {1} beats a minute faster every {2} bars (the plural goes by {2}), ending at tempo {3} after the time {4}
+  user: core
+  <source>
+    *: "{1} faster every {2} bars: at {3} after {4}"
+  </source>
+  <dest>
+    *: "+{1} la fiecare {2} de măsuri: {3} după {4}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_USE
+  desc: key hint on a saved rhythm: Select takes it, held changes it. One line.
+  user: core
+  <source>
+    *: "Use, hold: change"
+  </source>
+  <dest>
+    *: "Alege, ținut: schimbă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_USE_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Hold: change"
+  </source>
+  <dest>
+    *: "Ținut: schimbă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SAVE_RHYTHM
+  desc: button: save the rhythm that is set now. One line.
+  user: core
+  <source>
+    *: "Save the present rhythm"
+  </source>
+  <dest>
+    *: "Salvează ritmul actual"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SAVE_RHYTHM_SHORT
+  desc: the same on small screens. One line.
+  user: core
+  <source>
+    *: "Save this rhythm"
+  </source>
+  <dest>
+    *: "Salvează ritmul"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NO_PRESETS
+  desc: empty list of saved rhythms
+  user: core
+  <source>
+    *: "No presets yet"
+  </source>
+  <dest>
+    *: "Nicio presetare încă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NO_PRESETS_HINT
+  desc: under it: what the Save button does
+  user: core
+  <source>
+    *: "Save keeps tempo, meter and accents"
+  </source>
+  <dest>
+    *: "Salvare păstrează tempo, măsură și accente"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NO_ROOM
+  desc: message for a moment: the list is full. At most 31 Arabic or Hebrew letters.
+  user: core
+  <source>
+    *: "No room: delete one first"
+  </source>
+  <dest>
+    *: "Plin: ștergeți una întâi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_SAVED
+  desc: message for a moment: the rhythm is saved; with touch, holding its row renames it. At most 31 Arabic or Hebrew letters.
+  user: core
+  <source>
+    *: "Saved"
+    touchscreen: "Saved. Hold it to rename"
+  </source>
+  <dest>
+    *: "Salvat"
+    touchscreen: "Salvat. Țineți: redenumire"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_REPLACE
+  desc: choice for a saved rhythm: overwrite it with what is set now
+  user: core
+  <source>
+    *: "Replace with the present rhythm"
+  </source>
+  <dest>
+    *: "Înlocuiește cu ritmul actual"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TOCK
+  desc: sound of the click: wood block. Very short.
+  user: core
+  <source>
+    *: "Tock"
+  </source>
+  <dest>
+    *: "Toc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BELL
+  desc: sound of the click: bell. Very short.
+  user: core
+  <source>
+    *: "Bell"
+  </source>
+  <dest>
+    *: "Clopot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BEEP
+  desc: sound of the click: beep. Very short.
+  user: core
+  <source>
+    *: "Beep"
+  </source>
+  <dest>
+    *: "Bip"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LOUD
+  desc: sound of the click: a loud one. Very short.
+  user: core
+  <source>
+    *: "Loud"
+  </source>
+  <dest>
+    *: "Tare"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LIGHT_ON
+  desc: switch: the backlight stays on while it beats. One line.
+  user: core
+  <source>
+    *: "Light stays on"
+  </source>
+  <dest>
+    *: "Lumina rămâne aprinsă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_CLICKS
+  desc: label of a slider: loudness of the clicks, with a percentage at its right. Short.
+  user: core
+  <source>
+    *: "Clicks"
+  </source>
+  <dest>
+    *: "Clicuri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LEFT_OUT_ONE
+  desc: message for a moment: %d lines of the track file were not understood. At most 31 Arabic or Hebrew letters.
+  user: core
+  <source>
+    *: "Left out: %d of its lines"
+  </source>
+  <dest>
+    *: "Omise: %d rând"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LEFT_OUT_FEW
+  desc: message for a moment: %d lines of the track file were not understood. At most 31 Arabic or Hebrew letters.
+  user: core
+  <source>
+    *: "Left out: %d of its lines"
+  </source>
+  <dest>
+    *: "Omise: %d rânduri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LEFT_OUT_OTHER
+  desc: message for a moment: %d lines of the track file were not understood. At most 31 Arabic or Hebrew letters.
+  user: core
+  <source>
+    *: "Left out: %d of its lines"
+  </source>
+  <dest>
+    *: "Omise: %d de rânduri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_LINE_ERROR
+  desc: why nothing plays: {1} is a line number, {2} what is wrong with it
+  user: core
+  <source>
+    *: "Line {1}: {2}"
+  </source>
+  <dest>
+    *: "Rândul {1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NO_PARTS
+  desc: why nothing plays
+  user: core
+  <source>
+    *: "The file has no parts"
+  </source>
+  <dest>
+    *: "Fișierul nu are părți"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NOTHING
+  desc: large message: the track can't be played
+  user: core
+  <source>
+    *: "Nothing to play"
+  </source>
+  <dest>
+    *: "Nimic de redat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_MISSING
+  desc: what is wrong with a line of a track file
+  user: core
+  <source>
+    *: "bars or tempo missing"
+  </source>
+  <dest>
+    *: "lipsesc măsurile sau tempoul"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_TEMPO
+  desc: what is wrong with a line of a track file
+  user: core
+  <source>
+    *: "tempo not understood"
+  </source>
+  <dest>
+    *: "tempo neînțeles"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_METER
+  desc: what is wrong with a line of a track file
+  user: core
+  <source>
+    *: "meter not understood"
+  </source>
+  <dest>
+    *: "măsură neînțeleasă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_PATTERN
+  desc: what is wrong with a line of a track file
+  user: core
+  <source>
+    *: "pattern doesn't fit the meter"
+  </source>
+  <dest>
+    *: "modelul nu se potrivește măsurii"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_VOLUME
+  desc: what is wrong with a line of a track file
+  user: core
+  <source>
+    *: "volume not understood"
+  </source>
+  <dest>
+    *: "volum neînțeles"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ERROR_LONG
+  desc: what is wrong with a track file
+  user: core
+  <source>
+    *: "the track is too long"
+  </source>
+  <dest>
+    *: "piesa este prea lungă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BAR
+  desc: where a track is: bar number %u
+  user: core
+  <source>
+    *: "Bar %u"
+  </source>
+  <dest>
+    *: "Măsura %u"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BAR_OF
+  desc: where a track is: bar {1} of the {2} of this part; shares a line with BEAT_PART_OF. Short.
+  user: core
+  <source>
+    *: "Bar {1} of {2}"
+  </source>
+  <dest>
+    *: "Măsura {1} din {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_PART_OF
+  desc: where a track is: part {1} of {2}. Short.
+  user: core
+  <source>
+    *: "Part {1} of {2}"
+  </source>
+  <dest>
+    *: "Partea {1} din {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_BACK
+  desc: key hint on the previous button: Select goes a bar back, held a part. One line.
+  user: core
+  <source>
+    *: "A bar back, hold: part"
+  </source>
+  <dest>
+    *: "Măsura dinapoi, ținut: partea"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_HINT_ON
+  desc: key hint on the next button: Select goes a bar on, held a part. One line.
+  user: core
+  <source>
+    *: "A bar on, hold: part"
+  </source>
+  <dest>
+    *: "Măsura următoare, ținut: partea"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TRACK_TITLE
+  desc: title of the menu while a track file is played
+  user: core
+  <source>
+    *: "Metronome track"
+  </source>
+  <dest>
+    *: "Piesă de metronom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_TRACK_HELP
+  desc: help; | starts a new paragraph. 'Previous' and 'Next' are the buttons with arrows. X, x and the full stop are written in the file and stay; .tempo is a file ending.
+  user: core
+  <source>
+    *: "Previous and Next go a bar back or on; hold them for a whole part. Up and Down change the volume.|A track is a text file ending in .tempo. Each line is a part: a name and a colon, bars, meter, tempo, pattern and volume. All but bars and tempo may be left out.|Tempo: 120, or 90-150 to go from one to the other.|Pattern: X is an accent, x a beat, a full stop is silent."
+  </source>
+  <dest>
+    *: "Anterior și Următor mută cu o măsură înapoi sau înainte; țineți-le pentru o parte întreagă. Sus și Jos schimbă volumul.|O piesă este un fișier text cu terminația .tempo. Fiecare rând e o parte: un nume și două puncte, măsuri, măsură, tempo, model și volum. Totul în afară de măsuri și tempo poate lipsi.|Tempo: 120 sau 90-150 ca să treacă de la unul la altul.|Model: X e un accent, x o bătaie, punctul e mut."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_REPEAT_ON
+  desc: menu entry: the track starts again after its end; it is on
+  user: core
+  <source>
+    *: "Repeat: on"
+  </source>
+  <dest>
+    *: "Repetare: activă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_REPEAT_OFF
+  desc: the same, off
+  user: core
+  <source>
+    *: "Repeat: off"
+  </source>
+  <dest>
+    *: "Repetare: oprită"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_REPEATS
+  desc: message for a moment after switching repeat on. At most 31 Arabic or Hebrew letters.
+  user: core
+  <source>
+    *: "It plays again and again"
+  </source>
+  <dest>
+    *: "Se redă iar și iar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_ONCE
+  desc: message for a moment after switching repeat off
+  user: core
+  <source>
+    *: "It plays once"
+  </source>
+  <dest>
+    *: "Se redă o singură dată"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_VOLUME_NOW
+  desc: message for a moment: the volume {1} and its unit {2}, such as -20 dB
+  user: core
+  <source>
+    *: "Volume {1} {2}"
+  </source>
+  <dest>
+    *: "Volum {1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_BIG_BACK
+  desc: message for a moment on the large beat: how to leave it. One line.
+  user: core
+  <source>
+    *: "Left goes back"
+    touchscreen: "Tap to go back"
+  </source>
+  <dest>
+    *: "Stânga: înapoi"
+    touchscreen: "Atingeți pentru înapoi"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BEAT_NOT_SAVED
+  desc: message while leaving: the saved rhythms couldn't be written to the card
+  user: core
+  <source>
+    *: "Presets may not be saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Poate presetările nu s-au salvat. Cardul e plin?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

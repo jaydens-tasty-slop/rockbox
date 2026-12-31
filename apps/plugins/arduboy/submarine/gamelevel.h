@@ -248,7 +248,7 @@ struct GameLevel {
   }
 
   void addScore(unsigned int plus) {
-    if(score + plus < score) {
+    if(score + plus > 0xffff) {
       score = 0xffff; // count stop
     }
     else if(gameoverCount < 0) {

@@ -13,9 +13,10 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "Spin the spinner and watch it slow down.", "",
-    "Select (B): spin clockwise.  Select + Down (A): spin counter-clockwise.", "",
+    AB_HELP("Select (B): spin clockwise.  Select + Down (A): spin counter-clockwise.",
+            "B: spin clockwise.  A: spin counter-clockwise."), "",
     "Left / Right: change spinner design.  Up / Down: background.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

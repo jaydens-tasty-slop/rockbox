@@ -1,0 +1,303 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Romanian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: REVERSI_NAME
+  desc: the game's name; as it is, or your language's usual name
+  user: core
+  <source>
+    *: "Reversi"
+  </source>
+  <dest>
+    *: "~Reversi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_YOU
+  desc: who plays a side, beside its disc. Short
+  user: core
+  <source>
+    *: "You"
+  </source>
+  <dest>
+    *: "Tu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_EASY_ROBOT
+  desc: who plays a side: a computer that plays badly
+  user: core
+  <source>
+    *: "Easy robot"
+  </source>
+  <dest>
+    *: "Robot slab"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_ROBOT
+  desc: who plays a side: the computer. Short
+  user: core
+  <source>
+    *: "Robot"
+  </source>
+  <dest>
+    *: "~Robot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK
+  desc: title of the list who plays the black side
+  user: core
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "Negru"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE
+  desc: title of the list who plays the white side
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "Alb"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_PASSES
+  desc: short message
+  user: core
+  <source>
+    *: "Black can't move and passes"
+  </source>
+  <dest>
+    *: "Negrul nu poate muta și pasează"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_PASSES
+  desc: short message
+  user: core
+  <source>
+    *: "White can't move and passes"
+  </source>
+  <dest>
+    *: "Albul nu poate muta și pasează"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_NOT_THERE
+  desc: short message: only squares with a dot are allowed
+  user: core
+  <source>
+    *: "Tap a square with a dot"
+  </source>
+  <dest>
+    *: "Atingeți un pătrat cu punct"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_DRAW
+  desc: the line under the board: nobody won. Short
+  user: core
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "Egalitate"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_WON
+  desc: the line under the board, beside a button. Short
+  user: core
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "Negrul a câștigat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_WON
+  desc: the line under the board, beside a button. Short
+  user: core
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "Albul a câștigat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_THINKS
+  desc: the line under the board: the computer has black
+  user: core
+  <source>
+    *: "Black is thinking"
+  </source>
+  <dest>
+    *: "Negrul se gândește"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_THINKS
+  desc: the line under the board: the computer has white
+  user: core
+  <source>
+    *: "White is thinking"
+  </source>
+  <dest>
+    *: "Albul se gândește"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_BLACK_TAP
+  desc: the line under the board: black's turn
+  user: core
+  <source>
+    *: "Black: tap a dot"
+  </source>
+  <dest>
+    *: "Negru: atingeți un punct"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHITE_TAP
+  desc: the line under the board: white's turn
+  user: core
+  <source>
+    *: "White: tap a dot"
+  </source>
+  <dest>
+    *: "Alb: atingeți un punct"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_NEW_GAME
+  desc: button and menu entry
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Joc nou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHO_BLACK
+  desc: menu entry: who plays the black side
+  user: core
+  <source>
+    *: "Who plays black"
+  </source>
+  <dest>
+    *: "Cine joacă cu negru"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_WHO_WHITE
+  desc: menu entry: who plays the white side
+  user: core
+  <source>
+    *: "Who plays white"
+  </source>
+  <dest>
+    *: "Cine joacă cu alb"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_HELP
+  desc: the help
+  user: core
+  <source>
+    *: "Tap a square with a dot to place a disc. It turns all discs of the other colour that are in a line between it and another of yours.|Who can't turn any passes. The game ends when nobody can; the most discs win.|The menu sets who plays: you, two people in turn, or a robot."
+  </source>
+  <dest>
+    *: "Atingeți un pătrat cu punct pentru a pune un disc. Se întorc toate discurile celeilalte culori aflate în linie între el și altul al dvs.|Cine nu poate întoarce niciunul pasează. Jocul se termină când nimeni nu poate; câștigă cine are mai multe discuri.|Meniul stabilește cine joacă: dvs., două persoane pe rând sau un robot."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: REVERSI_ABOUT
+  desc: credits
+  user: core
+  <source>
+    *: "By Alexander Levin, with the robots by Antoine Cellerier.|GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "De Alexander Levin, cu roboții de Antoine Cellerier.|GNU General Public License, versiunea 2 sau ulterioară."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -234,7 +234,12 @@ static int getrandom(int ceilval)
 #if defined(HAVE_SRANDOM) && !defined(_MIKMOD_AMIGA)
 	return random()&(ceilval-1);
 #else
+#ifdef HAVE_MODERN_PLUGINS
+	/* rand() times ceilval doesn't fit where RAND_MAX is INT_MAX */
+	return rand()&(ceilval-1);
+#else
 	return (rand()*ceilval)/(RAND_MAX+1.0);
+#endif
 #endif
 }
 
@@ -1058,7 +1063,11 @@ static int DoPTEffectD(UWORD tick, UWORD flags, MP_CONTROL *a, MODULE *mod, SWOR
 
 static void DoLoop(UWORD tick, UWORD flags, MP_CONTROL *a, MODULE *mod, UBYTE param)
 {
+#ifdef HAVE_MODERN_PLUGINS
+	if (tick || mod->patdly2) return;
+#else
 	if (tick) return;
+#endif
 	if (param) { /* set reppos or repcnt ? */
 		/* set repcnt, so check if repcnt already is set, which means we
 		   are already looping */
@@ -3007,6 +3016,17 @@ static void DoNNAEffects(MODULE *mod, MP_CONTROL *a, UBYTE dat)
 	}
 }
 
+#ifdef HAVE_MODERN_PLUGINS
+static void pt_UpdateTempo(MODULE *mod)
+{
+	md_bpm=mod->bpm+mod->relspd;
+	if (md_bpm<mod->bpmlimit)
+		md_bpm=mod->bpmlimit;
+	else if ((!(mod->flags&UF_HIGHBPM)) && md_bpm>255)
+		md_bpm=255;
+}
+#endif
+
 static void pt_UpdateVoices(MODULE *mod, int max_volume)
 {
 	SWORD envpan,envvol,envpit,channel;
@@ -3196,13 +3216,18 @@ static void pt_UpdateVoices(MODULE *mod, int max_volume)
 					aout->main.fadevol=0;
 			}
 		}
+#ifndef HAVE_MODERN_PLUGINS
 
 		md_bpm=mod->bpm+mod->relspd;
 		if (md_bpm<mod->bpmlimit)
 			md_bpm=mod->bpmlimit;
 		else if ((!(mod->flags&UF_HIGHBPM)) && md_bpm>255)
 			md_bpm=255;
+#endif
 	}
+#ifdef HAVE_MODERN_PLUGINS
+	pt_UpdateTempo(mod); /* also while nothing sounds yet */
+#endif
 }
 
 /* Handles new notes or instruments */
@@ -3269,6 +3294,9 @@ static void pt_Notes(MODULE *mod)
 			SAMPLE *s;
 
 			if ((i=a->main.i) != NULL) {
+#ifdef HAVE_MODERN_PLUGINS
+				if (a->anote >= INSTNOTES) continue; /* damaged file */
+#endif
 				if (i->samplenumber[a->anote] >= mod->numsmp) continue;
 				s=&mod->samples[i->samplenumber[a->anote]];
 				a->main.note=i->samplenote[a->anote];
@@ -3580,9 +3608,17 @@ void Player_HandleTick(void)
 			pf->patdly2=pf->patdly,pf->patdly=0;
 		if (pf->patdly2) {
 			/* patterndelay active */
+#ifdef HAVE_MODERN_PLUGINS
+			if (--pf->patdly2) {
+				/* so turn back pf->patpos by 1 */
+				if (pf->patpos) pf->patpos--;
+				else pf->pat_repcrazy=1; /* a loop back to row 0 */
+			}
+#else
 			if (--pf->patdly2)
 				/* so turn back pf->patpos by 1 */
 				if (pf->patpos) pf->patpos--;
+#endif
 		}
 
 		/* do we have to get a new patternpointer ? (when pf->patpos reaches the

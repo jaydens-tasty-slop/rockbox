@@ -1,0 +1,135 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Simplified Chinese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: JACKPOT_MONEY
+  desc: above the slots at the left; the result of the last turn is at the right. Half a line.
+  user: core
+  <source>
+    *: "Money: $%d"
+  </source>
+  <dest>
+    *: "资金：$%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_GOOD_LUCK
+  desc: at the right while the slots turn. Half a line.
+  user: core
+  <source>
+    *: "Good luck"
+  </source>
+  <dest>
+    *: "祝你好运"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_YOU_WIN
+  desc: at the right after a turn that pays. Half a line.
+  user: core
+  <source>
+    *: "You win $%d"
+  </source>
+  <dest>
+    *: "赢得 $%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_NO_MONEY
+  desc: at the right: the game is over. Half a line.
+  user: core
+  <source>
+    *: "No money left"
+  </source>
+  <dest>
+    *: "钱用完了"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_NO_WIN
+  desc: at the right after a turn that pays nothing. Half a line.
+  user: core
+  <source>
+    *: "No win"
+  </source>
+  <dest>
+    *: "未中奖"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_SPIN
+  desc: button: turn the slots. Short.
+  user: core
+  <source>
+    *: "Spin"
+  </source>
+  <dest>
+    *: "转动"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "新游戏"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_HELP
+  desc: help. At most 1000 characters. "Spin" is the button.
+  user: core
+  <source>
+    *: "Tap the slots or Spin. A turn costs $1, and you start with $20. The table shows which pictures pay, and how much. A dash is the empty picture."
+  </source>
+  <dest>
+    *: "点按转轮或“转动”。每次花费 $1，开始时有 $20。表格列出哪些图案有奖以及奖金多少。短横线表示空白图案。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Jackpot|By Kévin Ferrare, based on work by Pierre Delore.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Jackpot|作者 Kévin Ferrare，基于 Pierre Delore 的作品。|自由软件：GNU GPL 第 2 版或更高版本。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

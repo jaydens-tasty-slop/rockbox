@@ -182,6 +182,9 @@ MENUITEM_SETTING(album_art, &global_settings.album_art, NULL);
 #endif
 
 MENUITEM_SETTING(playback_log, &global_settings.playback_log, NULL);
+#ifdef HAVE_PLAYBACK_DIAG
+MENUITEM_SETTING(playback_diag, &global_settings.playback_diag, NULL);
+#endif
 
 MAKE_MENU(playback_settings,ID2P(LANG_PLAYBACK),0,
           Icon_Playback_menu,
@@ -220,6 +223,9 @@ MAKE_MENU(playback_settings,ID2P(LANG_PLAYBACK),0,
           ,&album_art
 #endif
         ,&playback_log
+#ifdef HAVE_PLAYBACK_DIAG
+        ,&playback_diag
+#endif
          );
 
 /*    PLAYBACK MENU                */

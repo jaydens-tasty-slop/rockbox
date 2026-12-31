@@ -14,9 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Push the boxes onto their targets: 31 levels, progress saved.", "",
     "Directions: move and push.", "",
-    "Select: start (A); while playing it ends the game.", "",
-    "Select + Down: reset the level (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start (A); while playing it ends the game.",
+            "A: start; while playing it ends the game."), "",
+    AB_HELP("Select + Down: reset the level (B).", "B: reset the level."), "",
+    AB_HELP_MENU,
     NULL
 };
 

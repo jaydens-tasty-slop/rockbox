@@ -8,8 +8,9 @@ static const char *const help[] = {
     "",
     "UP / DOWN: barrel angle.",
     "LEFT / RIGHT: shot power.",
-    "SELECT: fire. The wind pushes the shell.",
-    "Hold SELECT+UP for half a second to open this menu (Quit is here).",
+    FLIPPER_HELP("SELECT: fire. ", "A: fire. ")
+    "The wind pushes the shell.",
+    FLIPPER_HELP_MENU,
     NULL,
 };
 
@@ -18,7 +19,6 @@ static const char *const credits[] = {
     "Copyright (C) @jasniec",
     "github.com/jasniec/flipper-scorched-tanks-game",
     "License: GPL v3.",
-    "Full text: rocks/games/scorchedtanks/LICENSE.txt on the card.",
     NULL,
 };
 

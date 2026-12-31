@@ -20,6 +20,9 @@
 #include "plugin.h"
 #include "lib/playback_control.h"
 #include "lib/md5.h"
+#ifdef HAVE_PLUGIN_REPAIRS
+#include "lib/ui/ui_files.h"
+#endif
 
 
 #define KEYBOX_FILE PLUGIN_APPS_DATA_DIR "/keybox.dat"
@@ -34,7 +37,8 @@
 
 enum
 {
-    FILE_OPEN_ERROR = -1
+    FILE_OPEN_ERROR = -1,
+    FILE_INCOMPLETE = -2
 };
 
 struct pw_entry
@@ -66,6 +70,9 @@ static int bytes_read = 0; /* bytes read into the buffer */
 static struct gui_synclist kb_list;
 static union hash key;
 static char master_pw[FIELD_LEN];
+#ifdef HAVE_PLUGIN_REPAIRS
+static char typed_pw[2][FIELD_LEN]; /* here, forget_list() can clear them */
+#endif
 static uint32_t salt;
 static union hash pwhash;
 static bool data_changed = false;
@@ -350,6 +357,9 @@ static void hash_pw(union hash *out)
 
     for (i = 0; i < 4; i++)
         out->words[i] = htole32(pw_md5.p_digest[i]);
+#ifdef HAVE_PLUGIN_REPAIRS
+    rb->memset(&pw_md5, 0, sizeof(pw_md5));
+#endif
 }
 
 static void make_key(void)
@@ -369,6 +379,10 @@ static void make_key(void)
 
     for (i = 0; i < 4; i++)
         key.words[i] = key_md5.p_digest[i];
+#ifdef HAVE_PLUGIN_REPAIRS
+    rb->memset(buf, 0, sizeof(buf));
+    rb->memset(&key_md5, 0, sizeof(key_md5));
+#endif
 }
 
 static void decrypt_buffer(char *buf, size_t size, uint32_t *key)
@@ -474,10 +488,6 @@ static int parse_buffer(void)
         }
         rb->strlcpy(entry->password, start, FIELD_LEN);
         start = end + 1;
-#ifdef HAVE_PLUGIN_REPAIRS
-        if (end >= &buffer[bytes_read])     /* the file is cut off in it */
-            break;
-#endif
         entry->used = true;
 #ifdef HAVE_PLUGIN_REPAIRS
         if (i + 1 == MAX_ENTRIES)       /* it counts too */
@@ -499,17 +509,18 @@ static int parse_buffer(void)
         }
 #endif
     }
-#ifdef HAVE_PLUGIN_REPAIRS
-    if (start >= &buffer[bytes_read])       /* no end of the list */
-        rb->splash(HZ*2, "The file is damaged");
-#endif
     entry->next = NULL;
     pw_list.num_entries = i;
     rb->gui_synclist_set_nb_items(&kb_list, pw_list.num_entries);
     return 0;
 }
 
+/* The file's size is returned */
+#ifdef HAVE_PLUGIN_REPAIRS
+static size_t encrypt_output(void)
+#else
 static void write_output(int fd)
+#endif
 {
     int i;
     size_t len, size;
@@ -543,13 +554,36 @@ static void write_output(int fd)
     encrypt_buffer(&buffer[8], size, &key.words[0]);
     rb->memcpy(&buffer[0], &salt, sizeof(salt));
 
+#ifdef HAVE_PLUGIN_REPAIRS
+    return size;
+#else
     rb->write(fd, &buffer, size);
+#endif
 }
+
+#ifdef HAVE_PLUGIN_REPAIRS
+/* What reaches the card is encrypted, the unfinished copy too. false: the
+ * list is to stay for another try */
+static bool save_list(void)
+{
+    static const char *lines[] = {"Not saved: is the", "card full? Try again?"};
+    static const struct text_message message = {lines, 2};
+
+    data_changed =
+        ui_file_save(KEYBOX_FILE, buffer, encrypt_output()) != UI_FILE_SAVED &&
+        rb->gui_syncyesno_run(&message, NULL, NULL) == YESNO_YES;
+    return !data_changed;
+}
+#endif
 
 static int enter_pw(char *pw_buf, size_t buflen, bool new_pw)
 {
+#ifdef HAVE_PLUGIN_REPAIRS
+    char (*buf)[sizeof(master_pw)] = typed_pw;
+#else
     char buf[2][sizeof(master_pw)];
     rb->memset(buf, 0, sizeof(buf));
+#endif
     rb->memset(master_pw, 0, sizeof(master_pw));
 
     if (new_pw)
@@ -582,43 +616,65 @@ static int enter_pw(char *pw_buf, size_t buflen, bool new_pw)
     return 0;
 }
 
+#ifdef HAVE_PLUGIN_REPAIRS
+/* 0: there is none, or it's empty; -1: the card doesn't tell */
+static int size_of_file(void)
+{
+    int fd, size;
+
+    if (ui_file_is_missing(KEYBOX_FILE))
+        return 0;
+    fd = rb->open(KEYBOX_FILE, O_RDONLY);
+    if (fd < 0)
+        return -1;
+    size = rb->ffilesize(fd);
+    rb->close(fd);
+    return size;
+}
+#endif
+
+#ifdef HAVE_PLUGIN_REPAIRS
+/* After leaving the list, whichever way. None of the plugin's own copies stays
+ * in the memory, where the next plugin or a computer could find it. Reading
+ * the file again needs an empty list, too: with its first entry deleted it
+ * wrote one entry over another. The compiler can't drop these: they are calls
+ * into the core. */
+static void forget_list(void)
+{
+    rb->memset(&pw_list, 0, sizeof(pw_list));
+    rb->memset(buffer, 0, sizeof(buffer));
+    rb->memset(master_pw, 0, sizeof(master_pw));
+    rb->memset(typed_pw, 0, sizeof(typed_pw));
+    rb->memset(&key, 0, sizeof(key));
+    rb->memset(&pwhash, 0, sizeof(pwhash));
+    init_ll();
+    data_changed = false;
+    rb->gui_synclist_select_item(&kb_list, 0);      /* while it has one */
+    rb->gui_synclist_set_nb_items(&kb_list, 0);
+}
+#endif
+
 static int keybox(void)
 {
     int button, fd;
-    bool new_file = !rb->file_exists(KEYBOX_FILE);
-    bool done = false;
-
 #ifdef HAVE_PLUGIN_REPAIRS
-    /* What was changed is saved and is read again. Reading needs an empty
-     * list: with its first entry deleted it wrote one entry over another. */
-    rb->memset(&pw_list, 0, sizeof(pw_list));
-    init_ll();
-    data_changed = false;
-    rb->gui_synclist_set_nb_items(&kb_list, 0);
-    rb->gui_synclist_select_item(&kb_list, 0);
-
-    if (!new_file)
+    /* a save that was cut off is completed or forgotten first */
+    if (ui_file_try_recover(KEYBOX_FILE) == UI_FILE_INCOMPLETE)
+        return FILE_INCOMPLETE;
+    /* An empty one is what a cut left of a first save */
+    int file_size = size_of_file();
+    if (file_size < 0)
+        return FILE_OPEN_ERROR;
+    if (file_size > 0 && file_size < HEADER_LEN)
     {
-        /* Whole blocks, and zeroes behind them, end every string */
-        const int max_size = sizeof(buffer) - BLOCK_SIZE;
-
-        fd = rb->open(KEYBOX_FILE, O_RDONLY);
-        if (fd < 0)
-            return FILE_OPEN_ERROR;
-        bytes_read = rb->read(fd, &buffer, max_size);
-        rb->close(fd);
-        if (bytes_read < 0)
-            return FILE_OPEN_ERROR;
-        if (bytes_read > 0 && bytes_read < HEADER_LEN)
-        {
-            rb->splash(HZ*2, "The file is damaged");
-            return 0;
-        }
-        new_file = bytes_read == 0;         /* nothing in it to lose */
-        bytes_read -= bytes_read % BLOCK_SIZE;
-        rb->memset(&buffer[bytes_read], 0, sizeof(buffer) - bytes_read);
+        rb->splash(HZ*2, "The file is damaged");
+        return 0;
     }
+    bool new_file = file_size == 0;
+#else
+    bool new_file = !rb->file_exists(KEYBOX_FILE);
 #endif
+    bool done = false;
 
     if (enter_pw(master_pw, sizeof (master_pw), new_file))
         return 0;
@@ -626,15 +682,23 @@ static int keybox(void)
     /* Read the existing file */
     if (!new_file)
     {
-#ifndef HAVE_PLUGIN_REPAIRS
         fd = rb->open(KEYBOX_FILE, O_RDONLY);
         if (fd < 0)
             return FILE_OPEN_ERROR;
         bytes_read = rb->read(fd, &buffer, sizeof(buffer));
 
         rb->close(fd);
-
+#ifdef HAVE_PLUGIN_REPAIRS
+        /* A sector that is read wrongly while the core looks for the file's
+         * next cluster gives other data, and no error. So all is read twice:
+         * what isn't shown would be lost at the next save. */
+        struct ui_file_print print = UI_FILE_EMPTY;
+        if (bytes_read == file_size)
+            ui_file_add(&print, buffer, bytes_read);
+        if (bytes_read != file_size || !ui_file_holds(KEYBOX_FILE, print))
+            return FILE_OPEN_ERROR;
 #endif
+
         if (parse_buffer())
             return 0;
     }
@@ -655,12 +719,17 @@ static int keybox(void)
                 context_menu(rb->gui_synclist_get_sel_pos(&kb_list));
                 break;
             case ACTION_STD_CANCEL:
+#ifdef HAVE_PLUGIN_REPAIRS
+                done = !data_changed || save_list();
+#else
                 done = true;
+#endif
                 break;
         }
         rb->yield();
     }
 
+#ifndef HAVE_PLUGIN_REPAIRS
     if (data_changed)
     {
         fd = rb->open(KEYBOX_FILE, O_WRONLY | O_CREAT | O_TRUNC, 0666);
@@ -669,6 +738,7 @@ static int keybox(void)
         write_output(fd);
         rb->close(fd);
     }
+#endif
 
     return 0;
 }
@@ -677,14 +747,29 @@ static void reset(void)
 {
     static const char *message_lines[]=
         {"Do you really want", "to reset keybox?"};
+#ifndef HAVE_PLUGIN_REPAIRS
     static const char *yes_lines[]=
         {"Keybox reset."};
+#endif
     static const struct text_message message={message_lines, 2};
+#ifdef HAVE_PLUGIN_REPAIRS
+    if(rb->gui_syncyesno_run(&message, NULL, NULL) == YESNO_YES)
+    {
+        /* recovered first, or an unfinished copy would bring the old list
+         * back; "reset" is said only once the file is gone */
+        if (!ui_file_recover(KEYBOX_FILE) ||
+            (rb->remove(KEYBOX_FILE) < 0 && !ui_file_is_missing(KEYBOX_FILE))) {
+            rb->splash(HZ*2, "Not reset: card fault");
+            return;
+        }
+        rb->splash(HZ, "Keybox reset.");
+#else
     static const struct text_message yes_message={yes_lines, 1};
 
     if(rb->gui_syncyesno_run(&message, &yes_message, NULL) == YESNO_YES)
     {
         rb->remove(KEYBOX_FILE);
+#endif
         rb->memset(&buffer, 0, sizeof(buffer));
         rb->memset(&pw_list, 0, sizeof(pw_list));
         rb->gui_synclist_set_nb_items(&kb_list, 0);
@@ -706,6 +791,9 @@ static int main_menu(void)
         switch (result) {
         case 0:
             ret = keybox();
+#ifdef HAVE_PLUGIN_REPAIRS
+            forget_list();
+#endif
             if (ret)
                 return ret;
             break;
@@ -715,6 +803,10 @@ static int main_menu(void)
         case 2:
             playback_control(NULL);
             break;
+#ifdef HAVE_TOUCH_GESTURES
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Exit */
+#endif
         case 3:
             exit = true;
             break;
@@ -744,6 +836,11 @@ enum plugin_status plugin_start(const void *parameter)
         case FILE_OPEN_ERROR:
             rb->splash(HZ*2, "Error opening file");
             return PLUGIN_ERROR;
+#ifdef HAVE_PLUGIN_REPAIRS
+        case FILE_INCOMPLETE:
+            rb->splash(HZ*4, "Card fault: check it on a computer");
+            return PLUGIN_ERROR;
+#endif
     }
 
     return PLUGIN_OK;

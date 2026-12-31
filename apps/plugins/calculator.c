@@ -2294,7 +2294,7 @@ enum plugin_status plugin_start(const void* parameter)
 
     while (calStatus != cal_exit ) {
         btn = rb->button_get_w_tmo(HZ/2);
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         /* pad buttons act as the plugin's own keys */
         switch (btn)
         {

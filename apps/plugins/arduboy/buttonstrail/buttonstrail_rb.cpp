@@ -5,15 +5,16 @@
 static const char *const help[] = {
     "A puzzle game.", "",
     "Directions: move, choose.", "",
-    "Select: the A button.", "",
-    "Select + Down: the B button.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: the A button.", ""), "",
+    AB_HELP("Select + Down: the B button.", ""), "",
+    AB_HELP_MENU,
     NULL
 };
 
 static const char *const credits[] = {
     "Buttons Trail", "",
-    "Press Play On Tape.", "",
+    "Press Play On Tape (Filmote and others).", "",
+    "Particle effect after New Blocks on the Kid by Kevin Bates.", "",
     "https://github.com/Press-Play-On-Tape/ButtonsTrail", "",
     "License: BSD-3-Clause.",
     NULL

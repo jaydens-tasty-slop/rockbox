@@ -1,0 +1,3389 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# German. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CALC_NAME
+  desc: title of the app's menu
+  user: core
+  <source>
+    *: "Calculator"
+  </source>
+  <dest>
+    *: "Rechner"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HELP
+  desc: help; | starts a new paragraph. Basic and Sci are CALC_TAB_BASIC and CALC_TAB_SCIENTIFIC; 2nd and Var are keys and stay.
+  user: core
+  <source>
+    *: "Basic has the four operations, a percent key and a memory. 200 + 10% is 220.|Hold Select for = from any key. Hold it on the backspace key to clear. Go up to the display to move the cursor with Left and Right, or press Select there for the history. Hold Left to leave.|In the history a row gives its result. Hold it to change the whole sum.|In Sci, 2nd and Var give the function keys other uses for one press. To store a number: Var, the arrow, then a letter. 1/2x means 1/(2x). Brackets left open are closed for you."
+    touchscreen: "Basic has the four operations, a percent key and a memory. 200 + 10% is 220.|Tap the expression to put the cursor there. Tap the result for the history. Hold the backspace key to clear. Swipe across the keys to change the tab.|In the history a row gives its result. Hold it to change the whole sum.|In Sci, 2nd and Var give the function keys other uses for one press. To store a number: Var, the arrow, then a letter. 1/2x means 1/(2x). Brackets left open are closed for you."
+  </source>
+  <dest>
+    *: "Basis hat die vier Grundrechenarten, eine Prozenttaste und einen Speicher. 200 + 10% ist 220.|Auswahl halten: = von jeder Taste aus; auf der Löschtaste: alles löschen. Oben in der Anzeige bewegen Links und Rechts den Cursor, Auswahl öffnet den Verlauf. Links halten: verlassen.|Im Verlauf gibt eine Zeile ihr Ergebnis. Halten, um die ganze Rechnung zu ändern.|In Wiss geben 2nd und Var den Funktionstasten für einen Druck eine andere Bedeutung. Zahl speichern: Var, der Pfeil, dann ein Buchstabe. 1/2x heißt 1/(2x). Offene Klammern werden geschlossen."
+    touchscreen: "Basis hat die vier Grundrechenarten, eine Prozenttaste und einen Speicher. 200 + 10% ist 220.|Auf den Ausdruck tippen setzt den Cursor, auf das Ergebnis tippen öffnet den Verlauf. Löschtaste halten: alles löschen. Über die Tasten wischen wechselt den Tab.|Im Verlauf gibt eine Zeile ihr Ergebnis. Halten, um die ganze Rechnung zu ändern.|In Wiss geben 2nd und Var den Funktionstasten für einen Druck eine andere Bedeutung. Zahl speichern: Var, der Pfeil, dann ein Buchstabe. 1/2x heißt 1/(2x). Offene Klammern werden geschlossen."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HELP_PAGES
+  desc: help on a small touch screen without tabs; | starts a new paragraph. f(x), ..., 2nd and Var are keys and stay.
+  user: core
+  <source>
+    *: "200 + 10% is 220.|Tap the expression to put the cursor there. Tap the result for the history. Hold the backspace key to clear. f(x) or a swipe across the keys shows the functions; there ... leads to the memory and the tools.|In the history a row gives its result. Hold it to change the whole sum.|2nd and Var give the function keys other uses for one press. To store a number: Var, the arrow, then a letter. 1/2x means 1/(2x). Brackets left open are closed for you."
+  </source>
+  <dest>
+    *: "200 + 10% ist 220.|Auf den Ausdruck tippen setzt den Cursor, auf das Ergebnis tippen öffnet den Verlauf. Löschtaste halten: alles löschen. f(x) oder Wischen über die Tasten zeigt die Funktionen; dort führt ... zu Speicher und Werkzeugen.|Im Verlauf gibt eine Zeile ihr Ergebnis. Halten, um die ganze Rechnung zu ändern.|2nd und Var geben den Funktionstasten für einen Druck eine andere Bedeutung. Zahl speichern: Var, der Pfeil, dann ein Buchstabe. 1/2x heißt 1/(2x). Offene Klammern werden geschlossen."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_EVERYTHING
+  desc: menu entry: numbers, history and settings of the app
+  user: core
+  <source>
+    *: "Clear everything"
+  </source>
+  <dest>
+    *: "Alles löschen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_EVERYTHING_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Clear everything?"
+  </source>
+  <dest>
+    *: "Alles löschen?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_MEMORY
+  desc: menu entry: the calculator's memory, as its key MC
+  user: core
+  <source>
+    *: "Clear memory"
+  </source>
+  <dest>
+    *: "Speicher löschen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RECALL_MEMORY
+  desc: menu entry: its number goes into the expression, as with the key MR
+  user: core
+  <source>
+    *: "Recall memory"
+  </source>
+  <dest>
+    *: "Speicher abrufen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ADD_TO_MEMORY
+  desc: menu entry: the result is added to it, as with the key M+
+  user: core
+  <source>
+    *: "Add to memory"
+  </source>
+  <dest>
+    *: "Zum Speicher addieren"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SUBTRACT_FROM_MEMORY
+  desc: menu entry: the result is taken off it, as with the key M-
+  user: core
+  <source>
+    *: "Subtract from memory"
+  </source>
+  <dest>
+    *: "Vom Speicher abziehen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TAB_BASIC
+  desc: tab: the simple calculator. Very short.
+  user: core
+  <source>
+    *: "Basic"
+  </source>
+  <dest>
+    *: "Basis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TAB_SCIENTIFIC
+  desc: tab: the scientific calculator. Very short.
+  user: core
+  <source>
+    *: "Sci"
+  </source>
+  <dest>
+    *: "Wiss"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TAB_TOOLS
+  desc: tab: graph, equations, units... Very short.
+  user: core
+  <source>
+    *: "Tools"
+  </source>
+  <dest>
+    *: "Mehr"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_INCOMPLETE
+  desc: in place of a result: the sum ends too early. At most 20 letters.
+  user: core
+  <source>
+    *: "Not finished"
+  </source>
+  <dest>
+    *: "Unvollständig"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_MISSING_BRACKET
+  desc: in place of a result: ) without (. At most 20 letters.
+  user: core
+  <source>
+    *: "Missing bracket"
+  </source>
+  <dest>
+    *: "Klammer fehlt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_MISPLACED
+  desc: in place of a result: something is where it can't be. At most 20 letters.
+  user: core
+  <source>
+    *: "Can't work this out"
+  </source>
+  <dest>
+    *: "Nicht berechenbar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_BAD_NUMBER
+  desc: in place of a result: such as 1.2.3. At most 20 letters.
+  user: core
+  <source>
+    *: "Not a number"
+  </source>
+  <dest>
+    *: "Keine Zahl"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_TOO_LONG
+  desc: in place of a result: the sum is. At most 20 letters.
+  user: core
+  <source>
+    *: "Too long"
+  </source>
+  <dest>
+    *: "Zu lang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_DIVIDE_BY_ZERO
+  desc: in place of a result. At most 20 letters.
+  user: core
+  <source>
+    *: "Divide by zero"
+  </source>
+  <dest>
+    *: "Division durch null"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_TOO_LARGE
+  desc: in place of a result: the number is. At most 20 letters.
+  user: core
+  <source>
+    *: "Too large"
+  </source>
+  <dest>
+    *: "Zu groß"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_NOT_REAL
+  desc: in place of a result: such as the root of -1. At most 20 letters.
+  user: core
+  <source>
+    *: "No real answer"
+  </source>
+  <dest>
+    *: "Nicht reell"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_UNDEFINED
+  desc: in place of a result: such as the tangent of 90 degrees. At most 20 letters.
+  user: core
+  <source>
+    *: "Not defined"
+  </source>
+  <dest>
+    *: "Nicht definiert"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ERROR_WHOLE_ONLY
+  desc: in place of a result: such as the factorial of 1.5. At most 20 letters.
+  user: core
+  <source>
+    *: "Whole numbers only"
+  </source>
+  <dest>
+    *: "Nur ganze Zahlen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUNCTION_OF_X
+  desc: in place of a result, where a function is typed. At most 20 letters.
+  user: core
+  <source>
+    *: "A function of x"
+  </source>
+  <dest>
+    *: "Funktion von x"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TIP_EQUALS
+  desc: tip: Select held means =
+  user: core
+  <source>
+    *: "Hold Select: ="
+  </source>
+  <dest>
+    *: "Auswahl halten: ="
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HISTORY
+  desc: row and title: what was worked out before
+  user: core
+  <source>
+    *: "History"
+  </source>
+  <dest>
+    *: "Verlauf"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_HISTORY
+  desc: row
+  user: core
+  <source>
+    *: "Clear history"
+  </source>
+  <dest>
+    *: "Verlauf löschen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CLEAR_HISTORY_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Clear the history?"
+  </source>
+  <dest>
+    *: "Verlauf löschen?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_SUMS
+  desc: in the empty history
+  user: core
+  <source>
+    *: "No sums yet"
+  </source>
+  <dest>
+    *: "Noch keine Rechnungen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PRESS_EQUALS
+  desc: under that
+  user: core
+  <source>
+    *: "Press = and they are kept here"
+  </source>
+  <dest>
+    *: "Mit = landen sie hier"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_USE_RESULT
+  desc: bottom row: what Select does with a row of the history
+  user: core
+  <source>
+    *: "Use the result"
+  </source>
+  <dest>
+    *: "Ergebnis nehmen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GRAPH
+  desc: row and title: draws functions
+  user: core
+  <source>
+    *: "Graph"
+  </source>
+  <dest>
+    *: "~Graph"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_QUADRATIC
+  desc: row and title: solves a quadratic equation
+  user: core
+  <source>
+    *: "Quadratic"
+  </source>
+  <dest>
+    *: "Quadratisch"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TWO_EQUATIONS
+  desc: row and title: solves two equations with x and y
+  user: core
+  <source>
+    *: "Two equations"
+  </source>
+  <dest>
+    *: "2 Gleichungen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SOLVE
+  desc: row and title: finds where a function is 0
+  user: core
+  <source>
+    *: "Solve for x"
+  </source>
+  <dest>
+    *: "Nach x auflösen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PROGRAMMER
+  desc: row: numbers in base 16, 10, 8 and 2
+  user: core
+  <source>
+    *: "Programmer"
+  </source>
+  <dest>
+    *: "Programmierer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UNITS
+  desc: row and title: converts units
+  user: core
+  <source>
+    *: "Units"
+  </source>
+  <dest>
+    *: "Einheiten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RESISTOR_COLORS
+  desc: row: the colour code
+  user: core
+  <source>
+    *: "Resistor colours"
+  </source>
+  <dest>
+    *: "Farbringe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SERIES_PARALLEL
+  desc: row and title: several resistors together
+  user: core
+  <source>
+    *: "Series, parallel"
+  </source>
+  <dest>
+    *: "Reihe, parallel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_RESISTOR
+  desc: row and title: the resistor that an LED needs
+  user: core
+  <source>
+    *: "LED resistor"
+  </source>
+  <dest>
+    *: "LED-Widerstand"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SETTINGS_HELP
+  desc: row: opens the app's menu
+  user: core
+  <source>
+    *: "Settings and help"
+  </source>
+  <dest>
+    *: "Optionen, Hilfe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_REAL_ROOTS
+  desc: under "x = 1.5 ± 2i"
+  user: core
+  <source>
+    *: "No real answer: these two are complex"
+  </source>
+  <dest>
+    *: "Nicht reell: beide Lösungen sind komplex"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_X
+  desc: the equation has no answer
+  user: core
+  <source>
+    *: "No x does this"
+  </source>
+  <dest>
+    *: "Kein x erfüllt das"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ANY_X
+  desc: the equation is always true
+  user: core
+  <source>
+    *: "Any x does this"
+  </source>
+  <dest>
+    *: "Jedes x erfüllt das"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_PAIR
+  desc: the two equations have no answer
+  user: core
+  <source>
+    *: "No x and y do both"
+  </source>
+  <dest>
+    *: "Kein x und y erfüllt beide"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MANY_PAIRS
+  desc: the two equations are the same
+  user: core
+  <source>
+    *: "More than one x and y do both"
+  </source>
+  <dest>
+    *: "Mehr als ein x und y erfüllt beide"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LOOK_NEAR
+  desc: field: where the search for x starts
+  user: core
+  <source>
+    *: "Look near x ="
+  </source>
+  <dest>
+    *: "Suchen bei x ="
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TYPE_FUNCTION
+  desc: where the answer will be
+  user: core
+  <source>
+    *: "Type a function of x that is to be 0, such as x^3-2"
+  </source>
+  <dest>
+    *: "Funktion von x eingeben, die 0 werden soll, etwa x^3-2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NOT_FOUND
+  desc: no x was found: change CALC_LOOK_NEAR
+  user: core
+  <source>
+    *: "Nothing found. Try another place to look near."
+  </source>
+  <dest>
+    *: "Nichts gefunden. An einer anderen Stelle suchen."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TRACE_AT
+  desc: graph: the point on the curve; {1} and {2} are numbers, or {2} is the next text
+  user: core
+  <source>
+    *: "x {1}  y {2}"
+  </source>
+  <dest>
+    *: "~x {1}  y {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_VALUE
+  desc: graph: the function has no value there
+  user: core
+  <source>
+    *: "none"
+  </source>
+  <dest>
+    *: "keins"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FIT
+  desc: button: the graph's height to fit the curve. Very short.
+  user: core
+  <source>
+    *: "Fit"
+  </source>
+  <dest>
+    *: "Höhe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TRACE
+  desc: button and way of use: a point moves along the curve. Very short.
+  user: core
+  <source>
+    *: "Trace"
+  </source>
+  <dest>
+    *: "Spur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MOVE
+  desc: only spoken and short: the graph moves with the keys
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "Bewegen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ZOOM_GRAPH
+  desc: title: what the direction keys do
+  user: core
+  <source>
+    *: "Graph: zoom"
+  </source>
+  <dest>
+    *: "~Graph: Zoom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MOVE_GRAPH
+  desc: title: what the direction keys do
+  user: core
+  <source>
+    *: "Graph: move"
+  </source>
+  <dest>
+    *: "Graph: Bewegen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TRACE_GRAPH
+  desc: title: what the direction keys do
+  user: core
+  <source>
+    *: "Graph: trace"
+  </source>
+  <dest>
+    *: "Graph: Spur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HINT_ZOOM
+  desc: bottom row: Select goes on to zoom, held it opens the menu
+  user: core
+  <source>
+    *: "Zoom, hold: menu"
+  </source>
+  <dest>
+    *: "Zoom, halten: Menü"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HINT_TRACE
+  desc: bottom row, the same for trace
+  user: core
+  <source>
+    *: "Trace, hold: menu"
+  </source>
+  <dest>
+    *: "Spur, halten: Menü"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HINT_MOVE
+  desc: bottom row, the same for move
+  user: core
+  <source>
+    *: "Move, hold: menu"
+  </source>
+  <dest>
+    *: "Bewegen, halten: Menü"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUNCTIONS
+  desc: menu entry: the list of functions that are drawn
+  user: core
+  <source>
+    *: "Functions"
+  </source>
+  <dest>
+    *: "Funktionen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FIT_HEIGHT
+  desc: menu entry: the graph's height to fit the curve
+  user: core
+  <source>
+    *: "Fit the height"
+  </source>
+  <dest>
+    *: "Höhe anpassen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_START_VIEW
+  desc: menu entry: the graph as at first
+  user: core
+  <source>
+    *: "Start view"
+  </source>
+  <dest>
+    *: "Anfangsansicht"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LEAVE_GRAPH
+  desc: menu entry
+  user: core
+  <source>
+    *: "Leave the graph"
+  </source>
+  <dest>
+    *: "Graph verlassen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HOLD_SELECT
+  desc: on players with keys: a message when the graph opens. The key Select, held, is the way out there. One line.
+  user: core
+  <source>
+    *: "Hold Select to leave"
+  </source>
+  <dest>
+    *: "Verlassen: Auswahl halten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ADD_FUNCTION
+  desc: in an empty row of the list of functions
+  user: core
+  <source>
+    *: "Add a function"
+  </source>
+  <dest>
+    *: "Funktion hinzufügen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUNCTIONS_OF_X
+  desc: title of that list
+  user: core
+  <source>
+    *: "Functions of x"
+  </source>
+  <dest>
+    *: "Funktionen von x"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BLACK
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "Schwarz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BROWN
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Brown"
+  </source>
+  <dest>
+    *: "Braun"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RED
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Red"
+  </source>
+  <dest>
+    *: "Rot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ORANGE
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Orange"
+  </source>
+  <dest>
+    *: "~Orange"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_YELLOW
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Yellow"
+  </source>
+  <dest>
+    *: "Gelb"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GREEN
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Green"
+  </source>
+  <dest>
+    *: "Grün"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BLUE
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Blue"
+  </source>
+  <dest>
+    *: "Blau"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_VIOLET
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Violet"
+  </source>
+  <dest>
+    *: "Violett"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GREY
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Grey"
+  </source>
+  <dest>
+    *: "Grau"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WHITE
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "Weiß"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GOLD
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Gold"
+  </source>
+  <dest>
+    *: "~Gold"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SILVER
+  desc: colour of a band on a resistor
+  user: core
+  <source>
+    *: "Silver"
+  </source>
+  <dest>
+    *: "Silber"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_BAND
+  desc: no band where a colour could be
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Keins"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DIGIT_1
+  desc: what a band stands for
+  user: core
+  <source>
+    *: "1st digit"
+  </source>
+  <dest>
+    *: "1. Ziffer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DIGIT_2
+  desc: what a band stands for
+  user: core
+  <source>
+    *: "2nd digit"
+  </source>
+  <dest>
+    *: "2. Ziffer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DIGIT_3
+  desc: what a band stands for
+  user: core
+  <source>
+    *: "3rd digit"
+  </source>
+  <dest>
+    *: "3. Ziffer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TIMES
+  desc: what a band stands for: the digits are multiplied by it
+  user: core
+  <source>
+    *: "Times"
+  </source>
+  <dest>
+    *: "Faktor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TOLERANCE
+  desc: what a band stands for: how exact the resistor is
+  user: core
+  <source>
+    *: "Tolerance"
+  </source>
+  <dest>
+    *: "Toleranz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BAND
+  desc: {1} is one of the five texts before this one, {2} is a colour
+  user: core
+  <source>
+    *: "{1}: {2}"
+  </source>
+  <dest>
+    *: "~{1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RESISTOR
+  desc: title
+  user: core
+  <source>
+    *: "Resistor"
+  </source>
+  <dest>
+    *: "Widerstand"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BANDS_ONE
+  desc: button: how many bands the resistor has, 4 or 5. Short.
+  user: core
+  <source>
+    *: "%d band"
+  </source>
+  <dest>
+    *: "%d Ring"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BANDS_TWO
+  desc: the same
+  user: core
+  <source>
+    *: "%d bands"
+  </source>
+  <dest>
+    *: "%d Ringe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BANDS_FEW
+  desc: the same
+  user: core
+  <source>
+    *: "%d bands"
+  </source>
+  <dest>
+    *: "%d Ringe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BANDS_MANY
+  desc: the same
+  user: core
+  <source>
+    *: "%d bands"
+  </source>
+  <dest>
+    *: "%d Ringe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BANDS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%d bands"
+  </source>
+  <dest>
+    *: "%d Ringe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NO_BANDS
+  desc: a resistor of that many ohms can't be shown in bands
+  user: core
+  <source>
+    *: "No bands for this"
+  </source>
+  <dest>
+    *: "Dafür gibt es keine Ringe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_OHMS
+  desc: title: type a number of ohms
+  user: core
+  <source>
+    *: "Ohms"
+  </source>
+  <dest>
+    *: "Ohm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TYPE_RESISTORS
+  desc: where the answer will be
+  user: core
+  <source>
+    *: "Type two or more; one that is 0 is left out"
+  </source>
+  <dest>
+    *: "Zwei oder mehr eingeben; 0 zählt nicht mit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_IN_SERIES
+  desc: result: the resistors one after the other
+  user: core
+  <source>
+    *: "In series"
+  </source>
+  <dest>
+    *: "In Reihe"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PARALLEL
+  desc: result: the resistors side by side
+  user: core
+  <source>
+    *: "Parallel"
+  </source>
+  <dest>
+    *: "~Parallel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SUPPLY_VOLTS
+  desc: field: volts of the supply. Short.
+  user: core
+  <source>
+    *: "Supply V"
+  </source>
+  <dest>
+    *: "Quelle V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_VOLTS
+  desc: field: volts of the LED. Short.
+  user: core
+  <source>
+    *: "LED V"
+  </source>
+  <dest>
+    *: "~LED V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_OVER_50_W
+  desc: result: watts the resistor must stand
+  user: core
+  <source>
+    *: "over 50 W"
+  </source>
+  <dest>
+    *: "über 50 W"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TYPE_CURRENT
+  desc: where the answer will be
+  user: core
+  <source>
+    *: "Type the current: 20 mA suits most LEDs"
+  </source>
+  <dest>
+    *: "Strom eingeben: 20 mA passen für die meisten LEDs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TOO_FEW_VOLTS
+  desc: no answer
+  user: core
+  <source>
+    *: "The supply has too few volts for this LED"
+  </source>
+  <dest>
+    *: "Die Quelle hat zu wenig Volt für diese LED"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_EXACTLY
+  desc: result: the resistor as worked out
+  user: core
+  <source>
+    *: "Exactly"
+  </source>
+  <dest>
+    *: "Genau"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_USE
+  desc: result: the next resistor that is made
+  user: core
+  <source>
+    *: "Use"
+  </source>
+  <dest>
+    *: "Verwenden"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RATED
+  desc: result: watts the resistor must stand
+  user: core
+  <source>
+    *: "Rated"
+  </source>
+  <dest>
+    *: "Belastbar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED
+  desc: title: which kind of LED
+  user: core
+  <source>
+    *: "LED"
+  </source>
+  <dest>
+    *: "~LED"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_INFRARED
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Infrared, 1.5 V"
+  </source>
+  <dest>
+    *: "Infrarot, 1,5 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_RED
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Red or orange, 2 V"
+  </source>
+  <dest>
+    *: "Rot oder orange, 2 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_YELLOW
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Yellow, 2.1 V"
+  </source>
+  <dest>
+    *: "Gelb, 2,1 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_GREEN
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Green, 2.2 V"
+  </source>
+  <dest>
+    *: "Grün, 2,2 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_WHITE
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "White or blue, 3.3 V"
+  </source>
+  <dest>
+    *: "Weiß oder blau, 3,3 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_DEEP_BLUE
+  desc: a kind of LED
+  user: core
+  <source>
+    *: "Deep blue, 4.6 V"
+  </source>
+  <dest>
+    *: "Tiefblau, 4,6 V"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LED_ANOTHER
+  desc: the LED isn't one of these: its volts are typed
+  user: core
+  <source>
+    *: "Another"
+  </source>
+  <dest>
+    *: "Andere"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WIDTH
+  desc: button: how many bits the numbers have. Very short.
+  user: core
+  <source>
+    *: "%db"
+    touchscreen: "%d bit"
+  </source>
+  <dest>
+    *: "~%db"
+    touchscreen: "~%d bit"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SIGN
+  desc: button: numbers can be negative. Very short.
+  user: core
+  <source>
+    *: "Sign"
+  </source>
+  <dest>
+    *: "Vorz."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KEYS
+  desc: button: show the keys and not the bits. Very short.
+  user: core
+  <source>
+    *: "Keys"
+  </source>
+  <dest>
+    *: "Tast."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BITS_BUTTON
+  desc: button: show the bits and not the keys. Very short.
+  user: core
+  <source>
+    *: "Bits"
+  </source>
+  <dest>
+    *: "~Bits"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SWAP
+  desc: button: the two units change places. Short.
+  user: core
+  <source>
+    *: "Swap"
+  </source>
+  <dest>
+    *: "Tausch"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UNITS_OF
+  desc: title of a list: length, mass, temperature...
+  user: core
+  <source>
+    *: "Units of"
+  </source>
+  <dest>
+    *: "Einheiten für"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FROM
+  desc: title of a list: the unit to convert from
+  user: core
+  <source>
+    *: "From"
+  </source>
+  <dest>
+    *: "Von"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TO
+  desc: title of a list: the unit to convert to
+  user: core
+  <source>
+    *: "To"
+  </source>
+  <dest>
+    *: "In"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLIMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Millimetres"
+  </source>
+  <dest>
+    *: "Millimeter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CENTIMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Centimetres"
+  </source>
+  <dest>
+    *: "Zentimeter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_METRES
+  desc: unit
+  user: core
+  <source>
+    *: "Metres"
+  </source>
+  <dest>
+    *: "Meter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilometres"
+  </source>
+  <dest>
+    *: "Kilometer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_INCHES
+  desc: unit
+  user: core
+  <source>
+    *: "Inches"
+  </source>
+  <dest>
+    *: "Zoll"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FEET
+  desc: unit
+  user: core
+  <source>
+    *: "Feet"
+  </source>
+  <dest>
+    *: "Fuß"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_YARDS
+  desc: unit
+  user: core
+  <source>
+    *: "Yards"
+  </source>
+  <dest>
+    *: "~Yards"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILES
+  desc: unit
+  user: core
+  <source>
+    *: "Miles"
+  </source>
+  <dest>
+    *: "Meilen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_NAUTICAL_MILES
+  desc: unit
+  user: core
+  <source>
+    *: "Nautical miles"
+  </source>
+  <dest>
+    *: "Seemeilen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLIGRAMS
+  desc: unit
+  user: core
+  <source>
+    *: "Milligrams"
+  </source>
+  <dest>
+    *: "Milligramm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GRAMS
+  desc: unit
+  user: core
+  <source>
+    *: "Grams"
+  </source>
+  <dest>
+    *: "Gramm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOGRAMS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilograms"
+  </source>
+  <dest>
+    *: "Kilogramm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TONNES
+  desc: unit
+  user: core
+  <source>
+    *: "Tonnes"
+  </source>
+  <dest>
+    *: "Tonnen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_OUNCES
+  desc: unit
+  user: core
+  <source>
+    *: "Ounces"
+  </source>
+  <dest>
+    *: "Unzen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_POUNDS
+  desc: unit
+  user: core
+  <source>
+    *: "Pounds"
+  </source>
+  <dest>
+    *: "Pfund (lb)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_STONES
+  desc: unit
+  user: core
+  <source>
+    *: "Stones"
+  </source>
+  <dest>
+    *: "~Stones"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_TONS
+  desc: unit
+  user: core
+  <source>
+    *: "US tons"
+  </source>
+  <dest>
+    *: "US-Tonnen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CELSIUS
+  desc: unit
+  user: core
+  <source>
+    *: "Celsius"
+  </source>
+  <dest>
+    *: "~Celsius"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FAHRENHEIT
+  desc: unit
+  user: core
+  <source>
+    *: "Fahrenheit"
+  </source>
+  <dest>
+    *: "~Fahrenheit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KELVIN
+  desc: unit
+  user: core
+  <source>
+    *: "Kelvin"
+  </source>
+  <dest>
+    *: "~Kelvin"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_CENTIMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Square centimetres"
+  </source>
+  <dest>
+    *: "Quadratzentimeter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_METRES
+  desc: unit
+  user: core
+  <source>
+    *: "Square metres"
+  </source>
+  <dest>
+    *: "Quadratmeter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HECTARES
+  desc: unit
+  user: core
+  <source>
+    *: "Hectares"
+  </source>
+  <dest>
+    *: "Hektar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_KILOMETRES
+  desc: unit
+  user: core
+  <source>
+    *: "Square kilometres"
+  </source>
+  <dest>
+    *: "Quadratkilometer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_INCHES
+  desc: unit
+  user: core
+  <source>
+    *: "Square inches"
+  </source>
+  <dest>
+    *: "Quadratzoll"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_FEET
+  desc: unit
+  user: core
+  <source>
+    *: "Square feet"
+  </source>
+  <dest>
+    *: "Quadratfuß"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ACRES
+  desc: unit
+  user: core
+  <source>
+    *: "Acres"
+  </source>
+  <dest>
+    *: "~Acres"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SQUARE_MILES
+  desc: unit
+  user: core
+  <source>
+    *: "Square miles"
+  </source>
+  <dest>
+    *: "Quadratmeilen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLILITRES
+  desc: unit
+  user: core
+  <source>
+    *: "Millilitres"
+  </source>
+  <dest>
+    *: "Milliliter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LITRES
+  desc: unit
+  user: core
+  <source>
+    *: "Litres"
+  </source>
+  <dest>
+    *: "Liter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CUBIC_METRES
+  desc: unit
+  user: core
+  <source>
+    *: "Cubic metres"
+  </source>
+  <dest>
+    *: "Kubikmeter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TEASPOONS
+  desc: unit
+  user: core
+  <source>
+    *: "Teaspoons"
+  </source>
+  <dest>
+    *: "Teelöffel (US)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TABLESPOONS
+  desc: unit
+  user: core
+  <source>
+    *: "Tablespoons"
+  </source>
+  <dest>
+    *: "Esslöffel (US)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_FLUID_OUNCES
+  desc: unit
+  user: core
+  <source>
+    *: "US fluid ounces"
+  </source>
+  <dest>
+    *: "US-Flüssigunzen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_CUPS
+  desc: unit
+  user: core
+  <source>
+    *: "US cups"
+  </source>
+  <dest>
+    *: "US-Tassen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_PINTS
+  desc: unit
+  user: core
+  <source>
+    *: "US pints"
+  </source>
+  <dest>
+    *: "US-Pints"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_GALLONS
+  desc: unit
+  user: core
+  <source>
+    *: "US gallons"
+  </source>
+  <dest>
+    *: "US-Gallonen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UK_PINTS
+  desc: unit
+  user: core
+  <source>
+    *: "UK pints"
+  </source>
+  <dest>
+    *: "UK-Pints"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UK_GALLONS
+  desc: unit
+  user: core
+  <source>
+    *: "UK gallons"
+  </source>
+  <dest>
+    *: "UK-Gallonen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_METRES_A_SECOND
+  desc: unit
+  user: core
+  <source>
+    *: "Metres a second"
+  </source>
+  <dest>
+    *: "Meter pro Sekunde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOMETRES_AN_HOUR
+  desc: unit
+  user: core
+  <source>
+    *: "Kilometres an hour"
+  </source>
+  <dest>
+    *: "Kilometer pro Stunde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILES_AN_HOUR
+  desc: unit
+  user: core
+  <source>
+    *: "Miles an hour"
+  </source>
+  <dest>
+    *: "Meilen pro Stunde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FEET_A_SECOND
+  desc: unit
+  user: core
+  <source>
+    *: "Feet a second"
+  </source>
+  <dest>
+    *: "Fuß pro Sekunde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KNOTS
+  desc: unit
+  user: core
+  <source>
+    *: "Knots"
+  </source>
+  <dest>
+    *: "Knoten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLISECONDS
+  desc: unit
+  user: core
+  <source>
+    *: "Milliseconds"
+  </source>
+  <dest>
+    *: "Millisekunden"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SECONDS
+  desc: unit
+  user: core
+  <source>
+    *: "Seconds"
+  </source>
+  <dest>
+    *: "Sekunden"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MINUTES
+  desc: unit
+  user: core
+  <source>
+    *: "Minutes"
+  </source>
+  <dest>
+    *: "Minuten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HOURS
+  desc: unit
+  user: core
+  <source>
+    *: "Hours"
+  </source>
+  <dest>
+    *: "Stunden"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DAYS
+  desc: unit
+  user: core
+  <source>
+    *: "Days"
+  </source>
+  <dest>
+    *: "Tage"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WEEKS
+  desc: unit
+  user: core
+  <source>
+    *: "Weeks"
+  </source>
+  <dest>
+    *: "Wochen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_YEARS
+  desc: unit
+  user: core
+  <source>
+    *: "Years"
+  </source>
+  <dest>
+    *: "Jahre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BITS
+  desc: unit
+  user: core
+  <source>
+    *: "Bits"
+  </source>
+  <dest>
+    *: "~Bits"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Bytes"
+  </source>
+  <dest>
+    *: "~Bytes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilobytes"
+  </source>
+  <dest>
+    *: "~Kilobytes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MEGABYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Megabytes"
+  </source>
+  <dest>
+    *: "~Megabytes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GIGABYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Gigabytes"
+  </source>
+  <dest>
+    *: "~Gigabytes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TERABYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Terabytes"
+  </source>
+  <dest>
+    *: "~Terabytes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KIBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Kibibytes"
+  </source>
+  <dest>
+    *: "~Kibibytes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MEBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Mebibytes"
+  </source>
+  <dest>
+    *: "~Mebibytes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GIBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Gibibytes"
+  </source>
+  <dest>
+    *: "~Gibibytes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TEBIBYTES
+  desc: unit
+  user: core
+  <source>
+    *: "Tebibytes"
+  </source>
+  <dest>
+    *: "~Tebibytes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_JOULES
+  desc: unit
+  user: core
+  <source>
+    *: "Joules"
+  </source>
+  <dest>
+    *: "Joule"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOJOULES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilojoules"
+  </source>
+  <dest>
+    *: "Kilojoule"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_CALORIES
+  desc: unit
+  user: core
+  <source>
+    *: "Calories"
+  </source>
+  <dest>
+    *: "Kalorien"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOCALORIES
+  desc: unit
+  user: core
+  <source>
+    *: "Kilocalories"
+  </source>
+  <dest>
+    *: "Kilokalorien"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WATT_HOURS
+  desc: unit
+  user: core
+  <source>
+    *: "Watt hours"
+  </source>
+  <dest>
+    *: "Wattstunden"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOWATT_HOURS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilowatt hours"
+  </source>
+  <dest>
+    *: "Kilowattstunden"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BRITISH_THERMAL_UNITS
+  desc: unit
+  user: core
+  <source>
+    *: "British thermal units"
+  </source>
+  <dest>
+    *: "~British thermal units"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_WATTS
+  desc: unit
+  user: core
+  <source>
+    *: "Watts"
+  </source>
+  <dest>
+    *: "Watt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOWATTS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilowatts"
+  </source>
+  <dest>
+    *: "Kilowatt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_METRIC_HORSEPOWER
+  desc: unit
+  user: core
+  <source>
+    *: "Metric horsepower"
+  </source>
+  <dest>
+    *: "PS"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HORSEPOWER
+  desc: unit
+  user: core
+  <source>
+    *: "Horsepower"
+  </source>
+  <dest>
+    *: "Horsepower (hp)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PASCALS
+  desc: unit
+  user: core
+  <source>
+    *: "Pascals"
+  </source>
+  <dest>
+    *: "Pascal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_HECTOPASCALS
+  desc: unit
+  user: core
+  <source>
+    *: "Hectopascals"
+  </source>
+  <dest>
+    *: "Hektopascal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOPASCALS
+  desc: unit
+  user: core
+  <source>
+    *: "Kilopascals"
+  </source>
+  <dest>
+    *: "Kilopascal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_BAR
+  desc: unit
+  user: core
+  <source>
+    *: "Bar"
+  </source>
+  <dest>
+    *: "~Bar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ATMOSPHERES
+  desc: unit
+  user: core
+  <source>
+    *: "Atmospheres"
+  </source>
+  <dest>
+    *: "Atmosphären"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_POUNDS_A_SQUARE_INCH
+  desc: unit
+  user: core
+  <source>
+    *: "Pounds a square inch"
+  </source>
+  <dest>
+    *: "Pfund pro Quadratzoll"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MILLIMETRES_OF_MERCURY
+  desc: unit
+  user: core
+  <source>
+    *: "Millimetres of mercury"
+  </source>
+  <dest>
+    *: "Millimeter Quecksilber"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LITRES_PER_100_KM
+  desc: unit
+  user: core
+  <source>
+    *: "Litres per 100 km"
+  </source>
+  <dest>
+    *: "Liter pro 100 km"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_KILOMETRES_A_LITRE
+  desc: unit
+  user: core
+  <source>
+    *: "Kilometres a litre"
+  </source>
+  <dest>
+    *: "Kilometer pro Liter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_US_MILES_A_GALLON
+  desc: unit
+  user: core
+  <source>
+    *: "US miles a gallon"
+  </source>
+  <dest>
+    *: "Meilen/US-Gallone"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_UK_MILES_A_GALLON
+  desc: unit
+  user: core
+  <source>
+    *: "UK miles a gallon"
+  </source>
+  <dest>
+    *: "Meilen/UK-Gallone"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DEGREES
+  desc: unit
+  user: core
+  <source>
+    *: "Degrees"
+  </source>
+  <dest>
+    *: "Grad"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_RADIANS
+  desc: unit
+  user: core
+  <source>
+    *: "Radians"
+  </source>
+  <dest>
+    *: "Radiant"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_GRADIANS
+  desc: unit
+  user: core
+  <source>
+    *: "Gradians"
+  </source>
+  <dest>
+    *: "Gon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TURNS
+  desc: unit
+  user: core
+  <source>
+    *: "Turns"
+  </source>
+  <dest>
+    *: "Umdrehungen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_LENGTH
+  desc: kind of units
+  user: core
+  <source>
+    *: "Length"
+  </source>
+  <dest>
+    *: "Länge"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_MASS
+  desc: kind of units
+  user: core
+  <source>
+    *: "Mass"
+  </source>
+  <dest>
+    *: "Masse"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_TEMPERATURE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Temperature"
+  </source>
+  <dest>
+    *: "Temperatur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_AREA
+  desc: kind of units
+  user: core
+  <source>
+    *: "Area"
+  </source>
+  <dest>
+    *: "Fläche"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_VOLUME
+  desc: kind of units
+  user: core
+  <source>
+    *: "Volume"
+  </source>
+  <dest>
+    *: "Volumen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_DATA
+  desc: kind of units
+  user: core
+  <source>
+    *: "Data"
+  </source>
+  <dest>
+    *: "Daten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ENERGY
+  desc: kind of units
+  user: core
+  <source>
+    *: "Energy"
+  </source>
+  <dest>
+    *: "Energie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_POWER
+  desc: kind of units
+  user: core
+  <source>
+    *: "Power"
+  </source>
+  <dest>
+    *: "Leistung"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_PRESSURE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Pressure"
+  </source>
+  <dest>
+    *: "Druck"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_FUEL_USE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Fuel use"
+  </source>
+  <dest>
+    *: "Verbrauch"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_ANGLE
+  desc: kind of units
+  user: core
+  <source>
+    *: "Angle"
+  </source>
+  <dest>
+    *: "Winkel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_TON
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US ton"
+  </source>
+  <dest>
+    *: "~US ton"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_CM
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq cm"
+  </source>
+  <dest>
+    *: "cm²"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_M
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq m"
+  </source>
+  <dest>
+    *: "m²"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_KM
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq km"
+  </source>
+  <dest>
+    *: "km²"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_IN
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq in"
+  </source>
+  <dest>
+    *: "~sq in"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_FT
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq ft"
+  </source>
+  <dest>
+    *: "~sq ft"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_SQ_MI
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "sq mi"
+  </source>
+  <dest>
+    *: "~sq mi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_CU_M
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "cu m"
+  </source>
+  <dest>
+    *: "m³"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_TSP
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "tsp"
+  </source>
+  <dest>
+    *: "TL"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_TBSP
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "tbsp"
+  </source>
+  <dest>
+    *: "EL"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_FL_OZ
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US fl oz"
+  </source>
+  <dest>
+    *: "~US fl oz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_CUP
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US cup"
+  </source>
+  <dest>
+    *: "~US cup"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_PT
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US pt"
+  </source>
+  <dest>
+    *: "~US pt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_GAL
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US gal"
+  </source>
+  <dest>
+    *: "~US gal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_UK_PT
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "UK pt"
+  </source>
+  <dest>
+    *: "~UK pt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_UK_GAL
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "UK gal"
+  </source>
+  <dest>
+    *: "~UK gal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_D
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "d"
+  </source>
+  <dest>
+    *: "~d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_WK
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "wk"
+  </source>
+  <dest>
+    *: "Wo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_YR
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "yr"
+  </source>
+  <dest>
+    *: "Jahr"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_US_MPG
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "US mpg"
+  </source>
+  <dest>
+    *: "~US mpg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_UK_MPG
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "UK mpg"
+  </source>
+  <dest>
+    *: "~UK mpg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_DEG
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "deg"
+  </source>
+  <dest>
+    *: "°"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALC_SYMBOL_TURN
+  desc: after a number: short for the unit
+  user: core
+  <source>
+    *: "turn"
+  </source>
+  <dest>
+    *: "Umdr"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

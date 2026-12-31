@@ -14,9 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "A basic Breakout clone.", "",
     "Left/Right: move the paddle.", "",
-    "Select: start / launch the ball (A).", "",
-    "Select + Down: pause (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start / launch the ball (A).", "A: start / launch the ball."), "",
+    AB_HELP("Select + Down: pause (B).", "B: pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

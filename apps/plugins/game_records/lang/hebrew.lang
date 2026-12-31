@@ -1,0 +1,2044 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# LANGUAGE_IS_RTL
+# Hebrew. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: RECORDS_CANT_OPEN
+  desc: shows for a moment: the file can't be opened. One line.
+  user: core
+  <source>
+    *: "It can't be opened"
+  </source>
+  <dest>
+    *: "אי אפשר לפתוח"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_CHOOSE_ENDING
+  desc: title of the file browser. .{1} is the kind of file, such as .pgn; without the dot from right to left, where it would land on the wrong side. One line.
+  user: core
+  <source>
+    *: "Choose a .{1} file"
+  </source>
+  <dest>
+    *: "בחירת קובץ {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_UNKNOWN
+  desc: in place of a player's name or of the result that the file doesn't give. Short.
+  user: core
+  <source>
+    *: "Unknown"
+  </source>
+  <dest>
+    *: "לא ידוע"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_TWO_PARTS
+  desc: two facts about a game in a row: an event or a year and a place, as '{1}, {2}'
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_CHOOSE_FILE
+  desc: the main button without a file, and what Select does there. One line.
+  user: core
+  <source>
+    *: "Choose a file"
+  </source>
+  <dest>
+    *: "בחירת קובץ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NO_FILE
+  desc: under the headline of the screen without a file; 'Files' is Rockbox's menu, .{1} the kind of file
+  user: core
+  <source>
+    *: "Copy .{1} files to the player. Open one here or in Files."
+  </source>
+  <dest>
+    *: "מעתיקים קובצי {1}. לנגן, ופותחים אותם כאן או בקבצים."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_REST_UNREAD
+  desc: the file could be read only partly: last row of the list, or under the board
+  user: core
+  <source>
+    *: "The rest can't be read"
+  </source>
+  <dest>
+    *: "אי אפשר לקרוא את ההמשך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_FIRST_GAMES_ONE
+  desc: last row of the list: the file has more games than fit
+  user: core
+  <source>
+    *: "Only the first %d game"
+  </source>
+  <dest>
+    *: "רק %d משחק ראשון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_FIRST_GAMES_TWO
+  desc: last row of the list: the file has more games than fit
+  user: core
+  <source>
+    *: "Only the first %d games"
+  </source>
+  <dest>
+    *: "רק %d המשחקים הראשונים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_FIRST_GAMES_FEW
+  desc: last row of the list: the file has more games than fit
+  user: core
+  <source>
+    *: "Only the first %d games"
+  </source>
+  <dest>
+    *: "רק %d המשחקים הראשונים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_FIRST_GAMES_MANY
+  desc: last row of the list: the file has more games than fit
+  user: core
+  <source>
+    *: "Only the first %d games"
+  </source>
+  <dest>
+    *: "רק %d המשחקים הראשונים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_FIRST_GAMES_OTHER
+  desc: last row of the list: the file has more games than fit
+  user: core
+  <source>
+    *: "Only the first %d games"
+  </source>
+  <dest>
+    *: "רק %d המשחקים הראשונים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_GAME_NUMBER
+  desc: a row of the list for a game without players' names: its number. One line.
+  user: core
+  <source>
+    *: "Game %d"
+  </source>
+  <dest>
+    *: "משחק %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READING_GAMES_ONE
+  desc: title of the list while the file is still read: games found so far. Short.
+  user: core
+  <source>
+    *: "%d game..."
+  </source>
+  <dest>
+    *: "%d משחק..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READING_GAMES_TWO
+  desc: title of the list while the file is still read: games found so far. Short.
+  user: core
+  <source>
+    *: "%d games..."
+  </source>
+  <dest>
+    *: "%d משחקים..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READING_GAMES_FEW
+  desc: title of the list while the file is still read: games found so far. Short.
+  user: core
+  <source>
+    *: "%d games..."
+  </source>
+  <dest>
+    *: "%d משחקים..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READING_GAMES_MANY
+  desc: title of the list while the file is still read: games found so far. Short.
+  user: core
+  <source>
+    *: "%d games..."
+  </source>
+  <dest>
+    *: "%d משחקים..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READING_GAMES_OTHER
+  desc: title of the list while the file is still read: games found so far. Short.
+  user: core
+  <source>
+    *: "%d games..."
+  </source>
+  <dest>
+    *: "%d משחקים..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_FILE_UNREAD
+  desc: headline of an empty list. One line.
+  user: core
+  <source>
+    *: "The file can't be read"
+  </source>
+  <dest>
+    *: "אי אפשר לקרוא"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NO_GAMES
+  desc: headline of an empty list. One line.
+  user: core
+  <source>
+    *: "No games in this file"
+  </source>
+  <dest>
+    *: "אין משחקים בקובץ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_ANOTHER_FILE
+  desc: menu entry: open a different file. One line.
+  user: core
+  <source>
+    *: "Another file"
+  </source>
+  <dest>
+    *: "קובץ אחר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_GO_TO_GAME
+  desc: menu entry and title: jump to a game by its number. Short.
+  user: core
+  <source>
+    *: "Go to game"
+  </source>
+  <dest>
+    *: "אל משחק"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_RIGHT_NEXT
+  desc: shows for a moment when a game opens: what the Right key does. One line.
+  user: core
+  <source>
+    *: "Right: next move"
+  </source>
+  <dest>
+    *: "ימינה: המהלך הבא"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READING
+  desc: in place of the number of moves while the game is read. Short.
+  user: core
+  <source>
+    *: "Reading"
+  </source>
+  <dest>
+    *: "קריאה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_THE_END
+  desc: under the board after the last move, no result known. One line.
+  user: core
+  <source>
+    *: "The end"
+  </source>
+  <dest>
+    *: "הסוף"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_DETAILS
+  desc: menu entry and title: what the file says about the game. Short.
+  user: core
+  <source>
+    *: "Details"
+  </source>
+  <dest>
+    *: "פרטים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_LABELLED
+  desc: a line of the details: {1} is what it is, {2} the value
+  user: core
+  <source>
+    *: "{1}: {2}"
+  </source>
+  <dest>
+    *: "~{1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_WITH_NOTE
+  desc: in the details: {1} a player's name or a time, {2} the player's rating or rank, or more on the time
+  user: core
+  <source>
+    *: "{1} ({2})"
+  </source>
+  <dest>
+    *: "~{1} ({2})"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_TAG_RESULT
+  desc: in the details, before who won
+  user: core
+  <source>
+    *: "Result"
+  </source>
+  <dest>
+    *: "תוצאה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_TAG_EVENT
+  desc: in the details, before the tournament or match
+  user: core
+  <source>
+    *: "Event"
+  </source>
+  <dest>
+    *: "אירוע"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_TAG_ROUND
+  desc: in the details, before the round of the tournament
+  user: core
+  <source>
+    *: "Round"
+  </source>
+  <dest>
+    *: "סיבוב"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_TAG_PLACE
+  desc: in the details, before where it was played
+  user: core
+  <source>
+    *: "Place"
+  </source>
+  <dest>
+    *: "מקום"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READ_COMMENT
+  desc: menu entry: the whole comment on this move. One line.
+  user: core
+  <source>
+    *: "Read the comment"
+  </source>
+  <dest>
+    *: "קריאת ההערה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NEXT_GAME
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Next game"
+  </source>
+  <dest>
+    *: "המשחק הבא"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_ALL_GAMES
+  desc: menu entry: back to the list. One line.
+  user: core
+  <source>
+    *: "All games"
+  </source>
+  <dest>
+    *: "כל המשחקים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_VARIATIONS
+  desc: menu entry and title: the other ways the game could go on from here. One line.
+  user: core
+  <source>
+    *: "Variations"
+  </source>
+  <dest>
+    *: "וריאציות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_MY_GAMES
+  desc: button and menu entry: the file of the games that were played on this player. One line.
+  user: core
+  <source>
+    *: "My games"
+  </source>
+  <dest>
+    *: "המשחקים שלי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_SELECT
+  desc: beside the Select key: takes the marked button. Short.
+  user: core
+  <source>
+    *: "Select"
+  </source>
+  <dest>
+    *: "בחירה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NAME__CHESS
+  desc: the app: title of its menu and of the screen without a file. A reader of chess games. One line.
+  user: chess_games
+  <source>
+    *: "Chess Games"
+  </source>
+  <dest>
+    *: "משחקי שחמט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NAME__GO
+  desc: the app: title of its menu and of the screen without a file. A reader of games of go, the board game (igo, weiqi, baduk). One line.
+  user: go_games
+  <source>
+    *: "Go Games"
+  </source>
+  <dest>
+    *: "משחקי גו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_HELP__CHESS
+  desc: help; | starts a new paragraph. The second text is for touchscreens. 'Files' is Rockbox's menu; .pgn is the kind of file.
+  user: chess_games
+  <source>
+    *: "Chess Games shows the games of .pgn files, which chess programs and websites save. Copy one to the player and open it in Files.|In a game, Right is the next move and Left goes back; hold them to run. Up goes to the start and Down to the end. At the start, Left leaves the game.|Select opens the menu: long comments, the game's details, turning the board.|Variations are left out."
+    touchscreen: "Chess Games shows the games of .pgn files, which chess programs and websites save. Copy one to the player and open it in Files.|In a game, tap the right half of the board for the next move and the left half to go back, or swipe. Hold to run through the moves. The buttons below do the same; the outer two go to the start and the end.|Tap the text below the board to read a long comment. The menu turns the board and has the game's details.|Variations are left out."
+  </source>
+  <dest>
+    *: "היישום מציג את משחקי השחמט שבקובצי pgn., שתוכנות ואתרי שחמט שומרים. מעתיקים קובץ לנגן ופותחים אותו בקבצים.|במשחק, ימינה היא המהלך הבא ושמאלה חוזרת; לחיצה ארוכה מריצה את המהלכים. למעלה להתחלה ולמטה לסוף. בהתחלה, שמאלה יוצאת מהמשחק.|בחירה פותחת את התפריט: הערות ארוכות, פרטי המשחק, סיבוב הלוח.|וריאציות אינן מוצגות."
+    touchscreen: "היישום מציג את משחקי השחמט שבקובצי pgn., שתוכנות ואתרי שחמט שומרים. מעתיקים קובץ לנגן ופותחים אותו בקבצים.|במשחק מקישים על החצי הימני של הלוח למהלך הבא ועל החצי השמאלי לחזרה, או מחליקים. לחיצה ארוכה מריצה את המהלכים. הכפתורים שלמטה עושים אותו דבר; שני הקיצוניים עוברים להתחלה ולסוף.|מקישים על הטקסט שמתחת ללוח כדי לקרוא הערה ארוכה. התפריט מסובב את הלוח ויש בו פרטי המשחק.|וריאציות אינן מוצגות."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_HELP__GO
+  desc: help; | starts a new paragraph. The second text is for touchscreens. 'Files' is Rockbox's menu; .sgf is the kind of file.
+  user: go_games
+  <source>
+    *: "Go Games shows the games of .sgf files, which go programs and websites save. Copy one to the player and open it in Files.|In a game, Right is the next move and Left goes back; hold them to run. Up goes to the start and Down to the end. At the start, Left leaves the game.|Select opens the menu: other variations where there are some, long comments, the game's details, and a closer look at the board, for letters and marks."
+    touchscreen: "Go Games shows the games of .sgf files, which go programs and websites save. Copy one to the player and open it in Files.|In a game, tap the right half of the board for the next move and the left half to go back, or swipe. Hold to run through the moves. The buttons below do the same; the outer two go to the start and the end.|Where a game has variations, a button in the middle shows which one you follow, such as 1/3. Tap it to take another.|Tap the text below the board to read a long comment. The menu zooms in on the board and has the game's details."
+  </source>
+  <dest>
+    *: "היישום מציג את משחקי הגו שבקובצי sgf., שתוכנות ואתרי גו שומרים. מעתיקים קובץ לנגן ופותחים אותו בקבצים.|במשחק, ימינה היא המהלך הבא ושמאלה חוזרת; לחיצה ארוכה מריצה את המהלכים. למעלה להתחלה ולמטה לסוף. בהתחלה, שמאלה יוצאת מהמשחק.|בחירה פותחת את התפריט: וריאציות אחרות אם יש, הערות ארוכות, פרטי המשחק, והגדלת הלוח כדי לראות אותיות וסימנים."
+    touchscreen: "היישום מציג את משחקי הגו שבקובצי sgf., שתוכנות ואתרי גו שומרים. מעתיקים קובץ לנגן ופותחים אותו בקבצים.|במשחק מקישים על החצי הימני של הלוח למהלך הבא ועל החצי השמאלי לחזרה, או מחליקים. לחיצה ארוכה מריצה את המהלכים. הכפתורים שלמטה עושים אותו דבר; שני הקיצוניים עוברים להתחלה ולסוף.|אם יש במשחק וריאציות, כפתור באמצע מראה באיזו מהן ממשיכים, למשל 1/3. מקישים עליו כדי לבחור אחרת.|מקישים על הטקסט שמתחת ללוח כדי לקרוא הערה ארוכה. התפריט מגדיל את הלוח ויש בו פרטי המשחק."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_ABOUT__CHESS
+  desc: the About text: credits and licence; | starts a new paragraph. Chessbox is another app.
+  user: chess_games
+  <source>
+    *: "Chess Games, for Rockbox. It replaces the viewer that was in the old Chessbox.|GNU General Public License, version 2 or later, without any warranty."
+  </source>
+  <dest>
+    *: "משחקי שחמט, ל-Rockbox. מחליף את המציג שהיה ב-Chessbox הישן.|רישיון GNU General Public License, גרסה 2 ומעלה, ללא כל אחריות."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_ABOUT__GO
+  desc: the About text: credits and licence; | starts a new paragraph
+  user: go_games
+  <source>
+    *: "Go Games, for Rockbox.|GNU General Public License, version 2 or later, without any warranty."
+  </source>
+  <dest>
+    *: "משחקי גו, עבור Rockbox.|רישיון GNU General Public License, גרסה 2 ומעלה, ללא כל אחריות."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NO_FILE_TITLE__CHESS
+  desc: headline of the screen without a file. One line.
+  user: chess_games
+  <source>
+    *: "Chess games to read"
+  </source>
+  <dest>
+    *: "משחקים לקריאה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NO_FILE_TITLE__GO
+  desc: headline of the screen without a file. One line.
+  user: go_games
+  <source>
+    *: "Go games to read"
+  </source>
+  <dest>
+    *: "משחקים לקריאה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_PAWN
+  desc: a chess piece in a move in words, as in 'Pawn to e4'; small letter, it is capitalised at a sentence's start
+  user: chess_games
+  <source>
+    *: "pawn"
+  </source>
+  <dest>
+    *: "רגלי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_KNIGHT
+  desc: a chess piece in a move in words
+  user: chess_games
+  <source>
+    *: "knight"
+  </source>
+  <dest>
+    *: "פרש"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_BISHOP
+  desc: a chess piece in a move in words
+  user: chess_games
+  <source>
+    *: "bishop"
+  </source>
+  <dest>
+    *: "רץ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_ROOK
+  desc: a chess piece in a move in words
+  user: chess_games
+  <source>
+    *: "rook"
+  </source>
+  <dest>
+    *: "צריח"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_QUEEN
+  desc: a chess piece in a move in words
+  user: chess_games
+  <source>
+    *: "queen"
+  </source>
+  <dest>
+    *: "מלכה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_KING
+  desc: a chess piece in a move in words
+  user: chess_games
+  <source>
+    *: "king"
+  </source>
+  <dest>
+    *: "מלך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_TO
+  desc: a move in words, under the board: {1} is the piece, {2} the square such as d7
+  user: chess_games
+  <source>
+    *: "{1} to {2}"
+  </source>
+  <dest>
+    *: "{1} ל-{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_TAKES
+  desc: a move in words: {1} the piece, {2} the piece it takes, {3} the square
+  user: chess_games
+  <source>
+    *: "{1} takes {2} on {3}"
+  </source>
+  <dest>
+    *: "{1}: לקיחת {2} ב-{3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_IN_PASSING
+  desc: a move in words, en passant: {1} and {2} are both the pawn, {3} the square
+  user: chess_games
+  <source>
+    *: "{1} takes {2} in passing on {3}"
+  </source>
+  <dest>
+    *: "{1}: לקיחת {2} דרך הילוכו ב-{3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_CASTLES_KING
+  desc: a move in words: castling short
+  user: chess_games
+  <source>
+    *: "Castles on the king's side"
+  </source>
+  <dest>
+    *: "הצרחה קטנה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_CASTLES_QUEEN
+  desc: a move in words: castling long
+  user: chess_games
+  <source>
+    *: "Castles on the queen's side"
+  </source>
+  <dest>
+    *: "הצרחה גדולה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_PROMOTES
+  desc: a move in words: {1} is the move, {2} the piece the pawn becomes
+  user: chess_games
+  <source>
+    *: "{1}, becomes a {2}"
+  </source>
+  <dest>
+    *: "{1}, הכתרה ל{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_CHECK
+  desc: a move in words that gives check: {1} is the move
+  user: chess_games
+  <source>
+    *: "{1}, check"
+  </source>
+  <dest>
+    *: "{1}, שח"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_MATE
+  desc: a move in words that gives checkmate: {1} is the move
+  user: chess_games
+  <source>
+    *: "{1}, checkmate"
+  </source>
+  <dest>
+    *: "{1}, מט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_RESULT_WHITE
+  desc: under the board after the last move, and in the details. One line.
+  user: chess_games
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "הלבן ניצח"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_RESULT_BLACK
+  desc: under the board after the last move, and in the details. One line.
+  user: chess_games
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "השחור ניצח"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_RESULT_DRAW
+  desc: under the board after the last move, and in the details. One line.
+  user: chess_games
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "תיקו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_END_BY_MATE
+  desc: after the last move, which is checkmate, with no result in the file
+  user: chess_games
+  <source>
+    *: "The end by checkmate"
+  </source>
+  <dest>
+    *: "הסוף במט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_WHITE_BY_MATE
+  desc: under the board after the last move
+  user: chess_games
+  <source>
+    *: "White won by checkmate"
+  </source>
+  <dest>
+    *: "הלבן ניצח במט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_BLACK_BY_MATE
+  desc: under the board after the last move
+  user: chess_games
+  <source>
+    *: "Black won by checkmate"
+  </source>
+  <dest>
+    *: "השחור ניצח במט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_BAD_MOVE
+  desc: under the board: %s is a word of the file, in quotes, that is no legal move
+  user: chess_games
+  <source>
+    *: "%s can't be played. The moves stop here"
+  </source>
+  <dest>
+    *: "אי אפשר לשחק את %s. המהלכים נעצרים כאן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_FIRST_MOVES
+  desc: under the board: a game too long, %d is 600
+  user: chess_games
+  <source>
+    *: "Only the first %d moves are read"
+  </source>
+  <dest>
+    *: "רק %d המהלכים הראשונים נקראים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_BAD_POSITION
+  desc: under the board: the file's starting position is impossible
+  user: chess_games
+  <source>
+    *: "The position it starts from makes no sense"
+  </source>
+  <dest>
+    *: "עמדת הפתיחה אינה הגיונית"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_COUNT_MOVES_ONE
+  desc: under the board before the first move: how many moves the game has. One line.
+  user: chess_games
+  <source>
+    *: "%d move"
+  </source>
+  <dest>
+    *: "%d מהלך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_COUNT_MOVES_TWO
+  desc: under the board before the first move: how many moves the game has. One line.
+  user: chess_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_COUNT_MOVES_FEW
+  desc: under the board before the first move: how many moves the game has. One line.
+  user: chess_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_COUNT_MOVES_MANY
+  desc: under the board before the first move: how many moves the game has. One line.
+  user: chess_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_COUNT_MOVES_OTHER
+  desc: under the board before the first move: how many moves the game has. One line.
+  user: chess_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_TAG_WHITE
+  desc: in the details, before the name of who played White
+  user: chess_games
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "לבן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_TAG_BLACK
+  desc: in the details, before the name of who played Black
+  user: chess_games
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "שחור"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_TAG_OPENING
+  desc: in the details, before the name of the chess opening
+  user: chess_games
+  <source>
+    *: "Opening"
+  </source>
+  <dest>
+    *: "פתיחה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_TURN_BOARD
+  desc: menu entry: see the board from the other side. One line.
+  user: chess_games
+  <source>
+    *: "Turn the board"
+  </source>
+  <dest>
+    *: "סיבוב הלוח"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_OLD_GAMES
+  desc: button and menu entry: the file of the games played in the older app Chessbox. One line.
+  user: chess_games
+  <source>
+    *: "Old Chessbox games"
+  </source>
+  <dest>
+    *: "משחקי Chessbox הישן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_COUNT_MOVES_ONE
+  desc: under the board before the first move: how many moves (stones played) the game has. One line.
+  user: go_games
+  <source>
+    *: "%d move"
+  </source>
+  <dest>
+    *: "%d מהלך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_COUNT_MOVES_TWO
+  desc: under the board before the first move: how many moves (stones played) the game has. One line.
+  user: go_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_COUNT_MOVES_FEW
+  desc: under the board before the first move: how many moves (stones played) the game has. One line.
+  user: go_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_COUNT_MOVES_MANY
+  desc: under the board before the first move: how many moves (stones played) the game has. One line.
+  user: go_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_COUNT_MOVES_OTHER
+  desc: under the board before the first move: how many moves (stones played) the game has. One line.
+  user: go_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_AFTER_MOVES_ONE
+  desc: under the board, where the file shows a position without a move: how many moves were played before. One line.
+  user: go_games
+  <source>
+    *: "After %d move"
+  </source>
+  <dest>
+    *: "אחרי %d מהלך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_AFTER_MOVES_TWO
+  desc: under the board, where the file shows a position without a move: how many moves were played before. One line.
+  user: go_games
+  <source>
+    *: "After %d moves"
+  </source>
+  <dest>
+    *: "אחרי %d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_AFTER_MOVES_FEW
+  desc: under the board, where the file shows a position without a move: how many moves were played before. One line.
+  user: go_games
+  <source>
+    *: "After %d moves"
+  </source>
+  <dest>
+    *: "אחרי %d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_AFTER_MOVES_MANY
+  desc: under the board, where the file shows a position without a move: how many moves were played before. One line.
+  user: go_games
+  <source>
+    *: "After %d moves"
+  </source>
+  <dest>
+    *: "אחרי %d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_AFTER_MOVES_OTHER
+  desc: under the board, where the file shows a position without a move: how many moves were played before. One line.
+  user: go_games
+  <source>
+    *: "After %d moves"
+  </source>
+  <dest>
+    *: "אחרי %d מהלכים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAG_BLACK
+  desc: who plays Black: before the name in the details, and in place of a name the file does not give. Short.
+  user: go_games
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "שחור"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAG_WHITE
+  desc: who plays White: before the name in the details, and in place of a name the file does not give. Short.
+  user: go_games
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "לבן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_PLAYS
+  desc: a move under the board: {1} is the point where the stone goes, such as Q16. Short.
+  user: go_games
+  <source>
+    *: "Black {1}"
+  </source>
+  <dest>
+    *: "שחור {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_PLAYS
+  desc: a move under the board: {1} is the point where the stone goes, such as Q16. Short.
+  user: go_games
+  <source>
+    *: "White {1}"
+  </source>
+  <dest>
+    *: "לבן {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_PASSES
+  desc: a move under the board: Black plays no stone. One line.
+  user: go_games
+  <source>
+    *: "Black passes"
+  </source>
+  <dest>
+    *: "שחור מעביר תור"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_PASSES
+  desc: a move under the board: White plays no stone. One line.
+  user: go_games
+  <source>
+    *: "White passes"
+  </source>
+  <dest>
+    *: "לבן מעביר תור"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_OFF_BOARD
+  desc: a move under the board: the file has a point for it that is not on the board. One line.
+  user: go_games
+  <source>
+    *: "Black off the board"
+  </source>
+  <dest>
+    *: "שחור מחוץ ללוח"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_OFF_BOARD
+  desc: a move under the board: the file has a point for it that is not on the board. One line.
+  user: go_games
+  <source>
+    *: "White off the board"
+  </source>
+  <dest>
+    *: "לבן מחוץ ללוח"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_NOT_GO
+  desc: in the list of games: the file has a game of another kind there. One line.
+  user: go_games
+  <source>
+    *: "Not a game of go"
+  </source>
+  <dest>
+    *: "לא משחק גו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_OTHER_GAME
+  desc: under an empty board: the file has a game of another kind there
+  user: go_games
+  <source>
+    *: "This is not a game of go"
+  </source>
+  <dest>
+    *: "זה לא משחק גו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BIG_BOARD
+  desc: under an empty board
+  user: go_games
+  <source>
+    *: "The board is larger than 19 x 19"
+  </source>
+  <dest>
+    *: "הלוח גדול מ-19 x 19"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TOO_LONG
+  desc: under the board, where the app stops: the game is longer than it can read
+  user: go_games
+  <source>
+    *: "It goes on, but only so much is read"
+  </source>
+  <dest>
+    *: "המשחק נמשך, אבל נקרא רק עד כאן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_END_OF_VARIATION
+  desc: under the board after the last move of a variation. One line.
+  user: go_games
+  <source>
+    *: "The end of this variation"
+  </source>
+  <dest>
+    *: "סוף הווריאציה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_NOTE_ON_A_STONE
+  desc: about a move that breaks the rules: there is a stone already. One line.
+  user: go_games
+  <source>
+    *: "On top of a stone"
+  </source>
+  <dest>
+    *: "על אבן אחרת"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_NOTE_KO
+  desc: about a move that breaks the rules: it repeats the position (ko). One line.
+  user: go_games
+  <source>
+    *: "Against the rule of ko"
+  </source>
+  <dest>
+    *: "בניגוד לחוק הקו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_NOTE_NO_LIBERTIES
+  desc: about a move that breaks the rules: the stone has no free point beside it, it takes itself. One line.
+  user: go_games
+  <source>
+    *: "It has no liberties"
+  </source>
+  <dest>
+    *: "אין לה חירויות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAKES_ONE
+  desc: about a move under the board: how many of the other's stones it takes. One line.
+  user: go_games
+  <source>
+    *: "Takes %d stone"
+  </source>
+  <dest>
+    *: "לוכד אבן %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAKES_TWO
+  desc: about a move under the board: how many of the other's stones it takes. One line.
+  user: go_games
+  <source>
+    *: "Takes %d stones"
+  </source>
+  <dest>
+    *: "לוכד %d אבנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAKES_FEW
+  desc: about a move under the board: how many of the other's stones it takes. One line.
+  user: go_games
+  <source>
+    *: "Takes %d stones"
+  </source>
+  <dest>
+    *: "לוכד %d אבנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAKES_MANY
+  desc: about a move under the board: how many of the other's stones it takes. One line.
+  user: go_games
+  <source>
+    *: "Takes %d stones"
+  </source>
+  <dest>
+    *: "לוכד %d אבנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAKES_OTHER
+  desc: about a move under the board: how many of the other's stones it takes. One line.
+  user: go_games
+  <source>
+    *: "Takes %d stones"
+  </source>
+  <dest>
+    *: "לוכד %d אבנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_HANDICAP_OF
+  desc: under the board before the first move: {1} is the number of stones Black has in advance. One line.
+  user: go_games
+  <source>
+    *: "Handicap {1}"
+  </source>
+  <dest>
+    *: "פור {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_HANDICAP
+  desc: in the details, before the number of stones Black has in advance
+  user: go_games
+  <source>
+    *: "Handicap"
+  </source>
+  <dest>
+    *: "פור"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAKEN
+  desc: under the board: how many stones each player has taken. One line.
+  user: go_games
+  <source>
+    *: "Taken: Black %d, White %d"
+  </source>
+  <dest>
+    *: "נלכדו: שחור %d, לבן %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WAYS_ONE
+  desc: under the board: the game goes on in so many ways from here. One line.
+  user: go_games
+  <source>
+    *: "%d variation"
+  </source>
+  <dest>
+    *: "וריאציה %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WAYS_TWO
+  desc: under the board: the game goes on in so many ways from here. One line.
+  user: go_games
+  <source>
+    *: "%d variations"
+  </source>
+  <dest>
+    *: "%d וריאציות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WAYS_FEW
+  desc: under the board: the game goes on in so many ways from here. One line.
+  user: go_games
+  <source>
+    *: "%d variations"
+  </source>
+  <dest>
+    *: "%d וריאציות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WAYS_MANY
+  desc: under the board: the game goes on in so many ways from here. One line.
+  user: go_games
+  <source>
+    *: "%d variations"
+  </source>
+  <dest>
+    *: "%d וריאציות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WAYS_OTHER
+  desc: under the board: the game goes on in so many ways from here. One line.
+  user: go_games
+  <source>
+    *: "%d variations"
+  </source>
+  <dest>
+    *: "%d וריאציות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_LOST_VARIATIONS
+  desc: under the board before the first move
+  user: go_games
+  <source>
+    *: "Not all variations fit in memory"
+  </source>
+  <dest>
+    *: "לא כל הווריאציות נכנסות לזיכרון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_DRAW
+  desc: the result of the game: nobody won. One line.
+  user: go_games
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "תיקו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_NO_RESULT
+  desc: the result of the game: it was called off and does not count. One line.
+  user: go_games
+  <source>
+    *: "No result"
+  </source>
+  <dest>
+    *: "ללא תוצאה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_WON
+  desc: the result of the game: Black won. One line.
+  user: go_games
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "השחור ניצח"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_WON
+  desc: the result of the game: White won. One line.
+  user: go_games
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "הלבן ניצח"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_BY_POINTS
+  desc: the result of the game: Black won by {1} points, such as 3.5 (or by what the file says). One line.
+  user: go_games
+  <source>
+    *: "Black won by {1}"
+  </source>
+  <dest>
+    *: "השחור ניצח ב-{1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_BY_POINTS
+  desc: the result of the game: White won by {1} points, such as 3.5 (or by what the file says). One line.
+  user: go_games
+  <source>
+    *: "White won by {1}"
+  </source>
+  <dest>
+    *: "הלבן ניצח ב-{1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_BY_RESIGNATION
+  desc: the result of the game: Black won, for the other gave up. One line.
+  user: go_games
+  <source>
+    *: "Black won by resignation"
+  </source>
+  <dest>
+    *: "השחור ניצח בכניעה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_BY_RESIGNATION
+  desc: the result of the game: White won, for the other gave up. One line.
+  user: go_games
+  <source>
+    *: "White won by resignation"
+  </source>
+  <dest>
+    *: "הלבן ניצח בכניעה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_ON_TIME
+  desc: the result of the game: Black won, for the other's time ran out. One line.
+  user: go_games
+  <source>
+    *: "Black won on time"
+  </source>
+  <dest>
+    *: "השחור ניצח בזמן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_ON_TIME
+  desc: the result of the game: White won, for the other's time ran out. One line.
+  user: go_games
+  <source>
+    *: "White won on time"
+  </source>
+  <dest>
+    *: "הלבן ניצח בזמן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_BY_FORFEIT
+  desc: the result of the game: Black won, for the other did not play or broke a rule. One line.
+  user: go_games
+  <source>
+    *: "Black won by forfeit"
+  </source>
+  <dest>
+    *: "השחור ניצח טכנית"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_BY_FORFEIT
+  desc: the result of the game: White won, for the other did not play or broke a rule. One line.
+  user: go_games
+  <source>
+    *: "White won by forfeit"
+  </source>
+  <dest>
+    *: "הלבן ניצח טכנית"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_MINUTES_ONE
+  desc: in the details, after GO_TIME: how long each player had
+  user: go_games
+  <source>
+    *: "%d minute"
+  </source>
+  <dest>
+    *: "דקה %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_MINUTES_TWO
+  desc: in the details, after GO_TIME: how long each player had
+  user: go_games
+  <source>
+    *: "%d minutes"
+  </source>
+  <dest>
+    *: "%d דקות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_MINUTES_FEW
+  desc: in the details, after GO_TIME: how long each player had
+  user: go_games
+  <source>
+    *: "%d minutes"
+  </source>
+  <dest>
+    *: "%d דקות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_MINUTES_MANY
+  desc: in the details, after GO_TIME: how long each player had
+  user: go_games
+  <source>
+    *: "%d minutes"
+  </source>
+  <dest>
+    *: "%d דקות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_MINUTES_OTHER
+  desc: in the details, after GO_TIME: how long each player had
+  user: go_games
+  <source>
+    *: "%d minutes"
+  </source>
+  <dest>
+    *: "%d דקות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_TEAM
+  desc: in the details, before the name of the black player's team
+  user: go_games
+  <source>
+    *: "Black's team"
+  </source>
+  <dest>
+    *: "קבוצת השחור"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_TEAM
+  desc: in the details, before the name of the white player's team
+  user: go_games
+  <source>
+    *: "White's team"
+  </source>
+  <dest>
+    *: "קבוצת הלבן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAG_NAME
+  desc: in the details, before the game's own name
+  user: go_games
+  <source>
+    *: "Name"
+  </source>
+  <dest>
+    *: "שם"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_KOMI
+  desc: in the details, before the points White gets for playing second (komi)
+  user: go_games
+  <source>
+    *: "Komi"
+  </source>
+  <dest>
+    *: "קומי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_RULES
+  desc: in the details, before the set of rules, such as Japanese
+  user: go_games
+  <source>
+    *: "Rules"
+  </source>
+  <dest>
+    *: "חוקים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TIME
+  desc: in the details, before how long each player had
+  user: go_games
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "זמן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_VARIATION
+  desc: in the list of variations, for one that the file says nothing about: its number. One line.
+  user: go_games
+  <source>
+    *: "Variation %d"
+  </source>
+  <dest>
+    *: "וריאציה %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_ZOOM_IN
+  desc: menu entry: show a part of the board, larger. One line.
+  user: go_games
+  <source>
+    *: "Zoom in"
+  </source>
+  <dest>
+    *: "הגדלה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHOLE_BOARD
+  desc: menu entry: from the larger part back to all of the board. One line.
+  user: go_games
+  <source>
+    *: "Show the whole board"
+  </source>
+  <dest>
+    *: "הצגת כל הלוח"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -13,8 +13,8 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "After Canyon Bomber: fly over the ravine and bomb the boulders.", "",
     "Left/Right: slow down or speed up.", "",
-    "Select: drop a bomb (A); starts the game.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: drop a bomb (A); starts the game.", "A: drop a bomb; starts the game."), "",
+    AB_HELP_MENU,
     NULL
 };
 

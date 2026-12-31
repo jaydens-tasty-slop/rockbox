@@ -1,6 +1,7 @@
 /* small3dlib "City" demo (GTA-like driving) for Rockbox. Based on
  * programs/city.c by Miloslav Ciz, CC0 1.0. */
 #include "plugin.h"
+#include "s3l_size.h"
 
 #define S3L_FLAT 0
 #define S3L_NEAR_CROSS_STRATEGY 3
@@ -9,8 +10,8 @@
 #define S3L_STENCIL_BUFFER 0
 #define S3L_Z_BUFFER 2
 #define S3L_PIXEL_FUNCTION city_pixel
-#define S3L_RESOLUTION_X 128
-#define S3L_RESOLUTION_Y 128
+#define S3L_RESOLUTION_X S3LRB_W
+#define S3L_RESOLUTION_Y S3LRB_H
 
 #include "small3dlib.h"
 #include "cityModel.h"
@@ -24,6 +25,9 @@
   "Driving into the", "coloured tiles teleports", "the car."
 #define S3LRB_ABOUT "City demo from", "small3dlib by", "drummyfish (Miloslav", "Ciz), CC0 1.0.", \
   "gitlab.com/drummyfish/", "small3dlib", "Textures reduced to", "64x64."
+
+#define TEXTS_FOR_city /* for touch players */
+#define S3LRB_TOUCH_DEMO .stick = true
 
 #include "s3l_main.h"
 
@@ -150,12 +154,12 @@ static void demo_frame(unsigned keys, int dt_ms)
   if (velocity < 0)
     stepRotation *= -1;
 
-  if (keys & BUTTON_LEFT)
+  if (keys & S3LRB_KEY_LEFT)
   {
     car->rotation.y += stepRotation;
     car->rotation.z = S3L_min(S3L_abs(velocity) / 64, car->rotation.z + 1);
   }
-  else if (keys & BUTTON_RIGHT)
+  else if (keys & S3LRB_KEY_RIGHT)
   {
     car->rotation.y -= stepRotation;
     car->rotation.z = S3L_max(-S3L_abs(velocity) / 64, car->rotation.z - 1);
@@ -170,9 +174,9 @@ static void demo_frame(unsigned keys, int dt_ms)
   S3L_Vec4 previousCarPos = car->translation;
   int16_t friction = 0;
 
-  if (keys & BUTTON_UP)
+  if (keys & S3LRB_KEY_UP)
     velocity = S3L_min(MAX_VELOCITY, velocity + (velocity < 0 ? (2 * stepVelocity) : stepVelocity));
-  else if (keys & BUTTON_DOWN)
+  else if (keys & S3LRB_KEY_DOWN)
     velocity = S3L_max(-MAX_VELOCITY, velocity - (velocity > 0 ? (2 * stepVelocity) : stepVelocity));
   else
     friction = 1;
@@ -209,3 +213,5 @@ static void demo_frame(unsigned keys, int dt_ms)
   scene.camera.transform.translation.z = car->translation.z - (carDirection.z * cameraDistance) / S3L_F;
   scene.camera.transform.rotation.y = car->rotation.y;
 }
+
+S3LRB_PLUGIN_START

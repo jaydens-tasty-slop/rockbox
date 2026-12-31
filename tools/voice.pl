@@ -750,6 +750,12 @@ sub createvoice {
     print("> $cmd\n") if $verbose;
     my $output = `$cmd`;
     print($output) if $verbose;
+    # which ids it has, for tools/voice_ids.py; only where the plugins' words
+    # are among them (HAVE_SPOKEN_WORDS)
+    if (-f $outfile && !system("grep -q '^id: VOICE_APPS_' '$vfile'")) {
+	system("voice_ids.py", "--stamp", $vfile, $outfile) == 0
+	    or die("voice_ids.py failed\n");
+    }
     if (!$existingids) {
 	unlink("$vfile");
     }

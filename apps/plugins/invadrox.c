@@ -28,8 +28,20 @@
 #include "lib/highscore.h"
 #include "lib/helper.h"
 
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad */
+#include "lib/autofire.h"
+#include "lib/pad_game.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT ONSCREEN_PAD_CANVAS_H
+#define plugin_start game_start
+#endif
+
 /* bitmaps */
 #include "pluginbitmaps/invadrox_background.h"
+#ifdef HAVE_ONSCREEN_PAD
+#include "pluginbitmaps/invadrox_level.h"
+#endif
 
 /* get dimensions for later use from the bitmaps */
 #include "pluginbitmaps/invadrox_aliens.h"
@@ -343,10 +355,19 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define TOUCHSCREEN_RIGHT   (BUTTON_MIDRIGHT | BUTTON_BOTTOMRIGHT)
 #define TOUCHSCREEN_FIRE    (BUTTON_CENTER | BUTTON_BOTTOMMIDDLE)
 
+#ifdef HAVE_ONSCREEN_PAD
+#define ACTION_QUIT     BUTTON_PAD_HOME
+#else
 #define ACTION_QUIT     (QUIT | TOUCHSCREEN_QUIT | RC_QUIT)
+#endif
 #define ACTION_LEFT     (LEFT | TOUCHSCREEN_LEFT)
 #define ACTION_RIGHT    (RIGHT | TOUCHSCREEN_RIGHT)
+#ifdef HAVE_ONSCREEN_PAD
+#define ACTION_FIRE     (BUTTON_PAD_A | BUTTON_PAD_B)
+#define ACTION_MENU     (QUIT | BUTTON_PAD_MENU)
+#else
 #define ACTION_FIRE     (FIRE | TOUCHSCREEN_FIRE)
+#endif
 
 #else /* HAVE_TOUCHSCREEN */
 
@@ -699,6 +720,31 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define LIVES_X 10
 #define MAX_Y 18
 
+#elif (LCD_WIDTH == 240) && defined(HAVE_ONSCREEN_PAD)
+
+/* As on 240x320 above, in the 205 rows above the pad: no logo, the numbers
+ * close below their words, and the aliens start a row higher.
+ *
+ *    Score text 7       0
+ *    Score      7       9
+ *    Ufo        7      24
+ *    aliens     9*8    40
+ *    shield     2*8   155
+ *    ship       8     179
+ *    hline      1     195  - PLAYFIELD_Y
+ */
+
+#define ARCADISH_GRAPHICS
+#define PLAYFIELD_X 8
+#define SHIP_Y (PLAYFIELD_Y - 2 * SHIP_HEIGHT)
+#define ALIEN_START_Y (UFO_Y + 2 * ALIEN_HEIGHT)
+#define SCORENUM_X (PLAYFIELD_X + NUMBERS_WIDTH)
+#define SCORENUM_Y (SCORE_Y + FONT_HEIGHT + 2)
+#define HISCORENUM_X (LCD_WIDTH - PLAYFIELD_X - 1 - 6 * NUMBERS_WIDTH - 5 * NUM_SPACING)
+#define SHIELD_Y (PLAYFIELD_Y - 5 * SHIP_HEIGHT)
+#define LIVES_X 10
+#define MAX_Y 17
+
 #elif (LCD_WIDTH == 220) && (LCD_HEIGHT == 176)
 
 /* H300, iPod Color: 220x176x16
@@ -890,12 +936,21 @@ int curr_alien, aliens_paralyzed, gamespeed;
 int ufo_state, ufo_x;
 bool level_finished;
 bool aliens_down, aliens_right, hit_left_border, hit_right_border;
+#ifndef HAVE_LCD_PALETTE
 static fb_data *lcd_fb;
+#endif
 
 /* No standard get_pixel function yet, use this hack instead */
 #if (LCD_DEPTH >= 8)
 
-#if LCD_STRIDEFORMAT == VERTICAL_STRIDE
+#ifdef HAVE_LCD_PALETTE
+static inline fb_data get_pixel(int x, int y)
+{
+    fb_data pixel;
+    rb->lcd_read_row(x, y, 1, &pixel);
+    return pixel;
+}
+#elif LCD_STRIDEFORMAT == VERTICAL_STRIDE
 static inline fb_data get_pixel(int x, int y)
 {
     return lcd_fb[x*LCD_HEIGHT+y];
@@ -1008,6 +1063,10 @@ static inline void draw_aliens(void)
     int i;
 
     for (i = 0; i < 5 * ALIENS; i++) {
+#ifdef HAVE_ONSCREEN_PAD
+        if (aliens[i].state == DEAD)    /* after a menu */
+            continue;
+#endif
         rb->lcd_bitmap_part(invadrox_aliens, aliens[i].x & 1 ? ALIEN_WIDTH : 0,
                             aliens[i].type * ALIEN_HEIGHT,
                             STRIDE( SCREEN_MAIN,
@@ -1262,6 +1321,10 @@ static void move_fire(void)
 
             fire = S_EXPLODE;
             fire_target = TARGET_TOP;
+#ifdef HAVE_PLUGIN_REPAIRS
+            /* not above what the main loop updates */
+            fire_y = MAX(fire_y, SCORENUM_Y + FONT_HEIGHT);
+#endif
             fire_alpha(fire_x, fire_y, UFO_RED);
             return;
         }
@@ -1681,7 +1744,15 @@ static void move_ufo(void)
 
 static void draw_background(void)
 {
-#if BMPWIDTH_invadrox_background < LCD_WIDTH
+#ifdef HAVE_ONSCREEN_PAD
+    /* the parts that are not black */
+    rb->lcd_clear_display();
+    rb->lcd_bitmap(invadrox_background, 0, SCORE_Y,
+                   BMPWIDTH_invadrox_background,
+                   BMPHEIGHT_invadrox_background);
+    rb->lcd_bitmap(invadrox_level, 166, PLAYFIELD_Y + 2,
+                   BMPWIDTH_invadrox_level, BMPHEIGHT_invadrox_level);
+#elif BMPWIDTH_invadrox_background < LCD_WIDTH
     /* a narrower background, centred like the playfield */
     rb->lcd_clear_display();
     rb->lcd_bitmap(invadrox_background,
@@ -1692,6 +1763,86 @@ static void draw_background(void)
 #endif
     rb->lcd_update();
 }
+
+
+static inline int shield_x(int number)
+{
+    return PLAYFIELD_X + number * PLAYFIELD_WIDTH / 5 - SHIELD_WIDTH / 2;
+}
+
+
+static void draw_bottom_line(void)
+{
+    rb->lcd_set_foreground(SLIME_GREEN);
+    rb->lcd_hline(PLAYFIELD_X, LCD_WIDTH - PLAYFIELD_X, PLAYFIELD_Y);
+    /* Restore foreground to black (for fast erase later). */
+    rb->lcd_set_foreground(LCD_BLACK);
+}
+
+
+#ifdef HAVE_ONSCREEN_PAD
+static bool fires_by_itself;
+
+/* true: leave the game */
+static bool pause_menu(void)
+{
+    MENUITEM_STRINGLIST(menu, "Invadrox", NULL, "Resume game",
+                        "Fire by itself", "Quit");
+    int selected = 0;
+
+    rb->button_clear_queue();
+    while (true) {
+        menu_[1] = autofire_name(fires_by_itself);
+        switch (rb->do_menu(&menu, &selected, NULL, false)) {
+        case 0:
+        case GO_TO_PREVIOUS:
+        case GO_TO_ROOT:
+            return false;
+        case 1:
+            fires_by_itself = !fires_by_itself;
+            autofire_set(fires_by_itself);
+            break;
+        default:
+            return true;
+        }
+    }
+}
+
+/* The menu takes the picture, and what is left of the shields is only
+ * there. true: leave the game */
+static bool pause_game(void)
+{
+    static bool shield[4][SHIELD_HEIGHT][SHIELD_WIDTH];
+    int i, x, y;
+
+    for (i = 0; i < 4; i++)
+        for (y = 0; y < SHIELD_HEIGHT; y++)
+            for (x = 0; x < SHIELD_WIDTH; x++)
+                shield[i][y][x] = get_pixel(shield_x(i + 1) + x,
+                                            SHIELD_Y + y) == screen_green;
+    if (pause_menu())
+        return true;
+
+    rb->lcd_set_background(LCD_BLACK);
+    draw_background();
+    rb->lcd_set_foreground(SLIME_GREEN);
+    for (i = 0; i < 4; i++)
+        for (y = 0; y < SHIELD_HEIGHT; y++)
+            for (x = 0; x < SHIELD_WIDTH; x++)
+                if (shield[i][y][x])
+                    rb->lcd_drawpixel(shield_x(i + 1) + x, SHIELD_Y + y);
+    draw_bottom_line();
+    draw_lives();
+    draw_score();
+    draw_number(HISCORENUM_X, SCORENUM_Y, MAX(hiscore.score, score), 4);
+    draw_level();
+    draw_aliens();
+    old_ship_x = ship_x;
+    draw_ship();
+    rb->lcd_update();
+    return false;
+}
+#endif
 
 
 static void new_level(void)
@@ -1771,16 +1922,11 @@ static void new_level(void)
 
     /* 4 shields */
     for (i = 1; i <= 4; i++) {
-        rb->lcd_bitmap(invadrox_shield,
-                            PLAYFIELD_X + i * PLAYFIELD_WIDTH / 5 - SHIELD_WIDTH / 2,
+        rb->lcd_bitmap(invadrox_shield, shield_x(i),
                             SHIELD_Y, SHIELD_WIDTH, SHIELD_HEIGHT);
     }
 
-    /* Bottom line */
-    rb->lcd_set_foreground(SLIME_GREEN);
-    rb->lcd_hline(PLAYFIELD_X, LCD_WIDTH - PLAYFIELD_X, PLAYFIELD_Y);
-    /* Restore foreground to black (for fast erase later). */
-    rb->lcd_set_foreground(LCD_BLACK);
+    draw_bottom_line();
 
     ship_x = PLAYFIELD_X + 2 * LIVES_X;
     if (level == 1) {
@@ -1878,6 +2024,17 @@ static void init_invadrox(void)
 }
 
 
+static inline void fire_shot(void)
+{
+    if (fire == S_IDLE) {
+        /* Fire shot */
+        fire_x = ship_x + SHIP_WIDTH / 2;
+        fire_y = SHIP_Y - SHOT_HEIGHT;
+        fire = S_ACTIVE;
+        /* TODO: play fire sound */
+    }
+}
+
 static inline bool handle_buttons(void)
 {
     static unsigned int oldbuttonstate = 0;
@@ -1889,6 +2046,10 @@ static inline bool handle_buttons(void)
         newbuttonstate = 0;
     } else {
         newbuttonstate = rb->button_status();
+#ifdef HAVE_ONSCREEN_PAD
+        if (fires_by_itself)
+            fire_shot();
+#endif
     }
     if(newbuttonstate == oldbuttonstate) {
         if (newbuttonstate == 0) {
@@ -1907,6 +2068,13 @@ static inline bool handle_buttons(void)
     released = ~newbuttonstate & oldbuttonstate;
     pressed = newbuttonstate & ~oldbuttonstate;
     oldbuttonstate = newbuttonstate;
+#ifdef HAVE_ONSCREEN_PAD
+    if (pressed & ACTION_MENU) {
+        oldbuttonstate = 0;
+        ship_acc = 0;
+        return pause_game();
+    }
+#endif
     if (pressed) {
         if (pressed & ACTION_LEFT) {
             if (ship_acc > -1) {
@@ -1919,13 +2087,7 @@ static inline bool handle_buttons(void)
             }
         }
         if (pressed & ACTION_FIRE) {
-            if (fire == S_IDLE) {
-                /* Fire shot */
-                fire_x = ship_x + SHIP_WIDTH / 2;
-                fire_y = SHIP_Y - SHOT_HEIGHT;
-                fire = S_ACTIVE;
-                /* TODO: play fire sound */
-            }
+            fire_shot();
         }
         if (pressed & ACTION_QUIT) {
             rb->splash(HZ * 1, "Quit");
@@ -2028,8 +2190,15 @@ enum plugin_status plugin_start(UNUSED const void* parameter)
 #ifdef HAVE_BACKLIGHT
     backlight_ignore_timeout();
 #endif
+#ifdef HAVE_LCD_PALETTE
+    rb->lcd_set_viewport(NULL);
+#else
     struct viewport *vp_main = rb->lcd_set_viewport(NULL);
     lcd_fb = vp_main->buffer->fb_ptr;
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+    fires_by_itself = autofire_get();
+#endif
     /* now go ahead and have fun! */
     game_loop();
 
@@ -2051,6 +2220,15 @@ enum plugin_status plugin_start(UNUSED const void* parameter)
     return PLUGIN_OK;
 }
 
+
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif
 
 
 /**

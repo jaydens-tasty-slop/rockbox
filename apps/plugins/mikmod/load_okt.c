@@ -353,7 +353,7 @@ static int OKT_Load(int curious)
 		_mm_read_UBYTES(id, 4, modreader);
 		len = _mm_read_M_ULONG(modreader);
 
-		if (_mm_eof(modreader))
+		if (_mm_eof(modreader) || LEADS_BACK(len))
 			break;
 		fp = _mm_ftell(modreader);
 

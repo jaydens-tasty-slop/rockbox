@@ -21,10 +21,10 @@ static const char *const help[] = {
     "Turn off all the lights. Switching a light also switches its "
     "neighbours above, below, left and right.", "",
     "Directions: move the cursor.", "",
-    "Select: switch the light under the cursor.", "",
-    "Select+Left: swap between the board and the level menu.", "",
-    "Select+Down: back (title screen).", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP("Select", "A") ": switch the light under the cursor.", "",
+    PK_HELP("Select+Left", "Select") ": swap between the board and the level menu.", "",
+    PK_HELP("Select+Down", "B") ": back (title screen).", "",
+    PK_HELP_MENU,
     NULL
 };
 
@@ -33,6 +33,10 @@ static const char *const credits[] = {
     "Original game by Press Play On Tape (Filmote).", "",
     "https://github.com/Press-Play-On-Tape/LightsOut_Pokitto", "",
     "License: BSD-3-Clause.", "",
+    "Music: the origin of the two tunes isn't stated. The game's source has "
+    "Digital Native and Prologue by Eric Skiff (Resistor Anthems II, "
+    "ericskiff.com/music, CC BY 4.0) next to them; they may be made from "
+    "these.", "",
     "Font 5x7: Gamebuino, (c) 2014 Aurelien Rodot, LGPL-3.0 or later.", "",
     "Sound data is extracted to the card (rocks/games/pokitto_lightsout/).",
     NULL

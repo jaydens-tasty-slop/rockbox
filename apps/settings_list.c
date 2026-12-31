@@ -45,6 +45,9 @@
 #include "open_plugin.h"
 #include "misc.h"
 #include "playback.h"
+#ifdef HAVE_PLAYBACK_DIAG
+#include "playback_diag.h"
+#endif
 #ifndef __PCTOOL__
 #include "fixedpoint.h"
 #endif
@@ -105,7 +108,8 @@
  || defined(ONDA_VX747P) \
  || defined(ONDA_VX777) \
  || defined(HIBY_R1_NATIVE) \
- || defined(TS28_LARK)
+ || defined(TS28_LARK) \
+ || defined(D30_SL6806) || defined(YP3_VARIANT_T28M)
 #define DEFAULT_TOUCHSCREEN_MODE TOUCHSCREEN_POINT
 #else
 #define DEFAULT_TOUCHSCREEN_MODE TOUCHSCREEN_BUTTON
@@ -129,7 +133,7 @@
 #define SOUND_SETTING(flags,var,lang_id,name,setting)                      \
             {flags|F_T_INT|F_T_SOUND|F_SOUNDSETTING|F_ALLOW_ARBITRARY_VALS, &global_settings.var, \
                 lang_id, NODEFAULT,name,                              \
-                {.sound_setting=(struct sound_setting[]){{setting}}} }
+                {.sound_setting=(FLASH_CONST struct sound_setting[]){{setting}}} }
 
 /* Use for bool variables which don't use LANG_SET_BOOL_YES and LANG_SET_BOOL_NO
       or dont save as "off" or "on" in the cfg.
@@ -142,12 +146,12 @@
 #define BOOL_SETTING(flags,var,lang_id,default,name,cfgvals,yes_id,no_id,cb)\
             {flags|F_BOOL_SETTING, &global_settings.var,                    \
                 lang_id, BOOL(default),name,                                \
-                {.bool_setting=(struct bool_setting[]){{NULL,yes_id,no_id,cfgvals}}} }
+                {.bool_setting=(FLASH_CONST struct bool_setting[]){{NULL,yes_id,no_id,cfgvals}}} }
 #else
 #define BOOL_SETTING(flags,var,lang_id,default,name,cfgvals,yes_id,no_id,cb)\
             {flags|F_BOOL_SETTING, &global_settings.var,                    \
                 lang_id, BOOL(default),name,                                \
-                {.bool_setting=(struct bool_setting[]){{cb,yes_id,no_id,cfgvals}}} }
+                {.bool_setting=(FLASH_CONST struct bool_setting[]){{cb,yes_id,no_id,cfgvals}}} }
 #endif
 
 /* bool setting which does use LANG_YES and _NO and save as "off,on" */
@@ -164,7 +168,7 @@
             {flags|F_RESUMESETTING|F_T_UCHARPTR, &global_status.var,-1,  \
                 CHARPTR(default),name,                                   \
                 {.filename_setting=                                      \
-                    (struct filename_setting[]){                         \
+                    (FLASH_CONST struct filename_setting[]){                         \
                         {prefix,suffix,sizeof(global_status.var)}}} }
 /* system_status settings items will be saved to resume.cfg
    Use for int which use the set_sound() function to set them
@@ -173,7 +177,7 @@
 #define SYSTEM_STATUS_SOUND(flags,var,lang_id,name,setting)                 \
             {flags|F_T_INT|F_T_SOUND|F_SOUNDSETTING|F_ALLOW_ARBITRARY_VALS| \
              F_RESUMESETTING, &global_status.var, lang_id, NODEFAULT,name,  \
-                {.sound_setting=(struct sound_setting[]){{setting}}} }
+                {.sound_setting=(FLASH_CONST struct sound_setting[]){{setting}}} }
 
 /* setting which stores as a filename (or another string) in the .cfgvals
     The string must be a char array (which all of our string settings are),
@@ -186,13 +190,13 @@
             {flags|F_T_UCHARPTR, &global_settings.var,-1,           \
                 CHARPTR(default),name,                              \
                 {.filename_setting=                                 \
-                    (struct filename_setting[]){                    \
+                    (FLASH_CONST struct filename_setting[]){                    \
                         {prefix,suffix,sizeof(global_settings.var)}}} }
 
 #define DIRECTORY_SETTING(flags,var,lang_id,name,default) \
     {flags|F_DIRNAME|F_T_UCHARPTR, &global_settings.var, lang_id, \
      CHARPTR(default), name, \
-     {.filename_setting=(struct filename_setting[]){ \
+     {.filename_setting=(FLASH_CONST struct filename_setting[]){ \
          {NULL, NULL, sizeof(global_settings.var)}}}}
 
 /*  Used for settings which use the set_option() setting screen.
@@ -202,15 +206,15 @@
 #define CHOICE_SETTING(flags,var,lang_id,default,name,cfg_vals,cb,count,...)   \
             {flags|F_CHOICE_SETTING|F_T_INT,  &global_settings.var, lang_id,   \
                 INT(default), name,                                  \
-                {.choice_setting = (struct choice_setting[]){                  \
-                    {NULL, count, cfg_vals, {.desc = (const unsigned char*[])    \
+                {.choice_setting = (FLASH_CONST struct choice_setting[]){                  \
+                    {NULL, count, cfg_vals, {.desc = (const unsigned char * FLASH_CONST[]) \
                         {__VA_ARGS__}}}}}}
 #else
 #define CHOICE_SETTING(flags,var,lang_id,default,name,cfg_vals,cb,count,...)   \
             {flags|F_CHOICE_SETTING|F_T_INT,  &global_settings.var, lang_id,   \
                 INT(default), name,                                  \
-                {.choice_setting = (struct choice_setting[]){                  \
-                    {cb, count, cfg_vals, {.desc = (const unsigned char*[])    \
+                {.choice_setting = (FLASH_CONST struct choice_setting[]){                  \
+                    {cb, count, cfg_vals, {.desc = (const unsigned char * FLASH_CONST[]) \
                         {__VA_ARGS__}}}}}}
 #endif
 
@@ -222,7 +226,7 @@
             {flags|F_CHOICE_SETTING|F_T_INT|F_CHOICETALKS,                     \
                 &global_settings.var, lang_id,                                 \
                 INT(default), name,                                            \
-                {.choice_setting = (struct choice_setting[]){                  \
+                {.choice_setting = (FLASH_CONST struct choice_setting[]){                  \
                     {NULL, count, cfg_vals, {.talks = (const int[]){__VA_ARGS__}}}}}}
 #else
 #define STRINGCHOICE_SETTING(flags,var,lang_id,default,name,cfg_vals,          \
@@ -230,7 +234,7 @@
             {flags|F_CHOICE_SETTING|F_T_INT|F_CHOICETALKS,                     \
                 &global_settings.var, lang_id,                                 \
                 INT(default), name,                                            \
-                {.choice_setting = (struct choice_setting[]){                  \
+                {.choice_setting = (FLASH_CONST struct choice_setting[]){                  \
                     {cb, count, cfg_vals, {.talks = (const int[]){__VA_ARGS__}}}}}}
 #endif
 
@@ -243,26 +247,26 @@
                     unit, min, max, step, formatter, get_talk_id, cb)   \
             {flags|F_INT_SETTING|F_T_INT, &global_settings.var,         \
                 lang_id, INT(default), name,                            \
-                 {.int_setting = (struct int_setting[]){                \
+                 {.int_setting = (FLASH_CONST struct int_setting[]){                \
                                  {NULL, 0, step, min, max, NULL, NULL}}}}
 #define INT_SETTING_NOWRAP(flags, var, lang_id, default, name,             \
                     unit, min, max, step, formatter, get_talk_id, cb)      \
             {flags|F_INT_SETTING|F_T_INT|F_NO_WRAP, &global_settings.var,  \
                 lang_id, INT(default), name,                               \
-                 {.int_setting = (struct int_setting[]){                   \
+                 {.int_setting = (FLASH_CONST struct int_setting[]){                   \
                                  {NULL, 0, step, min, max, NULL, NULL}}}}
 #else
 #define INT_SETTING(flags, var, lang_id, default, name,                 \
                     unit, min, max, step, formatter, get_talk_id, cb)   \
             {flags|F_INT_SETTING|F_T_INT, &global_settings.var,         \
                 lang_id, INT(default), name,                            \
-                 {.int_setting = (struct int_setting[]){                \
+                 {.int_setting = (FLASH_CONST struct int_setting[]){                \
                     {cb, unit, step, min, max, formatter, get_talk_id}}}}
 #define INT_SETTING_NOWRAP(flags, var, lang_id, default, name,             \
                     unit, min, max, step, formatter, get_talk_id, cb)      \
             {flags|F_INT_SETTING|F_T_INT|F_NO_WRAP, &global_settings.var,  \
                 lang_id, INT(default), name,                               \
-                 {.int_setting = (struct int_setting[]){                   \
+                 {.int_setting = (FLASH_CONST struct int_setting[]){                   \
                     {cb, unit, step, min, max, formatter, get_talk_id}}}}
 #endif
 #ifdef __PCTOOL__
@@ -270,7 +274,7 @@
                       unit, formatter, get_talk_id, cb, count, ...) \
             {flags|F_TABLE_SETTING|F_T_INT, &global_settings.var,   \
                 lang_id, INT(default), name,                        \
-                {.table_setting = (struct table_setting[]) {        \
+                {.table_setting = (FLASH_CONST struct table_setting[]) {        \
                     {NULL, NULL, NULL, 0, count,       \
                     cfg_vals, (const int[]){__VA_ARGS__}}}}}
 #else
@@ -278,7 +282,7 @@
                       unit, formatter, get_talk_id, cb, count, ...) \
             {flags|F_TABLE_SETTING|F_T_INT, &global_settings.var,   \
                 lang_id, INT(default), name,                        \
-                {.table_setting = (struct table_setting[]) {        \
+                {.table_setting = (FLASH_CONST struct table_setting[]) {        \
                     {cb, formatter, get_talk_id, unit, count,       \
                     cfg_vals, (const int[]){__VA_ARGS__}}}}}
 #endif /* __PCTOOL__ */
@@ -287,14 +291,14 @@
                       unit, formatter, get_talk_id, cb, count, list) \
             {flags|F_TABLE_SETTING|F_T_INT, &global_settings.var,   \
                 lang_id, INT(default), name,                        \
-                {.table_setting = (struct table_setting[]) {        \
+                {.table_setting = (FLASH_CONST struct table_setting[]) {        \
                     {NULL, NULL, NULL, 0, count, cfg_vals, list}}}}
 #else
 #define TABLE_SETTING_LIST(flags, var, lang_id, default, name, cfg_vals, \
                       unit, formatter, get_talk_id, cb, count, list) \
             {flags|F_TABLE_SETTING|F_T_INT, &global_settings.var,   \
                 lang_id, INT(default), name,                        \
-                {.table_setting = (struct table_setting[]) {        \
+                {.table_setting = (FLASH_CONST struct table_setting[]) {        \
                     {cb, formatter, get_talk_id, unit, count, cfg_vals, list}}}}
 #endif
 #ifdef __PCTOOL__
@@ -304,7 +308,7 @@
             {flags|F_CUSTOM_SETTING|F_T_CUSTOM|F_BANFROMQS,             \
                 &global_settings.var, lang_id,                          \
                 {.custom = NULL}, name,                                 \
-            {.custom_setting = (struct custom_setting[]){               \
+            {.custom_setting = (FLASH_CONST struct custom_setting[]){               \
              {NULL, NULL, NULL, NULL}}}}
 #else
 #define CUSTOM_SETTING(flags, var, lang_id, default, name,              \
@@ -313,7 +317,7 @@
             {flags|F_CUSTOM_SETTING|F_T_CUSTOM|F_BANFROMQS,             \
                 &global_settings.var, lang_id,                          \
                 {.custom = (void*)default}, name,                       \
-            {.custom_setting = (struct custom_setting[]){               \
+            {.custom_setting = (FLASH_CONST struct custom_setting[]){               \
         {load_from_cfg, write_to_cfg, is_change, set_default}}}}
 #endif
 
@@ -345,7 +349,13 @@ static const char graphic_numeric[] = "graphic,numeric";
 #define DEFAULT_WPSNAME  "cabbiev2"
 #define DEFAULT_SBSNAME  "-"
 #define DEFAULT_FMS_NAME "cabbiev2"
+#ifdef YP3_VARIANT_T28M
+/* none, as its cabbiev2 (WPSLIST): a recording skin stays loaded once the
+ * screen has opened */
+#define DEFAULT_WRS_NAME "-"
+#else
 #define DEFAULT_WRS_NAME "cabbiev2"
+#endif
 
 #if LCD_HEIGHT <= 64
   #define DEFAULT_FONT_HEIGHT 8
@@ -384,7 +394,12 @@ static const char graphic_numeric[] = "graphic,numeric";
 #define DEFAULT_FONTNAME _EXPAND(DEFAULT_FONT_HEIGHT) "-Adobe-Helvetica"
 #endif
 
-#ifdef HAVE_LCD_COLOR
+#ifdef YP3_VARIANT_T28M
+  /* the YP3's: the 16x16 ones leave a Vorbis or Opus track too little heap
+   * (WPSLIST) */
+  #define DEFAULT_ICONSET "tango_icons.12x12"
+  #define DEFAULT_VIEWERS_ICONSET "tango_icons_viewers.12x12"
+#elif defined(HAVE_LCD_COLOR)
   #if DEFAULT_FONT_HEIGHT >= 31 || defined(SHANLING_Q1)
     #define DEFAULT_ICONSET "tango_icons.32x32"
     #define DEFAULT_VIEWERS_ICONSET "tango_icons_viewers.32x32"
@@ -472,7 +487,9 @@ static const char graphic_numeric[] = "graphic,numeric";
 #endif
 
 #ifdef HAVE_BACKLIGHT
-#ifdef SIMULATOR
+#if defined(DEFAULT_BACKLIGHT_TIMEOUT)
+/* the target's config file sets it */
+#elif defined(SIMULATOR)
 #define DEFAULT_BACKLIGHT_TIMEOUT 0
 #else
 #define DEFAULT_BACKLIGHT_TIMEOUT 15
@@ -720,7 +737,11 @@ struct eq_band_setting eq_defaults[EQ_NUM_BANDS] = {
 };
 
 static const int wps_context_menu_default =
+#if defined(HAVE_MODERN_PLUGINS) && defined(HAVE_ALBUMART) && !defined(HAVE_HOTKEY)
+    HK_CTX_SET(0, HOTKEY_LYRICS) /* the playlist is in a submenu above it too */
+#else
     HK_CTX_SET(0, HOTKEY_VIEW_PLAYLIST) /* hotkey*/
+#endif
   | HK_CTX_SET(1, HOTKEY_SHOW_TRACK_INFO)
   | HK_CTX_SET(2, HOTKEY_SHOW_IN_FILES)
 #ifdef HAVE_PITCHCONTROL
@@ -728,7 +749,11 @@ static const int wps_context_menu_default =
 #else
   | HK_CTX_SET(3, HOTKEY_DELETE)
 #endif
+#if defined(HAVE_MODERN_PLUGINS) && !defined(HAVE_ALBUMART)
+  | HK_CTX_SET(4, HOTKEY_LYRICS);
+#else
   | HK_CTX_SET(4, HOTKEY_ALBUMART);
+#endif
 
 #ifdef HAVE_HOTKEY
 static const int tree_hotkey_default = HOTKEY_OFF;
@@ -1083,6 +1108,49 @@ static void volume_limit_set_default(void* setting, void* defaultval)
     *(int*)setting = sound_max(SOUND_VOLUME);
 }
 
+#ifdef HAVE_LCD_PALETTE
+/* "lcd palette: rrggbb,rrggbb,...": the most important first, as a build
+ * with fewer colours takes only those */
+static void palette_load_from_cfg(void *var, char *value)
+{
+    struct lcd_palette_setting *palette = var;
+    int color;
+    palette->count = 0;
+    while (palette->count < LCD_PALETTE_COLORS && hex_to_rgb(value, &color) == 0)
+    {
+        palette->colors[palette->count++] = FB_SCALARPACK(color);
+        value = strchr(value, ',');
+        if (!value)
+            break;
+        value++;
+    }
+}
+static char *palette_write_to_cfg(void *setting, char *buf, int buf_len)
+{
+    const struct lcd_palette_setting *palette = setting;
+    int len = 0;
+    buf[0] = '\0';
+    for (int i = 0; i < palette->count && len + 8 <= buf_len; i++)
+    {
+        const unsigned c = FB_UNPACK_SCALAR_LCD(palette->colors[i]);
+        len += snprintf(buf + len, buf_len - len, "%s%02x%02x%02x",
+                        i ? "," : "", RGB_UNPACK_RED(c), RGB_UNPACK_GREEN(c),
+                        RGB_UNPACK_BLUE(c));
+    }
+    return buf;
+}
+static bool palette_is_changed(void *setting, void *defaultval)
+{
+    (void)defaultval;
+    return ((struct lcd_palette_setting *)setting)->count != 0;
+}
+static void palette_set_default(void *setting, void *defaultval)
+{
+    (void)defaultval;
+    ((struct lcd_palette_setting *)setting)->count = 0;
+}
+#endif
+
 #if defined(HAVE_EROS_QN_CODEC)
 static void hp_lo_select_apply(int arg)
 {
@@ -1093,6 +1161,11 @@ static void hp_lo_select_apply(int arg)
 #endif
 
 #endif /* __PCTOOL__ */
+
+/* How folders and files are spoken before the user chooses */
+#ifndef DEFAULT_TALK_NAMES
+#define DEFAULT_TALK_NAMES TALK_SPEAK_OFF
+#endif
 
 const struct settings_list settings[] = {
 /* system_status settings .resume.cfg */
@@ -1307,7 +1380,7 @@ const struct settings_list settings[] = {
     /* its easier to leave this one un-macro()ed for the time being */
     { F_T_INT|F_DEF_ISFUNC|F_INT_SETTING, &global_settings.contrast,
         LANG_CONTRAST, FUNCTYPE(lcd_default_contrast), "contrast", {
-            .int_setting = (struct int_setting[]) {
+            .int_setting = (FLASH_CONST struct int_setting[]) {
                 { .option_callback = lcd_set_contrast,
                   .unit = UNIT_INT, .step = 1,
                   .min = MIN_CONTRAST_SETTING, .max = MAX_CONTRAST_SETTING,
@@ -1464,7 +1537,7 @@ const struct settings_list settings[] = {
     { F_T_INT|F_DEF_ISFUNC|F_INT_SETTING, &global_settings.battery_capacity,
         LANG_BATTERY_CAPACITY, FUNCTYPE(battery_default_capacity),
         "battery capacity" , {
-            .int_setting = (struct int_setting[]) {
+            .int_setting = (FLASH_CONST struct int_setting[]) {
                 { .option_callback = set_battery_capacity,
                   .unit = UNIT_MAH, .step = BATTERY_CAPACITY_INC,
                   .min = BATTERY_CAPACITY_MIN, .max = BATTERY_CAPACITY_MAX,
@@ -1645,6 +1718,11 @@ const struct settings_list settings[] = {
                    NULL, 2, ID2P(LANG_DESCENDING), ID2P(LANG_ASCENDING)),
 #ifdef HAVE_LCD_COLOR
 
+#ifdef HAVE_LCD_PALETTE
+    CUSTOM_SETTING(F_THEMESETTING, lcd_palette, -1, NULL, "lcd palette",
+                  palette_load_from_cfg, palette_write_to_cfg,
+                  palette_is_changed, palette_set_default),
+#endif
     {F_T_INT|F_RGB|F_THEMESETTING ,&global_settings.fg_color,-1,
         INT(DEFAULT_THEME_FOREGROUND),"foreground color",UNUSED},
     {F_T_INT|F_RGB|F_THEMESETTING ,&global_settings.bg_color,-1,
@@ -1780,13 +1858,13 @@ const struct settings_list settings[] = {
 #endif /* HAVE_RECORDING */
     /* voice */
     OFFON_SETTING(F_TEMPVAR, talk_menu, LANG_VOICE_MENU, true, "talk menu", NULL),
-    CHOICE_SETTING(0, talk_dir, LANG_VOICE_DIR, 0,
+    CHOICE_SETTING(0, talk_dir, LANG_VOICE_DIR, DEFAULT_TALK_NAMES,
                    "talk dir", off_number_spell, NULL, 3,
                    ID2P(LANG_OFF), ID2P(LANG_VOICE_NUMBER),
                    ID2P(LANG_VOICE_SPELL)),
     OFFON_SETTING(F_TEMPVAR, talk_dir_clip, LANG_VOICE_DIR_TALK, false,
                   "talk dir clip", NULL),
-    CHOICE_SETTING(0, talk_file, LANG_VOICE_FILE, 0,
+    CHOICE_SETTING(0, talk_file, LANG_VOICE_FILE, DEFAULT_TALK_NAMES,
                    "talk file", off_number_spell, NULL, 3,
                    ID2P(LANG_OFF), ID2P(LANG_VOICE_NUMBER),
                    ID2P(LANG_VOICE_SPELL)),
@@ -2258,6 +2336,10 @@ const struct settings_list settings[] = {
     OFFON_SETTING(0, bt_enabled, LANG_BLUETOOTH, false, "bluetooth", NULL),
     OFFON_SETTING(0, bt_autoconnect, LANG_BLUETOOTH_AUTOCONNECT, true,
                   "bluetooth auto-connect", NULL),
+#ifdef HAVE_BT_FILES
+    OFFON_SETTING(0, bt_auto_accept, LANG_BLUETOOTH_AUTO_ACCEPT, false,
+                  "bluetooth auto-accept", NULL),
+#endif
 #endif
     INT_SETTING(F_TIME_SETTING, pause_rewind, LANG_PAUSE_REWIND, 0,
                 "rewind duration on pause", UNIT_SEC, 0, 15, 1,
@@ -2313,6 +2395,14 @@ const struct settings_list settings[] = {
                      DEFAULT_BACKDROP, NULL, NULL),
 #endif
     TEXT_SETTING(0,kbd_file,"kbd","-",ROCKBOX_DIR "/",".kbd"),
+#ifdef HAVE_MODERN_KEYBOARD
+    CHOICE_SETTING(0, keyboard_layout, LANG_KEYBOARD_LAYOUT,
+                   KBD_LAYOUT_QWERTY,
+                   "keyboard layout", "classic,qwerty,qwertz,azerty,russian,"
+                   "ukrainian,greek,hebrew,arabic,korean,file", NULL,
+                   KBD_LAYOUT_COUNT, ID2P(LANG_KEYBOARD_CLASSIC),
+                   KBD_LAYOUT_NAMES, ID2P(LANG_KEYBOARD_FILE)),
+#endif
 #ifdef HAVE_USB_CHARGING_ENABLE
     CHOICE_SETTING(0, usb_charging, LANG_USB_CHARGING, TARGET_USB_CHARGING_DEFAULT, "usb charging",
                    "off,on,force", NULL, 3, ID2P(LANG_SET_BOOL_NO),
@@ -2497,7 +2587,7 @@ const struct settings_list settings[] = {
 #ifndef DEFAULT_SPEAKER_MODE
 #define DEFAULT_SPEAKER_MODE 0
 #endif
-#if defined(YP3_SL6801) || defined(TS28_LARK)
+#if defined(SL6801_FAMILY) || defined(TS28_LARK)
 /* The value is 0 = off, 1 = on (audio_enable_speaker, the labels): the
  * names elsewhere save "on" for off */
 #define SPEAKER_MODE_NAMES "off,on"
@@ -2672,6 +2762,11 @@ const struct settings_list settings[] = {
     ID2P(LANG_AUTO), ID2P(LANG_HEADPHONE), ID2P(LANG_LINEOUT)),
 #endif
     OFFON_SETTING(0, playback_log, LANG_LOGGING, false, "play log", NULL),
+#ifdef HAVE_PLAYBACK_DIAG
+    OFFON_SETTING(F_BANFROMQS|F_CB_ON_SELECT_ONLY|F_CB_ONLY_IF_CHANGED,
+                  playback_diag, LANG_PLAYBACK_DIAG, false,
+                  "playback diagnostics", playback_diag_enable),
+#endif
 #if defined(HAVE_GENERAL_PURPOSE_LED)
     OFFON_SETTING(0, use_led_indicators, LANG_USE_LED_INDICATORS, false, "LED indicators", NULL),
 #endif

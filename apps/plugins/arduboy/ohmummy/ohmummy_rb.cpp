@@ -1,6 +1,7 @@
 /* Rockbox game description for Oh Mummy. Tap SELECT = B (shoot, music on/off on
  * the title), hold SELECT = A (open a chest, continue). */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 static const struct ab_rule keys[] = {
     {AB_P_SELECT | AB_P_LONG, AB_B_A},
@@ -16,10 +17,12 @@ static const char *const help[] = {
     "Walk the pyramid and open every chest to find the key to the exit, "
     "while the mummies hunt you.", "",
     "Directions: walk.", "",
-    "Tap Select: shoot (B); on the title screen it toggles the music.", "",
-    "Hold Select (0.3 s): open a chest (A) while walking over it; "
-    "continue on the title screen.", "",
-    "Hold Select + Up for 1 s: pause menu (the 0.3 s hold is the A button plus Up).",
+    AB_HELP("Tap Select: shoot (B); ", "B: shoot; ")
+    "on the title screen it toggles the music.", "",
+    AB_HELP("Hold Select (0.3 s): open a chest (A) while walking over it; continue on the title "
+            "screen.",
+            "A: open a chest while walking over it; continue on the title screen."), "",
+    AB_HELP_LONG_MENU("the 0.3 s hold is the A button plus Up"),
     NULL
 };
 
@@ -37,5 +40,6 @@ static const char *const credits[] = {
 extern "C" const struct ab_game ab_game = {
     "ohmummy", "Oh Mummy", help, credits, keys,
     AB_P_SELECT | AB_P_UP, 1000, 300, 0, 0, NULL, 0,
-    "Tap=shoot  Hold=open chest|Hold Sel+Up=menu"
+    AB_KEYS_TEXT("Tap=shoot  Hold=open chest",
+                 "Back=shoot Menu=open") "|Hold Sel+Up=menu"
 };

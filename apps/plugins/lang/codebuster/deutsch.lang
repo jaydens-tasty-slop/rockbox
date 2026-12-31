@@ -1,0 +1,247 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# German. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CODEBUSTER_INTRO
+  desc: in place of the tried guesses, before the first one
+  user: core
+  <source>
+    *: "Find the hidden colours and their order. A colour may be there more than once."
+  </source>
+  <dest>
+    *: "Finde die versteckten Farben und ihre Reihenfolge. Eine Farbe kann mehrmals vorkommen."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Neues Spiel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_TRY
+  desc: button: compare this guess with the code. Short.
+  user: core
+  <source>
+    *: "Try"
+  </source>
+  <dest>
+    *: "Prüfen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_WELL_DONE
+  desc: above the button "New game": the code was found
+  user: core
+  <source>
+    *: "Well done!"
+  </source>
+  <dest>
+    *: "Gut gemacht!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_THIS_WAS_IT
+  desc: above the button "New game", below the code: no guess was right
+  user: core
+  <source>
+    *: "This was the code"
+  </source>
+  <dest>
+    *: "Das war der Code"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_RIGHT_PLACE
+  desc: beside a full dot, what it means. One line.
+  user: core
+  <source>
+    *: "right colour and place"
+  </source>
+  <dest>
+    *: "Farbe und Platz richtig"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_ELSEWHERE
+  desc: beside a ring, what it means. One line.
+  user: core
+  <source>
+    *: "right colour elsewhere"
+  </source>
+  <dest>
+    *: "Farbe an anderem Platz"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_SOLVED
+  desc: header after a game. Short.
+  user: core
+  <source>
+    *: "Solved"
+  </source>
+  <dest>
+    *: "Gelöst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_NOT_SOLVED
+  desc: header after a game. Short.
+  user: core
+  <source>
+    *: "Not solved"
+  </source>
+  <dest>
+    *: "Nicht gelöst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_GUESS
+  desc: header: which guess, {1}, of how many, {2}. Short.
+  user: core
+  <source>
+    *: "Guess {1} of {2}"
+  </source>
+  <dest>
+    *: "Versuch {1} von {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_COLOURS
+  desc: entry of the settings, and title of the choice of a number
+  user: core
+  <source>
+    *: "Number of colours"
+  </source>
+  <dest>
+    *: "Anzahl der Farben"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_PEGS
+  desc: the same: how many colours the code has in a row
+  user: core
+  <source>
+    *: "Number of pegs"
+  </source>
+  <dest>
+    *: "Anzahl der Stifte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_GUESSES
+  desc: the same: how many guesses one has
+  user: core
+  <source>
+    *: "Number of guesses"
+  </source>
+  <dest>
+    *: "Anzahl der Versuche"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_NUMBERS
+  desc: entry of the settings, and title of the choice of "No" or "Yes": a number on each peg
+  user: core
+  <source>
+    *: "Display numbers"
+  </source>
+  <dest>
+    *: "Zahlen anzeigen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_FRAMES
+  desc: the same: a ring around each peg
+  user: core
+  <source>
+    *: "Display frames"
+  </source>
+  <dest>
+    *: "Rahmen anzeigen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. "Try" is the button.
+  user: core
+  <source>
+    *: "Find the hidden colours and their order.|Tap a peg, then its colour. When all have one, tap Try.|A full dot is a peg of the right colour in the right place. A ring is a right colour that belongs elsewhere. A colour may be there more than once.|New numbers of colours, pegs and guesses count from the next game.|When you leave, the game waits for you."
+  </source>
+  <dest>
+    *: "Finde die versteckten Farben und ihre Reihenfolge.|Tippe auf einen Stift, dann auf seine Farbe. Wenn alle eine haben, tippe auf Prüfen.|Ein voller Punkt ist ein Stift der richtigen Farbe am richtigen Platz. Ein Ring ist eine richtige Farbe, die an einen anderen Platz gehört. Eine Farbe kann mehrmals vorkommen.|Eine neue Anzahl von Farben, Stiften und Versuchen gilt ab dem nächsten Spiel.|Wenn du gehst, wartet das Spiel auf dich."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Codebuster|By Clément Pit--Claudel.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Codebuster|Von Clément Pit--Claudel.|Freie Software: GNU GPL, Version 2 oder neuer."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -27,12 +27,23 @@
 /* the TS17's ring can't chord: these games take a tap of on/off instead */
 #define EXIT_HINT_UP_CENTER \
     "To leave: tap the on/off button for the menu, then choose Quit."
+#elif defined(HAVE_GAME_KEYS)
+#define EXIT_HINT_UP_CENTER EXIT_HINT_CENTER
 #else
 #define EXIT_HINT_UP_CENTER \
     "To leave: hold Up + Center for the menu, then choose Quit."
 #endif
+#define EXIT_HINT_DOWN_CENTER \
+    "To leave: hold Down + Center for the menu, then choose Quit."
 #define EXIT_HINT_CENTER \
     "To leave: hold Center for the menu, then choose Quit."
+
+/* The end of a text for text_screen() about files a game can't run without */
+#ifdef HAVE_TOUCHSCREEN
+#define MISSING_FILES_END "\n\nTap the screen to go back."
+#else
+#define MISSING_FILES_END "\n\nPress a key to go back."
+#endif
 
 /*
  * A plain screen of word-wrapped text ('\n' starts a new line) that waits

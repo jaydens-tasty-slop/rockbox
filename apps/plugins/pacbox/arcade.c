@@ -352,6 +352,17 @@ void decodeROMs(void)
 #if defined(HAVE_LCD_MODES) && (HAVE_LCD_MODES & LCD_MODE_PAL256)
     rb->lcd_pal256_update_pal(palette);
 #endif
+#ifdef HAVE_LCD_PALETTE
+    /* Of the game's 13 colours those that the pad leaves room for; the
+     * others take the nearest */
+    static const fb_data colors[] = {
+        LCD_RGBPACK(0, 0, 0), LCD_RGBPACK(0x21, 0x21, 0xde),    /* the maze */
+        LCD_RGBPACK(0xde, 0xde, 0xde), LCD_RGBPACK(0xff, 0xff, 0),
+        LCD_RGBPACK(0xff, 0, 0), LCD_RGBPACK(0xff, 0xb8, 0xde),
+        LCD_RGBPACK(0, 0xff, 0xde),
+    };
+    rb->lcd_set_palette(colors, ARRAYLEN(colors));
+#endif
 }
 
 static void getDeviceInfo( enum InputDevice device, unsigned char * mask, unsigned char ** port )

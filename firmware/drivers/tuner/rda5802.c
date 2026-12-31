@@ -38,7 +38,11 @@
 #include "rds.h"
 #endif
 
+#ifdef RDA5802_SEEK_THRESHOLD            /* board wiring: targets override */
+#define SEEK_THRESHOLD RDA5802_SEEK_THRESHOLD
+#else
 #define SEEK_THRESHOLD 0x16
+#endif
 
 #define I2C_ADR 0x20
 
@@ -205,6 +209,10 @@ static void rda5802_write_set(int reg, uint16_t mask)
 static void rda5802_rds_powerup(bool on);
 #endif
 
+#ifdef RDA5802_SUPPLY_SWITCHED
+static void rda5802_setup(void);
+#endif
+
 static void rda5802_sleep(int snooze)
 {
     if (snooze) {
@@ -214,8 +222,14 @@ static void rda5802_sleep(int snooze)
         rda5802_write_clear(POWERCFG, POWERCFG_ENABLE);
     }
     else {
+#ifdef RDA5802_SUPPLY_SWITCHED
+        rda5802_write_set(POWERCFG, POWERCFG_ENABLE);
+        if (!tuner_power(true))
+            rda5802_setup();    /* its registers went with the supply */
+#else
         tuner_power(true);
         rda5802_write_set(POWERCFG, POWERCFG_ENABLE);
+#endif
     }
     rda5802_write_cache();
     if(snooze)
@@ -313,8 +327,24 @@ bool rda5802_detect(void)
     return ((cache[CHIPID] & 0xFF00) == 0x5800);
  }
 
+static void rda5802_setup(void)
+{
+    /* soft-reset */
+    rda5802_write_set(POWERCFG, POWERCFG_SOFT_RESET);
+    rda5802_write(1);
+    rda5802_write_clear(POWERCFG, POWERCFG_SOFT_RESET);
+    sleep(HZ * 10 / 1000);
+
+    /* write initialisation values */
+    rda5802_write(8);
+    sleep(HZ * 70 / 1000);
+}
+
 void rda5802_init(void)
 {
+#ifdef RDA5802_SUPPLY_SWITCHED
+    tuner_power(true);
+#endif
     if (rda5802_detect()) {
         tuner_present = true;
 #ifdef RDA5802_RDS
@@ -322,15 +352,7 @@ void rda5802_init(void)
         rda5802_rds_init();
 #endif
 
-        /* soft-reset */
-        rda5802_write_set(POWERCFG, POWERCFG_SOFT_RESET);
-        rda5802_write(1);
-        rda5802_write_clear(POWERCFG, POWERCFG_SOFT_RESET);
-        sleep(HZ * 10 / 1000);
-
-        /* write initialisation values */
-        rda5802_write(8);
-        sleep(HZ * 70 / 1000);
+        rda5802_setup();
     }
 }
 

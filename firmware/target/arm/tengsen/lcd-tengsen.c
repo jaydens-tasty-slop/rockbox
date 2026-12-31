@@ -13,6 +13,9 @@
 #include "gpio-lark.h"
 #include "devlog.h"
 #include "lcd-tengsen.h"
+#ifdef HAVE_LCD_VSCROLL
+#include "lcd-vscroll.h"
+#endif
 
 #define TE_TIMEOUT_US   30000       /* over the slower panel's frame (the TS28's) and a blank */
 #define TE_WAIT         (HZ * 4 / 100)  /* the same in ticks: 30 ms at the least */
@@ -45,6 +48,32 @@ static struct {
     uint32_t src;           /* its pixels (a DMA address), LCD_WIDTH apart */
 } te_frame;
 static struct semaphore te_started;
+#ifdef HAVE_LCD_VSCROLL
+/* The panel's vertical scroll (lcd_vscroll()): screen rows [top, top + rows)
+ * show its memory turned by off rows, so it keeps screen row y at
+ * top + (y - top + off) % rows. A new first row goes out at a TE edge, in the
+ * blank before the refresh that shows it, and right behind it the rows it
+ * brings in, before the scan is there: they wait for the edge as a copy
+ * (send_buf), one run of the panel's memory after the other. A window of half
+ * the screen and more sends all of it, unturned again.
+ *
+ * The panel's last row never scrolls: the TE comes as the last row of its
+ * memory has been shown, so if that one scrolls the edge isn't the blank's any
+ * more (the TS28's: at line 273 with 50 rows scrolled, 323 without). It goes
+ * out with each step instead. */
+static struct {
+    struct lcd_vscroll at;
+    int band_top, band_rows;    /* a step's incoming rows, not sent yet (0: none) */
+    bool whole;                 /* a step was lost: send all */
+    struct vs_run { int at, rows; } run[3]; /* the copy's, in the panel's memory:
+                                 * a band that wraps there, the last row */
+    int runs;                   /* those after the first, not sent yet */
+    /* What goes out at the edge */
+    uint8_t area[6], first[2];
+    bool send_area;
+    volatile bool send_first;
+} vs;
+#endif
 
 /* Standard (MIPI DCS) commands */
 #define DCS_SLPIN   0x10
@@ -54,6 +83,11 @@ static struct semaphore te_started;
 #define DCS_CASET   0x2a
 #define DCS_RASET   0x2b
 #define DCS_RAMWR   0x2c
+#ifdef HAVE_LCD_INVERT
+#define DCS_INVOFF  0x20
+#define DCS_INVON   0x21
+static bool lcd_inverted;
+#endif
 
 /* SLEEP_SETTLE: CAN_SLEEP, a thread, yields; otherwise it busy-waits */
 static void settle(bool can_sleep)
@@ -156,6 +190,7 @@ void lcd_init_device(void)
 extern struct frame_buffer_t lcd_framebuffer_default;
 
 static uint32_t dma_saved_ctl;     /* LARK_LCD_CPU_CTL before the frame */
+static bool dma_open;              /* started, not closed yet */
 
 /* The window's pixels, after panel_window(), by DMA: HEIGHT lines of WIDTH
  * pixels from SRC on (a DMA address), LCD_WIDTH apart. SRC must be word
@@ -166,6 +201,7 @@ static void dma_start(uint32_t src, int width, int height)
     const int line_bytes = width * sizeof(fb_data);
 
     dma_saved_ctl = LARK_LCD_CPU_CTL;
+    dma_open = true;
     LARK_LCD_PENDING = LARK_LCD_PENDING;
     LARK_LCD_CPU_CTL = (LARK_LCD_CPU_CTL & ~LARK_LCD_CPU_SRC_MASK) |
                        LARK_LCD_CPU_SRC_DMA;
@@ -194,6 +230,7 @@ static void dma_close(uint32_t pend)
     /* All of it: with the DMA source's bit 30 left set, the next window's
      * commands reached the panel as pixels (lark.h) */
     LARK_LCD_CPU_CTL = dma_saved_ctl;
+    dma_open = false;
 }
 
 /* The frame's end. CAN_YIELD: a thread, which lets the others run meanwhile
@@ -251,6 +288,31 @@ static void start_window(int x, int y, int width, int height)
     start_window_from(x, y, width, height, lark_dma_address(window_first(x, y)));
 }
 
+#ifdef HAVE_LCD_VSCROLL
+/* The scroll's new place, if one waits, ahead of the pixels that belong to it */
+static void vs_edge(void)
+{
+    if (!vs.send_first)
+        return;
+    if (vs.send_area)
+        panel_command(DCS_VSCROLL_AREA, vs.area, sizeof vs.area);
+    panel_command(DCS_VSCROLL_START, vs.first, sizeof vs.first);
+    vs.send_area = vs.send_first = false;
+}
+#endif
+
+/* The window that waited for the TE */
+static FORCE_INLINE void start_te_window(void)
+{
+#ifdef HAVE_LCD_VSCROLL
+    if (!te_frame.height)       /* only the edge was waited for */
+        return;
+    vs_edge();
+#endif
+    start_window_from(te_frame.x, te_frame.y, te_frame.width, te_frame.height,
+                      te_frame.src);
+}
+
 /* The start of the panel's vertical blank: TE going high (measured with a
  * timing probe, in git at 62880761: the TS17's is high ~3.6 ms of a
  * ~16.6 ms frame, the TS28's a 65 us pulse every 20.4 ms). A frame written
@@ -267,8 +329,7 @@ static void te_edge(void)
     if (te_frame.armed) {
         te_frame.armed = false;
         lark_gpio_irq(LARK_PAD_LCD, PIN_TE, NULL);
-        start_window_from(te_frame.x, te_frame.y, te_frame.width, te_frame.height,
-                          te_frame.src);
+        start_te_window();
         semaphore_release(&te_started);
     }
 }
@@ -276,6 +337,10 @@ static void te_edge(void)
 /* The window starts at TE's next rising edge (the interrupt starts it) */
 static void arm_window_at_te(int x, int y, int width, int height, uint32_t src)
 {
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+    if (height)
+        lcd_dev_place_sent();
+#endif
     te_frame.x = x;
     te_frame.y = y;
     te_frame.width = width;
@@ -311,8 +376,7 @@ static void wait_window_started(void)
         warned++;
     }
 #endif
-    start_window_from(te_frame.x, te_frame.y, te_frame.width, te_frame.height,
-                      te_frame.src);
+    start_te_window();
 }
 
 #ifndef TENGSEN_SEND_BUFFER
@@ -369,9 +433,23 @@ static void send_settle(bool can_yield)
     } else if (te_frame.armed) {
         te_frame.armed = false;
         lark_gpio_irq(LARK_PAD_LCD, PIN_TE, NULL);
+#ifdef HAVE_LCD_VSCROLL
+        vs.runs = 0;
+        vs.whole = true;
+        vs.at.area_new = vs.at.area_new || vs.send_area;
+#endif
         return;
     }
     dma_finish(send.width, send.height, can_yield);
+#ifdef HAVE_LCD_VSCROLL
+    for (int i = 1, from = vs.run[0].rows; i < vs.runs; i++) {
+        start_window_from(0, vs.run[i].at, LCD_WIDTH, vs.run[i].rows,
+                          lark_dma_address(send_buf + from * LCD_WIDTH));
+        dma_finish(LCD_WIDTH, vs.run[i].rows, can_yield);
+        from += vs.run[i].rows;
+    }
+    vs.runs = 0;
+#endif
 }
 
 /* The copy goes through the uncached view: 5.2 ms a whole screen, where
@@ -399,12 +477,114 @@ static void send_window(int x, int y, int width, int height)
 static inline void send_settle(bool can_yield) { (void)can_yield; }
 #endif /* TENGSEN_SEND_BUFFER */
 
+#ifdef HAVE_LCD_VSCROLL
+/* The scroll as it is now goes out at the next edge that starts a window */
+static void vs_turn(void)
+{
+    if (vs.at.area_new) {
+        lcd_vscroll_area(&vs.at, vs.area, 0, LCD_HEIGHT);
+        vs.send_area = true;
+        vs.at.area_new = false;
+    }
+    lcd_vscroll_start(&vs.at, vs.first, 0);
+    vs.send_first = true;
+}
+
+/* Unturned: the whole screen goes out with it */
+static void vs_reset(void)
+{
+    vs.at.off = vs.band_rows = 0;
+    vs.whole = false;
+    vs_turn();
+}
+
+/* The next TE edge, from a thread */
+static void wait_edge(void)
+{
+    arm_window_at_te(0, 0, 0, 0, 0);
+    wait_window_started();
+}
+
+/* The copy of screen rows [y, y + height) behind the FROM rows already in it */
+static int vs_copy(int from, int y, int height)
+{
+    memcpy((fb_data *)lark_dma_address(send_buf) + from * LCD_WIDTH, window_first(0, y),
+           height * LCD_WIDTH * sizeof(fb_data));
+    for (int rows; height > 0; y += rows, height -= rows, from += rows) {
+        rows = height;
+        vs.run[vs.runs].at = lcd_vscroll_place(&vs.at, y, &rows);
+        vs.run[vs.runs++].rows = rows;
+    }
+    return from;
+}
+
+/* A step: its first row and the rows it brings in, at the next TE edge */
+static void vs_send_band(void)
+{
+    const int end = vs.at.top + vs.at.rows;
+    int y = vs.band_top, bottom = y + vs.band_rows;
+    vs.band_rows = 0;
+    vs.runs = 0;
+    if (bottom > end)
+        y -= bottom - end;      /* the last row's place takes one that moved up */
+    const int rows = vs_copy(0, y, MIN(bottom, end) - y);
+    if (end == LCD_HEIGHT - 1)
+        vs_copy(rows, end, 1);
+    vs_turn();
+    arm_window_at_te(0, vs.run[0].at, LCD_WIDTH, vs.run[0].rows, lark_dma_address(send_buf));
+    send.pending = true;
+    send.width = LCD_WIDTH;
+    send.height = vs.run[0].rows;
+}
+#endif
+
 static void push_window(int x, int y, int width, int height, bool can_yield)
 {
     send_settle(can_yield);
+    /* a panic in another thread while a window went out here (dma_finish()'s
+     * yield), or an animation's frame */
+    if (!can_yield && dma_open)
+        dma_finish(width, height, false);
+#ifdef HAVE_LCD_VSCROLL
+    if (vs.at.rows) {
+        const bool band = vs.band_rows && can_yield && !vs.at.area_new && !vs.whole &&
+            x == 0 && width == LCD_WIDTH && y == vs.band_top && height == vs.band_rows;
+        if (band) {
+            vs_send_band();
+            send_settle(true);  /* all its runs: a list held still sends no more */
+            return;
+        }
+        if (vs.at.area_new || vs.whole || vs.band_rows ||
+            (vs.at.off && height >= LCD_HEIGHT / 2 && width >= LCD_WIDTH / 2)) {
+            vs_reset();
+            if (!can_yield)
+                vs_edge();
+            x = y = 0;
+            width = LCD_WIDTH;
+            height = LCD_HEIGHT;
+        } else if (vs.at.off) {
+            commit_window(x, y, width, height);
+            while (height > 0) {
+                int rows = height;
+                const int at = lcd_vscroll_place(&vs.at, y, &rows);
+                start_window_from(x, at, width, rows, lark_dma_address(window_first(x, y)));
+                dma_finish(width, rows, can_yield);
+                y += rows;
+                height -= rows;
+            }
+            return;
+        }
+    }
+#endif
 #ifdef TENGSEN_SEND_BUFFER
     if (height >= LCD_HEIGHT / 2 && can_yield) {
         send_window(x, y, width, height);
+        /* As dma_finish()'s yield: a draw slower than the send finds it
+         * done and never waits, and a thread that redraws on every event
+         * starved the others (a finger held on the video player's menu:
+         * its repeats came faster than the redraw, the touch thread never
+         * saw the lift, the watchdog's heartbeat stopped) */
+        yield();
         return;
     }
 #endif
@@ -437,6 +617,10 @@ static void panel_wake(bool can_sleep)
 {
     panel_command(DCS_SLPOUT, NULL, 0);
     settle(can_sleep);
+#ifdef HAVE_LCD_INVERT
+    /* a setting made while the panel slept */
+    panel_command(lcd_inverted ? DCS_INVON : DCS_INVOFF, NULL, 0);
+#endif
 #ifdef TENGSEN_SLOW_DISPLAY_ON
     panel_command(DCS_DISPON, NULL, 0);
     settle(can_sleep);
@@ -561,6 +745,9 @@ static void anim_te(void)
         }
         dma_close(pend);
     }
+#ifdef HAVE_LCD_VSCROLL
+    vs_edge();
+#endif
     start_window_from(0, 0, LCD_WIDTH, LCD_HEIGHT, anim.src);
     anim.src = 0;
     anim.sending = true;
@@ -625,6 +812,10 @@ void lcd_frame_show(const fb_data *frame, unsigned long not_before)
 {
     commit_dcache_range(frame, LCD_WIDTH * LCD_HEIGHT * sizeof(fb_data));
     wait_started();
+#ifdef HAVE_LCD_VSCROLL
+    if (vs.at.off || vs.at.area_new || vs.band_rows || vs.whole)
+        vs_reset();     /* with the run's first frame */
+#endif
     int old = disable_irq_save();
     anim.not_before = not_before;
     anim.src = lark_dma_address(frame);
@@ -691,6 +882,48 @@ void lcd_update_rect(int x, int y, int width, int height)
         mutex_unlock(&lcd_mtx);
 }
 
+#ifdef HAVE_LCD_VSCROLL
+void lcd_vscroll(int top, int height, int dy)
+{
+    if (!lcd_vscroll_fits(top, height, dy))
+        return;
+    if (dy == 0) {              /* a frame like the last: only its time */
+        mutex_lock(&lcd_mtx);
+        send_settle(true);
+        if (lcd_on)
+            wait_edge();
+        mutex_unlock(&lcd_mtx);
+        return;
+    }
+    lcd_vscroll_framebuffer(top, height, dy);
+    mutex_lock(&lcd_mtx);
+    if (vs.band_rows)
+        vs.whole = true;        /* the step before never went out (lcd_held()) */
+    const int rows = MIN(height, LCD_HEIGHT - 1 - top);
+    if (top != vs.at.top || rows != vs.at.rows) {
+        send_settle(true);      /* its rows are placed by the old area */
+        vs.whole = vs.whole || vs.at.off;
+    }
+    lcd_vscroll_step(&vs.at, top, rows, dy);
+    vs.band_top = dy > 0 ? top + height - dy : top;
+    vs.band_rows = dy > 0 ? dy : -dy;
+    mutex_unlock(&lcd_mtx);
+}
+#endif
+
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+void lcd_vscroll_set_way(int way)
+{
+    mutex_lock(&lcd_mtx);
+    send_settle(true);
+    lcd_vscroll_way = way;
+    for (const uint8_t *p = way == 2 ? lcd_panel_fast : lcd_panel_normal; *p;
+         p += 2 + p[1])
+        panel_command(p[0], p + 2, p[1]);
+    mutex_unlock(&lcd_mtx);
+}
+#endif
+
 void lcd_update(void)
 {
     lcd_update_rect(0, 0, LCD_WIDTH, LCD_HEIGHT);
@@ -720,6 +953,24 @@ void lcd_enable(bool on)
     if (on)
         send_event(LCD_EVENT_ACTIVATION, NULL);
 }
+
+#ifdef HAVE_LCD_INVERT
+/* Settings' Invert: the panel's own inversion (MIPI DCS), sent between
+ * frames; a sleeping panel gets it at its wake (panel_wake()) */
+void lcd_set_invert_display(bool yesno)
+{
+    bool lock = irq_enabled() && get_interrupt_number() == 0;
+    if (lock)
+        mutex_lock(&lcd_mtx);
+    lcd_inverted = yesno;
+    if (lcd_on) {
+        send_settle(lock);
+        panel_command(yesno ? DCS_INVON : DCS_INVOFF, NULL, 0);
+    }
+    if (lock)
+        mutex_unlock(&lcd_mtx);
+}
+#endif
 
 /* For the backlight: right after display-on the panel is still white for a
  * frame or two (its pixels not yet driven), which a lit backlight shows */

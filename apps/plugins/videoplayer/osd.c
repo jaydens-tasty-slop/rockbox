@@ -22,6 +22,7 @@
 #include "plugin.h"
 #include "video.h"
 #include "osd.h"
+#include "osd_font.h"
 
 /* ---- palette, RGB565 ---- */
 #define RGB(r, g, b)    ((((r) >> 3) << 11) | (((g) >> 2) << 5) | ((b) >> 3))
@@ -41,13 +42,15 @@
 #define BLUE            RGB( 74, 180, 255)
 /* Under a panel: a quarter of the picture over this */
 #define GLASS           RGB( 16,  20,  40)
+#define INK_GLASS       (((INK >> 2) & 0x39e7) + GLASS)     /* INK under it */
 
 #define TOP_H           12      /* top bar rows, then two dithered ones */
 #define BOT_H           26      /* bottom panel rows, two dithered above */
 #ifdef HAVE_TOUCHSCREEN
 #define BTN             (LCD_DPI * 48 / 160)    /* a finger's target */
 #define BTN_GAP         (LCD_DPI * 4 / 160)
-#define TIMELINE_PAD    (LCD_DPI * 10 / 160)    /* the timeline's reach above its panel */
+/* the timeline's reach above its panel */
+#define TIMELINE_PAD    (LCD_DPI * 10 / 160)
 #define TOP_BAR         BTN
 #else
 #define TOP_BAR         TOP_H
@@ -60,118 +63,6 @@
 #define POP_TICKS       (HZ / 2)
 #define HINT_TICKS      (HZ * 3 / 4)
 #define TOAST_TICKS     (HZ * 3)
-
-/* generated: rows top to bottom, bit 0 the left pixel; rows 7 and 8 are
- * below the baseline */
-static const uint8_t font_width[95] = {
-    3, 1, 3, 5, 5, 5, 5, 1, 2, 2, 5, 5, 2, 4, 1, 5, 5, 5, 5,
-    5, 5, 5, 5, 5, 5, 5, 1, 2, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5,
-    5, 5, 5, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
-    5, 5, 2, 5, 2, 5, 5, 2, 5, 5, 4, 5, 5, 4, 5, 5, 1, 3, 4,
-    2, 5, 5, 5, 5, 5, 4, 5, 4, 5, 5, 5, 5, 5, 5, 3, 1, 3, 5,
-};
-static const uint8_t font_rows[95][9] = {
-    { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /*   */
-    { 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x00, 0x00 }, /* ! */
-    { 0x05, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* " */
-    { 0x00, 0x0a, 0x1f, 0x0a, 0x1f, 0x0a, 0x00, 0x00, 0x00 }, /* # */
-    { 0x04, 0x1e, 0x05, 0x0e, 0x14, 0x0f, 0x04, 0x00, 0x00 }, /* $ */
-    { 0x13, 0x13, 0x08, 0x04, 0x02, 0x19, 0x19, 0x00, 0x00 }, /* % */
-    { 0x06, 0x09, 0x05, 0x02, 0x15, 0x09, 0x16, 0x00, 0x00 }, /* & */
-    { 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* quote */
-    { 0x02, 0x01, 0x01, 0x01, 0x01, 0x01, 0x02, 0x00, 0x00 }, /* ( */
-    { 0x01, 0x02, 0x02, 0x02, 0x02, 0x02, 0x01, 0x00, 0x00 }, /* ) */
-    { 0x00, 0x04, 0x15, 0x0e, 0x15, 0x04, 0x00, 0x00, 0x00 }, /* * */
-    { 0x00, 0x04, 0x04, 0x1f, 0x04, 0x04, 0x00, 0x00, 0x00 }, /* + */
-    { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x02, 0x01 }, /* , */
-    { 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* - */
-    { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00 }, /* . */
-    { 0x10, 0x08, 0x08, 0x04, 0x02, 0x02, 0x01, 0x00, 0x00 }, /* / */
-    { 0x0e, 0x11, 0x19, 0x15, 0x13, 0x11, 0x0e, 0x00, 0x00 }, /* 0 */
-    { 0x04, 0x06, 0x04, 0x04, 0x04, 0x04, 0x0e, 0x00, 0x00 }, /* 1 */
-    { 0x0f, 0x10, 0x10, 0x0e, 0x01, 0x01, 0x1f, 0x00, 0x00 }, /* 2 */
-    { 0x0f, 0x10, 0x10, 0x0e, 0x10, 0x10, 0x0f, 0x00, 0x00 }, /* 3 */
-    { 0x09, 0x09, 0x09, 0x1f, 0x08, 0x08, 0x08, 0x00, 0x00 }, /* 4 */
-    { 0x1f, 0x01, 0x0f, 0x10, 0x10, 0x10, 0x0f, 0x00, 0x00 }, /* 5 */
-    { 0x0e, 0x01, 0x01, 0x0f, 0x11, 0x11, 0x0e, 0x00, 0x00 }, /* 6 */
-    { 0x1f, 0x10, 0x08, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00 }, /* 7 */
-    { 0x0e, 0x11, 0x11, 0x0e, 0x11, 0x11, 0x0e, 0x00, 0x00 }, /* 8 */
-    { 0x0e, 0x11, 0x11, 0x1e, 0x10, 0x10, 0x0e, 0x00, 0x00 }, /* 9 */
-    { 0x00, 0x00, 0x01, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00 }, /* : */
-    { 0x00, 0x00, 0x02, 0x00, 0x00, 0x02, 0x02, 0x01, 0x00 }, /* ; */
-    { 0x08, 0x04, 0x02, 0x01, 0x02, 0x04, 0x08, 0x00, 0x00 }, /* < */
-    { 0x00, 0x00, 0x0f, 0x00, 0x0f, 0x00, 0x00, 0x00, 0x00 }, /* = */
-    { 0x01, 0x02, 0x04, 0x08, 0x04, 0x02, 0x01, 0x00, 0x00 }, /* > */
-    { 0x0e, 0x11, 0x10, 0x0c, 0x04, 0x00, 0x04, 0x00, 0x00 }, /* ? */
-    { 0x0e, 0x11, 0x1d, 0x15, 0x1d, 0x01, 0x1e, 0x00, 0x00 }, /* @ */
-    { 0x0e, 0x11, 0x11, 0x1f, 0x11, 0x11, 0x11, 0x00, 0x00 }, /* A */
-    { 0x0f, 0x11, 0x11, 0x0f, 0x11, 0x11, 0x0f, 0x00, 0x00 }, /* B */
-    { 0x0e, 0x11, 0x01, 0x01, 0x01, 0x11, 0x0e, 0x00, 0x00 }, /* C */
-    { 0x0f, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0f, 0x00, 0x00 }, /* D */
-    { 0x1f, 0x01, 0x01, 0x0f, 0x01, 0x01, 0x1f, 0x00, 0x00 }, /* E */
-    { 0x1f, 0x01, 0x01, 0x0f, 0x01, 0x01, 0x01, 0x00, 0x00 }, /* F */
-    { 0x0e, 0x11, 0x01, 0x1d, 0x11, 0x11, 0x1e, 0x00, 0x00 }, /* G */
-    { 0x11, 0x11, 0x11, 0x1f, 0x11, 0x11, 0x11, 0x00, 0x00 }, /* H */
-    { 0x07, 0x02, 0x02, 0x02, 0x02, 0x02, 0x07, 0x00, 0x00 }, /* I */
-    { 0x1c, 0x08, 0x08, 0x08, 0x08, 0x09, 0x06, 0x00, 0x00 }, /* J */
-    { 0x11, 0x09, 0x05, 0x03, 0x05, 0x09, 0x11, 0x00, 0x00 }, /* K */
-    { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x1f, 0x00, 0x00 }, /* L */
-    { 0x11, 0x1b, 0x15, 0x15, 0x11, 0x11, 0x11, 0x00, 0x00 }, /* M */
-    { 0x11, 0x13, 0x15, 0x19, 0x11, 0x11, 0x11, 0x00, 0x00 }, /* N */
-    { 0x0e, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0e, 0x00, 0x00 }, /* O */
-    { 0x0f, 0x11, 0x11, 0x0f, 0x01, 0x01, 0x01, 0x00, 0x00 }, /* P */
-    { 0x0e, 0x11, 0x11, 0x11, 0x15, 0x09, 0x16, 0x00, 0x00 }, /* Q */
-    { 0x0f, 0x11, 0x11, 0x0f, 0x05, 0x09, 0x11, 0x00, 0x00 }, /* R */
-    { 0x1e, 0x01, 0x01, 0x0e, 0x10, 0x10, 0x0f, 0x00, 0x00 }, /* S */
-    { 0x1f, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00 }, /* T */
-    { 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0e, 0x00, 0x00 }, /* U */
-    { 0x11, 0x11, 0x11, 0x11, 0x11, 0x0a, 0x04, 0x00, 0x00 }, /* V */
-    { 0x11, 0x11, 0x11, 0x15, 0x15, 0x1b, 0x11, 0x00, 0x00 }, /* W */
-    { 0x11, 0x11, 0x0a, 0x04, 0x0a, 0x11, 0x11, 0x00, 0x00 }, /* X */
-    { 0x11, 0x11, 0x0a, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00 }, /* Y */
-    { 0x1f, 0x10, 0x08, 0x04, 0x02, 0x01, 0x1f, 0x00, 0x00 }, /* Z */
-    { 0x03, 0x01, 0x01, 0x01, 0x01, 0x01, 0x03, 0x00, 0x00 }, /* [ */
-    { 0x01, 0x02, 0x02, 0x04, 0x08, 0x08, 0x10, 0x00, 0x00 }, /* backslash */
-    { 0x03, 0x02, 0x02, 0x02, 0x02, 0x02, 0x03, 0x00, 0x00 }, /* ] */
-    { 0x04, 0x0a, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* ^ */
-    { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1f, 0x00 }, /* _ */
-    { 0x01, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* ` */
-    { 0x00, 0x00, 0x0e, 0x10, 0x1e, 0x11, 0x1e, 0x00, 0x00 }, /* a */
-    { 0x01, 0x01, 0x0f, 0x11, 0x11, 0x11, 0x0f, 0x00, 0x00 }, /* b */
-    { 0x00, 0x00, 0x0e, 0x01, 0x01, 0x01, 0x0e, 0x00, 0x00 }, /* c */
-    { 0x10, 0x10, 0x1e, 0x11, 0x11, 0x11, 0x1e, 0x00, 0x00 }, /* d */
-    { 0x00, 0x00, 0x0e, 0x11, 0x1f, 0x01, 0x0e, 0x00, 0x00 }, /* e */
-    { 0x0c, 0x02, 0x0f, 0x02, 0x02, 0x02, 0x02, 0x00, 0x00 }, /* f */
-    { 0x00, 0x00, 0x1e, 0x11, 0x11, 0x11, 0x1e, 0x10, 0x0e }, /* g */
-    { 0x01, 0x01, 0x0f, 0x11, 0x11, 0x11, 0x11, 0x00, 0x00 }, /* h */
-    { 0x01, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00 }, /* i */
-    { 0x04, 0x00, 0x04, 0x04, 0x04, 0x04, 0x04, 0x05, 0x02 }, /* j */
-    { 0x01, 0x01, 0x09, 0x05, 0x03, 0x05, 0x09, 0x00, 0x00 }, /* k */
-    { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x02, 0x00, 0x00 }, /* l */
-    { 0x00, 0x00, 0x0f, 0x15, 0x15, 0x15, 0x15, 0x00, 0x00 }, /* m */
-    { 0x00, 0x00, 0x0f, 0x11, 0x11, 0x11, 0x11, 0x00, 0x00 }, /* n */
-    { 0x00, 0x00, 0x0e, 0x11, 0x11, 0x11, 0x0e, 0x00, 0x00 }, /* o */
-    { 0x00, 0x00, 0x0f, 0x11, 0x11, 0x11, 0x0f, 0x01, 0x01 }, /* p */
-    { 0x00, 0x00, 0x1e, 0x11, 0x11, 0x11, 0x1e, 0x10, 0x10 }, /* q */
-    { 0x00, 0x00, 0x0d, 0x03, 0x01, 0x01, 0x01, 0x00, 0x00 }, /* r */
-    { 0x00, 0x00, 0x1e, 0x01, 0x0e, 0x10, 0x0f, 0x00, 0x00 }, /* s */
-    { 0x02, 0x02, 0x0f, 0x02, 0x02, 0x02, 0x0c, 0x00, 0x00 }, /* t */
-    { 0x00, 0x00, 0x11, 0x11, 0x11, 0x11, 0x1e, 0x00, 0x00 }, /* u */
-    { 0x00, 0x00, 0x11, 0x11, 0x11, 0x0a, 0x04, 0x00, 0x00 }, /* v */
-    { 0x00, 0x00, 0x11, 0x11, 0x15, 0x15, 0x0a, 0x00, 0x00 }, /* w */
-    { 0x00, 0x00, 0x11, 0x0a, 0x04, 0x0a, 0x11, 0x00, 0x00 }, /* x */
-    { 0x00, 0x00, 0x11, 0x11, 0x11, 0x11, 0x1e, 0x10, 0x0e }, /* y */
-    { 0x00, 0x00, 0x1f, 0x08, 0x04, 0x02, 0x1f, 0x00, 0x00 }, /* z */
-    { 0x04, 0x02, 0x02, 0x01, 0x02, 0x02, 0x04, 0x00, 0x00 }, /* { */
-    { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01 }, /* | */
-    { 0x01, 0x02, 0x02, 0x04, 0x02, 0x02, 0x01, 0x00, 0x00 }, /* } */
-    { 0x00, 0x00, 0x16, 0x0d, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* ~ */
-};
-
-/* Latin-1 letters drawn as their base letters */
-static const char latin1_base[] =
-    "AAAAAAACEEEEIIIIDNOOOOOxOUUUUYPs"
-    "aaaaaaaceeeeiiiidnooooo/ouuuuypy";
 
 /* Sprites: one character per pixel, '.' clear */
 struct sprite {
@@ -231,13 +122,16 @@ struct slide {
     long tick;
 };
 
-static const struct canvas *cv;
-static int W, H;
+static const struct canvas *canvas;
+static int canvas_w, canvas_h;
 
 static struct {
     long drawn;                 /* the tick osd_draw() last ran */
     long bars_until;
     struct slide bars;          /* 0 shown .. BOT_H hidden */
+#ifdef VIDEO_KEEP_BARS
+    bool bars_drawn;            /* with the last picture, in full */
+#endif
     long volume_until;
     struct slide volume;
     long pop_tick;
@@ -255,64 +149,169 @@ static struct {
     int card_rows, card_n;      /* the rows shown, the items */
     int pressed;                /* the control under a finger */
 #endif
-} o;
+} osd;
 
 /* ---- pixels ---- */
 
-static inline fb_data pix(unsigned c)
+static inline fb_data pix(unsigned colour)
 {
 #if LCD_PIXELFORMAT == RGB565SWAPPED
-    return swap16(c);
+    return swap16(colour);
 #else
-    return c;
+    return colour;
 #endif
 }
 
+#ifdef HAVE_LCD_PALETTE
+/* A rectangle clipped and in the screen's coordinates; false if empty */
+static bool to_screen(int *x, int *y, int *w, int *h)
+{
+    int x2 = MIN(*x + *w, canvas_w), y2 = MIN(*y + *h, canvas_h);
+    *x = MAX(*x, 0);
+    *y = MAX(*y, 0);
+    *w = x2 - *x;
+    *h = y2 - *y;
+    if (*w <= 0 || *h <= 0)
+        return false;
+    video_to_screen(x, y, w, h);
+    return true;
+}
+
+static void fill(int x, int y, int w, int h, unsigned colour)
+{
+    if (!to_screen(&x, &y, &w, &h))
+        return;
+    rb->lcd_set_foreground(pix(colour));
+    rb->lcd_fillrect(x, y, w, h);
+}
+
+static void put(int x, int y, unsigned colour)
+{
+    fill(x, y, 1, 1, colour);
+}
+
+/* The picture as seen through the panels' dark glass */
+static void shade(int x, int y, int w, int h)
+{
+    static fb_data row[LCD_WIDTH];
+    if (!to_screen(&x, &y, &w, &h))
+        return;
+    for (; h > 0; h--, y++)
+    {
+        rb->lcd_read_row(x, y, w, row);
+        for (int i = 0; i < w; i++)
+            row[i] = pix(((pix(row[i]) >> 2) & 0x39e7) + GLASS);
+        rb->lcd_bitmap(row, x, y, w, 1);
+    }
+}
+
+static inline void shade_px(int x, int y)
+{
+    shade(x, y, 1, 1);
+}
+#else /* !HAVE_LCD_PALETTE */
 static inline fb_data *at(int x, int y)
 {
-    return cv->origin + x * cv->dx + y * cv->dy;
+    return canvas->origin + x * canvas->dx + y * canvas->dy;
 }
 
 static inline bool inside(int x, int y)
 {
-    return (unsigned)x < (unsigned)W && (unsigned)y < (unsigned)H;
+    return (unsigned)x < (unsigned)canvas_w && (unsigned)y < (unsigned)canvas_h;
 }
 
-static void put(int x, int y, unsigned c)
+static void put(int x, int y, unsigned colour)
 {
     if (inside(x, y))
-        *at(x, y) = pix(c);
+        *at(x, y) = pix(colour);
 }
 
-static void fill(int x, int y, int w, int h, unsigned c)
+/* A rectangle's part on the screen as the framebuffer has it, whichever way
+ * the canvas is turned: `rows` of `cols` pixels, LCD_WIDTH apart. In that
+ * order the cache takes them best. */
+struct area {
+    fb_data *p;
+    int cols, rows;
+};
+
+static struct area area(int x, int y, int w, int h)
 {
-    for (int j = MAX(y, 0); j < MIN(y + h, H); j++)
-        for (int i = MAX(x, 0); i < MIN(x + w, W); i++)
-            *at(i, j) = pix(c);
+    int x1 = MIN(x + w, canvas_w) - 1, y1 = MIN(y + h, canvas_h) - 1;
+    x = MAX(x, 0);
+    y = MAX(y, 0);
+    if (x > x1 || y > y1)
+        return (struct area){ NULL, 0, 0 };
+    bool upright = canvas->dx == 1 || canvas->dx == -1;
+    w = x1 - x + 1;
+    h = y1 - y + 1;
+    return (struct area){ at(canvas->dx < 0 ? x1 : x, canvas->dy < 0 ? y1 : y),
+                          upright ? w : h, upright ? h : w };
 }
+
+static void fill(int x, int y, int w, int h, unsigned colour)
+{
+    const fb_data pixel = pix(colour);
+    struct area part = area(x, y, w, h);
+    for (; part.rows > 0; part.rows--, part.p += LCD_WIDTH)
+        for (int i = 0; i < part.cols; i++)
+            part.p[i] = pixel;
+}
+
+#if LCD_PIXELFORMAT == RGB565SWAPPED
+#define PIX2(v)     swap_odd_even32(v)
+#else
+#define PIX2(v)     (v)
+#endif
+#define GLASS2(v)   PIX2(((PIX2(v) >> 2) & 0x39e739e7u) + GLASS * 0x10001u)
 
 /* The picture as seen through the panels' dark glass */
-static inline void shade_px(int x, int y)
+static inline void shade_at(fb_data *p)
 {
-    fb_data *p = at(x, y);
     unsigned v = pix(*p);       /* the swap is its own inverse */
     *p = pix(((v >> 2) & 0x39e7) + GLASS);
 }
 
-static void shade(int x, int y, int w, int h)
+/* The same, two pixels at a time: over every picture while the bars show */
+static void shade_row(fb_data *p, int n)
 {
-    for (int j = MAX(y, 0); j < MIN(y + h, H); j++)
-        for (int i = MAX(x, 0); i < MIN(x + w, W); i++)
-            shade_px(i, j);
+    if (n > 0 && ((uintptr_t)p & 2))
+    {
+        shade_at(p++);
+        n--;
+    }
+    uint32_t *two = (uint32_t *)p;
+    for (; n >= 8; n -= 8, two += 4)
+    {
+        uint32_t v0 = two[0], v1 = two[1], v2 = two[2], v3 = two[3];
+        two[0] = GLASS2(v0);
+        two[1] = GLASS2(v1);
+        two[2] = GLASS2(v2);
+        two[3] = GLASS2(v3);
+    }
+    for (p = (fb_data *)two; n > 0; n--)
+        shade_at(p++);
 }
 
-/* A dithered edge row: every other pixel shaded next to a panel (d 1),
- * every fourth one further out (d 2) */
-static void fringe(int y, int d)
+static void shade(int x, int y, int w, int h)
 {
-    if (y < 0 || y >= H)
+    struct area a = area(x, y, w, h);
+    for (; a.rows > 0; a.rows--, a.p += LCD_WIDTH)
+        shade_row(a.p, a.cols);
+}
+
+static inline void shade_px(int x, int y)
+{
+    shade_at(at(x, y));
+}
+#endif /* !HAVE_LCD_PALETTE */
+
+/* A dithered edge row: every other pixel shaded next to a panel (spacing 1),
+ * every fourth one further out (2) */
+static void fringe(int y, int spacing)
+{
+    if (y < 0 || y >= canvas_h)
         return;
-    for (int x = (y & 1) * d; x < W; x += 2 * d)
+    for (int x = (y & 1) * spacing; x < canvas_w; x += 2 * spacing)
         shade_px(x, y);
 }
 
@@ -326,9 +325,9 @@ static void box(int x, int y, int w, int h, unsigned border, unsigned inner)
     fill(x + 1, y + 1, w - 2, h - 2, inner);
 }
 
-static unsigned sprite_colour(char c)
+static unsigned sprite_colour(char letter)
 {
-    switch (c)
+    switch (letter)
     {
     case '#': return INK;
     case 'A': return ACCENT;
@@ -338,50 +337,51 @@ static unsigned sprite_colour(char c)
     }
 }
 
-static void sprite(int x, int y, const struct sprite *s)
+static void sprite(int x, int y, const struct sprite *art)
 {
-    const char *p = s->px;
-    for (int j = 0; j < s->h; j++)
-        for (int i = 0; i < s->w; i++, p++)
-            if (*p != '.')
-                put(x + i, y + j, sprite_colour(*p));
+    const char *pixel = art->px;
+    for (int row = 0; row < art->h; row++)
+        for (int column = 0; column < art->w; column++, pixel++)
+            if (*pixel != '.')
+                put(x + column, y + row, sprite_colour(*pixel));
 }
 
 #ifndef HAVE_TOUCHSCREEN
 /* Like sprite(), its body ('W') and ink ('#') in other colours */
-static void sprite_tint(int x, int y, const struct sprite *s, unsigned body,
+static void sprite_tint(int x, int y, const struct sprite *art, unsigned body,
                         unsigned ink)
 {
-    const char *p = s->px;
-    for (int j = 0; j < s->h; j++)
-        for (int i = 0; i < s->w; i++, p++)
-            if (*p != '.')
-                put(x + i, y + j, *p == '#' ? ink : *p == 'W' ? body
-                                             : sprite_colour(*p));
+    const char *pixel = art->px;
+    for (int row = 0; row < art->h; row++)
+        for (int column = 0; column < art->w; column++, pixel++)
+            if (*pixel != '.')
+                put(x + column, y + row,
+                    *pixel == '#' ? ink : *pixel == 'W' ? body
+                                  : sprite_colour(*pixel));
 }
 #endif
 
 /* Play: rows 1, 3, 5 .. h, .. 3, 1 pixels wide (h odd) */
-static void icon_play(int x, int y, int h, unsigned c)
+static void icon_play(int x, int y, int h, unsigned colour)
 {
-    for (int j = 0; j < h; j++)
-        fill(x, y + j, 2 * MIN(j, h - 1 - j) + 1, 1, c);
+    for (int row = 0; row < h; row++)
+        fill(x, y + row, 2 * MIN(row, h - 1 - row) + 1, 1, colour);
 }
 
-static void icon_pause(int x, int y, int h, unsigned c)
+static void icon_pause(int x, int y, int h, unsigned colour)
 {
     int bar = (h + 2) / 3;
-    fill(x, y, bar, h, c);
-    fill(x + h - bar, y, bar, h, c);
+    fill(x, y, bar, h, colour);
+    fill(x + h - bar, y, bar, h, colour);
 }
 
-/* A two-pixel chevron, 5 x 7, pointing right (dir > 0) or left */
-static void chevron(int x, int y, int dir, unsigned c)
+/* A two-pixel chevron, 5 x 7, pointing right (direction > 0) or left */
+static void chevron(int x, int y, int direction, unsigned colour)
 {
-    for (int j = 0; j < 7; j++)
+    for (int row = 0; row < 7; row++)
     {
-        int d = MIN(j, 6 - j);
-        fill(dir > 0 ? x + d : x + 3 - d, y + j, 2, 1, c);
+        int inset = MIN(row, 6 - row);
+        fill(direction > 0 ? x + inset : x + 3 - inset, y + row, 2, 1, colour);
     }
 }
 
@@ -404,257 +404,276 @@ static ucschar_t fold(ucschar_t ch)
     return ch;
 }
 
-/* Draws ch with its top at y (c > 0xffff: measure only). Returns its
- * advance. Glyphs not in the font come from the UI font, made 1-bit. */
 /* Text drawn this many times its size (the touch cards' labels) */
-static int ts = 1;
+static int text_scale = 1;
 
-static void glyph_px(int x, int y, int i, int j, unsigned c)
+static void glyph_px(int x, int y, int column, int row, unsigned colour)
 {
-    if (ts == 1)
-        put(x + i, y + j, c);
+    if (text_scale == 1)
+        put(x + column, y + row, colour);
     else
-        fill(x + i * ts, y + j * ts, ts, ts, c);
+        fill(x + column * text_scale, y + row * text_scale, text_scale,
+             text_scale, colour);
 }
 
-static int glyph(int x, int y, ucschar_t ch, unsigned c, bool draw)
+/* Draws ch with its top at y, or only measures it. Returns its advance.
+ * Glyphs not in the font come from the UI font, made 1-bit. */
+static int glyph(int x, int y, ucschar_t ch, unsigned colour, bool draw)
 {
     ch = fold(ch);
     if (ch >= 32 && ch < 127)
     {
-        int w = font_width[ch - 32];
+        int width = font_width[ch - 32];
         if (draw)
         {
             const uint8_t *rows = font_rows[ch - 32];
-            for (int j = 0; j < 9; j++)
-                for (int i = 0; i < w; i++)
-                    if (rows[j] & (1 << i))
-                        glyph_px(x, y, i, j, c);
+            for (int row = 0; row < 9; row++)
+                for (int column = 0; column < width; column++)
+                    if (rows[row] & (1 << column))
+                        glyph_px(x, y, column, row, colour);
         }
-        return (w + 1) * ts;
+        return (width + 1) * text_scale;
     }
 
-    struct font *pf = rb->font_get(FONT_UI);
-    int w = rb->font_get_width(pf, ch);
+    struct font *font = rb->font_get(FONT_UI);
+    int width = rb->font_get_width(font, ch);
     if (draw)
     {
-        const unsigned char *bits = rb->font_get_bits(pf, ch);
-        int top = y + (7 - pf->ascent) * ts;
-        for (int j = 0; j < (int)pf->height; j++)
+        const unsigned char *bits = rb->font_get_bits(font, ch);
+        int top = y + (7 - font->ascent) * text_scale;
+        for (int row = 0; row < (int)font->height; row++)
         {
-            for (int i = 0; i < w; i++)
+            for (int column = 0; column < width; column++)
             {
                 bool on;
-                if (pf->depth)
+                if (font->depth)
                 {
-                    int n = j * w + i;
-                    on = ((bits[n >> 1] >> ((n & 1) * 4)) & 15) >= 8;
+                    int pixel = row * width + column;
+                    on = ((bits[pixel >> 1] >> ((pixel & 1) * 4)) & 15) >= 8;
                 }
                 else
-                    on = bits[(j >> 3) * w + i] & (1 << (j & 7));
+                    on = bits[(row >> 3) * width + column] & (1 << (row & 7));
                 if (on)
-                    glyph_px(x, top, i, j, c);
+                    glyph_px(x, top, column, row, colour);
             }
         }
     }
-    return (w + 1) * ts;
+    return (width + 1) * text_scale;
 }
 
-/* Up to len bytes of s (len < 0: all of it) */
-static int text_width_n(const char *s, int len)
+/* The width of up to len bytes of string (len < 0: all of it) */
+static int text_width_n(const char *string, int len)
 {
-    const unsigned char *p = (const unsigned char *)s;
-    const unsigned char *end = len < 0 ? NULL : p + len;
-    int w = 0;
-    while (*p && (!end || p < end))
+    const unsigned char *next = (const unsigned char *)string;
+    const unsigned char *end = len < 0 ? NULL : next + len;
+    int width = 0;
+    while (*next && (!end || next < end))
     {
         ucschar_t ch;
-        p = rb->utf8decode(p, &ch);
-        w += glyph(0, 0, ch, 0, false);
+        next = rb->utf8decode(next, &ch);
+        width += glyph(0, 0, ch, 0, false);
     }
-    return w > 0 ? w - ts : 0;
+    return width > 0 ? width - text_scale : 0;
 }
 
-int osd_text_width(const char *s)
+int osd_text_width(const char *string)
 {
-    return text_width_n(s, -1);
+    return text_width_n(string, -1);
 }
 
-/* Draws len bytes (len < 0: all) of s, cut short with an ellipsis to fit
- * in maxw (0: no limit). Returns the x after it. */
-static int text_n(int x, int y, const char *s, int len, unsigned c, int maxw)
+/* Draws len bytes (len < 0: all) of string, cut short with an ellipsis to
+ * fit in max_width (0: no limit). Returns the x after it. */
+static int text_n(int x, int y, const char *string, int len, unsigned colour,
+                  int max_width)
 {
-    const unsigned char *p = (const unsigned char *)s;
-    const unsigned char *end = len < 0 ? NULL : p + len;
-    bool cut = maxw > 0 && text_width_n(s, len) > maxw;
-    int limit = x + maxw - (ELLIPSIS_W + 1) * ts;
+    const unsigned char *next = (const unsigned char *)string;
+    const unsigned char *end = len < 0 ? NULL : next + len;
+    bool cut = max_width > 0 && text_width_n(string, len) > max_width;
+    int limit = x + max_width - (ELLIPSIS_W + 1) * text_scale;
 
-    while (*p && (!end || p < end))
+    while (*next && (!end || next < end))
     {
         ucschar_t ch;
-        p = rb->utf8decode(p, &ch);
-        int adv = glyph(0, 0, ch, 0, false);
-        if (cut && x + adv - ts > limit)
+        next = rb->utf8decode(next, &ch);
+        int advance = glyph(0, 0, ch, 0, false);
+        if (cut && x + advance - text_scale > limit)
             break;
-        x += glyph(x, y, ch, c, true);
+        x += glyph(x, y, ch, colour, true);
     }
     if (cut)
     {
         for (int i = 0; i < 3; i++)
-            glyph_px(x, y, i * 2, 6, c);
-        x += (ELLIPSIS_W + 1) * ts;
+            glyph_px(x, y, i * 2, 6, colour);
+        x += (ELLIPSIS_W + 1) * text_scale;
     }
     return x;
 }
 
-static int text(int x, int y, const char *s, unsigned c)
+static int text(int x, int y, const char *string, unsigned colour)
 {
-    return text_n(x, y, s, -1, c, 0);
+    return text_n(x, y, string, -1, colour, 0);
 }
 
-static void text_right(int right, int y, const char *s, unsigned c)
+static void text_right(int right, int y, const char *string, unsigned colour)
 {
-    text(right - osd_text_width(s) + 1, y, s, c);
+    text(right - osd_text_width(string) + 1, y, string, colour);
 }
 
 /* With a one-pixel ink outline all round */
-static void text_outlined(int x, int y, const char *s, int len, unsigned c)
+static void text_outlined(int x, int y, const char *string, int len,
+                          unsigned colour)
 {
-    for (int j = -1; j <= 1; j++)
-        for (int i = -1; i <= 1; i++)
-            if (i || j)
-                text_n(x + i, y + j, s, len, INK, 0);
-    text_n(x, y, s, len, c, 0);
+    for (int dy = -1; dy <= 1; dy++)
+        for (int dx = -1; dx <= 1; dx++)
+            if (dx || dy)
+                text_n(x + dx, y + dy, string, len, INK, 0);
+    text_n(x, y, string, len, colour, 0);
 }
 
-static void fmt_time(char *buf, size_t size, uint32_t ms)
+void osd_format_time(char *buf, size_t size, uint32_t ms)
 {
-    unsigned long s = ms / 1000;
-    if (s >= 3600)
-        rb->snprintf(buf, size, "%lu:%02lu:%02lu", s / 3600, s / 60 % 60, s % 60);
+    const unsigned long seconds = ms / 1000, minutes = seconds / 60;
+
+    if (minutes >= 60)
+        rb->snprintf(buf, size, "%lu:%02lu:%02lu", minutes / 60, minutes % 60,
+                     seconds % 60);
     else
-        rb->snprintf(buf, size, "%lu:%02lu", s / 60, s % 60);
+        rb->snprintf(buf, size, "%lu:%02lu", minutes, seconds % 60);
 }
 
 /* ---- animation ---- */
 
-/* Move s towards target, SLIDE_PX pixels per tick since the last step */
-static int slide_to(struct slide *s, int target)
+/* Move slide towards target, SLIDE_PX pixels per tick since the last step */
+static int slide_to(struct slide *slide, int target)
 {
     long now = *rb->current_tick;
-    if (target != s->target)
+    if (target != slide->target)
     {
-        s->target = target;
-        s->tick = now - 1;
+        slide->target = target;
+        slide->tick = now - 1;
     }
-    if (s->off != target)
+    if (slide->off != target)
     {
-        int px = MAX(now - s->tick, 1) * SLIDE_PX;
-        s->tick = now;
-        s->off = s->off < target ? MIN(s->off + px, target)
-                                 : MAX(s->off - px, target);
+        int pixels = MAX(now - slide->tick, 1) * SLIDE_PX;
+        slide->tick = now;
+        slide->off = slide->off < target ? MIN(slide->off + pixels, target)
+                                         : MAX(slide->off - pixels, target);
     }
-    return s->off;
+    return slide->off;
 }
 
-static inline bool sliding(const struct slide *s)
+static inline bool sliding(const struct slide *slide)
 {
-    return s->off != s->target;
+    return slide->off != slide->target;
 }
 
 void osd_init(void)
 {
-    rb->memset(&o, 0, sizeof(o));
-    o.bars.off = o.bars.target = BOT_H;
-    o.volume.off = o.volume.target = VOL_W + 2;
+    rb->memset(&osd, 0, sizeof(osd));
+    osd.bars.off = osd.bars.target = BOT_H;
+    osd.volume.off = osd.volume.target = VOL_W + 2;
+#ifdef HAVE_LCD_PALETTE
+    /* the bars' own colours; the rest is a mix for pictures */
+    static const fb_data colors[] = {
+        FB_RGBPACK(255, 178, 46), FB_RGBPACK(26, 28, 56),
+        FB_RGBPACK(246, 236, 214), FB_RGBPACK(74, 82, 136),
+    };
+    rb->lcd_set_palette(colors, ARRAYLEN(colors));
+    rb->lcd_set_dither(true);
+#endif
 }
 
 void osd_show_bars(void)
 {
-    o.bars_until = *rb->current_tick + BARS_TICKS;
+    osd.bars_until = *rb->current_tick + BARS_TICKS;
 }
 
 void osd_toggle_bars(void)
 {
-    if (TIME_BEFORE(*rb->current_tick, o.bars_until))
-        o.bars_until = *rb->current_tick;
+    if (TIME_BEFORE(*rb->current_tick, osd.bars_until))
+        osd.bars_until = *rb->current_tick;
     else
         osd_show_bars();
 }
 
 void osd_show_volume(void)
 {
-    o.volume_until = *rb->current_tick + VOLUME_TICKS;
+    osd.volume_until = *rb->current_tick + VOLUME_TICKS;
 }
 
 void osd_pop(void)
 {
-    o.pop_tick = *rb->current_tick;
-    o.popped = true;
+    osd.pop_tick = *rb->current_tick;
+    osd.popped = true;
 }
 
-void osd_seek_hint(int dir)
+void osd_seek_hint(int direction)
 {
-    o.hint_dir = dir;
-    o.hint_until = *rb->current_tick + HINT_TICKS;
+    osd.hint_dir = direction;
+    osd.hint_until = *rb->current_tick + HINT_TICKS;
 }
 
 void osd_toast(const char *msg)
 {
-    rb->strlcpy(o.toast, msg, sizeof(o.toast));
-    o.toast_until = *rb->current_tick + TOAST_TICKS;
+    rb->strlcpy(osd.toast, msg, sizeof(osd.toast));
+    osd.toast_until = *rb->current_tick + TOAST_TICKS;
 }
 
-static bool bars_wanted(const struct osd_state *s)
+static bool bars_wanted(const struct osd_state *state)
 {
-    return s->paused || s->seeking || s->scan ||
-           TIME_BEFORE(*rb->current_tick, o.bars_until);
+    return state->paused || state->seeking || state->scan ||
+           TIME_BEFORE(*rb->current_tick, osd.bars_until);
 }
 
 /* When a pop's wipe changes next, from its start */
-static long pop_step(long t)
+static long pop_step(long age)
 {
     static const uint8_t steps[] = { 2, 4, 6, POP_TICKS, POP_TICKS + 2,
                                      POP_TICKS + 4, POP_TICKS + 6 };
     for (unsigned i = 0; i < ARRAYLEN(steps); i++)
-        if (t < steps[i])
+        if (age < steps[i])
             return steps[i];
-    return t;
+    return age;
 }
 
 long osd_next_change(void)
 {
     /* from the last draw, not from now: woken right at a step, now's next
        step is already the one after, and the due one never drew */
-    long drawn = o.drawn, next = 0;
-#define SOON(t) do { long t_ = (t); if (!next || TIME_BEFORE(t_, next)) next = t_; } while (0)
+    long drawn = osd.drawn, next = 0;
+#define SOON(when) \
+    do { \
+        long when_ = (when); \
+        if (!next || TIME_BEFORE(when_, next)) \
+            next = when_; \
+    } while (0)
     /* a slide's next step */
-    if (sliding(&o.bars))
-        SOON(o.bars.tick + 1);
-    if (sliding(&o.volume))
-        SOON(o.volume.tick + 1);
-    if (sliding(&o.card))
-        SOON(o.card.tick + 1);
+    if (sliding(&osd.bars))
+        SOON(osd.bars.tick + 1);
+    if (sliding(&osd.volume))
+        SOON(osd.volume.tick + 1);
+    if (sliding(&osd.card))
+        SOON(osd.card.tick + 1);
     /* timeouts */
-    if (TIME_BEFORE(drawn, o.bars_until))
-        SOON(o.bars_until);
-    if (TIME_BEFORE(drawn, o.volume_until))
-        SOON(o.volume_until);
-    if (TIME_BEFORE(drawn, o.toast_until))
-        SOON(o.toast_until);
-    if (o.popped)
-        SOON(o.pop_tick + pop_step(drawn - o.pop_tick));
-    if (TIME_BEFORE(drawn, o.hint_until))
+    if (TIME_BEFORE(drawn, osd.bars_until))
+        SOON(osd.bars_until);
+    if (TIME_BEFORE(drawn, osd.volume_until))
+        SOON(osd.volume_until);
+    if (TIME_BEFORE(drawn, osd.toast_until))
+        SOON(osd.toast_until);
+    if (osd.popped)
+        SOON(osd.pop_tick + pop_step(drawn - osd.pop_tick));
+    if (TIME_BEFORE(drawn, osd.hint_until))
         SOON((drawn | 7) + 1);  /* the next chevron lit */
-    else if (o.hint_dir)
-        SOON(o.hint_until);     /* gone */
+    else if (osd.hint_dir)
+        SOON(osd.hint_until);     /* gone */
 #undef SOON
     return next;
 }
 
 long osd_card_next_change(void)
 {
-    return sliding(&o.card) ? o.card.tick + 1 : 0;
+    return sliding(&osd.card) ? osd.card.tick + 1 : 0;
 }
 
 /* ---- the bars ---- */
@@ -663,18 +682,19 @@ static void draw_battery(int x, int y)
 {
     int level = rb->battery_level();
     bool charging = rb->charging_state();
-    unsigned c = level >= 0 && level < 15 && !charging ? RED : TEXT;
+    unsigned colour = level >= 0 && level < 15 && !charging ? RED : TEXT;
 
-    fill(x, y, 11, 1, c);
-    fill(x, y + 6, 11, 1, c);
-    fill(x, y + 1, 1, 5, c);
-    fill(x + 10, y + 1, 1, 5, c);
-    fill(x + 11, y + 2, 1, 3, c);
-    int segs = level < 0 ? 0 : level > 66 ? 3 : level > 33 ? 2 : level >= 10 ? 1 : 0;
+    fill(x, y, 11, 1, colour);
+    fill(x, y + 6, 11, 1, colour);
+    fill(x, y + 1, 1, 5, colour);
+    fill(x + 10, y + 1, 1, 5, colour);
+    fill(x + 11, y + 2, 1, 3, colour);
+    int segments = level < 0 ? 0 : level > 66 ? 3 : level > 33 ? 2 :
+                   level >= 10 ? 1 : 0;
     if (charging)   /* the segments fill up, one a half second */
-        segs = (*rb->current_tick / (HZ / 2)) % 4;
-    for (int i = 0; i < segs; i++)
-        fill(x + 2 + i * 3, y + 2, 2, 3, charging ? GREEN : c);
+        segments = (*rb->current_tick / (HZ / 2)) % 4;
+    for (int i = 0; i < segments; i++)
+        fill(x + 2 + i * 3, y + 2, 2, 3, charging ? GREEN : colour);
 }
 
 #ifdef HAVE_TOUCHSCREEN
@@ -695,65 +715,73 @@ struct rect {
 
 /* Where a control is, in the canvas (the top bar and the timeline at
  * their places with the bars in) */
-static struct rect ctl_rect(enum osd_ctl c)
+static struct rect control_rect(enum osd_ctl control)
 {
-    const int mid = (W - BTN) / 2, row = (H - BTN) / 2;
+    const int centre_x = (canvas_w - BTN) / 2, centre_y = (canvas_h - BTN) / 2;
 
-    switch (c)
+    switch (control)
     {
-    case OSD_CTL_BACK:      return (struct rect){ 0, 0, BTN, BTN };
-    case OSD_CTL_MENU:      return (struct rect){ W - BTN, 0, BTN, BTN };
-    case OSD_CTL_CAPTIONS:  return (struct rect){ W - 2 * BTN, 0, BTN, BTN };
-    case OSD_CTL_PLAY:      return (struct rect){ mid, row, BTN, BTN };
-    case OSD_CTL_REW:       return (struct rect){ mid - BTN - BTN_GAP, row, BTN, BTN };
-    case OSD_CTL_FWD:       return (struct rect){ mid + BTN + BTN_GAP, row, BTN, BTN };
-    default:                return (struct rect){ timeline_inset(),
-                                                  H - BOT_H - TIMELINE_PAD,
-                                                  W - 2 * timeline_inset(),
-                                                  BOT_H + TIMELINE_PAD };
+    case OSD_CTL_BACK:
+        return (struct rect){ 0, 0, BTN, BTN };
+    case OSD_CTL_MENU:
+        return (struct rect){ canvas_w - BTN, 0, BTN, BTN };
+    case OSD_CTL_CAPTIONS:
+        return (struct rect){ canvas_w - 2 * BTN, 0, BTN, BTN };
+    case OSD_CTL_PLAY:
+        return (struct rect){ centre_x, centre_y, BTN, BTN };
+    case OSD_CTL_REW:
+        return (struct rect){ centre_x - BTN - BTN_GAP, centre_y, BTN, BTN };
+    case OSD_CTL_FWD:
+        return (struct rect){ centre_x + BTN + BTN_GAP, centre_y, BTN, BTN };
+    default:
+        return (struct rect){ timeline_inset(),
+                              canvas_h - BOT_H - TIMELINE_PAD,
+                              canvas_w - 2 * timeline_inset(),
+                              BOT_H + TIMELINE_PAD };
     }
 }
 
-static bool ctl_shown(enum osd_ctl c)
+static bool control_shown(enum osd_ctl control)
 {
-    return o.bars.target == 0 && (c != OSD_CTL_CAPTIONS || o.has_cc);
+    return osd.bars.target == 0 && (control != OSD_CTL_CAPTIONS || osd.has_cc);
 }
 
 /* The canvas's pixel for a screen's */
-void osd_to_canvas(int x, int y, int *cx, int *cy)
+void osd_to_canvas(int x, int y, int *canvas_x, int *canvas_y)
 {
-    const struct canvas *c = video_canvas();
+    const struct canvas *now = video_canvas();
 
-    if (c->dx == 1)
+    if (now->dx == 1)
     {
-        *cx = x;
-        *cy = y;
+        *canvas_x = x;
+        *canvas_y = y;
     }
-    else if (c->dy == -1)
+    else if (now->dy == -1)
     {
-        *cx = y;
-        *cy = LCD_WIDTH - 1 - x;
+        *canvas_x = y;
+        *canvas_y = LCD_WIDTH - 1 - x;
     }
     else
     {
-        *cx = LCD_HEIGHT - 1 - y;
-        *cy = x;
+        *canvas_x = LCD_HEIGHT - 1 - y;
+        *canvas_y = x;
     }
 }
 
 enum osd_ctl osd_hit(int x, int y)
 {
-    const struct canvas *c = video_canvas();
-    int cx, cy;
+    const struct canvas *now = video_canvas();
+    int canvas_x, canvas_y;
 
-    W = c->w;
-    H = c->h;
-    osd_to_canvas(x, y, &cx, &cy);
+    canvas_w = now->w;
+    canvas_h = now->h;
+    osd_to_canvas(x, y, &canvas_x, &canvas_y);
     for (int i = OSD_CTL_BACK; i <= OSD_CTL_TIMELINE; i++)
     {
-        struct rect r = ctl_rect(i);
-        if (ctl_shown(i) && cx >= r.x && cx < r.x + r.w &&
-            cy >= r.y && cy < r.y + r.h)
+        struct rect rect = control_rect(i);
+        if (control_shown(i) &&
+            canvas_x >= rect.x && canvas_x < rect.x + rect.w &&
+            canvas_y >= rect.y && canvas_y < rect.y + rect.h)
             return i;
     }
     return OSD_CTL_NONE;
@@ -761,150 +789,189 @@ enum osd_ctl osd_hit(int x, int y)
 
 int osd_timeline_at(int x, int y)
 {
-    const struct canvas *c = video_canvas();
-    int cx, cy;
+    const struct canvas *now = video_canvas();
+    int canvas_x, canvas_y;
 
-    osd_to_canvas(x, y, &cx, &cy);
-    int x0 = 5 + timeline_inset(), w = c->w - 10 - 2 * timeline_inset();
-    return MAX(0, MIN(1000, (cx - x0) * 1000 / w));
+    osd_to_canvas(x, y, &canvas_x, &canvas_y);
+    int left = 5 + timeline_inset(), width = now->w - 10 - 2 * timeline_inset();
+    return MAX(0, MIN(1000, (canvas_x - left) * 1000 / width));
 }
 
-void osd_press(enum osd_ctl c)
+void osd_press(enum osd_ctl control)
 {
-    o.pressed = c;
+    osd.pressed = control;
 }
 
-/* A control's button: a box in the panels' style, lit while pressed */
-static void button(enum osd_ctl c, int dy, struct rect *r)
+/* A control's button, dy down from its place: a box in the panels' style, lit
+ * while pressed. Returns the box. */
+static struct rect button(enum osd_ctl control, int dy)
 {
-    *r = ctl_rect(c);
-    r->y += dy;
-    r->x += 2;
-    r->y += 2;
-    r->w -= 4;
-    r->h -= 4;
-    bool lit = o.pressed == (int)c;
-    shade(r->x + 1, r->y + 1, r->w - 2, r->h - 2);
-    box(r->x, r->y, r->w, r->h, INK, INK);
-    shade(r->x + 2, r->y + 1, r->w - 4, r->h - 2);
-    if (lit)
-        fill(r->x + 1, r->y + 1, r->w - 2, r->h - 2, ACCENT);
-    else
-        fill(r->x + 1, r->y + 1, 1, r->h - 2, PANEL_HI);
-}
+    struct rect box_at = control_rect(control);
+    const bool lit = osd.pressed == (int)control;
 
-static void icon_back(int cx, int cy, unsigned c)
-{
-    for (int k = 0; k <= 7; k++)
+    box_at.y += dy;
+    box_at.x += 2;
+    box_at.y += 2;
+    box_at.w -= 4;
+    box_at.h -= 4;
+    box(box_at.x, box_at.y, box_at.w, box_at.h, INK, lit ? ACCENT : INK_GLASS);
+    if (!lit)
     {
-        fill(cx - 9 + k, cy - k, 3, 1, c);
-        fill(cx - 9 + k, cy + k, 3, 1, c);
+        fill(box_at.x + 1, box_at.y + 1, 1, box_at.h - 2, PANEL_HI);
+        fill(box_at.x + box_at.w - 2, box_at.y + 1, 1, box_at.h - 2, INK);
     }
-    fill(cx - 9, cy - 1, 19, 3, c);
+    return box_at;
 }
 
-static void icon_menu(int cx, int cy, unsigned c)
+/* What is drawn on a control's button */
+static unsigned button_ink(enum osd_ctl control)
+{
+    return osd.pressed == (int)control ? INK : TEXT;
+}
+
+static void icon_back(int centre_x, int centre_y, unsigned colour)
+{
+    for (int step = 0; step <= 7; step++)
+    {
+        fill(centre_x - 9 + step, centre_y - step, 3, 1, colour);
+        fill(centre_x - 9 + step, centre_y + step, 3, 1, colour);
+    }
+    fill(centre_x - 9, centre_y - 1, 19, 3, colour);
+}
+
+static void icon_menu(int centre_x, int centre_y, unsigned colour)
 {
     for (int i = -1; i <= 1; i++)
-        fill(cx - 9, cy + i * 7 - 1, 18, 3, c);
+        fill(centre_x - 9, centre_y + i * 7 - 1, 18, 3, colour);
 }
 
-/* Two chevrons side by side, pointing right (dir > 0) or left */
-static void icon_skip(int cx, int cy, int dir, unsigned c)
+/* Two chevrons side by side, pointing right (direction > 0) or left */
+static void icon_skip(int centre_x, int centre_y, int direction,
+                      unsigned colour)
 {
-    for (int n = 0; n < 2; n++)
-        for (int j = -8; j <= 8; j++)
+    for (int which = 0; which < 2; which++)
+        for (int row = -8; row <= 8; row++)
         {
-            int a = j < 0 ? -j : j;
-            fill(cx - 10 + n * 9 + (dir > 0 ? 8 - a : a), cy + j, 3, 1, c);
+            int from_middle = row < 0 ? -row : row;
+            fill(centre_x - 10 + which * 9 +
+                 (direction > 0 ? 8 - from_middle : from_middle),
+                 centre_y + row, 3, 1, colour);
         }
 }
 
 /* A sprite at twice its size */
-static void sprite_2x(int x, int y, const struct sprite *s, unsigned body,
+static void sprite_2x(int x, int y, const struct sprite *art, unsigned body,
                       unsigned ink)
 {
-    const char *p = s->px;
-    for (int j = 0; j < s->h; j++)
-        for (int i = 0; i < s->w; i++, p++)
-            if (*p != '.')
-                fill(x + 2 * i, y + 2 * j, 2, 2, *p == '#' ? ink : body);
+    const char *pixel = art->px;
+    for (int row = 0; row < art->h; row++)
+        for (int column = 0; column < art->w; column++, pixel++)
+            if (*pixel != '.')
+                fill(x + 2 * column, y + 2 * row, 2, 2,
+                     *pixel == '#' ? ink : body);
 }
 
-static void draw_buttons(const struct osd_state *s, int dy, bool top)
+/* The captions' button: dim while they are off */
+static void draw_captions_button(int dy, bool on)
 {
-    struct rect r;
-    unsigned ink;
+    const struct rect at = button(OSD_CTL_CAPTIONS, dy);
+    const bool lit = osd.pressed == OSD_CTL_CAPTIONS;
+    unsigned body = on ? TEXT : TRACK, ink = on ? INK : PANEL;
 
-    if (top)
+    if (lit)
     {
-        button(OSD_CTL_BACK, dy, &r);
-        ink = o.pressed == OSD_CTL_BACK ? INK : TEXT;
-        icon_back(r.x + r.w / 2, r.y + r.h / 2, ink);
-        button(OSD_CTL_MENU, dy, &r);
-        ink = o.pressed == OSD_CTL_MENU ? INK : TEXT;
-        icon_menu(r.x + r.w / 2, r.y + r.h / 2, ink);
-        if (s->captions)
-        {
-            button(OSD_CTL_CAPTIONS, dy, &r);
-            bool lit = o.pressed == OSD_CTL_CAPTIONS;
-            sprite_2x(r.x + (r.w - 22) / 2, r.y + (r.h - 14) / 2, &spr_cc,
-                      s->captions > 1 || lit ? (lit ? INK : TEXT) : TRACK,
-                      lit ? ACCENT : s->captions > 1 ? INK : PANEL);
-        }
-        return;
+        body = INK;
+        ink = ACCENT;
     }
-    button(OSD_CTL_REW, dy, &r);
-    icon_skip(r.x + r.w / 2, r.y + r.h / 2, -1,
-              o.pressed == OSD_CTL_REW ? INK : TEXT);
-    button(OSD_CTL_FWD, dy, &r);
-    icon_skip(r.x + r.w / 2, r.y + r.h / 2, 1,
-              o.pressed == OSD_CTL_FWD ? INK : TEXT);
-    button(OSD_CTL_PLAY, dy, &r);
-    ink = o.pressed == OSD_CTL_PLAY ? INK : TEXT;
-    if (s->paused)
-        icon_play(r.x + (r.w - 19) / 2 + 3, r.y + (r.h - 19) / 2, 19, ink);
+    sprite_2x(at.x + (at.w - 22) / 2, at.y + (at.h - 14) / 2, &spr_cc, body,
+              ink);
+}
+
+/* The top bar's, dy down from their places */
+static void draw_top_buttons(const struct osd_state *state, int dy)
+{
+    struct rect at = button(OSD_CTL_BACK, dy);
+    icon_back(at.x + at.w / 2, at.y + at.h / 2, button_ink(OSD_CTL_BACK));
+    at = button(OSD_CTL_MENU, dy);
+    icon_menu(at.x + at.w / 2, at.y + at.h / 2, button_ink(OSD_CTL_MENU));
+    if (state->captions)
+        draw_captions_button(dy, state->captions > 1);
+}
+
+/* The three in the middle of the picture */
+static void draw_play_buttons(bool paused)
+{
+    struct rect at = button(OSD_CTL_REW, 0);
+    icon_skip(at.x + at.w / 2, at.y + at.h / 2, -1, button_ink(OSD_CTL_REW));
+    at = button(OSD_CTL_FWD, 0);
+    icon_skip(at.x + at.w / 2, at.y + at.h / 2, 1, button_ink(OSD_CTL_FWD));
+    at = button(OSD_CTL_PLAY, 0);
+    if (paused)
+        icon_play(at.x + (at.w - 19) / 2 + 3, at.y + (at.h - 19) / 2, 19,
+                  button_ink(OSD_CTL_PLAY));
     else
-        icon_pause(r.x + (r.w - 19) / 2, r.y + (r.h - 19) / 2, 19, ink);
+        icon_pause(at.x + (at.w - 19) / 2, at.y + (at.h - 19) / 2, 19,
+                   button_ink(OSD_CTL_PLAY));
 }
 #endif /* HAVE_TOUCHSCREEN */
 
-static void draw_top(const struct osd_state *s, int y)
+/* Outside the bars, on the picture */
+static void draw_top_edge(int y)
 {
-    shade(0, y, W, TOP_BAR);
-    fill(0, y + TOP_BAR - 1, W, 1, PANEL_HI);
     fringe(y + TOP_BAR, 1);
     fringe(y + TOP_BAR + 1, 2);
+}
+
+static void draw_bottom_edge(int y)
+{
+    fringe(y - 1, 1);
+    fringe(y - 2, 2);
+}
+
+/* How far the top bar is out when the bottom one is out by `out` rows */
+static int bars_top_off(int out)
+{
+    return out * (TOP_BAR + 2) / BOT_H;
+}
+
+static void draw_top(const struct osd_state *state, int y)
+{
+    shade(0, y, canvas_w, TOP_BAR);
+    fill(0, y + TOP_BAR - 1, canvas_w, 1, PANEL_HI);
+    draw_top_edge(y);
 #ifdef HAVE_TOUCHSCREEN
-    o.has_cc = s->captions != 0;
-    draw_buttons(s, y, true);
-    int right = W - BTN * (s->captions ? 2 : 1) - 4;
-    text_n(BTN + 2, y + (TOP_BAR - 7) / 2, s->title, -1, TEXT, right - (BTN + 2));
+    osd.has_cc = state->captions != 0;
+    draw_top_buttons(state, y);
+    int right = canvas_w - BTN * (state->captions ? 2 : 1) - 4;
+    text_n(BTN + 2, y + (TOP_BAR - 7) / 2, state->title, -1, TEXT,
+           right - (BTN + 2));
 #else
     fill(0, y + 2, 2, 7, ACCENT);
 
-    int right = W - 4;
+    int right = canvas_w - 4;
     draw_battery(right - 11, y + 2);
     right -= 16;
-    if (s->bluetooth)
+    if (state->bluetooth)
     {
         sprite(right - 4, y + 2, &spr_bt);
         right -= 9;
     }
-    text_n(4, y + 2, s->title, -1, TEXT, right - 4);
+    text_n(4, y + 2, state->title, -1, TEXT, right - 4);
 #endif
 }
 
 /* Ticks along the bar: chapters, else every so many minutes */
-static void draw_ticks(const struct osd_state *s, int x0, int w, int y)
+static void draw_ticks(const struct osd_state *state, int left, int width,
+                       int y)
 {
-    if (!s->duration)
+    if (!state->duration)
         return;
-    if (s->nchapters > 1)
+    if (state->nchapters > 1)
     {
-        for (int i = 1; i < s->nchapters; i++)
+        for (int i = 1; i < state->nchapters; i++)
         {
-            int x = x0 + (int)((uint64_t)w * s->chapters[i] / s->duration);
+            int x = left + (int)((uint64_t)width * state->chapters[i] /
+                                 state->duration);
             fill(x, y - 1, 1, 2, TEXT);
             fill(x, y + 2, 1, 4, INK);     /* a gap in the bar */
         }
@@ -915,48 +982,51 @@ static void draw_ticks(const struct osd_state *s, int x0, int w, int y)
     for (unsigned i = 0; i < ARRAYLEN(minutes); i++)
     {
         step = minutes[i] * 60000u;
-        if ((uint64_t)w * step / s->duration >= 8)
+        if ((uint64_t)width * step / state->duration >= 8)
             break;
     }
-    for (uint32_t t = step; t < s->duration; t += step)
+    for (uint32_t ms = step; ms < state->duration; ms += step)
     {
-        int x = (int)((uint64_t)w * t / s->duration);
-        if (x < w - 3)
-            put(x0 + x, y, DIM);
+        int x = (int)((uint64_t)width * ms / state->duration);
+        if (x < width - 3)
+            put(left + x, y, DIM);
     }
 }
 
-static int bar_x(const struct osd_state *s, uint32_t ms, int x0, int w)
+static int bar_x(const struct osd_state *state, uint32_t ms, int left,
+                 int width)
 {
-    if (!s->duration)
-        return x0;
-    return x0 + (int)((uint64_t)w * MIN(ms, s->duration) / s->duration);
+    if (!state->duration)
+        return left;
+    return left + (int)((uint64_t)width * MIN(ms, state->duration) /
+                        state->duration);
 }
 
 /* The bar's fill, rows y .. y + 3 */
-static void bar_fill(int x, int w, int y, bool done)
+static void bar_fill(int x, int width, int y, bool done)
 {
-    if (w <= 0)
+    if (width <= 0)
         return;
     if (done)
     {
-        fill(x, y, w, 1, ACCENT_HI);
-        fill(x, y + 1, w, 2, ACCENT);
-        fill(x, y + 3, w, 1, ACCENT_LO);
+        fill(x, y, width, 1, ACCENT_HI);
+        fill(x, y + 1, width, 2, ACCENT);
+        fill(x, y + 3, width, 1, ACCENT_LO);
     }
     else
     {
-        fill(x, y, w, 1, TRACK_LO);
-        fill(x, y + 1, w, 3, TRACK);
+        fill(x, y, width, 1, TRACK_LO);
+        fill(x, y + 1, width, 3, TRACK);
     }
 }
 
 /* Between the playing point and a seek's target: stripes */
-static void bar_hatch(int x, int w, int y)
+static void bar_hatch(int x, int width, int y)
 {
-    for (int j = 0; j < 4; j++)
-        for (int i = 0; i < w; i++)
-            put(x + i, y + j, ((x + i + j) & 3) < 2 ? ACCENT_LO : TRACK_LO);
+    for (int row = 0; row < 4; row++)
+        for (int column = 0; column < width; column++)
+            put(x + column, y + row,
+                ((x + column + row) & 3) < 2 ? ACCENT_LO : TRACK_LO);
 }
 
 static void playhead(int x, int y, bool target)
@@ -967,94 +1037,109 @@ static void playhead(int x, int y, bool target)
     fill(x - 2, y + 8, 5, 1, side);
 }
 
-static void draw_bottom(const struct osd_state *s, int y)
+/* The timeline with its ticks and playhead, in the panel at y */
+static void draw_timeline(const struct osd_state *state, int left, int width,
+                          int y, int head_x)
 {
-    char t[16];
-    int x0 = 5, w = W - 10;
-#ifdef HAVE_TOUCHSCREEN
-    x0 += timeline_inset();
-    w -= 2 * timeline_inset();
-#endif
-    uint32_t head = s->seeking ? s->seek_ms : s->pos;
+    const int pos_x = bar_x(state, state->pos, left, width);
+    const int end = left + width;
 
-    fringe(y - 1, 1);
-    fringe(y - 2, 2);
-    shade(0, y, W, BOT_H);
-    fill(0, y, W, 1, PANEL_HI);
-
-    /* the timeline */
-    box(x0 - 1, y + 5, w + 2, 6, INK, INK);
-    int hx = bar_x(s, head, x0, w), px = bar_x(s, s->pos, x0, w);
-    if (s->seeking && hx != px)
+    box(left - 1, y + 5, width + 2, 6, INK, INK);
+    if (state->seeking && head_x != pos_x)
     {
-        int a = MIN(hx, px), b = MAX(hx, px);
-        bar_fill(x0, a - x0, y + 6, true);
-        bar_hatch(a, b - a, y + 6);
-        bar_fill(b, x0 + w - b, y + 6, false);
+        const int from = MIN(head_x, pos_x), to = MAX(head_x, pos_x);
+        bar_fill(left, from - left, y + 6, true);
+        bar_hatch(from, to - from, y + 6);
+        bar_fill(to, end - to, y + 6, false);
     }
     else
     {
-        bar_fill(x0, hx - x0, y + 6, true);
-        bar_fill(hx, x0 + w - hx, y + 6, false);
+        bar_fill(left, head_x - left, y + 6, true);
+        bar_fill(head_x, end - head_x, y + 6, false);
     }
-    draw_ticks(s, x0, w, y + 3);
-    if (s->duration)
-        playhead(hx, y + 3, s->seeking);
+    draw_ticks(state, left, width, y + 3);
+    if (state->duration)
+        playhead(head_x, y + 3, state->seeking);
+}
 
-    /* the times */
-    int ty = y + 15;
-    if (s->paused)
-        icon_pause(x0, ty, 7, TEXT);
-    else if (s->scan)
-    {
-        chevron(x0 + (s->scan < 0), ty, s->scan, ACCENT);
-    }
+/* The row under the timeline: what plays, the time, what is left of it */
+static void draw_times(const struct osd_state *state, int left, int width,
+                       int y, uint32_t head)
+{
+    char time[16];
+    int right = left + width - 1;
+
+    if (state->paused)
+        icon_pause(left, y, 7, TEXT);
+    else if (state->scan)
+        chevron(left + (state->scan < 0), y, state->scan, ACCENT);
     else
-        icon_play(x0, ty, 7, TEXT);
-    fmt_time(t, sizeof(t), head);
-    text(x0 + 10, ty, t, s->seeking ? ACCENT : TEXT);
+        icon_play(left, y, 7, TEXT);
+    osd_format_time(time, sizeof(time), head);
+    text(left + 10, y, time, state->seeking ? ACCENT : TEXT);
 
-    int right = x0 + w - 1;
-    if (s->duration)
+    if (state->duration)
     {
-        t[0] = '-';
-        fmt_time(t + 1, sizeof(t) - 1, s->duration - MIN(head, s->duration));
-        text_right(right, ty, t, DIM);
-        right -= osd_text_width(t) + 5;
+        time[0] = '-';
+        osd_format_time(time + 1, sizeof(time) - 1,
+                        state->duration - MIN(head, state->duration));
+        text_right(right, y, time, DIM);
+        right -= osd_text_width(time) + 5;
     }
 #ifdef HAVE_TOUCHSCREEN
     /* the captions are a button in the top bar; the battery and the sound's
        way stand here */
-    draw_battery((W - 12) / 2 + 4, ty);
-    if (s->bluetooth)
-        sprite((W - 12) / 2 - 8, ty, &spr_bt);
+    draw_battery((canvas_w - 12) / 2 + 4, y);
+    if (state->bluetooth)
+        sprite((canvas_w - 12) / 2 - 8, y, &spr_bt);
 #else
-    if (s->captions)
-        sprite_tint(right - 10, ty, &spr_cc, s->captions > 1 ? TEXT : TRACK,
-                    s->captions > 1 ? INK : PANEL);
+    if (state->captions)
+        sprite_tint(right - 10, y, &spr_cc, state->captions > 1 ? TEXT : TRACK,
+                    state->captions > 1 ? INK : PANEL);
 #endif
+}
 
-    /* a seek's target above the bar */
-    if (s->seeking && s->duration)
-    {
-        fmt_time(t, sizeof(t), s->seek_ms);
-        int bw = osd_text_width(t) + 6;
-        int bx = MIN(MAX(hx - bw / 2, 1), W - 1 - bw);
-        int by = y - 14;
-        box(bx, by, bw, 11, INK, ACCENT);
-        text(bx + 3, by + 2, t, INK);
-        /* its pointer */
-        fill(hx - 2, by + 10, 5, 1, ACCENT);
-        fill(hx - 1, by + 11, 3, 1, ACCENT);
-        put(hx - 3, by + 10, INK);
-        put(hx + 3, by + 10, INK);
-        put(hx - 2, by + 11, INK);
-        put(hx + 2, by + 11, INK);
-        put(hx - 1, by + 12, INK);
-        put(hx, by + 12, ACCENT);
-        put(hx + 1, by + 12, INK);
-        put(hx, by + 13, INK);
-    }
+/* A seek's target above the panel at y, pointing at head_x */
+static void draw_seek_target(uint32_t ms, int head_x, int y)
+{
+    char time[16];
+
+    osd_format_time(time, sizeof(time), ms);
+    const int width = osd_text_width(time) + 6;
+    const int x = MIN(MAX(head_x - width / 2, 1), canvas_w - 1 - width);
+    const int top = y - 14;
+    box(x, top, width, 11, INK, ACCENT);
+    text(x + 3, top + 2, time, INK);
+    /* its pointer */
+    fill(head_x - 2, top + 10, 5, 1, ACCENT);
+    fill(head_x - 1, top + 11, 3, 1, ACCENT);
+    put(head_x - 3, top + 10, INK);
+    put(head_x + 3, top + 10, INK);
+    put(head_x - 2, top + 11, INK);
+    put(head_x + 2, top + 11, INK);
+    put(head_x - 1, top + 12, INK);
+    put(head_x, top + 12, ACCENT);
+    put(head_x + 1, top + 12, INK);
+    put(head_x, top + 13, INK);
+}
+
+static void draw_bottom(const struct osd_state *state, int y)
+{
+    int left = 5, width = canvas_w - 10;
+#ifdef HAVE_TOUCHSCREEN
+    left += timeline_inset();
+    width -= 2 * timeline_inset();
+#endif
+    const uint32_t head = state->seeking ? state->seek_ms : state->pos;
+    const int head_x = bar_x(state, head, left, width);
+
+    draw_bottom_edge(y);
+    shade(0, y, canvas_w, BOT_H);
+    fill(0, y, canvas_w, 1, PANEL_HI);
+    draw_timeline(state, left, width, y, head_x);
+    draw_times(state, left, width, y + 15, head);
+    if (state->seeking && state->duration)
+        draw_seek_target(state->seek_ms, head_x, y);
 }
 
 /* ---- the rest ---- */
@@ -1063,162 +1148,172 @@ static void draw_volume(int off)
 {
     int vol = rb->global_status->volume;
     int min = rb->sound_min(SOUND_VOLUME), max = rb->sound_max(SOUND_VOLUME);
-    int lit = max > min ? (VOL_STEPS * (vol - min) + (max - min) / 2) / (max - min) : 0;
-    int h = 14 + VOL_STEPS * 4 + 12;
-    int x = W - VOL_W - 3 + off, y = (H - h) / 2;
-    char t[8];
+    int steps_lit = max > min ? (VOL_STEPS * (vol - min) + (max - min) / 2) /
+                                (max - min) : 0;
+    int height = 14 + VOL_STEPS * 4 + 12;
+    int x = canvas_w - VOL_W - 3 + off, y = (canvas_h - height) / 2;
+    char text_db[8];
 
-    box(x, y, VOL_W, h, INK, PANEL);
+    box(x, y, VOL_W, height, INK, PANEL);
     fill(x + 1, y + 1, VOL_W - 2, 1, PANEL_HI);
     sprite(x + 5, y + 4, vol <= min ? &spr_mute : &spr_speaker);
     for (int i = 0; i < VOL_STEPS; i++)
     {
-        int sy = y + 14 + (VOL_STEPS - 1 - i) * 4;
-        bool on = i < lit;
-        fill(x + 4, sy, VOL_W - 8, 3, on ? ACCENT : TRACK_LO);
+        int step_y = y + 14 + (VOL_STEPS - 1 - i) * 4;
+        bool on = i < steps_lit;
+        fill(x + 4, step_y, VOL_W - 8, 3, on ? ACCENT : TRACK_LO);
         if (on)
-            fill(x + 4, sy, VOL_W - 8, 1, ACCENT_HI);
+            fill(x + 4, step_y, VOL_W - 8, 1, ACCENT_HI);
     }
-    rb->snprintf(t, sizeof(t), "%d", rb->sound_val2phys(SOUND_VOLUME, vol) / 10);
-    text(x + (VOL_W - osd_text_width(t)) / 2, y + h - 10, t, TEXT);
+    rb->snprintf(text_db, sizeof(text_db), "%d",
+                 rb->sound_val2phys(SOUND_VOLUME, vol) / 10);
+    text(x + (VOL_W - osd_text_width(text_db)) / 2, y + height - 10, text_db,
+         TEXT);
 }
 
 /* Play or pause, big, in a box that opens and closes as a wipe */
-static void draw_pop(const struct osd_state *s)
+static void draw_pop(const struct osd_state *state)
 {
-    long t = *rb->current_tick - o.pop_tick;
+    long age = *rb->current_tick - osd.pop_tick;
     static const uint8_t open[] = { 5, 15, 25 };
-    int full = 25, h;
+    int full = 25, height;
 
-    if (t >= POP_TICKS + 6)
+    if (age >= POP_TICKS + 6)
     {
-        o.popped = false;
+        osd.popped = false;
         return;
     }
-    if (t < 6)
-        h = open[t / 2];
-    else if (t < POP_TICKS)
-        h = full;
+    if (age < 6)
+        height = open[age / 2];
+    else if (age < POP_TICKS)
+        height = full;
     else
-        h = open[2 - (t - POP_TICKS) / 2];
-    int x = (W - full) / 2, y = (H - h) / 2;
-    shade(x + 1, y + 1, full - 2, h - 2);
-    box(x, y, full, h, INK, INK);
-    shade(x + 2, y + 1, full - 4, h - 2);
-    fill(x + 1, y + 1, 1, h - 2, PANEL_HI);
-    if (h == full)
+        height = open[2 - (age - POP_TICKS) / 2];
+    int x = (canvas_w - full) / 2, y = (canvas_h - height) / 2;
+    shade(x + 1, y + 1, full - 2, height - 2);
+    box(x, y, full, height, INK, INK);
+    shade(x + 2, y + 1, full - 4, height - 2);
+    fill(x + 1, y + 1, 1, height - 2, PANEL_HI);
+    if (height == full)
     {
-        if (s->paused)
+        if (state->paused)
             icon_pause(x + 7, y + 7, 11, TEXT);
         else
             icon_play(x + 8, y + 7, 11, TEXT);
     }
 }
 
-/* Three chevrons at the side seeked to, one lit after the other, and how
- * far (or how fast) */
-static void draw_hint(const struct osd_state *s)
+/* How far a seek goes or how fast a scan; what it was, once it is over */
+static void describe_hint(const struct osd_state *state)
 {
-    int dir = o.hint_dir;
-    int cx = dir > 0 ? W * 3 / 4 : W / 4;
-    int y = H / 2 - 12;
-    int lit = (*rb->current_tick / 8) % 3;
-#ifdef HAVE_TOUCHSCREEN
-    /* the buttons are in the way: only the distance, under them */
-    bool below = o.bars.target == 0;
-    if (below)
+    if (state->scan)
+        rb->snprintf(osd.hint, sizeof(osd.hint), "x%d",
+                     state->scan < 0 ? -state->scan : state->scan);
+    else if (state->seeking)
     {
-        cx = W / 2;
-        y = (H + BTN) / 2 + 4;
+        int32_t distance = state->seek_ms - state->seek_from;
+        distance = (distance + (distance < 0 ? -500 : 500)) / 1000;
+        rb->snprintf(osd.hint, sizeof(osd.hint), "%c%ld s",
+                     distance < 0 ? '-' : '+',
+                     (long)(distance < 0 ? -distance : distance));
     }
-#endif
-
-    if (s->scan)
-        rb->snprintf(o.hint, sizeof(o.hint), "x%d",
-                     s->scan < 0 ? -s->scan : s->scan);
-    else if (s->seeking)
-    {
-        int32_t d = s->seek_ms - s->seek_from;
-        d = (d + (d < 0 ? -500 : 500)) / 1000;
-        rb->snprintf(o.hint, sizeof(o.hint), "%c%ld s", d < 0 ? '-' : '+',
-                     (long)(d < 0 ? -d : d));
-    }
-    for (int i = 0; i < 3; i++)
-    {
-        int n = dir > 0 ? i : 2 - i;
-        int x = cx - 9 + i * 6;
-#ifdef HAVE_TOUCHSCREEN
-        if (below)
-            break;
-#endif
-        for (int j = -1; j <= 1; j++)
-            for (int k = -1; k <= 1; k++)
-                chevron(x + k, y + j, dir, INK);
-        chevron(x, y, dir, n == lit ? ACCENT : TEXT);
-    }
-    text_outlined(cx - osd_text_width(o.hint) / 2,
-#ifdef HAVE_TOUCHSCREEN
-                  below ? y : y + 11,
-#else
-                  y + 11,
-#endif
-                  o.hint, -1, TEXT);
 }
 
-/* Word wrap s into up to max lines of at most maxw pixels */
-static int wrap(const char *s, int maxw, const char **lines, int *lens, int max)
+/* Three outlined chevrons, one lit after the other */
+static void draw_chevrons(int x, int y, int direction)
 {
-    int n = 0;
+    const int lit = (*rb->current_tick / 8) % 3;
 
-    while (*s && n < max)
+    for (int i = 0; i < 3; i++, x += 6)
     {
-        const char *end = s, *q = s;
-        while (*q && *q != '\n')
-        {
-            const char *wend = q;
-            while (*wend && *wend != ' ' && *wend != '\n')
-                wend++;
-            if (end > s && text_width_n(s, wend - s) > maxw)
-                break;
-            end = wend;
-            q = wend;
-            while (*q == ' ')
-                q++;
-        }
-        lines[n] = s;
-        lens[n++] = end - s;
-        s = end;
-        while (*s == ' ')
-            s++;
-        if (*s == '\n')
-            s++;
+        const int order = direction > 0 ? i : 2 - i;
+        for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+                chevron(x + dx, y + dy, direction, INK);
+        chevron(x, y, direction, order == lit ? ACCENT : TEXT);
     }
-    return n;
+}
+
+/* Chevrons at the side seeked to, and how far (or how fast) */
+static void draw_hint(const struct osd_state *state)
+{
+    int centre_x = osd.hint_dir > 0 ? canvas_w * 3 / 4 : canvas_w / 4;
+    int text_y = canvas_h / 2 - 1;
+
+    describe_hint(state);
+#ifdef HAVE_TOUCHSCREEN
+    /* the buttons are in the way: only the distance, under them */
+    if (osd.bars.target == 0)
+    {
+        centre_x = canvas_w / 2;
+        text_y = (canvas_h + BTN) / 2 + 4;
+    }
+    else
+#endif
+        draw_chevrons(centre_x - 9, text_y - 11, osd.hint_dir);
+    text_outlined(centre_x - osd_text_width(osd.hint) / 2, text_y, osd.hint,
+                  -1, TEXT);
+}
+
+/* Word wrap string into up to max_lines lines of at most max_width pixels:
+ * where each starts and its length. Returns how many. */
+static int wrap(const char *string, int max_width, const char **lines,
+                int *lens, int max_lines)
+{
+    int count = 0;
+
+    while (*string && count < max_lines)
+    {
+        const char *end = string, *word = string;
+        while (*word && *word != '\n')
+        {
+            const char *word_end = word;
+            while (*word_end && *word_end != ' ' && *word_end != '\n')
+                word_end++;
+            if (end > string &&
+                text_width_n(string, word_end - string) > max_width)
+                break;
+            end = word_end;
+            word = word_end;
+            while (*word == ' ')
+                word++;
+        }
+        lines[count] = string;
+        lens[count++] = end - string;
+        string = end;
+        while (*string == ' ')
+            string++;
+        if (*string == '\n')
+            string++;
+    }
+    return count;
 }
 
 /* A note at the top, with an accent stripe */
 static void draw_toast(int y)
 {
-    int w = MIN(osd_text_width(o.toast) + 10, W - 8), x = (W - w) / 2;
+    int width = MIN(osd_text_width(osd.toast) + 10, canvas_w - 8);
+    int x = (canvas_w - width) / 2;
 
-    box(x, y, w, 13, INK, PANEL);
+    box(x, y, width, 13, INK, PANEL);
     fill(x + 1, y + 1, 2, 11, ACCENT);
-    text_n(x + 6, y + 3, o.toast, -1, TEXT, w - 9);
+    text_n(x + 6, y + 3, osd.toast, -1, TEXT, width - 9);
 }
 
 /* Up to 4 lines centred, their bottom at y */
 static void draw_caption(const char *cue, int y)
 {
     const char *lines[4];
-    int lens[4], maxw = W - 8, hard = 1;
-    int n = wrap(cue, maxw, lines, lens, 4);
+    int lens[4], own_lines = 1;
+    const int max_width = canvas_w - 8;
+    int count = wrap(cue, max_width, lines, lens, 4);
     char flow[160];
 
     /* the cue's own lines too long: flowed as one, but for dialogue
        ("- ...") lines, rather than leave a word alone on a line */
-    for (const char *c = cue; *c; c++)
-        hard += *c == '\n';
-    if (n > hard && rb->strlen(cue) < sizeof(flow))
+    for (const char *next = cue; *next; next++)
+        own_lines += *next == '\n';
+    if (count > own_lines && rb->strlen(cue) < sizeof(flow))
     {
         for (int i = 0; ; i++)
         {
@@ -1226,76 +1321,116 @@ static void draw_caption(const char *cue, int y)
             if (!cue[i])
                 break;
         }
-        n = wrap(flow, maxw, lines, lens, 4);
+        count = wrap(flow, max_width, lines, lens, 4);
     }
 
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < count; i++)
     {
-        int w = MIN(text_width_n(lines[i], lens[i]), maxw);
-        text_outlined((W - w) / 2, y - (n - i) * 10 + 1, lines[i], lens[i], TEXT);
+        const int width = MIN(text_width_n(lines[i], lens[i]), max_width);
+        text_outlined((canvas_w - width) / 2, y - (count - i) * 10 + 1,
+                      lines[i], lens[i], TEXT);
     }
 }
 
-bool osd_draw(const struct osd_state *s)
+/* The canvas as the video lies now */
+static void take_canvas(void)
+{
+    canvas = video_canvas();
+    canvas_w = canvas->w;
+    canvas_h = canvas->h;
+}
+
+/* The bars and the buttons, slid out by `out` rows (BOT_H: hidden).
+ * keep_bars: they are on the screen already, but for their edges, which lie
+ * on the picture. */
+static void draw_bars(const struct osd_state *state, int out, bool keep_bars)
+{
+    if (keep_bars)
+    {
+        draw_top_edge(0);
+        draw_bottom_edge(canvas_h - BOT_H);
+    }
+    else
+    {
+        draw_top(state, -bars_top_off(out));
+        draw_bottom(state, canvas_h - BOT_H + out);
+    }
+#ifdef HAVE_TOUCHSCREEN
+    if (out == 0)
+        draw_play_buttons(state->paused);
+#endif
+}
+
+/* The seek's hint and the play or pause pop, while they last */
+static bool draw_hint_and_pop(const struct osd_state *state)
+{
+    if (osd.hint_dir && !TIME_BEFORE(*rb->current_tick, osd.hint_until) &&
+        !state->scan)
+        osd.hint_dir = 0;
+#ifdef HAVE_TOUCHSCREEN
+    /* the play button shows it */
+    if (osd.popped && osd.bars.target == 0)
+        osd.popped = false;
+#endif
+    const bool drew = osd.hint_dir || osd.popped;
+    if (osd.hint_dir)
+        draw_hint(state);
+    if (osd.popped)
+        draw_pop(state);
+    return drew;
+}
+
+bool osd_draw(const struct osd_state *state, bool keep_bars)
 {
     bool drew = false;
 
-    cv = video_canvas();
-    W = cv->w;
-    H = cv->h;
-    o.drawn = *rb->current_tick;
+    take_canvas();
+    osd.drawn = *rb->current_tick;
 
-    int bars = slide_to(&o.bars, bars_wanted(s) ? 0 : BOT_H);
-    int top_off = bars * (TOP_BAR + 2) / BOT_H;
-    int cap_y = H - 3;
-    if (bars < BOT_H)
-    {
-        draw_top(s, -top_off);
-        draw_bottom(s, H - BOT_H + bars);
-        cap_y = H - BOT_H + bars - 3;
-        drew = true;
-#ifdef HAVE_TOUCHSCREEN
-        if (bars == 0)
-            draw_buttons(s, 0, false);
+    const int bars_out = slide_to(&osd.bars, keep_bars || bars_wanted(state) ?
+                                             0 : BOT_H);
+    int caption_y = canvas_h - 3;
+#ifdef VIDEO_KEEP_BARS
+    osd.bars_drawn = bars_out == 0 && !keep_bars;
 #endif
+    if (bars_out < BOT_H)
+    {
+        draw_bars(state, bars_out, keep_bars);
+        caption_y -= BOT_H - bars_out;
+        drew = true;
     }
     /* the cue on screen belongs to where a seek leaves */
-    if (s->caption && *s->caption && !s->seeking)
+    if (state->caption && *state->caption && !state->seeking)
     {
-        draw_caption(s->caption, cap_y);
+        draw_caption(state->caption, caption_y);
         drew = true;
     }
-    if (TIME_BEFORE(*rb->current_tick, o.toast_until))
+    if (TIME_BEFORE(*rb->current_tick, osd.toast_until))
     {
-        draw_toast(TOP_BAR + 4 - top_off);
+        draw_toast(TOP_BAR + 4 - bars_top_off(bars_out));
         drew = true;
     }
-    if (o.hint_dir && !TIME_BEFORE(*rb->current_tick, o.hint_until) && !s->scan)
-        o.hint_dir = 0;
-    if (o.hint_dir)
-    {
-        draw_hint(s);
+    if (draw_hint_and_pop(state))
         drew = true;
-    }
-#ifdef HAVE_TOUCHSCREEN
-    /* the play button shows it */
-    if (o.popped && o.bars.target == 0)
-        o.popped = false;
-#endif
-    if (o.popped)
+    const bool volume = TIME_BEFORE(*rb->current_tick, osd.volume_until);
+    const int volume_out = slide_to(&osd.volume, volume ? 0 : VOL_W + 3);
+    if (volume_out < VOL_W + 3)
     {
-        draw_pop(s);
-        drew = true;
-    }
-    int vol = slide_to(&o.volume,
-                       TIME_BEFORE(*rb->current_tick, o.volume_until) ? 0 : VOL_W + 3);
-    if (vol < VOL_W + 3)
-    {
-        draw_volume(vol);
+        draw_volume(volume_out);
         drew = true;
     }
     return drew;
 }
+
+#ifdef VIDEO_KEEP_BARS
+bool osd_keep_bars(const struct osd_state *state, int *top, int *bottom)
+{
+    *top = TOP_BAR;
+    *bottom = BOT_H;
+    return osd.bars_drawn && bars_wanted(state) && !osd.pressed &&
+           !state->paused && !state->seeking && !state->scan;
+}
+#endif
 
 /* ---- cards ---- */
 
@@ -1303,43 +1438,44 @@ bool osd_draw(const struct osd_state *s)
 #define ITEM_H      (LCD_DPI * 40 / 160)    /* a row for a finger */
 #define LABEL_SCALE 2
 #define MENU_W      260
+#define HEAD_H      26      /* a "<" and the title: a tap there closes */
 #else
 #define ITEM_H      11
 #define LABEL_SCALE 1
 #define MENU_W      140
-#endif
 #define HEAD_H      15
+#endif
 #define PARA_GAP    4       /* between a message's paragraphs */
 #define CARD_RISE   24      /* it slides up this far into place */
 
 void osd_card_open(void)
 {
-    o.card.off = o.card.target = CARD_RISE;
-    o.card.tick = *rb->current_tick;
+    osd.card.off = osd.card.target = CARD_RISE;
+    osd.card.tick = *rb->current_tick;
 #ifdef HAVE_TOUCHSCREEN
-    o.last_sel = -1;
+    osd.last_sel = -1;
 #endif
 }
 
 /* The menu's first row shown. By touch the rows scroll apart from the
  * selection, which they follow only when it moves. */
-static int card_first(int n, int rows, int selected)
+static int card_first(int count, int rows, int selected)
 {
 #ifdef HAVE_TOUCHSCREEN
-    if (selected != o.last_sel)
+    if (selected != osd.last_sel)
     {
-        if (o.last_sel < 0)
-            o.first = selected - rows / 2;
-        else if (selected < o.first)
-            o.first = selected;
-        else if (selected >= o.first + rows)
-            o.first = selected - rows + 1;
-        o.last_sel = selected;
+        if (osd.last_sel < 0)
+            osd.first = selected - rows / 2;
+        else if (selected < osd.first)
+            osd.first = selected;
+        else if (selected >= osd.first + rows)
+            osd.first = selected - rows + 1;
+        osd.last_sel = selected;
     }
-    o.first = MIN(MAX(o.first, 0), n - rows);
-    return o.first;
+    osd.first = MIN(MAX(osd.first, 0), count - rows);
+    return osd.first;
 #else
-    return MIN(MAX(selected - rows / 2, 0), n - rows);
+    return MIN(MAX(selected - rows / 2, 0), count - rows);
 #endif
 }
 
@@ -1347,165 +1483,195 @@ static int card_first(int n, int rows, int selected)
  * top left in *x, *y */
 static void card(const char *title, int w, int h, int *x, int *y)
 {
-    cv = video_canvas();
-    W = cv->w;
-    H = cv->h;
-
-    shade(0, 0, W, H);
-    *x = (W - w) / 2;
-    *y = (H - h) / 2 + slide_to(&o.card, 0);
+    take_canvas();
+#ifdef VIDEO_KEEP_BARS
+    osd.bars_drawn = false;
+#endif
+    shade(0, 0, canvas_w, canvas_h);
+    *x = (canvas_w - w) / 2;
+    *y = (canvas_h - h) / 2 + slide_to(&osd.card, 0);
     box(*x, *y, w, h, INK, PANEL);
     fill(*x + 1, *y + 1, w - 2, 1, PANEL_HI);
+#ifdef HAVE_TOUCHSCREEN
+    /* the way out in sight, as the theme's Back */
+    for (int row = 0; row < 13; row++)
+        fill(*x + 14 - MIN(row, 12 - row), *y + 6 + row, 3, 1, ACCENT);
+    text_scale = LABEL_SCALE;
+    text_n(*x + 22, *y + (HEAD_H - 7 * text_scale) / 2, title, -1, ACCENT,
+           w - 28);
+    text_scale = 1;
+#else
     text_n(*x + 6, *y + 4, title, -1, ACCENT, w - 12);
+#endif
     fill(*x + 4, *y + HEAD_H - 2, w - 8, 1, PANEL_HI);
 }
 
-void osd_draw_menu(const char *title, const struct osd_item *items, int n,
-                   int selected)
+/* How many rows of count a card has room for */
+static int card_rows(int count)
 {
-    cv = video_canvas();
-    int w = MIN(cv->w - 12, MENU_W);
-    int rows = MIN(n, (cv->h - 8 - HEAD_H - 3) / ITEM_H);
-    int first = card_first(n, rows, selected);
-    int x, y;
-
-    card(title, w, HEAD_H + rows * ITEM_H + 3, &x, &y);
-#ifdef HAVE_TOUCHSCREEN
-    o.card_x = x;
-    o.card_y = (H - (HEAD_H + rows * ITEM_H + 3)) / 2;
-    o.card_w = w;
-    o.card_rows = rows;
-    o.card_n = n;
-#endif
-    for (int i = 0; i < rows; i++)
-    {
-        const struct osd_item *it = &items[first + i];
-        bool sel = first + i == selected;
-        int iy = y + HEAD_H + i * ITEM_H;
-        unsigned fg = sel ? INK : TEXT, vc = sel ? INK : DIM;
-        int right = x + w - 6;
-        int ty = iy + (ITEM_H - 7) / 2;
-#ifdef HAVE_TOUCHSCREEN
-        bool arrows = it->adjust;       /* tapped either side */
-#else
-        bool arrows = sel && it->adjust;
-#endif
-
-        if (sel)
-        {
-            box(x + 2, iy, w - 4, ITEM_H, ACCENT, ACCENT);
-            fill(x + 3, iy, w - 6, 1, ACCENT_HI);
-            fill(x + 3, iy + ITEM_H - 1, w - 6, 1, ACCENT_LO);
-        }
-        if (it->value)
-        {
-            int vw = osd_text_width(it->value);
-            if (arrows)
-            {
-                chevron(right - 4, ty, 1, sel ? INK : DIM);
-                right -= 8;
-            }
-            text_right(right, ty, it->value, vc);
-            right -= vw + 2;
-            if (arrows)
-            {
-                chevron(right - 4, ty, -1, sel ? INK : DIM);
-                right -= 8;
-            }
-            right -= 4;
-        }
-        ts = LABEL_SCALE;
-        text_n(x + 6, iy + (ITEM_H - 7 * ts) / 2, it->label, -1, fg,
-               right - x - 6);
-        ts = 1;
-    }
-    /* more above or below */
-    if (first > 0)
-        icon_play(x + w - 9, y + 5, 3, DIM);
-    if (first + rows < n)
-        icon_play(x + w - 9, y + HEAD_H + rows * ITEM_H, 3, DIM);
+    return MIN(count, (video_canvas()->h - 8 - HEAD_H - 3) / ITEM_H);
 }
 
-void osd_draw_info(const char *title, const struct osd_item *items, int n)
+/* An item's value, up to right, between arrows if it can be changed. Returns
+ * where the label has to end. */
+static int draw_item_value(const struct osd_item *item, int right, int y,
+                           bool selected)
 {
-    cv = video_canvas();
-    int w = MIN(cv->w - 8, 150);
-    int rows = MIN(n, (cv->h - 8 - HEAD_H - 3) / ITEM_H);
-    int lw = 0, x, y;
+    const unsigned colour = selected ? INK : DIM;
+#ifdef HAVE_TOUCHSCREEN
+    const bool arrows = item->adjust;       /* tapped either side */
+#else
+    const bool arrows = selected && item->adjust;
+#endif
+
+    if (arrows)
+    {
+        chevron(right - 4, y, 1, colour);
+        right -= 8;
+    }
+    text_right(right, y, item->value, colour);
+    right -= osd_text_width(item->value) + 2;
+    if (arrows)
+    {
+        chevron(right - 4, y, -1, colour);
+        right -= 8;
+    }
+    return right - 4;
+}
+
+/* A menu's row in a card at x of that width */
+static void draw_item(const struct osd_item *item, int x, int y, int width,
+                      bool selected)
+{
+    int right = x + width - 6;
+
+    if (selected)
+    {
+        box(x + 2, y, width - 4, ITEM_H, ACCENT, ACCENT);
+        fill(x + 3, y, width - 6, 1, ACCENT_HI);
+        fill(x + 3, y + ITEM_H - 1, width - 6, 1, ACCENT_LO);
+    }
+    if (item->value)
+        right = draw_item_value(item, right, y + (ITEM_H - 7) / 2, selected);
+    text_scale = LABEL_SCALE;
+    text_n(x + 6, y + (ITEM_H - 7 * text_scale) / 2, item->label, -1,
+           selected ? INK : TEXT, right - x - 6);
+    text_scale = 1;
+}
+
+void osd_draw_menu(const char *title, const struct osd_item *items, int count,
+                   int selected)
+{
+    const int width = MIN(video_canvas()->w - 12, MENU_W);
+    const int rows = card_rows(count);
+    const int first = card_first(count, rows, selected);
+    const int height = HEAD_H + rows * ITEM_H + 3;
+    int x, y;
+
+    card(title, width, height, &x, &y);
+#ifdef HAVE_TOUCHSCREEN
+    osd.card_x = x;
+    osd.card_y = (canvas_h - height) / 2;
+    osd.card_w = width;
+    osd.card_rows = rows;
+    osd.card_n = count;
+#endif
+    for (int i = 0; i < rows; i++)
+        draw_item(&items[first + i], x, y + HEAD_H + i * ITEM_H, width,
+                  first + i == selected);
+    /* more above or below */
+    if (first > 0)
+        icon_play(x + width - 9, y + 5, 3, DIM);
+    if (first + rows < count)
+        icon_play(x + width - 9, y + HEAD_H + rows * ITEM_H, 3, DIM);
+}
+
+void osd_draw_info(const char *title, const struct osd_item *items, int count)
+{
+    const int width = MIN(video_canvas()->w - 8, 150);
+    const int rows = card_rows(count);
+    int label_w = 0, x, y;
 
     for (int i = 0; i < rows; i++)
-        lw = MAX(lw, osd_text_width(items[i].label));
-    card(title, w, HEAD_H + rows * ITEM_H + 3, &x, &y);
+        label_w = MAX(label_w, osd_text_width(items[i].label));
+    card(title, width, HEAD_H + rows * ITEM_H + 3, &x, &y);
     for (int i = 0; i < rows; i++)
     {
-        int iy = y + HEAD_H + i * ITEM_H + 1;
-        text(x + 6, iy, items[i].label, DIM);
+        const int row_y = y + HEAD_H + i * ITEM_H + 1;
+        text(x + 6, row_y, items[i].label, DIM);
         if (items[i].value)
-            text_n(x + 6 + lw + 7, iy, items[i].value, -1, TEXT,
-                   w - 12 - lw - 7);
+            text_n(x + 6 + label_w + 7, row_y, items[i].value, -1, TEXT,
+                   width - 12 - label_w - 7);
     }
+}
+
+/* A message's line; a paragraph's first has its "Label:" dimmed */
+static void draw_message_line(const char *line, int len, int x, int y,
+                              int max_width, bool first)
+{
+    const char *colon = first ? (rb->memchr)(line, ':', len) : NULL;
+    const int label = colon ? colon + 1 - line : 0;
+    int text_x = x;
+
+    if (label)
+        text_x = text_n(x, y, line, label, DIM, max_width);
+    text_n(text_x, y, line + label, len - label, TEXT,
+           max_width - (text_x - x));
 }
 
 void osd_draw_message(const char *title, const char *msg)
 {
-    cv = video_canvas();
-    int w = MIN(cv->w - 12, 140), maxw = w - 12;
+    const int width = MIN(video_canvas()->w - 12, 140), max_width = width - 12;
     const char *lines[8];
     int lens[8];
-    int n = wrap(msg, maxw, lines, lens, 8), paras = 0;
+    const int count = wrap(msg, max_width, lines, lens, 8);
+    int gaps = 0, x, y;
 
-    for (int i = 1; i < n; i++)
-        paras += lines[i][-1] == '\n';
-    int h = HEAD_H + 14 + n * 10 + paras * PARA_GAP + 14, x, y;
-    o.card.off = o.card.target = 0;     /* drawn once: no slide */
-    card(title, w, h, &x, &y);
-    sprite(x + (w - spr_warning.w) / 2, y + HEAD_H + 1, &spr_warning);
-    int ty = y + HEAD_H + 14;
-    for (int i = 0; i < n; i++, ty += 10)
+    for (int i = 1; i < count; i++)
+        gaps += lines[i][-1] == '\n';
+    const int height = HEAD_H + 14 + count * 10 + gaps * PARA_GAP + 14;
+    osd.card.off = osd.card.target = 0;     /* drawn once: no slide */
+    card(title, width, height, &x, &y);
+    sprite(x + (width - spr_warning.w) / 2, y + HEAD_H + 1, &spr_warning);
+    int line_y = y + HEAD_H + 14;
+    for (int i = 0; i < count; i++, line_y += 10)
     {
-        int tx = x + 6, k = 0;
-        /* a paragraph: a little apart, its "Label:" dimmed */
-        if (lines[i] == msg || lines[i][-1] == '\n')
-        {
-            if (i > 0)
-                ty += PARA_GAP;
-            const char *colon = (rb->memchr)(lines[i], ':', lens[i]);
-            if (colon)
-            {
-                k = colon + 1 - lines[i];
-                tx = text_n(tx, ty, lines[i], k, DIM, maxw);
-            }
-        }
-        text_n(tx, ty, lines[i] + k, lens[i] - k, TEXT, maxw - (tx - x - 6));
+        const bool first = i == 0 || lines[i][-1] == '\n';
+        if (first && i > 0)
+            line_y += PARA_GAP;
+        draw_message_line(lines[i], lens[i], x + 6, line_y, max_width, first);
     }
     const char *hint = "Press any key";
-    text(x + (w - osd_text_width(hint)) / 2, y + h - 12, hint, DIM);
+    text(x + (width - osd_text_width(hint)) / 2, y + height - 12, hint, DIM);
 }
 
 #ifdef HAVE_TOUCHSCREEN
 int osd_card_hit(int x, int y, bool *left)
 {
-    int cx, cy;
+    int canvas_x, canvas_y;
 
-    osd_to_canvas(x, y, &cx, &cy);
-    if (cx < o.card_x || cx >= o.card_x + o.card_w || cy < o.card_y ||
-        cy >= o.card_y + HEAD_H + o.card_rows * ITEM_H + 3)
+    osd_to_canvas(x, y, &canvas_x, &canvas_y);
+    if (canvas_x < osd.card_x || canvas_x >= osd.card_x + osd.card_w ||
+        canvas_y < osd.card_y ||
+        canvas_y >= osd.card_y + HEAD_H + osd.card_rows * ITEM_H + 3)
         return OSD_CARD_OUTSIDE;
-    int row = (cy - o.card_y - HEAD_H) / ITEM_H;
-    if (cy < o.card_y + HEAD_H || row >= o.card_rows)
+    if (canvas_y < osd.card_y + HEAD_H)
+        return OSD_CARD_OUTSIDE;        /* the head, its "<" */
+    int row = (canvas_y - osd.card_y - HEAD_H) / ITEM_H;
+    if (row >= osd.card_rows)
         return -1;
-    *left = cx < o.card_x + o.card_w / 4;
-    return o.first + row;
+    *left = canvas_x < osd.card_x + osd.card_w / 4;
+    return osd.first + row;
 }
 
 int osd_card_first(void)
 {
-    return o.first;
+    return osd.first;
 }
 
 void osd_card_scroll(int first)
 {
-    o.first = MIN(MAX(first, 0), MAX(o.card_n - o.card_rows, 0));
+    osd.first = MIN(MAX(first, 0), MAX(osd.card_n - osd.card_rows, 0));
 }
 
 int osd_card_row_h(void)

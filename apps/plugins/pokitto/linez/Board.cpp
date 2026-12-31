@@ -95,7 +95,7 @@ void Board::StorePiece(int pX, int pY, int pPiece, int pRotation)
 		{
 			// Store only the blocks of the piece that are not holes
 			//if (mPieces->GetBlockType(pPiece, pRotation, j2, i2) != 0)
-            if (Pieces::GetBlockType(pPiece, pRotation, j2, i2) != 0)
+            if (Pieces::GetBlockType(pPiece, pRotation, j2, i2) != 0 && j1 >= 0) // not above the board
 			{
 				//mBoard[i1][j1] = POS_FILLED;
 				mBoardcolor[i1][j1] = mColor;

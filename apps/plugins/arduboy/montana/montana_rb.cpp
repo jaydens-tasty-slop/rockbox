@@ -15,9 +15,10 @@ static const char *const help[] = {
     "Montana (Gaps) Solitaire: put the 52 cards in four ordered rows, 2 "
     "to king.", "",
     "Directions: choose a card.", "",
-    "Select: move the card to its gap (A); hint if enabled.", "",
-    "Select + Down: reshuffle (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: move the card to its gap (A); hint if enabled.",
+            "A: move the card to its gap; hint if enabled."), "",
+    AB_HELP("Select + Down: reshuffle (B).", "B: reshuffle."), "",
+    AB_HELP_MENU,
     NULL
 };
 

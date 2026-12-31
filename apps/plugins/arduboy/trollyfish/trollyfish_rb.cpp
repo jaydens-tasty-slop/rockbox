@@ -16,9 +16,10 @@ static const char *const help[] = {
     "Swim the Trolly Fish through the shopping-cart littered sea: avoid "
     "the enemies, grab the power-ups and shoot back.", "",
     "Up/Down: swim.", "",
-    "Select: fire bubbles or an electric shock (B); confirms in menus.", "",
-    "Select + Down: pause (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire bubbles or an electric shock (B); confirms in menus.",
+            "B: fire bubbles or an electric shock; confirms in menus."), "",
+    AB_HELP("Select + Down: pause (A).", "A: pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

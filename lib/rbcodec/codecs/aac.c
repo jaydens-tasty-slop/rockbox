@@ -234,7 +234,7 @@ enum codec_status codec_run(void)
         /* Output the audio */
         ci->yield();
 
-#ifdef YP3_SL6801
+#ifdef SL6801_FAMILY
         /* mono too: libfaad upmixes it to stereo only with PS_DEC */
         frame_samples = frame_info.channels > 1 ?
             frame_info.samples >> 1 : frame_info.samples;
@@ -286,7 +286,7 @@ enum codec_status codec_run(void)
 
         if (framelength > 0)
         {
-#ifdef YP3_SL6801
+#ifdef SL6801_FAMILY
             int ch1 = frame_info.channels > 1; /* mono: channel 0 twice */
 #else
             int ch1 = 1;

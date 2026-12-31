@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A coin-collecting jumper with enemies: five coins make an enemy "
     "appear, ten make a key appear. Grab the key.", "",
     "Left/Right: move. Up: jump.", "",
-    "Select: start / fire (B).", "",
-    "Select + Down: fire (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start / fire (B).", "B: start / fire."), "",
+    AB_HELP("Select + Down: fire (A).", "A: fire."), "",
+    AB_HELP_MENU,
     NULL
 };
 

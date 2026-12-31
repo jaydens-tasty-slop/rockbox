@@ -34,6 +34,7 @@
 #include "lang.h"
 #include "bidi.h"
 #include "keyboard.h"
+#include "keyboard_internal.h"
 #include "viewport.h"
 #include "file.h"
 #include "splash.h"
@@ -48,11 +49,6 @@
 
 
 #define DEFAULT_MARGIN 6
-#define KBD_BUF_SIZE 500
-
-/* Sentinel picker cell, drawn as an icon (the UI font has no glyph for it):
- * KBD_SPACE inserts a space. */
-#define KBD_SPACE 0x2423
 
 #ifdef HAVE_TOUCHSCREEN
 /* Increase grid size so it responds better to taps */
@@ -69,6 +65,12 @@
 #endif
 #define GRID_SIZE(s, x)   \
         ((s) == SCREEN_MAIN && MIN_GRID_SIZE > (x) ? MIN_GRID_SIZE: (x))
+#endif
+
+#if defined(HAVE_KBD_POINT_MODE) && defined(HAVE_LCD_ROUNDED_CORNERS)
+/* The keys to tap need all of the panel's height: only the text line keeps
+ * clear of its rounded corners */
+#define KBD_FULL_HEIGHT
 #endif
 
 #if (CONFIG_KEYPAD == IRIVER_H100_PAD) \
@@ -93,71 +95,10 @@
 #define KBD_TOGGLE_INPUT
 #endif
 
-#define CHANGED_PICKER 1
-#define CHANGED_CURSOR 2
-#define CHANGED_TEXT   3
-
-enum ekbd_viewports
-{
-    eKBD_VP_TEXT = 0,
-    eKBD_VP_PICKER,
-    eKBD_VP_MENU,
-    eKBD_COUNT_VP_COUNT
-};
-
-struct keyboard_parameters
-{
-    struct viewport *kbd_viewports;
-    ucschar_t kbd_buf[KBD_BUF_SIZE];
-    ucschar_t *kbd_buf_ptr;
-    unsigned short max_line_len;
-    int default_lines;
-    unsigned int last_k;
-    unsigned int last_i;
-    unsigned short font_w;
-    unsigned short font_h;
-    unsigned int text_w;
-    int curfont;
-    int main_y;
-#ifdef HAVE_MORSE_INPUT
-    int old_main_y;
-#endif
-    int max_chars;
-    int max_chars_text;
-    int lines;
-    int pages;
-    int keyboard_margin;
-    int curpos;
-    int leftpos;
-    int page;
-    int x;
-    int y;
-    bool line_edit;
-#ifdef HAVE_TOUCHSCREEN
-    bool show_buttons;
-#endif
-};
-
-struct edit_state
-{
-    char* text;
-    int buflen;
-    int len_utf8;
-    int editpos;        /* Edit position on all screens */
-    bool cur_blink;     /* Cursor on/off flag */
-    bool hangul;
-    ucschar_t hlead, hvowel, htail;
-#ifdef HAVE_MORSE_INPUT
-    bool morse_mode;
-    bool morse_reading;
-    unsigned char morse_code;
-    int morse_tick;
-#endif
-    int changed;
-};
-
 static struct keyboard_parameters kbd_param[NB_SCREENS];
-static bool kbd_loaded = false;
+/* what kbd_buf holds */
+static enum { KBD_NONE, KBD_DEFAULT, KBD_FILE } __attribute__((packed))
+    kbd_loaded = KBD_NONE;
 
 #ifdef HAVE_MORSE_INPUT
 /* FIXME: We should put this to a configuration file. */
@@ -170,6 +111,20 @@ static const unsigned char morse_codes[] = {
     0x73,0x55,0x4c,0x61,0x5a,0x80 };
 #endif
 
+#if defined(HAVE_LCD_ROUNDED_CORNERS) && !defined(KBD_FULL_HEIGHT)
+/* The rows between the panel's rounded corners, where the keyboard's
+ * full-width lines are whole */
+static void kbd_corner_band(struct screen *sc, int *top, int *height)
+{
+    struct viewport vp = { 0 };
+    viewport_set_fullscreen(&vp, sc->screen_type);
+    if (sc->screen_type == SCREEN_MAIN)
+        viewport_trim_corners(&vp);
+    *top = vp.y;
+    *height = vp.height;
+}
+#endif
+
 static void keyboard_layout(struct viewport *kbd_vp,
                         struct keyboard_parameters *pm,
                                      struct screen *sc)
@@ -178,17 +133,30 @@ static void keyboard_layout(struct viewport *kbd_vp,
 
     unsigned short sc_w = sc->getwidth();
     unsigned short sc_h = sc->getheight();
+    int top = 0;
+#if defined(HAVE_LCD_ROUNDED_CORNERS) && !defined(KBD_FULL_HEIGHT)
+    int band_h;
+    kbd_corner_band(sc, &top, &band_h);
+    sc_h = band_h;
+#endif
 
     /* TEXT */
     struct viewport *vp = &kbd_vp[eKBD_VP_TEXT];
     /* make sure height is even for the text box */
     unsigned short text_height = (MAX(pm->font_h, (unsigned int)get_icon_height(sc->screen_type)) & ~1) + 2;
     vp->x = 0; /* LEFT */
-    vp->y = 0; /* TOP */
+    vp->y = top; /* TOP */
     vp->width = sc_w;
     vp->height = text_height;
     vp->font = pm->curfont;
     text_height += vp->x + 3;
+#ifdef KBD_FULL_HEIGHT
+    /* the letters themselves begin about a quarter down */
+    int left, right;
+    viewport_corner_insets(vp->height / 4, vp->height / 2, &left, &right);
+    vp->x = left;
+    vp->width -= left + right;
+#endif
 
     /* MENU */
     vp = &kbd_vp[eKBD_VP_MENU];
@@ -197,7 +165,7 @@ static void keyboard_layout(struct viewport *kbd_vp,
 #ifdef HAVE_LCD_SPLIT
     vp->y = MAX(LCD_SPLIT_POS, text_height); /* Sansa Clip/Clip+ */
 #else
-    vp->y = text_height; /* TOP */
+    vp->y = top + text_height; /* TOP */
 #endif
     vp->width = menu_w;
     vp->height = 0;
@@ -210,10 +178,10 @@ static void keyboard_layout(struct viewport *kbd_vp,
 #ifdef HAVE_LCD_SPLIT
     vp->y = MAX(LCD_SPLIT_POS, text_height - 2); /* Sansa Clip/Clip+ */
 #else
-    vp->y = text_height - 2; /* TOP */
+    vp->y = top + text_height - 2; /* TOP */
 #endif
     vp->width = sc_w - menu_w;
-    vp->height = sc_h - vp->y; /* (MAX SIZE) - OVERWRITTEN */
+    vp->height = top + sc_h - vp->y; /* (MAX SIZE) - OVERWRITTEN */
     vp->font = pm->curfont;
 }
 
@@ -251,7 +219,7 @@ int load_kbd(unsigned char* filename)
 
     if (filename == NULL)
     {
-        kbd_loaded = false;
+        kbd_loaded = KBD_NONE;
         return 0;
     }
 
@@ -282,7 +250,7 @@ int load_kbd(unsigned char* filename)
         if (read(fd, &buf[1], count) != (ssize_t)count)
         {
             close(fd);
-            kbd_loaded = false;
+            kbd_loaded = KBD_NONE;
             return 1;
         }
 
@@ -304,7 +272,7 @@ int load_kbd(unsigned char* filename)
     }
 
     close(fd);
-    kbd_loaded = true;
+    kbd_loaded = KBD_FILE;
 
     if (max_line_len < line_len)
         max_line_len = line_len;
@@ -436,7 +404,7 @@ static void kbd_calc_vp_params(struct keyboard_parameters *pm,
                             struct screen *sc, struct edit_state *state);
 static void kbd_draw_picker(struct keyboard_parameters *pm,
                             struct screen *sc, struct edit_state *state);
-static void kbd_draw_edit_line(struct keyboard_parameters *pm,
+KBD_SHARED void kbd_draw_edit_line(struct keyboard_parameters *pm,
                                struct screen *sc, struct edit_state *state);
 #ifdef HAVE_TOUCHSCREEN
 static void kbd_draw_buttons(struct keyboard_parameters *pm, struct screen *sc);
@@ -448,8 +416,9 @@ static void kbd_draw_hint(struct keyboard_parameters *pm, struct screen *sc);
 #endif
 static void kbd_insert_selected(struct keyboard_parameters *pm,
                                 struct edit_state *state);
-static void kbd_backspace(struct edit_state *state);
-static void kbd_move_cursor(struct edit_state *state, int dir);
+KBD_SHARED void kbd_insert_char(struct edit_state *state, ucschar_t ch);
+KBD_SHARED void kbd_backspace(struct edit_state *state);
+KBD_SHARED void kbd_move_cursor(struct edit_state *state, int dir);
 static void kbd_move_picker_horizontal(struct keyboard_parameters *pm,
                                        struct edit_state *state, int dir);
 static void kbd_move_picker_vertical(struct keyboard_parameters *pm,
@@ -496,6 +465,19 @@ int kbd_input(char* text, int buflen, ucschar_t *kbd)
     state.hangul = false;
     state.changed = 0;
 
+#ifdef HAVE_MODERN_KEYBOARD
+    /* A caller's own layout, and the voice UI, which names each cell the
+     * cursor is on, are the classic one's */
+    param->modern = !kbd && !(global_settings.talk_menu && talk_voice_loaded()) &&
+                    global_settings.keyboard_layout != KBD_LAYOUT_CLASSIC;
+    if (param->modern)
+    {
+        ret = kbd_modern_input(param, &state, kbd_loaded == KBD_FILE ?
+                                              param->kbd_buf : NULL);
+        done = true;
+    }
+    else
+#endif
     if (!kbd_loaded)
     {
         /* Copy default keyboard to buffer */
@@ -541,8 +523,8 @@ int kbd_input(char* text, int buflen, ucschar_t *kbd)
                     "ŚśŹ␣␣␣␣źŻż";
                 pm->default_lines = 8;
                 pm->max_line_len = 10;
-#elif (LCD_WIDTH >= 240) && (LCD_HEIGHT >= 320)
-            /* The same characters for a 240x320 screen: ten 24 px columns and
+#elif (LCD_WIDTH >= 240) && (LCD_HEIGHT >= 296)
+            /* The same characters for a 240x320 screen (or 240x296): ten 24 px columns and
              * five rows a page (cells of 5 mm or more at 160 dpi), the space
              * bar in the same cells on every page. Page two is page one
              * shifted; then the accented letters and the symbols. */
@@ -675,10 +657,10 @@ int kbd_input(char* text, int buflen, ucschar_t *kbd)
             /* initialize parameters */
             pm->x = pm->y = pm->page = 0;
         }
-        kbd_loaded = true;
+        kbd_loaded = KBD_DEFAULT;
     }
 
-    FOR_NB_SCREENS(l)
+    if (!done) FOR_NB_SCREENS(l)
     {
         struct keyboard_parameters *pm = &param[l];
 
@@ -699,8 +681,13 @@ int kbd_input(char* text, int buflen, ucschar_t *kbd)
         pm->kbd_viewports[eKBD_VP_PICKER].height = pm->main_y;
     }
 
-    if (global_settings.talk_menu)      /* voice UI? */
+    if (!done && global_settings.talk_menu)      /* voice UI? */
+    {
         talk_spell(state.text, true);   /* spell initial text */
+#if defined(HAVE_KBD_COMPACT_LAYOUT) && defined(SL6801_FAMILY)
+        talk_id(LANG_KBD_HINT, true);   /* the footer: the hold keys */
+#endif
+    }
 
     while (!done)
     {
@@ -758,7 +745,7 @@ int kbd_input(char* text, int buflen, ucschar_t *kbd)
          * typed the key it let go on */
         if (button == ACTION_TOUCHSCREEN)
             button = transition_edge_swipe(in_plugin_activity() ?
-                                           EDGE_NO_PULL | EDGE_NO_HOME : 0);
+                                           EDGE_NO_PULL | EDGE_NO_HOME : EDGE_NO_PULL);
         if (button == ACTION_TOUCHSCREEN)
             button = transition_swipe_back();
         if (button == ACTION_STD_MENU)
@@ -766,8 +753,6 @@ int kbd_input(char* text, int buflen, ucschar_t *kbd)
         if (button == ACTION_STD_MENU || button == ACTION_STD_CANCEL ||
             button == ACTION_WPS_BROWSE)
             button = ACTION_KBD_ABORT;
-        else if (button == ACTION_TREE_WPS)
-            button = ACTION_NONE;
 #endif
         if (button == ACTION_TOUCHSCREEN)
         {
@@ -1076,6 +1061,9 @@ static void kbd_calc_vp_params(struct keyboard_parameters *pm,
 
     /* calculate pm->pages and pm->lines */
     sc_h = vp->height;/**sc->getheight()**/;
+#ifdef KBD_FULL_HEIGHT
+    sc_h += pm->font_h; /* the text line is above vp: no row for it here */
+#endif
 #ifdef HAVE_TOUCHSCREEN
     int button_h = 0;
     bool flippage_button = false;
@@ -1259,6 +1247,9 @@ static void kbd_draw_picker(struct keyboard_parameters *pm,
                 sc->putsxy(cx + (pm->font_w-w) / 2,
                            cy + (pm->font_h-h) / 2, outline);
             }
+#ifdef HAVE_KBD_DRAW_YIELD
+            yield();
+#endif
         }
 
         if (!pm->line_edit)
@@ -1353,7 +1344,7 @@ static int kbd_caret_visual_x(struct screen *sc, const char *vis, int cpos)
     return x;
 }
 
-static void kbd_draw_edit_line(struct keyboard_parameters *pm,
+KBD_SHARED void kbd_draw_edit_line(struct keyboard_parameters *pm,
                                struct screen *sc, struct edit_state *state)
 {
     int w;
@@ -1362,6 +1353,9 @@ static void kbd_draw_edit_line(struct keyboard_parameters *pm,
     struct viewport *vp = &pm->kbd_viewports[eKBD_VP_TEXT];
     last = sc->set_viewport(vp);
     sc->clear_viewport();
+#ifdef HAVE_MODERN_KEYBOARD
+    if (!pm->modern)
+#endif
     sc->hline(1, vp->width - 1, vp->height - 1);
 
     int sc_w = vp->width;
@@ -1406,6 +1400,21 @@ static void kbd_draw_edit_line(struct keyboard_parameters *pm,
          * line is full, then extend forward as far as still fits */
         int acc = 0;
         leftpos = state->editpos;
+#ifdef HAVE_MODERN_KEYBOARD
+        /* ... but the modern keyboard's stays still while the caret is in
+         * view: the text does not jump from under a tap on it */
+        if (pm->modern)
+            while (leftpos > pm->leftpos)
+            {
+                int cw = kbd_char_width(sc,
+                            state->text + utf8seek(state->text, leftpos - 1));
+                if (acc + cw > avail)
+                    break;
+                acc += cw;
+                leftpos--;
+            }
+        else
+#endif
         while (leftpos > 0)
         {
             int cw = kbd_char_width(sc,
@@ -1425,6 +1434,18 @@ static void kbd_draw_edit_line(struct keyboard_parameters *pm,
             acc += cw;
             endchar++;
         }
+#ifdef HAVE_MODERN_KEYBOARD
+        /* room left at the end (text deleted): earlier text fills it */
+        while (pm->modern && leftpos > 0)
+        {
+            int cw = kbd_char_width(sc,
+                        state->text + utf8seek(state->text, leftpos - 1));
+            if (acc + cw > avail)
+                break;
+            acc += cw;
+            leftpos--;
+        }
+#endif
     }
     pm->leftpos = leftpos;
     pm->curpos = state->editpos - leftpos;
@@ -1452,6 +1473,10 @@ static void kbd_draw_edit_line(struct keyboard_parameters *pm,
     if (textx < area_l)
         textx = area_l;
     sc->putsxy(textx, y, linebuf);
+#ifdef HAVE_MODERN_KEYBOARD
+    pm->text_x = textx;
+    pm->text_end = endchar;
+#endif
 
     /* Caret = line origin + the visual offset of the logical caret position,
      * computed the same way bidi lays the line out (so it is correct for mixed
@@ -1503,6 +1528,33 @@ static void kbd_draw_edit_line(struct keyboard_parameters *pm,
     sc->set_viewport(last);
 }
 
+#ifdef HAVE_MODERN_KEYBOARD
+int kbd_caret_at(struct keyboard_parameters *pm, struct screen *sc,
+                 struct edit_state *state, int x)
+{
+    struct viewport *last = sc->set_viewport(&pm->kbd_viewports[eKBD_VP_TEXT]);
+    char vis[128];
+    int best = 0, best_d = INT_MAX;
+
+    sc->setfont(pm->curfont);
+    /* the line as drawn, from its first visible character on */
+    int start = utf8seek(state->text, pm->leftpos);
+    int len = utf8seek(state->text, pm->text_end) - start;
+    strmemccpy(vis, state->text + start, MIN(len + 1, (int)sizeof(vis)));
+    for (int i = 0, n = utf8length(vis); i <= n; i++)
+    {
+        int d = abs(pm->text_x + kbd_caret_visual_x(sc, vis, i) - x);
+        if (d < best_d)
+        {
+            best_d = d;
+            best = i;
+        }
+    }
+    sc->set_viewport(last);
+    return MIN(pm->leftpos + best, state->len_utf8);
+}
+#endif
+
 #ifdef HAVE_KBD_COMPACT_LAYOUT
 /* Five keys and no touch buttons: name the hold actions (keymap-yp3.c) that
  * finish the edit on the free line below the grid. */
@@ -1510,7 +1562,13 @@ static void kbd_draw_hint(struct keyboard_parameters *pm, struct screen *sc)
 {
     struct viewport vp = pm->kbd_viewports[eKBD_VP_PICKER];
     vp.y += vp.height;
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+    int top, band_h;
+    kbd_corner_band(sc, &top, &band_h);
+    vp.height = top + band_h - vp.y;
+#else
     vp.height = sc->getheight() - vp.y;
+#endif
     if (vp.height < pm->font_h)
         return;
     struct viewport *last = sc->set_viewport(&vp);
@@ -1647,6 +1705,11 @@ static void kbd_insert_selected(struct keyboard_parameters *pm,
     if (ch == KBD_SPACE)
         ch = ' ';
 
+    kbd_insert_char(state, ch);
+}
+
+KBD_SHARED void kbd_insert_char(struct edit_state *state, ucschar_t ch)
+{
     /* check for hangul input */
     if (ch >= 0x3131 && ch <= 0x3163)
     {
@@ -1713,7 +1776,7 @@ static void kbd_insert_selected(struct keyboard_parameters *pm,
     kbd_inschar(state, ch);
 }
 
-static void kbd_backspace(struct edit_state *state)
+KBD_SHARED void kbd_backspace(struct edit_state *state)
 {
     ucschar_t ch;
     if (state->hangul)
@@ -1738,7 +1801,7 @@ static void kbd_backspace(struct edit_state *state)
     }
 }
 
-static void kbd_move_cursor(struct edit_state *state, int dir)
+KBD_SHARED void kbd_move_cursor(struct edit_state *state, int dir)
 {
     state->hangul = false;
     state->editpos += dir;

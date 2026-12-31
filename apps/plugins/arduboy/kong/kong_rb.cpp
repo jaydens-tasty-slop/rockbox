@@ -6,9 +6,11 @@ static const char *const help[] = {
     "A remake of the Game & Watch Donkey Kong: climb the platforms, jump "
     "the barrels and reach the crane to drop Kong.", "",
     "Left/Right: run. Up/Down: climb.", "",
-    "Select: jump (also starts an easy game on the title screen).", "",
-    "Select + Down: pause (starts a hard game on the title screen).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: ", "A: ")
+    "jump (also starts an easy game on the title screen).", "",
+    AB_HELP("Select + Down: ", "B: ")
+    "pause (starts a hard game on the title screen).", "",
+    AB_HELP_MENU,
     NULL
 };
 

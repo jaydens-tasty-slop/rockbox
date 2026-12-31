@@ -26,12 +26,21 @@
 #include "settings.h"
 #include "wps_internals.h"
 #include "skin_engine.h"
+#ifdef HAVE_DEVLOG
+#include "devlog.h"
+#endif
 
 #if !defined(__PCTOOL__) && defined(HAVE_BACKDROP_IMAGE)
 
 #define NB_BDROPS SKINNABLE_SCREENS_COUNT*NB_SCREENS
+#ifdef HAVE_NO_BACKDROP_FILES
+#define BDROP_NAME_SIZE 24      /* BACKDROP_BUFFERNAME, "-" or a file's name cut
+                                 * short: files are not loaded */
+#else
+#define BDROP_NAME_SIZE MAX_PATH
+#endif
 static struct skin_backdrop {
-    char name[MAX_PATH];
+    char name[BDROP_NAME_SIZE];
     char *buffer;
     int buflib_handle;
     int ref_count;
@@ -42,6 +51,9 @@ static struct skin_backdrop {
 } backdrops[NB_BDROPS];
 
 static int current_lcd_backdrop[NB_SCREENS];
+#ifdef HAVE_BACKDROP_YIELD
+static bool backdrop_moving;    /* no reload from inside buflib's move */
+#endif
 
 bool skin_backdrop_get_debug(int index, char **path, int *ref_count, size_t *size)
 {
@@ -74,11 +86,145 @@ static int buflib_move_callback(int handle, void* current, void* new)
             break;
         }
     }
+#ifdef HAVE_BACKDROP_YIELD
+    backdrop_moving = true;
+#endif
     FOR_NB_SCREENS(n)
         skin_backdrop_show(current_lcd_backdrop[n]);
+#ifdef HAVE_BACKDROP_YIELD
+    backdrop_moving = false;
+#endif
     return BUFLIB_CB_OK;
 }
+#ifdef HAVE_BACKDROP_YIELD
+/* An image backdrop gives its memory back to an allocation that cannot fit
+ * beside it (the playback block of a codec that borrows a block,
+ * apps/playback.c, or a plugin's audio buffer), and loads again in
+ * skin_backdrop_show() once the heap has room. The %VB buffer is drawn into
+ * and stays. */
+#define BACKDROP_RELOAD_HEADROOM (16 * 1024)
+static int backdrop_loading = -1;       /* pinned while it loads: stays */
+static unsigned backdrops_yielded;      /* a bit per backdrop */
+static bool backdrops_changed;          /* the screen wants a repaint */
+
+static bool backdrop_yields(int i)
+{
+    return backdrops[i].buffer && backdrops[i].loaded &&
+           i != backdrop_loading &&
+           strcmp(backdrops[i].name, BACKDROP_BUFFERNAME);
+}
+
+static void backdrop_give_back(int i)
+{
+    FOR_NB_SCREENS(n)
+    {
+        if (current_lcd_backdrop[n] == i)
+        {
+            screens[n].backdrop_show(NULL);
+            current_lcd_backdrop[n] = -1;
+        }
+    }
+    core_free(backdrops[i].buflib_handle);
+    backdrops[i].buflib_handle = -1;
+    backdrops[i].buffer = NULL;
+    backdrops[i].loaded = false;
+    backdrops_yielded |= 1u << i;
+#ifdef HAVE_DEVLOG
+    dev_log("backdrop %d: given back", i);
+#endif
+    backdrops_changed = true;
+    skin_request_full_update(CUSTOM_STATUSBAR);
+    skin_request_full_update(WPS);
+}
+
+static int buflib_shrink_callback(int handle, unsigned hints, void *start,
+                                  size_t size)
+{
+    (void)hints;
+    (void)start;
+    (void)size;
+    for (int i = 0; i < NB_BDROPS; i++)
+    {
+        if (backdrops[i].buflib_handle != handle || !backdrop_yields(i))
+            continue;
+        backdrop_give_back(i);
+        return BUFLIB_CB_OK;
+    }
+    return BUFLIB_CB_CANNOT_SHRINK;
+}
+
+/* One backdrop gives its memory back, for an allocation that takes what is
+ * free and so never fails. False: none can. */
+bool skin_backdrops_yield_one(void)
+{
+    for (int i = 0; i < NB_BDROPS; i++)
+    {
+        if (backdrop_yields(i))
+        {
+            backdrop_give_back(i);
+            return true;
+        }
+    }
+    return false;
+}
+
+/* A backdrop loading (pinned) cannot give its memory back: wait for the
+ * load to end. True if one was loading, so a failed allocation may retry
+ * (the UI thread loads one again as soon as playback releases its block,
+ * and the next track's block can come before the load ends) */
+bool skin_backdrops_wait_loaded(void)
+{
+    if (backdrop_loading < 0)
+        return false;
+    while (backdrop_loading >= 0)
+        sleep(HZ/50);
+    return true;
+}
+
+/* What the backdrops would give back */
+size_t skin_backdrops_yieldable(void)
+{
+    size_t bytes = 0;
+    for (int i = 0; i < NB_BDROPS; i++)
+        if (backdrop_yields(i))
+            bytes += LCD_BACKDROP_BYTES;
+    return bytes;
+}
+
+/* Load the backdrops that gave their memory back, once it fits with
+ * headroom (no other allocation is asked to shrink for them) */
+static void skin_backdrops_reload(void)
+{
+    if (!backdrops_yielded || backdrop_moving ||
+        core_allocatable() < __builtin_popcount(backdrops_yielded) *
+                             LCD_BACKDROP_BYTES + BACKDROP_RELOAD_HEADROOM)
+        return;
+#ifdef HAVE_DEVLOG
+    dev_log("backdrops %x: loading again", backdrops_yielded);
+#endif
+    backdrops_yielded = 0;
+    skin_backdrops_preload();
+    backdrops_changed = true;
+    skin_request_full_update(CUSTOM_STATUSBAR);
+    skin_request_full_update(WPS);
+}
+
+/* True once after a backdrop gave its memory back or loaded again: a full
+ * update repaints a skin's viewports only, and the space outside them
+ * keeps the old pixels until the whole screen is repainted (viewport.c for
+ * the menus, wps.c for Now Playing) */
+bool skin_backdrops_take_change(void)
+{
+    bool changed = backdrops_changed;
+    backdrops_changed = false;
+    return changed;
+}
+
+static struct buflib_callbacks buflib_ops = {buflib_move_callback,
+                                             buflib_shrink_callback, NULL};
+#else
 static struct buflib_callbacks buflib_ops = {buflib_move_callback, NULL, NULL};
+#endif
 
 bool skin_backdrop_init(void)
 {
@@ -103,7 +249,7 @@ bool skin_backdrop_init(void)
 int skin_backdrop_assign(char* backdrop, char *bmpdir,
                          enum screen_type screen)
 {
-    char filename[MAX_PATH];
+    char filename[BDROP_NAME_SIZE];
     int i, free = -1;
     if (!backdrop)
         return -1;
@@ -141,7 +287,7 @@ int skin_backdrop_assign(char* backdrop, char *bmpdir,
     }
     if (free >= 0)
     {
-        strmemccpy(backdrops[free].name, filename, MAX_PATH);
+        strmemccpy(backdrops[free].name, filename, BDROP_NAME_SIZE);
         backdrops[free].buffer = NULL;
 #if defined(HAVE_REMOTE_LCD)
         backdrops[free].screen = screen;
@@ -197,8 +343,14 @@ bool skin_backdrops_preload(void)
                     if (strcmp(filename, BACKDROP_BUFFERNAME))
                     {
                         core_pin(backdrops[i].buflib_handle);
+#ifdef HAVE_BACKDROP_YIELD
+                        backdrop_loading = i;
+#endif
                         backdrops[i].loaded =
                                 screens[screen].backdrop_load(filename, backdrops[i].buffer);
+#ifdef HAVE_BACKDROP_YIELD
+                        backdrop_loading = -1;
+#endif
                         core_unpin(backdrops[i].buflib_handle);
                         if (!backdrops[i].loaded)
                         {
@@ -273,6 +425,9 @@ void skin_backdrop_set_buffer(int backdrop_id, struct skin_viewport *svp)
 
 void skin_backdrop_show(int backdrop_id)
 {
+#ifdef HAVE_BACKDROP_YIELD
+    skin_backdrops_reload();
+#endif
     if (backdrop_id < 0)
     {
         screens[0].backdrop_show(NULL);
@@ -340,12 +495,26 @@ void skin_backdrop_load_setting(void)
                 bool loaded;
                 core_pin(backdrops[i].buflib_handle);
                 backdrops[i].buffer = core_get_data(backdrops[i].buflib_handle);
+#ifdef HAVE_BACKDROP_YIELD
+                backdrop_loading = i;
+#endif
                 loaded = screens[SCREEN_MAIN].backdrop_load(
                                                    global_settings.backdrop_file,
                                                    backdrops[i].buffer);
+#ifdef HAVE_BACKDROP_YIELD
+                backdrop_loading = -1;
+#endif
                 core_unpin(backdrops[i].buflib_handle);
                 backdrops[i].name[2] = loaded ? '.' : '\0';
                 backdrops[i].loaded = loaded;
+#ifdef HAVE_BACKDROP_YIELD
+                if (!loaded) {  /* no such file, as the default setting's
+                                 * where the theme has none: a screen of heap */
+                    backdrops[i].buflib_handle =
+                            core_free(backdrops[i].buflib_handle);
+                    backdrops[i].buffer = NULL;
+                }
+#endif
                 return;
             }
             else

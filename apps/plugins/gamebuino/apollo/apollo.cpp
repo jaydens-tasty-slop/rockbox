@@ -5,11 +5,13 @@
 static const char *const help[] = {
     "Land the lunar module softly on the flat pads: mind your fuel, your "
     "speed and the module's tilt.", "",
-    "LEFT and RIGHT fire the side thrusters and tilt the module; SELECT (A) "
-    "fires the main thruster while held. Hold SELECT with LEFT or RIGHT to "
-    "thrust and tilt together. SELECT also starts and restarts the game. "
+    "LEFT and RIGHT fire the side thrusters and tilt the module; "
+    GB_HELP("SELECT (A) fires the main thruster while held. Hold SELECT with "
+            "LEFT or RIGHT to thrust and tilt together. SELECT",
+            "A fires the main thruster while held. A")
+    " also starts and restarts the game. "
     "The potentiometer controls of the original are not available.", "",
-    "Hold SELECT+UP for 0.5 s for this pause menu.",
+    GB_HELP_MENU,
     NULL
 };
 
@@ -17,8 +19,7 @@ static const char *const credits[] = {
     "Apollo", "",
     "Game by Steph (Stephane Calderoni), inspired by Lunar Lander.",
     "github.com/m1cr0lab-gamebuino/apollo",
-    "License: MIT (c) 2021 Stephane Calderoni; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/apollo/.",
+    "License: MIT (c) 2021 Stephane Calderoni.",
     NULL
 };
 

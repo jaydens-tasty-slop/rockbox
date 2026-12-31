@@ -1,0 +1,2277 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Japanese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PLAYERINFO_NAME
+  desc: the app: title of its menu and of its first screen
+  user: core
+  <source>
+    *: "My Player"
+  </source>
+  <dest>
+    *: "マイプレーヤー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SAVE_REPORT
+  desc: menu entry and button: write what is known into a file. One line.
+  user: core
+  <source>
+    *: "Save a report"
+  </source>
+  <dest>
+    *: "レポートを保存"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SAVED_AS
+  desc: short message after saving the report; /my_player.txt is the file and stays
+  user: core
+  <source>
+    *: "Saved as /my_player.txt"
+  </source>
+  <dest>
+    *: "/my_player.txtに保存しました"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_WRITTEN
+  desc: short message: the report could not be saved. One line.
+  user: core
+  <source>
+    *: "The card can't be written"
+  </source>
+  <dest>
+    *: "カードに書き込めません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HELP
+  desc: help; | starts a new paragraph. {1} is HELP_BATTERY_TEST or nothing. The names of Rockbox settings read as in its language files; /my_player.txt stays.
+  user: core
+  <source>
+    *: "Open a tile to see more.|Counting the card takes a while. You can stop it.|For the most played songs, turn on Gather Runtime Data in Settings, General Settings, Database.|Tidy up looks for files that computers leave behind. It shows what it found and asks before it deletes anything.|Save a report writes what is known here, with your settings, to /my_player.txt on the card. Send it along when you report a problem.{1}"
+  </source>
+  <dest>
+    *: "タイルを開くと詳しく表示します。|カードの集計には時間がかかります。途中で中止できます。|よく再生する曲を見るには、「設定」の「一般設定」「データベース」で「ランタイム情報の収集」をオンにします。|「お掃除」はパソコンが残したファイルを探します。見つかったものを表示し、削除の前に確認します。|「レポートを保存」は、ここで分かる情報と設定をカードの/my_player.txtに書き出します。問題を報告するときに添えてください。{1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HELP_BATTERY_TEST
+  desc: the paragraph of help about battery tests, at its end; begins with |. 'Battery bench' is an app's name; 'Battery' a screen here
+  user: core
+  <source>
+    *: "|A battery test comes from the Battery bench app. Its log shows under Battery. Opening another app, also this one, ends a test."
+  </source>
+  <dest>
+    *: "|バッテリーテストにはBattery benchアプリを使います。そのログは「バッテリー」に表示されます。このアプリを含め、他のアプリを開くとテストは終了します。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STORAGE
+  desc: tile and title: what fills the card. Short.
+  user: core
+  <source>
+    *: "Storage"
+  </source>
+  <dest>
+    *: "ストレージ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOK_INSIDE
+  desc: in the storage tile when nothing is counted: open it to see. Short.
+  user: core
+  <source>
+    *: "Look inside"
+  </source>
+  <dest>
+    *: "中を見る"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FREE
+  desc: after a large number; %s is the unit, GB: the room left. Short.
+  user: core
+  <source>
+    *: "%s free"
+  </source>
+  <dest>
+    *: "空き%s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FREE
+  desc: label of a tile that is too narrow for PLAYERINFO_UNIT_FREE: '59.2 GB' stands under it. Short.
+  user: core
+  <source>
+    *: "Free"
+  </source>
+  <dest>
+    *: "空き"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OF_TOTAL
+  desc: under the free room; %s is the size of the card: 14.9 GB
+  user: core
+  <source>
+    *: "of %s"
+  </source>
+  <dest>
+    *: "全%s中"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LISTENING
+  desc: tile and title: what is in the music database and was played. Short.
+  user: core
+  <source>
+    *: "Listening"
+  </source>
+  <dest>
+    *: "リスニング"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNT
+  desc: button, bottom row and tile: count now. Very short.
+  user: core
+  <source>
+    *: "Count"
+  </source>
+  <dest>
+    *: "集計"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NEVER_DONE
+  desc: under a tile: this was not done yet. Short.
+  user: core
+  <source>
+    *: "Never done"
+  </source>
+  <dest>
+    *: "未実行"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_MIN
+  desc: unit after a large number of minutes. Very short.
+  user: core
+  <source>
+    *: "min"
+  </source>
+  <dest>
+    *: "分"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_HOURS
+  desc: unit after a large number of hours. Very short.
+  user: core
+  <source>
+    *: "h"
+  </source>
+  <dest>
+    *: "時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TRACK_COUNT_OTHER
+  desc: under the hours listened: how many tracks the database has. Short.
+  user: core
+  <source>
+    *: "%d tracks"
+  </source>
+  <dest>
+    *: "%d曲"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TIDY_UP
+  desc: tile and title: delete files that computers leave behind. Short.
+  user: core
+  <source>
+    *: "Tidy up"
+  </source>
+  <dest>
+    *: "お掃除"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FIND_JUNK
+  desc: in that tile: what it does. Short.
+  user: core
+  <source>
+    *: "Find junk"
+  </source>
+  <dest>
+    *: "不要ファイル検索"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_ON
+  desc: under that tile; %s is a date or a time: 22 Dec. Short.
+  user: core
+  <source>
+    *: "Last: %s"
+  </source>
+  <dest>
+    *: "前回: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DONE_BEFORE
+  desc: under that tile when the date is not known. Short.
+  user: core
+  <source>
+    *: "Done before"
+  </source>
+  <dest>
+    *: "実行済み"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_THIS_PLAYER
+  desc: tile and title: facts about this player. Short.
+  user: core
+  <source>
+    *: "This player"
+  </source>
+  <dest>
+    *: "本機"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SINCE_CHARGE
+  desc: under the battery level; %s is a time: 3 h 5 min. One line.
+  user: core
+  <source>
+    *: "%s since the last charge"
+  </source>
+  <dest>
+    *: "充電から%s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_KNOWN
+  desc: instead of the battery level
+  user: core
+  <source>
+    *: "Not known"
+  </source>
+  <dest>
+    *: "不明"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHARGING
+  desc: state of the battery. Short.
+  user: core
+  <source>
+    *: "Charging"
+  </source>
+  <dest>
+    *: "充電中"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLUGGED_IN
+  desc: state: power is connected, not charging. Short.
+  user: core
+  <source>
+    *: "Plugged in"
+  </source>
+  <dest>
+    *: "電源接続中"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TIME_LEFT
+  desc: how long the battery will last; %s is a time: 7 h 20 min. One line.
+  user: core
+  <source>
+    *: "%s left"
+  </source>
+  <dest>
+    *: "残り%s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ON_BATTERY
+  desc: state: running on the battery. Short.
+  user: core
+  <source>
+    *: "On battery"
+  </source>
+  <dest>
+    *: "電池使用中"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DAYS_HOURS_OTHER
+  desc: a length of time: {1} days (2 or more), {2} hours. Short.
+  user: core
+  <source>
+    *: "{1} days {2} h"
+  </source>
+  <dest>
+    *: "{1}日{2}時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HOURS_MINUTES
+  desc: a length of time: {1} hours, {2} minutes. Short.
+  user: core
+  <source>
+    *: "{1} h {2} min"
+  </source>
+  <dest>
+    *: "{1}時間{2}分"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MINUTES
+  desc: a length of time. Short.
+  user: core
+  <source>
+    *: "%u min"
+  </source>
+  <dest>
+    *: "%u分"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SECONDS
+  desc: a length of time. Short.
+  user: core
+  <source>
+    *: "%u s"
+  </source>
+  <dest>
+    *: "%u秒"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DAY_MONTH
+  desc: a date: {1} day of the month, {2} short month: 22 Dec. Short.
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "{2}{1}日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYER
+  desc: label: the model of the player
+  user: core
+  <source>
+    *: "Player"
+  </source>
+  <dest>
+    *: "プレーヤー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_VERSION
+  desc: label: which Rockbox
+  user: core
+  <source>
+    *: "Rockbox version"
+  </source>
+  <dest>
+    *: "Rockboxのバージョン"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MADE_ON
+  desc: label: the date this Rockbox was built
+  user: core
+  <source>
+    *: "Made on"
+  </source>
+  <dest>
+    *: "ビルド日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ON_FOR
+  desc: label: how long the player has been on
+  user: core
+  <source>
+    *: "On for"
+  </source>
+  <dest>
+    *: "起動時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PROCESSOR
+  desc: label: the speed of the processor
+  user: core
+  <source>
+    *: "Processor now"
+  </source>
+  <dest>
+    *: "現在のCPU速度"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MEMORY
+  desc: label: RAM
+  user: core
+  <source>
+    *: "Memory"
+  </source>
+  <dest>
+    *: "メモリ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_APP_MEMORY
+  desc: label: RAM that apps can use
+  user: core
+  <source>
+    *: "Memory for apps"
+  </source>
+  <dest>
+    *: "アプリ用メモリ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SCREEN
+  desc: label
+  user: core
+  <source>
+    *: "Screen"
+  </source>
+  <dest>
+    *: "画面"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CARD
+  desc: label: the memory card
+  user: core
+  <source>
+    *: "Card"
+  </source>
+  <dest>
+    *: "カード"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DATABASE
+  desc: label: Rockbox's music database
+  user: core
+  <source>
+    *: "Database"
+  </source>
+  <dest>
+    *: "データベース"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SETTINGS
+  desc: label
+  user: core
+  <source>
+    *: "Settings"
+  </source>
+  <dest>
+    *: "設定"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FEATURES
+  desc: label: what this player can do
+  user: core
+  <source>
+    *: "Features"
+  </source>
+  <dest>
+    *: "機能"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LIST
+  desc: joins two parts of a list; also a title and an artist, a size and a place
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "{1}、{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_TOUCH
+  desc: one of the features
+  user: core
+  <source>
+    *: "touch screen"
+  </source>
+  <dest>
+    *: "タッチ画面"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_BLUETOOTH
+  desc: one of the features
+  user: core
+  <source>
+    *: "Bluetooth"
+  </source>
+  <dest>
+    *: "~Bluetooth"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_RADIO
+  desc: one of the features
+  user: core
+  <source>
+    *: "radio"
+  </source>
+  <dest>
+    *: "ラジオ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_RECORDING
+  desc: one of the features
+  user: core
+  <source>
+    *: "recording"
+  </source>
+  <dest>
+    *: "録音"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_SPEAKER
+  desc: one of the features
+  user: core
+  <source>
+    *: "speaker"
+  </source>
+  <dest>
+    *: "スピーカー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_CLOCK
+  desc: one of the features
+  user: core
+  <source>
+    *: "clock"
+  </source>
+  <dest>
+    *: "時計"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_DATABASE
+  desc: one of the features
+  user: core
+  <source>
+    *: "database"
+  </source>
+  <dest>
+    *: "データベース"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_ALBUM_ART
+  desc: one of the features
+  user: core
+  <source>
+    *: "album art"
+  </source>
+  <dest>
+    *: "アルバムアート"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_VOICE
+  desc: one of the features: spoken menus
+  user: core
+  <source>
+    *: "voice"
+  </source>
+  <dest>
+    *: "音声案内"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_PITCH
+  desc: one of the features
+  user: core
+  <source>
+    *: "pitch and speed"
+  </source>
+  <dest>
+    *: "ピッチと速度"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_USB
+  desc: one of the features
+  user: core
+  <source>
+    *: "USB"
+  </source>
+  <dest>
+    *: "~USB"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FREE_OF
+  desc: the card: {1} room left, {2} its size
+  user: core
+  <source>
+    *: "{1} free of {2}"
+  </source>
+  <dest>
+    *: "空き{1}/{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_BUILT
+  desc: value of Database: not made yet
+  user: core
+  <source>
+    *: "Not built"
+  </source>
+  <dest>
+    *: "未作成"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_COUNTED
+  desc: value of Database: ready, and how often songs are played is counted
+  user: core
+  <source>
+    *: "Ready, plays counted"
+  </source>
+  <dest>
+    *: "準備完了、再生回数あり"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_NOT_COUNTED_DB
+  desc: the same when plays are not counted
+  user: core
+  <source>
+    *: "Ready, plays not counted"
+  </source>
+  <dest>
+    *: "準備完了、再生回数なし"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SCREEN_SIZE
+  desc: the screen: {1} and {2} pixels, {3} bits of colour
+  user: core
+  <source>
+    *: "{1} x {2}, {3}-bit colour"
+  </source>
+  <dest>
+    *: "{1} x {2}、{3}ビットカラー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SCREEN_COLOURS
+  desc: the screen of a player with few colours: {1} and {2} pixels, {3} colours
+  user: core
+  <source>
+    *: "{1} x {2}, {3} colours"
+  </source>
+  <dest>
+    *: "{1} x {2}、{3}色"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHANGED_OTHER
+  desc: value of Settings: how many are not as delivered
+  user: core
+  <source>
+    *: "%d changed"
+  </source>
+  <dest>
+    *: "%d件変更"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MUSIC
+  desc: a kind of file, and a short title of the screen about music. Short.
+  user: core
+  <source>
+    *: "Music"
+  </source>
+  <dest>
+    *: "音楽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PICTURES
+  desc: a kind of file
+  user: core
+  <source>
+    *: "Pictures"
+  </source>
+  <dest>
+    *: "画像"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_THEMES
+  desc: a kind of file: looks of Rockbox
+  user: core
+  <source>
+    *: "Themes"
+  </source>
+  <dest>
+    *: "テーマ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FONTS
+  desc: a kind of file
+  user: core
+  <source>
+    *: "Fonts"
+  </source>
+  <dest>
+    *: "フォント"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ROCKBOX
+  desc: a kind of file: Rockbox's own
+  user: core
+  <source>
+    *: "Rockbox"
+  </source>
+  <dest>
+    *: "~Rockbox"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OTHER
+  desc: a kind of file: all else
+  user: core
+  <source>
+    *: "Other"
+  </source>
+  <dest>
+    *: "その他"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OTHER_MUSIC
+  desc: music in other formats
+  user: core
+  <source>
+    *: "Other music"
+  </source>
+  <dest>
+    *: "その他の音楽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FILES
+  desc: row of counts
+  user: core
+  <source>
+    *: "Files"
+  </source>
+  <dest>
+    *: "ファイル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FOLDERS
+  desc: row of counts
+  user: core
+  <source>
+    *: "Folders"
+  </source>
+  <dest>
+    *: "フォルダ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MUSIC_FILES
+  desc: row of counts
+  user: core
+  <source>
+    *: "Music files"
+  </source>
+  <dest>
+    *: "音楽ファイル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_VIDEOS
+  desc: row of counts
+  user: core
+  <source>
+    *: "Videos"
+  </source>
+  <dest>
+    *: "動画"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MOST_IN_FOLDER
+  desc: row of counts: the largest number of files in a folder
+  user: core
+  <source>
+    *: "Most in one folder"
+  </source>
+  <dest>
+    *: "フォルダ内の最大数"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNREADABLE
+  desc: row of counts: folders that could not be read
+  user: core
+  <source>
+    *: "Could not be read"
+  </source>
+  <dest>
+    *: "読み込めなかった数"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_BATTERY_TEST
+  desc: title: the last test of how long the battery lasts
+  user: core
+  <source>
+    *: "Battery test"
+  </source>
+  <dest>
+    *: "バッテリーテスト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TEST_REACHED
+  desc: result of a test: {1} is the battery level at its end, {2} the time it took. One line.
+  user: core
+  <source>
+    *: "To {1} in {2}"
+  </source>
+  <dest>
+    *: "{2}で{1}まで"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FULL_CHARGE
+  desc: under it: how long a full battery would last, %d hours. One line.
+  user: core
+  <source>
+    *: "A full charge: about %d h"
+  </source>
+  <dest>
+    *: "満充電で約%d時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_START
+  desc: under the left end of a graph. Very short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "開始"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_TO_SHOW
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Nothing to show"
+  </source>
+  <dest>
+    *: "表示するものがありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_TEST_IN_LOG
+  desc: under it: why
+  user: core
+  <source>
+    *: "The log has no test in it, or only the start of one."
+  </source>
+  <dest>
+    *: "ログにテストがないか、開始部分のみです。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_MINUTES_OTHER
+  desc: under a large number while a test log is read
+  user: core
+  <source>
+    *: "minutes"
+  </source>
+  <dest>
+    *: "分"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_IN_USE_FOR
+  desc: label: time since the last charge. Short.
+  user: core
+  <source>
+    *: "In use for"
+  </source>
+  <dest>
+    *: "使用時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LONGEST
+  desc: label: the longest time on one charge. Short.
+  user: core
+  <source>
+    *: "Longest"
+  </source>
+  <dest>
+    *: "最長"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOW
+  desc: under the right end of a graph. Very short.
+  user: core
+  <source>
+    *: "Now"
+  </source>
+  <dest>
+    *: "現在"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_GRAPH_LATER
+  desc: instead of the graph
+  user: core
+  <source>
+    *: "The graph starts when the player has been on for a few minutes."
+  </source>
+  <dest>
+    *: "グラフは起動して数分後に表示されます。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MINUTES_AGO
+  desc: under the left end of a graph: %d minutes ago. Short.
+  user: core
+  <source>
+    *: "%d min ago"
+  </source>
+  <dest>
+    *: "%d分前"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TEST
+  desc: button and bottom row: show the last battery test. One line.
+  user: core
+  <source>
+    *: "Last battery test"
+  </source>
+  <dest>
+    *: "前回のバッテリーテスト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TEST_SHORT
+  desc: PLAYERINFO_LAST_TEST where that is too wide. Very short.
+  user: core
+  <source>
+    *: "Last test"
+  </source>
+  <dest>
+    *: "前回"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNTING
+  desc: title while something is counted
+  user: core
+  <source>
+    *: "Counting"
+  </source>
+  <dest>
+    *: "集計中"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_READ
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "The card can't be read"
+  </source>
+  <dest>
+    *: "カードを読み込めません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FILES_OTHER
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "ファイル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FORMATS
+  desc: title, short form of BY_FORMAT
+  user: core
+  <source>
+    *: "Formats"
+  </source>
+  <dest>
+    *: "形式"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_BY_FORMAT
+  desc: row and title: how much music of each file format. One line.
+  user: core
+  <source>
+    *: "Music by format"
+  </source>
+  <dest>
+    *: "形式別の音楽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_MUSIC
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No music"
+  </source>
+  <dest>
+    *: "音楽がありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COPY_MUSIC
+  desc: under it
+  user: core
+  <source>
+    *: "Copy some to the card, then count again."
+  </source>
+  <dest>
+    *: "音楽をコピーしてから、もう一度集計してください。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNTS
+  desc: row and title: numbers of files, folders and so on
+  user: core
+  <source>
+    *: "Counts"
+  </source>
+  <dest>
+    *: "件数"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LARGEST
+  desc: row and title: the folders that take most room. One line.
+  user: core
+  <source>
+    *: "Largest folders"
+  </source>
+  <dest>
+    *: "大きいフォルダ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNT_AGAIN
+  desc: row and bottom row. One line.
+  user: core
+  <source>
+    *: "Count again"
+  </source>
+  <dest>
+    *: "もう一度集計"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNT_FILES
+  desc: button. One line.
+  user: core
+  <source>
+    *: "Count the files"
+  </source>
+  <dest>
+    *: "ファイルを集計"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_COUNTED
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Not counted yet"
+  </source>
+  <dest>
+    *: "まだ集計していません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SEE_CARD
+  desc: under it
+  user: core
+  <source>
+    *: "See what fills the card."
+  </source>
+  <dest>
+    *: "カードの中身の内訳を表示します。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FILE_COUNT_OTHER
+  desc: a number of files, alone or after a size
+  user: core
+  <source>
+    *: "%d files"
+  </source>
+  <dest>
+    *: "%dファイル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TOO_DEEP
+  desc: short message: folders inside folders, no further. One line.
+  user: core
+  <source>
+    *: "This is as far as it goes"
+  </source>
+  <dest>
+    *: "これ以上深くは進めません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_GONE
+  desc: short message: the folder was removed. One line.
+  user: core
+  <source>
+    *: "It isn't there any more"
+  </source>
+  <dest>
+    *: "もう存在しません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOSE_FILES
+  desc: row: files directly in this folder. One line.
+  user: core
+  <source>
+    *: "Files in no folder"
+  </source>
+  <dest>
+    *: "フォルダ外のファイル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_EMPTY
+  desc: title of an empty folder. One line.
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "空"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_A_FOLDER
+  desc: short message: that row cannot be opened. One line.
+  user: core
+  <source>
+    *: "Files, not a folder"
+  </source>
+  <dest>
+    *: "フォルダではなくファイルです"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_TRACKS_OTHER
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "tracks"
+  </source>
+  <dest>
+    *: "曲"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DATABASE_MUSIC
+  desc: label: the length of all music together
+  user: core
+  <source>
+    *: "Music in the database"
+  </source>
+  <dest>
+    *: "データベース内の音楽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYED_FOR
+  desc: label: time listened
+  user: core
+  <source>
+    *: "Played for"
+  </source>
+  <dest>
+    *: "再生した時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYED
+  desc: label over PLAYS_OF_TRACKS
+  user: core
+  <source>
+    *: "Played"
+  </source>
+  <dest>
+    *: "再生"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_OF_TRACKS_OTHER
+  desc: {1} is how often songs were played, {2} how many different tracks
+  user: core
+  <source>
+    *: "{1} times, {2} of the tracks"
+  </source>
+  <dest>
+    *: "{1}回、{2}曲"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_DATABASE
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No database"
+  </source>
+  <dest>
+    *: "データベースなし"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_DATABASE_HERE
+  desc: under it
+  user: core
+  <source>
+    *: "Rockbox on this player has no music database."
+  </source>
+  <dest>
+    *: "このプレーヤーのRockboxには音楽データベースがありません。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DATABASE_NOT_BUILT
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "The database isn't built yet"
+  </source>
+  <dest>
+    *: "データベースは未作成です"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_DATABASE_YET
+  desc: PLAYERINFO_DATABASE_NOT_BUILT for large fonts, a few words
+  user: core
+  <source>
+    *: "No database yet"
+  </source>
+  <dest>
+    *: "データベース未作成"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_BUILD_DATABASE
+  desc: under it; the names are Rockbox's menu entries, as in its language files
+  user: core
+  <source>
+    *: "Open Database in the main menu, or Settings, General Settings, Database, Initialize Now."
+  </source>
+  <dest>
+    *: "メインメニューの「データベース」を開くか、「設定」「一般設定」「データベース」「初期化する」を選びます。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OPEN_DATABASE
+  desc: PLAYERINFO_BUILD_DATABASE for large fonts, a few words
+  user: core
+  <source>
+    *: "Open Database in the main menu"
+  </source>
+  <dest>
+    *: "メニューの「データベース」を開く"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STAYS_AT_ZERO
+  desc: under Not counted yet
+  user: core
+  <source>
+    *: "If it stays at 0, the database is empty: update it."
+  </source>
+  <dest>
+    *: "0のままならデータベースは空です。更新してください。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_NOT_COUNTED
+  desc: one line over a list: play counting is off. One line.
+  user: core
+  <source>
+    *: "Plays aren't counted"
+  </source>
+  <dest>
+    *: "再生回数は記録されません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_SEE_HELP
+  desc: the same on a wider screen; Help is the menu entry
+  user: core
+  <source>
+    *: "Plays aren't counted, see Help"
+  </source>
+  <dest>
+    *: "再生回数は記録されません(ヘルプ参照)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_SEE_HELP_SHORT
+  desc: the same, shorter. One line.
+  user: core
+  <source>
+    *: "Plays: see Help"
+  </source>
+  <dest>
+    *: "再生回数: ヘルプ参照"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_DELETED_OTHER
+  desc: under a large number while files are deleted
+  user: core
+  <source>
+    *: "deleted"
+  </source>
+  <dest>
+    *: "削除済み"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETING
+  desc: title while files are deleted
+  user: core
+  <source>
+    *: "Deleting"
+  </source>
+  <dest>
+    *: "削除中"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_CHOSEN
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Nothing is chosen"
+  </source>
+  <dest>
+    *: "何も選択されていません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETE_ASK_OTHER
+  desc: question: {1} files, {2} their size
+  user: core
+  <source>
+    *: "Delete {1} files, {2}?"
+  </source>
+  <dest>
+    *: "{1}ファイル({2})を削除しますか?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STOPPED_DELETED_OTHER
+  desc: title after deleting was stopped
+  user: core
+  <source>
+    *: "Stopped: %d files deleted"
+  </source>
+  <dest>
+    *: "中止: %dファイル削除"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_OTHER
+  desc: title after deleting
+  user: core
+  <source>
+    *: "%d files deleted"
+  </source>
+  <dest>
+    *: "%dファイル削除しました"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_DELETED_OTHER
+  desc: under that title: some things stayed
+  user: core
+  <source>
+    *: "%d things could not be deleted. Try it on a computer."
+  </source>
+  <dest>
+    *: "%d件削除できませんでした。パソコンで試してください。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MORE_ROOM
+  desc: under that title; %s is a size: 3.7 MB
+  user: core
+  <source>
+    *: "%s more room."
+  </source>
+  <dest>
+    *: "空きが%s増えました。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETE_SIZE
+  desc: button: delete what is chosen; %s is its size. One line.
+  user: core
+  <source>
+    *: "Delete %s"
+  </source>
+  <dest>
+    *: "%sを削除"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOSEN
+  desc: over the list of junk: {1} of {2} chosen. One line.
+  user: core
+  <source>
+    *: "{1} of {2} chosen"
+  </source>
+  <dest>
+    *: "{2}件中{1}件選択"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOSEN_MORE
+  desc: the same when the list is not complete. One line.
+  user: core
+  <source>
+    *: "{1} of {2} chosen; there is more"
+  </source>
+  <dest>
+    *: "{2}件中{1}件選択(他にもあり)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOSEN_STOPPED
+  desc: the same when the search was stopped. One line.
+  user: core
+  <source>
+    *: "{1} of {2} chosen; stopped early"
+  </source>
+  <dest>
+    *: "{2}件中{1}件選択(途中で中止)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FOUND
+  desc: title: the junk that was found
+  user: core
+  <source>
+    *: "Found"
+  </source>
+  <dest>
+    *: "検出"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOOSE
+  desc: bottom row: choose. Very short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "選択"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_FOUND
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Nothing found yet"
+  </source>
+  <dest>
+    *: "まだ見つかっていません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STOPPED_EARLY
+  desc: under it
+  user: core
+  <source>
+    *: "It was stopped before the end."
+  </source>
+  <dest>
+    *: "終了前に中止されました。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_JUNK
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No junk"
+  </source>
+  <dest>
+    *: "不要ファイルなし"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_TO_TIDY
+  desc: under it
+  user: core
+  <source>
+    *: "There is nothing to tidy up."
+  </source>
+  <dest>
+    *: "お掃除するものはありません。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FOUND_OTHER
+  desc: under a large number while junk is looked for
+  user: core
+  <source>
+    *: "found"
+  </source>
+  <dest>
+    *: "検出"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOKING
+  desc: title while junk is looked for
+  user: core
+  <source>
+    *: "Looking"
+  </source>
+  <dest>
+    *: "検索中"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_MEMORY
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "メモリが足りません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_KINDS_OF_JUNK
+  desc: title, short form of WHAT_TO_LOOK_FOR
+  user: core
+  <source>
+    *: "Kinds of junk"
+  </source>
+  <dest>
+    *: "不要ファイル種類"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_WHAT_TO_LOOK_FOR
+  desc: title of the choice of kinds of junk
+  user: core
+  <source>
+    *: "What to look for"
+  </source>
+  <dest>
+    *: "検索対象"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ON_OR_OFF
+  desc: bottom row: switch this on or off. One line.
+  user: core
+  <source>
+    *: "On or off"
+  </source>
+  <dest>
+    *: "オン/オフ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ASKS_FIRST
+  desc: under a title, short form of SEE_FIRST
+  user: core
+  <source>
+    *: "It asks before it deletes."
+  </source>
+  <dest>
+    *: "削除の前に確認します。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LEFT_BEHIND
+  desc: title: what Tidy up is about
+  user: core
+  <source>
+    *: "Files computers leave behind"
+  </source>
+  <dest>
+    *: "パソコンが残したファイル"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SEE_FIRST
+  desc: under it
+  user: core
+  <source>
+    *: "You see what was found before anything is deleted."
+  </source>
+  <dest>
+    *: "削除の前に、見つかったものを確認できます。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TIME_ON
+  desc: title; %s is a date or a time. One line.
+  user: core
+  <source>
+    *: "Last time: %s"
+  </source>
+  <dest>
+    *: "前回: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TIME
+  desc: the same when the date is not known. One line.
+  user: core
+  <source>
+    *: "Last time"
+  </source>
+  <dest>
+    *: "前回"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_SIZE_OTHER
+  desc: under it: {1} files, {2} their size
+  user: core
+  <source>
+    *: "{1} files deleted, {2}"
+  </source>
+  <dest>
+    *: "{1}ファイル削除、{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HOLD_MENU
+  desc: bottom row, alone in it: holding Select opens the menu. One line.
+  user: core
+  <source>
+    *: "Hold: menu"
+  </source>
+  <dest>
+    *: "長押し: メニュー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOK
+  desc: bottom row: look for junk. Very short.
+  user: core
+  <source>
+    *: "Look"
+  </source>
+  <dest>
+    *: "検索"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LIST_MISSING
+  desc: title of an empty screen
+  user: core
+  <source>
+    *: "The list of junk is missing"
+  </source>
+  <dest>
+    *: "不要ファイルの一覧がありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COPY_LIST
+  desc: under it; the file and the folder stay
+  user: core
+  <source>
+    *: "Copy disktidy.config to .rockbox/rocks/apps again."
+  </source>
+  <dest>
+    *: "disktidy.configを.rockbox/rocks/appsにもう一度コピーしてください。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOK_FOR_JUNK
+  desc: button. One line.
+  user: core
+  <source>
+    *: "Look for junk"
+  </source>
+  <dest>
+    *: "不要ファイルを検索"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_KINDS_CHOSEN
+  desc: button: {1} of {2} kinds of junk are chosen. One line.
+  user: core
+  <source>
+    *: "Kinds: {1} of {2}"
+  </source>
+  <dest>
+    *: "種類: {2}中{1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOOSE_KINDS
+  desc: button. One line.
+  user: core
+  <source>
+    *: "Choose kinds of junk"
+  </source>
+  <dest>
+    *: "種類を選択"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

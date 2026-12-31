@@ -8,8 +8,10 @@
 #include "plugin.h"
 #include "lib/display_text.h"
 #include "lib/key_words.h"
+#include "lib/licenses.h"
 #include "lib/playback_control.h"
 #include "lib/plugin_fpu.h"
+#include "lib/text_screen.h"
 #include <setjmp.h>
 #include <flipper_math.h>
 #include <furi.h>
@@ -17,7 +19,10 @@
 #include <notification/notification_messages.h>
 #include "flipper_game.h"
 #include "flipper_internal.h"
-
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/pad_game.h"
+#include "lib/pad_keys.h"
+#endif
 
 #define LONG_MS 300
 #define REPEAT_MS 150
@@ -47,7 +52,8 @@ static void heap_init(void)
     heap.free->next = NULL;
 }
 
-void *malloc(size_t n)
+/* NULL if there isn't enough */
+void *flipper_try_malloc(size_t n)
 {
     struct hblock **pp, *b;
     uint32_t need = ((uint32_t)n + HDR + 7u) & ~7u;
@@ -66,6 +72,15 @@ void *malloc(size_t n)
         return (uint8_t *)b + HDR;
     }
     return NULL;
+}
+
+/* As on the Flipper, never NULL: most games don't look. One that asks for
+ * more than there is ends with a message. */
+void *malloc(size_t n)
+{
+    void *p = flipper_try_malloc(n);
+    if (!p) furi_crash("Not enough memory");
+    return p;
 }
 
 void free(void *ptr)
@@ -93,7 +108,7 @@ void free(void *ptr)
 void *calloc(size_t n, size_t m)
 {
     void *p = malloc(n * m);
-    if (p) memset(p, 0, n * m);
+    memset(p, 0, n * m);
     return p;
 }
 
@@ -105,10 +120,8 @@ void *realloc(void *ptr, size_t n)
     old = ((struct hblock *)((uint8_t *)ptr - HDR))->size - HDR;
     if (n <= old) return ptr;
     q = malloc(n);
-    if (q) {
-        memcpy(q, ptr, old);
-        free(ptr);
-    }
+    memcpy(q, ptr, old);
+    free(ptr);
     return q;
 }
 
@@ -302,7 +315,7 @@ static struct {
 
 uint32_t furi_get_tick(void)
 {
-    return (uint32_t)(*rb->current_tick - S.pause_ticks) * (1000 / HZ);
+    return (uint32_t)(*rb->current_tick - S.pause_ticks - LOCKED_TICKS) * (1000 / HZ);
 }
 uint32_t furi_kernel_get_tick_frequency(void) { return 1000; }
 uint32_t furi_ms_to_ticks(uint32_t ms) { return ms; }
@@ -350,10 +363,25 @@ void panicf(const char *fmt, ...)
     furi_crash("panic");
 }
 
+/* The end of a game that can't go on: says why, then leaves the plugin */
 void furi_crash(const char *message)
 {
-    rb->splashf(HZ * 3, "Flipper layer: %s", message);
-    for (;;) rb->sleep(HZ);
+    char text[128];
+
+    rb->snprintf(text, sizeof(text), "%s: %s." MISSING_FILES_END,
+                 flipper_game.name, message);
+    flipper_sound_stop();
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_begin();
+#endif
+    if (text_screen(text)) S.usb = true;
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_end();
+#endif
+    S.quitting = true;
+    if (!flipper_is_main()) rb->thread_exit();
+    longjmp(S.exit_jmp, 1);
+    __builtin_unreachable();       /* longjmp() isn't declared noreturn */
 }
 
 uint32_t furi_hal_random_get(void) { return ((uint32_t)rb->rand() << 16) ^ rb->rand(); }
@@ -374,9 +402,7 @@ struct FuriMessageQueue {
 FuriMessageQueue *furi_message_queue_alloc(uint32_t n, uint32_t size)
 {
     FuriMessageQueue *q = malloc(sizeof(*q));
-    if (!q) furi_crash("queue alloc");
     q->buf = malloc(n * size);
-    if (!q->buf) furi_crash("queue alloc");
     q->msg_size = size; q->cap = n; q->head = q->count = 0;
     rb->mutex_init(&q->lock);
     return q;
@@ -459,7 +485,6 @@ struct FuriMutex {
 FuriMutex *furi_mutex_alloc(FuriMutexType type)
 {
     FuriMutex *m = malloc(sizeof(*m));
-    if (!m) furi_crash("mutex alloc");
     rb->mutex_init(&m->guard);
     m->owner = 0; m->count = 0; m->recursive = type == FuriMutexTypeRecursive;
     return m;
@@ -516,7 +541,6 @@ static FuriTimer *timers;
 FuriTimer *furi_timer_alloc(FuriTimerCallback cb, FuriTimerType type, void *ctx)
 {
     FuriTimer *t = calloc(1, sizeof(*t));
-    if (!t) furi_crash("timer alloc");
     t->cb = cb; t->ctx = ctx; t->type = type;
     t->next = timers;
     timers = t;
@@ -579,7 +603,6 @@ static FuriThread *threads, *starting;
 FuriThread *furi_thread_alloc(void)
 {
     FuriThread *t = calloc(1, sizeof(*t));
-    if (!t) furi_crash("thread alloc");
     t->stack = 2048;
     t->next = threads;
     threads = t;
@@ -604,7 +627,6 @@ void furi_thread_start(FuriThread *t)
 {
     if (t->stack < 2048) t->stack = 2048;      /* Rockbox needs room for context switches */
     t->stack_mem = malloc(t->stack);
-    if (!t->stack_mem) furi_crash("thread stack");
     starting = t;
     t->id = rb->create_thread(thread_trampoline, t->stack_mem, t->stack, 0, t->name
                               IF_PRIO(, PRIORITY_BACKGROUND) IF_COP(, CPU));
@@ -655,7 +677,6 @@ void furi_pubsub_free(FuriPubSub *p) { free(p); }
 FuriPubSubSubscription *furi_pubsub_subscribe(FuriPubSub *p, FuriPubSubCallback cb, void *ctx)
 {
     FuriPubSubSubscription *s = malloc(sizeof(*s));
-    if (!s) furi_crash("pubsub");
     s->cb = cb; s->ctx = ctx; s->next = p->subs;
     p->subs = s;
     return s;
@@ -742,6 +763,8 @@ struct keystate {
     uint32_t t_down, t_rep;
 };
 static struct keystate keys[InputKeyMAX];
+
+#ifndef HAVE_ONSCREEN_PAD
 static bool back_fired, menu_fired;
 static uint32_t chord_since;
 
@@ -750,6 +773,18 @@ static const uint8_t phys[InputKeyBack] = {
     [InputKeyRight] = BUTTON_RIGHT, [InputKeyLeft] = BUTTON_LEFT,
     [InputKeyOk] = BUTTON_SELECT,
 };
+#endif
+
+/* Does SELECT stand for two keys (sel_tap_key, sel_long_key)? The on-screen
+ * pad has all of the Flipper's keys, so there OK is always a plain OK. */
+static bool select_is_split(void)
+{
+#ifdef HAVE_ONSCREEN_PAD
+    return false;
+#else
+    return flipper_game.sel_tap_key != 0;
+#endif
+}
 
 static void emit(InputKey key, InputType type)
 {
@@ -763,6 +798,7 @@ static void emit(InputKey key, InputType type)
     flipper_gui_dispatch(&ev);
 }
 
+#ifndef HAVE_ONSCREEN_PAD
 /* Taps generated for the SELECT split: Press now, Release (and Short) later,
  * so that a game polling once per frame still sees the key down. */
 struct tap { bool active; InputKey key; uint32_t release_at; };
@@ -809,10 +845,22 @@ static void sel_update(bool down, uint32_t now)
     }
 }
 
+/* The menu opens: the app must not see a tap left pressed */
+static void sel_reset(void)
+{
+    unsigned i;
+    memset(&sel, 0, sizeof(sel));
+    for (i = 0; i < ARRAYLEN(taps); i++) {
+        if (taps[i].active) emit(taps[i].key, InputTypeRelease);
+        taps[i].active = false;
+    }
+}
+#endif
+
 static void key_update(InputKey k, bool down, uint32_t now)
 {
     struct keystate *s = &keys[k];
-    bool muted = k == InputKeyOk && flipper_game.sel_tap_key;
+    bool muted = k == InputKeyOk && select_is_split();
     if (s->ignore) {
         if (!down) s->ignore = false;
         return;
@@ -842,30 +890,85 @@ static void begin_quit(void);
 
 static void pause_menu(void)
 {
-    long t0 = *rb->current_tick;
+    long t0 = *rb->current_tick - LOCKED_TICKS;
     int i, r;
     /* The app must not see keys stay down across the menu. */
     for (i = 0; i < InputKeyMAX; i++) {
         if (keys[i].down) {
             keys[i].down = false;
-            if (!(i == InputKeyOk && flipper_game.sel_tap_key)) emit(i, InputTypeRelease);
+            if (!(i == InputKeyOk && select_is_split())) emit(i, InputTypeRelease);
         }
         keys[i].ignore = true;
     }
-    memset(&sel, 0, sizeof(sel));
-    for (i = 0; i < (int)ARRAYLEN(taps); i++) {
-        if (taps[i].active) emit(taps[i].key, InputTypeRelease);
-        taps[i].active = false;
-    }
+#ifndef HAVE_ONSCREEN_PAD   /* there the menu gets no key of the pad's, and
+                             * Power may be held on, to switch off */
+    sel_reset();
     while (rb->button_status()) rb->sleep(1);   /* held keys would scroll the menu */
     rb->button_clear_queue();
+#endif
     flipper_sound_stop();
     r = show_menu(true);
-    S.pause_ticks += *rb->current_tick - t0;
+    S.pause_ticks += *rb->current_tick - LOCKED_TICKS - t0;
     flipper_gui_refresh_all();
     if (r != 0) begin_quit();
 }
 
+/* Keys are read from button_status(); the queue is drained only so that
+ * system events (USB) reach the default handler. SELECT is the power
+ * key: a held SELECT in a game posts SYS_POWEROFF, so drop it here (the
+ * menus still power off). With the on-screen pad no game uses that key. */
+static void drain_button_queue(void)
+{
+    for (;;) {
+        long ev = rb->button_get_w_tmo(0);
+        if (ev == BUTTON_NONE) break;
+#ifndef HAVE_ONSCREEN_PAD
+        if (ev == SYS_POWEROFF)
+            continue;
+#endif
+        if (IS_SYSEVENT(ev) && rb->default_event_handler(ev) == SYS_USB_CONNECTED) {
+            S.usb = true;
+            begin_quit();
+        }
+    }
+}
+
+#ifdef HAVE_PAD_BUTTONS
+/* Pad Options opens the pause menu, PS quits. */
+static void poll_menu_buttons(int st)
+{
+    static bool pad_menu_held;
+    bool m = (st & BUTTON_PAD_MENU) != 0;
+    bool press = m && !pad_menu_held;
+    pad_menu_held = m;
+    if (press && !S.quitting) pause_menu();
+    else if ((st & BUTTON_PAD_HOME) && !S.quitting) begin_quit();
+}
+#endif
+
+#ifdef HAVE_ONSCREEN_PAD
+/* The pad has each of the Flipper's keys */
+static const int pad_keys[InputKeyMAX] = {
+    [InputKeyUp] = BUTTON_PAD_UP,
+    [InputKeyDown] = BUTTON_PAD_DOWN,
+    [InputKeyRight] = BUTTON_PAD_RIGHT,
+    [InputKeyLeft] = BUTTON_PAD_LEFT,
+    [InputKeyOk] = BUTTON_PAD_A,
+    [InputKeyBack] = BUTTON_PAD_B,
+};
+
+static void poll_input(void)
+{
+    uint32_t now = furi_get_tick();
+    int st = rb->button_status();
+    InputKey k;
+
+    drain_button_queue();
+    for (k = 0; k < InputKeyMAX; k++)
+        key_update(k, (st & pad_keys[k]) != 0, now);
+    poll_menu_buttons(st);
+}
+#else
 static void poll_input(void)
 {
     uint32_t now = furi_get_tick();
@@ -874,22 +977,9 @@ static void poll_input(void)
     InputKey k;
     bool back_trig;
 
-    /* Keys are read from button_status(); the queue is drained only so that
-     * system events (USB) reach the default handler. SELECT is the power
-     * key: a held SELECT in a game posts SYS_POWEROFF, so drop it here (the
-     * menus still power off). */
-    for (;;) {
-        long ev = rb->button_get_w_tmo(0);
-        if (ev == BUTTON_NONE) break;
-        if (ev == SYS_POWEROFF)
-            continue;
-        if (IS_SYSEVENT(ev) && rb->default_event_handler(ev) == SYS_USB_CONNECTED) {
-            S.usb = true;
-            begin_quit();
-        }
-    }
+    drain_button_queue();
     if (flipper_game.up_is_ok && (st & BUTTON_UP)) st = (st & ~BUTTON_UP) | BUTTON_SELECT;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* Pad A is OK, like SELECT. */
     for (k = 0; k < InputKeyBack; k++)
         key_update(k, (st & phys[k]) != 0 || (k == InputKeyOk && (st & BUTTON_PAD_A)), now);
@@ -902,7 +992,7 @@ static void poll_input(void)
 #endif
     tap_service(now);
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* Pad B is Back (also alongside the long-UP Back). */
     if (flipper_game.back_up_hold_ms) {
         struct keystate *u = &keys[InputKeyUp];
@@ -941,16 +1031,8 @@ static void poll_input(void)
         chord_since = 0;
         menu_fired = false;
     }
-#ifdef HAVE_BLUETOOTH_HID
-    /* Pad Options opens the pause menu, PS quits. */
-    {
-        static bool pad_menu_held;
-        bool m = (st & BUTTON_PAD_MENU) != 0;
-        bool press = m && !pad_menu_held;
-        pad_menu_held = m;
-        if (press && !S.quitting) pause_menu();
-        else if ((st & BUTTON_PAD_HOME) && !S.quitting) begin_quit();
-    }
+#ifdef HAVE_PAD_BUTTONS
+    poll_menu_buttons(st);
 #endif
     /* A lone SELECT hold sends Back to games that ask for it. */
     back_trig = flipper_game.back == FLIPPER_BACK_PASS_OK && !(raw & BUTTON_UP) &&
@@ -966,6 +1048,7 @@ static void poll_input(void)
         emit(InputKeyBack, InputTypeShort);
     }
 }
+#endif
 
 static void quit_sequence(void)
 {
@@ -1027,6 +1110,27 @@ void flipper_pump(void)
 /* ----------------------------------------------------------------------- */
 /* Start / pause menu, help and credits. */
 
+#ifdef HAVE_ONSCREEN_PAD
+#define KEYS_HELP
+static const char *const keys_help[] = {
+    "Help", "",      /* the first word is drawn as a title */
+    PAD_KEYS_HELP,
+    "A is the game's OK, B its Back: in a game's own menu it goes back, from "
+    "its first screen it leaves.", "",
+    NULL
+};
+#endif
+
+#ifdef HAVE_GAME_KEYS
+#define KEYS_HELP
+static const char *const keys_help[] = {
+    "Help", "",      /* the first word is drawn as a title */
+    "Menu is the game's OK. Back is its Back: in a game's own menu it goes "
+    "back, from its first screen it leaves.", "",
+    NULL
+};
+#endif
+
 #ifdef TS17_LARK
 /* The keys a TS17 has in this game, '|' separated lines. */
 void flipper_ts17_hint(char *buf, size_t size)
@@ -1042,23 +1146,29 @@ void flipper_ts17_hint(char *buf, size_t size)
 }
 
 /* The game's help below names Select chords the TS17 can't press. */
-static const char *const ts17_help[] = {
+#define KEYS_HELP
+static const char *const keys_help[] = {
     "On the TS17: the ring", "moves, the centre key", "is OK. A tap of on/off",
     "opens the menu. Ignore", "the Select chords", "below.", "",
     NULL
 };
 #endif
 
-static void show_text(const char *const *lines)
+/* Shows a list of lines, and a second one (or NULL) after it */
+static void show_text(const char *const *lines, const char *const *more)
 {
     static char *words[220];
     static char buf[1200];
-    static char line[256];      /* a line, its keys as this board's */
+    static char line[KEY_WORDS_SIZE];      /* a line, its keys as this board's */
     static struct style_text style[] = {{0, TEXT_CENTER | TEXT_UNDERLINE}, LAST_STYLE_ITEM};
     unsigned n = 0, used = 0;
     const char *const *l;
 
-    for (l = lines; *l; l++) {
+    for (l = lines; *l || more; l++) {
+        if (!*l) {
+            l = more;
+            more = NULL;
+        }
         const char *p = menu_key_words(*l, line, sizeof(line));
         while (*p) {
             unsigned len = 0;
@@ -1088,12 +1198,18 @@ static const char *const layer_credits[] = {
 
 static void show_about(void)
 {
-    show_text(flipper_game.credits);
-    show_text(layer_credits);
+    static char text[96];
+    static const char *const licence[] = {text, NULL};
+    /* its folder has the name of the game's */
+    rb->snprintf(text, sizeof(text), "Full license text in the folder "
+                 LICENSES_DIR " games/%s",
+                 strrchr(flipper_game.data_dir, '/') + 1);
+    show_text(flipper_game.credits, licence);
+    show_text(layer_credits, NULL);
 }
 
 /* Returns 0 to play/resume, 1 to quit, 2 to quit because USB was plugged. */
-static int show_menu(bool resuming)
+static int run_menu(bool resuming)
 {
     static char title[32];
     MENUITEM_STRINGLIST(start_menu, title, NULL,
@@ -1105,19 +1221,10 @@ static int show_menu(bool resuming)
     for (;;) {
         switch (rb->do_menu(resuming ? &pause_menu_items : &start_menu, &sel, NULL, false)) {
         case 0: return 0;
-#ifdef TS17_LARK
-        case 1: {
-            static const char *lines[200];
-            unsigned n = 0;
-            const char *const *l;
-            for (l = ts17_help; *l && n < ARRAYLEN(lines) - 1; l++) lines[n++] = *l;
-            for (l = flipper_game.help; *l && n < ARRAYLEN(lines) - 1; l++) lines[n++] = *l;
-            lines[n] = NULL;
-            show_text(lines);
-            break;
-        }
+#ifdef KEYS_HELP
+        case 1: show_text(keys_help, flipper_game.help); break;
 #else
-        case 1: show_text(flipper_game.help); break;
+        case 1: show_text(flipper_game.help, NULL); break;
 #endif
         case 2: show_about(); break;
         case 3: playback_control(NULL); break;
@@ -1126,6 +1233,18 @@ static int show_menu(bool resuming)
         default: if (resuming) return 0; return 1;
         }
     }
+}
+
+static int show_menu(bool resuming)
+{
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_begin();
+    int r = run_menu(resuming);
+    pad_full_ui_end();
+    return r;
+#else
+    return run_menu(resuming);
+#endif
 }
 
 /* ----------------------------------------------------------------------- */
@@ -1142,8 +1261,13 @@ enum plugin_status plugin_start(const void *param)
     UNUSED(param);
     memset(&S, 0, sizeof(S));
     memset(keys, 0, sizeof(keys));
+#ifdef HAVE_ONSCREEN_PAD
+    if (!pad_game_begin(ONSCREEN_PAD_CANVAS_H))
+        return PLUGIN_ERROR;
+#else
     back_fired = menu_fired = false;
     chord_since = 0;
+#endif
     S.main_id = rb->thread_self();
     heap_init();
     plugin_fpu_enable(true);      /* games run on this thread only (no furi threads) */
@@ -1171,6 +1295,9 @@ enum plugin_status plugin_start(const void *param)
     }
     rb->lcd_set_background(rb->global_settings->bg_color);
     rb->lcd_setfont(FONT_UI);
+#ifdef HAVE_ONSCREEN_PAD
+    pad_game_end();
+#endif
     plugin_fpu_enable(false);
     return S.usb ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
 }

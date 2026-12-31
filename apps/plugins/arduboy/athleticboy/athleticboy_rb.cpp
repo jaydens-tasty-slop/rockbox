@@ -14,9 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Walk from the left tree to the right tree in 20 stages without "
     "being hit or drowning.", "",
-    "Left/Right: walk. Up: jump. Down: bend. Select: start (B).", "",
+    "Left/Right: walk. Up: jump. Down: bend. "
+    AB_HELP("Select: start (B).", "B: start."), "",
     "You start with 5 lives and a time limit.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

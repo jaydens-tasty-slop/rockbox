@@ -26,7 +26,11 @@
 #include "lcd.h"
 #include "bmp.h"
 
+#ifdef HAVE_LCD_PALETTE
+#define LCD_BACKDROP_BYTES (FRAMEBUFFER_SIZE + 2) /* lcd-palette.c reads past */
+#else
 #define LCD_BACKDROP_BYTES (LCD_FBHEIGHT*LCD_FBWIDTH*sizeof(fb_data))
+#endif
 bool backdrop_load(const char *filename, char* backdrop_buffer);
 void backdrop_show(char* backdrop_buffer);
 

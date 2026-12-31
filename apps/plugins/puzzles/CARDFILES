@@ -1,0 +1,2 @@
+# <source> <destination under .rockbox/rocks> (tools/yp3/rocks.sh)
+src/LICENCE games/LICENCE.sgt_puzzles.txt

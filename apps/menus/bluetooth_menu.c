@@ -7,6 +7,7 @@
 #include "action.h"
 #include "bluetooth.h"
 #include "bluetooth_policy.h"
+#include "bluetooth_transfer.h"
 #include "exported_menus.h"
 #include "lang.h"
 #include "list.h"
@@ -251,6 +252,31 @@ static int paired_devices(void)
     }
 }
 
+#ifdef HAVE_BT_SEND
+bool bluetooth_pick_device(struct bt_device *dev)
+{
+    struct device_list l;
+    struct simplelist_info info;
+    int n = bt_paired_devices(l.dev, MAX_DEVICES);
+
+    l.count = 0;
+    for (int i = 0; i < n; i++)     /* a keyboard takes no files */
+        if (!BT_COD_INPUT(l.dev[i].cod))
+            l.dev[l.count++] = l.dev[i];
+    if (!l.count) {
+        splash(HZ, ID2P(LANG_BLUETOOTH_NO_DEVICES));
+        return false;
+    }
+    simplelist_info_init(&info, str(LANG_BLUETOOTH_SEND_TO), l.count, &l);
+    info.get_name = device_name;
+    simplelist_show_list(&info);
+    if (info.selection < 0)
+        return false;
+    *dev = l.dev[info.selection];
+    return true;
+}
+#endif
+
 /* Disconnect, then wait up to DISCONNECT_WAIT for the device to go (the
  * menu hides the entries that need one) */
 static int disconnect(void)
@@ -262,6 +288,31 @@ static int disconnect(void)
         sleep(STACK_POLL);
     return 0;
 }
+
+#ifdef HAVE_BT_FILES
+/* Let a phone or computer find the player (to send it a file) for a while;
+ * not beside a connected device, as there is one link */
+static int make_discoverable(void)
+{
+    if (bt_discoverable(BT_DISCOVERABLE_TIME))
+        splashf(HZ * 2, str(LANG_BLUETOOTH_DISCOVERABLE_FOR),
+                BT_DISCOVERABLE_TIME / 60);
+    return 0;
+}
+
+static int needs_no_device(int action, const struct menu_item_ex *this_item,
+                           struct gui_synclist *this_list)
+{
+    struct bt_device dev;
+    if (action == ACTION_REQUEST_MENUITEM && bt_connected_device(&dev))
+        return ACTION_EXIT_MENUITEM;
+    return needs_power(action, this_item, this_list);
+}
+
+MENUITEM_FUNCTION(bt_discoverable_item, 0, ID2P(LANG_BLUETOOTH_DISCOVERABLE),
+                  make_discoverable, needs_no_device, Icon_NOICON);
+MENUITEM_SETTING(bt_auto_accept_item, &global_settings.bt_auto_accept, NULL);
+#endif
 
 MENUITEM_FUNCTION_DYNTEXT(bt_power_item, 0, power_toggle, power_text,
                           NULL, NULL, NULL, Icon_NOICON);
@@ -282,4 +333,8 @@ MENUITEM_SETTING(bt_autoconnect_item, &global_settings.bt_autoconnect, NULL);
 MAKE_MENU(bluetooth_menu, ID2P(LANG_BLUETOOTH), NULL, Icon_Menu_setting,
           &bt_power_item, &bt_status_item, &bt_device_item, &bt_battery_item,
           &bt_scan_item,
-          &bt_paired_item, &bt_disconnect_item, &bt_autoconnect_item);
+          &bt_paired_item, &bt_disconnect_item, &bt_autoconnect_item
+#ifdef HAVE_BT_FILES
+          , &bt_discoverable_item, &bt_auto_accept_item
+#endif
+          );

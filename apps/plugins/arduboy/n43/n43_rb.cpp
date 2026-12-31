@@ -1,5 +1,6 @@
 /* Rockbox game description for Nineteen43. */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 /* A (fire) is pressed far more often than B (barrel roll), and moving down
  * while firing must not roll, so: SELECT tapped = A (fires on release),
@@ -21,9 +22,10 @@ static const char *const help[] = {
     "Bombers. Watch your fuel, health and ammunition and refill them by "
     "flying over the power-ups.", "",
     "Directions: fly.", "",
-    "Tap Select: fire (it fires on release).", "",
-    "Hold Select (0.4 s): barrel roll, to dodge bullets and enemies.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Tap Select: fire (it fires on release).", "A: fire (it fires on release)."), "",
+    AB_HELP("Hold Select (0.4 s): ", "B: ")
+    "barrel roll, to dodge bullets and enemies.", "",
+    AB_HELP_MENU,
     NULL
 };
 
@@ -38,5 +40,6 @@ static const char *const credits[] = {
 extern "C" const struct ab_game ab_game = {
     "n43", "Nineteen43", help, credits, keys,
     AB_P_SELECT | AB_P_UP, 500, 400, 0, 0, NULL, 0,
-    "Tap Sel=fire  Hold Sel=roll|Hold Sel+Up=menu"
+    AB_KEYS_TEXT("Tap Sel=fire  Hold Sel=roll",
+                 "Menu=fire  Back=roll") "|Hold Sel+Up=menu"
 };

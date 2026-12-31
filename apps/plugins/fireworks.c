@@ -47,7 +47,7 @@ static const struct button_mapping *plugin_contexts[] = { pla_main_ctx };
 #define BTN_MENU           PLA_CANCEL
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* Game controller: Options opens the menu (pla_main_ctx: A fires, PS exits) */
 static const struct button_mapping pad_ctx[] =
 {
@@ -285,6 +285,12 @@ static void fireworks_menu(void)
 {
     int selected = 0, result;
     bool menu_quit = false;
+#ifdef PLUGIN_MENU_BACK
+    static bool started;    /* the first menu is the start menu, the rest
+                             * are opened from the demo */
+    bool in_demo = started;
+    started = true;
+#endif
 
     rb->lcd_setfont(FONT_UI);
 #ifdef HAVE_LCD_COLOR
@@ -298,7 +304,13 @@ static void fireworks_menu(void)
 
     while(!menu_quit)
     {
-        result = rb->do_menu(&menu, &selected, NULL, false);
+        result = plugin_do_menu(&menu, &selected, NULL, false);
+#ifdef PLUGIN_MENU_BACK
+        if (result == GO_TO_PREVIOUS)   /* Back (the key, the theme's, the
+                                         * swipe): back to the demo, as Start
+                                         * Demo, else as Quit */
+            result = in_demo ? 0 : 8;
+#endif
 
         switch(result)
         {
@@ -516,7 +528,7 @@ enum plugin_status plugin_start(const void* parameter)
 
         rb->lcd_update();
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         const struct button_mapping *pad_contexts[] = { pad_ctx, plugin_contexts[0] };
         button = pluginlib_getaction(HZ/fps_values[frames_per_second], pad_contexts,
                                ARRAYLEN(pad_contexts));

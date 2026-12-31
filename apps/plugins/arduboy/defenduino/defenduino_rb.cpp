@@ -2,6 +2,7 @@
  * A while B is held is hyperspace. SELECT = B, SELECT + DOWN = A, SELECT held
  * long = A + B. */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 static const struct ab_rule keys[] = {
     {AB_P_SELECT | AB_P_LONG, AB_B_A | AB_B_B},
@@ -17,16 +18,17 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Defend the humanoids from the alien landers, as in Defender.", "",
     "Directions: fly (Left/Right turn and thrust).", "",
-    "Select: fire.", "",
-    "Select + Down: smart bomb.", "",
-    "Hold Select for 0.7 s: hyperspace.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire.", "B: fire."), "",
+    AB_HELP("Select + Down: smart bomb.", "A: smart bomb."), "",
+    AB_HELP(AB_KEYS_TEXT("Hold Select for 0.7 s", "Center") ": hyperspace.",
+            "A + B: hyperspace."), "",
+    AB_HELP_MENU,
     NULL
 };
 
 static const char *const credits[] = {
     "Defenduino", "",
-    "Alex McChessers.", "",
+    "Alex McChesney.", "",
     "https://bitbucket.org/alexmcchessers/defenduino", "",
     "ArdBitmap by Ignacio Vina (Apache-2.0).", "",
     "License: BSD-3-Clause.",
@@ -36,5 +38,6 @@ static const char *const credits[] = {
 extern "C" const struct ab_game ab_game = {
     "defenduino", "Defenduino", help, credits, keys,
     AB_P_SELECT | AB_P_UP, 500, 700, 0, 0, NULL, 0,
-    "Sel=fire  Sel+Down=bomb|Hold Sel=warp  Sel+Up=menu"
+    AB_KEYS_TEXT("Sel=fire  Sel+Down=bomb|Hold Sel=warp  Sel+Up=menu",
+                 "Back=fire  Menu=bomb|Center=warp|Hold Center=menu")
 };

@@ -24,9 +24,15 @@
 
 #include "plugin.h"
 #include "key_words.h"
+#include "game_keys.h"
 
 #define HINT_STRIP_FG    LCD_RGBPACK(150, 146, 136)
 #define HINT_STRIP_LINE  9      /* FONT_SYSFIXED height + 1 */
+#ifdef PLUGIN_FULL_PANEL        /* clear of the round corners */
+#define HINT_STRIP_END   (PLUGIN_CANVAS_Y + PLUGIN_CANVAS_HEIGHT)
+#else
+#define HINT_STRIP_END   LCD_HEIGHT
+#endif
 
 /* Clear the whole screen to black, then draw hint lines ('|' or '\n'
  * separated) bottom-aligned, but never above y_min (the bottom of the
@@ -36,7 +42,11 @@ static inline void hint_strip_draw(const char *hint, int y_min)
 {
     char words[128];
 
+#ifdef HAVE_GAME_KEYS
+    hint = game_hint(hint, words, sizeof(words));
+#else
     hint = menu_key_words(hint, words, sizeof(words));
+#endif
     rb->lcd_set_viewport(NULL);
     rb->lcd_set_background(LCD_BLACK);
     rb->lcd_clear_display();
@@ -47,7 +57,7 @@ static inline void hint_strip_draw(const char *hint, int y_min)
         for (const char *p = hint; *p; p++)
             if (*p == '|' || *p == '\n')
                 lines++;
-        int y = LCD_HEIGHT - lines * HINT_STRIP_LINE;
+        int y = HINT_STRIP_END - lines * HINT_STRIP_LINE;
         if (y < y_min + 1)
             y = y_min + 1;
         while (*hint && y + HINT_STRIP_LINE - 1 <= LCD_HEIGHT) {
@@ -58,7 +68,13 @@ static inline void hint_strip_draw(const char *hint, int y_min)
                 n++;
             rb->memcpy(line, hint, n);
             line[n] = '\0';
-            rb->lcd_putsxy(2, y, (const unsigned char *)line);
+            int x = 2;
+#if defined(LCD_CORNER_RADIUS) || defined(HAVE_PLUGIN_CANVAS)
+            int w;
+            rb->lcd_getstringsize((const unsigned char *)line, &w, NULL);
+            x = MAX(x, (LCD_WIDTH - w) / 2);
+#endif
+            rb->lcd_putsxy(x, y, (const unsigned char *)line);
             y += HINT_STRIP_LINE;
             hint += n;
             if (*hint == '|' || *hint == '\n')

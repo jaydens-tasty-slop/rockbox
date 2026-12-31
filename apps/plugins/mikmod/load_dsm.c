@@ -138,7 +138,7 @@ static int GetBlockHeader(void)
 	while(1) {
 		_mm_read_UBYTES(blockid,4,modreader);
 		blockln=_mm_read_I_ULONG(modreader);
-		if(_mm_eof(modreader)) {
+		if(_mm_eof(modreader) || LEADS_BACK(blockln)) {
 			_mm_errno = MMERR_LOADING_HEADER;
 			return 0;
 		}

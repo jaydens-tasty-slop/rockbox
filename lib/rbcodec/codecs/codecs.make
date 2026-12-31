@@ -172,7 +172,8 @@ $(CODECDIR)/aac_bsf.codec : $(CODECDIR)/libfaad.a
 
 $(CODECS): $(CODEC_LIBS) # this must be last in codec dependency list
 
-ifeq ($(MODELNAME),yp3)
+# XIP codecs: the YP3s and the SL6806 players (YP4, M7)
+ifneq (,$(filter yp4 m7 d30,$(MODELNAME))$(findstring YP3_SL6801,$(TARGET)))
 # The codecs keep the levels they were sized and tested at before the -O2
 # baseline: the target's -Os for the codecs themselves and the ARM values
 # of the old per-library table for their libraries. They all load into the

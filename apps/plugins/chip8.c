@@ -30,6 +30,15 @@
 #define rand rb->rand
 /* #define CHIP8_DEBUG */
 
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad */
+#include "lib/pad_game.h"
+#include "lib/pad_pause.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT ONSCREEN_PAD_CANVAS_H
+#define plugin_start game_start
+#endif
+
 #if (LCD_WIDTH >= 112) && (LCD_HEIGHT >= 64)
 #define CHIP8_SUPER /* SCHIP even on the archos recorder (112x64) */
 #endif
@@ -1448,6 +1457,44 @@ static void chip8_update_display(void)
 #endif
 }
 
+static void chip8_draw_frame(void)
+{
+#if (CHIP8_X > 0) && (CHIP8_Y > 0)
+    rb->lcd_drawrect(CHIP8_X-1,CHIP8_Y-1,CHIP8_LCDWIDTH+2,CHIP8_HEIGHT+2);
+#endif
+}
+
+#ifdef HAVE_ONSCREEN_PAD
+PAD_PAUSE_MENU("CHIP-8")
+
+/* The pad has fewer keys than the CHIP-8: its directions, and four more. The
+ * game's .c8k file can say which of the CHIP-8's keys these stand for. */
+static void chip8_read_pad(void)
+{
+    static const struct { int button; byte key; } pad[] = {
+        { BUTTON_PAD_UP, 2 }, { BUTTON_PAD_LEFT, 4 }, { BUTTON_PAD_A, 5 },
+        { BUTTON_PAD_RIGHT, 6 }, { BUTTON_PAD_DOWN, 8 },
+        { BUTTON_PAD_B, 10 }, { BUTTON_PAD_X, 10 }, { BUTTON_PAD_Y, 1 },
+    };
+    int held = rb->button_status();
+
+    memset(chip8_virtual_keys, 0, sizeof(chip8_virtual_keys));
+    for (unsigned i = 0; i < ARRAYLEN(pad); i++)
+        if (held & pad[i].button)
+            chip8_virtual_keys[pad[i].key] = 1;
+}
+
+static void chip8_pause(void)
+{
+    long paused_at = *rb->current_tick;
+
+    if (pad_pause_menu())
+        chip8_running = 0;
+    chip8_draw_frame();
+    starttimer += *rb->current_tick - paused_at;
+}
+#endif
+
 static void chip8_keyboard(void)
 {
     int i;
@@ -1458,9 +1505,19 @@ static void chip8_keyboard(void)
     case CHIP8_RC_OFF:
 #endif
     case CHIP8_OFF:                                      /* Abort Emulator */
+#ifdef HAVE_ONSCREEN_PAD
+    case BUTTON_PAD_MENU:
+        chip8_pause();
+#else
         chip8_running = 0;
+#endif
         break;
 
+#ifdef HAVE_ONSCREEN_PAD
+    case BUTTON_PAD_HOME:
+        chip8_running = 0;
+        break;
+#else
     case CHIP8_KEY2:                chip8_virtual_keys[2] = 1; break;
     case CHIP8_KEY2 | BUTTON_REL:   chip8_virtual_keys[2] = 0; break;
     case CHIP8_KEY4:                chip8_virtual_keys[4] = 1; break;
@@ -1492,7 +1549,7 @@ static void chip8_keyboard(void)
     case CHIP8_KEYA | BUTTON_REL:   chip8_virtual_keys[10] = 0; break;
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     case BUTTON_PAD_MENU:                                /* Options, PS: abort */
     case BUTTON_PAD_HOME:
         chip8_running = 0;
@@ -1502,12 +1559,16 @@ static void chip8_keyboard(void)
     case BUTTON_PAD_X:              chip8_virtual_keys[10] = 1; break;
     case BUTTON_PAD_X | BUTTON_REL: chip8_virtual_keys[10] = 0; break;
 #endif
+#endif /* HAVE_ONSCREEN_PAD */
 
     default:
         if (rb->default_event_handler(button) == SYS_USB_CONNECTED)
             chip8_running = 2; /* indicates stopped because of USB */
         break;
     }
+#ifdef HAVE_ONSCREEN_PAD
+    chip8_read_pad();
+#endif
     for(i=0; i<16; i++) {
         chip8_keys[i] = chip8_virtual_keys[chip8_keymap[i]];
     }
@@ -1526,7 +1587,7 @@ static void chip8_interrupt (void)
     cycles ++;
     runtime = cycles * HZ / 50;
     timer = starttimer + runtime;
-    current_tick = *rb->current_tick;
+    current_tick = *rb->current_tick - LOCKED_TICKS;
     if (TIME_AFTER(timer, current_tick))
     {
         rb->sleep(timer - current_tick);
@@ -1609,9 +1670,7 @@ static bool chip8_run(const char* file)
     if (!ok)
         return false;
     rb->lcd_clear_display();
-#if (CHIP8_X > 0) && (CHIP8_Y > 0)
-    rb->lcd_drawrect(CHIP8_X-1,CHIP8_Y-1,CHIP8_LCDWIDTH+2,CHIP8_HEIGHT+2);
-#endif
+    chip8_draw_frame();
     rb->lcd_update();
     starttimer = *rb->current_tick;
 
@@ -1660,3 +1719,11 @@ enum plugin_status plugin_start(const void* parameter)
     else
         return PLUGIN_ERROR;
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif

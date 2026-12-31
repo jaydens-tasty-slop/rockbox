@@ -25,6 +25,65 @@
 
 #include "xlcd.h"
 
+#ifdef HAVE_LCD_PALETTE
+/* The part of the screen a scroll brings in, in the background colour */
+static void clear_part(int x, int y, int width, int height)
+{
+    int oldmode = rb->lcd_get_drawmode();
+    rb->lcd_set_drawmode(DRMODE_SOLID|DRMODE_INVERSEVID);
+    rb->lcd_fillrect(x, y, width, height);
+    rb->lcd_set_drawmode(oldmode);
+}
+
+/* Columns [from, from + width) go to column TO, a row at a time */
+static void move_columns(int from, int to, int width)
+{
+    fb_data row[LCD_WIDTH];
+    for (int y = 0; y < LCD_HEIGHT; y++)
+    {
+        rb->lcd_read_row(from, y, width, row);
+        rb->lcd_bitmap(row, to, y, width, 1);
+    }
+}
+
+void xlcd_scroll_left(int count)
+{
+    count = MIN((unsigned)count, LCD_WIDTH);
+    move_columns(count, 0, LCD_WIDTH - count);
+    clear_part(LCD_WIDTH - count, 0, count, LCD_HEIGHT);
+}
+
+void xlcd_scroll_right(int count)
+{
+    count = MIN((unsigned)count, LCD_WIDTH);
+    move_columns(0, count, LCD_WIDTH - count);
+    clear_part(0, 0, count, LCD_HEIGHT);
+}
+
+/* Rows are whole bytes in the framebuffer */
+static char *framebuffer_row(int y)
+{
+    struct viewport *vp = *(rb->screens[SCREEN_MAIN]->current_viewport);
+    return vp->buffer->ch_ptr + y * vp->buffer->stride;
+}
+
+void xlcd_scroll_up(int count)
+{
+    count = MIN((unsigned)count, LCD_HEIGHT);
+    rb->memmove(framebuffer_row(0), framebuffer_row(count),
+                (LCD_HEIGHT - count) * LCD_FBWIDTH);
+    clear_part(0, LCD_HEIGHT - count, LCD_WIDTH, count);
+}
+
+void xlcd_scroll_down(int count)
+{
+    count = MIN((unsigned)count, LCD_HEIGHT);
+    rb->memmove(framebuffer_row(count), framebuffer_row(0),
+                (LCD_HEIGHT - count) * LCD_FBWIDTH);
+    clear_part(0, 0, LCD_WIDTH, count);
+}
+#else /* !HAVE_LCD_PALETTE */
+
 #if (LCD_DEPTH == 2) && (LCD_PIXELFORMAT == VERTICAL_INTERLEAVED)
 static const unsigned short patterns[4] = {0xFFFF, 0xFF00, 0x00FF, 0x0000};
 #endif
@@ -668,3 +727,4 @@ void xlcd_scroll_down(int count)
 
 #endif /* LCD_PIXELFORMAT, LCD_DEPTH */
 #endif /* LCD_STRIDEFORMAT == VERTICAL_STRIDE */
+#endif /* !HAVE_LCD_PALETTE */

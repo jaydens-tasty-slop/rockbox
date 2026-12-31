@@ -1,0 +1,30 @@
+say_again.c
+saved.c
+scr_ask.c
+scr_play.c
+stage.c
+
+/* how it looks */
+space.c
+solid.c
+patch.c
+obbo.c
+face.c
+
+/* how it moves, and why */
+pose.c
+acts.c
+mind.c
+
+/* how it sounds and what it hears */
+talk.c
+ear.c
+phrase.c
+voices.c
+noises.c
+speaker.c
+keep.c
+groove.c
+#if defined(SIMULATOR) && defined(HAVE_RECORDING)
+sim_ear.c
+#endif

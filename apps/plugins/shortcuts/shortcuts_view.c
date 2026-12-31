@@ -29,6 +29,9 @@ enum sc_list_action_type
     SCLA_SELECT,
     SCLA_DELETE,
     SCLA_USB,
+#ifdef HAVE_TOUCH_GESTURES
+    SCLA_HOME,
+#endif
 };
 
 static size_t root_len;
@@ -63,7 +66,13 @@ enum sc_list_action_type draw_sc_list(struct gui_synclist *gui_sc)
         switch (button) { /* process the user input */
             case ACTION_STD_OK:
                 return SCLA_SELECT;
+#ifdef HAVE_TOUCH_GESTURES
+            case ACTION_STD_MENU:       /* Home there, so a hold deletes */
+                return SCLA_HOME;
+            case ACTION_STD_CONTEXT:
+#else
             case ACTION_STD_MENU:
+#endif
                 /* Only allow delete entries in the default file
                  * since entries can be appended (with a plugin)
                  * to the default file only. The behaviour is thus
@@ -115,6 +124,10 @@ int list_sc(int *selected_item)
     if (action == SCLA_USB) {
         return PLUGIN_USB_CONNECTED;
     }
+#ifdef HAVE_TOUCH_GESTURES
+    if (action == SCLA_HOME)
+        return PLUGIN_GOTO_ROOT;
+#endif
 
     /* which item do we action? */
     *selected_item = rb->gui_synclist_get_sel_pos(&gui_sc);
@@ -132,6 +145,10 @@ int list_sc(int *selected_item)
         case SCLA_SELECT:
             return goto_entry(sc_file.entries[*selected_item].path);
         case SCLA_DELETE:
+#ifdef HAVE_TOUCH_GESTURES
+            if (!rb->yesno_pop(ID2P(LANG_REALLY_DELETE)))
+                return PLUGIN_OK;
+#endif
             rb->splashf(HZ, "Deleting %s", sc_file.entries[*selected_item].disp);
             remove_entry(&sc_file, *selected_item);
             dump_sc_file(&sc_file, link_filename);
@@ -300,6 +317,10 @@ enum plugin_status plugin_start(const void* void_parameter)
     FOR_NB_SCREENS(i)
         rb->viewportmanager_theme_enable(i, true, NULL);
 
+#ifdef HAVE_TOUCH_FLING
+    /* taps on the rows, not the button grid */
+    rb->touchscreen_set_mode(rb->global_settings->touch_mode);
+#endif
     int selected_item = 0;
     do {
         /* Display a menu to choose between the entries */

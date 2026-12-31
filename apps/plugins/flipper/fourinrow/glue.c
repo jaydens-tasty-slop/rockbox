@@ -6,9 +6,10 @@ int32_t four_in_row_app(void *p);
 static const char *const help[] = {
     "Connect Four for two players on one device, X and O taking turns.",
     "",
-    "LEFT / RIGHT choose the column, SELECT drops the disc.",
+    FLIPPER_HELP("LEFT / RIGHT choose the column, SELECT drops the disc.",
+                 "LEFT / RIGHT choose the column, A drops the disc."),
     "Get four in a row, column or diagonal to win the round.",
-    "Hold SELECT+UP for half a second to open this menu (Quit is here).",
+    FLIPPER_HELP_MENU,
     NULL,
 };
 
@@ -17,7 +18,6 @@ static const char *const credits[] = {
     "By leo-need-more-coffee (Flipper plugin).",
     "github.com/xMasterX/all-the-plugins, apps_source_code/4inrow_game",
     "License: GPL v3 (the repository's).",
-    "Full text: rocks/games/fourinrow/LICENSE.txt on the card.",
     NULL,
 };
 

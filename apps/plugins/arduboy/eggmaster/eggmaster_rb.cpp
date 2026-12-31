@@ -13,10 +13,10 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "An egg timer with configurable alarm and egg program tables.", "",
-    "Up/Down: move cursor. Select: choose (A). Sel+Down: back / reset "
-    "(B).", "",
-    "Options: hold Left with Sel+Down.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Up/Down: move cursor. "
+    AB_HELP("Select: choose (A). Sel+Down: back / reset (B).", "A: choose. B: back / reset."), "",
+    AB_HELP("Options: hold Left with Sel+Down.", "Options: hold Left with B."), "",
+    AB_HELP_MENU,
     NULL
 };
 

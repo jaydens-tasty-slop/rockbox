@@ -144,7 +144,7 @@ void create_enemies(){
 
 void star_create_depth(byte depth){
   if (star_count <=29){
-    if (starfield_arr[star_count+1].star_exists == false){
+    if (star_count < 29 && starfield_arr[star_count+1].star_exists == false){
       Star newstar;
       newstar.star_exists = true;
       newstar.depth = depth;
@@ -165,7 +165,7 @@ void create_stars(){
 }
 
 void star_create_gamestart(){
-  for (int i = 0; i <= 30; i++){
+  for (int i = 0; i < 30; i++){
     Star newstar;
     newstar.star_exists = true;
     newstar.depth = random(1,4);
@@ -177,7 +177,7 @@ void star_create_gamestart(){
 void draw_ui(){
   arduboy.drawBitmap(0,0,heart,8,8,WHITE);
   arduboy.setCursor(10,0);
-  char port[3] = "";
+  char port[5] = "";
   sprintf(port, "x%i", player_HP);
   arduboy.print(port);
   arduboy.drawBitmap(24+4,0,bomb,8,8,WHITE);
@@ -186,7 +186,7 @@ void draw_ui(){
   arduboy.print(port);
   arduboy.setCursor(50+8,0);
   arduboy.print("Score:");
-  char port1[3] = "";
+  char port1[7] = "";
   sprintf(port1, "%i", score);
   arduboy.setCursor(86+8,0);
   arduboy.print(port1);

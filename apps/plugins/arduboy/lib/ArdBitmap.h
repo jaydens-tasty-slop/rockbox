@@ -652,13 +652,13 @@ void ArdBitmap<SB_WIDTH, SB_HEIGHT>::drawBitmap(int16_t x, int16_t y, const uint
             }
 
             if (yOffset != 0 && sRow < 7) {
-              data = ARDBITMAP_SBUF[ofs + SB_WIDTH];
+              data = ARDBITMAP_SBUF[(uint16_t)(ofs + SB_WIDTH)];
               if (color){
                 data |= (bitmap_data >> 8) & 0xFF;
               } else{
                 data &= ~((bitmap_data >> 8) & 0xFF);
               }
-              ARDBITMAP_SBUF[ofs + SB_WIDTH] = data;
+              ARDBITMAP_SBUF[(uint16_t)(ofs + SB_WIDTH)] = data;
             }
           }
           ofs++;

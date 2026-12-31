@@ -67,6 +67,11 @@ enum codec_status codec_run(void)
     param = ci->id3->elapsed;
     offset = ci->id3->offset;
 
+#ifdef WAVPACK_STRIP_TAG
+    if (ci->id3->id3v1len < (unsigned long)ci->filesize)
+        ci->strip_filesize(ci->filesize - ci->id3->id3v1len);
+#endif
+
     ci->seek_buffer (offset);
 
     /* Create a decoder instance */

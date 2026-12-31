@@ -137,6 +137,8 @@ static int load_image(char *filename, struct image_info *info,
         }
 
     gif_decoder_destroy_memory_pool(p_decoder);
+    if (MUST_STOP())
+        return PLUGIN_ABORT;
 
     if (!iv->settings->hide_info &&
         !iv->running_slideshow &&
@@ -153,9 +155,12 @@ static int load_image(char *filename, struct image_info *info,
         if (p_decoder->error == D_GIF_ERR_NOT_ENOUGH_MEM)
             return PLUGIN_OUTOFMEM;
 
-        rb->splashf(HZ, "%s", GifErrorString(p_decoder->error));
+        decoder_splashf(HZ, "%s", GifErrorString(p_decoder->error));
         return PLUGIN_ERROR;
     }
+
+    if (BAD_FILE(!p_decoder->frames_count))
+        return PLUGIN_ERROR;
 
     info->x_size = p_decoder->width;
     info->y_size = p_decoder->height;
@@ -246,6 +251,13 @@ static int get_image(struct image_info *info, int frame, int ds)
             disp_buf = p_decoder->mem +
                        p_decoder->native_img_size*p_decoder->frames_count +
                        sizeof(unsigned char *)*p_decoder->frames_count*4;
+            if (BAD_FILE(true))
+            {
+                /* the loop left p_disp at another frame, and the frames may
+                 * have been padded */
+                p_disp = (unsigned char **)info->data;
+                disp_buf = (unsigned char *)(disp + p_decoder->frames_count*4);
+            }
         }
 
         *p_disp = disp_buf;

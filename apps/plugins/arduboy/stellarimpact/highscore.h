@@ -17,7 +17,7 @@ void write_EEPROM(int offset, byte val){
 }
 
 void reset_EEPROM() {
-  for (int i = EEPROM_HEADER_START; i < EEPROM_START; i++) {
+  for (int i = 0; i < EEPROM_HEADER_LENGTH; i++) {
     EEPROM.update(EEPROM_HEADER_START + i, EepromHeader[i]);
   }
 
@@ -28,7 +28,7 @@ void reset_EEPROM() {
 
 void validate_EEPROM() {
   bool headerCorrect = true;
-  for (int i = EEPROM_HEADER_START; i < EEPROM_START; i++) {
+  for (int i = 0; i < EEPROM_HEADER_LENGTH; i++) {
     if(EEPROM.read(EEPROM_HEADER_START + i) != EepromHeader[i]) {
       headerCorrect = false;
       break;

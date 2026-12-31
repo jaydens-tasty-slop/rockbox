@@ -193,7 +193,8 @@ void determinePawnDraw(uint8_t & tileIndex)
     tileIndex = blankTile;
     else pawn[tileIndex].draw = true;
             
-  pawn[tileIndex].energyPrint = pawn[tileIndex].energy;
+  if (tileIndex < blankTile)
+    pawn[tileIndex].energyPrint = pawn[tileIndex].energy;
 }
 
 

@@ -1,0 +1,457 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Romanian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: SOKOBAN_CANT_OPEN
+  desc: message: %s is a file with its path, so the words before it have to be short
+  user: core
+  <source>
+    *: none
+    touchscreen: "Unable to open %s"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nu se deschide %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_NOT_LEVELS
+  desc: message: the file that was opened has no levels. At most 63 bytes
+  user: core
+  <source>
+    *: none
+    touchscreen: "File is not a Sokoban level file"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Fișierul nu are niveluri Sokoban"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_LOAD_ERROR
+  desc: message. At most 63 bytes
+  user: core
+  <source>
+    *: none
+    touchscreen: "Error loading level"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Eroare la încărcarea nivelului"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_MOVES
+  desc: below the board: steps so far. At most 14 letters with the number
+  user: core
+  <source>
+    *: none
+    touchscreen: "Moves: %d"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mutări: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_PUSHES
+  desc: below the board: how many times a box was pushed. At most 14 letters with the number
+  user: core
+  <source>
+    *: none
+    touchscreen: "Pushes: %d"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Împingeri: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_REDO
+  desc: button beside the arrow for Undo: does again what was taken back. At most 7 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Redo"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Refă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_LEVEL_COMPLETE
+  desc: on a card over the board: %d is the level's number. At most 26 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Level %d complete!"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nivel %d terminat!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_RESULT
+  desc: below it: {1} is SOKOBAN_COUNT_MOVES, {2} SOKOBAN_COUNT_PUSHES. At most 26 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "{1}, {2}"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_COUNT_MOVES_ONE
+  desc: on that card: steps
+  user: core
+  <source>
+    *: none
+    touchscreen: "%d move"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "%d mutare"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_COUNT_MOVES_FEW
+  desc: on that card: steps
+  user: core
+  <source>
+    *: none
+    touchscreen: "%d moves"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "%d mutări"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_COUNT_MOVES_OTHER
+  desc: on that card: steps
+  user: core
+  <source>
+    *: none
+    touchscreen: "%d moves"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "%d de mutări"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_COUNT_PUSHES_ONE
+  desc: on that card: how many times a box was pushed
+  user: core
+  <source>
+    *: none
+    touchscreen: "%d push"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "%d împingere"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_COUNT_PUSHES_FEW
+  desc: on that card: how many times a box was pushed
+  user: core
+  <source>
+    *: none
+    touchscreen: "%d pushes"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "%d împingeri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_COUNT_PUSHES_OTHER
+  desc: on that card: how many times a box was pushed
+  user: core
+  <source>
+    *: none
+    touchscreen: "%d pushes"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "%d de împingeri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_SAVE_SOLUTION
+  desc: button: keep the moves in a file. At most 22 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Save solution"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Salvează soluția"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_NEXT_LEVEL
+  desc: button. At most 22 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Next level"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nivelul următor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_LEVEL
+  desc: title, and a row in the list of levels: %d is its number
+  user: core
+  <source>
+    *: none
+    touchscreen: "Level %d"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nivel %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_WON
+  desc: large, after the last level
+  user: core
+  <source>
+    *: none
+    touchscreen: "You win!"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ați câștigat!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_LAST_LEVEL
+  desc: below it
+  user: core
+  <source>
+    *: none
+    touchscreen: "That was the last level of this set."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Acela a fost ultimul nivel din set."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_FIRST_LEVEL
+  desc: button after the last level
+  user: core
+  <source>
+    *: none
+    touchscreen: "Back to level 1"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Înapoi la nivelul 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_TOO_LONG
+  desc: message. At most 63 bytes
+  user: core
+  <source>
+    *: none
+    touchscreen: "Solution too long to save"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Soluție prea lungă de salvat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_SAVED
+  desc: message. At most 63 bytes
+  user: core
+  <source>
+    *: none
+    touchscreen: "Solution saved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Soluție salvată"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_SELECT_LEVEL
+  desc: menu entry and the title of its list
+  user: core
+  <source>
+    *: none
+    touchscreen: "Select level"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Alege nivelul"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_RESTART_LEVEL
+  desc: menu entry: begin this level again
+  user: core
+  <source>
+    *: none
+    touchscreen: "Restart level"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Reîncepe nivelul"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_DEFAULT_LEVELS
+  desc: menu entry: the levels that come with the game, after others were opened
+  user: core
+  <source>
+    *: none
+    touchscreen: "Load default level set"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Încarcă setul implicit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_HELP
+  desc: help. '|' starts a paragraph. At most 1400 bytes. Undo is the button with the curved arrow
+  user: core
+  <source>
+    *: none
+    touchscreen: "Push every box onto a ring. You can only push, and only one box at a time.|Tap a square to walk there. Tap a box beside you to push it. Or swipe: each swipe is a step or a push, and holding on repeats it.|A large level scrolls. There, swipe from the man, and drag elsewhere to look around. The magnifier shows the level whole.|Hold Undo to go far back. Your place is kept when you leave."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Împingeți fiecare cutie pe un cerc. Puteți doar împinge, și doar o cutie odată.|Atingeți un pătrat ca să mergeți acolo. Atingeți o cutie de lângă dvs. ca s-o împingeți. Sau glisați: fiecare glisare e un pas sau o împingere, iar ținerea o repetă.|Un nivel mare se derulează. Acolo, glisați de pe om și trageți în alt loc ca să priviți în jur. Lupa arată tot nivelul.|Țineți Anulează ca să mergeți mult înapoi. Locul se păstrează la ieșire."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_ABOUT
+  desc: credits and licence; '|' starts a paragraph
+  user: core
+  <source>
+    *: none
+    touchscreen: "Sokoban|By Eric Linenberg, Robert Hak and Sean Morrisey.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sokoban|De Eric Linenberg, Robert Hak și Sean Morrisey.|Software liber: GNU GPL versiunea 2 sau ulterioară."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: SOKOBAN_MOVE
+  desc: title while a solution is shown: {1} the move, {2} how many it has. At most 22 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Move {1} of {2}"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mutarea {1} din {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

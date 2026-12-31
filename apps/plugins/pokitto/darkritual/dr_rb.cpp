@@ -27,12 +27,13 @@ static const struct pk_keys *current_keys()
 static const char *const help[] = {
     "Explore the dark underworld to find all the sacred runes.", "",
     "Direction keys: walk (and aim).", "",
-    "Select (tap): shoot.", "",
-    "Select (hold half a second): act - pull levers, open doors, "
+    PK_HOLD_HELP("Select (tap)", "B") ": shoot.", "",
+    PK_HOLD_HELP("Select (hold half a second)", "A") ": act - pull levers, open doors, "
     "use stairs, read guides.", "",
-    "Select+Down: open the inventory.", "",
-    "In menus: Select taps confirm, a Select hold goes back.", "",
-    "Hold Select+Up for 0.5 s: pause menu.", "",
+    PK_HELP("Select+Down", "Select") ": open the inventory.", "",
+    PK_HOLD_HELP("In menus: Select taps confirm, a Select hold goes back.",
+            "In menus: A confirms, B goes back."), "",
+    PK_HELP_MENU, "",
     "The game's images load into the music buffer, so playback stops "
     "while it runs.",
     NULL
@@ -51,5 +52,5 @@ static const char *const credits[] = {
 
 extern "C" const struct pk_game pk_game = {
     "pokitto_darkritual", "Dark Ritual", help, credits, current_keys,
-    PK_P_SELECT | PK_P_UP, 500, 1, "Sel=shoot  hold=act|Sel+Down=inventory|Hold Sel+Up=menu"
+    PK_P_SELECT | PK_P_UP, 500, 1, PK_HOLD_HELP("Sel=shoot  hold=act", "Back=shoot  Menu=act") "|Sel+Down=inventory|Hold Sel+Up=menu"
 };

@@ -3,11 +3,8 @@
  * C / Rockbox adaptation by OpenAI Codex at the user's request (2026).
  * Source: https://github.com/CubeCoders/JetExamples/tree/main/esp32-neon-film
  *
- * INSTALL: copy rock88.c to apps/plugins; add rock88.c to SOURCES under
- * #if LCD_WIDTH >= 96 && LCD_HEIGHT >= 64
- * Optionally add rock88,demos to CATEGORIES. Put rock88.r88 in
- * /.rockbox/rocks/demos/rock88.r88 (PLUGIN_DEMOS_DIR), or pass its path as the
- * plugin parameter. The asset file is read-only; no save files are written.
+ * Its film is /.rockbox/rocks/demos/rock88.r88 (PLUGIN_DEMOS_DIR), or the file
+ * named by the plugin parameter. No save files are written.
  *
  * This is a 3D cinematic, not a playable racing game or video decoder.
  * All twelve authored shots, original vehicle meshes, scenery and materials
@@ -27,7 +24,6 @@
  * 4 KiB color lookup, about 21 KiB mesh/scene metadata, small state, code and
  * stack. The Rockbox core
  * framebuffer is additional. Non-XIP code/const tables also occupy SRAM.
- * SD throughput and real YP3 frame rate remain hardware validation items.
  * Playback uses elapsed time, so slow rendering drops frames, not film speed.
  *
  * DISPLAY: generic color/gray/mono; YP3 renders at native 128x160. Larger LCDs
@@ -44,11 +40,26 @@
  * Menu: Up/Down choose, Select/Right confirm, Left/Cancel return.
  * Explicit YP3_PAD mapping plus standard Rockbox pluginlib mappings, remote
  * controls and touchscreen zones. Touch mode/backlight/CPU boost are restored.
+ * With the plugin UI library's touch: tap to pause, drag sideways to scrub;
+ * while paused a progress bar and buttons for the shots and the menu.
  */
 #include "plugin.h"
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define NATIVE_TOUCH
+#include "lang.h"
+#include "lib/ui/ui.h"
+#include "plugintexts/rock88.h"
+#ifdef YP3_VARIANT_T28M
+#define TEXTS_STAY_ENGLISH      /* it has no memory for others */
+#endif
+#include "plugintexts/rock88_english.h"
+#include "lib/np_sheet_none.h"
+UI_STRIP_ROWS(12);              /* the game fills the memory */
+#else
 #include "lib/pluginlib_actions.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
+#endif
 #if CONFIG_KEYPAD == YP3_PAD
 #include "lib/text_screen.h"
 #endif
@@ -127,7 +138,7 @@ static struct matrix view;
 static uint32_t model_offset,scene_offset,clock_ms,cache_clock,io_bytes,frames,fps_tenths;
 static int asset_fd=-1,cut=-1,cam_x,cam_y,cam_z,cam_pitch,cam_yaw,focal,travel,rear_extent;
 static int local_ms,wheel_angle,triangles;
-static bool io_error,usb,paused,hud=false,rain=true,reflections=true;
+static bool io_error,paused,hud=false,rain=true,reflections=true;
 static unsigned speed_percent=100;
 static int clampi(int n,int a,int b){return n<a?a:n>b?b:n;}
 static unsigned le16(const uint8_t *p){return p[0]|((unsigned)p[1]<<8);}
@@ -414,6 +425,41 @@ static void render(void){
  water_reflection();hero_glows();draw_weather();
 }
 
+static void text_at(int x,int y,const char *s,int scale,uint16_t color){
+ uint8_t c=ink(color);
+ for(;*s;++s,x+=4*scale){char ch=*s;if(ch>='a'&&ch<='z')ch-=32;int n=0;while(glyph_chars[n]&&glyph_chars[n]!=ch)++n;
+  uint16_t bits=glyph_bits[n];for(int row=0;row<5;++row)for(int col=0;col<3;++col)if(bits&(1u<<(14-row*3-col)))for(int j=0;j<scale;++j)for(int i=0;i<scale;++i)dot(x+col*scale+i,y+row*scale+j,c);
+ }
+}
+static void centered(int y,const char *s,int scale){text_at((IW-(int)rb->strlen(s)*4*scale)/2,y,s,scale,0xffff);}
+static void titles_and_fade(void){
+ if(cut==11 && local_ms>=2000){
+  for(int y=MAX(0,IH/2-30);y<MIN(IH,IH/2+34);++y)for(int x=4;x<IW-4;++x)frame[y][x]=mixed(ink_rgb(0,0,0),frame[y][x],155,false);
+  centered(IH/2-26,"ROCK88",2);centered(IH/2-10,"ESP 88 BY CUBECODERS",1);
+  centered(IH/2+1,"ORIGINAL JET FILM",1);centered(IH/2+12,"ROCKBOX / CPU0 / C",1);centered(IH/2+23,"116 SECONDS. 12 SHOTS.",1);
+ }
+ int fade=0;
+ if(cut==0)fade=255-clampi(local_ms*255/3000,0,255);
+ if(cut==10)fade=clampi((local_ms-5000)*255/3000,0,255);
+ if(cut==11)fade=MAX(255-clampi(local_ms*255/2000,0,255),clampi((local_ms-12000)*255/3000,0,255));
+ if(clock_ms>=116000)fade=255;
+ if(fade){uint8_t map[256];for(int i=0;i<256;++i)map[i]=mixed(ink_rgb(0,0,0),i,fade,false);for(int y=0;y<IH;++y)for(int x=0;x<IW;++x)frame[y][x]=map[frame[y][x]];}
+}
+#ifdef HAVE_LCD_COLOR
+/* A row of the picture as the LCD's pixels, ROCK88_SCALE times as wide */
+static void expand_row(int y,fb_data *row){
+ for(int x=0;x<IW;++x){uint16_t c=palette[frame[y][x]];int r=red(c),g=green(c),b=blue(c);
+#if !ROCK88_COLOR
+  g=b=r=(r*77+g*150+b*29)>>8;
+#endif
+  fb_data out=FB_RGBPACK(r,g,b);for(int i=0;i<ROCK88_SCALE;++i)row[x*ROCK88_SCALE+i]=out;
+ }
+}
+#endif
+static void previous_shot(void){uint8_t s[20];read_bytes(scene_offset+((cut+11)%12)*20,s,20);seek_film(le32(s+12));}
+static void next_shot(void){seek_film(cut==11?0:scene_info.start+scene_info.duration);}
+
+#ifndef NATIVE_TOUCH
 /* YP3: only four directions and center. Long-center is device-reserved.
  * Override PORT_CENTER_BUTTON if the board header uses a different name. */
 #if defined(YP3_PAD) && CONFIG_KEYPAD == YP3_PAD
@@ -454,13 +500,6 @@ static const struct button_mapping yp3_context[]={
 #endif
 
 
-static void text_at(int x,int y,const char *s,int scale,uint16_t color){
- uint8_t c=ink(color);
- for(;*s;++s,x+=4*scale){char ch=*s;if(ch>='a'&&ch<='z')ch-=32;int n=0;while(glyph_chars[n]&&glyph_chars[n]!=ch)++n;
-  uint16_t bits=glyph_bits[n];for(int row=0;row<5;++row)for(int col=0;col<3;++col)if(bits&(1u<<(14-row*3-col)))for(int j=0;j<scale;++j)for(int i=0;i<scale;++i)dot(x+col*scale+i,y+row*scale+j,c);
- }
-}
-static void centered(int y,const char *s,int scale){text_at((IW-(int)rb->strlen(s)*4*scale)/2,y,s,scale,0xffff);}
 static void present(void){
 #ifdef HAVE_LCD_COLOR
  static fb_data row[IW*ROCK88_SCALE];
@@ -469,21 +508,18 @@ static void present(void){
  static const uint8_t bayer[4][4]={{0,8,2,10},{12,4,14,6},{3,11,1,9},{15,7,13,5}};
 #endif
  const int ox=(LCD_WIDTH-IW*ROCK88_SCALE)/2,oy=(LCD_HEIGHT-IH*ROCK88_SCALE)/2;
- for(int y=0;y<IH;++y){for(int x=0;x<IW;++x){uint16_t c=palette[frame[y][x]];int r=red(c),g=green(c),b=blue(c);
-#if !ROCK88_COLOR || !defined(HAVE_LCD_COLOR)
- r=(r*77+g*150+b*29)>>8;
+ for(int y=0;y<IH;++y){
 #ifdef HAVE_LCD_COLOR
- g=b=r;
-#endif
-#endif
-#ifdef HAVE_LCD_COLOR
- fb_data out=FB_RGBPACK(r,g,b);for(int i=0;i<ROCK88_SCALE;++i)row[x*ROCK88_SCALE+i]=out;
-#elif LCD_DEPTH == 1
+ expand_row(y,row);
+#else
+ for(int x=0;x<IW;++x){uint16_t c=palette[frame[y][x]];int r=(red(c)*77+green(c)*150+blue(c)*29)>>8;
+#if LCD_DEPTH == 1
  uint8_t out=r>bayer[y&3][x&3]*16+8?0:1;for(int i=0;i<ROCK88_SCALE;++i)row[x*ROCK88_SCALE+i]=out;
 #else
  rb->lcd_set_foreground(LCD_BRIGHTNESS(r));rb->lcd_fillrect(ox+x*ROCK88_SCALE,oy+y*ROCK88_SCALE,ROCK88_SCALE,ROCK88_SCALE);
 #endif
  }
+#endif
  for(int j=0;j<ROCK88_SCALE;++j){
 #ifdef HAVE_LCD_COLOR
  rb->lcd_bitmap(row,ox,oy+y*ROCK88_SCALE+j,IW*ROCK88_SCALE,1);
@@ -493,23 +529,12 @@ static void present(void){
  }
  if((y&15)==0)rb->yield();}rb->lcd_update();
 }
-static void titles_and_fade(void){
- if(cut==11 && local_ms>=2000){
-  for(int y=MAX(0,IH/2-30);y<MIN(IH,IH/2+34);++y)for(int x=4;x<IW-4;++x)frame[y][x]=mixed(ink_rgb(0,0,0),frame[y][x],155,false);
-  centered(IH/2-26,"ROCK88",2);centered(IH/2-10,"ESP 88 BY CUBECODERS",1);
-  centered(IH/2+1,"ORIGINAL JET FILM",1);centered(IH/2+12,"ROCKBOX / CPU0 / C",1);centered(IH/2+23,"116 SECONDS. 12 SHOTS.",1);
- }
- int fade=0;
- if(cut==0)fade=255-clampi(local_ms*255/3000,0,255);
- if(cut==10)fade=clampi((local_ms-5000)*255/3000,0,255);
- if(cut==11)fade=MAX(255-clampi(local_ms*255/2000,0,255),clampi((local_ms-12000)*255/3000,0,255));
- if(clock_ms>=116000)fade=255;
- if(fade){uint8_t map[256];for(int i=0;i<256;++i)map[i]=mixed(ink_rgb(0,0,0),i,fade,false);for(int y=0;y<IH;++y)for(int x=0;x<IW;++x)frame[y][x]=map[frame[y][x]];}
+static void overlay(void){
  if(hud){char s[36];rb->snprintf(s,sizeof(s),"%u.%u FPS %d/12",(unsigned)(fps_tenths/10),(unsigned)(fps_tenths%10),cut+1);text_at(2,2,s,1,0xffff);}
  if(paused)text_at(2,IH-7,"PAUSED",1,0xffff);
 }
 /* Generic action translation and explicit YP3 key context are above. */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* Game controller: A pauses, B/Options/PS leave (I_MENU) */
 static const struct button_mapping pad_context[]={
  {PLA_SELECT,BUTTON_PAD_A,BUTTON_NONE},
@@ -521,7 +546,7 @@ static const struct button_mapping pad_context[]={
  LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_PLUGIN)
 };
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 static const struct button_mapping *contexts[]={pad_context, PORT_MAIN_CONTEXT,
 #else
 static const struct button_mapping *contexts[]={PORT_MAIN_CONTEXT,
@@ -530,6 +555,7 @@ static const struct button_mapping *contexts[]={PORT_MAIN_CONTEXT,
  pla_remote_ctx,
 #endif
 };
+static bool usb;
 enum {I_NONE,I_UP,I_DOWN,I_LEFT,I_RIGHT,I_SELECT,I_MENU,I_DOUBLE_UP,I_DOUBLE_DOWN,I_DOUBLE_LEFT,I_DOUBLE_RIGHT,I_REPEAT=256,I_WHEEL=512};
 static bool select_armed,select_long;
 static unsigned long select_since;
@@ -575,8 +601,8 @@ static bool apply_action(int a){
  switch(a){
  case I_LEFT:seek_film((clock_ms+117000-400)%117000);break;
  case I_RIGHT:seek_film(clock_ms+400);break;
- case I_UP:{uint8_t s[20];read_bytes(scene_offset+((cut+11)%12)*20,s,20);seek_film(le32(s+12));break;}
- case I_DOWN:seek_film(cut==11?0:scene_info.start+scene_info.duration);break;
+ case I_UP:previous_shot();break;
+ case I_DOWN:next_shot();break;
  case I_SELECT:paused=!paused;break;
  case I_DOUBLE_UP:hud=!hud;break;case I_DOUBLE_DOWN:rain=!rain;break;
  case I_DOUBLE_RIGHT:seek_film(0);break;case I_DOUBLE_LEFT:case I_MENU:return true;
@@ -649,7 +675,7 @@ enum plugin_status plugin_start(const void *parameter){
   now=*rb->current_tick;if(TIME_BEFORE(now,next))continue;
   unsigned ticks=now-last;last=now;
   if(!paused){uint64_t units=(uint64_t)ticks*10*speed_percent+time_remainder;seek_film(clock_ms+(units/HZ)%117000u);time_remainder=units%HZ;}
-  render();titles_and_fade();present();++frames;now=*rb->current_tick;
+  render();titles_and_fade();overlay();present();++frames;now=*rb->current_tick;
   if(now-last_fps>=(unsigned)HZ){fps_tenths=frames*10u*HZ/MAX(1u,now-last_fps);last_fps=now;frames=0;}
   next=last+MAX(1,HZ/25);rb->yield();
  }
@@ -670,6 +696,407 @@ done:
  rb->close(asset_fd);asset_fd=-1;if(io_error)rb->splash(HZ*3,"Rock88: asset read error");
  return usb?PLUGIN_USB_CONNECTED:io_error?PLUGIN_ERROR:PLUGIN_OK;
 }
+
+#else /* NATIVE_TOUCH */
+
+enum { ID_POSITION = 1, ID_PREVIOUS, ID_PLAY, ID_NEXT };
+
+enum {
+    FRAME_HZ = 25,
+    FILM_MS = 117000,               /* with the black second at its end */
+    SHOTS = 12,
+    MS_PER_PIXEL = 250,             /* scrubbing: a minute across the screen */
+    BAR_TICKS = 2 * HZ,             /* the bar stays so long after a scrub */
+};
+
+static bool started;                /* past the start menu */
+static long last_frame, bar_until;
+static bool bar_shown;              /* while the film plays */
+static struct {
+    bool active;
+    uint32_t from_ms;
+} scrub;
+static struct ui_slider position = {
+    .max = FILM_MS - 1000, .step = 500, .id = ID_POSITION,
+};
+
+static bool controls_shown(void)
+{
+    return paused || bar_shown;
+}
+
+/* ---- drawing ---- */
+
+static void draw_picture(void)
+{
+    static fb_data row[IW*ROCK88_SCALE];
+    struct rect line = {
+        (LCD_WIDTH - IW*ROCK88_SCALE) / 2, (LCD_HEIGHT - IH*ROCK88_SCALE) / 2,
+        IW*ROCK88_SCALE, ROCK88_SCALE
+    };
+
+    for (int y = 0; y < IH; y++, line.y += ROCK88_SCALE) {
+        if (!ui_visible(line))
+            continue;
+        expand_row(y, row);
+        for (int i = 0; i < ROCK88_SCALE; i++)
+            ui_image((struct rect){ line.x, line.y + i, line.w, 1 }, row,
+                     line.w);
+        if ((y & 15) == 0)
+            rb->yield();
+    }
+}
+
+static void draw_times(struct rect line)
+{
+    char text[48], shot[8], shots[8];
+    int seconds = clock_ms / 1000, length = position.max / 1000;
+
+    rb->snprintf(text, sizeof(text), "%d:%02d / %d:%02d", seconds / 60,
+                 seconds % 60, length / 60, length % 60);
+    ui_text(line, text, ui_colors.text, UI_LEFT);
+    rb->snprintf(shot, sizeof(shot), "%d", cut + 1);
+    rb->snprintf(shots, sizeof(shots), "%d", SHOTS);
+    ui_format(text, sizeof(text), ui_tr(ROCK88_SHOT), shot, shots);
+    ui_text(line, text, ui_colors.text_dim, UI_RIGHT);
+}
+
+static void draw_controls(void)
+{
+    int size = ui_metrics.button, gap = ui_metrics.gap;
+    struct rect area = ui_screen_area();
+    struct rect top = rect_cut_top(&area, gap + size);
+
+    rect_cut_top(&top, gap);
+    ui_icon_button(rect_cut_left(&top, size), UI_ICON_BACK, UI_SECONDARY,
+                   UI_ID_BACK);
+    ui_icon_button(rect_cut_right(&top, size), UI_ICON_MORE, UI_SECONDARY,
+                   UI_ID_MENU);
+
+    struct rect card = rect_cut_bottom(&area, ui_metrics.text +
+                                       ui_metrics.target + size + 3 * gap);
+    ui_card(card, 0);
+    card = rect_inset(card, gap, gap);
+    /* the film runs from left to right in every language */
+    bool mirrored = ui_mirror_pause();
+    draw_times(rect_cut_top(&card, ui_metrics.text));
+    position.value = MIN((int)clock_ms, position.max);
+    ui_slider(rect_cut_top(&card, ui_metrics.target), &position);
+    card = rect_cut_bottom(&card, size);
+    ui_icon_button(rect_column(card, 0, 3, gap), UI_ICON_PREVIOUS,
+                   UI_SECONDARY, ID_PREVIOUS);
+    ui_icon_button(rect_column(card, 1, 3, gap),
+                   paused ? UI_ICON_PLAY : UI_ICON_PAUSE, UI_PRIMARY, ID_PLAY);
+    ui_icon_button(rect_column(card, 2, 3, gap), UI_ICON_NEXT, UI_SECONDARY,
+                   ID_NEXT);
+    ui_mirror_resume(mirrored);
+}
+
+static void film_draw(void)
+{
+    draw_picture();
+    if (controls_shown())
+        draw_controls();
+    if (hud) {
+        struct rect area = ui_screen_area();
+        char text[16];
+
+        rb->snprintf(text, sizeof(text), "%u.%u FPS",
+                     (unsigned)fps_tenths / 10, (unsigned)fps_tenths % 10);
+        ui_number_signs(text);
+        ui_text(rect_cut_top(&area, 2 * ui_metrics.text), text, 0xFFFFFF,
+                UI_CENTER);
+    }
+}
+
+/* ---- the film ---- */
+
+/* Make the picture for the time the film is at */
+static void show_frame(void)
+{
+    render();
+    titles_and_fade();
+    if (io_error)
+        ui_quit();                  /* plugin_start() says why */
+    ui_redraw();
+}
+
+static void count_frame(long now)
+{
+    static long counted_from;
+    long ticks = now - counted_from;
+
+    ++frames;
+    if (ticks < HZ)
+        return;
+    fps_tenths = frames * 10 * HZ / ticks;
+    counted_from = now;
+    frames = 0;
+}
+
+static void film_tick(void)
+{
+    long now = *rb->current_tick;
+    /* the film waits while Now Playing is over it */
+    unsigned elapsed = MIN(now - last_frame, HZ) * 1000 / HZ *
+                       speed_percent / 100;
+
+    last_frame = now;
+    if (scrub.active)
+        return;
+    if (TIME_AFTER(now, bar_until))
+        bar_shown = false;
+    seek_film(clock_ms + elapsed);
+    count_frame(now);
+    show_frame();
+}
+
+/* Paused, nothing moves and nothing is drawn */
+static void set_paused(bool pause)
+{
+    paused = pause;
+    bar_shown = false;
+    last_frame = *rb->current_tick;
+    ui_set_tick_rate(paused ? 0 : FRAME_HZ);
+    ui_redraw();
+}
+
+static void keep_bar(void)
+{
+    bar_shown = true;
+    bar_until = *rb->current_tick + BAR_TICKS;
+}
+
+static void scrub_to(int ms)
+{
+    keep_bar();
+    seek_film(clampi(ms, 0, position.max));
+    show_frame();
+}
+
+/* ---- the menu ---- */
+
+static void about_draw(void)
+{
+    struct rect area = ui_screen_area();
+
+    ui_header(&area, ui_tr(UI_ABOUT), false);
+    rect_cut_top(&area, ui_metrics.gap);
+    ui_text_wrapped(area, ui_tr(ROCK88_ABOUT), ui_colors.text, UI_LEFT);
+}
+
+static const struct ui_screen about_screen = {
+    .name = "about", .draw = about_draw,
+};
+
+static void choose_speed(void)
+{
+    const char *const names[] = {
+        ui_tr(ROCK88_HALF), ui_tr(LANG_NORMAL), ui_tr(ROCK88_DOUBLE)
+    };
+    static const unsigned char percents[] = { 50, 100, 200 };
+    int now = speed_percent == 50 ? 0 : speed_percent == 100 ? 1 : 2;
+    int chosen = ui_choose(ui_tr(LANG_SPEED), names, ARRAYLEN(names), now);
+
+    if (chosen >= 0)
+        speed_percent = percents[chosen];
+}
+
+/* false: the menu is done */
+static bool run_menu(void)
+{
+    static int selected;
+    const char *entries[] = {
+        ui_tr(started ? ROCK88_RESUME : LANG_PLAY),
+        ui_tr(ROCK88_FROM_START),
+        ui_tr(LANG_SPEED),
+        ui_tr(rain ? ROCK88_RAIN_ON : ROCK88_RAIN_OFF),
+        ui_tr(reflections ? ROCK88_REFLECTIONS_ON : ROCK88_REFLECTIONS_OFF),
+        ui_tr(hud ? ROCK88_RATE_ON : ROCK88_RATE_OFF),
+        ui_tr(UI_ABOUT),
+    };
+    const struct ui_app_menu menu = {
+        .title = "Rock88", .entries = entries, .count = ARRAYLEN(entries),
+        .selected = &selected, .help = ui_tr(ROCK88_HELP),
+    };
+
+    switch (ui_app_menu(&menu)) {
+    case 1:
+        seek_film(0);
+        /* fall through */
+    case 0:
+        started = true;
+        paused = false;
+        return false;
+    case 2:
+        choose_speed();
+        return true;
+    case 3:
+        rain = !rain;
+        return true;
+    case 4:
+        reflections = !reflections;
+        return true;
+    case 5:
+        hud = !hud;
+        return true;
+    case 6:
+        ui_push(&about_screen);
+        return false;
+    default:
+        if (!started)
+            ui_quit();              /* back from the start menu */
+        return false;
+    }
+}
+
+static void open_menu(void)
+{
+    while (run_menu())
+        ;
+    if (ui_current() == &about_screen)
+        return;                     /* film_enter() goes on from here */
+    set_paused(paused);
+    show_frame();                   /* the rain may be off now */
+}
+
+/* ---- the screen ---- */
+
+static void film_enter(void)
+{
+    if (!started) {
+        open_menu();
+        if (started)
+            ui_toast(ui_tr(ROCK88_HINT));
+    } else
+        set_paused(paused);
+}
+
+static void press_button(int id)
+{
+    switch (id) {
+    case ID_PLAY:
+        set_paused(!paused);
+        return;
+    case ID_PREVIOUS:
+        previous_shot();
+        break;
+    case ID_NEXT:
+        next_shot();
+        break;
+    default:
+        return;
+    }
+    keep_bar();
+    show_frame();
+}
+
+static bool touch_event(const struct ui_event *event)
+{
+    if (event->type == UI_TOUCH_DOWN)
+        scrub.active = false;
+    if (controls_shown() && ui_slider_event(&position, event)) {
+        scrub.active = true;
+        scrub_to(position.value);
+        return true;
+    }
+
+    switch (event->type) {
+    case UI_TOUCH_DRAG:
+        if (!scrub.active) {
+            scrub.active = true;
+            scrub.from_ms = clock_ms;
+        }
+        scrub_to(scrub.from_ms +
+                 (event->x - event->start_x) * MS_PER_PIXEL);
+        return true;
+    case UI_TOUCH_UP:
+        scrub.active = false;
+        return false;
+    case UI_TOUCH_TAP:
+        set_paused(!paused);
+        return true;
+    default:
+        return false;
+    }
+}
+
+/* A game controller's direction keys and A, as on the players with keys */
+static bool controller_event(const struct ui_event *event)
+{
+    switch (event->type) {
+    case UI_KEY_LEFT:
+        scrub_to(clock_ms - 400);
+        return true;
+    case UI_KEY_RIGHT:
+        scrub_to(clock_ms + 400);
+        return true;
+    case UI_KEY_UP:
+        press_button(ID_PREVIOUS);
+        return true;
+    case UI_KEY_DOWN:
+        press_button(ID_NEXT);
+        return true;
+    case UI_KEY_SELECT:
+        set_paused(!paused);
+        return true;
+    default:
+        return false;
+    }
+}
+
+static bool film_event(const struct ui_event *event)
+{
+    switch (event->type) {
+    case UI_ACTIVATE:
+        scrub.active = false;       /* a tap on the bar has no lift */
+        press_button(event->target);
+        return true;
+    case UI_KEY_MENU:
+        open_menu();
+        return true;
+    default:
+        return touch_event(event) || controller_event(event);
+    }
+}
+
+static const struct ui_screen film_screen = {
+    .name = "film", .enter = film_enter, .draw = film_draw,
+    .event = film_event, .tick = film_tick, .tick_hz = FRAME_HZ,
+    .keep_awake = true,
+};
+
+enum plugin_status plugin_start(const void *parameter)
+{
+    static const struct ui_app rock88 = {
+        .name = "rock88", .first = &film_screen, .texts = &rock88_texts,
+    };
+    const char *path = parameter ? parameter : PLUGIN_DEMOS_DIR "/rock88.r88";
+    enum plugin_status status = PLUGIN_ERROR;
+
+    TEXTS_LOAD(&rock88_texts);          /* what fails here says so */
+#ifdef DEPTH_IN_AUDIO_BUFFER
+    size_t size;
+    depth = rb->plugin_get_audio_buffer(&size);
+    if (!depth || size < sizeof(uint16_t)*IH*IW) {
+        ui_splash(HZ*3, ui_tr(ROCK88_NO_MEMORY));
+        return PLUGIN_ERROR;
+    }
+#endif
+    if (open_assets(path)) {
+        seek_film(0);
+        status = ui_run(&rock88);
+    }
+    if (asset_fd >= 0)
+        rb->close(asset_fd);
+    if (io_error || asset_fd < 0) {
+        ui_splash(HZ*3, ui_tr(ROCK88_CANT_READ));
+        return PLUGIN_ERROR;
+    }
+    return status;
+}
+
+#endif /* NATIVE_TOUCH */
 
 /* Pinned source: 57b05a240f5bcaa02a18d62a1206ce7053dc09dc */
 

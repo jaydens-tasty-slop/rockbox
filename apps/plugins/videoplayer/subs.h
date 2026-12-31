@@ -25,16 +25,16 @@
 
 /* Find the captions for the movie at path (fd: one more handle on it);
  * its text tracks are read up to a little past where video is */
-void subs_init(struct movie *m, const struct stream *video, const char *path,
-               int fd);
+void subs_init(struct movie *movie, const struct stream *video,
+               const char *path, int fd);
 void subs_close(void);
 /* Choices: 0 .. subs_count() - 1 */
 int subs_count(void);
-void subs_label(int i, char *buf, size_t size);
+void subs_label(int choice, char *buf, size_t size);
 /* The one to show when captions are on, or -1 if none */
 int subs_default(void);
-/* Show choice i (-1: none) from ms on */
-void subs_select(int i, uint32_t ms);
+/* Show this choice (-1: none) from ms on */
+void subs_select(int choice, uint32_t ms);
 int subs_selected(void);
 /* The stream to seek along with the others, if a track is shown */
 struct stream *subs_stream(void);

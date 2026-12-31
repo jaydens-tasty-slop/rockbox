@@ -6,8 +6,8 @@ int32_t pixel_rps_app(void *p);
 static const char *const help[] = {
     "Rock, paper, scissors: let the hand spin and see what you get.",
     "",
-    "SELECT plays another round.",
-    "Hold SELECT+UP for half a second to open this menu (Quit is here).",
+    FLIPPER_HELP("SELECT plays another round.", "A plays another round."),
+    FLIPPER_HELP_MENU,
     NULL,
 };
 
@@ -16,7 +16,6 @@ static const char *const credits[] = {
     "Copyright (c) 2026 Ugur",
     "github.com/xantopren/rock-paper-scissors",
     "License: MIT.",
-    "Full text: rocks/games/rps/LICENSE.txt on the card.",
     NULL,
 };
 

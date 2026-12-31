@@ -238,6 +238,29 @@ static inline int calcvisible(int screen, int vp_w, int text_offset, int sbwidth
     return offset;
 }
 
+#if defined(HAVE_MODERN_PLUGINS) || defined(HAVE_TOUCH_GESTURES)
+#define PLACE_FIRST_COLUMN
+static inline int place_first_column(int screen, int *x, int *w, int vp_w,
+                                     int text_offset, int sbwidth, int iconw)
+{
+    /* Internal function sets x and width of the first column, returns its end */
+    printcell.iconw[screen] = iconw;
+
+    if (printcell.selcol_offw[screen] == 0 && printcell.selcol > 0)
+        printcell.selcol_offw[screen] = calcvisible(screen, vp_w, text_offset, sbwidth);
+
+    *x -= printcell.selcol_offw[screen];
+
+    *w = printcell.colw[screen][0] + iconw + text_offset;
+
+    if (!PRINTCELL_COLUMN_IS_VISIBLE(printcell.hidecol_flags, 0))
+        *w = iconw - 1;
+    *w += sbwidth;
+
+    return *x + *w;
+}
+#endif
+
 static void printcell_listdraw_fn(struct list_putlineinfo_t *list_info)
 {
 /* Internal function callback from the list, draws items as they are requested */
@@ -313,6 +336,10 @@ static void printcell_listdraw_fn(struct list_putlineinfo_t *list_info)
         if (rb->global_settings->scrollbar == SCROLLBAR_LEFT)
             sbwidth = rb->global_settings->scrollbar_width;
 
+#ifdef PLACE_FIRST_COLUMN
+        colxw = place_first_column(screen, &nx, &nw, vp_w, text_offset, sbwidth,
+                                   have_icons ? ICON_PADDING + icon_w : 0);
+#else
         printcell.iconw[screen] = have_icons ? ICON_PADDING + icon_w : 0;
 
         if (printcell.selcol_offw[screen] == 0 && printcell.selcol > 0)
@@ -327,6 +354,7 @@ static void printcell_listdraw_fn(struct list_putlineinfo_t *list_info)
         nw += sbwidth;
 
         colxw = nx + nw;
+#endif
         printcell.firstcolxw[screen] = colxw; /* save position of first column for subsequent items */
 
         if (colxw > 0)
@@ -352,6 +380,14 @@ static void printcell_listdraw_fn(struct list_putlineinfo_t *list_info)
 
         buftext = &printcell_buffer[sidx[0]]; /* set to first column text */
         int cursor = Icon_NOICON;
+#ifdef HAVE_TOUCH_GESTURES
+        /* the theme shows the title: no title line has placed the column */
+        const bool placed = printcell.firstcolxw[screen] != 0;
+        if (!placed)
+            colxw = place_first_column(screen, &nx, &nw, vp_w, text_offset, 0,
+                                       have_icons ? ICON_PADDING + icon_w : 0);
+        else
+#endif
         nx -= printcell.selcol_offw[screen];
 
         if (selected_flag & SELECTED_FLAG)
@@ -369,8 +405,13 @@ static void printcell_listdraw_fn(struct list_putlineinfo_t *list_info)
         }
 
         //nw = screencolwidth[0] + printcell.iconw[screen] + text_offset;
-        colxw = printcell.firstcolxw[screen] - vp->x; /* match title spacing */
-        nw = colxw - nx;
+#ifdef HAVE_TOUCH_GESTURES
+        if (placed)
+#endif
+        {
+            colxw = printcell.firstcolxw[screen] - vp->x; /* match title spacing */
+            nw = colxw - nx;
+        }
         if (colxw > 0)
         {
             set_cell_width(vp, vp_w, colxw);

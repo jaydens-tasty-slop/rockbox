@@ -6,4 +6,5 @@ sgf.c
 sgf_output.c
 sgf_parse.c
 sgf_storage.c
+touch.c
 util.c

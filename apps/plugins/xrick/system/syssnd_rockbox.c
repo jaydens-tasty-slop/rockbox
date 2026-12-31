@@ -254,7 +254,11 @@ bool syssnd_init(void)
     rb->audio_set_output_source(AUDIO_SRC_PLAYBACK);
 #endif
 
+#ifdef HW_HAVE_44
     rb->mixer_set_frequency(HW_FREQ_44);
+#else /* a little higher in pitch */
+    rb->mixer_set_frequency(HW_FREQ_DEFAULT);
+#endif
 
     /* Be sure channel is audible */
     rb->pcmbuf_fade(false, true);

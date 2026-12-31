@@ -18,10 +18,11 @@ static const char *const help[] = {
     "Fly the ship over the scrolling land, shoot the rockets and "
     "tanks, bomb the ground targets and pick up fuel.", "",
     "Directions: steer the ship.", "",
-    "Select (tap): fire the laser.", "",
-    "Select (hold a third of a second): drop a bomb.", "",
-    "Menus: a Select tap confirms, a Select hold goes back.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HOLD_HELP("Select (tap)", "A") ": fire the laser.", "",
+    PK_HOLD_HELP("Select (hold a third of a second)", "B") ": drop a bomb.", "",
+    PK_HOLD_HELP("Menus: a Select tap confirms, a Select hold goes back.",
+            "Menus: A confirms, B goes back."), "",
+    PK_HELP_MENU,
     NULL
 };
 
@@ -37,5 +38,5 @@ static const char *const credits[] = {
 
 extern "C" const struct pk_game pk_game = {
     "pokitto_scrambler", "Scrambler", help, credits, current_keys,
-    PK_P_SELECT | PK_P_UP, 500, 1, "Sel tap=laser|Sel hold=bomb|Hold Sel+Up=menu"
+    PK_P_SELECT | PK_P_UP, 500, 1, PK_HOLD_HELP("Sel tap=laser|Sel hold=bomb", "Menu=laser  Back=bomb") "|Hold Sel+Up=menu"
 };

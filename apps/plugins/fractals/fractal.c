@@ -27,6 +27,7 @@
 #include "fractal_sets.h"
 #include "mandelbrot_set.h"
 #include "lib/pluginlib_exit.h"
+#include "lib/swipe_leave.h"
 
 #ifdef USEGSLIB
 GREY_INFO_STRUCT
@@ -62,7 +63,7 @@ static int button_yield(void *ctx)
 #ifdef FRACTAL_ZOOM_IN2
         case FRACTAL_ZOOM_IN2:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_MENU:
         case BUTTON_PAD_HOME:
         case BUTTON_PAD_L1:
@@ -176,7 +177,7 @@ enum plugin_status plugin_start(const void* parameter)
         case FRACTAL_RC_QUIT:
 #endif
         case FRACTAL_QUIT:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_MENU:
         case BUTTON_PAD_HOME:
 #endif
@@ -187,7 +188,7 @@ enum plugin_status plugin_start(const void* parameter)
             if (lastbutton != FRACTAL_ZOOM_OUT_PRE)
                 break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_L1:
 #endif
             if (!ops->zoom(-1))
@@ -203,7 +204,7 @@ enum plugin_status plugin_start(const void* parameter)
 #ifdef FRACTAL_ZOOM_IN2
         case FRACTAL_ZOOM_IN2:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_R1:
         case BUTTON_PAD_A:
 #endif
@@ -248,7 +249,7 @@ enum plugin_status plugin_start(const void* parameter)
             if (lastbutton != FRACTAL_PRECISION_DEC_PRE)
                 break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_L2:
 #endif
             if (ops->precision(-1))
@@ -261,7 +262,7 @@ enum plugin_status plugin_start(const void* parameter)
             if (lastbutton != FRACTAL_PRECISION_INC_PRE)
                 break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_R2:
 #endif
             if (ops->precision(+1))
@@ -274,7 +275,7 @@ enum plugin_status plugin_start(const void* parameter)
             if (lastbutton != FRACTAL_RESET_PRE)
                 break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_Y:
 #endif
             ops->init();

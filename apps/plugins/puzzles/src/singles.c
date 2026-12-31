@@ -1010,6 +1010,7 @@ static bool solve_hassinglewhiteregion(
 {
     int i, j, nwhite = 0, lwhite = -1, szwhite, start, end, next, a, d, x, y;
 
+    let_time_pass();
     for (i = 0; i < state->n; i++) {
         if (!(state->flags[i] & F_BLACK)) {
             nwhite++;

@@ -1,0 +1,4 @@
+# <source> <destination under .rockbox/rocks> (tools/yp3/rocks.sh)
+# otp_code.c's base32 is under the Apache License.
+quirc/LICENSE apps/LICENSE.otp-quirc.txt
+../licenses/LICENSE.Apache-2.0 apps/LICENSE.otp-Apache-2.0.txt

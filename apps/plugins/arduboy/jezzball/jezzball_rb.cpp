@@ -15,9 +15,10 @@ static const char *const help[] = {
     "Wall in the bouncing balls: grow walls to cut the board into "
     "smaller areas and claim most of it without a ball hitting a "
     "growing wall.", "",
-    "Directions: move the cursor. Select (A): build a wall. Sel+Down "
-    "(B): switch wall direction.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Directions: move the cursor. "
+    AB_HELP("Select (A): build a wall. Sel+Down (B): switch wall direction.",
+            "A: build a wall. B: switch wall direction."), "",
+    AB_HELP_MENU,
     NULL
 };
 

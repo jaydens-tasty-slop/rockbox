@@ -25,6 +25,7 @@
 
 #include "xlcd.h"
 
+#ifndef HAVE_LCD_PALETTE   /* packed pixels: no fb_data to hand out */
 fb_data* get_framebuffer(struct viewport *vp, size_t *stride)
 {
     struct viewport *vp_main = *(rb->screens[SCREEN_MAIN]->current_viewport);
@@ -34,3 +35,4 @@ fb_data* get_framebuffer(struct viewport *vp, size_t *stride)
         *stride = vp_main->buffer->stride;
     return vp_main->buffer->fb_ptr;
 }
+#endif

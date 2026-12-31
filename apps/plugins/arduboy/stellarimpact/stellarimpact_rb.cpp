@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A side-scrolling space shooter: shoot enemies, collect items and "
     "bomb the swarms.", "",
     "Directions: fly.", "",
-    "Select: fire (B); starts the game.", "",
-    "Select + Down: bomb (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire (B); starts the game.", "B: fire; starts the game."), "",
+    AB_HELP("Select + Down: bomb (A).", "A: bomb."), "",
+    AB_HELP_MENU,
     NULL
 };
 

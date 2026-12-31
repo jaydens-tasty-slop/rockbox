@@ -1,0 +1,149 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Serbian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: STAR_LABEL_LEVEL
+  desc: label over the number of the level, in a narrow column of 48 pixels. Very short.
+  user: core
+  <source>
+    *: "Level"
+  </source>
+  <dest>
+    *: "Ниво"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_LABEL_STARS
+  desc: label over the number of stars still to take, in a narrow column of about 48 pixels. Very short.
+  user: core
+  <source>
+    *: "Stars"
+  </source>
+  <dest>
+    *: "Звезде"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_RETRY
+  desc: button in the same column: begin the level again. Very short.
+  user: core
+  <source>
+    *: "Retry"
+  </source>
+  <dest>
+    *: "Опет"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_CONGRATULATIONS
+  desc: title after the last level. Short.
+  user: core
+  <source>
+    *: "Congratulations!"
+  </source>
+  <dest>
+    *: "Честитамо!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_ALL_SOLVED
+  desc: below "Congratulations!"
+  user: core
+  <source>
+    *: "You have solved all the levels. Tap to start again."
+  </source>
+  <dest>
+    *: "Решили сте све нивое. Додирните за нови почетак."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_LEVEL_NUMBER
+  desc: the level one plays, or reached. Short.
+  user: core
+  <source>
+    *: "Level %d"
+  </source>
+  <dest>
+    *: "Ниво %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_CHOOSE_LEVEL
+  desc: entry of the menu, and title of the list of levels
+  user: core
+  <source>
+    *: "Choose level"
+  </source>
+  <dest>
+    *: "Изаберите ниво"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_RESTART_LEVEL
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Restart level"
+  </source>
+  <dest>
+    *: "Поново покрени ниво"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters.
+  user: core
+  <source>
+    *: "Take all the stars to go to the next level.|Swipe, or tap beside the ball: it rolls that way until something stops it.|Tap the green block to move that instead, as a wall where you need one. It can't take stars. The button with the ball or the block changes between them too."
+  </source>
+  <dest>
+    *: "Покупите све звезде да бисте прешли на следећи ниво.|Превуците или додирните поред лоптице: котрља се на ту страну док је нешто не заустави.|Додирните зелени блок да бисте померали њега, као зид тамо где вам треба. Он не може да купи звезде. Дугме са лоптицом или блоком такође пребацује између њих."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: STAR_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Star|By Frederic Dang Ngoc.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Star|Аутор: Frederic Dang Ngoc.|Слободан софтвер: GNU GPL верзија 2 или новија."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

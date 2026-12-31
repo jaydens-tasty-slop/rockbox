@@ -40,6 +40,9 @@ static bool file_read_page_header(struct ogg_file* file)
     unsigned char buffer[64];
     ssize_t table_left;
 
+#ifdef OGG_SKIP_LARGE_COMMENTS
+    file->page = lseek(file->fd, 0, SEEK_CUR);
+#endif
     /* Size of page header without segment table */
     if (read(file->fd, buffer, 27) != 27)
     {
@@ -95,6 +98,52 @@ static bool file_read_page_header(struct ogg_file* file)
 }
 
 
+#ifdef OGG_SKIP_LARGE_COMMENTS
+/* At a page's start, amid a packet of which SIZE bytes are to be skipped: step
+ * over as many pages as surely lie in them, without a read of each header (a
+ * cover has over a thousand, some of them a second's reads). Taggers write
+ * pages of one size: one with the right number at the right place has only
+ * such pages before it. Returns the bytes of the packet skipped; the file is
+ * at a page's start again. */
+static ssize_t file_skip_pages(struct ogg_file* file, size_t size)
+{
+    unsigned char h[27 + 255];
+    const off_t pos = lseek(file->fd, 0, SEEK_CUR);
+    ssize_t skipped = 0;
+
+    if (pos >= 0 && read(file->fd, h, sizeof(h)) == sizeof(h) &&
+        !memcmp(h, "OggS", 4))
+    {
+        const uint32_t serial = get_long_le(&h[14]);
+        const uint32_t number = get_long_le(&h[18]);
+        const size_t header = 27 + h[26];
+        size_t data = 0;
+
+        for (size_t i = 27; i < header; i++)
+            data += h[i];
+
+        /* the page after them holds some of the bytes too */
+        size_t pages = data ? (size - 1) / data : 0;
+
+        for (; pages > 1; pages /= 2)
+        {
+            if (lseek(file->fd, pos + pages * (header + data), SEEK_SET) >= 0 &&
+                read(file->fd, h, 27) == 27 &&
+                !memcmp(h, "OggS", 4) && (h[5] & 1) &&
+                (uint32_t)get_long_le(&h[14]) == serial &&
+                (uint32_t)get_long_le(&h[18]) == number + pages)
+            {
+                skipped = pages * data;
+                break;
+            }
+        }
+    }
+    lseek(file->fd, skipped ? -27 : pos,
+          skipped ? SEEK_CUR : SEEK_SET);
+    return skipped;
+}
+#endif
+
 /* Read (up to) buffer_size of data from the file. If buffer is NULL, just
  * skip ahead buffer_size bytes (like lseek). Returns number of bytes read,
  * 0 if there is no more data to read (in the packet or the file), < 0 if a
@@ -114,6 +163,14 @@ ssize_t ogg_file_read(struct ogg_file* file, void* buffer, size_t buffer_size)
                 break;
             }
 
+#ifdef OGG_SKIP_LARGE_COMMENTS
+            if (!buffer && buffer_size > 8192)
+            {
+                count = file_skip_pages(file, buffer_size);
+                buffer_size -= count;
+                done += count;
+            }
+#endif
             if (!file_read_page_header(file))
             {
                 count = -1;
@@ -465,6 +522,12 @@ long read_vorbis_tags(int fd, struct mp3entry *id3,
         buf += len;
         buf_remaining -= len;
     }
+
+#ifdef OGG_SKIP_LARGE_COMMENTS
+    /* the page they end on, for the codec (no Ogg file has an ID3v2 tag) */
+    if (id3->codectype != AFMT_FLAC && file.packet_ended)
+        id3->id3v2len = file.page;
+#endif
 
     /* Skip to the end of the block (needed by FLAC) */
     if (file.packet_remaining)

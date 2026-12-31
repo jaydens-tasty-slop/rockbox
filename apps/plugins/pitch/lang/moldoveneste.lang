@@ -1,0 +1,726 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Moldovan, from the Romanian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PITCH_NAME
+  desc: the app: header of its first screen and title of its menu. One line; if it is wider than 100 px, the header has PITCH_PITCH with a large font.
+  user: core
+  <source>
+    *: "Pitch and Speed"
+  </source>
+  <dest>
+    *: "Tonalitate și viteză"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_PITCH
+  desc: how high the music sounds: name over a number, and title of a list. Short.
+  user: core
+  <source>
+    *: "Pitch"
+  </source>
+  <dest>
+    *: "Tonalitate"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SPEED
+  desc: how fast the music plays: name over a number, and title of a list. Short.
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "Viteză"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SPEED_COSTS
+  desc: in place of PITCH_SPEED where there is room, when time stretch works; beside it stands '1.25x'. Up to 150 px on a player 240 px wide.
+  user: core
+  <source>
+    *: "Speed, more battery"
+  </source>
+  <dest>
+    *: "Viteză, baterie mai multă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SEMITONES
+  desc: beside the name 'Pitch'; %s is a number such as +2 or -0.50. Up to 100 px.
+  user: core
+  <source>
+    *: "%s semitones"
+  </source>
+  <dest>
+    *: "%s semitonuri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SEMITONES_SHORT
+  desc: the same where there is little room. Short.
+  user: core
+  <source>
+    *: "%s st"
+  </source>
+  <dest>
+    *: "~%s st"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_AT_THE_LIMIT
+  desc: beside the name of a value: it can't go further. Short.
+  user: core
+  <source>
+    *: "At the limit"
+  </source>
+  <dest>
+    *: "La limită"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_OCTAVE_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "Octave up"
+  </source>
+  <dest>
+    *: "O octavă mai sus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_2_SEMITONES_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "2 semitones up"
+  </source>
+  <dest>
+    *: "2 semitonuri mai sus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_1_SEMITONE_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "1 semitone up"
+  </source>
+  <dest>
+    *: "1 semiton mai sus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_1_SEMITONE_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "1 semitone down"
+  </source>
+  <dest>
+    *: "1 semiton mai jos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_2_SEMITONES_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "2 semitones down"
+  </source>
+  <dest>
+    *: "2 semitonuri mai jos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_OCTAVE_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "Octave down"
+  </source>
+  <dest>
+    *: "O octavă mai jos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_ALLOW_STRETCH
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Turn on time stretch? It uses more battery."
+  </source>
+  <dest>
+    *: "Activați scara temporală? Consumă mai multă baterie."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_MEMORY
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Memorie insuficientă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NOW_APART
+  desc: a short notice at the bottom: speed and pitch are set apart now; may take two lines
+  user: core
+  <source>
+    *: "Apart: more battery use"
+  </source>
+  <dest>
+    *: "Separate: consum mai mare de baterie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NOW_TOGETHER
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Pitch follows speed"
+  </source>
+  <dest>
+    *: "Tonalitatea urmează viteza"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_APART
+  desc: button on small players: speed and pitch are set apart. Short.
+  user: core
+  <source>
+    *: "Apart"
+  </source>
+  <dest>
+    *: "Separat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_TOGETHER
+  desc: button on small players: the pitch follows the speed. Short.
+  user: core
+  <source>
+    *: "Together"
+  </source>
+  <dest>
+    *: "Împreună"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_A_B_REPEAT
+  desc: header and menu entry: a part of the song plays over and over; and a button, which says A-B if this doesn't fit. One line.
+  user: core
+  <source>
+    *: "A-B repeat"
+  </source>
+  <dest>
+    *: "Repetare A-B"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_A_B_IS_ON
+  desc: the same button while a part is repeated. Up to 50 px.
+  user: core
+  <source>
+    *: "A-B is on"
+  </source>
+  <dest>
+    *: "A-B activ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LIST
+  desc: key hint: Select opens a list of values. Short.
+  user: core
+  <source>
+    *: "List"
+  </source>
+  <dest>
+    *: "Listă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LOCK
+  desc: key hint: put speed and pitch together. Short.
+  user: core
+  <source>
+    *: "Lock"
+  </source>
+  <dest>
+    *: "Leagă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_UNLOCK
+  desc: key hint: set speed and pitch apart. Short.
+  user: core
+  <source>
+    *: "Unlock"
+  </source>
+  <dest>
+    *: "Separă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_RESET
+  desc: key hint: speed and pitch back to normal. Short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "Resetare"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HOLD
+  desc: key hint: Select is to be held. Short.
+  user: core
+  <source>
+    *: "Hold"
+  </source>
+  <dest>
+    *: "Ține"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET
+  desc: key hint: use this value. Short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Alege"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_IN_PERCENT
+  desc: menu entry. One line on a player 240 px wide.
+  user: core
+  <source>
+    *: "Show pitch in percent"
+  </source>
+  <dest>
+    *: "Tonalitate în procente"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_IN_SEMITONES
+  desc: menu entry. One line on a player 240 px wide.
+  user: core
+  <source>
+    *: "Show pitch in semitones"
+  </source>
+  <dest>
+    *: "Tonalitate în semitonuri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LARGE_STEPS
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Large steps"
+  </source>
+  <dest>
+    *: "Pași mari"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_FINE_STEPS
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Fine steps"
+  </source>
+  <dest>
+    *: "Pași fini"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HOLD_TO_NUDGE
+  desc: a short notice at the bottom: the button -2% or +2% was only pressed; may take two lines
+  user: core
+  <source>
+    *: "Hold it to nudge"
+  </source>
+  <dest>
+    *: "Țineți apăsat pentru o mică ajustare"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_END
+  desc: after the letter B, in place of a time: the end of the song. Very short.
+  user: core
+  <source>
+    *: "end"
+  </source>
+  <dest>
+    *: "final"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A_THEN_B
+  desc: under the song's bar where there is little room. One line.
+  user: core
+  <source>
+    *: "Set A, then B"
+  </source>
+  <dest>
+    *: "Puneți A, apoi B"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A_THEN_B_LONG
+  desc: the same with more room; two lines
+  user: core
+  <source>
+    *: "Set A, then B. It repeats until you leave."
+  </source>
+  <dest>
+    *: "Puneți A, apoi B. Se repetă până ieșiți."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A
+  desc: button: the part begins here. Up to 35 px.
+  user: core
+  <source>
+    *: "Set A"
+  </source>
+  <dest>
+    *: "Pune A"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_B
+  desc: button: the part ends here. Up to 35 px.
+  user: core
+  <source>
+    *: "Set B"
+  </source>
+  <dest>
+    *: "Pune B"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_CLEAR
+  desc: button and key hint: no part any more. Up to 35 px.
+  user: core
+  <source>
+    *: "Clear"
+  </source>
+  <dest>
+    *: "Șterge"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_PLAY_PAUSE
+  desc: key hint. One line.
+  user: core
+  <source>
+    *: "Play, pause"
+  </source>
+  <dest>
+    *: "Redă, pauză"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SKIP
+  desc: key hint: go 5 seconds back or on. One line.
+  user: core
+  <source>
+    *: "Skip"
+  </source>
+  <dest>
+    *: "Sari"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_MARK
+  desc: key hint: set the mark A or B to this moment. One line.
+  user: core
+  <source>
+    *: "Mark"
+  </source>
+  <dest>
+    *: "Marcaj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_MARK_OR_MOVE
+  desc: key hint: Select sets the mark anew, Up and Down move it. If it doesn't fit there is PITCH_SET_OR_MOVE.
+  user: core
+  <source>
+    *: "Mark, or Up/Down"
+  </source>
+  <dest>
+    *: "Marcați sau Sus/Jos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_OR_MOVE
+  desc: the same, shorter. One line.
+  user: core
+  <source>
+    *: "Set, Up/Down"
+  </source>
+  <dest>
+    *: "Pune, Sus/Jos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_SONG
+  desc: title of a message; several lines
+  user: core
+  <source>
+    *: "No song is playing"
+  </source>
+  <dest>
+    *: "Nu se redă nicio melodie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_SONG_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Start one, then come back here."
+  </source>
+  <dest>
+    *: "Porniți una, apoi reveniți aici."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_STRETCH_IS_ON
+  desc: a short notice before the app opens, for a shortcut; may take two lines
+  user: core
+  <source>
+    *: "Time stretch is on"
+  </source>
+  <dest>
+    *: "Scara temporală e activă"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_STRETCH_IS_OFF
+  desc: a short notice before the app opens, for a shortcut; may take two lines
+  user: core
+  <source>
+    *: "Time stretch is off"
+  </source>
+  <dest>
+    *: "Scara temporală e oprită"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_UNKNOWN_SWITCH
+  desc: a short notice: a shortcut has a letter that means nothing; may take two lines
+  user: core
+  <source>
+    *: "Unknown switch '%c'"
+  </source>
+  <dest>
+    *: "Comutator necunoscut „%c”"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HELP
+  desc: help; | starts a new paragraph; {1} is where PITCH_KEYS_HELP goes. 'Together' and 'Apart' are what the lock or a button says.
+  user: core
+  <source>
+    *: "Together, a faster song is also higher, as on a turntable. This costs nothing.|Apart, time stretch keeps the pitch when you change the speed. It works the processor harder: the battery lasts less long, and large files may stutter on small players.|{1}|A-B repeat plays a part of the song over and over, for as long as this app is open."
+  </source>
+  <dest>
+    *: "Împreună, o melodie mai rapidă este și mai înaltă, ca pe un pick-up. Asta nu costă nimic.|Separat, scara temporală păstrează tonalitatea când schimbați viteza. Solicită mai mult procesorul: bateria ține mai puțin, iar fișierele mari pot sacada pe playerele mici.|{1}|Repetarea A-B redă o parte a melodiei iar și iar, cât timp aplicația este deschisă."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_KEYS_HELP
+  desc: the middle of the help; | starts a new paragraph
+  user: core
+  <source>
+    *: "Up and Down change the number with the frame. Select lists common values. Right goes on to the next thing, Left back, and out from the first.|Hold Select on -2% or +2% to bring the song in step with another."
+    touchscreen: "Drag a ruler, or tap - and +. Tap a number to choose from a list. The lock puts the two together or apart.|Hold -2% or +2% to bring the song in step with another.|The arrow that appears at the top sets all back to normal."
+  </source>
+  <dest>
+    *: "Sus și Jos schimbă numărul cu chenar. Select listează valori uzuale. Dreapta trece mai departe, Stânga înapoi, și iese de la primul.|Țineți apăsat Select pe -2% sau +2% pentru a sincroniza melodia cu alta."
+    touchscreen: "Trageți o riglă sau atingeți - și +. Atingeți un număr pentru a alege dintr-o listă. Lacătul le leagă sau le separă.|Țineți apăsat -2% sau +2% pentru a sincroniza melodia cu alta.|Săgeata care apare sus readuce totul la normal."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_ABOUT
+  desc: credits and licence; | starts a new paragraph
+  user: core
+  <source>
+    *: "Pitch and Speed is part of Rockbox, after its pitch screen by Bjorn Stenberg and others.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Tonalitate și viteză face parte din Rockbox, după ecranul de tonalitate al lui Bjorn Stenberg și al altora.|Software liber: GNU General Public License, versiunea 2 sau ulterioară."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

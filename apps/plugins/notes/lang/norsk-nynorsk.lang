@@ -1,0 +1,1452 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Norwegian (Nynorsk). Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: NOTES_NAME
+  desc: the app: title of its first screen and of its menu. Short.
+  user: core
+  <source>
+    *: "Notes"
+  </source>
+  <dest>
+    *: "Notat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTE
+  desc: title of the menu of the open note. Short.
+  user: core
+  <source>
+    *: "Note"
+  </source>
+  <dest>
+    *: "Notat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HELP
+  desc: help; | starts a new paragraph. "Notes" after "folder" is the folder's name; "- [ ]", "- [x]", "# Shop" and ".shopper" are file formats and stay.
+  user: core
+  <source>
+    *: "Select ticks an item or changes a text. Right has more: change, move, delete.|Hold Select for the menu. It can take back the last change.|The keyboard comes again for the next item until you leave it empty.|Notes are text files in the folder Notes. On a computer, write an item as '- [ ] milk', a ticked one as '- [x] milk' and a heading as '# Shop'.|Shopping lists (.shopper) open here too: what isn't to buy is ticked.|All is saved as you go."
+    touchscreen: "Tap an item to tick it. Hold it, or tap the lines at its right, to change it. Drag it by those lines to move it.|Tap a text to change it.|The arrow at the top right takes back the last change.|The keyboard comes again for the next item until you leave it empty.|Notes are text files in the folder Notes. On a computer, write an item as '- [ ] milk', a ticked one as '- [x] milk' and a heading as '# Shop'.|Shopping lists (.shopper) open here too: what isn't to buy is ticked.|All is saved as you go."
+  </source>
+  <dest>
+    *: "Select hukar av eit punkt eller endrar ein tekst. Høgre gjev meir: endre, flytte, slette.|Hald Select for menyen. Der kan du angre siste endring.|Tastaturet kjem att for neste punkt til du lèt det stå tomt.|Notata er tekstfiler i mappa Notes. På ei datamaskin skriv du eit punkt som «- [ ] mjølk», eit avhuka som «- [x] mjølk» og ei overskrift som «# Shop».|Handlelister (.shopper) kan òg opnast her: det som ikkje skal kjøpast, er huka av.|Alt vert lagra undervegs."
+    touchscreen: "Trykk på eit punkt for å huke det av. Hald på det, eller trykk på strekane til høgre, for å endre det. Dra i strekane for å flytte det.|Trykk på ein tekst for å endre han.|Pila øvst til høgre angrar siste endring.|Tastaturet kjem att for neste punkt til du lèt det stå tomt.|Notata er tekstfiler i mappa Notes. På ei datamaskin skriv du eit punkt som «- [ ] mjølk», eit avhuka som «- [x] mjølk» og ei overskrift som «# Shop».|Handlelister (.shopper) kan òg opnast her: det som ikkje skal kjøpast, er huka av.|Alt vert lagra undervegs."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NEW_NOTE
+  desc: menu entry, title of the choice, and the last row of the list. One line.
+  user: core
+  <source>
+    *: "New note"
+  </source>
+  <dest>
+    *: "Nytt notat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETED_NOTES
+  desc: menu entry and title of the screen with deleted notes. Short.
+  user: core
+  <source>
+    *: "Deleted notes"
+  </source>
+  <dest>
+    *: "Sletta notat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CHECKLIST
+  desc: kind of a new note: items to tick. One line.
+  user: core
+  <source>
+    *: "Checklist"
+  </source>
+  <dest>
+    *: "Sjekkliste"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TEXT
+  desc: kind of a new note: plain text. One line.
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Tekst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FIRST_TITLE
+  desc: shown briefly before the keyboard opens for a new note's title. One line.
+  user: core
+  <source>
+    *: "First its title"
+  </source>
+  <dest>
+    *: "Først tittelen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_NOTE_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete this note?"
+  </source>
+  <dest>
+    *: "Slette dette notatet?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_IN_DELETED
+  desc: short message after a note was deleted: it is in the folder of deleted notes. One line.
+  user: core
+  <source>
+    *: "In the Deleted folder"
+  </source>
+  <dest>
+    *: "Ligg i mappa Deleted"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_MOVED
+  desc: short message: the file couldn't be moved. One line.
+  user: core
+  <source>
+    *: "It can't be moved"
+  </source>
+  <dest>
+    *: "Kan ikkje flyttast"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PIN
+  desc: menu entry for a note in the list: keep it first. One line.
+  user: core
+  <source>
+    *: "Pin to the top"
+  </source>
+  <dest>
+    *: "Fest øvst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNPIN
+  desc: menu entry: undo the pinning. One line.
+  user: core
+  <source>
+    *: "Unpin"
+  </source>
+  <dest>
+    *: "Løys"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PIN_OR_UNPIN
+  desc: menu entry of the open note. One line.
+  user: core
+  <source>
+    *: "Pin or unpin"
+  </source>
+  <dest>
+    *: "Fest eller løys"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PINNED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Pinned to the top"
+  </source>
+  <dest>
+    *: "Festa øvst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNPINNED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "No longer pinned"
+  </source>
+  <dest>
+    *: "Ikkje lenger festa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BOOKMARK
+  desc: spoken only: the sign beside a pinned note
+  user: core
+  <source>
+    *: "Bookmark"
+  </source>
+  <dest>
+    *: "Bokmerke"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_NEW
+  desc: bottom row: what Select does: a new note. Very short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "Ny"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_MORE
+  desc: bottom row: what the Right key does: more to choose from. Very short.
+  user: core
+  <source>
+    *: "More"
+  </source>
+  <dest>
+    *: "Meir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_TICK
+  desc: bottom row: what Select does: check the item off, or uncheck it. Very short.
+  user: core
+  <source>
+    *: "Tick"
+  </source>
+  <dest>
+    *: "Huk av"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_CHOOSE
+  desc: bottom row: what Select does: choose the focused row. Very short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Vel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_KEY_EMPTY
+  desc: bottom row and button: delete all the deleted notes for good. Very short.
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "Tøm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NONE_YET
+  desc: on an empty screen, over how to add one. One line.
+  user: core
+  <source>
+    *: "No notes yet"
+  </source>
+  <dest>
+    *: "Ingen notat enno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HOW_TO_ADD
+  desc: under that; + is a button at the top. "Notes" is the folder's name.
+  user: core
+  <source>
+    *: "They are files in the folder Notes."
+    touchscreen: "Tap + for a checklist or a text. Notes are files in the folder Notes on the card."
+  </source>
+  <dest>
+    *: "Dei er filer i mappa Notes."
+    touchscreen: "Trykk + for liste eller tekst. Notata er filer i mappa Notes på kortet."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTY_NOTE
+  desc: in the list, under the title of a note with nothing more in it. One line.
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "Tomt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ALL_DONE
+  desc: every item is ticked: in the list, and beside the progress bar. Short.
+  user: core
+  <source>
+    *: "All done"
+  </source>
+  <dest>
+    *: "Alt gjort"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_ONE
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "%d att"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEFT_OTHER
+  desc: beside the progress bar: items not ticked yet. Short.
+  user: core
+  <source>
+    *: "%d left"
+  </source>
+  <dest>
+    *: "%d att"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TOO_MANY
+  desc: short message: the folder has more notes than the memory holds
+  user: core
+  <source>
+    *: "Too many notes to show all"
+  </source>
+  <dest>
+    *: "For mange notat til å vise alle"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_UNREADABLE
+  desc: short message: a note can't be read; the card's file system may be damaged
+  user: core
+  <source>
+    *: "It can't be read. A computer can repair the card"
+  </source>
+  <dest>
+    *: "Kan ikkje lesast. Ei datamaskin kan reparere kortet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_UNREADABLE_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Can't be read: card fault?"
+  </source>
+  <dest>
+    *: "Kan ikkje lesast: kortfeil?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNREADABLE
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "It can't be read"
+  </source>
+  <dest>
+    *: "Kan ikkje lesast"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_SAVED
+  desc: short message and a line over the note: saving failed
+  user: core
+  <source>
+    *: "Not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Ikkje lagra. Er kortet fullt?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_SAVED_SHORT
+  desc: the same on a small screen
+  user: core
+  <source>
+    *: "Not saved: card full?"
+  </source>
+  <dest>
+    *: "Ikkje lagra: fullt kort?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVED_APART
+  desc: short message: something else had changed the file, so this went to a new one
+  user: core
+  <source>
+    *: "Its file has changed: saved as a new one"
+  </source>
+  <dest>
+    *: "Fila er endra: lagra som ei ny"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVED_APART_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Saved as a new note"
+  </source>
+  <dest>
+    *: "Lagra som nytt notat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TOO_BIG_HERE
+  desc: short message on trying to change a very large note. One line.
+  user: core
+  <source>
+    *: "Too big to change here"
+  </source>
+  <dest>
+    *: "For stort til å endrast her"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_PLAIN_TEXT
+  desc: short message and a line over the note. One line.
+  user: core
+  <source>
+    *: "Not plain text: read only"
+  </source>
+  <dest>
+    *: "Ikkje rein tekst: berre lesing"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NAME_TOO_LONG
+  desc: short message: the note can't be changed. One line.
+  user: core
+  <source>
+    *: "Its file's name is too long"
+  </source>
+  <dest>
+    *: "Filnamnet er for langt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CARD_FAULT
+  desc: short message: the note can't be changed. One line.
+  user: core
+  <source>
+    *: "The card has a fault"
+  </source>
+  <dest>
+    *: "Kortet har ein feil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK_FIRST
+  desc: short message on trying to change a deleted note. One line.
+  user: core
+  <source>
+    *: "Put it back first"
+  </source>
+  <dest>
+    *: "Legg det tilbake først"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SAVE_AS_UTF8
+  desc: question: the file is in an old character set
+  user: core
+  <source>
+    *: "Old encoding. Save this note as UTF-8?"
+  </source>
+  <dest>
+    *: "Gammalt teiknsett. Lagre notatet som UTF-8?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BIG_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "Too big to change: read only"
+  </source>
+  <dest>
+    *: "For stort å endre: berre lesing"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_BIG_READ_ONLY_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Big: read only"
+  </source>
+  <dest>
+    *: "Stort: berre lesing"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LONG_NAME_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "Read only: long file name"
+  </source>
+  <dest>
+    *: "Berre lesing: langt filnamn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FAULT_READ_ONLY
+  desc: line over a note. One line.
+  user: core
+  <source>
+    *: "The card has a fault: read only"
+  </source>
+  <dest>
+    *: "Kortet har ein feil: berre lesing"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FAULT_READ_ONLY_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Card fault: read only"
+  </source>
+  <dest>
+    *: "Kortfeil: berre lesing"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETED_READ_ONLY
+  desc: line over a deleted note. One line.
+  user: core
+  <source>
+    *: "Deleted: read only"
+  </source>
+  <dest>
+    *: "Sletta: berre lesing"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_ITEMS
+  desc: button and menu entry: write new checklist items. One line.
+  user: core
+  <source>
+    *: "Add items"
+  </source>
+  <dest>
+    *: "Legg til punkt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_TEXT
+  desc: button and menu entry. One line.
+  user: core
+  <source>
+    *: "Add text"
+  </source>
+  <dest>
+    *: "Legg til tekst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_HEADING
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Add a heading"
+  </source>
+  <dest>
+    *: "Legg til overskrift"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTHING_HERE_YET
+  desc: on an open note with nothing in it. One line.
+  user: core
+  <source>
+    *: "Nothing here yet"
+  </source>
+  <dest>
+    *: "Ingenting her enno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LEAVE_UNSAVED_ASK
+  desc: question on leaving a note that can't be saved
+  user: core
+  <source>
+    *: "It can't be saved. Leave and lose the changes?"
+  </source>
+  <dest>
+    *: "Kan ikkje lagrast. Gå ut og miste endringane?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FULL
+  desc: short message: no memory for more lines. One line.
+  user: core
+  <source>
+    *: "This note is full"
+  </source>
+  <dest>
+    *: "Dette notatet er fullt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FULL_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "No room for more"
+  </source>
+  <dest>
+    *: "Ikkje plass til meir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADDING_ENDS
+  desc: shown once, before the keyboard opens for new items
+  user: core
+  <source>
+    *: "The keyboard comes again for more. Leave it empty to end."
+  </source>
+  <dest>
+    *: "Tastaturet kjem att for meir. La det stå tomt for å avslutte."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LINE_TOO_LONG
+  desc: short message: a line too long for the keyboard. One line.
+  user: core
+  <source>
+    *: "This line is too long to edit"
+  </source>
+  <dest>
+    *: "Linja er for lang til å redigerast"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LINE_TOO_LONG_SHORT
+  desc: the same on a small screen. One line.
+  user: core
+  <source>
+    *: "Too long to edit"
+  </source>
+  <dest>
+    *: "For lang å redigere"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ROW_DELETED
+  desc: short message after a line was deleted: how to get it back
+  user: core
+  <source>
+    *: "Deleted. Undo: menu"
+    touchscreen: "Deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "Sletta. Angre: meny"
+    touchscreen: "Sletta. Pila angrar"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_ONE
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "%d sletta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_OTHER
+  desc: short message: how many ticked items were deleted
+  user: core
+  <source>
+    *: "%d deleted"
+  </source>
+  <dest>
+    *: "%d sletta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_ONE
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "%d sletta. Angre: meny"
+    touchscreen: "%d sletta. Pila angrar"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_GONE_CAN_UNDO_OTHER
+  desc: the same, with how to get them back
+  user: core
+  <source>
+    *: "%d deleted. Undo: menu"
+    touchscreen: "%d deleted. The arrow undoes it"
+  </source>
+  <dest>
+    *: "%d sletta. Angre: meny"
+    touchscreen: "%d sletta. Pila angrar"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_ADD_BELOW
+  desc: menu entry for a line: write new lines under it. One line.
+  user: core
+  <source>
+    *: "Add below"
+  </source>
+  <dest>
+    *: "Legg til under"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MAKE_TEXT
+  desc: menu entry: turn a checklist item into plain text. One line.
+  user: core
+  <source>
+    *: "Make it a text"
+  </source>
+  <dest>
+    *: "Gjer til tekst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MAKE_ITEM
+  desc: menu entry: turn plain text into a checklist item. One line.
+  user: core
+  <source>
+    *: "Make it an item"
+  </source>
+  <dest>
+    *: "Gjer til punkt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_JOIN_ABOVE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Join to the line above"
+  </source>
+  <dest>
+    *: "Slå saman med linja over"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TAKEN_BACK
+  desc: short message after Undo. One line.
+  user: core
+  <source>
+    *: "Taken back"
+  </source>
+  <dest>
+    *: "Angra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DONE_AGAIN
+  desc: short message after Redo. One line.
+  user: core
+  <source>
+    *: "Done again"
+  </source>
+  <dest>
+    *: "Gjort om"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_ITEMS
+  desc: menu entry and title: what happens to checked-off items. One line.
+  user: core
+  <source>
+    *: "Ticked items"
+  </source>
+  <dest>
+    *: "Avhuka punkt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_SINK
+  desc: choice under NOTES_TICKED_ITEMS: they move to the end. One line.
+  user: core
+  <source>
+    *: "Sink to the end"
+  </source>
+  <dest>
+    *: "Vert flytta til slutten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_STAY
+  desc: choice: they stay where they are. One line.
+  user: core
+  <source>
+    *: "Stay in place"
+  </source>
+  <dest>
+    *: "Vert ståande"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICKED_HIDE
+  desc: choice: they are not shown. One line.
+  user: core
+  <source>
+    *: "Are hidden"
+  </source>
+  <dest>
+    *: "Vert gøymde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_TICKED_ASK
+  desc: question before deleting all checked items of a shopping list
+  user: core
+  <source>
+    *: "Delete all that is ticked?"
+  </source>
+  <dest>
+    *: "Slette alt som er huka av?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_FOUND
+  desc: short message: the searched words are not in the note. One line.
+  user: core
+  <source>
+    *: "Not found"
+  </source>
+  <dest>
+    *: "Ikkje funne"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNDO
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Undo"
+  </source>
+  <dest>
+    *: "Angre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_REDO
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Redo"
+  </source>
+  <dest>
+    *: "Gjer om"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_UNTICK_ALL
+  desc: menu entry: uncheck every item. One line.
+  user: core
+  <source>
+    *: "Untick all"
+  </source>
+  <dest>
+    *: "Fjern alle hakar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_TICKED
+  desc: menu entry: delete the checked items. One line.
+  user: core
+  <source>
+    *: "Delete ticked"
+  </source>
+  <dest>
+    *: "Slett avhuka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_TICK_ALL
+  desc: menu entry: check every item. One line.
+  user: core
+  <source>
+    *: "Tick all"
+  </source>
+  <dest>
+    *: "Huk av alle"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CATEGORIES
+  desc: menu entry for shopping lists: show or hide the category headings. One line.
+  user: core
+  <source>
+    *: "Categories on/off"
+  </source>
+  <dest>
+    *: "Kategoriar av/på"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_FIND
+  desc: menu entry: search in the note. One line.
+  user: core
+  <source>
+    *: "Find"
+  </source>
+  <dest>
+    *: "Finn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_CHANGE_TITLE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Change the title"
+  </source>
+  <dest>
+    *: "Endre tittelen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_THE_NOTE
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Delete the note"
+  </source>
+  <dest>
+    *: "Slett notatet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_UNSAVED_ASK
+  desc: question before deleting a note whose last changes can't be saved
+  user: core
+  <source>
+    *: "It can't be saved. Delete it without the last changes?"
+  </source>
+  <dest>
+    *: "Kan ikkje lagrast. Slette utan dei siste endringane?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_ONE
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d avhuka, gøymt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDDEN_OTHER
+  desc: a row under a checklist: how many checked items are hidden; press to show them. One line.
+  user: core
+  <source>
+    *: "%d ticked, hidden"
+  </source>
+  <dest>
+    *: "%d avhuka, gøymde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_HIDE_TICKED
+  desc: the same row while they are shown. One line.
+  user: core
+  <source>
+    *: "Hide ticked items"
+  </source>
+  <dest>
+    *: "Gøym avhuka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NEXT_PART
+  desc: row at the end of a part of a very large note. One line.
+  user: core
+  <source>
+    *: "Next part"
+  </source>
+  <dest>
+    *: "Neste del"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PART_BEFORE
+  desc: row to go to the part before. One line.
+  user: core
+  <source>
+    *: "Part before"
+  </source>
+  <dest>
+    *: "Førre del"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PART_OF
+  desc: beside NOTES_NEXT_PART: {1} the number of the next part, {2} how many parts. Short.
+  user: core
+  <source>
+    *: "{1} of {2}"
+  </source>
+  <dest>
+    *: "{1} av {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_MORE_LINES
+  desc: last row when a note has more lines than can be listed. One line.
+  user: core
+  <source>
+    *: "More lines than fit here"
+  </source>
+  <dest>
+    *: "Fleire linjer enn det er plass til"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_FOR_GOOD_ASK
+  desc: question, for a deleted note
+  user: core
+  <source>
+    *: "Delete it for good?"
+  </source>
+  <dest>
+    *: "Slette for godt?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOT_DELETED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "It can't be deleted"
+  </source>
+  <dest>
+    *: "Kan ikkje slettast"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTY_ASK
+  desc: question before deleting every deleted note
+  user: core
+  <source>
+    *: "Delete all of these for good?"
+  </source>
+  <dest>
+    *: "Slette alle desse for godt?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_EMPTIED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Emptied"
+  </source>
+  <dest>
+    *: "Tømt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_SOME_NOT_DELETED
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Some can't be deleted"
+  </source>
+  <dest>
+    *: "Nokre kan ikkje slettast"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_LOOK_AT_IT
+  desc: menu entry for a deleted note: open it to read. One line.
+  user: core
+  <source>
+    *: "Look at it"
+  </source>
+  <dest>
+    *: "Sjå på det"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK
+  desc: menu entry: restore the deleted note. One line.
+  user: core
+  <source>
+    *: "Put it back"
+  </source>
+  <dest>
+    *: "Legg tilbake"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_DELETE_FOR_GOOD
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Delete for good"
+  </source>
+  <dest>
+    *: "Slett for godt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_PUT_BACK_DONE
+  desc: short message: the note is restored. One line.
+  user: core
+  <source>
+    *: "Back in your notes"
+  </source>
+  <dest>
+    *: "Tilbake i notata"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: NOTES_NOTHING_HERE
+  desc: on the screen of deleted notes when there are none. One line.
+  user: core
+  <source>
+    *: "Nothing here"
+  </source>
+  <dest>
+    *: "Ingenting her"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

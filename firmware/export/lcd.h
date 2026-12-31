@@ -159,7 +159,9 @@ struct frame_buffer_t {
     {
         void           *data;
         char           *ch_ptr;
+#ifndef HAVE_LCD_PALETTE    /* its pixels are packed: nothing to point at */
         fb_data        *fb_ptr;
+#endif
 #ifdef HAVE_REMOTE_LCD
         fb_remote_data *fb_remote_ptr;
 #endif
@@ -223,6 +225,16 @@ extern void lcd_alpha_bitmap_part(const unsigned char *src, int src_x,
                                   int width, int height);
 #endif
 extern struct viewport* lcd_set_viewport_ex(struct viewport* vp, int flags);
+#ifdef HAVE_PLUGIN_CANVAS
+/* While it is on, the default viewport is the plugins' canvas, and a viewport
+ * without a buffer gets the canvas as its own */
+extern void lcd_set_canvas(bool on);
+extern bool lcd_canvas_is_on(void);
+/* Part of a viewport to the panel, wherever its buffer starts there */
+extern void lcd_update_vp_rect(const struct viewport *vp, int x, int y,
+                               int width, int height);
+extern struct frame_buffer_t lcd_framebuffer_default, lcd_framebuffer_canvas;
+#endif
 
 extern void lcd_update(void);
 extern void lcd_update_viewport(void);
@@ -290,7 +302,7 @@ enum
 /* Low-level drawing function types */
 typedef void lcd_pixelfunc_type(int x, int y);
 typedef void lcd_blockfunc_type(fb_data *address, unsigned mask, unsigned bits);
-#if LCD_DEPTH >= 8
+#if LCD_DEPTH >= 8 && !defined(HAVE_LCD_PALETTE)
     typedef void lcd_fastpixelfunc_type(fb_data *address);
 #endif
 
@@ -461,6 +473,20 @@ typedef void lcd_blockfunc_type(fb_data *address, unsigned mask, unsigned bits);
 
 
 /* Frame buffer dimensions */
+#ifdef HAVE_LCD_PALETTE
+#if LCD_PALETTE_COLORS == 4
+#define LCD_PALETTE_BPP 2
+#elif LCD_PALETTE_COLORS == 8
+#define LCD_PALETTE_BPP 3
+#elif LCD_PALETTE_COLORS == 16
+#define LCD_PALETTE_BPP 4
+#elif LCD_PALETTE_COLORS == 32
+#define LCD_PALETTE_BPP 5
+#else
+#error "LCD_PALETTE_COLORS is 4, 8, 16 or 32"
+#endif
+#define LCD_FBWIDTH ((LCD_WIDTH * LCD_PALETTE_BPP + 7) / 8)     /* bytes */
+#endif
 #if LCD_DEPTH == 1
 #if LCD_PIXELFORMAT == HORIZONTAL_PACKING
 #define LCD_FBSTRIDE(w, h) ((w+7)/8)
@@ -517,10 +543,20 @@ typedef void lcd_blockfunc_type(fb_data *address, unsigned mask, unsigned bits);
 extern struct viewport* lcd_current_viewport;
 
 #define FB_CURRENTVP_BUFFER (lcd_current_viewport->buffer)
+#ifdef HAVE_LCD_PALETTE
+#define FRAMEBUFFER_SIZE (LCD_FBWIDTH*LCD_FBHEIGHT)
+#else
 #define FBADDRBUF(buffer,x,y) ((fb_data*) buffer->get_address_fn(x,y))
 #define FBADDR(x,y) (FBADDRBUF(lcd_current_viewport->buffer,x,y))
+/* The panel's pixel, also while the current buffer is a plugin's canvas */
+#ifdef HAVE_PLUGIN_CANVAS
+#define FBADDR_PANEL(x,y) (lcd_framebuffer_default.fb_ptr + (y)*LCD_FBWIDTH + (x))
+#else
+#define FBADDR_PANEL(x,y) FBADDR(x,y)
+#endif
 
 #define FRAMEBUFFER_SIZE (sizeof(fb_data)*LCD_FBWIDTH*LCD_FBHEIGHT)
+#endif
 
 /** Port-specific functions. Enable in port config file. **/
 #ifdef HAVE_REMOTE_LCD_AS_MAIN
@@ -559,6 +595,22 @@ int lcd_frames_end(void);
 #elif defined(HAVE_TOUCH_FLING)
 unsigned long lcd_usec(void);   /* the touch's reports and a list's coast are timed by it */
 #endif /* HAVE_UI_TRANSITIONS */
+#ifdef HAVE_LCD_VSCROLL
+/* Rows [top, top + height) of the screen go up by dy (down if negative):
+ * in the framebuffer (lcd_vscroll_framebuffer()) and, with the panel's own
+ * vertical scroll, on the panel, which then needs only the |dy| rows that
+ * came in: the caller draws and updates them. 0 < |dy| < height. */
+void lcd_vscroll(int top, int height, int dy);
+void lcd_vscroll_framebuffer(int top, int height, int dy);
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+/* Dev builds: how a moving list is drawn, to compare: 0 whole, 1 with
+ * lcd_vscroll(), 2 with it at the panel's faster refresh */
+extern int lcd_vscroll_way;
+void lcd_vscroll_set_way(int way);
+/* a list's place as drawn last, and how many places went to the panel */
+extern int lcd_dev_place, lcd_dev_places;
+#endif
+#endif
 #if defined(HAVE_LCD_ENABLE) || defined(HAVE_LCD_SLEEP)
 /* Register a hook that is called when the lcd is powered and after the
  * framebuffer data is synchronized */
@@ -611,7 +663,33 @@ extern void lcd_setfont(int font);
 extern int lcd_getfont(void);
 
 /* low level drawing function pointer arrays */
-#if LCD_DEPTH >= 8
+#ifdef HAVE_LCD_PALETTE
+    /* The framebuffer holds LCD_PALETTE_COLORS colours, packed, and all the
+     * drawing functions still take RGB565 (drivers/lcd-palette.c) */
+    extern void lcd_set_palette(const fb_data *colors, int count);
+    /* All LCD_PALETTE_COLORS entries as they are: what is drawn holds their
+     * numbers */
+    extern void lcd_save_palette(fb_data *entries);
+    extern void lcd_restore_palette(const fb_data *entries);
+    extern bool lcd_set_dither(bool on);
+    extern void lcd_read_row(int x, int y, int width, fb_data *out);
+#ifdef HAVE_LCD_PHOTO
+    /* One picture in full colour on the panel, which the framebuffer holds in
+     * the palette's colours. Draw it there, tell its place and send its rows,
+     * before or after the screen's update. What is drawn over it later shows
+     * in place of the bands of rows it touches; these can be sent again once
+     * the framebuffer holds the picture there again. */
+#define LCD_PHOTO_BAND 8        /* rows */
+    extern void lcd_photo_place(int x, int y, int width, int height);
+    /* The first row of the next band to send, from the picture's row ROW on;
+     * -1: none */
+    extern int lcd_photo_next(int row);
+    /* Rows of one band, from its first one on; X on the screen */
+    extern void lcd_photo_rows(int x, int row, int width, int rows,
+                               const fb_data *pixels);
+    extern unsigned lcd_photo_shown(void);  /* a bit for each band */
+#endif
+#elif LCD_DEPTH >= 8
     extern lcd_fastpixelfunc_type* const *lcd_fastpixelfuncs;
 #elif LCD_DEPTH > 1
     extern lcd_pixelfunc_type* const *lcd_pixelfuncs;

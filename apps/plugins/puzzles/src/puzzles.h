@@ -316,6 +316,18 @@ void midend_size(midend *me, int *x, int *y, bool user_size,
                  double device_pixel_ratio);
 void midend_reset_tilesize(midend *me);
 void midend_new_game(midend *me);
+#ifdef PUZZLES_LITTLE_MEMORY
+/* Free what the midend can make again when it's needed: false if there
+ * was nothing */
+bool midend_free_memory(midend *me);
+/* The front end's: long searches call it often, for a way to stop them */
+void let_time_pass(void);
+#elif defined(HAVE_PLUGIN_REPAIRS)
+/* the same, only for other threads to run (rbmalloc.c) */
+void let_time_pass(void);
+#else
+#define let_time_pass() ((void)0)
+#endif
 void midend_restart_game(midend *me);
 void midend_stop_anim(midend *me);
 enum { PKR_QUIT = 0, PKR_SOME_EFFECT, PKR_NO_EFFECT, PKR_UNUSED };

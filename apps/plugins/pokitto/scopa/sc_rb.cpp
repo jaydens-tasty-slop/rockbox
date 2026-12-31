@@ -21,9 +21,9 @@ static const char *const help[] = {
     "table for a bonus point (a scopa). Play against the computer or pass "
     "the player between two people.", "",
     "Directions: move the cursor.", "",
-    "Select: confirm, play the card.", "",
-    "Select+Down: back or cancel.", "",
-    "Hold Select+Up for 0.5 s: pause menu.", "",
+    PK_HELP("Select", "A") ": confirm, play the card.", "",
+    PK_HELP("Select+Down", "B") ": back or cancel.", "",
+    PK_HELP_MENU, "",
     "The images load into the music buffer, so the music player stops while it runs.",
     NULL
 };
@@ -33,7 +33,7 @@ static const char *const credits[] = {
     "Original game by Press Play On Tape (Filmote).", "",
     "https://github.com/Press-Play-On-Tape/Scopa_V1_Pokitto", "",
     "License: BSD-3-Clause.", "",
-    "Font C64: MikroElektronika.", "",
+    "Font: Rockbox's 08-Nedore, public domain.", "",
     "Music and sounds are on the card (rocks/games/pokitto_scopa/).",
     NULL
 };

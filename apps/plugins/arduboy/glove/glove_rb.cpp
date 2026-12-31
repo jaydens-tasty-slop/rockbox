@@ -15,9 +15,10 @@ static const char *const help[] = {
     "A Gauntlet style action adventure: clear rooms, gather treasure "
     "and reach the exit.", "",
     "Directions: move.", "",
-    "Select: fire the blaster; confirm in menus.", "",
-    "Select + Down: A button (secondary).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire the blaster; confirm in menus.",
+            "B: fire the blaster; confirm in menus."), "",
+    AB_HELP("Select + Down: A button (secondary).", "A: secondary."), "",
+    AB_HELP_MENU,
     NULL
 };
 

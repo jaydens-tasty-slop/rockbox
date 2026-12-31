@@ -281,7 +281,7 @@ void loop() {
     arduboy.setCursor(63, 0);  
     arduboy.print("Score ");
   
-    char scoreBuff[5];
+    char scoreBuff[12];
     sprintf(scoreBuff, "%05d", score);
     
     arduboy.print(scoreBuff);
@@ -295,7 +295,7 @@ void loop() {
     arduboy.setCursor(20, 40);  
     arduboy.print("Score ");
   
-    char scoreBuff[5];
+    char scoreBuff[12];
     sprintf(scoreBuff, "%05d", score);
     
     arduboy.print(scoreBuff);

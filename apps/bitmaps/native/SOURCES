@@ -13,6 +13,8 @@ rockboxlogo.96x30x16.bmp
 rockboxlogo.128x42x2.bmp
 #elif (LCD_WIDTH == 128) && (LCD_DEPTH >= 16)
 rockboxlogo.128x40x16.bmp
+#elif defined(YP3_VARIANT_T28M) && defined(YP3_DEV)
+rockboxlogo.128x40x16.bmp    /* the dev shell needs the flash */
 #elif (LCD_WIDTH == 132) && (LCD_DEPTH >= 16)
 rockboxlogo.132x40x16.bmp
 #elif (LCD_WIDTH == 138) && (LCD_DEPTH >= 2)

@@ -1,0 +1,1842 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Chinese (traditional). Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CLOCK_NAME
+  desc: the app: title of its first screen while the time isn't set, and of its menu
+  user: core
+  <source>
+    *: "Clock"
+  </source>
+  <dest>
+    *: "時鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP
+  desc: help; | starts a new paragraph. {1} is CLOCK_HELP_SWIPES or CLOCK_HELP_ARROW.
+  user: core
+  <source>
+    *: "Up and Down move, or change a value. Hold them to go faster.|Right goes to the next value, or does what the bottom row says.|Hold Select for a screen's menu.|Left goes back, and leaves Clock from its first screen.|On the clock face Up and Down change the look.|Alarms ring only while Clock is open."
+    touchscreen: "{1}|Drag a wheel to set a value, or tap the number above or below.|On the clock face swipe left or right to change the look, and tap to show the buttons.|Alarms ring only while Clock is open."
+  </source>
+  <dest>
+    *: "上下鍵移動或更改數值，按住可加快。|右鍵移到下一個數值，或執行底列所示的動作。|按住選擇鍵開啟該畫面的選單。|左鍵返回；在第一個畫面按左鍵即離開時鐘。|在錶面上，上下鍵切換樣式。|只有開著時鐘時鬧鐘才會響。"
+    touchscreen: "{1}|拖曳滾輪設定數值，或點上方或下方的數字。|在錶面上左右滑動切換樣式，點一下顯示按鈕。|只有開著時鐘時鬧鐘才會響。"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP_SWIPES
+  desc: where CLOCK_HELP begins, on a touchscreen that knows swipes from its edges; | starts a new paragraph. "Clock" is the app's name.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a tile to open it. The arrow at the top left goes back, and so does a swipe in from the left edge.|Swipe up from the bottom edge to leave Clock.|Pull down from the top edge for Now Playing."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "點一下方塊即可開啟。左上角的箭頭用於返回，從左邊緣向內滑動也可返回。|從底部邊緣向上滑動可離開時鐘。|從頂部邊緣往下拉可查看正在播放。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP_ARROW
+  desc: the same, on one that doesn't
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a tile to open it. The arrow at the top left goes back."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "點一下方塊即可開啟。左上角的箭頭用於返回。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_NEED_APP
+  desc: warning on leaving the app with an alarm on
+  user: core
+  <source>
+    *: "Alarms ring only while Clock is open"
+  </source>
+  <dest>
+    *: "只有開著時鐘時鬧鐘才會響"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ENDS
+  desc: under a timer: the time of day when it is over, "Ends 22:52"
+  user: core
+  <source>
+    *: "Ends {1}"
+  </source>
+  <dest>
+    *: "{1} 結束"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_TIME
+  desc: button, title and menu entry: set the player's clock
+  user: core
+  <source>
+    *: "Set the time"
+  </source>
+  <dest>
+    *: "設定時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_SETTINGS
+  desc: menu entry
+  user: core
+  <source>
+    *: "Clock face settings"
+  </source>
+  <dest>
+    *: "錶面設定"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS
+  desc: tile and title: the list of alarms. Short.
+  user: core
+  <source>
+    *: "Alarms"
+  </source>
+  <dest>
+    *: "鬧鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_OFF
+  desc: beside CLOCK_ALARMS on the first screen: none is on. It has to agree with that word. Short.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "關閉"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_STOPWATCH
+  desc: tile and title. Short.
+  user: core
+  <source>
+    *: "Stopwatch"
+  </source>
+  <dest>
+    *: "碼錶"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER
+  desc: tile and title: counts down. Short.
+  user: core
+  <source>
+    *: "Timer"
+  </source>
+  <dest>
+    *: "計時器"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_GAME_CLOCK
+  desc: tile and title: a chess clock, for up to 10 players. Short.
+  user: core
+  <source>
+    *: "Game clock"
+  </source>
+  <dest>
+    *: "棋鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_GAME_CLOCK_SHORT
+  desc: the same where a large font has no room for it: tile and row. Very short.
+  user: core
+  <source>
+    *: "Game"
+  </source>
+  <dest>
+    *: "棋鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RUNNING
+  desc: state of a timer. Short.
+  user: core
+  <source>
+    *: "Running"
+  </source>
+  <dest>
+    *: "進行中"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PAUSED
+  desc: state of a timer or a game. Short.
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "已暫停"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_UP
+  desc: state of a timer that has run out. Short.
+  user: core
+  <source>
+    *: "Time's up"
+  </source>
+  <dest>
+    *: "時間到"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_EVERY_DAY
+  desc: when an alarm rings
+  user: core
+  <source>
+    *: "Every day"
+  </source>
+  <dest>
+    *: "每天"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_WORKDAYS
+  desc: when an alarm rings: Monday to Friday. Short.
+  user: core
+  <source>
+    *: "Mon-Fri"
+  </source>
+  <dest>
+    *: "週一至週五"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ONCE
+  desc: an alarm rings only one time
+  user: core
+  <source>
+    *: "Once"
+  </source>
+  <dest>
+    *: "僅一次"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MISSED
+  desc: under an alarm, and beside CLOCK_ALARMS on the first screen: it was due while Clock couldn't ring. Short.
+  user: core
+  <source>
+    *: "Missed"
+  </source>
+  <dest>
+    *: "已錯過"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ONCE_ON
+  desc: an alarm rings only one time: {1} is the short name of the weekday
+  user: core
+  <source>
+    *: "Once, {1}"
+  </source>
+  <dest>
+    *: "一次，{1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_NEED_TIME
+  desc: over the list of alarms: no alarm rings before the time is set. One line.
+  user: core
+  <source>
+    *: "Alarms need the time"
+  </source>
+  <dest>
+    *: "鬧鐘需先設定時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_ALARM_ON
+  desc: over the list of alarms
+  user: core
+  <source>
+    *: "No alarm is on"
+  </source>
+  <dest>
+    *: "沒有開啟的鬧鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_DAYS
+  desc: over the list of alarms: days and hours until the next. One line.
+  user: core
+  <source>
+    *: "Next: in %d d %d h"
+  </source>
+  <dest>
+    *: "%d天%d小時後響鈴"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_HOURS
+  desc: the same, hours and minutes
+  user: core
+  <source>
+    *: "Next: in %d h %d min"
+  </source>
+  <dest>
+    *: "%d小時%d分鐘後響鈴"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_MINUTES
+  desc: the same, minutes
+  user: core
+  <source>
+    *: "Next: in %d min"
+  </source>
+  <dest>
+    *: "%d分鐘後響鈴"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_ALARM
+  desc: row and menu entry
+  user: core
+  <source>
+    *: "New alarm"
+  </source>
+  <dest>
+    *: "新增鬧鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_ALARMS
+  desc: in the empty list
+  user: core
+  <source>
+    *: "No alarms"
+  </source>
+  <dest>
+    *: "沒有鬧鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TAP_TO_ADD
+  desc: under that; + is a button at the top
+  user: core
+  <source>
+    *: "Tap + to add one"
+  </source>
+  <dest>
+    *: "點一下 + 新增"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOST_ALARMS
+  desc: no room for a new alarm
+  user: core
+  <source>
+    *: "Eight alarms at most"
+  </source>
+  <dest>
+    *: "最多八個鬧鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALL
+  desc: menu entry: all alarms
+  user: core
+  <source>
+    *: "Delete all"
+  </source>
+  <dest>
+    *: "全部刪除"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALL_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete all alarms?"
+  </source>
+  <dest>
+    *: "要刪除所有鬧鐘嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_SET
+  desc: bottom row, and a button: what Select does, set the time. Short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "設定"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_NEW
+  desc: bottom row: what Select does, a new alarm. Short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "新增"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_ON_OFF
+  desc: bottom row: what Select does with an alarm or a day. Short.
+  user: core
+  <source>
+    *: "On/off"
+  </source>
+  <dest>
+    *: "開/關"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARM
+  desc: title of one alarm, and when it rings
+  user: core
+  <source>
+    *: "Alarm"
+  </source>
+  <dest>
+    *: "鬧鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_MONDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "M"
+  </source>
+  <dest>
+    *: "一"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_TUESDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "T"
+  </source>
+  <dest>
+    *: "二"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_WEDNESDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "W"
+  </source>
+  <dest>
+    *: "三"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_THURSDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "T"
+  </source>
+  <dest>
+    *: "四"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_FRIDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "F"
+  </source>
+  <dest>
+    *: "五"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SATURDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "六"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SUNDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALARM
+  desc: row
+  user: core
+  <source>
+    *: "Delete alarm"
+  </source>
+  <dest>
+    *: "刪除鬧鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALARM_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete this alarm?"
+  </source>
+  <dest>
+    *: "要刪除此鬧鐘嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE
+  desc: setting, and bottom row: the alarm rings again some minutes later. Short.
+  user: core
+  <source>
+    *: "Snooze"
+  </source>
+  <dest>
+    *: "貪睡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE_OFF
+  desc: beside CLOCK_SNOOZE in an alarm, in place of its minutes. It has to agree with that word. Short.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "關閉"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MINUTES
+  desc: a length of time. Short.
+  user: core
+  <source>
+    *: "%d min"
+  </source>
+  <dest>
+    *: "%d分鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE_MINUTES
+  desc: button of an alarm that rings
+  user: core
+  <source>
+    *: "Snooze %d min"
+  </source>
+  <dest>
+    *: "貪睡 %d 分鐘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SOUND
+  desc: setting of an alarm. Short.
+  user: core
+  <source>
+    *: "Sound"
+  </source>
+  <dest>
+    *: "鈴聲"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BEEP
+  desc: value of that. Short.
+  user: core
+  <source>
+    *: "Beep"
+  </source>
+  <dest>
+    *: "嗶聲"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_TO_STOP
+  desc: under a round button
+  user: core
+  <source>
+    *: "Hold to stop"
+  </source>
+  <dest>
+    *: "按住停止"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_SELECT
+  desc: an alarm rings; Select is the middle key. One line of 128 pixels.
+  user: core
+  <source>
+    *: "Hold Select to stop"
+  </source>
+  <dest>
+    *: "按住選擇鍵停止"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_SELECT_SHORT
+  desc: the same with a large font. Some 12 letters.
+  user: core
+  <source>
+    *: "Hold to stop"
+  </source>
+  <dest>
+    *: "按住停止"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_STOP
+  desc: bottom row: what Select does with an alarm that rings. Short.
+  user: core
+  <source>
+    *: "Stop"
+  </source>
+  <dest>
+    *: "停止"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE
+  desc: title: the settings of the full-screen clock
+  user: core
+  <source>
+    *: "Clock face"
+  </source>
+  <dest>
+    *: "錶面"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LOOK
+  desc: setting: which clock face
+  user: core
+  <source>
+    *: "Look"
+  </source>
+  <dest>
+    *: "樣式"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_MONOLINE
+  desc: clock face: thin digits in a row
+  user: core
+  <source>
+    *: "Digital: Monoline"
+  </source>
+  <dest>
+    *: "數位：細線"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_STACKED
+  desc: clock face: hours above minutes
+  user: core
+  <source>
+    *: "Digital: Stacked"
+  </source>
+  <dest>
+    *: "數位：上下"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_DIAL
+  desc: clock face: hands on a round dial
+  user: core
+  <source>
+    *: "Analog: Dial"
+  </source>
+  <dest>
+    *: "指針：圓盤"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_FRAME
+  desc: clock face: hands in a frame as large as the screen
+  user: core
+  <source>
+    *: "Analog: Frame"
+  </source>
+  <dest>
+    *: "指針：方框"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_COLUMNS
+  desc: clock face: dots in columns that are bits
+  user: core
+  <source>
+    *: "Binary: Columns"
+  </source>
+  <dest>
+    *: "二進位：直欄"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_ROWS
+  desc: clock face: dots in rows that are bits
+  user: core
+  <source>
+    *: "Binary: Rows"
+  </source>
+  <dest>
+    *: "二進位：橫列"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_ROWS_DIGITS
+  desc: the same with the numbers beside them
+  user: core
+  <source>
+    *: "Binary: Rows, digits"
+  </source>
+  <dest>
+    *: "二進位：含數字"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_FORMAT
+  desc: setting
+  user: core
+  <source>
+    *: "Date format"
+  </source>
+  <dest>
+    *: "日期格式"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_DATE
+  desc: value of that
+  user: core
+  <source>
+    *: "No date"
+  </source>
+  <dest>
+    *: "無日期"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_US
+  desc: value of that: the order month, day, year, with the first letters of these words; no country
+  user: core
+  <source>
+    *: "MM/DD/YYYY"
+  </source>
+  <dest>
+    *: "月/日/年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_EUROPEAN
+  desc: value of that: the order day, month, year, with the signs of CLOCK_DAY_MONTH_YEAR
+  user: core
+  <source>
+    *: "DD/MM/YYYY"
+  </source>
+  <dest>
+    *: "日/月/年"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_JAPANESE
+  desc: value of that: the order year, month, day
+  user: core
+  <source>
+    *: "YYYY/MM/DD"
+  </source>
+  <dest>
+    *: "年/月/日"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SECONDS
+  desc: setting: the clock face shows them
+  user: core
+  <source>
+    *: "Seconds"
+  </source>
+  <dest>
+    *: "秒"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BLINKING_COLON
+  desc: setting: the : of the time
+  user: core
+  <source>
+    *: "Blinking colon"
+  </source>
+  <dest>
+    *: "冒號閃爍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DAY_MONTH_YEAR
+  desc: a date in digits, in CLOCK_DATE_EUROPEAN's order
+  user: core
+  <source>
+    *: "%02d/%02d/%d"
+  </source>
+  <dest>
+    *: "~%02d/%02d/%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_DATE
+  desc: setting: a clock face with hands shows the date
+  user: core
+  <source>
+    *: "Dial: date"
+  </source>
+  <dest>
+    *: "指針錶面：日期"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_SECONDS
+  desc: setting: a clock face with hands shows seconds
+  user: core
+  <source>
+    *: "Dial: seconds"
+  </source>
+  <dest>
+    *: "指針錶面：秒針"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_BORDER
+  desc: setting: a clock face with hands has a border
+  user: core
+  <source>
+    *: "Dial: border"
+  </source>
+  <dest>
+    *: "指針錶面：邊框"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BACKLIGHT
+  desc: setting: the screen's light while the clock face shows. Short.
+  user: core
+  <source>
+    *: "Backlight"
+  </source>
+  <dest>
+    *: "背光"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALWAYS_OFF
+  desc: value of Backlight
+  user: core
+  <source>
+    *: "Always off"
+  </source>
+  <dest>
+    *: "一律關閉"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SYSTEM_SETTING
+  desc: value of Backlight: as in Rockbox's settings
+  user: core
+  <source>
+    *: "System setting"
+  </source>
+  <dest>
+    *: "依系統設定"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_IDLE_POWER_OFF
+  desc: setting: the player may switch itself off while the clock face shows
+  user: core
+  <source>
+    *: "Idle power-off"
+  </source>
+  <dest>
+    *: "閒置關機"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE
+  desc: row: those of the clock face
+  user: core
+  <source>
+    *: "Reset these settings"
+  </source>
+  <dest>
+    *: "重設這些設定"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE_SHORT
+  desc: the same with a large font. One word.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "重設"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Reset the clock face's settings?"
+  </source>
+  <dest>
+    *: "要重設錶面設定嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_HOURS
+  desc: one letter before a row of dots: hours
+  user: core
+  <source>
+    *: "H"
+  </source>
+  <dest>
+    *: "時"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_MINUTES
+  desc: one letter before a row of dots: minutes
+  user: core
+  <source>
+    *: "M"
+  </source>
+  <dest>
+    *: "分"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SECONDS
+  desc: one letter before a row of dots: seconds
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "秒"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_IS_OUT
+  desc: game clock: the player has no time left
+  user: core
+  <source>
+    *: "Time is out"
+  </source>
+  <dest>
+    *: "時間用完"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_IS_OVER
+  desc: game clock: the time for this move has passed
+  user: core
+  <source>
+    *: "The move is over"
+  </source>
+  <dest>
+    *: "本步超時"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_LEFT
+  desc: game clock: {1} is the time left for this move
+  user: core
+  <source>
+    *: "Move {1} left"
+  </source>
+  <dest>
+    *: "本步剩餘 {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_THIS_MOVE
+  desc: game clock: {1} is the time this move has taken
+  user: core
+  <source>
+    *: "This move {1}"
+  </source>
+  <dest>
+    *: "本步用時 {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER_TO_MOVE
+  desc: game clock: whose turn it is
+  user: core
+  <source>
+    *: "Player %d to move"
+  </source>
+  <dest>
+    *: "輪到玩家 %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER
+  desc: game clock
+  user: core
+  <source>
+    *: "Player %d"
+  </source>
+  <dest>
+    *: "玩家 %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER_SHORT
+  desc: game clock: Player %d, very short
+  user: core
+  <source>
+    *: "P%d"
+  </source>
+  <dest>
+    *: "~P%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PREVIOUS
+  desc: button of the game clock: back to the player before
+  user: core
+  <source>
+    *: "Previous"
+  </source>
+  <dest>
+    *: "上一位"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PAUSE
+  desc: button and bottom row: the game or the timer stands still. Short.
+  user: core
+  <source>
+    *: "Pause"
+  </source>
+  <dest>
+    *: "暫停"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESUME
+  desc: button: the game or the timer goes on. Short.
+  user: core
+  <source>
+    *: "Resume"
+  </source>
+  <dest>
+    *: "繼續"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_PLAYER_ASK
+  desc: question: the player to move is out of the game
+  user: core
+  <source>
+    *: "Delete this player?"
+  </source>
+  <dest>
+    *: "要刪除此玩家嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_GAME_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Start a new game?"
+  </source>
+  <dest>
+    *: "要開始新對局嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESTART_MOVE
+  desc: menu entry: this move's time counts from its start again
+  user: core
+  <source>
+    *: "Restart move"
+  </source>
+  <dest>
+    *: "本步重新計時"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_PLAYER
+  desc: menu entry
+  user: core
+  <source>
+    *: "Delete player"
+  </source>
+  <dest>
+    *: "刪除玩家"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_MOVE_TIME
+  desc: menu entry: the time that each move may take
+  user: core
+  <source>
+    *: "Set move time"
+  </source>
+  <dest>
+    *: "設定每步時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_TOTAL_TIME
+  desc: menu entry: the time the player has left
+  user: core
+  <source>
+    *: "Set total time"
+  </source>
+  <dest>
+    *: "設定剩餘時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_START
+  desc: button and bottom row: a timer, a game, the stopwatch. Short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "開始"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYERS
+  desc: new game: how many. Short.
+  user: core
+  <source>
+    *: "Players"
+  </source>
+  <dest>
+    *: "玩家"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TOTAL_TIME
+  desc: new game: each player's time for the whole game. Short.
+  user: core
+  <source>
+    *: "Total"
+  </source>
+  <dest>
+    *: "總時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_TIME
+  desc: new game: the most time for one move. Short.
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "每步"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_LIMIT
+  desc: under that: a move may take any time. Short.
+  user: core
+  <source>
+    *: "No limit"
+    touchscreen: "No limit"
+  </source>
+  <dest>
+    *: "不限"
+    touchscreen: "不限"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_PER_MOVE
+  desc: title
+  user: core
+  <source>
+    *: "Time per move"
+  </source>
+  <dest>
+    *: "每步時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_LEFT
+  desc: title: the player's
+  user: core
+  <source>
+    *: "Time left"
+  </source>
+  <dest>
+    *: "剩餘時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_FAILED
+  desc: error
+  user: core
+  <source>
+    *: "Could not set the time"
+  </source>
+  <dest>
+    *: "無法設定時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_DATE
+  desc: title
+  user: core
+  <source>
+    *: "Set the date"
+  </source>
+  <dest>
+    *: "設定日期"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FORGETS_TIME
+  desc: note where the time is set
+  user: core
+  <source>
+    *: "This player forgets the time when switched off"
+  </source>
+  <dest>
+    *: "此播放器關機後不會記住時間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LAP_NUMBER
+  desc: stopwatch, in the list of laps. Short.
+  user: core
+  <source>
+    *: "Lap %d"
+  </source>
+  <dest>
+    *: "第 %d 圈"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LAP
+  desc: stopwatch: button for a new lap, and heading of the laps' times. Short.
+  user: core
+  <source>
+    *: "Lap"
+  </source>
+  <dest>
+    *: "分圈"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TOTAL
+  desc: stopwatch: heading of the time since the start. Short.
+  user: core
+  <source>
+    *: "Total"
+  </source>
+  <dest>
+    *: "總計"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_LAPS
+  desc: stopwatch
+  user: core
+  <source>
+    *: "No laps yet"
+  </source>
+  <dest>
+    *: "還沒有分圈"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_STOP
+  desc: button: the stopwatch, or a timer that has run out. Short.
+  user: core
+  <source>
+    *: "Stop"
+  </source>
+  <dest>
+    *: "停止"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET
+  desc: button: the stopwatch to zero. Short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "歸零"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER_OVER
+  desc: under a timer that has run out: {1} is how long it was, 5:00
+  user: core
+  <source>
+    *: "{1} timer"
+  </source>
+  <dest>
+    *: "{1} 計時器"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ADD_MINUTE
+  desc: button of a timer: a minute more
+  user: core
+  <source>
+    *: "+1:00"
+  </source>
+  <dest>
+    *: "~+1:00"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESTART
+  desc: button of a timer that has run out: once more from the start. Short.
+  user: core
+  <source>
+    *: "Restart"
+  </source>
+  <dest>
+    *: "重新開始"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER_NUMBER
+  desc: title: one of several timers
+  user: core
+  <source>
+    *: "Timer %d"
+  </source>
+  <dest>
+    *: "計時器 %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMERS
+  desc: title: the list of timers
+  user: core
+  <source>
+    *: "Timers"
+  </source>
+  <dest>
+    *: "計時器"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_TIMER
+  desc: row and menu entry
+  user: core
+  <source>
+    *: "New timer"
+  </source>
+  <dest>
+    *: "新增計時器"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_CANCEL_ALL
+  desc: menu entry
+  user: core
+  <source>
+    *: "Cancel all timers"
+  </source>
+  <dest>
+    *: "取消所有計時器"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_CANCEL_ALL_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Cancel all timers?"
+  </source>
+  <dest>
+    *: "要取消所有計時器嗎？"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOST_TIMERS
+  desc: no room for a new timer
+  user: core
+  <source>
+    *: "Four timers at most"
+  </source>
+  <dest>
+    *: "最多四個計時器"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PRESET
+  desc: small button: a timer of so many minutes. Very short.
+  user: core
+  <source>
+    *: "%d m"
+    touchscreen: "%d m"
+  </source>
+  <dest>
+    *: "%d分"
+    touchscreen: "%d分"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PRESET_SHORT
+  desc: the same with a large font: as short as can be, without a space
+  user: core
+  <source>
+    *: "%dm"
+  </source>
+  <dest>
+    *: "%d分"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_UNREAD
+  desc: shown for 4 seconds when Clock opens and the card has a fault
+  user: core
+  <source>
+    *: "The alarms can't be read now. Changes won't be saved"
+  </source>
+  <dest>
+    *: "目前無法讀取鬧鐘，變更不會儲存"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

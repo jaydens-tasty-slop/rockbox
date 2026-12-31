@@ -1,0 +1,2487 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Swedish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PLAYERINFO_NAME
+  desc: the app: title of its menu and of its first screen
+  user: core
+  <source>
+    *: "My Player"
+  </source>
+  <dest>
+    *: "Min spelare"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SAVE_REPORT
+  desc: menu entry and button: write what is known into a file. One line.
+  user: core
+  <source>
+    *: "Save a report"
+  </source>
+  <dest>
+    *: "Spara en rapport"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SAVED_AS
+  desc: short message after saving the report; /my_player.txt is the file and stays
+  user: core
+  <source>
+    *: "Saved as /my_player.txt"
+  </source>
+  <dest>
+    *: "Sparad som /my_player.txt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_WRITTEN
+  desc: short message: the report could not be saved. One line.
+  user: core
+  <source>
+    *: "The card can't be written"
+  </source>
+  <dest>
+    *: "Kan inte skriva till kortet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HELP
+  desc: help; | starts a new paragraph. {1} is HELP_BATTERY_TEST or nothing. The names of Rockbox settings read as in its language files; /my_player.txt stays.
+  user: core
+  <source>
+    *: "Open a tile to see more.|Counting the card takes a while. You can stop it.|For the most played songs, turn on Gather Runtime Data in Settings, General Settings, Database.|Tidy up looks for files that computers leave behind. It shows what it found and asks before it deletes anything.|Save a report writes what is known here, with your settings, to /my_player.txt on the card. Send it along when you report a problem.{1}"
+  </source>
+  <dest>
+    *: "Öppna en ruta för att se mer.|Att räkna kortet tar en stund. Du kan avbryta.|För mest spelade låtar, slå på Samla kördata under Inställningar, Generella, Databas.|Städa letar efter filer som datorer lämnar efter sig. Den visar vad den hittat och frågar innan något tas bort.|Spara en rapport skriver det som är känt här, med dina inställningar, till /my_player.txt på kortet. Skicka med den när du rapporterar ett problem.{1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HELP_BATTERY_TEST
+  desc: the paragraph of help about battery tests, at its end; begins with |. 'Battery bench' is an app's name; 'Battery' a screen here
+  user: core
+  <source>
+    *: "|A battery test comes from the Battery bench app. Its log shows under Battery. Opening another app, also this one, ends a test."
+  </source>
+  <dest>
+    *: "|Ett batteritest kommer från appen Battery bench. Dess logg visas under Batteri. Att öppna en annan app, även denna, avslutar testet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STORAGE
+  desc: tile and title: what fills the card. Short.
+  user: core
+  <source>
+    *: "Storage"
+  </source>
+  <dest>
+    *: "Lagring"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOK_INSIDE
+  desc: in the storage tile when nothing is counted: open it to see. Short.
+  user: core
+  <source>
+    *: "Look inside"
+  </source>
+  <dest>
+    *: "Titta inuti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FREE
+  desc: after a large number; %s is the unit, GB: the room left. Short.
+  user: core
+  <source>
+    *: "%s free"
+  </source>
+  <dest>
+    *: "%s ledigt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FREE
+  desc: label of a tile that is too narrow for PLAYERINFO_UNIT_FREE: '59.2 GB' stands under it. Short.
+  user: core
+  <source>
+    *: "Free"
+  </source>
+  <dest>
+    *: "Ledigt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OF_TOTAL
+  desc: under the free room; %s is the size of the card: 14.9 GB
+  user: core
+  <source>
+    *: "of %s"
+  </source>
+  <dest>
+    *: "av %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LISTENING
+  desc: tile and title: what is in the music database and was played. Short.
+  user: core
+  <source>
+    *: "Listening"
+  </source>
+  <dest>
+    *: "Lyssnat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNT
+  desc: button, bottom row and tile: count now. Very short.
+  user: core
+  <source>
+    *: "Count"
+  </source>
+  <dest>
+    *: "Räkna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NEVER_DONE
+  desc: under a tile: this was not done yet. Short.
+  user: core
+  <source>
+    *: "Never done"
+  </source>
+  <dest>
+    *: "Aldrig gjort"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_MIN
+  desc: unit after a large number of minutes. Very short.
+  user: core
+  <source>
+    *: "min"
+  </source>
+  <dest>
+    *: "~min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_HOURS
+  desc: unit after a large number of hours. Very short.
+  user: core
+  <source>
+    *: "h"
+  </source>
+  <dest>
+    *: "~h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TRACK_COUNT_ONE
+  desc: under the hours listened: how many tracks the database has. Short.
+  user: core
+  <source>
+    *: "%d track"
+  </source>
+  <dest>
+    *: "%d spår"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TRACK_COUNT_OTHER
+  desc: under the hours listened: how many tracks the database has. Short.
+  user: core
+  <source>
+    *: "%d tracks"
+  </source>
+  <dest>
+    *: "%d spår"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TIDY_UP
+  desc: tile and title: delete files that computers leave behind. Short.
+  user: core
+  <source>
+    *: "Tidy up"
+  </source>
+  <dest>
+    *: "Städa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FIND_JUNK
+  desc: in that tile: what it does. Short.
+  user: core
+  <source>
+    *: "Find junk"
+  </source>
+  <dest>
+    *: "Hitta skräp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_ON
+  desc: under that tile; %s is a date or a time: 22 Dec. Short.
+  user: core
+  <source>
+    *: "Last: %s"
+  </source>
+  <dest>
+    *: "Senast: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DONE_BEFORE
+  desc: under that tile when the date is not known. Short.
+  user: core
+  <source>
+    *: "Done before"
+  </source>
+  <dest>
+    *: "Gjort tidigare"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_THIS_PLAYER
+  desc: tile and title: facts about this player. Short.
+  user: core
+  <source>
+    *: "This player"
+  </source>
+  <dest>
+    *: "Spelaren"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SINCE_CHARGE
+  desc: under the battery level; %s is a time: 3 h 5 min. One line.
+  user: core
+  <source>
+    *: "%s since the last charge"
+  </source>
+  <dest>
+    *: "%s sedan laddning"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_KNOWN
+  desc: instead of the battery level
+  user: core
+  <source>
+    *: "Not known"
+  </source>
+  <dest>
+    *: "Okänt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHARGING
+  desc: state of the battery. Short.
+  user: core
+  <source>
+    *: "Charging"
+  </source>
+  <dest>
+    *: "Laddar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLUGGED_IN
+  desc: state: power is connected, not charging. Short.
+  user: core
+  <source>
+    *: "Plugged in"
+  </source>
+  <dest>
+    *: "Ansluten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TIME_LEFT
+  desc: how long the battery will last; %s is a time: 7 h 20 min. One line.
+  user: core
+  <source>
+    *: "%s left"
+  </source>
+  <dest>
+    *: "%s kvar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ON_BATTERY
+  desc: state: running on the battery. Short.
+  user: core
+  <source>
+    *: "On battery"
+  </source>
+  <dest>
+    *: "På batteri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DAYS_HOURS_ONE
+  desc: a length of time: {1} days (2 or more), {2} hours. Short.
+  user: core
+  <source>
+    *: "{1} days {2} h"
+  </source>
+  <dest>
+    *: "{1} dagar {2} h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DAYS_HOURS_OTHER
+  desc: a length of time: {1} days (2 or more), {2} hours. Short.
+  user: core
+  <source>
+    *: "{1} days {2} h"
+  </source>
+  <dest>
+    *: "{1} dagar {2} h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HOURS_MINUTES
+  desc: a length of time: {1} hours, {2} minutes. Short.
+  user: core
+  <source>
+    *: "{1} h {2} min"
+  </source>
+  <dest>
+    *: "~{1} h {2} min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MINUTES
+  desc: a length of time. Short.
+  user: core
+  <source>
+    *: "%u min"
+  </source>
+  <dest>
+    *: "~%u min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SECONDS
+  desc: a length of time. Short.
+  user: core
+  <source>
+    *: "%u s"
+  </source>
+  <dest>
+    *: "~%u s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DAY_MONTH
+  desc: a date: {1} day of the month, {2} short month: 22 Dec. Short.
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYER
+  desc: label: the model of the player
+  user: core
+  <source>
+    *: "Player"
+  </source>
+  <dest>
+    *: "Spelare"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_VERSION
+  desc: label: which Rockbox
+  user: core
+  <source>
+    *: "Rockbox version"
+  </source>
+  <dest>
+    *: "Rockboxversion"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MADE_ON
+  desc: label: the date this Rockbox was built
+  user: core
+  <source>
+    *: "Made on"
+  </source>
+  <dest>
+    *: "Byggd"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ON_FOR
+  desc: label: how long the player has been on
+  user: core
+  <source>
+    *: "On for"
+  </source>
+  <dest>
+    *: "På i"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PROCESSOR
+  desc: label: the speed of the processor
+  user: core
+  <source>
+    *: "Processor now"
+  </source>
+  <dest>
+    *: "Processor nu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MEMORY
+  desc: label: RAM
+  user: core
+  <source>
+    *: "Memory"
+  </source>
+  <dest>
+    *: "Minne"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_APP_MEMORY
+  desc: label: RAM that apps can use
+  user: core
+  <source>
+    *: "Memory for apps"
+  </source>
+  <dest>
+    *: "Minne för appar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SCREEN
+  desc: label
+  user: core
+  <source>
+    *: "Screen"
+  </source>
+  <dest>
+    *: "Skärm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CARD
+  desc: label: the memory card
+  user: core
+  <source>
+    *: "Card"
+  </source>
+  <dest>
+    *: "Kort"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DATABASE
+  desc: label: Rockbox's music database
+  user: core
+  <source>
+    *: "Database"
+  </source>
+  <dest>
+    *: "Databas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SETTINGS
+  desc: label
+  user: core
+  <source>
+    *: "Settings"
+  </source>
+  <dest>
+    *: "Inställningar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FEATURES
+  desc: label: what this player can do
+  user: core
+  <source>
+    *: "Features"
+  </source>
+  <dest>
+    *: "Funktioner"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LIST
+  desc: joins two parts of a list; also a title and an artist, a size and a place
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_TOUCH
+  desc: one of the features
+  user: core
+  <source>
+    *: "touch screen"
+  </source>
+  <dest>
+    *: "pekskärm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_BLUETOOTH
+  desc: one of the features
+  user: core
+  <source>
+    *: "Bluetooth"
+  </source>
+  <dest>
+    *: "~Bluetooth"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_RADIO
+  desc: one of the features
+  user: core
+  <source>
+    *: "radio"
+  </source>
+  <dest>
+    *: "~radio"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_RECORDING
+  desc: one of the features
+  user: core
+  <source>
+    *: "recording"
+  </source>
+  <dest>
+    *: "inspelning"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_SPEAKER
+  desc: one of the features
+  user: core
+  <source>
+    *: "speaker"
+  </source>
+  <dest>
+    *: "högtalare"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_CLOCK
+  desc: one of the features
+  user: core
+  <source>
+    *: "clock"
+  </source>
+  <dest>
+    *: "klocka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_DATABASE
+  desc: one of the features
+  user: core
+  <source>
+    *: "database"
+  </source>
+  <dest>
+    *: "databas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_ALBUM_ART
+  desc: one of the features
+  user: core
+  <source>
+    *: "album art"
+  </source>
+  <dest>
+    *: "albumomslag"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_VOICE
+  desc: one of the features: spoken menus
+  user: core
+  <source>
+    *: "voice"
+  </source>
+  <dest>
+    *: "röst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_PITCH
+  desc: one of the features
+  user: core
+  <source>
+    *: "pitch and speed"
+  </source>
+  <dest>
+    *: "tonhöjd och hastighet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HAS_USB
+  desc: one of the features
+  user: core
+  <source>
+    *: "USB"
+  </source>
+  <dest>
+    *: "~USB"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FREE_OF
+  desc: the card: {1} room left, {2} its size
+  user: core
+  <source>
+    *: "{1} free of {2}"
+  </source>
+  <dest>
+    *: "{1} ledigt av {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_BUILT
+  desc: value of Database: not made yet
+  user: core
+  <source>
+    *: "Not built"
+  </source>
+  <dest>
+    *: "Inte byggd"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_COUNTED
+  desc: value of Database: ready, and how often songs are played is counted
+  user: core
+  <source>
+    *: "Ready, plays counted"
+  </source>
+  <dest>
+    *: "Klar, räknar spelningar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_NOT_COUNTED_DB
+  desc: the same when plays are not counted
+  user: core
+  <source>
+    *: "Ready, plays not counted"
+  </source>
+  <dest>
+    *: "Klar, räknar inte spelningar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SCREEN_SIZE
+  desc: the screen: {1} and {2} pixels, {3} bits of colour
+  user: core
+  <source>
+    *: "{1} x {2}, {3}-bit colour"
+  </source>
+  <dest>
+    *: "{1} x {2}, {3}-bitars färg"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SCREEN_COLOURS
+  desc: the screen of a player with few colours: {1} and {2} pixels, {3} colours
+  user: core
+  <source>
+    *: "{1} x {2}, {3} colours"
+  </source>
+  <dest>
+    *: "{1} x {2}, {3} färger"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHANGED_ONE
+  desc: value of Settings: how many are not as delivered
+  user: core
+  <source>
+    *: "%d changed"
+  </source>
+  <dest>
+    *: "%d ändrad"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHANGED_OTHER
+  desc: value of Settings: how many are not as delivered
+  user: core
+  <source>
+    *: "%d changed"
+  </source>
+  <dest>
+    *: "%d ändrade"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MUSIC
+  desc: a kind of file, and a short title of the screen about music. Short.
+  user: core
+  <source>
+    *: "Music"
+  </source>
+  <dest>
+    *: "Musik"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PICTURES
+  desc: a kind of file
+  user: core
+  <source>
+    *: "Pictures"
+  </source>
+  <dest>
+    *: "Bilder"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_THEMES
+  desc: a kind of file: looks of Rockbox
+  user: core
+  <source>
+    *: "Themes"
+  </source>
+  <dest>
+    *: "Teman"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FONTS
+  desc: a kind of file
+  user: core
+  <source>
+    *: "Fonts"
+  </source>
+  <dest>
+    *: "Teckensnitt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ROCKBOX
+  desc: a kind of file: Rockbox's own
+  user: core
+  <source>
+    *: "Rockbox"
+  </source>
+  <dest>
+    *: "~Rockbox"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OTHER
+  desc: a kind of file: all else
+  user: core
+  <source>
+    *: "Other"
+  </source>
+  <dest>
+    *: "Övrigt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OTHER_MUSIC
+  desc: music in other formats
+  user: core
+  <source>
+    *: "Other music"
+  </source>
+  <dest>
+    *: "Annan musik"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FILES
+  desc: row of counts
+  user: core
+  <source>
+    *: "Files"
+  </source>
+  <dest>
+    *: "Filer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FOLDERS
+  desc: row of counts
+  user: core
+  <source>
+    *: "Folders"
+  </source>
+  <dest>
+    *: "Mappar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MUSIC_FILES
+  desc: row of counts
+  user: core
+  <source>
+    *: "Music files"
+  </source>
+  <dest>
+    *: "Musikfiler"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_VIDEOS
+  desc: row of counts
+  user: core
+  <source>
+    *: "Videos"
+  </source>
+  <dest>
+    *: "Videor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MOST_IN_FOLDER
+  desc: row of counts: the largest number of files in a folder
+  user: core
+  <source>
+    *: "Most in one folder"
+  </source>
+  <dest>
+    *: "Flest i en mapp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNREADABLE
+  desc: row of counts: folders that could not be read
+  user: core
+  <source>
+    *: "Could not be read"
+  </source>
+  <dest>
+    *: "Kunde inte läsas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_BATTERY_TEST
+  desc: title: the last test of how long the battery lasts
+  user: core
+  <source>
+    *: "Battery test"
+  </source>
+  <dest>
+    *: "Batteritest"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TEST_REACHED
+  desc: result of a test: {1} is the battery level at its end, {2} the time it took. One line.
+  user: core
+  <source>
+    *: "To {1} in {2}"
+  </source>
+  <dest>
+    *: "Till {1} på {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FULL_CHARGE
+  desc: under it: how long a full battery would last, %d hours. One line.
+  user: core
+  <source>
+    *: "A full charge: about %d h"
+  </source>
+  <dest>
+    *: "En full laddning: cirka %d h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_START
+  desc: under the left end of a graph. Very short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "~Start"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_TO_SHOW
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Nothing to show"
+  </source>
+  <dest>
+    *: "Inget att visa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_TEST_IN_LOG
+  desc: under it: why
+  user: core
+  <source>
+    *: "The log has no test in it, or only the start of one."
+  </source>
+  <dest>
+    *: "Loggen har inget test, eller bara början på ett."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_MINUTES_ONE
+  desc: under a large number while a test log is read
+  user: core
+  <source>
+    *: "minutes"
+  </source>
+  <dest>
+    *: "minut"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_MINUTES_OTHER
+  desc: under a large number while a test log is read
+  user: core
+  <source>
+    *: "minutes"
+  </source>
+  <dest>
+    *: "minuter"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_IN_USE_FOR
+  desc: label: time since the last charge. Short.
+  user: core
+  <source>
+    *: "In use for"
+  </source>
+  <dest>
+    *: "Använd i"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LONGEST
+  desc: label: the longest time on one charge. Short.
+  user: core
+  <source>
+    *: "Longest"
+  </source>
+  <dest>
+    *: "Längst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOW
+  desc: under the right end of a graph. Very short.
+  user: core
+  <source>
+    *: "Now"
+  </source>
+  <dest>
+    *: "Nu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_GRAPH_LATER
+  desc: instead of the graph
+  user: core
+  <source>
+    *: "The graph starts when the player has been on for a few minutes."
+  </source>
+  <dest>
+    *: "Grafen börjar när spelaren varit på några minuter."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MINUTES_AGO
+  desc: under the left end of a graph: %d minutes ago. Short.
+  user: core
+  <source>
+    *: "%d min ago"
+  </source>
+  <dest>
+    *: "%d min sedan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TEST
+  desc: button and bottom row: show the last battery test. One line.
+  user: core
+  <source>
+    *: "Last battery test"
+  </source>
+  <dest>
+    *: "Senaste batteritest"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TEST_SHORT
+  desc: PLAYERINFO_LAST_TEST where that is too wide. Very short.
+  user: core
+  <source>
+    *: "Last test"
+  </source>
+  <dest>
+    *: "Senaste test"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNTING
+  desc: title while something is counted
+  user: core
+  <source>
+    *: "Counting"
+  </source>
+  <dest>
+    *: "Räknar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_READ
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "The card can't be read"
+  </source>
+  <dest>
+    *: "Kortet kan inte läsas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FILES_ONE
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "fil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FILES_OTHER
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "filer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FORMATS
+  desc: title, short form of BY_FORMAT
+  user: core
+  <source>
+    *: "Formats"
+  </source>
+  <dest>
+    *: "Format"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_BY_FORMAT
+  desc: row and title: how much music of each file format. One line.
+  user: core
+  <source>
+    *: "Music by format"
+  </source>
+  <dest>
+    *: "Musik efter format"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_MUSIC
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No music"
+  </source>
+  <dest>
+    *: "Ingen musik"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COPY_MUSIC
+  desc: under it
+  user: core
+  <source>
+    *: "Copy some to the card, then count again."
+  </source>
+  <dest>
+    *: "Kopiera lite till kortet och räkna igen."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNTS
+  desc: row and title: numbers of files, folders and so on
+  user: core
+  <source>
+    *: "Counts"
+  </source>
+  <dest>
+    *: "Antal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LARGEST
+  desc: row and title: the folders that take most room. One line.
+  user: core
+  <source>
+    *: "Largest folders"
+  </source>
+  <dest>
+    *: "Största mapparna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNT_AGAIN
+  desc: row and bottom row. One line.
+  user: core
+  <source>
+    *: "Count again"
+  </source>
+  <dest>
+    *: "Räkna igen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COUNT_FILES
+  desc: button. One line.
+  user: core
+  <source>
+    *: "Count the files"
+  </source>
+  <dest>
+    *: "Räkna filerna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_COUNTED
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Not counted yet"
+  </source>
+  <dest>
+    *: "Inte räknat än"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SEE_CARD
+  desc: under it
+  user: core
+  <source>
+    *: "See what fills the card."
+  </source>
+  <dest>
+    *: "Se vad som fyller kortet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FILE_COUNT_ONE
+  desc: a number of files, alone or after a size
+  user: core
+  <source>
+    *: "%d file"
+  </source>
+  <dest>
+    *: "%d fil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FILE_COUNT_OTHER
+  desc: a number of files, alone or after a size
+  user: core
+  <source>
+    *: "%d files"
+  </source>
+  <dest>
+    *: "%d filer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_TOO_DEEP
+  desc: short message: folders inside folders, no further. One line.
+  user: core
+  <source>
+    *: "This is as far as it goes"
+  </source>
+  <dest>
+    *: "Längre än så går det inte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_GONE
+  desc: short message: the folder was removed. One line.
+  user: core
+  <source>
+    *: "It isn't there any more"
+  </source>
+  <dest>
+    *: "Den finns inte längre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOSE_FILES
+  desc: row: files directly in this folder. One line.
+  user: core
+  <source>
+    *: "Files in no folder"
+  </source>
+  <dest>
+    *: "Filer utan mapp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_EMPTY
+  desc: title of an empty folder. One line.
+  user: core
+  <source>
+    *: "Empty"
+  </source>
+  <dest>
+    *: "Tom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_A_FOLDER
+  desc: short message: that row cannot be opened. One line.
+  user: core
+  <source>
+    *: "Files, not a folder"
+  </source>
+  <dest>
+    *: "Filer, inte en mapp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_TRACKS_ONE
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "tracks"
+  </source>
+  <dest>
+    *: "spår"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_TRACKS_OTHER
+  desc: under a large number while counting
+  user: core
+  <source>
+    *: "tracks"
+  </source>
+  <dest>
+    *: "spår"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DATABASE_MUSIC
+  desc: label: the length of all music together
+  user: core
+  <source>
+    *: "Music in the database"
+  </source>
+  <dest>
+    *: "Musik i databasen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYED_FOR
+  desc: label: time listened
+  user: core
+  <source>
+    *: "Played for"
+  </source>
+  <dest>
+    *: "Spelad tid"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYED
+  desc: label over PLAYS_OF_TRACKS
+  user: core
+  <source>
+    *: "Played"
+  </source>
+  <dest>
+    *: "Spelningar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_OF_TRACKS_ONE
+  desc: {1} is how often songs were played, {2} how many different tracks
+  user: core
+  <source>
+    *: "{1} times, {2} of the tracks"
+  </source>
+  <dest>
+    *: "{1} gånger, {2} av spåren"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_OF_TRACKS_OTHER
+  desc: {1} is how often songs were played, {2} how many different tracks
+  user: core
+  <source>
+    *: "{1} times, {2} of the tracks"
+  </source>
+  <dest>
+    *: "{1} gånger, {2} av spåren"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_DATABASE
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No database"
+  </source>
+  <dest>
+    *: "Ingen databas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_DATABASE_HERE
+  desc: under it
+  user: core
+  <source>
+    *: "Rockbox on this player has no music database."
+  </source>
+  <dest>
+    *: "Rockbox på den här spelaren har ingen musikdatabas."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DATABASE_NOT_BUILT
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "The database isn't built yet"
+  </source>
+  <dest>
+    *: "Databasen är inte byggd än"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_DATABASE_YET
+  desc: PLAYERINFO_DATABASE_NOT_BUILT for large fonts, a few words
+  user: core
+  <source>
+    *: "No database yet"
+  </source>
+  <dest>
+    *: "Ingen databas än"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_BUILD_DATABASE
+  desc: under it; the names are Rockbox's menu entries, as in its language files
+  user: core
+  <source>
+    *: "Open Database in the main menu, or Settings, General Settings, Database, Initialize Now."
+  </source>
+  <dest>
+    *: "Öppna Databas i huvudmenyn, eller Inställningar, Generella, Databas, Initiera nu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_OPEN_DATABASE
+  desc: PLAYERINFO_BUILD_DATABASE for large fonts, a few words
+  user: core
+  <source>
+    *: "Open Database in the main menu"
+  </source>
+  <dest>
+    *: "Öppna Databas i huvudmenyn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STAYS_AT_ZERO
+  desc: under Not counted yet
+  user: core
+  <source>
+    *: "If it stays at 0, the database is empty: update it."
+  </source>
+  <dest>
+    *: "Om det stannar på 0 är databasen tom: uppdatera den."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_NOT_COUNTED
+  desc: one line over a list: play counting is off. One line.
+  user: core
+  <source>
+    *: "Plays aren't counted"
+  </source>
+  <dest>
+    *: "Spelningar räknas inte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_SEE_HELP
+  desc: the same on a wider screen; Help is the menu entry
+  user: core
+  <source>
+    *: "Plays aren't counted, see Help"
+  </source>
+  <dest>
+    *: "Spelningar räknas inte, se Hjälp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_PLAYS_SEE_HELP_SHORT
+  desc: the same, shorter. One line.
+  user: core
+  <source>
+    *: "Plays: see Help"
+  </source>
+  <dest>
+    *: "Spelningar: se Hjälp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_DELETED_ONE
+  desc: under a large number while files are deleted
+  user: core
+  <source>
+    *: "deleted"
+  </source>
+  <dest>
+    *: "borttagen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_DELETED_OTHER
+  desc: under a large number while files are deleted
+  user: core
+  <source>
+    *: "deleted"
+  </source>
+  <dest>
+    *: "borttagna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETING
+  desc: title while files are deleted
+  user: core
+  <source>
+    *: "Deleting"
+  </source>
+  <dest>
+    *: "Tar bort"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_CHOSEN
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Nothing is chosen"
+  </source>
+  <dest>
+    *: "Inget är valt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETE_ASK_ONE
+  desc: question: {1} files, {2} their size
+  user: core
+  <source>
+    *: "Delete {1} file, {2}?"
+  </source>
+  <dest>
+    *: "Ta bort {1} fil, {2}?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETE_ASK_OTHER
+  desc: question: {1} files, {2} their size
+  user: core
+  <source>
+    *: "Delete {1} files, {2}?"
+  </source>
+  <dest>
+    *: "Ta bort {1} filer, {2}?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STOPPED_DELETED_ONE
+  desc: title after deleting was stopped
+  user: core
+  <source>
+    *: "Stopped: %d file deleted"
+  </source>
+  <dest>
+    *: "Avbrutet: %d fil borttagen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STOPPED_DELETED_OTHER
+  desc: title after deleting was stopped
+  user: core
+  <source>
+    *: "Stopped: %d files deleted"
+  </source>
+  <dest>
+    *: "Avbrutet: %d filer borttagna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_ONE
+  desc: title after deleting
+  user: core
+  <source>
+    *: "%d file deleted"
+  </source>
+  <dest>
+    *: "%d fil borttagen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_OTHER
+  desc: title after deleting
+  user: core
+  <source>
+    *: "%d files deleted"
+  </source>
+  <dest>
+    *: "%d filer borttagna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_DELETED_ONE
+  desc: under that title: some things stayed
+  user: core
+  <source>
+    *: "%d thing could not be deleted. Try it on a computer."
+  </source>
+  <dest>
+    *: "%d sak kunde inte tas bort. Försök på en dator."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOT_DELETED_OTHER
+  desc: under that title: some things stayed
+  user: core
+  <source>
+    *: "%d things could not be deleted. Try it on a computer."
+  </source>
+  <dest>
+    *: "%d saker kunde inte tas bort. Försök på en dator."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_MORE_ROOM
+  desc: under that title; %s is a size: 3.7 MB
+  user: core
+  <source>
+    *: "%s more room."
+  </source>
+  <dest>
+    *: "%s mer plats."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETE_SIZE
+  desc: button: delete what is chosen; %s is its size. One line.
+  user: core
+  <source>
+    *: "Delete %s"
+  </source>
+  <dest>
+    *: "Ta bort %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOSEN
+  desc: over the list of junk: {1} of {2} chosen. One line.
+  user: core
+  <source>
+    *: "{1} of {2} chosen"
+  </source>
+  <dest>
+    *: "{1} av {2} valda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOSEN_MORE
+  desc: the same when the list is not complete. One line.
+  user: core
+  <source>
+    *: "{1} of {2} chosen; there is more"
+  </source>
+  <dest>
+    *: "{1} av {2} valda; det finns fler"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOSEN_STOPPED
+  desc: the same when the search was stopped. One line.
+  user: core
+  <source>
+    *: "{1} of {2} chosen; stopped early"
+  </source>
+  <dest>
+    *: "{1} av {2} valda; avbrutet i förtid"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_FOUND
+  desc: title: the junk that was found
+  user: core
+  <source>
+    *: "Found"
+  </source>
+  <dest>
+    *: "Hittat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOOSE
+  desc: bottom row: choose. Very short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Välj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_FOUND
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Nothing found yet"
+  </source>
+  <dest>
+    *: "Inget hittat än"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_STOPPED_EARLY
+  desc: under it
+  user: core
+  <source>
+    *: "It was stopped before the end."
+  </source>
+  <dest>
+    *: "Det avbröts innan slutet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_JUNK
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No junk"
+  </source>
+  <dest>
+    *: "Inget skräp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NOTHING_TO_TIDY
+  desc: under it
+  user: core
+  <source>
+    *: "There is nothing to tidy up."
+  </source>
+  <dest>
+    *: "Det finns inget att städa."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FOUND_ONE
+  desc: under a large number while junk is looked for
+  user: core
+  <source>
+    *: "found"
+  </source>
+  <dest>
+    *: "hittad"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_UNIT_FOUND_OTHER
+  desc: under a large number while junk is looked for
+  user: core
+  <source>
+    *: "found"
+  </source>
+  <dest>
+    *: "hittade"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOKING
+  desc: title while junk is looked for
+  user: core
+  <source>
+    *: "Looking"
+  </source>
+  <dest>
+    *: "Söker"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_NO_MEMORY
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Inte tillräckligt med minne"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_KINDS_OF_JUNK
+  desc: title, short form of WHAT_TO_LOOK_FOR
+  user: core
+  <source>
+    *: "Kinds of junk"
+  </source>
+  <dest>
+    *: "Skräptyper"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_WHAT_TO_LOOK_FOR
+  desc: title of the choice of kinds of junk
+  user: core
+  <source>
+    *: "What to look for"
+  </source>
+  <dest>
+    *: "Vad ska sökas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ON_OR_OFF
+  desc: bottom row: switch this on or off. One line.
+  user: core
+  <source>
+    *: "On or off"
+  </source>
+  <dest>
+    *: "På eller av"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_ASKS_FIRST
+  desc: under a title, short form of SEE_FIRST
+  user: core
+  <source>
+    *: "It asks before it deletes."
+  </source>
+  <dest>
+    *: "Frågar innan något tas bort."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LEFT_BEHIND
+  desc: title: what Tidy up is about
+  user: core
+  <source>
+    *: "Files computers leave behind"
+  </source>
+  <dest>
+    *: "Filer som datorer lämnar kvar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_SEE_FIRST
+  desc: under it
+  user: core
+  <source>
+    *: "You see what was found before anything is deleted."
+  </source>
+  <dest>
+    *: "Du ser vad som hittats innan något tas bort."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TIME_ON
+  desc: title; %s is a date or a time. One line.
+  user: core
+  <source>
+    *: "Last time: %s"
+  </source>
+  <dest>
+    *: "Senast: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LAST_TIME
+  desc: the same when the date is not known. One line.
+  user: core
+  <source>
+    *: "Last time"
+  </source>
+  <dest>
+    *: "Senaste gången"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_SIZE_ONE
+  desc: under it: {1} files, {2} their size
+  user: core
+  <source>
+    *: "{1} file deleted, {2}"
+  </source>
+  <dest>
+    *: "{1} fil borttagen, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_DELETED_SIZE_OTHER
+  desc: under it: {1} files, {2} their size
+  user: core
+  <source>
+    *: "{1} files deleted, {2}"
+  </source>
+  <dest>
+    *: "{1} filer borttagna, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_HOLD_MENU
+  desc: bottom row, alone in it: holding Select opens the menu. One line.
+  user: core
+  <source>
+    *: "Hold: menu"
+  </source>
+  <dest>
+    *: "Håll: meny"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOK
+  desc: bottom row: look for junk. Very short.
+  user: core
+  <source>
+    *: "Look"
+  </source>
+  <dest>
+    *: "Sök"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LIST_MISSING
+  desc: title of an empty screen
+  user: core
+  <source>
+    *: "The list of junk is missing"
+  </source>
+  <dest>
+    *: "Skräplistan saknas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_COPY_LIST
+  desc: under it; the file and the folder stay
+  user: core
+  <source>
+    *: "Copy disktidy.config to .rockbox/rocks/apps again."
+  </source>
+  <dest>
+    *: "Kopiera disktidy.config till .rockbox/rocks/apps igen."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_LOOK_FOR_JUNK
+  desc: button. One line.
+  user: core
+  <source>
+    *: "Look for junk"
+  </source>
+  <dest>
+    *: "Sök skräp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_KINDS_CHOSEN
+  desc: button: {1} of {2} kinds of junk are chosen. One line.
+  user: core
+  <source>
+    *: "Kinds: {1} of {2}"
+  </source>
+  <dest>
+    *: "Typer: {1} av {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PLAYERINFO_CHOOSE_KINDS
+  desc: button. One line.
+  user: core
+  <source>
+    *: "Choose kinds of junk"
+  </source>
+  <dest>
+    *: "Välj skräptyper"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

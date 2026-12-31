@@ -61,6 +61,7 @@
 #define DEBUGF(...)
 #endif
 #include <jpeg_load.h>
+#include "row_code.h"
 
 #define MULUQ(a, b) ((a) * (b))
 #define MULQ(a, b) ((a) * (b))
@@ -103,6 +104,12 @@ int recalc_dimension(struct dim *dst, struct dim *src)
         dst->height = (sh * dst->width + (sw >> 1)) / sw;
     else
         dst->width = tmp;
+#ifdef HAVE_PICTURE_CHECKS
+    if (dst->width == 0) /* a very narrow picture */
+        dst->width = 1;
+    if (dst->height == 0)
+        dst->height = 1;
+#endif
     return src->width == dst->width && src->height == dst->height;
 }
 
@@ -147,6 +154,7 @@ int recalc_dimension(struct dim *dst, struct dim *src)
 #endif
 
 /* horizontal area average scaler */
+SCALER_CODE
 static bool scale_h_area(void *out_line_ptr,
                          struct scaler_context *ctx, bool accum)
 {
@@ -167,7 +175,7 @@ static bool scale_h_area(void *out_line_ptr,
     oxe = 0;
     mul = 0;
     /* give other tasks a chance to run */
-    yield();
+    FAR(yield)();
     for (ix = 0; ix < (unsigned int)ctx->src->width; ix++)
     {
         oxe += h_o_val;
@@ -308,7 +316,8 @@ static bool scale_h_area(void *out_line_ptr,
 }
 
 /* vertical area average scaler */
-static inline bool scale_v_area(struct rowset *rset, struct scaler_context *ctx)
+SCALER_CODE
+static bool scale_v_area(struct rowset *rset, struct scaler_context *ctx)
 {
     uint32_t mul, oy, iy, oye;
     const uint32_t v_i_val = ctx->v_i_val,
@@ -321,7 +330,7 @@ static inline bool scale_v_area(struct rowset *rset, struct scaler_context *ctx)
     uint32_t *rowacc = (uint32_t *) ctx->buf,
              *rowtmp = rowacc + ctx->bm->width * CHANNEL_BYTES,
              *rowacc_px, *rowtmp_px;
-    memset((void *)ctx->buf, 0, ctx->bm->width * 2 * sizeof(uint32_t)*CHANNEL_BYTES);
+    FAR(memset)((void *)ctx->buf, 0, ctx->bm->width * 2 * sizeof(uint32_t)*CHANNEL_BYTES);
     SDEBUGF("scale_v_area\n");
     /* zero the accumulator and temp rows */
     for (iy = 0; iy < (unsigned int)ctx->src->height; iy++)
@@ -350,7 +359,7 @@ static inline bool scale_v_area(struct rowset *rset, struct scaler_context *ctx)
                 *rowacc_px += mul * *rowtmp_px;
             ctx->output_row(oy, (void*)rowacc, ctx);
             /* clear accumulator row, store partial coverage for next row */
-            memset((void *)rowacc, 0, ctx->bm->width * sizeof(uint32_t) * CHANNEL_BYTES);
+            FAR(memset)((void *)rowacc, 0, ctx->bm->width * sizeof(uint32_t) * CHANNEL_BYTES);
             mul = oye;
             oy += rset->rowstep;
         /* inside an area */
@@ -589,6 +598,7 @@ static inline bool scale_v_linear(struct rowset *rset,
 #endif /* HAVE_UPSCALER */
 
 #if defined(HAVE_LCD_COLOR) && (defined(HAVE_JPEG) || defined(PLUGIN))
+SCALER_CODE
 static void output_row_32_native_fromyuv(uint32_t row, void * row_in,
                                struct scaler_context *ctx)
 {
@@ -739,7 +749,7 @@ static void output_row_32_native(uint32_t row, void * row_in,
 }
 #endif
 
-#if defined(PLUGIN) && LCD_DEPTH > 1
+#if (defined(PLUGIN) || defined(HAVE_ALBUMART_CACHE)) && LCD_DEPTH > 1
 unsigned int get_size_native(struct bitmap *bm)
 {
     return BM_SIZE(bm->width,bm->height,FORMAT_NATIVE,0);
@@ -759,6 +769,23 @@ const struct custom_format format_native = {
 };
 #endif
 
+#ifdef ROW_CODE_COPY
+intptr_t copy_row_code(const char *begin, const char *end, void *memory,
+                       size_t *size, size_t needed)
+{
+    const size_t code = end - begin;
+
+    if (*size < needed + code + ROW_CODE_ALIGN)
+        return 0;
+    char *copy = (char *)ALIGN_DOWN((uintptr_t)memory + *size - code,
+                                    ROW_CODE_ALIGN);
+    memcpy(copy, begin, code);
+    commit_discard_idcache();
+    *size = copy - (char *)memory;
+    return copy - begin;
+}
+#endif
+
 int resize_on_load(struct bitmap *bm, bool dither, struct dim *src,
                    struct rowset *rset, unsigned char *buf, unsigned int len,
                    const struct custom_format *format,
@@ -773,7 +800,7 @@ int resize_on_load(struct bitmap *bm, bool dither, struct dim *src,
     int ret;
     /* buffer for 1 line + 2 spare lines */
 #ifdef HAVE_LCD_COLOR
-    unsigned int needed = sizeof(struct uint32_argb) * 3 * bm->width;
+    unsigned int needed = sizeof(struct uint32_argb) * SC_BUF_ROWS(sh, dh) * bm->width;
 #else
     unsigned int needed = sizeof(uint32_t) * 3 * bm->width;
 #endif
@@ -817,6 +844,12 @@ int resize_on_load(struct bitmap *bm, bool dither, struct dim *src,
 #else
     ctx.buf = buf;
 #endif
+#ifdef ROW_CODE_COPY
+    size_t room = len;
+    ctx.code_moved = copy_row_code(__scaler_code_begin, __scaler_code_end,
+                                   buf, &room, needed);
+    len = room;
+#endif
     ctx.len = len;
     ctx.bm = bm;
     ctx.src = src;
@@ -836,10 +869,14 @@ int resize_on_load(struct bitmap *bm, bool dither, struct dim *src,
         ctx.output_row = format->output_row_32;
 #endif
 #ifdef HAVE_UPSCALER
+#ifdef HAVE_PICTURE_CHECKS
+    if (sw > dw || dw == 1) /* the linear one divides by dw - 1 */
+#else
     if (sw > dw)
+#endif
     {
 #endif
-        ctx.h_scaler = scale_h_area;
+        ctx.h_scaler = SCALER_COPY(scale_h_area, &ctx);
         uint32_t h_div = (1U << 24) / sw;
         ctx.h_i_val = sw * h_div;
         ctx.h_o_val = dw * h_div;
@@ -856,13 +893,17 @@ int resize_on_load(struct bitmap *bm, bool dither, struct dim *src,
     coldfire_set_macsr(EMAC_UNSIGNED);
 #endif
 #ifdef HAVE_UPSCALER
+#ifdef HAVE_PICTURE_CHECKS
+    if (sh > dh || dh == 1)
+#else
     if (sh > dh)
+#endif
 #endif
     {
         uint32_t v_div = (1U << 22) / sh;
         ctx.v_i_val = sh * v_div;
         ctx.v_o_val = dh * v_div;
-        ret = scale_v_area(rset, &ctx);
+        ret = SCALER_COPY(scale_v_area, &ctx)(rset, &ctx);
     }
 #ifdef HAVE_UPSCALER
     else

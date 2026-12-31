@@ -15,7 +15,11 @@ MineDetector::MineDetector(Mine *mine):
 }
 
 void MineDetector::process() {
-    if(!parent) active = false;
+    if(!parent) {
+        // The mine has gone off with the tank still beside it
+        active = false;
+        return;
+    }
 
     if(!primed) {
         Tank *placer = (Tank*)parent->parent;

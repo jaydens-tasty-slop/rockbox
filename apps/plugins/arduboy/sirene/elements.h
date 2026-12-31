@@ -58,7 +58,7 @@ void setBackground()
   backgroundIsVisible = true;
   Column[0].x = 28;
   Column[1].x = 92;
-  Column[3].x = 128;
+  Column[2].x = 128;
 }
 
 

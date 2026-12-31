@@ -5,10 +5,12 @@
 static const char *const help[] = {
     "Push every crate onto a target mark in the warehouse; crates can only "
     "be pushed, one at a time. 57 levels.", "",
-    "The arrows walk and push. SELECT (A) shows the level map and, on the "
-    "title screen, starts the game; SELECT+DOWN (B) opens the restart "
+    "The arrows walk and push. " GB_HELP("SELECT (A)", "A") " shows the "
+    "level map and, on the title screen, starts the game; "
+    GB_HELP("SELECT+DOWN (B)", "B") " opens the restart "
     "prompt in play and goes back in menus. The in-game help is in French.", "",
-    "Sound effects and clips mix with Rockbox music, which keeps playing. Hold SELECT+UP for 0.5 s for this pause menu.",
+    "Sound effects and clips mix with Rockbox music, which keeps playing. "
+    GB_HELP_MENU,
     NULL
 };
 
@@ -17,8 +19,8 @@ static const char *const credits[] = {
     "Game by Jicehel; Gamebuino META tutorial version by Jean-Charles "
     "Lebeau.",
     "github.com/jicehel/Sokoban",
-    "License: MIT (c) 2021 Jean-Charles Lebeau; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/gbsokoban/. Levels: sourcecode.se/sokoban/levels.",
+    "License: MIT (c) 2021 Jean-Charles Lebeau. "
+    "Levels: sourcecode.se/sokoban/levels.",
     NULL
 };
 

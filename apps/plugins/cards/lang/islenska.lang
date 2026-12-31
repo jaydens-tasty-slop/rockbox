@@ -1,0 +1,1107 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Icelandic. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CARDS_SOLITAIRE
+  desc: the game, in its header while time and moves aren't shown
+  user: core
+  <source>
+    *: "Solitaire"
+  </source>
+  <dest>
+    *: "Kapall"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BLACKJACK
+  desc: the game: title of its menu
+  user: core
+  <source>
+    *: "Blackjack"
+  </source>
+  <dest>
+    *: "Tuttugu og einn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_OPTIONS
+  desc: entry of the menu, and title of the list of options
+  user: core
+  <source>
+    *: "Options"
+  </source>
+  <dest>
+    *: "Valkostir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_RECORDS
+  desc: entry of the menu, title of the statistics, and a button. Short.
+  user: core
+  <source>
+    *: "Records"
+  </source>
+  <dest>
+    *: "Met"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NOT_SAVED
+  desc: message while leaving
+  user: core
+  <source>
+    *: "The game may not be saved. Is the card full?"
+  </source>
+  <dest>
+    *: "Leikurinn vistast kannski ekki. Er kortið fullt?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_UNREAD
+  desc: message at the start: the file with the last game can't be opened
+  user: core
+  <source>
+    *: "The last game can't be read now. This one won't be saved"
+  </source>
+  <dest>
+    *: "Ekki er hægt að lesa síðasta leik núna. Þessi verður ekki vistaður"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_WON_SHARE
+  desc: label of a tile in the statistics, over a percentage: of the games played. Very short.
+  user: core
+  <source>
+    *: "Won"
+  </source>
+  <dest>
+    *: "Unnið"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DEAL_NUMBER
+  desc: title of solitaire's menu: which of the numbered deals this is
+  user: core
+  <source>
+    *: "Deal %lu"
+  </source>
+  <dest>
+    *: "Gjöf %lu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEW_DEAL
+  desc: entry of the menu, and a button: shuffle and deal a new game of solitaire. Short.
+  user: core
+  <source>
+    *: "New deal"
+  </source>
+  <dest>
+    *: "Ný gjöf"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEW_DEAL_SHORT
+  desc: the same button where "New deal" has no room. Very short.
+  user: core
+  <source>
+    *: "Deal"
+  </source>
+  <dest>
+    *: "Gefa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SAME_DEAL
+  desc: entry of the menu: the same cards from the beginning
+  user: core
+  <source>
+    *: "The same deal again"
+  </source>
+  <dest>
+    *: "Sama gjöf aftur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_GIVE_UP
+  desc: question before another deal
+  user: core
+  <source>
+    *: "Give up this game?"
+  </source>
+  <dest>
+    *: "Gefast upp á þessum leik?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_TO_DRAW
+  desc: option of solitaire: how many cards the stock gives at a time; the value is "One" or "Three"
+  user: core
+  <source>
+    *: "Cards to draw"
+  </source>
+  <dest>
+    *: "Spil í drætti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ONE_CARD
+  desc: value of "Cards to draw". Very short.
+  user: core
+  <source>
+    *: "One"
+  </source>
+  <dest>
+    *: "Eitt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_THREE_CARDS
+  desc: value of "Cards to draw". Very short.
+  user: core
+  <source>
+    *: "Three"
+  </source>
+  <dest>
+    *: "Þrjú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_WINNABLE
+  desc: option, on or off: only deals that can be won
+  user: core
+  <source>
+    *: "Winnable deals"
+  </source>
+  <dest>
+    *: "Vinnanlegar gjafir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_AUTOMATIC
+  desc: option, on or off: cards that nothing needs any more go to the foundations by themselves
+  user: core
+  <source>
+    *: "Put safe cards up"
+  </source>
+  <dest>
+    *: "Færa örugg spil upp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SHOW_STATUS
+  desc: option, on or off: show the time and the number of moves at the top
+  user: core
+  <source>
+    *: "Time and moves"
+  </source>
+  <dest>
+    *: "Tími og leikir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_FOUR_COLOURS
+  desc: option, on or off: a colour of its own for each suit
+  user: core
+  <source>
+    *: "Four suit colours"
+  </source>
+  <dest>
+    *: "Fjórir sortalitir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEXT_DEAL
+  desc: message: an option changes from the next deal on
+  user: core
+  <source>
+    *: "From the next deal"
+  </source>
+  <dest>
+    *: "Frá næstu gjöf"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_1
+  desc: one of two tabs over the statistics: games with one card at a time. Very short.
+  user: core
+  <source>
+    *: "Draw one"
+  </source>
+  <dest>
+    *: "Dregið eitt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_3
+  desc: the other tab: three cards at a time. Very short.
+  user: core
+  <source>
+    *: "Draw three"
+  </source>
+  <dest>
+    *: "Dregin þrjú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_1_SHORT
+  desc: CARDS_DRAW_1 where that is too wide. For a large font: as short as can be.
+  user: core
+  <source>
+    *: "One"
+  </source>
+  <dest>
+    *: "Eitt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DRAW_3_SHORT
+  desc: CARDS_DRAW_3 where that is too wide. For a large font: as short as can be.
+  user: core
+  <source>
+    *: "Three"
+  </source>
+  <dest>
+    *: "Þrjú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_PLAYED
+  desc: label of a tile in the statistics: how many games. Very short.
+  user: core
+  <source>
+    *: "Played"
+  </source>
+  <dest>
+    *: "Spilað"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STREAK
+  desc: label of a tile: games won in a row until now. Very short.
+  user: core
+  <source>
+    *: "Streak"
+  </source>
+  <dest>
+    *: "Lota"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_LONGEST
+  desc: label of a tile: the longest such streak. Very short.
+  user: core
+  <source>
+    *: "Longest"
+  </source>
+  <dest>
+    *: "Lengst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BEST_TIME
+  desc: label of a tile. Very short.
+  user: core
+  <source>
+    *: "Best time"
+  </source>
+  <dest>
+    *: "Besti tími"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BEST_MOVES
+  desc: label of a tile: the fewest moves of a game won. Very short.
+  user: core
+  <source>
+    *: "Min moves"
+  </source>
+  <dest>
+    *: "Fæst leikir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STATUS_ONE
+  desc: solitaire's header: {1} is the time, {2} the moves; three spaces between. Short.
+  user: core
+  <source>
+    *: "{1}   {2} move"
+  </source>
+  <dest>
+    *: "{1}   {2} leikur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STATUS_OTHER
+  desc: solitaire's header: {1} is the time, {2} the moves; three spaces between. Short.
+  user: core
+  <source>
+    *: "{1}   {2} moves"
+  </source>
+  <dest>
+    *: "{1}   {2} leikir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MOVES_ONE
+  desc: after a game won. Short.
+  user: core
+  <source>
+    *: "%d move"
+  </source>
+  <dest>
+    *: "%d leikur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MOVES_OTHER
+  desc: after a game won. Short.
+  user: core
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d leikir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MOVES_BEST
+  desc: after a game won: {1} is the number of moves, {2} the shortest time so far. One line.
+  user: core
+  <source>
+    *: "{1} moves, best {2}"
+  </source>
+  <dest>
+    *: "{1} leikir, best {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_YOU_WON
+  desc: title of the screen after a game won
+  user: core
+  <source>
+    *: "You won"
+  </source>
+  <dest>
+    *: "Þú vannst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HINT
+  desc: button: show a good move. Short.
+  user: core
+  <source>
+    *: "Hint"
+  </source>
+  <dest>
+    *: "Vísbending"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_UNDO
+  desc: button: take the last move back. Short.
+  user: core
+  <source>
+    *: "Undo"
+  </source>
+  <dest>
+    *: "Afturkalla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NOTHING_TO_UNDO
+  desc: message
+  user: core
+  <source>
+    *: "Nothing to undo"
+  </source>
+  <dest>
+    *: "Ekkert að afturkalla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HINT_DRAW
+  desc: message, the hint: take a card from the stock
+  user: core
+  <source>
+    *: "Draw a card"
+  </source>
+  <dest>
+    *: "Dragðu spil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HINT_NONE
+  desc: message instead of a hint
+  user: core
+  <source>
+    *: "No useful move left"
+  </source>
+  <dest>
+    *: "Enginn gagnlegur leikur eftir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SOLITAIRE_HELP
+  desc: help of solitaire; '|' starts a paragraph. With touch and with keys. At most 1000 characters. The board isn't mirrored: the suits are at the top right in every language.
+  user: core
+  <source>
+    *: "Build each suit up from the ace to the king at the top right. In the columns, cards go down in turns of red and black, and a king may start an empty column.|Select picks up the cards in the frame and shows where they would go. Press it again to move them. Left and Right choose another place, Up puts them back.|Down from the columns goes to Hint and Undo. Hold Select for the menu, hold Left to leave. Your game is kept.|Winnable deals were all won by a computer, drawing three. That doesn't make them easy."
+    touchscreen: "Build each suit up from the ace to the king at the top right. In the columns, cards go down in turns of red and black, and a king may start an empty column.|Drag cards, or tap one to see where it would go and tap it again to move it there. Two quick taps send a card up. Tap the stock to draw.|Winnable deals were all won by a computer, drawing three. That doesn't make them easy."
+  </source>
+  <dest>
+    *: "Byggðu hverja sort upp frá ás til kóngs efst til hægri. Í dálkunum fara spilin niður, rautt og svart til skiptis, og kóngur má byrja auðan dálk.|Select tekur upp spilin í rammanum og sýnir hvert þau færu. Ýttu aftur til að færa þau. Left og Right velja annan stað, Up leggur þau til baka.|Niður af dálkunum er farið í Vísbending og Afturkalla. Haltu Select fyrir valmyndina, haltu Left til að fara. Leikurinn geymist.|Vinnanlegar gjafir hafa allar verið unnar af tölvu með þriggja spila drætti. Það gerir þær ekki auðveldar."
+    touchscreen: "Byggðu hverja sort upp frá ás til kóngs efst til hægri. Í dálkunum fara spilin niður, rautt og svart til skiptis, og kóngur má byrja auðan dálk.|Dragðu spil, eða ýttu á eitt til að sjá hvert það færi og aftur til að færa það þangað. Tvær snöggar snertingar senda spil upp. Ýttu á stokkinn til að draga.|Vinnanlegar gjafir hafa allar verið unnar af tölvu með þriggja spila drætti. Það gerir þær ekki auðveldar."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HIT
+  desc: button: take another card. Very short: half of a small screen.
+  user: core
+  <source>
+    *: "Hit"
+  </source>
+  <dest>
+    *: "Spil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STAND
+  desc: button: take no more cards. Very short.
+  user: core
+  <source>
+    *: "Stand"
+  </source>
+  <dest>
+    *: "Stopp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DOUBLE
+  desc: button: twice the bet for one more card. Very short.
+  user: core
+  <source>
+    *: "Double"
+  </source>
+  <dest>
+    *: "Tvöfalda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SPLIT
+  desc: button: make two hands of a pair. Very short.
+  user: core
+  <source>
+    *: "Split"
+  </source>
+  <dest>
+    *: "Skipta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SHUFFLED
+  desc: message: the cards have been mixed
+  user: core
+  <source>
+    *: "Shuffled"
+  </source>
+  <dest>
+    *: "Stokkað"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BETTER
+  desc: message after a mistake: %s is Hit, Stand, Double or Split
+  user: core
+  <source>
+    *: "Better: %s"
+  </source>
+  <dest>
+    *: "Betra: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HAND_ENDED
+  desc: message after a split: {1} is which hand, {2} what it counts
+  user: core
+  <source>
+    *: "Hand {1}: {2}"
+  </source>
+  <dest>
+    *: "Hönd {1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HAND_BUST
+  desc: the same for a hand that went over 21
+  user: core
+  <source>
+    *: "Hand {1}: {2}, bust"
+  </source>
+  <dest>
+    *: "Hönd {1}: {2}, sprakk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DEALER
+  desc: label over what the dealer's cards count, in 34 pixels; left out if it doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Dealer"
+  </source>
+  <dest>
+    *: "Gjafari"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BET
+  desc: label over what one's cards count, and the button that deals; with the chips one bets. Very short.
+  user: core
+  <source>
+    *: "Bet %ld"
+  </source>
+  <dest>
+    *: "Veð %ld"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_INSURANCE
+  desc: question when the dealer shows an ace, with buttons No and Yes: %ld chips. One line.
+  user: core
+  <source>
+    *: "Insurance for %ld?"
+  </source>
+  <dest>
+    *: "Trygging fyrir %ld?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DEALER_WINS
+  desc: how the round went. Short: the chips lost follow.
+  user: core
+  <source>
+    *: "Dealer wins"
+  </source>
+  <dest>
+    *: "Gjafari vinnur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BUST
+  desc: how the round went: over 21. Short.
+  user: core
+  <source>
+    *: "Bust"
+  </source>
+  <dest>
+    *: "Sprakk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_PUSH
+  desc: how the round went: as many as the dealer, nobody wins. Short.
+  user: core
+  <source>
+    *: "Push"
+  </source>
+  <dest>
+    *: "Jafnt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_YOU_WIN
+  desc: how the round went. Short: the chips won follow.
+  user: core
+  <source>
+    *: "You win"
+  </source>
+  <dest>
+    *: "Þú vinnur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_A_BLACKJACK
+  desc: how the round went: won with an ace and a ten. Short.
+  user: core
+  <source>
+    *: "Blackjack!"
+  </source>
+  <dest>
+    *: "~Blackjack!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_PLACE_BET
+  desc: in place of the result before the first round. One line.
+  user: core
+  <source>
+    *: "Place your bet"
+  </source>
+  <dest>
+    *: "Leggðu undir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_IN_ALL
+  desc: how a round with several hands went: the chips won or lost, "+20 in all". One line.
+  user: core
+  <source>
+    *: "%+ld in all"
+  </source>
+  <dest>
+    *: "%+ld alls"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEW_CHIPS
+  desc: button when there are none left
+  user: core
+  <source>
+    *: "Get new chips"
+  </source>
+  <dest>
+    *: "Fá nýja peninga"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_CHIPS_ONE
+  desc: blackjack's header: how many chips one has. Short.
+  user: core
+  <source>
+    *: "%ld chip"
+  </source>
+  <dest>
+    *: "%ld peningur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_CHIPS_OTHER
+  desc: blackjack's header: how many chips one has. Short.
+  user: core
+  <source>
+    *: "%ld chips"
+  </source>
+  <dest>
+    *: "%ld peningar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE
+  desc: option of blackjack: whether the best play is shown; the value is "Off", "Shown" or "Mistakes"
+  user: core
+  <source>
+    *: "Advice"
+  </source>
+  <dest>
+    *: "Ráðgjöf"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE_OFF
+  desc: value of "Advice". Very short.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "Af"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE_SHOWN
+  desc: value of "Advice": always shown. Very short.
+  user: core
+  <source>
+    *: "Shown"
+  </source>
+  <dest>
+    *: "Sýnd"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_ADVICE_MISTAKES
+  desc: value of "Advice": only after a mistake. Very short.
+  user: core
+  <source>
+    *: "Mistakes"
+  </source>
+  <dest>
+    *: "Mistök"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DECKS
+  desc: option: how many decks are played with; the value is a number
+  user: core
+  <source>
+    *: "Decks"
+  </source>
+  <dest>
+    *: "Stokkar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_SOFT_17
+  desc: option: what the dealer does with 17 when an ace counts 11; the value is "Stands" or "Hits"
+  user: core
+  <source>
+    *: "Soft 17: dealer"
+  </source>
+  <dest>
+    *: "Mjúk 17: gjafari"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STANDS
+  desc: value of "Soft 17: dealer". Very short.
+  user: core
+  <source>
+    *: "Stands"
+  </source>
+  <dest>
+    *: "Stendur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HITS
+  desc: value of "Soft 17: dealer". Very short.
+  user: core
+  <source>
+    *: "Hits"
+  </source>
+  <dest>
+    *: "Dregur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_DOUBLE_AFTER_SPLIT
+  desc: option, on or off
+  user: core
+  <source>
+    *: "Double after split"
+  </source>
+  <dest>
+    *: "Tvöfalda eftir skipti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_NEXT_ROUND
+  desc: message: an option changes from the next round on
+  user: core
+  <source>
+    *: "From the next round"
+  </source>
+  <dest>
+    *: "Frá næstu umferð"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_HANDS
+  desc: label of a tile in the statistics: how many hands were played. Very short.
+  user: core
+  <source>
+    *: "Hands"
+  </source>
+  <dest>
+    *: "Hendur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BLACKJACKS
+  desc: label of a tile: how many blackjacks. Very short.
+  user: core
+  <source>
+    *: "Blackjacks"
+  </source>
+  <dest>
+    *: "Blackjack"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_MAX_CHIPS
+  desc: label of a tile: the most chips one ever had. Very short.
+  user: core
+  <source>
+    *: "Max chips"
+  </source>
+  <dest>
+    *: "Mest fé"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BEST_WIN
+  desc: label of a tile: the most chips won in a round. Very short.
+  user: core
+  <source>
+    *: "Best win"
+  </source>
+  <dest>
+    *: "Stærsti sigur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_STRATEGY
+  desc: label of a tile, over a percentage: how often one played what the advice says. Very short.
+  user: core
+  <source>
+    *: "Strategy"
+  </source>
+  <dest>
+    *: "Áætlun"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CARDS_BLACKJACK_HELP
+  desc: help of blackjack; '|' starts a paragraph. With keys and with touch. At most 1000 characters.
+  user: core
+  <source>
+    *: "Get closer to 21 than the dealer without going over. Pictures count 10, an ace 1 or 11. The dealer draws up to 16.|A blackjack, an ace with a ten, pays 3 to 2. Double takes one more card for twice the bet. Split makes two hands of a pair. Insurance pays 2 to 1 if the dealer has a blackjack.|Before a round Up and Down change the bet. Hold Select for the menu, hold Left to leave. Your game is kept.|Advice is basic strategy, for four decks or more: the play that loses the least in the long run.|The chips are only for play. When they run out you get new ones."
+    touchscreen: "Get closer to 21 than the dealer without going over. Pictures count 10, an ace 1 or 11. The dealer draws up to 16.|A blackjack, an ace with a ten, pays 3 to 2. Double takes one more card for twice the bet. Split makes two hands of a pair. Insurance pays 2 to 1 if the dealer has a blackjack.|Advice is basic strategy, for four decks or more: the play that loses the least in the long run.|The chips are only for play. When they run out you get new ones."
+  </source>
+  <dest>
+    *: "Komdu nær 21 en gjafarinn án þess að fara yfir. Mannspil gilda 10, ás 1 eða 11. Gjafarinn dregur upp að 16.|Blackjack, ás með tíu, borgar 3 á móti 2. Tvöfalda tekur eitt spil enn fyrir tvöfalt veð. Skipta gerir tvær hendur úr pari. Trygging borgar 2 á móti 1 ef gjafarinn hefur blackjack.|Fyrir umferð breyta Up og Down veðinu. Haltu Select fyrir valmyndina, haltu Left til að fara. Leikurinn geymist.|Ráðgjöfin er grunnáætlun fyrir fjóra stokka eða fleiri: sá leikur sem tapar minnstu til lengdar.|Peningarnir eru bara til leiks. Þegar þeir klárast færðu nýja."
+    touchscreen: "Komdu nær 21 en gjafarinn án þess að fara yfir. Mannspil gilda 10, ás 1 eða 11. Gjafarinn dregur upp að 16.|Blackjack, ás með tíu, borgar 3 á móti 2. Tvöfalda tekur eitt spil enn fyrir tvöfalt veð. Skipta gerir tvær hendur úr pari. Trygging borgar 2 á móti 1 ef gjafarinn hefur blackjack.|Ráðgjöfin er grunnáætlun fyrir fjóra stokka eða fleiri: sá leikur sem tapar minnstu til lengdar.|Peningarnir eru bara til leiks. Þegar þeir klárast færðu nýja."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>

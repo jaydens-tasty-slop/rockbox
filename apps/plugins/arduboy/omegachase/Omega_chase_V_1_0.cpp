@@ -384,7 +384,7 @@ void loop() {
         Dy = cmd_ship_y[k] - pos_y;
         angle = atan2(Dx, Dy);
         angle_degrees = fmod(angle * -180 / M_PI + 360, 360);
-        enemy_mis_dir = round(angle_degrees / 22.5);          // Map the angle to the range of 0 to 15 for direction vector array
+        enemy_mis_dir = (int)round(angle_degrees / 22.5) % 16;        // Map the angle to the range of 0 to 15 for direction vector array
         arduboy.initRandomSeed();
         if (random(35 - level) == 1){                         // Fire randomly to give the player a chance
           for (int i = 0; i < enemy_max_shots; i++){

@@ -260,38 +260,41 @@ static inline int32_t dequant(const struct state *s, int q, unsigned code,
     return ((int64_t)f * s->scale[scf]) >> 34;
 }
 
-static bool parse_header(const uint8_t *p, struct header *h)
+static bool parse_header(const uint8_t *data, struct header *header)
 {
-    uint32_t w = demux_rd32be(p);
-    int version = (w >> 19) & 3;
-    int sr = (w >> 10) & 3;
-    int br = (w >> 12) & 15;
+    uint32_t word = demux_rd32be(data);
+    int version = (word >> 19) & 3;
+    int rate_index = (word >> 10) & 3;
+    int bitrate_index = (word >> 12) & 15;
 
-    if ((w >> 21) != 0x7ff || version == 1 || ((w >> 17) & 3) == 0 ||
-        br == 0 || br == 15 || sr == 3)
+    if ((word >> 21) != 0x7ff || version == 1 || ((word >> 17) & 3) == 0 ||
+        bitrate_index == 0 || bitrate_index == 15 || rate_index == 3)
         return false;
-    h->layer = 4 - ((w >> 17) & 3);
-    h->lsf = version != 3;
-    h->crc = !((w >> 16) & 1);
-    h->rate = sample_rates[sr] >> (version == 3 ? 0 : version == 2 ? 1 : 2);
-    h->mode = (w >> 6) & 3;
-    h->mode_ext = (w >> 4) & 3;
-    int pad = (w >> 9) & 1;
-    if (h->layer == 3)  /* only its length, to skip it */
+    header->layer = 4 - ((word >> 17) & 3);
+    header->lsf = version != 3;
+    header->crc = !((word >> 16) & 1);
+    header->rate = sample_rates[rate_index] >>
+                   (version == 3 ? 0 : version == 2 ? 1 : 2);
+    header->mode = (word >> 6) & 3;
+    header->mode_ext = (word >> 4) & 3;
+    int pad = (word >> 9) & 1;
+    if (header->layer == 3)  /* only its length, to skip it */
     {
-        h->bitrate = 0;
+        header->bitrate = 0;
         static const uint16_t l3[2][15] = {
-            { 0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320 },
+            { 0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256,
+              320 },
             { 0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160 },
         };
-        h->length = (h->lsf ? 72 : 144) * 1000 * l3[h->lsf][br] / h->rate + pad;
+        header->length = (header->lsf ? 72 : 144) * 1000 *
+                         l3[header->lsf][bitrate_index] / header->rate + pad;
         return true;
     }
-    h->bitrate = bitrates[h->lsf][h->layer - 1][br];
-    if (h->layer == 1)
-        h->length = (12 * 1000 * h->bitrate / h->rate + pad) * 4;
+    header->bitrate = bitrates[header->lsf][header->layer - 1][bitrate_index];
+    if (header->layer == 1)
+        header->length = (12 * 1000 * header->bitrate / header->rate + pad) * 4;
     else
-        h->length = 144 * 1000 * h->bitrate / h->rate + pad;
+        header->length = 144 * 1000 * header->bitrate / header->rate + pad;
     return true;
 }
 
@@ -407,16 +410,20 @@ static void layer2_side(struct bits *b)
             switch (scfsi[ch][sb])
             {
             case 0:
-                f[0] = getbits(b, 6); f[1] = getbits(b, 6); f[2] = getbits(b, 6);
+                f[0] = getbits(b, 6);
+                f[1] = getbits(b, 6);
+                f[2] = getbits(b, 6);
                 break;
             case 1:
-                f[0] = f[1] = getbits(b, 6); f[2] = getbits(b, 6);
+                f[0] = f[1] = getbits(b, 6);
+                f[2] = getbits(b, 6);
                 break;
             case 2:
                 f[0] = f[1] = f[2] = getbits(b, 6);
                 break;
             default:
-                f[0] = getbits(b, 6); f[1] = f[2] = getbits(b, 6);
+                f[0] = getbits(b, 6);
+                f[1] = f[2] = getbits(b, 6);
                 break;
             }
         }
@@ -454,9 +461,12 @@ static void layer2_granule(struct bits *b, int gr, int16_t *pcm)
             {
                 if (quant[qi].grouped)
                 {
-                    unsigned n = quant[qi].levels, c = getbits(b, quant[qi].bits);
-                    code[0] = c % n; c /= n;
-                    code[1] = c % n; c /= n;
+                    unsigned n = quant[qi].levels;
+                    unsigned c = getbits(b, quant[qi].bits);
+                    code[0] = c % n;
+                    c /= n;
+                    code[1] = c % n;
+                    c /= n;
                     code[2] = MIN(c, n - 1);
                 }
                 else
@@ -466,7 +476,8 @@ static void layer2_granule(struct bits *b, int gr, int16_t *pcm)
                 }
             }
             for (int i = 0; i < 3; i++)
-                s[ch][i][sb] = dequant(st, qi, MIN(code[i], quant[qi].levels - 1u),
+                s[ch][i][sb] = dequant(st, qi,
+                                       MIN(code[i], quant[qi].levels - 1u),
                                        st->scf[ch][sb][gr / 4]);
         }
     }
@@ -475,55 +486,56 @@ static void layer2_granule(struct bits *b, int gr, int16_t *pcm)
             synth(ch, s[ch][i], pcm + i * 32 * nch + ch, nch);
 }
 
-int mpa_decode(const uint8_t *buf, int len, int16_t *pcm, struct mpa_frame *f)
+int mpa_decode(const uint8_t *buf, int len, int16_t *pcm,
+               struct mpa_frame *frame)
 {
-    f->samples = 0;
+    frame->samples = 0;
     if (st->parts == 0)
     {
-        struct header h;
-        int i;
+        struct header header;
+        int start;
         /* the first frame start, checked against the next if that is
            here */
-        for (i = 0; i + 4 <= len; i++)
+        for (start = 0; start + 4 <= len; start++)
         {
-            if (buf[i] != 0xff || !parse_header(buf + i, &h))
+            if (buf[start] != 0xff || !parse_header(buf + start, &header))
                 continue;
-            if (i + h.length > len)
-                return i;   /* the frame is not all here yet */
+            if (start + header.length > len)
+                return start;   /* the frame is not all here yet */
             struct header next;
-            if (i + h.length + 4 <= len &&
-                (!parse_header(buf + i + h.length, &next) ||
-                 next.layer != h.layer || next.rate != h.rate))
+            if (start + header.length + 4 <= len &&
+                (!parse_header(buf + start + header.length, &next) ||
+                 next.layer != header.layer || next.rate != header.rate))
                 continue;
             break;
         }
-        if (i + 4 > len)
-            return MAX(i - 3, 0);   /* keep a possible start for later */
-        if (i > 0)
-            return i;               /* skip to the frame */
-        if (h.layer == 3)
-            return h.length;
+        if (start + 4 > len)
+            return MAX(start - 3, 0);   /* keep a possible start for later */
+        if (start > 0)
+            return start;               /* skip to the frame */
+        if (header.layer == 3)
+            return header.length;
 
-        struct bits b = { buf, 32 + (h.crc ? 16 : 0), h.length * 8 };
-        st->h = h;
-        if (h.layer == 1)
-            layer1_side(&b);
+        struct bits bits = { buf, 32 + (header.crc ? 16 : 0), header.length * 8 };
+        st->h = header;
+        if (header.layer == 1)
+            layer1_side(&bits);
         else
-            layer2_side(&b);
-        st->pos = b.pos;
+            layer2_side(&bits);
+        st->pos = bits.pos;
         st->part = 0;
     }
 
-    struct bits b = { buf, st->pos, st->h.length * 8 };
-    f->channels = st->h.mode == 3 ? 1 : 2;
+    struct bits bits = { buf, st->pos, st->h.length * 8 };
+    frame->channels = st->h.mode == 3 ? 1 : 2;
     if (st->h.layer == 1)
-        layer1_part(&b, pcm);
+        layer1_part(&bits, pcm);
     else
         for (int gr = 0; gr < 4; gr++)
-            layer2_granule(&b, st->part * 4 + gr, pcm + gr * 96 * f->channels);
-    st->pos = b.pos;
-    f->rate = st->h.rate;
-    f->samples = MPA_PART_SAMPLES;
+            layer2_granule(&bits, st->part * 4 + gr, pcm + gr * 96 * frame->channels);
+    st->pos = bits.pos;
+    frame->rate = st->h.rate;
+    frame->samples = MPA_PART_SAMPLES;
     if (++st->part < st->parts)
         return 0;
     st->parts = 0;

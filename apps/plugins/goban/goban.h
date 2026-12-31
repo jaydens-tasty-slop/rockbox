@@ -550,7 +550,7 @@
 #error Unsupported keypad
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* A game controller: L1/R1 undo/redo, A plays, Y context menu, X next
    variation, Options the main menu, PS save and quit.  Where the keypad has
    no such action, the controller button is its only key. */
@@ -586,7 +586,17 @@
    LCD_BOARD_SIZE, making sure that we have at least 16 pixels for the
    "footer" on either the bottom or the right. */
 
-#define FOOTER_RESERVE (16)
+/* The touch players' keys (touch.h) are below the footer */
+#if defined(HAVE_TOUCH_GESTURES) && defined(HAVE_PAD_BUTTONS) && \
+    LCD_HEIGHT > LCD_WIDTH
+#define GBN_TOUCH
+#define TOUCH_KEYS_H (40)
+#else
+#define TOUCH_KEYS_H (0)
+#endif
+
+#define FOOTER_RESERVE (16 + TOUCH_KEYS_H)
+#define FOOTER_BOTTOM (LCD_HEIGHT - TOUCH_KEYS_H)
 
 #if (LCD_WIDTH > LCD_HEIGHT)
 

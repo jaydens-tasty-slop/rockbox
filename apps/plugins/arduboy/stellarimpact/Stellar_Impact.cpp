@@ -25,7 +25,7 @@ void title_menu(){
   score = 0;
   arduboy.drawBitmap(0,0,StellarImpactTitle,128,64,WHITE);
   high_score = read_High_Score();
-  char port[6] = "";
+  char port[7] = "";
   sprintf(port, "%i", high_score);
   debug(port,3,28);
   if (death_countdown != 0){ death_countdown--; return;}

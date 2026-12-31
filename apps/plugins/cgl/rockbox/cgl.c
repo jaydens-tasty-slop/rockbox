@@ -4,26 +4,32 @@
  * (https://github.com/abagames/crisp-game-lib-portable, see ../LICENSE).
  * Rockbox port: MIT-compatible, same terms.
  *
- * The game view (up to 200x150) is drawn into an RGB565 offscreen buffer
- * (from the plugin buffer) and blitted centred on the 128x160 LCD, scaled
- * to fit it; the library draws rectangles in game units, so fractional
- * scales stay clean.
+ * The game view (up to 200x150) is scaled to fit the LCD and centred on it.
+ * The library draws rectangles in game units, so fractional scales stay
+ * clean. The picture is kept in the plugin buffer, a byte for each game
+ * unit: a colour of the library's. It is enlarged on its way to the LCD. A
+ * view larger than the LCD is kept as it shows, as a line thinner than a
+ * pixel must not get lost.
  ***************************************************************************/
 #include "plugin.h"
 #include "../../lib/playback_control.h"
 #include "../../lib/helper.h"
 #include "../../lib/hint_strip.h"
+#include "../../lib/licenses.h"
 #include "../../lib/plugin_fpu.h"
+#ifdef HAVE_ONSCREEN_PAD
+#include "../../lib/pad_game.h"
+#endif
 #include "../lib/cglp.h"
 #include "../lib/machineDependent.h"
 #include "../lib/sound.h"
 #include "../lib/menu.h"
 #include "cgl_audio.h"
+#include "cgl_touch.h"
 
-#ifdef YP3_PAD
+#ifndef HAVE_ONSCREEN_PAD
 #if CONFIG_KEYPAD != YP3_PAD
 #error "cgl is written for the YP3 keypad"
-#endif
 #endif
 
 #define BTN_UP     BUTTON_UP
@@ -31,8 +37,6 @@
 #define BTN_LEFT   BUTTON_LEFT
 #define BTN_RIGHT  BUTTON_RIGHT
 #define BTN_ACTION BUTTON_SELECT
-
-#define CGL_LAUNCHER PLUGIN_GAMES_DIR "/cgl.rock"
 
 #ifdef TS17_LARK
 /* The TS17's ring and centre share one ladder, so SELECT+UP can't be
@@ -45,24 +49,36 @@
 #define PAUSE_TICKS (HZ / 2)
 #define PAUSE_HELD(b) (((b) & BTN_ACTION) && ((b) & BTN_UP))
 #endif
+#endif /* !HAVE_ONSCREEN_PAD */
 
+#define CGL_LAUNCHER PLUGIN_GAMES_DIR "/cgl.rock"
 
 /* ---------------------------------------------------------------- view */
 
-static fb_data *view_fb;
-static size_t view_fb_size;
+static unsigned char *view_fb; /* the picture, view_fw x view_fh, indexes of
+                                * colorRgbs */
+static int view_fw, view_fh;
+static unsigned int view_fscale; /* 16.16 of its pixels per game unit, <= 1 */
 static int view_w, view_h;   /* game units */
 static int view_pw, view_ph; /* pixels on the LCD */
 static int view_ox, view_oy;
+static unsigned char view_column[LCD_WIDTH]; /* the picture's at a pixel */
 static unsigned int view_scale; /* 16.16 pixels per game unit */
+static uint32_t view_sums[LCD_HEIGHT]; /* of the picture's lines on the LCD */
+static bool view_stale;      /* the LCD shows something else */
 
-static inline fb_data pack(unsigned char r, unsigned char g, unsigned char b)
+/* The library draws only in the colours of its table. */
+static int color_index(unsigned char r, unsigned char g, unsigned char b)
 {
-    return LCD_RGBPACK(r, g, b);
+    int i = COLOR_COUNT - 1;
+    while (i > 0 && (colorRgbs[i].r != r || colorRgbs[i].g != g ||
+                     colorRgbs[i].b != b))
+        i--;
+    return i;
 }
 
 /* Fill a rectangle given in game units (clipped to the view). */
-static void fill(int x, int y, int w, int h, fb_data c)
+static void fill(int x, int y, int w, int h, int color)
 {
     int x1 = x + w, y1 = y + h;
     if (x < 0) x = 0;
@@ -71,36 +87,51 @@ static void fill(int x, int y, int w, int h, fb_data c)
     if (y1 > view_h) y1 = view_h;
     if (x >= x1 || y >= y1)
         return;
-    int px0 = (x * view_scale) >> 16, px1 = (x1 * view_scale) >> 16;
-    int py0 = (y * view_scale) >> 16, py1 = (y1 * view_scale) >> 16;
+    int px0 = (x * view_fscale) >> 16, px1 = (x1 * view_fscale) >> 16;
+    int py0 = (y * view_fscale) >> 16, py1 = (y1 * view_fscale) >> 16;
     if (px1 <= px0) px1 = px0 + 1;
     if (py1 <= py0) py1 = py0 + 1;
-    if (px1 > view_pw) px1 = view_pw;
-    if (py1 > view_ph) py1 = view_ph;
-    for (int py = py0; py < py1; py++) {
-        fb_data *row = view_fb + py * view_pw;
-        for (int px = px0; px < px1; px++)
-            row[px] = c;
-    }
+    if (px1 > view_fw) px1 = view_fw;
+    if (py1 > view_fh) py1 = view_fh;
+    for (int py = py0; py < py1; py++)
+        rb->memset(view_fb + py * view_fw + px0, color, px1 - px0);
+}
+
+/* Where the picture's column or row i ends on the LCD */
+static int shown_end(int i)
+{
+    if (view_fscale == view_scale)
+        return i + 1;
+    return ((i + 1) * view_scale) >> 16;
 }
 
 void md_initView(int w, int h)
 {
     view_w = w;
     view_h = h;
+    int top = 0, rows = LCD_HEIGHT;
+#ifdef HAVE_ONSCREEN_PAD
+    rows = cgl_touch_rows(&top);
+#endif
     unsigned int sx = (LCD_WIDTH << 16) / w;
-    unsigned int sy = (LCD_HEIGHT << 16) / h;
+    unsigned int sy = (rows << 16) / h;
     view_scale = sx < sy ? sx : sy;
     view_pw = (w * view_scale) >> 16;
     view_ph = (h * view_scale) >> 16;
     view_ox = (LCD_WIDTH - view_pw) / 2;
-    view_oy = (LCD_HEIGHT - view_ph) / 2;
+    view_oy = top + (rows - view_ph) / 2;
+    view_fscale = MIN(view_scale, 1u << 16);
+    view_fw = MIN(view_pw, w);
+    view_fh = MIN(view_ph, h);
+    for (int x = 0, px = 0; x < view_fw; x++)
+        for (int px1 = shown_end(x); px < px1; px++)
+            view_column[px] = x;
 }
 
 void md_drawRect(float x, float y, float w, float h, unsigned char r,
                  unsigned char g, unsigned char b)
 {
-    fill((int)x, (int)y, (int)w, (int)h, pack(r, g, b));
+    fill((int)x, (int)y, (int)w, (int)h, color_index(r, g, b));
 }
 
 void md_drawCharacter(unsigned char grid[CHARACTER_HEIGHT][CHARACTER_WIDTH][3],
@@ -112,17 +143,15 @@ void md_drawCharacter(unsigned char grid[CHARACTER_HEIGHT][CHARACTER_WIDTH][3],
         for (int cx = 0; cx < CHARACTER_WIDTH; cx++) {
             unsigned char *p = grid[cy][cx];
             if (p[0] | p[1] | p[2])
-                fill(ix + cx, iy + cy, 1, 1, pack(p[0], p[1], p[2]));
+                fill(ix + cx, iy + cy, 1, 1,
+                     color_index(p[0], p[1], p[2]));
         }
     }
 }
 
 void md_clearView(unsigned char r, unsigned char g, unsigned char b)
 {
-    fb_data c = pack(r, g, b);
-    int n = view_pw * view_ph;
-    for (int i = 0; i < n; i++)
-        view_fb[i] = c;
+    rb->memset(view_fb, color_index(r, g, b), view_fw * view_fh);
 }
 
 /* The area around the view stays black, as in the other ported games. */
@@ -141,10 +170,44 @@ unsigned int md_getSeed(void)
     return (unsigned int)*rb->current_tick * 2654435761u;
 }
 
+static uint32_t line_sum(const unsigned char *line)
+{
+    uint32_t sum = 0;
+    for (int x = 0; x < view_fw; x++)
+        sum = sum * 16777619u + line[x];
+    return sum;
+}
+
+/* Only the lines that changed are enlarged, and the LCD gets the rows from
+ * the first of them to the last: a panel can take longer than a frame of the
+ * game for all. */
 static void present(void)
 {
-    rb->lcd_bitmap(view_fb, view_ox, view_oy, view_pw, view_ph);
-    rb->lcd_update_rect(view_ox, view_oy, view_pw, view_ph);
+    static fb_data row[LCD_WIDTH];
+    fb_data colors[COLOR_COUNT];
+    const unsigned char *line = view_fb;
+    int first = view_ph, last = 0;
+    for (int i = 0; i < COLOR_COUNT; i++)
+        colors[i] = LCD_RGBPACK(colorRgbs[i].r, colorRgbs[i].g,
+                                colorRgbs[i].b);
+    for (int y = 0, top = 0; y < view_fh; y++, line += view_fw) {
+        int bottom = shown_end(y);
+        uint32_t sum = line_sum(line);
+        if (view_stale || sum != view_sums[y]) {
+            view_sums[y] = sum;
+            first = MIN(first, top);
+            last = bottom;
+            for (int px = 0; px < view_pw; px++)
+                row[px] = colors[line[view_column[px]]];
+            for (int py = top; py < bottom; py++)
+                rb->lcd_bitmap_part(row, 0, 0, LCD_WIDTH, view_ox,
+                                    view_oy + py, view_pw, 1);
+        }
+        top = bottom;
+    }
+    view_stale = false;
+    if (first < last)
+        rb->lcd_update_rect(view_ox, view_oy + first, view_pw, last - first);
 }
 
 /* --------------------------------------------------------------- sound */
@@ -174,7 +237,7 @@ void md_stopTone(void)
 
 /* ---------------------------------------------------------------- loop */
 
-enum run_result { RUN_PAUSE, RUN_QUIT_GAME, RUN_USB };
+enum run_result { RUN_PAUSE, RUN_QUIT_GAME, RUN_USB, RUN_LEAVE };
 
 /* Frames are paced at 60 fps from the 100 Hz tick. */
 static enum run_result run_game_loop(void);
@@ -182,7 +245,13 @@ static enum run_result run_game_loop(void);
 static enum run_result run_game(void)
 {
     unsigned saved_bg = rb->lcd_get_background();
+#ifdef HAVE_ONSCREEN_PAD
+    cgl_touch_play_begin();
     enum run_result res = run_game_loop();
+    cgl_touch_play_end();
+#else
+    enum run_result res = run_game_loop();
+#endif
     rb->lcd_set_background(saved_bg);
     rb->lcd_setfont(FONT_UI);
     return res;
@@ -192,13 +261,16 @@ static enum run_result run_game_loop(void)
 {
     long start = *rb->current_tick;
     long frame = 0;
+    view_stale = true;
+#ifndef HAVE_ONSCREEN_PAD
     long chord_since = -1;
-    #ifdef TS17_LARK
+#ifdef TS17_LARK
     hint_strip_draw("On/off=menu", view_oy + view_ph);
 #else
     hint_strip_draw("Hold Sel+Up=menu", view_oy + view_ph);
 #endif
     rb->lcd_update();
+#endif
     for (;;) {
         long due = start + frame * HZ / 60;
         long now = *rb->current_tick;
@@ -212,6 +284,18 @@ static enum run_result run_game_loop(void)
         }
         frame++;
 
+#ifdef HAVE_ONSCREEN_PAD
+        switch (cgl_touch_read()) {
+        case CGL_TOUCH_MENU:
+            return RUN_PAUSE;
+        case CGL_TOUCH_LEAVE:
+            return RUN_LEAVE;
+        case CGL_TOUCH_USB:
+            return RUN_USB;
+        default:
+            break;
+        }
+#else
         /* SELECT is also the power key: holding it as a game button raises
          * SYS_POWEROFF, which must not shut the player down mid-game. */
         int ev = rb->button_get(false);
@@ -227,7 +311,7 @@ static enum run_result run_game_loop(void)
         else if (now - chord_since >= PAUSE_TICKS)
             return RUN_PAUSE;
         /* the menu chord is not passed to the game */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         /* Options / PS open the pause menu; A is the game button, B the
          * game's second (virtual B) button */
         if (b & (BUTTON_PAD_MENU | BUTTON_PAD_HOME))
@@ -239,6 +323,7 @@ static enum run_result run_game_loop(void)
         setButtonState(b & BTN_LEFT, b & BTN_RIGHT, !menu && (b & BTN_UP),
                        b & BTN_DOWN, false, !menu && (b & BTN_ACTION));
 #endif
+#endif /* HAVE_ONSCREEN_PAD */
 
         updateFrame();
         present();
@@ -283,7 +368,7 @@ static void show_help(int game)
     help_count = 0;
     rb->strlcpy(help_text, d, sizeof(help_text));
     char *p = help_text;
-    while (*p && help_count < MAX_HELP_LINES - 6) {
+    while (*p && help_count < MAX_HELP_LINES - 8) {
         help_lines[help_count++] = p;
         char *nl = rb->strchr(p, '\n');
         if (!nl)
@@ -292,7 +377,27 @@ static void show_help(int game)
         p = nl + 1;
     }
     add_line("");
+#ifdef HAVE_ONSCREEN_PAD
+    if (getGame(game).options.usesDirections) {
+        add_line("A: the game button");
+        add_line("The cross: directions");
+        add_line("Start or Power held: menu");
+        add_line("Power sign on the pad: leave");
+    } else {
+        add_line("The whole screen is the");
+        add_line("game button: touch it");
+        add_line("anywhere, or hold");
+        add_line("Top right corner, a");
+        add_line("swipe up from the");
+        add_line("bottom or Power");
+        add_line("held: menu");
+    }
+#else
+#ifdef HAVE_GAME_KEYS
+    add_line("Menu: the game button");
+#else
     add_line("SELECT: the game button");
+#endif
     add_line("Arrows: directions");
 #ifdef TS17_LARK
     add_line("On/off (tap): menu");
@@ -300,9 +405,10 @@ static void show_help(int game)
     static char keys[32];
     add_line(menu_key_words("SELECT+UP (hold): menu", keys, sizeof(keys)));
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     add_line("Pad: A/B, Options=menu");
 #endif
+#endif /* HAVE_ONSCREEN_PAD */
     show_lines("Help");
 }
 
@@ -318,34 +424,52 @@ static void show_about(void)
     add_line("(c) 2022 ABA Games");
     add_line("Rockbox port: YP3");
     add_line("Full text: LICENSE.txt");
-    add_line("in rocks/games/cgl/");
+    add_line("in " LICENSES_DIR);
+    add_line("games/cgl/");
     show_lines("About");
 }
 
 static unsigned char menu_title[28];
 
-enum { M_START, M_HELP, M_SOUND, M_PLAYBACK, M_ABOUT, M_BACK, M_QUIT };
+/* The ways out come before what a touch player's screen may have to scroll to */
+enum { M_START, M_HELP, M_SOUND, M_BACK, M_QUIT, M_PLAYBACK, M_ABOUT };
+
+#ifdef HAVE_ONSCREEN_PAD
+static bool goes_home;      /* Home left the opening menu */
+#endif
 
 /* Returns true to quit the plugin, false to go back to the launcher. */
 static bool game_menu(int game)
 {
     int sel = 0;
-    bool started = false;
+    static bool started;
     MENUITEM_STRINGLIST(new_menu, menu_title, NULL,
-                        "Start", "Help", "Toggle Sound", "Playback Control",
-                        "About", "Back to Game List", "Quit");
+                        "Start", "Help", "Toggle Sound", "Back to Game List",
+                        "Quit", "Playback Control", "About");
     MENUITEM_STRINGLIST(running_menu, menu_title, NULL,
-                        "Resume", "Help", "Toggle Sound", "Playback Control",
-                        "About", "Back to Game List", "Quit");
+                        "Resume", "Help", "Toggle Sound", "Back to Game List",
+                        "Quit", "Playback Control", "About");
     rb->strlcpy((char *)menu_title, getGame(game).title, sizeof(menu_title));
     if (!menu_title[0])
         rb->strlcpy((char *)menu_title, "Crisp Game", sizeof(menu_title));
     playback_control_init(NULL);
     rb->button_clear_queue();
+    started = false;
+#ifdef HAVE_ONSCREEN_PAD
+    /* Home comes as itself on the pad too, and not as Back to the list */
+    static const bool knows_home = true;
+    pad_game_home_waits_for(&knows_home);
+#endif
 
     for (;;) {
-        int r = rb->do_menu(started ? &running_menu : &new_menu, &sel, NULL,
+        int r = plugin_do_menu_home(started ? &running_menu : &new_menu, &sel, NULL,
                             false);
+        if (r == GO_TO_PREVIOUS)    /* Back: to the game, or the list */
+            r = started ? M_START : M_BACK;
+#ifdef HAVE_ONSCREEN_PAD
+        if (r == GO_TO_ROOT && started)     /* Home never ends a game */
+            r = M_START;
+#endif
         switch (r) {
         case M_START: {
             if (!started)
@@ -353,7 +477,7 @@ static bool game_menu(int game)
             started = true;
             enum run_result res = run_game();
             md_stopTone();
-            if (res == RUN_USB)
+            if (res == RUN_USB || res == RUN_LEAVE)
                 return true;
             if (res == RUN_QUIT_GAME)
                 started = false;
@@ -374,7 +498,11 @@ static bool game_menu(int game)
         case M_ABOUT:
             show_about();
             break;
-        case GO_TO_PREVIOUS:
+#ifdef HAVE_ONSCREEN_PAD
+        case GO_TO_ROOT:
+            goes_home = true;
+            return true;
+#endif
         case M_BACK:
             return false;
         case M_QUIT:
@@ -391,10 +519,10 @@ static bool game_menu(int game)
 static enum plugin_status __attribute__((noinline)) cgl_main(void)
 {
     size_t size;
+    initGame();
+    Options view = getGame(1).options;
     view_fb = rb->plugin_get_buffer(&size);
-    view_fb = (fb_data *)(((uintptr_t)view_fb + 3) & ~(uintptr_t)3);
-    view_fb_size = size;
-    if (view_fb_size < LCD_WIDTH * LCD_HEIGHT * sizeof(fb_data)) {
+    if (size < (size_t)view.viewSizeX * view.viewSizeY) {
         rb->splash(HZ * 2, "Not enough memory");
         return PLUGIN_ERROR;
     }
@@ -404,12 +532,19 @@ static enum plugin_status __attribute__((noinline)) cgl_main(void)
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(true);
 #endif
-    initGame();
     cgl_audio_open();
     if (rb->audio_status()) /* leave music alone unless asked */
         disableSound();
 
+#ifdef HAVE_ONSCREEN_PAD
+    bool quit = !cgl_touch_begin(getGame(1).options.usesDirections) ||
+                game_menu(1);
+    cgl_touch_end();
+    enum plugin_status status = goes_home ? PLUGIN_GOTO_ROOT : PLUGIN_OK;
+#else
+    enum plugin_status status = PLUGIN_OK;
     bool quit = game_menu(1);
+#endif
 
     cgl_audio_close();
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
@@ -418,7 +553,7 @@ static enum plugin_status __attribute__((noinline)) cgl_main(void)
     backlight_use_settings();
     if (!quit)
         return rb->plugin_open(CGL_LAUNCHER, NULL);
-    return PLUGIN_OK;
+    return status;
 }
 
 enum plugin_status plugin_start(const void *param)

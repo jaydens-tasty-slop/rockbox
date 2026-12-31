@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A Lights Out puzzle: toggle a light and its neighbours until all "
     "are off.", "",
     "Directions: move the cursor.", "",
-    "Select: toggle the light / confirm (B).", "",
-    "Select + Down: pause (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: toggle the light / confirm (B).", "B: toggle the light / confirm."), "",
+    AB_HELP("Select + Down: pause (A).", "A: pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

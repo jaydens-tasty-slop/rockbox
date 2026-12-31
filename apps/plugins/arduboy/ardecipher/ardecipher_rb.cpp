@@ -15,9 +15,9 @@ static const char *const help[] = {
     "Like the Fallout terminal hack: find the password within 5 tries; "
     "each wrong word shows how many letters match.", "",
     "Directions: move the cursor.", "",
-    "Select: pick a word (A).", "",
-    "Select + Down: help (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: pick a word (A).", "A: pick a word."), "",
+    AB_HELP("Select + Down: help (B).", "B: help."), "",
+    AB_HELP_MENU,
     NULL
 };
 

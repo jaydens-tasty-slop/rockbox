@@ -14,9 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Pick the correct answer to the sum before the clock runs out.", "",
     "Left/Right: choose an answer.", "",
-    "Up or Select + Down: confirm (B).", "",
-    "Select: start (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Up or Select + Down: confirm (B).", "Up or B: confirm."), "",
+    AB_HELP("Select: start (A).", "A: start."), "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -546,10 +546,12 @@ $$(ARDUBOY_BUILDDIR)/$(1).rock: $$(ARDUBOY_$(1)_OBJ) $$(ARDUBOY_LIB_OBJ)
 endef
 $(foreach g,$(ARDUBOY_GAMES),$(eval $(call ARDUBOY_GAME_RULE,$(g))))
 
+# -fsigned-char: the games keep -1 in plain chars, which are signed on the AVR
+# but not on ARM.
 ARDUBOY_CXXFLAGS = $(filter-out -std=% -Wstrict-prototypes -Wno-pointer-sign \
 	-Wmissing-prototypes -Wno-override-init -Wold-style-declaration,$(PLUGINFLAGS)) \
 	-std=gnu++11 -fno-exceptions -fno-rtti -fno-threadsafe-statics \
-	-fno-use-cxa-atexit -fpermissive -w \
+	-fno-use-cxa-atexit -fpermissive -fsigned-char -w \
 	-I$(ARDUBOY_SRCDIR)/lib -I$(ARDUBOY_SRCDIR)
 
 $(ARDUBOY_BUILDDIR)/%.o: $(ARDUBOY_SRCDIR)/%.cpp $(ARDUBOY_HEADERS)

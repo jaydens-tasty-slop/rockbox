@@ -4,12 +4,14 @@
 int32_t bomberduck_app(void *p);
 
 static const char *const help[] = {
-    "Blow up the boxes, reach the exit and avoid the enemies and your own",
+    "Blow up the boxes, reach the exit and avoid the enemies and your own" FLIPPER_WRAP
     "blasts.",
     "",
-    "Direction keys move. SELECT plants a bomb (two at a time); it also",
+    "Direction keys move. "
+    FLIPPER_HELP("SELECT plants a bomb (two at a time); it also",
+                 "A plants a bomb (two at a time); it also") FLIPPER_WRAP
     "starts the next level when you are done. Bombs get faster each level.",
-    "Hold SELECT+UP for half a second to open this menu (Quit is here).",
+    FLIPPER_HELP_MENU,
     NULL,
 };
 
@@ -17,7 +19,7 @@ static const char *const credits[] = {
     "Bomber Duck",
     "Copyright (c) 2023 leo-need-more-coffee (+ @xMasterX).",
     "github.com/xMasterX/all-the-plugins, base_pack/bomberduck",
-    "License: MIT. Full text: rocks/games/bomberduck/LICENSE.txt on the card.",
+    "License: MIT.",
     NULL,
 };
 

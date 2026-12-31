@@ -1,0 +1,10 @@
+chess.c
+chess_model.c
+chess_pieces.c
+computer.c
+engine.c
+#ifndef SL6801_FAMILY   /* there, a card file (engine.c) */
+opening_book.c
+#endif
+san.c
+chess_save.c

@@ -1,0 +1,745 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: ROCKCRAFT_WATER
+  desc: a material for a block, title of the choice of materials; so are the 23 after it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Water"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "물"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_STONE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Stone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "돌"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GRASS
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Grass"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "잔디"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DIRT
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Dirt"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "흙"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_COBBLESTONE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Cobblestone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "조약돌"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_PLANKS
+  desc: a material: wooden boards
+  user: core
+  <source>
+    *: none
+    touchscreen: "Planks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "판자"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BRICKS
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bricks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "벽돌"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SLABS
+  desc: a material: slabs of stone
+  user: core
+  <source>
+    *: none
+    touchscreen: "Slabs"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "석판"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_WOOD
+  desc: a material: a tree's trunk
+  user: core
+  <source>
+    *: none
+    touchscreen: "Wood"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "원목"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEAVES
+  desc: a material: a tree's
+  user: core
+  <source>
+    *: none
+    touchscreen: "Leaves"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "나뭇잎"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAND
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Sand"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "모래"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BOOKSHELF
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bookshelf"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "책장"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TNT
+  desc: a material: the explosive
+  user: core
+  <source>
+    *: none
+    touchscreen: "TNT"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~TNT"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_CRAFTING_TABLE
+  desc: a material: a workbench
+  user: core
+  <source>
+    *: none
+    touchscreen: "Crafting table"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "제작대"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_FURNACE
+  desc: a material: a stove
+  user: core
+  <source>
+    *: none
+    touchscreen: "Furnace"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "화로"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_JUKEBOX
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Jukebox"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "주크박스"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SPONGE
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Sponge"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "스펀지"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GRAVEL
+  desc: a material
+  user: core
+  <source>
+    *: none
+    touchscreen: "Gravel"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "자갈"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_MOSS_STONE
+  desc: a material: stone with moss on it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Moss stone"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "이끼 낀 돌"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_COAL_ORE
+  desc: a material: stone with coal in it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Coal ore"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "석탄 광석"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_IRON_ORE
+  desc: a material: stone with iron in it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Iron ore"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "철 광석"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BEDROCK
+  desc: a material: the rock below everything
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bedrock"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "기반암"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_IRON
+  desc: a material: a block of iron
+  user: core
+  <source>
+    *: none
+    touchscreen: "Iron"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "철"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GOLD
+  desc: a material, the last of them
+  user: core
+  <source>
+    *: none
+    touchscreen: "Gold"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "금"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_GENERATING
+  desc: message while a new world is made
+  user: core
+  <source>
+    *: none
+    touchscreen: "Generating..."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "만드는 중..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_REMOVES
+  desc: hint at the top: a second tap takes the block away. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap again: remove"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "다시 탭: 제거"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_PLACES
+  desc: hint at the top: a second tap puts a block there. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap again: place"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "다시 탭: 놓기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DRAG_ROW
+  desc: hint at the top: a drag from the outline lays a row of blocks. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Drag it for a row"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "끌어서 줄 놓기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_TAP_BLOCK
+  desc: hint at the top. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a block"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "블록을 탭하세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEVEL
+  desc: at the top: how high the outline is, %d from 0 to 15. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Level %d"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "높이 %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_LEVEL_UP_DOWN
+  desc: the same while a game controller's up and down keys change the level. At most 19 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Level %d, up/down"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "높이 %d, 위/아래"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_NATURAL
+  desc: a kind of new world: with hills and trees
+  user: core
+  <source>
+    *: none
+    touchscreen: "Natural"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "자연"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_FLAT
+  desc: a kind of new world: a plain
+  user: core
+  <source>
+    *: none
+    touchscreen: "Flat"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "평지"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DEMO
+  desc: a kind of new world: with some buildings to look at
+  user: core
+  <source>
+    *: none
+    touchscreen: "Demo structures"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "예시 건물"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_WORLD
+  desc: one of the five worlds: %s is its letter, A to E
+  user: core
+  <source>
+    *: none
+    touchscreen: "World %s"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "세계 %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_OPEN_WORLD
+  desc: menu entry and the title of its list
+  user: core
+  <source>
+    *: none
+    touchscreen: "Open world"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "세계 열기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_NEW_WORLD
+  desc: menu entry and the title of its list
+  user: core
+  <source>
+    *: none
+    touchscreen: "New world"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "새 세계"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_RESUME
+  desc: menu entry: play on
+  user: core
+  <source>
+    *: none
+    touchscreen: "Resume"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "계속"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_MATERIALS
+  desc: menu entry: choose what to build with
+  user: core
+  <source>
+    *: none
+    touchscreen: "Materials"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "재료"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_BLOCK_SIZE
+  desc: menu entry: draws the blocks larger or smaller
+  user: core
+  <source>
+    *: none
+    touchscreen: "Block size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "블록 크기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_DISCARD
+  desc: question before another world is opened
+  user: core
+  <source>
+    *: none
+    touchscreen: "Discard changes?"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "변경 사항을 버릴까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_REPLACE
+  desc: question before a new world takes the place of this one
+  user: core
+  <source>
+    *: none
+    touchscreen: "Replace this world?"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "이 세계를 바꿀까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_UNREADABLE
+  desc: message: the saved world can't be read
+  user: core
+  <source>
+    *: none
+    touchscreen: "Save unreadable"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "저장 파일 읽기 실패"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAVED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Saved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "저장됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_SAVE_FAILED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Save failed"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "저장 실패"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKCRAFT_HELP
+  desc: help. '|' starts a paragraph. At most 1400 bytes. What is at the right is at the left where one reads from the right
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a block to aim: the outline shows where the next block goes. Tap the outline, or the lit + button, to place it.|To build a row, start on the outline and drag. Dragging anywhere else moves the view.|The bin button changes to removing: tap a block, then tap it again. Drag from it to clear a row. + changes back.|The arrows move the outline up and down. The block at the right is the material: tap it to choose another.|The curved arrow at the top takes back the last change.|Your world is saved when you leave."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "블록을 탭해 조준하면 테두리가 다음 블록 자리를 보여 줍니다. 테두리나 불 켜진 + 버튼을 탭해 놓으세요.|줄을 놓으려면 테두리에서 시작해 끄세요. 다른 곳을 끌면 시점이 움직입니다.|휴지통 버튼은 제거 모드로 바꿉니다. 블록을 탭한 뒤 다시 탭하세요. 거기서 끌면 줄이 지워집니다. +로 되돌립니다.|화살표는 테두리를 위아래로 옮깁니다. 오른쪽 블록이 재료이며, 탭하면 바꿉니다.|위의 굽은 화살표는 마지막 변경을 되돌립니다.|나가면 세계가 저장됩니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

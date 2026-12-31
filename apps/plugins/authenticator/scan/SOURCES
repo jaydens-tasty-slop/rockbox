@@ -1,0 +1,17 @@
+/* An overlay of its own: ../../camera/arena.h says why. scan.h has the same
+ * condition. */
+#if defined(HAVE_CAMERA) || (defined(SIMULATOR) && defined(D30_SL6806))
+scan.c
+../qr_grid.c
+../qr_read.c
+../quirc/decode.c
+../quirc/identify.c
+../quirc/version_db.c
+../../camera/arena.c
+#ifndef HAVE_CAMERA
+../../camera/sim/device.c
+../../camera/sim/jpeg_encoder.c
+../../camera/sim/jpeg_tables.c
+../../camera/sim/scene.c
+#endif
+#endif

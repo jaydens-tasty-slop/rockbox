@@ -32,7 +32,12 @@ extern unsigned char   spriteset_rom_[4*1024]; // Sprite set ROM (4K)
 extern unsigned char dirty_[1024];
 extern unsigned char video_mem_[1024];       // Video memory (1K)
 extern unsigned char color_mem_[1024];       // Color memory (1K)
-extern unsigned char charmap_[256*8*8];    /* Character data for 256 8x8 characters */
+#define CHARMAP_SIZE (256*8*8)
+#ifdef HAVE_LCD_PALETTE /* players with little RAM: allocated */
+extern unsigned char *charmap_;
+#else
+extern unsigned char charmap_[CHARMAP_SIZE];  /* Character data for 256 8x8 characters */
+#endif
 extern unsigned char spritemap_[64*16*16]; /* Sprite data for 64 16x16 sprites */
 extern unsigned char output_devices_;  /* Output flip-flops set by the game program */
 extern unsigned char   interrupt_vector_;

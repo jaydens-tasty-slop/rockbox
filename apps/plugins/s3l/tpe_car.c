@@ -7,6 +7,8 @@
   "Wheels only grip while", "touching the ground."
 #define S3LRB_ABOUT "Car demo from", "tinyphysicsengine by", "drummyfish (Miloslav", "Ciz), CC0 1.0.", \
   "gitlab.com/drummyfish/", "tinyphysicsengine"
+#define TEXTS_FOR_car /* for touch players */
+#define S3LRB_TOUCH_DEMO .stick = true
 #define S3L_PERSPECTIVE_CORRECTION 0
 #define S3L_NEAR_CROSS_STRATEGY 2
 #include "tpe_helper.h"
@@ -96,7 +98,7 @@ static void car_step(unsigned keys)
 {
   jointCollisions = 0;
 
-  steering = (keys & BUTTON_RIGHT) ? 1 : ((keys & BUTTON_LEFT) ? 2 : 0);
+  steering = (keys & S3LRB_KEY_RIGHT) ? 1 : ((keys & S3LRB_KEY_LEFT) ? 2 : 0);
 
   TPE_worldStep(&tpe_world);
 
@@ -154,9 +156,9 @@ static void car_step(unsigned keys)
 
   if ((jointCollisions | jointCollisionsPrev) & 0x03) /* back wheels grip */
   {
-    if (keys & BUTTON_UP)
+    if (keys & S3LRB_KEY_UP)
       accelerate_back_wheels(1);
-    else if (keys & BUTTON_DOWN)
+    else if (keys & S3LRB_KEY_DOWN)
       accelerate_back_wheels(-1);
   }
 
@@ -203,3 +205,5 @@ static void demo_frame(unsigned keys, int dt_ms)
 
   ct->rotation.y -= (angleDiff < 100 && angleDiff > -100) ? angleDiff / 2 : angleDiff;
 }
+
+S3LRB_PLUGIN_START

@@ -283,7 +283,7 @@ static void cleanup(void *parameter)
     rb->viewportmanager_theme_undo(SCREEN_MAIN, false);
 }
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* A game controller: L1/R1 page up/down, L2/R2 top/bottom; the rest
  * (A/B/Options/PS leave) comes from pla_main_ctx */
 static const struct button_mapping pad_view_ctx[] = {
@@ -298,7 +298,7 @@ static const struct button_mapping pad_view_ctx[] = {
 int view_text(const char *title, const char *text)
 {
     struct view_info info;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     const struct button_mapping *view_contexts[] = {
         pad_view_ctx,
         pla_main_ctx,

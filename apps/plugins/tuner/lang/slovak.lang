@@ -1,0 +1,653 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Slovak. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: TUNER_NAME
+  desc: the app: header of its screen and title of its menu
+  user: core
+  <source>
+    *: "Tuner"
+  </source>
+  <dest>
+    *: "Ladička"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TIGHTEN
+  desc: advice: the string is %d cents too low, tighten it. One line.
+  user: core
+  <source>
+    *: "Tighten: %d cents"
+  </source>
+  <dest>
+    *: "Dotiahnite: %d centov"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TIGHTEN_SHORT
+  desc: TUNER_TIGHTEN with a large font: without the word for cents.
+  user: core
+  <source>
+    *: "Tighten: %d"
+  </source>
+  <dest>
+    *: "Dotiahnite: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_LOOSEN
+  desc: advice: the string is %d cents too high, loosen it. One line.
+  user: core
+  <source>
+    *: "Loosen: %d cents"
+  </source>
+  <dest>
+    *: "Povoľte: %d centov"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_LOOSEN_SHORT
+  desc: TUNER_LOOSEN with a large font: without the word for cents.
+  user: core
+  <source>
+    *: "Loosen: %d"
+  </source>
+  <dest>
+    *: "Povoľte: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_LOW
+  desc: advice without an instrument: %d cents too low. One line.
+  user: core
+  <source>
+    *: "Too low: %d cents"
+  </source>
+  <dest>
+    *: "Nízko: %d centov"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_LOW_SHORT
+  desc: TUNER_TOO_LOW with a large font: without the word for cents.
+  user: core
+  <source>
+    *: "Too low: %d"
+  </source>
+  <dest>
+    *: "Nízko: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_HIGH
+  desc: advice without an instrument: %d cents too high. One line.
+  user: core
+  <source>
+    *: "Too high: %d cents"
+  </source>
+  <dest>
+    *: "Vysoko: %d centov"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_HIGH_SHORT
+  desc: TUNER_TOO_HIGH with a large font: without the word for cents.
+  user: core
+  <source>
+    *: "Too high: %d"
+  </source>
+  <dest>
+    *: "Vysoko: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TIGHTEN_A_LOT
+  desc: advice: the string is more than a semitone too low. One line.
+  user: core
+  <source>
+    *: "Tighten a lot"
+  </source>
+  <dest>
+    *: "Veľa dotiahnite"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_LOOSEN_A_LOT
+  desc: advice: the string is more than a semitone too high. One line.
+  user: core
+  <source>
+    *: "Loosen a lot"
+  </source>
+  <dest>
+    *: "Veľa povoľte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_LOW_A_LOT
+  desc: advice: more than a semitone too low. One line.
+  user: core
+  <source>
+    *: "Too low a lot"
+  </source>
+  <dest>
+    *: "Veľmi nízko"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_TOO_HIGH_A_LOT
+  desc: advice: more than a semitone too high. One line.
+  user: core
+  <source>
+    *: "Too high a lot"
+  </source>
+  <dest>
+    *: "Veľmi vysoko"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_PLAYING
+  desc: state: the tuner plays a tone. One line.
+  user: core
+  <source>
+    *: "Playing"
+  </source>
+  <dest>
+    *: "Hrá tón"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_LISTENING
+  desc: state: the tuner listens to the microphone. One line.
+  user: core
+  <source>
+    *: "Listening"
+  </source>
+  <dest>
+    *: "Počúvam"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_IN_TUNE
+  desc: the pitch is right. One line.
+  user: core
+  <source>
+    *: "In tune"
+  </source>
+  <dest>
+    *: "Naladené"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_NEARLY
+  desc: the pitch is almost right. One line.
+  user: core
+  <source>
+    *: "Nearly"
+  </source>
+  <dest>
+    *: "Takmer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_PLAY_A_NOTE
+  desc: in the middle of the gauge: nothing is heard yet; play a note on your instrument. One line.
+  user: core
+  <source>
+    *: "Play a note"
+  </source>
+  <dest>
+    *: "Zahrajte tón"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_ANY_NOTE
+  desc: choice of instrument: none, any note; also on a button. Short.
+  user: core
+  <source>
+    *: "Any note"
+  </source>
+  <dest>
+    *: "Hociktorý tón"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_GUITAR
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Guitar"
+  </source>
+  <dest>
+    *: "Gitara"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_GUITAR_LOW_D
+  desc: instrument: guitar with the lowest string tuned to D. One line.
+  user: core
+  <source>
+    *: "Guitar, low D"
+  </source>
+  <dest>
+    *: "Gitara, hlboké D"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_BASS
+  desc: instrument: bass guitar. Short.
+  user: core
+  <source>
+    *: "Bass"
+  </source>
+  <dest>
+    *: "Basa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_BASS_5
+  desc: instrument: bass with five strings. One line.
+  user: core
+  <source>
+    *: "Bass, 5 strings"
+  </source>
+  <dest>
+    *: "Basa, 5 strún"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_UKULELE
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Ukulele"
+  </source>
+  <dest>
+    *: "~Ukulele"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_VIOLIN
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Violin"
+  </source>
+  <dest>
+    *: "Husle"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_VIOLA
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Viola"
+  </source>
+  <dest>
+    *: "~Viola"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_CELLO
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Cello"
+  </source>
+  <dest>
+    *: "Violončelo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_BANJO
+  desc: instrument. Short.
+  user: core
+  <source>
+    *: "Banjo"
+  </source>
+  <dest>
+    *: "Bendžo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_PLAY
+  desc: button: play the note as a tone to tune by ear. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Hrať"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_PLAY_NOTE
+  desc: button: play the tone of the note %s, such as E2. Very short.
+  user: core
+  <source>
+    *: "Play %s"
+  </source>
+  <dest>
+    *: "Hrať %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HINT_CHOOSE
+  desc: key hint: Select chooses the instrument, held opens the menu. One line.
+  user: core
+  <source>
+    *: "Choose, hold: menu"
+  </source>
+  <dest>
+    *: "Vybrať, držať: ponuka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HINT_PLAY
+  desc: key hint: Select plays the tone, held opens the menu. One line.
+  user: core
+  <source>
+    *: "Play, hold: menu"
+  </source>
+  <dest>
+    *: "Hrať, držať: ponuka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HINT_TONE
+  desc: key hint: Select changes the tone's note. One line.
+  user: core
+  <source>
+    *: "Change the tone"
+  </source>
+  <dest>
+    *: "Zmeniť tón"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HINT_ANY_STRING
+  desc: key hint on the locked string: Select listens for any string again. One line.
+  user: core
+  <source>
+    *: "Any string"
+  </source>
+  <dest>
+    *: "Hociktorá struna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HINT_ONLY_STRING
+  desc: key hint on a string: Select listens for it alone. One line.
+  user: core
+  <source>
+    *: "Only this string"
+  </source>
+  <dest>
+    *: "Len táto struna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_INSTRUMENT
+  desc: menu entry and title of the choice of instrument
+  user: core
+  <source>
+    *: "Instrument"
+  </source>
+  <dest>
+    *: "Nástroj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_PITCH_NAMES
+  desc: menu entry and title: the A's frequency, sharps or flats, transposing
+  user: core
+  <source>
+    *: "Pitch and names"
+  </source>
+  <dest>
+    *: "Výška a názvy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_HELP
+  desc: help; | starts a new paragraph. 'Play', 'In tune', 'Pitch and names', 'Gain' and 'Reach' are names on screens.
+  user: core
+  <source>
+    *: "Play one note at a time close to the microphone. The light shows how far off it is, up to 50 cents to each side; a semitone is 100. When it is right the whole arc lights up and a tick says In tune.|Choose an instrument and the tuner tells which string you play and whether to tighten or loosen it. Select a string to listen for that one only, when it is far off.|Play gives the note to tune by ear. The tuner doesn't listen while it plays.|Pitch and names: the frequency of A, sharps or flats, and the key of a transposing instrument. Gain is the microphone's; with more reach quieter sounds count too."
+  </source>
+  <dest>
+    *: "Hrajte po jednom tóne blízko mikrofónu. Svetlo ukazuje odchýlku, do 50 centov na každú stranu; poltón je 100. Keď je správny, rozsvieti sa celý oblúk a fajka hlási Naladené.|Vyberte nástroj a ladička povie, ktorú strunu hráte a či ju dotiahnuť alebo povoliť. Ak je veľmi mimo, vyberte strunu a bude počúvať len ju.|Hrať zahrá tón na ladenie podľa sluchu. Vtedy ladička nepočúva.|Výška a názvy: frekvencia A, krížiky či béčka a ladenie transponujúceho nástroja. Zosilnenie patrí mikrofónu; s väčším dosahom sa rátajú aj tichšie zvuky."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_C_AS_HEARD
+  desc: choice of key, the first: the note C is named C, no transposing. Short.
+  user: core
+  <source>
+    *: "C, as heard"
+  </source>
+  <dest>
+    *: "C, ako znie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_SET
+  desc: key hint: Select sets what has the focus. One line.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Zadať"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_NAMES
+  desc: label of the row: note names with sharps or flats. Short.
+  user: core
+  <source>
+    *: "Names"
+  </source>
+  <dest>
+    *: "Názvy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_KEY
+  desc: label of the row: key of a transposing instrument. Short.
+  user: core
+  <source>
+    *: "Key"
+  </source>
+  <dest>
+    *: "Ladenie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_GAIN
+  desc: label of a slider: microphone gain. Short.
+  user: core
+  <source>
+    *: "Gain %d"
+  </source>
+  <dest>
+    *: "Zosil. %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_REACH
+  desc: label of a slider: how quiet a sound still counts. Short.
+  user: core
+  <source>
+    *: "Reach %d"
+  </source>
+  <dest>
+    *: "Dosah %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_WIDEST_LABEL
+  desc: not shown: the sample that the column of labels is as wide as ('Names', 'Key', 'Gain 20'). Write the widest of your labels, with 00 for a number. Short.
+  user: core
+  <source>
+    *: "A 440 Hz"
+  </source>
+  <dest>
+    *: "Zosil. 00"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNER_WRITTEN_C
+  desc: title of the choice of key: what a C on paper sounds as
+  user: core
+  <source>
+    *: "A written C sounds as"
+  </source>
+  <dest>
+    *: "Zapísané C znie ako"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

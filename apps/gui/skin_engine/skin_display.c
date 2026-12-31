@@ -52,6 +52,9 @@
 #include "bmp.h"
 #ifdef HAVE_ALBUMART
 #include "albumart.h"
+#ifdef HAVE_ALBUMART_CACHE
+#include "albumart_cache.h"
+#endif
 #endif
 
 #include "cuesheet.h"
@@ -778,9 +781,18 @@ void draw_album_art(struct gui_wps *gwps, int handle_id, bool clear)
     if (!aa)
         return;
 
+#ifdef HAVE_ALBUMART_CACHE
+    /* the whole box when clearing: the cover may still be in the making */
+    struct dim size = {aa->width, aa->height};
+    struct albumart_cover cover = {-1, aa->width, aa->height, false};
+    const struct albumart_cover *bmp = &cover;
+    if (!clear && !albumart_cache_open(&size, &cover))
+        return;
+#else
     struct bitmap *bmp;
     if (bufgetdata(handle_id, 0, (void *)&bmp) <= 0)
         return;
+#endif /* HAVE_ALBUMART_CACHE */
 
     short x = aa->x;
     short y = aa->y;
@@ -814,10 +826,20 @@ void draw_album_art(struct gui_wps *gwps, int handle_id, bool clear)
     if (!clear)
     {
         /* Draw the bitmap */
+#ifdef HAVE_ALBUMART_CACHE
+        albumart_cache_draw(gwps->display, &cover, x, y);
+#else
+#ifdef HAVE_LCD_PALETTE
+        lcd_set_dither(true);
+#endif
         gwps->display->bitmap_part((fb_data*)bmp->data, 0, 0,
                                     STRIDE(gwps->display->screen_type,
                                         bmp->width, bmp->height),
                                    x, y, width, height);
+#ifdef HAVE_LCD_PALETTE
+        lcd_set_dither(false);
+#endif
+#endif /* HAVE_ALBUMART_CACHE */
 #ifdef HAVE_LCD_INVERT
         if (global_settings.invert) {
             gwps->display->set_drawmode(DRMODE_COMPLEMENT);
@@ -857,7 +879,7 @@ int skin_wait_for_action(enum skinnable_screens skin, int context, int timeout)
         peak_meter_enabled |= skin_get_gwps(skin, i)->data->peak_meter_enabled;
     if (!peak_meter_enabled)
         return get_action(context, timeout);
-#if defined(YP3_SL6801) && (defined(HAVE_LCD_ENABLE) || defined(HAVE_LCD_SLEEP))
+#if defined(SL6801_FAMILY) && (defined(HAVE_LCD_ENABLE) || defined(HAVE_LCD_SLEEP))
     /* the panel is off: don't wake every tick to draw peak-driven parts
      * of the skin (whole viewports in themes that colour by %pL) */
     if (!lcd_active())

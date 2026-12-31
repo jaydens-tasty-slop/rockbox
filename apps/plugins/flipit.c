@@ -19,6 +19,117 @@
  ****************************************************************************/
 #include "plugin.h"
 
+/* Touch players with the plugin UI library: tap a token (below) */
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define NATIVE_TOUCH
+#include "lib/ui/ui.h"
+#include "plugintexts/flipit.h"
+#include "plugintexts/flipit_english.h"
+#endif
+#ifdef HAVE_MODERN_PLUGINS
+#include "lib/ui/ui_saved.h"
+#endif
+
+#define COLUMNS 5
+#define ROWS    4
+#define TOKENS  (COLUMNS * ROWS)
+
+static int spots[TOKENS];       /* 1: the token shows its right side */
+static int toggle[TOKENS];      /* 0: flipping it here is in the solution */
+static int moves;
+
+/* The token at p and those beside it: at most 5. Returns how many. */
+static int token_cross(int p, int cross[5])
+{
+    int count = 0;
+
+    cross[count++] = p;
+    if (p % COLUMNS > 0)
+        cross[count++] = p - 1;
+    if (p % COLUMNS < COLUMNS - 1)
+        cross[count++] = p + 1;
+    if (p / COLUMNS > 0)
+        cross[count++] = p - COLUMNS;
+    if (p / COLUMNS < ROWS - 1)
+        cross[count++] = p + COLUMNS;
+    return count;
+}
+
+static void toggle_token(int p)
+{
+    int cross[5];
+    int count = token_cross(p, cross);
+
+    toggle[p] = 1 - toggle[p];
+    for (int i = 0; i < count; i++)
+        spots[cross[i]] = 1 - spots[cross[i]];
+    moves++;
+}
+
+static bool all_turned(void)
+{
+    for (int i = 0; i < TOKENS; i++)
+        if (!spots[i])
+            return false;
+    return true;
+}
+
+static void reset_tokens(void)
+{
+    for (int i = 0; i < TOKENS; i++)
+        spots[i] = toggle[i] = 1;
+}
+
+/* From the solved board by flips, so that it can be solved */
+static void shuffle_tokens(void)
+{
+    reset_tokens();
+    for (int i = 0; i < TOKENS; i++)
+        toggle_token(rb->rand() % TOKENS);
+    moves = 0;
+}
+
+#ifdef HAVE_MODERN_PLUGINS
+/* The game goes on at the next start */
+static struct { int moves; unsigned char toggle[TOKENS]; } kept;
+static struct ui_saved kept_file = {
+    .path = PLUGIN_GAMES_DATA_DIR "/flipit.save",
+    .parts = { { &kept, sizeof(kept) } },
+};
+
+static void keep_game(void)
+{
+    kept.moves = moves;
+    for (int i = 0; i < TOKENS; i++)
+        kept.toggle[i] = toggle[i];
+    ui_saved_store(&kept_file);
+}
+
+/* false: there is none, or it was finished */
+static bool go_on(void)
+{
+    if (!ui_saved_load(&kept_file))
+        return false;
+    reset_tokens();
+    for (int i = 0; i < TOKENS; i++)
+        if (!kept.toggle[i])
+            toggle_token(i);
+    moves = MAX(kept.moves, 0);
+    return !all_turned();
+}
+#endif
+
+/* The next token of the solution, -1 if there is none */
+static int solution_step(void)
+{
+    for (int i = 0; i < TOKENS; i++)
+        if (!toggle[i])
+            return i;
+    return -1;
+}
+
+#ifndef NATIVE_TOUCH
+
 /* variable button definitions */
 #if (CONFIG_KEYPAD == IRIVER_H100_PAD) || \
       (CONFIG_KEYPAD == IRIVER_H300_PAD)
@@ -541,7 +652,11 @@
 #define FLIPIT_SOLVE        (BUTTON_VOL_UP | BUTTON_UP)
 #define FLIPIT_STEP_BY_STEP (BUTTON_VOL_UP | BUTTON_RIGHT)
 #else
+#ifdef HAVE_GAME_KEYS
+#define FLIPIT_SHUFFLE      BUTTON_PAD_B    /* Back */
+#else
 #define FLIPIT_SHUFFLE      (BUTTON_SELECT | BUTTON_LEFT)
+#endif
 #define FLIPIT_SOLVE        (BUTTON_SELECT | BUTTON_UP)
 #define FLIPIT_STEP_BY_STEP (BUTTON_SELECT | BUTTON_RIGHT)
 #endif
@@ -594,9 +709,7 @@
 #endif
 #endif
 
-static int spots[20];
-static int toggle[20];
-static int cursor_pos, moves;
+static int cursor_pos;
 
 #include "pluginbitmaps/flipit_cursor.h"
 #include "pluginbitmaps/flipit_tokens.h"
@@ -666,9 +779,7 @@ static inline void clear_cursor(void)
 /* check if the puzzle is finished */
 static bool flipit_finished(void)
 {
-    int i;
-    for (i=0; i<20; i++)
-    if (!spots[i])
+    if (!all_turned())
         return false;
     clear_cursor();
     return true;
@@ -677,26 +788,12 @@ static bool flipit_finished(void)
 /* draws the toggled spots */
 static void flipit_toggle(void)
 {
-    spots[cursor_pos] = 1-spots[cursor_pos];
-    toggle[cursor_pos] = 1-toggle[cursor_pos];
-    draw_spot(cursor_pos);
-    if (cursor_pos%5 > 0) {
-        spots[cursor_pos-1] = 1-spots[cursor_pos-1];
-        draw_spot(cursor_pos-1);
-    }
-    if (cursor_pos%5 < 4) {
-        spots[cursor_pos+1] = 1-spots[cursor_pos+1];
-        draw_spot(cursor_pos+1);
-    }
-    if (cursor_pos/5 > 0) {
-        spots[cursor_pos-5] = 1-spots[cursor_pos-5];
-        draw_spot(cursor_pos-5);
-    }
-    if (cursor_pos/5 < 3) {
-        spots[cursor_pos+5] = 1-spots[cursor_pos+5];
-        draw_spot(cursor_pos+5);
-    }
-    moves++;
+    int cross[5];
+    int count = token_cross(cursor_pos, cross);
+
+    toggle_token(cursor_pos);
+    for (int i = 0; i < count; i++)
+        draw_spot(cross[i]);
 
     draw_info_panel();
 
@@ -719,32 +816,37 @@ static void move_cursor(int x, int y)
 /* initialize the board */
 static void flipit_init(void)
 {
-    int i;
-
     rb->lcd_clear_display();
-    for (i=0; i<20; i++) {
-        spots[i]=1;
-        toggle[i]=1;
-        draw_spot(i);
-    }
-    rb->lcd_update();
+#ifdef HAVE_MODERN_PLUGINS
+    static bool has_started;
+    bool goes_on = !has_started && go_on();
 
-    for (i=0; i<20; i++) {
-        cursor_pos = (rb->rand() % 20);
-        flipit_toggle();
-    }
+    has_started = true;
+    if (!goes_on)
+#endif
+        shuffle_tokens();
+    for (int i = 0; i < TOKENS; i++)
+        draw_spot(i);
 
     cursor_pos = 0;
     draw_cursor();
-    moves = 0;
     draw_info_panel();
     rb->lcd_update();
 }
 
+#ifdef HAVE_MODERN_PLUGINS
+/* The player gives the card to USB, or switches off */
+static void keep_before(void *unused)
+{
+    (void)unused;
+    keep_game();
+}
+#endif
+
 /* the main game loop */
 static bool flipit_loop(void)
 {
-    int i;
+    int step;
     int button;
 #if defined(FLIPIT_SOLVE_PRE) || defined(FLIPIT_STEP_PRE) || \
     defined(FLIPIT_TOGGLE_PRE) || defined(FLIPIT_UP_PRE)
@@ -758,7 +860,7 @@ static bool flipit_loop(void)
 #ifdef FLIPIT_RC_QUIT
             case FLIPIT_RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
 #endif
@@ -766,7 +868,7 @@ static bool flipit_loop(void)
                 /* get out of here */
                 return PLUGIN_OK;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_Y:
 #endif
             case FLIPIT_SHUFFLE:
@@ -774,12 +876,12 @@ static bool flipit_loop(void)
                 flipit_init();
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_X:
 #endif
             case FLIPIT_SOLVE:
 #ifdef FLIPIT_SOLVE_PRE
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 if (lastbutton != FLIPIT_SOLVE_PRE && button != BUTTON_PAD_X)
 #else
                 if (lastbutton != FLIPIT_SOLVE_PRE)
@@ -788,49 +890,44 @@ static bool flipit_loop(void)
 #endif
                 /* solve the puzzle */
                 if (!flipit_finished()) {
-                    for (i=0; i<20; i++)
-                        if (!toggle[i]) {
-                            clear_cursor();
-                            cursor_pos = i;
-                            flipit_toggle();
-                            draw_cursor();
-                            rb->lcd_update();
-                            rb->sleep(HZ*2/3);
-                        }
+                    while ((step = solution_step()) >= 0) {
+                        clear_cursor();
+                        cursor_pos = step;
+                        flipit_toggle();
+                        draw_cursor();
+                        rb->lcd_update();
+                        rb->sleep(HZ*2/3);
+                    }
                 }
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
 #endif
             case FLIPIT_STEP_BY_STEP:
 #ifdef FLIPIT_STEP_PRE
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 if (lastbutton != FLIPIT_STEP_PRE && button != BUTTON_PAD_R1)
 #else
                 if (lastbutton != FLIPIT_STEP_PRE)
 #endif
                     break;
 #endif
-                if (!flipit_finished()) {
-                    for (i=0; i<20; i++)
-                        if (!toggle[i]) {
-                            clear_cursor();
-                            cursor_pos = i;
-                            flipit_toggle();
-                            draw_cursor();
-                            rb->lcd_update();
-                            break;
-                        }
+                if (!flipit_finished() && (step = solution_step()) >= 0) {
+                    clear_cursor();
+                    cursor_pos = step;
+                    flipit_toggle();
+                    draw_cursor();
+                    rb->lcd_update();
                 }
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case FLIPIT_TOGGLE:
 #ifdef FLIPIT_TOGGLE_PRE
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 if (lastbutton != FLIPIT_TOGGLE_PRE && button != BUTTON_PAD_A)
 #else
                 if (lastbutton != FLIPIT_TOGGLE_PRE)
@@ -887,7 +984,12 @@ static bool flipit_loop(void)
                 break;
 
             default:
+#ifdef HAVE_MODERN_PLUGINS
+                if (rb->default_event_handler_ex(button, keep_before, NULL) ==
+                    SYS_USB_CONNECTED)
+#else
                 if (rb->default_event_handler(button) == SYS_USB_CONNECTED)
+#endif
                     return PLUGIN_USB_CONNECTED;
                 break;
         }
@@ -1001,14 +1103,246 @@ enum plugin_status plugin_start(const void* parameter)
         rb->lcd_clear_display();
     }
     draw_info_panel();
-    for (i=0; i<20; i++) {
-        spots[i]=1;
+    reset_tokens();
+    for (i=0; i<TOKENS; i++)
         draw_spot(i);
-    }
     rb->lcd_update();
     rb->sleep(HZ*3/2);
 
 
     rc = flipit_loop();
+#ifdef HAVE_MODERN_PLUGINS
+    keep_game();
+#endif
     return rc;
 }
+
+#else /* NATIVE_TOUCH */
+
+enum { ID_SHUFFLE = 1, ID_STEP, ID_SOLVE, ID_TOKEN };
+
+enum {
+    TOKEN_GAP = 5,
+    FLIP_TICKS = HZ / 4,
+    SOLVE_HZ = 2,               /* flips a second when it solves itself */
+};
+
+static struct ui_anim flip;     /* 0..FLIP_TICKS, for the tokens in turning */
+static bool turning[TOKENS];
+static bool solving;
+
+struct layout { struct rect count, board, buttons; bool count_in_header; };
+
+static struct layout make_layout(void)
+{
+    struct rect area = ui_screen_area();
+    struct layout layout;
+    int size = (area.w - (COLUMNS - 1) * TOKEN_GAP) / COLUMNS;
+    int height = ROWS * size + (ROWS - 1) * TOKEN_GAP;
+    int room;
+
+    rect_cut_top(&area, ui_metrics.header);
+    /* what the buttons get. On a watch-sized panel the count's line goes to
+     * them, and the count into the header */
+    room = area.h - height - ui_metrics.text - 2 * ui_metrics.gap;
+    layout.count_in_header = room < ui_metrics.text + ui_metrics.gap;
+    if (layout.count_in_header)
+        room += ui_metrics.text;
+    layout.buttons = rect_cut_bottom(&area, MIN(ui_metrics.button, room));
+    layout.board = rect_centered(rect_cut_bottom(&area,
+                                                 height + ui_metrics.gap),
+                                 COLUMNS * size + (COLUMNS - 1) * TOKEN_GAP,
+                                 height);
+    layout.count = area;
+    return layout;
+}
+
+static struct rect token_rect(struct rect board, int p)
+{
+    return rect_cell(board, p % COLUMNS, COLUMNS, p / COLUMNS, ROWS,
+                     TOKEN_GAP);
+}
+
+static const ui_color gold = 0xE0A32E, pale_gold = 0xFFE9A8, blue = 0x5A7FA6;
+
+/* The right side is a gold sun, the wrong one an empty ring: they differ in
+ * shape as well as in colour. `size` percent of it is seen in a turn. */
+static void draw_side(struct rect r, bool right_side, int size)
+{
+    int x = rect_mid_x(r), y = rect_mid_y(r), radius = r.w / 2 * size / 100;
+
+    if (right_side) {
+        ui_circle(x, y, radius, gold);
+        ui_ring(x, y, radius * 3 / 4, 2, pale_gold);
+        ui_circle(x, y, radius * 2 / 5, pale_gold);
+    } else {
+        ui_circle(x, y, radius, ui_colors.surface_high);
+        ui_ring(x, y, radius, 3, blue);
+    }
+}
+
+static void draw_token(struct rect r, int p)
+{
+    int time = ui_anim_value(&flip), half = FLIP_TICKS / 2;
+    bool right_side = spots[p];
+    int size = 100;
+
+    if (turning[p] && ui_anim_running(&flip)) {
+        size = abs(time - half) * 100 / half;
+        if (time < half)
+            right_side = !right_side;
+    }
+    draw_side(r, right_side, size);
+    if (ui_is_pressed(ID_TOKEN + p) || ui_is_focused(ID_TOKEN + p))
+        ui_ring(rect_mid_x(r), rect_mid_y(r), r.w / 2 + 2, 2,
+                ui_colors.accent);
+}
+
+static void draw_count(struct rect area)
+{
+    char text[48];
+
+    rb->snprintf(text, sizeof(text), ui_tr(FLIPIT_FLIPS), moves);
+    ui_text(area, text, ui_colors.text, UI_RIGHT);
+    if (all_turned())
+        ui_text(area, ui_tr(FLIPIT_SOLVED), ui_colors.positive, UI_LEFT);
+    else
+        ui_text(area, ui_tr(FLIPIT_ALL_TO_GOLD), ui_colors.text_dim, UI_LEFT);
+}
+
+static void game_draw(void)
+{
+    struct rect area = ui_screen_area();
+    struct layout layout = make_layout();
+
+    if (layout.count_in_header) {
+        char text[48];
+
+        rb->snprintf(text, sizeof(text), ui_tr(FLIPIT_FLIPS), moves);
+        ui_header(&area, all_turned() ? ui_tr(FLIPIT_SOLVED) : text, true);
+    } else {
+        ui_header(&area, "Flipit", true);
+        draw_count(layout.count);
+    }
+    for (int p = 0; p < TOKENS; p++) {
+        struct rect r = token_rect(layout.board, p);
+
+        ui_target(r, ID_TOKEN + p);
+        if (ui_visible(rect_inset(r, -2, -2)))
+            draw_token(r, p);
+    }
+    if (ui_anim_running(&flip))
+        ui_animate(layout.board);
+    ui_button(rect_column(layout.buttons, 0, 3, ui_metrics.gap),
+              ui_tr(FLIPIT_SHUFFLE),
+              all_turned() ? UI_PRIMARY : UI_SECONDARY, ID_SHUFFLE);
+    ui_button(rect_column(layout.buttons, 1, 3, ui_metrics.gap),
+              ui_tr(FLIPIT_STEP), UI_SECONDARY, ID_STEP);
+    ui_button(rect_column(layout.buttons, 2, 3, ui_metrics.gap),
+              ui_tr(solving ? UI_STOP : FLIPIT_SOLVE), UI_SECONDARY, ID_SOLVE);
+}
+
+static void set_solving(bool on)
+{
+    solving = on;
+    ui_set_tick_rate(on ? SOLVE_HZ : 0);
+}
+
+static void flip_token(int p)
+{
+    int cross[5];
+    int count = token_cross(p, cross);
+
+    memset(turning, 0, sizeof(turning));
+    for (int i = 0; i < count; i++)
+        turning[cross[i]] = true;
+    toggle_token(p);
+    ui_anim_start(&flip, 0, FLIP_TICKS, FLIP_TICKS, UI_EASE_LINEAR);
+    if (all_turned())
+        set_solving(false);
+}
+
+static void solve_step(void)
+{
+    int p = solution_step();
+
+    if (!all_turned() && p >= 0)
+        flip_token(p);
+    ui_redraw();
+}
+
+static void press(int id)
+{
+    bool was_solving = solving;
+
+    set_solving(false);
+    if (id == ID_SHUFFLE)
+        shuffle_tokens();
+    else if (id == ID_STEP)
+        solve_step();
+    else if (id == ID_SOLVE)
+        set_solving(!was_solving && !all_turned());
+    else if (!all_turned())
+        flip_token(id - ID_TOKEN);
+}
+
+static void open_menu(void)
+{
+    const char *const entries[] = { ui_tr(FLIPIT_SHUFFLE) };
+    const struct ui_app_menu menu = {
+        .title = "Flipit", .entries = entries, .count = ARRAYLEN(entries),
+        .help = ui_tr(FLIPIT_HELP), .about = ui_tr(FLIPIT_ABOUT),
+    };
+
+    set_solving(false);
+    if (ui_app_menu(&menu) == 0)
+        shuffle_tokens();
+}
+
+static bool game_event(const struct ui_event *event)
+{
+    switch (event->type) {
+    case UI_ACTIVATE:
+    case UI_ACTIVATE_LONG:              /* a slow tap is one too */
+        press(event->target);
+        return true;
+    case UI_KEY_MENU:
+        open_menu();
+        return true;
+    default:
+        return false;
+    }
+}
+
+static void game_enter(void)
+{
+    const ui_color colors[] = { gold, blue, pale_gold };
+
+    ui_use_colors(colors, ARRAYLEN(colors));
+}
+
+static void leave(enum plugin_status status)
+{
+    (void)status;
+    keep_game();
+}
+
+static const struct ui_screen game_screen = {
+    .name = "game", .enter = game_enter, .draw = game_draw, .event = game_event,
+    .tick = solve_step, .grid = true,
+};
+
+enum plugin_status plugin_start(const void *parameter)
+{
+    static const struct ui_app flipit = {
+        .name = "flipit", .first = &game_screen, .leave = leave,
+        .texts = &flipit_texts,
+    };
+
+    (void)parameter;
+    if (!go_on())
+        shuffle_tokens();
+    return ui_run(&flipit);
+}
+
+#endif /* NATIVE_TOUCH */

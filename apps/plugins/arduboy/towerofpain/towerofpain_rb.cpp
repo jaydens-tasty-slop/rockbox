@@ -16,9 +16,9 @@ static const char *const help[] = {
     "survive as many floors as you can.", "",
     "Directions: walk and attack by walking into monsters; in menus "
     "Left/Right also confirm or go back.", "",
-    "Select: pause menu / back (A).", "",
-    "Select + Down: confirm (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: pause menu / back (A).", "A: pause menu / back."), "",
+    AB_HELP("Select + Down: confirm (B).", "B: confirm."), "",
+    AB_HELP_MENU,
     NULL
 };
 

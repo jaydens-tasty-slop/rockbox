@@ -15,9 +15,9 @@ static const char *const help[] = {
     "A small space shooter: slide along the bottom and shoot the "
     "descending ships.", "",
     "Left/Right: move.", "",
-    "Select: fire / start (B).", "",
+    AB_HELP("Select: fire / start (B).", "B: fire / start."), "",
     "Title: Left = sound on, Right = sound off.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

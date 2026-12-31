@@ -6,17 +6,18 @@ int32_t trexrunner_app(void);
 static const char *const help[] = {
     "Jump over the cacti as the dinosaur runs faster and faster.",
     "",
-    "SELECT or UP jumps. After a crash, SELECT starts again.",
-    "Hold SELECT+UP for half a second to open this menu (Quit is here).",
+    FLIPPER_HELP("SELECT or UP jumps. After a crash, SELECT starts again.",
+                 "A or UP jumps. After a crash, A starts again."),
+    FLIPPER_HELP_MENU,
     NULL,
 };
 
 static const char *const credits[] = {
     "T-Rex Runner",
-    "Copyright (C) @Rrycbarm",
+    "Copyright (C) Rrycbarm",
     "github.com/Rrycbarm/t-rex-runner",
     "License: GPL v3.",
-    "Full text: rocks/games/trexrunner/LICENSE.txt on the card.",
+    "Dinosaur and ground: from the offline game of Chromium, (c) The Chromium Authors, BSD-3-Clause.",
     NULL,
 };
 

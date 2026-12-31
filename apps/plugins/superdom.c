@@ -28,7 +28,13 @@
 #include "lib/display_text.h"
 #include "lib/playback_control.h"
 #include "lib/pluginlib_actions.h"
+#include "lib/touch_edges.h"
 #include "pluginbitmaps/superdom_boarditems.h"
+
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_TOUCH_GESTURES)
+#define SUPERDOM_TOUCH      /* taps on the map and on the number pad */
+#define plugin_start superdom_start
+#endif
 
 char buf[255];
 
@@ -118,6 +124,9 @@ char buf[255];
 #define NUM_BOX_HEIGHT  (LCD_HEIGHT/6)
 #define NUM_BOX_WIDTH   (LCD_WIDTH/5)
 
+#define NUM_CANCEL_X    (LCD_WIDTH-CANCEL_WIDTH-MARGIN)
+#define NUM_CANCEL_Y    (NUM_MARGIN_Y+4*NUM_BOX_HEIGHT+8)
+
 #define NUM_MARGIN_X    (LCD_WIDTH-3*NUM_BOX_WIDTH)/2
 #define NUM_MARGIN_Y    (LCD_HEIGHT-4*NUM_BOX_HEIGHT)/2
 
@@ -205,6 +214,69 @@ static struct cursor {
 static struct tile board[BOARD_SIZE+2][BOARD_SIZE+2];
 
 static const struct button_mapping *plugin_contexts[] = { pla_main_ctx };
+
+#ifdef SUPERDOM_TOUCH
+#define CANCEL_WIDTH  40
+#define CANCEL_HEIGHT 32
+
+static void draw_cancel(int x, int y)
+{
+    int width, height;
+
+    rb->lcd_setfont(FONT_SYSFIXED);
+    rb->lcd_getstringsize("Cancel", &width, &height);
+    rb->lcd_drawrect(x, y, CANCEL_WIDTH, CANCEL_HEIGHT);
+    rb->lcd_putsxy(x+(CANCEL_WIDTH-width)/2, y+(CANCEL_HEIGHT-height)/2,
+                   "Cancel");
+    rb->lcd_setfont(FONT_UI);
+}
+
+/* Is there a tap inside this box? */
+static bool is_tap_in(const struct cursor *tap, int x, int y, int w, int h)
+{
+    return tap->x >= x && tap->x < x+w && tap->y >= y && tap->y < y+h;
+}
+
+/* *action: what pluginlib_getaction() gave; the swipe for Back or Home makes
+ * it SUPERDOM_CANCEL. true: it was a finger's tap */
+static bool get_tap(int *action, struct cursor *tap)
+{
+    static struct touch_edges edges;
+    static bool dragged;
+    struct gesture_event g;
+    bool landed;
+    short x, y;
+
+    if(*action != ACTION_TOUCHSCREEN)
+        return false;
+    int event = rb->action_get_touchscreen_press(&x, &y);
+    if(event == BUTTON_NONE)
+        return false;
+    bool gesture = touch_edges_feed(&edges, event & BUTTON_REL, &g, &landed);
+    if(landed)
+        dragged = false;
+    if(!gesture)
+        return false;
+    if(g.id == GESTURE_DRAGSTART)
+    {
+        dragged = true;
+        touch_edges_drag_start(&edges, &g);
+        return false;
+    }
+    if(g.id != GESTURE_TAP && g.id != GESTURE_RELEASE)
+        return false;
+    touch_edges_up(&edges);
+    if(dragged)
+    {
+        if(touch_edges_release(&edges, &g) != TOUCH_EDGE_NONE)
+            *action = SUPERDOM_CANCEL;
+        return false;
+    }
+    tap->x = g.ox;
+    tap->y = g.oy;
+    return true;
+}
+#endif
 
 static void init_board(void)
 {
@@ -616,6 +688,9 @@ static int settings_menu(void)
         case MENU_ATTACHED_USB:
             return RET_VAL_USB;
             break;
+#ifdef HAVE_TOUCH_GESTURES
+        case GO_TO_ROOT:        /* Home, as Back: the game goes on */
+#endif
         case GO_TO_PREVIOUS:
             return RET_VAL_OK;
             break;
@@ -671,7 +746,7 @@ static int start_menu(void)
 
     while(1)
     {
-        switch(rb->do_menu(&menu, &selection, NULL, false))
+        switch(plugin_do_menu(&menu, &selection, NULL, false))
         {
         case 0:
             return RET_VAL_OK; /* start playing */
@@ -688,6 +763,11 @@ static int start_menu(void)
             if(playback_control(NULL))
                 return RET_VAL_USB;
             break;
+#ifdef PLUGIN_MENU_BACK
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Quit */
+        case GO_TO_ROOT:        /* and Home */
+#endif
         case 4:
             return RET_VAL_QUIT_ERR;
             break;
@@ -826,6 +906,23 @@ static int get_number(char* param, int* value, int max)
     rb->lcd_getstringsize(param, &width, &height);
     if(width < LCD_WIDTH)
         rb->lcd_putsxy((LCD_WIDTH-width)/2, (NUM_MARGIN_Y-height)/2, param);
+#ifdef HAVE_PLUGIN_CANVAS
+    else if(2*height <= NUM_MARGIN_Y) /* as two lines */
+    {
+        char line[40];
+        const char *end = param + rb->strlen(param), *rest;
+
+        do {
+            while(end > param && *--end != ' ');
+            rb->strlcpy(line, param, MIN((int)sizeof(line), end-param+1));
+            rb->lcd_getstringsize(line, &width, NULL);
+        } while(width >= LCD_WIDTH);
+        rest = end + 1;
+        rb->lcd_putsxy((LCD_WIDTH-width)/2, NUM_MARGIN_Y/2-height, line);
+        rb->lcd_getstringsize(rest, &width, NULL);
+        rb->lcd_putsxy((LCD_WIDTH-width)/2, NUM_MARGIN_Y/2, rest);
+    }
+#endif
     else
         rb->lcd_puts_scroll(0, (NUM_MARGIN_Y/height-1)/2, param);
 
@@ -834,6 +931,9 @@ static int get_number(char* param, int* value, int max)
                      NUM_MARGIN_Y+(NUM_BOX_HEIGHT*y),
                      NUM_BOX_WIDTH+1, NUM_BOX_HEIGHT+1);
     rb->lcd_set_drawmode(DRMODE_SOLID);
+#ifdef SUPERDOM_TOUCH
+    draw_cancel(NUM_CANCEL_X, NUM_CANCEL_Y);
+#endif
     rb->lcd_update();
 
     while(!done)
@@ -844,6 +944,22 @@ static int get_number(char* param, int* value, int max)
                          NUM_MARGIN_Y+(NUM_BOX_HEIGHT*y),
                          NUM_BOX_WIDTH+1, NUM_BOX_HEIGHT+1);
         rb->lcd_set_drawmode(DRMODE_SOLID);
+#ifdef SUPERDOM_TOUCH
+        struct cursor tap;
+        if(get_tap(&button, &tap))
+        {
+            if(is_tap_in(&tap, NUM_CANCEL_X, NUM_CANCEL_Y, CANCEL_WIDTH,
+                         CANCEL_HEIGHT))
+                button = SUPERDOM_CANCEL;
+            else if(is_tap_in(&tap, NUM_MARGIN_X, NUM_MARGIN_Y,
+                              3*NUM_BOX_WIDTH, 4*NUM_BOX_HEIGHT))
+            {
+                x = (tap.x-NUM_MARGIN_X)/NUM_BOX_WIDTH;
+                y = (tap.y-NUM_MARGIN_Y)/NUM_BOX_HEIGHT;
+                button = SUPERDOM_OK;
+            }
+        }
+#endif
         switch(button)
         {
         case SUPERDOM_OK:
@@ -946,6 +1062,9 @@ static int get_number(char* param, int* value, int max)
                          NUM_MARGIN_Y+(NUM_BOX_HEIGHT*y),
                          NUM_BOX_WIDTH+1, NUM_BOX_HEIGHT+1);
         rb->lcd_set_drawmode(DRMODE_SOLID);
+#ifdef SUPERDOM_TOUCH
+        draw_cancel(NUM_CANCEL_X, NUM_CANCEL_Y);
+#endif
         rb->lcd_update();
     }
     rb->lcd_setfont(FONT_UI);
@@ -1139,6 +1258,9 @@ static int buy_resources_menu(void)
         case MENU_ATTACHED_USB:
             return RET_VAL_USB;
             break;
+#ifdef HAVE_TOUCH_GESTURES
+        case GO_TO_ROOT:        /* Home, as Back: the game goes on */
+#endif
         case GO_TO_PREVIOUS:
             return RET_VAL_OK;
             break;
@@ -1352,7 +1474,7 @@ static int movement_menu(void)
 
     while(1)
     {
-        switch(rb->do_menu(&menu, &selection, NULL, false))
+        switch(plugin_do_menu(&menu, &selection, NULL, false))
         {
         case 0:
             if(humanres.moves)
@@ -1408,6 +1530,11 @@ static int movement_menu(void)
         case 4:
             return RET_VAL_OK;
             break;
+#ifdef PLUGIN_MENU_BACK
+        case GO_TO_ROOT:        /* Home, and */
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Game menu */
+#endif
         case 5:
             if((temp = ingame_menu()) != RET_VAL_OK)
                 return temp;
@@ -1485,7 +1612,7 @@ static int production_menu(void)
 
     while(1)
     {
-        switch(rb->do_menu(&menu, &selection, NULL, false))
+        switch(plugin_do_menu(&menu, &selection, NULL, false))
         {
         case 0:
             if(buy_resources_menu() == RET_VAL_USB)
@@ -1532,6 +1659,11 @@ static int production_menu(void)
         case 5:
             return RET_VAL_OK;
             break;
+#ifdef PLUGIN_MENU_BACK
+        case GO_TO_ROOT:        /* Home, and */
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Game menu */
+#endif
         case 6:
             if((temp = ingame_menu()) != RET_VAL_OK)
                 return temp;
@@ -1568,22 +1700,57 @@ static void init_resources(void)
     compres.moves = 0;
 }
 
+#ifdef SUPERDOM_TOUCH
+#define MAP_CANCEL_X (LCD_WIDTH-CANCEL_WIDTH-1)
+
+/* The cursor goes to the square. true: it was there already, choose it */
+static bool tap_square(const struct cursor *tap)
+{
+    int x = (tap->x-MARGIN)/BOX_WIDTH+1;
+    int y = (tap->y-MARGIN)/BOX_HEIGHT+1;
+
+    if(x == cursor.x && y == cursor.y)
+        return true;
+    draw_cursor(); /* Deselect the current tile */
+    cursor.x = x;
+    cursor.y = y;
+    update_score();
+    draw_cursor();
+    return false;
+}
+#endif
+
 static int select_square(void)
 {
     int button = 0;
     draw_board();
     draw_cursor();
     update_score();
-#if LCD_WIDTH >= 220
+#if LCD_WIDTH >= 208
     rb->lcd_setfont(FONT_SYSFIXED);
     rb->lcd_putsxyf(125, LCD_HEIGHT-20,"Cash: %d", humanres.cash);
     rb->lcd_putsxyf(125, LCD_HEIGHT-10,"Food: %d", humanres.food);
     rb->lcd_setfont(FONT_UI);
 #endif
+#ifdef SUPERDOM_TOUCH
+    draw_cancel(MAP_CANCEL_X, MARGIN);
+#endif
     rb->lcd_update();
     while(1)
     {
         button=pluginlib_getaction(-1, plugin_contexts, ARRAYLEN(plugin_contexts));
+#ifdef SUPERDOM_TOUCH
+        struct cursor tap;
+        if(get_tap(&button, &tap))
+        {
+            if(is_tap_in(&tap, MAP_CANCEL_X, MARGIN, CANCEL_WIDTH,
+                         CANCEL_HEIGHT))
+                button = SUPERDOM_CANCEL;
+            else if(is_tap_in(&tap, MARGIN, MARGIN, BOX_WIDTH*BOARD_SIZE,
+                              BOX_HEIGHT*BOARD_SIZE) && tap_square(&tap))
+                button = SUPERDOM_OK;
+        }
+#endif
         switch(button)
         {
         case SUPERDOM_CANCEL:
@@ -1797,7 +1964,7 @@ static int war_menu(void)
 
     while(humanres.moves)
     {
-        switch(rb->do_menu(&menu, &selection, NULL, false))
+        switch(plugin_do_menu(&menu, &selection, NULL, false))
         {
         case 0:
             switch(select_square())
@@ -1814,6 +1981,11 @@ static int war_menu(void)
         case 1:
             return RET_VAL_OK;
             break;
+#ifdef PLUGIN_MENU_BACK
+        case GO_TO_ROOT:        /* Home, and */
+        case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the swipe):
+                                 * as Game menu */
+#endif
         case 2:
             if((temp = ingame_menu()) != RET_VAL_OK)
                 return temp;
@@ -2578,3 +2750,16 @@ startyear:
     }
     return PLUGIN_OK;
 }
+
+#ifdef SUPERDOM_TOUCH
+#undef plugin_start
+enum plugin_status plugin_start(const void* parameter)
+{
+    /* the grid mode would turn taps into directions */
+    enum touchscreen_mode mode = rb->touchscreen_get_mode();
+    rb->touchscreen_set_mode(TOUCHSCREEN_POINT);
+    enum plugin_status status = superdom_start(parameter);
+    rb->touchscreen_set_mode(mode);
+    return status;
+}
+#endif

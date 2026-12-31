@@ -1,5 +1,6 @@
 /* Rockbox game description for Ard-Drivin. */
 #include <Arduino.h>
+#include "../lib/ab_keys_text.h"
 
 /* A = throttle (held), B = gear (pressed). SELECT = throttle,
  * SELECT + DOWN = gear. */
@@ -16,12 +17,14 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Outrun-style racing against the clock.", "",
     "Left/Right: steer. Up/Down: nudge the car on the road.", "",
-    "Hold Select: accelerate (release to brake).", "",
-    "Select + Down: change gear (low/high). Use high gear once the "
-    "speed is up.", "",
-    "Hold Select + Up for 1 s: pause menu (Select + Up is also gas and a "
-    "nudge, hence the longer hold). The title and game over screens start "
-    "the game with Select.",
+    AB_HELP("Hold Select: accelerate (release to brake).",
+            "Hold A: accelerate (release to brake)."), "",
+    AB_HELP("Select + Down: change gear (low/high). ", "B: change gear (low/high). ")
+    "Use high gear once the speed is up.", "",
+    AB_HELP_LONG_MENU("Select + Up is also gas and a "
+                      "nudge, hence the longer hold")
+    AB_HELP(" The title and game over screens start the game with Select.",
+            "The title and game over screens start the game with A."),
     NULL
 };
 

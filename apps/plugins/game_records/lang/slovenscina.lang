@@ -1,0 +1,1931 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Slovenian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: RECORDS_CANT_OPEN
+  desc: shows for a moment: the file can't be opened. One line.
+  user: core
+  <source>
+    *: "It can't be opened"
+  </source>
+  <dest>
+    *: "Ni mogoče odpreti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_CHOOSE_ENDING
+  desc: title of the file browser. .{1} is the kind of file, such as .pgn; without the dot from right to left, where it would land on the wrong side. One line.
+  user: core
+  <source>
+    *: "Choose a .{1} file"
+  </source>
+  <dest>
+    *: "Izberite datoteko .{1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_UNKNOWN
+  desc: in place of a player's name or of the result that the file doesn't give. Short.
+  user: core
+  <source>
+    *: "Unknown"
+  </source>
+  <dest>
+    *: "Neznano"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_TWO_PARTS
+  desc: two facts about a game in a row: an event or a year and a place, as '{1}, {2}'
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_CHOOSE_FILE
+  desc: the main button without a file, and what Select does there. One line.
+  user: core
+  <source>
+    *: "Choose a file"
+  </source>
+  <dest>
+    *: "Izberite datoteko"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NO_FILE
+  desc: under the headline of the screen without a file; 'Files' is Rockbox's menu, .{1} the kind of file
+  user: core
+  <source>
+    *: "Copy .{1} files to the player. Open one here or in Files."
+  </source>
+  <dest>
+    *: "Kopirajte datoteke .{1} na predvajalnik. Odprite eno tu ali v Datotekah."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_REST_UNREAD
+  desc: the file could be read only partly: last row of the list, or under the board
+  user: core
+  <source>
+    *: "The rest can't be read"
+  </source>
+  <dest>
+    *: "Ostalega ni mogoče prebrati"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_FIRST_GAMES_ONE
+  desc: last row of the list: the file has more games than fit
+  user: core
+  <source>
+    *: "Only the first %d game"
+  </source>
+  <dest>
+    *: "Le prva %d partija"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_FIRST_GAMES_TWO
+  desc: last row of the list: the file has more games than fit
+  user: core
+  <source>
+    *: "Only the first %d games"
+  </source>
+  <dest>
+    *: "Le prvi %d partiji"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_FIRST_GAMES_FEW
+  desc: last row of the list: the file has more games than fit
+  user: core
+  <source>
+    *: "Only the first %d games"
+  </source>
+  <dest>
+    *: "Le prve %d partije"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_FIRST_GAMES_OTHER
+  desc: last row of the list: the file has more games than fit
+  user: core
+  <source>
+    *: "Only the first %d games"
+  </source>
+  <dest>
+    *: "Le prvih %d partij"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_GAME_NUMBER
+  desc: a row of the list for a game without players' names: its number. One line.
+  user: core
+  <source>
+    *: "Game %d"
+  </source>
+  <dest>
+    *: "Partija %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READING_GAMES_ONE
+  desc: title of the list while the file is still read: games found so far. Short.
+  user: core
+  <source>
+    *: "%d game..."
+  </source>
+  <dest>
+    *: "%d partija..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READING_GAMES_TWO
+  desc: title of the list while the file is still read: games found so far. Short.
+  user: core
+  <source>
+    *: "%d games..."
+  </source>
+  <dest>
+    *: "%d partiji..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READING_GAMES_FEW
+  desc: title of the list while the file is still read: games found so far. Short.
+  user: core
+  <source>
+    *: "%d games..."
+  </source>
+  <dest>
+    *: "%d partije..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READING_GAMES_OTHER
+  desc: title of the list while the file is still read: games found so far. Short.
+  user: core
+  <source>
+    *: "%d games..."
+  </source>
+  <dest>
+    *: "%d partij..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_FILE_UNREAD
+  desc: headline of an empty list. One line.
+  user: core
+  <source>
+    *: "The file can't be read"
+  </source>
+  <dest>
+    *: "Datoteke ni mogoče prebrati"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NO_GAMES
+  desc: headline of an empty list. One line.
+  user: core
+  <source>
+    *: "No games in this file"
+  </source>
+  <dest>
+    *: "V datoteki ni partij"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_ANOTHER_FILE
+  desc: menu entry: open a different file. One line.
+  user: core
+  <source>
+    *: "Another file"
+  </source>
+  <dest>
+    *: "Druga datoteka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_GO_TO_GAME
+  desc: menu entry and title: jump to a game by its number. Short.
+  user: core
+  <source>
+    *: "Go to game"
+  </source>
+  <dest>
+    *: "Pojdi na partijo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_RIGHT_NEXT
+  desc: shows for a moment when a game opens: what the Right key does. One line.
+  user: core
+  <source>
+    *: "Right: next move"
+  </source>
+  <dest>
+    *: "Right: naslednja poteza"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READING
+  desc: in place of the number of moves while the game is read. Short.
+  user: core
+  <source>
+    *: "Reading"
+  </source>
+  <dest>
+    *: "Branje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_THE_END
+  desc: under the board after the last move, no result known. One line.
+  user: core
+  <source>
+    *: "The end"
+  </source>
+  <dest>
+    *: "Konec"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_DETAILS
+  desc: menu entry and title: what the file says about the game. Short.
+  user: core
+  <source>
+    *: "Details"
+  </source>
+  <dest>
+    *: "Podrobnosti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_LABELLED
+  desc: a line of the details: {1} is what it is, {2} the value
+  user: core
+  <source>
+    *: "{1}: {2}"
+  </source>
+  <dest>
+    *: "~{1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_WITH_NOTE
+  desc: in the details: {1} a player's name or a time, {2} the player's rating or rank, or more on the time
+  user: core
+  <source>
+    *: "{1} ({2})"
+  </source>
+  <dest>
+    *: "~{1} ({2})"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_TAG_RESULT
+  desc: in the details, before who won
+  user: core
+  <source>
+    *: "Result"
+  </source>
+  <dest>
+    *: "Rezultat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_TAG_EVENT
+  desc: in the details, before the tournament or match
+  user: core
+  <source>
+    *: "Event"
+  </source>
+  <dest>
+    *: "Dogodek"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_TAG_ROUND
+  desc: in the details, before the round of the tournament
+  user: core
+  <source>
+    *: "Round"
+  </source>
+  <dest>
+    *: "Krog"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_TAG_PLACE
+  desc: in the details, before where it was played
+  user: core
+  <source>
+    *: "Place"
+  </source>
+  <dest>
+    *: "Kraj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_READ_COMMENT
+  desc: menu entry: the whole comment on this move. One line.
+  user: core
+  <source>
+    *: "Read the comment"
+  </source>
+  <dest>
+    *: "Preberi komentar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NEXT_GAME
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Next game"
+  </source>
+  <dest>
+    *: "Naslednja partija"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_ALL_GAMES
+  desc: menu entry: back to the list. One line.
+  user: core
+  <source>
+    *: "All games"
+  </source>
+  <dest>
+    *: "Vse partije"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_VARIATIONS
+  desc: menu entry and title: the other ways the game could go on from here. One line.
+  user: core
+  <source>
+    *: "Variations"
+  </source>
+  <dest>
+    *: "Variante"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_MY_GAMES
+  desc: button and menu entry: the file of the games that were played on this player. One line.
+  user: core
+  <source>
+    *: "My games"
+  </source>
+  <dest>
+    *: "Moje igre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_SELECT
+  desc: beside the Select key: takes the marked button. Short.
+  user: core
+  <source>
+    *: "Select"
+  </source>
+  <dest>
+    *: "Izberi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NAME__CHESS
+  desc: the app: title of its menu and of the screen without a file. A reader of chess games. One line.
+  user: chess_games
+  <source>
+    *: "Chess Games"
+  </source>
+  <dest>
+    *: "Šahovske partije"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NAME__GO
+  desc: the app: title of its menu and of the screen without a file. A reader of games of go, the board game (igo, weiqi, baduk). One line.
+  user: go_games
+  <source>
+    *: "Go Games"
+  </source>
+  <dest>
+    *: "Partije go"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_HELP__CHESS
+  desc: help; | starts a new paragraph. The second text is for touchscreens. 'Files' is Rockbox's menu; .pgn is the kind of file.
+  user: chess_games
+  <source>
+    *: "Chess Games shows the games of .pgn files, which chess programs and websites save. Copy one to the player and open it in Files.|In a game, Right is the next move and Left goes back; hold them to run. Up goes to the start and Down to the end. At the start, Left leaves the game.|Select opens the menu: long comments, the game's details, turning the board.|Variations are left out."
+    touchscreen: "Chess Games shows the games of .pgn files, which chess programs and websites save. Copy one to the player and open it in Files.|In a game, tap the right half of the board for the next move and the left half to go back, or swipe. Hold to run through the moves. The buttons below do the same; the outer two go to the start and the end.|Tap the text below the board to read a long comment. The menu turns the board and has the game's details.|Variations are left out."
+  </source>
+  <dest>
+    *: "Šahovske partije prikažejo igre iz datotek .pgn, ki jih shranjujejo šahovski programi in spletne strani. Eno kopirajte na predvajalnik in jo odprite v Datotekah.|V partiji je Right naslednja poteza, Left gre nazaj; držite za tek. Up gre na začetek, Down na konec. Na začetku Left zapusti partijo.|Select odpre meni: dolge komentarje, podrobnosti partije, obrat šahovnice.|Variante so izpuščene."
+    touchscreen: "Šahovske partije prikažejo igre iz datotek .pgn, ki jih shranjujejo šahovski programi in spletne strani. Eno kopirajte na predvajalnik in jo odprite v Datotekah.|V partiji tapnite desno polovico šahovnice za naslednjo potezo in levo za nazaj ali pa povlecite. Držite za tek skozi poteze. Gumbi spodaj delajo isto; zunanja gresta na začetek in konec.|Za dolg komentar tapnite besedilo pod šahovnico. Meni obrne šahovnico in ima podrobnosti partije.|Variante so izpuščene."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_HELP__GO
+  desc: help; | starts a new paragraph. The second text is for touchscreens. 'Files' is Rockbox's menu; .sgf is the kind of file.
+  user: go_games
+  <source>
+    *: "Go Games shows the games of .sgf files, which go programs and websites save. Copy one to the player and open it in Files.|In a game, Right is the next move and Left goes back; hold them to run. Up goes to the start and Down to the end. At the start, Left leaves the game.|Select opens the menu: other variations where there are some, long comments, the game's details, and a closer look at the board, for letters and marks."
+    touchscreen: "Go Games shows the games of .sgf files, which go programs and websites save. Copy one to the player and open it in Files.|In a game, tap the right half of the board for the next move and the left half to go back, or swipe. Hold to run through the moves. The buttons below do the same; the outer two go to the start and the end.|Where a game has variations, a button in the middle shows which one you follow, such as 1/3. Tap it to take another.|Tap the text below the board to read a long comment. The menu zooms in on the board and has the game's details."
+  </source>
+  <dest>
+    *: "Partije go prikažejo igre iz datotek .sgf, ki jih shranjujejo programi za go in spletne strani. Eno kopirajte na predvajalnik in jo odprite v Datotekah.|V partiji je Right naslednja poteza, Left gre nazaj; držite za tek. Up gre na začetek, Down na konec. Na začetku Left zapusti partijo.|Select odpre meni: druge variante, kjer so, dolge komentarje, podrobnosti partije in bližji pogled na ploščo za črke in oznake."
+    touchscreen: "Partije go prikažejo igre iz datotek .sgf, ki jih shranjujejo programi za go in spletne strani. Eno kopirajte na predvajalnik in jo odprite v Datotekah.|V partiji tapnite desno polovico plošče za naslednjo potezo in levo za nazaj ali pa povlecite. Držite za tek skozi poteze. Gumbi spodaj delajo isto; zunanja gresta na začetek in konec.|Kjer ima partija variante, gumb na sredini kaže, kateri sledite, npr. 1/3. Tapnite ga za drugo.|Za dolg komentar tapnite besedilo pod ploščo. Meni poveča ploščo in ima podrobnosti partije."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_ABOUT__CHESS
+  desc: the About text: credits and licence; | starts a new paragraph. Chessbox is another app.
+  user: chess_games
+  <source>
+    *: "Chess Games, for Rockbox. It replaces the viewer that was in the old Chessbox.|GNU General Public License, version 2 or later, without any warranty."
+  </source>
+  <dest>
+    *: "Šahovske partije za Rockbox. Nadomeščajo pregledovalnik iz starega Chessboxa.|GNU General Public License, različica 2 ali novejša, brez vsakršnega jamstva."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_ABOUT__GO
+  desc: the About text: credits and licence; | starts a new paragraph
+  user: go_games
+  <source>
+    *: "Go Games, for Rockbox.|GNU General Public License, version 2 or later, without any warranty."
+  </source>
+  <dest>
+    *: "Partije go za Rockbox.|GNU General Public License, različica 2 ali novejša, brez vsakršnega jamstva."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NO_FILE_TITLE__CHESS
+  desc: headline of the screen without a file. One line.
+  user: chess_games
+  <source>
+    *: "Chess games to read"
+  </source>
+  <dest>
+    *: "Šahovske partije za branje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RECORDS_NO_FILE_TITLE__GO
+  desc: headline of the screen without a file. One line.
+  user: go_games
+  <source>
+    *: "Go games to read"
+  </source>
+  <dest>
+    *: "Partije go za branje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_PAWN
+  desc: a chess piece in a move in words, as in 'Pawn to e4'; small letter, it is capitalised at a sentence's start
+  user: chess_games
+  <source>
+    *: "pawn"
+  </source>
+  <dest>
+    *: "kmet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_KNIGHT
+  desc: a chess piece in a move in words
+  user: chess_games
+  <source>
+    *: "knight"
+  </source>
+  <dest>
+    *: "skakač"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_BISHOP
+  desc: a chess piece in a move in words
+  user: chess_games
+  <source>
+    *: "bishop"
+  </source>
+  <dest>
+    *: "lovec"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_ROOK
+  desc: a chess piece in a move in words
+  user: chess_games
+  <source>
+    *: "rook"
+  </source>
+  <dest>
+    *: "trdnjava"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_QUEEN
+  desc: a chess piece in a move in words
+  user: chess_games
+  <source>
+    *: "queen"
+  </source>
+  <dest>
+    *: "dama"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_PIECE_KING
+  desc: a chess piece in a move in words
+  user: chess_games
+  <source>
+    *: "king"
+  </source>
+  <dest>
+    *: "kralj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_TO
+  desc: a move in words, under the board: {1} is the piece, {2} the square such as d7
+  user: chess_games
+  <source>
+    *: "{1} to {2}"
+  </source>
+  <dest>
+    *: "{1} na {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_TAKES
+  desc: a move in words: {1} the piece, {2} the piece it takes, {3} the square
+  user: chess_games
+  <source>
+    *: "{1} takes {2} on {3}"
+  </source>
+  <dest>
+    *: "{1} na {3} vzame: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_IN_PASSING
+  desc: a move in words, en passant: {1} and {2} are both the pawn, {3} the square
+  user: chess_games
+  <source>
+    *: "{1} takes {2} in passing on {3}"
+  </source>
+  <dest>
+    *: "{1} mimogrede na {3} vzame: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_CASTLES_KING
+  desc: a move in words: castling short
+  user: chess_games
+  <source>
+    *: "Castles on the king's side"
+  </source>
+  <dest>
+    *: "Mala rokada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_CASTLES_QUEEN
+  desc: a move in words: castling long
+  user: chess_games
+  <source>
+    *: "Castles on the queen's side"
+  </source>
+  <dest>
+    *: "Velika rokada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_PROMOTES
+  desc: a move in words: {1} is the move, {2} the piece the pawn becomes
+  user: chess_games
+  <source>
+    *: "{1}, becomes a {2}"
+  </source>
+  <dest>
+    *: "{1}, promocija: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_CHECK
+  desc: a move in words that gives check: {1} is the move
+  user: chess_games
+  <source>
+    *: "{1}, check"
+  </source>
+  <dest>
+    *: "{1}, šah"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_SAID_MATE
+  desc: a move in words that gives checkmate: {1} is the move
+  user: chess_games
+  <source>
+    *: "{1}, checkmate"
+  </source>
+  <dest>
+    *: "{1}, šah mat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_RESULT_WHITE
+  desc: under the board after the last move, and in the details. One line.
+  user: chess_games
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "Zmaga belega"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_RESULT_BLACK
+  desc: under the board after the last move, and in the details. One line.
+  user: chess_games
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "Zmaga črnega"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_RESULT_DRAW
+  desc: under the board after the last move, and in the details. One line.
+  user: chess_games
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "Neodločeno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_END_BY_MATE
+  desc: after the last move, which is checkmate, with no result in the file
+  user: chess_games
+  <source>
+    *: "The end by checkmate"
+  </source>
+  <dest>
+    *: "Konec z matom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_WHITE_BY_MATE
+  desc: under the board after the last move
+  user: chess_games
+  <source>
+    *: "White won by checkmate"
+  </source>
+  <dest>
+    *: "Beli zmaga z matom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_BLACK_BY_MATE
+  desc: under the board after the last move
+  user: chess_games
+  <source>
+    *: "Black won by checkmate"
+  </source>
+  <dest>
+    *: "Črni zmaga z matom"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_BAD_MOVE
+  desc: under the board: %s is a word of the file, in quotes, that is no legal move
+  user: chess_games
+  <source>
+    *: "%s can't be played. The moves stop here"
+  </source>
+  <dest>
+    *: "Poteze %s ni mogoče odigrati. Tu se ustavi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_FIRST_MOVES
+  desc: under the board: a game too long, %d is 600
+  user: chess_games
+  <source>
+    *: "Only the first %d moves are read"
+  </source>
+  <dest>
+    *: "Prebranih le prvih %d potez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_BAD_POSITION
+  desc: under the board: the file's starting position is impossible
+  user: chess_games
+  <source>
+    *: "The position it starts from makes no sense"
+  </source>
+  <dest>
+    *: "Začetni položaj nima smisla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_COUNT_MOVES_ONE
+  desc: under the board before the first move: how many moves the game has. One line.
+  user: chess_games
+  <source>
+    *: "%d move"
+  </source>
+  <dest>
+    *: "%d poteza"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_COUNT_MOVES_TWO
+  desc: under the board before the first move: how many moves the game has. One line.
+  user: chess_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d potezi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_COUNT_MOVES_FEW
+  desc: under the board before the first move: how many moves the game has. One line.
+  user: chess_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d poteze"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_COUNT_MOVES_OTHER
+  desc: under the board before the first move: how many moves the game has. One line.
+  user: chess_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d potez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_TAG_WHITE
+  desc: in the details, before the name of who played White
+  user: chess_games
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "Beli"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_TAG_BLACK
+  desc: in the details, before the name of who played Black
+  user: chess_games
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "Črni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_TAG_OPENING
+  desc: in the details, before the name of the chess opening
+  user: chess_games
+  <source>
+    *: "Opening"
+  </source>
+  <dest>
+    *: "Otvoritev"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_TURN_BOARD
+  desc: menu entry: see the board from the other side. One line.
+  user: chess_games
+  <source>
+    *: "Turn the board"
+  </source>
+  <dest>
+    *: "Obrni šahovnico"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CHESS_OLD_GAMES
+  desc: button and menu entry: the file of the games played in the older app Chessbox. One line.
+  user: chess_games
+  <source>
+    *: "Old Chessbox games"
+  </source>
+  <dest>
+    *: "Igre iz starega Chessboxa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_COUNT_MOVES_ONE
+  desc: under the board before the first move: how many moves (stones played) the game has. One line.
+  user: go_games
+  <source>
+    *: "%d move"
+  </source>
+  <dest>
+    *: "%d poteza"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_COUNT_MOVES_TWO
+  desc: under the board before the first move: how many moves (stones played) the game has. One line.
+  user: go_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d potezi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_COUNT_MOVES_FEW
+  desc: under the board before the first move: how many moves (stones played) the game has. One line.
+  user: go_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d poteze"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_COUNT_MOVES_OTHER
+  desc: under the board before the first move: how many moves (stones played) the game has. One line.
+  user: go_games
+  <source>
+    *: "%d moves"
+  </source>
+  <dest>
+    *: "%d potez"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_AFTER_MOVES_ONE
+  desc: under the board, where the file shows a position without a move: how many moves were played before. One line.
+  user: go_games
+  <source>
+    *: "After %d move"
+  </source>
+  <dest>
+    *: "Po %d potezi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_AFTER_MOVES_TWO
+  desc: under the board, where the file shows a position without a move: how many moves were played before. One line.
+  user: go_games
+  <source>
+    *: "After %d moves"
+  </source>
+  <dest>
+    *: "Po %d potezah"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_AFTER_MOVES_FEW
+  desc: under the board, where the file shows a position without a move: how many moves were played before. One line.
+  user: go_games
+  <source>
+    *: "After %d moves"
+  </source>
+  <dest>
+    *: "Po %d potezah"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_AFTER_MOVES_OTHER
+  desc: under the board, where the file shows a position without a move: how many moves were played before. One line.
+  user: go_games
+  <source>
+    *: "After %d moves"
+  </source>
+  <dest>
+    *: "Po %d potezah"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAG_BLACK
+  desc: who plays Black: before the name in the details, and in place of a name the file does not give. Short.
+  user: go_games
+  <source>
+    *: "Black"
+  </source>
+  <dest>
+    *: "Črni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAG_WHITE
+  desc: who plays White: before the name in the details, and in place of a name the file does not give. Short.
+  user: go_games
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "Beli"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_PLAYS
+  desc: a move under the board: {1} is the point where the stone goes, such as Q16. Short.
+  user: go_games
+  <source>
+    *: "Black {1}"
+  </source>
+  <dest>
+    *: "Črni {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_PLAYS
+  desc: a move under the board: {1} is the point where the stone goes, such as Q16. Short.
+  user: go_games
+  <source>
+    *: "White {1}"
+  </source>
+  <dest>
+    *: "Beli {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_PASSES
+  desc: a move under the board: Black plays no stone. One line.
+  user: go_games
+  <source>
+    *: "Black passes"
+  </source>
+  <dest>
+    *: "Črni preskoči"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_PASSES
+  desc: a move under the board: White plays no stone. One line.
+  user: go_games
+  <source>
+    *: "White passes"
+  </source>
+  <dest>
+    *: "Beli preskoči"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_OFF_BOARD
+  desc: a move under the board: the file has a point for it that is not on the board. One line.
+  user: go_games
+  <source>
+    *: "Black off the board"
+  </source>
+  <dest>
+    *: "Črni izven plošče"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_OFF_BOARD
+  desc: a move under the board: the file has a point for it that is not on the board. One line.
+  user: go_games
+  <source>
+    *: "White off the board"
+  </source>
+  <dest>
+    *: "Beli izven plošče"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_NOT_GO
+  desc: in the list of games: the file has a game of another kind there. One line.
+  user: go_games
+  <source>
+    *: "Not a game of go"
+  </source>
+  <dest>
+    *: "Ni partija go"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_OTHER_GAME
+  desc: under an empty board: the file has a game of another kind there
+  user: go_games
+  <source>
+    *: "This is not a game of go"
+  </source>
+  <dest>
+    *: "To ni partija go"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BIG_BOARD
+  desc: under an empty board
+  user: go_games
+  <source>
+    *: "The board is larger than 19 x 19"
+  </source>
+  <dest>
+    *: "Plošča je večja od 19 x 19"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TOO_LONG
+  desc: under the board, where the app stops: the game is longer than it can read
+  user: go_games
+  <source>
+    *: "It goes on, but only so much is read"
+  </source>
+  <dest>
+    *: "Gre naprej, a prebrano je le do tu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_END_OF_VARIATION
+  desc: under the board after the last move of a variation. One line.
+  user: go_games
+  <source>
+    *: "The end of this variation"
+  </source>
+  <dest>
+    *: "Konec te variante"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_NOTE_ON_A_STONE
+  desc: about a move that breaks the rules: there is a stone already. One line.
+  user: go_games
+  <source>
+    *: "On top of a stone"
+  </source>
+  <dest>
+    *: "Na drugem kamnu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_NOTE_KO
+  desc: about a move that breaks the rules: it repeats the position (ko). One line.
+  user: go_games
+  <source>
+    *: "Against the rule of ko"
+  </source>
+  <dest>
+    *: "Proti pravilu ko"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_NOTE_NO_LIBERTIES
+  desc: about a move that breaks the rules: the stone has no free point beside it, it takes itself. One line.
+  user: go_games
+  <source>
+    *: "It has no liberties"
+  </source>
+  <dest>
+    *: "Nima svobod"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAKES_ONE
+  desc: about a move under the board: how many of the other's stones it takes. One line.
+  user: go_games
+  <source>
+    *: "Takes %d stone"
+  </source>
+  <dest>
+    *: "Vzame %d kamen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAKES_TWO
+  desc: about a move under the board: how many of the other's stones it takes. One line.
+  user: go_games
+  <source>
+    *: "Takes %d stones"
+  </source>
+  <dest>
+    *: "Vzame %d kamna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAKES_FEW
+  desc: about a move under the board: how many of the other's stones it takes. One line.
+  user: go_games
+  <source>
+    *: "Takes %d stones"
+  </source>
+  <dest>
+    *: "Vzame %d kamne"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAKES_OTHER
+  desc: about a move under the board: how many of the other's stones it takes. One line.
+  user: go_games
+  <source>
+    *: "Takes %d stones"
+  </source>
+  <dest>
+    *: "Vzame %d kamnov"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_HANDICAP_OF
+  desc: under the board before the first move: {1} is the number of stones Black has in advance. One line.
+  user: go_games
+  <source>
+    *: "Handicap {1}"
+  </source>
+  <dest>
+    *: "Hendikep {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_HANDICAP
+  desc: in the details, before the number of stones Black has in advance
+  user: go_games
+  <source>
+    *: "Handicap"
+  </source>
+  <dest>
+    *: "Hendikep"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAKEN
+  desc: under the board: how many stones each player has taken. One line.
+  user: go_games
+  <source>
+    *: "Taken: Black %d, White %d"
+  </source>
+  <dest>
+    *: "Ujeti: črni %d, beli %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WAYS_ONE
+  desc: under the board: the game goes on in so many ways from here. One line.
+  user: go_games
+  <source>
+    *: "%d variation"
+  </source>
+  <dest>
+    *: "%d varianta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WAYS_TWO
+  desc: under the board: the game goes on in so many ways from here. One line.
+  user: go_games
+  <source>
+    *: "%d variations"
+  </source>
+  <dest>
+    *: "%d varianti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WAYS_FEW
+  desc: under the board: the game goes on in so many ways from here. One line.
+  user: go_games
+  <source>
+    *: "%d variations"
+  </source>
+  <dest>
+    *: "%d variante"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WAYS_OTHER
+  desc: under the board: the game goes on in so many ways from here. One line.
+  user: go_games
+  <source>
+    *: "%d variations"
+  </source>
+  <dest>
+    *: "%d variant"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_LOST_VARIATIONS
+  desc: under the board before the first move
+  user: go_games
+  <source>
+    *: "Not all variations fit in memory"
+  </source>
+  <dest>
+    *: "Vse variante ne gredo v pomnilnik"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_DRAW
+  desc: the result of the game: nobody won. One line.
+  user: go_games
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "Neodločeno"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_NO_RESULT
+  desc: the result of the game: it was called off and does not count. One line.
+  user: go_games
+  <source>
+    *: "No result"
+  </source>
+  <dest>
+    *: "Brez rezultata"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_WON
+  desc: the result of the game: Black won. One line.
+  user: go_games
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "Zmaga črnega"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_WON
+  desc: the result of the game: White won. One line.
+  user: go_games
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "Zmaga belega"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_BY_POINTS
+  desc: the result of the game: Black won by {1} points, such as 3.5 (or by what the file says). One line.
+  user: go_games
+  <source>
+    *: "Black won by {1}"
+  </source>
+  <dest>
+    *: "Zmaga črnega za {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_BY_POINTS
+  desc: the result of the game: White won by {1} points, such as 3.5 (or by what the file says). One line.
+  user: go_games
+  <source>
+    *: "White won by {1}"
+  </source>
+  <dest>
+    *: "Zmaga belega za {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_BY_RESIGNATION
+  desc: the result of the game: Black won, for the other gave up. One line.
+  user: go_games
+  <source>
+    *: "Black won by resignation"
+  </source>
+  <dest>
+    *: "Črni zmaga s predajo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_BY_RESIGNATION
+  desc: the result of the game: White won, for the other gave up. One line.
+  user: go_games
+  <source>
+    *: "White won by resignation"
+  </source>
+  <dest>
+    *: "Beli zmaga s predajo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_ON_TIME
+  desc: the result of the game: Black won, for the other's time ran out. One line.
+  user: go_games
+  <source>
+    *: "Black won on time"
+  </source>
+  <dest>
+    *: "Črni zmaga na čas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_ON_TIME
+  desc: the result of the game: White won, for the other's time ran out. One line.
+  user: go_games
+  <source>
+    *: "White won on time"
+  </source>
+  <dest>
+    *: "Beli zmaga na čas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_BY_FORFEIT
+  desc: the result of the game: Black won, for the other did not play or broke a rule. One line.
+  user: go_games
+  <source>
+    *: "Black won by forfeit"
+  </source>
+  <dest>
+    *: "Črni zmaga po kazni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_BY_FORFEIT
+  desc: the result of the game: White won, for the other did not play or broke a rule. One line.
+  user: go_games
+  <source>
+    *: "White won by forfeit"
+  </source>
+  <dest>
+    *: "Beli zmaga po kazni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_MINUTES_ONE
+  desc: in the details, after GO_TIME: how long each player had
+  user: go_games
+  <source>
+    *: "%d minute"
+  </source>
+  <dest>
+    *: "%d minuta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_MINUTES_TWO
+  desc: in the details, after GO_TIME: how long each player had
+  user: go_games
+  <source>
+    *: "%d minutes"
+  </source>
+  <dest>
+    *: "%d minuti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_MINUTES_FEW
+  desc: in the details, after GO_TIME: how long each player had
+  user: go_games
+  <source>
+    *: "%d minutes"
+  </source>
+  <dest>
+    *: "%d minute"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_MINUTES_OTHER
+  desc: in the details, after GO_TIME: how long each player had
+  user: go_games
+  <source>
+    *: "%d minutes"
+  </source>
+  <dest>
+    *: "%d minut"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_BLACK_TEAM
+  desc: in the details, before the name of the black player's team
+  user: go_games
+  <source>
+    *: "Black's team"
+  </source>
+  <dest>
+    *: "Ekipa črnega"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHITE_TEAM
+  desc: in the details, before the name of the white player's team
+  user: go_games
+  <source>
+    *: "White's team"
+  </source>
+  <dest>
+    *: "Ekipa belega"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TAG_NAME
+  desc: in the details, before the game's own name
+  user: go_games
+  <source>
+    *: "Name"
+  </source>
+  <dest>
+    *: "Ime"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_KOMI
+  desc: in the details, before the points White gets for playing second (komi)
+  user: go_games
+  <source>
+    *: "Komi"
+  </source>
+  <dest>
+    *: "~Komi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_RULES
+  desc: in the details, before the set of rules, such as Japanese
+  user: go_games
+  <source>
+    *: "Rules"
+  </source>
+  <dest>
+    *: "Pravila"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_TIME
+  desc: in the details, before how long each player had
+  user: go_games
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "Čas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_VARIATION
+  desc: in the list of variations, for one that the file says nothing about: its number. One line.
+  user: go_games
+  <source>
+    *: "Variation %d"
+  </source>
+  <dest>
+    *: "Varianta %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_ZOOM_IN
+  desc: menu entry: show a part of the board, larger. One line.
+  user: go_games
+  <source>
+    *: "Zoom in"
+  </source>
+  <dest>
+    *: "Povečaj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GO_WHOLE_BOARD
+  desc: menu entry: from the larger part back to all of the board. One line.
+  user: go_games
+  <source>
+    *: "Show the whole board"
+  </source>
+  <dest>
+    *: "Pokaži celo ploščo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

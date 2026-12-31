@@ -553,6 +553,7 @@ static int slant_solve(int w, int h, const signed char *clues,
      * Repeatedly try to deduce something until we can't.
      */
     do {
+	let_time_pass();
 	done_something = false;
 
 	/*

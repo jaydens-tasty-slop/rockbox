@@ -1,0 +1,345 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Norwegian (Nynorsk). Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: UI_SAY_SCREEN
+  desc: app menu, only with speech on: speaks all that is on the screen
+  user: core
+  <source>
+    *: "Say the screen"
+  </source>
+  <dest>
+    *: "Les opp skjermen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_APPEARANCE
+  desc: app menu, and the title of the choice of light or dark
+  user: core
+  <source>
+    *: "Appearance"
+  </source>
+  <dest>
+    *: "Utsjånad"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_FOLLOW_THEME
+  desc: appearance: light or dark as the Rockbox theme is
+  user: core
+  <source>
+    *: "Follow the theme"
+  </source>
+  <dest>
+    *: "Følg temaet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_LIGHT
+  desc: appearance: light colours
+  user: core
+  <source>
+    *: "Light"
+  </source>
+  <dest>
+    *: "Lyst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_DARK
+  desc: appearance: dark colours
+  user: core
+  <source>
+    *: "Dark"
+  </source>
+  <dest>
+    *: "Mørkt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_HELP
+  desc: app menu: how the app is used
+  user: core
+  <source>
+    *: "Help"
+  </source>
+  <dest>
+    *: "Hjelp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_ABOUT
+  desc: app menu: who made the app, its licence
+  user: core
+  <source>
+    *: "About"
+  </source>
+  <dest>
+    *: "Om"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_HOLD_LEFT
+  desc: shown when an app opens in which the Left key alone does something else
+  user: core
+  <source>
+    *: "Hold Left to leave"
+  </source>
+  <dest>
+    *: "Hald Venstre for å gå ut"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_DAY
+  desc: a day: {1} short weekday, {2} day of the month, {3} short month; "Wed 16 Dec"
+  user: core
+  <source>
+    *: "{1} {2} {3}"
+  </source>
+  <dest>
+    *: "{1} {2}. {3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_DAY_YEAR
+  desc: the same with the year, {4}; "Wed 16 Dec 2026"
+  user: core
+  <source>
+    *: "{1} {2} {3} {4}"
+  </source>
+  <dest>
+    *: "{1} {2}. {3} {4}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_WEEKDAY_DAY
+  desc: {1} short weekday, {2} day of the month; "Wed 16". Very short.
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "{1} {2}."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_WEEKDAY_DATE
+  desc: {1} short weekday, {2} a date in digits; "Wed 16/12/2026"
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_DECIMAL_SIGN
+  desc: in a number such as 1.5: a point or a comma
+  user: core
+  <source>
+    *: "."
+  </source>
+  <dest>
+    *: ","
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_THOUSANDS_SIGN
+  desc: in a number such as 1,234: a comma, a point or a space; or the word none where the language writes no sign there
+  user: core
+  <source>
+    *: ","
+  </source>
+  <dest>
+    *: " "
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_NEXT
+  desc: bottom row: what the Right key does, on to the next thing. Short.
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "Neste"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_CHANGE
+  desc: bottom row: what the Select key does. Short.
+  user: core
+  <source>
+    *: "Change"
+  </source>
+  <dest>
+    *: "Endra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_OPEN
+  desc: bottom row: what the Select key does. Short.
+  user: core
+  <source>
+    *: "Open"
+  </source>
+  <dest>
+    *: "Opna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_DONE
+  desc: button and bottom row: what is on the screen is right. Short.
+  user: core
+  <source>
+    *: "Done"
+  </source>
+  <dest>
+    *: "Ferdig"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_AM
+  desc: after a time of the 12 hour clock, before noon. Short.
+  user: core
+  <source>
+    *: "AM"
+  </source>
+  <dest>
+    *: "~AM"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_PM
+  desc: after a time of the 12 hour clock, after noon. Short.
+  user: core
+  <source>
+    *: "PM"
+  </source>
+  <dest>
+    *: "~PM"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_TIME_HALF
+  desc: 12 hour clock: {1} is the time, 10:47, {2} is AM or PM
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_BYTES_ONE
+  desc: unit after a number: 1 byte, 999 bytes. KB, MB and GB are the same in all languages.
+  user: core
+  <source>
+    *: "byte"
+  </source>
+  <dest>
+    *: "~byte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_BYTES_OTHER
+  desc: unit after a number: 1 byte, 999 bytes. KB, MB and GB are the same in all languages.
+  user: core
+  <source>
+    *: "bytes"
+  </source>
+  <dest>
+    *: "byte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: UI_STOP
+  desc: button and bottom row, while something is worked out or read: leave off. Short.
+  user: core
+  <source>
+    *: "Stop"
+  </source>
+  <dest>
+    *: "Stopp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -14,8 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "A submarine shmup: guns fire automatically; launch torpedoes "
     "against big enemies. Enemies also lurk outside the visible area.", "",
-    "Directions: move. Select (A) or Sel+Down (B): launch torpedo.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Directions: move. "
+    AB_HELP("Select (A) or Sel+Down (B): launch torpedo.", "A or B: launch torpedo."), "",
+    AB_HELP_MENU,
     NULL
 };
 

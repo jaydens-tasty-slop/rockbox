@@ -4,16 +4,17 @@
 int32_t mybl_app(void *p);
 
 static const char *const help[] = {
-    "Guide the kid through 39 levels with balloons. Collect the coins,",
+    "Guide the kid through 39 levels with balloons. Collect the coins," FLIPPER_WRAP
     "reach the door and avoid the traps.",
     "",
     "LEFT / RIGHT walk and steer.",
-    "UP looks up and enters the door; hold UP for a moment to suck in",
+    "UP looks up and enters the door; hold UP for a moment to suck in" FLIPPER_WRAP
     "coins and enemies.",
     "DOWN looks down.",
-    "SELECT jumps; hold it in the air to float on a balloon.",
-    "Hold SELECT+UP for half a second to open this menu (so UP does not",
-    "suck in while SELECT is held).",
+    FLIPPER_HELP("SELECT jumps; ", "A jumps; ")
+    "hold it in the air to float on a balloon.",
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open this menu (so UP does not", "") FLIPPER_WRAP
+    FLIPPER_HELP("suck in while SELECT is held).", ""),
     NULL,
 };
 
@@ -22,7 +23,7 @@ static const char *const credits[] = {
     "Copyright 2016 TEAM a.r.g. (original Arduboy game).",
     "Flipper Zero port: apfxtech, 2025.",
     "github.com/apfxtech/FlipperMysticBalloon",
-    "License: MIT. Full text: rocks/games/mystic/LICENSE.txt on the card.",
+    "License: MIT.",
     NULL,
 };
 

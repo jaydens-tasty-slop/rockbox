@@ -38,6 +38,7 @@
 /* Images */
 #include "pluginbitmaps/matrix_bold.h"
 #include "pluginbitmaps/matrix_normal.h"
+#include "lib/swipe_leave.h"
 #define MAXCHARS 27 - 1
 #define COL_W 14
 #define COL_H 15

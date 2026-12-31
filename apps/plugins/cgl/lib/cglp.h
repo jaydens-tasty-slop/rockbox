@@ -93,6 +93,7 @@ typedef struct {
   int viewSizeY;
   int soundSeed;
   bool isDarkColor;
+  bool usesDirections;  // Rockbox: false for a game with one button only
 } Options;
 
 typedef struct {

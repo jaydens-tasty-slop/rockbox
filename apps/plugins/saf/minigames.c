@@ -5,8 +5,8 @@
 
 #define SAFRB_HINT "A/B=game keys"
 #define SAFRB_HELP "Minigames: snake,", "minesweeper, 2048,", "blocks and runner.", "", \
-  "Arrows move/steer.", "SELECT: A (confirm).", \
-  "SEL+LEFT/RIGHT: B,", "SEL+DOWN: C.", "", "Hold SEL+UP: menu."
+  "Arrows move/steer.", SAFRB_A " (confirm).", \
+  SAFRB_B ",", SAFRB_C ".", "", SAFRB_MENU_KEY
 #define SAFRB_ABOUT "Minigames", "by drummyfish", "(Miloslav Ciz),", "CC0 1.0.", \
   "codeberg.org/", "drummyfish/SAF"
 

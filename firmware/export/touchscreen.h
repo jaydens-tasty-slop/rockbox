@@ -61,6 +61,8 @@ extern const struct touchscreen_parameter default_calibration_parameters;
 int touchscreen_calibrate(struct touchscreen_calibration *cal);
 int touchscreen_to_pixels(int x, int y, int *data);
 void touchscreen_set_mode(enum touchscreen_mode mode);
+/* touchscreen_set_mode() for a list a plugin puts up */
+void touchscreen_set_list_mode(enum touchscreen_mode mode);
 enum touchscreen_mode touchscreen_get_mode(void);
 void touchscreen_disable_mapping(void);
 void touchscreen_reset_mapping(void);
@@ -72,6 +74,20 @@ bool touchscreen_is_enabled(void);
 #endif
 
 void touchscreen_last_state(int *x, int *y, int *state);
+
+#ifdef TOUCHSCREEN_POINTS
+/* The fingers on the glass now, TOUCHSCREEN_POINTS at most (as many as the
+ * part tracks; button_read_device() still reports the first alone): up to
+ * MAX into PTS, and their number. In screen pixels, mapped as
+ * touchscreen_to_pixels() maps POINT mode's one, each with the part's id
+ * for its finger (the same while that finger stays down). Safe from the
+ * button tick: the target driver's last report, no bus access. */
+struct touch_point { short x, y; unsigned char id; };
+int touchscreen_read_points(struct touch_point *pts, int max);
+/* The target driver's: the same, raw (as it passes the first to
+ * touchscreen_to_pixels()) */
+int touchscreen_read_points_device(struct touch_point *pts, int max);
+#endif
 
 #ifdef TOUCHSCREEN_FINGER_OFFSET
 /* Where a finger aimed, from the Y its contact reported: the contact's

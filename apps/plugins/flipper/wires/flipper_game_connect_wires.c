@@ -624,6 +624,7 @@ int32_t flipper_game_connect_wires(void* p) {
     AppState* appState = malloc(sizeof(AppState));
     appState->gameState.fieldSize = createCoord(0, 0);
     appState->status = ST_MAIN_MENU;
+    appState->currentMenuSelection = 0;     /* Rockbox: was uninitialised */
 
     // Allocate our appState->mutex
     appState->mutex = furi_mutex_alloc(FuriMutexTypeNormal);

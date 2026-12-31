@@ -188,7 +188,11 @@ static int ULT_Load(int curious)
 		   1/567290 == Ln(2)/OCTAVE/32768 */
 		if(!s.finetune) q->speed = s.speed;
 		else q->speed= s.speed*((double)s.finetune/567290.0 + 1.0);
+#ifdef HAVE_MODERN_PLUGINS
+		q->length    = (ULONG)s.sizeend-(ULONG)s.sizestart;
+#else
 		q->length    = s.sizeend-s.sizestart;
+#endif
 		q->volume    = s.volume>>2;
 		q->loopstart = s.loopstart;
 		q->loopend   = s.loopend;
@@ -196,8 +200,10 @@ static int ULT_Load(int curious)
 		if(s.flags&ULTS_LOOP) q->flags|=SF_LOOP;
 		else q->loopstart = q->loopend = 0;
 		if(s.flags&ULTS_16BITS) {
+#ifndef HAVE_MODERN_PLUGINS /* nothing reads them */
 			s.sizeend+=(s.sizeend-s.sizestart);
 			s.sizestart<<=1;
+#endif
 			q->flags|=SF_16BITS;
 			q->loopstart>>=1;
 			q->loopend>>=1;

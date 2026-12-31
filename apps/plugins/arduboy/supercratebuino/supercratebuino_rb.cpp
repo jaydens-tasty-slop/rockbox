@@ -14,8 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Platform shooter inspired by Super Crate Box: collect crates for "
     "new weapons and survive the enemy waves.", "",
-    "Left/Right: run. Up: jump (hold for higher). Select: shoot.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Left/Right: run. Up: jump (hold for higher). "
+    AB_HELP("Select: shoot.", "A: shoot."), "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -1,0 +1,869 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: LYRICS_NAME
+  desc: the app: header of its screens and title of its menu
+  user: core
+  <source>
+    *: "Lyrics"
+  </source>
+  <dest>
+    *: "가사"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAY
+  desc: button: play the song that was played last; and a key hint: go on after a pause. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "재생"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_BACK_TO_SONG
+  desc: button and key hint: leave the app, the song goes on. Up to 100 px on the smallest player. One line.
+  user: core
+  <source>
+    *: "Back to the song"
+  </source>
+  <dest>
+    *: "노래로 돌아가기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_MUSIC_STOPS
+  desc: under 'Lyrics to read', the first time, on players that can't play while an app is open; several lines
+  user: core
+  <source>
+    *: "Music stops while an app is open. It goes on where it was."
+  </source>
+  <dest>
+    *: "앱이 열려 있는 동안 음악이 멈추며, 닫으면 이어서 재생됩니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TO_READ
+  desc: title over LYRICS_MUSIC_STOPS: here one reads the words without the music. One line.
+  user: core
+  <source>
+    *: "Lyrics to read"
+  </source>
+  <dest>
+    *: "가사 읽기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_FOUND
+  desc: under a song's title and artist; several lines
+  user: core
+  <source>
+    *: "No lyrics. Put a .lrc file with the song's name beside it"
+  </source>
+  <dest>
+    *: "가사가 없습니다. 노래와 같은 이름의 .lrc 파일을 옆에 두세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_FOUND_FOLDER
+  desc: the same; %s is the path of the lyrics folder, such as /Lyrics
+  user: core
+  <source>
+    *: "No lyrics. Put a .lrc file with the song's name beside it or in %s"
+  </source>
+  <dest>
+    *: "가사가 없습니다. 노래와 같은 이름의 .lrc 파일을 옆이나 %s에 두세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LOOKING
+  desc: while the song's lyrics are looked for; may take two lines
+  user: core
+  <source>
+    *: "Looking for lyrics"
+  </source>
+  <dest>
+    *: "가사 찾는 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_SONG
+  desc: title of a message: no song was played yet; may take two lines
+  user: core
+  <source>
+    *: "No song yet"
+  </source>
+  <dest>
+    *: "아직 노래 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_SONG_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Play one, and its lyrics show here"
+  </source>
+  <dest>
+    *: "노래를 재생하면 가사가 여기에 나옵니다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_MEMORY
+  desc: the app can't start; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "메모리 부족"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_SMALL
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Small"
+  </source>
+  <dest>
+    *: "작게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_MEDIUM
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "중간"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_LARGE
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Large"
+  </source>
+  <dest>
+    *: "크게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_CENTRE
+  desc: lines in the middle of the screen, beside Rockbox's own 'Left' and 'Right'; after 'Alignment:'
+  user: core
+  <source>
+    *: "Centre"
+  </source>
+  <dest>
+    *: "가운데"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_WORDS
+  desc: in a list and after 'Fill:': only lines whose words have times are filled with colour as they are sung
+  user: core
+  <source>
+    *: "Timed words"
+  </source>
+  <dest>
+    *: "시간 있는 단어"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_LINES
+  desc: in a list and after 'Fill:': every line is filled with colour as it is sung
+  user: core
+  <source>
+    *: "Every line"
+  </source>
+  <dest>
+    *: "모든 줄"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_WITH_COLOUR
+  desc: title of the list with Rockbox's 'Off', 'Timed words' and 'Every line'. One line.
+  user: core
+  <source>
+    *: "Fill with colour"
+  </source>
+  <dest>
+    *: "색 채우기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL
+  desc: the same as a menu entry; a value follows, 'Fill: Every line'
+  user: core
+  <source>
+    *: "Fill"
+  </source>
+  <dest>
+    *: "채우기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAYERS_ENCODING
+  desc: in a list and after 'Encoding:': the one that is set for the player
+  user: core
+  <source>
+    *: "The player's"
+  </source>
+  <dest>
+    *: "플레이어 설정"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ENCODING
+  desc: a setting: the code page of text files; title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Encoding"
+  </source>
+  <dest>
+    *: "인코딩"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TEXT_SIZE
+  desc: a setting: title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Text size"
+  </source>
+  <dest>
+    *: "글자 크기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ALIGNMENT
+  desc: a setting: lines at the left, in the middle or at the right; title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Alignment"
+  </source>
+  <dest>
+    *: "정렬"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SCREEN_STAYS_ON
+  desc: a setting: title of a yes/no question, and a menu entry with yes or no behind it. One line.
+  user: core
+  <source>
+    *: "Screen stays on"
+  </source>
+  <dest>
+    *: "화면 계속 켜기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FOLDER
+  desc: a setting: the folder with lyrics; a menu entry with a path behind it
+  user: core
+  <source>
+    *: "Folder"
+  </source>
+  <dest>
+    *: "폴더"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_IN_TAGS
+  desc: a setting: read the lyrics that are in a song's tag; title of a yes/no question, and a menu entry with yes or no behind it. One line.
+  user: core
+  <source>
+    *: "Lyrics in tags"
+  </source>
+  <dest>
+    *: "태그의 가사"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HELP
+  desc: help; | starts a new paragraph; {1} is where LYRICS_FOLLOW_HELP or LYRICS_ONLY_READ_HELP goes. The words with a full stop before them are file endings.
+  user: core
+  <source>
+    *: "{1}|Files are .lrc, .lrc8, .snc or .txt with the name of the song's file or its title. They can be beside the song, in a folder above it, or in the lyrics folder. Lyrics in an MP3's tag work too."
+  </source>
+  <dest>
+    *: "{1}|파일은 곡 파일 이름이나 제목을 가진 .lrc, .lrc8, .snc, .txt입니다. 곡 옆, 상위 폴더, 가사 폴더에 둘 수 있습니다. MP3 태그의 가사도 됩니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FOLLOW_HELP
+  desc: the first paragraphs of the help, on players that play music beside an app; | starts a new paragraph. 'Timing' and 'Tap along' are entries of the menu.
+  user: core
+  <source>
+    *: "Up and Down: look around; Select plays from there, Left goes back to the song. Select: pause. Right: the controls, where Up and Down change the volume. Select held: this menu.|Timing moves the lyrics of this song, or one line. Tap along gives each line its time while you listen. Both write a .lrc file."
+    touchscreen: "Tap for the controls. Drag to look around, then tap a line to play from there. The arrow goes back to the song.|Timing moves the lyrics of this song, or one line. Tap along gives each line its time while you listen. Both write a .lrc file."
+  </source>
+  <dest>
+    *: "위/아래: 둘러보기. 선택은 거기부터 재생, 왼쪽은 노래로 돌아가기. 선택: 일시 정지. 오른쪽: 조작 버튼, 거기서 위/아래는 볼륨. 선택 길게: 이 메뉴.|타이밍은 이 곡의 가사 전체나 한 줄을 옮깁니다. 따라 누르기는 들으면서 각 줄에 시간을 매깁니다. 둘 다 .lrc 파일을 씁니다."
+    touchscreen: "탭하면 조작 버튼. 끌어서 둘러보고 줄을 탭하면 거기부터 재생합니다. 화살표는 노래로 돌아갑니다.|타이밍은 이 곡의 가사 전체나 한 줄을 옮깁니다. 따라 누르기는 들으면서 각 줄에 시간을 매깁니다. 둘 다 .lrc 파일을 씁니다."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ONLY_READ_HELP
+  desc: the first paragraph of the help, on players that can't play while an app is open
+  user: core
+  <source>
+    *: "This player can't play music while an app is open, so Lyrics is for reading. The song goes on where it was when you go back to it."
+  </source>
+  <dest>
+    *: "이 플레이어는 앱이 열린 동안 음악을 재생할 수 없어 가사는 읽기용입니다. 돌아가면 노래가 이어서 재생됩니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_VOLUME
+  desc: over the song's bar while the volume is changed; %d is 0 to 100. One line.
+  user: core
+  <source>
+    *: "Volume %d%%"
+  </source>
+  <dest>
+    *: "볼륨 %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HINT_CONTROLS
+  desc: over the song's bar, the first time the controls are shown. One line; with a touchscreen it can be half as long again.
+  user: core
+  <source>
+    *: "Up, Down: volume"
+    touchscreen: "Drag the words to look around"
+  </source>
+  <dest>
+    *: "위/아래: 볼륨"
+    touchscreen: "가사를 끌어 둘러보기"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HINT_DRAG
+  desc: touchscreen only: LYRICS_HINT_CONTROLS with a large font. Short.
+  user: core
+  <source>
+    *: "Drag to look around"
+  </source>
+  <dest>
+    *: "끌어서 둘러보기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_CUT_OFF
+  desc: a short notice at the bottom: the lyrics are longer than the memory; may take two lines
+  user: core
+  <source>
+    *: "Too long: the end is missing"
+  </source>
+  <dest>
+    *: "너무 길어 끝이 잘림"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAY_FROM
+  desc: key hint: Select plays from the marked line; %s is a time, 1:23. One line.
+  user: core
+  <source>
+    *: "Play from %s"
+  </source>
+  <dest>
+    *: "%s부터 재생"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TIMING
+  desc: menu entry and header: show the lyrics earlier or later. One line.
+  user: core
+  <source>
+    *: "Timing"
+  </source>
+  <dest>
+    *: "타이밍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SPEED
+  desc: menu entry and header: how fast lyrics without times scroll. One line.
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "속도"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TAP_ALONG
+  desc: menu entry and header: tap as each line starts, and it gets that time. One line.
+  user: core
+  <source>
+    *: "Tap along"
+  </source>
+  <dest>
+    *: "따라 누르기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SAVE_TIMES
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Save these times?"
+  </source>
+  <dest>
+    *: "이 시간을 저장할까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PAUSED
+  desc: under the lyrics in 'Tap along': the song is paused. One line.
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "일시 정지됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TAP_AS_IT_STARTS
+  desc: under the lyrics in 'Tap along': tap when the marked line begins. One line.
+  user: core
+  <source>
+    *: "Tap as it starts"
+  </source>
+  <dest>
+    *: "시작할 때 탭하세요"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOW
+  desc: button and key hint in 'Tap along': the line begins now. Very short.
+  user: core
+  <source>
+    *: "Now"
+  </source>
+  <dest>
+    *: "지금"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FROM_BEGINNING
+  desc: in the list 'Tap along': start with the first line. One line.
+  user: core
+  <source>
+    *: "From the beginning"
+  </source>
+  <dest>
+    *: "처음부터"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FROM_HERE
+  desc: in the list 'Tap along': start where the song is now. One line.
+  user: core
+  <source>
+    *: "From here"
+  </source>
+  <dest>
+    *: "여기부터"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TOO_LONG_TO_TIME
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Too long to give it times"
+  </source>
+  <dest>
+    *: "너무 길어 시간을 매길 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_WHOLE_SONG
+  desc: in 'Timing', button and key hint: all lines are moved. Short.
+  user: core
+  <source>
+    *: "Whole song"
+  </source>
+  <dest>
+    *: "곡 전체"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_THIS_LINE
+  desc: in 'Timing', button and key hint: only one line is moved. Short.
+  user: core
+  <source>
+    *: "This line"
+  </source>
+  <dest>
+    *: "이 줄"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_UNCHANGED
+  desc: under the lyrics in 'Timing': the song's lyrics were not moved. One line.
+  user: core
+  <source>
+    *: "Song: unchanged"
+  </source>
+  <dest>
+    *: "곡: 변경 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_LATER
+  desc: the same: the song's lyrics come %s seconds later, such as 1.5. One line.
+  user: core
+  <source>
+    *: "Song: %s s later"
+  </source>
+  <dest>
+    *: "곡: %s초 늦게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_SOONER
+  desc: the same: the song's lyrics come %s seconds sooner. One line.
+  user: core
+  <source>
+    *: "Song: %s s sooner"
+  </source>
+  <dest>
+    *: "곡: %s초 일찍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_UNCHANGED
+  desc: the same for one line. One line.
+  user: core
+  <source>
+    *: "Line: unchanged"
+  </source>
+  <dest>
+    *: "줄: 변경 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_LATER
+  desc: the same: the line comes %s seconds later. One line.
+  user: core
+  <source>
+    *: "Line: %s s later"
+  </source>
+  <dest>
+    *: "줄: %s초 늦게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_SOONER
+  desc: the same: the line comes %s seconds sooner. One line.
+  user: core
+  <source>
+    *: "Line: %s s sooner"
+  </source>
+  <dest>
+    *: "줄: %s초 일찍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_MOVED_BY
+  desc: with a large font, all that is said of how far the words were moved. %s is a number with its sign; s for seconds. Very short.
+  user: core
+  <source>
+    *: "%s s"
+  </source>
+  <dest>
+    *: "%s초"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SPEED_IS
+  desc: under the lyrics in 'Speed'; %d is 25 to 400. One line.
+  user: core
+  <source>
+    *: "Speed %d%%"
+  </source>
+  <dest>
+    *: "속도 %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SOONER
+  desc: button in 'Timing': the words come sooner. Short.
+  user: core
+  <source>
+    *: "Sooner"
+  </source>
+  <dest>
+    *: "앞당김"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LATER
+  desc: button in 'Timing': the words come later. Short.
+  user: core
+  <source>
+    *: "Later"
+  </source>
+  <dest>
+    *: "늦춤"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SLOWER
+  desc: button in 'Speed'. Short.
+  user: core
+  <source>
+    *: "Slower"
+  </source>
+  <dest>
+    *: "느리게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FASTER
+  desc: button in 'Speed'. Short.
+  user: core
+  <source>
+    *: "Faster"
+  </source>
+  <dest>
+    *: "빠르게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_REPLACE
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Replace the .lrc file that is there?"
+  </source>
+  <dest>
+    *: "있는 .lrc 파일을 바꿀까요?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SAVED
+  desc: a short notice at the bottom. One line.
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "저장됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_SAVED
+  desc: a short notice at the bottom. One line.
+  user: core
+  <source>
+    *: "Couldn't save"
+  </source>
+  <dest>
+    *: "저장 실패"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

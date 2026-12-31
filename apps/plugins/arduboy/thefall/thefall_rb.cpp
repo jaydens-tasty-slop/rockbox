@@ -13,9 +13,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Guide a balloon down through the clouds, dodge spikes and collect coins.", "",
     "Left / Right: steer.", "",
-    "Select: burn fuel to rise (hold).", "",
+    AB_HELP("Select: burn fuel to rise (hold).", "A: burn fuel to rise (hold)."), "",
     "Greyscale is dithered to the 1-bit screen.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

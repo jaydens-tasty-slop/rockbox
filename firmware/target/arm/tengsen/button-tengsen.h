@@ -30,6 +30,9 @@ int tengsen_read_keys(void);
 /* Dev: the touch part's reports by number of points since the boot;
  * SECONDS > 0 traces them first (button-ts28.c) */
 void tengsen_touch_dev(int seconds);
+#ifdef TOUCHSCREEN_POINTS
+void tengsen_points_dev(int seconds);
+#endif
 #endif
 
 #endif /* BUTTON_TENGSEN_H */

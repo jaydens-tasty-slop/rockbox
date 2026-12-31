@@ -1,13 +1,46 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #ifndef SL6801_H
 #define SL6801_H
+/* No vendor document exists: every address, bit and name here was worked out
+ * from how the chips behave. An entry holds as far as its fact id (F-, Y4-F-)
+ * or its measurement says; "GUESS" and "role unknown" mean what they say.
+ * The SL6806's blocks are the SL6801's (Y4-F-0028) but for the ones marked. */
+/* The chip of the family (CONFIG_CPU SL6801): the SL6801 itself, or its
+ * sibling the SL6806 (a target's config sets SL6801_CHIP 6806). Most blocks
+ * sit at the same addresses; the ones that differ are switched below. */
+#ifndef SL6801_CHIP
+#define SL6801_CHIP 6801
+#endif
 #define SL6801_RAM_BASE 0x00800000
-#define SL6801_RAM_SIZE 0x00080000
 /* Preserve the ROM working region until its standalone ABI is understood. */
 #define SL6801_CORE_RAM_BASE 0x00804c00
-#define SL6801_MODULE_BASE 0x00860000
-#define SL6801_FLASH_BASE 0x00c10000
+#if SL6801_CHIP == 6806
+/* 1 MiB of SRAM. From the top down: the retained records, the codec
+ * arena, the plugin arena, the framebuffer (SL6806_MODULE_BASE,
+ * SL6806_PLUGIN_BASE, SL6806_FB_BASE: the config); the core and its heap
+ * below them, across both halves (app.lds). */
+#define SL6801_RAM_SIZE 0x00100000
+#define SL6801_MODULE_BASE SL6806_MODULE_BASE
+#define SL6801_PLUGIN_BASE SL6806_PLUGIN_BASE
+#define SL6801_HIGH_RAM_BASE 0x00880000
+#define SL6801_HIGH_RAM_SIZE 0x00080000
+/* 4 MiB NOR (Y4-F-0142), FIRM at the board's offset (SL6806_FIRM_OFFSET):
+ * its header and the prefix the boot loader copies to SRAM, then XIP code
+ * from 8 KiB on, up to the partitions kept from offset 0x3f9000 (Y4-F-0078). */
+#define SL6801_FLASH_BASE (SL6801_XIP_BASE + 0x2000 + SL6806_FIRM_OFFSET)
+#define SL6801_FLASH_SIZE (0x003f7000 - SL6806_FIRM_OFFSET)
+#else
+#define SL6801_RAM_SIZE 0x00080000
+/* The shared codec/plugin arena (CODEC_SIZE) ends where the records kept
+ * across a watchdog reset start, at the top of SRAM. */
+#define SL6801_MODULE_BASE (SL6801_RAM_BASE + SL6801_RAM_SIZE - \
+                            YP3_DIAG_RETAINED_BYTES - CODEC_SIZE)
+#define SL6801_PLUGIN_BASE SL6801_MODULE_BASE /* one shared arena */
+#define SL6801_FLASH_BASE (SL6801_XIP_BASE + 0x10000)
 #define SL6801_FLASH_SIZE 0x001ec000
+#endif
+/* Where flash offset 0 shows in the XIP window */
+#define SL6801_XIP_BASE 0x00c00000
 /* M4 alignment requirement; no architectural L1 cache assumed. */
 #if (CONFIG_PLATFORM & PLATFORM_NATIVE)
 #define CACHEALIGN_BITS 2
@@ -42,11 +75,33 @@
 /* XIP read mode: the command word the controller uses for XIP fetches, the
  * low byte being the flash opcode (values in xip-setup.inc). */
 #define SPI_NOR_XIP_READ        0x20
+/* XIP read words: the low byte is the flash opcode. The rest matches the
+ * controller's raw command word for that opcode with bit 22 cleared and the
+ * common bits 0x00a08000 added; the ROM initialiser also sets bit 25.
+ * The meaning of the individual bits is not known. */
+/* Cold value, left by the boot ROM and bootloader: single-wire READ 0x03. */
+#define XIP_READ_SINGLE         0x02a09503
+/* Quad I/O fast read 0xEB. Needs the flash's QE bit, which this part has
+ * set (SR2 == 2); we rely on it being set. */
+#define XIP_READ_QUAD           0x02a6bdeb
+/* NOR pads: bank 0 pads 0-5 (flash IO0-3, CLK, CS) get mux function 2, set
+ * before switching to quad reads. They share the mux
+ * word GPIO_MUX(0, 0..7) (yp3/gpio-yp3.h, 4 bits per pad) with pads 6-7,
+ * whose fields are kept. */
+#define NOR_PAD_MUX             GPIO_BASE
+#define NOR_PAD_MUX_KEEP        0xff000000  /* pads 6-7 */
+#define NOR_PAD_MUX_FUNC2       0x00222222  /* pads 0-5: function 2 */
 /* The "XIP mapping register"; field meaning unknown. The
  * bootloader leaves 0 or 0x30; Rockbox must set 0x40 before its first XIP fetch. */
 #define SPI_NOR_XIP_MAP         0x24
 #define SPI_NOR_XIP_MAP_BOOTLOADER 0x30
+#if SL6801_CHIP == 6806
+/* stock's: bits 7:4 = n give 128 KiB << n (Y4-F-0087): 0x50 maps all
+ * 4 MiB, 0x30 the first MiB (both measured) */
+#define SPI_NOR_XIP_MAP_ON      0x50
+#else
 #define SPI_NOR_XIP_MAP_ON      0x40
+#endif
 
 /* ---- System control words (0x40000000) ---- */
 /* System word 0x40000000 (bit 6 is set in normal running). The
@@ -54,7 +109,7 @@
 #define SYS_REG_00              0x40000000
 /* Memory timing words: slow values below 1020 mV
  * core voltage; both are reset by the watchdog and the RESET pin.
- * Fields in power-yp3.c. */
+ * Fields in power-yp3.c (F-0042, Y4-F-0012). */
 #define MEM_TIMING_A            0x40000004u
 #define MEM_TIMING_B            0x40000008u
 /* Core select: bit 0 reads 1 on the secondary core (CPU1), 0 on CPU0. The
@@ -64,14 +119,16 @@
 #define SYS_CPU_SELECT          0x4000000c
 #define SYS_CPU_SELECT_SECONDARY 1
 /* System word 0x40000020, bit 2 (audio-related); the audio
- * driver sets it around the codec reset clear (audiohw-yp3.c). */
+ * driver sets it around the codec reset clear (audiohw-yp3.c; Y4-F-0130). */
 #define SYS_REG_20              0x40000020u
 
 /* ---- Free-running 1 MHz counter (timer block 0x40082000) ----
  * Clocked from the 24 MHz clock divided by 24 (clock register 0x40080100 =
  * 0x1701); runs from boot and is never reprogrammed by us.
- * One tick = 1 us; the low word wraps after ~71.6 minutes. For a coherent
- * 64-bit value read HI, LO, HI and retry if the two HI reads differ. */
+ * Y4-F-0028. One tick = 1 us: all timing uses it or SysTick's 1 MHz
+ * reference (kernel-sl6801.c). The low word wraps after ~71.6 minutes.
+ * For a coherent 64-bit value read HI, LO, HI and retry if the two HI
+ * reads differ. */
 #define SL6801_COUNTER_LO       0x40082104  /* bits 31:0, microseconds */
 #define SL6801_COUNTER_HI       0x40082108  /* bits 63:32 */
 
@@ -89,7 +146,7 @@
  * Word 1: poll bit 11 clear before programming (taken as busy);
  * field [30:14] takes 0x186c2 (44.1 kHz family) or 0x3126 (48 kHz family),
  * bit 31 and 0x400 are set; field meanings beyond that unknown.
- * Word 0 is clock id 0 (bits 31:30 enable, bit 28 ready). */
+ * Word 0 is clock id 0 (bits 31:30 enable, bit 28 ready). (Y4-F-0130) */
 #define CLK_AUDIO_PLL0          0x40080010
 #define CLK_AUDIO_PLL1          0x40080014
 #define AUDIO_PLL0_ENABLE       0xc0000000u     /* word 0 bits 31:30 */
@@ -133,10 +190,15 @@
 #define CLK_GATE_ID_DMA         0x21
 #define CLK_GATE_ID_BT          0x22    /* Bluetooth baseband and RF */
 #define CLK_GATE_ID_USB         0x23
+#if SL6801_CHIP == 6806
+#define CLK_GATE_ID_SD          0x2b    /* Y4-F-0059 */
+#else
 #define CLK_GATE_ID_SD          0x24
+#endif
 #define CLK_GATE_ID_CODEC       0x25
 #define CLK_GATE_ID_PWM         0x44    /* backlight PWM */
 #define CLK_GATE_ID_I2C0        0x50    /* I2C controller 0 (FM tuner) */
+#define CLK_GATE_ID_I2C1        0x51    /* SL6806: I2C controller 1 (Y4-F-0199) */
 #define CLK_GATE_ID_ADC         0x54
 /* The audio trim bank: enable it with selector 0x1b before reading trim
  * words. */
@@ -151,7 +213,8 @@
  * setup: /64). */
 #define CLK_SEL_11              0x40080080
 /* 0x12 (selector 18): bit 0 set during USB bring-up, as
- * the boot ROM's USB mode has it; what it clocks is unknown. */
+ * the boot ROM's USB mode has it; what it clocks is unknown. On the SL6806
+ * the SD card's clock, id 0x41, laid out as CLK_SEL_11 (Y4-F-0059). */
 #define CLK_SEL_12              0x40080084
 /* 0x13: bit 0 is set by the codec open. What it clocks is unknown. */
 #define CLK_SEL_13              0x40080088
@@ -178,9 +241,10 @@
 #define CLK_SEL_1C_SOURCE(n)    ((n) << 4)
 /* 0x1d: bit 0 enable, set by the radio calibration; what it clocks is not established. */
 #define CLK_SEL_1D              0x400800e8
-/* 0x27: PWM clock (backlight PWM channel 3). Bit 4 source (cleared), bit 0
- * enable. */
+/* 0x27: PWM clock (backlight). Bit 4 source: clear = source 10, 24 MHz;
+ * bit 0 enable. */
 #define CLK_SEL_27              0x400800f4
+#define CLK_SEL_27_SOURCE       (1u << 4)
 /* 0x3f: LCD controller clock. Bit 4 selects source 8 (96 MHz), divider
  * field [11:8] = n - 1 (5: 96 / 6 = 16 MHz), bit 0 enable. */
 #define CLK_SEL_3F              0x4008010c
@@ -191,14 +255,16 @@
 /* ---- GPIO / pad controller (0x40081000) ----
  * Four banks of 32 pads; bank n's registers start at GPIO_BASE + 0x40 * n
  * (the per-bank layout and the board pin map are in yp3/gpio-yp3.h). Bank
- * 0 pads 0-5 are the NOR flash pads (boot code, xip-setup.inc). */
+ * 0 pads 0-5 are the NOR flash pads (boot code, xip-setup.inc).
+ * Y4-F-0039. */
 #define GPIO_BASE               0x40081000
 /* Pin-enable mask, outside the bank layout; the LCD bring-up ORs in 0xffd0. */
 #define GPIO_PIN_ENABLE         0x40081404u
 
 /* ---- Watchdog (0x40083000) ----
  * Offsets from WDT_BASE. Register roles are known only as far as the
- * recovery configuration (recovery-hw-yp3.S) establishes them. */
+ * recovery configuration (recovery-hw-yp3.S) establishes them (Y4-F-0041:
+ * the SL6806 goes through the ROM's routines). */
 #define WDT_BASE                0x40083000
 #define WDT_CTRL                0x00    /* bit 0 set by the configuration */
 #define WDT_ACK                 0x04    /* write 1 ("ack"); role unknown */
@@ -216,32 +282,62 @@
 
 /* ---- PWM block (0x40084000) ----
  * Channel n's registers start at PWM_BASE + 0x20 + 0x20 * n; the backlight
- * uses channel 3 (backlight-yp3.c, which holds the register layout). */
+ * uses channel 3 (YP3, D30) or 0 (YP4, M7: Y4-F-0027). */
 #define PWM_BASE                0x40084000
 #define PWM_CH_BASE(ch)         (PWM_BASE + 0x20 + 0x20 * (ch))
+/* Control word: PWM_CTRL_BIT6 is written alone, then the channel profile
+ * is ORed in (bit 4, bit 5, bits 3:0). Bit 28 must be clear before the
+ * compare word is written, hence "busy". */
+#define PWM_CONTROL(ch)         (PWM_CH_BASE(ch) + 0x00u)
+#define PWM_CTRL_ENABLE         (1u << 4)   /* clear: the channel is off */
+#define PWM_CTRL_BIT5           (1u << 5)   /* role unknown */
+#define PWM_CTRL_BIT6           (1u << 6)   /* written alone first */
+#define PWM_CTRL_LOW4(n)        ((n) & 0xfu)    /* role unknown */
+#define PWM_CTRL_BUSY           (1u << 28)
+/* Compare word: period in bits 31:16, duty count in bits 15:0 */
+#define PWM_COMPARE(ch)         (PWM_CH_BASE(ch) + 0x04u)
 
-/* ---- PMU bridge (0x40085000, "P" below) ----
+/* ---- PMU bridge (0x40085000, "P" below; SL6806: 0x400f7000) ----
  * The 8-bit PMU registers are reached through an indexed bridge; only one
  * client may use it at a time (pmu-yp3.h). The rest of the block holds
- * power-sequencer ports used directly (power-yp3.c). */
+ * power-sequencer ports used directly (power-yp3.c). The SL6806 has the
+ * block elsewhere, with the bridge at the same offsets. */
+#if SL6801_CHIP == 6806
+#define PMU_BASE                0x400f7000      /* Y4-F-0004 */
+#else
 #define PMU_BASE                0x40085000
+#endif
 /* Calendar RTC words (field layout in rtc-yp3.c). */
-#define PMU_RTC_DATE            0x40085004
-#define PMU_RTC_TIME            0x40085008
+#define PMU_RTC_DATE            (PMU_BASE + 0x04)
+#define PMU_RTC_TIME            (PMU_BASE + 0x08)
+#if SL6801_CHIP == 6806
+/* The SL6806's calendar control: bits 2:0 read non-zero while a date or
+ * time write settles; and its enables, bit 0 set at start (Y4-F-0196) */
+#define PMU_RTC_CTRL            (PMU_BASE + 0x00)
+#define PMU_RTC_CTRL_BUSY       0x7u
+#define PMU_RTC_ENABLE          (PMU_BASE + 0x0c)
+#define PMU_RTC_ENABLE_CALENDAR (1u << 0)
+/* The slow clock's measurement against the crystal: write _COUNT to start
+ * it, _START reads 1 until it is done; the rate, Hz, is then in
+ * PMU_PORT_SLOW_CLOCK (Y4-F-0056) */
+#define PMU_SLOW_MEASURE        (PMU_BASE + 0x80)
+#define PMU_SLOW_MEASURE_START  (1u << 31)
+#define PMU_SLOW_MEASURE_COUNT  0xbff00001u
+#endif
 /* Command word: PMU_BRIDGE_CMD_WRITE or _READ | index << 8. Write it, read
  * it back to confirm, then OR in PMU_BRIDGE_START; START reads back set
  * while the transfer runs. The meaning of the other
  * bits in 0x40000060 is unknown. */
-#define PMU_BRIDGE_CMD          0x40085104
+#define PMU_BRIDGE_CMD          (PMU_BASE + 0x104)
 #define PMU_BRIDGE_CMD_WRITE    0x40000060
 #define PMU_BRIDGE_CMD_READ     0x40000061  /* bit 0 = read */
 #define PMU_BRIDGE_CMD_INDEX_SHIFT 8
 #define PMU_BRIDGE_START        0x80000000  /* bit 31: start / busy */
-#define PMU_BRIDGE_WDATA        0x40085108  /* byte to write */
-#define PMU_BRIDGE_RDATA        0x4008510c  /* byte read, low 8 bits */
+#define PMU_BRIDGE_WDATA        (PMU_BASE + 0x108)  /* byte to write */
+#define PMU_BRIDGE_RDATA        (PMU_BASE + 0x10c)  /* byte read, low 8 bits */
 /* Status: any of bits 15:12 set = the last transfer failed (checked after
  * every read and write). */
-#define PMU_BRIDGE_STATUS       0x40085110
+#define PMU_BRIDGE_STATUS       (PMU_BASE + 0x110)
 #define PMU_BRIDGE_STATUS_ERROR 0xf000
 /* Power-sequencer ports in the PMU block, written directly (not through the
  * bridge). Named by offset: roles are not
@@ -261,19 +357,64 @@
  * validated recovery config writes ((PMU[0x20] | 0x80) << 8) | 0x20 here
  * before enabling the watchdog (recovery-flags-yp3.c builds that word,
  * recovery-hw-yp3.S writes it). */
-#define PMU_EMERGENCY           0x400850bc
+#define PMU_EMERGENCY           (PMU_BASE + 0xbc)
 /* Power-sequencer port P+0xd8, role unknown. Arming the recovery watchdog
  * writes it back with bit 1 cleared. */
-#define PMU_D8                  0x400850d8
+#define PMU_D8                  (PMU_BASE + 0xd8)
+#define PMU_D8_BIT1             0x2u    /* cleared before the watchdog's
+                                         * start; the SL6806's audio open
+                                         * sets it (Y4-F-0130) */
+
+/* The panel controller (lcd-regs-yp3.h) and the SD host (sd-yp3.c) */
+#if SL6801_CHIP == 6806
+#define LCDC_BASE               0x400d9000u     /* Y4-F-0026 */
+#define SD_BASE                 0x40004000u     /* Y4-F-0058 */
+#else
+#define LCDC_BASE               0x40095000u
+#define SD_BASE                 0x40003000u
+#endif
 
 /* I2C controller 0 (0x40089000): the FM tuner bus; clock gate 0x50. The
- * register layout is in fmradio-i2c-yp3.c. */
+ * registers are in i2c-regs-yp3.h. */
 #define I2C0_BASE               0x40089000
+#define I2C1_BASE               0x4008a000u     /* SL6806 (Y4-F-0202) */
+
+#if SL6801_CHIP == 6806
+/* ---- SL6806 lines and blocks that differ ----
+ * The panel controller (LCDC_BASE, below) is a block of its own; on the YP4
+ * it drives a serial (4-wire) panel (Y4-F-0026). The SD host (SD_BASE) is
+ * the second one (Y4-F-0058). Their interrupt lines are in irq-yp3.h. */
+/* The panel controller's clock gate (bit 15 of the second gate word pair; Y4-F-0026) */
+#define CLK_GATE_ID_LCDC        0x2f
+/* The ROM's routines these drivers call, as Thumb addresses, but the
+ * Bluetooth ones (bt-ctrl-yp3.c, bt-sbc-yp3.c) */
+#define ROM_PIN_CONFIG          0x93du  /* (pin << 11 | cfg) (Y4-F-0039) */
+#define ROM_CLOCK_ON            0x20edu /* (clock id) (Y4-F-0130) */
+#define ROM_CLOCK_OFF           0x24c5u /* the same (Y4-F-0124) */
+#define ROM_CLOCK_SOURCE        0x2e5du /* (clock id, source) (Y4-F-0010) */
+#define ROM_CLOCK_DIVIDER       0x289du /* (clock id, n) (Y4-F-0017) */
+#define ROM_NOR_COMMAND         0x8851u /* (state, index) (Y4-F-0043) */
+#define ROM_LOOP_DELAY          0xbc11u /* (empty loop passes) (Y4-F-0010) */
+#define ROM_US_DELAY            0xbc1fu /* (microseconds) (Y4-F-0124) */
+#define ROM_WDT_START           0xbc91u /* (mode, selector, code) (Y4-F-0041) */
+#define ROM_WDT_STOP            0xbcc5u /* (Y4-F-0006) */
+/* ROM_WDT_START's period is 2^(code >> 4) / 8 s (measured, Y4-F-0049); its
+ * selector = ((A << 8) & A_MASK) | (B & B_MASK), A and B read just before,
+ * with PMU_D8 bit 1 cleared first (stock's, Y4-F-0010; roles unknown). */
+#define WDT_CODE_HALF_S         0x20u
+#define WDT_CODE_16S            0x70u
+#define WDT_SELECTOR_A          PMU_PORT_SLOW_CLOCK
+#define WDT_SELECTOR_B          (PMU_BASE + 0x88)
+#define WDT_SELECTOR_A_MASK     0x1ffff00u
+#define WDT_SELECTOR_B_MASK     0xffu
+#define PIN_DESC(pin, cfg)      (((uint32_t)(pin) << 11) | (cfg))
+#endif
 
 /* ---- General DMA controller (0x40001000) ----
  * Eight channels of 0x40 bytes; channel n raises IRQ 60 + n. Needs
  * clock gate 0x21 (sl6801_clock_gate_enable(CLK_GATE_ID_DMA)). Users:
- * LCD channel 0, PCM playback channel 2, capture channel 3. */
+ * LCD channel 0, PCM playback channel 2, capture channel 3; on the SL6806 the
+ * LCD alone (Y4-F-0148). */
 #define DMA_CH_BASE(ch)         (0x40001000 + 0x40 * (ch))
 #define DMA_CH_CONTROL(ch)      (DMA_CH_BASE(ch) + 0x00)
 #define DMA_CH_SOURCE(ch)       (DMA_CH_BASE(ch) + 0x04)  /* source address */
@@ -325,22 +466,27 @@
 
 /* ---- Codec (0x40009000) ----
  * Only the word both audio drivers touch is here; each driver keeps the
- * registers only it uses (audiohw-yp3.c playback, capture-yp3.c capture). */
+ * registers only it uses (audiohw-yp3.c playback, capture-yp3.c capture;
+ * SL6806: pcm-yp4.c, capture-hw-yp4.h). */
+#define CODEC_BASE              0x40009000
 /* Codec control. CODEC_CTRL_OPEN_BITS (bits 31, 5, 1) are set by every
  * codec open, playback or capture; role unknown. */
-#define CODEC_CTRL              0x40009000
+#define CODEC_CTRL              CODEC_BASE
 #define CODEC_CTRL_OPEN_BITS    0x80000022u
 /* DAC data port: one 32-bit word per 16-bit stereo frame. */
 #define CODEC_DAC_PORT          0x4000910c
+/* SL6806: the rate field, bits 11:8 of +0x100 (output) and +0x200 (input)
+ * (Y4-F-0131) */
+#define CODEC_RATE_44100        8u
 
 /* ---- Bluetooth RF block (0x40010000) ----
  * Digital part at +0x0000, analog part and register file at +0x1000. The
- * register offsets live in bt-rf-yp3.c. */
+ * register offsets live in bt-rf-yp3.c (F-0082, Y4-F-0170). */
 #define RF_BASE                 0x40010000
 
 /* ---- Bluetooth core (0x40020000) ----
  * RivieraWaves-style BT core: control, interrupt control, status, ack. The
- * fields are described in bt-ctrl-yp3.c. */
+ * fields are described in bt-ctrl-yp3.c (F-0069, Y4-F-0171). */
 #define BT_CORE_CTRL            0x40020000      /* RWBTCNTL */
 #define BT_CORE_INTCNTL         0x4002000c
 #define BT_CORE_STATUS          0x40020010
@@ -354,7 +500,7 @@
 
 /* ---- Bluetooth exchange memory (0x40030000) ----
  * 32 KiB of RAM shared by the BT core and the CPU: hop tables, per-link
- * control structures, data buffers. */
+ * control structures, data buffers (F-0069, Y4-F-0166). */
 #define BT_EM_BASE              0x40030000
 #define BT_EM_END               0x40038000
 #define BT_EM_WIN_AREA          0x400313a8      /* BT_CORE_EM_WIN target */
@@ -363,7 +509,7 @@
 /* ---- USB controller (0x40040000) ----
  * A Mentor MUSB 1.900 core (HWVERS reads 0x0784) with MUSB's register
  * layout. IRQ 41 is the controller, IRQ 42
- * its DMA engine (USB_IRQ, USB_DMA_IRQ: irq-yp3.h). */
+ * its DMA engine (USB_IRQ, USB_DMA_IRQ: irq-yp3.h). Y4-F-0028. */
 #define USB_BASE                0x40040000
 /* MUSB POWER, a byte register at offset 0x01. Bit 6 SOFTCONN switches the
  * D+ pull-up: while set, the host sees the device. */
@@ -377,7 +523,7 @@
  * Efuse-like calibration words. Word n is at 0x20 + 4n; the bank must first
  * be enabled (clock gate 0x58, selector CLK_SEL_1B). Words used so far: 0x24 and 0x28 by
  * power-yp3.c (core LDO and PMU 0x11 trims), 0x28 and 0x2c by
- * audiohw-yp3.c (codec calibration). */
+ * audiohw-yp3.c (codec calibration). F-0047, Y4-F-0084. */
 #define TRIM_BASE               0x40099000u
 #define TRIM_WORD_24            (TRIM_BASE + 0x24u)
 #define TRIM_WORD_28            (TRIM_BASE + 0x28u)

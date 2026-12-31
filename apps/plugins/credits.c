@@ -19,6 +19,9 @@
  ****************************************************************************/
 #include "plugin.h"
 #include "lib/helper.h"
+#ifdef HAVE_TOUCH_GESTURES
+#include "lib/touch_edges.h"
+#endif
 
 #ifdef HAVE_REMOTE_LCD
 #define REMOTE_WIDTH LCD_REMOTE_WIDTH
@@ -38,14 +41,66 @@ static const char* const credits[] = {
 #include "credits.raw" /* generated list of names from docs/CREDITS */
 };
 
-#ifdef HAVE_TOUCH_GESTURES
+#if defined(HAVE_TOUCH_GESTURES) || \
+    (defined(SL6801_CHIP) && SL6801_CHIP == 6806)
+#define CREDITS_HOME    /* Home leaves the credits for the main menu */
+#endif
+
+#ifdef CREDITS_HOME
 static bool home;   /* Back held: Home, as from any screen a menu opens */
+#endif
+
+#ifdef HAVE_TOUCH_GESTURES
+/* A tap and the swipe for Back leave, the swipe for Home too; a finger drawn
+ * along anywhere else rolls the names */
+static int finger_action(void)
+{
+    enum { ROW = 16 };          /* pixels for a name */
+    static struct touch_edges edges;
+    static int rolled_y;
+    struct gesture_event g;
+
+    if (!rb->action_gesture_get_event(&g))
+        return ACTION_NONE;
+    switch (g.id)
+    {
+        case GESTURE_TAP:
+            return ACTION_STD_CANCEL;
+        case GESTURE_DRAGSTART:
+            touch_edges_drag_start(&edges, &g);
+            rolled_y = g.oy;
+            break;
+        case GESTURE_DRAG:
+            if (edges.edge != TOUCH_EDGE_NONE || abs(g.y - rolled_y) < ROW)
+                break;
+            if (g.y < rolled_y)
+            {
+                rolled_y -= ROW;
+                return ACTION_STD_NEXT;
+            }
+            rolled_y += ROW;
+            return ACTION_STD_PREV;
+        case GESTURE_RELEASE:
+            if (edges.edge == TOUCH_EDGE_HOME)
+                return ACTION_STD_MENU;
+            if (edges.edge == TOUCH_EDGE_BACK)
+                return ACTION_STD_CANCEL;
+            break;
+        default:
+            break;
+    }
+    return ACTION_NONE;
+}
 #endif
 
 static int credits_action(int timeout)
 {
     int action = rb->get_action(CONTEXT_LIST, timeout);
 #ifdef HAVE_TOUCH_GESTURES
+    if (action == ACTION_TOUCHSCREEN)
+        action = finger_action();
+#endif
+#ifdef CREDITS_HOME
     if (action == ACTION_STD_MENU) {
         home = true;
         action = ACTION_STD_CANCEL;     /* out, as by Back */
@@ -54,7 +109,7 @@ static int credits_action(int timeout)
     return action;
 }
 
-#ifdef HAVE_TOUCH_GESTURES
+#ifdef CREDITS_HOME
 /* The logo's wait, as action_userabort() but in the roll's context: a key
  * held across a change of context is eaten (action.c), Back held for Home
  * with it */
@@ -396,10 +451,13 @@ enum plugin_status plugin_start(const void* parameter)
     rb->lcd_set_background (LCD_BLACK);
 #endif
 
+#ifdef HAVE_TOUCH_GESTURES
+    rb->touchscreen_set_mode(TOUCHSCREEN_POINT);
+#endif
     show_logo();
 
     /* Show the logo for about 5 secs allowing the user to stop */
-#ifdef HAVE_TOUCH_GESTURES
+#ifdef CREDITS_HOME
     if(!logo_abort(5*HZ))
 #else
     if(!rb->action_userabort(5*HZ))
@@ -416,7 +474,7 @@ enum plugin_status plugin_start(const void* parameter)
     /* Turn on backlight timeout (revert to settings) */
     backlight_use_settings();
 
-#ifdef HAVE_TOUCH_GESTURES
+#ifdef CREDITS_HOME
     if (home)
         return PLUGIN_GOTO_ROOT;
 #endif

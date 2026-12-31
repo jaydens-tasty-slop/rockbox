@@ -1,0 +1,135 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Bulgarian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: JACKPOT_MONEY
+  desc: above the slots at the left; the result of the last turn is at the right. Half a line.
+  user: core
+  <source>
+    *: "Money: $%d"
+  </source>
+  <dest>
+    *: "Пари: $%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_GOOD_LUCK
+  desc: at the right while the slots turn. Half a line.
+  user: core
+  <source>
+    *: "Good luck"
+  </source>
+  <dest>
+    *: "Успех"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_YOU_WIN
+  desc: at the right after a turn that pays. Half a line.
+  user: core
+  <source>
+    *: "You win $%d"
+  </source>
+  <dest>
+    *: "Печелите $%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_NO_MONEY
+  desc: at the right: the game is over. Half a line.
+  user: core
+  <source>
+    *: "No money left"
+  </source>
+  <dest>
+    *: "Няма пари"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_NO_WIN
+  desc: at the right after a turn that pays nothing. Half a line.
+  user: core
+  <source>
+    *: "No win"
+  </source>
+  <dest>
+    *: "Без печалба"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_SPIN
+  desc: button: turn the slots. Short.
+  user: core
+  <source>
+    *: "Spin"
+  </source>
+  <dest>
+    *: "Завърти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Нова игра"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_HELP
+  desc: help. At most 1000 characters. "Spin" is the button.
+  user: core
+  <source>
+    *: "Tap the slots or Spin. A turn costs $1, and you start with $20. The table shows which pictures pay, and how much. A dash is the empty picture."
+  </source>
+  <dest>
+    *: "Докоснете барабаните или „Завърти“. Едно завъртане струва $1, а започвате с $20. Таблицата показва кои картинки плащат и колко. Тирето е празната картинка."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: JACKPOT_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Jackpot|By Kévin Ferrare, based on work by Pierre Delore.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Jackpot|От Kévin Ferrare, по работа на Pierre Delore.|Свободен софтуер: GNU GPL версия 2 или по-нова."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

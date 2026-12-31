@@ -1,0 +1,1127 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Japanese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: READER_NAME
+  desc: the app: header of its first screen and title of its menu. Short.
+  user: core
+  <source>
+    *: "Reader"
+  </source>
+  <dest>
+    *: "リーダー"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_BOOKS
+  desc: first screen, large, while no book was opened yet
+  user: core
+  <source>
+    *: "No books yet"
+  </source>
+  <dest>
+    *: "まだ本はありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_BOOKS_HOW
+  desc: below READER_NO_BOOKS. Files is Rockbox's file browser, LANG_DIR_BROWSER.
+  user: core
+  <source>
+    *: "Open an .epub or text file from Files, and it will be here next time."
+  </source>
+  <dest>
+    *: "「ファイル」でepubかテキストファイルを開くと、次回はここに表示されます。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_READ
+  desc: bottom row, what Select does with the focused book: open it to read. Short.
+  user: core
+  <source>
+    *: "Read"
+  </source>
+  <dest>
+    *: "読む"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LIBRARY_HELP
+  desc: help of the first screen, the list of books; | starts a new paragraph. Files is Rockbox's file browser.
+  user: core
+  <source>
+    *: "Open an .epub or text file from Files to read it.|The last books you read are here.|Hold a book to take it off this list. Its file stays on the card."
+  </source>
+  <dest>
+    *: "「ファイル」でepubかテキストファイルを開いて読みます。|最近読んだ本がここに並びます。|本を長押しすると一覧から外します。ファイルはカードに残ります。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TAKE_OFF_ASK
+  desc: question; its file stays
+  user: core
+  <source>
+    *: "Take this book off the list?"
+  </source>
+  <dest>
+    *: "この本を一覧から外しますか?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_SAVED
+  desc: short message: the list of books, or a bookmark
+  user: core
+  <source>
+    *: "It couldn't be saved"
+  </source>
+  <dest>
+    *: "保存できませんでした"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FILE_GONE
+  desc: short message: that of a book in the list
+  user: core
+  <source>
+    *: "The file is gone"
+  </source>
+  <dest>
+    *: "ファイルがありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLACE_NOT_SAVED
+  desc: short message: the place in the book
+  user: core
+  <source>
+    *: "Your place couldn't be saved"
+  </source>
+  <dest>
+    *: "読んだ位置を保存できませんでした"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CONTENTS
+  desc: menu entry and header: the chapters of the book
+  user: core
+  <source>
+    *: "Contents"
+  </source>
+  <dest>
+    *: "目次"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FONT
+  desc: settings row and header. Short.
+  user: core
+  <source>
+    *: "Font"
+  </source>
+  <dest>
+    *: "フォント"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHOOSE
+  desc: bottom row, what Select does. Short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "選択"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GO_TO
+  desc: menu entry and header: to a place in the book, set as a percentage
+  user: core
+  <source>
+    *: "Go to"
+  </source>
+  <dest>
+    *: "移動"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GO
+  desc: button and bottom row: to the place that is set. Short.
+  user: core
+  <source>
+    *: "Go"
+  </source>
+  <dest>
+    *: "移動"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINKS
+  desc: header: the links on the page
+  user: core
+  <source>
+    *: "Links"
+  </source>
+  <dest>
+    *: "リンク"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_BOOKMARKS
+  desc: menu entry and header
+  user: core
+  <source>
+    *: "Bookmarks"
+  </source>
+  <dest>
+    *: "ブックマーク"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_MARK_PAGE
+  desc: first row of the bookmarks: puts one here
+  user: core
+  <source>
+    *: "Mark this page"
+  </source>
+  <dest>
+    *: "このページに付ける"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_UNMARK_PAGE
+  desc: first row of the bookmarks: takes the one here away
+  user: core
+  <source>
+    *: "Unmark this page"
+  </source>
+  <dest>
+    *: "このページから外す"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVE_MARK_FIRST
+  desc: short message: there is no room for another one
+  user: core
+  <source>
+    *: "Remove a bookmark first"
+  </source>
+  <dest>
+    *: "先にブックマークを削除してください"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVE_MARK_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Remove this bookmark?"
+  </source>
+  <dest>
+    *: "このブックマークを削除しますか?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_REMOVED
+  desc: short message: a bookmark
+  user: core
+  <source>
+    *: "Removed"
+  </source>
+  <dest>
+    *: "削除しました"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ADDED
+  desc: short message: a bookmark
+  user: core
+  <source>
+    *: "Added"
+  </source>
+  <dest>
+    *: "追加しました"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_USING_PLAYERS_FONT
+  desc: short message: the book's font couldn't be used
+  user: core
+  <source>
+    *: "Using the player's font"
+  </source>
+  <dest>
+    *: "プレーヤーのフォントを使用"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLAYERS_FONT
+  desc: first in the list of fonts: that of the player's own screens. Short.
+  user: core
+  <source>
+    *: "Player's font"
+  </source>
+  <dest>
+    *: "本体のフォント"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_STOP_OPENING
+  desc: under "Opening", while a long book is read: how to stop that. Left in every language.
+  user: core
+  <source>
+    *: "Left: stop"
+    touchscreen: "Tap to stop"
+  </source>
+  <dest>
+    *: "左: 中止"
+    touchscreen: "タップで中止"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HINT
+  desc: over the first page, until it is turned
+  user: core
+  <source>
+    *: "Left and Right turn pages. Select opens the menu, where you can also leave."
+    touchscreen: "Tap the left or right side to turn pages. Tap the middle for the menu and to leave."
+  </source>
+  <dest>
+    *: "左右でページをめくります。Selectでメニューを開き、終了もできます。"
+    touchscreen: "左右の端をタップしてページをめくります。中央でメニューと終了。"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HINT_SHORT
+  desc: the same with a large font. As short as can be.
+  user: core
+  <source>
+    *: "Left and Right turn pages. Select: menu"
+    touchscreen: "Tap a side to turn pages, the middle for the menu"
+  </source>
+  <dest>
+    *: "左右でページ送り。Select: メニュー"
+    touchscreen: "端をタップでページ送り、中央でメニュー"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_OPENING
+  desc: large, over the book's name, while it is read in
+  user: core
+  <source>
+    *: "Opening"
+  </source>
+  <dest>
+    *: "読み込み中"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HELP
+  desc: help of the page; | starts a new paragraph. {1} is READER_HELP_PICTURES, with its own |, or nothing. Encoding, Text, Layout and As it is are READER_ENCODING, READER_TEXT, READER_LAYOUT and READER_AS_IT_IS. The page's keys and sides are the same in every language.
+  user: core
+  <source>
+    *: "Right and Down go on, Left and Up go back.|Select opens this menu.|Your place is kept in every book.|After a link or a note, Left goes back to where you were.|{1}If a text file shows the wrong letters, choose another Encoding under Text. For tables and logs, set Layout to As it is."
+    touchscreen: "Tap the right side of the page to go on, the left side to go back, or swipe.|Tap the middle for this menu.|Your place is kept in every book.|Tap a note's number or a link to go there, and the left side to return.|{1}If a text file shows the wrong letters, choose another Encoding under Text. For tables and logs, set Layout to As it is."
+  </source>
+  <dest>
+    *: "右と下で次へ、左と上で前へ。|Selectでこのメニューを開きます。|読んだ位置は本ごとに記憶されます。|リンクや注を開いた後は、左で元の位置に戻ります。|{1}テキストファイルの文字が化ける場合は、「文字」で別の「文字コード」を選びます。表やログは「レイアウト」を「そのまま」にします。"
+    touchscreen: "ページの右側のタップで次へ、左側で前へ。スワイプも可。|中央のタップでメニュー。|読んだ位置は本ごとに記憶されます。|注の番号やリンクはタップで移動、左側で戻ります。|{1}文字化けするテキストは「文字」で別の「文字コード」を選びます。表やログは「レイアウト」を「そのまま」に。"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HELP_PICTURES
+  desc: a paragraph of READER_HELP. It ends with |. The description is the text a book has for a picture.
+  user: core
+  <source>
+    *: "A picture's description is a link that shows it.|"
+  </source>
+  <dest>
+    *: "画像の説明文は、画像を表示するリンクです。|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINKS_ON_PAGE
+  desc: menu entry
+  user: core
+  <source>
+    *: "Links on this page"
+  </source>
+  <dest>
+    *: "このページのリンク"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ONE_WORD
+  desc: menu entry: fast reading, the words come one after the other in the same place
+  user: core
+  <source>
+    *: "One word at a time"
+  </source>
+  <dest>
+    *: "1語ずつ表示"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TEXT
+  desc: menu entry and header: font, size, spacing...
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "文字"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DISPLAY_ON_YES
+  desc: menu entry: the light stays on while one reads. It shows the setting, and selecting it changes that.
+  user: core
+  <source>
+    *: "Keep display on: Yes"
+  </source>
+  <dest>
+    *: "画面の常時点灯: はい"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DISPLAY_ON_NO
+  desc: the same, off
+  user: core
+  <source>
+    *: "Keep display on: No"
+  </source>
+  <dest>
+    *: "画面の常時点灯: いいえ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CLOSE_BOOK
+  desc: menu entry: back to the list of books
+  user: core
+  <source>
+    *: "Close the book"
+  </source>
+  <dest>
+    *: "本を閉じる"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_THE_END
+  desc: short message at the last page
+  user: core
+  <source>
+    *: "The end"
+  </source>
+  <dest>
+    *: "終わりです"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FIRST_PAGE
+  desc: short message: there is none before it
+  user: core
+  <source>
+    *: "The first page"
+  </source>
+  <dest>
+    *: "最初のページです"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LEADS_OUT
+  desc: short message: a web address, for example
+  user: core
+  <source>
+    *: "This link leads out of the book"
+  </source>
+  <dest>
+    *: "このリンクは本の外につながります"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_PICTURE
+  desc: short message
+  user: core
+  <source>
+    *: "The picture wasn't opened"
+  </source>
+  <dest>
+    *: "画像を開けませんでした"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TIGHT
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Tight"
+  </source>
+  <dest>
+    *: "狭い"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NORMAL
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Normal"
+  </source>
+  <dest>
+    *: "標準"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WIDE
+  desc: space between the lines. Short.
+  user: core
+  <source>
+    *: "Wide"
+  </source>
+  <dest>
+    *: "広い"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_AUTOMATIC
+  desc: how a text file's lines or letters are understood: found out. Short.
+  user: core
+  <source>
+    *: "Automatic"
+  </source>
+  <dest>
+    *: "自動"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_JOINED
+  desc: layout of a text file: lines that belong together are one paragraph. Short.
+  user: core
+  <source>
+    *: "Joined lines"
+  </source>
+  <dest>
+    *: "行を結合"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_AS_IT_IS
+  desc: layout of a text file: each line as in the file. Short.
+  user: core
+  <source>
+    *: "As it is"
+  </source>
+  <dest>
+    *: "そのまま"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_SIZE
+  desc: settings row and title of the choice: of the letters. Short.
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "サイズ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LINES
+  desc: settings row: the space between the lines. Short.
+  user: core
+  <source>
+    *: "Lines"
+  </source>
+  <dest>
+    *: "行間"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_STRAIGHT_EDGES
+  desc: settings row, On or Off: both edges of the text are straight, justified. Short.
+  user: core
+  <source>
+    *: "Straight edges"
+  </source>
+  <dest>
+    *: "両端揃え"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_LAYOUT
+  desc: settings row and title of the choice: READER_AUTOMATIC, READER_JOINED or READER_AS_IT_IS. Short.
+  user: core
+  <source>
+    *: "Layout"
+  </source>
+  <dest>
+    *: "レイアウト"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ENCODING
+  desc: settings row and title of the choice: of a text file's letters. Short.
+  user: core
+  <source>
+    *: "Encoding"
+  </source>
+  <dest>
+    *: "文字コード"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_FONT_FIRST
+  desc: short message: the player's own font has one size
+  user: core
+  <source>
+    *: "Choose a font first"
+  </source>
+  <dest>
+    *: "先にフォントを選んでください"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_A_MINUTE
+  desc: how fast the words come: %d words a minute. Short.
+  user: core
+  <source>
+    *: "%d a minute"
+  </source>
+  <dest>
+    *: "毎分%d語"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WORDS
+  desc: header: READER_ONE_WORD's screen
+  user: core
+  <source>
+    *: "Words"
+  </source>
+  <dest>
+    *: "単語"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_BACK_UP
+  desc: bottom row: goes back a sentence. Short.
+  user: core
+  <source>
+    *: "Back up"
+  </source>
+  <dest>
+    *: "戻る"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PLAY
+  desc: what Select does while words come one by one: goes on. Beside READER_BACK_UP. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "再生"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PAUSE
+  desc: what Select does while words come one by one: waits. Beside READER_BACK_UP. Very short.
+  user: core
+  <source>
+    *: "Pause"
+  </source>
+  <dest>
+    *: "一時停止"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TOO_MANY_FILES
+  desc: instead of a book
+  user: core
+  <source>
+    *: "Too many files are open. Stop the music and try again."
+  </source>
+  <dest>
+    *: "開いているファイルが多すぎます。音楽を停止して、もう一度お試しください。"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CARD_PROBLEM
+  desc: instead of a book
+  user: core
+  <source>
+    *: "The card couldn't be read or written"
+  </source>
+  <dest>
+    *: "カードの読み書きができませんでした"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_TEXT_IN_BOOK
+  desc: instead of a book
+  user: core
+  <source>
+    *: "There is no text in this book"
+  </source>
+  <dest>
+    *: "この本にはテキストがありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NO_TEXT_IN_FILE
+  desc: instead of a text file
+  user: core
+  <source>
+    *: "There is no text in this file"
+  </source>
+  <dest>
+    *: "このファイルにはテキストがありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_A_BOOK
+  desc: instead of a book. Reader is READER_NAME.
+  user: core
+  <source>
+    *: "This isn't a book Reader can open"
+  </source>
+  <dest>
+    *: "リーダーで開ける本ではありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PROTECTED
+  desc: instead of a book
+  user: core
+  <source>
+    *: "This book is copy-protected"
+  </source>
+  <dest>
+    *: "この本はコピー保護されています"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_NOT_ON_CARD
+  desc: instead of a book
+  user: core
+  <source>
+    *: "This book isn't on the card any more"
+  </source>
+  <dest>
+    *: "この本はもうカードにありません"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_PART
+  desc: in the contents, for a chapter without a name
+  user: core
+  <source>
+    *: "Part %d"
+  </source>
+  <dest>
+    *: "第%d部"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_DOS
+  desc: encoding: of old PCs. Keep it.
+  user: core
+  <source>
+    *: "DOS"
+  </source>
+  <dest>
+    *: "~DOS"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_WESTERN
+  desc: encoding: of Western Europe
+  user: core
+  <source>
+    *: "Western"
+  </source>
+  <dest>
+    *: "西欧"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CENTRAL
+  desc: encoding: of Central Europe
+  user: core
+  <source>
+    *: "Central European"
+  </source>
+  <dest>
+    *: "中欧"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CENTRAL_ISO
+  desc: encoding: of Central Europe, the other one, ISO 8859-2
+  user: core
+  <source>
+    *: "Central Eur. (ISO)"
+  </source>
+  <dest>
+    *: "中欧 (ISO)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CYRILLIC
+  desc: encoding
+  user: core
+  <source>
+    *: "Cyrillic"
+  </source>
+  <dest>
+    *: "キリル文字"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_GREEK
+  desc: encoding
+  user: core
+  <source>
+    *: "Greek"
+  </source>
+  <dest>
+    *: "ギリシャ語"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_TURKISH
+  desc: encoding
+  user: core
+  <source>
+    *: "Turkish"
+  </source>
+  <dest>
+    *: "トルコ語"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_HEBREW
+  desc: encoding
+  user: core
+  <source>
+    *: "Hebrew"
+  </source>
+  <dest>
+    *: "ヘブライ語"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_ARABIC
+  desc: encoding
+  user: core
+  <source>
+    *: "Arabic"
+  </source>
+  <dest>
+    *: "アラビア語"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_THAI
+  desc: encoding
+  user: core
+  <source>
+    *: "Thai"
+  </source>
+  <dest>
+    *: "タイ語"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_JAPANESE
+  desc: encoding
+  user: core
+  <source>
+    *: "Japanese"
+  </source>
+  <dest>
+    *: "日本語"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHINESE_SIMPLIFIED
+  desc: encoding
+  user: core
+  <source>
+    *: "Chinese (simplified)"
+  </source>
+  <dest>
+    *: "中国語(簡体字)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_CHINESE_TRADITIONAL
+  desc: encoding
+  user: core
+  <source>
+    *: "Chinese (traditional)"
+  </source>
+  <dest>
+    *: "中国語(繁体字)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: READER_KOREAN
+  desc: encoding
+  user: core
+  <source>
+    *: "Korean"
+  </source>
+  <dest>
+    *: "韓国語"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

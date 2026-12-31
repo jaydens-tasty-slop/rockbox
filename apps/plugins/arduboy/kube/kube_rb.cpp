@@ -13,9 +13,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Guide the cube through the isometric rooms, avoid spikes and bugs.", "",
     "Directions: move.", "",
-    "Select: jump (A button).", "",
+    AB_HELP("Select: jump (A button).", "A: jump."), "",
     "Greyscale is dithered to the 1-bit screen.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -4,6 +4,7 @@
  * Rockbox macro collisions. */
 #ifndef AB_GLUE_H
 #define AB_GLUE_H
+#include "config.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -39,6 +40,16 @@ struct ab_rule {
     uint8_t phys;
     uint8_t out;
 };
+
+/* Words of a game's help: KEYS where five keys and their chords stand in for
+ * the Arduboy's, PAD where the on-screen pad has those. */
+#ifdef HAVE_ONSCREEN_PAD
+#define AB_HELP(keys, pad) pad
+#else
+#define AB_HELP(keys, pad) keys
+#endif
+/* the pad's own help has its menu key */
+#define AB_HELP_MENU AB_HELP("Hold Select + Up for 0.5 s: pause menu.", "")
 
 /* Per-game description, defined by the game's *_rb.cpp. */
 struct ab_game {

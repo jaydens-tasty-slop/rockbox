@@ -55,6 +55,7 @@
     *(.text.hf_generation*) \
     *(.text.hf_adjustment*) \
     *(.text.sbr_channel*) \
+    *(.text.sbr_process_channel*) \
     *(.text.sbr_save_prev_data*) \
     *(.text.sbr_envelope*) \
     *(.text.extract_envelope_data*) \

@@ -21,6 +21,7 @@
 #include "time.h"
 #include "fixedpoint.h"
 #include "lib/pluginlib_actions.h"
+#include "lib/swipe_leave.h"
 
 
 #define SS_TITLE       "Bouncer"
@@ -485,6 +486,10 @@ enum plugin_status plugin_start(const void* parameter)
     || (CONFIG_KEYPAD == IPOD_3G_PAD) \
     || (CONFIG_KEYPAD == IPOD_4G_PAD)
         "[Menu] to stop";
+#elif defined(USE_SWIPE_LEAVE)
+        "Swipe up to stop";
+#elif CONFIG_KEYPAD == YP3_PAD
+        "[Left] to stop";
 #else
         "[Off] to stop";
 #endif

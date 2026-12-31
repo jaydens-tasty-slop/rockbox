@@ -1,0 +1,233 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Thai. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: P2048_SCORE
+  desc: label beside or over the number of points. Very short.
+  user: core
+  <source>
+    *: "Score"
+  </source>
+  <dest>
+    *: "คะแนน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_BEST
+  desc: label beside the best score so far. Very short.
+  user: core
+  <source>
+    *: "Best"
+  </source>
+  <dest>
+    *: "ดีสุด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NO_MORE_MOVES
+  desc: why the game has ended. One line in a card.
+  user: core
+  <source>
+    *: "No more moves"
+  </source>
+  <dest>
+    *: "ไม่มีตาเดินแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NEW_RECORD
+  desc: after a game: the most points so far. One line in a card.
+  user: core
+  <source>
+    *: "A new high score!"
+  </source>
+  <dest>
+    *: "คะแนนสูงสุดใหม่!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_GAME_OVER
+  desc: the game has ended. One line in a card.
+  user: core
+  <source>
+    *: "Game over"
+  </source>
+  <dest>
+    *: "จบเกม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "เกมใหม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_YOU_WIN
+  desc: message: a tile with 2048 is there, and the game goes on
+  user: core
+  <source>
+    *: "You win! Go on if you like"
+  </source>
+  <dest>
+    *: "คุณชนะ! เล่นต่อได้เลย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_HIGH_SCORES
+  desc: entry of the menu, and title of the list
+  user: core
+  <source>
+    *: "High scores"
+  </source>
+  <dest>
+    *: "คะแนนสูงสุด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_NO_SCORES
+  desc: instead of the list of high scores while it is empty. One line.
+  user: core
+  <source>
+    *: "No scores yet"
+  </source>
+  <dest>
+    *: "ยังไม่มีคะแนน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_PLAY_A_GAME
+  desc: below "No scores yet": what to do about it
+  user: core
+  <source>
+    *: "Play a game"
+  </source>
+  <dest>
+    *: "เล่นสักเกม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_TILE
+  desc: in the list of high scores, at the end of a row: the largest tile of that game. Short.
+  user: core
+  <source>
+    *: "Tile %d"
+  </source>
+  <dest>
+    *: "ไทล์ %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_RESUME_GAME
+  desc: entry of the menu: go on with the game that was kept
+  user: core
+  <source>
+    *: "Resume game"
+  </source>
+  <dest>
+    *: "เล่นเกมต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_START_NEW_GAME
+  desc: entry of the menu
+  user: core
+  <source>
+    *: "Start new game"
+  </source>
+  <dest>
+    *: "เริ่มเกมใหม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_GIVE_UP
+  desc: question before a new game, or before leaving without saving
+  user: core
+  <source>
+    *: "Give up the current game?"
+  </source>
+  <dest>
+    *: "ยอมแพ้เกมปัจจุบันหรือไม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters.
+  user: core
+  <source>
+    *: "Swipe on the board to slide all the tiles that way. Two tiles with the same number become one when they meet.|Join them until you have a 2048.|A game is kept when you leave."
+  </source>
+  <dest>
+    *: "ปัดบนกระดานเพื่อเลื่อนไทล์ทั้งหมด ไทล์เลขเดียวกันสองอัน จะรวมเป็นหนึ่งเมื่อชนกัน|รวมจนได้ 2048|เกมจะถูกเก็บไว้เมื่อออก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: P2048_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "2048 for Rockbox. Copyright 2014 Franklin Wei. After the game by Gabriele Cirulli.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "2048 สำหรับ Rockbox Copyright 2014 Franklin Wei ตามเกมของ Gabriele Cirulli|ซอฟต์แวร์เสรี: GNU GPL รุ่น 2 หรือใหม่กว่า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

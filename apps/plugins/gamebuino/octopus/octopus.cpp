@@ -6,9 +6,9 @@
 static const char *const help[] = {
     "Dive from the boat to the treasure at the sea bottom and bring the "
     "gold back, without being caught by the octopus's tentacles.", "",
-    "Hold the player turned clockwise: LEFT and RIGHT move the diver along "
-    "the screen. SELECT (A) starts the game and pauses or resumes it.", "",
-    "Hold SELECT+UP for 0.5 s for this pause menu.",
+    GB_HELP_TURNED "LEFT and RIGHT move the diver along "
+    "the screen. " GB_HELP("SELECT (A)", "A") " starts the game and pauses or resumes it.", "",
+    GB_HELP_MENU,
     NULL
 };
 
@@ -17,8 +17,7 @@ static const char *const credits[] = {
     "Game by Jean-Charles Lebeau, after the Arduboy Octopus by Roby "
     "(rferrari81) and Game & Watch Octopus.",
     "github.com/jicehel/Octopus-for-META",
-    "License: MIT (c) 2019 Stephane Calderoni; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/octopus/.",
+    "License: MIT (c) 2019 Stephane Calderoni.",
     NULL
 };
 
@@ -26,7 +25,7 @@ extern "C" const struct gb_game gb_game = {
     "octopus", "Octopus", help, credits,
     NULL, 0, 0, 0, 0,
     GB_VIEW_ROT90, GB_RGB565, 160, 128, NULL,
-    "Hold turned clockwise|Left/Right=move  Sel=A|Hold Sel+Up=menu"
+    GB_SIDEWAYS_HINT "Left/Right=move  Sel=A|Hold Sel+Up=menu"
 };
 
 #include "Octopus.ino"

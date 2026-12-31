@@ -253,6 +253,12 @@ void craftingMenu()
 				selected++;
 				break;
 
+#ifdef HAVE_ONSCREEN_PAD
+			case KEY_TOUCH:
+				if(key.y < 17 && key.x >= 5) selected += (key.x - 5) / 17 - 3;
+				break;
+#endif
+
 			default:
 				break;
 		}

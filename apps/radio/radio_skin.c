@@ -92,7 +92,15 @@ void fms_fix_displays(enum fms_exiting toggle_state)
             viewportmanager_theme_undo(i, skin_has_sbs(gwps));
         }
 #ifdef HAVE_TOUCHSCREEN
+#if defined(D30_SL6806) && !defined(HAVE_TOUCH_GESTURES)
+        /* A skin without areas has -1 there: the test below, for 0, never
+         * turns the touch grid on. TODO: for targets without
+         * HAVE_TOUCH_GESTURES: with gestures the grid would swallow the
+         * edge swipes. */
+        if (i==SCREEN_MAIN && gwps->data->touchregions < 0)
+#else
         if (i==SCREEN_MAIN && !gwps->data->touchregions)
+#endif
             touchscreen_set_mode(toggle_state == FMS_ENTER ? 
                                  TOUCHSCREEN_BUTTON : global_settings.touch_mode);
 #endif

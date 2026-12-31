@@ -76,11 +76,21 @@
 #define SYS_BT_VOLUME             MAKE_SYS_EVENT(SYS_EVENT_CLS_MISC, 7)
 /* The headset's Play (data 1) or Pause (data 0) */
 #define SYS_BT_PLAY               MAKE_SYS_EVENT(SYS_EVENT_CLS_MISC, 8)
+/* A file is offered (bt_file_info()), handled by apps/bluetooth_transfer.c */
+#define SYS_BT_FILE_OFFER         MAKE_SYS_EVENT(SYS_EVENT_CLS_MISC, 10)
+#if defined(HAVE_BT_SEND) && defined(SIMULATOR)
+/* The simulator's Bluetooth test sends files (bt_simtest_send()) */
+#define SYS_BT_SIM_SEND           MAKE_SYS_EVENT(SYS_EVENT_CLS_MISC, 11)
+#endif
 #endif
 #define SYS_CAR_ADAPTER_RESUME    MAKE_SYS_EVENT(SYS_EVENT_CLS_MISC, 0)
 #define SYS_CALL_INCOMING         MAKE_SYS_EVENT(SYS_EVENT_CLS_MISC, 3)
 #define SYS_CALL_HUNG_UP          MAKE_SYS_EVENT(SYS_EVENT_CLS_MISC, 4)
 #define SYS_VOLUME_CHANGED        MAKE_SYS_EVENT(SYS_EVENT_CLS_MISC, 5)
+#ifdef HAVE_SPLASH_ON_UI_THREAD
+/* The audio thread left a message to show (apps/gui/splash.c) */
+#define SYS_SPLASH                MAKE_SYS_EVENT(SYS_EVENT_CLS_MISC, 9)
+#endif
 #ifdef HAVE_DEVLOG
 /* Dev shell request run in the UI thread (apps/dev_shell.c). */
 #define SYS_DEV_RUN           MAKE_SYS_EVENT(SYS_EVENT_CLS_MISC, 6)

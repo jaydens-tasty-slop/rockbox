@@ -80,6 +80,125 @@ static int edge_over(const struct gui_synclist *list)
 {
     return edge.list == list && list->scroll_mode != SCROLL_NONE ? edge.over : 0;
 }
+
+/* under the finger, its scrollbar's or coasting */
+static bool list_moving(const struct gui_synclist *list)
+{
+    return list->scroll_mode == SCROLL_SWIPE ||
+           list->scroll_mode == SCROLL_BAR ||
+           list->scroll_mode == SCROLL_KINETIC;
+}
+#endif
+
+#ifdef HAVE_LCD_VSCROLL
+/* A moving list's frames (list_draw_moved()): the list list_draw() drew
+ * whole last, moving, and how: its rows' position (y_pos less the ends'
+ * give), its viewport and title, the items' rows (list_text), its
+ * scrollbar's columns (width 0: none) and knob's rows, and the scrollbar's
+ * runs of rows a band frame drew (but the band's); then the rows of
+ * list_text that list_draw() is to draw (band_height 0: the whole list),
+ * moved by band_dy */
+#define SB_RUNS 7
+static struct {
+    struct gui_synclist *list;          /* NULL: the next frame draws it whole */
+    int pos;
+    struct viewport parent, vp;         /* (their places) */
+    bool title;
+    int sb_x, sb_width;
+    int knob, knob_size;
+    int sb_runs, sb_run[SB_RUNS][2];
+    long tick;
+#ifdef LCD_VSCROLL_PLAIN_BACKDROP
+    bool looked, plain;                 /* the backdrop is one colour behind vp */
+#endif
+#ifdef LCD_VSCROLL_PACED
+    bool sent;                          /* the last frame was a moved one */
+    bool waits;                         /* a whole one that isn't sent yet */
+#endif
+} moved;
+static int band_top, band_height, band_dy;
+
+#ifdef LCD_VSCROLL_PLAIN_BACKDROP
+/* The backdrop, if any, shows one colour in the rows [Y, Y + HEIGHT): but for
+ * the dither of a picture's loading, a step of the panel's in each channel */
+static bool backdrop_plain(int y, int height)
+{
+    const fb_data *p = lcd_get_backdrop();
+    if (!p)
+        return true;
+    p += y * LCD_WIDTH;
+    fb_data last = *p;
+    int r0 = 31, r1 = 0, g0 = 63, g1 = 0, b0 = 31, b1 = 0;
+    for (int i = 0; i < height * LCD_WIDTH; i++)
+    {
+        if (i && p[i] == last)
+            continue;
+        last = p[i];
+        const int r = last >> 11, g = last >> 5 & 63, b = last & 31;
+        r0 = MIN(r0, r); r1 = MAX(r1, r);
+        g0 = MIN(g0, g); g1 = MAX(g1, g);
+        b0 = MIN(b0, b); b1 = MAX(b1, b);
+        if (r1 - r0 > 1 || g1 - g0 > 1 || b1 - b0 > 1)
+            return false;
+    }
+    return true;
+}
+#endif
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+int lcd_dev_moved;
+#endif
+
+/* A band frame's scrollbar in VP (the bar at X in it). The panel moved the
+ * bar's column with the rows, so only the rows where that differs from the
+ * bar now are drawn: its ends, the rows the ends moved to, the knob's old
+ * and new edges, and the band's. Drawing it all took 5 ms of a 17 ms
+ * refresh, sending it 2: a row at a time each. */
+static void band_scrollbar(struct screen *display, struct viewport *vp,
+                           int x, int items, int min, int max, int knob,
+                           int knob_size)
+{
+    const int h = vp->height, dy = band_dy;
+    const int o0 = moved.knob - dy, o1 = moved.knob + moved.knob_size - dy;
+    const int k1 = knob + knob_size;
+    int run[SB_RUNS][2] = {
+        {0, 1}, {h - 1, h}, {-dy, 1 - dy}, {h - 1 - dy, h - dy},
+        {MIN(o0, knob), MAX(o0, knob)}, {MIN(o1, k1), MAX(o1, k1)},
+        {band_top, band_top + band_height},
+    };
+    int n = 0;
+    for (int i = 0; i < SB_RUNS; i++)
+    {
+        const int r0 = MAX(run[i][0], 0), r1 = MIN(run[i][1], h);
+        if (r0 >= r1)
+            continue;
+        int j = n++;                    /* in order of first row */
+        for (; j > 0 && run[j - 1][0] > r0; j--)
+        {
+            run[j][0] = run[j - 1][0];
+            run[j][1] = run[j - 1][1];
+        }
+        run[j][0] = r0;
+        run[j][1] = r1;
+    }
+    moved.sb_runs = 0;
+    for (int i = 0; i < n; )
+    {
+        const int r0 = run[i][0];
+        int r1 = run[i][1];
+        for (i++; i < n && run[i][0] <= r1; i++)
+            r1 = MAX(r1, run[i][1]);
+        struct viewport sub = *vp;
+        sub.y += r0;
+        sub.height = r1 - r0;
+        display->set_viewport(&sub);
+        display->clear_viewport();
+        gui_scrollbar_draw(display, x, -r0, SCROLLBAR_WIDTH - 1, h, items,
+                           min, max, VERTICAL);
+        moved.sb_run[moved.sb_runs][0] = r0;
+        moved.sb_run[moved.sb_runs++][1] = r1;
+    }
+    display->set_viewport(vp);
+}
 #endif
 
 /* list-private helpers from the generic list.c (move to header?) */
@@ -197,6 +316,9 @@ static bool draw_title(struct screen *display,
         linedes.style |= (STYLE_COLORED|list->title_color);
 #endif
     linedes.scroll = true;
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+    linedes.clear_corners = true;
+#endif
 
     display->set_viewport(title_text_vp);
     int icon = list->title_icon;
@@ -220,6 +342,32 @@ static bool draw_title(struct screen *display,
 
     return true;
 }
+
+#ifdef HAVE_PLUGIN_INFO
+/* The list's divider, on the last pixels of the row that ends at BOTTOM */
+void list_draw_divider(struct screen *display, int bottom)
+{
+#if LCD_DEPTH > 1
+    const int height = global_settings.list_separator_height ? 2 : 1;
+#else
+    const int height = 1;
+#endif
+
+    display->set_drawmode(DRMODE_SOLID);
+#ifdef HAVE_LCD_COLOR
+    /* halfway from the background to the text */
+    const unsigned fg = global_settings.fg_color, bg = global_settings.bg_color;
+    display->set_foreground(LCD_RGBPACK(
+        (RGB_UNPACK_RED(fg) + RGB_UNPACK_RED(bg)) / 2,
+        (RGB_UNPACK_GREEN(fg) + RGB_UNPACK_GREEN(bg)) / 2,
+        (RGB_UNPACK_BLUE(fg) + RGB_UNPACK_BLUE(bg)) / 2));
+#endif
+    display->fillrect(0, bottom - height, display->getwidth(), height);
+#ifdef HAVE_LCD_COLOR
+    display->set_foreground(fg);
+#endif
+}
+#endif
 
 void list_draw(struct screen *display, struct gui_synclist *list)
 {
@@ -245,11 +393,22 @@ void list_draw(struct screen *display, struct gui_synclist *list)
         callback_draw_item = _default_listdraw_fn;
 
     struct viewport * last_vp = display->set_viewport(parent);
+#ifdef HAVE_LCD_VSCROLL
+    /* the rows a scroll brought in: the rest of the screen stays */
+    const bool band = band_height > 0;
+    if (!band)
+#endif
     display->clear_viewport();
     if (!list->scroll_all)
         display->scroll_stop_viewport(list_text_vp);
     *list_text_vp = *parent;
-    if ((show_title = draw_title(display, list, callback_draw_item)))
+#ifdef HAVE_LCD_VSCROLL
+    if (band)
+        show_title = moved.title;
+    else
+#endif
+    show_title = draw_title(display, list, callback_draw_item);
+    if (show_title)
     {
         int title_height = title_text[screen].height;
         list_text_vp->y += title_height;
@@ -304,6 +463,9 @@ void list_draw(struct screen *display, struct gui_synclist *list)
     #define draw_offset 0
 #endif
 
+#ifdef HAVE_LCD_VSCROLL
+    moved.sb_width = 0;
+#endif
     /* draw the scrollbar if its needed */
     if (list->scrollbar != SCROLLBAR_OFF)
     {
@@ -323,6 +485,10 @@ void list_draw(struct screen *display, struct gui_synclist *list)
             else /* left */
                 list_text_vp->x += SCROLLBAR_WIDTH;
             struct viewport *last = display->set_viewport(&vp);
+#ifdef HAVE_LCD_VSCROLL
+            moved.sb_x = vp.x;
+            moved.sb_width = vp.width;
+#endif
 
 #ifndef HAVE_TOUCHSCREEN
             /* button targets go itemwise */
@@ -335,9 +501,23 @@ void list_draw(struct screen *display, struct gui_synclist *list)
             int scrollbar_min = list->y_pos;
             int scrollbar_max = list->y_pos + list_text_vp->height;
 #endif
+#ifdef HAVE_LCD_VSCROLL
+            int knob, knob_size;
+            gui_scrollbar_knob(vp.height, scrollbar_items, scrollbar_min,
+                               scrollbar_max, VERTICAL, &knob, &knob_size);
+            if (band)
+                band_scrollbar(display, &vp, scrollbar_in_left ? 0 : 1,
+                               scrollbar_items, scrollbar_min, scrollbar_max,
+                               knob, knob_size);
+            else
+#endif
             gui_scrollbar_draw(display,
                     (scrollbar_in_left? 0: 1), 0, SCROLLBAR_WIDTH-1, vp.height,
                     scrollbar_items, scrollbar_min, scrollbar_max, VERTICAL);
+#ifdef HAVE_LCD_VSCROLL
+            moved.knob = knob;
+            moved.knob_size = knob_size;
+#endif
             display->set_viewport(last);
         }
         /* shift everything a bit in relation to the title */
@@ -347,6 +527,24 @@ void list_draw(struct screen *display, struct gui_synclist *list)
             indent += SCROLLBAR_WIDTH;
     }
 
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+    if (screen == SCREEN_MAIN)
+    {
+        /* The rows run the viewport's full width: the selector, the
+         * scrollbar and the text's far end go into the panel's curved
+         * corners, which clip them. Only the rows' starts keep to one
+         * column, 2 px clear of the curve at the middle of the first and
+         * last rows. */
+        int h = linedes.height, left, right;
+        viewport_corner_insets(list_text_vp->y + h / 2,
+                               MAX(nb_lines - 1, 0) * h + 1, &left, &right);
+        if (VP_IS_RTL(list_text_vp))
+            left = right - (LCD_WIDTH - (list_text_vp->x + list_text_vp->width));
+        else
+            left -= list_text_vp->x;
+        indent = MAX(indent, left + 2);
+    }
+#endif
     display->set_viewport(list_text_vp);
     int icon_w = list_icon_width(screen);
     int character_width = display->getcharwidth();
@@ -357,9 +555,30 @@ void list_draw(struct screen *display, struct gui_synclist *list)
         .icon_width = icon_w, .is_title = false, .show_cursor = show_cursor,
         .have_icons = have_icons, .linedes = &linedes, .display = display
     };
+#ifdef HAVE_LCD_VSCROLL
+    /* static: a line drawn in it could keep it (the scroll engine) */
+    static struct viewport band_vp[NB_SCREENS];
+    if (band)
+    {
+        band_vp[screen] = *list_text_vp;
+        band_vp[screen].y += band_top;
+        band_vp[screen].height = band_height;
+        display->set_viewport(&band_vp[screen]);
+        display->clear_viewport();
+        list_info.vp = &band_vp[screen];
+    }
+#endif
 
     for (i=start; i<end && i<list->nb_items; i++)
     {
+#ifdef HAVE_LCD_VSCROLL
+        if (band)
+        {
+            const int y = (i - start) * linedes.height + draw_offset;
+            if (y + linedes.height <= band_top || y >= band_top + band_height)
+                continue;
+        }
+#endif
         /* do the text */
         enum themable_icons icon;
         unsigned const char *s;
@@ -469,6 +688,13 @@ void list_draw(struct screen *display, struct gui_synclist *list)
 
 
         list_info.y = line * linedes.height + draw_offset;
+#ifdef HAVE_LCD_VSCROLL
+        if (band)
+        {
+            list_info.y -= band_top;
+            linedes.scroll = false;
+        }
+#endif
         list_info.is_selected = is_selected;
         list_info.item_indent = line_indent;
         list_info.line = i;
@@ -477,9 +703,140 @@ void list_draw(struct screen *display, struct gui_synclist *list)
         list_info.item_offset = item_offset;
 
         callback_draw_item(&list_info);
+#ifdef HAVE_PLUGIN_INFO
+        if (i + 1 == list->divider)
+            list_draw_divider(display, list_info.y + linedes.height);
+#endif
     }
     display->set_viewport(last_vp);
+#ifdef HAVE_LCD_VSCROLL
+    if (!band && screen == SCREEN_MAIN)
+    {
+#ifdef LCD_VSCROLL_PLAIN_BACKDROP
+        /* looked at once a movement (a few ms) */
+        if (!list_moving(list))
+            moved.looked = false;
+        else if (!moved.looked || moved.vp.y != list_text_vp->y ||
+                 moved.vp.height != list_text_vp->height)
+        {
+            moved.plain = backdrop_plain(list_text_vp->y, list_text_vp->height);
+            moved.looked = true;
+        }
+#endif
+#ifdef LCD_VSCROLL_PACED
+        moved.sent = false;
+        moved.waits = true;
+#endif
+        moved.list = list_moving(list) ? list : NULL;
+        moved.pos = list->y_pos - edge_over(list);
+        moved.parent = *parent;
+        moved.vp = *list_text_vp;
+        moved.title = show_title;
+        moved.tick = current_tick;
+    }
+#endif
 }
+
+#ifdef HAVE_LCD_VSCROLL
+/* A frame of a list that moves under the finger, its scrollbar's or
+ * coasting: the rows already drawn move with the panel's own scroll
+ * (lcd_vscroll()), and only the rows that come in and the scrollbar are
+ * drawn and sent. A whole frame took ~24 ms to draw (code from flash) and
+ * ~19 to send. Not over a backdrop or with other viewports beside it (the
+ * panel moves whole rows), nor where the last frame is not the one before
+ * this (something else may have drawn since). False: draw it whole. */
+bool list_draw_moved(struct screen *display, struct gui_synclist *list,
+                     bool whole)
+{
+    struct gui_synclist *last = moved.list;
+    moved.list = NULL;                  /* list_draw() notes it again */
+    const struct viewport *parent = list->parent[SCREEN_MAIN];
+    const struct viewport *vp = &moved.vp;
+    if (whole || display->screen_type != SCREEN_MAIN || last != list ||
+#ifdef LCD_VSCROLL_PACED
+        moved.waits ||
+#endif
+        !list_moving(list) || TIME_AFTER(current_tick, moved.tick + HZ / 10) ||
+        parent->x != 0 || parent->width != LCD_WIDTH ||
+        parent->y != moved.parent.y || parent->height != moved.parent.height ||
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+        !lcd_vscroll_way ||
+#endif
+#ifdef LCD_VSCROLL_PLAIN_BACKDROP
+        !moved.plain)
+#else
+        lcd_get_backdrop())
+#endif
+        return false;
+    /* list_draw()'s bound */
+    const int max_y_pos = list->nb_items * list->line_height[SCREEN_MAIN] -
+                          vp->height;
+    if (max_y_pos > 0 && list->y_pos > max_y_pos)
+        list->y_pos = max_y_pos;
+    const int pos = list->y_pos - edge_over(list);
+    const int dy = pos - moved.pos;
+    if (abs(dy) >= vp->height / 2)
+        return false;
+    if (dy)
+    {
+        /* a line that scrolls would be drawn where it was */
+        display->scroll_stop_viewport(&list_text[SCREEN_MAIN]);
+        lcd_vscroll(vp->y, vp->height, dy);
+        band_top = dy > 0 ? vp->height - dy : 0;
+        band_height = abs(dy);
+        band_dy = dy;
+        moved.sb_runs = 0;
+        list_draw(display, list);
+        band_height = 0;
+        display->update_rect(0, vp->y + band_top, LCD_WIDTH, abs(dy));
+        for (int i = 0; moved.sb_width && i < moved.sb_runs; i++)
+        {
+            const int r0 = moved.sb_run[i][0], r1 = moved.sb_run[i][1];
+            if (r0 < band_top || r1 > band_top + band_height)
+                display->update_rect(moved.sb_x, vp->y + r0, moved.sb_width,
+                                     r1 - r0);
+        }
+    }
+#ifdef LCD_VSCROLL_PACED
+    else
+        lcd_vscroll(vp->y, vp->height, 0);      /* waits for the next refresh */
+    moved.sent = true;
+#endif
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+    lcd_dev_moved++;
+#endif
+    moved.list = list;
+    moved.pos = pos;
+    moved.tick = current_tick;
+    return true;
+}
+
+#ifdef SB_WAITS_FOR_LIST
+/* A list moves under the finger or coasts, its last frame just drawn (the
+ * list itself may be gone by now) */
+bool list_in_motion(const struct screen *display)
+{
+    return display->screen_type == SCREEN_MAIN && moved.list &&
+           !TIME_AFTER(current_tick, moved.tick + HZ / 10);
+}
+#endif
+
+#ifdef LCD_VSCROLL_PACED
+/* The screen without the rows of a list that moves with the panel's scroll:
+ * list_draw_moved() has sent those. False: no such list, all is to be sent */
+bool list_update_around(struct screen *display)
+{
+    moved.waits = false;                /* the caller sends the rest */
+    if (display->screen_type != SCREEN_MAIN || !moved.list || !moved.sent ||
+        TIME_AFTER(current_tick, moved.tick + HZ / 10))
+        return false;
+    const int bottom = moved.vp.y + moved.vp.height;
+    display->update_rect(0, 0, LCD_WIDTH, moved.vp.y);
+    display->update_rect(0, bottom, LCD_WIDTH, LCD_HEIGHT - bottom);
+    return true;
+}
+#endif
+#endif
 
 #if defined(HAVE_TOUCHSCREEN)
 /* This needs to be fixed if we ever get more than 1 touchscreen on a target. */
@@ -852,14 +1209,78 @@ static int32_t coast_left(unsigned long now, int32_t power)
     return fp16_exp((int64_t)power * fp16_log(w) >> 16);
 }
 
+#ifdef HAVE_DEVLOG
+/* How evenly a list moves: the times between two places drawn, in bins of
+ * 2 ms, logged at the end of a drag and of a coast. Left out: the first, one
+ * in which the finger (or the coast) stayed on its pixel, and of the late
+ * ones those a single pixel on, where it may have; a coast counts until it
+ * creeps by single pixels */
+static struct {
+    int mode, at, gaps, longest;
+    unsigned long last, start;
+    bool still, creeps;
+    uint8_t bin[64], creep[64];         /* (a single pixel on) */
+} pace;
+
+static void pace_end(void)
+{
+    int median = 0, late = 0;
+    for (int n = 0; median < 63 && (n += pace.bin[median] + pace.creep[median]) * 2 < pace.gaps; )
+        median++;
+    for (int i = 0; i < 64; i++)
+        if (i * 2 > median * 3)
+            late += pace.bin[i];
+    if (pace.gaps >= 5)
+        dev_log("scroll %s: %d gaps, median %d ms, %d late, longest %d ms, %lu ms",
+                pace.mode == SCROLL_KINETIC ? "coast" : "drag", pace.gaps,
+                median * 2 + 1, late, pace.longest, (pace.last - pace.start) / 1000);
+}
+
+void dev_list_pace(const struct gui_synclist *list)
+{
+    const int mode = list_moving(list) ? list->scroll_mode : SCROLL_NONE;
+    const int at = list->y_pos - edge_over(list);
+    const unsigned long now = lcd_usec();
+    if (mode != pace.mode) {
+        if (pace.mode != SCROLL_NONE)
+            pace_end();
+        memset(&pace, 0, sizeof pace);
+        pace.mode = mode;
+        pace.at = at;
+        pace.still = true;
+        pace.last = pace.start = now;
+        return;
+    }
+    if (mode == SCROLL_NONE)
+        return;
+    if (at == pace.at) {
+        pace.still = true;
+        return;
+    }
+    const int ms = (now - pace.last) / 1000;
+    if (mode == SCROLL_KINETIC && abs(at - pace.at) <= 1 && pace.gaps)
+        pace.creeps = true;
+    if (pace.creeps)
+        return;
+    if (!pace.still && pace.gaps < 250) {
+        const bool creep = abs(at - pace.at) <= 1;
+        (creep ? pace.creep : pace.bin)[MIN(ms / 2, 63)]++;
+        pace.gaps++;
+        if (!creep)
+            pace.longest = MAX(pace.longest, ms);
+    }
+    pace.still = false;
+    pace.at = at;
+    pace.last = now;
+}
+#endif
+
 /* The CPU boosted while a list moves: at 96 MHz its draw took ~12.5 ms,
  * which with a frame's 14.4 ms send missed every other refresh */
 static void sync_boost(const struct gui_synclist *list)
 {
     static bool boosted;
-    const bool moving = list->scroll_mode == SCROLL_SWIPE ||
-                        list->scroll_mode == SCROLL_BAR ||
-                        list->scroll_mode == SCROLL_KINETIC;
+    const bool moving = list_moving(list);
     if (moving != boosted) {
         boosted = moving;
         cpu_boost(moving);
@@ -889,6 +1310,20 @@ static int list_max_y(struct gui_synclist *list)
 {
     return MAX(list->nb_items * list->line_height[SCREEN_MAIN] - rows_height(list), 0);
 }
+
+#ifdef HAVE_TOUCH_GESTURES
+/* Scroll no further than it takes to show all of the selected row: it stays
+ * under the finger that tapped it, for the next tap when the list is back */
+static void show_selected_row(struct gui_synclist *list)
+{
+    const int line_height = list->line_height[SCREEN_MAIN];
+    const int top = list->selected_item * line_height;
+
+    list->y_pos = MAX(list->y_pos, top + line_height - rows_height(list));
+    list->y_pos = MIN(list->y_pos, top);
+    list->start_item[SCREEN_MAIN] = list->y_pos / line_height;
+}
+#endif
 
 /* How far past an end the list is drawn for a drag X past it */
 static int rubber_band(struct gui_synclist *list, int x)
@@ -957,6 +1392,8 @@ static void spring_frame(struct gui_synclist *list, unsigned long now)
         edge.over = 0;
         coast_end(list, SCROLL_RESTING);
     } else {
+        if (x == edge.over)     /* the LCD paces only what it is sent */
+            sleep(1);
         edge.over = x;
         button_queue_try_post(BUTTON_REDRAW, 0);
     }
@@ -981,7 +1418,21 @@ void gui_synclist_coast(struct gui_synclist *list)
     const int32_t left = coast_left(now, FLING_D);
     const int y = coast.from + ((int64_t)coast.distance * (65536 - left) >> 16);
     const int at = MIN(MAX(y, 0), list_max_y(list));
+    if (at == list->y_pos)      /* the LCD paces only what it is sent */
+        sleep(1);
     do_touch_scroll(list, at);
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+    /* the places shown in a coast's first 0.4 s, while each refresh has one */
+    static int first;
+    lcd_dev_place = at;
+    if (!coast.frames)
+        first = lcd_dev_places;
+    if (now - coast.start >= 400000 && first >= 0) {
+        dev_log("coast: %ld places shown in %lu ms",
+                (long)(lcd_dev_places - first), (now - coast.start) / 1000);
+        first = -1;
+    }
+#endif
 #ifdef HAVE_DEVLOG
     coast.frames++;
 #endif
@@ -1045,6 +1496,18 @@ static bool coast_start(struct gui_synclist *list)
     return true;
 }
 
+#ifdef TOUCH_TRACK_SHORT
+/* Where reports come seldom, a quick flick can be over with two of them, not a
+ * touch slop apart: a tap, but for its speed (a resting thumb's roll is slower) */
+#define TAP_FLICK       (300 * FLING_DPI / 160)     /* px/s */
+static bool tap_flicked(void)
+{
+    int xv, yv;
+    touchscreen_fling(lcd_usec(), &xv, &yv);
+    return abs(yv) >= TAP_FLICK && abs(yv) > abs(xv);
+}
+#endif
+
 /* A touch on a coasting list: it stops, and the touch is spent */
 static void coast_catch(struct gui_synclist *list)
 {
@@ -1100,6 +1563,14 @@ bool _gui_synclist_selection_hidden(struct gui_synclist *list)
 {
     return list->scroll_mode != SCROLL_NONE;    /* as list_draw()'s */
 }
+
+#ifdef HAVE_TOUCH_GESTURES
+void _gui_synclist_rest(struct gui_synclist *list)
+{
+    if (list->scroll_mode != SCROLL_NONE)
+        coast_end(list, SCROLL_RESTING);
+}
+#endif
 #endif /* HAVE_TOUCH_FLING */
 
 #define OUTSIDE    0
@@ -1271,6 +1742,12 @@ unsigned gui_synclist_do_touchscreen(struct gui_synclist *list)
         {
             if (gevent.id != GESTURE_NONE) {
                 action_gesture_reset();
+#ifdef TOUCH_TRACK_SHORT
+                if (gevent.id == GESTURE_TAP && tap_flicked() && coast_start(list)) {
+                    action = ACTION_REDRAW;
+                    break;
+                }
+#endif
                 edge_let_go(list);
             }
             break;
@@ -1334,7 +1811,11 @@ unsigned gui_synclist_do_touchscreen(struct gui_synclist *list)
         }
 
         if (action != ACTION_REDRAW)
+#ifdef HAVE_TOUCH_GESTURES
+            show_selected_row(list);
+#else
             gui_synclist_select_item(list, list->selected_item);
+#endif
 #ifdef HAVE_TOUCH_FLING
         /* A quick tap's row lights now: the screen it leaves shows it */
         if ((action == ACTION_STD_OK || action == ACTION_STD_CONTEXT) && !touch.shown)
@@ -1397,7 +1878,12 @@ unsigned gui_synclist_do_touchscreen(struct gui_synclist *list)
             /* still: no frame, but the first hides the selection */
             if (list->y_pos == was && edge_over(list) == was_over &&
                 gevent.id == GESTURE_DRAG)
+            {
                 action = ACTION_NONE;
+#ifdef HAVE_DEVLOG
+                pace.still = true;
+#endif
+            }
 #else
             action = swipe_scroll(list, gevent.y - gevent.oy);
 #endif

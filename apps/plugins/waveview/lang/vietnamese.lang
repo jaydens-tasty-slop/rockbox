@@ -1,0 +1,404 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Vietnamese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: WAVEVIEW_NAME
+  desc: the app: header without a file, and title of its menu. One line.
+  user: core
+  <source>
+    *: "Wave Viewer"
+  </source>
+  <dest>
+    *: "Xem dạng sóng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SILENCE
+  desc: in place of a level in decibels: no sound at all. Short.
+  user: core
+  <source>
+    *: "Silence"
+  </source>
+  <dest>
+    *: "Im lặng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_FILE_DETAILS
+  desc: menu entry and header: the length, rate and so on of the file. One line.
+  user: core
+  <source>
+    *: "File details"
+  </source>
+  <dest>
+    *: "Chi tiết tệp"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_RATE
+  desc: a row of the file's details, before '44100 Hz'. Short.
+  user: core
+  <source>
+    *: "Rate"
+  </source>
+  <dest>
+    *: "Tần số"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_BITS
+  desc: a row of the file's details, before a number: bits of a sample. Short.
+  user: core
+  <source>
+    *: "Bits"
+  </source>
+  <dest>
+    *: "Bit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_FLOAT
+  desc: the value after 'Bits': samples are floating point numbers of %d bits. Up to 80 px.
+  user: core
+  <source>
+    *: "%d, float"
+  </source>
+  <dest>
+    *: "%d, số thực"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SIZE
+  desc: a row of the file's details, before '1234 KB'. Short.
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "Cỡ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_LOUDEST_SEEN
+  desc: a row of the file's details, before '-12.3 dB': the loudest that was read so far. Up to 80 px.
+  user: core
+  <source>
+    *: "Loudest seen"
+  </source>
+  <dest>
+    *: "To nhất đã thấy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_READ
+  desc: under the wave at the left: %d percent of what shows is read. Short.
+  user: core
+  <source>
+    *: "%d%% read"
+  </source>
+  <dest>
+    *: "đã đọc %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SAMPLED
+  desc: under the wave at the left: not every sample was looked at. Short.
+  user: core
+  <source>
+    *: "Sampled"
+  </source>
+  <dest>
+    *: "Lấy mẫu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_PEAK
+  desc: beside the marker's time; %s is '-12.3 dB' or 'Silence'. Up to 100 px.
+  user: core
+  <source>
+    *: "Peak %s"
+  </source>
+  <dest>
+    *: "Đỉnh %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_AVERAGE
+  desc: under it; %s is '-12.3 dB' or 'Silence'. Up to 110 px.
+  user: core
+  <source>
+    *: "Average %s"
+  </source>
+  <dest>
+    *: "Trung bình %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MIX
+  desc: a button: both channels are shown as one wave; for two waves it says L R. Very short.
+  user: core
+  <source>
+    *: "Mix"
+  </source>
+  <dest>
+    *: "Trộn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_OTHER
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "It can't be read as a .wav file."
+  </source>
+  <dest>
+    *: "Không đọc được như tệp .wav."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_PACKED
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "Its sound is packed. Only plain samples of 8 to 32 bits can be shown."
+  </source>
+  <dest>
+    *: "Âm thanh đã bị nén. Chỉ hiện được mẫu thuần từ 8 đến 32 bit."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_EMPTY
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "There is no sound in it."
+  </source>
+  <dest>
+    *: "Trong đó không có âm thanh."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_NO_RECORDING
+  desc: title of a message: the app was opened without a file; several lines
+  user: core
+  <source>
+    *: "No recording"
+  </source>
+  <dest>
+    *: "Không có bản ghi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_HOW_TO_OPEN
+  desc: under it; several lines. 'Files' is Rockbox's file browser, 'Open With' an entry of its menu.
+  user: core
+  <source>
+    *: "In Files, hold a .wav file, then choose Open With."
+  </source>
+  <dest>
+    *: "Trong Tệp, nhấn giữ một tệp .wav, rồi chọn Mở bằng."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_NOTHING_TO_SHOW
+  desc: title of a message: the file can't be shown; several lines
+  user: core
+  <source>
+    *: "Nothing to show"
+  </source>
+  <dest>
+    *: "Không có gì để hiện"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_PLAY
+  desc: key hint: Select plays from the marker. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Phát"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MOVE
+  desc: key hint: Left and Right move the marker. Short.
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "Di chuyển"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_ZOOM_HINT
+  desc: a short notice at the bottom when the app opens, on players with keys; may take two lines
+  user: core
+  <source>
+    *: "Up and Down zoom"
+  </source>
+  <dest>
+    *: "Lên và Xuống để thu phóng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SHOW_ALL
+  desc: menu entry: the whole recording in the picture. One line.
+  user: core
+  <source>
+    *: "Show all of it"
+  </source>
+  <dest>
+    *: "Hiện toàn bộ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SHOW_BOTH
+  desc: menu entry: a wave for each channel. One line.
+  user: core
+  <source>
+    *: "Show left and right"
+  </source>
+  <dest>
+    *: "Hiện trái và phải"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MERGE
+  desc: menu entry: both channels as one wave. One line.
+  user: core
+  <source>
+    *: "Mix to one wave"
+  </source>
+  <dest>
+    *: "Trộn thành một sóng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_HELP
+  desc: help; | starts a new paragraph; {1} is where WAVEVIEW_KEYS_HELP goes. 'Sampled' is a word on the screen.
+  user: core
+  <source>
+    *: "The strong colour is the average level, the pale one the peaks. The picture shows at once and gets better while you look. When it says Sampled, short peaks may be missing: come closer to see every one.|{1}|Levels are in decibels below the loudest a file can hold: 0 dB is the limit. Your file is never changed."
+  </source>
+  <dest>
+    *: "Màu đậm là mức trung bình, màu nhạt là đỉnh. Hình hiện ngay và rõ dần trong lúc bạn xem. Khi ghi Lấy mẫu, có thể thiếu đỉnh ngắn: phóng gần để thấy hết.|{1}|Mức tính bằng decibel dưới mức to nhất tệp chứa được: 0 dB là giới hạn. Tệp của bạn không bao giờ bị thay đổi."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_KEYS_HELP
+  desc: the middle of the help; | starts a new paragraph
+  user: core
+  <source>
+    *: "Left and Right move the marker, faster when held. Up comes closer, Down goes back out. Select plays from the marker. Hold Select for the menu.|Left at the very start leaves the app, and so does Quit in the menu."
+    touchscreen: "Tap to set the marker. Drag to move along. Tap twice to come closer, or use - and +. The strip below is the whole recording: drag the frame in it.|Play starts at the marker. Pause puts the marker where it stopped."
+  </source>
+  <dest>
+    *: "Trái và Phải di chuyển vạch mốc, giữ thì nhanh hơn. Lên để phóng gần, Xuống để lùi ra. Select phát từ vạch mốc. Nhấn giữ Select để mở menu.|Trái ở đầu tệp thì thoát ứng dụng, Thoát trong menu cũng vậy."
+    touchscreen: "Chạm để đặt vạch mốc. Kéo để di chuyển dọc. Chạm hai lần để phóng gần, hoặc dùng - và +. Dải bên dưới là toàn bộ bản ghi: kéo khung trong đó.|Phát bắt đầu từ vạch mốc. Tạm dừng đặt vạch mốc ở chỗ đã dừng."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_ABOUT
+  desc: credits and licence; | starts a new paragraph
+  user: core
+  <source>
+    *: "Wave Viewer is part of Rockbox. It takes the place of a viewer by Peter D'Hoye.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Xem dạng sóng là một phần của Rockbox. Nó thay cho trình xem của Peter D'Hoye.|Phần mềm tự do: GNU General Public License, phiên bản 2 trở lên."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -15,9 +15,10 @@ static const char *const help[] = {
     "Send troopers across the field to take the enemy outpost before "
     "time runs out.", "",
     "Directions: move the pointer.", "",
-    "Select: place a trooper (B); confirms in menus.", "",
-    "Select + Down: pause (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: place a trooper (B); confirms in menus.",
+            "B: place a trooper; confirms in menus."), "",
+    AB_HELP("Select + Down: pause (A).", "A: pause."), "",
+    AB_HELP_MENU,
     NULL
 };
 

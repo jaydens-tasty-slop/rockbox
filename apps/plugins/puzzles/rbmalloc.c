@@ -5,6 +5,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include "src/puzzles.h"
+#ifdef HAVE_MODERN_PLUGINS
+#include "touch/memory.h"
+#endif
 
 /*
  * smalloc should guarantee to return a useful pointer - Halibut
@@ -18,8 +21,38 @@ int frees = 0;
  * be available. */
 bool audiobuf_available = true;
 
+#ifdef HAVE_MODERN_PLUGINS
+void *take_audiobuf(size_t *size)
+{
+    if(!audiobuf_available)
+        return NULL;
+
+#ifdef PUZZLES_TOUCH
+    /* music plays on beside the puzzles there */
+    if(rb->audio_status() && !music_refused)
+        music_refused =
+            !rb->yesno_pop_confirm("Stop the music to make room for this puzzle?");
+    if(rb->audio_status() && music_refused)
+        return NULL;
+#endif
+
+    if(rb->audio_status())
+        rb->audio_stop();
+
+    audiobuf_available = false;
+    return rb->plugin_get_audio_buffer(size);
+}
+#endif
+
 static bool grab_audiobuf(void)
 {
+#ifdef HAVE_MODERN_PLUGINS
+    size_t sz;
+    void *audiobuf = take_audiobuf(&sz);
+
+    if(!audiobuf)
+        return false;
+#else
     if(!audiobuf_available)
         return false;
 
@@ -30,6 +63,7 @@ static bool grab_audiobuf(void)
 
     void *audiobuf = rb->plugin_get_audio_buffer(&sz);
     extern char *giant_buffer;
+#endif
 
 #if 0
     /* Try aligning if tlsf crashes in add_new_area().  This is
@@ -43,18 +77,46 @@ static bool grab_audiobuf(void)
     sz -= audiobuf - old;
 #endif
 
+#ifdef HAVE_MODERN_PLUGINS
+    heap_add(audiobuf, sz);
+#else
     add_new_area(audiobuf, sz, giant_buffer);
     audiobuf_available = false;
+#endif
     return true;
 }
 
+#if defined(HAVE_PLUGIN_REPAIRS) && !defined(HAVE_MODERN_PLUGINS)
+/* Some puzzles take many seconds to make */
+void let_time_pass(void)
+{
+    static long yielded;
+
+    if (*rb->current_tick == yielded)
+        return;
+    yielded = *rb->current_tick;
+    rb->yield();
+}
+#endif
+
+#ifdef HAVE_MODERN_PLUGINS
+#define fatal(message)  out_of_memory()
+#define more_memory()   (free_some_memory() || use_menus_memory() || \
+                         grab_audiobuf())
+#else
+#define more_memory()   grab_audiobuf()
+#endif
+
 void *smalloc(size_t size) {
     void *p;
+#if defined(HAVE_MODERN_PLUGINS) || defined(HAVE_PLUGIN_REPAIRS)
+    let_time_pass();
+#endif
     p = malloc(size);
     //LOGF("allocs: %d", ++allocs);
     if (!p)
     {
-        if(grab_audiobuf())
+        if(more_memory())
             return smalloc(size);
         fatal("out of memory");
     }
@@ -85,7 +147,7 @@ void *srealloc(void *p, size_t size) {
     }
     if (!q)
     {
-        if(grab_audiobuf())
+        if(more_memory())
             return srealloc(p, size);
         fatal("out of memory");
     }

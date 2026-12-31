@@ -235,7 +235,7 @@ sub make_install {
     @files = readdir(DIR);
     closedir(DIR);
 
-    foreach my $file (grep (/[a-zA-Z]+\.(txt|config|ignore|sh)/,@files)) {
+    foreach my $file (grep (/[a-zA-Z]+\.(txt|config|ignore|sh|fnt)/,@files)) {
         glob_install("$src/$file", "$userdir/");
     }
     return 1;
@@ -276,6 +276,7 @@ my $appsdir="$ROOT/apps";
 my $viewer_bmpdir="$ROOT/apps/plugins/bitmaps/viewer_defaults";
 
 my $cppdef = $target;
+my $font_fallback;
 
 sub gettargetinfo {
     open(GCC, ">gcctemp");
@@ -297,6 +298,9 @@ Remote Depth: 0
 #endif
 #ifdef HAVE_RECORDING
 Recording: yes
+#endif
+#ifdef HAVE_FONT_FALLBACK
+Font Fallback: yes
 #endif
 STOP
 ;
@@ -344,6 +348,9 @@ STOP
         if($_ =~ /^Recording: (.*)/) {
             $recording = $1;
         }
+        if($_ =~ /^Font Fallback: (.*)/) {
+            $font_fallback = $1;
+        }
     }
     close(TARGET);
     unlink("gcctemp");
@@ -360,6 +367,88 @@ sub filesize {
     return $size;
 }
 
+
+# is HAVE_PLUGIN_INFO defined for the target?
+sub plugin_info_enabled {
+    my $out = `echo HAVE_PLUGIN_INFO | gcc $cppdef -I. -I$firmdir/export -E -P -include config.h -`;
+    return $? == 0 && $out !~ /HAVE_PLUGIN_INFO/;
+}
+
+# The plugins' names for the player's lists (apps/plugin_list.h): English
+# from PLUGIN_INFO, for the plugins and folders in this build, and each
+# translation in names/ as it is. A plugin in a folder has to have one, or it
+# is listed by its file's name.
+sub plugin_names {
+    my ($dir, @categories) = @_;
+    my %present;
+    my %unnamed;
+    find(sub {
+        if (/^(.*)\.rock$/ and $File::Find::dir ne "$dir/rocks") {
+            $unnamed{$1} = 1;
+            # so has a folder of plugins: others would be taken for their files
+            $unnamed{"$1/"} = 1 if $File::Find::dir =~ m{/rocks/\w+/([^/]+)$};
+        }
+        $present{$1} = 1 if /^(.*)\.(rock|lua|opx)$/;
+        $present{"$_/"} = 1 if -d $_;
+    }, "$dir/rocks");
+    # the folders of plugins' files that aren't called as the plugin is
+    my %data;
+    foreach my $files (glob("$ROOT/apps/plugins/*/CARDFILES")) {
+        open(my $in, '<', $files) or die "can't open $files";
+        while (<$in>) {
+            $data{"$1/"} = 1 if m{^[^#\s]\S*\s+\w+/([^/\s]+)/} and !$present{$1};
+        }
+        close($in);
+    }
+    open(my $in, '<', "$ROOT/apps/plugins/PLUGIN_INFO") or
+        die "can't open PLUGIN_INFO";
+    open(my $out, '>', "$dir/langs/english.plugins") or
+        die "can't create english.plugins";
+    # the lists that plugins are in besides their folder's, first in the file:
+    # +games=bluetooth/btpong.rock
+    my %home;
+    foreach (@categories) {
+        my ($plugin, $folder) = /^([^,#]+),(\S+)/ or next;
+        if (!$home{$plugin}) {
+            $home{$plugin} = $folder;
+        }
+        elsif (-e "$dir/rocks/$home{$plugin}/$plugin.rock") {
+            print $out "+$folder=$home{$plugin}/$plugin.rock\n";
+        }
+    }
+    # then the viewers, so that Open With needn't read all of it
+    my %viewer;
+    open(my $viewers, '<', "$dir/viewers.config") or
+        die "can't open viewers.config";
+    while (<$viewers>) {
+        $viewer{$1} = 1 if m{^[^,]*,(?:[^,]*/)?([^,/]+),};
+    }
+    close($viewers);
+    my $others = "";
+    while (<$in>) {
+        next if /^#/;
+        my ($plugin, $name, $input) = /^([^,]*),([^,]*),(\w+)/ or next;
+        if ($present{$plugin}) {
+            my $line = "$plugin=$name" . ($input eq "keys" ? ",keys" : "") . "\n";
+            if ($viewer{$plugin}) {
+                print $out $line;
+            }
+            else {
+                $others .= $line;
+            }
+        }
+        delete $unnamed{$plugin} if $name ne "" or $input eq "folder";
+        delete $data{$plugin};
+    }
+    close($in);
+    print $out $others;
+    # these aren't listed
+    print $out "$_=\n" foreach sort keys %data;
+    close($out);
+    die "no name in apps/plugins/PLUGIN_INFO: ", join(" ", sort keys %unnamed), "\n"
+        if %unnamed;
+    glob_copy("$ROOT/apps/plugins/names/*.plugins", "$dir/langs/");
+}
 
 sub buildzip {
     my ($image, $fonts)=@_;
@@ -389,6 +478,12 @@ sub buildzip {
         my $cmd = "$ROOT/tools/convbdf -f $ROOT/fonts/*bdf >/dev/null 2>&1";
         print($cmd."\n") if $verbose;
         system($cmd);
+        if($font_fallback) {
+            # firmware/font.c: the characters the current font lacks
+            system("$ROOT/tools/fallbackfont.pl $ROOT/fonts > ../fallback.bdf && " .
+                   "$ROOT/tools/convbdf -f -o ../fallback.fnt ../fallback.bdf >/dev/null 2>&1");
+            unlink("../fallback.bdf");
+        }
         copy("$ROOT/fonts/COPYING", "COPYING-fonts.txt");
         chdir("../../");
 
@@ -550,22 +645,27 @@ sub buildzip {
         }
     }
     close VIEWERS;
+    system("$ROOT/tools/check_filetypes.pl $temp_dir/viewers.config " .
+           "$cppdef -I. -I$firmdir/export") == 0
+        or die "too many file types\n";
 
     open CATEGORIES, "$ROOT/apps/plugins/CATEGORIES" or
         die "can't open CATEGORIES";
     my @rock_targetdirs = <CATEGORIES>;
     close CATEGORIES;
     foreach my $line (@rock_targetdirs) {
-        if ($line =~ /([^,]*),(.*)/) {
+        if ($line =~ /^([^,#]*),(.*)/) {
             my ($plugin, $dir)=($1, $2);
             if($dir  eq 'games' and substr(${plugin}, 0, 4) eq "sgt-") {
                 glob_mkdir("$temp_dir/rocks/$dir/sgt_puzzles");
                 move("$temp_dir/rocks/${plugin}.rock", "$temp_dir/rocks/$dir/sgt_puzzles/${plugin}.rock");
             }
             else {
-                # a category under another (games/arduboy) needs its folder
+                # a category under another (games/arduboy) needs its folder,
+                # and so does bluetooth, which few targets have
                 glob_mkdir("$temp_dir/rocks/$dir")
-                    if $dir =~ m{/} and -e "$temp_dir/rocks/${plugin}.rock";
+                    if $dir =~ m{/|^bluetooth$} and
+                       -e "$temp_dir/rocks/${plugin}.rock";
                 move("$temp_dir/rocks/${plugin}.rock", "$temp_dir/rocks/$dir/${plugin}.rock");
             }
             if(-e "$temp_dir/rocks/${plugin}.ovl") {
@@ -579,6 +679,8 @@ sub buildzip {
             }
         }
     }
+
+    plugin_names($temp_dir, @rock_targetdirs) if plugin_info_enabled();
 
     glob_unlink("$temp_dir/rocks/*.lua"); # Clean up unwanted *.lua files (e.g. actions.lua, buttons.lua)
 
@@ -688,12 +790,21 @@ sub buildzip {
     # copy the already built lng files
     glob_copy('apps/lang/*.lng', "$temp_dir/langs/");
     glob_copy('apps/lang/*.zip', "$temp_dir/langs/");
+    # and the plugins' texts, where there are any
+    glob_copy('apps/lang/*.apps', "$temp_dir/langs/");
     # Copy over the Invalid Language fallback stuff
     glob_copy("$ROOT/apps/lang/Invalid*.talk", "$temp_dir/langs/");
 
     # Copy over any generated voice/talk clips
     glob_copy('Invalid*.talk', "$temp_dir/langs/");
     glob_copy('*.lng.talk', "$temp_dir/langs/");
+    # one from before a change to the language would say wrong words
+    for my $voice (glob('*.voice')) {
+        if (-e "lang_enum.h" && `grep VOICE_APPS_ lang_enum.h`) {
+            system("$ROOT/tools/voice_ids.py", $voice, "lang_enum.h") == 0
+                or die "$voice doesn't belong to this build\n";
+        }
+    }
     glob_copy('*.voice', "$temp_dir/langs/");
 
     # copy the .lua files

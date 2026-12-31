@@ -1,5 +1,5 @@
-/* Shared Rockbox glue for the small3dlib / tinyphysicsengine demos: a 128x128
- * software framebuffer, status strip, start/pause menu and input. Released
+/* Shared Rockbox glue for the small3dlib / tinyphysicsengine demos: a
+ * software framebuffer (s3l_size.h), status strip, start/pause menu and input. Released
  * under CC0.
  *
  * A demo defines S3LRB_NAME, S3LRB_HINT (status strip hint), S3LRB_HELP and
@@ -8,19 +8,36 @@
  *   static void demo_init(void);
  *   static void demo_frame(unsigned keys, int dt_ms);
  * demo_frame renders into s3lrb_fb (via s3lrb_set_pixel) and handles input;
- * keys holds the BUTTON_* bits held this frame, including BUTTON_SELECT.
+ * keys holds the S3LRB_KEY_* bits held this frame.
  * Holding SELECT+UP for S3LRB_MENU_MS (default 500; demos that use the
  * chord in play define 1000) opens the menu; below that, the chord is hidden
- * from demo_frame. */
+ * from demo_frame.
+ *
+ * Touch players (S3LRB_TOUCH) have demo_touch.h instead: the demo defines
+ * S3LRB_TOUCH_DEMO, the members of struct touch_demo it uses, and TEXTS_FOR_
+ * and its name in lang/. keys then are the stick's directions, if it uses
+ * that. */
 #include "plugin.h"
+#include "s3l_size.h"
+#ifdef S3LRB_TOUCH
+#include "lib/demo_touch.h"
+#define S3LRB_KEY_UP STICK_UP
+#define S3LRB_KEY_DOWN STICK_DOWN
+#define S3LRB_KEY_LEFT STICK_LEFT
+#define S3LRB_KEY_RIGHT STICK_RIGHT
+#define S3LRB_KEY_SELECT 0
+#else
+#define S3LRB_KEY_UP BUTTON_UP
+#define S3LRB_KEY_DOWN BUTTON_DOWN
+#define S3LRB_KEY_LEFT BUTTON_LEFT
+#define S3LRB_KEY_RIGHT BUTTON_RIGHT
+#define S3LRB_KEY_SELECT BUTTON_SELECT
 #include "lib/display_text.h"
 #include "lib/key_words.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
 #include "lib/hint_strip.h"
-
-#define S3LRB_W 128
-#define S3LRB_H 128
+#endif
 
 #if LCD_PIXELFORMAT == RGB565SWAPPED
 #define S3LRB_FROM565(c) ((fb_data)((((c) >> 8) | ((c) << 8)) & 0xffff))
@@ -31,6 +48,39 @@
 #endif
 
 static fb_data s3lrb_fb[S3LRB_W * S3LRB_H];
+
+static inline void s3lrb_set_pixel(int x, int y, uint8_t r, uint8_t g, uint8_t b)
+{
+  s3lrb_fb[y * S3LRB_W + x] = FB_RGBPACK(r, g, b);
+}
+
+static void demo_init(void);
+static void demo_frame(unsigned keys, int dt_ms);
+
+#ifdef S3LRB_TOUCH
+
+static void s3lrb_frame(int dt_ms)
+{
+  demo_frame(demo_stick(), dt_ms);
+}
+
+#define S3LRB_PLUGIN_START \
+  enum plugin_status plugin_start(const void *parameter) \
+  { \
+    static char *const about[] = { S3LRB_ABOUT, "", "small3dlib and", \
+      "tinyphysicsengine by", "drummyfish, CC0." }; \
+    static const struct touch_demo touch = { \
+      .about = about, .about_count = ARRAYLEN(about), \
+      .canvas = s3lrb_fb, .width = S3LRB_W, .height = S3LRB_H, \
+      .frame = s3lrb_frame, S3LRB_TOUCH_DEMO \
+    }; \
+    (void)parameter; \
+    demo_init(); \
+    return demo_run(&touch); \
+  }
+
+#else /* the keys */
+
 #ifdef TS17_LARK
 /* Ring chords can't be pressed on the TS17: a tap of on/off opens the menu */
 #undef S3LRB_MENU_MS
@@ -46,13 +96,6 @@ static fb_data s3lrb_fb[S3LRB_W * S3LRB_H];
 static bool s3lrb_usb;
 static int s3lrb_fps;
 
-static inline void s3lrb_set_pixel(int x, int y, uint8_t r, uint8_t g, uint8_t b)
-{
-  s3lrb_fb[y * S3LRB_W + x] = FB_RGBPACK(r, g, b);
-}
-
-static void demo_init(void);
-static void demo_frame(unsigned keys, int dt_ms);
 #ifdef S3LRB_SETTINGS
 static void S3LRB_SETTINGS(void);
 #endif
@@ -125,13 +168,15 @@ static bool s3lrb_menu(bool started)
 
   while (true)
   {
-    int r = rb->do_menu(started ? &pause_menu : &start_menu, &sel, NULL, false);
+    int r = plugin_do_menu(started ? &pause_menu : &start_menu, &sel, NULL, false);
 
     if (r == MENU_ATTACHED_USB)
     {
       s3lrb_usb = true;
       return false;
     }
+    if (r == GO_TO_PREVIOUS) /* Back: to the game, or out if none runs */
+      return started;
     if (r < 0)
       return false;
     if (r > 0)
@@ -166,7 +211,9 @@ static bool s3lrb_menu(bool started)
 static bool s3lrb_play(void)
 {
   unsigned latched = 0;
+#ifndef HAVE_GAME_KEYS
   unsigned long chord_since = 0;
+#endif
   unsigned long last = *rb->current_tick, fps_t = last;
   int frames = 0;
 
@@ -193,7 +240,7 @@ static bool s3lrb_play(void)
 
     unsigned keys = rb->button_status() | latched;
     latched = 0;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* Options opens the menu, PS leaves */
     if (keys & BUTTON_PAD_HOME)
       break;
@@ -206,6 +253,10 @@ static bool s3lrb_play(void)
       return true;
     }
 #endif
+#ifdef HAVE_GAME_KEYS   /* Menu can be held, the centre can't */
+    if (keys & BUTTON_PAD_A)
+      keys |= BUTTON_SELECT;
+#else
     if ((keys & S3LRB_MENU_KEYS) == S3LRB_MENU_KEYS)
     {
       if (!chord_since)
@@ -224,6 +275,7 @@ static bool s3lrb_play(void)
     }
     else
       chord_since = 0;
+#endif
 
     unsigned long now = *rb->current_tick;
     int dt = (int)(now - last) * (1000 / HZ);
@@ -269,3 +321,5 @@ enum plugin_status plugin_start(const void *parameter)
   backlight_use_settings();
   return s3lrb_usb ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
 }
+#define S3LRB_PLUGIN_START
+#endif

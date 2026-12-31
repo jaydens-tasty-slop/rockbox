@@ -98,6 +98,9 @@ bool read_ape_tags(int fd, struct mp3entry* id3)
         {
             return false;
         }
+#ifdef WAVPACK_STRIP_TAG
+        id3->id3v1len = header.length + after;
+#endif
 
         for (i = 0; i < header.item_count; i++)
         {

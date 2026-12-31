@@ -140,7 +140,11 @@ void draw_cb(Canvas* canvas, void* ap_pointer) {
         }
         canvas_draw_str_aligned(canvas, 32, 30, AlignCenter, AlignCenter, "Press OK");
         canvas_draw_str_aligned(canvas, 32, 40, AlignCenter, AlignCenter, "to retry");
+#ifdef HAVE_GAME_KEYS
+        canvas_draw_str_aligned(canvas, 32, 60, AlignCenter, AlignCenter, "Center");
+#else
         canvas_draw_str_aligned(canvas, 32, 60, AlignCenter, AlignCenter, "Sel+Up");
+#endif
         canvas_draw_str_aligned(canvas, 32, 70, AlignCenter, AlignCenter, "hold: menu");
     }
     else{

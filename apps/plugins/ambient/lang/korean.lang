@@ -1,0 +1,1556 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: AMBIENT_LAMP
+  desc: the app: title of its menu; and the name of its first light, a plain coloured screen. Short.
+  user: core
+  <source>
+    *: "Lamp"
+  </source>
+  <dest>
+    *: "램프"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_READING_LIGHT
+  desc: name of a light: white, to read by. One line.
+  user: core
+  <source>
+    *: "Reading light"
+  </source>
+  <dest>
+    *: "독서등"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_NIGHT_LIGHT
+  desc: name of a light: dim and red. One line.
+  user: core
+  <source>
+    *: "Night light"
+  </source>
+  <dest>
+    *: "취침등"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SIGNAL_LIGHT
+  desc: name of a light that flashes, to be seen by others. One line.
+  user: core
+  <source>
+    *: "Signal light"
+  </source>
+  <dest>
+    *: "신호등"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_CANDLE
+  desc: a colour of light: that of a candle flame. Short.
+  user: core
+  <source>
+    *: "Candle"
+  </source>
+  <dest>
+    *: "촛불색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WARM_WHITE
+  desc: a colour of light. Short.
+  user: core
+  <source>
+    *: "Warm white"
+  </source>
+  <dest>
+    *: "전구색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SOFT_WHITE
+  desc: a colour of light. Short.
+  user: core
+  <source>
+    *: "Soft white"
+  </source>
+  <dest>
+    *: "온백색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WHITE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "흰색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COOL_WHITE
+  desc: a colour of light, a bluish white. Short.
+  user: core
+  <source>
+    *: "Cool white"
+  </source>
+  <dest>
+    *: "주광색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PAPER_WHITE
+  desc: a colour of light, the white of paper. Short.
+  user: core
+  <source>
+    *: "Paper white"
+  </source>
+  <dest>
+    *: "종이색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SKY_BLUE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Sky blue"
+  </source>
+  <dest>
+    *: "하늘색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_BLUE
+  desc: a colour, also of northern lights. Short.
+  user: core
+  <source>
+    *: "Blue"
+  </source>
+  <dest>
+    *: "파랑"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_VIOLET
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Violet"
+  </source>
+  <dest>
+    *: "보라"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PINK
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Pink"
+  </source>
+  <dest>
+    *: "분홍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_RED
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Red"
+  </source>
+  <dest>
+    *: "빨강"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DEEP_RED
+  desc: a colour of light. Short.
+  user: core
+  <source>
+    *: "Deep red"
+  </source>
+  <dest>
+    *: "진빨강"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ORANGE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Orange"
+  </source>
+  <dest>
+    *: "주황"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_AMBER
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Amber"
+  </source>
+  <dest>
+    *: "호박색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GREEN
+  desc: a colour, also of northern lights. Short.
+  user: core
+  <source>
+    *: "Green"
+  </source>
+  <dest>
+    *: "초록"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TURQUOISE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Turquoise"
+  </source>
+  <dest>
+    *: "청록"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FLASH
+  desc: how the signal light goes on and off: flashes. Short.
+  user: core
+  <source>
+    *: "Flash"
+  </source>
+  <dest>
+    *: "점멸"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_QUICK
+  desc: how the signal light goes on and off: fast. Short.
+  user: core
+  <source>
+    *: "Quick"
+  </source>
+  <dest>
+    *: "빠름"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SOS
+  desc: the signal light gives the distress signal. Short.
+  user: core
+  <source>
+    *: "SOS"
+  </source>
+  <dest>
+    *: "~SOS"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_EMBERS
+  desc: name of a moving picture: glowing embers; also one of its looks. Short.
+  user: core
+  <source>
+    *: "Embers"
+  </source>
+  <dest>
+    *: "잉걸불"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OPEN_FIRE
+  desc: a look of the embers: a fire in a fireplace. Short.
+  user: core
+  <source>
+    *: "Open fire"
+  </source>
+  <dest>
+    *: "벽난로"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRIFTWOOD
+  desc: a look of the embers: a fire of driftwood. Short.
+  user: core
+  <source>
+    *: "Driftwood"
+  </source>
+  <dest>
+    *: "유목 모닥불"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_RAIN
+  desc: name of a moving picture: rain on a window. Short.
+  user: core
+  <source>
+    *: "Rain"
+  </source>
+  <dest>
+    *: "비"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_CITY
+  desc: name of a moving picture of a city at night; and a look of the rain. Short.
+  user: core
+  <source>
+    *: "City"
+  </source>
+  <dest>
+    *: "도시"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DUSK
+  desc: a look of the city and of the rain: the evening sky. Short.
+  user: core
+  <source>
+    *: "Dusk"
+  </source>
+  <dest>
+    *: "해 질 녘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GARDEN
+  desc: a look of the rain. Short.
+  user: core
+  <source>
+    *: "Garden"
+  </source>
+  <dest>
+    *: "정원"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_NIGHT_SKY
+  desc: name of a moving picture: stars. Short.
+  user: core
+  <source>
+    *: "Night sky"
+  </source>
+  <dest>
+    *: "밤하늘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WINTER
+  desc: a look of the night sky: the winter sky. Short.
+  user: core
+  <source>
+    *: "Winter"
+  </source>
+  <dest>
+    *: "겨울"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SUMMER
+  desc: a look of the night sky. Short.
+  user: core
+  <source>
+    *: "Summer"
+  </source>
+  <dest>
+    *: "여름"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_NORTH
+  desc: a look of the night sky: the northern sky. Short.
+  user: core
+  <source>
+    *: "North"
+  </source>
+  <dest>
+    *: "북쪽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_AURORA
+  desc: name of a moving picture: northern lights. Short.
+  user: core
+  <source>
+    *: "Aurora"
+  </source>
+  <dest>
+    *: "오로라"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ROSE
+  desc: a look: rose colours. Short.
+  user: core
+  <source>
+    *: "Rose"
+  </source>
+  <dest>
+    *: "장미"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAVA_LAMP
+  desc: name of a moving picture: a lava lamp. Short.
+  user: core
+  <source>
+    *: "Lava lamp"
+  </source>
+  <dest>
+    *: "라바 램프"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SUNSET
+  desc: a look of the lava lamp and of the sea. Short.
+  user: core
+  <source>
+    *: "Sunset"
+  </source>
+  <dest>
+    *: "노을"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAGOON
+  desc: a look of the lava lamp: greens and blues. Short.
+  user: core
+  <source>
+    *: "Lagoon"
+  </source>
+  <dest>
+    *: "석호"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ORCHID
+  desc: a look of the lava lamp: purples. Short.
+  user: core
+  <source>
+    *: "Orchid"
+  </source>
+  <dest>
+    *: "난초"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SEA
+  desc: name of a moving picture: the sea. Short.
+  user: core
+  <source>
+    *: "Sea"
+  </source>
+  <dest>
+    *: "바다"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MOONLIGHT
+  desc: a look of the sea. Short.
+  user: core
+  <source>
+    *: "Moonlight"
+  </source>
+  <dest>
+    *: "달빛"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MORNING
+  desc: a look of the sea. Short.
+  user: core
+  <source>
+    *: "Morning"
+  </source>
+  <dest>
+    *: "아침"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRIFT
+  desc: name of a moving picture: things that float down in the wind. Short.
+  user: core
+  <source>
+    *: "Drift"
+  </source>
+  <dest>
+    *: "흩날림"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LEAVES
+  desc: a look of Drift: falling leaves. Short.
+  user: core
+  <source>
+    *: "Leaves"
+  </source>
+  <dest>
+    *: "낙엽"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_BLOSSOM
+  desc: a look of Drift: petals of blossom. Short.
+  user: core
+  <source>
+    *: "Blossom"
+  </source>
+  <dest>
+    *: "꽃잎"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SNOW
+  desc: a look of Drift. Short.
+  user: core
+  <source>
+    *: "Snow"
+  </source>
+  <dest>
+    *: "눈"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MIDNIGHT
+  desc: a look of the city. Short.
+  user: core
+  <source>
+    *: "Midnight"
+  </source>
+  <dest>
+    *: "한밤"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MIST
+  desc: a look of the city. Short.
+  user: core
+  <source>
+    *: "Mist"
+  </source>
+  <dest>
+    *: "안개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FIREWORKS
+  desc: name of a moving picture. Short.
+  user: core
+  <source>
+    *: "Fireworks"
+  </source>
+  <dest>
+    *: "불꽃놀이"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COLOURFUL
+  desc: a look of the fireworks: all colours. Short.
+  user: core
+  <source>
+    *: "Colours"
+  </source>
+  <dest>
+    *: "오색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GOLD
+  desc: a look of the fireworks. Short.
+  user: core
+  <source>
+    *: "Gold"
+  </source>
+  <dest>
+    *: "금빛"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PASTEL
+  desc: a look of the fireworks. Short.
+  user: core
+  <source>
+    *: "Pastel"
+  </source>
+  <dest>
+    *: "파스텔"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SILK
+  desc: name of a moving picture: waving silk. Short.
+  user: core
+  <source>
+    *: "Silk"
+  </source>
+  <dest>
+    *: "비단"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OCEAN
+  desc: a look of the silk: blues. Short.
+  user: core
+  <source>
+    *: "Ocean"
+  </source>
+  <dest>
+    *: "대양"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COPPER
+  desc: a look of the silk. Short.
+  user: core
+  <source>
+    *: "Copper"
+  </source>
+  <dest>
+    *: "구리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_STIR
+  desc: bottom row, what a key does with the embers: stir them. Very short.
+  user: core
+  <source>
+    *: "Stir"
+  </source>
+  <dest>
+    *: "뒤적이기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DROP
+  desc: bottom row, what a key does with the rain: let a drop fall. Very short.
+  user: core
+  <source>
+    *: "Drop"
+  </source>
+  <dest>
+    *: "물방울"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WISH
+  desc: bottom row, what a key does with the stars: make a wish on a shooting star. Very short.
+  user: core
+  <source>
+    *: "Wish"
+  </source>
+  <dest>
+    *: "소원"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WAVE
+  desc: bottom row, what a key does with the northern lights: send a wave through them. Very short.
+  user: core
+  <source>
+    *: "Wave"
+  </source>
+  <dest>
+    *: "물결"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WARM
+  desc: bottom row, what a key does with the lava lamp: heat it. Very short.
+  user: core
+  <source>
+    *: "Warm"
+  </source>
+  <dest>
+    *: "데우기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_RIPPLE
+  desc: bottom row, what a key does with the sea: make ripples. Very short.
+  user: core
+  <source>
+    *: "Ripple"
+  </source>
+  <dest>
+    *: "파문"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GUST
+  desc: bottom row, what a key does with Drift: a gust of wind. Very short.
+  user: core
+  <source>
+    *: "Gust"
+  </source>
+  <dest>
+    *: "돌풍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WINDOW
+  desc: bottom row, what a key does with the city: switch a window on or off. Very short.
+  user: core
+  <source>
+    *: "Window"
+  </source>
+  <dest>
+    *: "창문"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAUNCH
+  desc: bottom row, what a key does with the fireworks: send one up. Very short.
+  user: core
+  <source>
+    *: "Launch"
+  </source>
+  <dest>
+    *: "쏘기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PUSH
+  desc: bottom row, what a key does with the silk: push it. Very short.
+  user: core
+  <source>
+    *: "Push"
+  </source>
+  <dest>
+    *: "밀기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SCENES
+  desc: button and bottom row: opens the list of lights and moving pictures. Very short.
+  user: core
+  <source>
+    *: "Scenes"
+  </source>
+  <dest>
+    *: "장면"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COLOUR
+  desc: bottom row: Left and Right change the colour of the light. Very short.
+  user: core
+  <source>
+    *: "Colour"
+  </source>
+  <dest>
+    *: "색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SHOW
+  desc: bottom row of the list: Select shows the light or picture. Very short.
+  user: core
+  <source>
+    *: "Show"
+  </source>
+  <dest>
+    *: "보기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LIGHTS_AND_SCENES
+  desc: title of the list, and menu entry. One line.
+  user: core
+  <source>
+    *: "Lights and scenes"
+  </source>
+  <dest>
+    *: "조명과 장면"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OFF_IN
+  desc: under the colour's name: the sleep timer's minutes left. One line.
+  user: core
+  <source>
+    *: "Off in %d min"
+  </source>
+  <dest>
+    *: "%d분 후 꺼짐"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRAG_HINT
+  desc: touchscreen only: a line of help under a light. One line.
+  user: core
+  <source>
+    *: "Drag anywhere to change it"
+  </source>
+  <dest>
+    *: "아무 곳이나 끌어서 바꾸기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRAG_HINT_SHORT
+  desc: touchscreen only: AMBIENT_DRAG_HINT where that is too wide.
+  user: core
+  <source>
+    *: "Drag to change it"
+  </source>
+  <dest>
+    *: "끌어서 바꾸기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TOUCH_HINT
+  desc: touchscreen only: a line of help under a moving picture. One line.
+  user: core
+  <source>
+    *: "Touch it to play with it"
+  </source>
+  <dest>
+    *: "터치해서 가지고 놀기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LEAVE_HINT
+  desc: keys: a line under a light: holding the key back leaves. One line.
+  user: core
+  <source>
+    *: "Hold Left: leave"
+  </source>
+  <dest>
+    *: "왼쪽 길게: 나가기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LOOK_HINT
+  desc: keys: a line under a moving picture: the key back changes its look, held it leaves. One line.
+  user: core
+  <source>
+    *: "Left: look, held: leave"
+  </source>
+  <dest>
+    *: "왼쪽: 모양, 길게: 나가기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TIMER_RESTARTED
+  desc: shows for a moment: the sleep timer counts from the start again. One line.
+  user: core
+  <source>
+    *: "Timer started again"
+  </source>
+  <dest>
+    *: "타이머를 다시 시작함"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TAP_FOR_CONTROLS
+  desc: touchscreen: shows for a moment when the app opens. One line.
+  user: core
+  <source>
+    *: "Tap for the controls"
+  </source>
+  <dest>
+    *: "조작 버튼을 보려면 탭"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FULL
+  desc: value of the menu entry Colours: strong colours. Short.
+  user: core
+  <source>
+    *: "Full"
+  </source>
+  <dest>
+    *: "진하게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SOFT
+  desc: value of Colours: less strong. Short.
+  user: core
+  <source>
+    *: "Soft"
+  </source>
+  <dest>
+    *: "부드럽게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PALE
+  desc: value of Colours: pale. Short.
+  user: core
+  <source>
+    *: "Pale"
+  </source>
+  <dest>
+    *: "연하게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_THE_LAMP
+  desc: value of 'Opens with': the app starts with the plain lamp. Short.
+  user: core
+  <source>
+    *: "The lamp"
+  </source>
+  <dest>
+    *: "램프"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAST_SCENE
+  desc: value of 'Opens with': the app starts with what was shown last. Short.
+  user: core
+  <source>
+    *: "The last scene"
+  </source>
+  <dest>
+    *: "마지막 장면"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SCREEN_OFF
+  desc: value of the menu entry Timer: at its end the screen goes off. Short.
+  user: core
+  <source>
+    *: "Screen off"
+  </source>
+  <dest>
+    *: "화면 끄기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PLAYER_OFF
+  desc: value of the menu entry Timer: at its end the player switches off. Short.
+  user: core
+  <source>
+    *: "Player off"
+  </source>
+  <dest>
+    *: "플레이어 끄기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SMALL_CLOCK
+  desc: menu entry, followed by On or Off. Short.
+  user: core
+  <source>
+    *: "Small clock"
+  </source>
+  <dest>
+    *: "작은 시계"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FOLLOWS_MUSIC
+  desc: menu entry, followed by On or Off: the pictures move with the music. One line.
+  user: core
+  <source>
+    *: "Moves with music"
+  </source>
+  <dest>
+    *: "음악 따라 움직임"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LOOK
+  desc: setting: how the scenes are painted, AMBIENT_SMOOTH or AMBIENT_DITHERED; the line is 'Look: Dithered'. Not the verb, and not a scene's own look.
+  user: core
+  <source>
+    *: "Look"
+  </source>
+  <dest>
+    *: "화풍"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SMOOTH
+  desc: a value of AMBIENT_LOOK: soft colour gradients
+  user: core
+  <source>
+    *: "Smooth"
+  </source>
+  <dest>
+    *: "매끄럽게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DITHERED
+  desc: a value of AMBIENT_LOOK: 16 colours, mixed as a pattern of dots, like old computer pictures; 'dotted' will do
+  user: core
+  <source>
+    *: "Dithered"
+  </source>
+  <dest>
+    *: "점묘"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COLOURS
+  desc: menu entry: how strong the colours of the lights are. Short.
+  user: core
+  <source>
+    *: "Colours"
+  </source>
+  <dest>
+    *: "색감"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SIGNAL
+  desc: menu entry: how the signal light flashes. Short.
+  user: core
+  <source>
+    *: "Signal"
+  </source>
+  <dest>
+    *: "신호"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OPENS_WITH
+  desc: menu entry: what the app shows when it starts. Short.
+  user: core
+  <source>
+    *: "Opens with"
+  </source>
+  <dest>
+    *: "시작 화면"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TIMER
+  desc: menu entry: what the sleep timer does at its end. Short.
+  user: core
+  <source>
+    *: "Timer"
+  </source>
+  <dest>
+    *: "타이머"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SLEEP_TIMER
+  desc: title of the list of times. One line.
+  user: core
+  <source>
+    *: "Sleep timer"
+  </source>
+  <dest>
+    *: "절전 타이머"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SLEEP_TIMER_LEFT
+  desc: menu entry: the sleep timer and its minutes left
+  user: core
+  <source>
+    *: "Sleep timer: %d min"
+  </source>
+  <dest>
+    *: "절전 타이머: %d분"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SLEEP_TIMER_OFF
+  desc: menu entry: there is no sleep timer
+  user: core
+  <source>
+    *: "Sleep timer: Off"
+  </source>
+  <dest>
+    *: "절전 타이머: 끔"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_5_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "5 minutes"
+  </source>
+  <dest>
+    *: "5분"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_10_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "10 minutes"
+  </source>
+  <dest>
+    *: "10분"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_15_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "15 minutes"
+  </source>
+  <dest>
+    *: "15분"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_30_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "30 minutes"
+  </source>
+  <dest>
+    *: "30분"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_45_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "45 minutes"
+  </source>
+  <dest>
+    *: "45분"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_1_HOUR
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "1 hour"
+  </source>
+  <dest>
+    *: "1시간"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_90_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "1 hour and a half"
+  </source>
+  <dest>
+    *: "1시간 30분"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_2_HOURS
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "2 hours"
+  </source>
+  <dest>
+    *: "2시간"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP
+  desc: help; | starts a new paragraph. 'Lamp' is the app's name. {1} is AMBIENT_HELP_SWIPE or AMBIENT_HELP_QUIT, and AMBIENT_HELP_LOOK, on the players they are for. At most about 900 letters.
+  user: core
+  <source>
+    *: "Up and Down: brightness. Left and Right: colour. Select: other lights and scenes. Hold Select: this menu. Hold Left: leave.|In a scene Left changes its look, and Right stirs it.|{1}Sleep timer: the light gets dimmer over the last minutes, 10 at most, and then the screen or the player goes off. Touch a key while it dims to start the time again.|The signal light never flashes three times a second or more, because that can bring on seizures. Even so, don't look into it.|A lit screen uses the battery fast: a bright one can empty it in a few hours. Dimmer lasts longer."
+    touchscreen: "Drag up and down for brightness, sideways for colour. Tap for the controls, and again to hide them.|Touch a scene to play with it: stir the embers, let a drop fall.|{1}Sleep timer: the light gets dimmer over the last minutes, 10 at most, and then the screen or the player goes off. Touch a key while it dims to start the time again.|The signal light never flashes three times a second or more, because that can bring on seizures. Even so, don't look into it.|A lit screen uses the battery fast: a bright one can empty it in a few hours. Dimmer lasts longer."
+  </source>
+  <dest>
+    *: "위/아래: 밝기. 왼쪽/오른쪽: 색. 선택: 다른 조명과 장면. 선택 길게: 이 메뉴. 왼쪽 길게: 나가기.|장면에서는 왼쪽으로 모양을 바꾸고 오른쪽으로 장면을 건드립니다.|{1}절전 타이머: 마지막 몇 분(최대 10분) 동안 빛이 점점 어두워진 뒤 화면이나 플레이어가 꺼집니다. 어두워지는 동안 키를 누르면 시간이 다시 시작됩니다.|신호등은 발작을 일으킬 수 있으므로 1초에 세 번 이상 깜박이지 않습니다. 그래도 빛을 똑바로 쳐다보지 마세요.|켜진 화면은 배터리를 빨리 씁니다. 밝으면 몇 시간 만에 다 닳을 수 있습니다. 어두울수록 오래갑니다."
+    touchscreen: "위아래로 끌면 밝기, 옆으로 끌면 색이 바뀝니다. 탭하면 조작 버튼이 나오고 다시 탭하면 숨겨집니다.|장면을 터치해 가지고 놀 수 있습니다. 불씨를 뒤적이거나 물방울을 떨어뜨려 보세요.|{1}절전 타이머: 마지막 몇 분(최대 10분) 동안 빛이 점점 어두워진 뒤 화면이나 플레이어가 꺼집니다. 어두워지는 동안 키를 누르면 시간이 다시 시작됩니다.|신호등은 발작을 일으킬 수 있으므로 1초에 세 번 이상 깜박이지 않습니다. 그래도 빛을 똑바로 쳐다보지 마세요.|켜진 화면은 배터리를 빨리 씁니다. 밝으면 몇 시간 만에 다 닳을 수 있습니다. 어두울수록 오래갑니다."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP_LOOK
+  desc: players with full colour: stands in AMBIENT_HELP; keep the | at its end. 'Look: Dithered' as in the menu.
+  user: core
+  <source>
+    *: "Look: Dithered paints the scenes in 16 colours, mixed as a pattern of dots.|"
+  </source>
+  <dest>
+    *: "화풍: 점묘는 장면을 16색 점무늬로 섞어 그립니다.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP_SWIPE
+  desc: touchscreen with swipes from its edges: stands in AMBIENT_HELP; keep the | at its end. 'Lamp' is not named.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Swipe up from the bottom edge to leave.|"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "나가려면 아래 가장자리에서 위로 쓸어 올리세요.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP_QUIT
+  desc: other touchscreens: stands in AMBIENT_HELP; keep the | at its end. 'Quit' is the menu entry, 'Lamp' the app.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Quit in this menu leaves Lamp.|"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "이 메뉴의 종료를 누르면 램프에서 나갑니다.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ABOUT
+  desc: about text; | starts a new paragraph. 'Lamp' is the app's name.
+  user: core
+  <source>
+    *: "Lamp, for Rockbox. Free software under the GNU GPL, version 2 or later.|All the scenes are drawn as they move: there are no pictures."
+  </source>
+  <dest>
+    *: "록박스용 램프. GNU GPL 버전 2 이상의 자유 소프트웨어입니다.|모든 장면은 움직이면서 직접 그립니다. 그림 파일은 없습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

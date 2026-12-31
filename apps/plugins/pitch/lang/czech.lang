@@ -1,0 +1,726 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Czech. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PITCH_NAME
+  desc: the app: header of its first screen and title of its menu. One line; if it is wider than 100 px, the header has PITCH_PITCH with a large font.
+  user: core
+  <source>
+    *: "Pitch and Speed"
+  </source>
+  <dest>
+    *: "Výška a rychlost"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_PITCH
+  desc: how high the music sounds: name over a number, and title of a list. Short.
+  user: core
+  <source>
+    *: "Pitch"
+  </source>
+  <dest>
+    *: "Výška"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SPEED
+  desc: how fast the music plays: name over a number, and title of a list. Short.
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "Rychlost"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SPEED_COSTS
+  desc: in place of PITCH_SPEED where there is room, when time stretch works; beside it stands '1.25x'. Up to 150 px on a player 240 px wide.
+  user: core
+  <source>
+    *: "Speed, more battery"
+  </source>
+  <dest>
+    *: "Rychlost, víc baterie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SEMITONES
+  desc: beside the name 'Pitch'; %s is a number such as +2 or -0.50. Up to 100 px.
+  user: core
+  <source>
+    *: "%s semitones"
+  </source>
+  <dest>
+    *: "%s půltónů"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SEMITONES_SHORT
+  desc: the same where there is little room. Short.
+  user: core
+  <source>
+    *: "%s st"
+  </source>
+  <dest>
+    *: "%s pt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_AT_THE_LIMIT
+  desc: beside the name of a value: it can't go further. Short.
+  user: core
+  <source>
+    *: "At the limit"
+  </source>
+  <dest>
+    *: "Na limitu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_OCTAVE_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "Octave up"
+  </source>
+  <dest>
+    *: "O oktávu výš"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_2_SEMITONES_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "2 semitones up"
+  </source>
+  <dest>
+    *: "O 2 půltóny výš"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_1_SEMITONE_UP
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "1 semitone up"
+  </source>
+  <dest>
+    *: "O 1 půltón výš"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_1_SEMITONE_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "1 semitone down"
+  </source>
+  <dest>
+    *: "O 1 půltón níž"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_2_SEMITONES_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "2 semitones down"
+  </source>
+  <dest>
+    *: "O 2 půltóny níž"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_OCTAVE_DOWN
+  desc: in the list 'Pitch'. One line.
+  user: core
+  <source>
+    *: "Octave down"
+  </source>
+  <dest>
+    *: "O oktávu níž"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_ALLOW_STRETCH
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Turn on time stretch? It uses more battery."
+  </source>
+  <dest>
+    *: "Zapnout natahování času? Spotřebuje víc baterie."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_MEMORY
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Nedostatek paměti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NOW_APART
+  desc: a short notice at the bottom: speed and pitch are set apart now; may take two lines
+  user: core
+  <source>
+    *: "Apart: more battery use"
+  </source>
+  <dest>
+    *: "Zvlášť: vyšší spotřeba baterie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NOW_TOGETHER
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Pitch follows speed"
+  </source>
+  <dest>
+    *: "Výška sleduje rychlost"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_APART
+  desc: button on small players: speed and pitch are set apart. Short.
+  user: core
+  <source>
+    *: "Apart"
+  </source>
+  <dest>
+    *: "Zvlášť"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_TOGETHER
+  desc: button on small players: the pitch follows the speed. Short.
+  user: core
+  <source>
+    *: "Together"
+  </source>
+  <dest>
+    *: "Spolu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_A_B_REPEAT
+  desc: header and menu entry: a part of the song plays over and over; and a button, which says A-B if this doesn't fit. One line.
+  user: core
+  <source>
+    *: "A-B repeat"
+  </source>
+  <dest>
+    *: "Opakování A-B"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_A_B_IS_ON
+  desc: the same button while a part is repeated. Up to 50 px.
+  user: core
+  <source>
+    *: "A-B is on"
+  </source>
+  <dest>
+    *: "A-B zap"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LIST
+  desc: key hint: Select opens a list of values. Short.
+  user: core
+  <source>
+    *: "List"
+  </source>
+  <dest>
+    *: "Seznam"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LOCK
+  desc: key hint: put speed and pitch together. Short.
+  user: core
+  <source>
+    *: "Lock"
+  </source>
+  <dest>
+    *: "Spojit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_UNLOCK
+  desc: key hint: set speed and pitch apart. Short.
+  user: core
+  <source>
+    *: "Unlock"
+  </source>
+  <dest>
+    *: "Rozpojit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_RESET
+  desc: key hint: speed and pitch back to normal. Short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "~Reset"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HOLD
+  desc: key hint: Select is to be held. Short.
+  user: core
+  <source>
+    *: "Hold"
+  </source>
+  <dest>
+    *: "Podržet"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET
+  desc: key hint: use this value. Short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Nastavit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_IN_PERCENT
+  desc: menu entry. One line on a player 240 px wide.
+  user: core
+  <source>
+    *: "Show pitch in percent"
+  </source>
+  <dest>
+    *: "Výška v procentech"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_IN_SEMITONES
+  desc: menu entry. One line on a player 240 px wide.
+  user: core
+  <source>
+    *: "Show pitch in semitones"
+  </source>
+  <dest>
+    *: "Výška v půltónech"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_LARGE_STEPS
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Large steps"
+  </source>
+  <dest>
+    *: "Velké kroky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_FINE_STEPS
+  desc: menu entry. One line.
+  user: core
+  <source>
+    *: "Fine steps"
+  </source>
+  <dest>
+    *: "Jemné kroky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HOLD_TO_NUDGE
+  desc: a short notice at the bottom: the button -2% or +2% was only pressed; may take two lines
+  user: core
+  <source>
+    *: "Hold it to nudge"
+  </source>
+  <dest>
+    *: "Podržením doladíte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_END
+  desc: after the letter B, in place of a time: the end of the song. Very short.
+  user: core
+  <source>
+    *: "end"
+  </source>
+  <dest>
+    *: "konec"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A_THEN_B
+  desc: under the song's bar where there is little room. One line.
+  user: core
+  <source>
+    *: "Set A, then B"
+  </source>
+  <dest>
+    *: "Nastavte A a B"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A_THEN_B_LONG
+  desc: the same with more room; two lines
+  user: core
+  <source>
+    *: "Set A, then B. It repeats until you leave."
+  </source>
+  <dest>
+    *: "Nastavte A, pak B. Opakuje se, dokud neodejdete."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_A
+  desc: button: the part begins here. Up to 35 px.
+  user: core
+  <source>
+    *: "Set A"
+  </source>
+  <dest>
+    *: "Zde A"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_B
+  desc: button: the part ends here. Up to 35 px.
+  user: core
+  <source>
+    *: "Set B"
+  </source>
+  <dest>
+    *: "Zde B"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_CLEAR
+  desc: button and key hint: no part any more. Up to 35 px.
+  user: core
+  <source>
+    *: "Clear"
+  </source>
+  <dest>
+    *: "Zrušit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_PLAY_PAUSE
+  desc: key hint. One line.
+  user: core
+  <source>
+    *: "Play, pause"
+  </source>
+  <dest>
+    *: "Přehrát, pauza"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SKIP
+  desc: key hint: go 5 seconds back or on. One line.
+  user: core
+  <source>
+    *: "Skip"
+  </source>
+  <dest>
+    *: "Přeskočit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_MARK
+  desc: key hint: set the mark A or B to this moment. One line.
+  user: core
+  <source>
+    *: "Mark"
+  </source>
+  <dest>
+    *: "Značka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_MARK_OR_MOVE
+  desc: key hint: Select sets the mark anew, Up and Down move it. If it doesn't fit there is PITCH_SET_OR_MOVE.
+  user: core
+  <source>
+    *: "Mark, or Up/Down"
+  </source>
+  <dest>
+    *: "Značka, či Nahoru/Dolů"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_SET_OR_MOVE
+  desc: the same, shorter. One line.
+  user: core
+  <source>
+    *: "Set, Up/Down"
+  </source>
+  <dest>
+    *: "Nastavit, Nahoru/Dolů"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_SONG
+  desc: title of a message; several lines
+  user: core
+  <source>
+    *: "No song is playing"
+  </source>
+  <dest>
+    *: "Nic nehraje"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_NO_SONG_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Start one, then come back here."
+  </source>
+  <dest>
+    *: "Něco pusťte a vraťte se."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_STRETCH_IS_ON
+  desc: a short notice before the app opens, for a shortcut; may take two lines
+  user: core
+  <source>
+    *: "Time stretch is on"
+  </source>
+  <dest>
+    *: "Natahování času je zapnuté"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_STRETCH_IS_OFF
+  desc: a short notice before the app opens, for a shortcut; may take two lines
+  user: core
+  <source>
+    *: "Time stretch is off"
+  </source>
+  <dest>
+    *: "Natahování času je vypnuté"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_UNKNOWN_SWITCH
+  desc: a short notice: a shortcut has a letter that means nothing; may take two lines
+  user: core
+  <source>
+    *: "Unknown switch '%c'"
+  </source>
+  <dest>
+    *: "Neznámý přepínač „%c“"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_HELP
+  desc: help; | starts a new paragraph; {1} is where PITCH_KEYS_HELP goes. 'Together' and 'Apart' are what the lock or a button says.
+  user: core
+  <source>
+    *: "Together, a faster song is also higher, as on a turntable. This costs nothing.|Apart, time stretch keeps the pitch when you change the speed. It works the processor harder: the battery lasts less long, and large files may stutter on small players.|{1}|A-B repeat plays a part of the song over and over, for as long as this app is open."
+  </source>
+  <dest>
+    *: "Spolu je rychlejší skladba i vyšší, jako na gramofonu. Nic to nestojí.|Zvlášť drží natahování času výšku, když měníte rychlost. Víc zatěžuje procesor: baterie vydrží kratší dobu a velké soubory mohou na malých přehrávačích zadrhávat.|{1}|Opakování A-B přehrává část skladby stále dokola, dokud je aplikace otevřená."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_KEYS_HELP
+  desc: the middle of the help; | starts a new paragraph
+  user: core
+  <source>
+    *: "Up and Down change the number with the frame. Select lists common values. Right goes on to the next thing, Left back, and out from the first.|Hold Select on -2% or +2% to bring the song in step with another."
+    touchscreen: "Drag a ruler, or tap - and +. Tap a number to choose from a list. The lock puts the two together or apart.|Hold -2% or +2% to bring the song in step with another.|The arrow that appears at the top sets all back to normal."
+  </source>
+  <dest>
+    *: "Nahoru a Dolů mění číslo v rámečku. Select zobrazí běžné hodnoty. Vpravo jde na další věc, Vlevo zpět a z první ven.|Podržením Select na -2% nebo +2% sladíte skladbu s jinou."
+    touchscreen: "Táhněte pravítko nebo klepejte na - a +. Klepnutím na číslo vyberete ze seznamu. Zámek obě hodnoty spojí či rozdělí.|Podržením -2% nebo +2% sladíte skladbu s jinou.|Šipka nahoře vrátí vše do normálu."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PITCH_ABOUT
+  desc: credits and licence; | starts a new paragraph
+  user: core
+  <source>
+    *: "Pitch and Speed is part of Rockbox, after its pitch screen by Bjorn Stenberg and others.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Výška a rychlost je součást Rockboxu, podle obrazovky výšky od Bjorna Stenberga a dalších.|Svobodný software: GNU General Public License, verze 2 nebo novější."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

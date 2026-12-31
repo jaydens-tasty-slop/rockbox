@@ -170,7 +170,7 @@ void Menu::printFromProgmem(Arduboy2 * arduboy, const char * textInProgMem)
 {
     PGM_P p = (PGM_P)pgm_read_word(&(textInProgMem));
 
-    char tBuffer[strlen_P(p)];
+    char tBuffer[strlen_P(p) + 1];
     strcpy_P(tBuffer, textInProgMem);
     arduboy->print(tBuffer);
 }

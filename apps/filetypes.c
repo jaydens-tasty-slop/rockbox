@@ -39,6 +39,10 @@
 #include "icons.h"
 /*#define LOGF_ENABLE*/
 #include "logf.h"
+#ifdef HAVE_PLUGIN_INFO
+#include "plugin_list.h"
+#include "misc.h"
+#endif
 
 /* max filetypes (plugins & icons stored here) */
 #define MAX_FILETYPES 192
@@ -651,6 +655,11 @@ static const char* openwith_get_name(int selected_item, void * data,
                                      char * buffer, size_t buffer_len)
 {
     (void)data; (void)buffer; (void)buffer_len;
+#ifdef HAVE_PLUGIN_INFO
+    const char *name = data ? plugin_names_get(data, selected_item) : NULL;
+    if (name)
+        return name;
+#endif
     const char *s = strrchr(filetypes[viewers[selected_item]].plugin, '/');
     if (s)
         return s+1;
@@ -660,6 +669,14 @@ static const char* openwith_get_name(int selected_item, void * data,
 static int openwith_get_talk(int selected_item, void * data)
 {
     (void)data;
+#ifdef HAVE_PLUGIN_INFO
+    const char *name = data ? plugin_names_get(data, selected_item) : NULL;
+    if (name)
+    {
+        talk_spell(name, false);
+        return 0;
+    }
+#endif
     char viewer_filename[MAX_FILENAME];
     snprintf(viewer_filename, MAX_FILENAME, "%s." ROCK_EXTENSION,
              filetypes[viewers[selected_item]].plugin);
@@ -667,6 +684,47 @@ static int openwith_get_talk(int selected_item, void * data)
                        NULL, false);
     return 0;
 }
+
+#ifdef HAVE_PLUGIN_INFO
+static const char *openwith_get_path(int item)
+{
+    return filetypes[viewers[item]].plugin;
+}
+
+/* The names are in memory that is free while the list is open, as the stack may
+ * be deep here; without it the list has the file names */
+static void openwith_show_list(struct simplelist_info *info)
+{
+    struct plugin_names *names = NULL;
+#ifdef HAVE_SHARED_CODEC_PLUGIN_BUFFER  /* a codec may run in it */
+    int handle = 0;
+    if (core_allocatable() > 4 * sizeof(*names))
+        handle = core_alloc_ex(sizeof(*names), &buflib_ops_locked);
+    if (handle > 0)
+        names = core_get_data(handle);
+#else
+    /* A resident plugin has reserved its part of the buffer; one that runs, with
+     * this list on top of a browser it opened, may use all of it */
+    size_t size = 0;
+    void *buffer = in_plugin_activity() ? NULL : plugin_get_buffer(&size);
+    if (buffer)
+        ALIGN_BUFFER(buffer, size, sizeof(names));
+    if (buffer && size >= sizeof(*names))
+        names = buffer;
+#endif
+
+    if (names)
+        plugin_names_find(names, openwith_get_path, viewer_count);
+    info->callback_data = names;
+    simplelist_show_list(info);
+#ifdef HAVE_SHARED_CODEC_PLUGIN_BUFFER
+    if (handle > 0)
+        core_free(handle);
+#endif
+}
+#else
+#define openwith_show_list  simplelist_show_list
+#endif
 
 char* filetype_get_viewer(char *buffer, size_t buffer_len, const char* current_file)
 {
@@ -691,7 +749,7 @@ char* filetype_get_viewer(char *buffer, size_t buffer_len, const char* current_f
     info.get_icon = global_settings.show_icons?openwith_get_icon:NULL;
     info.get_talk = openwith_get_talk;
 
-    simplelist_show_list(&info);
+    openwith_show_list(&info);
 
     if (info.selection >= 0) /* run user selected viewer */
     {

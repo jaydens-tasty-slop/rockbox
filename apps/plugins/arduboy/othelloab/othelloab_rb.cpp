@@ -14,9 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Othello against the computer: pick a side, then flank the "
     "opponent's discs to flip them.", "",
-    "D-pad: move cursor. Select (A): place a disc. Select+Down (B): "
+    "D-pad: move cursor. "
+    AB_HELP("Select (A): place a disc. Select+Down (B): ", "A: place a disc. B: ")
     "pause, and from the pause screen quit to the side menu.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -5,6 +5,7 @@
 #include "irq-yp3.h"
 #include "pcm-yp3.h"
 #include "kernel.h"
+#include "timer.h"
 #include <string.h>
 #include "regs/cortex-m/cm_scb.h"
 #include "regs/cortex-m/cm_systick.h"
@@ -16,14 +17,102 @@
 /* SysTick counts the 1 MHz external reference (CSR.CLKSOURCE = 0). */
 #define SYSTICK_REF_HZ 1000000
 
+/* SysTick also runs the user timer (timer.h); there is no other timer
+ * interrupt in use. While a user timer runs with a period shorter than the
+ * kernel tick's, SysTick interrupts at the user period and the kernel tick
+ * runs once its own period has passed: exact on average, late by less
+ * than one user period. A longer user period runs off the kernel tick the
+ * same way. Periods are in microseconds of the reference. Starting or
+ * stopping the user timer restarts the count, which can make one kernel
+ * tick up to a period late. */
+#define USER_TIMER_MIN_US 100
+#define USER_TIMER_MAX_US 0x3fffffffUL
+
+static unsigned long kernel_us;    /* kernel tick period */
+static unsigned long user_period;  /* set by timer_set() */
+static unsigned long user_us;      /* running user period; 0: stopped */
+static unsigned long base_us;      /* SysTick's period */
+static unsigned long kernel_acc, user_acc;
+
+static void systick_rebase(void)
+{
+    base_us = user_us && user_us < kernel_us ? user_us : kernel_us;
+    reg_var(CM_SYSTICK_RVR) = base_us - 1;
+    reg_var(CM_SYSTICK_CVR) = 0;
+}
+
 void tick_start(unsigned int interval_ms)
 {
     reg_var(CM_SYSTICK_CSR) = 0;
     reg_assignf(CM_SCB_ICSR, PENDSTCLR(1));
-    reg_var(CM_SYSTICK_RVR) = SYSTICK_REF_HZ / 1000 * interval_ms - 1;
-    reg_var(CM_SYSTICK_CVR) = 0;
+    kernel_us = SYSTICK_REF_HZ / 1000 * interval_ms;
+    systick_rebase();
     reg_writef(CM_SCB_SHPR3, PRI_SYSTICK(YP3_PRIO_LOWEST));
     reg_assignf(CM_SYSTICK_CSR, ENABLE(1), TICKINT(1));
+}
+
+/* Each SysTick: runs the user timer when it is due, and says whether the
+ * kernel tick is due too */
+static inline bool systick_user(void)
+{
+    if (!user_us)
+        return true;
+    unsigned long us = base_us; /* the callback may stop or reset it */
+    user_acc += us;
+    if (user_acc >= user_us) {
+        user_acc -= user_us;
+        if (pfn_timer)
+            pfn_timer();
+    }
+    kernel_acc += us;
+    if (kernel_acc < kernel_us)
+        return false;
+    kernel_acc -= kernel_us;
+    return true;
+}
+
+bool timer_set(long cycles, bool start)
+{
+    unsigned long long us = ((unsigned long long)cycles * SYSTICK_REF_HZ
+                             + TIMER_FREQ / 2) / TIMER_FREQ;
+    if (cycles <= 0 || us < USER_TIMER_MIN_US || us > USER_TIMER_MAX_US)
+        return false;
+
+    int oldlevel = disable_irq_save();
+    if (start && pfn_unregister) {
+        pfn_unregister();
+        pfn_unregister = NULL;
+    }
+    user_period = us;
+    if (user_us) {              /* running: the new period from now */
+        user_us = us;
+        user_acc = 0;
+        systick_rebase();
+    }
+    restore_irq(oldlevel);
+    return true;
+}
+
+bool timer_start(void)
+{
+    if (!user_period)
+        return false;
+    int oldlevel = disable_irq_save();
+    user_us = user_period;
+    user_acc = kernel_acc = 0;
+    systick_rebase();
+    restore_irq(oldlevel);
+    return true;
+}
+
+void timer_stop(void)
+{
+    int oldlevel = disable_irq_save();
+    if (user_us) {
+        user_us = 0;
+        systick_rebase();
+    }
+    restore_irq(oldlevel);
 }
 
 #ifdef YP3_DEV
@@ -251,6 +340,8 @@ unsigned long yp3_tick_us, yp3_dma_us, yp3_dma_irqs, yp3_switches;
 
 void systick_body(const uint32_t *frame)
 {
+    if (!systick_user())
+        return;
     unsigned long t0 = sl6801_us();
     yp3_dev_trace_tick(frame[EXC_FRAME_PC]);
     thread_snap_tick(frame[EXC_FRAME_PC]);
@@ -283,7 +374,8 @@ __attribute__((naked)) void systick_handler(void)
 #else
 void systick_handler(void)
 {
-    call_tick_tasks();
+    if (systick_user())
+        call_tick_tasks();
 }
 #endif
 

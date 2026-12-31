@@ -60,11 +60,21 @@
  * grokking near the end of the file */
 
 
+#ifdef TREMOR_ONE_PAGE
+#define _pagein_last(vf,og) ogg_stream_pagein_sync(&(vf)->os,og,&(vf)->oy)
+#else
+#define _pagein_last(vf,og) ogg_stream_pagein(&(vf)->os,og,true)
+#endif
+
 /* read a little more data from the file/pipe into the ogg_sync framer */
 static long _get_data(OggVorbis_File *vf){
   if(!(vf->callbacks.read_func))return(-1);
   if(vf->datasource){
+#ifdef TREMOR_ONE_PAGE
+    char *buffer=ogg_sync_buffer_stream(&vf->oy,&vf->os,CHUNKSIZE);
+#else
     char *buffer=ogg_sync_buffer(&vf->oy,CHUNKSIZE);
+#endif
     long bytes=(vf->callbacks.read_func)(buffer,1,CHUNKSIZE,vf->datasource);
     if(bytes>0)ogg_sync_wrote(&vf->oy,bytes);
     return(bytes);
@@ -490,7 +500,13 @@ static ogg_int64_t _initial_pcmoffset(OggVorbis_File *vf, vorbis_info *vi){
     if(ogg_page_serialno(&og)!= serialno) continue;
 
     /* count blocksizes of all frames in the page */
-    ogg_stream_pagein(&vf->os,&og,true);
+#ifdef TREMOR_ONE_PAGE
+    ogg_int64_t granulepos=ogg_page_granulepos(&og);
+#define PAGE_GRANULEPOS granulepos  /* og's bytes are gone after this */
+#else
+#define PAGE_GRANULEPOS ogg_page_granulepos(&og)
+#endif
+    _pagein_last(vf,&og);
     while((result=ogg_stream_packetout(&vf->os,&op))){
       if(result>0){ /* ignore holes */
         long thisblock=vorbis_packet_blocksize(vi,&op);
@@ -500,9 +516,9 @@ static ogg_int64_t _initial_pcmoffset(OggVorbis_File *vf, vorbis_info *vi){
       }
     }
 
-    if(ogg_page_granulepos(&og)!=-1){
+    if(PAGE_GRANULEPOS!=-1){
       /* pcm offset of last packet on the first audio page */
-      accumulated= ogg_page_granulepos(&og)-accumulated;
+      accumulated= PAGE_GRANULEPOS-accumulated;
       break;
     }
   }
@@ -915,7 +931,7 @@ static int _fetch_and_process_packet(OggVorbis_File *vf,
 
     /* the buffered page is the data we want, and we're ready for it;
        add it to the stream state */
-    ogg_stream_pagein(&vf->os,&og,true);
+    _pagein_last(vf,&og);
 
   }
 }
@@ -1157,6 +1173,11 @@ int ov_raw_seek(OggVorbis_File *vf,ogg_int64_t pos){
         int result=ogg_stream_packetout(&work_os,&op);
 
         if(result>0){
+#ifdef TREMOR_ONE_PAGE
+          /* the scratch state has no data; both states end alike */
+          op.packet=vf->os.body_data+vf->os.body_fill-
+            (work_os.body_fill-(op.packet-work_os.body_data));
+#endif
 
           if(vf->vi[vf->current_link].codec_setup){
             thisblock=vorbis_packet_blocksize(vf->vi+vf->current_link,&op);
@@ -1242,9 +1263,18 @@ int ov_raw_seek(OggVorbis_File *vf,ogg_int64_t pos){
         firstflag=(pagepos<=vf->dataoffsets[link]);
       }
 
+#ifdef TREMOR_ONE_PAGE
+      lastflag=ogg_page_eos(&og);
+      /* before ogg_stream_pagein() can move data that isn't there */
+      work_os.body_fill-=work_os.body_returned;
+      work_os.body_returned=0;
+      ogg_stream_pagein(&work_os,&og,false);
+      _pagein_last(vf,&og);
+#else
       ogg_stream_pagein(&vf->os,&og,true);
       ogg_stream_pagein(&work_os,&og,true);
       lastflag=ogg_page_eos(&og);
+#endif
 
     }
   }
@@ -1313,6 +1343,12 @@ int ov_pcm_seek_page(OggVorbis_File *vf,ogg_int64_t pos){
     total-=vf->pcmlengths[link*2+1];
     if(pos>=total)break;
   }
+
+#ifdef TREMOR_ONE_PAGE
+  /* The old page's rest is of no use any more: its buffer takes the pages of
+     the search */
+  ogg_stream_reset(&vf->os);
+#endif
 
   /* search within the logical bitstream for the page with the highest
      pcm_pos preceding (or equal to) pos.  There is a danger here;
@@ -1431,7 +1467,7 @@ int ov_pcm_seek_page(OggVorbis_File *vf,ogg_int64_t pos){
       }
 
       ogg_stream_reset_serialno(&vf->os,vf->current_serialno);
-      ogg_stream_pagein(&vf->os,&og,true);
+      _pagein_last(vf,&og);
 
       /* The target is in the first audio page, which is where we are
          now: decoding starts with its first packet, at the beginning of
@@ -1566,7 +1602,7 @@ int ov_pcm_seek(OggVorbis_File *vf,ogg_int64_t pos){
         lastblock=0;
       }
 
-      ogg_stream_pagein(&vf->os,&og,true);
+      _pagein_last(vf,&og);
     }
   }
 

@@ -111,6 +111,9 @@ struct font {
     uint32_t file_width_offset;    /* offset to file width data    */
     uint32_t file_offset_offset;   /* offset to file offset data   */
     int long_offset;
+#ifdef HAVE_FONT_FALLBACK
+    int32_t default_offset;        /* the default glyph's bitmap (cached) */
+#endif
 #endif
 
 };
@@ -134,6 +137,34 @@ void font_enable_all(void);
 struct font* font_get(int font);
 void set_ui_font(int font); /* when FONT_UI is supplied this font will be tried first */
 
+#if defined(HAVE_FONT_FALLBACK) && !defined(__PCTOOL__) && !defined(BOOTLOADER)
+/* Characters a font lacks are drawn from one more font on the disk,
+ * FONT_FALLBACK_FILE, loaded when text first needs it. Text output calls
+ * these around a string: before it takes the font, and after.
+ * FONT_FALLBACK_KEEP (a target whose playback takes all free memory, and
+ * keeps it): loaded with the first font of the boot, and never freed. */
+void font_fallback_prepare(const unsigned char *str, int font);
+void font_fallback_close(void);
+#else
+#define font_fallback_prepare(str, font) do {} while (0)
+#define font_fallback_close() do {} while (0)
+#endif
+#if defined(HAVE_FONT_FALLBACK) && !defined(FONT_FALLBACK_KEEP) && \
+    !defined(__PCTOOL__) && !defined(BOOTLOADER)
+/* Does the font lack a letter of the text? */
+bool font_needs_fallback(const unsigned char *str, int font);
+bool font_fallback_loaded(void);
+/* Before somebody takes all free memory and still shows such texts: the
+ * fallback is loaded and stays until font_fallback_let_go() */
+void font_fallback_hold(void);
+void font_fallback_let_go(void);
+#else
+#define font_needs_fallback(str, font) false
+#define font_fallback_loaded() false
+#define font_fallback_hold() do {} while (0)
+#define font_fallback_let_go() do {} while (0)
+#endif
+
 int font_measurestring(const unsigned char *str, size_t maxbytes, size_t maxwidth, int *w, int *h, int fontnum);
 int font_getstringnsize(const unsigned char *str, size_t maxbytes, int *w, int *h, int fontnumber);
 int font_getstringsize(const unsigned char *str, int *w, int *h, int fontnumber);
@@ -147,6 +178,7 @@ const unsigned char * font_get_bits(struct font* ft, ucschar_t ch);
  * are shared. The lock (recursive) is held across each of them. */
 void font_text_lock(void);
 void font_text_unlock(void);
+bool font_text_locked_elsewhere(void);
 #else
 static inline void font_text_lock(void) {}
 static inline void font_text_unlock(void) {}

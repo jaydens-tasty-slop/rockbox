@@ -15,10 +15,12 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "A role-playing saga: part one. Explore the towers, fight turn-based battles and find the seals.", "",
     "Directions: walk, choose.", "",
-    "Select: the B button (accept, open the menu on the map).", "",
-    "Select + Down: the A button (cancel, back).", "",
-    "Hold Select + Up for 0.5 s: pause menu. The title's UPLOAD item and the "
-    "end-of-game upload do nothing here; QUIT GAME leaves the game.",
+    AB_HELP("Select: the B button (accept, open the menu on the map).",
+            "B: accept, open the menu on the map."), "",
+    AB_HELP("Select + Down: the A button (cancel, back).", "A: cancel, back."), "",
+    AB_HELP("Hold Select + Up for 0.5 s: pause menu. ", "")
+    "The title's UPLOAD item and the end-of-game upload do nothing here; QUIT GAME leaves the "
+    "game.",
     NULL
 };
 
@@ -26,7 +28,8 @@ static const char *const credits[] = {
     "Shattered Lands: Towers of Perdition", "",
     "Justin (tuxinator2009) Davis, 2019-2020.", "",
     "https://github.com/tuxinator2009/ShatteredLands", "",
-    "License: GPL-3.0 or later (code and art).",
+    "License: MIT. The author changed it from GPL-3.0 or later in January "
+    "2020; the source files still name the GPL.",
     NULL
 };
 

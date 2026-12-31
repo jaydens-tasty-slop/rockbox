@@ -1,0 +1,1264 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Thai. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: TILT_STEER_WITH
+  desc: menu entry, and title of the list of TILT_BY_TILT and TILT_BY_KEYS
+  user: core
+  <source>
+    *: "Steer with"
+  </source>
+  <dest>
+    *: "บังคับด้วย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_BY_TILT
+  desc: in the list TILT_STEER_WITH: by tilting the player
+  user: core
+  <source>
+    *: "Tilt"
+  </source>
+  <dest>
+    *: "การเอียง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_BY_KEYS
+  desc: in the list TILT_STEER_WITH: not by tilting
+  user: core
+  <source>
+    *: "Direction keys"
+    touchscreen: "Keys or a finger"
+  </source>
+  <dest>
+    *: "ปุ่มทิศทาง"
+    touchscreen: "ปุ่มหรือนิ้ว"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEVEL_NOW
+  desc: menu entry and button: as the player is held now is level from here on
+  user: core
+  <source>
+    *: "Level now"
+  </source>
+  <dest>
+    *: "ตั้งตอนนี้เป็นระดับ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_IS_LEVEL_NOW
+  desc: short message after TILT_LEVEL_NOW
+  user: core
+  <source>
+    *: "This is level now"
+  </source>
+  <dest>
+    *: "ตอนนี้คือระดับตรง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SET_UP
+  desc: menu entry: find out how the motion sensor sits in the case
+  user: core
+  <source>
+    *: "Set up tilt"
+  </source>
+  <dest>
+    *: "ตั้งค่าการเอียง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NO_SENSOR_STEER
+  desc: line on the first screen of a game
+  user: core
+  <source>
+    *: "No sensor: use the keys"
+    touchscreen: "No motion sensor: drag to steer"
+  </source>
+  <dest>
+    *: "ไม่มีเซนเซอร์: ใช้ปุ่ม"
+    touchscreen: "ไม่มีเซนเซอร์: ลากเพื่อบังคับ"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEVELS
+  desc: button of the first screen, and header of the list of a game's levels
+  user: core
+  <source>
+    *: "Levels"
+  </source>
+  <dest>
+    *: "ด่าน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_START
+  desc: button of the first screen, half the screen wide: to a toy that isn't won or lost
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "เริ่ม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_PLAY
+  desc: button of the first screen: begin a game
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "เล่น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_FOR_MENU
+  desc: key hint: Select, held, opens the menu
+  user: core
+  <source>
+    *: "Hold for the menu"
+  </source>
+  <dest>
+    *: "กดค้างเพื่อเปิดเมนู"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_MENU
+  desc: the same as TILT_HOLD_FOR_MENU on a small screen: very short
+  user: core
+  <source>
+    *: "Hold: menu"
+  </source>
+  <dest>
+    *: "กดค้าง: เมนู"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_LEVEL
+  desc: on a card before a game begins: hold the player level
+  user: core
+  <source>
+    *: "Hold it level"
+  </source>
+  <dest>
+    *: "ถือให้ตรง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_READY
+  desc: on a card before a game begins or goes on
+  user: core
+  <source>
+    *: "Ready"
+  </source>
+  <dest>
+    *: "พร้อม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOW_TO_PAUSE
+  desc: on a card before a game begins, under TILT_READY
+  user: core
+  <source>
+    *: "Select: pause"
+    touchscreen: "Tap to pause"
+  </source>
+  <dest>
+    *: "Select: หยุด"
+    touchscreen: "แตะเพื่อหยุด"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_PAUSED
+  desc: header of the screen with a paused game
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "หยุดชั่วคราว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_GO_ON
+  desc: button and key hint: out of the pause
+  user: core
+  <source>
+    *: "Go on"
+  </source>
+  <dest>
+    *: "เล่นต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_START_AGAIN
+  desc: button of a paused game: a new one
+  user: core
+  <source>
+    *: "Start again"
+  </source>
+  <dest>
+    *: "เริ่มใหม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MENU
+  desc: button of a paused game
+  user: core
+  <source>
+    *: "Menu"
+  </source>
+  <dest>
+    *: "เมนู"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEAVE
+  desc: button, half the screen wide: to the game's first screen
+  user: core
+  <source>
+    *: "Leave"
+  </source>
+  <dest>
+    *: "ออก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_AGAIN
+  desc: button, half the screen wide: the same once more
+  user: core
+  <source>
+    *: "Again"
+  </source>
+  <dest>
+    *: "อีกครั้ง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NEXT
+  desc: button, half the screen wide: the next level
+  user: core
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "ถัดไป"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NEW_BEST
+  desc: above the result of a game that is better than any before
+  user: core
+  <source>
+    *: "A new best"
+  </source>
+  <dest>
+    *: "สถิติใหม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_STILL_TITLE
+  desc: setting up the sensor, 1st step: header
+  user: core
+  <source>
+    *: "Hold still"
+  </source>
+  <dest>
+    *: "ถือนิ่งๆ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_STILL
+  desc: setting up the sensor, 1st step: what to do
+  user: core
+  <source>
+    *: "Hold the player as you like to play."
+  </source>
+  <dest>
+    *: "ถือเครื่องในท่าที่ชอบเล่น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_RIGHT_TITLE
+  desc: setting up the sensor, 2nd step: header
+  user: core
+  <source>
+    *: "Tilt right"
+  </source>
+  <dest>
+    *: "เอียงขวา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_RIGHT_SIDE
+  desc: setting up the sensor, 2nd step: what to do
+  user: core
+  <source>
+    *: "Lower the right side."
+  </source>
+  <dest>
+    *: "ลดด้านขวาลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_AWAY_TITLE
+  desc: setting up the sensor, 3rd step: header
+  user: core
+  <source>
+    *: "Tilt away"
+  </source>
+  <dest>
+    *: "เอียงออก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TOP_EDGE
+  desc: setting up the sensor, 3rd step: what to do
+  user: core
+  <source>
+    *: "Lower the top edge."
+  </source>
+  <dest>
+    *: "ลดขอบบนลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TRY_TITLE
+  desc: setting up the sensor, last step: header
+  user: core
+  <source>
+    *: "Try it"
+  </source>
+  <dest>
+    *: "ลองดู"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TRY
+  desc: setting up the sensor, last step: a ball rolls about under this
+  user: core
+  <source>
+    *: "Does the ball roll the right way?"
+  </source>
+  <dest>
+    *: "ลูกบอลกลิ้งถูกทางไหม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NO_SENSOR_TITLE
+  desc: header when the sensor doesn't answer
+  user: core
+  <source>
+    *: "No motion sensor"
+  </source>
+  <dest>
+    *: "ไม่มีเซนเซอร์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_NO_SENSOR
+  desc: under TILT_NO_SENSOR_TITLE
+  user: core
+  <source>
+    *: "It does not answer. The direction keys steer."
+  </source>
+  <dest>
+    *: "เซนเซอร์ไม่ตอบ ใช้ปุ่มทิศทางบังคับ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_POINTS_OTHER
+  desc: how many points a level gave, 1 to 3; for other numbers
+  user: core
+  <source>
+    *: "%d points"
+  </source>
+  <dest>
+    *: "%d คะแนน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_FALLS_OTHER
+  desc: how often the marble fell into a hole; for other numbers
+  user: core
+  <source>
+    *: "%d falls"
+  </source>
+  <dest>
+    *: "ตก %d ครั้ง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_RINGS_OTHER
+  desc: Canyon Kite: under a large number: rings the kite flew through; the number isn't in it; for other numbers
+  user: core
+  <source>
+    *: "rings"
+  </source>
+  <dest>
+    *: "ห่วง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_BEST_OTHER
+  desc: Canyon Kite: line on the first screen; for other numbers
+  user: core
+  <source>
+    *: "Best: %d rings"
+  </source>
+  <dest>
+    *: "ดีที่สุด: %d ห่วง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_NAME
+  desc: a game's name, header and title: a drop of dew bounces up from leaf to leaf. May be translated.
+  user: dewpoint
+  <source>
+    *: "Dew Point"
+  </source>
+  <dest>
+    *: "จุดน้ำค้าง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_HOW
+  desc: how to play, on the first screen: two lines
+  user: dewpoint
+  <source>
+    *: "Tilt left and right. Bounce as high as you can."
+  </source>
+  <dest>
+    *: "เอียงซ้ายขวา เด้งให้สูงที่สุด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters.
+  user: dewpoint
+  <source>
+    *: "A drop of dew bounces by itself. Tilt the player to the left or right to steer it to the next leaf. The sides of the garden meet: leave at one, come in at the other.|Brown leaves break after one bounce. A closed bud opens and throws you up. Beetles walk.|Rain makes the drop larger, thorns make it smaller. Without water it is over. A dandelion seed carries you for a while.|Without tilt the direction keys steer, or a finger that drags.|Pause with Select or a tap; leave from there."
+  </source>
+  <dest>
+    *: "หยดน้ำค้างเด้งเอง เอียงเครื่องซ้ายหรือขวา เพื่อพาไปใบไม้ถัดไป ขอบสวนต่อกัน: ออกด้านหนึ่ง เข้าอีกด้าน|ใบสีน้ำตาลจะหัก หลังเด้งครั้งเดียว ดอกตูมจะบาน และดีดคุณขึ้น แมลงปีกแข็งเดินไปมา|ฝนทำให้หยดใหญ่ขึ้น หนามทำให้เล็กลง หมดน้ำคือจบ เมล็ดแดนดิไลออน จะพาลอยไปสักพัก|ถ้าไม่ใช้การเอียง ใช้ปุ่มทิศทาง หรือลากนิ้วบังคับ|หยุดด้วย Select หรือแตะ แล้วออกจากตรงนั้น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_ABOUT
+  desc: about text; | starts a new paragraph
+  user: dewpoint
+  <source>
+    *: "Dew Point, a game for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "จุดน้ำค้าง เกมสำหรับ Rockbox|GPL 2 หรือใหม่กว่า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_FELL
+  desc: header of the result: the game is over
+  user: dewpoint
+  <source>
+    *: "The drop fell"
+  </source>
+  <dest>
+    *: "หยดน้ำร่วงแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEW_DRIED
+  desc: header of the result: the game is over, for the drop has no water left
+  user: dewpoint
+  <source>
+    *: "All dried up"
+  </source>
+  <dest>
+    *: "แห้งหมดแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_METRES
+  desc: under a large number, how high the drop came: 12.34
+  user: dewpoint
+  <source>
+    *: "metres"
+  </source>
+  <dest>
+    *: "เมตร"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_METRES_BEST
+  desc: the same with the best before it; {1}: 23.45
+  user: dewpoint
+  <source>
+    *: "metres, best {1}"
+  </source>
+  <dest>
+    *: "เมตร, ดีที่สุด {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_BEST_METRES
+  desc: line on the first screen; {1}: 23.45
+  user: dewpoint
+  <source>
+    *: "Best: {1} m"
+  </source>
+  <dest>
+    *: "ดีที่สุด: {1} ม."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_NAME
+  desc: a game's name, header and title: roll a marble past the holes of a wooden tray. May be translated.
+  user: marbletray
+  <source>
+    *: "Marble Tray"
+  </source>
+  <dest>
+    *: "ถาดลูกแก้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_HOW
+  desc: how to play, on the first screen: two lines
+  user: marbletray
+  <source>
+    *: "Tilt the tray. Roll the marble to the green ring."
+  </source>
+  <dest>
+    *: "เอียงถาด กลิ้งลูกแก้ว ไปที่ห่วงสีเขียว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters.
+  user: marbletray
+  <source>
+    *: "Tilt the player and the marble rolls. Bring it to the green ring, past the holes: one that falls in starts again, and the clock goes on.|Where a hole takes up half the way, keep the marble against the wall across from it.|Every level can be solved, and all are open from the start. They get longer and have more holes. Three points are for the time a careful player takes.|Without tilt the direction keys lean the tray, or a finger that drags.|Pause with Select or a tap."
+  </source>
+  <dest>
+    *: "เอียงเครื่อง ลูกแก้วจะกลิ้ง พาไปที่ห่วงสีเขียว โดยหลบหลุม: ถ้าตกหลุม ต้องเริ่มใหม่ และเวลาเดินต่อ|ตรงที่หลุมกินทางครึ่งหนึ่ง ให้ลูกแก้ว ชิดกำแพงฝั่งตรงข้าม|ทุกด่านแก้ได้ และเปิดให้เล่นตั้งแต่แรก ด่านหลังๆ ยาวขึ้น และมีหลุมมากขึ้น สามคะแนน คือเวลาของ ผู้เล่นที่ระมัดระวัง|ถ้าไม่ใช้การเอียง ใช้ปุ่มทิศทาง หรือลากนิ้วเอียงถาด|หยุดด้วย Select หรือแตะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MARBLE_ABOUT
+  desc: about text; | starts a new paragraph
+  user: marbletray
+  <source>
+    *: "Marble Tray, a game for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "ถาดลูกแก้ว เกมสำหรับ Rockbox|GPL 2 หรือใหม่กว่า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SOLVED
+  desc: line on the first screen: how many of a game's levels are solved
+  user: marbletray
+  <source>
+    *: "{1} of {2} solved"
+  </source>
+  <dest>
+    *: "แก้แล้ว {1} จาก {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_LEVEL
+  desc: a level of a game; {1} is its number. Beside the time and in a list: short.
+  user: marbletray
+  <source>
+    *: "Level {1}"
+  </source>
+  <dest>
+    *: "ด่าน {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_POINTS_AND_FALLS
+  desc: under the time a level took: {1} is TILT_POINTS with its number, {2} TILT_FALLS
+  user: marbletray
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_NAME
+  desc: a game's name, header and title: a kite flies through rings in a canyon. May be translated.
+  user: canyonkite
+  <source>
+    *: "Canyon Kite"
+  </source>
+  <dest>
+    *: "ว่าวในหุบเขา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_HOW
+  desc: how to play, on the first screen: two lines
+  user: canyonkite
+  <source>
+    *: "Tilt to steer. Fly through the rings."
+  </source>
+  <dest>
+    *: "เอียงเพื่อบังคับ บินลอดห่วง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. Timed and Free are TILT_KITE_TIMED and TILT_KITE_FREE.
+  user: canyonkite
+  <source>
+    *: "The kite flies by itself. Tilt the player left or right to steer, towards you to climb and away from you to dive.|Each ring winds up the clock. The yellow one is next. A wall costs a second. The kite gets faster with every ring.|Timed or Free, on the first screen: Free has no clock, to fly for the view.|Without tilt the direction keys steer, or a finger that drags.|Pause with Select or a tap; leave from there."
+  </source>
+  <dest>
+    *: "ว่าวบินเอง เอียงเครื่องซ้ายขวา เพื่อบังคับ เอียงเข้าหาตัวเพื่อบินขึ้น เอียงออกเพื่อดิ่งลง|ห่วงทุกวงเติมเวลา วงสีเหลืองคือวงถัดไป ชนผนังเสียหนึ่งวินาที ว่าวเร็วขึ้นทุกห่วง|จับเวลา หรือ อิสระ ในหน้าแรก: อิสระ ไม่มีนาฬิกา บินชมวิวได้|ถ้าไม่ใช้การเอียง ใช้ปุ่มทิศทาง หรือลากนิ้วบังคับ|หยุดด้วย Select หรือแตะ แล้วออกจากตรงนั้น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_ABOUT
+  desc: about text; | starts a new paragraph. Names and licences stay.
+  user: canyonkite
+  <source>
+    *: "Canyon Kite, a game for Rockbox.|GPL 2 or later.|Its 3D is drawn by small3dlib by Miloslav Ciz (drummyfish), CC0 1.0."
+  </source>
+  <dest>
+    *: "ว่าวในหุบเขา เกมสำหรับ Rockbox|GPL 2 หรือใหม่กว่า|กราฟิก 3D วาดด้วย small3dlib โดย Miloslav Ciz (drummyfish), CC0 1.0"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_OVER
+  desc: header of the result: the game is over
+  user: canyonkite
+  <source>
+    *: "Time is up"
+  </source>
+  <dest>
+    *: "หมดเวลา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_RINGS_BEST
+  desc: the same with the best before it: {1} is TILT_KITE_RINGS, {2} a number
+  user: canyonkite
+  <source>
+    *: "{1}, best {2}"
+  </source>
+  <dest>
+    *: "{1}, ดีที่สุด {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_TIMED
+  desc: button of the first screen, half the screen wide: flying against the clock
+  user: canyonkite
+  <source>
+    *: "Timed"
+  </source>
+  <dest>
+    *: "จับเวลา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KITE_FREE
+  desc: button of the first screen, half the screen wide: flying without a clock
+  user: canyonkite
+  <source>
+    *: "Free"
+  </source>
+  <dest>
+    *: "อิสระ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_NAME
+  desc: a toy's name, header and title: coloured sand runs between two panes of glass. May be translated.
+  user: sandpicture
+  <source>
+    *: "Sand Picture"
+  </source>
+  <dest>
+    *: "ภาพทราย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_HOW
+  desc: what to do, on the first screen: two lines
+  user: sandpicture
+  <source>
+    *: "Tilt it and the sand runs. Shake it to mix."
+  </source>
+  <dest>
+    *: "เอียงให้ทรายไหล เขย่าเพื่อผสม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters.
+  user: sandpicture
+  <source>
+    *: "Coloured sand between two panes of glass. Tilt the player any way, or turn it upside down, and the sand runs there. Lay it flat and the sand rests.|Shake the player to mix the colours.|The first button on the first screen changes what is in the frame.|Without tilt the direction keys, or a finger that drags, say which way is down.|Pause with Select or a tap."
+  </source>
+  <dest>
+    *: "ทรายสี อยู่ระหว่างกระจกสองแผ่น เอียงเครื่องทางไหน หรือกลับหัว ทรายจะไหลไปทางนั้น วางราบ ทรายจะนิ่ง|เขย่าเครื่องเพื่อผสมสี|ปุ่มแรกในหน้าแรก เปลี่ยนสิ่งที่อยู่ในกรอบ|ถ้าไม่ใช้การเอียง ใช้ปุ่มทิศทาง หรือลากนิ้ว บอกว่าทิศไหนคือด้านล่าง|หยุดด้วย Select หรือแตะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_ABOUT
+  desc: about text; | starts a new paragraph
+  user: sandpicture
+  <source>
+    *: "Sand Picture, a toy for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "ภาพทราย ของเล่นสำหรับ Rockbox|GPL 2 หรือใหม่กว่า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_FRAME
+  desc: button of the first screen, half the screen wide: an empty frame with sand
+  user: sandpicture
+  <source>
+    *: "Frame"
+  </source>
+  <dest>
+    *: "กรอบ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_HOURGLASS
+  desc: button of the first screen, half the screen wide: sand in an hourglass
+  user: sandpicture
+  <source>
+    *: "Hourglass"
+  </source>
+  <dest>
+    *: "นาฬิกาทราย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_SHELVES
+  desc: button of the first screen, half the screen wide: sand falls over shelves
+  user: sandpicture
+  <source>
+    *: "Shelves"
+  </source>
+  <dest>
+    *: "ชั้น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SAND_PEGS
+  desc: button of the first screen, half the screen wide: sand falls between pegs
+  user: sandpicture
+  <source>
+    *: "Pegs"
+  </source>
+  <dest>
+    *: "หมุด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_NAME
+  desc: an app's name, header and title: the tool with a bubble
+  user: spiritlevel
+  <source>
+    *: "Spirit Level"
+  </source>
+  <dest>
+    *: "ระดับน้ำ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. Calibrate is TILT_CALIBRATE.
+  user: spiritlevel
+  <source>
+    *: "Lay the player on its back and the round glass shows which way is up: the bubble floats there. Stand it on an edge and a vial shows whether that edge is level.|Select, or a tap, holds the reading.|Calibrate once: two readings on a table, the second with the player turned half round, tell the sensor's own error from the table's slope. It is for the player on its back.|A hundred percent are 45 degrees."
+  </source>
+  <dest>
+    *: "วางเครื่องหงาย กระจกกลม จะบอกว่าด้านไหนสูง: ฟองจะลอยไปทางนั้น ตั้งเครื่องบนขอบ หลอดแก้วจะบอกว่า ขอบนั้นได้ระดับหรือไม่|Select หรือแตะ ค้างค่าที่อ่านได้|ปรับเทียบครั้งเดียว: อ่านค่าบนโต๊ะสองครั้ง ครั้งที่สอง หมุนเครื่องครึ่งรอบ จะแยกความคลาด ของเซนเซอร์ ออกจากความเอียงของโต๊ะ ใช้กับการวางหงาย|ร้อยเปอร์เซ็นต์คือ 45 องศา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_ABOUT
+  desc: about text; | starts a new paragraph
+  user: spiritlevel
+  <source>
+    *: "Spirit Level for Rockbox.|GPL 2 or later."
+  </source>
+  <dest>
+    *: "ระดับน้ำสำหรับ Rockbox|GPL 2 หรือใหม่กว่า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_UNIT
+  desc: menu entry, and title of the list of the three units
+  user: spiritlevel
+  <source>
+    *: "Unit"
+  </source>
+  <dest>
+    *: "หน่วย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_DEGREES
+  desc: unit, in a list and under a large number: 1.5
+  user: spiritlevel
+  <source>
+    *: "degrees"
+  </source>
+  <dest>
+    *: "องศา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_PERCENT
+  desc: unit, in a list and under a large number: 2.6
+  user: spiritlevel
+  <source>
+    *: "percent"
+  </source>
+  <dest>
+    *: "เปอร์เซ็นต์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MM_PER_METRE
+  desc: unit, in a list and under a large number: 26
+  user: spiritlevel
+  <source>
+    *: "mm per metre"
+  </source>
+  <dest>
+    *: "มม. ต่อเมตร"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HELD
+  desc: under a large number, in place of the unit: the reading is held
+  user: spiritlevel
+  <source>
+    *: "Held"
+  </source>
+  <dest>
+    *: "ค้างไว้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_IS_LEVEL
+  desc: under a large number, in place of the unit: it lies level
+  user: spiritlevel
+  <source>
+    *: "Level"
+  </source>
+  <dest>
+    *: "ได้ระดับ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_HOLD_READING
+  desc: key hint: Select holds the reading. Short.
+  user: spiritlevel
+  <source>
+    *: "Hold"
+  </source>
+  <dest>
+    *: "ค้างค่า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_NO_SENSOR
+  desc: title in the middle of the screen
+  user: spiritlevel
+  <source>
+    *: "No sensor"
+  </source>
+  <dest>
+    *: "ไม่มีเซนเซอร์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_SPIRIT_NO_ANSWER
+  desc: under TILT_SPIRIT_NO_SENSOR
+  user: spiritlevel
+  <source>
+    *: "This player's motion sensor doesn't answer."
+  </source>
+  <dest>
+    *: "เซนเซอร์การเคลื่อนไหว ของเครื่องนี้ไม่ตอบ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATE
+  desc: menu entry, and header of the screen that does it
+  user: spiritlevel
+  <source>
+    *: "Calibrate"
+  </source>
+  <dest>
+    *: "ปรับเทียบ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATE_FIRST
+  desc: calibrating, 1st step: what to do
+  user: spiritlevel
+  <source>
+    *: "Lay the player on a table, on its back."
+  </source>
+  <dest>
+    *: "วางเครื่องหงายบนโต๊ะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATE_SECOND
+  desc: calibrating, 2nd step: what to do
+  user: spiritlevel
+  <source>
+    *: "Turn it half round on the same spot, top to where the bottom was."
+  </source>
+  <dest>
+    *: "หมุนครึ่งรอบ ที่จุดเดิม ให้ด้านบน ไปอยู่ที่ด้านล่างเดิม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_TURN_ROUND
+  desc: spoken after the 1st step
+  user: spiritlevel
+  <source>
+    *: "Turn it half round"
+  </source>
+  <dest>
+    *: "หมุนครึ่งรอบ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_MEASURE
+  desc: button: begin to measure
+  user: spiritlevel
+  <source>
+    *: "Measure"
+  </source>
+  <dest>
+    *: "วัด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_KEEP_STILL
+  desc: in the place of TILT_MEASURE while it measures
+  user: spiritlevel
+  <source>
+    *: "Keep still..."
+  </source>
+  <dest>
+    *: "อย่าขยับ..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_CALIBRATED
+  desc: short message at the end
+  user: spiritlevel
+  <source>
+    *: "Calibrated"
+  </source>
+  <dest>
+    *: "ปรับเทียบแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TILT_ON_ITS_BACK
+  desc: short message: the player wasn't on its back while measuring
+  user: spiritlevel
+  <source>
+    *: "Lay it on its back"
+  </source>
+  <dest>
+    *: "วางหงายเครื่อง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

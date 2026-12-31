@@ -126,8 +126,14 @@
 #define PIN_SD_3_8          YP3_PIN(3, 8, MUX_SD, 0, DIR_1, PULL_UP)
 #define PIN_SD_3_9          YP3_PIN(3, 9, MUX_SD, 0, DIR_1, PULL_UP)
 
+#ifdef YP3_VARIANT_T28M
+/* The T28M's take direction code 1 (F-0244, the YP3-S's in F-0225) */
+#define PIN_TUNER_SDA       YP3_PIN(1, 11, MUX_I2C, 0, DIR_1, PULL_8)
+#define PIN_TUNER_SCL       YP3_PIN(1, 13, MUX_I2C, 0, DIR_1, PULL_8)
+#else
 #define PIN_TUNER_SDA       YP3_PIN(1, 11, MUX_I2C, 0, DIR_0, PULL_8)
 #define PIN_TUNER_SCL       YP3_PIN(1, 13, MUX_I2C, 0, DIR_0, PULL_8)
+#endif
 /* 12 MHz reference out (fmradio-i2c-yp3.c) */
 #define PIN_TUNER_REFCLK    YP3_PIN(3, 11, MUX_ALT5, 0, DIR_3, PULL_NONE)
 /* Tuner audio reaches the codec ADC through GPIO1.20/1.21 (which is left
@@ -143,7 +149,12 @@
 #define PIN_BACKLIGHT_PWM   YP3_PIN(1, 17, MUX_ALT5, 0, DIR_0, PULL_NONE)
 /* Speaker amplifier enable (observed: pull code 0xb = speaker on, no pull
  * = off; mux 0, latch low). */
+#ifdef YP3_VARIANT_T28M
+/* The T28M's on is pull code 8 (stock firmware's, F-0246) */
+#define PIN_AMP_ON          YP3_PIN(1, 30, MUX_GPIO, 0, DIR_0, PULL_8)
+#else
 #define PIN_AMP_ON          YP3_PIN(1, 30, MUX_GPIO, 0, DIR_0, PULL_UP)
+#endif
 #define PIN_AMP_OFF         YP3_PIN(1, 30, MUX_GPIO, 0, DIR_0, PULL_NONE)
 /* The YP3-V's amplifier enable, the same way on GPIO1.6 (from stock
  * firmware, F-0259); its GPIO1.30 is a key ladder. */
@@ -171,6 +182,12 @@
 #define PIN_CENTER_KEY \
     YP3_PIN(GPIO_CENTER_KEY_BANK, GPIO_CENTER_KEY_PIN, MUX_CENTER_KEY_IRQ, \
             0, DIR_0, PULL_DOWN)
+
+#ifdef YP3_VARIANT_T28M
+/* The T28M's touch chip reset (low = reset): mux 1, latch high, no pull
+ * (F-0244) */
+#define PIN_TOUCH_RESET     YP3_PIN(1, 6, MUX_1, 1, DIR_0, PULL_NONE)
+#endif
 
 /* Pads set to mux 0xf before USB bring-up; the ROM uses the same
  * pads as USB strap signals. */

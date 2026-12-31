@@ -47,6 +47,10 @@
 #include "system.h"
 #include "sound.h"
 #include "splash.h"
+#ifdef HAVE_LOAD_MESSAGES
+#include <errno.h>
+#include "playback.h"
+#endif
 #include "general.h"
 #include "rbpaths.h"
 #include "panic.h"
@@ -197,18 +201,55 @@ static struct codec_header *c_hdr = NULL;
 #endif
 
 #ifdef HAVE_XIP_CODECS
+#ifdef XIP_CODECS_ALSO_ON_CARD
+/* Whether a codec in flash is this core's: one written for another area or
+ * by another build is left alone, and the card's plays instead */
+static bool codec_xip_ours(const struct codec_xip_header *img)
+{
+    uintptr_t at = (uintptr_t)img;
+    return at >= XIP_CODEC_AREA_START
+        && at < XIP_CODEC_AREA_START + XIP_CODEC_AREA_SIZE - CODEC_XIP_DIR_SIZE
+        && !(at & 3)
+        && img->hdr.lc_hdr.magic == CODEC_XIP_MAGIC
+        && img->flash_start == (const void *)img
+        && img->hdr.lc_hdr.api_version == CODEC_API_VERSION
+#ifdef HAVE_EXACT_MODULE_API
+        && img->hdr.lc_hdr.build_id == MODULE_BUILD_ID
+#endif
+        ;
+}
+#endif
+
 /* The codec of this root name in the codec flash area's directory */
 static const struct codec_xip_header *codec_find_xip(const char *name)
 {
     const struct codec_xip_dir *dir = (const void *)
         (XIP_CODEC_AREA_START + XIP_CODEC_AREA_SIZE - CODEC_XIP_DIR_SIZE);
 
+#ifdef XIP_CODECS_DEV_SWITCH
+    /* TODO(cleanup): run config "xipcodecs=off": none from flash, so each
+     * codec loads from the card (to measure one both ways) */
+    static signed char xip_off = -1;
+    if (xip_off < 0)
+    {
+        char v[8];
+        xip_off = dev_config("xipcodecs", v, sizeof v) && !strcmp(v, "off");
+        if (xip_off)
+            dev_log("xip codecs off: the card's codecs");
+    }
+    if (xip_off)
+        return NULL;
+#endif
     if (dir->magic != CODEC_XIP_DIR_MAGIC
         || dir->count > (CODEC_XIP_DIR_SIZE - sizeof(*dir)) / sizeof(dir->entry[0]))
         return NULL;
     for (uint32_t i = 0; i < dir->count; i++)
         if (!strncmp(dir->entry[i].name, name, sizeof(dir->entry[i].name)))
+#ifdef XIP_CODECS_ALSO_ON_CARD
+            return codec_xip_ours(dir->entry[i].hdr) ? dir->entry[i].hdr : NULL;
+#else
             return dir->entry[i].hdr;
+#endif
     return NULL;
 }
 
@@ -361,6 +402,9 @@ int codec_load_file(const char *plugin, struct codec_api *api)
 
     codec_get_full_path(path, plugin);
 
+#ifdef HAVE_LOAD_MESSAGES
+    errno = 0;
+#endif
 #ifdef HAVE_XIP_CODECS
     /* a codec in flash needs no file: its header there is the handle */
     curr_handle = (void *)codec_find_xip(plugin);
@@ -369,6 +413,10 @@ int codec_load_file(const char *plugin, struct codec_api *api)
     curr_handle = lc_open(path, codecbuf, codec_limit);
 
     if (curr_handle == NULL) {
+#ifdef HAVE_LOAD_MESSAGES
+        if (errno == EMFILE)
+            audio_no_file_slot();
+#endif
         logf("Codec: cannot read file");
         dev_log("codec %s: no file, or over %lu B", path,
                     (unsigned long)codec_limit);

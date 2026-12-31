@@ -15,8 +15,8 @@ static const char *const help[] = {
     "A Galaxian style shooter: destroy the waves of aliens diving at "
     "your ship.", "",
     "Left/Right: move the ship.", "",
-    "Select: fire (A or B); starts the game.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: fire (A or B); starts the game.", "A or B: fire; starts the game."), "",
+    AB_HELP_MENU,
     NULL
 };
 

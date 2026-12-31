@@ -19,6 +19,12 @@
  ****************************************************************************/
 #include "plugin.h"
 #include "configfile.h"
+#ifdef HAVE_MODERN_PLUGINS
+#include "ui/ui_files.h"
+
+static bool is_unread;          /* by configfile_load(): it may be on the card,
+                                 * and nothing is written over it */
+#endif
 
 static void get_cfg_filename(char* buf, int buf_len, const char* filename)
 {
@@ -55,6 +61,10 @@ int configfile_save(const char *filename, const struct configdata *cfg,
     int i;
     char buf[MAX_PATH];
 
+#ifdef HAVE_MODERN_PLUGINS
+    if (is_unread)
+        return -1;
+#endif
     get_cfg_filename(buf, MAX_PATH, filename);
     fd = rb->creat(buf, 0666);
 
@@ -111,11 +121,23 @@ int configfile_load(const char *filename, const struct configdata *cfg,
 
     get_cfg_filename(buf, MAX_PATH, filename);
     fd = rb->open(buf, O_RDONLY);
+#ifdef HAVE_MODERN_PLUGINS
+    is_unread = fd < 0 && !ui_file_is_missing(buf);
+#endif
     if(fd < 0)
         return fd*10 - 1;
 
+#ifdef HAVE_MODERN_PLUGINS
+    int length;
+
+    while((length = rb->read_line(fd, buf, MAX_PATH)) > 0) {
+        /* a damaged file has lines without a name */
+        if (!rb->settings_parseline(buf, &name, &val))
+            continue;
+#else
     while(rb->read_line(fd, buf, MAX_PATH) > 0) {
         rb->settings_parseline(buf, &name, &val);
+#endif
 
         /* Bail out if the file version is too old */
         if(!rb->strcmp("file version", name)) {
@@ -157,6 +179,9 @@ int configfile_load(const char *filename, const struct configdata *cfg,
         }
     }
 
+#ifdef HAVE_MODERN_PLUGINS
+    is_unread = length < 0;
+#endif
     rb->close(fd);
     return 0;
 }
@@ -175,7 +200,13 @@ int configfile_get_value(const char* filename, const char* name)
 
     while(rb->read_line(fd, buf, MAX_PATH) > 0)
     {
+#ifdef HAVE_MODERN_PLUGINS
+        /* a damaged file has lines without a name */
+        if (!rb->settings_parseline(buf, &pname, &pval))
+            continue;
+#else
         rb->settings_parseline(buf, &pname, &pval);
+#endif
         if(!rb->strcmp(name, pname))
         {
           rb->close(fd);
@@ -207,7 +238,15 @@ int configfile_update_entry(const char* filename, const char* name, int val)
     /* read in the current stored settings */
     while((line_len = rb->read_line(fd, buf, 256)) > 0)
     {
+#ifdef HAVE_MODERN_PLUGINS
+        /* a damaged file has lines without a name */
+        if (!rb->settings_parseline(buf, &pname, &pval)) {
+            pos += line_len;
+            continue;
+        }
+#else
         rb->settings_parseline(buf, &pname, &pval);
+#endif
         if(!rb->strcmp(name, pname))
         {
             found = 1;

@@ -22,13 +22,16 @@ void Octopusleg() {
 
   for (size_t indexLeg = 1; indexLeg < 5; ++indexLeg) {
     // Active sprites of leg1
-    if (isLegActive(indexLeg))
+    if (isLegActive(indexLeg)) {
+      // one step past the last row: the leg stays stretched out
+      const uint8_t anim = min(octopusLegAnim[indexLeg - 1], octopusLegLength[indexLeg]);
       for (size_t index = 0; index < (octopusLegLength[indexLeg] - 1); ++index) {
-        if (indexLeg == 1) showOctopusLeg1[index] = showOctopusLeg1Settings[octopusLegAnim[indexLeg - 1]][index];
-        if (indexLeg == 2) showOctopusLeg2[index] = showOctopusLeg2Settings[octopusLegAnim[indexLeg - 1]][index];
-        if (indexLeg == 3) showOctopusLeg3[index] = showOctopusLeg3Settings[octopusLegAnim[indexLeg - 1]][index];
-        if (indexLeg == 4) showOctopusLeg4[index] = showOctopusLeg4Settings[octopusLegAnim[indexLeg - 1]][index];
+        if (indexLeg == 1) showOctopusLeg1[index] = showOctopusLeg1Settings[anim][index];
+        if (indexLeg == 2) showOctopusLeg2[index] = showOctopusLeg2Settings[anim][index];
+        if (indexLeg == 3) showOctopusLeg3[index] = showOctopusLeg3Settings[anim][index];
+        if (indexLeg == 4) showOctopusLeg4[index] = showOctopusLeg4Settings[anim][index];
       }
+    }
   }
 }
 

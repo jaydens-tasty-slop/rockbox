@@ -23,6 +23,9 @@
 #include "engine.h"
 #include "sys.h"
 #include "util.h"
+#ifdef HAVE_MISSING_FILES_SCREEN
+#include "lib/text_screen.h"
+#endif
 
 /* we don't want these on the stack, they're big and could cause a stack overflow */
 static struct Engine e;
@@ -31,6 +34,15 @@ static struct System sys;
 enum plugin_status plugin_start(const void* parameter)
 {
     (void) parameter;
+
+#ifdef HAVE_MISSING_FILES_SCREEN
+    /* before engine_create(), which stops the music */
+    if (!rb->file_exists(ROCKBOX_DIR "/xworld/memlist.bin"))
+        return text_screen("XWorld needs its game files: memlist.bin, "
+                           "bank01, bank02 and so on.\n\nCopy them to "
+                           ROCKBOX_DIR "/xworld on the card." MISSING_FILES_END)
+               ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
+#endif
 
     /* no trailing slashes */
     const char *dataPath = ROCKBOX_DIR "/xworld";

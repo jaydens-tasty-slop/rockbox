@@ -646,8 +646,8 @@ local function mainMenu()
     while true do
         local s = rb.do_menu("Picross", menu, start, false)
         start = s
-        if s == 0 then
-            -- resume
+        if s <= 0 and s > -5 then
+            -- resume, or left by Back or Home (GO_TO_ROOT .. GO_TO_PREVIOUS_MUSIC)
             return
         elseif s == 1 then
             -- view picture

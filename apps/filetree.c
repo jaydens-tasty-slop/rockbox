@@ -37,6 +37,9 @@
 #include "language.h"
 #include "screens.h"
 #include "plugin.h"
+#ifdef HAVE_PLUGIN_INFO
+#include "plugin_list.h"
+#endif
 #include "rolo.h"
 #include "splash.h"
 #include "cuesheet.h"
@@ -59,6 +62,9 @@ static struct compare_data
     int sort_dir; /* qsort key for sorting directories */
     int sort_file; /*       ...for sorting files       */
     int(*_compar)(const char*, const char*, size_t);
+#ifdef HAVE_PLUGIN_INFO
+    bool plugins; /* the plugin browser: by the names it shows */
+#endif
 } cmp_data;
 
 /* dummmy functions to allow compatibility with strncmp & strncasecmp */
@@ -225,6 +231,20 @@ static void check_file_thumbnails(struct tree_context* c)
     closedir(dir);
 }
 
+/* what an entry sorts by: a plugin's name in the plugin browser */
+static const char *sort_name(const struct entry *e)
+{
+#ifdef HAVE_PLUGIN_INFO
+    if (cmp_data.plugins)
+    {
+        const char *name = plugin_list_name(tree_get_context(), e);
+        if (name)
+            return name;
+    }
+#endif
+    return e->name;
+}
+
 /* support function for qsort() */
 static int compare(const void* p1, const void* p2)
 {
@@ -238,6 +258,16 @@ static int compare(const void* p1, const void* p2)
     static unsigned int calls;
     if (++calls % 32 == 0)
         yield();
+#endif
+
+#if defined(HAVE_PLUGIN_INFO) && defined(HAVE_TOUCHSCREEN)
+    if (cmp_data.plugins)
+    {
+        struct tree_context *c = tree_get_context();
+        int keys = plugin_list_wants_keys(c, e1) - plugin_list_wants_keys(c, e2);
+        if (keys)
+            return keys;
+    }
 #endif
 
     if (cmp_data.sort_dir == SORT_AS_FILE)
@@ -282,7 +312,7 @@ static int compare(const void* p1, const void* p2)
             if (t1 != t2) /* if different */
                 return (t1 - t2) * (criteria == SORT_TYPE_REVERSED ? -1 : 1);
             /* else alphabetical sorting */
-            return cmp_data._compar(e1->name, e2->name, MAX_PATH);
+            return cmp_data._compar(sort_name(e1), sort_name(e2), MAX_PATH);
         }
 
         case SORT_DATE:
@@ -296,7 +326,7 @@ static int compare(const void* p1, const void* p2)
         case SORT_ALPHA:
         case SORT_ALPHA_REVERSED:
         {
-            return cmp_data._compar(e1->name, e2->name, MAX_PATH) *
+            return cmp_data._compar(sort_name(e1), sort_name(e2), MAX_PATH) *
                 (criteria == SORT_ALPHA_REVERSED ? -1 : 1);
         }
 
@@ -432,9 +462,23 @@ int ft_load(struct tree_context* c, const char* tempdir)
         if (dir_attr) /* count the remaining dirs */
             c->dirsindir++;
     }
+#ifndef HAVE_PLUGIN_INFO
     c->filesindir = files_in_dir;
     c->dirlength = files_in_dir;
+#endif
     closedir(dir);
+
+#ifdef HAVE_PLUGIN_INFO
+    cmp_data.plugins = *c->dirfilter == SHOW_PLUGINS;
+    if (cmp_data.plugins)
+    {
+        files_in_dir = plugin_list_add_shared(c, files_in_dir,
+                                              &name_buffer_used);
+        files_in_dir = plugin_list_load(c, files_in_dir, name_buffer_used);
+    }
+    c->filesindir = files_in_dir;
+    c->dirlength = files_in_dir;
+#endif
 
     /* allow directories to be sorted into file list */
     cmp_data.sort_dir = (*c->dirfilter == SHOW_PLUGINS) ? SORT_AS_FILE : c->sort_dir;
@@ -442,6 +486,10 @@ int ft_load(struct tree_context* c, const char* tempdir)
     /* playlist catalog uses sorting independent from file browser */
     cmp_data.sort_file = (*c->dirfilter == SHOW_M3U) ?
                          global_settings.sort_playlists : global_settings.sort_file;
+#ifdef HAVE_PLUGIN_INFO
+    if (cmp_data.plugins)
+        cmp_data.sort_file = SORT_ALPHA;    /* by name; it has no dates */
+#endif
 
     if (global_settings.sort_case)
     {
@@ -502,6 +550,10 @@ static void ft_load_font(char *file)
         font_unload(current_font_id);
     screens[screen].setuifont(
         font_load_ex(file,0,global_settings.glyphs_to_cache));
+#ifdef HAVE_LOAD_MESSAGES
+    if (screens[screen].getuifont() < 0 && file_exists(file))
+        splashf(HZ, ID2P(LANG_FONT_LOAD_ERROR), global_settings.font_file);
+#endif
     viewportmanager_theme_changed(THEME_UI_VIEWPORT);
 }
 
@@ -526,6 +578,10 @@ static const char *strip_slash(const char *path, const char *def)
 int ft_assemble_path(char *buf, size_t bufsz, const char* currdir, const char* filename)
 {
     size_t len;
+#ifdef HAVE_PLUGIN_INFO
+    if (*filename == PATH_SEPCH) /* a plugin from another folder */
+        return strlcpy(buf, filename, bufsz);
+#endif
     const char *cd = strip_slash(currdir, "");
     filename = strip_slash(filename, "");
     /* remove slashes and NULL strings to make logic below simpler */

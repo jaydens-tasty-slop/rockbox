@@ -343,6 +343,10 @@ void render(bool renderHUD)
 			prefix = item.prefix;
 		}
 
+#ifdef HAVE_ONSCREEN_PAD
+//		The slots are always below the picture there
+		if(item.id != ITEM_NULL) dprint_opt(0, 18, C_BLACK, C_WHITE, DTEXT_LEFT, DTEXT_TOP, "%s%s", prefixes[prefix].name, items[item.id].name);
+#else
 		if(player.cursor.x < 82 && player.cursor.y < 19)
 		{
 			hotbarY = 47;
@@ -362,6 +366,7 @@ void render(bool renderHUD)
 			item = player.inventory.items[slot];
 			if(item.id != ITEM_NULL) renderItem(16 * slot + 1, hotbarY + 1, &item);
 		}
+#endif
 	}
 
 //	Render breath meter

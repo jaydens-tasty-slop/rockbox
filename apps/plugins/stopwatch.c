@@ -535,7 +535,7 @@ enum plugin_status plugin_start(const void* parameter)
 #ifdef STOPWATCH_RC_QUIT
             case STOPWATCH_RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
 #endif
@@ -545,7 +545,7 @@ enum plugin_status plugin_start(const void* parameter)
                   break;
 
             /* Stop/Start toggle */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case STOPWATCH_START_STOP:
@@ -563,7 +563,7 @@ enum plugin_status plugin_start(const void* parameter)
                  break;
 
             /* Reset timer */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_X:
 #endif
             case STOPWATCH_RESET_TIMER:
@@ -577,7 +577,7 @@ enum plugin_status plugin_start(const void* parameter)
                  break;
 
             /* Lap timer */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_Y:
 #endif
             case STOPWATCH_LAP_TIMER:
@@ -597,7 +597,7 @@ enum plugin_status plugin_start(const void* parameter)
                  break;
 
             /* Scroll Lap timer up */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L1:
 #endif
             case STOPWATCH_SCROLL_UP:
@@ -609,7 +609,7 @@ enum plugin_status plugin_start(const void* parameter)
                  break;
 
             /* Scroll Lap timer down */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
 #endif
             case STOPWATCH_SCROLL_DOWN:

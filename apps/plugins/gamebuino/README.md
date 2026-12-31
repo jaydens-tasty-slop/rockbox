@@ -30,6 +30,18 @@ The game screen is a plain buffer owned by the game (`gb_game.fb`).
 `GB_VIEW_FIT` scales it nearest-neighbour to 128 px wide (80x64 -> 128x102,
 a 1.6x scale), centred; `GB_VIEW_ROT90` turns a 160x128 game into 128x160 and
 the D-pad is remapped (hold the player turned clockwise).
+On touch players (`HAVE_ONSCREEN_PAD`) every game is upright, scaled the same
+way to the panel's width above the on-screen pad (80x64 -> 240x192).
+
+`gb_game.touch` is for a game that is better played with a finger than with
+the pad: it has the whole panel and reads `gb_touch()`; Back's edge swipe opens
+the pause menu, and so does Home's.
+
+`gb_tunes.h` plays the note tunes and songs of Erwin Bonsma's extension of the
+library, for a game that sets `gb_game.synth` to `gb_tunes_fill`.
+
+A game that lays itself out takes a width that divides LCD_WIDTH, for whole
+pixels, and a height up to `GB_ROOM_H`.
 
 ## Keys
 SELECT = A, SELECT+DOWN = B, SELECT+LEFT = MENU, arrows as is; a game can
@@ -37,6 +49,14 @@ supply its own rule table (`struct gb_rule`). SELECT is also the power key,
 so SYS_POWEROFF is dropped in play; the SELECT+UP chord held 0.5 s opens the
 Rockbox pause menu (Resume, Settings, Help, About, Playback Control, Quit).
 Every game opens on the same menu with Play instead of Resume.
+The on-screen pad has the console's own buttons (Select = MENU, Start = pause
+menu), so the rule tables and chords are not used there; `GB_HELP(keys, pad)`
+words the help texts for each.
+
+On a player with keys for A and B (`HAVE_GAME_KEYS`, lib/game_keys.h: Menu is
+A, Back is B) the games' key rules see the directions alone. The centre
+pressed short is what only a chord gave (MENU), else what Select gives; held,
+it opens the pause menu.
 
 ## Save data
 `gb.save` lives in RAM and is written to
@@ -56,7 +76,8 @@ and on exit. Sound on/off is in `<game>.cfg`.
 
 - `parachute/`: Parachute (Game & Watch), Jicehel, MIT (c) Stephane
   Calderoni, https://github.com/jicehel/Parachute_Meta (8b04301). Streams
-  160x8 slices (portrait via `GB_VIEW_ROT90`, hold the player sideways).
+  160x8 slices (portrait via `GB_VIEW_ROT90`, hold the player sideways; upright
+  on LCDs of 160 pixels and wider).
   Changes: `parachute_proto.h` (generated prototypes), the four 160x128
   pictures are read from `parachute.dat` on the card (`pictures.h`,
   `lib/gb_pics.h`, `tools/mkpics16.py`) instead of linked in; the three WAV clips
@@ -147,3 +168,16 @@ and on exit. Sound on/off is in `<game>.cfg`.
   sketch over `lib/gbclassic.h`; piles use fixed storage instead of
   allocating in static constructors; tick/OK sounds stand in for the beeps.
   SELECT is A, SELECT+DOWN is B (game menu).
+- `bumblebots/`: Bumble Bots, Erwin Bonsma, MIT,
+  https://github.com/erwinbonsma/BumbleBots (c4c178e). It lays itself out for
+  the screen (`Layout.h`): 128x112 shows the whole map at once, 120x112 at 2x
+  on 240 px (120x102 above the pad); positions are 16 bit for that, the camera
+  stops at the edges of the map, and lives, score and time have a line above
+  it. Sinking bots are drawn with `Image::getPixelIndex()`; the save file has
+  its defaults; the development aids are gone.
+- `repair/`: Bumble Bots Re-Pair, Erwin Bonsma, MIT,
+  https://github.com/erwinbonsma/RoboRePairGB (b7786e6). It lays itself out
+  for the screen (`Layout.h`): 13 pixel tiles at 1x or 2x, the tray below the
+  grid instead of in the status line, texts centred and the help in two pages.
+  Touchscreens play it without the pad: slide over the grid, touch the tray.
+  The song gives way to Rockbox's playback; the lights are gone.

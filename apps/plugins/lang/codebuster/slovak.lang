@@ -1,0 +1,247 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Slovak. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CODEBUSTER_INTRO
+  desc: in place of the tried guesses, before the first one
+  user: core
+  <source>
+    *: "Find the hidden colours and their order. A colour may be there more than once."
+  </source>
+  <dest>
+    *: "Nájdite skryté farby a ich poradie. Farba sa môže opakovať."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_NEW_GAME
+  desc: button, and entry of the menu: give up this game and begin another. Short.
+  user: core
+  <source>
+    *: "New game"
+  </source>
+  <dest>
+    *: "Nová hra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_TRY
+  desc: button: compare this guess with the code. Short.
+  user: core
+  <source>
+    *: "Try"
+  </source>
+  <dest>
+    *: "Skúsiť"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_WELL_DONE
+  desc: above the button "New game": the code was found
+  user: core
+  <source>
+    *: "Well done!"
+  </source>
+  <dest>
+    *: "Výborne!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_THIS_WAS_IT
+  desc: above the button "New game", below the code: no guess was right
+  user: core
+  <source>
+    *: "This was the code"
+  </source>
+  <dest>
+    *: "Toto bol kód"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_RIGHT_PLACE
+  desc: beside a full dot, what it means. One line.
+  user: core
+  <source>
+    *: "right colour and place"
+  </source>
+  <dest>
+    *: "správna farba i miesto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_ELSEWHERE
+  desc: beside a ring, what it means. One line.
+  user: core
+  <source>
+    *: "right colour elsewhere"
+  </source>
+  <dest>
+    *: "správna farba inde"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_SOLVED
+  desc: header after a game. Short.
+  user: core
+  <source>
+    *: "Solved"
+  </source>
+  <dest>
+    *: "Vyriešené"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_NOT_SOLVED
+  desc: header after a game. Short.
+  user: core
+  <source>
+    *: "Not solved"
+  </source>
+  <dest>
+    *: "Nevyriešené"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_GUESS
+  desc: header: which guess, {1}, of how many, {2}. Short.
+  user: core
+  <source>
+    *: "Guess {1} of {2}"
+  </source>
+  <dest>
+    *: "Pokus {1} z {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_COLOURS
+  desc: entry of the settings, and title of the choice of a number
+  user: core
+  <source>
+    *: "Number of colours"
+  </source>
+  <dest>
+    *: "Počet farieb"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_PEGS
+  desc: the same: how many colours the code has in a row
+  user: core
+  <source>
+    *: "Number of pegs"
+  </source>
+  <dest>
+    *: "Počet kolíkov"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_GUESSES
+  desc: the same: how many guesses one has
+  user: core
+  <source>
+    *: "Number of guesses"
+  </source>
+  <dest>
+    *: "Počet pokusov"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_NUMBERS
+  desc: entry of the settings, and title of the choice of "No" or "Yes": a number on each peg
+  user: core
+  <source>
+    *: "Display numbers"
+  </source>
+  <dest>
+    *: "Zobraziť čísla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_FRAMES
+  desc: the same: a ring around each peg
+  user: core
+  <source>
+    *: "Display frames"
+  </source>
+  <dest>
+    *: "Zobraziť rámiky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. "Try" is the button.
+  user: core
+  <source>
+    *: "Find the hidden colours and their order.|Tap a peg, then its colour. When all have one, tap Try.|A full dot is a peg of the right colour in the right place. A ring is a right colour that belongs elsewhere. A colour may be there more than once.|New numbers of colours, pegs and guesses count from the next game.|When you leave, the game waits for you."
+  </source>
+  <dest>
+    *: "Nájdite skryté farby a ich poradie.|Ťuknite na kolík a potom na jeho farbu. Keď ju majú všetky, ťuknite na Skúsiť.|Plná bodka je kolík správnej farby na správnom mieste. Krúžok je správna farba, ktorá patrí inde. Farba sa môže opakovať.|Nové počty farieb, kolíkov a pokusov platia od ďalšej hry.|Keď odídete, hra na vás počká."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CODEBUSTER_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Codebuster|By Clément Pit--Claudel.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Codebuster|Autor: Clément Pit--Claudel.|Slobodný softvér: GNU GPL verzia 2 alebo novšia."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

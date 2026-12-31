@@ -29,12 +29,19 @@
 #include "plugin.h"
 #include "debug.h"
 #include "jpeg_load.h"
+#include "row_code.h"
+#ifdef JPEG_FOR_CACHE
+#include "albumart_cache.h"
+#endif
 /*#define JPEG_BS_DEBUG*/
 //#define ROCKBOX_DEBUG_JPEG
 /* for portability of below JPEG code */
 #define MEMSET(p,v,c) memset(p,v,c)
 #define MEMCPY(d,s,c) memcpy(d,s,c)
 #define INLINE static inline
+#ifndef ROW_CODE_COPY
+#define store_row store_row_jpeg
+#endif
 #define ENDIAN_SWAP16(n) n /* only for poor little endian machines */
 #ifdef ROCKBOX_DEBUG_JPEG
 #define JDEBUGF DEBUGF
@@ -45,6 +52,14 @@
 #if (__GNUC__ >= 6)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wshift-negative-value"
+#endif
+
+/* A check for damaged files. Targets without the define keep the code as it
+ * was. */
+#ifdef HAVE_PICTURE_CHECKS
+#define BAD_FILE(condition) (condition)
+#else
+#define BAD_FILE(condition) 0
 #endif
 
 /**************** begin JPEG code ********************/
@@ -109,6 +124,9 @@ struct jpeg
     int restart_interval; /* number of MCUs between RSTm markers */
     int restart; /* blocks until next restart marker */
     int mcu_row; /* current row relative to first row of this row of MCUs */
+#ifdef HAVE_PICTURE_CHECKS
+    int rows_after_end; /* rows of MCUs begun without data */
+#endif
     unsigned char *out_ptr; /* pointer to current row to output */
     int cur_row; /* current row relative to top of image */
     int set_rows;
@@ -116,6 +134,10 @@ struct jpeg
     bool jfif; /* saw a JFIF APP0 marker */
     unsigned char adobe; /* Adobe APP14 transform flag + 1, 0 if none */
     bool rgb; /* the components are R, G, B rather than Y, Cb, Cr */
+#ifdef JPEG_PROGRESSIVE_PREVIEW
+    bool progressive;
+    int dc_shift; /* the first scan leaves out so many low bits */
+#endif
     int last_dc_val[3];
 #ifdef HAVE_LCD_COLOR
     int h_scale[2]; /* horizontal scalefactor = (2**N) / 8 */
@@ -142,6 +164,9 @@ struct jpeg
     int mcu_membership[6]; /* component of each block */
     unsigned char mcu_pos[6]; /* position of each block in its component */
     bool resize;
+#ifdef HAVE_SMALL_PICTURES
+    bool (*must_stop)(void); /* the caller's custom_format's */
+#endif
     unsigned char buf[JPEG_READ_BUF_SIZE];
     struct img_part part;
 };
@@ -893,10 +918,17 @@ static int read_buf(struct jpeg* p_jpeg, size_t count)
     return read(p_jpeg->fd, p_jpeg->buf, count);
 }
 
-INLINE void fill_buf(struct jpeg* p_jpeg)
+ROW_CODE INLINE void fill_buf(struct jpeg* p_jpeg)
 {
+    if (BAD_FILE(p_jpeg->len == 0))
+    {
+        p_jpeg->buf_left = 0; /* don't ask the card for each missing byte */
+        return;
+    }
     p_jpeg->buf_left = p_jpeg->read_buf(p_jpeg, MIN(JPEG_READ_BUF_SIZE, p_jpeg->len));
     p_jpeg->buf_index = 0;
+    if (BAD_FILE(p_jpeg->buf_left <= 0))
+        p_jpeg->len = 0; /* the file ends before its picture */
     if (p_jpeg->buf_left > 0)
         p_jpeg->len -= p_jpeg->buf_left;
 }
@@ -913,7 +945,7 @@ static int read_buf_vorbis_base64(struct jpeg* p_jpeg, size_t count)
     struct ogg_file* ogg = p_jpeg->custom_param;
     unsigned char* buf = p_jpeg->buf;
     count = ogg_file_read(ogg, buf, count);
-    if (count == (size_t) -1)
+    if (count == (size_t) -1 || BAD_FILE((ssize_t)count < 0))
         return 0;
 
     return base64_decode(buf, count, buf);
@@ -929,6 +961,8 @@ static bool skip_bytes_read_buf(struct jpeg* p_jpeg)
         fill_buf(p_jpeg);
         if (p_jpeg->buf_left < 0)
             return false;
+        if (BAD_FILE(p_jpeg->buf_left == 0)) /* the data ran out */
+            return false;
         p_jpeg->buf_left -= count;
         p_jpeg->buf_index += count;
     } while (p_jpeg->buf_left < 0);
@@ -937,7 +971,7 @@ static bool skip_bytes_read_buf(struct jpeg* p_jpeg)
 
 #endif /* HAVE_ALBUMART */
 
-static unsigned char *jpeg_getc(struct jpeg* p_jpeg)
+ROW_CODE static unsigned char *jpeg_getc(struct jpeg* p_jpeg)
 {
     if (UNLIKELY(p_jpeg->buf_left < 1))
         fill_buf(p_jpeg);
@@ -957,6 +991,8 @@ static bool skip_bytes_seek(struct jpeg* p_jpeg)
 
 static bool skip_bytes(struct jpeg* p_jpeg, int count)
 {
+    if (BAD_FILE(count < 0)) /* a marker with a wrong length: don't go back */
+        return true;
     p_jpeg->buf_left -= count;
     p_jpeg->buf_index += count;
     return p_jpeg->buf_left >= 0 || p_jpeg->skip_bytes_seek(p_jpeg);
@@ -967,6 +1003,12 @@ static void jpeg_putc(struct jpeg* p_jpeg)
     p_jpeg->buf_left++;
     p_jpeg->buf_index--;
 }
+#endif
+
+#ifdef JPEG_FROM_MEM
+#define DATA_ENDED(jpeg) ((jpeg)->len == 0)
+#else
+#define DATA_ENDED(jpeg) ((jpeg)->len == 0 && (jpeg)->buf_left < 1)
 #endif
 
 #define e_skip_bytes(jpeg, count) \
@@ -998,9 +1040,24 @@ static int process_markers(struct jpeg* p_jpeg)
     int i, j, n;
     int ret = 0; /* returned flags */
     bool done = false;
+#ifdef JPEG_FOR_CACHE
+    long last_yield = current_tick;
+    int parts = 0; /* segments, and bytes between them */
+#endif
 
     while (!done)
     {
+#ifdef JPEG_FOR_CACHE
+        /* a file of something else would be read to its end here, at each
+         * play if the tracks are shorter than that takes */
+        if (++parts > 0x10000)
+            return -1;
+        if (current_tick != last_yield)
+        {
+            yield();
+            last_yield = current_tick;
+        }
+#endif
         c = e_getc(p_jpeg, -1);
         if (c != 0xFF) /* no marker? */
         {
@@ -1018,6 +1075,11 @@ static int process_markers(struct jpeg* p_jpeg)
         case 0x00: /* Zero stuffed byte */
             break; /* discard */
 
+#ifdef JPEG_PROGRESSIVE_PREVIEW
+        case 0xC2: /* SOF Huff  - Progressive DCT*/
+            p_jpeg->progressive = true;
+            /* Fallthrough */
+#endif
         case 0xC0: /* SOF Huff  - Baseline DCT */
         case 0xC1: /* SOF Huff  - Extended sequential DCT (8 bit samples) */
             {
@@ -1054,6 +1116,9 @@ static int process_markers(struct jpeg* p_jpeg)
                         e_getc(p_jpeg, -1);
                     if (p_jpeg->frameheader[i].quanttable_select > 3)
                         return -8; /* Unsupported quantization table */
+                    if (BAD_FILE(!p_jpeg->frameheader[i].horizontal_sampling
+                              || !p_jpeg->frameheader[i].vertical_sampling))
+                        return -3;
                     if (p_jpeg->frameheader[i].horizontal_sampling > 2
                      || p_jpeg->frameheader[i].vertical_sampling > 2)
                     return -3; /* Unsupported SOF0 subsampling */
@@ -1083,7 +1148,9 @@ static int process_markers(struct jpeg* p_jpeg)
             }
             break;
 
+#ifndef JPEG_PROGRESSIVE_PREVIEW
         case 0xC2: /* SOF Huff  - Progressive DCT*/
+#endif
         case 0xC3: /* SOF Huff  - Spatial (sequential) lossless*/
         case 0xC5: /* SOF Huff  - Differential sequential DCT*/
         case 0xC6: /* SOF Huff  - Differential progressive DCT*/
@@ -1182,6 +1249,15 @@ static int process_markers(struct jpeg* p_jpeg)
                 marker_size -= 2;
 
                 n = (marker_size-1-3)/2;
+#ifdef JPEG_PROGRESSIVE_PREVIEW
+                if (p_jpeg->progressive && n == 1)
+                {   /* a scan of its own for each component: this first one
+                       is the luma, and makes a grey picture */
+                    p_jpeg->blocks = 1;
+                    p_jpeg->frameheader[0].horizontal_sampling = 1;
+                    p_jpeg->frameheader[0].vertical_sampling = 1;
+                }
+#endif
                 if (e_getc(p_jpeg, -1) != n || (n != 1 && n != 3)
                     /* one scan with all components; multi-scan files and
                        SOS before SOF are not supported (blocks = Nf here) */
@@ -1217,6 +1293,18 @@ static int process_markers(struct jpeg* p_jpeg)
                  && (p_jpeg->frameheader[0].horizontal_sampling != 1
                   || p_jpeg->frameheader[0].vertical_sampling != 1))
                     return -3; /* Unsupported SOF0 subsampling */
+#endif
+#ifdef JPEG_PROGRESSIVE_PREVIEW
+                if (p_jpeg->progressive)
+                {
+                    int first = e_getc(p_jpeg, -1);
+                    int last = e_getc(p_jpeg, -1);
+                    int shifts = e_getc(p_jpeg, -1);
+                    if (first != 0 || last != 0 || shifts >> 4)
+                        return (-7); /* not the first scan of the DC */
+                    p_jpeg->dc_shift = shifts & 0x0F;
+                    marker_size -= 3;
+                }
 #endif
                 /* skip spectral information */
                 e_skip_bytes(p_jpeg, marker_size);
@@ -1387,7 +1475,7 @@ static void default_huff_tbl(struct jpeg* p_jpeg)
 }
 
 /* Compute the derived values for a Huffman table */
-static void fix_huff_tbl(int* htbl, struct derived_tbl* dtbl)
+static void fix_huff_tbl(jpeg_huff_t* htbl, struct derived_tbl* dtbl)
 {
     int p, i, l, si;
     int lookbits, ctr;
@@ -1464,6 +1552,8 @@ static void fix_huff_tbl(int* htbl, struct derived_tbl* dtbl)
              * bit sequences
              */
             lookbits = huffcode[p] << (HUFF_LOOKAHEAD-l);
+            if (BAD_FILE(lookbits >= 1 << HUFF_LOOKAHEAD))
+                return;
             for (ctr = 1 << (HUFF_LOOKAHEAD-l); ctr > 0; ctr--)
             {
                 dtbl->look_nbits[lookbits] = l;
@@ -1643,7 +1733,7 @@ INLINE void fix_quant_tables(struct jpeg *p_jpeg)
 * is evaluated multiple times.
 */
 
-static void fill_bit_buffer(struct jpeg* p_jpeg)
+ROW_CODE static void fill_bit_buffer(struct jpeg* p_jpeg)
 {
     unsigned char byte, marker;
 
@@ -1678,13 +1768,13 @@ static void fill_bit_buffer(struct jpeg* p_jpeg)
 #endif
 }
 
-INLINE void check_bit_buffer(struct jpeg *p_jpeg, int nbits)
+ROW_CODE INLINE void check_bit_buffer(struct jpeg *p_jpeg, int nbits)
 {
     if (nbits > p_jpeg->bitbuf_bits)
         fill_bit_buffer(p_jpeg);
 }
 
-INLINE int get_bits(struct jpeg *p_jpeg, int nbits)
+ROW_CODE INLINE int get_bits(struct jpeg *p_jpeg, int nbits)
 {
 #ifdef JPEG_BS_DEBUG
     if (nbits > p_jpeg->bitbuf_bits)
@@ -1700,7 +1790,7 @@ INLINE int get_bits(struct jpeg *p_jpeg, int nbits)
         (BIT_N(nbits)-1);
 }
 
-INLINE int peek_bits(struct jpeg *p_jpeg, int nbits)
+ROW_CODE INLINE int peek_bits(struct jpeg *p_jpeg, int nbits)
 {
 #ifdef JPEG_BS_DEBUG
     int mask = BIT_N(p_jpeg->bitbuf_bits - 1);
@@ -1714,7 +1804,7 @@ INLINE int peek_bits(struct jpeg *p_jpeg, int nbits)
         (BIT_N(nbits)-1);
 }
 
-INLINE void drop_bits(struct jpeg *p_jpeg, int nbits)
+ROW_CODE INLINE void drop_bits(struct jpeg *p_jpeg, int nbits)
 {
 #ifdef JPEG_BS_DEBUG
     int mask = BIT_N(p_jpeg->bitbuf_bits - 1);
@@ -1734,6 +1824,9 @@ static void search_restart(struct jpeg *p_jpeg)
     {
         p_jpeg->marker_val = 0;
         p_jpeg->bitbuf_bits = p_jpeg->marker_ind;
+        if (BAD_FILE(p_jpeg->bitbuf_bits > 32))
+            p_jpeg->bitbuf_bits = 32; /* the marker came too early: the rest
+                                       * of its data is gone */
         p_jpeg->marker_ind = 0;
         return;
     }
@@ -1774,6 +1867,8 @@ static void search_restart(struct jpeg *p_jpeg)
     { \
         drop_bits((p_jpeg), nb); \
         s = (tbl)->look_sym[look]; \
+        if (BAD_FILE(s > 15)) \
+            s = 0; \
         check_bit_buffer((p_jpeg), s); \
         r = get_bits((p_jpeg), s); \
     } else { \
@@ -1795,6 +1890,8 @@ static void search_restart(struct jpeg *p_jpeg)
         } else { \
             s = (tbl)->pub[16 + (tbl)->valptr[nb] + \
                 ((int) (code - (tbl)->mincode[nb]))]; \
+            if (BAD_FILE(s > 15)) \
+                s = 0; \
             check_bit_buffer((p_jpeg), s); \
             r = get_bits((p_jpeg), s); \
         } \
@@ -1834,7 +1931,7 @@ static void search_restart(struct jpeg *p_jpeg)
     } /* end slow decode */ \
 }
 
-static struct img_part *store_row_jpeg(void *jpeg_args)
+ROW_CODE static struct img_part *store_row_jpeg(void *jpeg_args)
 {
     struct jpeg *p_jpeg = (struct jpeg*) jpeg_args;
     int mcu_hscale = (p_jpeg->h_scale[0] +
@@ -1845,8 +1942,21 @@ static struct img_part *store_row_jpeg(void *jpeg_args)
     unsigned int b_width = width * JPEG_PIX_SZ;
     int height = BIT_N(mcu_vscale);
     int x;
+#ifdef HAVE_PICTURE_CHECKS
+    if (!p_jpeg->mcu_row && DATA_ENDED(p_jpeg) && ++p_jpeg->rows_after_end > 8)
+    {   /* the last bits, buffered, are used up: the last row again for the
+         * rest. A small file can claim to hold 65535 rows. */
+        p_jpeg->rows_after_end = 9;
+        p_jpeg->out_ptr = (unsigned char *)p_jpeg->img_buf;
+    }
+    else
+#endif
     if (!p_jpeg->mcu_row) /* Need to decode a new row of MCUs */
     {
+#ifdef JPEG_FOR_CACHE
+        if (FAR(albumart_cache_cancelled)())
+            return NULL;
+#endif
         p_jpeg->out_ptr = (unsigned char *)p_jpeg->img_buf;
         int store_offs[4];
 #ifdef HAVE_LCD_COLOR
@@ -1863,8 +1973,15 @@ static struct img_part *store_row_jpeg(void *jpeg_args)
 #ifndef HAVE_LCD_COLOR
         unsigned char rgb_tmp[2][64]; /* R and G of a greyscale RGB MCU */
 #endif
+#ifdef JPEG_FOR_CACHE
+        long last_yield = current_tick;
+#endif
         for (x = 0; x < p_jpeg->x_mbl; x++)
         {
+#ifdef HAVE_SMALL_PICTURES
+            if (p_jpeg->must_stop && p_jpeg->must_stop())
+                return NULL;
+#endif
             int blkn;
             for (blkn = 0; blkn < p_jpeg->blocks; blkn++)
             {
@@ -1891,10 +2008,19 @@ static struct img_part *store_row_jpeg(void *jpeg_args)
                     s = HUFF_EXTEND(r, s);
                     p_jpeg->last_dc_val[ci] += s;
                     /* output it (assumes zag[0] = 0) */
+#ifdef JPEG_PROGRESSIVE_PREVIEW
+                    block[0] = MULTIPLY16(p_jpeg->last_dc_val[ci]
+                                          << p_jpeg->dc_shift, qt[0]);
+#else
                     block[0] = MULTIPLY16(p_jpeg->last_dc_val[ci], qt[0]);
+#endif
                     /* coefficient buffer must be cleared */
-                    MEMSET(block+1, 0,
+                    FAR(memset)(block+1, 0,
                            p_jpeg->zero_need[SCALE_IDX(ci)] * sizeof(int));
+#ifdef JPEG_PROGRESSIVE_PREVIEW
+                    if (p_jpeg->progressive)
+                        goto block_end;
+#endif
                     /* Section F.2.2.2: decode the AC coefficients */
                     while(true)
                     {
@@ -1997,7 +2123,16 @@ block_end:
                 }
             } /* for blkn */
             /* don't starve other threads while an MCU row decodes */
+#ifdef JPEG_FOR_CACHE
+            /* a switch costs as much as a small block does */
+            if (current_tick != last_yield)
+            {
+                FAR(yield)();
+                last_yield = current_tick;
+            }
+#else
             yield();
+#endif
 #ifdef HAVE_LCD_COLOR
             unsigned int xp;
             int yp;
@@ -2018,7 +2153,7 @@ block_end:
             if (p_jpeg->restart_interval && --p_jpeg->restart == 0)
             {   /* if a restart marker is due: */
                 p_jpeg->restart = p_jpeg->restart_interval; /* count again */
-                search_restart(p_jpeg); /* align the bitstream */
+                FAR(search_restart)(p_jpeg); /* align the bitstream */
                 p_jpeg->last_dc_val[0] = p_jpeg->last_dc_val[1] =
                                  p_jpeg->last_dc_val[2] = 0; /* reset decoder */
             }
@@ -2130,6 +2265,9 @@ int clip_jpeg_fd(int fd, int flags,
 #endif
     memset(p_jpeg, 0, sizeof(struct jpeg));
     p_jpeg->len = len;
+#ifdef HAVE_SMALL_PICTURES
+    p_jpeg->must_stop = cformat ? cformat->must_stop : NULL;
+#endif
 #ifdef JPEG_FROM_MEM
     p_jpeg->data = data;
 #else
@@ -2195,6 +2333,10 @@ int clip_jpeg_fd(int fd, int flags,
         JDEBUGF("Aborting resize of image > 32767 pixels\n");
         return -1;
     }
+#ifdef JPEG_PROGRESSIVE_PREVIEW
+    if (p_jpeg->progressive && (p_jpeg->x_size < 8 || p_jpeg->y_size < 8))
+        return -1; /* nothing left at an eighth: the scaler divides by it */
+#endif
 
     src_dim.width = p_jpeg->x_size;
     src_dim.height = p_jpeg->y_size;
@@ -2220,6 +2362,10 @@ int clip_jpeg_fd(int fd, int flags,
     }
     p_jpeg->h_scale[0] = calc_scale(p_jpeg->x_size, bm->width);
     p_jpeg->v_scale[0] = calc_scale(p_jpeg->y_size, bm->height);
+#ifdef JPEG_PROGRESSIVE_PREVIEW
+    if (p_jpeg->progressive) /* the DC is one pixel a block */
+        p_jpeg->h_scale[0] = p_jpeg->v_scale[0] = 0;
+#endif
     JDEBUGF("luma IDCT size: %dx%d\n", BIT_N(p_jpeg->h_scale[0]),
         BIT_N(p_jpeg->v_scale[0]));
     if ((p_jpeg->x_size << p_jpeg->h_scale[0]) >> 3 == bm->width &&
@@ -2303,12 +2449,24 @@ int clip_jpeg_fd(int fd, int flags,
 #else
                       sizeof(uint32_t)
 #endif
-                      * 3 * bm->width
+                      * SC_BUF_ROWS(src_dim.height, bm->height) * bm->width
                       : 0);
     }
 
     if (buf_end - buf_start < decode_buf_size)
         return -1;
+
+#ifdef ROW_CODE_COPY
+    struct img_part *(*store_row)(void *) = store_row_jpeg;
+    size_t room = buf_end - buf_start, needed = decode_buf_size;
+    if (resize)
+        needed += sizeof(struct uint32_argb) * bm->width *
+                  SC_BUF_ROWS(src_dim.height, bm->height);
+    store_row = (void *)((intptr_t)store_row +
+                         copy_row_code(__row_code_begin, __scaler_code_begin,
+                                       buf_start, &room, needed));
+    buf_end = buf_start + room;
+#endif
 
     fix_huff_tables(p_jpeg);
 
@@ -2326,7 +2484,7 @@ int clip_jpeg_fd(int fd, int flags,
     {
         if (resize_on_load(bm, dither, &src_dim, &rset, buf_start, maxsize,
             cformat, IF_PIX_FMT(p_jpeg->blocks == 1 || p_jpeg->rgb ? 0 : 1,)
-            store_row_jpeg,
+            store_row,
             p_jpeg))
             return bm_size;
     } else {
@@ -2348,7 +2506,11 @@ int clip_jpeg_fd(int fd, int flags,
         struct img_part *part;
         for (row = 0; row < bm->height; row++)
         {
-            part = store_row_jpeg(p_jpeg);
+            part = store_row(p_jpeg);
+#if defined(JPEG_FOR_CACHE) || defined(HAVE_SMALL_PICTURES)
+            if (!part)
+                return 0;
+#endif
 #ifdef HAVE_LCD_COLOR
             if (p_jpeg->blocks > 1 && !p_jpeg->rgb)
             {
@@ -2375,6 +2537,17 @@ int clip_jpeg_fd(int fd, int flags,
     return 0;
 }
 
+#ifdef JPEG_FOR_CACHE
+size_t jpeg_row_code_size(void)
+{
+#ifdef ROW_CODE_COPY
+    return __scaler_code_end - __row_code_begin + 2 * ROW_CODE_ALIGN;
+#else
+    return 0;
+#endif
+}
+#endif
+
 #ifndef JPEG_FROM_MEM
 int read_jpeg_fd(int fd,
                  struct bitmap *bm,
@@ -2396,5 +2569,6 @@ const size_t JPEG_DECODE_OVERHEAD =
     + sizeof(struct jpeg)
 #endif
     ;
+
 
 /**************** end JPEG code ********************/

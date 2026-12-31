@@ -1,0 +1,870 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# LANGUAGE_IS_RTL
+# Hebrew. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: LYRICS_NAME
+  desc: the app: header of its screens and title of its menu
+  user: core
+  <source>
+    *: "Lyrics"
+  </source>
+  <dest>
+    *: "מילות השיר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAY
+  desc: button: play the song that was played last; and a key hint: go on after a pause. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "נגן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_BACK_TO_SONG
+  desc: button and key hint: leave the app, the song goes on. Up to 100 px on the smallest player. One line.
+  user: core
+  <source>
+    *: "Back to the song"
+  </source>
+  <dest>
+    *: "חזרה לשיר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_MUSIC_STOPS
+  desc: under 'Lyrics to read', the first time, on players that can't play while an app is open; several lines
+  user: core
+  <source>
+    *: "Music stops while an app is open. It goes on where it was."
+  </source>
+  <dest>
+    *: "המוזיקה נעצרת כל עוד יישום פתוח, וממשיכה אחר כך מאותו מקום."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TO_READ
+  desc: title over LYRICS_MUSIC_STOPS: here one reads the words without the music. One line.
+  user: core
+  <source>
+    *: "Lyrics to read"
+  </source>
+  <dest>
+    *: "מילים לקריאה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_FOUND
+  desc: under a song's title and artist; several lines
+  user: core
+  <source>
+    *: "No lyrics. Put a .lrc file with the song's name beside it"
+  </source>
+  <dest>
+    *: "אין מילים. שימו ליד השיר קובץ lrc. באותו שם"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_FOUND_FOLDER
+  desc: the same; %s is the path of the lyrics folder, such as /Lyrics
+  user: core
+  <source>
+    *: "No lyrics. Put a .lrc file with the song's name beside it or in %s"
+  </source>
+  <dest>
+    *: "אין מילים. שימו קובץ lrc. בשם השיר לידו או ב-%s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LOOKING
+  desc: while the song's lyrics are looked for; may take two lines
+  user: core
+  <source>
+    *: "Looking for lyrics"
+  </source>
+  <dest>
+    *: "מחפש מילים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_SONG
+  desc: title of a message: no song was played yet; may take two lines
+  user: core
+  <source>
+    *: "No song yet"
+  </source>
+  <dest>
+    *: "אין שיר עדיין"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_SONG_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Play one, and its lyrics show here"
+  </source>
+  <dest>
+    *: "נגנו שיר, והמילים שלו יופיעו כאן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_MEMORY
+  desc: the app can't start; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "אין מספיק זיכרון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_SMALL
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Small"
+  </source>
+  <dest>
+    *: "קטן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_MEDIUM
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "בינוני"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_LARGE
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Large"
+  </source>
+  <dest>
+    *: "גדול"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_CENTRE
+  desc: lines in the middle of the screen, beside Rockbox's own 'Left' and 'Right'; after 'Alignment:'
+  user: core
+  <source>
+    *: "Centre"
+  </source>
+  <dest>
+    *: "מרכז"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_WORDS
+  desc: in a list and after 'Fill:': only lines whose words have times are filled with colour as they are sung
+  user: core
+  <source>
+    *: "Timed words"
+  </source>
+  <dest>
+    *: "מילים מתוזמנות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_LINES
+  desc: in a list and after 'Fill:': every line is filled with colour as it is sung
+  user: core
+  <source>
+    *: "Every line"
+  </source>
+  <dest>
+    *: "כל שורה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_WITH_COLOUR
+  desc: title of the list with Rockbox's 'Off', 'Timed words' and 'Every line'. One line.
+  user: core
+  <source>
+    *: "Fill with colour"
+  </source>
+  <dest>
+    *: "מילוי בצבע"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL
+  desc: the same as a menu entry; a value follows, 'Fill: Every line'
+  user: core
+  <source>
+    *: "Fill"
+  </source>
+  <dest>
+    *: "מילוי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAYERS_ENCODING
+  desc: in a list and after 'Encoding:': the one that is set for the player
+  user: core
+  <source>
+    *: "The player's"
+  </source>
+  <dest>
+    *: "של הנגן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ENCODING
+  desc: a setting: the code page of text files; title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Encoding"
+  </source>
+  <dest>
+    *: "קידוד"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TEXT_SIZE
+  desc: a setting: title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Text size"
+  </source>
+  <dest>
+    *: "גודל הטקסט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ALIGNMENT
+  desc: a setting: lines at the left, in the middle or at the right; title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Alignment"
+  </source>
+  <dest>
+    *: "יישור"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SCREEN_STAYS_ON
+  desc: a setting: title of a yes/no question, and a menu entry with yes or no behind it. One line.
+  user: core
+  <source>
+    *: "Screen stays on"
+  </source>
+  <dest>
+    *: "המסך נשאר דולק"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FOLDER
+  desc: a setting: the folder with lyrics; a menu entry with a path behind it
+  user: core
+  <source>
+    *: "Folder"
+  </source>
+  <dest>
+    *: "תיקייה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_IN_TAGS
+  desc: a setting: read the lyrics that are in a song's tag; title of a yes/no question, and a menu entry with yes or no behind it. One line.
+  user: core
+  <source>
+    *: "Lyrics in tags"
+  </source>
+  <dest>
+    *: "מילים בתגיות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HELP
+  desc: help; | starts a new paragraph; {1} is where LYRICS_FOLLOW_HELP or LYRICS_ONLY_READ_HELP goes. The words with a full stop before them are file endings.
+  user: core
+  <source>
+    *: "{1}|Files are .lrc, .lrc8, .snc or .txt with the name of the song's file or its title. They can be beside the song, in a folder above it, or in the lyrics folder. Lyrics in an MP3's tag work too."
+  </source>
+  <dest>
+    *: "{1}|הקבצים הם lrc., lrc8., snc. או txt. בשם קובץ השיר או בשם השיר. הם יכולים להיות ליד השיר, בתיקייה שמעליו או בתיקיית המילים. גם מילים בתגית של MP3 מתאימות."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FOLLOW_HELP
+  desc: the first paragraphs of the help, on players that play music beside an app; | starts a new paragraph. 'Timing' and 'Tap along' are entries of the menu.
+  user: core
+  <source>
+    *: "Up and Down: look around; Select plays from there, Left goes back to the song. Select: pause. Right: the controls, where Up and Down change the volume. Select held: this menu.|Timing moves the lyrics of this song, or one line. Tap along gives each line its time while you listen. Both write a .lrc file."
+    touchscreen: "Tap for the controls. Drag to look around, then tap a line to play from there. The arrow goes back to the song.|Timing moves the lyrics of this song, or one line. Tap along gives each line its time while you listen. Both write a .lrc file."
+  </source>
+  <dest>
+    *: "למעלה ולמטה: מעבר על המילים; בחירה מנגנת משם, ימינה חוזרים לשיר. בחירה: הפסקה. שמאלה: הפקדים, ושם למעלה ולמטה משנים את העוצמה. לחיצה ארוכה על בחירה: התפריט הזה.|תזמון מזיז את מילות השיר הזה, או שורה אחת. הקשה עם השיר נותנת לכל שורה את הזמן שלה תוך כדי האזנה. שניהם כותבים קובץ lrc."
+    touchscreen: "הקשה מציגה את הפקדים. גוררים כדי לעבור על המילים, ומקישים על שורה כדי לנגן ממנה. החץ חוזר לשיר.|תזמון מזיז את מילות השיר הזה, או שורה אחת. הקשה עם השיר נותנת לכל שורה את הזמן שלה תוך כדי האזנה. שניהם כותבים קובץ lrc."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ONLY_READ_HELP
+  desc: the first paragraph of the help, on players that can't play while an app is open
+  user: core
+  <source>
+    *: "This player can't play music while an app is open, so Lyrics is for reading. The song goes on where it was when you go back to it."
+  </source>
+  <dest>
+    *: "הנגן הזה לא יכול לנגן מוזיקה כשיישום פתוח, ולכן המילים כאן לקריאה. השיר ממשיך מאותו מקום כשחוזרים אליו."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_VOLUME
+  desc: over the song's bar while the volume is changed; %d is 0 to 100. One line.
+  user: core
+  <source>
+    *: "Volume %d%%"
+  </source>
+  <dest>
+    *: "עוצמה %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HINT_CONTROLS
+  desc: over the song's bar, the first time the controls are shown. One line; with a touchscreen it can be half as long again.
+  user: core
+  <source>
+    *: "Up, Down: volume"
+    touchscreen: "Drag the words to look around"
+  </source>
+  <dest>
+    *: "למעלה, למטה: עוצמה"
+    touchscreen: "גוררים את המילים כדי לעבור עליהן"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HINT_DRAG
+  desc: touchscreen only: LYRICS_HINT_CONTROLS with a large font. Short.
+  user: core
+  <source>
+    *: "Drag to look around"
+  </source>
+  <dest>
+    *: "גוררים לעיון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_CUT_OFF
+  desc: a short notice at the bottom: the lyrics are longer than the memory; may take two lines
+  user: core
+  <source>
+    *: "Too long: the end is missing"
+  </source>
+  <dest>
+    *: "ארוך מדי: הסוף חסר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAY_FROM
+  desc: key hint: Select plays from the marked line; %s is a time, 1:23. One line.
+  user: core
+  <source>
+    *: "Play from %s"
+  </source>
+  <dest>
+    *: "נגינה מ-%s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TIMING
+  desc: menu entry and header: show the lyrics earlier or later. One line.
+  user: core
+  <source>
+    *: "Timing"
+  </source>
+  <dest>
+    *: "תזמון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SPEED
+  desc: menu entry and header: how fast lyrics without times scroll. One line.
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "מהירות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TAP_ALONG
+  desc: menu entry and header: tap as each line starts, and it gets that time. One line.
+  user: core
+  <source>
+    *: "Tap along"
+  </source>
+  <dest>
+    *: "הקשה עם השיר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SAVE_TIMES
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Save these times?"
+  </source>
+  <dest>
+    *: "לשמור את הזמנים האלה?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PAUSED
+  desc: under the lyrics in 'Tap along': the song is paused. One line.
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "מושהה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TAP_AS_IT_STARTS
+  desc: under the lyrics in 'Tap along': tap when the marked line begins. One line.
+  user: core
+  <source>
+    *: "Tap as it starts"
+  </source>
+  <dest>
+    *: "הקישו בתחילתה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOW
+  desc: button and key hint in 'Tap along': the line begins now. Very short.
+  user: core
+  <source>
+    *: "Now"
+  </source>
+  <dest>
+    *: "עכשיו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FROM_BEGINNING
+  desc: in the list 'Tap along': start with the first line. One line.
+  user: core
+  <source>
+    *: "From the beginning"
+  </source>
+  <dest>
+    *: "מההתחלה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FROM_HERE
+  desc: in the list 'Tap along': start where the song is now. One line.
+  user: core
+  <source>
+    *: "From here"
+  </source>
+  <dest>
+    *: "מכאן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TOO_LONG_TO_TIME
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Too long to give it times"
+  </source>
+  <dest>
+    *: "ארוך מדי לתזמון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_WHOLE_SONG
+  desc: in 'Timing', button and key hint: all lines are moved. Short.
+  user: core
+  <source>
+    *: "Whole song"
+  </source>
+  <dest>
+    *: "כל השיר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_THIS_LINE
+  desc: in 'Timing', button and key hint: only one line is moved. Short.
+  user: core
+  <source>
+    *: "This line"
+  </source>
+  <dest>
+    *: "שורה זו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_UNCHANGED
+  desc: under the lyrics in 'Timing': the song's lyrics were not moved. One line.
+  user: core
+  <source>
+    *: "Song: unchanged"
+  </source>
+  <dest>
+    *: "שיר: ללא שינוי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_LATER
+  desc: the same: the song's lyrics come %s seconds later, such as 1.5. One line.
+  user: core
+  <source>
+    *: "Song: %s s later"
+  </source>
+  <dest>
+    *: "%s שנ' אחרי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_SOONER
+  desc: the same: the song's lyrics come %s seconds sooner. One line.
+  user: core
+  <source>
+    *: "Song: %s s sooner"
+  </source>
+  <dest>
+    *: "%s שנ' לפני"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_UNCHANGED
+  desc: the same for one line. One line.
+  user: core
+  <source>
+    *: "Line: unchanged"
+  </source>
+  <dest>
+    *: "שורה: ללא שינוי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_LATER
+  desc: the same: the line comes %s seconds later. One line.
+  user: core
+  <source>
+    *: "Line: %s s later"
+  </source>
+  <dest>
+    *: "%s שנ' אחרי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_SOONER
+  desc: the same: the line comes %s seconds sooner. One line.
+  user: core
+  <source>
+    *: "Line: %s s sooner"
+  </source>
+  <dest>
+    *: "%s שנ' לפני"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_MOVED_BY
+  desc: with a large font, all that is said of how far the words were moved. %s is a number with its sign; s for seconds. Very short.
+  user: core
+  <source>
+    *: "%s s"
+  </source>
+  <dest>
+    *: "%s שנ'"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SPEED_IS
+  desc: under the lyrics in 'Speed'; %d is 25 to 400. One line.
+  user: core
+  <source>
+    *: "Speed %d%%"
+  </source>
+  <dest>
+    *: "מהירות %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SOONER
+  desc: button in 'Timing': the words come sooner. Short.
+  user: core
+  <source>
+    *: "Sooner"
+  </source>
+  <dest>
+    *: "להקדים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LATER
+  desc: button in 'Timing': the words come later. Short.
+  user: core
+  <source>
+    *: "Later"
+  </source>
+  <dest>
+    *: "לאחר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SLOWER
+  desc: button in 'Speed'. Short.
+  user: core
+  <source>
+    *: "Slower"
+  </source>
+  <dest>
+    *: "לאט יותר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FASTER
+  desc: button in 'Speed'. Short.
+  user: core
+  <source>
+    *: "Faster"
+  </source>
+  <dest>
+    *: "מהר יותר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_REPLACE
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Replace the .lrc file that is there?"
+  </source>
+  <dest>
+    *: "להחליף את קובץ ה-lrc. הקיים?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SAVED
+  desc: a short notice at the bottom. One line.
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "נשמר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_SAVED
+  desc: a short notice at the bottom. One line.
+  user: core
+  <source>
+    *: "Couldn't save"
+  </source>
+  <dest>
+    *: "השמירה נכשלה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -1,0 +1,2739 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Latvian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: FILES_FIND_FILES
+  desc: the Find Files app: title of its screen and menu; also a row that opens it. Short.
+  user: core
+  <source>
+    *: "Find Files"
+  </source>
+  <dest>
+    *: "Meklēt failus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FIND_HELP
+  desc: help of Find Files; | starts a new paragraph. 'Find Files' and 'Files' are apps; the settings path is as Rockbox's menus have it.
+  user: core
+  <source>
+    *: "Type a part of a name, or a few in any order. Capitals and accents make no difference.|The search goes through the folder you choose and all folders in it. You can open what it has found while it goes on; that stops it.|Open a playlist with Find Files to look for songs in it.|The last list stays here until the next search.|Hidden files are found when Files shows them: that is Settings, General Settings, File View, Show Files, All."
+  </source>
+  <dest>
+    *: "Ierakstiet nosaukuma daļu vai dažas jebkādā secībā. Lielie burti un diakritiskās zīmes nav svarīgas.|Meklēšana iet cauri izvēlētajai mapei un visām tās apakšmapēm. Atrasto var atvērt, kamēr tā vēl notiek; tas to aptur.|Atveriet atskaņošanas sarakstu ar Meklēt failus, lai tajā meklētu dziesmas.|Pēdējais saraksts paliek šeit līdz nākamajai meklēšanai.|Slēptos failus atrod, ja Failu pārlūks tos rāda: Iestatījumi, Vispārīgi iestatījumi, Failu pārlūks, Failu pārlūkā rādīt, Visu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FIND_ABOUT
+  desc: credits and licence; names stay
+  user: core
+  <source>
+    *: "Find Files is part of Rockbox. It takes the place of the playlist search by Stefan Meyer.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Meklēt failus ir daļa no Rockbox. Tā aizstāj Stefan Meyer atskaņošanas saraksta meklēšanu.|Brīva programmatūra: GNU General Public License, 2. vai jaunāka versija."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_EVERYTHING
+  desc: what to look for: all kinds of files. One line.
+  user: core
+  <source>
+    *: "Everything"
+  </source>
+  <dest>
+    *: "Viss"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MUSIC
+  desc: a kind of file, and what to look for: music files. Short.
+  user: core
+  <source>
+    *: "Music"
+  </source>
+  <dest>
+    *: "Mūzika"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILTER_PICTURES
+  desc: what to look for: picture files
+  user: core
+  <source>
+    *: "Pictures"
+  </source>
+  <dest>
+    *: "Attēli"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILTER_TEXT
+  desc: what to look for: text files
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Teksts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TYPE_A_NAME
+  desc: short message. One line.
+  user: core
+  <source>
+    *: "Type a part of a name"
+  </source>
+  <dest>
+    *: "Ierakstiet nosaukuma daļu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLIST_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The playlist can't be read"
+  </source>
+  <dest>
+    *: "Atskaņošanas sarakstu nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_GONE
+  desc: short message
+  user: core
+  <source>
+    *: "The folder isn't there any more"
+  </source>
+  <dest>
+    *: "Mapes vairs nav"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CARD_NOT_WRITTEN
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full or can't be written"
+  </source>
+  <dest>
+    *: "Karte ir pilna vai tajā nevar rakstīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LIST_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The list can't be read"
+  </source>
+  <dest>
+    *: "Sarakstu nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PART_OF_NAME
+  desc: in the empty field to type in. One line.
+  user: core
+  <source>
+    *: "Part of a name"
+  </source>
+  <dest>
+    *: "Nosaukuma daļa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THE_CARD
+  desc: the card as a place: its top folder. Short.
+  user: core
+  <source>
+    *: "The card"
+  </source>
+  <dest>
+    *: "Karte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHAT
+  desc: label of a row: what kind of files to look for. Very short.
+  user: core
+  <source>
+    *: "What"
+  </source>
+  <dest>
+    *: "Ko"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN
+  desc: label of a row: the folder or playlist to look in. Very short.
+  user: core
+  <source>
+    *: "In"
+  </source>
+  <dest>
+    *: "Kur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LAST_LIST
+  desc: row: the results of the last search. One line.
+  user: core
+  <source>
+    *: "Last list"
+  </source>
+  <dest>
+    *: "Pēdējais saraksts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHOOSE
+  desc: what Select does. Short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Izvēlēties"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEARCH
+  desc: button: start the search. Short.
+  user: core
+  <source>
+    *: "Search"
+  </source>
+  <dest>
+    *: "Meklēt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHAT_TO_LOOK_FOR
+  desc: title of the list of kinds of files
+  user: core
+  <source>
+    *: "What to look for"
+  </source>
+  <dest>
+    *: "Ko meklēt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UP
+  desc: row: go to the folder above. One line.
+  user: core
+  <source>
+    *: "Up"
+  </source>
+  <dest>
+    *: "Augšup"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_UNREADABLE
+  desc: short message
+  user: core
+  <source>
+    *: "The folder can't be read"
+  </source>
+  <dest>
+    *: "Mapi nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LOOK_IN_HERE
+  desc: button and menu entry: search in this folder. One line.
+  user: core
+  <source>
+    *: "Look in here"
+  </source>
+  <dest>
+    *: "Meklēt šeit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_FOLDERS
+  desc: empty screen. One line.
+  user: core
+  <source>
+    *: "No folders"
+  </source>
+  <dest>
+    *: "Nav mapju"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_RESULT_UNREADABLE
+  desc: a row whose result can't be read. One line.
+  user: core
+  <source>
+    *: "This can't be read"
+  </source>
+  <dest>
+    *: "To nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEEN_ONE
+  desc: how many names the search has looked at; %s is a number. Short.
+  user: core
+  <source>
+    *: "%s seen"
+  </source>
+  <dest>
+    *: "Apskatīts: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEEN_MANY
+  desc: how many names the search has looked at; %s is a number. Short.
+  user: core
+  <source>
+    *: "%s seen"
+  </source>
+  <dest>
+    *: "Apskatīti: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEEN_OTHER
+  desc: how many names the search has looked at; %s is a number. Short.
+  user: core
+  <source>
+    *: "%s seen"
+  </source>
+  <dest>
+    *: "Apskatīti: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SEARCHING
+  desc: title while nothing is found yet. Short.
+  user: core
+  <source>
+    *: "Searching"
+  </source>
+  <dest>
+    *: "Meklē"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_FOUND
+  desc: title when nothing was found. Short.
+  user: core
+  <source>
+    *: "Not found"
+  </source>
+  <dest>
+    *: "Nav atrasts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOUND_ONE
+  desc: title: %s is how many were found. Short.
+  user: core
+  <source>
+    *: "%s found"
+  </source>
+  <dest>
+    *: "Atrasts: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOUND_MANY
+  desc: title: %s is how many were found. Short.
+  user: core
+  <source>
+    *: "%s found"
+  </source>
+  <dest>
+    *: "Atrasti: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOUND_OTHER
+  desc: title: %s is how many were found. Short.
+  user: core
+  <source>
+    *: "%s found"
+  </source>
+  <dest>
+    *: "Atrasti: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_MATCH
+  desc: {1} is what was typed, in quotes
+  user: core
+  <source>
+    *: "No name with {1} in it."
+  </source>
+  <dest>
+    *: "Nevienā nosaukumā nav {1}."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_MATCH_STOPPED
+  desc: the same after the search was stopped
+  user: core
+  <source>
+    *: "No name with {1} in it. The search was stopped."
+  </source>
+  <dest>
+    *: "Nevienā nosaukumā nav {1}. Meklēšana tika apturēta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOTHING_FOUND
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "Nothing found"
+  </source>
+  <dest>
+    *: "Nekas nav atrasts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MAY_BE_MORE
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full: there may be more"
+  </source>
+  <dest>
+    *: "Karte ir pilna: var būt vairāk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_SEEN_ONE
+  desc: short message: %s is how many folders or files the search couldn't read
+  user: core
+  <source>
+    *: "%s folder or file can't be read"
+  </source>
+  <dest>
+    *: "%s mapi vai failu nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_SEEN_MANY
+  desc: short message: %s is how many folders or files the search couldn't read
+  user: core
+  <source>
+    *: "%s folders or files can't be read"
+  </source>
+  <dest>
+    *: "%s mapes vai failus nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_SEEN_OTHER
+  desc: short message: %s is how many folders or files the search couldn't read
+  user: core
+  <source>
+    *: "%s folders or files can't be read"
+  </source>
+  <dest>
+    *: "%s mapes vai failus nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SHOW_IN_FOLDER
+  desc: menu entry: open the folder that a file is in
+  user: core
+  <source>
+    *: "Show in its folder"
+  </source>
+  <dest>
+    *: "Rādīt tā mapē"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVE_AS_PLAYLIST
+  desc: menu entry
+  user: core
+  <source>
+    *: "Save songs as a playlist"
+  </source>
+  <dest>
+    *: "Saglabāt dziesmas kā sarakstu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVING
+  desc: title of the screen that saves. One line.
+  user: core
+  <source>
+    *: "Saving"
+  </source>
+  <dest>
+    *: "Saglabā"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_SONGS_ONE
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "song"
+  </source>
+  <dest>
+    *: "dziesma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_SONGS_MANY
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "songs"
+  </source>
+  <dest>
+    *: "dziesmu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_SONGS_OTHER
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "songs"
+  </source>
+  <dest>
+    *: "dziesmas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVED
+  desc: short message; %s is a file's path or name
+  user: core
+  <source>
+    *: "Saved: %s"
+  </source>
+  <dest>
+    *: "Saglabāts: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CARD_FULL
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full"
+  </source>
+  <dest>
+    *: "Karte ir pilna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_SONGS_IN_LIST
+  desc: short message
+  user: core
+  <source>
+    *: "There are no songs in the list"
+  </source>
+  <dest>
+    *: "Sarakstā nav dziesmu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_APP
+  desc: short message: no app opens this kind of file
+  user: core
+  <source>
+    *: "No app opens this file"
+  </source>
+  <dest>
+    *: "Neviena lietotne to neatver"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_GONE
+  desc: short message: the file or folder is gone
+  user: core
+  <source>
+    *: "It isn't there any more"
+  </source>
+  <dest>
+    *: "Tā vairs nav"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_PLAYED
+  desc: short message: the song or playlist wasn't started. One line.
+  user: core
+  <source>
+    *: "Not played"
+  </source>
+  <dest>
+    *: "Netika atskaņots"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME
+  desc: the Playing Time app: title of its screen and menu. Short.
+  user: core
+  <source>
+    *: "Playing Time"
+  </source>
+  <dest>
+    *: "Atskaņošanas laiks"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_HELP
+  desc: help; | starts a new paragraph. {1} is a paragraph of its own. 'Single Mode', 'Properties' and 'Files' as Rockbox has them.
+  user: core
+  <source>
+    *: "How long the current playlist still plays, and how much of it has been played.|{1}|While Single Mode is on you can count only the songs it plays: this album, say.|For a playlist that isn't playing, open Properties from its menu in Files."
+  </source>
+  <dest>
+    *: "Cik ilgi vēl skanēs pašreizējais saraksts un cik no tā jau ir atskaņots.|{1}|Kamēr ieslēgts Individuālais režīms, var skaitīt tikai tās dziesmas, ko tas atskaņo, piemēram, šo albumu.|Sarakstam, kas neskan, atveriet Rekvizīti no tā izvēlnes Failu pārlūkā."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ADDING
+  desc: the paragraph {1} of the help above, on players that play no music beside an app
+  user: core
+  <source>
+    *: "The songs are added up one by one, the next ones first. A long playlist takes a while."
+  </source>
+  <dest>
+    *: "Dziesmas saskaita pa vienai, vispirms nākamās. Garam sarakstam tas aizņem kādu laiku."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ADDING_MUSIC
+  desc: the same on players whose music plays on
+  user: core
+  <source>
+    *: "The songs are added up one by one, the next ones first. A long playlist takes a while; the music plays on."
+  </source>
+  <dest>
+    *: "Dziesmas saskaita pa vienai, vispirms nākamās. Garam sarakstam tas aizņem kādu laiku; mūzika skan tālāk."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYING_TIME_ABOUT
+  desc: credits and licence
+  user: core
+  <source>
+    *: "Playing Time is part of Rockbox.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Atskaņošanas laiks ir daļa no Rockbox.|Brīva programmatūra: GNU General Public License, 2. vai jaunāka versija."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_PLAYLIST
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No playlist"
+  </source>
+  <dest>
+    *: "Nav saraksta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAY_SOMETHING
+  desc: under the title above
+  user: core
+  <source>
+    *: "Play something, and see here how long it goes on."
+  </source>
+  <dest>
+    *: "Atskaņojiet kaut ko un šeit redziet, cik ilgi tas skanēs."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLIST_ENDED
+  desc: short message
+  user: core
+  <source>
+    *: "The playlist has ended"
+  </source>
+  <dest>
+    *: "Atskaņošanas saraksts ir beidzies"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYED
+  desc: label of a value: time played
+  user: core
+  <source>
+    *: "Played"
+  </source>
+  <dest>
+    *: "Atskaņots"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_SONG
+  desc: label of a value: time of the song that plays
+  user: core
+  <source>
+    *: "This song"
+  </source>
+  <dest>
+    *: "Šī dziesma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONG
+  desc: label: which song of how many; and the title of a song's properties. Short.
+  user: core
+  <source>
+    *: "Song"
+  </source>
+  <dest>
+    *: "Dziesma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OF
+  desc: {1} of {2}: two numbers or sizes
+  user: core
+  <source>
+    *: "{1} of {2}"
+  </source>
+  <dest>
+    *: "{1} no {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OF_AND_SHARE
+  desc: {1} of {2} are times, {3} a percentage
+  user: core
+  <source>
+    *: "{1} of {2}, {3}"
+  </source>
+  <dest>
+    *: "{1} no {2}, {3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYED_AND_LEFT
+  desc: {1} and {2} are sizes of data
+  user: core
+  <source>
+    *: "{1} played, {2} left"
+  </source>
+  <dest>
+    *: "Atskaņots {1}, atlicis {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATA
+  desc: label: how much data
+  user: core
+  <source>
+    *: "Data"
+  </source>
+  <dest>
+    *: "Dati"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AVERAGE_SONG
+  desc: label: the average size of a song
+  user: core
+  <source>
+    *: "Average song"
+  </source>
+  <dest>
+    *: "Vidējā dziesma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AVERAGE_BITRATE
+  desc: label
+  user: core
+  <source>
+    *: "Average bitrate"
+  </source>
+  <dest>
+    *: "Vidējais bitu ātrums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_TOGETHER
+  desc: row: opens what the songs have in common
+  user: core
+  <source>
+    *: "The songs together"
+  </source>
+  <dest>
+    *: "Dziesmas kopā"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TAGS_THEY_SHARE
+  desc: under the row above
+  user: core
+  <source>
+    *: "The tags they share"
+  </source>
+  <dest>
+    *: "To kopīgās birkas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHANGED
+  desc: label: when the file was last changed
+  user: core
+  <source>
+    *: "Changed"
+  </source>
+  <dest>
+    *: "Mainīts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SIZE_OF_LIST
+  desc: label: size of the playlist file
+  user: core
+  <source>
+    *: "Size of the list"
+  </source>
+  <dest>
+    *: "Saraksta izmērs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER
+  desc: label: the folder a file is in; and a kind of file. Short.
+  user: core
+  <source>
+    *: "Folder"
+  </source>
+  <dest>
+    *: "Mape"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_LABEL
+  desc: label of the number of songs
+  user: core
+  <source>
+    *: "Songs"
+  </source>
+  <dest>
+    *: "Dziesmas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_LABEL
+  desc: label of how many songs couldn't be read
+  user: core
+  <source>
+    *: "Not counted"
+  </source>
+  <dest>
+    *: "Nav saskaitītas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_UNREADABLE_ONE
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s song can't be read"
+  </source>
+  <dest>
+    *: "%s dziesmu nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_UNREADABLE_MANY
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s songs can't be read"
+  </source>
+  <dest>
+    *: "%s dziesmas nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_UNREADABLE_OTHER
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s songs can't be read"
+  </source>
+  <dest>
+    *: "%s dziesmas nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATA_IN_ALL
+  desc: label: size of all songs
+  user: core
+  <source>
+    *: "Data in all"
+  </source>
+  <dest>
+    *: "Visi dati"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN_ALL
+  desc: under the large time: of a playlist that doesn't play. One line.
+  user: core
+  <source>
+    *: "in all"
+  </source>
+  <dest>
+    *: "kopā"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SO_FAR
+  desc: under the large time while still counting. One line.
+  user: core
+  <source>
+    *: "so far"
+  </source>
+  <dest>
+    *: "pagaidām"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT
+  desc: under the large time: that much is left. One line.
+  user: core
+  <source>
+    *: "left"
+  </source>
+  <dest>
+    *: "atlicis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT_SO_FAR
+  desc: the same while still counting. One line.
+  user: core
+  <source>
+    *: "left, so far"
+  </source>
+  <dest>
+    *: "atlicis, pagaidām"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LEFT_OF
+  desc: under the large time; %s is the whole time. One line.
+  user: core
+  <source>
+    *: "left of %s"
+  </source>
+  <dest>
+    *: "atlicis no %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_SONGS
+  desc: one of two buttons: count all songs. Very short.
+  user: core
+  <source>
+    *: "Everything"
+  </source>
+  <dest>
+    *: "Viss"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ALBUM
+  desc: the other button: only the songs of this album. Short.
+  user: core
+  <source>
+    *: "This album"
+  </source>
+  <dest>
+    *: "Šis albums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ALBUM_ARTIST
+  desc: the same
+  user: core
+  <source>
+    *: "This album artist"
+  </source>
+  <dest>
+    *: "Šis albuma izpild."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_ARTIST
+  desc: the same. Short.
+  user: core
+  <source>
+    *: "This artist"
+  </source>
+  <dest>
+    *: "Šis izpildītājs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_COMPOSER
+  desc: the same
+  user: core
+  <source>
+    *: "This composer"
+  </source>
+  <dest>
+    *: "Šis komponists"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_GROUPING
+  desc: the same
+  user: core
+  <source>
+    *: "This grouping"
+  </source>
+  <dest>
+    *: "Šis grupējums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_THIS_GENRE
+  desc: the same. Short.
+  user: core
+  <source>
+    *: "This genre"
+  </source>
+  <dest>
+    *: "Šis žanrs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALBUM_ARTIST
+  desc: label of the album artist's name
+  user: core
+  <source>
+    *: "Album artist"
+  </source>
+  <dest>
+    *: "Albuma izpildītājs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_GROUPING
+  desc: label of the tag 'grouping'
+  user: core
+  <source>
+    *: "Grouping"
+  </source>
+  <dest>
+    *: "Grupējums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SHOW_ALL
+  desc: what Select does with a value that is cut off. One line.
+  user: core
+  <source>
+    *: "Show all of it"
+  </source>
+  <dest>
+    *: "Rādīt visu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DATE_AND_TIME
+  desc: {1} day, {2} month, {3} year, {4} time of day
+  user: core
+  <source>
+    *: "{1} {2} {3}, {4}"
+  </source>
+  <dest>
+    *: "{3}. gada {1}. {2}, {4}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PROPERTIES_HELP
+  desc: help of Properties; | starts a new paragraph. 'md5sum' is a program.
+  user: core
+  <source>
+    *: "Properties shows what there is to know about a file, a folder or a playlist. Open it from the menu of a file, or of the song that plays.|Choose a value that is cut off to see all of it.|A folder is counted while you watch. Its largest files and folders come first; open one to go into it.|A checksum is a number made from all of a file: if one letter changes, it is another. With a list of them you can tell whether a copy is good. The lists fit md5sum on a computer."
+  </source>
+  <dest>
+    *: "Rekvizīti parāda, kas zināms par failu, mapi vai atskaņošanas sarakstu. Atveriet to no faila vai skanošās dziesmas izvēlnes.|Izvēlieties nogrieztu vērtību, lai redzētu to visu.|Mapi saskaita jūsu acu priekšā. Tās lielākie faili un mapes ir pirmie; atveriet kādu, lai tajā ieietu.|Kontrolsumma ir skaitlis, kas iegūts no visa faila: ja mainās kaut viens burts, tā ir cita. Ar to sarakstu var pārbaudīt, vai kopija ir laba. Saraksti der datora programmai md5sum."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PROPERTIES_ABOUT
+  desc: credits and licence; names stay
+  user: core
+  <source>
+    *: "Properties is part of Rockbox. It takes the place of the one by Peter D'Hoye, and of MD5sum by Antoine Cellerier.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Rekvizīti ir daļa no Rockbox. Tie aizstāj Peter D'Hoye veidotos un Antoine Cellerier MD5sum.|Brīva programmatūra: GNU General Public License, 2. vai jaunāka versija."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_THERE
+  desc: title: the file or folder asked for isn't there. One line.
+  user: core
+  <source>
+    *: "It isn't there"
+  </source>
+  <dest>
+    *: "Tā nav"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHICH_FILE
+  desc: title: nothing was chosen. One line.
+  user: core
+  <source>
+    *: "Which file?"
+  </source>
+  <dest>
+    *: "Kurš fails?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OPEN_FROM_MENU
+  desc: under the title above
+  user: core
+  <source>
+    *: "Open Properties from the menu of a file or folder."
+  </source>
+  <dest>
+    *: "Atveriet Rekvizīti no faila vai mapes izvēlnes."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_SONG_READ
+  desc: short message
+  user: core
+  <source>
+    *: "No song could be read"
+  </source>
+  <dest>
+    *: "Nevienu dziesmu nevarēja nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_READ
+  desc: short message: %d songs were skipped
+  user: core
+  <source>
+    *: "Not read: %d"
+  </source>
+  <dest>
+    *: "Nenolasītas: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_READING_SONGS
+  desc: title of a progress screen. One line.
+  user: core
+  <source>
+    *: "Reading songs"
+  </source>
+  <dest>
+    *: "Lasa dziesmas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TWO_PARTS
+  desc: joins two parts of a list: {1}, {2}
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CODEC_BITRATE
+  desc: {1} the format's name, {2} a number
+  user: core
+  <source>
+    *: "{1}, {2} kbps"
+  </source>
+  <dest>
+    *: "~{1}, {2} kbps"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CODEC_VARIABLE
+  desc: the same for a variable bitrate
+  user: core
+  <source>
+    *: "{1}, {2} kbps, variable"
+  </source>
+  <dest>
+    *: "{1}, {2} kbps, mainīgs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAMPLE_RATE
+  desc: label
+  user: core
+  <source>
+    *: "Sample rate"
+  </source>
+  <dest>
+    *: "Izlases ātrums"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_TAGS
+  desc: row: opens the list of all tags
+  user: core
+  <source>
+    *: "All tags"
+  </source>
+  <dest>
+    *: "Visas birkas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_COMPOSER_AND_REST
+  desc: under the row above
+  user: core
+  <source>
+    *: "Composer, comment and the rest"
+  </source>
+  <dest>
+    *: "Komponists, komentārs un citas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_COMPOSER_SHORT
+  desc: FILES_COMPOSER_AND_REST with a large font. Short.
+  user: core
+  <source>
+    *: "Composer..."
+  </source>
+  <dest>
+    *: "Komponists..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURE
+  desc: label: a song's picture; and a kind of file. Short.
+  user: core
+  <source>
+    *: "Picture"
+  </source>
+  <dest>
+    *: "Attēls"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NONE
+  desc: value: the song has no picture
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Nav"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_IN_THE_FILE
+  desc: value: the picture is in the song's file; {1} its format, {2} its size
+  user: core
+  <source>
+    *: "In the file: {1}, {2}"
+  </source>
+  <dest>
+    *: "Failā: {1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNKNOWN_PICTURE
+  desc: a picture of a format that isn't known, after 'In the file:'
+  user: core
+  <source>
+    *: "picture"
+  </source>
+  <dest>
+    *: "attēls"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_ARTIST_TAG
+  desc: under a song's title
+  user: core
+  <source>
+    *: "No artist tag"
+  </source>
+  <dest>
+    *: "Nav izpildītāja birkas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_BYTES_ONE
+  desc: an exact size; %s is a number
+  user: core
+  <source>
+    *: "%s byte"
+  </source>
+  <dest>
+    *: "%s baits"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_BYTES_MANY
+  desc: an exact size; %s is a number
+  user: core
+  <source>
+    *: "%s bytes"
+  </source>
+  <dest>
+    *: "%s baitu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_BYTES_OTHER
+  desc: an exact size; %s is a number
+  user: core
+  <source>
+    *: "%s bytes"
+  </source>
+  <dest>
+    *: "%s baiti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SIZE
+  desc: label: size of a file
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "Izmērs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TYPE
+  desc: label: the kind of file
+  user: core
+  <source>
+    *: "Type"
+  </source>
+  <dest>
+    *: "Tips"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECKSUM
+  desc: row and title: a file's MD5 checksum. One line.
+  user: core
+  <source>
+    *: "Checksum"
+  </source>
+  <dest>
+    *: "Kontrolsumma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WORK_OUT_MD5
+  desc: under the row above
+  user: core
+  <source>
+    *: "Work out the MD5"
+  </source>
+  <dest>
+    *: "Aprēķināt MD5"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECK_THE_FILES
+  desc: row for a checksum list
+  user: core
+  <source>
+    *: "Check the files"
+  </source>
+  <dest>
+    *: "Pārbaudīt failus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AS_THE_LIST_SAYS
+  desc: under the row above
+  user: core
+  <source>
+    *: "Are they as this list says?"
+  </source>
+  <dest>
+    *: "Vai tie atbilst sarakstam?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_AND_EXTENSION
+  desc: {1} a kind of file, {2} its extension without the dot: 'Picture, .jpg'
+  user: core
+  <source>
+    *: "{1}, .{2}"
+  </source>
+  <dest>
+    *: "~{1}, .{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_TEXT
+  desc: a kind of file: a text file
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Teksts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEO
+  desc: a kind of file
+  user: core
+  <source>
+    *: "Video"
+  </source>
+  <dest>
+    *: "~Video"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CHECKSUMS
+  desc: a kind of file: a list of checksums; and a row and title. One line.
+  user: core
+  <source>
+    *: "Checksums"
+  </source>
+  <dest>
+    *: "Kontrolsummas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_KIND_FILE
+  desc: a kind of file that is nothing else
+  user: core
+  <source>
+    *: "File"
+  </source>
+  <dest>
+    *: "Fails"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_ONE
+  desc: in a list of what a folder holds; %s is a number
+  user: core
+  <source>
+    *: "%s song"
+  </source>
+  <dest>
+    *: "%s dziesma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_MANY
+  desc: in a list of what a folder holds; %s is a number
+  user: core
+  <source>
+    *: "%s songs"
+  </source>
+  <dest>
+    *: "%s dziesmu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SONGS_OTHER
+  desc: in a list of what a folder holds; %s is a number
+  user: core
+  <source>
+    *: "%s songs"
+  </source>
+  <dest>
+    *: "%s dziesmas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLISTS_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s playlist"
+  </source>
+  <dest>
+    *: "%s saraksts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLISTS_MANY
+  desc: the same
+  user: core
+  <source>
+    *: "%s playlists"
+  </source>
+  <dest>
+    *: "%s sarakstu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PLAYLISTS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s playlists"
+  </source>
+  <dest>
+    *: "%s saraksti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURES_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s picture"
+  </source>
+  <dest>
+    *: "%s attēls"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURES_MANY
+  desc: the same
+  user: core
+  <source>
+    *: "%s pictures"
+  </source>
+  <dest>
+    *: "%s attēlu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_PICTURES_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s pictures"
+  </source>
+  <dest>
+    *: "%s attēli"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEOS_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s video"
+  </source>
+  <dest>
+    *: "~%s video"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEOS_MANY
+  desc: the same
+  user: core
+  <source>
+    *: "%s videos"
+  </source>
+  <dest>
+    *: "%s video"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_VIDEOS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s videos"
+  </source>
+  <dest>
+    *: "%s video"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TEXTS_ONE
+  desc: the same
+  user: core
+  <source>
+    *: "%s text"
+  </source>
+  <dest>
+    *: "%s teksts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TEXTS_MANY
+  desc: the same
+  user: core
+  <source>
+    *: "%s texts"
+  </source>
+  <dest>
+    *: "%s tekstu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_TEXTS_OTHER
+  desc: the same
+  user: core
+  <source>
+    *: "%s texts"
+  </source>
+  <dest>
+    *: "%s teksti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OTHERS_ONE
+  desc: the same: other files
+  user: core
+  <source>
+    *: "%s other"
+  </source>
+  <dest>
+    *: "%s cits"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OTHERS_MANY
+  desc: the same: other files
+  user: core
+  <source>
+    *: "%s others"
+  </source>
+  <dest>
+    *: "%s citu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_OTHERS_OTHER
+  desc: the same: other files
+  user: core
+  <source>
+    *: "%s others"
+  </source>
+  <dest>
+    *: "%s citi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_HOW_LONG_AND_TAGS
+  desc: under the row 'The songs together'
+  user: core
+  <source>
+    *: "Length and shared tags"
+  </source>
+  <dest>
+    *: "Garums un kopīgās birkas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILES
+  desc: label: how many files of each kind. Short.
+  user: core
+  <source>
+    *: "Files"
+  </source>
+  <dest>
+    *: "Faili"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHERE_IT_IS
+  desc: label: the folder's path
+  user: core
+  <source>
+    *: "Where it is"
+  </source>
+  <dest>
+    *: "Kur tas atrodas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LOOK_FOR_NAME
+  desc: under the row 'Find Files'
+  user: core
+  <source>
+    *: "Look for a name in here"
+  </source>
+  <dest>
+    *: "Meklēt šeit pēc nosaukuma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WRITE_A_LIST
+  desc: under the row 'Checksums'
+  user: core
+  <source>
+    *: "Write a list, to check copies with"
+  </source>
+  <dest>
+    *: "Izveidot sarakstu kopiju pārbaudei"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILES_IN_FOLDERS
+  desc: {1} is '12 files', {2} is '3 folders'
+  user: core
+  <source>
+    *: "{1} in {2}"
+  </source>
+  <dest>
+    *: "{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_COUNT_ONE
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s file"
+  </source>
+  <dest>
+    *: "%s fails"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_COUNT_MANY
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s files"
+  </source>
+  <dest>
+    *: "%s failu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_COUNT_OTHER
+  desc: %s is a number
+  user: core
+  <source>
+    *: "%s files"
+  </source>
+  <dest>
+    *: "%s faili"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_COUNT_ONE
+  desc: %s is a number; only as {2} of '{1} in {2}'
+  user: core
+  <source>
+    *: "%s folder"
+  </source>
+  <dest>
+    *: "%s mapē"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_COUNT_MANY
+  desc: %s is a number; only as {2} of '{1} in {2}'
+  user: core
+  <source>
+    *: "%s folders"
+  </source>
+  <dest>
+    *: "%s mapēs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FOLDER_COUNT_OTHER
+  desc: %s is a number; only as {2} of '{1} in {2}'
+  user: core
+  <source>
+    *: "%s folders"
+  </source>
+  <dest>
+    *: "%s mapēs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_ONE
+  desc: short message: %d things couldn't be read
+  user: core
+  <source>
+    *: "Not counted: %d that can't be read"
+  </source>
+  <dest>
+    *: "Nav saskaitīts, nevar nolasīt: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_MANY
+  desc: short message: %d things couldn't be read
+  user: core
+  <source>
+    *: "Not counted: %d that can't be read"
+  </source>
+  <dest>
+    *: "Nav saskaitīts, nevar nolasīt: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_COUNTED_OTHER
+  desc: short message: %d things couldn't be read
+  user: core
+  <source>
+    *: "Not counted: %d that can't be read"
+  </source>
+  <dest>
+    *: "Nav saskaitīts, nevar nolasīt: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT
+  desc: title: the file is as the list says. One line.
+  user: core
+  <source>
+    *: "The file is intact"
+  </source>
+  <dest>
+    *: "Fails ir neskarts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_DIFFERENT
+  desc: title. One line.
+  user: core
+  <source>
+    *: "The file is different"
+  </source>
+  <dest>
+    *: "Fails atšķiras"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVED_BESIDE
+  desc: under the checksum
+  user: core
+  <source>
+    *: "Saved beside the file."
+  </source>
+  <dest>
+    *: "Saglabāta blakus failam."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_BESIDE
+  desc: under the checksum
+  user: core
+  <source>
+    *: "There is no list beside the file to compare it with."
+  </source>
+  <dest>
+    *: "Blakus failam nav saraksta, ar ko salīdzināt."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_SHORT
+  desc: the same where there is little room. Two short lines.
+  user: core
+  <source>
+    *: "No list to compare"
+  </source>
+  <dest>
+    *: "Nav saraksta, ar ko salīdzināt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_AS_IT_SAYS
+  desc: under the checksum; %s is the list's file name
+  user: core
+  <source>
+    *: "It is as %s says."
+  </source>
+  <dest>
+    *: "Atbilst tam, kas %s."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAYS_OTHERWISE
+  desc: the same when it doesn't agree
+  user: core
+  <source>
+    *: "%s says otherwise."
+  </source>
+  <dest>
+    *: "%s saka citādi."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SAVE_IT
+  desc: button: write the checksum to a file. Short.
+  user: core
+  <source>
+    *: "Save it"
+  </source>
+  <dest>
+    *: "Saglabāt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_FILE_UNREADABLE
+  desc: empty screen. One line.
+  user: core
+  <source>
+    *: "This file can't be read"
+  </source>
+  <dest>
+    *: "Šo failu nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_FREE_NAME
+  desc: short message
+  user: core
+  <source>
+    *: "There is no free name for it"
+  </source>
+  <dest>
+    *: "Tam nav brīva nosaukuma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_DIFFERENT
+  desc: under a file in the list of failed checks
+  user: core
+  <source>
+    *: "Different"
+  </source>
+  <dest>
+    *: "Atšķiras"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_MISSING
+  desc: the same
+  user: core
+  <source>
+    *: "Missing"
+  </source>
+  <dest>
+    *: "Trūkst"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_CANT_BE_READ
+  desc: the same
+  user: core
+  <source>
+    *: "Can't be read"
+  </source>
+  <dest>
+    *: "Nevar nolasīt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_AS_LISTED_ONE
+  desc: under the large number; %s is how many files are wrong. One line.
+  user: core
+  <source>
+    *: "%s not as the list says"
+  </source>
+  <dest>
+    *: "%s neatbilst sarakstam"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_AS_LISTED_MANY
+  desc: under the large number; %s is how many files are wrong. One line.
+  user: core
+  <source>
+    *: "%s not as the list says"
+  </source>
+  <dest>
+    *: "%s neatbilst sarakstam"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_AS_LISTED_OTHER
+  desc: under the large number; %s is how many files are wrong. One line.
+  user: core
+  <source>
+    *: "%s not as the list says"
+  </source>
+  <dest>
+    *: "%s neatbilst sarakstam"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_ALL_THERE
+  desc: under the large number: nothing is wrong. One line.
+  user: core
+  <source>
+    *: "All files are there"
+  </source>
+  <dest>
+    *: "Visi faili ir vietā"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_SO_FAR_ALONE
+  desc: under the large number while checking. One line.
+  user: core
+  <source>
+    *: "So far"
+  </source>
+  <dest>
+    *: "Pagaidām"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT_COUNT_ONE
+  desc: after the large number of good files: '12 intact'. Very short.
+  user: core
+  <source>
+    *: "intact"
+  </source>
+  <dest>
+    *: "neskarts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT_COUNT_MANY
+  desc: after the large number of good files: '12 intact'. Very short.
+  user: core
+  <source>
+    *: "intact"
+  </source>
+  <dest>
+    *: "neskartu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_INTACT_COUNT_OTHER
+  desc: after the large number of good files: '12 intact'. Very short.
+  user: core
+  <source>
+    *: "intact"
+  </source>
+  <dest>
+    *: "neskarti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_CHECKSUMS
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No checksums"
+  </source>
+  <dest>
+    *: "Nav kontrolsummu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NONE_IN_FILE
+  desc: under the title above
+  user: core
+  <source>
+    *: "There are none in this file."
+  </source>
+  <dest>
+    *: "Šajā failā to nav."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_WHERE_IT_SHOULD_BE
+  desc: label: the path of a file that fails the check
+  user: core
+  <source>
+    *: "Where it should be"
+  </source>
+  <dest>
+    *: "Kur tam jābūt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_FILES_ONE
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "file"
+  </source>
+  <dest>
+    *: "fails"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_FILES_MANY
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "failu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_UNIT_FILES_OTHER
+  desc: under a large number on a progress screen: what it counts. Short.
+  user: core
+  <source>
+    *: "files"
+  </source>
+  <dest>
+    *: "faili"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_IN_LIST_ONE
+  desc: short message; %d files aren't in the list
+  user: core
+  <source>
+    *: "Not in it, can't be read: %d"
+  </source>
+  <dest>
+    *: "Nav tajā, nevar nolasīt: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_IN_LIST_MANY
+  desc: short message; %d files aren't in the list
+  user: core
+  <source>
+    *: "Not in it, can't be read: %d"
+  </source>
+  <dest>
+    *: "Nav tajā, nevar nolasīt: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NOT_IN_LIST_OTHER
+  desc: short message; %d files aren't in the list
+  user: core
+  <source>
+    *: "Not in it, can't be read: %d"
+  </source>
+  <dest>
+    *: "Nav tajā, nevar nolasīt: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_LIST_EXISTS
+  desc: a yes-or-no question
+  user: core
+  <source>
+    *: "There is a list already. Check the files with it?"
+  </source>
+  <dest>
+    *: "Saraksts jau ir. Pārbaudīt failus ar to?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FILES_NO_LIST_HERE
+  desc: short message
+  user: core
+  <source>
+    *: "A list can't be written here"
+  </source>
+  <dest>
+    *: "Šeit nevar ierakstīt sarakstu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -1,0 +1,3331 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# LANGUAGE_IS_RTL
+# Arabic. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: TUNES_MIDI_NAME
+  desc: the app MIDI Player: header while no song is open, and title of its menu
+  user: core
+  <source>
+    *: "MIDI Player"
+  </source>
+  <dest>
+    *: "مشغل MIDI"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_MODULE_NAME
+  desc: the app Module Player: header while no song is open, and title of its menu. Modules are music files of trackers.
+  user: core
+  <source>
+    *: "Module Player"
+  </source>
+  <dest>
+    *: "مشغل MOD"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHOOSE_MIDI
+  desc: under TUNES_NO_SONG_YET. Files is the entry of Rockbox's main menu.
+  user: core
+  <source>
+    *: "Choose a .mid file in Files"
+  </source>
+  <dest>
+    *: "اختر ملف mid. في الملفات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHOOSE_MODULE
+  desc: under TUNES_NO_SONG_YET. Files is the entry of Rockbox's main menu.
+  user: core
+  <source>
+    *: "Choose a .mod, .xm, .s3m or .it file in Files"
+  </source>
+  <dest>
+    *: "اختر ملفا من نوع MOD أو XM أو S3M أو IT في الملفات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NO_SONG_YET
+  desc: title in the middle of the screen: no song was opened
+  user: core
+  <source>
+    *: "No song yet"
+  </source>
+  <dest>
+    *: "لا توجد أغنية بعد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_OPENING
+  desc: title in the middle of the screen while a file is read; its name is below
+  user: core
+  <source>
+    *: "Opening"
+  </source>
+  <dest>
+    *: "جار الفتح"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. Settings, Repeat and Shuffle are named. Right-to-left languages: it is Right that goes back. {1} is TUNES_HELP_SWIPE, or nothing.
+  user: core
+  <source>
+    *: "Select does what has the frame. Left and Right move along a row, Up and Down to another.|The bar shows the place in the song: go to it, then Left and Right move through the song.|Each coloured field is a channel. Select silences it. Hold Select to hear only that one; hold it again for all.|Hold Select elsewhere for this menu.|Left goes back once nothing is further left.|Songs of a folder play one after the other. Settings has repeat and shuffle."
+    touchscreen: "The buttons at the bottom are previous song, play or pause, and next song. Drag the bar above them to go to another place.|Each coloured field is a channel. Tap it to silence the channel. Hold it to hear only that one; hold it again for all. Drag the fields sideways if there are more of them.|The volume keys work as always.|{1}Songs of a folder play one after the other. Settings has repeat and shuffle."
+  </source>
+  <dest>
+    *: "زر الاختيار ينفذ ما داخل الإطار. اليسار واليمين للتنقل في الصف، والأعلى والأسفل لصف آخر.|الشريط يبين الموضع في الأغنية: انتقل إليه ثم تقدم أو ارجع باليمين واليسار.|كل خانة ملونة قناة. زر الاختيار يكتمها. اضغطه مطولا لسماعها وحدها، ومطولا مرة أخرى للكل.|اضغط الاختيار مطولا في مكان آخر لهذه القائمة.|اليمين يرجع حين لا يبقى شيء على اليمين.|أغاني المجلد تعمل واحدة تلو الأخرى. الإعادة والعشوائي في الإعدادات."
+    touchscreen: "الأزرار في الأسفل: الأغنية السابقة، تشغيل أو إيقاف مؤقت، الأغنية التالية. اسحب الشريط فوقها للانتقال إلى موضع آخر.|كل خانة ملونة قناة. انقرها لكتمها. اضغط مطولا لسماعها وحدها، ومطولا مرة أخرى للكل. اسحب الخانات جانبا إن كان هناك المزيد.|زرا الصوت يعملان كالمعتاد.|{1}أغاني المجلد تعمل واحدة تلو الأخرى. الإعادة والعشوائي في الإعدادات."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_HELP_SWIPE
+  desc: a paragraph of the help, on players with touch gestures; keep the | at its end
+  user: core
+  <source>
+    *: "Swipe up from the bottom edge to leave.|"
+  </source>
+  <dest>
+    *: "اسحب من الحافة السفلية للأعلى للخروج.|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SONGS
+  desc: menu entry and header: the list of the songs in the folder
+  user: core
+  <source>
+    *: "Songs in this folder"
+  </source>
+  <dest>
+    *: "أغاني هذا المجلد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SONGS_SHORT
+  desc: TUNES_SONGS where that is too wide. Very short.
+  user: core
+  <source>
+    *: "Songs"
+  </source>
+  <dest>
+    *: "الأغاني"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ABOUT_SONG
+  desc: menu entry and header: what the file says of itself
+  user: core
+  <source>
+    *: "About this song"
+  </source>
+  <dest>
+    *: "عن هذه الأغنية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_STOP_MUSIC
+  desc: question, yes or no, before the app opens while music plays
+  user: core
+  <source>
+    *: "Stop the music to play this?"
+  </source>
+  <dest>
+    *: "إيقاف الموسيقى لتشغيل هذا؟"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NO_MEMORY
+  desc: message before the app closes again
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "الذاكرة غير كافية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_VOLUME
+  desc: message when the volume keys are used: %d a number, %s its unit (dB)
+  user: core
+  <source>
+    *: "Volume %d %s"
+  </source>
+  <dest>
+    *: "مستوى الصوت %d %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ON_OR_OFF
+  desc: key hint: Select silences the channel or lets it be heard. Very short.
+  user: core
+  <source>
+    *: "On or off"
+  </source>
+  <dest>
+    *: "كتم"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ONLY_THIS
+  desc: key hint: the Right key (Left in right-to-left languages) lets only this channel be heard. Very short.
+  user: core
+  <source>
+    *: "Only this"
+  </source>
+  <dest>
+    *: "هذه فقط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ALL_ON
+  desc: button: all channels are heard again
+  user: core
+  <source>
+    *: "All on"
+  </source>
+  <dest>
+    *: "تشغيل الكل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CELL_OFF
+  desc: in a field of the row of channels, as wide as 'G#4': the channel is silent. At most 3 letters.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "لا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CELL_ON
+  desc: the other word to TUNES_CELL_OFF: a channel or an option that is on. Very short.
+  user: core
+  <source>
+    *: "On"
+  </source>
+  <dest>
+    *: "نعم"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_REPEAT
+  desc: a setting; its value is TUNES_REPEAT_SONG, TUNES_REPEAT_FOLDER or Off
+  user: core
+  <source>
+    *: "Repeat"
+  </source>
+  <dest>
+    *: "إعادة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_REPEAT_SONG
+  desc: value of TUNES_REPEAT, beside it. Short.
+  user: core
+  <source>
+    *: "One song"
+  </source>
+  <dest>
+    *: "أغنية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_REPEAT_FOLDER
+  desc: value of TUNES_REPEAT, beside it. Short.
+  user: core
+  <source>
+    *: "Folder"
+  </source>
+  <dest>
+    *: "المجلد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SHUFFLE
+  desc: a setting, on or off: the songs of the folder in random order. Short.
+  user: core
+  <source>
+    *: "Shuffle"
+  </source>
+  <dest>
+    *: "عشوائي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUNDS
+  desc: a setting of MIDI Player, where the sounds of the instruments come from; also the tab of the page that says it. Short.
+  user: core
+  <source>
+    *: "Sounds"
+  </source>
+  <dest>
+    *: "الأصوات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CARD_FIRST
+  desc: value of TUNES_SOUNDS: those on the card, where there are any. Short.
+  user: core
+  <source>
+    *: "Card first"
+  </source>
+  <dest>
+    *: "البطاقة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_BUILT_IN
+  desc: value of TUNES_SOUNDS: those the app makes itself. Short.
+  user: core
+  <source>
+    *: "Built in"
+  </source>
+  <dest>
+    *: "مدمجة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SMOOTH
+  desc: a setting of Module Player, on or off: interpolation, less hiss. Short.
+  user: core
+  <source>
+    *: "Smooth sound"
+  </source>
+  <dest>
+    *: "صوت ناعم"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_STEREO_NARROW
+  desc: value of Stereo: how far left and right are apart. Short.
+  user: core
+  <source>
+    *: "Narrow"
+  </source>
+  <dest>
+    *: "ضيق"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_STEREO_MEDIUM
+  desc: value of Stereo: how far left and right are apart. Short.
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "متوسط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_STEREO_WIDE
+  desc: value of Stereo: how far left and right are apart. Short.
+  user: core
+  <source>
+    *: "Wide"
+  </source>
+  <dest>
+    *: "واسع"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_STEREO_FULL
+  desc: value of Stereo: left and right fully apart. Short.
+  user: core
+  <source>
+    *: "Full"
+  </source>
+  <dest>
+    *: "كامل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ECHO
+  desc: a setting of Module Player; its value is Off or one of the three after this
+  user: core
+  <source>
+    *: "Echo"
+  </source>
+  <dest>
+    *: "الصدى"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ECHO_LITTLE
+  desc: value of TUNES_ECHO. Short.
+  user: core
+  <source>
+    *: "A little"
+  </source>
+  <dest>
+    *: "قليل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ECHO_MEDIUM
+  desc: value of TUNES_ECHO. Short.
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "متوسط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_ECHO_LOT
+  desc: value of TUNES_ECHO. Short.
+  user: core
+  <source>
+    *: "A lot"
+  </source>
+  <dest>
+    *: "كثير"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SWAP
+  desc: a setting of Module Player, on or off
+  user: core
+  <source>
+    *: "Swap left/right"
+  </source>
+  <dest>
+    *: "قلب الجهتين"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SURROUND
+  desc: a setting of Module Player, on or off: some songs ask for this effect. Short.
+  user: core
+  <source>
+    *: "Surround"
+  </source>
+  <dest>
+    *: "صوت محيط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_FINE
+  desc: a setting of Module Player: a better mixer that takes more time. Short.
+  user: core
+  <source>
+    *: "Fine mixing"
+  </source>
+  <dest>
+    *: "مزج دقيق"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_FINE_CHANNELS
+  desc: value of TUNES_FINE: only for songs with four channels or fewer. Short.
+  user: core
+  <source>
+    *: "Up to 4 channels"
+  </source>
+  <dest>
+    *: "حتى 4 قنوات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_DRUMS
+  desc: the name of the drums' channel, also in a field as wide as 'Strings'. Very short.
+  user: core
+  <source>
+    *: "Drums"
+  </source>
+  <dest>
+    *: "طبول"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHANNEL
+  desc: name of a channel in the list of channels: %d is its number
+  user: core
+  <source>
+    *: "Channel %d"
+  </source>
+  <dest>
+    *: "القناة %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PAGE_SONG
+  desc: tab, a quarter of the screen wide: title and counts. Very short.
+  user: core
+  <source>
+    *: "Song"
+  </source>
+  <dest>
+    *: "أغنية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PAGE_SAMPLES
+  desc: tab, a quarter of the screen wide: the names of the samples. Very short.
+  user: core
+  <source>
+    *: "Samples"
+  </source>
+  <dest>
+    *: "عينات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PAGE_INSTRUMENTS
+  desc: tab, a quarter of the screen wide: the names of the instruments. Very short.
+  user: core
+  <source>
+    *: "Instr."
+  </source>
+  <dest>
+    *: "آلات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PAGE_TEXT
+  desc: tab, a quarter of the screen wide: the author's message. Very short.
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "نص"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PAGE_WORDS
+  desc: tab, a third of the screen wide: what is sung. Very short.
+  user: core
+  <source>
+    *: "Words"
+  </source>
+  <dest>
+    *: "كلمات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHANNELS_ONE
+  desc: line of a page of text, or a part of one: how many channels a song has; for one
+  user: core
+  <source>
+    *: "%d channel"
+  </source>
+  <dest>
+    *: "%d قناة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHANNELS_TWO
+  desc: line of a page of text, or a part of one: how many channels a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d channels"
+  </source>
+  <dest>
+    *: "%d قناة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHANNELS_FEW
+  desc: line of a page of text, or a part of one: how many channels a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d channels"
+  </source>
+  <dest>
+    *: "%d قنوات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHANNELS_MANY
+  desc: line of a page of text, or a part of one: how many channels a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d channels"
+  </source>
+  <dest>
+    *: "%d قناة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CHANNELS_OTHER
+  desc: line of a page of text, or a part of one: how many channels a song has; for other numbers
+  user: core
+  <source>
+    *: "%d channels"
+  </source>
+  <dest>
+    *: "%d قناة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_POSITIONS_ONE
+  desc: line of a page of text, or a part of one: how many places the list of patterns has: a song is a list of positions, each playing a pattern; for one
+  user: core
+  <source>
+    *: "%d position"
+  </source>
+  <dest>
+    *: "%d موضع"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_POSITIONS_TWO
+  desc: line of a page of text, or a part of one: how many places the list of patterns has: a song is a list of positions, each playing a pattern; for languages with more forms
+  user: core
+  <source>
+    *: "%d positions"
+  </source>
+  <dest>
+    *: "%d موضع"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_POSITIONS_FEW
+  desc: line of a page of text, or a part of one: how many places the list of patterns has: a song is a list of positions, each playing a pattern; for languages with more forms
+  user: core
+  <source>
+    *: "%d positions"
+  </source>
+  <dest>
+    *: "%d مواضع"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_POSITIONS_MANY
+  desc: line of a page of text, or a part of one: how many places the list of patterns has: a song is a list of positions, each playing a pattern; for languages with more forms
+  user: core
+  <source>
+    *: "%d positions"
+  </source>
+  <dest>
+    *: "%d موضعًا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_POSITIONS_OTHER
+  desc: line of a page of text, or a part of one: how many places the list of patterns has: a song is a list of positions, each playing a pattern; for other numbers
+  user: core
+  <source>
+    *: "%d positions"
+  </source>
+  <dest>
+    *: "%d موضع"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PATTERNS_ONE
+  desc: line of a page of text, or a part of one: how many patterns, short pieces of notes, a song has; for one
+  user: core
+  <source>
+    *: "%d pattern"
+  </source>
+  <dest>
+    *: "%d نمط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PATTERNS_TWO
+  desc: line of a page of text, or a part of one: how many patterns, short pieces of notes, a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d patterns"
+  </source>
+  <dest>
+    *: "%d نمط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PATTERNS_FEW
+  desc: line of a page of text, or a part of one: how many patterns, short pieces of notes, a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d patterns"
+  </source>
+  <dest>
+    *: "%d أنماط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PATTERNS_MANY
+  desc: line of a page of text, or a part of one: how many patterns, short pieces of notes, a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d patterns"
+  </source>
+  <dest>
+    *: "%d نمطًا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PATTERNS_OTHER
+  desc: line of a page of text, or a part of one: how many patterns, short pieces of notes, a song has; for other numbers
+  user: core
+  <source>
+    *: "%d patterns"
+  </source>
+  <dest>
+    *: "%d نمط"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_POSITIONS_AND_PATTERNS
+  desc: line of a page of text: {1} is TUNES_POSITIONS with its number, {2} TUNES_PATTERNS
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "{1}، {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_INSTRUMENTS_ONE
+  desc: line of a page of text, or a part of one: how many instruments a song has; for one
+  user: core
+  <source>
+    *: "%d instrument"
+  </source>
+  <dest>
+    *: "%d آلة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_INSTRUMENTS_TWO
+  desc: line of a page of text, or a part of one: how many instruments a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d instruments"
+  </source>
+  <dest>
+    *: "%d آلة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_INSTRUMENTS_FEW
+  desc: line of a page of text, or a part of one: how many instruments a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d instruments"
+  </source>
+  <dest>
+    *: "%d آلات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_INSTRUMENTS_MANY
+  desc: line of a page of text, or a part of one: how many instruments a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d instruments"
+  </source>
+  <dest>
+    *: "%d آلة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_INSTRUMENTS_OTHER
+  desc: line of a page of text, or a part of one: how many instruments a song has; for other numbers
+  user: core
+  <source>
+    *: "%d instruments"
+  </source>
+  <dest>
+    *: "%d آلة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SAMPLES_ONE
+  desc: line of a page of text, or a part of one: how many samples, recorded sounds, a song has; for one
+  user: core
+  <source>
+    *: "%d sample"
+  </source>
+  <dest>
+    *: "%d عينة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SAMPLES_TWO
+  desc: line of a page of text, or a part of one: how many samples, recorded sounds, a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d samples"
+  </source>
+  <dest>
+    *: "%d عينة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SAMPLES_FEW
+  desc: line of a page of text, or a part of one: how many samples, recorded sounds, a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d samples"
+  </source>
+  <dest>
+    *: "%d عينات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SAMPLES_MANY
+  desc: line of a page of text, or a part of one: how many samples, recorded sounds, a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d samples"
+  </source>
+  <dest>
+    *: "%d عينة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SAMPLES_OTHER
+  desc: line of a page of text, or a part of one: how many samples, recorded sounds, a song has; for other numbers
+  user: core
+  <source>
+    *: "%d samples"
+  </source>
+  <dest>
+    *: "%d عينة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOTES_ONE
+  desc: line of a page of text, or a part of one: how many notes a song has; for one
+  user: core
+  <source>
+    *: "%d note"
+  </source>
+  <dest>
+    *: "%d نوتة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOTES_TWO
+  desc: line of a page of text, or a part of one: how many notes a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d notes"
+  </source>
+  <dest>
+    *: "%d نوتة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOTES_FEW
+  desc: line of a page of text, or a part of one: how many notes a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d notes"
+  </source>
+  <dest>
+    *: "%d نوتات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOTES_MANY
+  desc: line of a page of text, or a part of one: how many notes a song has; for languages with more forms
+  user: core
+  <source>
+    *: "%d notes"
+  </source>
+  <dest>
+    *: "%d نوتة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOTES_OTHER
+  desc: line of a page of text, or a part of one: how many notes a song has; for other numbers
+  user: core
+  <source>
+    *: "%d notes"
+  </source>
+  <dest>
+    *: "%d نوتة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOTES_ON_CHANNELS
+  desc: line of a page of text: {1} is TUNES_NOTES with its number, {2} TUNES_CHANNELS
+  user: core
+  <source>
+    *: "{1} on {2}"
+  </source>
+  <dest>
+    *: "{1} على {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_FROM_CARD
+  desc: line of the page Sounds: {1} is an instrument or TUNES_DRUMS; its sound comes from the card
+  user: core
+  <source>
+    *: "{1}: from the card"
+  </source>
+  <dest>
+    *: "{1}: من البطاقة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_MADE_HERE
+  desc: line of the page Sounds: {1} is an instrument; the app makes its sound, with the kind of sound {2} (Strings, Bass)
+  user: core
+  <source>
+    *: "{1}: built in ({2})"
+  </source>
+  <dest>
+    *: "{1}: مدمج ({2})"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_DRUMS_BUILT_IN
+  desc: line of the page Sounds: the app makes the sounds of the drums
+  user: core
+  <source>
+    *: "Drums: built in"
+  </source>
+  <dest>
+    *: "الطبول: مدمجة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_DRUMS_BOTH
+  desc: line of the page Sounds: some of the drums come from the card, the others are built in
+  user: core
+  <source>
+    *: "Drums: both"
+  </source>
+  <dest>
+    *: "الطبول: كلاهما"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PATCH_SET
+  desc: last lines of the page Sounds. Gravis patches are files with sounds of instruments. The folder's name stays.
+  user: core
+  <source>
+    *: "A set of Gravis patches in /.rockbox/patchset on the card is used if there is one."
+  </source>
+  <dest>
+    *: "تُستخدم مجموعة أصوات Gravis من المجلد /.rockbox/patchset في البطاقة إن وجدت."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CANT_OPEN
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "The file can't be opened"
+  </source>
+  <dest>
+    *: "لا يمكن فتح الملف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_CANT_READ
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "The file can't be read"
+  </source>
+  <dest>
+    *: "لا يمكن قراءة الملف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_TOO_LARGE
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "This song is too large for the player's memory"
+  </source>
+  <dest>
+    *: "هذه الأغنية أكبر من ذاكرة المشغل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOT_MIDI
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "This isn't a MIDI file, or it is damaged"
+  </source>
+  <dest>
+    *: "هذا ليس ملف MIDI أو أنه تالف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NO_NOTES
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "There are no notes in this file"
+  </source>
+  <dest>
+    *: "لا توجد نوتات في هذا الملف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_NOT_MODULE
+  desc: message under a file's name
+  user: core
+  <source>
+    *: "This file is damaged or of an unknown kind"
+  </source>
+  <dest>
+    *: "هذا الملف تالف أو من نوع غير معروف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_PIANO
+  desc: a kind of sound, in a field as wide as 'Strings'. At most 8 letters, as the others of these.
+  user: core
+  <source>
+    *: "Piano"
+  </source>
+  <dest>
+    *: "بيانو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_ELECTRIC_PIANO
+  desc: a kind of sound, very short: electric piano
+  user: core
+  <source>
+    *: "E. piano"
+  </source>
+  <dest>
+    *: "بيانو ك."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_HARPSICHORD
+  desc: a kind of sound, very short: harpsichord
+  user: core
+  <source>
+    *: "Harpsi."
+  </source>
+  <dest>
+    *: "هاربس."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_BELLS
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Bells"
+  </source>
+  <dest>
+    *: "أجراس"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_MALLETS
+  desc: a kind of sound, very short: vibraphone, marimba and the like
+  user: core
+  <source>
+    *: "Mallets"
+  </source>
+  <dest>
+    *: "مطارق"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_ORGAN
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Organ"
+  </source>
+  <dest>
+    *: "أورغن"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_ACCORDION
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Accordion"
+  </source>
+  <dest>
+    *: "أكورديون"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_GUITAR
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Guitar"
+  </source>
+  <dest>
+    *: "غيتار"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_ELECTRIC_GUITAR
+  desc: a kind of sound, very short: electric guitar
+  user: core
+  <source>
+    *: "El. guitar"
+  </source>
+  <dest>
+    *: "غيتار ك."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_BASS
+  desc: a kind of sound, very short: bass guitar or synthesizer bass
+  user: core
+  <source>
+    *: "Bass"
+  </source>
+  <dest>
+    *: "باص"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_STRINGS
+  desc: a kind of sound, very short: bowed strings
+  user: core
+  <source>
+    *: "Strings"
+  </source>
+  <dest>
+    *: "وتريات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_PLUCKED
+  desc: a kind of sound, very short: plucked strings, harp
+  user: core
+  <source>
+    *: "Plucked"
+  </source>
+  <dest>
+    *: "نقر"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_CHOIR
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Choir"
+  </source>
+  <dest>
+    *: "كورال"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_BRASS
+  desc: a kind of sound, very short: trumpets, trombones
+  user: core
+  <source>
+    *: "Brass"
+  </source>
+  <dest>
+    *: "نحاسيات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_REEDS
+  desc: a kind of sound, very short: saxophones, oboe, clarinet
+  user: core
+  <source>
+    *: "Reeds"
+  </source>
+  <dest>
+    *: "قصبيات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_FLUTE
+  desc: a kind of sound, very short
+  user: core
+  <source>
+    *: "Flute"
+  </source>
+  <dest>
+    *: "فلوت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_LEAD
+  desc: a kind of sound, very short: a synthesizer that plays the melody
+  user: core
+  <source>
+    *: "Lead"
+  </source>
+  <dest>
+    *: "ليد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_SOUND_PAD
+  desc: a kind of sound, very short: a soft synthesizer in the background
+  user: core
+  <source>
+    *: "Pad"
+  </source>
+  <dest>
+    *: "باد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_001
+  desc: instrument 1 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Grand piano"
+  </source>
+  <dest>
+    *: "بيانو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_002
+  desc: instrument 2 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bright piano"
+  </source>
+  <dest>
+    *: "بيانو ساطع"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_003
+  desc: instrument 3 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Electric grand"
+  </source>
+  <dest>
+    *: "بيانو كبير كهربائي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_004
+  desc: instrument 4 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Honky-tonk piano"
+  </source>
+  <dest>
+    *: "بيانو هونكي تونك"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_005
+  desc: instrument 5 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Electric piano 1"
+  </source>
+  <dest>
+    *: "بيانو كهربائي 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_006
+  desc: instrument 6 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Electric piano 2"
+  </source>
+  <dest>
+    *: "بيانو كهربائي 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_007
+  desc: instrument 7 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Harpsichord"
+  </source>
+  <dest>
+    *: "هاربسيكورد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_008
+  desc: instrument 8 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Clavinet"
+  </source>
+  <dest>
+    *: "كلافينت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_009
+  desc: instrument 9 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Celesta"
+  </source>
+  <dest>
+    *: "سيليستا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_010
+  desc: instrument 10 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Glockenspiel"
+  </source>
+  <dest>
+    *: "غلوكنشبيل"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_011
+  desc: instrument 11 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Music box"
+  </source>
+  <dest>
+    *: "صندوق موسيقي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_012
+  desc: instrument 12 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Vibraphone"
+  </source>
+  <dest>
+    *: "فيبرافون"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_013
+  desc: instrument 13 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Marimba"
+  </source>
+  <dest>
+    *: "ماريمبا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_014
+  desc: instrument 14 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Xylophone"
+  </source>
+  <dest>
+    *: "زيلوفون"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_015
+  desc: instrument 15 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tubular bells"
+  </source>
+  <dest>
+    *: "أجراس أنبوبية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_016
+  desc: instrument 16 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Dulcimer"
+  </source>
+  <dest>
+    *: "سنطور"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_017
+  desc: instrument 17 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Drawbar organ"
+  </source>
+  <dest>
+    *: "أورغن بقضبان"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_018
+  desc: instrument 18 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Percussive organ"
+  </source>
+  <dest>
+    *: "أورغن إيقاعي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_019
+  desc: instrument 19 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Rock organ"
+  </source>
+  <dest>
+    *: "أورغن روك"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_020
+  desc: instrument 20 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Church organ"
+  </source>
+  <dest>
+    *: "أورغن كنسي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_021
+  desc: instrument 21 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Reed organ"
+  </source>
+  <dest>
+    *: "هارمونيوم"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_022
+  desc: instrument 22 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Accordion"
+  </source>
+  <dest>
+    *: "أكورديون"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_023
+  desc: instrument 23 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Harmonica"
+  </source>
+  <dest>
+    *: "هارمونيكا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_024
+  desc: instrument 24 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tango accordion"
+  </source>
+  <dest>
+    *: "أكورديون تانغو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_025
+  desc: instrument 25 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Nylon guitar"
+  </source>
+  <dest>
+    *: "غيتار نايلون"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_026
+  desc: instrument 26 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Steel guitar"
+  </source>
+  <dest>
+    *: "غيتار بأوتار معدنية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_027
+  desc: instrument 27 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Jazz guitar"
+  </source>
+  <dest>
+    *: "غيتار جاز"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_028
+  desc: instrument 28 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Clean guitar"
+  </source>
+  <dest>
+    *: "غيتار نقي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_029
+  desc: instrument 29 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Muted guitar"
+  </source>
+  <dest>
+    *: "غيتار مكتوم"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_030
+  desc: instrument 30 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Overdriven guitar"
+  </source>
+  <dest>
+    *: "غيتار أوفردرايف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_031
+  desc: instrument 31 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Distorted guitar"
+  </source>
+  <dest>
+    *: "غيتار مشوه"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_032
+  desc: instrument 32 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Harmonics"
+  </source>
+  <dest>
+    *: "هارمونيات الغيتار"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_033
+  desc: instrument 33 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Acoustic bass"
+  </source>
+  <dest>
+    *: "باص صوتي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_034
+  desc: instrument 34 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Fingered bass"
+  </source>
+  <dest>
+    *: "باص بالأصابع"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_035
+  desc: instrument 35 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Picked bass"
+  </source>
+  <dest>
+    *: "باص بالريشة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_036
+  desc: instrument 36 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Fretless bass"
+  </source>
+  <dest>
+    *: "باص بلا دساتين"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_037
+  desc: instrument 37 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Slap bass 1"
+  </source>
+  <dest>
+    *: "باص سلاب 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_038
+  desc: instrument 38 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Slap bass 2"
+  </source>
+  <dest>
+    *: "باص سلاب 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_039
+  desc: instrument 39 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth bass 1"
+  </source>
+  <dest>
+    *: "باص إلكتروني 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_040
+  desc: instrument 40 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth bass 2"
+  </source>
+  <dest>
+    *: "باص إلكتروني 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_041
+  desc: instrument 41 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Violin"
+  </source>
+  <dest>
+    *: "كمان"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_042
+  desc: instrument 42 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Viola"
+  </source>
+  <dest>
+    *: "فيولا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_043
+  desc: instrument 43 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Cello"
+  </source>
+  <dest>
+    *: "تشيلو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_044
+  desc: instrument 44 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Contrabass"
+  </source>
+  <dest>
+    *: "كونترباص"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_045
+  desc: instrument 45 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tremolo strings"
+  </source>
+  <dest>
+    *: "وتريات تريمولو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_046
+  desc: instrument 46 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Pizzicato strings"
+  </source>
+  <dest>
+    *: "وتريات بيتزيكاتو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_047
+  desc: instrument 47 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Harp"
+  </source>
+  <dest>
+    *: "هارب"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_048
+  desc: instrument 48 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Timpani"
+  </source>
+  <dest>
+    *: "تيمباني"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_049
+  desc: instrument 49 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Strings 1"
+  </source>
+  <dest>
+    *: "وتريات 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_050
+  desc: instrument 50 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Strings 2"
+  </source>
+  <dest>
+    *: "وتريات 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_051
+  desc: instrument 51 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth strings 1"
+  </source>
+  <dest>
+    *: "وتريات إلكترونية 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_052
+  desc: instrument 52 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth strings 2"
+  </source>
+  <dest>
+    *: "وتريات إلكترونية 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_053
+  desc: instrument 53 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Choir aahs"
+  </source>
+  <dest>
+    *: "كورال آه"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_054
+  desc: instrument 54 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Voice oohs"
+  </source>
+  <dest>
+    *: "أصوات أوه"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_055
+  desc: instrument 55 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth voice"
+  </source>
+  <dest>
+    *: "صوت بشري إلكتروني"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_056
+  desc: instrument 56 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Orchestra hit"
+  </source>
+  <dest>
+    *: "ضربة أوركسترا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_057
+  desc: instrument 57 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Trumpet"
+  </source>
+  <dest>
+    *: "ترومبيت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_058
+  desc: instrument 58 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Trombone"
+  </source>
+  <dest>
+    *: "ترومبون"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_059
+  desc: instrument 59 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tuba"
+  </source>
+  <dest>
+    *: "توبا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_060
+  desc: instrument 60 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Muted trumpet"
+  </source>
+  <dest>
+    *: "ترومبيت مكتوم"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_061
+  desc: instrument 61 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "French horn"
+  </source>
+  <dest>
+    *: "هورن فرنسي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_062
+  desc: instrument 62 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Brass section"
+  </source>
+  <dest>
+    *: "مجموعة نحاسيات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_063
+  desc: instrument 63 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth brass 1"
+  </source>
+  <dest>
+    *: "نحاسيات إلكترونية 1"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_064
+  desc: instrument 64 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth brass 2"
+  </source>
+  <dest>
+    *: "نحاسيات إلكترونية 2"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_065
+  desc: instrument 65 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Soprano sax"
+  </source>
+  <dest>
+    *: "ساكسفون سوبرانو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_066
+  desc: instrument 66 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Alto sax"
+  </source>
+  <dest>
+    *: "ساكسفون ألتو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_067
+  desc: instrument 67 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tenor sax"
+  </source>
+  <dest>
+    *: "ساكسفون تينور"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_068
+  desc: instrument 68 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Baritone sax"
+  </source>
+  <dest>
+    *: "ساكسفون باريتون"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_069
+  desc: instrument 69 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Oboe"
+  </source>
+  <dest>
+    *: "أوبوا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_070
+  desc: instrument 70 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "English horn"
+  </source>
+  <dest>
+    *: "كورنو إنجليزي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_071
+  desc: instrument 71 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bassoon"
+  </source>
+  <dest>
+    *: "باسون"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_072
+  desc: instrument 72 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Clarinet"
+  </source>
+  <dest>
+    *: "كلارينيت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_073
+  desc: instrument 73 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Piccolo"
+  </source>
+  <dest>
+    *: "بيكولو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_074
+  desc: instrument 74 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Flute"
+  </source>
+  <dest>
+    *: "فلوت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_075
+  desc: instrument 75 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Recorder"
+  </source>
+  <dest>
+    *: "ريكوردر"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_076
+  desc: instrument 76 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Pan flute"
+  </source>
+  <dest>
+    *: "بان فلوت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_077
+  desc: instrument 77 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Blown bottle"
+  </source>
+  <dest>
+    *: "نفخ زجاجة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_078
+  desc: instrument 78 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Shakuhachi"
+  </source>
+  <dest>
+    *: "شاكوهاتشي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_079
+  desc: instrument 79 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Whistle"
+  </source>
+  <dest>
+    *: "صفير"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_080
+  desc: instrument 80 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Ocarina"
+  </source>
+  <dest>
+    *: "أوكارينا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_081
+  desc: instrument 81 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Square lead"
+  </source>
+  <dest>
+    *: "ليد موجة مربعة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_082
+  desc: instrument 82 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Sawtooth lead"
+  </source>
+  <dest>
+    *: "ليد سن المنشار"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_083
+  desc: instrument 83 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Calliope lead"
+  </source>
+  <dest>
+    *: "ليد كاليوبي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_084
+  desc: instrument 84 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Chiff lead"
+  </source>
+  <dest>
+    *: "ليد تشيف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_085
+  desc: instrument 85 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Charang lead"
+  </source>
+  <dest>
+    *: "ليد تشارانغ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_086
+  desc: instrument 86 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Voice lead"
+  </source>
+  <dest>
+    *: "ليد صوت بشري"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_087
+  desc: instrument 87 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Fifths lead"
+  </source>
+  <dest>
+    *: "ليد خامسات"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_088
+  desc: instrument 88 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bass and lead"
+  </source>
+  <dest>
+    *: "باص وليد"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_089
+  desc: instrument 89 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "New age pad"
+  </source>
+  <dest>
+    *: "باد نيو إيج"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_090
+  desc: instrument 90 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Warm pad"
+  </source>
+  <dest>
+    *: "باد دافئ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_091
+  desc: instrument 91 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Polysynth pad"
+  </source>
+  <dest>
+    *: "باد بولي سينث"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_092
+  desc: instrument 92 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Choir pad"
+  </source>
+  <dest>
+    *: "باد كورال"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_093
+  desc: instrument 93 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bowed pad"
+  </source>
+  <dest>
+    *: "باد مقوس"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_094
+  desc: instrument 94 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Metallic pad"
+  </source>
+  <dest>
+    *: "باد معدني"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_095
+  desc: instrument 95 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Halo pad"
+  </source>
+  <dest>
+    *: "باد هالة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_096
+  desc: instrument 96 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Sweep pad"
+  </source>
+  <dest>
+    *: "باد سويب"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_097
+  desc: instrument 97 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Rain"
+  </source>
+  <dest>
+    *: "مطر"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_098
+  desc: instrument 98 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Soundtrack"
+  </source>
+  <dest>
+    *: "موسيقى فيلم"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_099
+  desc: instrument 99 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Crystal"
+  </source>
+  <dest>
+    *: "بلور"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_100
+  desc: instrument 100 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Atmosphere"
+  </source>
+  <dest>
+    *: "أجواء"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_101
+  desc: instrument 101 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Brightness"
+  </source>
+  <dest>
+    *: "سطوع"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_102
+  desc: instrument 102 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Goblins"
+  </source>
+  <dest>
+    *: "عفاريت"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_103
+  desc: instrument 103 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Echoes"
+  </source>
+  <dest>
+    *: "أصداء"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_104
+  desc: instrument 104 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Science fiction"
+  </source>
+  <dest>
+    *: "خيال علمي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_105
+  desc: instrument 105 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Sitar"
+  </source>
+  <dest>
+    *: "سيتار"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_106
+  desc: instrument 106 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Banjo"
+  </source>
+  <dest>
+    *: "بانجو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_107
+  desc: instrument 107 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Shamisen"
+  </source>
+  <dest>
+    *: "شاميسن"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_108
+  desc: instrument 108 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Koto"
+  </source>
+  <dest>
+    *: "كوتو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_109
+  desc: instrument 109 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Kalimba"
+  </source>
+  <dest>
+    *: "كاليمبا"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_110
+  desc: instrument 110 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bagpipe"
+  </source>
+  <dest>
+    *: "مزمار القربة"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_111
+  desc: instrument 111 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Fiddle"
+  </source>
+  <dest>
+    *: "كمان شعبي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_112
+  desc: instrument 112 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Shanai"
+  </source>
+  <dest>
+    *: "شهناي"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_113
+  desc: instrument 113 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Tinkle bell"
+  </source>
+  <dest>
+    *: "جرس صغير"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_114
+  desc: instrument 114 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Agogo"
+  </source>
+  <dest>
+    *: "أغوغو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_115
+  desc: instrument 115 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Steel drums"
+  </source>
+  <dest>
+    *: "طبول معدنية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_116
+  desc: instrument 116 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Woodblock"
+  </source>
+  <dest>
+    *: "قطعة خشب"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_117
+  desc: instrument 117 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Taiko drum"
+  </source>
+  <dest>
+    *: "طبل تايكو"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_118
+  desc: instrument 118 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Melodic tom"
+  </source>
+  <dest>
+    *: "توم لحني"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_119
+  desc: instrument 119 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Synth drum"
+  </source>
+  <dest>
+    *: "طبل إلكتروني"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_120
+  desc: instrument 120 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Reverse cymbal"
+  </source>
+  <dest>
+    *: "صنج معكوس"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_121
+  desc: instrument 121 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Fret noise"
+  </source>
+  <dest>
+    *: "صوت الدساتين"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_122
+  desc: instrument 122 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Breath noise"
+  </source>
+  <dest>
+    *: "صوت النفس"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_123
+  desc: instrument 123 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Seashore"
+  </source>
+  <dest>
+    *: "شاطئ البحر"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_124
+  desc: instrument 124 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Bird"
+  </source>
+  <dest>
+    *: "طائر"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_125
+  desc: instrument 125 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Telephone"
+  </source>
+  <dest>
+    *: "هاتف"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_126
+  desc: instrument 126 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Helicopter"
+  </source>
+  <dest>
+    *: "مروحية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_127
+  desc: instrument 127 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Applause"
+  </source>
+  <dest>
+    *: "تصفيق"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_PROGRAM_128
+  desc: instrument 128 of General MIDI, in the list of channels and on the page Sounds
+  user: midi
+  <source>
+    *: "Gunshot"
+  </source>
+  <dest>
+    *: "طلقة نارية"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_MIDI_ABOUT
+  desc: about text of MIDI Player; | starts a new paragraph. Names and licence stay.
+  user: midi
+  <source>
+    *: "Plays MIDI files: notes, and which instrument is to play them. The sounds themselves are made by the player, or come from a set of Gravis patches on the card.|The synthesizer is by Stepan Moskovchenko and others. The built-in sounds are calculated; nothing in them is a recording.|All of it is part of Rockbox, under the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "يشغل ملفات MIDI: نوتات والآلة التي تعزفها. أما الأصوات فيصنعها المشغل، أو تأتي من مجموعة أصوات Gravis في البطاقة.|المُركِّب من Stepan Moskovchenko وآخرين. الأصوات المدمجة محسوبة، وليس فيها أي تسجيل.|كل ذلك جزء من Rockbox برخصة GNU General Public License، الإصدار 2 أو أحدث."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: TUNES_MODULE_ABOUT
+  desc: about text of Module Player; | starts a new paragraph. Names and licences stay.
+  user: mikmod
+  <source>
+    *: "Plays the music of trackers: patterns of notes and the samples they are played with.|The sound is made by libmikmod, by Jean-Paul Mikkers, Jake Stine, Miodrag Vallat, Shlomi Fish and others, under the GNU Lesser General Public License.|Everything else is part of Rockbox, under the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "يشغل موسيقى برامج tracker: أنماط من النوتات والعينات التي تُعزف بها.|الصوت من libmikmod، تأليف Jean-Paul Mikkers و Jake Stine و Miodrag Vallat و Shlomi Fish وآخرين، برخصة GNU Lesser General Public License.|كل ما عدا ذلك جزء من Rockbox برخصة GNU General Public License، الإصدار 2 أو أحدث."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

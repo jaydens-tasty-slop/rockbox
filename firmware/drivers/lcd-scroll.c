@@ -194,6 +194,29 @@ bool LCDFN(scroll_now)(struct scrollinfo *s)
 extern struct frame_buffer_t LCDFN(framebuffer_default);
 #endif
 
+#ifdef HAVE_FONT_TEXT_LOCK
+/* The UI thread's viewport while a scrolling line's is current, else NULL */
+static struct viewport *LCDFN(ui_viewport);
+
+/* Returns what LCDFN(scroll_resume)() needs */
+struct viewport *LCDFN(scroll_suspend)(void)
+{
+    struct viewport *vp = LCDFN(ui_viewport);
+    if (vp)
+    {
+        LCDFN(ui_viewport) = NULL;
+        vp = LCDFN(set_viewport_ex)(vp, 0);
+    }
+    return vp;
+}
+
+void LCDFN(scroll_resume)(struct viewport *vp)
+{
+    if (vp) /* the UI thread may have changed its own meanwhile */
+        LCDFN(ui_viewport) = LCDFN(set_viewport_ex)(vp, 0);
+}
+#endif
+
 static void LCDFN(scroll_worker)(void)
 {
     int index;
@@ -226,10 +249,10 @@ static void LCDFN(scroll_worker)(void)
         else
             s->offset += si->step;
 
-#ifdef YP3_SL6801
-        /* Read the line's glyphs into the cache before s->vp becomes
-         * current: a glyph read sleeps, and the UI thread would run with
-         * s->vp as its viewport (a forward scroll adds spaces) */
+#ifdef SL6801_FAMILY
+        /* Read the line's glyphs into the cache first: a glyph read sleeps,
+         * and the line, cleared by then, would stay blank for longer (a
+         * forward scroll adds spaces) */
         font_getstringsize(s->linebuffer, NULL, NULL, s->vp->font);
         font_getstringsize(" ", NULL, NULL, s->vp->font);
 #endif
@@ -238,6 +261,9 @@ static void LCDFN(scroll_worker)(void)
          * save and restore the current viewport since the
          * ui thread is unaware of the swapped viewports. */
         oldvp = LCDFN(set_viewport_ex)(s->vp, 0); /* don't mark the last vp as dirty */
+#ifdef HAVE_FONT_TEXT_LOCK
+        LCDFN(ui_viewport) = oldvp;
+#endif
 
 #ifdef HAVE_LCD_UPDATE_SLEEPS
         /* The panel update sleeps (LCD DMA and mutex). The UI thread would
@@ -251,6 +277,10 @@ static void LCDFN(scroll_worker)(void)
 #endif
         /* put the line onto the display now */
         bool makedelay = LCDFN(scroll_now(s));
+#ifdef HAVE_FONT_TEXT_LOCK
+        oldvp = LCDFN(ui_viewport);
+        LCDFN(ui_viewport) = NULL;
+#endif
 #ifdef HAVE_LCD_UPDATE_SLEEPS
         if (push)
             s->vp->flags &= ~VP_FLAG_OWNER_UPDATE;
@@ -271,7 +301,11 @@ static void LCDFN(scroll_worker)(void)
 #endif
 #ifdef HAVE_LCD_UPDATE_SLEEPS
         if (push)
+#ifdef HAVE_PLUGIN_CANVAS
+            lcd_update_vp_rect(s->vp, s->x, s->y, s->width, s->height);
+#else
             LCDFN(update_rect)(s->vp->x + s->x, s->vp->y + s->y, s->width, s->height);
+#endif
 #endif
     }
     font_text_unlock();

@@ -164,11 +164,17 @@ enum { s_tile, s_edge, s_vertex };
 #define F_GOOD          512
 
 typedef struct space {
+#ifdef PUZZLES_LITTLE_MEMORY
+    short x, y, dotx, doty, nassoc;     /* as below; every move copies these */
+    unsigned char type;
+    unsigned int flags;
+#else
     int x, y;           /* its position */
     int type;
     unsigned int flags;
     int dotx, doty;     /* if flags & F_TILE_ASSOC */
     int nassoc;         /* if flags & F_DOT */
+#endif
 } space;
 
 #define INGRID(s,x,y) ((x) >= 0 && (y) >= 0 &&                  \

@@ -1,0 +1,2595 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# LANGUAGE_IS_RTL
+# Hebrew. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CALENDAR_NAME
+  desc: the app: title of its menu; and beside an event the name of the calendar file it is from. Short.
+  user: core
+  <source>
+    *: "Calendar"
+  </source>
+  <dest>
+    *: "לוח שנה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HELP
+  desc: help; | starts a new paragraph. "Calendar", "Clock" and "Settings" are names used elsewhere. /Calendar is a folder and stays.
+  user: core
+  <source>
+    *: "Left and Right go by days, Up and Down by weeks and, held, by months. Hold Left to leave, and Select for the menu.|Nothing rings: Calendar only shows events. Clock has alarms.|An event on the 29th, 30th or 31st is on the last day of a shorter month, and one on 29 February on the 28th in other years.|Files (.ics) in the folder /Calendar are shown too, but never changed. They follow their own rules: a day that a month hasn't is left out. Times in UTC need your time zone, in Settings; others stay as written.|Past events are dim. Dots have the colour of their calendar."
+    touchscreen: "Tap a day to see what is on it, and again to open it. Swipe the month left or right; hold it to go to a date.|Nothing rings: Calendar only shows events. Clock has alarms.|An event on the 29th, 30th or 31st is on the last day of a shorter month, and one on 29 February on the 28th in other years.|Files (.ics) in the folder /Calendar are shown too, but never changed. They follow their own rules: a day that a month hasn't is left out. Times in UTC need your time zone, in Settings; others stay as written.|Past events are dim. Dots have the colour of their calendar."
+  </source>
+  <dest>
+    *: "ימינה ושמאלה עוברים בין ימים, למעלה ולמטה בין שבועות, ובלחיצה ארוכה בין חודשים. ליציאה לוחצים ארוכות על ימינה, ולתפריט על בחירה.|שום דבר לא מצלצל: לוח השנה רק מציג אירועים. התראות יש בשעון.|אירוע ב-29, ב-30 או ב-31 מופיע ביום האחרון של חודש קצר יותר, ואירוע ב-29 בפברואר מופיע ב-28 בשנים אחרות.|גם קובצי ics. בתיקייה Calendar/ מוצגים, אך לעולם אינם משתנים. הם פועלים לפי כללים משלהם: אם היום לא קיים בחודש, הוא מושמט. לזמנים ב-UTC צריך לקבוע אזור זמן בהגדרות; האחרים נשארים כפי שנכתבו.|אירועים שעברו מעומעמים. צבע הנקודות הוא צבע לוח השנה שלהן."
+    touchscreen: "מקישים על יום כדי לראות מה יש בו, ושוב כדי לפתוח אותו. מחליקים את החודש ימינה או שמאלה, ולחיצה ארוכה עוברת לתאריך.|שום דבר לא מצלצל: לוח השנה רק מציג אירועים. התראות יש בשעון.|אירוע ב-29, ב-30 או ב-31 מופיע ביום האחרון של חודש קצר יותר, ואירוע ב-29 בפברואר מופיע ב-28 בשנים אחרות.|גם קובצי ics. בתיקייה Calendar/ מוצגים, אך לעולם אינם משתנים. הם פועלים לפי כללים משלהם: אם היום לא קיים בחודש, הוא מושמט. לזמנים ב-UTC צריך לקבוע אזור זמן בהגדרות; האחרים נשארים כפי שנכתבו.|אירועים שעברו מעומעמים. צבע הנקודות הוא צבע לוח השנה שלהן."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TODAY
+  desc: menu entry: go to today; and before a date: "Today, 22 Dec"
+  user: core
+  <source>
+    *: "Today"
+  </source>
+  <dest>
+    *: "היום"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_GO_TO_DATE
+  desc: menu entry and title
+  user: core
+  <source>
+    *: "Go to a date"
+  </source>
+  <dest>
+    *: "מעבר לתאריך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AGENDA
+  desc: menu entry and title: a list of the events to come
+  user: core
+  <source>
+    *: "Agenda"
+  </source>
+  <dest>
+    *: "סדר יום"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NEW_EVENT
+  desc: menu entry and title
+  user: core
+  <source>
+    *: "New event"
+  </source>
+  <dest>
+    *: "אירוע חדש"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FILES
+  desc: menu entry and title: the files the events are from
+  user: core
+  <source>
+    *: "Calendar files"
+  </source>
+  <dest>
+    *: "קובצי לוח השנה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SET_CLOCK
+  desc: menu entry: the player doesn't know the time
+  user: core
+  <source>
+    *: "Set the clock"
+  </source>
+  <dest>
+    *: "כוונון השעון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HALF_SAVED
+  desc: the card failed while an event was saved: it may be there or not
+  user: core
+  <source>
+    *: "The card failed: look if it is saved"
+  </source>
+  <dest>
+    *: "תקלה בכרטיס: בדקו אם נשמר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HALF_SAVED_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Card failed: look again"
+  </source>
+  <dest>
+    *: "תקלה בכרטיס: בדקו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SAVED
+  desc: an event couldn't be saved. One line.
+  user: core
+  <source>
+    *: "The card can't be written"
+  </source>
+  <dest>
+    *: "הכתיבה נכשלה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PROBLEMS
+  desc: some of the files couldn't be read, and CALENDAR_FILES tells which
+  user: core
+  <source>
+    *: "Something is wrong: see Calendar files"
+  </source>
+  <dest>
+    *: "יש בעיה: ראו קובצי לוח השנה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PROBLEMS_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "See Calendar files"
+  </source>
+  <dest>
+    *: "ראו קובצי לוח השנה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_READING
+  desc: over a bar that fills, when the app opens. One line.
+  user: core
+  <source>
+    *: "Reading the files..."
+  </source>
+  <dest>
+    *: "קורא את הקבצים..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONDAY
+  desc: the names of the weekdays: in a list, and before a week number or a year
+  user: core
+  <source>
+    *: "Monday"
+  </source>
+  <dest>
+    *: "יום שני"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TUESDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Tuesday"
+  </source>
+  <dest>
+    *: "יום שלישי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEDNESDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Wednesday"
+  </source>
+  <dest>
+    *: "יום רביעי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THURSDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Thursday"
+  </source>
+  <dest>
+    *: "יום חמישי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FRIDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Friday"
+  </source>
+  <dest>
+    *: "יום שישי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SATURDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Saturday"
+  </source>
+  <dest>
+    *: "שבת"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUNDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Sunday"
+  </source>
+  <dest>
+    *: "יום ראשון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKDAY_LETTERS
+  desc: over the columns of a month: one letter for each weekday, Monday first. Exactly seven letters.
+  user: core
+  <source>
+    *: "MTWTFSS"
+  </source>
+  <dest>
+    *: "בגדהושא"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JANUARY
+  desc: the names of the months: title "January 2026", and "22 January"
+  user: core
+  <source>
+    *: "January"
+  </source>
+  <dest>
+    *: "ינואר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FEBRUARY
+  desc: month
+  user: core
+  <source>
+    *: "February"
+  </source>
+  <dest>
+    *: "פברואר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MARCH
+  desc: month
+  user: core
+  <source>
+    *: "March"
+  </source>
+  <dest>
+    *: "מרץ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_APRIL
+  desc: month
+  user: core
+  <source>
+    *: "April"
+  </source>
+  <dest>
+    *: "אפריל"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MAY
+  desc: month
+  user: core
+  <source>
+    *: "May"
+  </source>
+  <dest>
+    *: "מאי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JUNE
+  desc: month
+  user: core
+  <source>
+    *: "June"
+  </source>
+  <dest>
+    *: "יוני"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JULY
+  desc: month
+  user: core
+  <source>
+    *: "July"
+  </source>
+  <dest>
+    *: "יולי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AUGUST
+  desc: month
+  user: core
+  <source>
+    *: "August"
+  </source>
+  <dest>
+    *: "אוגוסט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SEPTEMBER
+  desc: month
+  user: core
+  <source>
+    *: "September"
+  </source>
+  <dest>
+    *: "ספטמבר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_OCTOBER
+  desc: month
+  user: core
+  <source>
+    *: "October"
+  </source>
+  <dest>
+    *: "אוקטובר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOVEMBER
+  desc: month
+  user: core
+  <source>
+    *: "November"
+  </source>
+  <dest>
+    *: "נובמבר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DECEMBER
+  desc: month
+  user: core
+  <source>
+    *: "December"
+  </source>
+  <dest>
+    *: "דצמבר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONTH_YEAR
+  desc: title: {1} is a month, long or short, {2} the year
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY_MONTH
+  desc: {1} is the day of the month, {2} the short name of the month
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY_LONG_MONTH
+  desc: {1} is the day of the month, {2} the whole name of the month
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AND_PART
+  desc: parts of a line one after the other: "Today, 22 Dec", "All day, Room 2"
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AND
+  desc: the last of a list: "2nd and last"
+  user: core
+  <source>
+    *: "{1} and {2}"
+  </source>
+  <dest>
+    *: "{1} ו{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YESTERDAY
+  desc: before a date
+  user: core
+  <source>
+    *: "Yesterday"
+  </source>
+  <dest>
+    *: "אתמול"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TOMORROW
+  desc: before a date
+  user: core
+  <source>
+    *: "Tomorrow"
+  </source>
+  <dest>
+    *: "מחר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEK
+  desc: beside a day: the number of its week in the year. Short.
+  user: core
+  <source>
+    *: "Week %d"
+  </source>
+  <dest>
+    *: "שבוע %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKDAY_AND_WEEK
+  desc: under the wheels that set a date: {1} its weekday, {2} the number of its week in the year. One line.
+  user: core
+  <source>
+    *: "{1}, week {2}"
+  </source>
+  <dest>
+    *: "{1}, שבוע {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NO_TITLE
+  desc: in the place of an event's title
+  user: core
+  <source>
+    *: "No title"
+  </source>
+  <dest>
+    *: "ללא כותרת"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREADABLE
+  desc: in the place of an event's title, and beside a file. One line.
+  user: core
+  <source>
+    *: "Can't be read"
+  </source>
+  <dest>
+    *: "לא ניתן לקריאה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_ALL_DAY
+  desc: an event without a time; and the switch that makes it one
+  user: core
+  <source>
+    *: "All day"
+  </source>
+  <dest>
+    *: "כל היום"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_BIRTHDAY
+  desc: kind of an event, and the name of a field with the date
+  user: core
+  <source>
+    *: "Birthday"
+  </source>
+  <dest>
+    *: "יום הולדת"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_ONE
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d day"
+  </source>
+  <dest>
+    *: "יום %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_TWO
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d ימים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_FEW
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d ימים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_MANY
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d ימים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_OTHER
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d ימים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FROM_TO
+  desc: {1} is "All day" or a time, {2} the last day: "All day to Thu 24 Dec"
+  user: core
+  <source>
+    *: "{1} to {2}"
+  </source>
+  <dest>
+    *: "{1} עד {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_ONE
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d year"
+  </source>
+  <dest>
+    *: "שנה %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_TWO
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d שנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_FEW
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d שנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_MANY
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d שנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OTHER
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d שנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_ONE
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d year old"
+  </source>
+  <dest>
+    *: "גיל %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_TWO
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "גיל %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_FEW
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "גיל %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_MANY
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "גיל %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_OTHER
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "גיל %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_ONCE
+  desc: how often an event is: it doesn't repeat
+  user: core
+  <source>
+    *: "Once"
+  </source>
+  <dest>
+    *: "פעם אחת"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAY
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every day"
+  </source>
+  <dest>
+    *: "כל יום"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEK
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every week"
+  </source>
+  <dest>
+    *: "כל שבוע"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_TWO_WEEKS
+  desc: how often an event is: a choice in a list
+  user: core
+  <source>
+    *: "Every 2 weeks"
+  </source>
+  <dest>
+    *: "כל שבועיים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTH
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every month"
+  </source>
+  <dest>
+    *: "כל חודש"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEAR
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every year"
+  </source>
+  <dest>
+    *: "כל שנה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "כל %d ימים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_TWO
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "כל %d ימים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "כל %d ימים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "כל %d ימים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "כל %d ימים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "כל %d שבועות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_TWO
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "כל %d שבועות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "כל %d שבועות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "כל %d שבועות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "כל %d שבועות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "כל %d חודשים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_TWO
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "כל %d חודשים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "כל %d חודשים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "כל %d חודשים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "כל %d חודשים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "כל %d שנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_TWO
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "כל %d שנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "כל %d שנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "כל %d שנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "כל %d שנים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_WEEKDAYS
+  desc: {1} is one of those above, {2} short names of weekdays: "Every week on Mon, Wed"
+  user: core
+  <source>
+    *: "{1} on {2}"
+  </source>
+  <dest>
+    *: "{1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_ORDINALS
+  desc: {1} is one of those above, {2} one or more from CALENDAR_FIRST on, {3} short names of weekdays: "Every month on the 2nd and last Mon"
+  user: core
+  <source>
+    *: "{1} on the {2} {3}"
+  </source>
+  <dest>
+    *: "{1}: {3} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_UNTIL
+  desc: {1} says how often an event is, {2} is the last day of it
+  user: core
+  <source>
+    *: "{1} until {2}"
+  </source>
+  <dest>
+    *: "{1} עד {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIRST
+  desc: which weekday of a month, in CALENDAR_REPEAT_ORDINALS
+  user: core
+  <source>
+    *: "1st"
+  </source>
+  <dest>
+    *: "הראשון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SECOND
+  desc: the same
+  user: core
+  <source>
+    *: "2nd"
+  </source>
+  <dest>
+    *: "השני"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THIRD
+  desc: the same
+  user: core
+  <source>
+    *: "3rd"
+  </source>
+  <dest>
+    *: "השלישי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FOURTH
+  desc: the same
+  user: core
+  <source>
+    *: "4th"
+  </source>
+  <dest>
+    *: "הרביעי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIFTH
+  desc: the same
+  user: core
+  <source>
+    *: "5th"
+  </source>
+  <dest>
+    *: "החמישי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "last"
+  </source>
+  <dest>
+    *: "האחרון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SECOND_LAST
+  desc: the same, counted from the end of the month
+  user: core
+  <source>
+    *: "2nd last"
+  </source>
+  <dest>
+    *: "הלפני אחרון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THIRD_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "3rd last"
+  </source>
+  <dest>
+    *: "השלישי מהסוף"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FOURTH_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "4th last"
+  </source>
+  <dest>
+    *: "הרביעי מהסוף"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIFTH_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "5th last"
+  </source>
+  <dest>
+    *: "החמישי מהסוף"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOUR
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Hour"
+  </source>
+  <dest>
+    *: "שעה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MINUTE
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Minute"
+  </source>
+  <dest>
+    *: "דקה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Day"
+  </source>
+  <dest>
+    *: "יום"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONTH
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Month"
+  </source>
+  <dest>
+    *: "חודש"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR
+  desc: a wheel, only spoken; and the field that tells if the year of a birthday is known
+  user: core
+  <source>
+    *: "Year"
+  </source>
+  <dest>
+    *: "שנה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EARLIER
+  desc: row at the top of the agenda. One line.
+  user: core
+  <source>
+    *: "Earlier events"
+  </source>
+  <dest>
+    *: "אירועים קודמים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LATER
+  desc: row at the end of the agenda. One line.
+  user: core
+  <source>
+    *: "Later events"
+  </source>
+  <dest>
+    *: "אירועים מאוחרים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_KEY_NEW
+  desc: bottom row: what the Right key does: a new event. Very short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "חדש"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NO_EVENTS
+  desc: on an empty screen, and beside a file
+  user: core
+  <source>
+    *: "No events"
+  </source>
+  <dest>
+    *: "אין אירועים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOW_TO_ADD
+  desc: under that; + is a button at the top. Where Arabic and Hebrew are read it is the Left key.
+  user: core
+  <source>
+    *: "Right adds one"
+    touchscreen: "Tap + to add one"
+  </source>
+  <dest>
+    *: "שמאלה מוסיף אירוע"
+    touchscreen: "להוספה מקישים על +"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING
+  desc: no event on that day. One line.
+  user: core
+  <source>
+    *: "Nothing on this day"
+  </source>
+  <dest>
+    *: "אין דבר ביום זה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOW_TO_ADD_HERE
+  desc: under CALENDAR_NOTHING; + is a button at the top. Where Arabic and Hebrew are read it is the Left key.
+  user: core
+  <source>
+    *: "Right adds an event"
+    touchscreen: "Tap + to add an event"
+  </source>
+  <dest>
+    *: "שמאלה מוסיף אירוע"
+    touchscreen: "להוספת אירוע מקישים על +"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TIME
+  desc: a field of an event: when it begins, and perhaps when it ends
+  user: core
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "שעה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING_RINGS
+  desc: note where the time of an event is set. "Calendar" and "Clock" are the names of the apps.
+  user: core
+  <source>
+    *: "Nothing will ring: Calendar only shows events. Clock has alarms."
+  </source>
+  <dest>
+    *: "שום דבר לא יצלצל: לוח השנה רק מציג אירועים. התראות יש בשעון."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING_RINGS_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Nothing rings"
+  </source>
+  <dest>
+    *: "ללא צלצול"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NEEDS_TITLE
+  desc: an event can't be saved without one
+  user: core
+  <source>
+    *: "It needs a title"
+  </source>
+  <dest>
+    *: "חסרה כותרת"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SAVED
+  desc: the event is
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "נשמר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_BORN
+  desc: field: the date of a birthday
+  user: core
+  <source>
+    *: "Born"
+  </source>
+  <dest>
+    *: "תאריך לידה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR_KNOWN
+  desc: value of CALENDAR_YEAR
+  user: core
+  <source>
+    *: "Known"
+  </source>
+  <dest>
+    *: "ידועה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR_NOT_KNOWN
+  desc: value of CALENDAR_YEAR
+  user: core
+  <source>
+    *: "Not known"
+  </source>
+  <dest>
+    *: "לא ידועה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EDIT_EVENT
+  desc: title
+  user: core
+  <source>
+    *: "Edit event"
+  </source>
+  <dest>
+    *: "עריכת אירוע"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEAVE
+  desc: question; what was changed is lost then
+  user: core
+  <source>
+    *: "Leave without saving?"
+  </source>
+  <dest>
+    *: "לצאת בלי לשמור?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CANT_EDIT
+  desc: the event is from another program and has more to it than can be set here
+  user: core
+  <source>
+    *: "It has parts that can't be edited"
+  </source>
+  <dest>
+    *: "יש בו חלקים שלא ניתן לערוך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TIME_ZONE
+  desc: field and setting
+  user: core
+  <source>
+    *: "Time zone"
+  </source>
+  <dest>
+    *: "אזור זמן"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_UTC
+  desc: beside CALENDAR_TIME_ZONE: the event's time is in UTC, as the user's zone isn't set. One line.
+  user: core
+  <source>
+    *: "UTC: set yours in Settings"
+  </source>
+  <dest>
+    *: "UTC: אזור הזמן נקבע בהגדרות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_UTC_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "UTC, see Settings"
+  </source>
+  <dest>
+    *: "UTC, ראו הגדרות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEATS
+  desc: field: how often the event is
+  user: core
+  <source>
+    *: "Repeats"
+  </source>
+  <dest>
+    *: "חזרה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_RULE_NOT_KNOWN
+  desc: beside CALENDAR_REPEATS: the file has a rule that this app doesn't know. One line.
+  user: core
+  <source>
+    *: "In a way not known here"
+  </source>
+  <dest>
+    *: "באופן לא מוכר"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SHOWN
+  desc: field: something of the event is missing
+  user: core
+  <source>
+    *: "Not shown"
+  </source>
+  <dest>
+    *: "לא מוצג"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SOME_DATES
+  desc: beside CALENDAR_NOT_SHOWN: some days of a repeated event were changed. One line.
+  user: core
+  <source>
+    *: "Some changed dates"
+  </source>
+  <dest>
+    *: "תאריכים ששונו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AGE
+  desc: field of a birthday
+  user: core
+  <source>
+    *: "Age"
+  </source>
+  <dest>
+    *: "גיל"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SINCE_THEN
+  desc: field of an event of every year: how many years ago it was
+  user: core
+  <source>
+    *: "Since then"
+  </source>
+  <dest>
+    *: "מאז"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LAST_DAY
+  desc: field of an event of several days
+  user: core
+  <source>
+    *: "Last day"
+  </source>
+  <dest>
+    *: "היום האחרון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PLACE
+  desc: field: where the event is
+  user: core
+  <source>
+    *: "Place"
+  </source>
+  <dest>
+    *: "מקום"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENT
+  desc: title of the screen that shows one
+  user: core
+  <source>
+    *: "Event"
+  </source>
+  <dest>
+    *: "אירוע"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DELETE_ALL_DAYS
+  desc: question, for an event that repeats
+  user: core
+  <source>
+    *: "Delete it on all days?"
+  </source>
+  <dest>
+    *: "למחוק אותו מכל הימים?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DELETE_EVENT
+  desc: question
+  user: core
+  <source>
+    *: "Delete this event?"
+  </source>
+  <dest>
+    *: "למחוק את האירוע?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_UNREADABLE
+  desc: beside a file. One line.
+  user: core
+  <source>
+    *: "Can't be read: a computer can repair the card"
+  </source>
+  <dest>
+    *: "לא נקרא: אפשר לתקן את הכרטיס במחשב"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_UNREADABLE_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "Card fault: can't be read"
+  </source>
+  <dest>
+    *: "תקלה בכרטיס: לא נקרא"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_READ_ONLY
+  desc: beside a file: events can be seen but not changed. One line.
+  user: core
+  <source>
+    *: "The card has a fault: read only"
+  </source>
+  <dest>
+    *: "יש תקלה בכרטיס: לקריאה בלבד"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_READ_ONLY_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "Card fault: read only"
+  </source>
+  <dest>
+    *: "תקלה בכרטיס: קריאה בלבד"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_ONE
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeat"
+  </source>
+  <dest>
+    *: "חזרה לא מוכרת %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_TWO
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d חזרות לא מוכרות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_FEW
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d חזרות לא מוכרות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_MANY
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d חזרות לא מוכרות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_OTHER
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d חזרות לא מוכרות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_ONE
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden change"
+  </source>
+  <dest>
+    *: "שינוי נסתר %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_TWO
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d שינויים נסתרים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_FEW
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d שינויים נסתרים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_MANY
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d שינויים נסתרים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_OTHER
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d שינויים נסתרים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_ONE
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread event"
+  </source>
+  <dest>
+    *: "אירוע %d שלא נקרא"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_TWO
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d אירועים שלא נקראו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_FEW
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d אירועים שלא נקראו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_MANY
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d אירועים שלא נקראו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_OTHER
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d אירועים שלא נקראו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_ONE
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old event"
+  </source>
+  <dest>
+    *: "אירוע ישן %d הושמט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_TWO
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "%d אירועים ישנים הושמטו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_FEW
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "%d אירועים ישנים הושמטו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_MANY
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "%d אירועים ישנים הושמטו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_OTHER
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "%d אירועים ישנים הושמטו"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_ONE
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d event"
+  </source>
+  <dest>
+    *: "אירוע %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_TWO
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d אירועים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_FEW
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d אירועים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_MANY
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d אירועים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_OTHER
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d אירועים"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MEMOS
+  desc: a source of events: the dates in the memos of the app Reader
+  user: core
+  <source>
+    *: "Memos"
+  </source>
+  <dest>
+    *: "תזכורות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MY_EVENTS
+  desc: a source of events: those made here
+  user: core
+  <source>
+    *: "My events"
+  </source>
+  <dest>
+    *: "האירועים שלי"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MORE_FILES
+  desc: so many files more aren't read
+  user: core
+  <source>
+    *: "%d more"
+  </source>
+  <dest>
+    *: "עוד %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SKIPPED_FILES
+  desc: under that: why. One line.
+  user: core
+  <source>
+    *: "Too many, or their names are too long"
+  </source>
+  <dest>
+    *: "רבים מדי או ששמם ארוך"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_COPY_FILES
+  desc: under the list of files; /Calendar is a folder and stays
+  user: core
+  <source>
+    *: "Copy .ics files to /Calendar on the card"
+  </source>
+  <dest>
+    *: "העתיקו קובצי ics. אל Calendar/ בכרטיס"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CLOCK_NOT_SET
+  desc: in the place of today's events. One line.
+  user: core
+  <source>
+    *: "The clock isn't set: see the menu"
+  </source>
+  <dest>
+    *: "השעון לא מכוון: ראו בתפריט"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CLOCK_NOT_SET_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "The clock isn't set"
+  </source>
+  <dest>
+    *: "השעון לא מכוון"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_NONE
+  desc: value of CALENDAR_SUMMER_TIME
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "אין"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_EUROPE
+  desc: value of CALENDAR_SUMMER_TIME: as in Europe
+  user: core
+  <source>
+    *: "Europe"
+  </source>
+  <dest>
+    *: "אירופה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_NORTH_AMERICA
+  desc: value of CALENDAR_SUMMER_TIME. Short.
+  user: core
+  <source>
+    *: "North America"
+  </source>
+  <dest>
+    *: "צפ׳ אמריקה"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKS_BEGIN
+  desc: setting: the first weekday; the value is beside it. Short.
+  user: core
+  <source>
+    *: "Weeks begin on"
+  </source>
+  <dest>
+    *: "תחילת שבוע"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEK_NUMBERS
+  desc: setting, On or Off
+  user: core
+  <source>
+    *: "Week numbers"
+  </source>
+  <dest>
+    *: "מספרי שבועות"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEAVE_IN_UTC
+  desc: switch: no time zone. Short.
+  user: core
+  <source>
+    *: "Leave in UTC"
+  </source>
+  <dest>
+    *: "נשאר ב-UTC"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_WINTER
+  desc: note where the time zone is set: the offset without summer time. One line.
+  user: core
+  <source>
+    *: "The offset in winter"
+  </source>
+  <dest>
+    *: "ההפרש בחורף"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_TIME
+  desc: setting
+  user: core
+  <source>
+    *: "Summer time"
+  </source>
+  <dest>
+    *: "שעון קיץ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SET
+  desc: value of CALENDAR_TIME_ZONE
+  user: core
+  <source>
+    *: "Not set"
+  </source>
+  <dest>
+    *: "לא נקבע"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

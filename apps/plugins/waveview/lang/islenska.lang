@@ -1,0 +1,404 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Icelandic. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: WAVEVIEW_NAME
+  desc: the app: header without a file, and title of its menu. One line.
+  user: core
+  <source>
+    *: "Wave Viewer"
+  </source>
+  <dest>
+    *: "Bylgjuskoðari"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SILENCE
+  desc: in place of a level in decibels: no sound at all. Short.
+  user: core
+  <source>
+    *: "Silence"
+  </source>
+  <dest>
+    *: "Þögn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_FILE_DETAILS
+  desc: menu entry and header: the length, rate and so on of the file. One line.
+  user: core
+  <source>
+    *: "File details"
+  </source>
+  <dest>
+    *: "Skráarupplýsingar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_RATE
+  desc: a row of the file's details, before '44100 Hz'. Short.
+  user: core
+  <source>
+    *: "Rate"
+  </source>
+  <dest>
+    *: "Tíðni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_BITS
+  desc: a row of the file's details, before a number: bits of a sample. Short.
+  user: core
+  <source>
+    *: "Bits"
+  </source>
+  <dest>
+    *: "Bitar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_FLOAT
+  desc: the value after 'Bits': samples are floating point numbers of %d bits. Up to 80 px.
+  user: core
+  <source>
+    *: "%d, float"
+  </source>
+  <dest>
+    *: "%d, fleyti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SIZE
+  desc: a row of the file's details, before '1234 KB'. Short.
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "Stærð"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_LOUDEST_SEEN
+  desc: a row of the file's details, before '-12.3 dB': the loudest that was read so far. Up to 80 px.
+  user: core
+  <source>
+    *: "Loudest seen"
+  </source>
+  <dest>
+    *: "Hæst séð"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_READ
+  desc: under the wave at the left: %d percent of what shows is read. Short.
+  user: core
+  <source>
+    *: "%d%% read"
+  </source>
+  <dest>
+    *: "%d%% lesið"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SAMPLED
+  desc: under the wave at the left: not every sample was looked at. Short.
+  user: core
+  <source>
+    *: "Sampled"
+  </source>
+  <dest>
+    *: "Úrtak"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_PEAK
+  desc: beside the marker's time; %s is '-12.3 dB' or 'Silence'. Up to 100 px.
+  user: core
+  <source>
+    *: "Peak %s"
+  </source>
+  <dest>
+    *: "Toppur %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_AVERAGE
+  desc: under it; %s is '-12.3 dB' or 'Silence'. Up to 110 px.
+  user: core
+  <source>
+    *: "Average %s"
+  </source>
+  <dest>
+    *: "Meðaltal %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MIX
+  desc: a button: both channels are shown as one wave; for two waves it says L R. Very short.
+  user: core
+  <source>
+    *: "Mix"
+  </source>
+  <dest>
+    *: "Blanda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_OTHER
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "It can't be read as a .wav file."
+  </source>
+  <dest>
+    *: "Ekki hægt að lesa hana sem .wav skrá."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_PACKED
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "Its sound is packed. Only plain samples of 8 to 32 bits can be shown."
+  </source>
+  <dest>
+    *: "Hljóðið er þjappað. Aðeins er hægt að sýna hrein sýni, 8 til 32 bita."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_EMPTY
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "There is no sound in it."
+  </source>
+  <dest>
+    *: "Ekkert hljóð er í henni."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_NO_RECORDING
+  desc: title of a message: the app was opened without a file; several lines
+  user: core
+  <source>
+    *: "No recording"
+  </source>
+  <dest>
+    *: "Engin upptaka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_HOW_TO_OPEN
+  desc: under it; several lines. 'Files' is Rockbox's file browser, 'Open With' an entry of its menu.
+  user: core
+  <source>
+    *: "In Files, hold a .wav file, then choose Open With."
+  </source>
+  <dest>
+    *: "Haltu .wav skrá inni í Skrám og veldu svo Opna með..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_NOTHING_TO_SHOW
+  desc: title of a message: the file can't be shown; several lines
+  user: core
+  <source>
+    *: "Nothing to show"
+  </source>
+  <dest>
+    *: "Ekkert að sýna"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_PLAY
+  desc: key hint: Select plays from the marker. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Spila"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MOVE
+  desc: key hint: Left and Right move the marker. Short.
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "Færa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_ZOOM_HINT
+  desc: a short notice at the bottom when the app opens, on players with keys; may take two lines
+  user: core
+  <source>
+    *: "Up and Down zoom"
+  </source>
+  <dest>
+    *: "Up og Down þysja"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SHOW_ALL
+  desc: menu entry: the whole recording in the picture. One line.
+  user: core
+  <source>
+    *: "Show all of it"
+  </source>
+  <dest>
+    *: "Sýna alla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SHOW_BOTH
+  desc: menu entry: a wave for each channel. One line.
+  user: core
+  <source>
+    *: "Show left and right"
+  </source>
+  <dest>
+    *: "Sýna vinstri og hægri"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MERGE
+  desc: menu entry: both channels as one wave. One line.
+  user: core
+  <source>
+    *: "Mix to one wave"
+  </source>
+  <dest>
+    *: "Blanda í eina bylgju"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_HELP
+  desc: help; | starts a new paragraph; {1} is where WAVEVIEW_KEYS_HELP goes. 'Sampled' is a word on the screen.
+  user: core
+  <source>
+    *: "The strong colour is the average level, the pale one the peaks. The picture shows at once and gets better while you look. When it says Sampled, short peaks may be missing: come closer to see every one.|{1}|Levels are in decibels below the loudest a file can hold: 0 dB is the limit. Your file is never changed."
+  </source>
+  <dest>
+    *: "Sterki liturinn er meðalstyrkur, sá daufi topparnir. Myndin birtist strax og batnar á meðan þú horfir. Þegar stendur Úrtak gæti vantað stutta toppa: farðu nær til að sjá alla.|{1}|Styrkur er í desíbelum undir því hæsta sem skrá rúmar: 0 dB er hámarkið. Skránni þinni er aldrei breytt."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_KEYS_HELP
+  desc: the middle of the help; | starts a new paragraph
+  user: core
+  <source>
+    *: "Left and Right move the marker, faster when held. Up comes closer, Down goes back out. Select plays from the marker. Hold Select for the menu.|Left at the very start leaves the app, and so does Quit in the menu."
+    touchscreen: "Tap to set the marker. Drag to move along. Tap twice to come closer, or use - and +. The strip below is the whole recording: drag the frame in it.|Play starts at the marker. Pause puts the marker where it stopped."
+  </source>
+  <dest>
+    *: "Left og Right færa merkið, hraðar ef haldið er. Up fer nær, Down aftur fjær. Select spilar frá merkinu. Haltu Select fyrir valmyndina.|Left alveg við byrjun fer úr forritinu, og líka Hætta í valmyndinni."
+    touchscreen: "Ýttu til að setja merkið. Dragðu til að færa þig. Ýttu tvisvar til að fara nær, eða notaðu - og +. Ræman neðst er öll upptakan: dragðu rammann í henni.|Spila byrjar við merkið. Pása setur merkið þar sem stöðvaðist."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_ABOUT
+  desc: credits and licence; | starts a new paragraph
+  user: core
+  <source>
+    *: "Wave Viewer is part of Rockbox. It takes the place of a viewer by Peter D'Hoye.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "Bylgjuskoðari er hluti af Rockbox. Hann kemur í stað skoðara eftir Peter D'Hoye.|Frjáls hugbúnaður: GNU General Public License, útgáfa 2 eða nýrri."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

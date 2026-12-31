@@ -15,10 +15,11 @@ static const char *const help[] = {
     "Fly the rescue helicopter over the burning rooftops and winch "
     "survivors aboard.", "",
     "Left/Right: fly. Up/Down: wind the rope in/out.", "",
-    "Select: lower the rope, or reel it in when it cannot go further "
-    "(A, hold). Confirms in menus.", "",
-    "Select + Down: in-game menu / toggle (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: lower the rope, or reel it in when it cannot go further (A, hold). ",
+            "A: lower the rope, or reel it in when it cannot go further (hold). ")
+    "Confirms in menus.", "",
+    AB_HELP("Select + Down: in-game menu / toggle (B).", "B: in-game menu / toggle."), "",
+    AB_HELP_MENU,
     NULL
 };
 

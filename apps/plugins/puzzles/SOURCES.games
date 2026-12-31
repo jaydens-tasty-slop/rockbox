@@ -11,7 +11,7 @@ src/guess.c
 src/inertia.c
 src/keen.c
 src/lightup.c
-#if PLUGIN_BUFFER_SIZE > 0x14000
+#if PLUGIN_BUFFER_SIZE > 0x14000 && !defined(SL6801_FAMILY) /* over 80 KiB too big */
 src/loopy.c
 #endif
 src/magnets.c
@@ -22,7 +22,7 @@ src/net.c
 src/netslide.c
 src/palisade.c
 src/pattern.c
-#if PLUGIN_BUFFER_SIZE > 0x14000
+#if PLUGIN_BUFFER_SIZE > 0x14000 && (!defined(SL6801_FAMILY) || defined(HAVE_LCD_PALETTE)) /* over 80 KiB too big, less with dummy/notilings.c */
 src/pearl.c
 #endif
 src/pegs.c
@@ -47,11 +47,11 @@ src/untangle.c
 #ifndef WIN32
 src/unfinished/group.c
 #endif
-/* YP3: the generator's search outgrows the heap (128 KB plugin buffer plus
+/* YP3, SL6806: the generator's search outgrows the heap (128 KB plugin buffer plus
  * 125 KB of audio buffer): every preset ends out of memory. Lark: it hung
  * the player too; newboard()'s plain malloc never takes
  * the audio buffer, so it gets only what the plugin buffer has left */
-#if !defined(WIN32) && !defined(YP3_SL6801) && !(CONFIG_CPU == LARK)
+#if !defined(WIN32) && !defined(SL6801_FAMILY) && !(CONFIG_CPU == LARK)
 src/unfinished/slide.c
 #endif
 #ifndef WIN32

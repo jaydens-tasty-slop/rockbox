@@ -1,3 +1,5 @@
 demoeffects.c
+#ifndef D30_SL6806 /* its canvas is larger than the plugin buffer */
 raytrace.c
+#endif
 amigademo.c

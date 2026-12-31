@@ -1,5 +1,10 @@
 bmp
+#ifdef HAVE_SMALL_PICTURES
+jpegsmall
+#endif
+#ifndef HAVE_MODERN_IMAGEVIEWER
 jpeg
+#endif
 png
 #ifdef HAVE_LCD_COLOR
 ppm

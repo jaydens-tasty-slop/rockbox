@@ -906,7 +906,7 @@ void collector(){
 
 
 void generate_collectables(){
-  int i=0,x,y,seeded=11;
+  int i=0,x,y,seeded=10;
   arduboy.initRandomSeed();
   //randomSeed(analogRead(A4));
   //randomSeed(analogRead(A4)+readVcc());

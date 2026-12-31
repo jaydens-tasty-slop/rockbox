@@ -47,22 +47,22 @@
 static struct {
     long start, last_report;
     uint64_t sum[ST_COUNT];
-    uint32_t n[ST_COUNT], max[ST_COUNT];
+    uint32_t count[ST_COUNT], max[ST_COUNT];
     uint32_t stalls;
-    uint32_t c1_base;                   /* worker_busy_us() at the start */
+    uint32_t worker_base;                   /* worker_busy_us() at the start */
     uint32_t late;
     int32_t late_max;
     /* the mixer's, from its callback */
     volatile uint32_t underruns, silent_frames, low_frames;
     volatile bool silent;
-} s;
+} stats;
 
 void stats_begin(void)
 {
-    rb->memset(&s, 0, sizeof(s));
-    s.low_frames = UINT32_MAX;
-    s.start = s.last_report = *rb->current_tick;
-    s.c1_base = worker_busy_us();
+    rb->memset(&stats, 0, sizeof(stats));
+    stats.low_frames = UINT32_MAX;
+    stats.start = stats.last_report = *rb->current_tick;
+    stats.worker_base = worker_busy_us();
 }
 
 uint32_t stats_us(void)
@@ -74,99 +74,110 @@ uint32_t stats_us(void)
 #endif
 }
 
-void stats_time(enum stats_time what, uint32_t t0)
+void stats_time(enum stats_time what, uint32_t started)
 {
-    uint32_t us = stats_us() - t0;
+    uint32_t us = stats_us() - started;
 
-    s.sum[what] += us;
-    s.n[what]++;
-    s.max[what] = MAX(s.max[what], us);
+    stats.sum[what] += us;
+    stats.count[what]++;
+    stats.max[what] = MAX(stats.max[what], us);
     if (what == ST_READ && us >= STALL_US)
-        s.stalls++;
+        stats.stalls++;
 }
 
 void stats_late(int32_t late_ms, uint32_t frame_ms)
 {
     if (late_ms > (int32_t)frame_ms / 2)
-        s.late++;
-    s.late_max = MAX(s.late_max, late_ms);
+        stats.late++;
+    stats.late_max = MAX(stats.late_max, late_ms);
 }
 
 void stats_sound_left(uint32_t frames)
 {
-    s.silent = false;
-    if (frames < s.low_frames)
-        s.low_frames = frames;
+    stats.silent = false;
+    if (frames < stats.low_frames)
+        stats.low_frames = frames;
 }
 
-void stats_seek(uint32_t ms, uint32_t pic_ms, int skipped, uint32_t t0)
+void stats_seek(uint32_t ms, uint32_t picture_ms, int skipped, uint32_t started)
 {
     REPORT("seek to=%lu pic=%lu skipped=%d ms=%lu", (unsigned long)ms,
-           (unsigned long)pic_ms, skipped, (unsigned long)(stats_us() - t0) / 1000);
+           (unsigned long)picture_ms, skipped,
+           (unsigned long)(stats_us() - started) / 1000);
 }
 
 void stats_underrun(void)
 {
-    if (!s.silent)
-        s.underruns++;
-    s.silent = true;
-    s.silent_frames += MIX_FRAME_SAMPLES;
+    if (!stats.silent)
+        stats.underruns++;
+    stats.silent = true;
+    stats.silent_frames += MIX_FRAME_SAMPLES;
 }
 
 /* Tenths of a ms per event */
-static unsigned avg10(enum stats_time t)
+static unsigned avg10(enum stats_time what)
 {
-    return s.n[t] ? s.sum[t] / s.n[t] / 100 : 0;
+    return stats.count[what] ? stats.sum[what] / stats.count[what] / 100 : 0;
+}
+
+/* The second core: its share of the time in the decoder, and this core's
+ * waiting for it */
+static void describe_worker(char *buf, size_t size, long now, uint64_t total)
+{
+    const uint32_t busy = worker_busy_us();
+    const uint64_t elapsed = (uint64_t)(now - stats.start) * (1000000 / HZ);
+
+    if (busy < stats.worker_base)
+        stats.worker_base = 0;          /* restarted, for another track */
+    if ((busy != stats.worker_base || stats.count[ST_DECODER]) && elapsed &&
+        total)
+        rb->snprintf(buf, size, " c1=%u/%u",
+                     (unsigned)((busy - stats.worker_base) * 100ull / elapsed),
+                     (unsigned)(stats.sum[ST_DECODER] * 100 / total));
+}
+
+static void report_sound(const char *time, long now, uint64_t total,
+                         uint32_t ring_ms, int latency_ms, int delay_ms)
+{
+    const unsigned rate = rb->mixer_get_frequency();
+    const unsigned share = total ? stats.sum[ST_SOUND] * 100 / total : 0;
+    char worker[24] = "", low[12] = "-";
+
+    describe_worker(worker, sizeof(worker), now, total);
+    if (stats.low_frames != UINT32_MAX)
+        rb->snprintf(low, sizeof(low), "%u",
+                     (unsigned)((uint64_t)stats.low_frames * 1000 / rate));
+    REPORT("sound %s under=%u/%u low=%s/%u cpu=%u%s read=%u/%u lat=%d%+d", time,
+           (unsigned)stats.underruns,
+           (unsigned)((uint64_t)stats.silent_frames * 1000 / rate), low,
+           (unsigned)ring_ms, share, worker,
+           (unsigned)(stats.max[ST_READ] + 500) / 1000, (unsigned)stats.stalls,
+           latency_ms, delay_ms);
 }
 
 void stats_report(bool end, uint32_t shown, uint32_t dropped, uint32_t bad,
                   uint32_t ring_ms, int latency_ms, int delay_ms)
 {
-    long now = *rb->current_tick;
-    char t[16], extra[16] = "";
+    const long now = *rb->current_tick;
+    char time[16], extra[16] = "";
 
-    if (!end && TIME_BEFORE(now, s.last_report + REPORT_EVERY))
+    if (!end && TIME_BEFORE(now, stats.last_report + REPORT_EVERY))
         return;
-    s.last_report = now;
-    rb->snprintf(t, sizeof(t), "%s=%ld", end ? "end" : "t",
-                 (now - s.start) / HZ);
+    stats.last_report = now;
+    rb->snprintf(time, sizeof(time), "%s=%ld", end ? "end" : "t",
+                 (now - stats.start) / HZ);
 
-    uint64_t loop = s.sum[ST_VIDEO] + s.sum[ST_SOUND] + s.sum[ST_LCD] +
-                    s.sum[ST_WAIT];
-    unsigned idle = loop ? s.sum[ST_WAIT] * 100 / loop : 0;
-    unsigned cpu = loop ? s.sum[ST_SOUND] * 100 / loop : 0;
-    unsigned dec = avg10(ST_VIDEO), lcd = avg10(ST_LCD);
+    const uint64_t total = stats.sum[ST_VIDEO] + stats.sum[ST_SOUND] +
+                           stats.sum[ST_LCD] + stats.sum[ST_WAIT];
+    const unsigned idle = total ? stats.sum[ST_WAIT] * 100 / total : 0;
+    const unsigned decode = avg10(ST_VIDEO), lcd = avg10(ST_LCD);
     if (bad)
         rb->snprintf(extra, sizeof(extra), " bad=%u", (unsigned)bad);
     REPORT("pics %s shown=%u drop=%u late=%u/%d dec=%u.%u/%u lcd=%u.%u "
-           "idle=%u%s", t, (unsigned)shown, (unsigned)dropped,
-           (unsigned)s.late, (int)s.late_max, dec / 10, dec % 10,
-           (unsigned)(s.max[ST_VIDEO] + 500) / 1000, lcd / 10, lcd % 10,
+           "idle=%u%s", time, (unsigned)shown, (unsigned)dropped,
+           (unsigned)stats.late, (int)stats.late_max, decode / 10, decode % 10,
+           (unsigned)(stats.max[ST_VIDEO] + 500) / 1000, lcd / 10, lcd % 10,
            idle, extra);
-    if (!ring_ms)
-        return;
-
-    /* the second core: its share of the time in the decoder, and this
-       core's waiting for it */
-    char c1[24] = "";
-    uint32_t busy = worker_busy_us();
-    if (busy < s.c1_base)
-        s.c1_base = 0;                  /* restarted, for another track */
-    uint64_t elapsed = (uint64_t)(now - s.start) * (1000000 / HZ);
-    if ((busy != s.c1_base || s.n[ST_DECODER]) && elapsed && loop)
-        rb->snprintf(c1, sizeof(c1), " c1=%u/%u",
-                     (unsigned)((busy - s.c1_base) * 100ull / elapsed),
-                     (unsigned)(s.sum[ST_DECODER] * 100 / loop));
-
-    unsigned rate = rb->mixer_get_frequency();
-    char low[12] = "-";
-    if (s.low_frames != UINT32_MAX)
-        rb->snprintf(low, sizeof(low), "%u",
-                     (unsigned)((uint64_t)s.low_frames * 1000 / rate));
-    REPORT("sound %s under=%u/%u low=%s/%u cpu=%u%s read=%u/%u lat=%d%+d", t,
-           (unsigned)s.underruns,
-           (unsigned)((uint64_t)s.silent_frames * 1000 / rate), low,
-           (unsigned)ring_ms, cpu, c1,
-           (unsigned)(s.max[ST_READ] + 500) / 1000, (unsigned)s.stalls,
-           latency_ms, delay_ms);
+    if (ring_ms)
+        report_sound(time, now, total, ring_ms, latency_ms, delay_ms);
 }

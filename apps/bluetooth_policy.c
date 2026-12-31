@@ -17,11 +17,17 @@
 #include "audio.h"
 #include "bluetooth.h"
 #include "bluetooth_policy.h"
+#ifdef HAVE_DEVLOG
+#include "dev_shell.h"
+#endif
 #include "misc.h"
 #include "pcm_mixer.h"
 #include "pcm_sink.h"
 #include "playback.h"
 #include "playlist.h"
+#ifdef HAVE_MUSIC_AFTER_PLUGIN
+#include "plugin.h"
+#endif
 #include "settings.h"
 #include "sound.h"
 #include "wps.h"
@@ -34,6 +40,11 @@
 static bt_addr_t headset;   /* the device whose stream we route to */
 static long resume_by;      /* the headset left mid-play: resume before
                                this tick if it is back; 0 when not */
+#ifdef HAVE_BT_SEND
+static bool restart;        /* ...from a stop: files were sent instead */
+#else
+#define restart     false
+#endif
 
 /* Make global_status.volume the current sink's and apply it: the
  * volumes swap when the sink changed since it was last set */
@@ -92,6 +103,10 @@ static bool power(bool on)
         bt_power(false);
         return true;
     }
+#ifdef HAVE_DEVLOG
+    if (dev_bluetooth_held_off())
+        return false;
+#endif
     if (!bt_power(true))
         return false;
     if (!global_settings.bt_autoconnect)
@@ -99,6 +114,10 @@ static bool power(bool on)
     struct bt_device devs[PAIRED_MAX];  /* most recently used first */
     int n = bt_paired_devices(devs, PAIRED_MAX);
     for (int i = 0; i < n; i++) {
+#ifdef HAVE_BT_TRANSFER
+        if (devs[i].sender)
+            continue;           /* a phone is no headset */
+#endif
         if (!BT_COD_INPUT(devs[i].cod)) {
             bt_connect(&devs[i].addr);
             break;
@@ -143,9 +162,15 @@ void bluetooth_audio_event(long event)
         if (resume_by && same && TIME_BEFORE(current_tick, resume_by) &&
             audio_status() == (AUDIO_STATUS_PLAY | AUDIO_STATUS_PAUSE))
             unpause_action(false);
+        else if (restart && resume_by && same &&
+                 TIME_BEFORE(current_tick, resume_by) && !audio_status())
+            bluetooth_play_event(true);
         resume_by = 0;
     } else if (route_builtin()) {
         resume_by = current_tick + RESUME_WINDOW;
+#ifdef HAVE_BT_SEND
+        restart = false;
+#endif
     }
     bt_audio_acknowledge(event);
 }
@@ -186,11 +211,39 @@ void bluetooth_play_event(bool play)
     if (!play) {
         if (status == AUDIO_STATUS_PLAY)
             pause_action(true);
+#ifdef HAVE_MUSIC_AFTER_PLUGIN
+        plugin_forget_music();
+#endif
     } else if (status & AUDIO_STATUS_PAUSE) {
         unpause_action(true);
     } else if (!(status & AUDIO_STATUS_PLAY) && playlist_resume() != -1) {
-        playlist_start(global_status.resume_index,
-                       global_status.resume_elapsed,
-                       global_status.resume_offset);
+        if (global_status.resume_index == -1) /* it ended: from the top */
+            playlist_start(0, 0, 0);
+        else
+            playlist_start(global_status.resume_index,
+                           global_status.resume_elapsed,
+                           global_status.resume_offset);
     }
 }
+
+#ifdef HAVE_BT_SEND
+/* The sending takes the memory of the playback and the link of the headset;
+ * the song's position is kept for playlist_resume() */
+void bluetooth_send_begin(void)
+{
+    restart = pcm_current_sink() == PCM_SINK_BT &&
+              audio_status() == AUDIO_STATUS_PLAY;
+    resume_by = 0;
+    audio_hard_stop();
+}
+
+/* The stack calls the headset again: SYS_BT_AUDIO_CONNECTED goes on, unless
+ * it never went */
+void bluetooth_send_end(void)
+{
+    if (restart && pcm_current_sink() == PCM_SINK_BT)
+        bluetooth_play_event(true);
+    else if (restart)
+        resume_by = current_tick + RESUME_WINDOW;
+}
+#endif

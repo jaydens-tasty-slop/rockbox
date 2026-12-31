@@ -7,10 +7,13 @@ int32_t stack_app(void *p);
 static const char *const help[] = {
     "Stack the blocks as high as you can.",
     "",
-    "A block slides over the tower; tap SELECT to drop it. The overhang is",
-    "cut off, a perfect drop keeps the full size. In menus, Up/Down choose",
-    "and SELECT picks; hold SELECT to go back (during play: to the title).",
-    "Hold SELECT+UP for half a second to open this menu.",
+    FLIPPER_HELP("A block slides over the tower; tap SELECT to drop it. ",
+                 "A block slides over the tower; press A to drop it. ")
+    "The overhang is" FLIPPER_WRAP
+    "cut off, a perfect drop keeps the full size. In menus, Up/Down choose" FLIPPER_WRAP
+    FLIPPER_HELP("and SELECT picks; hold SELECT to go back (during play: to the title).",
+                 "and A picks; press B to go back (during play: to the title)."),
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open this menu.", ""),
     NULL,
 };
 
@@ -18,7 +21,7 @@ static const char *const credits[] = {
     "3D Stack",
     "Copyright (c) 2026 bergrfpv (bergr22).",
     "github.com/xMasterX/all-the-plugins, non_catalog_apps/stack_game",
-    "License: MIT. Full text: rocks/games/stackgame/LICENSE.txt on the card.",
+    "License: MIT.",
     NULL,
 };
 

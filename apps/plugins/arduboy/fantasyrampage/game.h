@@ -372,8 +372,10 @@ void computer_play_hand() {
       }
     }
 
-    in_play[PLAYER_C] = player_c_hand[card_to_play];
-    player_c_hand[card_to_play] = -1;
+    if (card_to_play >= 0) {  // it has one left
+      in_play[PLAYER_C] = player_c_hand[card_to_play];
+      player_c_hand[card_to_play] = -1;
+    }
   }
   if (last_winner == PLAYER_C) {
     disp_state = GAME_SHOW_COMPUTER_CARD_PLAYED;

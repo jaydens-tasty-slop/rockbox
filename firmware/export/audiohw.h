@@ -165,6 +165,8 @@ struct sound_settings_info
 #include "yp3_codec.h"
 #elif defined(HAVE_LARK_CODEC)
 #include "lark_codec.h"
+#elif defined(HAVE_SL6806_CODEC)
+#include "sl6806_codec.h"
 #elif defined(HAVE_UDA1341)
 #include "uda1341.h"
 #elif defined(HAVE_WM8740)

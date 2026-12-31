@@ -43,7 +43,7 @@ class Text
 extern Text* TextManager;
 
 extern char buffer [64];
-extern char typeBuffer [128];
+extern char typeBuffer [];
 extern char clockBuffer[5];
 extern char* Comm_A_1;
 extern char* Comm_B_1;

@@ -721,6 +721,7 @@ static int minesolve(int w, int h, int n, signed char *grid,
      * Main deductive loop.
      */
     while (1) {
+	let_time_pass();
 	bool done_something = false;
 	struct set *s;
 

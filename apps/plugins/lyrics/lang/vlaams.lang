@@ -1,0 +1,869 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Flemish, from the Dutch. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: LYRICS_NAME
+  desc: the app: header of its screens and title of its menu
+  user: core
+  <source>
+    *: "Lyrics"
+  </source>
+  <dest>
+    *: "Songteksten"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAY
+  desc: button: play the song that was played last; and a key hint: go on after a pause. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Speel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_BACK_TO_SONG
+  desc: button and key hint: leave the app, the song goes on. Up to 100 px on the smallest player. One line.
+  user: core
+  <source>
+    *: "Back to the song"
+  </source>
+  <dest>
+    *: "Terug naar nummer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_MUSIC_STOPS
+  desc: under 'Lyrics to read', the first time, on players that can't play while an app is open; several lines
+  user: core
+  <source>
+    *: "Music stops while an app is open. It goes on where it was."
+  </source>
+  <dest>
+    *: "De muziek stopt zolang een app open is. Daarna gaat ze verder waar ze was."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TO_READ
+  desc: title over LYRICS_MUSIC_STOPS: here one reads the words without the music. One line.
+  user: core
+  <source>
+    *: "Lyrics to read"
+  </source>
+  <dest>
+    *: "Teksten om te lezen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_FOUND
+  desc: under a song's title and artist; several lines
+  user: core
+  <source>
+    *: "No lyrics. Put a .lrc file with the song's name beside it"
+  </source>
+  <dest>
+    *: "Geen songtekst. Zet een .lrc-bestand met de naam van het nummer ernaast"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_FOUND_FOLDER
+  desc: the same; %s is the path of the lyrics folder, such as /Lyrics
+  user: core
+  <source>
+    *: "No lyrics. Put a .lrc file with the song's name beside it or in %s"
+  </source>
+  <dest>
+    *: "Geen songtekst. Zet een .lrc-bestand met de naam van het nummer ernaast of in %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LOOKING
+  desc: while the song's lyrics are looked for; may take two lines
+  user: core
+  <source>
+    *: "Looking for lyrics"
+  </source>
+  <dest>
+    *: "Songtekst zoeken"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_SONG
+  desc: title of a message: no song was played yet; may take two lines
+  user: core
+  <source>
+    *: "No song yet"
+  </source>
+  <dest>
+    *: "Nog geen nummer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_SONG_DETAIL
+  desc: under it; several lines
+  user: core
+  <source>
+    *: "Play one, and its lyrics show here"
+  </source>
+  <dest>
+    *: "Speel er een, dan staat de tekst hier"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NO_MEMORY
+  desc: the app can't start; may take two lines
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Te weinig geheugen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_SMALL
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Small"
+  </source>
+  <dest>
+    *: "Klein"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_MEDIUM
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "Gemiddeld"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SIZE_LARGE
+  desc: a size of the text, in a list and after 'Text size:'
+  user: core
+  <source>
+    *: "Large"
+  </source>
+  <dest>
+    *: "Groot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_CENTRE
+  desc: lines in the middle of the screen, beside Rockbox's own 'Left' and 'Right'; after 'Alignment:'
+  user: core
+  <source>
+    *: "Centre"
+  </source>
+  <dest>
+    *: "Midden"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_WORDS
+  desc: in a list and after 'Fill:': only lines whose words have times are filled with colour as they are sung
+  user: core
+  <source>
+    *: "Timed words"
+  </source>
+  <dest>
+    *: "Woorden met tijd"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_LINES
+  desc: in a list and after 'Fill:': every line is filled with colour as it is sung
+  user: core
+  <source>
+    *: "Every line"
+  </source>
+  <dest>
+    *: "Elke regel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL_WITH_COLOUR
+  desc: title of the list with Rockbox's 'Off', 'Timed words' and 'Every line'. One line.
+  user: core
+  <source>
+    *: "Fill with colour"
+  </source>
+  <dest>
+    *: "Vullen met kleur"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FILL
+  desc: the same as a menu entry; a value follows, 'Fill: Every line'
+  user: core
+  <source>
+    *: "Fill"
+  </source>
+  <dest>
+    *: "Vullen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAYERS_ENCODING
+  desc: in a list and after 'Encoding:': the one that is set for the player
+  user: core
+  <source>
+    *: "The player's"
+  </source>
+  <dest>
+    *: "Die van de speler"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ENCODING
+  desc: a setting: the code page of text files; title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Encoding"
+  </source>
+  <dest>
+    *: "Codering"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TEXT_SIZE
+  desc: a setting: title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Text size"
+  </source>
+  <dest>
+    *: "Tekstgrootte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ALIGNMENT
+  desc: a setting: lines at the left, in the middle or at the right; title of a list, and a menu entry with a value behind it. One line.
+  user: core
+  <source>
+    *: "Alignment"
+  </source>
+  <dest>
+    *: "Uitlijning"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SCREEN_STAYS_ON
+  desc: a setting: title of a yes/no question, and a menu entry with yes or no behind it. One line.
+  user: core
+  <source>
+    *: "Screen stays on"
+  </source>
+  <dest>
+    *: "Scherm blijft aan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FOLDER
+  desc: a setting: the folder with lyrics; a menu entry with a path behind it
+  user: core
+  <source>
+    *: "Folder"
+  </source>
+  <dest>
+    *: "Map"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_IN_TAGS
+  desc: a setting: read the lyrics that are in a song's tag; title of a yes/no question, and a menu entry with yes or no behind it. One line.
+  user: core
+  <source>
+    *: "Lyrics in tags"
+  </source>
+  <dest>
+    *: "Teksten in tags"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HELP
+  desc: help; | starts a new paragraph; {1} is where LYRICS_FOLLOW_HELP or LYRICS_ONLY_READ_HELP goes. The words with a full stop before them are file endings.
+  user: core
+  <source>
+    *: "{1}|Files are .lrc, .lrc8, .snc or .txt with the name of the song's file or its title. They can be beside the song, in a folder above it, or in the lyrics folder. Lyrics in an MP3's tag work too."
+  </source>
+  <dest>
+    *: "{1}|Bestanden zijn .lrc, .lrc8, .snc of .txt, met de naam van het muziekbestand of de titel van het nummer. Ze kunnen naast het nummer staan, in een map erboven of in de map voor songteksten. Teksten in de tag van een MP3 werken ook."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FOLLOW_HELP
+  desc: the first paragraphs of the help, on players that play music beside an app; | starts a new paragraph. 'Timing' and 'Tap along' are entries of the menu.
+  user: core
+  <source>
+    *: "Up and Down: look around; Select plays from there, Left goes back to the song. Select: pause. Right: the controls, where Up and Down change the volume. Select held: this menu.|Timing moves the lyrics of this song, or one line. Tap along gives each line its time while you listen. Both write a .lrc file."
+    touchscreen: "Tap for the controls. Drag to look around, then tap a line to play from there. The arrow goes back to the song.|Timing moves the lyrics of this song, or one line. Tap along gives each line its time while you listen. Both write a .lrc file."
+  </source>
+  <dest>
+    *: "Omhoog en Omlaag: rondkijken; Kiezen speelt vanaf daar, Links gaat terug naar het nummer. Kiezen: pauze. Rechts: de bediening, waar Omhoog en Omlaag het volume veranderen. Kiezen vasthouden: dit menu.|Timing verschuift de tekst van dit nummer, of één regel. Meetikken geeft elke regel zijn tijd terwijl je luistert. Beide schrijven een .lrc-bestand."
+    touchscreen: "Tik voor de bediening. Sleep om rond te kijken en tik op een regel om vanaf daar te spelen. De pijl gaat terug naar het nummer.|Timing verschuift de tekst van dit nummer, of één regel. Meetikken geeft elke regel zijn tijd terwijl je luistert. Beide schrijven een .lrc-bestand."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_ONLY_READ_HELP
+  desc: the first paragraph of the help, on players that can't play while an app is open
+  user: core
+  <source>
+    *: "This player can't play music while an app is open, so Lyrics is for reading. The song goes on where it was when you go back to it."
+  </source>
+  <dest>
+    *: "Deze speler kan geen muziek spelen zolang een app open is, dus de songteksten zijn om te lezen. Het nummer gaat verder waar het was als je ernaar teruggaat."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_VOLUME
+  desc: over the song's bar while the volume is changed; %d is 0 to 100. One line.
+  user: core
+  <source>
+    *: "Volume %d%%"
+  </source>
+  <dest>
+    *: "~Volume %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HINT_CONTROLS
+  desc: over the song's bar, the first time the controls are shown. One line; with a touchscreen it can be half as long again.
+  user: core
+  <source>
+    *: "Up, Down: volume"
+    touchscreen: "Drag the words to look around"
+  </source>
+  <dest>
+    *: "Omhoog, Omlaag: volume"
+    touchscreen: "Sleep om rond te kijken"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_HINT_DRAG
+  desc: touchscreen only: LYRICS_HINT_CONTROLS with a large font. Short.
+  user: core
+  <source>
+    *: "Drag to look around"
+  </source>
+  <dest>
+    *: "Sleep: rondkijken"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_CUT_OFF
+  desc: a short notice at the bottom: the lyrics are longer than the memory; may take two lines
+  user: core
+  <source>
+    *: "Too long: the end is missing"
+  </source>
+  <dest>
+    *: "Te lang: het einde ontbreekt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PLAY_FROM
+  desc: key hint: Select plays from the marked line; %s is a time, 1:23. One line.
+  user: core
+  <source>
+    *: "Play from %s"
+  </source>
+  <dest>
+    *: "Speel vanaf %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TIMING
+  desc: menu entry and header: show the lyrics earlier or later. One line.
+  user: core
+  <source>
+    *: "Timing"
+  </source>
+  <dest>
+    *: "~Timing"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SPEED
+  desc: menu entry and header: how fast lyrics without times scroll. One line.
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "Snelheid"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TAP_ALONG
+  desc: menu entry and header: tap as each line starts, and it gets that time. One line.
+  user: core
+  <source>
+    *: "Tap along"
+  </source>
+  <dest>
+    *: "Meetikken"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SAVE_TIMES
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Save these times?"
+  </source>
+  <dest>
+    *: "Deze tijden opslaan?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_PAUSED
+  desc: under the lyrics in 'Tap along': the song is paused. One line.
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "Gepauzeerd"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TAP_AS_IT_STARTS
+  desc: under the lyrics in 'Tap along': tap when the marked line begins. One line.
+  user: core
+  <source>
+    *: "Tap as it starts"
+  </source>
+  <dest>
+    *: "Tik als hij begint"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOW
+  desc: button and key hint in 'Tap along': the line begins now. Very short.
+  user: core
+  <source>
+    *: "Now"
+  </source>
+  <dest>
+    *: "Nu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FROM_BEGINNING
+  desc: in the list 'Tap along': start with the first line. One line.
+  user: core
+  <source>
+    *: "From the beginning"
+  </source>
+  <dest>
+    *: "Vanaf het begin"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FROM_HERE
+  desc: in the list 'Tap along': start where the song is now. One line.
+  user: core
+  <source>
+    *: "From here"
+  </source>
+  <dest>
+    *: "Vanaf hier"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_TOO_LONG_TO_TIME
+  desc: a short notice at the bottom; may take two lines
+  user: core
+  <source>
+    *: "Too long to give it times"
+  </source>
+  <dest>
+    *: "Te lang om tijden te geven"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_WHOLE_SONG
+  desc: in 'Timing', button and key hint: all lines are moved. Short.
+  user: core
+  <source>
+    *: "Whole song"
+  </source>
+  <dest>
+    *: "Heel nummer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_THIS_LINE
+  desc: in 'Timing', button and key hint: only one line is moved. Short.
+  user: core
+  <source>
+    *: "This line"
+  </source>
+  <dest>
+    *: "Deze regel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_UNCHANGED
+  desc: under the lyrics in 'Timing': the song's lyrics were not moved. One line.
+  user: core
+  <source>
+    *: "Song: unchanged"
+  </source>
+  <dest>
+    *: "Lied: ongewijzigd"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_LATER
+  desc: the same: the song's lyrics come %s seconds later, such as 1.5. One line.
+  user: core
+  <source>
+    *: "Song: %s s later"
+  </source>
+  <dest>
+    *: "Lied: %s s later"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SONG_SOONER
+  desc: the same: the song's lyrics come %s seconds sooner. One line.
+  user: core
+  <source>
+    *: "Song: %s s sooner"
+  </source>
+  <dest>
+    *: "Lied: %s s eerder"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_UNCHANGED
+  desc: the same for one line. One line.
+  user: core
+  <source>
+    *: "Line: unchanged"
+  </source>
+  <dest>
+    *: "Regel: ongewijzigd"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_LATER
+  desc: the same: the line comes %s seconds later. One line.
+  user: core
+  <source>
+    *: "Line: %s s later"
+  </source>
+  <dest>
+    *: "Regel: %s s later"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LINE_SOONER
+  desc: the same: the line comes %s seconds sooner. One line.
+  user: core
+  <source>
+    *: "Line: %s s sooner"
+  </source>
+  <dest>
+    *: "Regel: %s s eerder"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_MOVED_BY
+  desc: with a large font, all that is said of how far the words were moved. %s is a number with its sign; s for seconds. Very short.
+  user: core
+  <source>
+    *: "%s s"
+  </source>
+  <dest>
+    *: "~%s s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SPEED_IS
+  desc: under the lyrics in 'Speed'; %d is 25 to 400. One line.
+  user: core
+  <source>
+    *: "Speed %d%%"
+  </source>
+  <dest>
+    *: "Snelheid %d%%"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SOONER
+  desc: button in 'Timing': the words come sooner. Short.
+  user: core
+  <source>
+    *: "Sooner"
+  </source>
+  <dest>
+    *: "Eerder"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_LATER
+  desc: button in 'Timing': the words come later. Short.
+  user: core
+  <source>
+    *: "Later"
+  </source>
+  <dest>
+    *: "~Later"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SLOWER
+  desc: button in 'Speed'. Short.
+  user: core
+  <source>
+    *: "Slower"
+  </source>
+  <dest>
+    *: "Langzamer"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_FASTER
+  desc: button in 'Speed'. Short.
+  user: core
+  <source>
+    *: "Faster"
+  </source>
+  <dest>
+    *: "Sneller"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_REPLACE
+  desc: a question with yes and no
+  user: core
+  <source>
+    *: "Replace the .lrc file that is there?"
+  </source>
+  <dest>
+    *: "Het bestaande .lrc-bestand vervangen?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_SAVED
+  desc: a short notice at the bottom. One line.
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "Opgeslagen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: LYRICS_NOT_SAVED
+  desc: a short notice at the bottom. One line.
+  user: core
+  <source>
+    *: "Couldn't save"
+  </source>
+  <dest>
+    *: "Niet opgeslagen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

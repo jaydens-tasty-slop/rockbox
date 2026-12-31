@@ -684,6 +684,9 @@ static enum pv_context_result
     switch (plugin_return)
     {
         case PLUGIN_USB_CONNECTED:
+#ifdef HAVE_COVERS_SHORTCUTS
+        case PLUGIN_GOTO_ROOT:  /* leads there as well */
+#endif
             return PV_CONTEXT_USB_CLOSED;
         case PLUGIN_GOTO_WPS:
             return PV_CONTEXT_WPS_CLOSED;
@@ -706,10 +709,26 @@ static enum pv_context_result open_with(const struct playlist_entry *current_tra
 #endif /* HAVE_HOTKEY */
 
 #ifdef HAVE_TAGCACHE
+#ifdef HAVE_COVERS_SHORTCUTS
+static int load_covers(const char *plugin, const char *song)
+{
+    return plugin_load(plugin, song);
+}
+
+static enum pv_context_result open_covers(const struct playlist_entry *current_track)
+{
+    if (!covers_may_open())
+        return PV_CONTEXT_UNCHANGED;
+    return open_with_plugin(current_track, COVERS_PLUGIN, &load_covers);
+}
+#endif
+
+#if defined(HAVE_HOTKEY) || !defined(HAVE_COVERS_SHORTCUTS)
 static enum pv_context_result open_pictureflow(const struct playlist_entry *current_track)
 {
     return open_with_plugin(current_track, "pictureflow", &filetype_load_plugin);
 }
+#endif
 #endif
 #endif /*defined(HAVE_HOTKEY) || defined(HAVE_TAGCACHE)*/
 
@@ -751,11 +770,20 @@ static enum pv_context_result context_menu(int index)
                         ID2P(LANG_MENU_SHOW_ID3_INFO),
                         ID2P(LANG_SHUFFLE), ID2P(LANG_SAVE),
                         ID2P(LANG_PLAYLISTVIEWER_SETTINGS)
-#ifdef HAVE_TAGCACHE
+#ifdef HAVE_COVERS_SHORTCUTS
+                        ,ID2P(LANG_SHOW_IN_COVERS)
+#elif defined(HAVE_TAGCACHE)
                         ,ID2P(LANG_ONPLAY_PICTUREFLOW)
 #endif
                         );
+#ifdef HAVE_COVERS_SHORTCUTS
+    struct menu_item_ex shown_items = menu_items;
+    if (!covers_is_usable())
+        shown_items.flags -= MENU_ITEM_COUNT(1);    /* without the last */
+    int sel = do_menu(&shown_items, NULL, NULL, false);
+#else
     int sel = do_menu(&menu_items, NULL, NULL, false);
+#endif
     if (sel == MENU_ATTACHED_USB)
         return PV_CONTEXT_USB;
     else if (sel >= 0)
@@ -805,7 +833,10 @@ static enum pv_context_result context_menu(int index)
                     return (sel == global_settings.playlist_viewer_track_display) ?
                            PV_CONTEXT_UNCHANGED : PV_CONTEXT_PL_UPDATE;
             }
-#ifdef HAVE_TAGCACHE
+#ifdef HAVE_COVERS_SHORTCUTS
+            case 8:
+                return open_covers(current_track);
+#elif defined(HAVE_TAGCACHE)
             case 8:
                 return open_pictureflow(current_track);
 #endif

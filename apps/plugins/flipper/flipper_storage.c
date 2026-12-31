@@ -10,6 +10,7 @@
 #include <toolbox/path.h>
 #include <flipper_format/flipper_format.h>
 #include "flipper_game.h"
+#include "flipper_internal.h"
 
 void *flipper_storage_record(void)
 {
@@ -17,9 +18,15 @@ void *flipper_storage_record(void)
     return &storage;
 }
 
+static bool in_dir(const char *p, const char *dir)
+{
+    size_t n = strlen(dir);
+    return !strncmp(p, dir, n) && (!p[n] || p[n] == '/');
+}
+
 static const char *xpath(const char *p, char *out, size_t n)
 {
-    if (!strncmp(p, "/data/", 6) || !strncmp(p, "/assets/", 8))
+    if (in_dir(p, "/data") || in_dir(p, "/assets"))
         rb->snprintf(out, n, "%s%s", flipper_game.data_dir, p);
     else if (!strncmp(p, "/ext/", 5))
         rb->strlcpy(out, p + 4, n);
@@ -169,10 +176,22 @@ bool storage_simply_mkdir(Storage *s, const char *path)
     return e == FSE_OK || e == FSE_EXIST;
 }
 
-/* Nothing to migrate from the Flipper's old locations. */
+/* Moves a file or folder a game kept elsewhere before, unless there is a new
+ * one already, and removes the folders this leaves empty. */
 FS_Error storage_common_migrate(Storage *s, const char *old_path, const char *new_path)
 {
-    UNUSED(s); UNUSED(old_path); UNUSED(new_path);
+    char from[MAX_PATH], to[MAX_PATH];
+    char *slash;
+    if (!storage_file_exists(s, old_path)) return FSE_OK;
+    if (storage_file_exists(s, new_path)) return FSE_EXIST;
+    xpath(old_path, from, sizeof(from));
+    xpath(new_path, to, sizeof(to));
+    make_parents(to);
+    if (rb->rename(from, to) != 0) return FSE_INTERNAL;
+    while ((slash = strrchr(from, '/')) > from) {
+        *slash = 0;
+        if (rb->rmdir(from) != 0) break;       /* not empty */
+    }
     return FSE_OK;
 }
 
@@ -282,7 +301,7 @@ bool flipper_format_file_open_existing(FlipperFormat *f, const char *path)
     if (!storage_file_open(f->file, path, FSAM_READ, FSOM_OPEN_EXISTING)) return false;
     size = storage_file_size(f->file);
     if (size > 4096) return false;
-    f->text = malloc(size + 1);
+    f->text = flipper_try_malloc(size + 1);
     if (!f->text) return false;
     f->text[storage_file_read(f->file, f->text, size)] = 0;
     return true;

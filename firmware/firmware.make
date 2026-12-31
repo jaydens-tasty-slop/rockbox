@@ -22,10 +22,9 @@ FIRMLIB_OBJ := $(call c2obj, $(FIRMLIB_SRC))
 FIRMLIB_OBJ += $(BUILDDIR)/sysfont.o
 OTHER_SRC += $(FIRMLIB_SRC)
 
-ifeq ($(MODELNAME),yp3)
+ifneq (,$(filter yp4 m7 d30,$(MODELNAME))$(findstring YP3_SL6801,$(TARGET)))
 $(BUILDDIR)/firmware/common/unicode.o: $(BUILDDIR)/codepage-xip.h
-$(BUILDDIR)/codepage-xip.h: $(TOOLSDIR)/codepages $(TOOLSDIR)/mkcodepage_xip.py
-	$(call PRINTS,GEN codepage-xip.h)python3 $(TOOLSDIR)/mkcodepage_xip.py $(TOOLSDIR)/codepages $@
+include $(FIRMDIR)/common/codepage-xip.make
 endif
 
 FIRMLIB = $(BUILDDIR)/firmware/libfirmware.a

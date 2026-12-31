@@ -1,0 +1,121 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Vietnamese. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: FLIPIT_FLIPS
+  desc: above the board, how many flips so far; the state is at the other side. Half a line.
+  user: core
+  <source>
+    *: "Flips: %d"
+  </source>
+  <dest>
+    *: "Lật: %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_SOLVED
+  desc: above the board: the puzzle is solved. Half a line.
+  user: core
+  <source>
+    *: "Solved!"
+  </source>
+  <dest>
+    *: "Đã giải!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_ALL_TO_GOLD
+  desc: above the board: what to do. A little over half a line.
+  user: core
+  <source>
+    *: "Turn all to gold"
+  </source>
+  <dest>
+    *: "Lật hết sang vàng"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_SHUFFLE
+  desc: button, and entry of the menu: mix the pieces and begin anew. Short.
+  user: core
+  <source>
+    *: "Shuffle"
+  </source>
+  <dest>
+    *: "Xáo trộn"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_STEP
+  desc: button, a third of the screen wide: one move of the solution. Very short.
+  user: core
+  <source>
+    *: "Step"
+  </source>
+  <dest>
+    *: "Bước"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_SOLVE
+  desc: button, a third of the screen wide: all moves of the solution. Very short.
+  user: core
+  <source>
+    *: "Solve"
+  </source>
+  <dest>
+    *: "Giải"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_HELP
+  desc: help; '|' starts a paragraph. At most 1000 characters. "Step" and "Solve" are the buttons.
+  user: core
+  <source>
+    *: "Turn every token to its gold side. A tap turns a token over, and the ones above, below and beside it with it.|Step makes one move of the solution, and Solve all of them.|When you leave, the game waits for you."
+  </source>
+  <dest>
+    *: "Lật mọi quân sang mặt vàng. Chạm một quân để lật nó, cùng các quân ở trên, dưới và hai bên.|Bước đi một nước của lời giải, còn Giải đi hết.|Khi bạn thoát, ván chơi chờ bạn."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: FLIPIT_ABOUT
+  desc: credits and licence; names stay as they are
+  user: core
+  <source>
+    *: "Flipit for Rockbox. Copyright 2002 Vicentini Martin.|Free software: GNU GPL version 2 or later."
+  </source>
+  <dest>
+    *: "Flipit cho Rockbox. Copyright 2002 Vicentini Martin.|Phần mềm tự do: GNU GPL phiên bản 2 trở lên."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

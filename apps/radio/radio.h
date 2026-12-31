@@ -65,7 +65,7 @@ const char* radio_get_preset_name(int preset, char *buffer, size_t buffer_len);
 void presets_draw_markers(struct screen *screen, int x, int y, int w, int h);
 #endif
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
 void radioart_init(bool entering_screen);
 int radio_get_art_hid(struct dim *requested_dim);
 #endif

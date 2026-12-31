@@ -14,9 +14,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Breakout with up to eight balls in play.", "",
     "Left/Right: move the paddle.", "",
-    "Select: hold for a faster paddle (A).", "",
-    "Select + Down: add a ball (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: hold for a faster paddle (A).", "A: hold for a faster paddle."), "",
+    AB_HELP("Select + Down: add a ball (B).", "B: add a ball."), "",
+    AB_HELP_MENU,
     NULL
 };
 

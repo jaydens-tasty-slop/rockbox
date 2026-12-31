@@ -1,2 +1,3 @@
 # <source> <destination under .rockbox/rocks> (yp3dev/rocks.sh)
 LICENSE games/celeste/LICENSE.txt
+LICENSE.TinySTL games/celeste/LICENSE.TinySTL.txt

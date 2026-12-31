@@ -21,14 +21,17 @@ static const char *const help[] = {
     "Drive as far as you can along the road without crashing into "
     "the traffic.", "",
     "Left/Right: steer.", "",
-    "Select (hold): accelerate; let go to coast.", "",
+    PK_HELP("Select (hold)", "A (hold)") ": accelerate; let go to coast.", "",
     "Up/Down: change gear up or down.", "",
-    "Select+Down: brake (the throttle must be off, so press Select+Down "
-    "after releasing Select).", "",
-    "Menus: Select confirms.", "",
-    "Hold Select+Up for 0.5 s: pause menu.", "",
+    PK_HELP("Select+Down: brake (the throttle must be off, so press "
+            "Select+Down after releasing Select).",
+            "B: brake (let go of A first)."), "",
+    "Menus: " PK_HELP("Select", "A") " confirms.", "",
+    PK_HELP_MENU, "",
     "The images load into the music buffer, so the music player stops "
-    "while it runs. The radio station button is not mapped.",
+    "while it runs. "
+    PK_HELP("The radio station button is not mapped.",
+            "Select changes the radio station."),
     NULL
 };
 

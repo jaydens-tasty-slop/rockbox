@@ -1,0 +1,404 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Hungarian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: WAVEVIEW_NAME
+  desc: the app: header without a file, and title of its menu. One line.
+  user: core
+  <source>
+    *: "Wave Viewer"
+  </source>
+  <dest>
+    *: "Hullámnézegető"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SILENCE
+  desc: in place of a level in decibels: no sound at all. Short.
+  user: core
+  <source>
+    *: "Silence"
+  </source>
+  <dest>
+    *: "Csend"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_FILE_DETAILS
+  desc: menu entry and header: the length, rate and so on of the file. One line.
+  user: core
+  <source>
+    *: "File details"
+  </source>
+  <dest>
+    *: "Fájl adatai"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_RATE
+  desc: a row of the file's details, before '44100 Hz'. Short.
+  user: core
+  <source>
+    *: "Rate"
+  </source>
+  <dest>
+    *: "Ráta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_BITS
+  desc: a row of the file's details, before a number: bits of a sample. Short.
+  user: core
+  <source>
+    *: "Bits"
+  </source>
+  <dest>
+    *: "Bitek"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_FLOAT
+  desc: the value after 'Bits': samples are floating point numbers of %d bits. Up to 80 px.
+  user: core
+  <source>
+    *: "%d, float"
+  </source>
+  <dest>
+    *: "%d, lebegő"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SIZE
+  desc: a row of the file's details, before '1234 KB'. Short.
+  user: core
+  <source>
+    *: "Size"
+  </source>
+  <dest>
+    *: "Méret"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_LOUDEST_SEEN
+  desc: a row of the file's details, before '-12.3 dB': the loudest that was read so far. Up to 80 px.
+  user: core
+  <source>
+    *: "Loudest seen"
+  </source>
+  <dest>
+    *: "Leghangosabb"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_READ
+  desc: under the wave at the left: %d percent of what shows is read. Short.
+  user: core
+  <source>
+    *: "%d%% read"
+  </source>
+  <dest>
+    *: "%d%% beolvasva"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SAMPLED
+  desc: under the wave at the left: not every sample was looked at. Short.
+  user: core
+  <source>
+    *: "Sampled"
+  </source>
+  <dest>
+    *: "Mintavéve"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_PEAK
+  desc: beside the marker's time; %s is '-12.3 dB' or 'Silence'. Up to 100 px.
+  user: core
+  <source>
+    *: "Peak %s"
+  </source>
+  <dest>
+    *: "Csúcs %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_AVERAGE
+  desc: under it; %s is '-12.3 dB' or 'Silence'. Up to 110 px.
+  user: core
+  <source>
+    *: "Average %s"
+  </source>
+  <dest>
+    *: "Átlag %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MIX
+  desc: a button: both channels are shown as one wave; for two waves it says L R. Very short.
+  user: core
+  <source>
+    *: "Mix"
+  </source>
+  <dest>
+    *: "~Mix"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_OTHER
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "It can't be read as a .wav file."
+  </source>
+  <dest>
+    *: "Nem olvasható .wav fájlként."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_PACKED
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "Its sound is packed. Only plain samples of 8 to 32 bits can be shown."
+  </source>
+  <dest>
+    *: "A hangja tömörített. Csak 8–32 bites sima minták mutathatók."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_IS_EMPTY
+  desc: under 'Nothing to show'; several lines
+  user: core
+  <source>
+    *: "There is no sound in it."
+  </source>
+  <dest>
+    *: "Nincs benne hang."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_NO_RECORDING
+  desc: title of a message: the app was opened without a file; several lines
+  user: core
+  <source>
+    *: "No recording"
+  </source>
+  <dest>
+    *: "Nincs felvétel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_HOW_TO_OPEN
+  desc: under it; several lines. 'Files' is Rockbox's file browser, 'Open With' an entry of its menu.
+  user: core
+  <source>
+    *: "In Files, hold a .wav file, then choose Open With."
+  </source>
+  <dest>
+    *: "A Fájlokban tartson nyomva egy .wav fájlt, majd válassza: Megnyitás mással."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_NOTHING_TO_SHOW
+  desc: title of a message: the file can't be shown; several lines
+  user: core
+  <source>
+    *: "Nothing to show"
+  </source>
+  <dest>
+    *: "Nincs mit mutatni"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_PLAY
+  desc: key hint: Select plays from the marker. Very short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "Indít"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MOVE
+  desc: key hint: Left and Right move the marker. Short.
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "Mozgat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_ZOOM_HINT
+  desc: a short notice at the bottom when the app opens, on players with keys; may take two lines
+  user: core
+  <source>
+    *: "Up and Down zoom"
+  </source>
+  <dest>
+    *: "Fel és Le: nagyítás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SHOW_ALL
+  desc: menu entry: the whole recording in the picture. One line.
+  user: core
+  <source>
+    *: "Show all of it"
+  </source>
+  <dest>
+    *: "Az egész mutatása"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_SHOW_BOTH
+  desc: menu entry: a wave for each channel. One line.
+  user: core
+  <source>
+    *: "Show left and right"
+  </source>
+  <dest>
+    *: "Bal és jobb külön"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_MERGE
+  desc: menu entry: both channels as one wave. One line.
+  user: core
+  <source>
+    *: "Mix to one wave"
+  </source>
+  <dest>
+    *: "Egy hullámmá keverés"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_HELP
+  desc: help; | starts a new paragraph; {1} is where WAVEVIEW_KEYS_HELP goes. 'Sampled' is a word on the screen.
+  user: core
+  <source>
+    *: "The strong colour is the average level, the pale one the peaks. The picture shows at once and gets better while you look. When it says Sampled, short peaks may be missing: come closer to see every one.|{1}|Levels are in decibels below the loudest a file can hold: 0 dB is the limit. Your file is never changed."
+  </source>
+  <dest>
+    *: "Az erős szín az átlagos szint, a halvány a csúcsok. A kép azonnal megjelenik, és nézés közben javul. Ha a Mintavéve felirat látszik, rövid csúcsok hiányozhatnak: nagyítson, hogy mindet lássa.|{1}|A szintek decibelben értendők a fájl leghangosabb értéke alatt: a 0 dB a határ. A fájl sosem módosul."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_KEYS_HELP
+  desc: the middle of the help; | starts a new paragraph
+  user: core
+  <source>
+    *: "Left and Right move the marker, faster when held. Up comes closer, Down goes back out. Select plays from the marker. Hold Select for the menu.|Left at the very start leaves the app, and so does Quit in the menu."
+    touchscreen: "Tap to set the marker. Drag to move along. Tap twice to come closer, or use - and +. The strip below is the whole recording: drag the frame in it.|Play starts at the marker. Pause puts the marker where it stopped."
+  </source>
+  <dest>
+    *: "A Bal és Jobb a jelölőt mozgatja, nyomva tartva gyorsabban. A Fel közelít, a Le távolít. A Select a jelölőtől játszik. Tartsa nyomva a Select gombot a menühöz.|A legelején a Bal kilép, ahogy a menü Kilépés pontja is."
+    touchscreen: "Koppintson a jelölő elhelyezéséhez. Húzással mozoghat. Koppintson kétszer a közelítéshez, vagy használja a - és + gombot. Az alsó sáv a teljes felvétel: húzza benne a keretet.|A Lejátszás a jelölőtől indul. A Szünet oda teszi a jelölőt, ahol megállt."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: WAVEVIEW_ABOUT
+  desc: credits and licence; | starts a new paragraph
+  user: core
+  <source>
+    *: "Wave Viewer is part of Rockbox. It takes the place of a viewer by Peter D'Hoye.|Free software: the GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "A Hullámnézegető a Rockbox része. Peter D'Hoye nézegetőjének helyébe lépett.|Szabad szoftver: GNU General Public License, 2. vagy újabb változat."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -68,6 +68,9 @@
 #include "list.h"
 #include "fixedpoint.h"
 #include "open_plugin.h"
+#ifdef HAVE_USB_AFTER_PLUGIN
+#include "plugin.h"
+#endif
 #include "statusbar-skinned.h"
 
 #include "debug.h"
@@ -97,8 +100,14 @@
 #endif /* !__PCTOOL__ */
 #include "bookmark.h"
 #include "wps.h"
+#ifdef HAVE_BT_FILES
+#include "bluetooth_transfer.h"
+#endif
 #ifdef HAVE_BLUETOOTH
 #include "bluetooth_policy.h"
+#endif
+#ifdef SYS_BT_SIM_SEND
+#include "sim_tasks.h"
 #endif
 #include "playback.h"
 #include "voice_thread.h"
@@ -373,6 +382,19 @@ static bool clean_shutdown(enum shutdown_type sd_type,
 {
     long msg_id = -1;
 
+#ifdef HAVE_SHUTDOWN_UNPLUG
+    /* The power can't go off on a charger. One plugged in since
+     * sys_poweroff(): end that request too, or the power thread cuts the
+     * power 20 s later (shutdown_timeout) */
+    if (charger_inserted())
+    {
+        cancel_shutdown();
+        backlight_on();
+        splash(HZ*2, ID2P(LANG_SHUTDOWN_UNPLUG));
+        return false;
+    }
+#endif
+
     if (!global_settings.show_shutdown_message && get_sleep_timer_active())
         talk_disable(true);
 
@@ -449,6 +471,9 @@ static bool clean_shutdown(enum shutdown_type sd_type,
 
             if (callback != NULL)
                 callback(parameter);
+#ifdef HAVE_POWEROFF_EVENT
+            send_event(SYS_EVENT_POWEROFF, NULL);
+#endif
 
 #if defined(HAVE_RECORDING)
             audio_close_recording();
@@ -657,6 +682,32 @@ static void lo_unplug_change(bool inserted)
 }
 #endif /*HAVE_LINEOUT_DETECTION*/
 
+#ifndef HAVE_USB_AFTER_PLUGIN
+static
+#endif
+void answer_usb(intptr_t seqnum)
+{
+    system_flush();
+#ifdef BOOTFILE
+#if !defined(USB_NONE) && !defined(USB_HANDLED_BY_OF)
+    check_bootfile(false); /* gets initial size */
+#endif
+#endif
+#ifdef HAVE_USB_SETTINGS_RELOAD
+    settings_usb_connected();
+#endif
+    gui_usb_screen_run(false, seqnum);
+#ifdef BOOTFILE
+#if !defined(USB_NONE) && !defined(USB_HANDLED_BY_OF)
+    check_bootfile(true);
+#endif
+#endif
+    system_restore();
+#ifdef HAVE_USB_SETTINGS_RELOAD
+    settings_usb_disconnected();
+#endif
+}
+
 long default_event_handler_ex(long event, void (*callback)(void *), void *parameter)
 {
 #if CONFIG_PLATFORM & (PLATFORM_ANDROID)
@@ -680,29 +731,23 @@ long default_event_handler_ex(long event, void (*callback)(void *), void *parame
             intptr_t seqnum = button_get_data();
             if (callback != NULL)
                 callback(parameter);
-            system_flush();
-#ifdef BOOTFILE
-#if !defined(USB_NONE) && !defined(USB_HANDLED_BY_OF)
-            check_bootfile(false); /* gets initial size */
+#ifdef HAVE_USB_AFTER_PLUGIN
+            if (!plugin_lets_usb_in(&seqnum))
+                return SYS_USB_CONNECTED;
 #endif
-#endif
-#ifdef HAVE_USB_SETTINGS_RELOAD
-            settings_usb_connected();
-#endif
-            gui_usb_screen_run(false, seqnum);
-#ifdef BOOTFILE
-#if !defined(USB_NONE) && !defined(USB_HANDLED_BY_OF)
-            check_bootfile(true);
-#endif
-#endif
-            system_restore();
-#ifdef HAVE_USB_SETTINGS_RELOAD
-            settings_usb_disconnected();
-#endif
+            answer_usb(seqnum);
             return SYS_USB_CONNECTED;
         }
 
         case SYS_POWEROFF:
+#ifdef TARGET_POWEROFF_UNPROVEN
+            if (button_power_hold_taken())
+            {
+                splash(HZ*2, "Power off: not ready yet");
+                return 0;
+            }
+#endif
+            /* fall through */
         case SYS_REBOOT:
         {
             enum shutdown_type sd_type;
@@ -728,6 +773,11 @@ long default_event_handler_ex(long event, void (*callback)(void *), void *parame
         case SYS_CAR_ADAPTER_RESUME:
             unpause_action(true);
             return SYS_CAR_ADAPTER_RESUME;
+#endif
+#ifdef HAVE_SPLASH_ON_UI_THREAD
+        case SYS_SPLASH:
+            splash_show_left();
+            return event;
 #endif
 #ifdef HAVE_DEVLOG
         case SYS_DEV_RUN:   /* 0 for a UI ping: nothing ran */
@@ -814,6 +864,16 @@ long default_event_handler_ex(long event, void (*callback)(void *), void *parame
             return event;
         case SYS_BT_PLAY:
             bluetooth_play_event(button_get_data());
+            return event;
+#endif
+#ifdef HAVE_BT_FILES
+        case SYS_BT_FILE_OFFER:
+            bluetooth_file_event();
+            return event;
+#endif
+#ifdef SYS_BT_SIM_SEND
+        case SYS_BT_SIM_SEND:
+            bt_simtest_send();
             return event;
 #endif
 #ifdef HAVE_MULTIMEDIA_KEYS
@@ -1904,7 +1964,8 @@ void pop_current_activity_without_refresh(void)
     pop_current_activity_refresh(false);
 }
 
-#if defined(HAVE_TOUCH_GESTURES) || defined(HAVE_USB_SETTINGS_RELOAD)
+#if defined(HAVE_TOUCH_GESTURES) || defined(HAVE_USB_SETTINGS_RELOAD) || \
+    defined(HAVE_PLUGIN_INFO)
 static inline bool activity_on_stack(enum current_activity screen)
 {
     for (int i = 0; i < current_activity_top; i++)

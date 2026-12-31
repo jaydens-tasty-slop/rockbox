@@ -235,7 +235,8 @@ void Arduboy2Base::setFrameDuration(uint8_t duration)
 
 bool Arduboy2Base::everyXFrames(uint8_t frames)
 {
-  return frameCount % frames == 0;
+  // Rockbox: games pass a random 0 too; on the AVR n % 0 is n, not a trap
+  return (frames ? frameCount % frames : frameCount) == 0;
 }
 
 bool Arduboy2Base::nextFrame()
@@ -368,6 +369,8 @@ uint8_t Arduboy2Base::getPixel(uint8_t x, uint8_t y)
 {
   uint8_t row = y / 8;
   uint8_t bit_position = y % 8;
+  /* games ask below the screen too */
+  if ((row*WIDTH) + x >= (HEIGHT*WIDTH)/8) return 0;
   return (sBuffer[(row*WIDTH) + x] & _BV(bit_position)) >> bit_position;
 }
 

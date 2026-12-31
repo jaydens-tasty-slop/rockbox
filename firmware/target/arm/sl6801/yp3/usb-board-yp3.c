@@ -11,8 +11,13 @@
 #include "power.h"
 #include "usb_drv.h"
 #include "usb-target.h"
+#include "usb-regs-yp3.h"
 #include "pmu-yp3.h"
+#if SL6801_CHIP != 6806
 #include "gpio-yp3.h"
+#else
+#include "pads-sl6806.h"
+#endif
 #include "irq-yp3.h"
 #include "dev-yp3.h"
 #include "mmio-sl6801.h"
@@ -49,6 +54,25 @@
 static bool prepared;
 
 
+
+#if SL6801_CHIP == 6806
+/* SL6806: the ROM's own download-mode set-up, its high-speed path, which
+ * links at full speed with the controller's high-speed enable cleared:
+ * clock 0x47 (bit 16 of 0x4008001c) on, 0x40000000 bits 2, 6 and 0
+ * cleared, the PHY pads at cfg 0x790, vendor words +0x310,
+ * +0x334 and +0x314 bit 0 set. It leaves 0x40000024, the full-speed clock
+ * and +0x300 alone: after a start that changed those, the ROM's USB did not
+ * come back from a watchdog reset. */
+#define SYS_REG_00_BIT2         (1u << 2)
+#define USB_HS_CLOCK            0x4008001c
+#define USB_HS_CLOCK_ON         (1u << 16)
+#define USB_PAD_CFG             0x790u
+#define USB_REG_310             (USB_BASE + 0x310)
+#define USB_REG_314             (USB_BASE + 0x314)
+#define USB_REG_334             (USB_BASE + 0x334)
+#define USB_REG_ON              (1u << 0)
+#define USB_POWER_HSENAB        0x20u
+#else
 static bool pmu_rmw(uint8_t index, uint8_t keep, uint8_t value)
 {
     uint8_t v;
@@ -58,6 +82,59 @@ static bool pmu_rmw(uint8_t index, uint8_t keep, uint8_t value)
     sl6801_udelay(PMU_SETTLE_US);
     return true;
 }
+
+#endif
+
+#if SL6801_CHIP == 6806
+/* A watchdog reset keeps the USB words outside the CPU. The first prepare()
+ * keeps what the boot left in the words the set-up changes, and
+ * yp3_usb_board_restore_boot() puts that back before any return to the
+ * ROM, in the ROM's own exit order. */
+#define USB_DETACH_US           3000u   /* the host sees the detach first */
+/* The controller's vendor words changed, in the order they are written back */
+static const uint16_t usb_words[] = { 0x310, 0x314, 0x334 };
+static struct {
+    bool saved;
+    uint8_t power;
+    uint32_t sys00, hs_clock;
+    uint32_t words[ARRAYLEN(usb_words)];
+} boot_state;
+
+static void usb_pads(uint32_t cfg)
+{
+    static const uint8_t pads[] = { PAD_USB_0, PAD_USB_1 };
+    for (unsigned i = 0; i < sizeof pads; i++)
+        ((void (*)(uint32_t))ROM_PIN_CONFIG)(PIN_DESC(pads[i], cfg));
+}
+
+static inline uint32_t keep_bits(uint32_t now, uint32_t boot, uint32_t mask)
+{
+    return (now & ~mask) | (boot & mask);
+}
+
+void yp3_usb_board_restore_boot(void)
+{
+    if (!boot_state.saved)
+        return;                 /* USB never started: nothing changed */
+    REG8(USB_BASE + USB_REG_POWER) &= ~USB_POWER_SOFTCONN;
+    sl6801_udelay(USB_DETACH_US);
+    yp3_usb_board_irq_enable(false);
+    if (sl6801_clock_gate_enable(CLK_GATE_ID_USB)) {
+        for (unsigned i = 0; i < ARRAYLEN(usb_words); i++)
+            REG(USB_BASE + usb_words[i]) = boot_state.words[i];
+        REG8(USB_BASE + USB_REG_POWER) = boot_state.power;
+    }
+    sl6801_clock_gate_disable(CLK_GATE_ID_USB);
+    REG(SYS_REG_00) = keep_bits(REG(SYS_REG_00), boot_state.sys00,
+                                SYS_REG_00_BIT0);
+    REG(SYS_REG_00) = keep_bits(REG(SYS_REG_00), boot_state.sys00,
+                                SYS_REG_00_BIT6);
+    REG(SYS_REG_00) = keep_bits(REG(SYS_REG_00), boot_state.sys00,
+                                SYS_REG_00_BIT2);
+    REG(USB_HS_CLOCK) = keep_bits(REG(USB_HS_CLOCK), boot_state.hs_clock,
+                                  USB_HS_CLOCK_ON);
+}
+#endif
 
 static void ICODE_ATTR usb_isr(void)
 {
@@ -78,6 +155,40 @@ bool yp3_usb_board_prepare(void)
     if (prepared)
         return true;
 
+#if SL6801_CHIP == 6806
+    /* The ROM's order: the block's gate, its clock, 0x40000000 bits 2 and 6
+     * cleared, the PHY pads, bit 0 cleared, then +0x310 bit 0 and the
+     * ROM's 50 ms wait. */
+    if (!boot_state.saved) {
+        boot_state.sys00 = REG(SYS_REG_00);
+        boot_state.hs_clock = REG(USB_HS_CLOCK);
+    }
+    if (!sl6801_clock_gate_enable(CLK_GATE_ID_USB))
+        return false;
+    sl6801_udelay(USB_GATE_SETTLE_US);
+    if (!boot_state.saved) {
+        boot_state.power = REG8(USB_BASE + USB_REG_POWER);
+        for (unsigned i = 0; i < ARRAYLEN(usb_words); i++)
+            boot_state.words[i] = REG(USB_BASE + usb_words[i]);
+        boot_state.saved = true;
+#ifdef YP3_DEV
+        /* TODO(cleanup): against the same words in the ROM's USB mode */
+        dev_log("usb boot: sys00 %08lx clock %08lx power %02x",
+                (unsigned long)boot_state.sys00,
+                (unsigned long)boot_state.hs_clock, boot_state.power);
+        for (unsigned i = 0; i < ARRAYLEN(usb_words); i++)
+            dev_log("usb boot: +%03x %08lx", usb_words[i],
+                    (unsigned long)boot_state.words[i]);
+#endif
+    }
+    REG(USB_HS_CLOCK) |= USB_HS_CLOCK_ON;
+    REG(SYS_REG_00) &= ~SYS_REG_00_BIT2;
+    REG(SYS_REG_00) &= ~SYS_REG_00_BIT6;
+    usb_pads(USB_PAD_CFG);
+    REG(SYS_REG_00) &= ~SYS_REG_00_BIT0;
+    REG(USB_REG_310) |= USB_REG_ON;
+    sl6801_udelay(USB_MODE_SETTLE_US);
+#else
     /* Supply rails as the ROM's USB mode sets them (see PMU_USB_RAIL_*).
      * Without them the PHY never attaches (2026-10-18). */
     for (int i = 0; !yp3_pmu_try_lock(); i++) {
@@ -109,6 +220,7 @@ bool yp3_usb_board_prepare(void)
     REG(USB_MODE_WORD) |= USB_MODE_BIT12;
     sl6801_udelay(USB_MODE_SETTLE_US);
 
+#endif
     yp3_irq_install(USB_IRQ, usb_isr);
     yp3_irq_priority(USB_IRQ, USB_IRQ_PRIO);
     yp3_irq_install(USB_DMA_IRQ, yp3_usb_drv_dma_int);
@@ -130,16 +242,29 @@ void yp3_usb_board_release(void)
     if (!prepared)
         return;
     yp3_usb_board_irq_enable(false);
+#if SL6801_CHIP == 6806
+    REG(USB_HS_CLOCK) &= ~USB_HS_CLOCK_ON;
+#else
     REG(CLK_SEL_12) &= ~CLK_SEL_ENABLE;
+#endif
     sl6801_clock_gate_disable(CLK_GATE_ID_USB);
     prepared = false;
 }
 
-bool yp3_usb_board_controller_stage(enum yp3_usb_controller_stage stage)
+void yp3_usb_board_controller_stage(enum yp3_usb_controller_stage stage)
 {
+#if SL6801_CHIP == 6806
+    /* The ROM's: high-speed enable off before the endpoint set-up (a 12M
+     * link), +0x334 then +0x314 bit 0 just before the connect */
+    if (stage == YP3_USB_CONTROLLER_DISCONNECTED)
+        REG8(USB_BASE + USB_REG_POWER) &= ~USB_POWER_HSENAB;
+    else {
+        REG(USB_REG_334) |= USB_REG_ON;
+        REG(USB_REG_314) |= USB_REG_ON;
+    }
+#endif
     sl6801_udelay(stage == YP3_USB_CONTROLLER_DISCONNECTED ?
            USB_DISCONNECT_SETTLE_US : USB_FLUSH_SETTLE_US);
-    return true;
 }
 
 /* External power (PMU[0x2a] bit 2, cached by the power thread) is the only
@@ -149,11 +274,20 @@ bool yp3_usb_board_controller_stage(enum yp3_usb_controller_stage stage)
  * counts as out only after VBUS_OUT_TICKS without power. */
 #define VBUS_OUT_TICKS  (2 * HZ)
 
+static inline bool vbus_reading(void)
+{
+#if SL6801_CHIP == 6806
+    return yp4_vbus_present();
+#else
+    return power_input_present();
+#endif
+}
+
 bool yp3_usb_board_vbus_valid(void)
 {
     static bool valid;
     static long last_present;
-    if (power_input_present()) {
+    if (vbus_reading()) {
         valid = true;
         last_present = current_tick;
     } else if (valid && TIME_AFTER(current_tick, last_present + VBUS_OUT_TICKS))

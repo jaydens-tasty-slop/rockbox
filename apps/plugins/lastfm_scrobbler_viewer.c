@@ -44,6 +44,20 @@
 #define GOTO_ACTION_DEFAULT_HANDLER (PLUGIN_OK + 1)
 #define CANCEL_CONTEXT_MENU (PLUGIN_OK + 2)
 #define QUIT_CONTEXT_MENU (PLUGIN_OK + 3)
+
+#if CONFIG_KEYPAD == YP3_PAD
+/* This keymap's Cancel (Left) doesn't repeat, so it can't be held to quit:
+ * Cancel leaves from the first column on, and a line under the list says so */
+#define VIEWER_CANCEL_QUITS
+#define VIEWER_FOOTER "Left=back Sel=columns"
+/* One column fills this screen: a playback log starts with the track's file
+ * name, not the raw time stamp */
+#define VIEWER_TRACK_FIRST
+#elif CONFIG_KEYPAD == TS28_PAD
+/* nor does the touch players' Back, a stroke or a tap of Power */
+#define VIEWER_CANCEL_QUITS
+#endif
+
 /* global lists, for everything */
 static struct gui_synclist lists;
 
@@ -62,6 +76,9 @@ struct printcell_data_t {
     off_t buf_used;
     char header[PRINTCELL_MAXLINELEN];
     bool is_scrobbler;
+#ifdef VIEWER_TRACK_FIRST
+    bool is_playback_log;
+#endif
 };
 
 enum e_find_type {
@@ -319,6 +336,54 @@ static const char* list_get_name_cb(int selected_item, void* data,
     }
     return buf;
 }
+
+#ifdef VIEWER_TRACK_FIRST
+/* A playback log's line, timestamp:elapsed:length:path (times in ms), as
+ * file name, elapsed, length and date, tab separated. False if it isn't one */
+static bool format_log_line(const char *line, char *buf, size_t buf_len)
+{
+    unsigned long val[3];
+
+    for (int i = 0; i < 3; i++)
+    {
+        if (!isdigit(*line))
+            return false;
+        val[i] = 0;
+        while (isdigit(*line))
+            val[i] = val[i] * 10 + *line++ - '0';
+        if (*line++ != ':')
+            return false;
+    }
+
+    const char *name = rb->strrchr(line, '/');
+    unsigned long elapsed = val[1] / 1000, length = val[2] / 1000;
+    int len = rb->snprintf(buf, buf_len, "%s\t%lu:%02lu\t%lu:%02lu",
+                           name ? name + 1 : line, elapsed / 60, elapsed % 60,
+                           length / 60, length % 60);
+#if CONFIG_RTC
+    struct tm tm;
+    time_t t = val[0];
+    rb->gmtime_r(&t, &tm);
+    if (len < (int)buf_len)
+        rb->snprintf(buf + len, buf_len - len, "\t%02d-%02d %02d:%02d",
+                     tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min);
+#else
+    (void)len;
+#endif
+    return true;
+}
+
+static const char* log_get_name_cb(int selected_item, void* data,
+                                   char* buf, size_t buf_len)
+{
+    static char line[PRINTCELL_MAXLINELEN];
+
+    list_get_name_cb(selected_item, data, line, sizeof(line));
+    if (!format_log_line(line, buf, buf_len))
+        rb->strlcpy(buf, line, buf_len);
+    return buf;
+}
+#endif /* VIEWER_TRACK_FIRST */
 
 static int list_voice_cb(int list_index, void* data)
 {
@@ -847,6 +912,17 @@ static void cleanup(void *parameter)
     pc_data->fd_cur = -1;
 }
 
+/* the next (1) or previous (-1) column; -1, the whole row, is one too */
+static void change_column(struct printcell_data_t *pc_data, int increment)
+{
+    pc_data->view_lastcol = printcell_increment_column(increment, true);
+#ifdef VIEWER_TRACK_FIRST
+    /* a log's first column looks the same as the whole row */
+    if (pc_data->is_playback_log && pc_data->view_lastcol == 0)
+        pc_data->view_lastcol = printcell_increment_column(increment, true);
+#endif
+}
+
 static void menu_action_printcell(int *action, int selected_item, bool* exit, struct gui_synclist *lists)
 {
     struct printcell_data_t *pc_data = (struct printcell_data_t*) lists->data;
@@ -855,7 +931,7 @@ static void menu_action_printcell(int *action, int selected_item, bool* exit, st
     {
         if (selected_item < lists->nb_items)
         {
-            pc_data->view_lastcol = printcell_increment_column(1, true);
+            change_column(pc_data, 1);
             *action = ACTION_NONE;
         }
     }
@@ -864,9 +940,15 @@ static void menu_action_printcell(int *action, int selected_item, bool* exit, st
         /* allow user to hold cancel to quit */
         *exit = true;
     }
+#ifdef VIEWER_CANCEL_QUITS
+    else if (*action == ACTION_STD_CANCEL && printcell_get_column_selected() < 0)
+    {
+        *exit = true;
+    }
+#endif
     else if (*action == ACTION_STD_CANCEL)
     {
-        pc_data->view_lastcol = printcell_increment_column(-1, true);
+        change_column(pc_data, -1);
         if (pc_data->view_lastcol != pc_data->view_columns - 1)
         {
             *action = ACTION_NONE;
@@ -927,6 +1009,32 @@ static int count_max_columns(int items, char delimeter,
     return max_cols;
 }
 
+#ifdef VIEWER_FOOTER
+/* the list's viewport, and the line under it with the keys */
+static struct viewport list_vp[NB_SCREENS], footer_vp;
+
+static void init_viewports(void)
+{
+    FOR_NB_SCREENS(l)
+        rb->viewport_set_defaults(&list_vp[l], l);
+    footer_vp = list_vp[SCREEN_MAIN];
+    footer_vp.font = FONT_SYSFIXED;
+    footer_vp.height = SYSFONT_HEIGHT;
+    list_vp[SCREEN_MAIN].height -= footer_vp.height;
+    footer_vp.y += list_vp[SCREEN_MAIN].height;
+}
+
+static void draw_footer(void)
+{
+    struct screen *display = rb->screens[SCREEN_MAIN];
+    struct viewport *last_vp = display->set_viewport(&footer_vp);
+    display->clear_viewport();
+    display->putsxy(0, 0, VIEWER_FOOTER);
+    display->update_viewport();
+    display->set_viewport(last_vp);
+}
+#endif
+
 static void synclist_set(int selected_item, int items, int sel_size, struct printcell_data_t *pc_data)
 {
     if (items <= 0)
@@ -934,8 +1042,14 @@ static void synclist_set(int selected_item, int items, int sel_size, struct prin
     if (selected_item < 0)
         selected_item = 0;
 
+#ifdef VIEWER_FOOTER
+    init_viewports();
+    rb->gui_synclist_init(&lists,list_get_name_cb,
+                          pc_data, false, sel_size, list_vp);
+#else
     rb->gui_synclist_init(&lists,list_get_name_cb,
                           pc_data, false, sel_size, NULL);
+#endif
 
     rb->gui_synclist_set_icon_callback(&lists, list_icon_cb);
     rb->gui_synclist_set_voice_callback(&lists, list_voice_cb);
@@ -950,6 +1064,9 @@ static void synclist_set(int selected_item, int items, int sel_size, struct prin
     pc_data->view_columns = printcell_set_columns(&lists, &pcs,
                                                   pc_data->header, Icon_Rockbox);
     printcell_enable(true);
+#ifdef VIEWER_TRACK_FIRST
+    pc_data->is_playback_log = false;
+#endif
 
     int max_cols = count_max_columns(items, pcs.text_delimeter,
                                      SCROBBLER_MIN_COLUMNS, pc_data);
@@ -972,9 +1089,34 @@ static void synclist_set(int selected_item, int items, int sel_size, struct prin
                                             .title_delimeter = '$',
                                             .text_delimeter = ':',
                                             .hidecol_flags = gConfig.hidecol_flags};
+#ifdef VIEWER_TRACK_FIRST
+            static char line[PRINTCELL_MAXLINELEN], cells[128];
+            list_get_name_cb(0, pc_data, line, sizeof(line));
+            if (format_log_line(line, cells, sizeof(cells)))
+            {
+                pc_data->is_playback_log = true;
+                pcs.text_delimeter = '\t';
+                lists.callback_get_item_name = log_get_name_cb;
+                rb->snprintf(cells, sizeof(cells),
+                             "$*%d$%s$*48$%s$*48$%s"
+#if CONFIG_RTC
+                             "$*72$%s"
+#endif
+                             , w, rb->str(LANG_TRACK), rb->str(LANG_ELAPSED),
+                             rb->str(LANG_ID3_LENGTH)
+#if CONFIG_RTC
+                             , rb->str(LANG_DATE)
+#endif
+                             );
+            }
+            else
+                rb->strlcpy(cells, headerbuf, sizeof(cells));
+#else
+            char *cells = headerbuf;
+#endif
             rb->gui_synclist_set_voice_callback(&lists, NULL);
             pc_data->view_columns = printcell_set_columns(&lists, &pcs,
-                                                  headerbuf, Icon_Rockbox);
+                                                  cells, Icon_Rockbox);
         }
         else
         {
@@ -997,6 +1139,12 @@ static void synclist_set(int selected_item, int items, int sel_size, struct prin
         curcol = printcell_increment_column(1, true);
     }
     pc_data->view_lastcol = curcol;
+#ifdef HAVE_TOUCH_GESTURES
+    /* the header would show the columns' names with their separators */
+    const char *name = rb->strrchr(pc_data->filename, '/');
+    rb->gui_synclist_set_title(&lists, name ? name + 1 : pc_data->filename,
+                               Icon_Rockbox);
+#endif
     list_voice_cb(0, pc_data);
 }
 
@@ -1024,6 +1172,11 @@ enum plugin_status plugin_start(const void* parameter)
     bool exit = false;
 
     static struct printcell_data_t printcell_data;
+
+#ifdef HAVE_TOUCH_FLING
+    /* taps on the rows, not the button grid */
+    rb->touchscreen_set_mode(rb->global_settings->touch_mode);
+#endif
 
     if (parameter)
     {
@@ -1092,8 +1245,15 @@ enum plugin_status plugin_start(const void* parameter)
 
     if (!exit && items > 0)
     {
+#ifdef HAVE_TOUCH_GESTURES
+        /* the theme's header, and with it the swipe for Home */
+        rb->viewportmanager_theme_enable(SCREEN_MAIN, true, NULL);
+#endif
         synclist_set(0, items, 1, &printcell_data);
         rb->gui_synclist_draw(&lists);
+#ifdef VIEWER_FOOTER
+        draw_footer();
+#endif
 
         while (!exit)
         {
@@ -1110,12 +1270,35 @@ enum plugin_status plugin_start(const void* parameter)
             else
                 redraw = true;
 
+#ifdef HAVE_TOUCH_FLING
+            /* the list says first what a touch means, and on which row */
+            if (action == ACTION_TOUCHSCREEN)
+            {
+                if (rb->gui_synclist_do_button(&lists, &action))
+                    continue;
+                selected_item = rb->gui_synclist_get_sel_pos(&lists);
+            }
+#endif
+#ifdef HAVE_TOUCH_GESTURES
+            if (action == ACTION_STD_MENU) /* Home */
+            {
+                ret = PLUGIN_GOTO_ROOT;
+                break;
+            }
+#endif
+#ifdef VIEWER_FOOTER
+            if (action == ACTION_REDRAW) /* a menu may have covered it */
+                draw_footer();
+#endif
             ret = menu_action_cb(&action, selected_item, &exit, &lists);
             if (rb->gui_synclist_do_button(&lists, &action))
                 continue;
             selected_item = rb->gui_synclist_get_sel_pos(&lists);
 
         }
+#ifdef HAVE_TOUCH_GESTURES
+        rb->viewportmanager_theme_undo(SCREEN_MAIN, false);
+#endif
     }
     config_save();
     cleanup(&printcell_data);

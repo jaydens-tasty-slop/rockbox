@@ -39,7 +39,13 @@
 #include "usb_screen.h"
 #include "skin_engine/skin_engine.h"
 #include "playlist.h"
+#ifdef HAVE_MUSIC_AFTER_PLUGIN
+#include "plugin.h"
+#endif
 #include "misc.h"
+#ifdef HAVE_SPOKEN_WORDS
+#include "talk.h"
+#endif
 #include "icons.h"
 #ifdef HAVE_BLUETOOTH
 #include "bluetooth_policy.h"
@@ -233,6 +239,21 @@ static void usb_screens_draw(struct usb_screen_vps_t *usb_screen_vps_ar)
 #endif
 }
 
+#if defined(YP3_SL6801) || defined(TS17_LARK) || defined(TS28_LARK) || \
+    defined(YP4_SL6806) || defined(M7_SL6806) || defined(D30_SL6806)
+/* A full redraw of the statusbar skin, as on an LCD wake, paints all of
+ * its viewports again, and a theme's can lie under the UI viewport: the
+ * logo went and the screen showed only the theme. Draw it again after
+ * one, as lists do. */
+static void usb_screens_redraw_cb(unsigned short id, void *data,
+                                  void *userdata)
+{
+    (void)id;
+    (void)data;
+    usb_screens_draw((struct usb_screen_vps_t *)userdata);
+}
+#endif
+
 void gui_usb_screen_run(bool early_usb, intptr_t seqnum)
 {
 #ifdef SIMULATOR /* the sim allows toggling USB fast enough to overflow viewportmanagers stack */
@@ -284,9 +305,23 @@ void gui_usb_screen_run(bool early_usb, intptr_t seqnum)
         /* The font system leaves the .fnt fd's open, so we need for force close them all */
         font_disable_all();
     }
+#ifdef HAVE_SPOKEN_WORDS
+    talk_card_away();
+#endif
     usb_acknowledge(SYS_USB_CONNECTED_ACK, seqnum);
     usb_screens_draw(usb_screen_vps_ar);
+#if defined(YP3_SL6801) || defined(TS17_LARK) || defined(TS28_LARK) || \
+    defined(YP4_SL6806) || defined(M7_SL6806) || defined(D30_SL6806)
+    add_event_ex(GUI_EVENT_NEED_UI_UPDATE, false, usb_screens_redraw_cb,
+                 usb_screen_vps_ar);
+#endif
     handle_usb_events(title);
+#if defined(YP3_SL6801) || defined(TS17_LARK) || defined(TS28_LARK) || \
+    defined(YP4_SL6806) || defined(M7_SL6806) || defined(D30_SL6806)
+    /* before the settings reload below redraws the skins */
+    remove_event_ex(GUI_EVENT_NEED_UI_UPDATE, usb_screens_redraw_cb,
+                    usb_screen_vps_ar);
+#endif
 
 #if defined(USB_ENABLE_HID)
     if (global_settings.usb_hid)
@@ -307,7 +342,11 @@ void gui_usb_screen_run(bool early_usb, intptr_t seqnum)
         font_enable_all();
         /* Not pretty, reload all settings so fonts are loaded again correctly */
         settings_apply(true);
-#ifdef YP3_SL6801
+#ifdef HAVE_SPOKEN_WORDS
+        /* that read the voice file again; say so if it can't be used */
+        talk_announce_voice_invalid();
+#endif
+#ifdef SL6801_FAMILY
         /* and the theme's skins: a first install boots once before the card
          * is written over USB, so they fell back to the built-in ones. Not
          * in a plugin: skins are parsed in the memory it uses */
@@ -316,6 +355,9 @@ void gui_usb_screen_run(bool early_usb, intptr_t seqnum)
 #endif
         /* Reload playlist */
         playlist_resume();
+#ifdef HAVE_MUSIC_AFTER_PLUGIN
+        plugin_forget_music();
+#endif
     }
 
     FOR_NB_SCREENS(i)

@@ -20,9 +20,9 @@ static const char *const help[] = {
     "Run through the Trials of Astarok as far as you can: jump on "
     "enemies, collect coins and runes, and reach the doors.", "",
     "Left/Right: run.", "",
-    "Select: jump (hold for a higher jump). Menus: confirm.", "",
-    "Select+Down: open a chest, read a sign.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP("Select", "A") ": jump (hold for a higher jump). Menus: confirm.", "",
+    PK_HELP("Select+Down", "B") ": open a chest, read a sign.", "",
+    PK_HELP_MENU,
     NULL
 };
 

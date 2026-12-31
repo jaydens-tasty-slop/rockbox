@@ -14,8 +14,8 @@ static const char *const help[] = {
     "Wander a dungeon: walk through doors, meet monsters, pick up "
     "items.", "",
     "Directions: walk; Up: use a door.", "",
-    "Select: start / act (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start / act (A).", "A: start / act."), "",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -1,6 +1,12 @@
+#include "config.h"
 #include "arabjoin.h"
 
+#ifdef HAVE_INVISIBLE_CHARS
+/* the zero-width joiner stays itself, for bidi_l2v() to take out */
+const arab_t zwj = {0x200d,0x200d,0x200d,0x200d};
+#else
 const arab_t zwj = {0x20,0x20,0x20,0x20}; //zero-width joiner
+#endif
 
 const arab_t lamaleph[] = {
     {0xfefb,0xfefc,0,0},

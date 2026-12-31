@@ -469,7 +469,7 @@ void SetupEncounter()
   }
   else if ( LatestPlanetEncountered->Alignment == 0 )
   {
-    Comm_A_1 = (char *) Neutral_Response[ random(0, 5) ];
+    Comm_A_1 = (char *) Neutral_Response[ random(0, 4) ];
   }
   else if ( LatestPlanetEncountered->Alignment > 0 )
   {

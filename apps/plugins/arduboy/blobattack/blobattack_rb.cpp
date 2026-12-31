@@ -16,9 +16,10 @@ static const char *const help[] = {
     "A falling-blob puzzle: line up blobs of the same colour to clear "
     "them before the stack reaches the top.", "",
     "Left/Right: move. Down: drop faster. Up: pause.", "",
-    "Select: rotate right (B); confirms in menus.", "",
-    "Select + Down: rotate left (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: rotate right (B); confirms in menus.",
+            "B: rotate right; confirms in menus."), "",
+    AB_HELP("Select + Down: rotate left (A).", "A: rotate left."), "",
+    AB_HELP_MENU,
     NULL
 };
 

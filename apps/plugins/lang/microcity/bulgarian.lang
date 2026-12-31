@@ -1,0 +1,873 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Bulgarian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: MICROCITY_BULLDOZER
+  desc: a tool: clears a tile. At most 11 letters, in a grid of buttons, as the ten after it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Bulldozer"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Булдозер"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_ROAD
+  desc: a tool: builds a road. At most 11 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Road"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Път"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_POWER_LINE
+  desc: a tool: an electric line. At most 11 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Power line"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ел. линия"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_HOMES
+  desc: a tool: a block where people live. At most 11 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Homes"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Жилища"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_SHOPS
+  desc: a tool: a block of shops. At most 11 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Shops"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Магазини"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_INDUSTRY
+  desc: a tool: a block of factories. At most 11 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Industry"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Индустрия"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_POWERPLANT
+  desc: a tool: makes electricity. At most 11 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Powerplant"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Централа"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_PARK
+  desc: a tool. At most 11 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Park"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Парк"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_POLICE
+  desc: a tool: a police station; and its cost in the budget. At most 11 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Police"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Полиция"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_FIRE_DEPT
+  desc: a tool: a fire station. At most 11 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Fire dept"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Пожарна"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_STADIUM
+  desc: a tool, the last of the grid. At most 11 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Stadium"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Стадион"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_CLEAR
+  desc: button: uses the bulldozer. At most 6 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Clear"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Чисти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_BUILD
+  desc: button: builds with the tool. At most 6 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Build"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Строй"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_MOVE
+  desc: button that stays on: a drag moves the map and lays no line. At most 6 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Move"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Мести"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_LINE_COST_ONE
+  desc: over the map while a road is dragged: {1} how many tiles get one, {2} the price. One line, at most 30 letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "{1} tile, {2}"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "{1} плочка, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_LINE_COST_OTHER
+  desc: the same for any other number
+  user: core
+  <source>
+    *: none
+    touchscreen: "{1} tiles, {2}"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "{1} плочки, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_LINE_BLOCKED
+  desc: message over the map: {1} of the {2} tiles of a road couldn't be built. One line, at most 30 letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "{1} of {2} tiles blocked"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "{1} от {2} плочки са заети"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_ALREADY_THERE
+  desc: message: there is a road or line already. One line, at most 30 letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Already there"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Вече го има"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_CANT_BUILD
+  desc: message. One line, at most 30 letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Can't build here"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Тук не може да се строи"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_NO_MONEY
+  desc: message. One line, at most 30 letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Not enough money"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Няма достатъчно пари"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_CITY_FULL
+  desc: message: no more buildings are possible. One line, at most 30 letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "The city has no room for more"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Градът няма място за още"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_NOTHING_TO_CLEAR
+  desc: message: the bulldozer finds nothing. One line, at most 30 letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Nothing to clear here"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Тук няма какво да се чисти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_DRAG_MOVES
+  desc: message: what a drag does from now on. One line, at most 30 letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Drag to move the map"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Плъзгайте, за да местите"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_DRAG_LAYS
+  desc: message: what a drag does from now on: a road or a power line. One line, at most 30 letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Drag to lay a line"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Плъзгайте, за да прокарате"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_FIRE_REPORTED
+  desc: message: a building burns. One line, at most 30 letters.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Fire reported!"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Съобщение за пожар!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_MONTH_YEAR
+  desc: at the top, the city's date: {1} short month, {2} year; "Jan 1900"
+  user: core
+  <source>
+    *: none
+    touchscreen: "{1} {2}"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_RESUME
+  desc: menu entry: play on
+  user: core
+  <source>
+    *: none
+    touchscreen: "Resume"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Продължи"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_SAVE_CITY
+  desc: menu entry: keep a copy of the city
+  user: core
+  <source>
+    *: none
+    touchscreen: "Save city"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Запази града"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_NEW_CITY
+  desc: menu entry and the title of its screen
+  user: core
+  <source>
+    *: none
+    touchscreen: "New city"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Нов град"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_LOAD_CITY
+  desc: menu entry: go on with the copy that was saved
+  user: core
+  <source>
+    *: none
+    touchscreen: "Load city"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Зареди град"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_HELP
+  desc: help. '|' starts a paragraph. At most 1400 bytes. Build, Move, Save city and Load city as on the buttons and in the menu; the bottom left is the bottom right where one reads from the right
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap the map to choose a place, then tap the frame or Build. The frame is red where you can't build. Drag a building's frame to move it. Drag anywhere else to move the map.|With roads and power lines a drag lays a line; back to its start lays none. Move lets you move the map instead.|Tap the tool at the bottom left for all tools and prices, and the money for the budget and taxes.|Build a powerplant and join it to homes, shops and industry with power lines or by building side by side. Put roads beside them, and keep homes and jobs in balance.|Your city is kept when you leave. Save city keeps another copy, for Load city."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Докоснете картата, за да изберете място, после рамката или „Строй“. Рамката е червена, където не може да се строи. Плъзнете рамката на сграда, за да я местите. Плъзнете другаде, за да местите картата.|При пътища и ел. линии плъзгането прокарва линия; обратно в началото ѝ не прокарва нищо. „Мести“ позволява да местите картата.|Инструментът долу вляво дава всички инструменти и цени, а парите дават бюджета и данъците.|Постройте централа и я свържете с жилища, магазини и индустрия с ел. линии или като строите едно до друго. Сложете пътища до тях и пазете баланс между жилища и работа.|Градът се пази, като излезете. „Запази града“ прави още едно копие за „Зареди град“."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_TOOLS
+  desc: title of the screen with all tools
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tools"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Инструменти"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_TAX_RATE
+  desc: in the budget, over the percent and between two buttons. At most 14 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tax rate"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Данъчна ставка"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_BUDGET_YEAR
+  desc: title of the budget's screen: %d is the year
+  user: core
+  <source>
+    *: none
+    touchscreen: "Budget for %d"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Бюджет за %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_BUDGET
+  desc: title of the budget's screen in the first year
+  user: core
+  <source>
+    *: none
+    touchscreen: "Budget"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Бюджет"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_TAXES
+  desc: a row of the budget: money that came in
+  user: core
+  <source>
+    *: none
+    touchscreen: "Taxes"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Данъци"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_FIRE
+  desc: a row of the budget: what the fire stations cost
+  user: core
+  <source>
+    *: none
+    touchscreen: "Fire"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Пожарна"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_ROADS
+  desc: a row of the budget: what the roads cost
+  user: core
+  <source>
+    *: none
+    touchscreen: "Roads"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Пътища"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_NET
+  desc: the last row of the budget: what is left of the money or missing
+  user: core
+  <source>
+    *: none
+    touchscreen: "Net"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Нето"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_EVERY_YEAR
+  desc: a setting with a switch in the budget: open it each year. One line, at most 24 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Show every year"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Показвай всяка година"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_RIVER
+  desc: a map for a new city
+  user: core
+  <source>
+    *: none
+    touchscreen: "River"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Река"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_ISLAND
+  desc: a map for a new city
+  user: core
+  <source>
+    *: none
+    touchscreen: "Island"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Остров"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_LAKE
+  desc: a map for a new city
+  user: core
+  <source>
+    *: none
+    touchscreen: "Lake"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Езеро"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_ABOUT_TITLE
+  desc: title of the screen with the credits
+  user: core
+  <source>
+    *: none
+    touchscreen: "About MicroCity"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "За MicroCity"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_ABOUT_AUTHOR
+  desc: credits
+  user: core
+  <source>
+    *: none
+    touchscreen: "Game, simulation and art by James Howard."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Игра, симулация и графика от James Howard."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_ABOUT_COLOURS
+  desc: credits: MicroCity-Pokitto is another program of the same author
+  user: core
+  <source>
+    *: none
+    touchscreen: "Colour art from his MicroCity-Pokitto."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Цветна графика от неговия MicroCity-Pokitto."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_ABOUT_LICENCE
+  desc: credits
+  user: core
+  <source>
+    *: none
+    touchscreen: "Free software under the GNU GPL, version 3."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Свободен софтуер под GNU GPL, версия 3."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_DISCARD
+  desc: question before a new or saved city takes the place of this one
+  user: core
+  <source>
+    *: none
+    touchscreen: "Discard current city?"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Отказ от сегашния град?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_CANT_OPEN_SAVE
+  desc: message: the file to save in can't be written
+  user: core
+  <source>
+    *: none
+    touchscreen: "Cannot open save"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Записът не се отваря"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_SAVE_FAILED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "City save failed"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Градът не се записа"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_NO_CITY
+  desc: message: there is nothing to save
+  user: core
+  <source>
+    *: none
+    touchscreen: "No city yet"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Още няма град"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_SAVED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "City saved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Градът е запазен"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_NO_SAVED_CITY
+  desc: message: there is nothing to load
+  user: core
+  <source>
+    *: none
+    touchscreen: "No saved city"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Няма запазен град"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: MICROCITY_BAD_SAVE
+  desc: message: the file isn't a city
+  user: core
+  <source>
+    *: none
+    touchscreen: "Invalid city save"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Невалиден запис на град"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

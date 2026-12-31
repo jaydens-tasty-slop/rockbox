@@ -25,6 +25,12 @@
 #include "sdmmc.h"
 #include "gpio-lark.h"
 #include "devlog.h"
+#include "backlight.h"
+#include "button.h"
+#include "font.h"
+#include "lcd.h"
+#include "power.h"
+#include "usb.h"
 
 /* The board's pads (gpio-lark.h): PIN_SD_BUS0..4, PIN_SD_CLK, PIN_SD_POWER
  * (high: powered), PIN_SD_DETECT (low: a card) */
@@ -341,6 +347,79 @@ int sd_init(void)
     return 0;
 }
 
+/* A card is started once, at boot. One taken out of the player and put back,
+ * or another one, is idle: it answers no transfer until it is started again.
+ * It mustn't be: the filesystem's cached sectors, its place in the FAT and
+ * the open files are of the card as it was, and a write with them destroys
+ * what was put on it elsewhere. So after a failed transfer the card is asked
+ * at the address it got at boot (CMD13). One that kept its power answers, and
+ * the request fails as before. One that was out doesn't: then nothing is read
+ * or written any more, the player says that the card was removed, and a key
+ * restarts it. */
+static bool card_out;
+
+/* The bus has just had an error, so one lost answer proves nothing. A card
+ * still busy with a write answers too. */
+#define KEPT_STATE_TRIES 8
+static bool card_kept_state(void)
+{
+    for (int t = 0; t < KEPT_STATE_TRIES; t++) {
+        uint32_t status;
+        if (t)
+            sleep(1);
+        if (send_cmd(SD_SEND_STATUS, card_info.rca, RSP_R1, &status) == 0 &&
+            ((status >> 9) & 0xf) >= SD_STBY)
+            return true;
+    }
+    return false;
+}
+
+/* Everything Rockbox knows of the card is out of date and its own files are
+ * on it, so only a restart helps: at a key press, or on battery a power-off
+ * after NO_CARD_OFF_S. This keeps the driver's lock, so no thread gets at the
+ * card any more; those that don't need it run on, hence the drawing again
+ * and again. In English: the translation may be on the card that is gone. */
+#define NO_CARD_OFF_S 300
+static void card_was_out(void)
+{
+    static const char *const lines[] = { "Card was removed.", "Press a key." };
+    long off_tick = current_tick + NO_CARD_OFF_S * HZ;
+    bool released = false;
+
+    for (unsigned n = 0; ; n++) {
+        if (n % 5u == 0u) {
+            struct viewport *vp = lcd_set_viewport(NULL);
+            int font = lcd_getfont();
+            unsigned fg = lcd_get_foreground(), bg = lcd_get_background();
+            int w, h;
+            lcd_setfont(FONT_SYSFIXED);
+            lcd_set_foreground(LCD_BLACK);
+            lcd_set_background(LCD_WHITE);
+            lcd_clear_display();
+            for (int i = 0; i < (int)ARRAYLEN(lines); i++) {
+                lcd_getstringsize(lines[i], &w, &h);
+                lcd_putsxy((LCD_WIDTH - w) / 2, LCD_HEIGHT / 2 + (i - 1) * h,
+                           lines[i]);
+            }
+            lcd_update();
+            lcd_set_foreground(fg);
+            lcd_set_background(bg);
+            lcd_setfont(font);
+            lcd_set_viewport(vp);
+            backlight_on();
+        }
+        sleep(HZ / 10);
+        if (button_status() == BUTTON_NONE)
+            released = true;
+        else if (released)
+            system_reboot();
+        if (charger_inserted())
+            off_tick = current_tick + NO_CARD_OFF_S * HZ;
+        if (TIME_AFTER(current_tick, off_tick))
+            power_off();
+    }
+}
+
 static int transfer(sector_t start, int count, void *buf, bool write)
 {
     if (!card_ready)
@@ -350,7 +429,7 @@ static int transfer(sector_t start, int count, void *buf, bool write)
 
     mutex_lock(&sd_mutex);
     uint8_t *p = buf;
-    int rc = 0;
+    int rc = card_out ? -1 : 0;
     while (count && !rc) {
         bool aligned = !((uintptr_t)p & (CACHEALIGN_SIZE - 1));
         unsigned n = aligned ? MIN(count, MAX_BLOCKS) : 1;
@@ -372,6 +451,14 @@ static int transfer(sector_t start, int count, void *buf, bool write)
         count -= n;
         p += n * SD_BLOCK_SIZE;
     }
+    if (rc && !card_out && !card_kept_state()) {
+        dev_log("sd: the card was out");
+        card_out = true;
+    }
+    /* a PC that has the card gets an error; the message comes with Rockbox's
+     * first access after it */
+    if (card_out && !usb_exclusive_storage())
+        card_was_out();
     last_activity = current_tick;
     mutex_unlock(&sd_mutex);
     return rc ? -EIO : 0;

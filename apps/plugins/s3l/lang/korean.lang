@@ -1,0 +1,1001 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: DEMO_START
+  desc: menu entry: begin
+  user: core
+  <source>
+    *: none
+    touchscreen: "Start"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "시작"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_RESUME
+  desc: menu entry: go on
+  user: core
+  <source>
+    *: none
+    touchscreen: "Resume"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "계속하기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NO_MEMORY
+  desc: message, then the program ends
+  user: core
+  <source>
+    *: none
+    touchscreen: "Not enough memory"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "메모리 부족"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__city
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: city
+  <source>
+    *: none
+    touchscreen: "City"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "도시"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__level
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: level
+  <source>
+    *: none
+    touchscreen: "Level"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "레벨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__viewer
+  desc: the program's name, title of its menu: shows a house, a chest, a cat and a plant as solids to turn
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Model viewer"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "모델 뷰어"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__car
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: car
+  <source>
+    *: none
+    touchscreen: "Car"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "자동차"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__cubes
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: cubes
+  <source>
+    *: none
+    touchscreen: "Cubes"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "큐브"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__amiga
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: amiga
+  <source>
+    *: none
+    touchscreen: "Amiga Demo"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Amiga 데모"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__effects
+  desc: the program's name, title of its menu; as in names/*.plugins
+  user: effects
+  <source>
+    *: none
+    touchscreen: "Demo Effects"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "데모 효과"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_NAME__raytrace
+  desc: the program's name, title of its menu; as in Rockbox's list of plugins
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Raytracer"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "레이트레이서"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__city
+  desc: shown for a moment at the start: push the finger up on the screen. At most 30 letters, 63 bytes
+  user: city
+  <source>
+    *: none
+    touchscreen: "Push up to drive"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "위로 밀어 운전"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__level
+  desc: shown for a moment at the start: push the finger up on the screen. At most 30 letters, 63 bytes
+  user: level
+  <source>
+    *: none
+    touchscreen: "Push up to walk"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "위로 밀어 걷기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__viewer
+  desc: shown for a moment at the start: turns the solid. At most 30 letters, 63 bytes
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Drag to turn it"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "끌어서 돌리기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__car
+  desc: shown for a moment at the start: push the finger up on the screen. At most 30 letters, 63 bytes
+  user: car
+  <source>
+    *: none
+    touchscreen: "Push up to drive"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "위로 밀어 운전"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__cubes
+  desc: shown for a moment at the start: the pile of boxes flies apart. At most 30 letters, 63 bytes
+  user: cubes
+  <source>
+    *: none
+    touchscreen: "Tap to blow it up"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "눌러서 폭파"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__amiga
+  desc: shown for a moment at the start: the next scene. At most 30 letters, 63 bytes
+  user: amiga
+  <source>
+    *: none
+    touchscreen: "Tap for the next"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "눌러서 다음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__effects
+  desc: shown for a moment at the start: the next effect. At most 30 letters, 63 bytes
+  user: effects
+  <source>
+    *: none
+    touchscreen: "Tap for the next"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "눌러서 다음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HINT__raytrace
+  desc: shown for a moment at the start. At most 30 letters, 63 bytes
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Drag to look around"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "끌어서 둘러보기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__city
+  desc: help. '|' starts a paragraph
+  user: city
+  <source>
+    *: none
+    touchscreen: "Drive the car round the town.|Put a finger anywhere and push it up to drive, down to brake and go back, to the sides to steer.|Driving into the coloured tiles teleports the car.|Back opens the menu."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "차를 몰고 마을을 돌아다닙니다.|아무 곳에나 손가락을 대고 위로 밀면 운전, 아래는 브레이크와 후진, 옆은 조향입니다.|색 타일로 들어가면 차가 순간이동합니다.|뒤로를 누르면 메뉴가 열립니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__level
+  desc: help. '|' starts a paragraph
+  user: level
+  <source>
+    *: none
+    touchscreen: "Walk round a textured level.|Put a finger anywhere and push it up or down to walk, to the sides to turn.|Find the red teleport marker.|Back opens the menu."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "텍스처가 입혀진 레벨을 걷습니다.|아무 곳에나 손가락을 대고 위아래로 밀면 걷고, 옆으로 밀면 돕니다.|빨간 순간이동 표시를 찾으세요.|뒤로를 누르면 메뉴가 열립니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__viewer
+  desc: help. '|' starts a paragraph
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Drag to turn the model.|Tap for the next one.|Back opens the menu, with the size, shading, fog, light and wireframe."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "끌어서 모델을 돌립니다.|누르면 다음 모델입니다.|뒤로를 누르면 크기, 음영, 안개, 조명, 와이어프레임 메뉴가 열립니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__car
+  desc: help. '|' starts a paragraph
+  user: car
+  <source>
+    *: none
+    touchscreen: "Drive the physics car round the arena.|Put a finger anywhere and push it up to drive, down to go back, to the sides to steer.|Wheels only grip while touching the ground.|Back opens the menu."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "물리 자동차를 몰고 경기장을 돕니다.|아무 곳에나 손가락을 대고 위로 밀면 운전, 아래는 후진, 옆은 조향입니다.|바퀴는 땅에 닿아 있을 때만 힘을 받습니다.|뒤로를 누르면 메뉴가 열립니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__cubes
+  desc: help. '|' starts a paragraph
+  user: cubes
+  <source>
+    *: none
+    touchscreen: "A wrecking ball hits a pile of boxes.|Drag to go round it. Tap to blow the boxes apart, and tap again to pile them up.|Back opens the menu."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "철구가 상자 더미를 칩니다.|끌어서 둘러봅니다. 누르면 상자가 흩어지고, 다시 누르면 쌓입니다.|뒤로를 누르면 메뉴가 열립니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__amiga
+  desc: help. '|' starts a paragraph. silhouette.bin is a file, rocks/demos/amiga its folder
+  user: amiga
+  <source>
+    *: none
+    touchscreen: "Twelve scenes play in a loop, from 1990 to now.|Tap for the next scene, or swipe sideways for the next and the one before.|Back pauses and opens the menu.|The silhouette scene needs silhouette.bin in rocks/demos/amiga."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "1990년부터 지금까지의 열두 장면이 반복됩니다.|누르면 다음 장면, 옆으로 밀면 다음과 이전 장면입니다.|뒤로를 누르면 일시 정지하고 메뉴가 열립니다.|실루엣 장면에는 rocks/demos/amiga의 silhouette.bin이 필요합니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__effects
+  desc: help. '|' starts a paragraph
+  user: effects
+  <source>
+    *: none
+    touchscreen: "A sequence of classic demoscene effects.|Tap for the next effect, or swipe sideways for the next and the one before.|The time each plays is in the menu, which Back opens."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "고전 데모씬 효과를 차례로 보여 줍니다.|누르면 다음 효과, 옆으로 밀면 다음과 이전 효과입니다.|효과마다의 재생 시간은 뒤로를 눌러 여는 메뉴에 있습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: DEMO_HELP__raytrace
+  desc: help. '|' starts a paragraph
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "A small scene is traced in passes, from coarse to fine.|Drag to move the camera, or the light if you choose it in the menu.|Tap to render the picture, and again to stop. A full render takes a while.|Back opens the menu."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "작은 장면을 거친 것부터 세밀한 것까지 단계적으로 추적합니다.|끌어서 카메라를 옮기고, 메뉴에서 고르면 조명을 옮깁니다.|누르면 렌더링하고 다시 누르면 멈춥니다. 전체 렌더링은 시간이 걸립니다.|뒤로를 누르면 메뉴가 열립니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_SIZE
+  desc: menu entry and the title of its list: how large the solid is
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "크기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_SHADING
+  desc: menu entry and the title of its list: how the solid's sides are painted
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Shading"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "음영"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_LIGHT_ON
+  desc: menu entry: a lamp shines on the solid
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Light: on"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "조명: 켬"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_LIGHT_OFF
+  desc: menu entry
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Light: off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "조명: 끔"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_FOG_ON
+  desc: menu entry
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Fog: on"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "안개: 켬"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_FOG_OFF
+  desc: menu entry
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Fog: off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "안개: 끔"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_WIREFRAME_ON
+  desc: menu entry: only the solid's edges are drawn
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Wireframe: on"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "와이어프레임: 켬"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_WIREFRAME_OFF
+  desc: menu entry
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Wireframe: off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "와이어프레임: 끔"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_SMALL
+  desc: a size
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Small"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "작게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_MEDIUM
+  desc: a size
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Medium"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "중간"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_LARGE
+  desc: a size
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Large"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "크게"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_TEXTURED
+  desc: a shading: pictures on the sides
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Textured"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "텍스처"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_FLAT
+  desc: a shading: one colour
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Flat"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "단색"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: VIEWER_NORMALS
+  desc: a shading: colours show which way each side faces (normal vectors)
+  user: viewer
+  <source>
+    *: none
+    touchscreen: "Normals"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "법선"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMIGA_NAMES_ON
+  desc: menu entry: the name of each scene is shown
+  user: amiga
+  <source>
+    *: none
+    touchscreen: "Scene names: on"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "장면 이름: 켬"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMIGA_NAMES_OFF
+  desc: menu entry: the name of each scene isn't shown
+  user: amiga
+  <source>
+    *: none
+    touchscreen: "Scene names: off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "장면 이름: 끔"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: EFFECTS_TIME
+  desc: menu entry and the title of its list: how long an effect plays
+  user: effects
+  <source>
+    *: none
+    touchscreen: "Time for each"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "각 재생 시간"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: EFFECTS_UNTIL_TAP
+  desc: in that list: the next comes only with a tap
+  user: effects
+  <source>
+    *: none
+    touchscreen: "Until a tap"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "누를 때까지"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: EFFECTS_10_SECONDS
+  desc: in that list
+  user: effects
+  <source>
+    *: none
+    touchscreen: "10 seconds"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "10초"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: EFFECTS_20_SECONDS
+  desc: in that list
+  user: effects
+  <source>
+    *: none
+    touchscreen: "20 seconds"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "20초"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: EFFECTS_40_SECONDS
+  desc: in that list
+  user: effects
+  <source>
+    *: none
+    touchscreen: "40 seconds"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "40초"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_COMPUTING
+  desc: on the black screen while the light is worked out. At most 28 letters
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Computing the light..."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "조명 계산 중..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_DRAG_LIGHT
+  desc: over the picture: what the finger does. At most 32 letters
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Drag the light, tap to render"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "끌면 조명, 누르면 렌더"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_DRAG_CAMERA
+  desc: over the picture: what the finger does. At most 32 letters
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Drag to look, tap to render"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "끌면 보기, 누르면 렌더"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_MOVES_LIGHT
+  desc: menu entry: a drag moves the light; choosing it changes to the camera
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Drag: the light"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "끌기: 조명"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_MOVES_CAMERA
+  desc: menu entry: a drag moves the camera; choosing it changes to the light
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Drag: the camera"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "끌기: 카메라"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_DISTANCE
+  desc: menu entry and the title of its list: how far the camera is
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Distance"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "거리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_DETAIL
+  desc: menu entry and the title of its list: how fine the picture gets
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Detail"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "세밀도"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_RESET
+  desc: menu entry: camera and light as at the start
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Reset the scene"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "장면 초기화"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_NEAR
+  desc: a distance
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Near"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "가까이"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_MIDDLE
+  desc: a distance
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Medium"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "중간"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_FAR
+  desc: a distance
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Far"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "멀리"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_FULL
+  desc: a detail: every pixel
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Full"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "전체"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_MEDIUM
+  desc: a detail: every second pixel
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Medium"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "중간"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: RAYTRACE_DRAFT
+  desc: a detail: every fourth pixel
+  user: raytrace
+  <source>
+    *: none
+    touchscreen: "Draft"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "초안"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

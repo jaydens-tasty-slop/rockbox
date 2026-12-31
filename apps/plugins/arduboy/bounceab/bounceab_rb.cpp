@@ -13,16 +13,16 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "A bouncing-ball platform game with unlockable levels.", "",
-    "Left/Right: move. Up: jump. Select: A. Sel+Down: B.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Left/Right: move. Up: jump. Select: A. Sel+Down: B.", "Left/Right: move. Up: jump."), "",
+    AB_HELP_MENU,
     NULL
 };
 
 static const char *const credits[] = {
     "The Bounce",
     "",
-    "Joshimuz (repository owner; the licence text leaves the copyright "
-    "holder blank).",
+    "Joshimuz, 2016 (named in the source files; the licence text leaves "
+    "the holder blank).",
     "",
     "https://github.com/ArduboyCollection/TheBounceArduboy @ 2fcc65f",
     "",

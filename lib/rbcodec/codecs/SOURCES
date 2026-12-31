@@ -1,6 +1,6 @@
 /* decoders */
 
-#ifdef HAVE_XIP_CODECS
+#if defined(HAVE_XIP_CODECS) && !defined(XIP_CODECS_ALSO_ON_CARD)
 /* Codecs whose image + bss fit the shared 124 KiB module arena; the others
  * need their static buffers trimmed first. aac, mpa, wma,
  * vorbis and opus run from flash (xip-codecs.make). */
@@ -85,7 +85,7 @@ kss.c
 #endif
 aac_bsf.c
 dsd.c
-#endif /* HAVE_XIP_CODECS */
+#endif /* HAVE_XIP_CODECS && !XIP_CODECS_ALSO_ON_CARD */
 
 /* warble is decoder-only */
 #if defined(HAVE_RECORDING) && !defined(WARBLE)

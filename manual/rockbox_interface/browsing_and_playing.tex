@@ -211,6 +211,29 @@ The virtual keyboard can be easily changed by making a text file
 with the required layout. More information on how to achieve this can be found
 on the Rockbox website at \wikilink{LoadableKeyboardLayouts}.
 
+\opt{modern_keyboard}{
+  \setting{System $\rightarrow$ Keyboard Layout} chooses between two keyboards:
+  \setting{Classic Grid}, described below, and rows of keys as on a computer
+  or a phone, in the layout named (\setting{QWERTY}, \setting{QWERTZ},
+  \setting{AZERTY}, \setting{Russian}, \setting{Ukrainian}, \setting{Greek},
+  \setting{Hebrew}, \setting{Arabic}, \setting{Korean}, or \setting{From File}
+  for the layout file last opened). A layout whose letters the current font
+  lacks is not offered, and with spoken menus the classic grid is used.
+
+  The last row of the keys holds the symbols (\textbf{?12}; the key above it
+  then turns their pages), the other layout, the space bar and the tick that
+  accepts the text.
+  \opt{touchscreen}{
+    A key is typed when the finger leaves it. Hold a letter for its accented
+    forms and slide to one of them; tap Shift twice for capitals only; hold
+    Delete to erase more; slide along the space bar to move the cursor, or
+    tap the text to place it. Hold the layout key for the list of layouts. The
+    cross cancels.}
+  \nopt{touchscreen}{
+    The buttons below move over these keys as over the grid, and flipping the
+    page steps through capitals and the symbols.}
+}
+
 \opt{kbd_point_mode}{
   On this player the keyboard is laid out for direct touch where the keys are sized
   for a fingertip and are tapped individually, rather than being selected

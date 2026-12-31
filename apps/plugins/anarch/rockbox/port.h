@@ -7,8 +7,14 @@
 #ifndef ANARCH_SCALE
 #define ANARCH_SCALE MAX(1, (MAX(LCD_WIDTH, LCD_HEIGHT) + 191) / 192)
 #endif
+/* The rows the game has: with a pad on the screen, those above it */
+#ifdef HAVE_ONSCREEN_PAD
+#define ANARCH_ROWS ONSCREEN_PAD_CANVAS_H
+#else
+#define ANARCH_ROWS LCD_HEIGHT
+#endif
 #define ANARCH_W ((LCD_WIDTH / ANARCH_SCALE) & ~1)
-#define ANARCH_H (LCD_HEIGHT / ANARCH_SCALE)
+#define ANARCH_H (ANARCH_ROWS / ANARCH_SCALE)
 #if ANARCH_W < 64 || ANARCH_H < 64
 #error "Anarch needs at least 64 x 64 logical pixels; reduce ANARCH_SCALE"
 #endif

@@ -86,6 +86,10 @@ static struct filestr_desc * get_filestr(int fildes)
         file_internal_unlock_##type();         \
     })
 
+#ifdef HAVE_DEVLOG
+static int most_open; /* the lowest free one is taken: the highest ever + 1 */
+#endif
+
 /* find a free file descriptor */
 static int alloc_filestr(struct filestr_desc **filep)
 {
@@ -95,11 +99,18 @@ static int alloc_filestr(struct filestr_desc **filep)
         if (!file->stream.flags)
         {
             *filep = file;
+#ifdef HAVE_DEVLOG
+            if (fildes >= most_open)
+                most_open = fildes + 1;
+#endif
             return fildes;
         }
     }
 
     DEBUGF("Too many files open\n");
+#ifdef HAVE_DEVLOG
+    dev_log("too many files open");
+#endif
     return -1;
 }
 
@@ -122,7 +133,8 @@ int dev_files_open(bool log)
                                                 : 0ul, (unsigned long)flags);
     }
     if (log)
-        dev_log("files open %d of %d:%s", n, MAX_OPEN_FILES, line);
+        dev_log("files open %d of %d: most %d;%s", n, MAX_OPEN_FILES, most_open,
+                line);
     return n;
 }
 #endif

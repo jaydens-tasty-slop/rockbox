@@ -6,9 +6,9 @@ static const char *const help[] = {
     "A side-scrolling castle adventure: fight through the castle with "
     "sword and knives, collect coins and beat the bosses.", "",
     "Left/Right: walk. Down: duck. Up: throw a knife.", "",
-    "Select: jump (and confirm in menus).", "",
-    "Select + Down: sword attack.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: jump (and confirm in menus).", "A: jump (and confirm in menus)."), "",
+    AB_HELP("Select + Down: sword attack.", "B: sword attack."), "",
+    AB_HELP_MENU,
     NULL
 };
 

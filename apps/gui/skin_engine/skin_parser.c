@@ -1498,8 +1498,10 @@ static int parse_albumart_load(struct skin_element* element,
                                struct wps_token *token,
                                struct wps_data *wps_data)
 {
+#ifndef HAVE_ALBUMART_CACHE
     struct dim dimensions;
     int albumart_slot;
+#endif
     bool swap_for_rtl = lang_is_rtl() && follow_lang_direction;
     struct skin_albumart *aa = skin_buffer_alloc(sizeof(*aa));
     (void)token; /* silence warning */
@@ -1529,6 +1531,7 @@ static int parse_albumart_load(struct skin_element* element,
     aa->state = WPS_ALBUMART_LOAD;
     wps_data->albumart = PTRTOSKINOFFSET(skin_buffer, aa);
 
+#ifndef HAVE_ALBUMART_CACHE
     dimensions.width = aa->width;
     dimensions.height = aa->height;
 
@@ -1536,6 +1539,7 @@ static int parse_albumart_load(struct skin_element* element,
 
     if (0 <= albumart_slot)
         wps_data->playback_aa_slot = albumart_slot;
+#endif
 
     if (element->params_count > 4 && !isdefault(get_param(element, 4)))
     {
@@ -2067,11 +2071,13 @@ static void skin_data_reset(struct wps_data *wps_data)
 #endif
 #ifdef HAVE_ALBUMART
     wps_data->albumart = INVALID_OFFSET;
+#ifndef HAVE_ALBUMART_CACHE
     if (wps_data->playback_aa_slot >= 0)
     {
         playback_release_aa_slot(wps_data->playback_aa_slot);
         wps_data->playback_aa_slot = -1;
     }
+#endif
 #endif
 
     wps_data->peak_meter_enabled = false;
@@ -2086,6 +2092,12 @@ static int buflib_move_callback(int handle, void* current, void* new)
     (void)handle;
     (void)current;
     (void)new;
+#ifdef HAVE_FONT_TEXT_LOCK
+    /* scroll_stop() would wait for a thread that is drawing text, with the
+     * heap half moved, and that thread may allocate */
+    if (font_text_locked_elsewhere())
+        return BUFLIB_CB_CANNOT_MOVE;
+#endif
     /* Any active skins may be scrolling - which means using viewports which
      * will be moved after this callback returns. This is a hammer to make that
      * safe. TODO: use a screwdriver instead.
@@ -2100,6 +2112,9 @@ static int buflib_move_callback(int handle, void* current, void* new)
 }
 #endif
 
+#ifdef HAVE_SKIN_NAMES_IN_PLACE
+static FORCE_INLINE int load_skin_bmp(struct wps_data *, struct gui_img *, char *);
+#endif
 static int load_skin_bmp(struct wps_data *wps_data, struct gui_img *img, char* bmpdir)
 {
 
@@ -2179,9 +2194,14 @@ static bool load_skin_bitmaps(struct wps_data *wps_data, char *bmpdir)
             }
             else
             {
+#ifdef HAVE_SKIN_NAMES_IN_PLACE
+                const char *path = img->bm.data;
+                int handle;
+#else
                 char path[MAX_PATH];
                 int handle;
                 strmemccpy(path, img->bm.data, sizeof(path));
+#endif
                 handle = load_skin_bmp(wps_data, img, bmpdir);
                 img->buflib_handle = handle;
                 img->loaded = img->buflib_handle > 0;
@@ -2852,7 +2872,7 @@ bool skin_data_load(enum skinnable_screens skin, enum screen_type screen,
         skin_data_reset(wps_data);
         return false;
     }
-#if defined(HAVE_ALBUMART) && !defined(__PCTOOL__)
+#if defined(HAVE_BUFFERED_ALBUMART) && !defined(__PCTOOL__)
     /* last_albumart_{width,height} is either both 0 or valid AA dimensions */
     struct skin_albumart *aa = SKINOFFSETTOPTR(skin_buffer, wps_data->albumart);
     if (aa && (aa->state != WPS_ALBUMART_NONE ||
@@ -2863,7 +2883,14 @@ bool skin_data_load(enum skinnable_screens skin, enum screen_type screen,
     }
 #endif
 #ifndef __PCTOOL__
+#ifdef HAVE_FONT_TEXT_LOCK
+    /* drawing text can allocate or wait for the disk: the scrolling lines'
+     * viewports are in here */
+    static struct buflib_callbacks tree_ops = {buflib_move_callback, NULL, NULL};
+    wps_data->buflib_handle = core_alloc_ex(skin_buffer_usage(), &tree_ops);
+#else
     wps_data->buflib_handle = core_alloc(skin_buffer_usage());
+#endif
     if (wps_data->buflib_handle > 0)
     {
         wps_data->wps_loaded = true;
@@ -2872,7 +2899,7 @@ bool skin_data_load(enum skinnable_screens skin, enum screen_type screen,
         stats->buflib_handles++;
         stats->tree_size = skin_buffer_usage();
     }
-#ifdef YP3_SL6801
+#ifdef SL6801_FAMILY
     else
     {
         /* No heap for the tree: its fonts and images are only recorded in

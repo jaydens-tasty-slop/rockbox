@@ -5,8 +5,8 @@
 #include "plugin.h"
 #include "s3l_main.h"
 
-#define S3L_RESOLUTION_X 128
-#define S3L_RESOLUTION_Y 128
+#define S3L_RESOLUTION_X S3LRB_W
+#define S3L_RESOLUTION_Y S3LRB_H
 #define S3L_PIXEL_FUNCTION tpe_pixel
 #define S3L_Z_BUFFER 2
 #ifndef S3L_PERSPECTIVE_CORRECTION
@@ -323,6 +323,7 @@ static int tpe_frameStart(int dt_ms)
   return steps;
 }
 
+#ifndef S3LRB_TOUCH
 /* Arrows turn the camera; with SELECT they move it. */
 static inline void tpe_cameraFreeMovement(unsigned keys, int dt_ms)
 {
@@ -352,3 +353,4 @@ static inline void tpe_cameraFreeMovement(unsigned keys, int dt_ms)
       t->rotation.y -= rot;
   }
 }
+#endif

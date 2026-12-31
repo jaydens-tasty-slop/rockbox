@@ -1,0 +1,23 @@
+playerinfo.c
+pieces.c
+charts.c
+format.c
+saved.c
+battery.c
+hardware.c
+listening.c
+report.c
+settings_report.c
+usage.c
+junk_list.c
+junk_find.c
+junk_delete.c
+scr_battery.c
+scr_storage.c
+scr_folders.c
+scr_tidy.c
+scr_listening.c
+scr_hardware.c
+#ifdef SIMULATOR
+sim_values.c
+#endif

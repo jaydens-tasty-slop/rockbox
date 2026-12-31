@@ -761,6 +761,9 @@ static int commit_menu(void)
 
     rb->gui_synclist_init(&lists,list_get_name_cb,0, false, 1, NULL);
     rb->gui_synclist_set_nb_items(&lists, 9);
+#ifdef HAVE_TOUCH_GESTURES
+    rb->gui_synclist_set_title(&lists, rb->str(LANG_TAGCACHE), NOICON);
+#endif
     rb->gui_synclist_select_item(&lists, 0);
 
     while (!exit)
@@ -773,6 +776,10 @@ static int commit_menu(void)
 
         if (button ==  ACTION_STD_CANCEL)
                 return 0;
+#ifdef HAVE_TOUCH_GESTURES
+        else if (button == ACTION_STD_MENU) /* Home */
+                return PLUGIN_GOTO_ROOT;
+#endif
         else if (button ==  ACTION_STD_OK)
         {
             switch(selection)
@@ -871,12 +878,31 @@ enum plugin_status plugin_start(const void* parameter)
 
     logf("started");
 
+#ifdef HAVE_TOUCH_FLING
+    /* the menu by taps; the log below reads the screen as before */
+    enum touchscreen_mode old_mode = rb->touchscreen_get_mode();
+    rb->touchscreen_set_mode(rb->global_settings->touch_mode);
+#endif
+#ifdef HAVE_TOUCH_GESTURES
+    /* the theme's header, and with it the swipe for Home */
+    rb->viewportmanager_theme_enable(SCREEN_MAIN, true, NULL);
+#endif
     int result = commit_menu();
+#ifdef HAVE_TOUCH_GESTURES
+    rb->viewportmanager_theme_undo(SCREEN_MAIN, false);
+#endif
+#ifdef HAVE_TOUCH_FLING
+    rb->touchscreen_set_mode(old_mode);
+#endif
 
     if (!gStatus.do_commit)
     {
         /* Turn on backlight timeout (revert to settings) */
         backlight_use_settings();
+#ifdef HAVE_TOUCH_GESTURES
+        if (result == PLUGIN_GOTO_ROOT)
+            return PLUGIN_GOTO_ROOT;
+#endif
         return PLUGIN_OK;
     }
 

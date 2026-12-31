@@ -18,6 +18,7 @@
  *
  ****************************************************************************/
 #include "rt.h"
+#include "lib/ui/ui_files.h"
 
 /* ---- buffered file access ---- */
 
@@ -25,6 +26,7 @@ struct io {
     int fd;
     int pos, len;
     bool err;
+    bool fails;                 /* the card, not what is in the file */
     uint8_t buf[512];
 };
 
@@ -36,6 +38,7 @@ static int io_u8(void)
         io.len = rb->read(io.fd, io.buf, sizeof(io.buf));
         io.pos = 0;
         if (io.len <= 0) {
+            io.fails |= io.len < 0;
             io.len = 0;
             io.err = true;
             return 0;
@@ -79,8 +82,7 @@ static void io_put(const void *src, int n)
     const uint8_t *s = src;
     while (n--) {
         if (io.pos == (int)sizeof(io.buf)) {
-            if (rb->write(io.fd, io.buf, io.pos) != io.pos)
-                io.err = true;
+            ui_file_write(io.buf, io.pos);
             io.pos = 0;
         }
         io.buf[io.pos++] = *s++;
@@ -113,8 +115,7 @@ static void io_zero(int n)
 
 static void io_flush(void)
 {
-    if (io.pos && rb->write(io.fd, io.buf, io.pos) != io.pos)
-        io.err = true;
+    ui_file_write(io.buf, io.pos);
     io.pos = 0;
 }
 
@@ -171,7 +172,7 @@ static bool load_samples(struct instr *in, int nsmp, char *err, size_t errlen)
         uint8_t vol = sm->vol, pan = sm->pan;
         int8_t fine = sm->fine, rel = sm->rel;
         if (!sample_set_data(sm, len, b16)) {
-            rb->strlcpy(err, "Out of memory (samples)", errlen);
+            rb->strlcpy(err, ui_tr(ROCKTRACK_SAMPLES_NO_MEMORY), errlen);
             return false;
         }
         sm->vol = vol;
@@ -216,19 +217,26 @@ static void read_env(struct env *e, const uint8_t *pts, int n, int sus,
     e->flags = e->n ? flags & 7 : 0;
 }
 
+bool xm_is_unread(void)
+{
+    return io.fails;
+}
+
 int xm_load(const char *path, char *err, size_t errlen)
 {
     uint8_t hdr[80];
+    ui_file_recover(path);
     io.fd = rb->open(path, O_RDONLY);
     io.pos = io.len = 0;
     io.err = false;
+    io.fails = io.fd < 0 && !ui_file_is_missing(path);
     if (io.fd < 0) {
-        rb->strlcpy(err, "Cannot open file", errlen);
+        rb->strlcpy(err, ui_tr(ROCKTRACK_CANT_OPEN_FILE), errlen);
         return -1;
     }
     io_bytes(hdr, 80);
     if (io.err || rb->memcmp(hdr, "Extended Module:", 16))
-        FAIL("Not an XM file");
+        FAIL(ui_tr(ROCKTRACK_NOT_XM));
     song_clear();
     name_copy(song.name, (char *)hdr + 17, 20);
     uint32_t hsize = hdr[60] | hdr[61] << 8 | hdr[62] << 16 |
@@ -242,12 +250,12 @@ int xm_load(const char *path, char *err, size_t errlen)
     song.speed = CLAMP(hdr[76] | hdr[77] << 8, 1, 31);
     song.bpm = CLAMP(hdr[78] | hdr[79] << 8, 32, 255);
     if (nch < 1 || nch > MAX_CH || npat > MAX_PAT || nins > MAX_INS)
-        FAIL("Unsupported XM layout");
+        FAIL(ui_tr(ROCKTRACK_XM_LAYOUT));
     io_bytes(song.ord, 256);
     if (song.restart >= song.nord)
         song.restart = 0;
     if (!song_set_channels(nch))
-        FAIL("Out of memory");
+        FAIL(ui_tr(ROCKTRACK_LOAD_NO_MEMORY));
 
     long next = 60 + hsize;
     for (int p = 0; p < npat; p++) {
@@ -263,7 +271,7 @@ int xm_load(const char *path, char *err, size_t errlen)
             continue;
         io_seek(next - psize);
         if (!pattern_alloc(p))
-            FAIL("Out of memory (patterns)");
+            FAIL(ui_tr(ROCKTRACK_PATTERNS_NO_MEMORY));
         struct cell *c = song.pat[p].c;
         int left = psize;
         for (int i = 0; i < rows * nch && left > 0; i++) {
@@ -303,11 +311,11 @@ int xm_load(const char *path, char *err, size_t errlen)
         io_u8();
         int nsmp = io_u16();
         if (io.err)
-            FAIL("Truncated XM");
+            FAIL(ui_tr(ROCKTRACK_XM_TRUNCATED));
         if (nsmp > MAX_SMP)
-            FAIL("Too many samples in an instrument");
+            FAIL(ui_tr(ROCKTRACK_XM_SAMPLES));
         if (!instr_set_samples(i, nsmp))
-            FAIL("Out of memory (instruments)");
+            FAIL(ui_tr(ROCKTRACK_INSTRUMENTS_NO_MEMORY));
         struct instr *in = song.ins[i];
         name_copy(in->name, (char *)raw, 22);
         if (!nsmp) {
@@ -373,13 +381,9 @@ static void write_env(const struct env *e)
 
 int xm_save(const char *path)
 {
-    char tmp[MAX_PATH];
-    rb->snprintf(tmp, sizeof(tmp), "%s.tmp", path);
-    io.fd = rb->open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-    if (io.fd < 0)
+    if (!ui_file_recover(path) || !ui_file_begin(path))
         return -1;
     io.pos = 0;
-    io.err = false;
 
     int npat = song_used_patterns();
     int nins = 0;
@@ -484,15 +488,7 @@ int xm_save(const char *path)
         }
     }
     io_flush();
-    bool ok = !io.err;
-    if (rb->close(io.fd) < 0)
-        ok = false;
-    if (!ok) {
-        rb->remove(tmp);
-        return -1;
-    }
-    rb->remove(path);
-    return rb->rename(tmp, path) < 0 ? -1 : 0;
+    return ui_file_finish(true) == UI_FILE_SAVED ? 0 : -1;
 }
 
 /* ---- MOD import ---- */
@@ -527,12 +523,12 @@ int mod_load(const char *path, char *err, size_t errlen)
     io.pos = io.len = 0;
     io.err = false;
     if (io.fd < 0) {
-        rb->strlcpy(err, "Cannot open file", errlen);
+        rb->strlcpy(err, ui_tr(ROCKTRACK_CANT_OPEN_FILE), errlen);
         return -1;
     }
     io_bytes(hdr, sizeof(hdr));
     if (io.err)
-        FAIL("Not a MOD file");
+        FAIL(ui_tr(ROCKTRACK_NOT_MOD));
     const char *tag = (const char *)hdr + 1080;
     int nch = 0;
     if (!rb->memcmp(tag, "M.K.", 4) || !rb->memcmp(tag, "M!K!", 4) ||
@@ -545,7 +541,7 @@ int mod_load(const char *path, char *err, size_t errlen)
              tag[0] <= '3' && tag[1] >= '0' && tag[1] <= '9')
         nch = (tag[0] - '0') * 10 + tag[1] - '0';
     if (nch < 1 || nch > MAX_CH)
-        FAIL("Unsupported MOD type");
+        FAIL(ui_tr(ROCKTRACK_MOD_TYPE));
     song_clear();
     name_copy(song.name, (char *)hdr, 20);
     song.linear = false;
@@ -557,7 +553,7 @@ int mod_load(const char *path, char *err, size_t errlen)
         npat = MAX(npat, song.ord[i] + 1);
     }
     if (!song_set_channels(nch))
-        FAIL("Out of memory");
+        FAIL(ui_tr(ROCKTRACK_LOAD_NO_MEMORY));
     for (int c = 0; c < nch; c++)    /* Amiga LRRL, narrowed */
         song.chpan[c] = ((c & 3) == 0 || (c & 3) == 3) ? 0x50 : 0xb0;
     song.chan_pan = true;
@@ -565,7 +561,7 @@ int mod_load(const char *path, char *err, size_t errlen)
     for (int p = 0; p < npat; p++) {
         song.pat[p].rows = 64;
         if (!pattern_alloc(p))
-            FAIL("Out of memory (patterns)");
+            FAIL(ui_tr(ROCKTRACK_PATTERNS_NO_MEMORY));
         struct cell *c = song.pat[p].c;
         for (int i = 0; i < 64 * nch; i++) {
             uint8_t b[4];
@@ -589,12 +585,12 @@ int mod_load(const char *path, char *err, size_t errlen)
         if (!len && !h[0])
             continue;
         if (!instr_set_samples(s, 1))
-            FAIL("Out of memory (instruments)");
+            FAIL(ui_tr(ROCKTRACK_INSTRUMENTS_NO_MEMORY));
         struct instr *in = song.ins[s];
         name_copy(in->name, (char *)h, 22);
         struct sample *sm = &in->smp[0];
         if (!sample_set_data(sm, len, false))
-            FAIL("Out of memory (samples)");
+            FAIL(ui_tr(ROCKTRACK_SAMPLES_NO_MEMORY));
         io_bytes(sm->data, len);
         sm->vol = MIN(h[25], 64);
         sm->fine = (int8_t)((h[24] & 15) << 4);   /* signed nibble * 16 */

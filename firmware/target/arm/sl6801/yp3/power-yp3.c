@@ -18,10 +18,6 @@
 /* Thread-context lock wait: up to 50 sleeps of one tick each. */
 #define PMU_LOCK_TRIES 50
 
-/* Battery voltage: PMU_REG_BATTERY raw code -> mV = 2800 + 14.173 * raw
- * (not checked against a meter). */
-#define BATTERY_MV_BASE          2800
-#define BATTERY_UV_PER_STEP      14173
 #define BATTERY_MV_INITIAL       3800    /* returned until the first reading */
 /* A first reading below this is taken again every 500 ms, up to 10 more
  * times (values from stock firmware). */
@@ -357,6 +353,11 @@ static void trim_bank_on(void)
         REG(CLK_SEL_1B) |= CLK_SEL_ENABLE;
 }
 
+/* The oscillator starts ~0.2 % fast and settles over two minutes (YP3,
+ * measured), so with the board set-up's count alone the calendar ran up to
+ * 3 minutes a day slow: counted again regularly. */
+#define SLOW_CLOCK_RECOUNT       (60 * HZ)
+
 static void slow_clock_count(void)
 {
     REG(P_80) &= ~P_80_START;
@@ -526,6 +527,9 @@ unsigned yp3_charge_current_ma(void)
     switch (yp3_board_is_known() ? yp3_board() : YP3_BOARD_YP3) {
     case YP3_BOARD_YP3S: return 200;
     case YP3_BOARD_YP3A: return 300;
+#ifdef YP3_VARIANT_T28M
+    case YP3_BOARD_T28M: return 300;    /* F-0246 */
+#endif
     default:             return 150;
     }
 }
@@ -571,9 +575,14 @@ int _battery_voltage(void)
 {
     static int last_mv = BATTERY_MV_INITIAL;
     static bool first = true;
+    static long next_count;
 
     if (first)
         charger_setup();
+    if (TIME_AFTER(current_tick, next_count)) {
+        slow_clock_count();
+        next_count = current_tick + SLOW_CLOCK_RECOUNT;
+    }
     last_mv = battery_sample(last_mv);
     if (first) {
         first = false;

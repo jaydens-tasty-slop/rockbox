@@ -32,7 +32,7 @@
 #define AUDIO_FAST_SKIP_PREVIEW
 #endif
 
-#ifdef HAVE_ALBUMART
+#ifdef HAVE_BUFFERED_ALBUMART
 
 #include "bmp.h"
 #include "metadata.h"
@@ -40,6 +40,7 @@
  * Returns the handle id of the buffered albumart for the given slot id
  **/
 int playback_current_aa_hid(int slot);
+
 
 /*
  * Hands out an albumart slot for buffering albumart using the size
@@ -69,7 +70,7 @@ struct bufopen_bitmap_data {
     struct mp3_albumart *embedded_albumart;
 };
 
-#endif /* HAVE_ALBUMART */
+#endif /* HAVE_BUFFERED_ALBUMART */
 
 /* Functions */
 unsigned int audio_track_count(void);
@@ -89,6 +90,9 @@ void set_albumart_mode(int setting);
 #endif
 
 size_t audio_get_filebuflen(void);
+#ifdef HAVE_LOAD_MESSAGES
+void audio_no_file_slot(void);
+#endif
 
 unsigned int playback_status(void);
 

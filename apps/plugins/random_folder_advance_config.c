@@ -29,7 +29,7 @@
 /* Small-RAM players (a few hundred KiB): a big card's list can outgrow the
  * buffer it is loaded into, and the scan can run out of open folders or
  * card space. Then the plugin says so, and works on what fits. */
-#if defined(YP3_SL6801) || (CONFIG_CPU == LARK)
+#if defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)
 #define RFA_CHECKED
 #endif
 

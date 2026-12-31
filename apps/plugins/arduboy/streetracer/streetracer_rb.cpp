@@ -15,9 +15,9 @@ static const char *const help[] = {
     "Dodge traffic on a busy road; levels get harder.", "",
     "Left/Right: steer.", "",
     "Up/Down: speed.", "",
-    "Select: confirm (A).", "",
-    "Select + Down: back (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: confirm (A).", "A: confirm."), "",
+    AB_HELP("Select + Down: back (B).", "B: back."), "",
+    AB_HELP_MENU,
     NULL
 };
 

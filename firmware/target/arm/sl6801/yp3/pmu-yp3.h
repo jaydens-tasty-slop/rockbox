@@ -29,6 +29,12 @@ bool yp3_pmu_write(uint8_t index, uint32_t value, uint32_t poll_budget);
 bool yp3_pmu_async_start(uint8_t index, bool write, uint8_t value);
 int yp3_pmu_async_done(uint8_t *value);
 
+#if defined(SL6801_CHIP) && SL6801_CHIP == 6806
+/* Cable state (PMU[0x2a] bit 2), cached; polled by a thread in power-yp4.c,
+ * so callable from the tick. */
+bool yp4_vbus_present(void);
+#endif
+
 /* Core voltage around a CPU clock change (power-yp3.c): call with after = false before the divider switch (raises and
  * settles; false = not raised, keep the clock) and after = true with the
  * clock now running (lowers). Thread context; does nothing until the core
@@ -154,6 +160,14 @@ extern volatile uint8_t yp3_pmu_events30;
  * request it. */
 #define PMU_REG_REASON          0x23
 #define PMU23_REASON_MASK       0xc0
+#if defined(SL6801_CHIP) && SL6801_CHIP == 6806
+/* The SL6806 keeps the boot reason in 0x13 bits 1:0 (its bits 2:1) and 0x14
+ * bit 0 (its bit 0) instead (Y4-F-0003). */
+#define PMU_REG_REASON_HI       PMU_REG_13
+#define PMU_REASON_HI_BITS      0x03u
+#define PMU_REG_REASON_LO       PMU_REG_14
+#define PMU_REASON_LO_BIT       0x01u
+#endif
 
 /* 0x24: power key timers. Bits 3:2 long-press reset time (1 = 8 s),
  * bits 1:0 key timers, cleared for the power-off. 0x26: read at boot
@@ -185,6 +199,9 @@ extern volatile uint8_t yp3_pmu_events30;
 /* 0x2e: battery voltage conversion result, 7 bits. */
 #define PMU_REG_BATTERY         0x2e
 #define PMU2E_BATTERY_MASK      0x7f
+/* mV = 2800 + 14.173 per step (Y4-F-0057; not checked against a meter) */
+#define BATTERY_MV_BASE         2800
+#define BATTERY_UV_PER_STEP     14173
 
 /* 0x2f: cleared at boot; role unknown. */
 #define PMU_REG_2F              0x2f

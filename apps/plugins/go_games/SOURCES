@@ -1,0 +1,6 @@
+go_games.c
+game.c
+board.c
+sgf.c
+sgf_text.c
+go_board.c

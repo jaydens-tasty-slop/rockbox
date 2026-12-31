@@ -1,0 +1,1842 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Czech. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CLOCK_NAME
+  desc: the app: title of its first screen while the time isn't set, and of its menu
+  user: core
+  <source>
+    *: "Clock"
+  </source>
+  <dest>
+    *: "Hodiny"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP
+  desc: help; | starts a new paragraph. {1} is CLOCK_HELP_SWIPES or CLOCK_HELP_ARROW.
+  user: core
+  <source>
+    *: "Up and Down move, or change a value. Hold them to go faster.|Right goes to the next value, or does what the bottom row says.|Hold Select for a screen's menu.|Left goes back, and leaves Clock from its first screen.|On the clock face Up and Down change the look.|Alarms ring only while Clock is open."
+    touchscreen: "{1}|Drag a wheel to set a value, or tap the number above or below.|On the clock face swipe left or right to change the look, and tap to show the buttons.|Alarms ring only while Clock is open."
+  </source>
+  <dest>
+    *: "Up a Down posouvají nebo mění hodnotu. Podržením zrychlíte.|Right přejde na další hodnotu nebo udělá, co říká spodní řádek.|Podržený Select otevře menu obrazovky.|Left jde zpět a na první obrazovce Hodiny ukončí.|Na ciferníku mění Up a Down vzhled.|Budíky zvoní, jen když jsou Hodiny otevřené."
+    touchscreen: "{1}|Hodnotu nastavíte tažením kolečka, nebo klepněte na číslo nad či pod ním.|Na ciferníku změníte vzhled přejetím doleva či doprava a klepnutím zobrazíte tlačítka.|Budíky zvoní, jen když jsou Hodiny otevřené."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP_SWIPES
+  desc: where CLOCK_HELP begins, on a touchscreen that knows swipes from its edges; | starts a new paragraph. "Clock" is the app's name.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a tile to open it. The arrow at the top left goes back, and so does a swipe in from the left edge.|Swipe up from the bottom edge to leave Clock.|Pull down from the top edge for Now Playing."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Klepnutím na dlaždici ji otevřete. Šipka vlevo nahoře jde zpět, stejně jako přejetí od levého okraje.|Přejetím od spodního okraje nahoru Hodiny ukončíte.|Stažením od horního okraje otevřete Právě hraje."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HELP_ARROW
+  desc: the same, on one that doesn't
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap a tile to open it. The arrow at the top left goes back."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Klepnutím na dlaždici ji otevřete. Šipka vlevo nahoře jde zpět."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_NEED_APP
+  desc: warning on leaving the app with an alarm on
+  user: core
+  <source>
+    *: "Alarms ring only while Clock is open"
+  </source>
+  <dest>
+    *: "Budíky zvoní, jen když jsou Hodiny otevřené"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ENDS
+  desc: under a timer: the time of day when it is over, "Ends 22:52"
+  user: core
+  <source>
+    *: "Ends {1}"
+  </source>
+  <dest>
+    *: "Konec {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_TIME
+  desc: button, title and menu entry: set the player's clock
+  user: core
+  <source>
+    *: "Set the time"
+  </source>
+  <dest>
+    *: "Nastavit čas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_SETTINGS
+  desc: menu entry
+  user: core
+  <source>
+    *: "Clock face settings"
+  </source>
+  <dest>
+    *: "Nastavení ciferníku"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS
+  desc: tile and title: the list of alarms. Short.
+  user: core
+  <source>
+    *: "Alarms"
+  </source>
+  <dest>
+    *: "Budíky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_OFF
+  desc: beside CLOCK_ALARMS on the first screen: none is on. It has to agree with that word. Short.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "Vyp."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_STOPWATCH
+  desc: tile and title. Short.
+  user: core
+  <source>
+    *: "Stopwatch"
+  </source>
+  <dest>
+    *: "Stopky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER
+  desc: tile and title: counts down. Short.
+  user: core
+  <source>
+    *: "Timer"
+  </source>
+  <dest>
+    *: "Minutka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_GAME_CLOCK
+  desc: tile and title: a chess clock, for up to 10 players. Short.
+  user: core
+  <source>
+    *: "Game clock"
+  </source>
+  <dest>
+    *: "Herní hodiny"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_GAME_CLOCK_SHORT
+  desc: the same where a large font has no room for it: tile and row. Very short.
+  user: core
+  <source>
+    *: "Game"
+  </source>
+  <dest>
+    *: "Hra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RUNNING
+  desc: state of a timer. Short.
+  user: core
+  <source>
+    *: "Running"
+  </source>
+  <dest>
+    *: "Běží"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PAUSED
+  desc: state of a timer or a game. Short.
+  user: core
+  <source>
+    *: "Paused"
+  </source>
+  <dest>
+    *: "Pauza"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_UP
+  desc: state of a timer that has run out. Short.
+  user: core
+  <source>
+    *: "Time's up"
+  </source>
+  <dest>
+    *: "Čas vypršel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_EVERY_DAY
+  desc: when an alarm rings
+  user: core
+  <source>
+    *: "Every day"
+  </source>
+  <dest>
+    *: "Každý den"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_WORKDAYS
+  desc: when an alarm rings: Monday to Friday. Short.
+  user: core
+  <source>
+    *: "Mon-Fri"
+  </source>
+  <dest>
+    *: "Po-Pá"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ONCE
+  desc: an alarm rings only one time
+  user: core
+  <source>
+    *: "Once"
+  </source>
+  <dest>
+    *: "Jednou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MISSED
+  desc: under an alarm, and beside CLOCK_ALARMS on the first screen: it was due while Clock couldn't ring. Short.
+  user: core
+  <source>
+    *: "Missed"
+  </source>
+  <dest>
+    *: "Zmeškán"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ONCE_ON
+  desc: an alarm rings only one time: {1} is the short name of the weekday
+  user: core
+  <source>
+    *: "Once, {1}"
+  </source>
+  <dest>
+    *: "Jednou, {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARMS_NEED_TIME
+  desc: over the list of alarms: no alarm rings before the time is set. One line.
+  user: core
+  <source>
+    *: "Alarms need the time"
+  </source>
+  <dest>
+    *: "Budíky potřebují nastavit čas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_ALARM_ON
+  desc: over the list of alarms
+  user: core
+  <source>
+    *: "No alarm is on"
+  </source>
+  <dest>
+    *: "Žádný budík není zapnutý"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_DAYS
+  desc: over the list of alarms: days and hours until the next. One line.
+  user: core
+  <source>
+    *: "Next: in %d d %d h"
+  </source>
+  <dest>
+    *: "Další: za %d d %d h"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_HOURS
+  desc: the same, hours and minutes
+  user: core
+  <source>
+    *: "Next: in %d h %d min"
+  </source>
+  <dest>
+    *: "Další: za %d h %d min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEXT_MINUTES
+  desc: the same, minutes
+  user: core
+  <source>
+    *: "Next: in %d min"
+  </source>
+  <dest>
+    *: "Další: za %d min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_ALARM
+  desc: row and menu entry
+  user: core
+  <source>
+    *: "New alarm"
+  </source>
+  <dest>
+    *: "Nový budík"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_ALARMS
+  desc: in the empty list
+  user: core
+  <source>
+    *: "No alarms"
+  </source>
+  <dest>
+    *: "Žádné budíky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TAP_TO_ADD
+  desc: under that; + is a button at the top
+  user: core
+  <source>
+    *: "Tap + to add one"
+  </source>
+  <dest>
+    *: "Klepnutím na + přidáte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOST_ALARMS
+  desc: no room for a new alarm
+  user: core
+  <source>
+    *: "Eight alarms at most"
+  </source>
+  <dest>
+    *: "Nejvýše osm budíků"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALL
+  desc: menu entry: all alarms
+  user: core
+  <source>
+    *: "Delete all"
+  </source>
+  <dest>
+    *: "Smazat vše"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALL_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete all alarms?"
+  </source>
+  <dest>
+    *: "Smazat všechny budíky?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_SET
+  desc: bottom row, and a button: what Select does, set the time. Short.
+  user: core
+  <source>
+    *: "Set"
+  </source>
+  <dest>
+    *: "Nastavit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_NEW
+  desc: bottom row: what Select does, a new alarm. Short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "Nový"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_ON_OFF
+  desc: bottom row: what Select does with an alarm or a day. Short.
+  user: core
+  <source>
+    *: "On/off"
+  </source>
+  <dest>
+    *: "Zap./vyp."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALARM
+  desc: title of one alarm, and when it rings
+  user: core
+  <source>
+    *: "Alarm"
+  </source>
+  <dest>
+    *: "Budík"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_MONDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "M"
+  </source>
+  <dest>
+    *: "P"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_TUESDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "T"
+  </source>
+  <dest>
+    *: "Ú"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_WEDNESDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "W"
+  </source>
+  <dest>
+    *: "S"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_THURSDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "T"
+  </source>
+  <dest>
+    *: "Č"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_FRIDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "F"
+  </source>
+  <dest>
+    *: "P"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SATURDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "~S"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SUNDAY
+  desc: one letter in a small circle: the weekday
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "N"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALARM
+  desc: row
+  user: core
+  <source>
+    *: "Delete alarm"
+  </source>
+  <dest>
+    *: "Smazat budík"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_ALARM_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Delete this alarm?"
+  </source>
+  <dest>
+    *: "Smazat tento budík?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE
+  desc: setting, and bottom row: the alarm rings again some minutes later. Short.
+  user: core
+  <source>
+    *: "Snooze"
+  </source>
+  <dest>
+    *: "Odložit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE_OFF
+  desc: beside CLOCK_SNOOZE in an alarm, in place of its minutes. It has to agree with that word. Short.
+  user: core
+  <source>
+    *: "Off"
+  </source>
+  <dest>
+    *: "Vyp."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MINUTES
+  desc: a length of time. Short.
+  user: core
+  <source>
+    *: "%d min"
+  </source>
+  <dest>
+    *: "~%d min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SNOOZE_MINUTES
+  desc: button of an alarm that rings
+  user: core
+  <source>
+    *: "Snooze %d min"
+  </source>
+  <dest>
+    *: "Odložit %d min"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SOUND
+  desc: setting of an alarm. Short.
+  user: core
+  <source>
+    *: "Sound"
+  </source>
+  <dest>
+    *: "Zvuk"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BEEP
+  desc: value of that. Short.
+  user: core
+  <source>
+    *: "Beep"
+  </source>
+  <dest>
+    *: "Pípání"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_TO_STOP
+  desc: under a round button
+  user: core
+  <source>
+    *: "Hold to stop"
+  </source>
+  <dest>
+    *: "Podržením vypnete"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_SELECT
+  desc: an alarm rings; Select is the middle key. One line of 128 pixels.
+  user: core
+  <source>
+    *: "Hold Select to stop"
+  </source>
+  <dest>
+    *: "Vypnete podržením Select"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_HOLD_SELECT_SHORT
+  desc: the same with a large font. Some 12 letters.
+  user: core
+  <source>
+    *: "Hold to stop"
+  </source>
+  <dest>
+    *: "Podržte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_KEY_STOP
+  desc: bottom row: what Select does with an alarm that rings. Short.
+  user: core
+  <source>
+    *: "Stop"
+  </source>
+  <dest>
+    *: "Vypnout"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE
+  desc: title: the settings of the full-screen clock
+  user: core
+  <source>
+    *: "Clock face"
+  </source>
+  <dest>
+    *: "Ciferník"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LOOK
+  desc: setting: which clock face
+  user: core
+  <source>
+    *: "Look"
+  </source>
+  <dest>
+    *: "Vzhled"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_MONOLINE
+  desc: clock face: thin digits in a row
+  user: core
+  <source>
+    *: "Digital: Monoline"
+  </source>
+  <dest>
+    *: "Digitální: tenký"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_STACKED
+  desc: clock face: hours above minutes
+  user: core
+  <source>
+    *: "Digital: Stacked"
+  </source>
+  <dest>
+    *: "Digitální: nad sebou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_DIAL
+  desc: clock face: hands on a round dial
+  user: core
+  <source>
+    *: "Analog: Dial"
+  </source>
+  <dest>
+    *: "Ručičkový: kulatý"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_FRAME
+  desc: clock face: hands in a frame as large as the screen
+  user: core
+  <source>
+    *: "Analog: Frame"
+  </source>
+  <dest>
+    *: "Ručičkový: rámový"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_COLUMNS
+  desc: clock face: dots in columns that are bits
+  user: core
+  <source>
+    *: "Binary: Columns"
+  </source>
+  <dest>
+    *: "Binární: sloupce"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_ROWS
+  desc: clock face: dots in rows that are bits
+  user: core
+  <source>
+    *: "Binary: Rows"
+  </source>
+  <dest>
+    *: "Binární: řádky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FACE_ROWS_DIGITS
+  desc: the same with the numbers beside them
+  user: core
+  <source>
+    *: "Binary: Rows, digits"
+  </source>
+  <dest>
+    *: "Binární: řádky, číslice"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_FORMAT
+  desc: setting
+  user: core
+  <source>
+    *: "Date format"
+  </source>
+  <dest>
+    *: "Formát data"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_DATE
+  desc: value of that
+  user: core
+  <source>
+    *: "No date"
+  </source>
+  <dest>
+    *: "Bez data"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_US
+  desc: value of that: the order month, day, year, with the first letters of these words; no country
+  user: core
+  <source>
+    *: "MM/DD/YYYY"
+  </source>
+  <dest>
+    *: "MM/DD/RRRR"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_EUROPEAN
+  desc: value of that: the order day, month, year, with the signs of CLOCK_DAY_MONTH_YEAR
+  user: core
+  <source>
+    *: "DD/MM/YYYY"
+  </source>
+  <dest>
+    *: "DD.MM.RRRR"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DATE_JAPANESE
+  desc: value of that: the order year, month, day
+  user: core
+  <source>
+    *: "YYYY/MM/DD"
+  </source>
+  <dest>
+    *: "RRRR/MM/DD"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SECONDS
+  desc: setting: the clock face shows them
+  user: core
+  <source>
+    *: "Seconds"
+  </source>
+  <dest>
+    *: "Sekundy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BLINKING_COLON
+  desc: setting: the : of the time
+  user: core
+  <source>
+    *: "Blinking colon"
+  </source>
+  <dest>
+    *: "Blikající dvojtečka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DAY_MONTH_YEAR
+  desc: a date in digits, in CLOCK_DATE_EUROPEAN's order
+  user: core
+  <source>
+    *: "%02d/%02d/%d"
+  </source>
+  <dest>
+    *: "%02d.%02d.%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_DATE
+  desc: setting: a clock face with hands shows the date
+  user: core
+  <source>
+    *: "Dial: date"
+  </source>
+  <dest>
+    *: "Ciferník: datum"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_SECONDS
+  desc: setting: a clock face with hands shows seconds
+  user: core
+  <source>
+    *: "Dial: seconds"
+  </source>
+  <dest>
+    *: "Ciferník: sekundy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DIAL_BORDER
+  desc: setting: a clock face with hands has a border
+  user: core
+  <source>
+    *: "Dial: border"
+  </source>
+  <dest>
+    *: "Ciferník: okraj"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_BACKLIGHT
+  desc: setting: the screen's light while the clock face shows. Short.
+  user: core
+  <source>
+    *: "Backlight"
+  </source>
+  <dest>
+    *: "Podsvícení"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ALWAYS_OFF
+  desc: value of Backlight
+  user: core
+  <source>
+    *: "Always off"
+  </source>
+  <dest>
+    *: "Stále vypnuto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SYSTEM_SETTING
+  desc: value of Backlight: as in Rockbox's settings
+  user: core
+  <source>
+    *: "System setting"
+  </source>
+  <dest>
+    *: "Podle systému"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_IDLE_POWER_OFF
+  desc: setting: the player may switch itself off while the clock face shows
+  user: core
+  <source>
+    *: "Idle power-off"
+  </source>
+  <dest>
+    *: "Vypnutí při nečinnosti"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE
+  desc: row: those of the clock face
+  user: core
+  <source>
+    *: "Reset these settings"
+  </source>
+  <dest>
+    *: "Obnovit toto nastavení"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE_SHORT
+  desc: the same with a large font. One word.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "Obnovit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET_FACE_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Reset the clock face's settings?"
+  </source>
+  <dest>
+    *: "Obnovit nastavení ciferníku?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_HOURS
+  desc: one letter before a row of dots: hours
+  user: core
+  <source>
+    *: "H"
+  </source>
+  <dest>
+    *: "~H"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_MINUTES
+  desc: one letter before a row of dots: minutes
+  user: core
+  <source>
+    *: "M"
+  </source>
+  <dest>
+    *: "~M"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LETTER_SECONDS
+  desc: one letter before a row of dots: seconds
+  user: core
+  <source>
+    *: "S"
+  </source>
+  <dest>
+    *: "~S"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_IS_OUT
+  desc: game clock: the player has no time left
+  user: core
+  <source>
+    *: "Time is out"
+  </source>
+  <dest>
+    *: "Čas vypršel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_IS_OVER
+  desc: game clock: the time for this move has passed
+  user: core
+  <source>
+    *: "The move is over"
+  </source>
+  <dest>
+    *: "Tah skončil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_LEFT
+  desc: game clock: {1} is the time left for this move
+  user: core
+  <source>
+    *: "Move {1} left"
+  </source>
+  <dest>
+    *: "Na tah zbývá {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_THIS_MOVE
+  desc: game clock: {1} is the time this move has taken
+  user: core
+  <source>
+    *: "This move {1}"
+  </source>
+  <dest>
+    *: "Tento tah {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER_TO_MOVE
+  desc: game clock: whose turn it is
+  user: core
+  <source>
+    *: "Player %d to move"
+  </source>
+  <dest>
+    *: "Na tahu hráč %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER
+  desc: game clock
+  user: core
+  <source>
+    *: "Player %d"
+  </source>
+  <dest>
+    *: "Hráč %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYER_SHORT
+  desc: game clock: Player %d, very short
+  user: core
+  <source>
+    *: "P%d"
+  </source>
+  <dest>
+    *: "H%d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PREVIOUS
+  desc: button of the game clock: back to the player before
+  user: core
+  <source>
+    *: "Previous"
+  </source>
+  <dest>
+    *: "Předchozí"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PAUSE
+  desc: button and bottom row: the game or the timer stands still. Short.
+  user: core
+  <source>
+    *: "Pause"
+  </source>
+  <dest>
+    *: "Pauza"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESUME
+  desc: button: the game or the timer goes on. Short.
+  user: core
+  <source>
+    *: "Resume"
+  </source>
+  <dest>
+    *: "Dál"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_PLAYER_ASK
+  desc: question: the player to move is out of the game
+  user: core
+  <source>
+    *: "Delete this player?"
+  </source>
+  <dest>
+    *: "Smazat tohoto hráče?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_GAME_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Start a new game?"
+  </source>
+  <dest>
+    *: "Začít novou hru?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESTART_MOVE
+  desc: menu entry: this move's time counts from its start again
+  user: core
+  <source>
+    *: "Restart move"
+  </source>
+  <dest>
+    *: "Tah znovu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_DELETE_PLAYER
+  desc: menu entry
+  user: core
+  <source>
+    *: "Delete player"
+  </source>
+  <dest>
+    *: "Smazat hráče"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_MOVE_TIME
+  desc: menu entry: the time that each move may take
+  user: core
+  <source>
+    *: "Set move time"
+  </source>
+  <dest>
+    *: "Nastavit čas na tah"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_TOTAL_TIME
+  desc: menu entry: the time the player has left
+  user: core
+  <source>
+    *: "Set total time"
+  </source>
+  <dest>
+    *: "Nastavit celkový čas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_START
+  desc: button and bottom row: a timer, a game, the stopwatch. Short.
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "~Start"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PLAYERS
+  desc: new game: how many. Short.
+  user: core
+  <source>
+    *: "Players"
+  </source>
+  <dest>
+    *: "Hráči"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TOTAL_TIME
+  desc: new game: each player's time for the whole game. Short.
+  user: core
+  <source>
+    *: "Total"
+  </source>
+  <dest>
+    *: "Celkem"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOVE_TIME
+  desc: new game: the most time for one move. Short.
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "Tah"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_LIMIT
+  desc: under that: a move may take any time. Short.
+  user: core
+  <source>
+    *: "No limit"
+    touchscreen: "No limit"
+  </source>
+  <dest>
+    *: "Bez limitu"
+    touchscreen: "Bez limitu"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_PER_MOVE
+  desc: title
+  user: core
+  <source>
+    *: "Time per move"
+  </source>
+  <dest>
+    *: "Čas na tah"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIME_LEFT
+  desc: title: the player's
+  user: core
+  <source>
+    *: "Time left"
+  </source>
+  <dest>
+    *: "Zbývající čas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_FAILED
+  desc: error
+  user: core
+  <source>
+    *: "Could not set the time"
+  </source>
+  <dest>
+    *: "Čas se nepodařilo nastavit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_SET_DATE
+  desc: title
+  user: core
+  <source>
+    *: "Set the date"
+  </source>
+  <dest>
+    *: "Nastavit datum"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_FORGETS_TIME
+  desc: note where the time is set
+  user: core
+  <source>
+    *: "This player forgets the time when switched off"
+  </source>
+  <dest>
+    *: "Tento přehrávač po vypnutí čas zapomene"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LAP_NUMBER
+  desc: stopwatch, in the list of laps. Short.
+  user: core
+  <source>
+    *: "Lap %d"
+  </source>
+  <dest>
+    *: "Kolo %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_LAP
+  desc: stopwatch: button for a new lap, and heading of the laps' times. Short.
+  user: core
+  <source>
+    *: "Lap"
+  </source>
+  <dest>
+    *: "Kolo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TOTAL
+  desc: stopwatch: heading of the time since the start. Short.
+  user: core
+  <source>
+    *: "Total"
+  </source>
+  <dest>
+    *: "Celkem"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NO_LAPS
+  desc: stopwatch
+  user: core
+  <source>
+    *: "No laps yet"
+  </source>
+  <dest>
+    *: "Zatím žádná kola"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_STOP
+  desc: button: the stopwatch, or a timer that has run out. Short.
+  user: core
+  <source>
+    *: "Stop"
+  </source>
+  <dest>
+    *: "~Stop"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESET
+  desc: button: the stopwatch to zero. Short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "Nulovat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER_OVER
+  desc: under a timer that has run out: {1} is how long it was, 5:00
+  user: core
+  <source>
+    *: "{1} timer"
+  </source>
+  <dest>
+    *: "Minutka {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_ADD_MINUTE
+  desc: button of a timer: a minute more
+  user: core
+  <source>
+    *: "+1:00"
+  </source>
+  <dest>
+    *: "~+1:00"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_RESTART
+  desc: button of a timer that has run out: once more from the start. Short.
+  user: core
+  <source>
+    *: "Restart"
+  </source>
+  <dest>
+    *: "Znovu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMER_NUMBER
+  desc: title: one of several timers
+  user: core
+  <source>
+    *: "Timer %d"
+  </source>
+  <dest>
+    *: "Minutka %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_TIMERS
+  desc: title: the list of timers
+  user: core
+  <source>
+    *: "Timers"
+  </source>
+  <dest>
+    *: "Minutky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_NEW_TIMER
+  desc: row and menu entry
+  user: core
+  <source>
+    *: "New timer"
+  </source>
+  <dest>
+    *: "Nová minutka"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_CANCEL_ALL
+  desc: menu entry
+  user: core
+  <source>
+    *: "Cancel all timers"
+  </source>
+  <dest>
+    *: "Zrušit všechny minutky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_CANCEL_ALL_ASK
+  desc: question
+  user: core
+  <source>
+    *: "Cancel all timers?"
+  </source>
+  <dest>
+    *: "Zrušit všechny minutky?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_MOST_TIMERS
+  desc: no room for a new timer
+  user: core
+  <source>
+    *: "Four timers at most"
+  </source>
+  <dest>
+    *: "Nejvýše čtyři minutky"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PRESET
+  desc: small button: a timer of so many minutes. Very short.
+  user: core
+  <source>
+    *: "%d m"
+    touchscreen: "%d m"
+  </source>
+  <dest>
+    *: "~%d m"
+    touchscreen: "~%d m"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_PRESET_SHORT
+  desc: the same with a large font: as short as can be, without a space
+  user: core
+  <source>
+    *: "%dm"
+  </source>
+  <dest>
+    *: "~%dm"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CLOCK_UNREAD
+  desc: shown for 4 seconds when Clock opens and the card has a fault
+  user: core
+  <source>
+    *: "The alarms can't be read now. Changes won't be saved"
+  </source>
+  <dest>
+    *: "Budíky teď nelze načíst. Změny se neuloží"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

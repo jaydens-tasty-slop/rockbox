@@ -273,6 +273,9 @@ void inventoryMenu(struct Chest* chest)
 	key_event_t key;
 	int width, height;
 	int tab = (chest == NULL) ? TAB_MAIN : TAB_CHEST;
+#ifdef HAVE_ONSCREEN_PAD
+	bool tapped = false;
+#endif
 
 	getkey_repeat(16, 16);
 	getkey_set_repeat_profile(&inventoryKeyProfile);	
@@ -369,9 +372,32 @@ void inventoryMenu(struct Chest* chest)
 		}
 		dupdate();
 
+#ifdef HAVE_ONSCREEN_PAD
+//		A tap on a slot moves the cursor there, then acts as EXE
+		if(tapped)
+		{
+			tapped = false;
+			key = (key_event_t){.type = KEYEV_DOWN, .key = KEY_EXE};
+		}
+		else
+#endif
 		key = getkey_opt(GETKEY_REP_PROFILE, NULL);
 		switch(key.key)
 		{
+#ifdef HAVE_ONSCREEN_PAD
+			case KEY_TOUCH:
+				if(key.y < 51)
+				{
+					cursorX = key.x;
+					cursorY = key.y;
+					tapped = true;
+				}
+				else if(key.x >= 107) tab = TAB_EQUIP;
+				else if(key.x >= 86) tab = TAB_MAIN;
+				else if(key.x >= 67 && chest != NULL) tab = TAB_CHEST;
+				break;
+#endif
+
 			case KEY_SHIFT: case KEY_ALPHA: case KEY_EXIT:
 				if(key.type == KEYEV_DOWN)
 				{
@@ -437,6 +463,10 @@ void inventoryMenu(struct Chest* chest)
 			case KEY_F6: // next tab
 				if(tab == TAB_CHEST) tab = TAB_MAIN;
 				else if(tab == TAB_MAIN) tab = TAB_EQUIP;
+#ifdef HAVE_ONSCREEN_PAD
+//				The pad has one key for the tabs
+				else tab = (chest != NULL) ? TAB_CHEST : TAB_MAIN;
+#endif
 				break;
 			case KEY_F5: // previous tab
 				if(tab == TAB_EQUIP) tab = TAB_MAIN;

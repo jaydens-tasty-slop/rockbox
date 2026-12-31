@@ -15,9 +15,9 @@ static const char *const help[] = {
     "Ski between as many flags as you can in 2 minutes; passing a flag "
     "scores, missing or hitting one costs a point.", "",
     "Left/Right: steer.", "",
-    "Select + Down: start / new game (B).", "",
-    "Select: save the score at the end (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select + Down: start / new game (B).", "B: start / new game."), "",
+    AB_HELP("Select: save the score at the end (A).", "A: save the score at the end."), "",
+    AB_HELP_MENU,
     NULL
 };
 

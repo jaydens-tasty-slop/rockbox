@@ -16,12 +16,13 @@ static const char *const help[] = {
     "A 3D crate-pushing puzzle after the TI-83 game: guide the black "
     "block to the other black block.", "",
     "Directions: move.", "",
-    "Select + a direction: push a crate (B).", "",
-    "Select + Down: rotate the view (A); hold it to quit or restart the "
-    "level.", "",
-    "Select + Left: A+B, saves progress.", "",
-    "On the title screen Left/Right choose the level, Select starts.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select + a direction: push a crate (B).", "B + a direction: push a crate."), "",
+    AB_HELP("Select + Down: rotate the view (A); hold it to quit or restart the level.",
+            "A: rotate the view; hold it to quit or restart the level."), "",
+    AB_HELP("Select + Left: A+B, saves progress.", "A + B: saves progress."), "",
+    AB_HELP("On the title screen Left/Right choose the level, Select starts.",
+            "On the title screen Left/Right choose the level, B starts."), "",
+    AB_HELP_MENU,
     NULL
 };
 

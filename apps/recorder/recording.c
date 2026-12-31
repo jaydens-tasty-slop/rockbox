@@ -689,6 +689,10 @@ static void trigger_listener(int trigger_status)
             if(!(audio_status() & AUDIO_STATUS_RECORD))
             {
                 rec_status |= RCSTAT_HAVE_RECORDED;
+#ifdef HAVE_RECORDING_REPAIRS
+                rec_command(RECORDING_CMD_START);
+                last_seconds = 0;
+#endif
             }
 
             /* if we're already recording this is a retrigger */
@@ -1112,6 +1116,10 @@ bool recording_screen(bool no_source)
     if (audio_status() & AUDIO_STATUS_PLAY)
         audio_stop();
 
+#ifdef HAVE_SKIN_UNLOAD
+    skin_unload_visited(); /* the radio's: recording needs that memory */
+#endif
+
     /* the skins' memory comes from where the recording buffer is taken */
     rec_any_skinned = false;
     FOR_NB_SCREENS(i)
@@ -1140,6 +1148,17 @@ bool recording_screen(bool no_source)
 
     audio_init_recording();
 #ifdef PCMREC_LOWMEM
+#ifdef HAVE_SKIN_UNLOAD
+    /* The theme's skin can take what the buffer lacks: then without it */
+    if (!audio_recording_ready() && rec_any_skinned)
+    {
+        skin_unload_visited();
+        FOR_NB_SCREENS(i)
+            rec_skinned[i] = false;
+        rec_any_skinned = false;
+        audio_init_recording();
+    }
+#endif
     if (!audio_recording_ready())
     {
         splash(HZ*2, ID2P(LANG_REC_NO_MEMORY));
@@ -1681,6 +1700,15 @@ bool recording_screen(bool no_source)
             case SYS_POWEROFF:
             case SYS_REBOOT:
                 default_event_handler(button);
+#ifdef HAVE_SHUTDOWN_UNPLUG
+                if (charger_inserted())     /* still on: the recording too */
+                {
+                    skin_request_full_update(RECORDING_SCREEN);
+                    gui_synclist_draw(&lists);
+                    update_countdown = 0;
+                    break;
+                }
+#endif
                 done = true;
                 break;
 #ifdef HAVE_DEVLOG
@@ -1952,7 +1980,13 @@ bool recording_screen(bool no_source)
 
         while(1)
         {
+#ifdef RECORDING_ERROR_WAITS
+             /* without a wait no other thread runs until the key: not USB,
+              * not power, and a watchdog takes it for a hang */
+             if (action_userabort(HZ))
+#else
              if (action_userabort(TIMEOUT_NOBLOCK))
+#endif
                 break;
         }
     }

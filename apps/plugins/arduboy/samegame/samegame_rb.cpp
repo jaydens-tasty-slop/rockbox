@@ -16,9 +16,11 @@ static const char *const help[] = {
     "A tile-matching puzzle: remove groups of adjoining blocks of the same "
     "type. Bigger groups score more; clear the board for a bonus.", "",
     "Directions: move the cursor.", "",
-    "Select: remove the group under the cursor (the B button), confirm in menus.", "",
-    "Select + Down: the A button (game menu: undo, restart; sound on/off).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: remove the group under the cursor (the B button), confirm in menus.",
+            "B: remove the group under the cursor, confirm in menus."), "",
+    AB_HELP("Select + Down: the A button (game menu: undo, restart; sound on/off).",
+            "A: game menu (undo, restart), sound on/off."), "",
+    AB_HELP_MENU,
     NULL
 };
 

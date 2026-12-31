@@ -88,6 +88,14 @@
 #define XRICK_BTN_PAUSE    BUTTON_FFWD
 #define XRICK_BTN_MENU     BUTTON_REW
 
+#elif defined(HAVE_GAMEPAD_GAMES)
+/* button_status() of a gamepad; sysevt_rockbox.c has its other buttons */
+#define XRICK_BTN_UP       BUTTON_PAD_UP
+#define XRICK_BTN_DOWN     BUTTON_PAD_DOWN
+#define XRICK_BTN_LEFT     BUTTON_PAD_LEFT
+#define XRICK_BTN_RIGHT    BUTTON_PAD_RIGHT
+#define XRICK_BTN_FIRE     BUTTON_PAD_A
+
 /* place other keypad mappings here
 #elif CONFIG_KEYPAD ==...
 #define XRICK_BTN...

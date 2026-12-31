@@ -172,12 +172,23 @@ void midend_reset_tilesize(midend *me)
     }
 }
 
+#ifdef PUZZLES_LITTLE_MEMORY
+/* What midend_free_memory() must know of */
+static struct deserialise_data *being_loaded;
+static int in_use = -1;         /* a state that others are made from now */
+#endif
+
 midend *midend_new(frontend *fe, const game *ourgame,
 		   const drawing_api *drapi, void *drhandle)
 {
     midend *me = snew(midend);
     void *randseed;
     int randseedsize;
+
+#ifdef PUZZLES_LITTLE_MEMORY
+    being_loaded = NULL;
+    in_use = -1;
+#endif
 
     get_random_seed(&randseed, &randseedsize);
 
@@ -253,10 +264,103 @@ const game *midend_which_game(midend *me)
     return me->ourgame;
 }
 
+#ifdef PUZZLES_LITTLE_MEMORY
+/*
+ * What new_game(desc) would make, but sharing with the states before it
+ * what they share: some games compare that, and in Map it is most of the
+ * memory. In Mines, which has the private description, the first state
+ * is an earlier one than `desc` says.
+ */
+static game_state *restarted_state(midend *me, const game_state *first,
+                                   const game_params *params,
+                                   const char *desc, const char *privdesc)
+{
+    return privdesc ? me->ourgame->new_game(me, params, desc)
+        : me->ourgame->dup_game(first);
+}
+
+/*
+ * Where memory is short, a state that isn't needed at the moment may
+ * be freed: its move string stays, and the state is made again from
+ * an earlier one when an undo or redo gets there. state_at() makes it
+ * if need be. The first state, the current one and that before it are
+ * always there, except right after an undo.
+ */
+static game_state *state_at(midend *me, int wanted)
+{
+    struct midend_state_entry *states = me->states;
+    game_state *state, *next;
+    int i = wanted;
+
+    while (!states[i].state)
+        i--;
+    state = states[i].state;
+    in_use = i;
+    while (i < wanted) {
+        struct midend_state_entry *entry = &states[i + 1];
+
+        next = entry->movetype == RESTART
+            ? restarted_state(me, states[0].state, me->params,
+                              entry->movestr, me->privdesc)
+            : me->ourgame->execute_move(state, entry->movestr);
+        assert(next);
+        if (state != states[i].state)
+            me->ourgame->free_game(state);
+        state = next;
+        i++;
+    }
+    in_use = wanted;            /* while the caller looks at it */
+    states[wanted].state = state;
+    return state;
+}
+
+/* Free every other one of those states that are there and not needed */
+static bool free_half(midend *me, struct midend_state_entry *states,
+                      int count, int current)
+{
+    bool freed = false, keep = true;
+
+    for (int i = 1; i < count; i++) {
+        if (!states[i].state || i == in_use ||
+            i == current - 1 || i == current)
+            continue;
+        keep = !keep;
+        if (keep)
+            continue;
+        me->ourgame->free_game(states[i].state);
+        states[i].state = NULL;
+        freed = true;
+    }
+    return freed;
+}
+
+bool midend_free_memory(midend *me)
+{
+    if (being_loaded && being_loaded->states &&
+        free_half(me, being_loaded->states, being_loaded->nstates,
+                  being_loaded->statepos - 1))
+        return true;
+    return free_half(me, me->states, me->nstates, me->statepos - 1);
+}
+#else
+#define state_at(me, i) ((me)->states[i].state)
+#define restarted_state(me, first, params, desc, privdesc) \
+    ((me)->ourgame->new_game(me, params, desc))
+#endif
+
+static void midend_free_state(midend *me, game_state *state)
+{
+    if (state)
+        me->ourgame->free_game(state);
+}
+
 static void midend_purge_states(midend *me)
 {
+#ifdef PUZZLES_LITTLE_MEMORY
+    in_use = -1;
+#endif
     while (me->nstates > me->statepos) {
-        me->ourgame->free_game(me->states[--me->nstates].state);
+        midend_free_state(me, me->states[--me->nstates].state);
         if (me->states[me->nstates].movestr)
             sfree(me->states[me->nstates].movestr);
     }
@@ -267,7 +371,7 @@ static void midend_free_game(midend *me)
 {
     while (me->nstates > 0) {
         me->nstates--;
-	me->ourgame->free_game(me->states[me->nstates].state);
+	midend_free_state(me, me->states[me->nstates].state);
 	sfree(me->states[me->nstates].movestr);
     }
 
@@ -701,6 +805,7 @@ static const char *newgame_undo_deserialise_check(
     struct newgame_undo_deserialise_check_ctx *ctx =
         (struct newgame_undo_deserialise_check_ctx *)vctx;
     char *old, *new;
+    bool changed;
 
     /*
      * Undoing a New Game operation is only permitted if it doesn't
@@ -727,7 +832,12 @@ static const char *newgame_undo_deserialise_check(
 
     old = encode_params(me, me->params, true);
     new = encode_params(me, data->params, true);
-    if (strcmp(old, new)) {
+    changed = strcmp(old, new);
+#ifdef PUZZLES_LITTLE_MEMORY
+    sfree(old);
+    sfree(new);
+#endif
+    if (changed) {
         /* Set a flag to distinguish this deserialise failure
          * from one due to faulty decoding */
         ctx->refused = true;
@@ -736,7 +846,12 @@ static const char *newgame_undo_deserialise_check(
 
     old = encode_params(me, me->curparams, true);
     new = encode_params(me, data->cparams, true);
-    if (strcmp(old, new)) {
+    changed = strcmp(old, new);
+#ifdef PUZZLES_LITTLE_MEMORY
+    sfree(old);
+    sfree(new);
+#endif
+    if (changed) {
         ctx->refused = true;
         return "Undoing this new-game operation would change params";
     }
@@ -752,6 +867,7 @@ static bool midend_undo(midend *me)
     const char *deserialise_error;
 
     if (me->statepos > 1) {
+        state_at(me, me->statepos-2);
         if (me->ui)
             me->ourgame->changed_state(me->ui,
                                        me->states[me->statepos-1].state,
@@ -787,6 +903,9 @@ static bool midend_undo(midend *me)
              * contain the dummy error message generated by our check
              * function, which we ignore.)
              */
+#ifdef PUZZLES_LITTLE_MEMORY
+            me->newgame_undo.len = 0;       /* it never can be used */
+#endif
             sfree(serbuf.buf);
             return false;
         } else {
@@ -826,6 +945,7 @@ static bool midend_redo(midend *me)
     const char *deserialise_error;
 
     if (me->statepos < me->nstates) {
+        state_at(me, me->statepos);
         if (me->ui)
             me->ourgame->changed_state(me->ui,
                                        me->states[me->statepos-1].state,
@@ -909,7 +1029,7 @@ static void midend_finish_move(midend *me)
          (me->dir < 0 && me->statepos < me->nstates &&
           !special(me->states[me->statepos].movetype)))) {
 	flashtime = me->ourgame->flash_length(me->oldstate ? me->oldstate :
-					      me->states[me->statepos-2].state,
+					      state_at(me, me->statepos-2),
 					      me->states[me->statepos-1].state,
 					      me->oldstate ? me->dir : +1,
 					      me->ui);
@@ -951,7 +1071,8 @@ void midend_restart_game(midend *me)
      * goes to _after_ the first click so you don't have to
      * remember where you clicked).
      */
-    s = me->ourgame->new_game(me, me->params, me->desc);
+    s = restarted_state(me, me->states[0].state, me->params, me->desc,
+                        me->privdesc);
 
     /*
      * Now enter the restarted state as the next move.
@@ -2571,10 +2692,22 @@ static const char *midend_deserialise_internal(
         ret = "No state count provided in save file";
         goto cleanup;
     }
+#ifdef PUZZLES_LITTLE_MEMORY
+    /* The checks there are look at the parameters only: before the states
+     * of a game that then isn't wanted take the memory */
+    if (check && (ret = check(cctx, me, &data)) != NULL)
+        goto cleanup;
+#endif
     data.states[0].state = me->ourgame->new_game(
         me, data.cparams, data.privdesc ? data.privdesc : data.desc);
+#ifdef PUZZLES_LITTLE_MEMORY
+    being_loaded = &data;
+#endif
 
     for (i = 1; i < data.nstates; i++) {
+#ifdef PUZZLES_LITTLE_MEMORY
+        in_use = i - 1;
+#endif
         assert(data.states[i].movetype != NEWGAME);
         switch (data.states[i].movetype) {
           case MOVE:
@@ -2592,24 +2725,30 @@ static const char *midend_deserialise_internal(
                 ret = "Save file contained an invalid restart move";
                 goto cleanup;
             }
-            data.states[i].state = me->ourgame->new_game(
-                me, data.cparams, data.states[i].movestr);
+            data.states[i].state = restarted_state(
+                me, data.states[0].state, data.cparams,
+                data.states[i].movestr, data.privdesc);
             break;
         }
     }
 
+#ifdef PUZZLES_LITTLE_MEMORY
+    in_use = -1;
+#endif
     data.ui = me->ourgame->new_ui(data.states[0].state);
     midend_apply_prefs(me, data.ui);
     if (data.uistr && me->ourgame->decode_ui)
         me->ourgame->decode_ui(data.ui, data.uistr,
                                data.states[data.statepos-1].state);
 
+#ifndef PUZZLES_LITTLE_MEMORY
     /*
      * Run the externally provided check function, and abort if it
      * returns an error message.
      */
     if (check && (ret = check(cctx, me, &data)) != NULL)
         goto cleanup;            /* error message is already in ret */
+#endif
 
     /*
      * Now we've run out of possible error conditions, so we're
@@ -2640,6 +2779,9 @@ static const char *midend_deserialise_internal(
 
     me->genmode = GOT_NOTHING;
 
+#ifdef PUZZLES_LITTLE_MEMORY
+    being_loaded = NULL;
+#endif
     me->statesize = data.nstates;
     data.nstates = me->nstates;
     me->nstates = me->statesize;
@@ -2703,6 +2845,10 @@ static const char *midend_deserialise_internal(
     ret = NULL;                        /* success! */
 
     cleanup:
+#ifdef PUZZLES_LITTLE_MEMORY
+    being_loaded = NULL;
+    in_use = -1;
+#endif
     sfree(val);
     sfree(data.seed);
     sfree(data.parstr);

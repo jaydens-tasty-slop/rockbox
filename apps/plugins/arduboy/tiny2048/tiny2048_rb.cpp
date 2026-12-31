@@ -14,8 +14,8 @@ static const char *const help[] = {
     "A 2048 clone with a twist: 2+2 makes 3, 3+3 makes 4 and so on; the "
     "goal is 10.", "",
     "Directions: slide the tiles.", "",
-    "Select: reset the game (A+B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: reset the game (A+B).", "A + B: reset the game."), "",
+    AB_HELP_MENU,
     NULL
 };
 
@@ -25,6 +25,9 @@ static const char *const credits[] = {
     "akkera102 (2017).",
     "",
     "https://github.com/akkera102/03_tiny_2048 @ 4ea9c6b",
+    "",
+    "Random numbers: TinyMT by Mutsuo Saito and Makoto Matsumoto, "
+    "BSD-3-Clause.",
     "",
     "License: GPL 2 (the repository carries the GPL text). No sound.",
     NULL

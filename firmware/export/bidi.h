@@ -46,6 +46,13 @@ static inline __attribute__((always_inline)) bool is_rtl_char(ucschar_t c)
  * string should be laid out right-to-left. */
 bool text_is_rtl(const unsigned char *str);
 
+#ifdef HAVE_RTL_REPAIRS
+/* What bidi_l2v() makes of a letter between two others (0: none there):
+ * Arabic letters are drawn joined. 0 for the second letter of a ligature,
+ * which the first stands for; other letters stay. */
+ucschar_t arab_drawn_letter(ucschar_t before, ucschar_t letter, ucschar_t after);
+#endif
+
 ucschar_t *bidi_l2v(const unsigned char *str, int orientation);
 
 #endif /* BIDI_H */

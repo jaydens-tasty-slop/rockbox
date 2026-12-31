@@ -50,4 +50,23 @@ static inline uint32_t lark_dma_address(const void *addr)
     return a;
 }
 
+#ifdef HAVE_THREAD_CPU_ACCOUNTING
+/* core_sleep() that also counts the time spent in WFI, for the dev shell's
+ * `load` (system-arm-micro.h leaves it to the target). By SysTick alone, whose
+ * interrupt ends each sleep within a tick: the tick count stands still while
+ * interrupts are off */
+extern unsigned long lark_idle_us;
+static inline void core_sleep(void)
+{
+    volatile uint32_t *const rvr = (volatile uint32_t *)0xe000e014;
+    volatile uint32_t *const cvr = (volatile uint32_t *)0xe000e018;
+    uint32_t t0 = *cvr;
+    asm volatile ("wfi");
+    uint32_t t1 = *cvr, reload = *rvr + 1;
+    lark_idle_us += (t1 <= t0 ? t0 - t1 : t0 + reload - t1) /
+                    (reload / 10000);     /* counts a us: a tick is 10 ms */
+    enable_irq();
+}
+#endif
+
 #endif /* LARK_SYSTEM_TARGET_H */

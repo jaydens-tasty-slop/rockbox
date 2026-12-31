@@ -72,6 +72,9 @@
 #endif
 #include "language.h"
 #include "plugin.h"
+#ifdef HAVE_PLUGIN_INFO
+#include "plugin_list.h"
+#endif
 #include "disk.h"
 #include "transition.h"
 #ifdef HAVE_TOUCH_GESTURES
@@ -219,7 +222,11 @@ static int browser(void* param)
                         clear_screen_buffer(false);
 
                         /* Start initialisation */
-#ifdef TAGCACHE_LOWMEM
+#ifdef HAVE_COVERS_QUESTION
+                        int left_for = database_build(true);
+                        if (left_for)
+                            return left_for;
+#elif defined(TAGCACHE_BUILD_NOW)
                         tagcache_build_now(true);
 #else
                         tagcache_rebuild();
@@ -643,7 +650,11 @@ MENUITEM_RETURNVALUE(system_menu_, ID2P(LANG_SYSTEM), GO_TO_SYSTEM_SCREEN,
  * from the main menu instead (button-yp3.c). */
 static int shutdown_now(void)
 {
+#ifdef TARGET_POWEROFF_UNPROVEN
+    splash(HZ*2, "Power off: not ready yet");
+#else
     sys_poweroff();
+#endif
     return 0;
 }
 MENUITEM_FUNCTION(shutdown_item, 0, ID2P(LANG_SHUTDOWN_ITEM), shutdown_now,
@@ -904,6 +915,9 @@ static int load_plugin_screen(char *key)
             param = NULL;
         if (path[0] == '\0' && key)
             path = P2STR((unsigned char *)key);
+#ifdef HAVE_PLUGIN_INFO
+        plugin_recent_add(path);
+#endif
         int ret = plugin_load(path, param);
 
         if (ret == PLUGIN_USB_CONNECTED || ret == PLUGIN_ERROR)

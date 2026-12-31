@@ -1521,6 +1521,9 @@ static int remove_track_unlocked(struct playlist_info* playlist,
     if (position <= playlist->last_insert_pos)
         playlist->last_insert_pos--;
 
+    if (position < playlist->last_shuffled_start)
+        playlist->last_shuffled_start--;
+
     if (write && playlist->control_fd >= 0)
     {
         result = update_control_unlocked(playlist, PLAYLIST_COMMAND_DELETE,
@@ -2278,7 +2281,9 @@ int playlist_directory_tracksearch(const char* dirname, bool recurse,
     for (i=0; i<num_files; i++)
     {
         /* user abort */
-        if (action_userabort(TIMEOUT_NOBLOCK))
+        if (callback == directory_search_callback ?
+                playlist_insert_context_userabort(context) :
+                action_userabort(TIMEOUT_NOBLOCK))
         {
             result = -2;
             break;
@@ -2574,6 +2579,23 @@ void playlist_insert_context_release(struct playlist_insert_context *context)
 }
 
 /*
+ * action_userabort() between two insertions. What it handles (USB, power off)
+ * can stop playback, and the audio thread then wants the context's lock to save
+ * the resume point: it runs without the lock. With nothing to handle the lock
+ * is kept, so that a song's end doesn't change the playlist under an insertion.
+ */
+bool playlist_insert_context_userabort(struct playlist_insert_context *context)
+{
+    if (button_queue_empty())
+        return false;
+
+    playlist_write_unlock(context->playlist);
+    bool aborted = action_userabort(TIMEOUT_NOBLOCK);
+    playlist_write_lock(context->playlist);
+    return aborted;
+}
+
+/*
  * Insert all tracks from specified directory into playlist.
  */
 int playlist_insert_directory(struct playlist_info* playlist,
@@ -2647,7 +2669,7 @@ bool playlist_entries_iterate(const char *filename,
     while ((max = read_line(fd, temp_buf, sizeof(temp_buf))) > 0)
     {
         /* user abort */
-        if (!action_cb && action_userabort(TIMEOUT_NOBLOCK))
+        if (!action_cb && playlist_insert_context_userabort(pl_context))
             break;
 
         if (temp_buf[0] != '#' && temp_buf[0] != '\0')

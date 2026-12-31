@@ -33,8 +33,26 @@ void blit_display(fb_data* lcd_framebuffer, unsigned char* vbuf)
     fb_data* next_dst;
     int x,y;
 
-#ifdef HAVE_LCD_COLOR
-#if LCD_SCALE==100 && LCD_ROTATE==0
+#ifdef HAVE_ONSCREEN_PAD
+        /* 3 out of 4 pixels, as below */
+        static fb_data row[ScreenWidth*3/4];
+        int row_y=YOFS;
+        (void)next_dst;
+        (void)lcd_framebuffer;
+        for (y=0;y<ScreenHeight;y++,vbuf+=ScreenWidth) {
+            if ((y & 3) == 1 || IS_ROW_LEFT_OUT(y))
+                continue;
+            dst=row;
+            for (x=0;x<ScreenWidth;x++) {
+                if ((x & 3) != 1)
+                    *(dst++) = palette[vbuf[x]];
+            }
+            rb->lcd_bitmap(row, XOFS, row_y++, ScreenWidth*3/4, 1);
+        }
+#elif defined(HAVE_LCD_COLOR)
+#ifdef HAVE_LCD_PALETTE
+#error "only the picture above the on-screen pad is done for a palette"
+#elif LCD_SCALE==100 && LCD_ROTATE==0
         /* Native resolution = 224x288 */
         (void)next_dst;
         dst=&lcd_framebuffer[YOFS*LCD_WIDTH+XOFS];

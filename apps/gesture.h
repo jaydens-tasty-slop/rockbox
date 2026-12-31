@@ -22,6 +22,9 @@
 
 #include <stddef.h>
 #include <stdbool.h>
+#include "system.h"
+#include "kernel.h"
+#include "lcd.h"
 
 struct viewport;
 struct touchevent;
@@ -117,6 +120,45 @@ static inline bool gesture_is_valid(struct gesture *g)
 static inline bool gesture_is_pressed(struct gesture *g)
 {
     return !!(g->flags & GESTURE_F_PRESSED);
+}
+
+/* A drag (G its first event) that began in the ZONE pixels at an edge: FROM
+ * pixels from it, AWAY since. Where reports come seldom, a quick swipe from
+ * the glass's edge has left the zone by the first one: it counts too if its
+ * speed takes it, one report back, into the zone's outer half. A list's flick
+ * starts from rest, slower. The ticks between two events can be up to one
+ * fewer than the time was: TOUCH_REPORT_LATE adds that. */
+#ifndef TOUCH_REPORT_LATE
+#define TOUCH_REPORT_LATE 0
+#endif
+static inline bool gesture_from_edge(const struct gesture_event *g, int from,
+                                     int away, int zone)
+{
+    if (from < zone)
+        return true;
+#ifdef TOUCH_REPORT_TICKS
+    return from - away * TOUCH_REPORT_TICKS /
+                  MAX(1, g->last_tick - g->start_tick + TOUCH_REPORT_LATE) < zone / 2;
+#else
+    (void)g;
+    (void)away;
+    return false;
+#endif
+}
+
+static inline bool gesture_from_bottom(const struct gesture_event *g, int zone)
+{
+    return gesture_from_edge(g, LCD_HEIGHT - 1 - g->oy, g->oy - g->y, zone);
+}
+
+static inline bool gesture_from_top(const struct gesture_event *g, int zone)
+{
+    return gesture_from_edge(g, g->oy, g->y - g->oy, zone);
+}
+
+static inline bool gesture_from_left(const struct gesture_event *g, int zone)
+{
+    return gesture_from_edge(g, g->ox, g->x - g->ox, zone);
 }
 
 /* Helper for computing velocity vectors */

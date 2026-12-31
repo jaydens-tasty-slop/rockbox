@@ -22,6 +22,7 @@
 #define OSD_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 /* What the player shows: filled in before each osd_draw() */
@@ -55,7 +56,13 @@ void osd_toast(const char *msg);
 
 /* Draw over the picture in the frame buffer. Returns false if nothing
  * was drawn (so the screen holds only the picture). */
-bool osd_draw(const struct osd_state *s);
+bool osd_draw(const struct osd_state *s, bool keep_bars);
+#ifdef VIDEO_KEEP_BARS
+/* Whether osd_draw() may keep the bars as the last one left them, for one
+ * picture. The first *top and last *bottom rows are theirs: that picture must
+ * leave them alone. */
+bool osd_keep_bars(const struct osd_state *s, int *top, int *bottom);
+#endif
 /* Something on screen changes by itself (a slide, a timeout): the time to
  * draw again, counted from the last osd_draw() (due once the tick reaches
  * it, maybe already), or 0 */
@@ -72,9 +79,9 @@ struct osd_item {
 /* A menu or info card slides in when first drawn after osd_card_open();
  * a message is drawn once, over the screen as it is */
 void osd_card_open(void);
-void osd_draw_menu(const char *title, const struct osd_item *items, int n,
+void osd_draw_menu(const char *title, const struct osd_item *items, int count,
                    int selected);
-void osd_draw_info(const char *title, const struct osd_item *items, int n);
+void osd_draw_info(const char *title, const struct osd_item *items, int count);
 void osd_draw_message(const char *title, const char *text);
 
 #ifdef HAVE_TOUCHSCREEN
@@ -96,7 +103,8 @@ int osd_timeline_at(int x, int y);
 /* A screen point as the picture is held */
 void osd_to_canvas(int x, int y, int *cx, int *cy);
 /* The menu card's rows, for a finger: the item at a screen point (-1: none
- * there, OSD_CARD_OUTSIDE: off the card); *left: in the row's left quarter */
+ * there, OSD_CARD_OUTSIDE: off the card or on its head, the way out);
+ * *left: in the row's left quarter */
 #define OSD_CARD_OUTSIDE (-2)
 int osd_card_hit(int x, int y, bool *left);
 /* The first row shown, and to scroll it (drawn within range) */
@@ -109,5 +117,7 @@ void osd_press(enum osd_ctl c);
 
 /* Text in the OSD's font, for layout by others */
 int osd_text_width(const char *s);
+/* "1:02:03", or "2:03" under an hour */
+void osd_format_time(char *buf, size_t size, uint32_t ms);
 
 #endif

@@ -30,6 +30,16 @@
 #include "plugin.h"
 #include "lib/pluginlib_actions.h"
 #include "lib/display_text.h"
+#include "lib/gamepad_game.h"
+
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad */
+#include "lib/pad_game.h"
+#include "lib/pad_pause.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT ONSCREEN_PAD_CANVAS_H
+#define plugin_start game_start
+#endif
 
 /* This macros must always be included. Should be placed at the top by
    convention, although the actual position doesn't matter */
@@ -508,7 +518,11 @@ static char* messages[] =
 /* Colours used */
 #if LCD_DEPTH >= 16
 #define NUM_COLORS 6
+#ifdef HAVE_ONSCREEN_PAD
+#define ROBOT_COLOR LCD_WHITE   /* the pad's palette has a darker grey */
+#else
 #define ROBOT_COLOR LCD_DARKGRAY
+#endif
 const unsigned colors[NUM_COLORS] = {
     LCD_RGBPACK(255, 255, 0), /* Yellow */
     LCD_RGBPACK(0, 255, 255), /* Cyan */
@@ -633,6 +647,10 @@ static void refresh(void)
   rb->lcd_update();
 }
 
+#ifdef HAVE_ONSCREEN_PAD
+PAD_PAUSE_MENU("Robot Finds Kitten")
+#endif
+
 /*
  *play_game waits in a loop getting input and sending it to process_input
  */
@@ -643,7 +661,11 @@ static void play_game()
     int input = BUTTON_NONE;
     const struct button_mapping *plugin_contexts[] = {pla_main_ctx};
 
-    while (input != RFK_QUIT && exit_rfk == false)
+    while (input != RFK_QUIT && exit_rfk == false
+#ifdef HAVE_GAMEPAD_GAMES
+           && input != PLA_EXIT
+#endif
+          )
     {
         process_input(input);
 
@@ -664,6 +686,14 @@ static void play_game()
         }
         input = pluginlib_getaction(TIMEOUT_BLOCK, plugin_contexts,
                 ARRAYLEN(plugin_contexts));
+#ifdef HAVE_ONSCREEN_PAD
+        if (input == PLA_EXIT)
+        {
+            if (pad_pause_menu())
+                break;
+            initialize_screen();
+        }
+#endif
     }
 
     message("                                                           ");
@@ -837,8 +867,15 @@ static void instructions()
     "The", "game", "ends", "when", "robotfindskitten.", "", "",
     "Press", "any", "key", "to", "start",
   };
+#ifdef HAVE_ONSCREEN_PAD
+  pad_full_ui_begin();
+  rb->lcd_clear_display();
+#endif
   display_text(ARRAYLEN(help_text), help_text, NULL, NULL, false);
   rfkpause();
+#ifdef HAVE_ONSCREEN_PAD
+  pad_full_ui_end();
+#endif
 }
 
 static void initialize_arrays()
@@ -1017,3 +1054,11 @@ enum plugin_status plugin_start(const void* parameter)
   rb->lcd_setfont(FONT_UI);
   return PLUGIN_OK;
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif

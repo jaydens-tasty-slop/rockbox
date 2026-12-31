@@ -22,9 +22,9 @@ static const char *const help[] = {
     "matching symbols line up and clear.", "",
     "Left, Right: move the piece.", "",
     "Up: drop the piece.", "",
-    "Select: rotate the column down.", "",
-    "Select+Down: rotate the column up.", "",
-    "Hold Select+Up for 0.5 s: pause menu.", "",
+    PK_HELP("Select", "A") ": rotate the column down.", "",
+    PK_HELP("Select+Down", "B") ": rotate the column up.", "",
+    PK_HELP_MENU, "",
     "The images load into the music buffer, so the music player stops while "
     "it runs.",
     NULL
@@ -32,11 +32,11 @@ static const char *const help[] = {
 
 static const char *const credits[] = {
     "StackShift", "",
-    "Original game by Press Play On Tape, based on an idea by @Batske "
+    "Original game by Press Play On Tape, based on an idea by Batske "
     "(NewBlocksOnTheKid).", "",
     "https://github.com/Press-Play-On-Tape/StackShift_Pokitto", "",
     "License: GPL-3.0.", "",
-    "Font C64: MikroElektronika.", "",
+    "Font: Rockbox's 08-Nedore, public domain.", "",
     "Music and sounds are on the card (rocks/games/pokitto_stackshift/).",
     NULL
 };

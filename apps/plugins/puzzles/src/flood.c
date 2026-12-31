@@ -480,6 +480,8 @@ static char choosemove_recurse(int w, int h, char *grid, int x0, int y0,
     int dist, number, control, bestdist, bestnumber, bestcontrol;
     char *tmpgrid;
 
+    let_time_pass();
+
     assert(0 <= depth && depth < RECURSION_DEPTH);
     tmpgrid = scratch->rgrids + depth*wh;
 

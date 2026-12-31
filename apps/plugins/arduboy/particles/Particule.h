@@ -31,7 +31,7 @@ Particule::Particule()
 //Définition du destructeur de la particule
 Particule::~Particule()
 {
-  delete this; //Détruit la particule
+  // Rockbox: not deleted here: they are globals, destroyed when the game ends
 }
 
 //Définition de la fonction qui permet d'afficher la particule

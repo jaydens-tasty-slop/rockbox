@@ -52,6 +52,10 @@ struct browse_folder_info {
     const char* dir;
     int show_options;
 };
+/* HAVE_COVERS_QUESTION: the database updated or built anew because the user
+ * asked for it. If albums came with it, asks whether to make their covers.
+ * Returns 0, or the GO_TO_... that Covers was left for. */
+int database_build(bool rebuild);
 int browse_folder(void *param); /* in theme_menu.c as it is mostly used there */
 /* browse_folder()'s items' flags. With the edges' swipes (the gestures), Home
  * and Now Playing taken in the browser leave the menu that opened it, as

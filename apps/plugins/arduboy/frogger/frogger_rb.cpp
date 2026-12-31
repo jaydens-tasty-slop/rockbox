@@ -13,8 +13,9 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "Guide the frog across the road and river to the far bank.", "",
-    "Directions: hop.  Select (B) and Select + Down (A) are unused.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Directions: hop.  "
+    AB_HELP("Select (B) and Select + Down (A) are unused.", "A and B are unused."), "",
+    AB_HELP_MENU,
     NULL
 };
 

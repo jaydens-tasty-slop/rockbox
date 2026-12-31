@@ -103,13 +103,16 @@ void Game::_gettingStarted() {
 
         _reset();
 
-    } else if (gb.buttons.pressed(BUTTON_MENU)) {
+    }
+#ifndef HAVE_ONSCREEN_PAD   // (its MENU key works, but there are no potentiometers to set up)
+    else if (gb.buttons.pressed(BUTTON_MENU)) {
 
         _state = State::config;
 
         _sound.tick();
 
     }
+#endif
 
 }
 
@@ -372,7 +375,9 @@ void Game::_drawSplash() {
     gb.display.setColor(COLOR_GRAY);
     gb.display.print((SCREEN_WIDTH - (strlen(GAME_CREDIT) << 2)) >> 1, ys + 6, GAME_CREDIT);
     gb.display.setColor(COLOR_DARK_GRAY);
+#ifndef HAVE_ONSCREEN_PAD
     gb.display.print((SCREEN_WIDTH - (strlen(GAME_SETUP) << 2)) >> 1, SCREEN_HEIGHT - 8, GAME_SETUP);
+#endif
 
     if ((gb.frameCount >> 3) & 0x1) {
 

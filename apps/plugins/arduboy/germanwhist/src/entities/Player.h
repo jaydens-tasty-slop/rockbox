@@ -51,7 +51,7 @@ class Player {
     uint8_t handIdx = 0;
     uint8_t prevIdx = 0;
     uint8_t hand[13];
-    uint8_t prev[13];
+    uint8_t prev[26]; // both cards of 13 tricks
     uint8_t rank[13];
     bool suitsOpponent[4];
     

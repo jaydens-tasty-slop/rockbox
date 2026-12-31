@@ -341,6 +341,12 @@ static void _osd_update_viewport(struct osd *osd)
 /* Sync the backbuffer to the framebuffer image */
 static void _osd_update_back_buffer(struct osd *osd)
 {
+#ifdef HAVE_LCD_PALETTE
+    /* The framebuffer is packed, the back buffer is not */
+    fb_data *row = osd->back_bitmap_data;
+    for (int y = 0; y < osd->vp.height; y++, row += osd->back_bitmap_stride)
+        rb->lcd_read_row(osd->vp.x, osd->vp.y + y, osd->vp.width, row);
+#else
     /* Assume it's starting with default viewport for now */
     osd->lcd_set_framebuffer(osd->back_bitmap_data);
 #if LCD_DEPTH < 4
@@ -352,6 +358,7 @@ static void _osd_update_back_buffer(struct osd *osd)
                          osd->vp.height);
     /* Assume it was on default framebuffer for now */
     osd->lcd_set_framebuffer(NULL);
+#endif /* HAVE_LCD_PALETTE */
 }
 
 /* Erase the OSD to restore the framebuffer image */

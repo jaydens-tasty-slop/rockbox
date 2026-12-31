@@ -85,6 +85,20 @@ void ICODE_ATTR sample_output_stereo(struct sample_io_data *this,
 }
 #endif /* CPU */
 
+#ifdef HAVE_XIP_CODECS
+/* sample_output_stereo is in RAM anyway; sample_output_mono would run from
+   uncached flash, where it takes a sixth of the CPU, or need RAM of its own:
+   mono as two equal channels */
+static void sample_output_mono_as_stereo(struct sample_io_data *this,
+                                         struct dsp_buffer *src,
+                                         struct dsp_buffer *dst)
+{
+    src->p32[1] = src->p32[0];
+    sample_output_stereo(this, src, dst);
+}
+#define sample_output_mono sample_output_mono_as_stereo
+#endif
+
 /**
  * The "dither" code to convert the 24-bit samples produced by libmad was
  * taken from the coolplayer project - coolplayer.sourceforge.net

@@ -15,10 +15,10 @@ static const char *const help[] = {
     "A meteor mutated the zoo animals into robot Technoids. Beat the "
     "six bosses with your buster.", "",
     "Left/Right: move; on the map, pick a boss.", "",
-    "Select: jump / choose (B).", "",
-    "Select + Down: shoot (A); title: start.", "",
+    AB_HELP("Select: jump / choose (B).", "B: jump / choose."), "",
+    AB_HELP("Select + Down: shoot (A); title: start.", "A: shoot; title: start."), "",
     "Down: pause during a fight.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

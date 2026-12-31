@@ -14,9 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Fly the triangle wave between ceiling and floor and shoot the "
     "sawblades.", "",
-    "Hold Up: rise (let go to sink). Select: start / shoot (A).", "",
-    "Sel+Down: B (restart after a crash).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Hold Up: rise (let go to sink). "
+    AB_HELP("Select: start / shoot (A).", "A: start / shoot."), "",
+    AB_HELP("Sel+Down: B (restart after a crash).", "B: restart after a crash."), "",
+    AB_HELP_MENU,
     NULL
 };
 

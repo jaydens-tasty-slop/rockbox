@@ -15,10 +15,10 @@ static const char *const help[] = {
     "Drive the moon buggy: jump over craters and shoot the aliens and "
     "rocks.", "",
     "Left/Right: speed up and slow down.", "",
-    "Select: jump (B); starts the game.", "",
-    "Select + Down: fire (A).", "",
+    AB_HELP("Select: jump (B); starts the game.", "B: jump; starts the game."), "",
+    AB_HELP("Select + Down: fire (A).", "A: fire."), "",
     "Up / Down: sound on / off.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

@@ -489,7 +489,7 @@ bool Game::markScoringRows() {
 
                     // Left
 
-                    for (uint8_t col = 0; col < BOARD_WIDTH - 1; col++) {
+                    for (uint8_t col = 1; col < BOARD_WIDTH - 1; col++) {
 
                         if (this->isMarkedPart(gameBoard[col][row]) && (gameBoard[col - 1][row] == BoardType::Existing_Rock)) {
 
@@ -516,7 +516,7 @@ bool Game::markScoringRows() {
 
                     // Right
 
-                    for (uint8_t col = 1; col < BOARD_WIDTH; col++) {
+                    for (uint8_t col = 1; col < BOARD_WIDTH - 1; col++) {
 
                         if (this->isMarkedPart(gameBoard[col][row]) && (gameBoard[col + 1][row] == BoardType::Existing_Rock)) {
 
@@ -795,8 +795,8 @@ void Game::clearMarkedBlocks() {
 
                 for (int row2 = row; row2 >= 0; row2--) {
 
-                    gameBoard[col][row2] = gameBoard[col][row2 - 1];
-                    gameBoard_Frames[col][row2] = gameBoard_Frames[col][row2 - 1];
+                    gameBoard[col][row2] = row2 > 0 ? gameBoard[col][row2 - 1] : BoardType::None;
+                    gameBoard_Frames[col][row2] = row2 > 0 ? gameBoard_Frames[col][row2 - 1] : 0;
                     if (isMarkedPart(gameBoard[col][row2])) repeatRow = true;
                     
                 }

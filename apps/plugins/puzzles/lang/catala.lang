@@ -1,0 +1,4873 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Catalan. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: PUZZLES_GAME_TYPE
+  desc: an entry in the menu of a logic puzzle and a list's title: the sizes and difficulties the puzzle comes in
+  user: core
+  <source>
+    *: none
+    touchscreen: "Game type"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tipus de joc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_RESUME
+  desc: menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "Resume game"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Reprèn la partida"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_NEW
+  desc: menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "New game"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Partida nova"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_CUSTOM_TYPE
+  desc: menu entry and a list's title: set the size and difficulty of the puzzle oneself
+  user: core
+  <source>
+    *: none
+    touchscreen: "Custom type"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tipus personalitzat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_RESTART
+  desc: menu entry: the same puzzle from the start
+  user: core
+  <source>
+    *: none
+    touchscreen: "Restart game"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Reinicia la partida"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HINT
+  desc: menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "Hint"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pista"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_PENCIL_ALL
+  desc: menu entry: writes all numbers small into the empty squares, as candidates
+  user: core
+  <source>
+    *: none
+    touchscreen: "Fill in pencil marks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Omple les anotacions"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_SOLVE
+  desc: menu entry: the player shows the solution
+  user: core
+  <source>
+    *: none
+    touchscreen: "Solve"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Resol"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_PREFERENCES
+  desc: menu entry and a list's title: how the puzzle looks and is played
+  user: core
+  <source>
+    *: none
+    touchscreen: "Preferences"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Preferències"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_MANUAL
+  desc: menu entry: a long text about the puzzle, in English
+  user: core
+  <source>
+    *: none
+    touchscreen: "Manual"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~Manual"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_PLAY_THIS
+  desc: first entry of the list "Custom type": plays with what is set below it
+  user: core
+  <source>
+    *: none
+    touchscreen: "Play this"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Juga-hi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_SOLVING
+  desc: shown while the player works out the solution
+  user: core
+  <source>
+    *: none
+    touchscreen: "Solving the puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Resolent el trencaclosques"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_MAKING
+  desc: shown while the player makes a new puzzle
+  user: core
+  <source>
+    *: none
+    touchscreen: "Making a puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Creant un trencaclosques"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_BACK_STOPS
+  desc: below "Making a puzzle"
+  user: core
+  <source>
+    *: none
+    touchscreen: "Back stops it"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Back ho atura"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HELP
+  desc: help. {1}: what the puzzle is about, {2}: how to play it by touch, {3}: empty or the text about the button beside Redo
+  user: core
+  <source>
+    *: none
+    touchscreen: "{1}|{2}|The magnifier makes the squares larger: drag to move about, or in games where dragging does something, to the edge. Tap it again to see everything.{3}|The game is kept when you leave."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "{1}|{2}|La lupa fa les caselles més grans: arrossegueu per moure-us, o, en els jocs on arrossegar fa alguna cosa, arrossegueu fins a la vora. Toqueu-la un altre cop per veure-ho tot.{3}|La partida es conserva quan sortiu."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HELP_SECOND
+  desc: help: a button of the bar at the bottom, to the side of the button Redo
+  user: core
+  <source>
+    *: none
+    touchscreen: "|The button beside Redo swaps what a tap and holding do."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "|El botó del costat de Refés intercanvia el que fan un toc i mantenir premut."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_ABOUT
+  desc: about text. The names stay
+  user: core
+  <source>
+    *: none
+    touchscreen: "From Simon Tatham's Portable Puzzle Collection, copyright Simon Tatham and contributors, MIT licence.|Brought to Rockbox by Franklin Wei."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "De Simon Tatham's Portable Puzzle Collection, copyright Simon Tatham i col·laboradors, llicència MIT.|Portat a Rockbox per Franklin Wei."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_MAY_NOT_BE_SAVED
+  desc: message on leaving: the card gave an error
+  user: core
+  <source>
+    *: none
+    touchscreen: "The puzzle may not be saved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "És possible que no es desi la partida"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_UNREAD
+  desc: message on opening: the card gave an error, and nothing will be written over the old file
+  user: core
+  <source>
+    *: none
+    touchscreen: "The saved puzzle can't be read now. This one won't be saved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ara no es pot llegir la partida desada. Aquesta no es desarà"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_NO_MEMORY_FOR_SAVED
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Not enough memory for the saved puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "No hi ha prou memòria per a la partida desada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_NO_MEMORY_FOR_THAT
+  desc: message after a move or a menu entry
+  user: core
+  <source>
+    *: none
+    touchscreen: "Not enough memory for that"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "No hi ha prou memòria per a això"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_NO_MEMORY_FOR_SUCH
+  desc: message: no puzzle of this size could be made
+  user: core
+  <source>
+    *: none
+    touchscreen: "Not enough memory for such a puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "No hi ha prou memòria per a aquest trencaclosques"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TOO_LARGE
+  desc: message: the size chosen can't be played
+  user: core
+  <source>
+    *: none
+    touchscreen: "Too large: there isn't enough memory"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Massa gran: no hi ha prou memòria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_SOLVED
+  desc: message when the puzzle is done
+  user: core
+  <source>
+    *: none
+    touchscreen: "Solved!"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Resolt!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_LOST
+  desc: message
+  user: core
+  <source>
+    *: none
+    touchscreen: "Lost. Undo, or start again"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Heu perdut. Desfeu o torneu a començar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP_IS_NOW
+  desc: message after the button that swaps tapping and holding. %s: one of the next texts, such as "flag"
+  user: core
+  <source>
+    *: none
+    touchscreen: "A tap is now: %s"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ara un toc és: %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_AS_USUAL
+  desc: after "A tap is now:"
+  user: core
+  <source>
+    *: none
+    touchscreen: "as usual"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "normal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__LOCK
+  desc: after "A tap is now:"
+  user: blackbox,net
+  <source>
+    *: none
+    touchscreen: "lock"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "bloqueig"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NO_BRIDGE
+  desc: after "A tap is now:": a mark that no bridge goes there
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "no bridge"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "sense pont"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__A_LINE
+  desc: after "A tap is now:": draws a line between two squares
+  user: dominosa
+  <source>
+    *: none
+    touchscreen: "a line"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "una línia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__PENCIL
+  desc: after "A tap is now:": writes small
+  user: group,keen,map,solo,towers,undead,unequal
+  <source>
+    *: none
+    touchscreen: "pencil"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "llapis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__KEEP
+  desc: after "A tap is now:": keep a coloured peg for the next guess
+  user: guess
+  <source>
+    *: none
+    touchscreen: "keep"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "conservar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__MARK
+  desc: after "A tap is now:"
+  user: lightup
+  <source>
+    *: none
+    touchscreen: "mark"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "marca"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NOT_A_LINE
+  desc: after "A tap is now:": a mark that no line goes there
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "not a line"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "no hi ha línia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__UNSURE
+  desc: after "A tap is now:": a question mark
+  user: magnets
+  <source>
+    *: none
+    touchscreen: "unsure"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "dubte"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__FLAG
+  desc: after "A tap is now:": a flag on a mine
+  user: mines
+  <source>
+    *: none
+    touchscreen: "flag"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "bandera"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__WHITE
+  desc: after "A tap is now:": make a square white
+  user: mosaic,pattern,unruly
+  <source>
+    *: none
+    touchscreen: "white"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "blanc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__OTHER_WAY
+  desc: after "A tap is now:": turn or slide in the other direction
+  user: netslide,sixteen,slant,twiddle
+  <source>
+    *: none
+    touchscreen: "other way"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "sentit contrari"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NO_LINE
+  desc: after "A tap is now:": a mark that there is no line
+  user: palisade,pearl
+  <source>
+    *: none
+    touchscreen: "no line"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "sense línia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__DOT
+  desc: after "A tap is now:"
+  user: range
+  <source>
+    *: none
+    touchscreen: "dot"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "punt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__ERASE
+  desc: after "A tap is now:"
+  user: rect
+  <source>
+    *: none
+    touchscreen: "erase"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "esborrar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__BACKWARDS
+  desc: after "A tap is now:": link to the square before
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "backwards"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "enrere"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__CIRCLE
+  desc: after "A tap is now:"
+  user: singles
+  <source>
+    *: none
+    touchscreen: "circle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "cercle"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NO_TENT
+  desc: after "A tap is now:"
+  user: tents
+  <source>
+    *: none
+    touchscreen: "no tent"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "sense tenda"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NO_TRACK
+  desc: after "A tap is now:"
+  user: tracks
+  <source>
+    *: none
+    touchscreen: "no track"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "sense via"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_TAP__NOTHING
+  desc: not shown: a held finger does nothing more than a tap in these
+  user: cube,fifteen,filling,flip,flood,galaxies,inertia,pegs,samegame,slide,sokoban,untangle
+  <source>
+    *: none
+    touchscreen: "-"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~-"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__NUMBERS
+  desc: help: how to play Sudoku and the like. Pencil marks: small numbers as notes
+  user: keen,solo
+  <source>
+    *: none
+    touchscreen: "Tap a square, then a number. For pencil marks hold the square, or turn on the pencil."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella i després un número. Per a les anotacions, mantingueu la casella o activeu el llapis."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__BLACK_BOX
+  desc: help: how to play. "Square": a square of the board, in all of these
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "Tap the edge to fire a laser, a square to mark a ball. Hold a square to lock it. The top left corner checks your answer."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu la vora per disparar un làser, una casella per marcar una bola. Mantingueu una casella per bloquejar-la. La cantonada superior esquerra comprova la resposta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__BRIDGES
+  desc: help: how to play
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "Drag from one island to another; again for a second bridge, and once more for none. Tap an island that is done. Hold and drag to mark that no bridge goes there."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Arrossegueu d'una illa a una altra; repetiu-ho per a un segon pont, i un cop més per treure'ls. Toqueu una illa que ja estigui feta. Manteniu i arrossegueu per marcar que no hi va cap pont."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__CUBE
+  desc: help: how to play. The solid: a cube or the like, that rolls on the board
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Tap on the side the solid should roll to."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu al costat cap on ha de rodar el sòlid."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__DOMINOSA
+  desc: help: how to play
+  user: dominosa
+  <source>
+    *: none
+    touchscreen: "Tap between two numbers to lay a domino. Hold there to draw a line where none can be."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu entre dos números per posar un dòmino. Mantingueu-hi per dibuixar una línia on no en pot anar cap."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__FIFTEEN
+  desc: help: how to play
+  user: fifteen
+  <source>
+    *: none
+    touchscreen: "Tap a tile in the row or column of the gap to slide it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una fitxa de la fila o columna del forat per fer-la lliscar."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__FILLING
+  desc: help: how to play
+  user: filling
+  <source>
+    *: none
+    touchscreen: "Tap a square or drag over some, then tap a number."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella o arrossegueu per unes quantes, i toqueu un número."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__FLIP
+  desc: help: how to play. Each square has a small diagram of the squares that it turns over
+  user: flip
+  <source>
+    *: none
+    touchscreen: "Tap a square to flip it and those in its diagram."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella per girar-la, i les del seu diagrama."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__FLOOD
+  desc: help: how to play
+  user: flood
+  <source>
+    *: none
+    touchscreen: "Tap a square: the top left corner's region takes its colour."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella: la regió de dalt a l'esquerra n'agafa el color."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__GALAXIES
+  desc: help: how to play
+  user: galaxies
+  <source>
+    *: none
+    touchscreen: "Tap an edge between squares to draw or remove it. Drag from a dot to a square to note that it belongs to the dot."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una vora entre caselles per dibuixar-la o treure-la. Arrossegueu d'un punt a una casella per indicar que hi pertany."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__GROUP
+  desc: help: how to play.
+  user: group
+  <source>
+    *: none
+    touchscreen: "Tap a square, then a number. For pencil marks hold the square, or turn on the pencil. Drag a letter at the edge to move its row and column."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella i després un número. Per a les anotacions, mantingueu la casella o activeu el llapis. Arrossegueu una lletra de la vora per moure'n la fila i la columna."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__GUESS
+  desc: help: how to play. Pegs of a colour are put in a row; small dots tell how right they are
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Drag colours into the row. When it is full, tap the small dots beside it to check it. Hold a peg to keep it for the next row."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Arrossegueu colors a la fila. Quan sigui plena, toqueu els punts petits del costat per comprovar-la. Mantingueu una fitxa per conservar-la a la fila següent."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__INERTIA
+  desc: help: how to play
+  user: inertia
+  <source>
+    *: none
+    touchscreen: "Tap on the side the ball should go to, also diagonally. It slides until something stops it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu al costat cap on ha d'anar la bola, també en diagonal. Llisca fins que alguna cosa l'atura."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__LIGHT_UP
+  desc: help: how to play
+  user: lightup
+  <source>
+    *: none
+    touchscreen: "Tap a square for a bulb, again for a mark that none goes there. Hold for the mark at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella per posar una bombeta, un altre cop per marcar que no n'hi va cap. Mantingueu per marcar-ho directament."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__LOOPY
+  desc: help: how to play
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Tap an edge for a line, again for none there, once more to clear it. Hold to rule it out at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una vora per posar una línia, un altre cop per marcar que no n'hi ha, i un cop més per esborrar. Mantingueu per descartar-la directament."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__MAGNETS
+  desc: help: how to play. A domino: two squares that hold a magnet, or a blank piece
+  user: magnets
+  <source>
+    *: none
+    touchscreen: "Tap a domino to turn the magnet round. Hold it for a blank one or a question mark. Tap a clue to mark it done."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu un dòmino per girar l'imant. Mantingueu-lo per a un de buit o un interrogant. Toqueu una pista per marcar-la com a feta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__MAP
+  desc: help: how to play
+  user: map
+  <source>
+    *: none
+    touchscreen: "Drag a colour from one region to another, or from outside to clear one. Hold and drag to pencil it in."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Arrossegueu un color d'una regió a una altra, o des de fora per esborrar-ne una. Manteniu i arrossegueu per anotar-lo a llapis."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__MINES
+  desc: help: how to play
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Tap a square to open it, hold it to flag it. Tap a number whose mines are all flagged to open the rest around it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella per obrir-la, mantingueu-la per posar-hi una bandera. Toqueu un número amb totes les mines marcades per obrir la resta del voltant."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__BLACK_WHITE_ROW
+  desc: help: how to play
+  user: mosaic,pattern
+  <source>
+    *: none
+    touchscreen: "Tap a square for black, again for white, or drag along a row. Hold for white at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella per a negre, un altre cop per a blanc, o arrossegueu per una fila. Mantingueu per a blanc directament."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__NET
+  desc: help: how to play
+  user: net
+  <source>
+    *: none
+    touchscreen: "Drag a tile round or tap it to turn it left. Hold it to lock it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Arrossegueu una fitxa per fer-la girar o toqueu-la per girar-la a l'esquerra. Mantingueu-la per bloquejar-la."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SLIDE_ROWS
+  desc: help: how to play
+  user: netslide,sixteen
+  <source>
+    *: none
+    touchscreen: "Tap an arrow to slide its row. Hold it to slide the other way."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una fletxa per fer lliscar la fila. Mantingueu-la per fer-la lliscar al revés."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__PALISADE
+  desc: help: how to play
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Tap an edge between squares for a line. Hold to mark that there is none."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una vora entre caselles per posar una línia. Mantingueu per marcar que no n'hi ha."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__PEARL
+  desc: help: how to play
+  user: pearl
+  <source>
+    *: none
+    touchscreen: "Drag along the squares to draw the loop, and again to remove it. Hold an edge to mark that no line crosses it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Arrossegueu per les caselles per dibuixar el circuit, i un altre cop per treure'l. Mantingueu una vora per marcar que cap línia la travessa."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__PEGS
+  desc: help: how to play
+  user: pegs
+  <source>
+    *: none
+    touchscreen: "Drag a peg over its neighbour into a hole."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Arrossegueu una fitxa per sobre de la veïna fins a un forat."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__RANGE
+  desc: help: how to play
+  user: range
+  <source>
+    *: none
+    touchscreen: "Tap a square for black, again for a dot. Hold for a dot at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella per a negre, un altre cop per a un punt. Mantingueu per al punt directament."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__RECTANGLES
+  desc: help: how to play
+  user: rect
+  <source>
+    *: none
+    touchscreen: "Drag from corner to corner to draw a rectangle; tap an edge to draw or remove it. Hold and drag to erase."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Arrossegueu de cantonada a cantonada per dibuixar un rectangle; toqueu una vora per dibuixar-la o treure-la. Manteniu i arrossegueu per esborrar."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SAME_GAME
+  desc: help: how to play
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Tap a group to select it, and again to remove it."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu un grup per seleccionar-lo, i un altre cop per treure'l."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SIGNPOST
+  desc: help: how to play
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Drag from a square to the one that comes next. Hold and drag to the one before. Drag off the grid to undo a link."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Arrossegueu d'una casella a la que ve després. Manteniu i arrossegueu cap a l'anterior. Arrossegueu fora de la graella per desfer un enllaç."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SINGLES
+  desc: help: how to play
+  user: singles
+  <source>
+    *: none
+    touchscreen: "Tap a number to black it out. Hold it to circle one that stays."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu un número per ennegrir-lo. Mantingueu-lo per encerclar-ne un que es queda."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SLANT
+  desc: help: how to play. The lines go across a square from corner to corner
+  user: slant
+  <source>
+    *: none
+    touchscreen: "Tap a square to turn its line. Hold it for the other line first."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella per girar la línia. Mantingueu-la per posar primer l'altra línia."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SLIDE
+  desc: help: how to play
+  user: slide
+  <source>
+    *: none
+    touchscreen: "Drag the blocks."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Arrossegueu els blocs."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__SOKOBAN
+  desc: help: how to play. The player: the figure on the board
+  user: sokoban
+  <source>
+    *: none
+    touchscreen: "Tap on the side of the player to go or push to."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu al costat del jugador cap on voleu anar o empènyer."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__TENTS
+  desc: help: how to play
+  user: tents
+  <source>
+    *: none
+    touchscreen: "Tap a square for a tent, again for none. Drag along a row to mark all of it. Tap a number to mark it done."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella per a una tenda, un altre cop per treure-la. Arrossegueu per una fila per marcar-la tota. Toqueu un número per marcar-lo com a fet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__TOWERS
+  desc: help: how to play.
+  user: towers
+  <source>
+    *: none
+    touchscreen: "Tap a square, then a number. For pencil marks hold the square, or turn on the pencil. Tap a clue to mark it done."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella i després un número. Per a les anotacions, mantingueu la casella o activeu el llapis. Toqueu una pista per marcar-la com a feta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__TRACKS
+  desc: help: how to play
+  user: tracks
+  <source>
+    *: none
+    touchscreen: "Tap a square or an edge for a track, or drag along the way it goes. Hold to mark that there is none."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella o una vora per a una via, o arrossegueu pel camí que segueix. Mantingueu per marcar que no n'hi ha."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__TWIDDLE
+  desc: help: how to play
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "Tap the middle of a block to turn it left. Hold it to turn it right."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu el mig d'un bloc per girar-lo a l'esquerra. Mantingueu-lo per girar-lo a la dreta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__UNDEAD
+  desc: help: how to play. G, V and Z are keys on the screen and stay
+  user: undead
+  <source>
+    *: none
+    touchscreen: "Tap a square, then G for a ghost, V for a vampire or Z for a zombie. Hold the square for pencil marks. Tap a clue to mark it done."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella i després G per a un fantasma, V per a un vampir o Z per a un zombi. Mantingueu la casella per a anotacions. Toqueu una pista per marcar-la com a feta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__UNEQUAL
+  desc: help: how to play. A sign: "greater than" between two squares
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Tap a square, then a number. For pencil marks hold the square, or turn on the pencil. Tap a sign to mark it done."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella i després un número. Per a les anotacions, mantingueu la casella o activeu el llapis. Toqueu un signe per marcar-lo com a fet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__BLACK_WHITE
+  desc: help: how to play
+  user: unruly
+  <source>
+    *: none
+    touchscreen: "Tap a square for black, again for white. Hold for white at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Toqueu una casella per a negre, un altre cop per a blanc. Mantingueu per a blanc directament."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_HOW__UNTANGLE
+  desc: help: how to play
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Drag the points until no lines cross."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Arrossegueu els punts fins que no es creui cap línia."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__BLACKBOX
+  desc: what the puzzle is about, first line of the help
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "Find the hidden balls in the box by bouncing laser beams off them."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Trobeu les boles amagades a la caixa fent-hi rebotar raigs làser."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__BRIDGES
+  desc: what the puzzle is about
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "Connect all the islands with a network of bridges."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Connecteu totes les illes amb una xarxa de ponts."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__CUBE
+  desc: what the puzzle is about
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Pick up all the blue squares by rolling the cube over them."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Recolliu tots els quadrats blaus fent-hi rodar el cub."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__DOMINOSA
+  desc: what the puzzle is about
+  user: dominosa
+  <source>
+    *: none
+    touchscreen: "Tile the rectangle with a full set of dominoes."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Cobriu el rectangle amb un joc complet de dòmino."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__FIFTEEN
+  desc: what the puzzle is about
+  user: fifteen
+  <source>
+    *: none
+    touchscreen: "Slide the tiles around to arrange them into order."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Feu lliscar les fitxes per posar-les en ordre."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__FILLING
+  desc: what the puzzle is about
+  user: filling
+  <source>
+    *: none
+    touchscreen: "Mark every square with the area of its containing region."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Marqueu cada casella amb l'àrea de la regió que la conté."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__FLIP
+  desc: what the puzzle is about
+  user: flip
+  <source>
+    *: none
+    touchscreen: "Flip groups of squares to light them all up at once."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Gireu grups de caselles per encendre-les totes alhora."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__FLOOD
+  desc: what the puzzle is about
+  user: flood
+  <source>
+    *: none
+    touchscreen: "Turn the grid the same colour in as few flood fills as possible."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Deixeu la graella d'un sol color amb el mínim d'ompliments possible."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__GALAXIES
+  desc: what the puzzle is about
+  user: galaxies
+  <source>
+    *: none
+    touchscreen: "Divide the grid into rotationally symmetric regions each centred on a dot."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Dividiu la graella en regions amb simetria de rotació, cadascuna centrada en un punt."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__GROUP
+  desc: what the puzzle is about. A Cayley table: the multiplication table of a mathematical group
+  user: group
+  <source>
+    *: none
+    touchscreen: "Complete the unfinished Cayley table of a group."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Completeu la taula de Cayley inacabada d'un grup."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__GUESS
+  desc: what the puzzle is about
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Guess the hidden combination of colours."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Endevineu la combinació oculta de colors."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__INERTIA
+  desc: what the puzzle is about
+  user: inertia
+  <source>
+    *: none
+    touchscreen: "Collect all the gems without running into any of the mines."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Recolliu totes les gemmes sense topar amb cap mina."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__KEEN
+  desc: what the puzzle is about. Latin square: each number once in every row and column
+  user: keen
+  <source>
+    *: none
+    touchscreen: "Complete the latin square in accordance with the arithmetic clues."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Completeu el quadrat llatí segons les pistes aritmètiques."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__LIGHTUP
+  desc: what the puzzle is about
+  user: lightup
+  <source>
+    *: none
+    touchscreen: "Place bulbs to light up all the squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Col·loqueu bombetes per il·luminar totes les caselles."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__LOOPY
+  desc: what the puzzle is about
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Draw a single closed loop, given clues about number of adjacent edges."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Dibuixeu un sol circuit tancat, amb pistes sobre el nombre de costats adjacents."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__MAGNETS
+  desc: what the puzzle is about
+  user: magnets
+  <source>
+    *: none
+    touchscreen: "Place magnets to satisfy the clues and avoid like poles touching."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Col·loqueu imants que compleixin les pistes sense que es toquin pols iguals."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__MAP
+  desc: what the puzzle is about
+  user: map
+  <source>
+    *: none
+    touchscreen: "Colour the map so that adjacent regions are never the same colour."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pinteu el mapa de manera que dues regions veïnes no tinguin mai el mateix color."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__MINES
+  desc: what the puzzle is about
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Find all the mines without treading on any of them."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Trobeu totes les mines sense trepitjar-ne cap."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__MOSAIC
+  desc: what the puzzle is about
+  user: mosaic
+  <source>
+    *: none
+    touchscreen: "Fill in the grid given clues about number of nearby black squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ompliu la graella amb pistes sobre el nombre de quadrats negres propers."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__NET
+  desc: what the puzzle is about
+  user: net
+  <source>
+    *: none
+    touchscreen: "Rotate each tile to reassemble the network."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Gireu cada fitxa per refer la xarxa."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__NETSLIDE
+  desc: what the puzzle is about
+  user: netslide
+  <source>
+    *: none
+    touchscreen: "Slide a row at a time to reassemble the network."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Feu lliscar una fila cada cop per refer la xarxa."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__PALISADE
+  desc: what the puzzle is about
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Divide the grid into equal-sized areas in accordance with the clues."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Dividiu la graella en zones de la mateixa mida segons les pistes."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__PATTERN
+  desc: what the puzzle is about
+  user: pattern
+  <source>
+    *: none
+    touchscreen: "Fill in the pattern in the grid, given only the lengths of runs of black squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Completeu el dibuix de la graella només amb les llargades de les sèries de quadrats negres."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__PEARL
+  desc: what the puzzle is about
+  user: pearl
+  <source>
+    *: none
+    touchscreen: "Draw a single closed loop, given clues about corner and straight squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Dibuixeu un sol circuit tancat, amb pistes sobre caselles de gir i rectes."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__PEGS
+  desc: what the puzzle is about
+  user: pegs
+  <source>
+    *: none
+    touchscreen: "Jump pegs over each other to remove all but one."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Salteu fitxes les unes per sobre de les altres fins que en quedi una."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__RANGE
+  desc: what the puzzle is about
+  user: range
+  <source>
+    *: none
+    touchscreen: "Place black squares to limit the visible distance from each numbered cell."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Col·loqueu quadrats negres per limitar la distància visible des de cada casella numerada."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__RECT
+  desc: what the puzzle is about
+  user: rect
+  <source>
+    *: none
+    touchscreen: "Divide the grid into rectangles with areas equal to the numbers."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Dividiu la graella en rectangles amb àrees iguals als números."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SAMEGAME
+  desc: what the puzzle is about
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Clear the grid by removing touching groups of the same colour squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Buideu la graella traient grups de quadrats del mateix color que es toquen."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SIGNPOST
+  desc: what the puzzle is about
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Connect the squares into a path following the arrows."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Enllaceu les caselles en un camí seguint les fletxes."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SINGLES
+  desc: what the puzzle is about
+  user: singles
+  <source>
+    *: none
+    touchscreen: "Black out the right set of duplicate numbers."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ennegriu el conjunt correcte de números repetits."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SIXTEEN
+  desc: what the puzzle is about
+  user: sixteen
+  <source>
+    *: none
+    touchscreen: "Slide a row at a time to arrange the tiles into order."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Feu lliscar una fila cada cop per posar les fitxes en ordre."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SLANT
+  desc: what the puzzle is about
+  user: slant
+  <source>
+    *: none
+    touchscreen: "Draw a maze of slanting lines that matches the clues."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Dibuixeu un laberint de línies inclinades que coincideixi amb les pistes."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SLIDE
+  desc: what the puzzle is about
+  user: slide
+  <source>
+    *: none
+    touchscreen: "Slide the blocks to let the key block out."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Feu lliscar els blocs per deixar sortir el bloc clau."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SOKOBAN
+  desc: what the puzzle is about
+  user: sokoban
+  <source>
+    *: none
+    touchscreen: "Push all the barrels into the target squares."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Empenyeu tots els barrils fins a les caselles de destinació."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__SOLO
+  desc: what the puzzle is about: Sudoku
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Fill in the grid so that each row, column and square block contains one of every digit."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ompliu la graella de manera que cada fila, columna i quadre tingui una vegada cada xifra."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__TENTS
+  desc: what the puzzle is about
+  user: tents
+  <source>
+    *: none
+    touchscreen: "Place a tent next to each tree."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Col·loqueu una tenda al costat de cada arbre."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__TOWERS
+  desc: what the puzzle is about
+  user: towers
+  <source>
+    *: none
+    touchscreen: "Complete the latin square of towers in accordance with the clues."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Completeu el quadrat llatí de torres segons les pistes."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__TRACKS
+  desc: what the puzzle is about
+  user: tracks
+  <source>
+    *: none
+    touchscreen: "Fill in the railway track according to the clues."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Completeu la via del tren segons les pistes."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__TWIDDLE
+  desc: what the puzzle is about
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "Rotate the tiles around themselves to arrange them into order."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Gireu les fitxes sobre si mateixes per posar-les en ordre."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__UNDEAD
+  desc: what the puzzle is about
+  user: undead
+  <source>
+    *: none
+    touchscreen: "Place ghosts, vampires and zombies so that the right numbers of them can be seen in mirrors."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Col·loqueu fantasmes, vampirs i zombis de manera que se'n vegi el nombre correcte als miralls."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__UNEQUAL
+  desc: what the puzzle is about
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Complete the latin square in accordance with the > signs."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Completeu el quadrat llatí segons els signes >."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__UNRULY
+  desc: what the puzzle is about
+  user: unruly
+  <source>
+    *: none
+    touchscreen: "Fill in the black and white grid to avoid runs of three."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ompliu la graella en blanc i negre evitant sèries de tres."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_GOAL__UNTANGLE
+  desc: what the puzzle is about
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Reposition the points so that the lines do not cross."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Recol·loqueu els punts de manera que les línies no es creuin."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TRIVIAL
+  desc: a puzzle's difficulty, in a list
+  user: dominosa,group,guess,solo,unequal,unruly
+  <source>
+    *: none
+    touchscreen: "Trivial"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~Trivial"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_EASY
+  desc: a puzzle's difficulty, in a list
+  user: bridges,flood,keen,lightup,loopy,magnets,map,pearl,singles,slant,tents,towers,tracks,undead,unequal,unruly
+  <source>
+    *: none
+    touchscreen: "Easy"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Fàcil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BASIC
+  desc: a puzzle's difficulty, in a list
+  user: dominosa,solo
+  <source>
+    *: none
+    touchscreen: "Basic"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Bàsic"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NORMAL
+  desc: a puzzle's difficulty, in a list
+  user: galaxies,group,keen,loopy,map,undead,unruly
+  <source>
+    *: none
+    touchscreen: "Normal"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~Normal"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MEDIUM
+  desc: a puzzle's difficulty, in a list
+  user: bridges,flood
+  <source>
+    *: none
+    touchscreen: "Medium"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mitjà"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_INTERMEDIATE
+  desc: a puzzle's difficulty, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Intermediate"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Intermedi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TRICKY
+  desc: a puzzle's difficulty, in a list
+  user: lightup,loopy,magnets,pearl,singles,tents,tracks,undead,unequal
+  <source>
+    *: none
+    touchscreen: "Tricky"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Complicat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ADVANCED
+  desc: a puzzle's difficulty, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Advanced"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Avançat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_HARD
+  desc: a puzzle's difficulty, in a list
+  user: bridges,dominosa,flood,group,keen,lightup,loopy,map,slant,towers,tracks
+  <source>
+    *: none
+    touchscreen: "Hard"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Difícil"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_EXTREME
+  desc: a puzzle's difficulty, in a list
+  user: dominosa,group,keen,solo,towers,unequal
+  <source>
+    *: none
+    touchscreen: "Extreme"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Extrem"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNREASONABLE
+  desc: a puzzle's difficulty, in a list
+  user: galaxies,group,keen,map,solo,towers
+  <source>
+    *: none
+    touchscreen: "Unreasonable"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Irracional"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_RECURSIVE
+  desc: a puzzle's difficulty, in a list
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Recursive"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Recursiu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WIDTH
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: blackbox,bridges,cube,fifteen,filling,flip,flood,galaxies,inertia,lightup,loopy,magnets,map,mines,mosaic,net,netslide,palisade,pattern,pearl,pegs,range,rect,samegame,signpost,singles,sixteen,slant,slide,sokoban,tents,tracks,twiddle,undead,unruly
+  <source>
+    *: none
+    touchscreen: "Width"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Amplada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_HEIGHT
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: blackbox,bridges,cube,fifteen,filling,flip,flood,galaxies,inertia,lightup,loopy,magnets,map,mines,mosaic,net,netslide,palisade,pattern,pearl,pegs,range,rect,samegame,signpost,singles,sixteen,slant,slide,sokoban,tents,tracks,twiddle,undead,unruly
+  <source>
+    *: none
+    touchscreen: "Height"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Alçada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WIDTH_TOP
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Width / top"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Amplada / dalt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_HEIGHT_BOTTOM
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Height / bottom"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Alçada / baix"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GRID_SIZE
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: group,keen,towers
+  <source>
+    *: none
+    touchscreen: "Grid size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mida de la graella"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SIZE_S_S
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Size (s*s)"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mida (s*s)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SIZE
+  desc: a setting of a puzzle, in a list: the puzzle's size
+  user: mosaic,unequal
+  <source>
+    *: none
+    touchscreen: "Size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mida"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DIFFICULTY
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: bridges,dominosa,galaxies,group,keen,lightup,loopy,magnets,map,pearl,singles,slant,solo,tents,towers,tracks,undead,unequal,unruly
+  <source>
+    *: none
+    touchscreen: "Difficulty"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Dificultat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SYMMETRY
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: lightup,solo
+  <source>
+    *: none
+    touchscreen: "Symmetry"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Simetria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NUMBER_OF_SHUFFLING_MOVES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: netslide,sixteen,twiddle
+  <source>
+    *: none
+    touchscreen: "Number of shuffling moves"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Moviments de barreja"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WALLS_WRAP_AROUND
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: net,netslide
+  <source>
+    *: none
+    touchscreen: "Walls wrap around"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Parets que fan la volta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BARRIER_PROBABILITY
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: net,netslide
+  <source>
+    *: none
+    touchscreen: "Barrier probability"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Probabilitat de barreres"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ENSURE_UNIQUE_SOLUTION
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: net,rect
+  <source>
+    *: none
+    touchscreen: "Ensure unique solution"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Garanteix solució única"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ENSURE_SOLUBILITY
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: mines,samegame
+  <source>
+    *: none
+    touchscreen: "Ensure solubility"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Garanteix que té solució"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNIQUE_ROWS_AND_COLUMNS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: unruly
+  <source>
+    *: none
+    touchscreen: "Unique rows and columns"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Files i columnes úniques"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TYPE_OF_SOLID
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Type of solid"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tipus de sòlid"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_STRIP_CLUES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: magnets
+  <source>
+    *: none
+    touchscreen: "Strip clues"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pistes en tires"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_START_AND_END_IN_CORNERS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Start and end in corners"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Inici i final a les cantonades"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SHAPE_TYPE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: flip
+  <source>
+    *: none
+    touchscreen: "Shape type"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tipus de forma"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SCORING_SYSTEM
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Scoring system"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sistema de puntuació"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ROWS_OF_SUB_BLOCKS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Rows of sub-blocks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Files de subblocs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_COLUMNS_OF_SUB_BLOCKS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Columns of sub-blocks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Columnes de subblocs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ROTATING_BLOCK_SIZE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "Rotating block size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mida del bloc giratori"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_REGIONS_SETTING
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: map
+  <source>
+    *: none
+    touchscreen: "Regions"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~Regions"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_REGION_SIZE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Region size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mida de les regions"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_PEGS_PER_GUESS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Pegs per guess"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Fitxes per intent"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ORIENTATION_MATTERS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "Orientation matters"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "L'orientació importa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ONE_NUMBER_PER_ROW
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "One number per row"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Un número per fila"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NUMBER_OF_POINTS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Number of points"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nombre de punts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NO_OF_COLOURS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "No. of colours"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nombre de colors"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NO_OF_BALLS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "No. of balls"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Nombre de boles"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_COLOURS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: flood,guess
+  <source>
+    *: none
+    touchscreen: "Colours"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Colors"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GUESSES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Guesses"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Intents"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MINES_SETTING
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Mines"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~Mines"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MULTIPLICATION_ONLY
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: keen
+  <source>
+    *: none
+    touchscreen: "Multiplication only"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Només multiplicació"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MODE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Mode"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~Mode"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MAXIMUM_NUMBER_ON_DOMINOES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: dominosa
+  <source>
+    *: none
+    touchscreen: "Maximum number on dominoes"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Número màxim als dòminos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MAX_BRIDGES_PER_DIRECTION
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "Max. bridges per direction"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Màx. ponts per direcció"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_KILLER_DIGIT_SUMS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Killer (digit sums)"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Killer (sumes de xifres)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_JIGSAW_IRREGULARLY_SHAPED_SUB_BLOCKS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: solo
+  <source>
+    *: none
+    touchscreen: "Jigsaw (irregularly shaped sub-blocks)"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Jigsaw (subblocs irregulars)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GRID_TYPE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Grid type"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tipus de graella"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_EXTRA_MOVES_PERMITTED
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: flood
+  <source>
+    *: none
+    touchscreen: "Extra moves permitted"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Moviments extra permesos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_EXPANSION_FACTOR
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: bridges,rect
+  <source>
+    *: none
+    touchscreen: "Expansion factor"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Factor d'expansió"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DISALLOW_CONSECUTIVE_1_CLUES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: tracks
+  <source>
+    *: none
+    touchscreen: "Disallow consecutive 1 clues"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "No permetre pistes 1 seguides"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BOARD_TYPE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: pegs
+  <source>
+    *: none
+    touchscreen: "Board type"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tipus de tauler"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ALLOW_UNSOLUBLE
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: pearl
+  <source>
+    *: none
+    touchscreen: "Allow unsoluble"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Permet irresolubles"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ALLOW_LOOPS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "Allow loops"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Permet circuits"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ALLOW_DUPLICATES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Allow duplicates"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Permet duplicats"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ALLOW_BLANKS
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Allow blanks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Permet buits"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AGGRESSIVE_GENERATION_LONGER
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: mosaic
+  <source>
+    *: none
+    touchscreen: "Aggressive generation (longer)"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Generació agressiva (més lenta)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AGE_OF_ISLAND_SQUARES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "age of island squares"
+  </source>
+  <dest>
+    *: none
+    touchscreen: " de caselles d'illa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AGE_OF_BLACK_SQUARES
+  desc: a setting of a puzzle, in a list. The value stands after it
+  user: lightup
+  <source>
+    *: none
+    touchscreen: "age of black squares"
+  </source>
+  <dest>
+    *: none
+    touchscreen: " de caselles negres"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_PUZZLE_APPEARANCE
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: pearl,towers
+  <source>
+    *: none
+    touchscreen: "Puzzle appearance"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aspecte del trencaclosques"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MOUSE_BUTTON_ORDER
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: range,slant
+  <source>
+    *: none
+    touchscreen: "Mouse button order"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ordre dels botons del ratolí"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_VICTORY_ROTATION_EFFECT
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Victory rotation effect"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Efecte de rotació de victòria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_VICTORY_FLASH_EFFECT
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Victory flash effect"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Efecte de centelleig de victòria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SNAP_POINTS_TO_A_GRID
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Snap points to a grid"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Ajusta els punts a una graella"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SHOW_POSSIBLE_BRIDGE_LOCATIONS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: bridges
+  <source>
+    *: none
+    touchscreen: "Show possible bridge locations"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mostra llocs possibles de pont"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SHOW_NUMBERS_ON_BLACK_SQUARES
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: singles
+  <source>
+    *: none
+    touchscreen: "Show numbers on black squares"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mostra números als quadrats negres"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SHOW_EDGES_THAT_CROSS_ANOTHER_EDGE
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Show edges that cross another edge"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mostra les arestes que se'n creuen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SENSE_OF_ARROW_KEYS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: fifteen
+  <source>
+    *: none
+    touchscreen: "Sense of arrow keys"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Sentit de les fletxes del teclat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NUMBER_REGIONS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Number regions"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Numera les regions"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MONSTER_REPRESENTATION
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: undead
+  <source>
+    *: none
+    touchscreen: "Monster representation"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Representació dels monstres"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_LABEL_COLOURS_WITH_NUMBERS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: guess
+  <source>
+    *: none
+    touchscreen: "Label colours with numbers"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Etiqueta els colors amb números"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_FADE_GROUNDED_COMPONENTS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: slant
+  <source>
+    *: none
+    touchscreen: "Fade grounded components"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Atenua els components connectats a terra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DRAW_NON_LIGHT_MARKS_EVEN_WHEN_LIT
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: lightup
+  <source>
+    *: none
+    touchscreen: "Draw non-light marks even when lit"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Dibuixa marques de sense llum fins i tot si està il·luminat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DRAW_EXCLUDED_GRID_LINES_FAINTLY
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Draw excluded grid lines faintly"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Línies excloses de la graella tènues"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DISPLAY_STYLE_FOR_VERTICES
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Display style for vertices"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Estil dels vèrtexs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DISPLAY_STYLE_FOR_STIPPLE_MARKS
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Display style for stipple marks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Estil de les marques de puntejat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CURSOR_MODE
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Cursor mode"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mode del cursor"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AUTO_FOLLOW_UNIQUE_PATHS_OF_EDGES
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Auto-follow unique paths of edges"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Segueix sol els camins únics d'arestes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AUTOMATICALLY_CLEAR_EDGES_IN_COMPLETED_REGIO
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Automatically clear edges in completed regions"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Esborra arestes en regions completes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_KEEP_MOUSE_HIGHLIGHT_AFTER_CHANGING_A_PENCIL
+  desc: a setting of how a puzzle looks or is played, in a list
+  user: group,keen,solo,towers,undead,unequal
+  <source>
+    *: none
+    touchscreen: "Keep mouse highlight after changing a pencil mark"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Manté el ressaltat en canviar una anotació"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NONE
+  desc: a choice of such a setting, in a list
+  user: lightup,solo
+  <source>
+    *: none
+    touchscreen: "None"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Cap"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_RANDOM
+  desc: a choice of such a setting, in a list
+  user: flip,pegs
+  <source>
+    *: none
+    touchscreen: "Random"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aleatori"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CROSSES
+  desc: a choice of such a setting, in a list
+  user: flip
+  <source>
+    *: none
+    touchscreen: "Crosses"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Creus"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CROSS
+  desc: a choice of such a setting, in a list
+  user: pegs
+  <source>
+    *: none
+    touchscreen: "Cross"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Creu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_OCTAGON
+  desc: a choice of such a setting, in a list
+  user: pegs
+  <source>
+    *: none
+    touchscreen: "Octagon"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Octàgon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SMALL
+  desc: a choice of such a setting, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Small"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Petit"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_LARGE
+  desc: a choice of such a setting, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Large"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Gran"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CIRCLES
+  desc: a choice of such a setting, in a list
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Circles"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Cercles"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NUMBERS
+  desc: a choice of such a setting, in a list
+  user: untangle
+  <source>
+    *: none
+    touchscreen: "Numbers"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Números"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_PICTURES
+  desc: a choice of such a setting, in a list
+  user: undead
+  <source>
+    *: none
+    touchscreen: "Pictures"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Imatges"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_LETTERS
+  desc: a choice of such a setting, in a list
+  user: undead
+  <source>
+    *: none
+    touchscreen: "Letters"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Lletres"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_HALF_GRID
+  desc: a choice of such a setting, in a list
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Half-grid"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mitja graella"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_FULL_GRID
+  desc: a choice of such a setting, in a list
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "Full-grid"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Graella completa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TRADITIONAL
+  desc: a choice of such a setting, in a list
+  user: pearl
+  <source>
+    *: none
+    touchscreen: "Traditional"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tradicional"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_LOOPY_STYLE
+  desc: a choice of such a setting, in a list
+  user: pearl
+  <source>
+    *: none
+    touchscreen: "Loopy-style"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Estil Loopy"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNEQUAL
+  desc: a choice of such a setting, in a list
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Unequal"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Desigual"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ADJACENT
+  desc: a choice of such a setting, in a list
+  user: unequal
+  <source>
+    *: none
+    touchscreen: "Adjacent"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~Adjacent"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TETRAHEDRON
+  desc: a choice of such a setting, in a list
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Tetrahedron"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tetraedre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CUBE
+  desc: a choice of such a setting, in a list
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Cube"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Cub"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_OCTAHEDRON
+  desc: a choice of such a setting, in a list
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Octahedron"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Octaedre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ICOSAHEDRON
+  desc: a choice of such a setting, in a list
+  user: cube
+  <source>
+    *: none
+    touchscreen: "Icosahedron"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Icosaedre"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MOVE_THE_TILE
+  desc: a choice of such a setting, in a list
+  user: fifteen
+  <source>
+    *: none
+    touchscreen: "Move the tile"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mou la fitxa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MOVE_THE_GAP
+  desc: a choice of such a setting, in a list
+  user: fifteen
+  <source>
+    *: none
+    touchscreen: "Move the gap"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mou el forat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BASED_ON_GRID_ONLY
+  desc: a choice of such a setting, in a list
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Based on grid only"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Basat només en la graella"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BASED_ON_GRID_AND_GAME_STATE
+  desc: a choice of such a setting, in a list
+  user: loopy
+  <source>
+    *: none
+    touchscreen: "Based on grid and game state"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Basat en la graella i l'estat del joc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNIDIRECTIONAL
+  desc: a choice of such a setting, in a list
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Unidirectional"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Unidireccional"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MESHING_GEARS
+  desc: a choice of such a setting, in a list
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "Meshing gears"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Engranatges"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CYCLIC
+  desc: a choice of such a setting, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Cyclic"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Cíclic"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_EACH_TO_WHITE
+  desc: a choice of such a setting, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "Each to white"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Cadascun a blanc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ALL_TO_WHITE
+  desc: a choice of such a setting, in a list
+  user: map
+  <source>
+    *: none
+    touchscreen: "All to white"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tots a blanc"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_2_WAY_ROTATION
+  desc: a choice of such a setting, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "2-way rotation"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rotació doble"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_4_WAY_ROTATION
+  desc: a choice of such a setting, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "4-way rotation"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rotació quàdruple"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_2_WAY_MIRROR
+  desc: a choice of such a setting, in a list
+  user: lightup,solo
+  <source>
+    *: none
+    touchscreen: "2-way mirror"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mirall doble"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_2_WAY_DIAGONAL_MIRROR
+  desc: a choice of such a setting, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "2-way diagonal mirror"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mirall diagonal doble"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_4_WAY_MIRROR
+  desc: a choice of such a setting, in a list
+  user: lightup,solo
+  <source>
+    *: none
+    touchscreen: "4-way mirror"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mirall quàdruple"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_4_WAY_DIAGONAL_MIRROR
+  desc: a choice of such a setting, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "4-way diagonal mirror"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mirall diagonal quàdruple"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_8_WAY_MIRROR
+  desc: a choice of such a setting, in a list
+  user: solo
+  <source>
+    *: none
+    touchscreen: "8-way mirror"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Mirall óctuple"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BALLS
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "balls"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "boles"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MINES
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: mines
+  <source>
+    *: none
+    touchscreen: "mines"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~mines"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_REGIONS_OF_SIZE
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: palisade
+  <source>
+    *: none
+    touchscreen: "regions of size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "regions de mida"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_REGIONS
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: map,palisade,signpost
+  <source>
+    *: none
+    touchscreen: "regions"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~regions"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_POINTS
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: rect,slant,untangle
+  <source>
+    *: none
+    touchscreen: "points"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "punts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WRAPPING
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: net
+  <source>
+    *: none
+    touchscreen: "wrapping"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "amb volta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ROWS_ONLY
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "rows only"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "només files"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ORIENTABLE
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "orientable"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~orientable"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ROTATING
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: twiddle
+  <source>
+    *: none
+    touchscreen: "rotating"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "giratori"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BLOCKS
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: keen,solo,twiddle
+  <source>
+    *: none
+    touchscreen: "blocks"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "blocs"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_FREE_ENDS
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: signpost
+  <source>
+    *: none
+    touchscreen: "free ends"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "extrems lliures"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MORE
+  desc: part of the name of a kind of puzzle, in a list, such as "8x8, 10 mines" or "4x4 orientable"
+  user: inertia,loopy,slide,sokoban
+  <source>
+    *: none
+    touchscreen: "More"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Més"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MOVES_SINCE_AUTO_SOLVE
+  desc: the line below a puzzle; a number stands after it
+  user: fifteen,netslide,sixteen,twiddle
+  <source>
+    *: none
+    touchscreen: "Moves since auto-solve"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Moviments des de la resolució"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MOVES
+  desc: the line below a puzzle; a number stands after it
+  user: fifteen,netslide,sixteen,twiddle
+  <source>
+    *: none
+    touchscreen: "Moves"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Moviments"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TARGET
+  desc: the line below a puzzle; a number stands after it
+  user: inertia,keen,magnets,netslide,sixteen,slide,tracks,twiddle
+  <source>
+    *: none
+    touchscreen: "target"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "objectiu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ACTIVE
+  desc: the line below a puzzle; a number stands after it
+  user: net,netslide
+  <source>
+    *: none
+    touchscreen: "Active"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Actives"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MARKED
+  desc: the line below a puzzle; a number stands after it
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Marked"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Marcades"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BALLS_MARKED
+  desc: the line below a puzzle; a number stands after it
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "Balls marked"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Boles marcades"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GEMS
+  desc: the line below a puzzle; a number stands after it
+  user: inertia
+  <source>
+    *: none
+    touchscreen: "Gems"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Gemmes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DEATHS
+  desc: the line below a puzzle; a number stands after it
+  user: inertia,mines
+  <source>
+    *: none
+    touchscreen: "Deaths"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Morts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SCORE
+  desc: the line below a puzzle; a number stands after it
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Score"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Punts"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SELECTED
+  desc: the line below a puzzle; a number stands after it
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Selected"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Seleccionats"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CLUES_LEFT
+  desc: the line below a puzzle; a number stands after it
+  user: mosaic
+  <source>
+    *: none
+    touchscreen: "Clues left"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Pistes restants"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_PUZZLE_IS
+  desc: the line below a puzzle; a number stands after it
+  user: dominosa,flood,galaxies,group,keen,loopy,magnets,map,pearl,signpost,singles,slant,slide,tents,towers,tracks,undead,unruly
+  <source>
+    *: none
+    touchscreen: "Puzzle is"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "El trencaclosques és"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_COMPLETED
+  desc: the line below a puzzle when it is over
+  user: cube,fifteen,flip,flood,inertia,mines,mosaic,net,netslide,rect,sixteen,slide,twiddle
+  <source>
+    *: none
+    touchscreen: "COMPLETED"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "COMPLETAT"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_COMPLETE
+  desc: the line below a puzzle when it is over
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "COMPLETE"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "COMPLET"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CORRECT
+  desc: the line below a puzzle when it is over
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "CORRECT"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "CORRECTE"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_DEAD
+  desc: the line below a puzzle when it is over
+  user: inertia,mines
+  <source>
+    *: none
+    touchscreen: "DEAD"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "MORT"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AUTO_SOLVED
+  desc: the line below a puzzle when it is over
+  user: flip,flood,inertia,mines,net,rect,slide
+  <source>
+    *: none
+    touchscreen: "Auto-solved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Resolt automàticament"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AUTO_SOLVED_TOO
+  desc: the line below a puzzle when it is over
+  user: mosaic
+  <source>
+    *: none
+    touchscreen: "Auto solved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Resolt automàtic"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_AUTO_SOLVER_USED
+  desc: the line below a puzzle when it is over
+  user: flip,flood,inertia,slide
+  <source>
+    *: none
+    touchscreen: "Auto-solver used"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Resolució automàtica usada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CANNOT_MOVE
+  desc: the line below a puzzle when it is over
+  user: samegame
+  <source>
+    *: none
+    touchscreen: "Cannot move"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "No es pot moure"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SAFE_SQUARE_REMAINS
+  desc: the line below a puzzle, after a number
+  user: mines
+  <source>
+    *: none
+    touchscreen: "safe square remains"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "casella segura restant"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SAFE_SQUARES_REMAIN
+  desc: the line below a puzzle, after a number
+  user: mines
+  <source>
+    *: none
+    touchscreen: "safe squares remain"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "caselles segures restants"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WRONG_AND
+  desc: the line below a puzzle, after a number
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "wrong and"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "errònies i"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MISSED_BALLS
+  desc: the line below a puzzle, after a number
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "missed balls"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "boles no trobades"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TOO_MANY_BALLS_MARKED
+  desc: the line below a puzzle, after a number
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "too many balls marked"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "boles marcades de més"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ERRORS
+  desc: the line below a puzzle, after a number
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "errors"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~errors"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_ERROR
+  desc: the line below a puzzle, after a number
+  user: blackbox,mosaic,slant,tracks,unequal,untangle
+  <source>
+    *: none
+    touchscreen: "error"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "~error"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WRONG_GUESS_AGAIN
+  desc: the line below a puzzle
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "Wrong! Guess again"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Error! Torneu-ho a provar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_CLICK_BUTTON_TO_VERIFY_GUESSES
+  desc: the line below a puzzle
+  user: blackbox
+  <source>
+    *: none
+    touchscreen: "Click button to verify guesses"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Cliqueu el botó per comprovar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_NO_SOLUTION_EXISTS_FOR_THIS_PUZZLE
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: group,keen,net,solo,towers
+  <source>
+    *: none
+    touchscreen: "No solution exists for this puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aquest trencaclosques no té solució"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_MULTIPLE_SOLUTIONS_EXIST_FOR_THIS_PUZZLE
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: group,keen,solo,towers
+  <source>
+    *: none
+    touchscreen: "Multiple solutions exist for this puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Aquest trencaclosques té diverses solucions"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNABLE_TO_FIND_A_UNIQUE_SOLUTION_FOR_THIS_PU
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: map,slant,tents
+  <source>
+    *: none
+    touchscreen: "Unable to find a unique solution for this puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "No s'ha pogut trobar una solució única"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_SOLUTION_NOT_KNOWN_FOR_THIS_PUZZLE
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: netslide,untangle
+  <source>
+    *: none
+    touchscreen: "Solution not known for this puzzle"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "No es coneix la solució d'aquest trencaclosques"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_UNABLE_TO_FIND_SOLUTION
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: pearl,tracks
+  <source>
+    *: none
+    touchscreen: "Unable to find solution"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "No s'ha pogut trobar la solució"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_PUZZLE_IS_ALREADY_SOLVED
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: flood,slide
+  <source>
+    *: none
+    touchscreen: "Puzzle is already solved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "El trencaclosques ja està resolt"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GAME_IS_ALREADY_SOLVED
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: inertia
+  <source>
+    *: none
+    touchscreen: "Game is already solved"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "La partida ja està resolta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_GAME_HAS_NOT_BEEN_STARTED_YET
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Game has not been started yet"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "La partida encara no ha començat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_BOTH_TOO_SMALL
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: blackbox,fifteen,inertia,sixteen,slant
+  <source>
+    *: none
+    touchscreen: "Width and height must both be at least two"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "L'amplada i l'alçada han de ser almenys dos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_WIDTH_TOO_SMALL
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: filling,palisade,signpost
+  <source>
+    *: none
+    touchscreen: "Width must be at least one"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "L'amplada ha de ser almenys u"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_HEIGHT_TOO_SMALL
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: filling,palisade,signpost
+  <source>
+    *: none
+    touchscreen: "Height must be at least one"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "L'alçada ha de ser almenys u"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: PUZZLES_WORD_TOO_MANY_MINES_FOR_GRID_SIZE
+  desc: message: a setting that a puzzle doesn't take, or why it can't be solved
+  user: mines
+  <source>
+    *: none
+    touchscreen: "Too many mines for grid size"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Massa mines per a la mida de la graella"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

@@ -15,8 +15,8 @@ static const char *const help[] = {
     "A light-cycle game: steer your trail and stay off the walls and "
     "your own trail for as long as you can.", "",
     "Directions: steer.", "",
-    "Select: start / restart (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: start / restart (B).", "B: start / restart."), "",
+    AB_HELP_MENU,
     NULL
 };
 

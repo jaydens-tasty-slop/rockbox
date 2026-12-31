@@ -3,7 +3,9 @@
  * PCM mixer (ADC -> DAC).
  * The built-in mic is captured through mic path 2 (mono, no monitor).
  * The ADC runs at 44.1 kHz on the same audio clock as the DAC, so the ring
- * never drifts. */
+ * never drifts. The SL6806's input side is in yp4/capture-hw-yp4.h.
+ *
+ * Not from a datasheet (there is none): the warning in sl6801.h holds here. */
 #include "config.h"
 #include "system.h"
 #include "audio.h"
@@ -17,9 +19,17 @@
 #include "dev-yp3.h"
 #endif
 #include <string.h>
+#if SL6801_CHIP == 6806
+#include "core_alloc_top.h"
+#endif
 #include "mmio-sl6801.h"
 
 
+/* Gain codes: 5-bit fields for the tuner's inputs, 7-bit for the mic's */
+#define GAIN_MAX                31u
+#define MIC_GAIN_MAX            127u
+
+#if SL6801_CHIP != 6806
 /* Codec registers whose roles are not established are named by offset/bit
  * and marked unknown. */
 
@@ -34,7 +44,6 @@
 #define CODEC_MIC2_ENABLE       0x00010083u
 #define CODEC_MIC2_GAIN_MASK    0x00007f00u
 #define CODEC_MIC2_GAIN_SHIFT   8
-#define MIC_GAIN_MAX            127u
 /* Aux (FM tuner) inputs: L enable [1:0] = 3, gain code [9:5]; R
  * enable [17:16] = 3, gain code [25:21]. The "off" mask clears the
  * enables and gains. */
@@ -48,9 +57,6 @@
 #define CODEC_CH_ROUTE          0x40009020u
 #define CODEC_CH_ROUTE_CLEAR01  0x000f0fu
 #define CODEC_CH_ROUTE_CLEAR2   0x0f0000u
-/* Gain codes 0..31 (5-bit fields). */
-#define GAIN_MAX                31u
-
 /* ADC block: bit 1 runs the ADC, [11:8] rate code (8 = 44.1
  * kHz, 3 = 16 kHz). */
 #define ADC_CTRL                0x40009200u
@@ -98,6 +104,7 @@
 #define DMA_CONFIG      (DMA_CFG_SRC_REQ(DMA_REQ_ADC) | DMA_CFG_BIT7 | \
                          DMA_CFG_WIDTH_9_8(DMA_WIDTH_32) | DMA_CFG_DST_MEM | \
                          DMA_CFG_BIT19 | DMA_CFG_WIDTH_21_20(DMA_WIDTH_32))
+#endif /* SL6801 */
 
 #define FRAME_BYTES     4u              /* 16-bit stereo */
 #define PERIOD_BYTES    1024u           /* 256 stereo frames, 5.8 ms */
@@ -107,10 +114,44 @@
  * period's DMA fills half as many bytes; the IRQ widens it to stereo. */
 #define MONO_PERIOD_BYTES (PERIOD_FRAMES * 2u)
 
+#define SILENCE_BYTES   256u            /* returned on underrun */
+
+#if SL6801_CHIP == 6806
+/* One block, held only while an input is open: 4.9 KB */
+static uint32_t (*ring)[PERIOD_BYTES / 4];
+static uint32_t *silence, *mono;
+static int ring_handle;
+
+static bool ring_alloc(void)
+{
+    if (ring)
+        return true;
+    const size_t size = PERIODS * PERIOD_BYTES + SILENCE_BYTES +
+                        MONO_PERIOD_BYTES;
+    ring_handle = core_alloc_top(size);
+    if (ring_handle <= 0)
+        return false;
+    core_pin(ring_handle);
+    void *block = core_get_data(ring_handle);
+    memset(block, 0, size);
+    ring = block;
+    silence = ring[PERIODS];
+    mono = silence + SILENCE_BYTES / 4;
+    return true;
+}
+
+static void ring_free(void)
+{
+    ring = NULL;
+    core_unpin(ring_handle);
+    core_free(ring_handle);
+}
+#else
 static uint32_t ring[PERIODS][PERIOD_BYTES / 4];
 static uint32_t mono[MONO_PERIOD_BYTES / 4];
+static uint32_t silence[SILENCE_BYTES / 4];
+#endif
 static bool use_mic;
-static uint32_t silence[64];      /* returned on underrun */
 static volatile unsigned produced, consumed;    /* period counters */
 /* After an underrun the mixer gets silence until the ring holds this many
  * periods again. The DAC takes one period at a time; the A2DP media tick
@@ -154,6 +195,9 @@ static void note_consumer(void)
 }
 #endif
 
+#if SL6801_CHIP == 6806
+#include "../yp4/capture-hw-yp4.h"
+#else
 static void arm_period(void)
 {
     REG(DMA_SOURCE) = ADC_FIFO;
@@ -164,14 +208,17 @@ static void arm_period(void)
     REG(DMA_CONTROL) = (REG(DMA_CONTROL) & ~DMA_CONTROL_BIT29) |
                        DMA_CONTROL_ENABLE;
 }
+#endif
 
 #ifdef HAVE_RECORDING
 /* Recording: completed periods are copied into the buffers pcm_record
  * hands out (the same stream also feeds the monitor through the mixer). */
-static uint8_t *rec_ptr;
+static uint8_t * volatile rec_ptr;
 static size_t rec_left;
 static bool recording;
+#if SL6801_CHIP != 6806
 static unsigned rec_locks;
+#endif
 
 static void record_period(const uint8_t *src, size_t size)
 {
@@ -203,12 +250,19 @@ static void widen_mono(uint32_t *dst)
         dst[i] = src[i] | (uint32_t)src[i] << 16;
 }
 
+#if SL6801_CHIP == 6806
+void yp3_capture_irq(void)      /* the audio block's interrupt (pcm-yp4.c) */
+{
+    if (!period_done() || !running)
+        return;
+#else
 static void dma_irq(void)
 {
     uint32_t status = REG(DMA_STATUS);
     REG(DMA_STATUS) = status;
     if (!running || !(status & DMA_STATUS_COMPLETE))
         return;
+#endif
     /* Keep at most PERIODS - 1 periods ahead of the mixer. */
     if (produced - consumed >= PERIODS - 1)
         consumed++, yp3_capture_stats.overruns++;
@@ -250,7 +304,7 @@ static void get_more(const void **start, size_t *size)
             yp3_capture_stats.underruns++;
         refilling = true;
         *start = silence;
-        *size = sizeof silence;
+        *size = SILENCE_BYTES;
     }
 }
 
@@ -258,14 +312,28 @@ static const struct mixer_play_cbs mixer_cbs = { .get_more = get_more };
 
 /* Aux gain codes 0..31 (~1.8 dB steps; the tuner at full volume clips
  * above ~24; 0 is very quiet). */
-static unsigned gain_l = 22, gain_r = 22;
+#if SL6801_CHIP == 6806
+/* At 0, stock's too (Y4-F-0231), a strong station peaks near -10 dBFS; from
+ * 8 on it clips (YP4, 2026-12-24) */
+#define AUX_GAIN_DEFAULT 0
+#else
+#define AUX_GAIN_DEFAULT 22
+#endif
+static unsigned gain_l = AUX_GAIN_DEFAULT, gain_r = AUX_GAIN_DEFAULT;
 
+#if SL6801_CHIP == 6806
+static void apply_gain(void)
+{
+    aux_gain(gain_l, gain_r);
+}
+#else
 static void apply_gain(void)
 {
     REG(CODEC_AUX) = (REG(CODEC_AUX) & ~CODEC_AUX_GAIN_MASK) |
                      gain_l << CODEC_AUX_GAIN_L_SHIFT |
                      gain_r << CODEC_AUX_GAIN_R_SHIFT;
 }
+#endif
 
 void yp3_capture_set_gain(unsigned left, unsigned right)
 {
@@ -289,17 +357,24 @@ static void monitor_start(void)
     /* Playback leaves this channel faded out; the monitor plays at unity. */
     mixer_channel_set_amplitude(PCM_MIXER_CHAN_PLAYBACK, MIX_AMP_UNITY);
     mixer_channel_play_data(PCM_MIXER_CHAN_PLAYBACK, &mixer_cbs, silence,
-                            sizeof silence);
+                            SILENCE_BYTES);
 }
 
 /* Mic gain code 0..127 (default 0x54, AMIC2). */
 static unsigned mic_gain = 0x54;
 
+#if SL6801_CHIP == 6806
+static void apply_mic_gain(void)
+{
+    mic_input_gain(mic_gain);
+}
+#else
 static void apply_mic_gain(void)
 {
     REG(CODEC_MIC2) = (REG(CODEC_MIC2) & ~CODEC_MIC2_GAIN_MASK) |
                       mic_gain << CODEC_MIC2_GAIN_SHIFT;
 }
+#endif
 
 void yp3_capture_set_mic_gain(unsigned gain)
 {
@@ -308,6 +383,24 @@ void yp3_capture_set_mic_gain(unsigned gain)
         apply_mic_gain();
 }
 
+#if SL6801_CHIP == 6806
+static void adc_start(void)
+{
+    if (use_mic)
+        mic_open(mic_gain);
+    else
+        aux_open(gain_l, gain_r);
+}
+
+static void adc_stop(void)
+{
+    stream_close();
+    if (use_mic)
+        mic_close();
+    else
+        aux_close();
+}
+#else
 /* Record ADC start on the aux (FM) or mic input (F-0030, F-0032): pads,
  * shared control bits, input, ADC rate and format, routing, channels, and
  * run last. */
@@ -364,6 +457,7 @@ static void adc_stop(void)
     REG(ADC_FORMAT) &= ~ADC_FORMAT_BIT7;
     REG(ADC_CTRL) &= ~ADC_CTRL_RUN;
 }
+#endif
 
 /* Capture without the DAC monitor (the mixer playback channel stays free). */
 static bool monitor_wanted = true;
@@ -379,6 +473,15 @@ void yp3_capture_start(void)
 {
     if (running)
         return;
+#if SL6801_CHIP == 6806
+    if (!ring_alloc())
+        return;
+    produced = consumed = 0;
+    int irq = disable_irq_save();
+    running = true;
+    adc_start();
+    arm_period();
+#else
     yp3_audiohw_use(YP3_CODEC_CAPTURE, true);
     produced = consumed = 0;
     int irq = disable_irq_save();
@@ -399,6 +502,7 @@ void yp3_capture_start(void)
     if (!rec_locks)
 #endif
     yp3_irq_enable(DMA_IRQ);
+#endif
     restore_irq(irq);
     if (monitor_wanted)
         monitor_start();
@@ -414,17 +518,30 @@ void yp3_capture_stop(void)
     int irq = disable_irq_save();
     running = false;
     adc_stop();
+#if SL6801_CHIP == 6806
+    bool ended = transfer_ended();
+    restore_irq(irq);
+    if (ended)
+        ring_free();        /* else kept for the next start */
+#else
     yp3_irq_disable(DMA_IRQ);
     REG(DMA_CONTROL) &= ~DMA_CONTROL_ENABLE;
     REG(DMA_STATUS) = REG(DMA_STATUS);
     yp3_irq_clear(DMA_IRQ);
     restore_irq(irq);
     yp3_audiohw_use(YP3_CODEC_CAPTURE, false);
+#endif
 }
 
 /* Peak and mean absolute level of the newest captured period (dev use). */
 void yp3_capture_levels(int *peak_l, int *peak_r, int *avg_l, int *avg_r)
 {
+#if SL6801_CHIP == 6806
+    if (!running) {
+        *peak_l = *peak_r = *avg_l = *avg_r = 0;
+        return;
+    }
+#endif
     const int16_t *s = (const int16_t *)ring[(produced - 1) % PERIODS];
     int pl = 0, pr = 0;
     long al = 0, ar = 0;
@@ -443,7 +560,11 @@ void yp3_capture_levels(int *peak_l, int *peak_r, int *avg_l, int *avg_r)
  * or exit (apps/radio/radio.c). */
 void audio_input_mux(int source, unsigned flags)
 {
+#if INPUT_SRC_CAPS & SRC_CAP_MIC
     bool mic = source == AUDIO_SRC_MIC;
+#else
+    const bool mic = false;
+#endif
     bool fm = source == AUDIO_SRC_FMRADIO && !(flags & SRCF_FMRADIO_PAUSED);
     if (running && use_mic != mic)
         yp3_capture_stop();             /* switch inputs */
@@ -462,6 +583,17 @@ void audio_input_mux(int source, unsigned flags)
  * (audio_input_mux); recording only taps the stream. */
 /* Block the capture IRQ (which feeds pcm_record) while pcm_record works on
  * its buffers. */
+#if SL6801_CHIP == 6806
+void pcm_rec_lock(void)      /* the interrupt is the DAC sink's too */
+{
+    builtin_pcm_sink.ops.lock();
+}
+
+void pcm_rec_unlock(void)
+{
+    builtin_pcm_sink.ops.unlock();
+}
+#else
 void pcm_rec_lock(void)
 {
     int irq = disable_irq_save();
@@ -477,6 +609,7 @@ void pcm_rec_unlock(void)
         yp3_irq_enable(DMA_IRQ);
     restore_irq(irq);
 }
+#endif
 
 /* pcm_init_recording() resets the mixer first (Rockbox expects hardware
  * monitoring): restart the monitor before recording is flagged active.
@@ -511,8 +644,10 @@ void pcm_rec_dma_stop(void)
     restore_irq(irq);
 }
 
+/* How far the buffer pcm_rec_dma_start() got is filled: pcm.c takes the peaks
+ * from there back to where it last looked. */
 const void *pcm_rec_dma_get_peak_buffer(void)
 {
-    return ring[(produced - 1) % PERIODS];
+    return rec_ptr;
 }
 #endif

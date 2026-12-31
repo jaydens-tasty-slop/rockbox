@@ -32,6 +32,16 @@ Head and Tail are stored
 
 #include "lib/highscore.h"
 #include "lib/playback_control.h"
+#include "lib/gamepad_game.h"
+
+#ifdef HAVE_ONSCREEN_PAD
+/* above the on-screen pad */
+#include "lib/pad_game.h"
+#include "lib/pad_pause.h"
+#undef LCD_HEIGHT
+#define LCD_HEIGHT ONSCREEN_PAD_CANVAS_H
+#define plugin_start game_start
+#endif
 
 
 
@@ -47,6 +57,12 @@ Head and Tail are stored
 #include "pluginbitmaps/snake2_bottom.h"
 #define BMPHEIGHT_snake2_header BMPHEIGHT_snake2_header1
 #define BMPWIDTH_snake2_header  BMPWIDTH_snake2_header1
+#endif
+
+#ifdef PLUGIN_FULL_PANEL /* as high as the panel's straight sides */
+#define FRAME_Y ((LCD_HEIGHT - 168) / 2)
+#else
+#define FRAME_Y 0
 #endif
 
 #if (LCD_WIDTH >= 640) && (LCD_HEIGHT >= 480)
@@ -90,13 +106,13 @@ Head and Tail are stored
     #define MODIFIER_1 8
     #define MODIFIER_2 6
     #define CENTER_X 8
-    #define CENTER_Y 34
+    #define CENTER_Y (FRAME_Y + 34)
     #define TOP_X1 34
     #define TOP_X2 201
     #define TOP_X3 42
     #define TOP_X4 194
-    #define TOP_Y1 4
-    #define TOP_Y2 25
+    #define TOP_Y1 (FRAME_Y + 4)
+    #define TOP_Y2 (FRAME_Y + 25)
 #elif (LCD_WIDTH >= 220) && (LCD_HEIGHT >= 176)
     #define MULTIPLIER 7
     #define MODIFIER_1 7
@@ -299,6 +315,9 @@ CONFIG_KEYPAD == MROBE500_PAD
 
 #elif CONFIG_KEYPAD == TS28_PAD
 #define SNAKE2_QUIT BUTTON_BACK
+#ifdef HAVE_PAD_BUTTONS
+#define SNAKE2_PLAYPAUSE_TEXT "A"
+#endif
 
 #elif (CONFIG_KEYPAD == SAMSUNG_YH820_PAD) || \
       (CONFIG_KEYPAD == SAMSUNG_YH92X_PAD)
@@ -488,7 +507,11 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define SNAKE2_DOWN         BUTTON_DOWN
 #define SNAKE2_QUIT         (BUTTON_SELECT | BUTTON_REPEAT)
 #define SNAKE2_PLAYPAUSE    (BUTTON_SELECT | BUTTON_REL)
+#ifdef HAVE_GAME_KEYS
+#define SNAKE2_PLAYPAUSE_TEXT "MENU"
+#else
 #define SNAKE2_PLAYPAUSE_TEXT "SELECT"
+#endif
 
 #elif CONFIG_KEYPAD == PSP_PAD
 #define SNAKE2_LEFT         BUTTON_LEFT
@@ -749,15 +772,16 @@ static void init_snake(void)
     || (LCD_WIDTH >= 128) && (LCD_HEIGHT >= 96) && (LCD_DEPTH >= 16)
 static void draw_frame_bitmap(int header_type)
 {
-    rb->lcd_bitmap(header_type==1? snake2_header1: snake2_header2, 0, 0,
+    rb->lcd_bitmap(header_type==1? snake2_header1: snake2_header2, 0, FRAME_Y,
                    BMPWIDTH_snake2_header, BMPHEIGHT_snake2_header);
-    rb->lcd_bitmap(snake2_left, 0, BMPHEIGHT_snake2_header,
+    rb->lcd_bitmap(snake2_left, 0, FRAME_Y + BMPHEIGHT_snake2_header,
                    BMPWIDTH_snake2_left, BMPHEIGHT_snake2_left);
     rb->lcd_bitmap(snake2_right,
-                   LCD_WIDTH - BMPWIDTH_snake2_right, BMPHEIGHT_snake2_header,
+                   LCD_WIDTH - BMPWIDTH_snake2_right,
+                   FRAME_Y + BMPHEIGHT_snake2_header,
                    BMPWIDTH_snake2_right, BMPHEIGHT_snake2_right);
     rb->lcd_bitmap(snake2_bottom,
-                   0, BMPHEIGHT_snake2_header + BMPHEIGHT_snake2_left,
+                   0, FRAME_Y + BMPHEIGHT_snake2_header + BMPHEIGHT_snake2_left,
                    BMPWIDTH_snake2_bottom, BMPHEIGHT_snake2_bottom);
 }
 #endif
@@ -1199,13 +1223,29 @@ static void die (void)
         button=rb->button_get(true);
         switch(button)
         {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A | BUTTON_REL:
             case BUTTON_PAD_Y:
 #endif
             case SNAKE2_PLAYPAUSE:
                 done = true;
                 break;
+#if defined(HAVE_ONSCREEN_PAD) || defined(HAVE_GAMEPAD_GAMES)
+            case BUTTON_PAD_HOME:
+                quit = 1;
+                done = true;
+                break;
+            case BUTTON_PAD_MENU:
+                done = true;
+                break;
+            default:
+                if (rb->default_event_handler(button) == SYS_USB_CONNECTED)
+                {
+                    quit = 2;
+                    done = true;
+                }
+                break;
+#endif
         }
     }
 
@@ -1407,6 +1447,24 @@ static void frame (void)
     rb->lcd_update();
 }
 
+#ifdef HAVE_ONSCREEN_PAD
+PAD_PAUSE_MENU("Snake 2")
+
+static void pad_menu(void)
+{
+    if (pad_pause_menu())
+    {
+        dead = 1;
+        quit = 1;
+        return;
+    }
+    redraw();
+    redraw_snake();
+    draw_head_bit(headx, heady);
+    rb->lcd_update();
+}
+#endif
+
 static void game_pause (void)
 {
     int button;
@@ -1421,7 +1479,12 @@ static void game_pause (void)
         button = rb->button_get(true);
         switch (button)
         {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_ONSCREEN_PAD
+            case BUTTON_PAD_MENU:
+                pad_menu();
+                return;
+#endif
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A | BUTTON_REL:
             case BUTTON_PAD_Y:
 #endif
@@ -1436,9 +1499,11 @@ static void game_pause (void)
 #ifdef SNAKE2_RC_QUIT
             case SNAKE2_RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B:
+#ifndef HAVE_ONSCREEN_PAD
             case BUTTON_PAD_MENU:
+#endif
             case BUTTON_PAD_HOME:
 #endif
             case SNAKE2_QUIT:
@@ -1527,15 +1592,21 @@ static void game (void)
 #ifdef SNAKE2_RC_QUIT
             case SNAKE2_RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_ONSCREEN_PAD
             case BUTTON_PAD_MENU:
+                pad_menu();
+                break;
+#elif defined(HAVE_PAD_BUTTONS)
+            case BUTTON_PAD_MENU:
+#endif
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_HOME:
 #endif
             case SNAKE2_QUIT:
                 quit = 1;
                 return;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A | BUTTON_REL:
             case BUTTON_PAD_Y:
 #endif
@@ -1597,7 +1668,7 @@ static void select_maze(void)
         button = rb->button_get(true);
         switch (button)
         {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A | BUTTON_REL:
             case BUTTON_PAD_B:
             case BUTTON_PAD_MENU:
@@ -1607,7 +1678,7 @@ static void select_maze(void)
             case SNAKE2_PLAYPAUSE:
                 return;
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
 #endif
             case SNAKE2_UP:
@@ -1619,7 +1690,7 @@ static void select_maze(void)
                 load_level( level_from_file );
                 redraw();
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L1:
 #endif
             case SNAKE2_DOWN:
@@ -1665,7 +1736,7 @@ static void game_init(void)
     applecount = 0;
 
     while (1) {
-        switch (rb->do_menu(&menu, &selection, NULL, false)) {
+        switch (plugin_do_menu(&menu, &selection, NULL, false)) {
             case 0:
                 speed = level*20;
                 return;
@@ -1687,6 +1758,11 @@ static void game_init(void)
             case 5:
                 playback_control(NULL);
                 break;
+#ifdef PLUGIN_MENU_BACK
+            case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the
+                                     * swipe): as Quit */
+            case GO_TO_ROOT:        /* and Home */
+#endif
             case 6:
                 quit = 1;
                 return;
@@ -1737,3 +1813,11 @@ enum plugin_status plugin_start(const void* parameter)
 
     return (quit==1) ? PLUGIN_OK : PLUGIN_USB_CONNECTED;
 }
+
+#ifdef HAVE_ONSCREEN_PAD
+#undef plugin_start
+enum plugin_status plugin_start(const void *parameter)
+{
+    return pad_game_run(game_start, parameter, LCD_HEIGHT);
+}
+#endif

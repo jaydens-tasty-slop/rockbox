@@ -27,6 +27,15 @@
 #include <arm_acle.h>
 #endif
 
+/* The loops of the usual case, 8 subbands, written out: built for size, they
+ * cost more than their products. The other case then runs from flash. */
+#if defined(__ARM_FEATURE_SIMD32) && defined(SL6801_CHIP)
+#define SBC_FAST
+#define SBC_RARE_ATTR
+#else
+#define SBC_RARE_ATTR ICODE_ATTR
+#endif
+
 /* Frame header: syncword; sampling frequency << 6 | (blocks / 4 - 1) << 4 |
  * channel mode << 2 | allocation method << 1 | (subbands == 8); bitpool;
  * CRC. The enum bt_sbc_* values are the field codes. */
@@ -445,7 +454,7 @@ static inline int16x2_t sbc_pair(const int16_t *p)
 /* Polyphase analysis filter for one block: 10 * sb reordered input samples
  * to sb subband samples. The Q15 cosine table matches SCALE_OUT_BITS, so
  * the transform output needs no final shift. */
-static void ICODE_ATTR sbc_analyze_block(const int16_t *in, int32_t *out,
+static void SBC_RARE_ATTR sbc_analyze_block(const int16_t *in, int32_t *out,
                               const int16_t *consts, int sb)
 {
     int32_t t1[8];
@@ -495,6 +504,37 @@ static void ICODE_ATTR sbc_analyze_block(const int16_t *in, int32_t *out,
 #endif
 }
 
+#ifdef SBC_FAST
+/* sbc_analyze_block() for 8 subbands */
+static void ICODE_ATTR sbc_analyze8(const int16_t *in, int32_t *out,
+                                    const int16_t *consts)
+{
+    int32_t t1[8];
+    int i;
+
+    for (i = 0; i < 8; i++, in += 2, consts += 2) {
+        int32_t s = 1 << (PROTO_SCALE - 1);
+        s = __smlad(sbc_pair(in),      sbc_pair(consts),      s);
+        s = __smlad(sbc_pair(in + 16), sbc_pair(consts + 16), s);
+        s = __smlad(sbc_pair(in + 32), sbc_pair(consts + 32), s);
+        s = __smlad(sbc_pair(in + 48), sbc_pair(consts + 48), s);
+        t1[i] = __smlad(sbc_pair(in + 64), sbc_pair(consts + 64), s);
+    }
+#define SBC_T2(i) ((uint16_t)(t1[i] >> PROTO_SCALE) | \
+                   (uint32_t)(t1[(i) + 1] >> PROTO_SCALE) << 16)
+    const int16x2_t a = SBC_T2(0), b = SBC_T2(2), c = SBC_T2(4), d = SBC_T2(6);
+#undef SBC_T2
+
+    consts += 64;               /* the cosine part */
+    for (i = 0; i < 8; i++, consts += 2) {
+        int32_t s = __smlad(a, sbc_pair(consts), 0);
+        s = __smlad(b, sbc_pair(consts + 16), s);
+        s = __smlad(c, sbc_pair(consts + 32), s);
+        out[i] = __smlad(d, sbc_pair(consts + 48), s);
+    }
+}
+#endif
+
 /* Subband samples of one frame, from the newest X samples. */
 static void ICODE_ATTR sbc_analyze(struct sbc_enc *e)
 {
@@ -508,6 +548,16 @@ static void ICODE_ATTR sbc_analyze(struct sbc_enc *e)
     for (ch = 0; ch < e->channels; ch++) {
         const int16_t *x = &e->X[ch][e->position + (e->blocks - 4) * sb];
         for (blk = 0; blk < e->blocks; blk += 4) {
+#ifdef SBC_FAST
+            if (sb == 8) {
+                sbc_analyze8(x + 24, e->sb_sample[blk][ch], odd);
+                sbc_analyze8(x + 16, e->sb_sample[blk + 1][ch], even);
+                sbc_analyze8(x + 8, e->sb_sample[blk + 2][ch], odd);
+                sbc_analyze8(x, e->sb_sample[blk + 3][ch], even);
+                x -= 32;
+                continue;
+            }
+#endif
             sbc_analyze_block(x + 3 * sb, e->sb_sample[blk][ch], odd, sb);
             sbc_analyze_block(x + 2 * sb, e->sb_sample[blk + 1][ch], even, sb);
             sbc_analyze_block(x + sb, e->sb_sample[blk + 2][ch], odd, sb);
@@ -518,7 +568,12 @@ static void ICODE_ATTR sbc_analyze(struct sbc_enc *e)
 }
 
 /* |v| - 1 (0 for 0); or-ed over the blocks this gives the scale factor */
-static inline uint32_t sbc_mag(int32_t v)
+#ifdef SBC_FAST
+static FORCE_INLINE     /* built for size, it was called for each sample */
+#else
+static inline
+#endif
+uint32_t sbc_mag(int32_t v)
 {
     uint32_t m = v < 0 ? -(uint32_t)v : (uint32_t)v;
     return m ? m - 1 : 0;
@@ -702,6 +757,56 @@ static uint8_t ICODE_ATTR sbc_crc8(uint8_t crc, const uint8_t *data, unsigned bi
     return crc;
 }
 
+#ifdef SBC_FAST
+/* The quantized samples: sbc_pack()'s loop, with what is the same in every
+ * block worked out once, and two bytes written at a time */
+static void ICODE_ATTR sbc_pack_samples(const struct sbc_enc *e,
+                                        struct sbc_bits *w)
+{
+    struct { uint32_t levels, add; uint8_t bits, at; } q[2 * 8], *end = q;
+    const int32_t *s = &e->sb_sample[0][0][0];
+    uint32_t cache = w->cache;
+    unsigned count = w->count;
+    uint8_t *p = w->p;
+
+    for (int ch = 0; ch < e->channels; ch++)
+        for (int sb = 0; sb < e->subbands; sb++) {
+            const unsigned bits = e->bits[ch][sb];
+            const unsigned sf = e->scale_factor[ch][sb];
+            if (bits == 0)
+                continue;
+            end->levels = ((1u << bits) - 1) <<
+                          (32 - (sf + SCALE_OUT_BITS + 2));
+            end->add = 1u << (sf + SCALE_OUT_BITS + 1);
+            end->bits = bits;
+            end->at = &e->sb_sample[0][ch][sb] - s;
+            end++;
+        }
+
+    for (int blk = 0; blk < e->blocks; blk++) {
+        for (typeof(end) k = q; k < end; k++) {
+            cache = cache << k->bits |
+                    (uint32_t)(((uint64_t)k->levels *
+                                (k->add + (uint32_t)s[k->at])) >> 32);
+            count += k->bits;
+            if (count >= 16) {      /* at most 31: a sample has 16 */
+                count -= 16;
+                *p++ = cache >> (count + 8);
+                *p++ = cache >> count;
+            }
+        }
+        s += &e->sb_sample[1][0][0] - &e->sb_sample[0][0][0];
+    }
+    if (count >= 8) {
+        count -= 8;
+        *p++ = cache >> count;
+    }
+    w->cache = cache;
+    w->count = count;
+    w->p = p;
+}
+#endif
+
 /* Frame header, scale factors and quantized samples (A2DP specification,
  * 12.6.5). Returns the bytes written. */
 static size_t ICODE_ATTR sbc_pack(const struct sbc_enc *e, unsigned joint, uint8_t *out)
@@ -731,6 +836,10 @@ static size_t ICODE_ATTR sbc_pack(const struct sbc_enc *e, unsigned joint, uint8
 
     /* Quantize: q = (s / 2^(sf + 1) + 1) * (2^bits - 1) / 2, in fixed
      * point with s offset to be unsigned */
+#ifdef SBC_FAST
+    (void)blk;
+    sbc_pack_samples(e, &w);
+#else
     for (blk = 0; blk < e->blocks; blk++) {
         for (ch = 0; ch < nch; ch++) {
             for (sb = 0; sb < nsb; sb++) {
@@ -749,6 +858,7 @@ static size_t ICODE_ATTR sbc_pack(const struct sbc_enc *e, unsigned joint, uint8
             }
         }
     }
+#endif
     if (w.count > 0)
         *w.p++ = w.cache << (8 - w.count);
 

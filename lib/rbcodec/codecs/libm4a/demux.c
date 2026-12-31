@@ -220,7 +220,21 @@ static bool read_chunk_stsd(qtmovie_t *qtmovie, size_t chunk_len)
                return false;
           }
 
+#ifdef HAVE_MP4_REPAIRS
+          /* 12 = audio format atom, 8 = padding.  The decoder's atom is
+             first: what doesn't fit after it, a bit rate atom for one, is
+             not for it. */
+          const size_t used = MIN(entry_remaining,
+                                  MAX_CODECDATA_SIZE - (12 + 8));
+          if (entry_remaining > chunk_len)
+          {
+              DEBUGF("strange size for alac in stsd\n");
+              return false;
+          }
+          qtmovie->res->codecdata_len = used + 12 + 8;
+#else
           /* 12 = audio format atom, 8 = padding */
+          const size_t used = entry_remaining;
           qtmovie->res->codecdata_len = entry_remaining + 12 + 8;
           if (qtmovie->res->codecdata_len > MAX_CODECDATA_SIZE)
           {
@@ -228,6 +242,7 @@ static bool read_chunk_stsd(qtmovie_t *qtmovie, size_t chunk_len)
                       (int)qtmovie->res->codecdata_len);
               return false;
           }
+#endif
 
           memset(qtmovie->res->codecdata, 0, qtmovie->res->codecdata_len);
           /* audio format atom */
@@ -240,9 +255,9 @@ static bool read_chunk_stsd(qtmovie_t *qtmovie, size_t chunk_len)
 #endif
 
           stream_read(qtmovie->stream,
-                  entry_remaining,
+                  used,
                   ((char*)qtmovie->res->codecdata) + 12);
-          entry_remaining -= entry_remaining;
+          entry_remaining -= used;
           got_codec_data = true;
 
           if (entry_remaining)
@@ -1478,6 +1493,10 @@ static bool build_seek_index(qtmovie_t *qtmovie)
         nframes * sizeof(uint32_t) + nchunks * sizeof(sample_offset_t) < size)
     {
         size = nframes * sizeof(uint32_t) + nchunks * sizeof(sample_offset_t);
+#ifdef HAVE_MP4_REPAIRS
+        /* up to a whole entry: rounded down, one frame has no room at all */
+        size += sizeof(sample_offset_t) - 1;
+#endif
     }
     size &= ~(sizeof(sample_offset_t) - 1);
     block = malloc(size);

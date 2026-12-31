@@ -181,6 +181,8 @@ void drawHighscores();
 void initSound();
 void playSound(uint8_t i);
 
+#define NAME_SIZE 10
+
 void setup() {
   gb.begin();
   loadHighscores();
@@ -644,9 +646,9 @@ void stepDead(){
 
     if( gb.buttons.pressed(BTN_A) ){
       if( isHighscore(score) ){
-        char tmp_name[11];
+        char tmp_name[NAME_SIZE+1];
         gb.getDefaultName(tmp_name);
-        gb.keyboard(tmp_name, 11);
+        gb.keyboard(tmp_name, NAME_SIZE);
         saveHighscore(score,tmp_name);
       }
       score = 0;
@@ -705,7 +707,6 @@ void loop() {
   }
 }
 #define NUM_HIGHSCORES 5
-#define NAME_SIZE 10
 #define ENTRY_SIZE 15
 
 uint32_t highscores[NUM_HIGHSCORES];
@@ -716,7 +717,7 @@ void loadHighscores(){
     for( uint8_t offset = 0; offset < ENTRY_SIZE; offset++ ){
       if( offset < NAME_SIZE ){
         names[entry][offset] = EEPROM.read( ENTRY_SIZE * entry + offset );
-      }else{
+      }else if( offset < NAME_SIZE + sizeof(highscores[0]) ){
         uint8_t* addr = (uint8_t*) &highscores[entry];
         addr+=offset-NAME_SIZE;
         *addr = EEPROM.read( ENTRY_SIZE * entry + offset );
@@ -735,7 +736,7 @@ uint8_t isHighscore(uint32_t score){
 void saveHighscore(uint32_t score, char* who){
   uint8_t found = 0;
   uint32_t tmp_score = 0;
-  char tmp_name[10];
+  char tmp_name[NAME_SIZE+1];
   for( uint8_t entry = 0; entry < NUM_HIGHSCORES; entry++ ){
     if( score > highscores[entry] ){
       found = 1;
@@ -755,7 +756,7 @@ void saveHighscore(uint32_t score, char* who){
     for( uint8_t offset = 0; offset < ENTRY_SIZE; offset++ ){
       if( offset < NAME_SIZE ){
         EEPROM.write( ENTRY_SIZE * entry + offset, names[entry][offset] );
-      }else{
+      }else if( offset < NAME_SIZE + sizeof(highscores[0]) ){
         uint8_t* addr = (uint8_t*) &highscores[entry];
         addr+=offset-NAME_SIZE;
         EEPROM.write( ENTRY_SIZE * entry + offset, *addr );

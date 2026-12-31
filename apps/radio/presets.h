@@ -23,6 +23,9 @@ int  handle_radio_add_preset(void);
 
 int  presets_scan(void *viewports);
 bool presets_have_changed(void);
+#ifdef HAVE_SKIN_UNLOAD
+void presets_unload(void);      // the radio loads the list again on its next visit
+#endif
 void presets_save(void);
 
 int  preset_list_load(void);

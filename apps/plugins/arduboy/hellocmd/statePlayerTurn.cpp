@@ -171,7 +171,8 @@ void statePlayerWalk(){
             world.togglePerson( soldier, 0, 1 );
             soldier.points = 0;
             soldier.tileY = 0xFF;
-            gameState = retState;
+            // not to the commands: who is off the map can't walk
+            gameState = statePlayerTurn;
             msgDelivered++;
             return;
         }
@@ -184,6 +185,9 @@ void statePlayerWalk(){
             world.togglePerson( soldier, 0, 1 );
             soldier.tileX += ox;
             soldier.tileY += oy;
+            // at the edge of the map the cursor would leave it
+            if( (uint8_t)(soldier.tileX+ox) > 15 ) ox = 0;
+            if( (uint8_t)(soldier.tileY+oy) > 31 ) oy = 0;
             soldier.points -= cost;
             world.togglePerson( soldier, 0, 0 );
             if( soldier.points == 0 )

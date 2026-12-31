@@ -204,7 +204,7 @@ void Level::makeEnemyList()
   enemyRoot->next = NULL;
   enemyNode* current = enemyRoot;
 
-  int maxEnemies = (getLevelNum() / 5);
+  int maxEnemies = min(getLevelNum() / 5, 3); // there are three more snakes below
   for (int i = 1; i <= maxEnemies; i++)
   {
     enemyNode* enemy = new enemyNode;

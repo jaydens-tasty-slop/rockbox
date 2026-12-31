@@ -4,11 +4,12 @@
 
 static const char *const help[] = {
     "Race against the clock round the track.", "",
-    "LEFT and RIGHT steer. Hold SELECT (A) to accelerate: keep it held "
-    "while steering. SELECT+DOWN (B) brakes. The game's own menu lists "
+    "LEFT and RIGHT steer. Hold " GB_HELP("SELECT (A)", "A")
+    " to accelerate: keep it held while steering. "
+    GB_HELP("SELECT+DOWN (B)", "B") " brakes. The game's own menu lists "
     "START and the high scores; entering a name uses UP/DOWN for the "
-    "letter and SELECT or RIGHT for the next one.", "",
-    "Hold SELECT+UP for 0.5 s for this pause menu.",
+    "letter and " GB_HELP("SELECT", "A") " or RIGHT for the next one.", "",
+    GB_HELP_MENU,
     NULL
 };
 
@@ -16,8 +17,7 @@ static const char *const credits[] = {
     "MetaRace", "",
     "Game by Sorunome.",
     "github.com/Sorunome/MetaRace",
-    "License: LGPL-3.0; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/metarace/.",
+    "License: LGPL-3.0.",
     NULL
 };
 

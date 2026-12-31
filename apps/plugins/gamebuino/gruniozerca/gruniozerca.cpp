@@ -5,11 +5,11 @@
 static const char *const help[] = {
     "Catch the falling carrots with the guinea pig and avoid the parsnips. "
     "Three lives; the score is kept.", "",
-    "LEFT and RIGHT walk. SELECT (A) starts the game and confirms; "
-    "SELECT+LEFT (MENU) goes back to the title screen from the game-over "
+    "LEFT and RIGHT walk. " GB_HELP("SELECT (A)", "A") " starts the game and "
+    "confirms; " GB_HELP("SELECT+LEFT (MENU)", "Select") " goes back to the title screen from the game-over "
     "screen. The game's music and sounds are streamed from the card and mix "
     "with Rockbox playback, which keeps playing.", "",
-    "Hold SELECT+UP for 0.5 s for this pause menu.",
+    GB_HELP_MENU,
     NULL
 };
 
@@ -19,8 +19,7 @@ static const char *const aboutText[] = {
     "graphics: Neko; concept: Lukasz Kur.",
     "github.com/arhneu/gruniozerca-meta",
     "Code and art: public domain (Unlicense).",
-    "Music by Ozzed (ozzed.net), CC BY-SA 3.0, resampled to 22.05 kHz; "
-    "the licence text is on the card.",
+    "Music by Ozzed (ozzed.net), CC BY-SA 3.0, resampled to 22.05 kHz.",
     NULL
 };
 

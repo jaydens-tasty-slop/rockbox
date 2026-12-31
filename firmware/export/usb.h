@@ -163,6 +163,10 @@ enum {
 #ifdef USB_ENABLE_STORAGE
     USB_DRIVER_MASS_STORAGE,
 #endif
+#ifdef HAVE_USB_REMOTE
+    USB_DRIVER_REMOTE,          /* before serial, which can do without the
+                                 * interrupt endpoint */
+#endif
 #ifdef USB_ENABLE_SERIAL
     USB_DRIVER_SERIAL,
 #endif
@@ -196,6 +200,11 @@ void usb_start_monitoring(void) INIT_ATTR;
 void usb_close(void);
 /* acknowledge usb connection, typically with SYS_USB_CONNECTED_ACK */
 void usb_acknowledge(long id, intptr_t seqnum);
+#ifdef HAVE_USB_AFTER_PLUGIN
+/* the data of the SYS_USB_CONNECTED that not all threads have acknowledged,
+ * or 0 */
+intptr_t usb_unacknowledged(void);
+#endif
 /* block the current thread until SYS_USB_DISCONNECTED has been broadcast */
 void usb_wait_for_disconnect(struct event_queue *q);
 /* same as usb_wait_for_disconnect() but with a timeout, returns 1 on timeout */
@@ -232,6 +241,16 @@ void usb_charging_maxcurrent_change(int maxcurrent);
 int usb_charging_maxcurrent(void);
 #endif /* HAVE_USB_CHARGING_ENABLE */
 void usb_set_mode(int mode);
+#ifdef HAVE_USB_ONLY_START
+/* The target started USB and nothing else: no audio, no storage */
+bool usb_only_start(void);
+#endif
+#ifdef HAVE_USB_REMOTE
+/* As if the cable had been out for a moment, so that the computer looks
+ * again, for power as before; not while it has the storage. Takes up to a
+ * second */
+void usb_reconnect(void);
+#endif
 #endif /* HAVE_USB_POWER */
 #ifdef HAVE_USBSTACK
 /* USB driver call this function to notify that a transfer has completed */

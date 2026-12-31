@@ -38,6 +38,13 @@
  * be freed. */
 extern const size_t JPEG_DECODE_OVERHEAD;
 
+/* Progressive JPEGs: only their first scan is read, which has the picture at
+ * an eighth of its size, and that is scaled to the size asked for. The whole
+ * picture would need all its coefficients in memory. */
+#ifdef HAVE_MODERN_PLUGINS
+#define JPEG_PROGRESSIVE_PREVIEW
+#endif
+
 int read_jpeg_file(const char* filename,
                    struct bitmap *bm,
                    int maxsize,
@@ -72,5 +79,11 @@ int clip_jpeg_fd(int fd, int flags,
                  int maxsize,
                  int format,
                  const struct custom_format *cformat);
+
+#ifdef HAVE_ALBUMART_CACHE
+/* What the decoder likes on top of the size FORMAT_RETURN_SIZE gives, to
+ * run its inner loops from RAM */
+size_t jpeg_row_code_size(void);
+#endif
 
 #endif /* _JPEG_JPEG_DECODER_H */

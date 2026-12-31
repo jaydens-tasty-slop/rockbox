@@ -441,10 +441,9 @@ static move *solver_reasoning_adjacency(game_state *state,
 
 enum {NOT_VISITED = -1};
 
-static int dfs_biconnect_visit(puzzle_size r, puzzle_size c,
-                               game_state *state,
-                               square *dfs_parent, int *dfs_depth,
-                               move **buf);
+static void dfs_biconnect(int root, game_state *state,
+                          square *dfs_parent, int *dfs_depth,
+                          move **buf);
 
 static move *solver_reasoning_connectedness(game_state *state,
                                             int nclues,
@@ -468,7 +467,7 @@ static move *solver_reasoning_connectedness(game_state *state,
     dfs_parent[i].c = i % w; /* `dfs root`.parent == `dfs root` */
     dfs_depth[i] = 0;
 
-    dfs_biconnect_visit(i / w, i % w, state, dfs_parent, dfs_depth, &buf);
+    dfs_biconnect(i, state, dfs_parent, dfs_depth, &buf);
 
     sfree(dfs_parent);
     sfree(dfs_depth);
@@ -476,45 +475,62 @@ static move *solver_reasoning_connectedness(game_state *state,
     return buf;
 }
 
-/* returns the `lowpoint` of (r, c) */
-static int dfs_biconnect_visit(puzzle_size r, puzzle_size c,
-                               game_state *state,
-                               square *dfs_parent, int *dfs_depth,
-                               move **buf)
+/* Depth first through the cells that are not black, from the root, with the
+ * parents for a stack: as deep as the board has cells, a recursion would not
+ * fit a small player's. A cell whose child has no other way to the root's
+ * side has to be white. */
+static void dfs_biconnect(int root, game_state *state,
+                          square *dfs_parent, int *dfs_depth,
+                          move **buf)
 {
     const puzzle_size w = state->params.w, h = state->params.h;
-    int const i = idx(r, c, w), mydepth = dfs_depth[i];
-    int lowpoint = mydepth, j, nchildren = 0;
+    int const n = w * h;
+    int *const lowpoint = snewn(n, int);
+    unsigned char *const direction = snewn(n, unsigned char); /* the next */
+    int i = root, nchildren = 0;
 
-    for (j = 0; j < 4; ++j) {
-        const puzzle_size rr = r + dr[j], cc = c + dc[j];
-        int const cell = idx(rr, cc, w);
+    lowpoint[root] = 0;
+    direction[root] = 0;
 
-        if (out_of_bounds(rr, cc, w, h)) continue;
-        if (state->grid[cell] == BLACK) continue;
+    while (true) {
+        puzzle_size const r = i / w, c = i % w;
 
-        if (dfs_parent[cell].r == NOT_VISITED) {
-            int child_lowpoint;
-            dfs_parent[cell].r = r;
-            dfs_parent[cell].c = c;
-            dfs_depth[cell] = mydepth + 1;
-            child_lowpoint = dfs_biconnect_visit(rr, cc, state, dfs_parent,
-                                                 dfs_depth, buf);
+        if (direction[i] < 4) {
+            int const j = direction[i]++;
+            const puzzle_size rr = r + dr[j], cc = c + dc[j];
+            int const cell = idx(rr, cc, w);
 
-            if (child_lowpoint >= mydepth && mydepth > 0)
+            if (out_of_bounds(rr, cc, w, h)) continue;
+            if (state->grid[cell] == BLACK) continue;
+
+            if (dfs_parent[cell].r == NOT_VISITED) {
+                dfs_parent[cell].r = r;
+                dfs_parent[cell].c = c;
+                dfs_depth[cell] = lowpoint[cell] = dfs_depth[i] + 1;
+                direction[cell] = 0;
+                if (i == root) ++nchildren;
+                i = cell;
+            } else if (rr != dfs_parent[i].r || cc != dfs_parent[i].c) {
+                lowpoint[i] = min(lowpoint[i], dfs_depth[cell]);
+            }
+        } else if (i != root) {
+            square const parent = dfs_parent[i];
+            int const up = idx(parent.r, parent.c, w);
+
+            if (lowpoint[i] >= dfs_depth[up] && dfs_depth[up] > 0)
+                solver_makemove(parent.r, parent.c, M_WHITE, state, buf);
+
+            lowpoint[up] = min(lowpoint[up], lowpoint[i]);
+            i = up;
+        } else {
+            if (nchildren >= 2)
                 solver_makemove(r, c, M_WHITE, state, buf);
-
-            lowpoint = min(lowpoint, child_lowpoint);
-            ++nchildren;
-        } else if (rr != dfs_parent[i].r || cc != dfs_parent[i].c) {
-            lowpoint = min(lowpoint, dfs_depth[cell]);
+            break;
         }
     }
 
-    if (mydepth == 0 && nchildren >= 2)
-        solver_makemove(r, c, M_WHITE, state, buf);
-
-    return lowpoint;
+    sfree(lowpoint);
+    sfree(direction);
 }
 
 static move *solver_reasoning_not_too_big(game_state *state,
@@ -891,24 +907,31 @@ ret:
     return clues_removed;
 }
 
-static int dfs_count_rec(puzzle_size *grid, int r, int c, int w, int h)
-{
-    int const cell = idx(r, c, w);
-    if (out_of_bounds(r, c, w, h)) return 0;
-    if (grid[cell] != WHITE) return 0;
-    grid[cell] = EMPTY;
-    return 1 +
-        dfs_count_rec(grid, r + 0, c + 1, w, h) +
-        dfs_count_rec(grid, r + 0, c - 1, w, h) +
-        dfs_count_rec(grid, r + 1, c + 0, w, h) +
-        dfs_count_rec(grid, r - 1, c + 0, w, h);
-}
-
+/* The white cells connected to a white cell, itself included (0: it is not
+ * white). With a stack of its own, as dfs_biconnect. */
 static int dfs_count_white(game_state *state, int cell)
 {
     int const w = state->params.w, h = state->params.h, n = w * h;
-    int const r = cell / w, c = cell % w;
-    int i, k = dfs_count_rec(state->grid, r, c, w, h);
+    int *const todo = snewn(n, int);
+    int i, j, ntodo = 0, k = 0;
+
+    if (state->grid[cell] == WHITE) {
+        state->grid[cell] = EMPTY;
+        todo[ntodo++] = cell;
+    }
+    while (ntodo > 0) {
+        int const r = todo[--ntodo] / w, c = todo[ntodo] % w;
+        ++k;
+        for (j = 0; j < 4; ++j) {
+            int const rr = r + dr[j], cc = c + dc[j], next = idx(rr, cc, w);
+            if (out_of_bounds(rr, cc, w, h)) continue;
+            if (state->grid[next] != WHITE) continue;
+            state->grid[next] = EMPTY;  /* so it is in todo once at most */
+            todo[ntodo++] = next;
+        }
+    }
+    sfree(todo);
+
     for (i = 0; i < n; ++i)
         if (state->grid[i] == EMPTY)
             state->grid[i] = WHITE;

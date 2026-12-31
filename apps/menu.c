@@ -184,6 +184,12 @@ static enum themable_icons  menu_get_icon(int selected_item, void * data)
 
     if (type == MT_RETURN_ID)
     {
+#ifdef HAVE_MENU_SEPARATORS
+        /* a voice-only string shows as an empty line: a gap, not an item */
+        if (!(menu->flags&MENU_DYNAMIC_DESC) &&
+            P2ID((unsigned char *)menu->strings[selected_item]) > VOICEONLY_DELIMITER)
+            return Icon_NOICON;
+#endif
         return Icon_Menu_functioncall;
     }
     if (type == MT_MENU)
@@ -253,6 +259,9 @@ static int init_menu_lists(const struct menu_item_ex *menu,
     menu_callback_type menu_callback = &empty_menu_callback;
     int icon;
     char * title;
+#ifdef HAVE_PLUGIN_INFO
+    int divider = 0;
+#endif
     current_subitems_count = 0;
 
     if (type == MT_RETURN_ID)
@@ -267,6 +276,11 @@ static int init_menu_lists(const struct menu_item_ex *menu,
             type==MT_RETURN_ID ? (void*)(intptr_t)i: menu->submenus[i], lists)
                 != ACTION_EXIT_MENUITEM)
         {
+#ifdef HAVE_PLUGIN_INFO
+            if (type != MT_RETURN_ID &&
+                (menu->submenus[i]->flags & MENU_ITEM_DIVIDER))
+                divider = current_subitems_count;
+#endif
             current_subitems[current_subitems_count] = i;
             current_subitems_count++;
         }
@@ -281,6 +295,9 @@ static int init_menu_lists(const struct menu_item_ex *menu,
     if(global_settings.talk_menu)
         gui_synclist_set_voice_callback(lists, talk_menu_item);
     gui_synclist_set_nb_items(lists,current_subitems_count);
+#ifdef HAVE_PLUGIN_INFO
+    lists->divider = divider;
+#endif
     gui_synclist_select_item(lists, find_menu_selection(selected));
 
     get_menu_callback(menu,&menu_callback);
@@ -289,6 +306,20 @@ static int init_menu_lists(const struct menu_item_ex *menu,
 
     return start_action;
 }
+
+#ifdef HAVE_TOUCH_GESTURES
+/* A list set up again shows the rows that it did, the tapped one under the
+ * finger still, if its selection is among them */
+static void scroll_back(struct gui_synclist *lists, int y_pos)
+{
+    struct gui_synclist_view view;
+
+    gui_synclist_get_view(lists, &view);
+    view.y_pos = y_pos;
+    view.start_item = y_pos / view.line_height;
+    gui_synclist_set_view(lists, &view);
+}
+#endif
 
 static int talk_menu_item(int selected_item, void *data)
 {
@@ -415,7 +446,7 @@ int do_menu(const struct menu_item_ex *start_menu, int *start_selected,
     /* plugins possibly have grid mode active. force global settings in lists */
     enum touchscreen_mode tsm = touchscreen_get_mode();
     enum touchscreen_mode old_global_mode = global_settings.touch_mode;
-    touchscreen_set_mode(global_settings.touch_mode);
+    touchscreen_set_list_mode(global_settings.touch_mode);
 #endif
 
     title = init_title(menu, &icon, buf, sizeof buf);
@@ -426,6 +457,9 @@ int do_menu(const struct menu_item_ex *start_menu, int *start_selected,
     }
     struct menu_data_t mstack[MAX_MENUS]; /* menu, selected */
     int stack_top = 0;
+#ifdef HAVE_TOUCH_GESTURES
+    int scroll[MAX_MENUS + 1] = { 0 };  /* each menu's, this one's last */
+#endif
 
     struct viewport *vps = NULL;
     menu_callback_type menu_callback = &empty_menu_callback;
@@ -482,6 +516,9 @@ int do_menu(const struct menu_item_ex *start_menu, int *start_selected,
          * a chance to intercept before it hits the list's do_button. */
         if (action == ACTION_TOUCHSCREEN)
             action = gui_synclist_do_touchscreen(&lists);
+#endif
+#ifdef HAVE_TOUCH_GESTURES
+        scroll[stack_top] = lists.y_pos;
 #endif
 
         int new_action = menu_callback(action, menu, &lists);
@@ -803,6 +840,10 @@ int do_menu(const struct menu_item_ex *start_menu, int *start_selected,
             }
             if (current_submenus_menu != menu)
                 init_menu_lists(menu, &lists,selected, true, vps, buf, sizeof buf);
+#ifdef HAVE_TOUCH_GESTURES
+            if (menu == temp)   /* entered: not where the last one here was */
+                scroll[stack_top] = lists.y_pos;
+#endif
             /* callback was changed, so reload the menu's callback */
             get_menu_callback(menu, &menu_callback);
             if ((menu->flags&MENU_EXITAFTERTHISMENU) &&
@@ -826,6 +867,9 @@ int do_menu(const struct menu_item_ex *start_menu, int *start_selected,
                 case SYS_CALL_HUNG_UP:
                 case BUTTON_MULTIMEDIA_PLAYPAUSE:
                 /* remove splash from playlist_resume() */
+#ifdef HAVE_SHUTDOWN_UNPLUG
+                case SYS_POWEROFF:      /* or from clean_shutdown() */
+#endif
                     redraw_lists = true;
                     break;
 #ifdef HAVE_DEVLOG
@@ -851,6 +895,9 @@ int do_menu(const struct menu_item_ex *start_menu, int *start_selected,
             if (menu_callback(ACTION_REDRAW, menu, &lists) != ACTION_REDRAW)
                 continue;
 
+#ifdef HAVE_TOUCH_GESTURES
+            scroll_back(&lists, scroll[stack_top]);
+#endif
 
             gui_synclist_set_title(&lists, lists.title, lists.title_icon);
             gui_synclist_draw(&lists);

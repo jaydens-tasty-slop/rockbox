@@ -10,6 +10,11 @@
  * settings_load() and before the drivers they steer start (main.c), and
  * again after a load of config.cfg changed over USB (settings.c) */
 void dev_settings_loaded(void);
+#ifdef HAVE_BLUETOOTH
+/* bluetooth=off: nothing but the shell's own `bt stack on` starts the radio
+ * in this run, no menu, setting or plugin (bluetooth_policy.c) */
+bool dev_bluetooth_held_off(void);
+#endif
 /* Boot tasks from the run config, the shell among them (main.c) */
 void dev_boot(void);
 /* SYS_DEV_RUN in the UI thread: run the plugin or screen the shell asked
@@ -30,5 +35,15 @@ void dev_log_heap(bool blocks);
  * a key walk can see where it is. */
 struct gui_synclist;
 void dev_list_drawn(struct gui_synclist *list);
+#ifdef HAVE_TOUCH_FLING
+void dev_list_pace(const struct gui_synclist *list);     /* gui/bitmap/list.c */
+#endif
+
+#ifdef HAVE_BT_LINK
+void bt_link_test(bool caller);     /* dev_linktest.c */
+#endif
+#ifdef HAVE_BT_REMOTE
+void bt_remote_test(bool call);     /* dev_remotetest.c */
+#endif
 
 #endif

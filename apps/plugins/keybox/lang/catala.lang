@@ -1,0 +1,1034 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Catalan. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: KEYBOX_HELP
+  desc: help; | starts a new paragraph. "Show" is KEYBOX_SHOW, "Other characters" is KEYBOX_OTHER_CHARACTERS.
+  user: core
+  <source>
+    *: "Keybox keeps your passwords in a file that only the master password opens.|If you forget the master password, nobody can bring the list back.|Select opens an entry and presses buttons. Hold Select for the menu. Left goes back; on the keyboard, hold it.|Letters that the keyboard doesn't have are in the menu, under Other characters.|It locks when you leave, and when the display has been dark for a minute. A change that you haven't saved is kept then, unless you plug in a cable.|The protection is simple: it stops someone who picks up the player, not an expert who has the file. Keep a copy of the list somewhere safe."
+    touchscreen: "Keybox keeps your passwords in a file that only the master password opens.|If you forget the master password, nobody can bring the list back.|Tap an entry to see it, and Show for its password. To leave, tap the arrow at the top or swipe up from the bottom.|Letters that the keyboard doesn't have are in the menu, under Other characters.|It locks when you leave, and when the display has been dark for a minute. A change that you haven't saved is kept then, unless you plug in a cable.|The protection is simple: it stops someone who picks up the player, not an expert who has the file. Keep a copy of the list somewhere safe."
+  </source>
+  <dest>
+    *: "Contrasenyes desa les contrasenyes en un fitxer que només obre la contrasenya mestra.|Si oblideu la contrasenya mestra, ningú no podrà recuperar la llista.|Select obre una entrada i prem botons. Mantingueu Select per al menú. Left torna enrere; al teclat, mantingueu-lo.|Les lletres que el teclat no té són al menú, a Altres caràcters.|Es bloqueja en sortir i quan la pantalla ha estat apagada un minut. Llavors es desa un canvi no desat, llevat que connecteu un cable.|La protecció és simple: atura qui agafi l'aparell, no un expert que tingui el fitxer. Guardeu una còpia de la llista en un lloc segur."
+    touchscreen: "Contrasenyes desa les contrasenyes en un fitxer que només obre la contrasenya mestra.|Si oblideu la contrasenya mestra, ningú no podrà recuperar la llista.|Toqueu una entrada per veure-la, i Mostra per a la contrasenya. Per sortir, toqueu la fletxa de dalt o llisqueu amunt des de baix.|Les lletres que el teclat no té són al menú, a Altres caràcters.|Es bloqueja en sortir i quan la pantalla ha estat apagada un minut. Llavors es desa un canvi no desat, llevat que connecteu un cable.|La protecció és simple: atura qui agafi l'aparell, no un expert que tingui el fitxer. Guardeu una còpia de la llista en un lloc segur."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ABOUT
+  desc: about page; | starts a new paragraph. The names, keybox.dat and the folder stay as they are.
+  user: core
+  <source>
+    *: "The list is the file keybox.dat in the folder /.rockbox/rocks/apps. The Keybox of earlier versions opens it too.|It is encrypted with the Tiny Encryption Algorithm of David Wheeler and Roger Needham, with an MD5 key. That is old and simple.|From Keybox by Nils Wallménius. MD5 by the VideoLAN team. GPL."
+  </source>
+  <dest>
+    *: "La llista és el fitxer keybox.dat de la carpeta /.rockbox/rocks/apps. El Keybox de versions anteriors també l'obre.|Està xifrat amb el Tiny Encryption Algorithm de David Wheeler i Roger Needham, amb una clau MD5. És antic i senzill.|Del Keybox de Nils Wallménius. MD5 de l'equip VideoLAN. GPL."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET_ASK
+  desc: question above KEYBOX_KEEP and KEYBOX_DELETE_ALL
+  user: core
+  <source>
+    *: "Delete all passwords?"
+  </source>
+  <dest>
+    *: "Esborrar totes les contrasenyes?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_KEEP
+  desc: its first answer. Short.
+  user: core
+  <source>
+    *: "No, keep them"
+  </source>
+  <dest>
+    *: "No, conserva-les"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DELETE_ALL
+  desc: its other answer. Short.
+  user: core
+  <source>
+    *: "Delete all"
+  </source>
+  <dest>
+    *: "Esborra tot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ALL_DELETED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "All deleted"
+  </source>
+  <dest>
+    *: "Tot esborrat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_DELETED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Not deleted: the card has a fault"
+  </source>
+  <dest>
+    *: "No esborrat: error de targeta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_DELETED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Card fault: not deleted"
+  </source>
+  <dest>
+    *: "Error targeta: no esborrat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SAVE_DAMAGED
+  desc: question: the end of the file on the card is damaged, and saving writes the file without it
+  user: core
+  <source>
+    *: "Save without the damaged part?"
+  </source>
+  <dest>
+    *: "Desar sense la part malmesa?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_SAVED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Not saved. Is the card full?"
+  </source>
+  <dest>
+    *: "No desat. La targeta és plena?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOT_SAVED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Not saved: card full?"
+  </source>
+  <dest>
+    *: "No desat: targeta plena?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HALF_SAVED
+  desc: message for a moment: whether the change was saved is seen at the next start. One line.
+  user: core
+  <source>
+    *: "The card failed: look at the next start"
+  </source>
+  <dest>
+    *: "Ha fallat: mireu al proper inici"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HALF_SAVED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Card failed: look again"
+  </source>
+  <dest>
+    *: "Ha fallat: comproveu-ho"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "The card has a fault: nothing is saved"
+  </source>
+  <dest>
+    *: "La targeta falla: no es desa res"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY_SHORT
+  desc: the same on a small screen, and above the list there: at most 25 letters
+  user: core
+  <source>
+    *: "Card fault: no changes"
+  </source>
+  <dest>
+    *: "Targeta falla: sense canvis"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_READ_ONLY_LIST
+  desc: above the list of entries; several lines
+  user: core
+  <source>
+    *: "The card has a fault. Nothing can be changed"
+  </source>
+  <dest>
+    *: "La targeta falla. No es pot canviar res"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_CHANGED
+  desc: message for a moment: a computer has changed the file meanwhile. One line.
+  user: core
+  <source>
+    *: "Not saved: the file has changed"
+  </source>
+  <dest>
+    *: "No desat: el fitxer ha canviat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_CHANGED_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "File changed: not saved"
+  </source>
+  <dest>
+    *: "Fitxer canviat: no desat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DISCARD_ASK
+  desc: question when an entry that was changed is left without saving
+  user: core
+  <source>
+    *: "Discard the changes?"
+  </source>
+  <dest>
+    *: "Descartar els canvis?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_USER_NAME
+  desc: label of a field, and of a row with the name at its end
+  user: core
+  <source>
+    *: "User name"
+  </source>
+  <dest>
+    *: "Nom d'usuari"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_USER_NAME_SHORT
+  desc: the same on a small screen: at most 9 letters
+  user: core
+  <source>
+    *: "User"
+  </source>
+  <dest>
+    *: "Usuari"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_PASSWORD
+  desc: label of a field; also a title where KEYBOX_MASTER_PASSWORD doesn't fit
+  user: core
+  <source>
+    *: "Password"
+  </source>
+  <dest>
+    *: "Contrasenya"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOTHING
+  desc: in place of a user name or password that is empty
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Cap"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_ENTRY
+  desc: title. Short.
+  user: core
+  <source>
+    *: "New entry"
+  </source>
+  <dest>
+    *: "Entrada nova"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_GIVE_TITLE
+  desc: message for a moment: an entry needs a title before it is saved. One line.
+  user: core
+  <source>
+    *: "Give it a title"
+  </source>
+  <dest>
+    *: "Poseu-hi un títol"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NO_TITLE
+  desc: in the list, in place of a title that is empty
+  user: core
+  <source>
+    *: "No title"
+  </source>
+  <dest>
+    *: "Sense títol"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HIDE_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Hide password"
+  </source>
+  <dest>
+    *: "Amaga la contrasenya"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_HIDE
+  desc: button beside the password that is typed, and KEYBOX_HIDE_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Hide"
+  </source>
+  <dest>
+    *: "Amaga"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SHOW_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Show password"
+  </source>
+  <dest>
+    *: "Mostra la contrasenya"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SHOW
+  desc: button beside the password that is typed, and KEYBOX_SHOW_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Show"
+  </source>
+  <dest>
+    *: "Mostra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DELETE_ASK
+  desc: question; %s is the title of the entry
+  user: core
+  <source>
+    *: "Delete %s?"
+  </source>
+  <dest>
+    *: "Esborrar %s?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CUT_OFF
+  desc: above the list of entries; several lines
+  user: core
+  <source>
+    *: "The file is damaged. Its last entries are lost"
+  </source>
+  <dest>
+    *: "El fitxer és malmès. S'han perdut les últimes entrades"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CUT_OFF_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Damaged: some are lost"
+  </source>
+  <dest>
+    *: "Malmès: falten dades"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_EMPTY
+  desc: in place of the list; title
+  user: core
+  <source>
+    *: "No passwords yet"
+  </source>
+  <dest>
+    *: "Encara no hi ha contrasenyes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ADD_FIRST
+  desc: below KEYBOX_EMPTY; the button Add is at the bottom
+  user: core
+  <source>
+    *: "Add the first one"
+  </source>
+  <dest>
+    *: "Afegiu la primera"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHANGE_MASTER
+  desc: menu entry
+  user: core
+  <source>
+    *: "Change master password"
+  </source>
+  <dest>
+    *: "Canvia la contrasenya mestra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LOCK
+  desc: menu entry: the list closes until the master password is typed
+  user: core
+  <source>
+    *: "Lock"
+  </source>
+  <dest>
+    *: "Bloqueja"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET
+  desc: menu entry: deletes all entries and the master password, after a question
+  user: core
+  <source>
+    *: "Reset Keybox"
+  </source>
+  <dest>
+    *: "Reinicia Contrasenyes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FULL
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Keybox is full"
+  </source>
+  <dest>
+    *: "El fitxer és ple"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NO_MATCH
+  desc: KEYBOX_DIFFERENT where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "No match"
+  </source>
+  <dest>
+    *: "No coincideix"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_WRONG
+  desc: KEYBOX_WRONG_PASSWORD where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Wrong"
+  </source>
+  <dest>
+    *: "Errònia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_MASTER_PASSWORD
+  desc: title of the screen where it is typed. Short.
+  user: core
+  <source>
+    *: "Master password"
+  </source>
+  <dest>
+    *: "Contrasenya mestra"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OLD_PASSWORD
+  desc: title: the master password until now. Short.
+  user: core
+  <source>
+    *: "Old password"
+  </source>
+  <dest>
+    *: "Contrasenya antiga"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OLD_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Old one"
+  </source>
+  <dest>
+    *: "Antiga"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_PASSWORD
+  desc: title: a new master password is chosen. Short.
+  user: core
+  <source>
+    *: "New password"
+  </source>
+  <dest>
+    *: "Contrasenya nova"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NEW_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "New one"
+  </source>
+  <dest>
+    *: "Nova"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_REPEAT_PASSWORD
+  desc: title: the new password is typed once more. Short.
+  user: core
+  <source>
+    *: "Repeat it"
+  </source>
+  <dest>
+    *: "Repetiu-la"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_REPEAT_PASSWORD_SHORT
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Repeat"
+  </source>
+  <dest>
+    *: "Repetiu"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TOO_LONG
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "No longer than 31 letters"
+  </source>
+  <dest>
+    *: "No més de 31 lletres"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_WRONG_PASSWORD
+  desc: in the field, in place of what was typed. Short.
+  user: core
+  <source>
+    *: "Wrong password"
+  </source>
+  <dest>
+    *: "Contrasenya errònia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_UNREADABLE
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "The file can't be read. Try again"
+  </source>
+  <dest>
+    *: "No es pot llegir. Torneu-hi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_UNREADABLE_SHORT
+  desc: the same on a small screen: at most 25 letters
+  user: core
+  <source>
+    *: "Can't read the file"
+  </source>
+  <dest>
+    *: "No es pot llegir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TYPE_FIRST
+  desc: message for a moment: OK was pressed with nothing typed. One line.
+  user: core
+  <source>
+    *: "Type a password first"
+  </source>
+  <dest>
+    *: "Primer escriviu una contrasenya"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DIFFERENT
+  desc: in the field: the second password isn't as the first; both are to be typed again
+  user: core
+  <source>
+    *: "They don't match. Again"
+  </source>
+  <dest>
+    *: "No coincideixen. De nou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_DIFFERENT_SHORT
+  desc: the same on a small screen: at most 20 letters
+  user: core
+  <source>
+    *: "They don't match"
+  </source>
+  <dest>
+    *: "No coincideixen"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHANGED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Password changed"
+  </source>
+  <dest>
+    *: "Contrasenya canviada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SAVED
+  desc: message for a moment. One line.
+  user: core
+  <source>
+    *: "Password saved"
+  </source>
+  <dest>
+    *: "Contrasenya desada"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OTHER_ASK
+  desc: question before Rockbox's own keyboard opens, which doesn't hide what is typed
+  user: core
+  <source>
+    *: "The next keyboard shows the password. Open it?"
+  </source>
+  <dest>
+    *: "El teclat següent mostra la contrasenya. Obrir-lo?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_OTHER_CHARACTERS
+  desc: menu entry: opens a keyboard with more characters. The help names it.
+  user: core
+  <source>
+    *: "Other characters"
+  </source>
+  <dest>
+    *: "Altres caràcters"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LOCK_ASK
+  desc: question: Keybox asks for the password again over an entry that is being changed, and Back was pressed
+  user: core
+  <source>
+    *: "Your unsaved change will be lost. Lock?"
+  </source>
+  <dest>
+    *: "Es perdrà el canvi sense desar. Bloquejar?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_START
+  desc: first screen, before there is a list; title
+  user: core
+  <source>
+    *: "Keep your passwords here"
+  </source>
+  <dest>
+    *: "Guardeu aquí les contrasenyes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ONE_OPENS_ALL
+  desc: below KEYBOX_START
+  user: core
+  <source>
+    *: "One master password opens them all"
+  </source>
+  <dest>
+    *: "Una contrasenya mestra les obre totes"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_ONE_OPENS_ALL_SHORT
+  desc: the same on a small screen: at most two lines
+  user: core
+  <source>
+    *: "One password opens all"
+  </source>
+  <dest>
+    *: "Una contrasenya ho obre tot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHOOSE_PASSWORD
+  desc: button as wide as the screen
+  user: core
+  <source>
+    *: "Choose a password"
+  </source>
+  <dest>
+    *: "Trieu una contrasenya"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CHOOSE
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Tria"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_FILE_DAMAGED
+  desc: first screen; title
+  user: core
+  <source>
+    *: "The file is damaged"
+  </source>
+  <dest>
+    *: "El fitxer és malmès"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_NOTHING_READ
+  desc: below KEYBOX_FILE_DAMAGED
+  user: core
+  <source>
+    *: "Nothing in it can be read"
+  </source>
+  <dest>
+    *: "No se'n pot llegir res"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_RESET_BUTTON
+  desc: button beside Back: starts anew with an empty list, after a question. Very short.
+  user: core
+  <source>
+    *: "Reset"
+  </source>
+  <dest>
+    *: "Reinicia"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_CARD_FAULT
+  desc: first screen; title
+  user: core
+  <source>
+    *: "The card has a fault"
+  </source>
+  <dest>
+    *: "La targeta falla"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_LIST_UNREADABLE
+  desc: below KEYBOX_CARD_FAULT
+  user: core
+  <source>
+    *: "The list can't be read. A computer can repair the card"
+  </source>
+  <dest>
+    *: "No es pot llegir la llista. Un ordinador pot reparar la targeta"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_TRY_AGAIN
+  desc: button beside Back
+  user: core
+  <source>
+    *: "Try again"
+  </source>
+  <dest>
+    *: "Torna-hi"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_AGAIN
+  desc: the same where that doesn't fit. Very short.
+  user: core
+  <source>
+    *: "Again"
+  </source>
+  <dest>
+    *: "De nou"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: KEYBOX_SPACE
+  desc: the space bar of the keyboard. Very short.
+  user: core
+  <source>
+    *: "Space"
+  </source>
+  <dest>
+    *: "Espai"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

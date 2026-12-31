@@ -7,9 +7,10 @@ static const char *const help[] = {
     "action points to move and shoot, and complete the Commander's "
     "missions. Soldiers level up; there are no saves.", "",
     "Directions: move the cursor or soldier.", "",
-    "Select: the A button (confirm, act).", "",
-    "Select + Down: the B button (cancel, back, end turn).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: the A button (confirm, act).", "A: confirm, act."), "",
+    AB_HELP("Select + Down: the B button (cancel, back, end turn).",
+            "B: cancel, back, end turn."), "",
+    AB_HELP_MENU,
     NULL
 };
 

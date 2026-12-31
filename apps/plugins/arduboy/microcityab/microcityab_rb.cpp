@@ -14,10 +14,11 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "City simulation inspired by SimCity: build roads, power and zones, "
     "balance the budget.", "",
-    "D-pad: move cursor. Select (B): build or confirm. Select+Down (A): "
-    "open the toolbar or go back. Save and load a city from the toolbar "
-    "menu.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "D-pad: move cursor. "
+    AB_HELP("Select (B): build or confirm. Select+Down (A): open the toolbar or go back. ",
+            "B: build or confirm. A: open the toolbar or go back. ")
+    "Save and load a city from the toolbar menu.", "",
+    AB_HELP_MENU,
     NULL
 };
 

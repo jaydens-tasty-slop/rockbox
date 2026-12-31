@@ -182,6 +182,56 @@ Setup, Help, About, Quit. Setup: text size (auto/small/large), follow
 playback, edit step, interpolation (crisp/smooth), row highlight, hex or
 decimal row numbers, key repeat speed, default song folder.
 
+## Touch players
+
+One finger, no keys: with `HAVE_TOUCHSCREEN` the key views, the menu grid
+and input.c are replaced by screens on the plugin UI library (`lib/ui`).
+The song, engine and file code and the editing helpers are shared.
+
+```
+ Notes              Editing a cell     Song               Sound
+┌────────────────┐ ┌────────────────┐ ┌────────────────┐ ┌────────────────┐
+│Play Notes Song │ │Play Notes Song │ │Play Notes Song │ │Play Notes Song │
+│Sound Undo Menu │ │Sound Undo Menu │ │Sound Undo Menu │ │Sound Undo Menu │
+│   1   2   3   4│ │   1   2   3   4│ │Canon   76 BPM  │ │ ◂  03 Bass   ▸ │
+│00 C-4 ··· ··· ·│ │01 ··· E-4 ··· ·│ │00 00 ▔▁▁▔ ▁▔▁▔ │ │ wave  envelope │
+│01 ··· E-4 ··· ·│ │02[···]··· G-4 ·│ │01 01 ▁▔▁▁ ▔▁▔▔ │ │ Wave Shape Atk │
+│02 ··· ··· G-4 ·│ │Note Ins Vol Fx │ │Pattern - ──●─ +│ │ Dec  Sus  Rel  │
+│Start Loop Follo│ │- Oct 4 + Off ⌫ │ │Open Repeat Clon│ │ - ────●───── + │
+│w View Select   │ │▐█▐█▐▐█▐█▐█▐ keys│ │e New Remove    │ │ - piano      + │
+└────────────────┘ └────────────────┘ └────────────────┘ └────────────────┘
+```
+
+- **Bar:** play/stop, the three views, undo and the menu are always one
+  tap away. The menu holds the view's rarer actions, then the file ones.
+- **Notes.** Drag the table through the song, sideways to other channels;
+  View shows 2, 4 or 8 of them: 2 with every value, 4 with dots for volume
+  and effect, 8 with notes only. Playing turns pages, so between them only
+  the playing line and the meters are drawn again; a drag stops following,
+  Follow resumes it.
+- **Editing a cell.** Tap one: the piano enters its note and moves the
+  cursor down by the edit step. The tabs change instrument, volume and
+  effect. Up, Down, - and + repeat while held.
+- **Channels.** Tap a channel's number to mute it; Solo and All on follow
+  at the bottom.
+- **Blocks.** Select, then drag over cells; at the table's edge it
+  scrolls. Copy, Cut, Paste, and Change for transpose and the rest.
+- **Song.** Tap a position; the slider sets its pattern. The title opens
+  title, tempo, speed, channels and loop position.
+- **Sound.** Tap a field, then use the slider. A drawn wave opens in a
+  screen where the finger draws it; one stroke is one undo step.
+- **Leaving.** Left edge = back, bottom edge = Home, as everywhere. The
+  work goes to the autosave; starting another song from the start screen
+  asks first if that would lose changes.
+
+| File | Holds |
+|---|---|
+| `touch.c`, `touch.h` | start screen, bar, menu, piano, sliders, lists, the clock |
+| `touch_notes.c` | notes, cell editor, blocks, channels |
+| `touch_song.c` | positions, song settings |
+| `touch_sound.c` | sound fields, wave drawing |
+| `edit.c`, `order.c`, `params.c`, `pictures.c` | editing and pictures shared with the key views |
+
 ## Sound engine
 
 - XM playback engine written for the editor (engine.c), integer only, run
@@ -261,9 +311,22 @@ point, (ta+td+max(1,tr), 0); points with equal x merge. Fadeout 0.
   on the YP3 its back chord Up+Left (to the start menu, as Quit),
   scroll wheel (value change while held or cursor rows). A target without
   four directions + select gets a mapping by hand (iPods: wheel = up/down,
-  Menu/Play keys). Touch: later (tap cell = cursor, drag = value).
+  Menu/Play keys). Touch players have views of their own, below.
 - Enabled in SUBDIRS for the YP3 first; other targets after a sim check
   (the code builds for them with `-DROCKTRACK_ANY_TARGET`).
+
+## Languages
+
+- The texts are in lang/, as lib/ui/README.md says: menus, questions,
+  messages, help and the touch views are in the player's language, and so
+  are touch labels in small capitals. Those are in the pixel font where it
+  has their letters and else in the theme's font, narrowed to fit.
+- The pixel font has Latin letters only. What the views for keys draw in it
+  stays in English, as do the words of trackers (NOTE, INS, VOL, FX, BPM,
+  ATK...), and names that are stored in songs.
+- A player without lib/ui has the texts in English (english.c), as has the
+  T28M, which has no memory for more.
+- The mixer looks up no text.
 
 ## Files
 

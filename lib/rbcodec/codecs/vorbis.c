@@ -37,7 +37,13 @@ jmp_buf rb_jump_buf;
 static size_t read_handler(void *ptr, size_t size, size_t nmemb, void *datasource)
 {
     (void)datasource;
-    return ci->read_filebuf(ptr, nmemb*size);
+    size_t n = ci->read_filebuf(ptr, nmemb*size);
+#ifdef VORBIS_READ_ABORTS_SEEK
+    /* nothing, though the file goes on: the read was called off */
+    if (n == 0 && ci->curpos < ci->filesize)
+        return -1;
+#endif
+    return n;
 }
 
 static int initial_seek_handler(void *datasource, ogg_int64_t offset, int whence)
@@ -136,7 +142,12 @@ enum codec_status codec_run(void)
 
 #if (CONFIG_PLATFORM & PLATFORM_NATIVE)
     if (setjmp(rb_jump_buf) != 0) {
+#ifdef HAVE_LOAD_MESSAGES
+        /* malloc failed; finish with this track. What grows is the page */
+        error = CODEC_PAGE_TOO_LARGE;
+#else
         /* malloc failed; finish with this track */
+#endif
         goto done;
     }
 #endif
@@ -211,6 +222,14 @@ enum codec_status codec_run(void)
             break;
 
         if (action == CODEC_ACTION_SEEK_TIME) {
+#ifdef VORBIS_READ_ABORTS_SEEK
+            /* Fast forward held to the end asks for the length itself, which
+             * ov_time_seek() refuses, and the song began again */
+            if (param >= ov_time_total(&vf, -1)) {
+                ci->seek_complete();
+                break;
+            }
+#endif
             if (ov_time_seek(&vf, param)) {
                 //ci->logf("ov_time_seek failed");
             }

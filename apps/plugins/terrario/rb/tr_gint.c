@@ -1,5 +1,9 @@
 /* Terrario platform layer: display, keys, heap. See tr_gint.h. */
 #include "tr_gint.h"
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/pad_keys.h"
+#include "lib/shade_scale.h"
+#endif
 
 #undef memset
 #undef memcpy
@@ -128,10 +132,32 @@ const char *tr_palette_name(int which) { return palettes[which].name; }
 #define PIX(c) ((fb_data)(c))
 #endif
 
+#ifdef HAVE_ONSCREEN_PAD
+static void unpack565(uint16_t c, unsigned char rgb[3])
+{
+  rgb[0] = (c >> 11) << 3;
+  rgb[1] = ((c >> 5) & 63) << 2;
+  rgb[2] = (c & 31) << 3;
+}
+#endif
+
 void tr_set_palette(int which)
 {
+#ifdef HAVE_ONSCREEN_PAD
+  unsigned char paper[3], ink[3];
+  unpack565(palettes[which].c[C_WHITE], paper);
+  unpack565(palettes[which].c[C_BLACK], ink);
+  shade_scale_init(TR_W, TR_H, 0, TR_VIEW_Y, TR_VIEW_W, TR_VIEW_H);
+  shade_scale_colors(ink, paper);
+  /* the hotbar in the picture's greys, which are mixed from the two */
+  for (int i = C_WHITE; i <= C_BLACK; i++)
+    pal[i] = FB_RGBPACK((paper[0] * (C_BLACK - i) + ink[0] * i) / C_BLACK,
+                        (paper[1] * (C_BLACK - i) + ink[1] * i) / C_BLACK,
+                        (paper[2] * (C_BLACK - i) + ink[2] * i) / C_BLACK);
+#else
   for (int i = 0; i < 4; i++)
     pal[i] = PIX(palettes[which].c[i]);
+#endif
 }
 
 void dclear(int color)
@@ -139,6 +165,32 @@ void dclear(int color)
   rb->memset(vram, color, sizeof vram);
 }
 
+#ifdef HAVE_ONSCREEN_PAD
+static void vram_row(int y, uint8_t *levels)
+{
+  for (int x = 0; x < TR_W; x++)
+    levels[x] = vram[y][x] * SHADE_LEVELS / C_BLACK;
+}
+
+void dupdate(void)
+{
+  shade_scale_draw(vram_row);
+}
+
+void tr_show_hotbar(void)
+{
+  static fb_data row[TR_HOTBAR_W * TR_HOTBAR_ZOOM];
+  const int height = TR_HOTBAR_H * TR_HOTBAR_ZOOM;
+  const int left = (LCD_WIDTH - TR_HOTBAR_W * TR_HOTBAR_ZOOM) / 2;
+  for (int y = 0; y < height; y++)
+  {
+    for (int x = 0; x < (int)ARRAYLEN(row); x++)
+      row[x] = pal[vram[y / TR_HOTBAR_ZOOM][x / TR_HOTBAR_ZOOM]];
+    rb->lcd_bitmap(row, left, TR_HOTBAR_Y + y, ARRAYLEN(row), 1);
+  }
+  rb->lcd_update_rect(left, TR_HOTBAR_Y, ARRAYLEN(row), height);
+}
+#else
 void dupdate(void)
 {
   struct frame_buffer_t *buf = (*rb->screens[SCREEN_MAIN]->current_viewport)->buffer;
@@ -148,6 +200,7 @@ void dupdate(void)
       fb[x] = pal[vram[y][x]];
   rb->lcd_update_rect(0, TR_Y, TR_W, TR_H);
 }
+#endif
 
 void dpixel(int x, int y, int color)
 {
@@ -344,6 +397,18 @@ void dsubimage(int x, int y, bopti_image_t *img, int left, int top, int w, int h
 
 /* ------------------------------------------------------------- keys -- */
 
+bool tr_usb;
+
+static key_event_t queue[8];
+static int queued;
+
+static void enqueue(int type, int key)
+{
+  if (queued < (int)ARRAYLEN(queue))
+    queue[queued++] = (key_event_t){ .type = type, .key = key };
+}
+
+#ifndef HAVE_ONSCREEN_PAD
 #define DIRS (BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)
 #ifdef TS17_LARK
 /* The TS17 can't hold SELECT with a direction (one ladder reads one key):
@@ -353,20 +418,19 @@ void dsubimage(int x, int y, bopti_image_t *img, int left, int top, int w, int h
 #define SEL_KEYS BUTTON_SELECT
 #endif
 
-bool tr_usb;
-
 static struct
 {
   unsigned held;      /* buttons held now */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
   unsigned pad;       /* controller buttons held now */
+#endif
+#ifdef HAVE_GAME_KEYS
+  bool aiming;        /* the directions move the cursor: the centre switches */
 #endif
   bool sel_used;      /* SELECT chorded with a direction since pressed */
   bool down_rep;      /* DOWN held past the first repeat */
   bool down_chord;    /* DOWN pressed while SELECT held */
   long pause_start;   /* tick SELECT+UP were both held since, 0 = not held */
-  key_event_t q[8];
-  int nq;
 } in;
 
 /* SELECT+UP also moves the cursor up, so the pause menu needs a long hold. */
@@ -374,28 +438,27 @@ static struct
 
 static void post(int type, int key)
 {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
   if (key == KEY_8 && (in.pad & BUTTON_PAD_L1))
     return; /* L1 held: the d-pad aims the cursor, no jump */
 #endif
-  if (in.nq < 8)
-  {
-    in.q[in.nq].type = type;
-    in.q[in.nq].key = key;
-    in.nq++;
-  }
+#ifdef HAVE_GAME_KEYS
+  if (key == KEY_OPTN && in.aiming)
+    return;
+#endif
+  enqueue(type, key);
 }
 
 void tr_input_reset(void)
 {
   rb->button_clear_queue();
   in.held = 0;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
   in.pad = 0;
 #endif
   in.sel_used = in.down_rep = in.down_chord = false;
   in.pause_start = 0;
-  in.nq = 0;
+  queued = 0;
 }
 
 /* Gameplay events. Called once per frame: LEFT/RIGHT walk, UP jumps, a DOWN
@@ -413,7 +476,7 @@ void tr_input_frame(void)
 
     if (ev == SYS_POWEROFF)
       continue; /* SELECT is the power key; held SELECT is gameplay */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     if (!rel && !rep)
     {
       /* controller: A uses the item, B jumps, Y game menu, Options/PS pause menu */
@@ -426,6 +489,14 @@ void tr_input_frame(void)
         post(KEYEV_DOWN, pk);
         continue;
       }
+    }
+#endif
+#ifdef HAVE_GAME_KEYS
+    if (b == BUTTON_SELECT)
+    {
+      if (!rel && !rep)
+        in.aiming = !in.aiming;
+      continue;
     }
 #endif
     if (ev & (BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT | BUTTON_SELECT))
@@ -459,8 +530,13 @@ void tr_input_frame(void)
       tr_usb = true;
   }
   in.held = rb->button_status() & (DIRS | SEL_KEYS);
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
   in.pad = rb->button_status() & BUTTON_PAD_ALL;
+#endif
+#ifdef HAVE_GAME_KEYS
+  in.held &= ~BUTTON_SELECT;
+  if (in.aiming)
+    in.pad |= BUTTON_PAD_L1;
 #endif
 #ifdef TS17_LARK
   /* Ring chords can't be pressed on the TS17: a tap of on/off opens the
@@ -486,27 +562,19 @@ void tr_input_frame(void)
     in.pause_start = 0;
 }
 
-key_event_t pollevent(void)
-{
-  key_event_t none = { KEYEV_NONE, KEY_NONE };
-  if (!in.nq)
-    return none;
-  key_event_t k = in.q[0];
-  for (int i = 1; i < in.nq; i++)
-    in.q[i - 1] = in.q[i];
-  in.nq--;
-  return k;
-}
-
 bool keydown(int key)
 {
   bool sel = in.held & SEL_KEYS;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
   /* L1 is SELECT's chord: the d-pad aims the cursor; A holds the item, B jumps */
   if (in.pad & BUTTON_PAD_L1)
     sel = true;
   if ((key == KEY_7 && (in.pad & BUTTON_PAD_A)) || (key == KEY_8 && (in.pad & BUTTON_PAD_B)))
     return true;
+#endif
+#ifdef HAVE_GAME_KEYS
+  if (key == KEY_7)
+    return false;       /* Menu alone, not the switch */
 #endif
   switch (key)
   {
@@ -521,28 +589,6 @@ bool keydown(int key)
     case KEY_DOWN: return sel && (in.held & BUTTON_DOWN);
     default: return false;
   }
-}
-
-bool keydown_any(int key, ...)
-{
-  va_list ap;
-  va_start(ap, key);
-  bool r = false;
-  for (; key && !r; key = va_arg(ap, int))
-    r = keydown(key);
-  va_end(ap);
-  return r;
-}
-
-bool keydown_all(int key, ...)
-{
-  va_list ap;
-  va_start(ap, key);
-  bool r = true;
-  for (; key && r; key = va_arg(ap, int))
-    r = keydown(key);
-  va_end(ap);
-  return r;
 }
 
 /* Blocking UI input: arrows move, SELECT tap = EXE, SELECT+UP = F2,
@@ -564,7 +610,7 @@ key_event_t getkey_opt(int opts, volatile int *timeout)
 
     if (ev == BUTTON_NONE)
       continue;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     if (!rel && !rep)
     {
       /* controller: A = EXE, B/Options/PS = EXIT, Y = F2, L1/R1 = F5/F6 */
@@ -607,7 +653,11 @@ key_event_t getkey_opt(int opts, volatile int *timeout)
         sel = used = false;
         if (tap)
         {
+#ifdef HAVE_GAME_KEYS   /* Menu is that already */
+          k.key = KEY_F6;
+#else
           k.key = KEY_EXE;
+#endif
           return k;
         }
       }
@@ -640,4 +690,212 @@ key_event_t getkey_opt(int opts, volatile int *timeout)
       return k;
     }
   }
+}
+
+#else /* HAVE_ONSCREEN_PAD */
+
+bool tr_leave;
+
+static struct
+{
+  unsigned down;  /* keys held, as the events so far left them */
+  unsigned held;  /* and as they are in this frame */
+  bool aiming;
+  int touch_x, touch_y; /* a finger on the panel, or -1 */
+} in = { .touch_x = -1 };
+
+void tr_input_reset(void)
+{
+  rb->button_clear_queue();
+  in.down = rb->button_status();
+  in.held = 0;
+  in.touch_x = -1;
+  queued = 0;
+}
+
+/* The keys an event newly presses. A finger on the panel is one,
+ * BUTTON_TOUCHSCREEN, and its place is noted. */
+static unsigned pressed_keys(int ev)
+{
+  if (!(ev & BUTTON_REL) && (ev & BUTTON_TOUCHSCREEN))
+  {
+    intptr_t where = rb->button_get_data();
+    in.touch_x = where >> 16;
+    in.touch_y = where & 0xffff;
+  }
+  return pad_pressed(&in.down, ev);
+}
+
+bool tr_aiming(void)
+{
+  return in.aiming;
+}
+
+/* The picture's pixel under the finger; ROOM rows below it are its last */
+static bool touched_pixel(int room, int *x, int *y)
+{
+  int row = in.touch_y - TR_VIEW_Y;
+  if (in.touch_x < 0 || row < 0 || row >= TR_VIEW_H + room)
+    return false;
+  *x = in.touch_x * TR_W / TR_VIEW_W;
+  *y = min(row * TR_H / TR_VIEW_H, TR_H - 1);
+  return true;
+}
+
+bool tr_touched(int *x, int *y)
+{
+  return touched_pixel(0, x, y);
+}
+
+static int touched_hotbar_slot(void)
+{
+  int row = in.touch_y - TR_HOTBAR_Y;
+  if (in.touch_x < 0 || row < 0 || row >= TR_HOTBAR_H * TR_HOTBAR_ZOOM)
+    return -1;
+  return in.touch_x * TR_HOTBAR_SLOTS / LCD_WIDTH;
+}
+
+/* Gameplay events. Called once per frame: the d-pad walks, jumps and drops
+ * through platforms, or moves the cursor while aiming; A uses the held item
+ * (and interacts on press), B jumps. A finger on the picture puts the cursor
+ * there, one on the hotbar takes that slot. */
+void tr_input_frame(void)
+{
+  int ev;
+  while ((ev = rb->button_get(false)) != BUTTON_NONE)
+  {
+    if (rb->default_event_handler(ev) == SYS_USB_CONNECTED)
+      tr_usb = true;
+    if (IS_SYSEVENT(ev))
+      continue;
+    unsigned pressed = pressed_keys(ev);
+    if (pressed & BUTTON_PAD_HOME)
+      tr_leave = true;
+    if (pressed & BUTTON_PAD_MENU)
+      enqueue(KEYEV_DOWN, KEY_MENU);
+    if (pressed & BUTTON_PAD_Y)
+      in.aiming = !in.aiming;
+    if (pressed & BUTTON_PAD_A)
+      enqueue(KEYEV_DOWN, KEY_9);
+    if ((pressed & BUTTON_PAD_B) || ((pressed & BUTTON_PAD_UP) && !in.aiming))
+      enqueue(KEYEV_DOWN, KEY_8);
+    if (pressed & BUTTON_TOUCHSCREEN)
+    {
+      int slot = touched_hotbar_slot();
+      if (slot >= 0)
+        enqueue(KEYEV_DOWN, KEY_F1 + slot);
+    }
+  }
+  in.held = rb->button_status();
+  in.down &= in.held;
+  if (!(in.held & BUTTON_TOUCHSCREEN))
+    in.touch_x = -1;
+}
+
+bool keydown(int key)
+{
+  switch (key)
+  {
+    case KEY_4: return (in.held & BUTTON_PAD_LEFT) && !in.aiming;
+    case KEY_6: return (in.held & BUTTON_PAD_RIGHT) && !in.aiming;
+    case KEY_8: return (in.held & BUTTON_PAD_B) || ((in.held & BUTTON_PAD_UP) && !in.aiming);
+    case KEY_2: return (in.held & BUTTON_PAD_DOWN) && !in.aiming;
+    case KEY_7: return in.held & BUTTON_PAD_A;
+    case KEY_LEFT: return (in.held & BUTTON_PAD_LEFT) && in.aiming;
+    case KEY_RIGHT: return (in.held & BUTTON_PAD_RIGHT) && in.aiming;
+    case KEY_UP: return (in.held & BUTTON_PAD_UP) && in.aiming;
+    case KEY_DOWN: return (in.held & BUTTON_PAD_DOWN) && in.aiming;
+    default: return false;
+  }
+}
+
+/* One of the directions held, turn about when there are two */
+static int direction_key(unsigned keys)
+{
+  static bool vertical;
+  int across = keys & BUTTON_PAD_LEFT ? KEY_LEFT : keys & BUTTON_PAD_RIGHT ? KEY_RIGHT : KEY_NONE;
+  int along = keys & BUTTON_PAD_UP ? KEY_UP : keys & BUTTON_PAD_DOWN ? KEY_DOWN : KEY_NONE;
+  vertical = !vertical;
+  return along == KEY_NONE || (across != KEY_NONE && !vertical) ? across : along;
+}
+
+/* Blocking UI input: arrows move, A = EXE, B = EXIT, Select = F2, Start = F6
+ * (next tab); a touch of the picture is KEY_TOUCH. */
+key_event_t getkey_opt(int opts, volatile int *timeout)
+{
+  /* the inventory's cursor goes a pixel at a time: 50 a second while held */
+  const bool glide = opts == GETKEY_REP_PROFILE;
+  key_event_t k = { .type = KEYEV_DOWN, .key = KEY_NONE };
+  (void)timeout;
+
+  while (k.key == KEY_NONE)
+  {
+    int ev = rb->button_get_w_tmo(glide ? HZ / 50 : HZ / 10);
+    if (ev == BUTTON_NONE)
+    {
+      in.down &= rb->button_status();
+      if (glide)
+        k.key = direction_key(in.down);
+      continue;
+    }
+    if (rb->default_event_handler(ev) == SYS_USB_CONNECTED)
+    {
+      tr_usb = true;
+      k.key = KEY_EXIT;
+    }
+    if (IS_SYSEVENT(ev))
+      continue;
+    unsigned pressed = pressed_keys(ev);
+    if (pressed & BUTTON_PAD_HOME)
+      tr_leave = true;
+    if (pressed & (BUTTON_PAD_HOME | BUTTON_PAD_B))
+      k.key = KEY_EXIT;
+    else if (pressed & BUTTON_PAD_A)
+      k.key = KEY_EXE;
+    else if (pressed & BUTTON_PAD_Y)
+      k.key = KEY_F2;
+    else if (pressed & BUTTON_PAD_MENU)
+      k.key = KEY_F6;
+    else if ((pressed & BUTTON_TOUCHSCREEN)
+             && touched_pixel(TR_HOTBAR_Y - TR_VIEW_Y - TR_VIEW_H, &k.x, &k.y))
+      k.key = KEY_TOUCH;
+    else
+      k.key = direction_key(ev & BUTTON_REPEAT ? (unsigned)ev : pressed);
+  }
+  return k;
+}
+#endif /* HAVE_ONSCREEN_PAD */
+
+key_event_t pollevent(void)
+{
+  key_event_t none = { KEYEV_NONE, KEY_NONE };
+  if (!queued)
+    return none;
+  key_event_t k = queue[0];
+  for (int i = 1; i < queued; i++)
+    queue[i - 1] = queue[i];
+  queued--;
+  return k;
+}
+
+bool keydown_any(int key, ...)
+{
+  va_list ap;
+  va_start(ap, key);
+  bool r = false;
+  for (; key && !r; key = va_arg(ap, int))
+    r = keydown(key);
+  va_end(ap);
+  return r;
+}
+
+bool keydown_all(int key, ...)
+{
+  va_list ap;
+  va_start(ap, key);
+  bool r = true;
+  for (; key && r; key = va_arg(ap, int))
+    r = keydown(key);
+  va_end(ap);
+  return r;
 }

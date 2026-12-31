@@ -55,6 +55,9 @@
 #include "panic.h"
 #include "language.h"
 #include "statusbar-skinned.h"
+#ifdef HAVE_LCD_PHOTO
+#include "albumart_cache.h"
+#endif
 #include "skin_engine/skin_engine.h"
 #include "debug.h"
 
@@ -207,7 +210,7 @@ static bool is_theme_enabled(enum screen_type screen)
     return theme_stack[screen][top].enabled;
 }
 
-#ifdef HAVE_TOUCH_GESTURES
+#if defined(HAVE_TOUCH_GESTURES) || defined(HAVE_LCD_PALETTE)
 bool viewportmanager_theme_enabled(enum screen_type screen)
 {
     return is_theme_enabled(screen);
@@ -229,9 +232,26 @@ static void viewportmanager_redraw(unsigned short id, void* data)
 
 static void viewportmanager_update(unsigned short id, void* data)
 {
+#ifdef HAVE_BACKDROP_YIELD
+    /* in the UI thread's action loop, outside any drawing: repaint the
+     * whole screen as clearing the backdrop setting does. In Now Playing or
+     * a plugin (theme off) the change waits; leaving them repaints anyway */
+    if (is_theme_enabled(SCREEN_MAIN) && skin_backdrops_take_change())
+    {
+        viewportmanager_theme_enable(SCREEN_MAIN, false, NULL);
+        viewportmanager_theme_undo(SCREEN_MAIN, true);
+    }
+#endif
     viewportmanager_redraw(id, data);
+#ifdef HAVE_LCD_PHOTO
+    /* first: else the framebuffer's copy of the cover shows for a moment */
+    albumart_cache_send_photo();
+#endif
     FOR_NB_SCREENS(i)
         if (skin_is_dirty(i))
+#ifdef LCD_VSCROLL_PACED
+            if (!list_update_around(&screens[i]))
+#endif
             screens[i].update();
 }
 
@@ -351,3 +371,58 @@ void viewport_set_defaults(struct viewport *vp,
 #endif /* !__PCTOOL__ */
         viewport_set_fullscreen(vp, screen);
 }
+
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+/* A target sets LCD_CORNER_RADIUS, or a radius per corner */
+#ifndef LCD_CORNER_RADIUS_TOP_LEFT
+#define LCD_CORNER_RADIUS_TOP_LEFT LCD_CORNER_RADIUS
+#endif
+#ifndef LCD_CORNER_RADIUS_TOP_RIGHT
+#define LCD_CORNER_RADIUS_TOP_RIGHT LCD_CORNER_RADIUS
+#endif
+#ifndef LCD_CORNER_RADIUS_BOTTOM_LEFT
+#define LCD_CORNER_RADIUS_BOTTOM_LEFT LCD_CORNER_RADIUS
+#endif
+#ifndef LCD_CORNER_RADIUS_BOTTOM_RIGHT
+#define LCD_CORNER_RADIUS_BOTTOM_RIGHT LCD_CORNER_RADIUS
+#endif
+
+/* How far from the side a row keeps to clear a corner of radius r, the row
+ * d pixels from the top or bottom edge */
+static int corner_inset(int r, int d)
+{
+    int dy = r - MAX(d, 0), x = 0;
+    if (dy <= 0)
+        return 0;
+    while ((x + 1) * (x + 1) + dy * dy <= r * r)
+        x++;
+    return r - x;
+}
+
+void viewport_corner_insets(int y, int height, int *left, int *right)
+{
+    int top = y, bottom = LCD_HEIGHT - (y + height);
+    *left = MAX(corner_inset(LCD_CORNER_RADIUS_TOP_LEFT, top),
+                corner_inset(LCD_CORNER_RADIUS_BOTTOM_LEFT, bottom));
+    *right = MAX(corner_inset(LCD_CORNER_RADIUS_TOP_RIGHT, top),
+                 corner_inset(LCD_CORNER_RADIUS_BOTTOM_RIGHT, bottom));
+}
+
+static bool row_clear(const struct viewport *vp, int y)
+{
+    int left, right;
+    viewport_corner_insets(y, 1, &left, &right);
+    return left <= vp->x && right <= LCD_WIDTH - (vp->x + vp->width);
+}
+
+void viewport_trim_corners(struct viewport *vp)
+{
+    while (vp->height > 0 && !row_clear(vp, vp->y))
+    {
+        vp->y++;
+        vp->height--;
+    }
+    while (vp->height > 0 && !row_clear(vp, vp->y + vp->height - 1))
+        vp->height--;
+}
+#endif /* HAVE_LCD_ROUNDED_CORNERS */

@@ -186,7 +186,7 @@ static void dma_arm(int which)
 }
 
 #ifdef HAVE_RECORDING
-static uint8_t *rec_ptr;
+static uint8_t * volatile rec_ptr;
 static size_t rec_left;
 static bool recording;
 static int rec_locks;
@@ -314,9 +314,8 @@ void lark_capture_start(const struct lark_capture_source *src, bool monitor)
     dma_next = 0;
     discard_dcache_range(dma_buf, sizeof(dma_buf));
     lark_module_clock(LARK_MODULE_DMA, true);
+    lark_audio_dma_stop(DMA_CH);
     int old = disable_irq_save();
-    LARK_DMA_START(DMA_CH) = 0;
-    LARK_DMA_PEND = LARK_DMA_DONE(DMA_CH) | LARK_DMA_HALF(DMA_CH);
     LARK_DMA_CTL(DMA_CH) = LARK_DMA_CTL_FROM_SLOT(LARK_DMA_SLOT_ADC0) |
                            LARK_DMA_CTL_16BIT;
     LARK_DMA_SRC(DMA_CH) = LARK_ADC_FIFO0;
@@ -347,9 +346,8 @@ void lark_capture_stop(void)
     int old = disable_irq_save();
     running = false;
     nvic_disable_irq(DMA_IRQ);
-    LARK_DMA_START(DMA_CH) = 0;
-    LARK_DMA_PEND = LARK_DMA_DONE(DMA_CH) | LARK_DMA_HALF(DMA_CH);
     restore_irq(old);
+    lark_audio_dma_stop(DMA_CH);    /* the ADC still feeds the last period */
     adc_off(cur);
 }
 
@@ -402,8 +400,10 @@ void pcm_rec_dma_stop(void)
     restore_irq(old);
 }
 
+/* How far the buffer pcm_rec_dma_start() got is filled: pcm.c takes the peaks
+ * from where it last looked up to there. */
 const void *pcm_rec_dma_get_peak_buffer(void)
 {
-    return ring[(produced - 1) % PERIODS];
+    return rec_ptr;
 }
 #endif /* HAVE_RECORDING */

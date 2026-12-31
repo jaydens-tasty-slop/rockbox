@@ -40,12 +40,19 @@
 #include "powermgmt.h"
 #include "storage.h"
 
+#ifdef HAVE_ACCELEROMETER
+#include "accelerometer-sdl.h"
+#endif
+
 #ifdef HAVE_TOUCHSCREEN
 #include "touchscreen.h"
 #ifdef HAVE_TOUCH_FLING
 #include "lcd.h"
 #endif
 static int mouse_coords = 0;
+#ifdef TOUCHSCREEN_POINTS
+static bool mouse_held;     /* a finger down, in either touch mode */
+#endif
 #endif
 /* how long until repeat kicks in */
 #define REPEAT_START      6
@@ -111,6 +118,9 @@ static void touchscreen_event(int x, int y, bool first)
 
     if(x >= 0 && y >= 0 && x < SIM_LCD_WIDTH && y < SIM_LCD_HEIGHT) {
         mouse_coords = (x << 16) | y;
+#ifdef TOUCHSCREEN_POINTS
+        mouse_held = true;
+#endif
 #ifdef HAVE_TOUCH_FLING
         touchscreen_track(x, y, lcd_usec(), first);
 #else
@@ -179,6 +189,9 @@ static void mouse_event(SDL_MouseButtonEvent *event, bool button_up)
                 else
                 {
                     button_event(BUTTON_TOUCHSCREEN, false);
+#ifdef TOUCHSCREEN_POINTS
+                    mouse_held = false;
+#endif
 #ifdef HAVE_TOUCH_FLING
                     touchscreen_track_end(lcd_usec());
                     /* grid mode: the cell let go may not be the one pressed
@@ -347,6 +360,12 @@ static bool event_handler(SDL_Event *event)
             next_check = event->motion.timestamp + 10; /* ms */
         }
 #endif
+#ifdef HAVE_ACCELEROMETER
+        /* with a button down it is a finger, or presses the player's keys */
+        if (!event->motion.state)
+            sim_tilt(event->motion.x - (background ? UI_LCD_POSX : 0),
+                     event->motion.y - (background ? UI_LCD_POSY : 0));
+#endif
 #ifdef HAVE_TOUCHSCREEN
         if (event->motion.state & SDL_BUTTON(1))
         {
@@ -467,6 +486,10 @@ static void show_sim_help(void)
 #endif
 #ifdef HAVE_TOUCHSCREEN
     HELPTXT(SDLK_F4, "toggle touch mode");
+#endif
+#ifdef HAVE_ACCELEROMETER
+    HELPTXT(SDLK_F2, "shake the player (the mouse tilts it)");
+    HELPTXT(SDLK_F3, "toggle the motion sensor");
 #endif
 
     /* device specific keymap */
@@ -627,6 +650,15 @@ static void button_event(int key, bool pressed)
             }
         break;
 #endif
+#ifdef HAVE_ACCELEROMETER
+    case SDLK_F2:
+        sim_shake(pressed);
+        return;
+    case SDLK_F3:
+        if (pressed)
+            sim_accelerometer_toggle();
+        return;
+#endif
 #ifndef APPLICATION
     case SDLK_KP_0:
     case SDLK_F5:
@@ -675,6 +707,19 @@ static void button_event(int key, bool pressed)
     else
         btn &= ~new_btn;
 }
+#ifdef TOUCHSCREEN_POINTS
+/* The mouse is one finger (touchscreen.h), down in point mode or grid
+ * mode (where btn holds a cell, not BUTTON_TOUCHSCREEN) */
+int touchscreen_read_points_device(struct touch_point *pts, int max)
+{
+    if (max < 1 || !mouse_held)
+        return 0;
+    pts[0] = (struct touch_point){ .x = mouse_coords >> 16,
+                                   .y = mouse_coords & 0xffff, .id = 0 };
+    return 1;
+}
+#endif
+
 #if defined(HAVE_BUTTON_DATA)
 int button_read_device(int* data)
 {

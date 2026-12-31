@@ -68,6 +68,9 @@
 #endif
 #include "config.h"
 #include "ata_idle_notify.h"
+#ifdef HAVE_ALBUMART_CACHE
+#include "recorder/albumart_cache.h"
+#endif
 #include "thread.h"
 #include "kernel.h"
 #include "system.h"
@@ -77,11 +80,14 @@
 #include "metadata.h"
 #include "tagcache.h"
 #include "yesno.h"
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
 #include "splash.h"
 #include "action.h"
 #include "audio.h"
 #include "devlog.h"
+#ifdef HAVE_SKIN_UNLOAD
+#include "skin_engine/skin_engine.h"
+#endif
 #endif
 #include "core_alloc.h"
 #include "crc32.h"
@@ -121,15 +127,19 @@
 /* Allow a little drift to the filename ordering (should not be too high/low). */
 #define POS_HISTORY_COUNT 4
 
+/* A build's scan checks a path against a Bloom filter of the filename tag
+ * file before searching that file for it (see scan_filter_build()) */
+#if defined(TAGCACHE_SCAN_FILTER) && !defined(__PCTOOL__) && \
+    !defined(PLUGIN) && !defined(APPLICATION)
+#define SCAN_FILTER
+#endif
+
 /* How much to pre-load entries while committing to prevent seeking. */
 #ifdef TAGCACHE_LOWMEM
 #define IDX_BUF_DEPTH 16
 #else
 #define IDX_BUF_DEPTH 64
 #endif
-
-/* Tag Cache Header version 'TCHxx'. Increment when changing internal structures. */
-#define TAGCACHE_MAGIC  0x54434810
 
 /* Dump store/restore header version 'TCSxx'. */
 #define TAGCACHE_STATEFILE_MAGIC 0x54435301
@@ -170,8 +180,7 @@
 /* Serialized DB. */
 #define TAGCACHE_STATEFILE       "database_state.tcd"
 
-/* Flags */
-#define FLAG_DELETED     0x0001  /* Entry has been removed from db */
+/* Flags, beside FLAG_DELETED (tagcache.h) */
 #define FLAG_DIRCACHE    0x0002  /* Filename is a dircache pointer */
 #define FLAG_DIRTYNUM    0x0004  /* Numeric data has been modified */
 #define FLAG_TRKNUMGEN   0x0008  /* Track number has been generated  */
@@ -193,9 +202,14 @@ static void db_log(const char *prefix, const char *msg);
 #ifndef __PCTOOL__
 /* Tag Cache thread. */
 static struct event_queue tagcache_queue SHAREDBSS_ATTR;
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
 static volatile unsigned int builds_done; /* tagcache_build_now() */
 static volatile bool scan_cancelled;      /* Back in tagcache_build_now() */
+#endif
+#if defined(TAGCACHE_BUILD_NOW) && !defined(TAGCACHE_LOWMEM)
+/* tagcache_build_now() stopped playback: its commit may take the free RAM
+ * (a background update's would cut the music off instead) */
+static volatile bool commit_may_borrow;
 #endif
 #ifdef TAGCACHE_LOWMEM
 static long tagcache_stack[(DEFAULT_STACK_SIZE + 0x1400)/sizeof(long)];
@@ -296,6 +310,9 @@ enum tagcache_queue {
 #ifdef TAGCACHE_LOWMEM
     Q_RUNTIME_STATS,
 #endif
+#ifdef HAVE_ALBUMART_CACHE
+    Q_ALBUMART,
+#endif
 
     /* Internal tagcache command queue. */
     CMD_UPDATE_MASTER_HEADER,
@@ -315,35 +332,6 @@ static volatile int command_queue_widx = 0;
 static volatile int command_queue_ridx = 0;
 static struct mutex command_queue_mutex SHAREDBSS_ATTR;
 #endif
-
-/* Tag database structures. */
-
-/* Variable-length tag entry in tag files. */
-struct tagfile_entry {
-    int32_t tag_length;  /* Length of the data in bytes including '\0' */
-    int32_t idx_id;      /* Corresponding entry location in index file of not unique tags */
-    char tag_data[0];  /* Begin of the tag data */
-};
-
-/* Fixed-size tag entry in master db index. */
-struct index_entry {
-    int32_t tag_seek[TAG_COUNT]; /* Location of tag data or numeric tag data */
-    int32_t flag;                /* Status flags */
-};
-
-/* Header is the same in every file. */
-struct tagcache_header {
-    int32_t magic;       /* Header version number */
-    int32_t datasize;    /* Data size in bytes */
-    int32_t entry_count; /* Number of entries in this file */
-};
-
-struct master_header {
-    struct tagcache_header tch;
-    int32_t serial; /* Increasing counting number */
-    int32_t commitid; /* Number of commits so far */
-    int32_t dirty;
-};
 
 static struct master_header current_tcmh;
 
@@ -646,7 +634,10 @@ static int open_tag_fd(struct tagcache_header *hdr, int tag, bool write)
     {
         logf("%s failed: tag=%d write=%d file= " TAGCACHE_FILE_INDEX,
              __func__, tag, write, tag);
-        tc_stat.ready = false;
+#ifdef TAGCACHE_STAYS_READY
+        if (errno != EMFILE || write)
+#endif
+            tc_stat.ready = false;
         return fd;
     }
 
@@ -672,7 +663,10 @@ static int open_master_fd(struct master_header *hdr, bool write)
     if (fd < 0)
     {
         logf("master file open failed for R/W");
-        tc_stat.ready = false;
+#ifdef TAGCACHE_STAYS_READY
+        if (errno != EMFILE || read_lock)   /* set during a commit */
+#endif
+            tc_stat.ready = false;
         return fd;
     }
 
@@ -928,6 +922,10 @@ static long find_entry_disk(const char *filename_raw, bool localfd)
             return -1;
     }
 
+#ifdef SCAN_FILTER
+    const long first_pos = last_pos;
+#endif
+
     check_again:
 
     if (last_pos > 0) /* pos gets cached to prevent reading from beginning */
@@ -993,6 +991,10 @@ static long find_entry_disk(const char *filename_raw, bool localfd)
         }
 
         idx = -4;
+#ifdef SCAN_FILTER
+        /* a scan's next path most likely follows the last one found */
+        last_pos = first_pos;
+#endif
     }
 
     if (fd != filenametag_fd || localfd)
@@ -1551,6 +1553,11 @@ static bool check_clauses(struct tagcache_search *tcs,
             break; /* all conditions before logical-or satisfied --
                       stop processing clauses */
         }
+#ifdef TAGCACHE_LOWMEM
+        if (idx == NULL)        /* a clause on the result (in_order) */
+            seek = 0;
+        else
+#endif
         seek = check_virtual_tags(clause->tag, tcs->idx_id, idx);
 
 #ifdef HAVE_TC_RAMCACHE
@@ -1578,6 +1585,11 @@ static bool check_clauses(struct tagcache_search *tcs,
         }
         else
 #endif /* HAVE_TC_RAMCACHE */
+#ifdef TAGCACHE_LOWMEM
+        if (idx == NULL)
+            str = tcs->result;
+        else
+#endif
         {
             struct tagfile_entry tfe;
 
@@ -1661,11 +1673,32 @@ static bool add_uniqbuf(struct tagcache_search *tcs, uint32_t id)
     int i;
 
     /* If uniq buffer is not defined we must return true for search to work. */
-    if (tcs->unique_list == NULL || (!TAGCACHE_IS_UNIQUE(tcs->type)
+    if ((tcs->unique_list == NULL
+#ifdef TAGCACHE_LOWMEM
+         && tcs->unique_bits == NULL
+#endif
+        ) || (!TAGCACHE_IS_UNIQUE(tcs->type)
                                      && !TAGCACHE_IS_NUMERIC(tcs->type)))
     {
         return true;
     }
+
+#ifdef TAGCACHE_LOWMEM
+    if (tcs->unique_bits)
+    {
+        const uint32_t bit = TAGCACHE_IS_NUMERIC(tcs->type) ? id :
+            (id - sizeof(struct tagcache_header)) / TAGFILE_ENTRY_CHUNK_LENGTH;
+        if (bit < tcs->unique_bit_count)
+        {
+            uint32_t *word = &tcs->unique_bits[bit / 32];
+            const uint32_t mask = 1u << (bit % 32);
+            if (*word & mask)
+                return false;
+            *word |= mask;
+            return true;
+        }
+    }
+#endif
 
     for (i = 0; i < tcs->unique_list_count; i++)
     {
@@ -1878,6 +1911,60 @@ void tagcache_search_set_uniqbuf(struct tagcache_search *tcs,
     memset(tcs->unique_list, 0, tcs->unique_list_capacity);
 }
 
+#ifdef TAGCACHE_LOWMEM
+/* A set of the values found, as tagcache_search_set_uniqbuf()'s list but
+ * smaller: a string tag's value is its entry's place in the tag file, where
+ * no two begin in the same TAGFILE_ENTRY_CHUNK_LENGTH bytes, so a bit for
+ * each of those does. A number has a bit up to UNIQ_NUMBER_BITS (years,
+ * ratings, counts), a larger one goes into a list. */
+#define UNIQ_NUMBERS    2048    /* in the list, at most */
+
+/* The bytes this search needs for it; 0: it has no duplicates to drop */
+long tagcache_search_uniqbits_size(struct tagcache_search *tcs)
+{
+    if (TAGCACHE_IS_NUMERIC(tcs->type))
+        return UNIQ_NUMBER_BITS / 8 +
+            MIN(tcs->entry_count, UNIQ_NUMBERS) * sizeof(uint32_t);
+    if (!TAGCACHE_IS_UNIQUE(tcs->type) || tcs->idxfd[tcs->type] < 0)
+        return 0;
+    return ALIGN_UP(ffilesize(tcs->idxfd[tcs->type]) /
+                    TAGFILE_ENTRY_CHUNK_LENGTH / 8 + 1, sizeof(uint32_t));
+}
+
+/* BUFFER: that many bytes, word aligned, until the search is finished */
+void tagcache_search_set_uniqbits(struct tagcache_search *tcs,
+                                  void *buffer, long size)
+{
+    long bytes = TAGCACHE_IS_NUMERIC(tcs->type) ? UNIQ_NUMBER_BITS / 8 : size;
+    memset(buffer, 0, bytes);
+    tcs->unique_bits = buffer;
+    tcs->unique_bit_count = bytes * 8;
+    tcs->unique_list = (uint32_t *)((char *)buffer + bytes);
+    tcs->unique_list_capacity = (size - bytes) / sizeof(uint32_t);
+    tcs->unique_list_count = 0;
+}
+#endif
+
+#ifdef TAGCACHE_LOWMEM
+/* To call with all filters and clauses added. If they are but clauses on the
+ * searched tag, and that is a sorted one, its file is read from start to end
+ * and each string checked, instead of looking up the string of each song:
+ * seconds less in a large library, and the results come sorted. As without
+ * clauses, idx_id is a song only for tags that aren't unique. */
+void tagcache_search_in_order(struct tagcache_search *tcs)
+{
+    if (tcs->filter_count > 0 || !TAGCACHE_IS_SORTED(tcs->type))
+        return;
+    for (int i = 0; i < tcs->clause_count; i++)
+    {
+        if (tcs->clause[i]->type != clause_logical_or &&
+            tcs->clause[i]->tag != tcs->type)
+            return;
+    }
+    tcs->in_order = true;
+}
+#endif
+
 bool tagcache_search_add_filter(struct tagcache_search *tcs,
                                 int tag, int seek)
 {
@@ -1953,7 +2040,12 @@ static bool get_next(struct tagcache_search *tcs, bool is_numeric, char *buf, lo
         return false;
 
     /* Relative fetch. */
+#ifdef TAGCACHE_LOWMEM
+    if (tcs->filter_count > 0 || (tcs->clause_count > 0 && !tcs->in_order)
+        || is_numeric
+#else
     if (tcs->filter_count > 0 || tcs->clause_count > 0 || is_numeric
+#endif
 #if defined(HAVE_TC_RAMCACHE) && defined(HAVE_DIRCACHE)
         /* We need to retrieve flag status for dircache. */
         || (tcs->ramsearch && tcs->type == tag_filename)
@@ -2094,6 +2186,19 @@ bool tagcache_get_next(struct tagcache_search *tcs, char *buf, long size)
         bool is_numeric = TAGCACHE_IS_NUMERIC(tcs->type);
         while (get_next(tcs, is_numeric, buf, size))
         {
+#ifdef TAGCACHE_LOWMEM
+            if (tcs->in_order)
+            {
+                do_timed_yield();
+                if (tcs->keep_on && !tcs->keep_on())
+                {
+                    tcs->valid = false;
+                    break;
+                }
+                if (!check_clauses(tcs, NULL, tcs->clause, tcs->clause_count))
+                    continue;
+            }
+#endif
             if (tcs->result_len > 1)
                 return true;
         }
@@ -2288,6 +2393,102 @@ static void db_log(const char *prefix, const char *msg)
 }
 #endif
 
+#ifdef SCAN_FILTER
+/* Without the RAM to sort every tag (TAGCACHE_LOWMEM), find_entry_disk()
+ * is the scan's only way to tell a known file from a new one, and for a
+ * path the database doesn't hold it reads the whole filename tag file.
+ * Past the database's RAM limit every track beyond it is such a path, on
+ * every update. A Bloom filter of the file's paths, built when the scan
+ * starts and freed before its commit, rules most of them out without a
+ * read; the few it lets through (about 1 in 100) are searched as before.
+ * Without the RAM for it, every path is searched. */
+#define SCAN_FILTER_BITS_PER_ENTRY 10
+#define SCAN_FILTER_HASHES 4
+static int scan_filter_handle;
+static uint32_t scan_filter_bits;   /* 0: no filter */
+
+/* Sets PATH's LEN bytes' bits in the filter (SET), or tests them: false
+ * if any is clear (a path the file doesn't hold) */
+static bool scan_filter_bits_of(const char *path, size_t len, bool set)
+{
+    uint32_t *filter = core_get_data(scan_filter_handle);
+    uint32_t h1 = crc_32(path, len, 0xffffffff);
+    uint32_t h2 = 2166136261u;          /* FNV-1a */
+    for (size_t i = 0; i < len; i++)
+        h2 = (h2 ^ (unsigned char)path[i]) * 16777619u;
+    h2 |= 1;
+    for (uint32_t i = 0; i < SCAN_FILTER_HASHES; i++)
+    {
+        uint32_t bit = (h1 + i * h2) % scan_filter_bits;
+        uint32_t mask = 1u << (bit & 31);
+        if (set)
+            filter[bit >> 5] |= mask;
+        else if (!(filter[bit >> 5] & mask))
+            return false;
+    }
+    return true;
+}
+
+static void scan_filter_free(void)
+{
+    if (scan_filter_bits)
+        scan_filter_handle = core_free(scan_filter_handle);
+    scan_filter_bits = 0;
+}
+
+/* The filter of the filename tag file FD's paths (ENTRIES, its header's
+ * count, sizes it): every entry find_entry_disk() could match (a length
+ * under TAGCACHE_BUFSZ), to the file's end */
+static void scan_filter_build(int fd, long entries)
+{
+    char buf[TAGCACHE_BUFSZ];
+    struct tagfile_entry tfe;
+    ssize_t got;
+    size_t size = (entries * SCAN_FILTER_BITS_PER_ENTRY + 31) / 32 * 4;
+
+    scan_filter_bits = 0;
+    if (fd < 0 || entries <= 0)
+        return;
+    scan_filter_handle = core_alloc_ex(size, &buflib_ops_locked);
+    if (scan_filter_handle <= 0)
+    {
+        tc_devlog("db scan filter: no %lu B, every path searched",
+                  (unsigned long)size);
+        return;
+    }
+    memset(core_get_data(scan_filter_handle), 0, size);
+    scan_filter_bits = size * 8;
+
+    lseek(fd, sizeof(struct tagcache_header), SEEK_SET);
+    while ((got = read_tagfile_entry(fd, &tfe)) == sizeof(tfe))
+    {
+        if (tfe.tag_length > 0 && tfe.tag_length < (long)sizeof(buf))
+        {
+            if (read(fd, buf, tfe.tag_length) != tfe.tag_length)
+                break;
+            scan_filter_bits_of(buf, tfe.tag_length - 1, true);
+        }
+        else if (tfe.tag_length < 0 || lseek(fd, tfe.tag_length, SEEK_CUR) < 0)
+            break;
+    }
+    /* a path the filter missed would be added again: all of them or none */
+    if (got != 0)
+    {
+        tc_devlog("db scan filter: the tag file didn't read to its end");
+        scan_filter_free();
+        return;
+    }
+    tc_devlog("db scan filter: %lu B", (unsigned long)size);
+}
+
+/* False: the filename tag file doesn't hold PATH */
+static bool scan_filter_may_hold(const char *path)
+{
+    return !scan_filter_bits ||
+           scan_filter_bits_of(path, strlen(path), false);
+}
+#endif /* SCAN_FILTER */
+
 /* GCC 3.4.6 for Coldfire can choose to inline this function. Not a good
  * idea, as it uses lots of stack and is called from a recursive function
  * (check_dir).
@@ -2335,7 +2536,11 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
 #endif
 
     /* Be sure the entry doesn't exist. */
-    if (filenametag_fd >= 0 && idx_id < 0)
+    if (filenametag_fd >= 0 && idx_id < 0
+#ifdef SCAN_FILTER
+        && scan_filter_may_hold(path)
+#endif
+        )
         idx_id = find_entry_disk(path, false);
 
     /* Check if file has been modified. */
@@ -2979,7 +3184,7 @@ static int build_index(int index_type, struct tagcache_header *h, int tmpfd)
      */
     lookup = (struct tempbuf_searchidx **)&tempbuf[tempbuf_pos];
     tempbuf_pos += lookup_buffer_depth * sizeof(void **);
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
     /* With many entries the index and lookup arrays alone outgrow a small
      * tempbuf: check before clearing the lookup, which would write past
      * the buffer's end (the check below comes too late for that) */
@@ -3231,7 +3436,7 @@ static int build_index(int index_type, struct tagcache_header *h, int tmpfd)
         i = tempbuf_sort(fd);
         if (i < 0)
         {
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
             /* the tag file was truncated above: this tag failed */
             tc_devlog("db commit: tag %d: sort out of tempbuf (%ld B)",
                     index_type, (long)tempbuf_size);
@@ -3427,7 +3632,9 @@ static int build_index(int index_type, struct tagcache_header *h, int tmpfd)
 
 #ifdef TAGCACHE_LOWMEM
 /* How many of the temp file's entries (header H) one commit with this
- * tempbuf takes, and in *OLD_OUT the entries the database already holds.
+ * tempbuf takes, and in *OLD_OUT the entries the database already holds;
+ * -1: not even those, without a new one: they take more than in the commit
+ * that added them, with a lookup slot for each 8 bytes of their tag file.
  * build_index() holds a sorted tag's every entry at once: an index and
  * lookup slot each (old entries too), the title's string, and
  * lookup slots for the old tag file's data; every tag checks a 16-byte
@@ -3458,13 +3665,16 @@ static long commit_fits(int tmpfd, const struct tagcache_header *h, long *old_ou
     const long per = sizeof(struct tempbuf_searchidx) + sizeof(void *);
     const long budget = tempbuf_size - tempbuf_size / 16 - 8 - 4;
     lseek(tmpfd, sizeof(struct tagcache_header), SEEK_SET);
-    for (n = 0; n < h->entry_count; n++)
+    for (n = -1; n < h->entry_count; n++)
     {
-        struct temp_file_entry entry;
-        if (read(tmpfd, &entry, sizeof entry) != sizeof entry)
-            break;
+        struct temp_file_entry entry = { .data_length = 0 };
+        if (n >= 0)
+        {
+            if (read(tmpfd, &entry, sizeof entry) != sizeof entry)
+                break;
+            strings += entry.tag_length[tag_title] + 1 + 4;   /* + its CRC */
+        }
         long cec = old + n + 2;     /* build_index's count, with this one */
-        strings += entry.tag_length[tag_title] + 1 + 4;   /* + its CRC */
         long title = per * cec + sizeof(void *) *
                      (1 + title_old / TAGFILE_ENTRY_CHUNK_LENGTH) +
                      title_old + strings;
@@ -3491,7 +3701,7 @@ static bool commit(void)
 #ifdef HAVE_DIRCACHE
     bool dircache_buffer_stolen = false;
 #endif
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
     bool lowmem_tempbuf = false;
 #endif
 #ifdef HAVE_TC_RAMCACHE
@@ -3565,10 +3775,14 @@ static bool commit(void)
         allocate_tempbuf();
     }
 #endif /* HAVE_DIRCACHE */
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
     /* No dircache to steal from: borrow free buflib for the commit
      * (tagcache_build_now() stops playback first). */
-    if (tempbuf_size == 0)
+    if (tempbuf_size == 0
+#ifndef TAGCACHE_LOWMEM
+        && commit_may_borrow
+#endif
+       )
     {
         allocate_tempbuf();
         lowmem_tempbuf = true;
@@ -3610,18 +3824,20 @@ static bool commit(void)
     /* Past the RAM's limit, commit the entries that fit (the scan's first)
      * instead of failing at every boot; the build says how many */
     long old, fit = commit_fits(tmpfd, &tch, &old);
+    bool none_fit = fit < 0 || (fit == 0 && tch.entry_count > 0);
+    fit = MAX(fit, 0);
     /* what the build shows counts the whole database, old entries too: an
      * update over a full one says "N of M", not "0 of the new ones" */
     tc_stat.commit_found = old + tch.entry_count;
     tc_stat.commit_kept = old + fit;
-    if (fit < tch.entry_count)
+    if (none_fit || fit < tch.entry_count)
         tc_devlog("db commit: %ld of %ld new entries fit (%ld held)", fit,
                   (long)tch.entry_count, old);
-    bool none_fit = fit == 0 && tch.entry_count > 0;
     tch.entry_count = fit;
     if (none_fit)
     {
-        /* nothing more fits: the database stays as it is */
+        /* nothing more fits, or there is nothing new and no room to sort
+         * the old entries again: the database stays as it is */
         close(tmpfd);
         remove_db_file(TAGCACHE_FILE_TEMP);
         rc = true;
@@ -3733,7 +3949,7 @@ commit_error:
         dircache_resume();
     }
 #endif /* HAVE_DIRCACHE */
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
     if (lowmem_tempbuf)
         free_tempbuf();
 #endif
@@ -3743,7 +3959,22 @@ commit_error:
 
 void tagcache_commit_finalize(void)
 {
+#ifdef TAGCACHE_STAYS_READY
+    /* a start opens the fonts, the playlist and the song at the same time:
+     * with every file number taken, look again a little later */
+    bool ready;
+    for (int tries = 10; ; tries--)
+    {
+        errno = 0;
+        ready = check_all_headers();
+        if (ready || errno != EMFILE || tries == 0)
+            break;
+        sleep(HZ/2);
+    }
+    tc_stat.ready = ready;
+#else
     tc_stat.ready = check_all_headers();
+#endif
     tc_stat.readyvalid = true;
 }
 
@@ -5328,6 +5559,9 @@ void do_tagcache_build(const char *path[])
     }
 
     filenametag_fd = open_tag_fd(&header, tag_filename, false);
+#ifdef SCAN_FILTER
+    scan_filter_build(filenametag_fd, header.entry_count);
+#endif
 
     cpu_boost(true);
 
@@ -5435,8 +5669,11 @@ commit:
         close(filenametag_fd);
         filenametag_fd = -1;
     }
+#ifdef SCAN_FILTER
+    scan_filter_free();
+#endif
 
-#if !defined(__PCTOOL__) && defined(TAGCACHE_LOWMEM)
+#if !defined(__PCTOOL__) && defined(TAGCACHE_BUILD_NOW)
     /* Back stopped the scan: commit what it found, as the next boot would.
      * Left uncommitted, the database stays unusable until then (a rebuild
      * has removed the old one), updates skip the waiting file, and the
@@ -5536,6 +5773,19 @@ static bool NO_INLINE db_file_exists(const char* filename)
     return file_exists(buf);
 }
 
+#ifdef HAVE_ALBUMART_CACHE
+/* This thread is idle between builds, and its stack is there anyway */
+void tagcache_post_albumart(void)
+{
+    queue_post(&tagcache_queue, Q_ALBUMART, 0);
+}
+
+bool tagcache_event_waiting(void)
+{
+    return !queue_empty(&tagcache_queue);
+}
+#endif
+
 static void tagcache_thread(void)
 {
     struct queue_event ev;
@@ -5596,8 +5846,19 @@ static void tagcache_thread(void)
 
         queue_wait_w_tmo(&tagcache_queue, &ev, HZ);
 
+#ifdef HAVE_ALBUMART_CACHE
+        if (ev.id == SYS_TIMEOUT)
+            albumart_cache_idle();
+#endif
+
         switch (ev.id)
         {
+#ifdef HAVE_ALBUMART_CACHE
+            case Q_ALBUMART:
+                albumart_cache_lookup();
+                break;
+
+#endif
             case Q_IMPORT_CHANGELOG:
                 tagcache_import_changelog();
                 break;
@@ -5612,7 +5873,7 @@ static void tagcache_thread(void)
                 remove_files();
                 remove_db_file(TAGCACHE_FILE_TEMP);
                 tagcache_build();
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
                 builds_done++;
 #endif
                 break;
@@ -5623,7 +5884,7 @@ static void tagcache_thread(void)
                 load_ramcache();
 #endif
                 check_deleted_file_refs(true);
-#ifdef TAGCACHE_LOWMEM
+#ifdef TAGCACHE_BUILD_NOW
                 builds_done++;
 #endif
                 break ;
@@ -5687,7 +5948,13 @@ bool tagcache_prepare_shutdown(void)
         return false;
 
     tagcache_stop_scan();
-    while (read_lock || write_lock)
+
+    /* write_lock is held by a changelog import (filenametag_fd open), which
+     * must end, and by open searches: one of the calling thread's, as while
+     * its results go into the playlist, never ends here */
+    long timeout = current_tick + HZ;
+    while (read_lock || (write_lock && (filenametag_fd >= 0 ||
+                                        TIME_BEFORE(current_tick, timeout))))
         sleep(1);
 
     return true;
@@ -5774,7 +6041,20 @@ void tagcache_stop_scan(void)
     queue_post(&tagcache_queue, Q_STOP_SCAN, 0);
 }
 
-#ifdef TAGCACHE_LOWMEM
+#ifdef HAVE_ALBUMART_CACHE
+int tagcache_album_count(void)
+{
+    struct tagcache_header hdr;
+    int fd = tc_stat.ready ? open_tag_fd(&hdr, tag_album, false) : -1;
+
+    if (fd < 0)
+        return 0;
+    close(fd);
+    return hdr.entry_count;
+}
+#endif
+
+#ifdef TAGCACHE_BUILD_NOW
 /* Low memory: build in the foreground. Stop playback and block the UI so
  * the commit can borrow all free RAM and nothing allocates meanwhile.
  * Back stops the scan; what it found is committed (the commit itself runs
@@ -5798,8 +6078,16 @@ void tagcache_build_now(bool rebuild)
 
     build_now_busy = true;
     scan_cancelled = false;
+#ifdef TAGCACHE_LOWMEM
     tc_stat.commit_found = tc_stat.commit_kept = 0;
+#endif
     audio_stop();
+#ifdef HAVE_SKIN_UNLOAD
+    skin_unload_visited();
+#endif
+#ifndef TAGCACHE_LOWMEM
+    commit_may_borrow = true;
+#endif
     unsigned int done = builds_done;
     if (rebuild)
         tagcache_rebuild();
@@ -5816,7 +6104,7 @@ void tagcache_build_now(bool rebuild)
             /* the live count: tc_stat's copy moves only in tagcache_get_stat() */
             splashf(0, str(LANG_BUILDING_DATABASE), processed_dir_count);
 
-        int action = get_action(CONTEXT_STD, HZ/2);
+        int action = get_action(CONTEXT_JOB, HZ/2);
         if (action == ACTION_STD_CANCEL && !scan_cancelled)
         {
             scan_cancelled = true;
@@ -5825,12 +6113,19 @@ void tagcache_build_now(bool rebuild)
         else
             default_event_handler(action);
     }
+#ifdef TAGCACHE_LOWMEM
     if (tc_stat.commit_kept < tc_stat.commit_found)
         splashf(HZ*4, str(LANG_DATABASE_FULL), tc_stat.commit_kept,
                 tc_stat.commit_found);
+#else
+    commit_may_borrow = false;
+    /* the free RAM was too little: the next boot commits, as before */
+    if (tc_stat.commit_delayed)
+        splash(HZ*2, ID2P(LANG_PLEASE_REBOOT));
+#endif
     build_now_busy = false;
 }
-#endif /* TAGCACHE_LOWMEM */
+#endif /* TAGCACHE_BUILD_NOW */
 
 #endif /* !__PCTOOL__ */
 

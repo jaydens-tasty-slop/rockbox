@@ -1,14 +1,13 @@
 /* Tanks! engine glue and renderer for Rockbox. MIT, see ../LICENSE.
  * The artwork of the original is 3D renders; the tanks, shells and mines are
- * drawn here as small shapes. One tile is 8x8 pixels, the border walls are
- * not drawn (the playfield is 16x17 tiles). */
+ * drawn here as small shapes. The border walls are not drawn (the playfield is
+ * 16x17 tiles). */
 #include "game.h"
 #include "levels.h"
 #include "ai.h"
 #include "mine.h"
 #include "tanks_core.h"
 
-#define TILE_PX 8
 #define COL_FLOOR 0x30382c
 #define COL_WALL 0x8c8c98
 #define COL_WALL_EDGE 0x5c5c68
@@ -54,6 +53,17 @@ extern "C" int tanks_step(int move, int turn, int fire, int mine, int aim)
 /* world units (256 per tile, first tile is the border) to playfield pixels */
 static inline int px(int w) { return (w - TILE_SIZE) * TILE_PX / TILE_SIZE; }
 
+/* Sizes below are for tiles of 8 pixels */
+static inline int scaled(int size) { return size * TILE_PX / 8; }
+
+/* a rectangle from its middle, WIDE and HIGH pixels to each side of it */
+static void fill_around(int cx, int cy, int wide, int high, unsigned rgb)
+{
+    wide = scaled(wide);
+    high = scaled(high);
+    tv_fill(cx - wide, cy - high, 2 * wide + 1, 2 * high + 1, rgb);
+}
+
 static const unsigned tank_colors[NUM_TANK_TYPES] = {
     0x3c78ff, 0x96641e, 0x969696, 0x3cc8c8, 0xe6d23c,
     0xdc3232, 0x3caa46, 0xaa46c8, 0xf0f0f0, 0x282828,
@@ -91,12 +101,12 @@ static void draw_tank(const Tank *t, int tick)
     if (t->type == INVISIBLE && (tick & 8))
         col = COL_FLOOR + 0x303030;
     if (horizontal)
-        tv_fill(cx - 3, cy - 2, 7, 5, col);
+        fill_around(cx, cy, 3, 2, col);
     else
-        tv_fill(cx - 2, cy - 3, 5, 7, col);
-    tv_fill(cx - 1, cy - 1, 3, 3, t->type == PLAYER ? 0xc8e0ff : 0x202020);
-    tv_line(cx, cy, cx + fast_cos(t->barrel_rot) * 6 / TRIG_SCALE,
-            cy + fast_sin(t->barrel_rot) * 6 / TRIG_SCALE,
+        fill_around(cx, cy, 2, 3, col);
+    fill_around(cx, cy, 1, 1, t->type == PLAYER ? 0xc8e0ff : 0x202020);
+    tv_line(cx, cy, cx + fast_cos(t->barrel_rot) * scaled(6) / TRIG_SCALE,
+            cy + fast_sin(t->barrel_rot) * scaled(6) / TRIG_SCALE,
             t->type == PLAYER ? 0xffffff : 0x101010);
 }
 
@@ -106,13 +116,13 @@ static void draw_mine(const Mine *m)
 
     if (m->countdown > EXPLOSION_ANIM) {
         bool warn = m->countdown < MINE_WARNING && (m->countdown & 2);
-        tv_fill(cx - 1, cy - 1, 3, 3, warn ? 0xff3030 : 0xd0c030);
+        fill_around(cx, cy, 1, 1, warn ? 0xff3030 : 0xd0c030);
     } else {
         int r = (EXPLOSION_ANIM - (int)m->countdown) * 20 / EXPLOSION_ANIM;
         if (r > 20)
             r = 20;
-        tv_fill(cx - r, cy - r, 2 * r + 1, 2 * r + 1,
-                m->countdown & 1 ? 0xff9020 : 0xffe060);
+        fill_around(cx, cy, r, r,
+                    m->countdown & 1 ? 0xff9020 : 0xffe060);
     }
 }
 
@@ -143,6 +153,7 @@ extern "C" void tanks_draw(int tick)
     }
     for (auto &obj : PhysicsBody::objects) {
         if (obj->kind() == KIND_SHELL)
-            tv_fill(px(obj->center_x()) - 1, px(obj->center_y()) - 1, 2, 2, 0xffffff);
+            tv_fill(px(obj->center_x()) - 1, px(obj->center_y()) - 1,
+                    scaled(2), scaled(2), 0xffffff);
     }
 }

@@ -29,12 +29,18 @@
 #ifndef HAVE_LCD_COLOR
 #include "lib/grey.h"
 #endif
+#ifndef HAVE_LCD_PALETTE
 static fb_data *lcd_fb = NULL;
+#endif
 
 #if (LCD_WIDTH == 112) && (LCD_HEIGHT == 64)
 /* Archos has not enough plugin RAM for full-width fire :( */
 #define FIRE_WIDTH 106
 #define FIRE_XPOS 3
+#elif (LCD_WIDTH == 240) && (LCD_HEIGHT == 296)
+/* nor has the 128 KB arena at 240x296 */
+#define FIRE_WIDTH 200
+#define FIRE_XPOS 20
 #else
 #define FIRE_WIDTH LCD_WIDTH
 #define FIRE_XPOS 0
@@ -47,11 +53,11 @@ GREY_INFO_STRUCT
 #endif
 
 /* Key assignement */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 static const struct button_mapping pad_ctx[5];
 #endif
 const struct button_mapping* plugin_contexts[]= {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     pad_ctx,
 #endif
     pla_main_ctx,
@@ -84,7 +90,7 @@ const struct button_mapping* plugin_contexts[]= {
 #define FIRE_DECREASE_MULT_REP      PLA_DOWN_REPEAT
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* A: flame type, X: moving, L1/R1: less/more fire; B, Options and PS quit
  * through pla_main_ctx */
 static const struct button_mapping pad_ctx[5] = {
@@ -98,6 +104,12 @@ static const struct button_mapping pad_ctx[5] = {
 
 #define MIN_FLAME_VALUE 0
 #define COOL_MAX (440/LCD_HEIGHT+2)
+
+#ifdef HAVE_LCD_PALETTE /* players with little RAM: half a map, used twice */
+#define COOLING_HEIGHT (LCD_HEIGHT/2)
+#else
+#define COOLING_HEIGHT LCD_HEIGHT
+#endif
 
 #ifndef HAVE_LCD_COLOR
 static unsigned char palette[256];
@@ -144,6 +156,13 @@ static void color_palette_init(fb_data* palette)
 #if defined(HAVE_LCD_MODES) && (HAVE_LCD_MODES & LCD_MODE_PAL256)
     rb->lcd_pal256_update_pal(palette);
 #endif
+#ifdef HAVE_LCD_PALETTE
+    /* what is hotter is near white */
+    fb_data colors[LCD_PALETTE_COLORS];
+    for (i = 0; i < LCD_PALETTE_COLORS; i++)
+        colors[i] = palette[i * 160 / LCD_PALETTE_COLORS];
+    rb->lcd_set_palette(colors, LCD_PALETTE_COLORS);
+#endif
 }
 
 #endif
@@ -159,7 +178,7 @@ static void tab_init_rand(unsigned char *tab, unsigned int tab_size,
 
 struct fire {
     unsigned char fire[LCD_HEIGHT+3][FIRE_WIDTH];
-    unsigned char cooling_map[LCD_HEIGHT][FIRE_WIDTH];
+    unsigned char cooling_map[COOLING_HEIGHT][FIRE_WIDTH];
     int flames_type;
     bool moving;
     unsigned int mult;
@@ -167,7 +186,8 @@ struct fire {
 /* makes the instance a global variable since it's too big to fit on the target's stack */
 static struct fire fire;
 
-static inline void fire_convolve(struct fire* fire)
+/* COOLING_HEIGHT rows, starting at first_row */
+static inline void fire_convolve(struct fire* fire, unsigned char *first_row)
 {
     unsigned int pixel_value;
     unsigned int cooling_value;
@@ -177,8 +197,8 @@ static inline void fire_convolve(struct fire* fire)
     rb->yield();
     /* Convolve the pixels and handle cooling (to add nice shapes effects later) */
     cool = &fire->cooling_map[0][0];
-    ptr = &fire->fire[0][0];
-    end = ptr + LCD_HEIGHT*FIRE_WIDTH;
+    ptr = first_row;
+    end = ptr + COOLING_HEIGHT*FIRE_WIDTH;
 
     switch (fire->flames_type){
         case 0:
@@ -245,7 +265,10 @@ static inline void fire_step(struct fire* fire)
         fire_generate_bottom_seed(fire);
         /* Add here further effects like fire letters, ball ... */
     }
-    fire_convolve(fire);
+    fire_convolve(fire, &fire->fire[0][0]);
+#ifdef HAVE_LCD_PALETTE
+    fire_convolve(fire, &fire->fire[COOLING_HEIGHT][0]);
+#endif
 }
 
 static void fire_init(struct fire* fire)
@@ -254,7 +277,7 @@ static void fire_init(struct fire* fire)
     fire->flames_type=0;
     fire->moving=true;
     rb->memset(&fire->fire[0][0], 0, sizeof(fire->fire));
-    tab_init_rand(&fire->cooling_map[0][0], LCD_HEIGHT*FIRE_WIDTH, COOL_MAX);
+    tab_init_rand(&fire->cooling_map[0][0], COOLING_HEIGHT*FIRE_WIDTH, COOL_MAX);
     fire_generate_bottom_seed(fire);
 }
 
@@ -271,12 +294,17 @@ static inline void fire_draw(struct fire* fire)
 #else
     fb_data *dest, *end;
 #endif
+#ifdef HAVE_LCD_PALETTE
+    static fb_data row[FIRE_WIDTH];
+#endif
 
     for (y = 0; y < LCD_HEIGHT; y++){
 #ifndef HAVE_LCD_COLOR
         dest = draw_buffer;
+#elif defined(HAVE_LCD_PALETTE)
+        dest = row;
 #else
-        dest = lcd_fb + LCD_WIDTH * y + FIRE_XPOS;
+        dest = lcd_fb + LCD_FBWIDTH * y + FIRE_XPOS;
 #endif
         end = dest + FIRE_WIDTH;
 
@@ -285,6 +313,8 @@ static inline void fire_draw(struct fire* fire)
         while (dest < end);
 #ifndef HAVE_LCD_COLOR
         grey_ub_gray_bitmap(draw_buffer, 0, y, FIRE_WIDTH, 1);
+#elif defined(HAVE_LCD_PALETTE)
+        rb->lcd_bitmap(row, FIRE_XPOS, y, FIRE_WIDTH, 1);
 #endif
     }
 #ifdef HAVE_LCD_COLOR
@@ -402,8 +432,12 @@ enum plugin_status plugin_start(const void* parameter)
     rb->lcd_set_mode(LCD_MODE_PAL256);
 #endif
 
+#ifdef HAVE_LCD_PALETTE
+    rb->lcd_set_viewport(NULL);
+#else
     struct viewport *vp_main = rb->lcd_set_viewport(NULL);
     lcd_fb = vp_main->buffer->fb_ptr;
+#endif
     ret = main();
 
 #if defined(HAVE_LCD_MODES) && (HAVE_LCD_MODES & LCD_MODE_PAL256)

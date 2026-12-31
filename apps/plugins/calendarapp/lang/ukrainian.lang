@@ -1,0 +1,2426 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Ukrainian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: CALENDAR_NAME
+  desc: the app: title of its menu; and beside an event the name of the calendar file it is from. Short.
+  user: core
+  <source>
+    *: "Calendar"
+  </source>
+  <dest>
+    *: "Календар"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HELP
+  desc: help; | starts a new paragraph. "Calendar", "Clock" and "Settings" are names used elsewhere. /Calendar is a folder and stays.
+  user: core
+  <source>
+    *: "Left and Right go by days, Up and Down by weeks and, held, by months. Hold Left to leave, and Select for the menu.|Nothing rings: Calendar only shows events. Clock has alarms.|An event on the 29th, 30th or 31st is on the last day of a shorter month, and one on 29 February on the 28th in other years.|Files (.ics) in the folder /Calendar are shown too, but never changed. They follow their own rules: a day that a month hasn't is left out. Times in UTC need your time zone, in Settings; others stay as written.|Past events are dim. Dots have the colour of their calendar."
+    touchscreen: "Tap a day to see what is on it, and again to open it. Swipe the month left or right; hold it to go to a date.|Nothing rings: Calendar only shows events. Clock has alarms.|An event on the 29th, 30th or 31st is on the last day of a shorter month, and one on 29 February on the 28th in other years.|Files (.ics) in the folder /Calendar are shown too, but never changed. They follow their own rules: a day that a month hasn't is left out. Times in UTC need your time zone, in Settings; others stay as written.|Past events are dim. Dots have the colour of their calendar."
+  </source>
+  <dest>
+    *: "Вліво й Вправо гортають дні, Вгору й Вниз: тижні, а з утриманням місяці. Тримати Вліво: вихід, Вибір: меню.|Сигналів немає: Календар лише показує події. Будильники є в «Годиннику».|Подія 29, 30 чи 31 числа в коротшому місяці припадає на останній день, а 29 лютого в інші роки на 28-ме.|Файли (.ics) з папки /Calendar теж показуються, але не змінюються. У них свої правила: день, якого немає в місяці, пропускається. Для часу в UTC потрібен ваш часовий пояс із «Налаштувань»; решта лишається як є.|Минулі події блідіші. Колір крапки: колір календаря."
+    touchscreen: "Торкніться дня, щоб побачити події, ще раз, щоб відкрити його. Гортайте місяць вліво чи вправо; тримайте, щоб перейти до дати.|Сигналів немає: Календар лише показує події. Будильники є в «Годиннику».|Подія 29, 30 чи 31 числа в коротшому місяці припадає на останній день, а 29 лютого в інші роки на 28-ме.|Файли (.ics) з папки /Calendar теж показуються, але не змінюються. У них свої правила: день, якого немає в місяці, пропускається. Для часу в UTC потрібен ваш часовий пояс із «Налаштувань»; решта лишається як є.|Минулі події блідіші. Колір крапки: колір календаря."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TODAY
+  desc: menu entry: go to today; and before a date: "Today, 22 Dec"
+  user: core
+  <source>
+    *: "Today"
+  </source>
+  <dest>
+    *: "Сьогодні"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_GO_TO_DATE
+  desc: menu entry and title
+  user: core
+  <source>
+    *: "Go to a date"
+  </source>
+  <dest>
+    *: "Перейти до дати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AGENDA
+  desc: menu entry and title: a list of the events to come
+  user: core
+  <source>
+    *: "Agenda"
+  </source>
+  <dest>
+    *: "Порядок денний"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NEW_EVENT
+  desc: menu entry and title
+  user: core
+  <source>
+    *: "New event"
+  </source>
+  <dest>
+    *: "Нова подія"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FILES
+  desc: menu entry and title: the files the events are from
+  user: core
+  <source>
+    *: "Calendar files"
+  </source>
+  <dest>
+    *: "Файли календаря"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SET_CLOCK
+  desc: menu entry: the player doesn't know the time
+  user: core
+  <source>
+    *: "Set the clock"
+  </source>
+  <dest>
+    *: "Налаштувати годинник"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HALF_SAVED
+  desc: the card failed while an event was saved: it may be there or not
+  user: core
+  <source>
+    *: "The card failed: look if it is saved"
+  </source>
+  <dest>
+    *: "Збій картки: гляньте, чи збережено"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HALF_SAVED_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Card failed: look again"
+  </source>
+  <dest>
+    *: "Збій картки: перевірте"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SAVED
+  desc: an event couldn't be saved. One line.
+  user: core
+  <source>
+    *: "The card can't be written"
+  </source>
+  <dest>
+    *: "Картка не записується"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PROBLEMS
+  desc: some of the files couldn't be read, and CALENDAR_FILES tells which
+  user: core
+  <source>
+    *: "Something is wrong: see Calendar files"
+  </source>
+  <dest>
+    *: "Помилка: див. Файли календаря"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PROBLEMS_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "See Calendar files"
+  </source>
+  <dest>
+    *: "Див. Файли календаря"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_READING
+  desc: over a bar that fills, when the app opens. One line.
+  user: core
+  <source>
+    *: "Reading the files..."
+  </source>
+  <dest>
+    *: "Читання файлів..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONDAY
+  desc: the names of the weekdays: in a list, and before a week number or a year
+  user: core
+  <source>
+    *: "Monday"
+  </source>
+  <dest>
+    *: "Понеділок"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TUESDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Tuesday"
+  </source>
+  <dest>
+    *: "Вівторок"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEDNESDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Wednesday"
+  </source>
+  <dest>
+    *: "Середа"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THURSDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Thursday"
+  </source>
+  <dest>
+    *: "Четвер"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FRIDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Friday"
+  </source>
+  <dest>
+    *: "П'ятниця"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SATURDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Saturday"
+  </source>
+  <dest>
+    *: "Субота"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUNDAY
+  desc: weekday
+  user: core
+  <source>
+    *: "Sunday"
+  </source>
+  <dest>
+    *: "Неділя"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKDAY_LETTERS
+  desc: over the columns of a month: one letter for each weekday, Monday first. Exactly seven letters.
+  user: core
+  <source>
+    *: "MTWTFSS"
+  </source>
+  <dest>
+    *: "ПВСЧПСН"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JANUARY
+  desc: the names of the months: title "January 2026", and "22 January"
+  user: core
+  <source>
+    *: "January"
+  </source>
+  <dest>
+    *: "Січень"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FEBRUARY
+  desc: month
+  user: core
+  <source>
+    *: "February"
+  </source>
+  <dest>
+    *: "Лютий"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MARCH
+  desc: month
+  user: core
+  <source>
+    *: "March"
+  </source>
+  <dest>
+    *: "Березень"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_APRIL
+  desc: month
+  user: core
+  <source>
+    *: "April"
+  </source>
+  <dest>
+    *: "Квітень"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MAY
+  desc: month
+  user: core
+  <source>
+    *: "May"
+  </source>
+  <dest>
+    *: "Травень"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JUNE
+  desc: month
+  user: core
+  <source>
+    *: "June"
+  </source>
+  <dest>
+    *: "Червень"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_JULY
+  desc: month
+  user: core
+  <source>
+    *: "July"
+  </source>
+  <dest>
+    *: "Липень"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AUGUST
+  desc: month
+  user: core
+  <source>
+    *: "August"
+  </source>
+  <dest>
+    *: "Серпень"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SEPTEMBER
+  desc: month
+  user: core
+  <source>
+    *: "September"
+  </source>
+  <dest>
+    *: "Вересень"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_OCTOBER
+  desc: month
+  user: core
+  <source>
+    *: "October"
+  </source>
+  <dest>
+    *: "Жовтень"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOVEMBER
+  desc: month
+  user: core
+  <source>
+    *: "November"
+  </source>
+  <dest>
+    *: "Листопад"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DECEMBER
+  desc: month
+  user: core
+  <source>
+    *: "December"
+  </source>
+  <dest>
+    *: "Грудень"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONTH_YEAR
+  desc: title: {1} is a month, long or short, {2} the year
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY_MONTH
+  desc: {1} is the day of the month, {2} the short name of the month
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "~{1} {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY_LONG_MONTH
+  desc: {1} is the day of the month, {2} the whole name of the month
+  user: core
+  <source>
+    *: "{1} {2}"
+  </source>
+  <dest>
+    *: "{2}, {1}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AND_PART
+  desc: parts of a line one after the other: "Today, 22 Dec", "All day, Room 2"
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AND
+  desc: the last of a list: "2nd and last"
+  user: core
+  <source>
+    *: "{1} and {2}"
+  </source>
+  <dest>
+    *: "{1} і {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YESTERDAY
+  desc: before a date
+  user: core
+  <source>
+    *: "Yesterday"
+  </source>
+  <dest>
+    *: "Учора"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TOMORROW
+  desc: before a date
+  user: core
+  <source>
+    *: "Tomorrow"
+  </source>
+  <dest>
+    *: "Завтра"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEK
+  desc: beside a day: the number of its week in the year. Short.
+  user: core
+  <source>
+    *: "Week %d"
+  </source>
+  <dest>
+    *: "Тиждень %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKDAY_AND_WEEK
+  desc: under the wheels that set a date: {1} its weekday, {2} the number of its week in the year. One line.
+  user: core
+  <source>
+    *: "{1}, week {2}"
+  </source>
+  <dest>
+    *: "{1}, тиждень {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NO_TITLE
+  desc: in the place of an event's title
+  user: core
+  <source>
+    *: "No title"
+  </source>
+  <dest>
+    *: "Без назви"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREADABLE
+  desc: in the place of an event's title, and beside a file. One line.
+  user: core
+  <source>
+    *: "Can't be read"
+  </source>
+  <dest>
+    *: "Не читається"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_ALL_DAY
+  desc: an event without a time; and the switch that makes it one
+  user: core
+  <source>
+    *: "All day"
+  </source>
+  <dest>
+    *: "Увесь день"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_BIRTHDAY
+  desc: kind of an event, and the name of a field with the date
+  user: core
+  <source>
+    *: "Birthday"
+  </source>
+  <dest>
+    *: "День народження"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_ONE
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d day"
+  </source>
+  <dest>
+    *: "%d день"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_FEW
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d дні"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_MANY
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d днів"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAYS_OTHER
+  desc: how long an event goes on
+  user: core
+  <source>
+    *: "%d days"
+  </source>
+  <dest>
+    *: "%d дня"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FROM_TO
+  desc: {1} is "All day" or a time, {2} the last day: "All day to Thu 24 Dec"
+  user: core
+  <source>
+    *: "{1} to {2}"
+  </source>
+  <dest>
+    *: "{1} до {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_ONE
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d year"
+  </source>
+  <dest>
+    *: "%d рік"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_FEW
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d роки"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_MANY
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d років"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OTHER
+  desc: beside an event of every year: how long ago it was
+  user: core
+  <source>
+    *: "%d years"
+  </source>
+  <dest>
+    *: "%d року"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_ONE
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d year old"
+  </source>
+  <dest>
+    *: "%d рік"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_FEW
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "%d роки"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_MANY
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "%d років"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEARS_OLD_OTHER
+  desc: the same beside a birthday
+  user: core
+  <source>
+    *: "%d years old"
+  </source>
+  <dest>
+    *: "%d року"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_ONCE
+  desc: how often an event is: it doesn't repeat
+  user: core
+  <source>
+    *: "Once"
+  </source>
+  <dest>
+    *: "Один раз"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAY
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every day"
+  </source>
+  <dest>
+    *: "Щодня"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEK
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every week"
+  </source>
+  <dest>
+    *: "Щотижня"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_TWO_WEEKS
+  desc: how often an event is: a choice in a list
+  user: core
+  <source>
+    *: "Every 2 weeks"
+  </source>
+  <dest>
+    *: "Раз на 2 тижні"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTH
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every month"
+  </source>
+  <dest>
+    *: "Щомісяця"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEAR
+  desc: how often an event is
+  user: core
+  <source>
+    *: "Every year"
+  </source>
+  <dest>
+    *: "Щороку"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "Кожен %d день"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "Кожні %d дні"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "Кожні %d днів"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_DAYS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d days"
+  </source>
+  <dest>
+    *: "Кожні %d дня"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "Кожен %d тиждень"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "Кожні %d тижні"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "Кожні %d тижнів"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_WEEKS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d weeks"
+  </source>
+  <dest>
+    *: "Кожні %d тижня"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "Кожен %d місяць"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "Кожні %d місяці"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "Кожні %d місяців"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_MONTHS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d months"
+  </source>
+  <dest>
+    *: "Кожні %d місяця"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_ONE
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "Кожен %d рік"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_FEW
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "Кожні %d роки"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_MANY
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "Кожні %d років"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVERY_YEARS_OTHER
+  desc: how often an event is; never 1
+  user: core
+  <source>
+    *: "Every %d years"
+  </source>
+  <dest>
+    *: "Кожні %d року"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_WEEKDAYS
+  desc: {1} is one of those above, {2} short names of weekdays: "Every week on Mon, Wed"
+  user: core
+  <source>
+    *: "{1} on {2}"
+  </source>
+  <dest>
+    *: "{1}: {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_ORDINALS
+  desc: {1} is one of those above, {2} one or more from CALENDAR_FIRST on, {3} short names of weekdays: "Every month on the 2nd and last Mon"
+  user: core
+  <source>
+    *: "{1} on the {2} {3}"
+  </source>
+  <dest>
+    *: "{1}: {2} {3}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEAT_UNTIL
+  desc: {1} says how often an event is, {2} is the last day of it
+  user: core
+  <source>
+    *: "{1} until {2}"
+  </source>
+  <dest>
+    *: "{1} до {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIRST
+  desc: which weekday of a month, in CALENDAR_REPEAT_ORDINALS
+  user: core
+  <source>
+    *: "1st"
+  </source>
+  <dest>
+    *: "1-й"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SECOND
+  desc: the same
+  user: core
+  <source>
+    *: "2nd"
+  </source>
+  <dest>
+    *: "2-й"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THIRD
+  desc: the same
+  user: core
+  <source>
+    *: "3rd"
+  </source>
+  <dest>
+    *: "3-й"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FOURTH
+  desc: the same
+  user: core
+  <source>
+    *: "4th"
+  </source>
+  <dest>
+    *: "4-й"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIFTH
+  desc: the same
+  user: core
+  <source>
+    *: "5th"
+  </source>
+  <dest>
+    *: "5-й"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "last"
+  </source>
+  <dest>
+    *: "останній"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SECOND_LAST
+  desc: the same, counted from the end of the month
+  user: core
+  <source>
+    *: "2nd last"
+  </source>
+  <dest>
+    *: "2-й з кінця"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_THIRD_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "3rd last"
+  </source>
+  <dest>
+    *: "3-й з кінця"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FOURTH_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "4th last"
+  </source>
+  <dest>
+    *: "4-й з кінця"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FIFTH_LAST
+  desc: the same
+  user: core
+  <source>
+    *: "5th last"
+  </source>
+  <dest>
+    *: "5-й з кінця"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOUR
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Hour"
+  </source>
+  <dest>
+    *: "Година"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MINUTE
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Minute"
+  </source>
+  <dest>
+    *: "Хвилина"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DAY
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Day"
+  </source>
+  <dest>
+    *: "День"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MONTH
+  desc: a wheel, only spoken
+  user: core
+  <source>
+    *: "Month"
+  </source>
+  <dest>
+    *: "Місяць"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR
+  desc: a wheel, only spoken; and the field that tells if the year of a birthday is known
+  user: core
+  <source>
+    *: "Year"
+  </source>
+  <dest>
+    *: "Рік"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EARLIER
+  desc: row at the top of the agenda. One line.
+  user: core
+  <source>
+    *: "Earlier events"
+  </source>
+  <dest>
+    *: "Раніші події"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LATER
+  desc: row at the end of the agenda. One line.
+  user: core
+  <source>
+    *: "Later events"
+  </source>
+  <dest>
+    *: "Пізніші події"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_KEY_NEW
+  desc: bottom row: what the Right key does: a new event. Very short.
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "Нова"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NO_EVENTS
+  desc: on an empty screen, and beside a file
+  user: core
+  <source>
+    *: "No events"
+  </source>
+  <dest>
+    *: "Подій немає"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOW_TO_ADD
+  desc: under that; + is a button at the top. Where Arabic and Hebrew are read it is the Left key.
+  user: core
+  <source>
+    *: "Right adds one"
+    touchscreen: "Tap + to add one"
+  </source>
+  <dest>
+    *: "Вправо: додати"
+    touchscreen: "Торкніться +, щоб додати"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING
+  desc: no event on that day. One line.
+  user: core
+  <source>
+    *: "Nothing on this day"
+  </source>
+  <dest>
+    *: "Цього дня порожньо"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HOW_TO_ADD_HERE
+  desc: under CALENDAR_NOTHING; + is a button at the top. Where Arabic and Hebrew are read it is the Left key.
+  user: core
+  <source>
+    *: "Right adds an event"
+    touchscreen: "Tap + to add an event"
+  </source>
+  <dest>
+    *: "Вправо: додати подію"
+    touchscreen: "Торкніться +, щоб додати подію"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TIME
+  desc: a field of an event: when it begins, and perhaps when it ends
+  user: core
+  <source>
+    *: "Time"
+  </source>
+  <dest>
+    *: "Час"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING_RINGS
+  desc: note where the time of an event is set. "Calendar" and "Clock" are the names of the apps.
+  user: core
+  <source>
+    *: "Nothing will ring: Calendar only shows events. Clock has alarms."
+  </source>
+  <dest>
+    *: "Сигналу не буде: Календар лише показує події. Будильники є в «Годиннику»."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOTHING_RINGS_SHORT
+  desc: the same in one short line
+  user: core
+  <source>
+    *: "Nothing rings"
+  </source>
+  <dest>
+    *: "Без сигналу"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NEEDS_TITLE
+  desc: an event can't be saved without one
+  user: core
+  <source>
+    *: "It needs a title"
+  </source>
+  <dest>
+    *: "Потрібна назва"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SAVED
+  desc: the event is
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "Збережено"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_BORN
+  desc: field: the date of a birthday
+  user: core
+  <source>
+    *: "Born"
+  </source>
+  <dest>
+    *: "Народження"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR_KNOWN
+  desc: value of CALENDAR_YEAR
+  user: core
+  <source>
+    *: "Known"
+  </source>
+  <dest>
+    *: "Відомий"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_YEAR_NOT_KNOWN
+  desc: value of CALENDAR_YEAR
+  user: core
+  <source>
+    *: "Not known"
+  </source>
+  <dest>
+    *: "Невідомий"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EDIT_EVENT
+  desc: title
+  user: core
+  <source>
+    *: "Edit event"
+  </source>
+  <dest>
+    *: "Змінити подію"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEAVE
+  desc: question; what was changed is lost then
+  user: core
+  <source>
+    *: "Leave without saving?"
+  </source>
+  <dest>
+    *: "Вийти без збереження?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CANT_EDIT
+  desc: the event is from another program and has more to it than can be set here
+  user: core
+  <source>
+    *: "It has parts that can't be edited"
+  </source>
+  <dest>
+    *: "Частину події не можна змінити"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_TIME_ZONE
+  desc: field and setting
+  user: core
+  <source>
+    *: "Time zone"
+  </source>
+  <dest>
+    *: "Часовий пояс"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_UTC
+  desc: beside CALENDAR_TIME_ZONE: the event's time is in UTC, as the user's zone isn't set. One line.
+  user: core
+  <source>
+    *: "UTC: set yours in Settings"
+  </source>
+  <dest>
+    *: "UTC: задайте свій у Налаштуваннях"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_UTC_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "UTC, see Settings"
+  </source>
+  <dest>
+    *: "UTC, див. Налаштування"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_REPEATS
+  desc: field: how often the event is
+  user: core
+  <source>
+    *: "Repeats"
+  </source>
+  <dest>
+    *: "Повтор"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_RULE_NOT_KNOWN
+  desc: beside CALENDAR_REPEATS: the file has a rule that this app doesn't know. One line.
+  user: core
+  <source>
+    *: "In a way not known here"
+  </source>
+  <dest>
+    *: "Невідомим способом"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SHOWN
+  desc: field: something of the event is missing
+  user: core
+  <source>
+    *: "Not shown"
+  </source>
+  <dest>
+    *: "Не показано"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SOME_DATES
+  desc: beside CALENDAR_NOT_SHOWN: some days of a repeated event were changed. One line.
+  user: core
+  <source>
+    *: "Some changed dates"
+  </source>
+  <dest>
+    *: "Змінені дати"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_AGE
+  desc: field of a birthday
+  user: core
+  <source>
+    *: "Age"
+  </source>
+  <dest>
+    *: "Вік"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SINCE_THEN
+  desc: field of an event of every year: how many years ago it was
+  user: core
+  <source>
+    *: "Since then"
+  </source>
+  <dest>
+    *: "Минуло"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LAST_DAY
+  desc: field of an event of several days
+  user: core
+  <source>
+    *: "Last day"
+  </source>
+  <dest>
+    *: "Останній день"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_PLACE
+  desc: field: where the event is
+  user: core
+  <source>
+    *: "Place"
+  </source>
+  <dest>
+    *: "Місце"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENT
+  desc: title of the screen that shows one
+  user: core
+  <source>
+    *: "Event"
+  </source>
+  <dest>
+    *: "Подія"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DELETE_ALL_DAYS
+  desc: question, for an event that repeats
+  user: core
+  <source>
+    *: "Delete it on all days?"
+  </source>
+  <dest>
+    *: "Видалити в усі дні?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_DELETE_EVENT
+  desc: question
+  user: core
+  <source>
+    *: "Delete this event?"
+  </source>
+  <dest>
+    *: "Видалити подію?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_UNREADABLE
+  desc: beside a file. One line.
+  user: core
+  <source>
+    *: "Can't be read: a computer can repair the card"
+  </source>
+  <dest>
+    *: "Не читається: полагодьте картку на ПК"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_UNREADABLE_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "Card fault: can't be read"
+  </source>
+  <dest>
+    *: "Збій картки: не читається"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_READ_ONLY
+  desc: beside a file: events can be seen but not changed. One line.
+  user: core
+  <source>
+    *: "The card has a fault: read only"
+  </source>
+  <dest>
+    *: "Збій картки: лише читання"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_FAULT_READ_ONLY_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "Card fault: read only"
+  </source>
+  <dest>
+    *: "Збій: лише читання"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_ONE
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeat"
+  </source>
+  <dest>
+    *: "%d невідомий повтор"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_FEW
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d невідомі повтори"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_MANY
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d невідомих повторів"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNKNOWN_REPEATS_OTHER
+  desc: beside a file: repeated events with a rule that this app doesn't know
+  user: core
+  <source>
+    *: "%d unknown repeats"
+  </source>
+  <dest>
+    *: "%d невідомого повтору"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_ONE
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden change"
+  </source>
+  <dest>
+    *: "%d прихована зміна"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_FEW
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d приховані зміни"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_MANY
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d прихованих змін"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_HIDDEN_CHANGES_OTHER
+  desc: beside a file: changed days of a repeated event that aren't shown
+  user: core
+  <source>
+    *: "%d hidden changes"
+  </source>
+  <dest>
+    *: "%d прихованої зміни"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_ONE
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread event"
+  </source>
+  <dest>
+    *: "%d непрочитана подія"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_FEW
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d непрочитані події"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_MANY
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d непрочитаних подій"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_UNREAD_EVENTS_OTHER
+  desc: beside a file: events with a mistake in them
+  user: core
+  <source>
+    *: "%d unread events"
+  </source>
+  <dest>
+    *: "%d непрочитаної події"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_ONE
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old event"
+  </source>
+  <dest>
+    *: "%d пропущена стара подія"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_FEW
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "%d пропущені старі події"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_MANY
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "%d пропущених старих подій"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEFT_OUT_EVENTS_OTHER
+  desc: beside a file: there wasn't room for these
+  user: core
+  <source>
+    *: "%d left-out old events"
+  </source>
+  <dest>
+    *: "%d пропущеної старої події"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_ONE
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d event"
+  </source>
+  <dest>
+    *: "%d подія"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_FEW
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d події"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_MANY
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d подій"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_EVENTS_OTHER
+  desc: beside a file: how many it has
+  user: core
+  <source>
+    *: "%d events"
+  </source>
+  <dest>
+    *: "%d події"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MEMOS
+  desc: a source of events: the dates in the memos of the app Reader
+  user: core
+  <source>
+    *: "Memos"
+  </source>
+  <dest>
+    *: "Пам'ятки"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MY_EVENTS
+  desc: a source of events: those made here
+  user: core
+  <source>
+    *: "My events"
+  </source>
+  <dest>
+    *: "Мої події"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_MORE_FILES
+  desc: so many files more aren't read
+  user: core
+  <source>
+    *: "%d more"
+  </source>
+  <dest>
+    *: "Ще %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SKIPPED_FILES
+  desc: under that: why. One line.
+  user: core
+  <source>
+    *: "Too many, or their names are too long"
+  </source>
+  <dest>
+    *: "Забагато або задовгі назви"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_COPY_FILES
+  desc: under the list of files; /Calendar is a folder and stays
+  user: core
+  <source>
+    *: "Copy .ics files to /Calendar on the card"
+  </source>
+  <dest>
+    *: "Копіюйте файли .ics у /Calendar на картці"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CLOCK_NOT_SET
+  desc: in the place of today's events. One line.
+  user: core
+  <source>
+    *: "The clock isn't set: see the menu"
+  </source>
+  <dest>
+    *: "Годинник не налаштовано: див. меню"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_CLOCK_NOT_SET_SHORT
+  desc: the same, shorter
+  user: core
+  <source>
+    *: "The clock isn't set"
+  </source>
+  <dest>
+    *: "Годинник не налаштовано"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_NONE
+  desc: value of CALENDAR_SUMMER_TIME
+  user: core
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "Немає"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_EUROPE
+  desc: value of CALENDAR_SUMMER_TIME: as in Europe
+  user: core
+  <source>
+    *: "Europe"
+  </source>
+  <dest>
+    *: "Європа"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_NORTH_AMERICA
+  desc: value of CALENDAR_SUMMER_TIME. Short.
+  user: core
+  <source>
+    *: "North America"
+  </source>
+  <dest>
+    *: "Півн. Америка"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEKS_BEGIN
+  desc: setting: the first weekday; the value is beside it. Short.
+  user: core
+  <source>
+    *: "Weeks begin on"
+  </source>
+  <dest>
+    *: "Тиждень з"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_WEEK_NUMBERS
+  desc: setting, On or Off
+  user: core
+  <source>
+    *: "Week numbers"
+  </source>
+  <dest>
+    *: "Номери тижнів"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_LEAVE_IN_UTC
+  desc: switch: no time zone. Short.
+  user: core
+  <source>
+    *: "Leave in UTC"
+  </source>
+  <dest>
+    *: "Без поясу"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_IN_WINTER
+  desc: note where the time zone is set: the offset without summer time. One line.
+  user: core
+  <source>
+    *: "The offset in winter"
+  </source>
+  <dest>
+    *: "Зміщення взимку"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_SUMMER_TIME
+  desc: setting
+  user: core
+  <source>
+    *: "Summer time"
+  </source>
+  <dest>
+    *: "Літній час"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: CALENDAR_NOT_SET
+  desc: value of CALENDAR_TIME_ZONE
+  user: core
+  <source>
+    *: "Not set"
+  </source>
+  <dest>
+    *: "Не задано"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

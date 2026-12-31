@@ -6,7 +6,10 @@
  *   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
  *                     \/            \/     \/    \/            \/
  *
- * Copyright (C) 2026 The Rockbox Project
+ * Copyright (C) 2006 by Linus Nielsen Feltzing
+ * Copyright (C) 2026 Jayden Milne
+ *
+ * From firmware/target/arm/imx31/gigabeat-s/button-target.h.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License

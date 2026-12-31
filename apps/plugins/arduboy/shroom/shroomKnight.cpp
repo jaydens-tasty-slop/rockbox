@@ -1102,6 +1102,12 @@ void movePlayer()
   playerScreenY = (playerY-roomDimCentreY+playerLocateY)/10;
 }
 
+// Beyond the room, where a door in the border lets enemies through, is wall
+static uint8_t tileAt(int x, int y)
+{
+  return x < 0 || x >= 24 || y < 0 || y >= 24 ? 22 : roomTiles[x][y];
+}
+
 void moveEnemies()
 {
   for (int i = 0; enemyNumber > i; i++)
@@ -1111,10 +1117,10 @@ void moveEnemies()
       // detect right
       if (enemyGoRight[i])
       {
-        if(roomTiles[(enemyX[i]+170)/160][(enemyY[i]+80)/160] > 20) // single point at right (Full)
+        if(tileAt((enemyX[i]+170)/160, (enemyY[i]+80)/160) > 20) // single point at right (Full)
         enemyGoRight[i] = false;
       
-        if(roomTiles[(enemyX[i]+170)/160][(enemyY[i]+170)/160] < 21) // single point at right down (Empty)
+        if(tileAt((enemyX[i]+170)/160, (enemyY[i]+170)/160) < 21) // single point at right down (Empty)
         enemyGoRight[i] = false;
       
       }
@@ -1122,10 +1128,10 @@ void moveEnemies()
       // detect left
       // if (!enemyGoRight[i])
       else {
-        if(roomTiles[(enemyX[i]-10)/160][(enemyY[i]+80)/160] > 20) // single point at left (Full)
+        if(tileAt((enemyX[i]-10)/160, (enemyY[i]+80)/160) > 20) // single point at left (Full)
         enemyGoRight[i] = true;
 
-        if(roomTiles[(enemyX[i]-10)/160][(enemyY[i]+170)/160] < 21) // single point at left down (Empty)
+        if(tileAt((enemyX[i]-10)/160, (enemyY[i]+170)/160) < 21) // single point at left down (Empty)
         enemyGoRight[i] = true;
       }
 
@@ -1153,7 +1159,7 @@ void moveDrones()
     // detect right
     if (droneGoRight[i])
     {
-      if(roomTiles[(droneX[i]+170)/160][(droneY[i]+80)/160] > 20) // single point at right (Full)
+      if(tileAt((droneX[i]+170)/160, (droneY[i]+80)/160) > 20) // single point at right (Full)
       droneGoRight[i] = false;
     }
 
@@ -1161,16 +1167,16 @@ void moveDrones()
     // if (!droneGoRight[i])
     else
     {
-      if(roomTiles[(droneX[i]-10)/160][(droneY[i]+80)/160] > 20) // single point at left (Full)
+      if(tileAt((droneX[i]-10)/160, (droneY[i]+80)/160) > 20) // single point at left (Full)
       droneGoRight[i] = true;
     }
 
     int r = rand() % 3;
 
-    if ((r==1)&&(roomTiles[(droneX[i]+80)/160][(droneY[i]-10)/160] < 21))
+    if ((r==1)&&(tileAt((droneX[i]+80)/160, (droneY[i]-10)/160) < 21))
     droneY[i] = droneY[i] - 10;
 
-    if ((r==2)&&(roomTiles[(droneX[i]+80)/160][(droneY[i]+90)/160] < 21))
+    if ((r==2)&&(tileAt((droneX[i]+80)/160, (droneY[i]+90)/160) < 21))
     droneY[i] = droneY[i] + 10;
 
     if (droneGoRight[i])

@@ -12,13 +12,11 @@ static void reserve(FuriString *f, size_t n)
     if (n + 1 <= f->cap) return;
     f->cap = (n + 1 + 15) & ~15u;
     f->s = realloc(f->s, f->cap);
-    if (!f->s) furi_crash("string alloc");
 }
 
 FuriString *furi_string_alloc(void)
 {
     FuriString *f = calloc(1, sizeof(*f));
-    if (!f) furi_crash("string alloc");
     reserve(f, 0);
     f->s[0] = 0;
     return f;

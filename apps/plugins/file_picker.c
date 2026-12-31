@@ -60,6 +60,10 @@ static struct fpp
     int flags;
 }fpp;
 
+#ifdef HAVE_TOUCH_GESTURES
+static bool left_start_dir;     /* Back out of the one folder of -d */
+#endif
+
 static int arg_callback(char argchar, const char **parameter, void *userdata)
 {
     struct fpp *pfp = userdata;
@@ -194,6 +198,9 @@ static bool cb_show_item(char *name, int attr, struct tree_context *tc)
             if (rb->strcasestr(tc->currdir, fpp.start_dir) == NULL)
             {
                 tc->is_browsing = false; /* exit immediately */
+#ifdef HAVE_TOUCH_GESTURES
+                left_start_dir = true;
+#endif
                 logf("exiting %d", tc->dirlevel);
             }
         }
@@ -241,7 +248,20 @@ static int browse_file_dir(struct fpp *pfp)
         .callback_show_item = &cb_show_item,
     };
 
-    if (rb->rockbox_browse(&browse) == GO_TO_PREVIOUS)
+#ifdef HAVE_TOUCH_GESTURES
+    /* the list's own touches and header, not the grid of nine buttons */
+    rb->touchscreen_set_mode(rb->global_settings->touch_mode);
+    rb->viewportmanager_theme_enable(SCREEN_MAIN, true, NULL);
+#endif
+    int ret = rb->rockbox_browse(&browse);
+#ifdef HAVE_TOUCH_GESTURES
+    rb->viewportmanager_theme_undo(SCREEN_MAIN, false);
+    /* Home, or Back from the top folder as in Files */
+    if (ret == GO_TO_ROOT && !left_start_dir)
+        return PLUGIN_GOTO_ROOT;
+#endif
+
+    if (ret == GO_TO_PREVIOUS)
     {
         if (rb->file_exists(buf))
         {

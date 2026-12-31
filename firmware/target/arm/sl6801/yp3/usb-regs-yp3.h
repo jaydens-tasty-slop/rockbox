@@ -20,6 +20,7 @@
 #define R_INTRRXE     0x08u
 #define R_INTRUSB     0x0au
 #define R_INTRUSBE    0x0bu
+#define R_FRAME       0x0cu     /* 16 bit: the last start of frame's number */
 #define R_INDEX       0x0eu
 #define R_TXMAXP      0x10u
 #define R_TXCSR       0x12u     /* 16 bit: low byte status/commands, high
@@ -63,6 +64,7 @@
 #define INCSR_SENTSTALL    0x0020u
 #define INCSR_CLEARDT      0x0040u
 #define OUTCSR_OUTPKTRDY   0x0001u  /* a received packet waits in the FIFO */
+#define OUTCSR_FIFOFULL    0x0002u
 #define OUTCSR_OVERRUN     0x0004u
 #define OUTCSR_FLUSHFIFO   0x0010u
 #define OUTCSR_SENDSTALL   0x0020u
@@ -75,8 +77,15 @@
  * plain PIO mode before PIO resumes. */
 #define INCSRH_MASK        0xff00u
 #define INCSR_PIO_MODE     0x2000u
-/* RXCSR high byte: zero in PIO (DMA sets AutoClear/DMAReqEn there). */
+/* RXCSR high byte in PIO (DMA sets AutoClear/DMAReqEn there). The SL6806 has
+ * AutoClear: the controller hands a full packet back as its last byte is
+ * read (usb-pio-yp3.c). */
 #define OUTCSRH_MASK       0xff00u
+#if SL6801_CHIP == 6806
+#define OUTCSR_PIO_MODE    0x8000u
+#else
+#define OUTCSR_PIO_MODE    0x0000u
+#endif
 
 /* The controller's DMA (Mentor HSDMA), channel 0 (usb-drv-yp3.c). */
 #define R_DMA_INTR     0x200u     /* per-channel done bits, clear on read */

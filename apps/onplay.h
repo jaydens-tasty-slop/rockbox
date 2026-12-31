@@ -55,6 +55,9 @@ enum hotkey_action {
     HOTKEY_BOOKMARK_LIST,
     HOTKEY_ALBUMART,
     HOTKEY_SHOW_IN_FILES,
+#ifdef HAVE_MODERN_PLUGINS
+    HOTKEY_LYRICS,
+#endif
     HOTKEY_CONTEXT_MENU = 0x3E, /* Last item shows / executes above actions in a menu */
     /* Note no more than 62 items */
 };
@@ -87,6 +90,14 @@ int hotkey_run_menu(intptr_t flag, bool execute, int current_action);
 
 int onplay(char* file, int attr, int from_context, bool hotkey, int customaction);
 int get_onplay_context(void);
+
+#ifdef HAVE_COVERS_SHORTCUTS
+#define COVERS_PLUGIN  PLUGIN_APPS_DIR "/covers.rock"
+/* Is there a database for it, and the app itself? Else no line leads to it. */
+bool covers_is_usable(void);
+/* Where an app stops the music: asks before that. false: don't open it. */
+bool covers_may_open(void);
+#endif
 
 /* needed for the playlist viewer.. eventually clean this up */
 void onplay_show_playlist_cat_menu(const char* track_name, int attr,

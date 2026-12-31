@@ -124,6 +124,33 @@ static void say_time(int cursorpos, const struct tm *tm)
 #define OFF_YEAR    9
 #define OFF_DAY     14
 
+#ifdef HAVE_TOUCH_GESTURES
+/* What a tap on the time screen does: *CURSORPOS goes to the field under it
+ * or left of it, up to LAST_ITEM; on a help line it is what that line says */
+static int time_screen_tap(struct viewport *vp, unsigned int field[6][2],
+                           int last_item, int *cursorpos)
+{
+    struct gesture_event g;
+    if (!action_gesture_get_event_in_vp(&g, vp) || g.id != GESTURE_TAP)
+        return ACTION_NONE;
+
+    const int line = g.y / (int)font_get(vp->font)->height;
+    if (line >= 4)
+        return line == 4 ? ACTION_STD_OK : line == 5 ? ACTION_STD_CANCEL : ACTION_NONE;
+
+    int pos = g.y < (int)field[IDX_YEAR][INDEX_Y] ? IDX_HOURS : IDX_YEAR;
+    if (pos > last_item)
+        return ACTION_NONE;
+    /* field[] counts from the side where a line begins */
+    const int x = lang_is_rtl() ? vp->width - 1 - g.x : g.x;
+    for (int end = pos + 2; pos < end && x >= (int)field[pos + 1][INDEX_X]; pos++);
+    if (lang_is_rtl())              /* each row is the other way round */
+        pos = (pos < IDX_YEAR ? IDX_SECONDS : IDX_YEAR + IDX_DAY) - pos;
+    *cursorpos = pos;
+    return ACTION_REDRAW;
+}
+#endif
+
 bool set_time_screen(const char* title, struct tm *tm, bool set_date)
 {
     struct viewport viewports[NB_SCREENS];
@@ -151,6 +178,9 @@ bool set_time_screen(const char* title, struct tm *tm, bool set_date)
     enum touchscreen_mode old_mode = touchscreen_get_mode();
     touchscreen_set_mode(TOUCHSCREEN_BUTTON);
 #endif /* else point mode: the edges' Home */
+#ifdef HAVE_TOUCH_GESTURES
+    unsigned int field[6][2];       /* where each is drawn */
+#endif
     while (!done) {
         int button;
         unsigned int i, realyear, min, max;
@@ -252,6 +282,11 @@ bool set_time_screen(const char* title, struct tm *tm, bool set_date)
                 j += width + separator_width;
             }
 
+#ifdef HAVE_TOUCH_GESTURES
+            if (s == SCREEN_MAIN)
+                memcpy(field, cursor, sizeof field);
+#endif
+
             /* draw the screen */
             screen->set_viewport(vp);
             screen->clear_viewport();
@@ -325,12 +360,19 @@ bool set_time_screen(const char* title, struct tm *tm, bool set_date)
 #ifdef HAVE_TOUCH_GESTURES
         if (button == ACTION_TOUCHSCREEN)
             button = transition_swipe_back();   /* in from the left: Back */
+        if (button == ACTION_TOUCHSCREEN)
+            button = time_screen_tap(&viewports[SCREEN_MAIN], field, last_item,
+                                     &cursorpos);
 #endif
         switch ( button ) {
             case ACTION_STD_PREV:
                 cursorpos = clamp_value_wrap(--cursorpos, last_item, 0);
                 say_time(cursorpos, tm);
                 break;
+#ifdef HAVE_TOUCH_GESTURES
+            case ACTION_STD_CONTEXT:    /* a list's up and down keys change
+                                         * the value here */
+#endif
             case ACTION_STD_NEXT:
                 cursorpos = clamp_value_wrap(++cursorpos, last_item, 0);
                 say_time(cursorpos, tm);
@@ -351,6 +393,9 @@ bool set_time_screen(const char* title, struct tm *tm, bool set_date)
                 break;
 
 #ifdef HAVE_TOUCH_GESTURES
+            case ACTION_REDRAW:         /* a field tapped */
+                say_time(cursorpos, tm);
+                break;
             case ACTION_TREE_WPS:       /* pulled down: Now Playing */
             case ACTION_STD_MENU:
                 if (transition_ask(button))

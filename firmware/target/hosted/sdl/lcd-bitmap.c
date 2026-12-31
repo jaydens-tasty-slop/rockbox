@@ -26,6 +26,9 @@
 #include "screendump.h"
 #ifdef HAVE_UI_TRANSITIONS
 #include "kernel.h"
+#ifdef HAVE_LCD_VSCROLL
+#include "lcd-vscroll.h"
+#endif
 #endif
 
 SDL_Surface* lcd_surface;
@@ -105,11 +108,15 @@ static unsigned long get_lcd_pixel(int x, int y)
     return colorindex[(bits | (bits >> 7)) & 3];
 #endif
 #elif LCD_DEPTH == 16
-#if LCD_PIXELFORMAT == RGB565SWAPPED
-    unsigned bits = *FBADDR(x, y);
+#ifdef HAVE_LCD_PALETTE
+    fb_data pixel;
+    lcd_read_row(x, y, 1, &pixel);
+    return swap16(pixel);
+#elif LCD_PIXELFORMAT == RGB565SWAPPED
+    unsigned bits = *FBADDR_PANEL(x, y);
     return (bits >> 8) | (bits << 8);
 #else
-    return *FBADDR(x, y);
+    return *FBADDR_PANEL(x, y);
 #endif
 #elif LCD_DEPTH >= 24
     return FB_UNPACK_SCALAR_LCD(*FBADDR(x, y));
@@ -132,6 +139,18 @@ void lcd_update(void)
     /* update a full screen rect */
     lcd_update_rect(0, 0, LCD_WIDTH, LCD_HEIGHT);
 }
+
+#ifdef HAVE_LCD_VSCROLL
+/* lcd.h: the window keeps no rows of its own, so the moved ones go out
+ * again */
+void lcd_vscroll(int top, int height, int dy)
+{
+    if (dy == 0 || !lcd_vscroll_fits(top, height, dy))
+        return;
+    lcd_vscroll_framebuffer(top, height, dy);
+    lcd_update_rect(0, top, LCD_WIDTH, height);
+}
+#endif
 
 void lcd_update_rect(int x_start, int y_start, int width, int height)
 {

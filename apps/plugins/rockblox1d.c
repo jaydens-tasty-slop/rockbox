@@ -20,7 +20,48 @@
  ****************************************************************************/  
 
 #include "plugin.h"
+
+/* Touch players with the plugin UI library: tap to drop (below) */
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define NATIVE_TOUCH
+#include "lib/ui/ui.h"
+#include "plugintexts/rockblox1d.h"
+#include "plugintexts/rockblox1d_english.h"
+#else
 #include "lib/pluginlib_actions.h"
+#endif
+
+#define mrand(max) (short)(rb->rand()%max)
+
+#define TILES 11
+
+static int pos_cur_brick;       /* its top block's row; above 0 at first */
+static int type_cur_brick;      /* its length in blocks, 2 to 4 */
+static int type_next_brick;
+static unsigned long score;
+
+static void new_game(void)
+{
+    pos_cur_brick = 0;
+    type_cur_brick = 2 + mrand(3);
+    type_next_brick = 2 + mrand(3);
+    score = 34126;
+}
+
+/* One row down, or the next brick once this one is on the floor */
+static void step_game(void)
+{
+    if (pos_cur_brick + type_cur_brick < TILES) {
+        ++pos_cur_brick;
+        return;
+    }
+    type_cur_brick = type_next_brick;
+    type_next_brick = 2 + mrand(3);
+    score += (type_cur_brick - 1) * 2;
+    pos_cur_brick = 1 - type_cur_brick;
+}
+
+#ifndef NATIVE_TOUCH
 
 /* this set the context to use with PLA */
 static const struct button_mapping *plugin_contexts[] = { pla_main_ctx };
@@ -35,10 +76,6 @@ static const struct button_mapping *plugin_contexts[] = { pla_main_ctx };
 #else
 #define ONEDROCKBLOX_QUIT2             PLA_CANCEL
 #endif
-
-#define mrand(max) (short)(rb->rand()%max)
-
-#define TILES 11
 
 /**********
 ** Lots of defines for the drawing stuff :-)
@@ -112,12 +149,6 @@ enum plugin_status plugin_start(const void* parameter)
     int cycletime = 300;
     int end;
 
-    int pos_cur_brick = 0;
-    int type_cur_brick = 0;
-    int type_next_brick = 0;
-    
-    unsigned long int score = 34126;
-    
     (void)parameter;
 
 #if LCD_DEPTH > 1
@@ -167,10 +198,8 @@ enum plugin_status plugin_start(const void* parameter)
     ** GAMELOOP
     */
 
-    
-    type_cur_brick = 2 + mrand(3);
-    type_next_brick = 2 + mrand(3);
-    
+    new_game();
+
     do {
         end = *rb->current_tick + (cycletime * HZ) / 1000;
         
@@ -212,14 +241,7 @@ enum plugin_status plugin_start(const void* parameter)
                 }
         }
         
-        if ((pos_cur_brick + type_cur_brick) > 10) {
-             type_cur_brick = type_next_brick;
-             type_next_brick = 2 + mrand(3);
-             score += (type_cur_brick - 1) * 2;
-             pos_cur_brick = 1 - type_cur_brick;
-        } else {
-            ++pos_cur_brick;
-        }
+        step_game();
 
         if (TIME_BEFORE(*rb->current_tick, end))
             rb->sleep(end-*rb->current_tick);
@@ -230,3 +252,199 @@ enum plugin_status plugin_start(const void* parameter)
  
     return PLUGIN_OK;
 }
+
+#else /* NATIVE_TOUCH */
+
+enum {
+    TICK_HZ = 10,
+    FALL_TICKS = 3,             /* for each row */
+    LANDED_TICKS = 5,           /* a dropped brick's way down and its rest */
+};
+
+static int ticks_to_step;
+static struct ui_anim drop;     /* pixels still to fall */
+
+struct layout {
+    struct rect score, well, next, hint;
+    int block;                  /* a block's side; the next is a pixel on */
+};
+
+/* The well is as tall as the screen allows, with the score at its left and
+ * the next brick at its right */
+static struct layout make_layout(void)
+{
+    const int wall = 3;
+    struct rect area = ui_screen_area();
+    struct layout layout;
+
+    rect_cut_top(&area, ui_metrics.header + ui_metrics.gap);
+    layout.block = (area.h - wall) / TILES - 1;
+
+    int well_width = layout.block + 2 * wall + 2;
+    int side_width = (area.w - well_width) / 2 - ui_metrics.gap;
+    layout.score = rect_cut_left(&area, side_width);
+    layout.next = rect_cut_right(&area, side_width);
+    layout.hint = rect_cut_bottom(&layout.score, 3 * ui_metrics.text);
+    layout.well = rect_centered(area, well_width,
+                                (layout.block + 1) * TILES + wall);
+    return layout;
+}
+
+static const ui_color brick_colors[] = { 0x3E93D0, 0xD98A2B, 0x9468CC };
+
+static ui_color brick_color(int length)
+{
+    return brick_colors[length - 2];
+}
+
+static void draw_brick(int x, int y, int block, int length, ui_color color)
+{
+    for (int i = 0; i < length; i++)
+        ui_fill_round((struct rect){ x, y + i * (block + 1), block, block },
+                      3, color);
+}
+
+static void draw_well(const struct layout *layout)
+{
+    struct rect inside = rect_inset(layout->well, 3, 0);
+    int pitch = layout->block + 1;
+    ui_color color = brick_color(type_cur_brick);
+
+    ui_fill(layout->well, ui_colors.outline);
+    rect_cut_bottom(&inside, 3);
+    ui_fill(inside, ui_colors.surface);
+
+    /* on the floor every brick is a full line, and lights up as one */
+    if (pos_cur_brick + type_cur_brick == TILES && !ui_anim_running(&drop))
+        color = ui_mix(color, ui_colors.text, 50);
+    struct rect previous = ui_clip(inside);
+    draw_brick(inside.x + 1,
+               inside.y + pos_cur_brick * pitch - ui_anim_value(&drop),
+               layout->block, type_cur_brick, color);
+    ui_clip_restore(previous);
+    if (ui_anim_running(&drop))
+        ui_animate(layout->well);
+}
+
+static void draw_score(struct rect area)
+{
+    char digits[16];
+
+    ui_text(rect_cut_top(&area, ui_metrics.text), ui_tr(ROCKBLOX1D_SCORE),
+            ui_colors.text_dim, UI_LEFT);
+    rect_cut_top(&area, ui_metrics.gap);
+    rb->snprintf(digits, sizeof(digits), "%lu0", score);
+    int height = ui_digits_fit(area.w, 2 * ui_metrics.text, digits);
+    ui_digits(rect_cut_top(&area, height), digits, ui_colors.text, UI_LEFT);
+}
+
+static void draw_next(struct rect area, int block)
+{
+    ui_text(rect_cut_top(&area, ui_metrics.text), ui_tr(ROCKBLOX1D_NEXT),
+            ui_colors.text_dim, UI_RIGHT);
+    rect_cut_top(&area, ui_metrics.gap);
+    draw_brick(rect_cut_right(&area, block).x, area.y, block, type_next_brick,
+               brick_color(type_next_brick));
+}
+
+static void game_draw(void)
+{
+    struct rect area = ui_screen_area();
+    struct layout layout = make_layout();
+
+    ui_header(&area, "Rockblox 1D", true);
+    draw_well(&layout);
+    draw_score(layout.score);
+    draw_next(layout.next, layout.block);
+    ui_text_wrapped(layout.hint, ui_tr(ROCKBLOX1D_TAP_TO_DROP),
+                    ui_colors.text_dim, UI_LEFT);
+}
+
+static void game_tick(void)
+{
+    if (--ticks_to_step > 0)
+        return;
+    ticks_to_step = FALL_TICKS;
+
+    unsigned long score_before = score;
+    struct layout layout = make_layout();
+    step_game();
+    ui_redraw_rect(layout.well);
+    if (score != score_before) {        /* the next brick is in */
+        ui_redraw_rect(layout.score);
+        ui_redraw_rect(layout.next);
+    }
+}
+
+static void drop_brick(void)
+{
+    struct layout layout = make_layout();
+    int rows = TILES - type_cur_brick - pos_cur_brick;
+
+    if (rows == 0)
+        return;
+    pos_cur_brick += rows;
+    ticks_to_step = LANDED_TICKS;
+    ui_anim_start(&drop, rows * (layout.block + 1), 0, HZ / 6,
+                  UI_EASE_LINEAR);
+    ui_redraw_rect(layout.well);
+}
+
+static void open_menu(void)
+{
+    const char *const entries[] = { ui_tr(ROCKBLOX1D_NEW_GAME) };
+    const struct ui_app_menu menu = {
+        .title = "Rockblox 1D", .entries = entries,
+        .count = ARRAYLEN(entries),
+        .help = ui_tr(ROCKBLOX1D_HELP),
+    };
+
+    if (ui_app_menu(&menu) == 0)
+        new_game();
+}
+
+static bool game_event(const struct ui_event *event)
+{
+    switch (event->type) {
+    case UI_TOUCH_DOWN:
+        if (event->target)
+            return false;
+        drop_brick();
+        return true;
+    case UI_KEY_DOWN:                   /* a game controller */
+    case UI_KEY_SELECT:
+        if (event->repeat == 0)
+            drop_brick();
+        return true;
+    case UI_KEY_MENU:
+        open_menu();
+        return true;
+    default:
+        return false;
+    }
+}
+
+static void game_enter(void)
+{
+    ui_use_colors(brick_colors, ARRAYLEN(brick_colors));
+}
+
+static const struct ui_screen game_screen = {
+    .name = "game", .enter = game_enter, .draw = game_draw, .event = game_event,
+    .tick = game_tick, .tick_hz = TICK_HZ, .keep_awake = true,
+    UI_PAUSES_LOCKED(ui_always, NULL)
+};
+
+enum plugin_status plugin_start(const void *parameter)
+{
+    static const struct ui_app rockblox1d = {
+        .name = "rockblox1d", .first = &game_screen,
+        .texts = &rockblox1d_texts,
+    };
+
+    (void)parameter;
+    new_game();
+    return ui_run(&rockblox1d);
+}
+
+#endif /* NATIVE_TOUCH */

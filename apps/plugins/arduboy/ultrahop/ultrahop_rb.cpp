@@ -13,9 +13,11 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "Side-scrolling platformer: 4 worlds and 13 levels.", "",
-    "Left/Right: move. Select: jump (hold for higher). Sel+Down: run.", "",
+    "Left/Right: move. "
+    AB_HELP("Select: jump (hold for higher). Sel+Down: run.",
+            "B: jump (hold for higher). A: run."), "",
     "Up: pause. Progress is saved.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

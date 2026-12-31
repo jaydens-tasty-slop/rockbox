@@ -47,8 +47,15 @@ extern "C" int pk_main(void);
 #define BTN_B     5
 #define BTN_C     6
 #define NUM_BTN   7
+
+/* the room for the screen; a wider one is cropped or scaled down */
+#ifdef HAVE_ONSCREEN_PAD    /* above it a MODE15 screen fits whole */
+#define PK_LCD_W LCD_WIDTH
+#define PK_LCD_H ONSCREEN_PAD_CANVAS_H
+#else
 #define PK_LCD_W 128
 #define PK_LCD_H 160
+#endif
 
 #define WOFF    0
 #define WSQUARE 1

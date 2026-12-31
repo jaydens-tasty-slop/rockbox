@@ -6,9 +6,11 @@ int32_t furious_birds_app(void *p);
 static const char *const help[] = {
     "Aim the bird at the pigs and catch them all in three attempts.",
     "",
-    "UP and DOWN change the angle, SELECT fires. After game over, SELECT",
-    "starts again; hold SELECT to go back to the title menu.",
-    "Hold SELECT+UP for half a second to open this menu.",
+    FLIPPER_HELP("UP and DOWN change the angle, SELECT fires. After game over, SELECT",
+                 "UP and DOWN change the angle, A fires. After game over, A") FLIPPER_WRAP
+    FLIPPER_HELP("starts again; hold SELECT to go back to the title menu.",
+                 "starts again; press B to go back to the title menu."),
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open this menu.", ""),
     NULL,
 };
 
@@ -16,7 +18,7 @@ static const char *const credits[] = {
     "Furious Birds",
     "Copyright (c) 2023 Alexander Taran (bmstr-ru).",
     "github.com/bmstr-ru/furious-birds",
-    "License: MIT. Full text: rocks/games/furiousbirds/LICENSE.txt on the card.",
+    "License: MIT.",
     NULL,
 };
 

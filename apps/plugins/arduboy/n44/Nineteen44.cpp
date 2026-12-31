@@ -955,7 +955,7 @@ void checkCanEnemyShoot() {
         enemyBullets[enemyBulletIdx].setEnemyType(enemies[i].getEnemyType());
 
         ++enemyBulletIdx;
-        if (enemyBulletIdx == enemyBulletsMax[level]) enemyBulletIdx = 0;
+        if (enemyBulletIdx >= enemyBulletsMax[level]) enemyBulletIdx = 0;
 
         if (!sound.playing()) sound.tones(machine_gun_enemy);
 

@@ -1,53 +1,96 @@
 /* plugins common to all models */
-#if !defined(SIMULATOR) && (CONFIG_BATTERY_MEASURE != 0)
+/* these two stay resident: where codecs load into the plugins' memory, no
+ * song would play beside them */
+#if !defined(SIMULATOR) && (CONFIG_BATTERY_MEASURE != 0) && \
+    !defined(HAVE_SHARED_CODEC_PLUGIN_BUFFER)
 battery_bench.c
 #endif
 #ifdef HAVE_TAGCACHE
 db_folder_select.c
+#ifndef HAVE_MODERN_PLUGINS /* the same as db_commit.rock */
 tagcache/tagcache.c
 #endif
+#endif
+#if defined(SIMULATOR) && defined(HAVE_MODERN_PLUGINS)
+ui_gallery.c
+#endif
+/* the new Clock (clockapp, CONFIG_RTC) replaces these where it is built */
+#if !defined(HAVE_MODERN_PLUGINS) || !CONFIG_RTC
 chessclock.c
 countdown_timer.c
+#endif
 credits.c
 cube.c
 cue_playlist.c
+#ifndef HAVE_MODERN_PLUGINS /* tabletop/ */
 dart_scorer.c
+#endif
 dict.c
 file_picker.c
 jackpot.c
+#ifndef HAVE_MODERN_PLUGINS /* keybox/ replaces it */
 keybox.c
+#endif
 keyremap.c
 lastfm_scrobbler.c
 lastfm_scrobbler_viewer.c
 logo.c
+#ifndef HAVE_MODERN_PLUGINS /* lyrics replaces it */
 lrcplayer.c
+#endif
 mosaique.c
 main_menu_config.c
+/* filetools/ replaces these */
+#if !defined(HAVE_MODERN_PLUGINS) || defined(HAVE_SPOKEN_PROPERTIES)
 playing_time.c
 properties.c
+#endif
 random_folder_advance_config.c
+#ifndef HAVE_MODERN_PLUGINS /* playerinfo replaces these */
+disktidy.c
 rb_info.c
-rockblox.c
-search.c
-settings_dumper.c
-snow.c
-sort.c
 stats.c
+#endif
+rockblox.c
+#ifndef HAVE_MODERN_PLUGINS /* filetools/ */
+search.c
+#endif
+settings_dumper.c
+#ifndef HAVE_MODERN_PLUGINS /* ambient replaces it */
+snow.c
+#endif
+sort.c
 view_text.c
-#ifdef HAVE_TOUCHSCREEN
+#if defined(HAVE_MODERN_PLUGINS) && CONFIG_RTC
+/* in the new Clock */
+#elif defined(HAVE_TOUCHSCREEN)
 stopwatch.lua
 #else
 stopwatch.c
 #endif
 theme_remove.c
+#ifndef HAVE_PLUGIN_REPAIRS
+/* TODO: back with create_xing_header() repaired. The length it writes is too
+ * short by the tag, and Rockbox may not play the song any more. */
 vbrfix.c
+#endif
+/* in filetools/'s Properties */
+#if !defined(HAVE_MODERN_PLUGINS) || defined(HAVE_SPOKEN_PROPERTIES)
 md5sum.c
+#endif
+#ifndef HAVE_MODERN_PLUGINS /* tabletop/ */
 dice.c
-disktidy.c
+#endif
 flipit.c
+#ifndef HAVE_MODERN_PLUGINS /* notes/ */
 shopper.c
+#endif
+#ifndef HAVE_MODERN_PLUGINS /* calc has it */
 resistor.c
+#endif
+#ifndef HAVE_AUTHENTICATOR
 otp.c
+#endif
 windows_lnk.c
 
 #ifdef USB_ENABLE_HID
@@ -55,21 +98,27 @@ remote_control.c
 #endif
 
 #ifdef HAVE_BACKLIGHT
+#ifndef HAVE_MODERN_PLUGINS /* ambient replaces it */
 lamp.c
+#endif
 #endif /* HAVE_BACKLIGHT */
 
 #if defined(HAVE_RECORDING) && (defined(HAVE_LINE_IN) || defined(HAVE_MIC_IN))
+#ifndef HAVE_MODERN_PLUGINS /* tuner */
 pitch_detector.c
 #endif
+#endif
 
-#ifdef HAVE_PITCHCONTROL
+#if defined(HAVE_PITCHCONTROL) && !defined(HAVE_MODERN_PLUGINS) /* pitch/ */
 pitch_screen.c
 #endif
 
 mp3_encoder.c
+#if !defined(HAVE_PLUGIN_REPAIRS) || MEMORYSIZE >= 8 /* it wants 2 MB free */
 wav2wv.c
+#endif
 
-#if CONFIG_RTC
+#if CONFIG_RTC && !defined(HAVE_MODERN_PLUGINS)
 alarmclock.c
 #endif /* CONFIG_RTC */
 
@@ -95,7 +144,7 @@ crypt_firmware.c
 /* loaders for engines that do not fit the YP3's 128 KB arena, nor build for
  * the Lark players (SUBDIRS leaves out sdl: a loader without its .ovl only
  * errors) */
-#if !defined(YP3_SL6801) && !(CONFIG_CPU == LARK)
+#if !defined(SL6801_FAMILY) && !(CONFIG_CPU == LARK)
 duke3d.c
 quake.c
 wolf3d.c
@@ -105,7 +154,7 @@ wolf3d.c
 
 #if PLUGIN_BUFFER_SIZE <= 0x20000
 
-#ifndef YP3_SL6801 /* emulators (not wanted) with fixed-address overlays */
+#ifndef SL6801_FAMILY /* emulators (not wanted) with fixed-address overlays */
 #if CONFIG_KEYPAD != SANSA_M200_PAD \
     && CONFIG_KEYPAD != HM60X_PAD
 /* not enough buttons for rockboy */
@@ -114,17 +163,20 @@ rockboy.c
 
 zxbox.c
 #endif
-#ifndef YP3_SL6801 /* yp3 builds chessbox.rock itself (chessbox.make) */
+#if !defined(SL6801_FAMILY) && !defined(HAVE_MODERN_PLUGINS) /* yp3 builds
+                    chessbox.rock itself (chessbox.make); bluetooth/chess */
 chessbox.c
 #endif
-#ifndef YP3_SL6801 /* overlays: see above */
+#ifndef SL6801_FAMILY /* overlays: see above */
 goban.c
 pictureflow.c
 #endif
 
 #endif /* PLUGIN_BUFFER_SIZE <= 0x20000 */
 
+#ifndef HAVE_MODERN_PLUGINS /* beat replaces it */
 metronome.c
+#endif
 
 2048.c
 
@@ -143,40 +195,57 @@ amaze.c
 
 rockblox1d.c
 brickmania.c
+#ifndef HAVE_MODERN_PLUGINS /* calendarapp */
 calendar.c
+#endif
 maze.c
 mazezam.c
 text_editor.c
+#ifndef HAVE_MODERN_PLUGINS /* waveview/ */
 wavview.c
+#endif
 robotfindskitten.c
 xobox.c
 spacerocks.c
 
+#ifndef HAVE_MODERN_PLUGINS /* cards/ */
 blackjack.c
+#endif
 bounce.c
 bubbles.c
+#ifndef HAVE_MODERN_PLUGINS /* calc */
 calculator.c
+#endif
 chip8.c
 chopper.c
 demystify.c
 jewels.c
 minesweeper.c
 open_plugins.c
-oscilloscope.c
+#if !defined(HAVE_MODERN_PLUGINS) || \
+    (defined(HAVE_SHARED_CODEC_PLUGIN_BUFFER) && !defined(SIMULATOR))
+oscilloscope.c /* visualizer, where music plays beside a plugin */
+vu_meter.c
+#endif
 pegbox.c
+#ifndef HAVE_MODERN_PLUGINS /* periodic_table/ */
 periodic_table.c
+#endif
 pong.c
 sliding_puzzle.c
 snake.c
 snake2.c
+#ifndef HAVE_MODERN_PLUGINS /* cards/ */
 solitaire.c
+#endif
 sokoban.c
 star.c
+#ifndef HAVE_MODERN_PLUGINS /* ambient replaces it */
 starfield.c
-vu_meter.c
+#endif
 wormlet.c
 
-#ifdef HAVE_HOTKEY
+#if defined(HAVE_HOTKEY) && !defined(HAVE_SHARED_CODEC_PLUGIN_BUFFER)
 announce_status.c
 #endif
 
@@ -187,7 +256,9 @@ multiboot_select.c
 
 
 /* Plugins needing the grayscale lib on low-depth LCDs */
+#ifndef HAVE_MODERN_PLUGINS /* ambient replaces it */
 fire.c
+#endif
 plasma.c
 
 #ifdef HAVE_LCD_COLOR
@@ -196,12 +267,17 @@ codebuster.c
 #endif
 
 #if (LCD_WIDTH > 112) && (LCD_HEIGHT > 64)
+#ifndef HAVE_MODERN_PLUGINS /* ambient replaces it */
 fireworks.c
+#endif
 #endif
 
 #if LCD_DEPTH == 16
 /* FIXME: make it work with 24bit (needs lot of memory) */
+/* its 139 KB screen copy + 278 KB work buffer: > arena and heap */
+#if !defined(YP4_SL6806) && !defined(D30_SL6806) && !defined(HAVE_LCD_PALETTE)
 rockpaint.c
+#endif
 #endif
 
 rocklife.c
@@ -209,10 +285,14 @@ rocklife.c
 #if LCD_DEPTH > 1                  /* non-mono bitmap targets */
 
 matrix.c
+#ifndef HAVE_READER /* it has this */
 speedread.c
+#endif
 
 #if (LCD_WIDTH > 138)
+#if !defined(YP4_SL6806) && !defined(D30_SL6806) /* its 113+ KB backgrounds and the game overflow the 128 KB arena */
 invadrox.c
+#endif
 superdom.c
 #endif
 
@@ -225,7 +305,7 @@ superdom.c
 rock88.c
 jetisland.c
 #endif
-#ifdef HAVE_KEY_TEXT
+#ifdef HAVE_WELCOME
 /* first-boot welcome, run by the target's boot hook (AUTOROCK); in the
  * keymap's words (key_text()) */
 welcome.c
@@ -233,6 +313,11 @@ welcome.c
 #if defined(HAVE_LCD_COLOR)
 microcity.c
 rockcraft.c
+#endif
+/* turns and thrusts at once: keys that can be held together, or the pad */
+#if defined(HAVE_LCD_COLOR) && \
+    (CONFIG_KEYPAD == YP3_PAD || defined(HAVE_ONSCREEN_PAD))
+spout.c
 #endif
 
 #ifdef HAVE_TEST_PLUGINS /* enable in advanced build options */

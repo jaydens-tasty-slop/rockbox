@@ -20,7 +20,7 @@ GameOver::GameOver(){
 
 //Destructor
 GameOver::~GameOver(){
-  delete this;
+  // Rockbox: not deleted here: it is a global, destroyed when the game ends
 }
 
 //~Draws~

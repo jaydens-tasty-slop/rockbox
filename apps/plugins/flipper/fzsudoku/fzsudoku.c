@@ -484,36 +484,35 @@ static bool board_cell_is_valid(SudokuState* state, int32_t x, int32_t y) {
     return true;
 }
 
-static bool solve_board(SudokuState* state, int32_t x, int32_t y) {
-    if(x == BOARD_SIZE) {
-        x = 0;
-        if(++y == BOARD_SIZE) {
-            return true;
-        }
-    }
-    while(state->board[x][y] != 0) {
-        ++x;
-        if(x == BOARD_SIZE) {
-            x = 0;
-            if(++y == BOARD_SIZE) {
-                return true;
-            }
-        }
-    }
-    int32_t offset = furi_hal_random_get() % BOARD_SIZE;
-    for(int32_t val = 1; val <= BOARD_SIZE; ++val) {
-        state->board[x][y] = (val + offset) % BOARD_SIZE + 1;
-        if(board_cell_is_valid(state, x, y) && solve_board(state, x + 1, y)) {
-            return true;
-        }
-    }
-    state->board[x][y] = 0;
-    return false;
-}
-
+/* Fills an empty board, cell by cell, each with the first number that fits
+ * from a random one on, and back to the cell before when none does. Rockbox:
+ * a loop, as 81 calls deep does not fit a small player's stack. */
 static bool generate_board(SudokuState* state) {
+    uint8_t offset[BOARD_SIZE * BOARD_SIZE], tried[BOARD_SIZE * BOARD_SIZE];
+    int32_t cell = 0;
+    bool forward = true;
+
     memset(state->board, 0, sizeof(state->board));
-    return solve_board(state, 0, 0);
+    while(cell >= 0 && cell < BOARD_SIZE * BOARD_SIZE) {
+        int32_t x = cell % BOARD_SIZE, y = cell / BOARD_SIZE;
+        if(forward) {
+            offset[cell] = furi_hal_random_get() % BOARD_SIZE;
+            tried[cell] = 0;
+        }
+        forward = false;
+        while(!forward && tried[cell] < BOARD_SIZE) {
+            ++tried[cell];
+            state->board[x][y] = (tried[cell] + offset[cell]) % BOARD_SIZE + 1;
+            forward = board_cell_is_valid(state, x, y);
+        }
+        if(forward) {
+            ++cell;
+        } else {
+            state->board[x][y] = 0;
+            --cell;
+        }
+    }
+    return cell > 0;
 }
 
 static bool start_game(SudokuState* state) {

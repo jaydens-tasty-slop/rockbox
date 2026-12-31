@@ -7,6 +7,7 @@
  * The TS17 and the YP3-V use it too: their volume keys (BUTTON_VOL_UP/DOWN)
  * change the volume in lists, Now Playing and FM radio, and a tap of their
  * on/off key (BUTTON_POWER) is Home as well.
+ * The YP4 and M7 have a Menu key (its tap is Home) and a Back key.
  * The YP3-C has no Up and Down: its own short tables come first (below). */
 #include "config.h"
 #include "action.h"
@@ -22,8 +23,17 @@
  * press Up+Left at all: its ring and centre share one ladder, which reads
  * one key at a time. */
 #define ON_OFF_TAP(action) { action, BUTTON_POWER|BUTTON_REL, BUTTON_POWER },
+#elif defined(BUTTON_MENU)
+/* The YP4's and M7's Menu key does it: the M7's touch keys report one key
+ * at a time, so no Up+Left */
+#define ON_OFF_TAP(action) { action, BUTTON_MENU|BUTTON_REL, BUTTON_MENU },
 #else
 #define ON_OFF_TAP(action)
+#endif
+#ifdef BUTTON_BACK
+#define BACK_TAP(action) { action, BUTTON_BACK|BUTTON_REL, BUTTON_BACK },
+#else
+#define BACK_TAP(action)
 #endif
 
 static const struct button_mapping standard[] = {
@@ -35,6 +45,7 @@ static const struct button_mapping standard[] = {
     { ACTION_STD_OK, BUTTON_RIGHT, BUTTON_NONE },
     { ACTION_STD_CANCEL, BUTTON_LEFT|BUTTON_REL, BUTTON_LEFT },
     { ACTION_STD_CONTEXT, BUTTON_SELECT|BUTTON_REPEAT, BUTTON_SELECT },
+    BACK_TAP(ACTION_STD_CANCEL)
     LAST_ITEM_IN_LIST
 };
 /* Browser, lists and menus: Up+Left goes home (main menu). */
@@ -79,6 +90,10 @@ static const struct button_mapping wps[] = {
     { ACTION_WPS_VOLDOWN, BUTTON_DOWN|BUTTON_REPEAT, BUTTON_NONE },
     { ACTION_WPS_MENU, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
     ON_OFF_TAP(ACTION_WPS_MENU)
+    BACK_TAP(ACTION_WPS_BROWSE)
+#ifdef BUTTON_BACK
+    { ACTION_WPS_STOP, BUTTON_BACK|BUTTON_REPEAT, BUTTON_BACK },
+#endif
 #ifdef BUTTON_VOL_UP
     { ACTION_WPS_VOLUP, BUTTON_VOL_UP, BUTTON_NONE },
     { ACTION_WPS_VOLUP, BUTTON_VOL_UP|BUTTON_REPEAT, BUTTON_NONE },
@@ -158,6 +173,7 @@ static const struct button_mapping fm[] = {
     { ACTION_SETTINGS_DECREPEAT, BUTTON_DOWN|BUTTON_REPEAT, BUTTON_NONE },
     { ACTION_FM_EXIT, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
     ON_OFF_TAP(ACTION_FM_EXIT)
+    BACK_TAP(ACTION_FM_EXIT)
 #ifdef BUTTON_VOL_UP
     { ACTION_SETTINGS_INC, BUTTON_VOL_UP, BUTTON_NONE },
     { ACTION_SETTINGS_INCREPEAT, BUTTON_VOL_UP|BUTTON_REPEAT, BUTTON_NONE },
@@ -182,11 +198,17 @@ static const struct button_mapping keyboard[] = {
     { ACTION_KBD_DONE, BUTTON_SELECT|BUTTON_REPEAT, BUTTON_SELECT },
     { ACTION_KBD_ABORT, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
     ON_OFF_TAP(ACTION_KBD_ABORT)
+    BACK_TAP(ACTION_KBD_ABORT)
+#ifdef BUTTON_BACK
+    { ACTION_KBD_ABORT, BUTTON_BACK|BUTTON_REPEAT, BUTTON_BACK },
+#endif
     LAST_ITEM_IN_LIST
 };
 /* Yes/no: Select is yes; any other key (Up+Left too) is no. */
 static const struct button_mapping yesno[] = {
     { ACTION_YESNO_ACCEPT, BUTTON_SELECT, BUTTON_NONE },
+    { ACTION_STD_CANCEL, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
+    ON_OFF_TAP(ACTION_STD_CANCEL)
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 };
 #ifdef HAVE_PITCHCONTROL
@@ -206,6 +228,7 @@ static const struct button_mapping pitchscreen[] = {
     { ACTION_PS_RESET, BUTTON_SELECT|BUTTON_REPEAT, BUTTON_SELECT },
     { ACTION_PS_EXIT, BUTTON_UP|BUTTON_LEFT, BUTTON_NONE },
     ON_OFF_TAP(ACTION_PS_EXIT)
+    BACK_TAP(ACTION_PS_EXIT)
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 };
 #endif
@@ -366,8 +389,12 @@ const char *key_text(enum key_text what)
     switch (what) {
     case KEY_TEXT_HOME:
         return "on/off (a short tap)";
+#ifdef HAVE_WELCOME
     case KEY_TEXT_WELCOME:
         return "Home is a tap of the on/off button (held, it powers off).";
+    case KEY_TEXT_HOME_NAMED:
+        return "tap on/off";
+#endif
     case KEY_TEXT_MENU:     /* its plugins have their own chords */
         break;
     }
@@ -385,8 +412,10 @@ const char *key_text(enum key_text what)
         case KEY_TEXT_HOME:
             return "Power (a short tap)";
         case KEY_TEXT_WELCOME:
-            return "Home is a tap of the Power key (held, it powers off).\n"
+            return "Home is a tap of Power (held, it powers off).\n"
                    FILES_CHORD_TEXT("Power");
+        case KEY_TEXT_HOME_NAMED:
+            return "tap Power";
         case KEY_TEXT_MENU:     /* button-yp3.c, while a plugin runs */
             return "Vol+";
         }
@@ -399,6 +428,8 @@ const char *key_text(enum key_text what)
         case KEY_TEXT_WELCOME:
             return "Home is M, held. A tap goes back.\n"
                    "In apps and games, Vol+ and Vol- are up and down.";
+        case KEY_TEXT_HOME_NAMED:
+            return "hold M";
         case KEY_TEXT_MENU:     /* button-yp3.c, while a plugin runs */
             return "M";
         }
@@ -406,6 +437,7 @@ const char *key_text(enum key_text what)
     }
     switch (what) {
     case KEY_TEXT_HOME:
+    case KEY_TEXT_HOME_NAMED:
         return yp3s ? "Up + Right" : "Up + Left";
     case KEY_TEXT_WELCOME:
         return yp3s ? "Home is Up + Right.\n" FILES_CHORD_TEXT("Select")

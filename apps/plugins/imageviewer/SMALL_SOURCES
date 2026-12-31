@@ -1,0 +1,3 @@
+#ifdef HAVE_SMALL_PICTURES
+small_pictures.c
+#endif

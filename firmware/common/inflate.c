@@ -47,6 +47,29 @@
 #include "crc32.h"
 #include "system.h"
 
+/* Read at a time. A plugin that includes this file can ask for less. */
+#ifndef INFLATE_INPUT_SIZE
+#define INFLATE_INPUT_SIZE 32768
+#endif
+
+/* An entry of the tables: a symbol, below 288, and a number of bits. A plugin
+ * that includes this file can define INFLATE_SMALL_TABLES. */
+#ifdef INFLATE_SMALL_TABLES
+typedef uint16_t inflate_entry;
+typedef uint8_t inflate_small;          /* constants up to 255 */
+typedef uint16_t inflate_short;
+#define INFLATE_ENTRY_SHIFT 5
+#define INFLATE_ENTRY_LONG  0x1f
+#define INFLATE_HAS_GZIP    false
+#else
+typedef uint32_t inflate_entry;
+typedef uint32_t inflate_small;
+typedef uint32_t inflate_short;
+#define INFLATE_ENTRY_SHIFT 8
+#define INFLATE_ENTRY_LONG  0xff
+#define INFLATE_HAS_GZIP    true
+#endif
+
 enum {
     INFLATE_BUFFER_SIZE = 32768,
     INFLATE_SYMBOL_MAX = 288,
@@ -63,14 +86,14 @@ struct inflate_huff {
     uint32_t max_bits;
     uint32_t min_bits;
     uint32_t flat_mask;
-    uint32_t flat[1 << INFLATE_FLAT_BITS];
+    inflate_entry flat[1 << INFLATE_FLAT_BITS];
     uint32_t max_code[INFLATE_HUFF_BITS];
     uint32_t last[INFLATE_HUFF_BITS];
-    uint32_t decode[INFLATE_SYMBOL_MAX];
+    inflate_entry decode[INFLATE_SYMBOL_MAX];
 };
 
 struct inflate {
-    uint8_t in[INFLATE_BUFFER_SIZE];
+    uint8_t in[INFLATE_INPUT_SIZE];
     uint8_t out[INFLATE_BUFFER_SIZE];
     union {
         struct {
@@ -80,12 +103,27 @@ struct inflate {
         uint8_t combo[INFLATE_SYMBOL_MAX + INFLATE_OFFSET_MAX];
     };
     uint8_t clen[INFLATE_CODELEN_MAX];
+#ifdef INFLATE_SMALL_TABLES
+    union {                             /* clentab is done with before lentab is built */
+        struct inflate_huff lentab;
+        struct inflate_huff clentab;
+    };
+    uint32_t bits[INFLATE_HUFF_BITS];
+    uint32_t codes[INFLATE_HUFF_BITS];
+    struct inflate_huff offtab;
+#else
     struct inflate_huff lentab;
     struct inflate_huff offtab;
     struct inflate_huff clentab;
     uint32_t bits[INFLATE_HUFF_BITS];
     uint32_t codes[INFLATE_HUFF_BITS];
+#endif
 };
+
+#ifdef INFLATE_SMALL_TABLES
+/* The offsets' table is last, and only the first of its symbols are used. */
+#define INFLATE_SMALL_SIZE offsetof(struct inflate, offtab.decode[INFLATE_OFFSET_MAX])
+#endif
 
 #define INFLATE_FILL(E) do {                               \
     const uint32_t _size = read(is, sizeof(it->in), rctx); \
@@ -106,7 +144,7 @@ struct inflate {
     flushed = true;                           \
     if (st == INFLATE_ZLIB)                   \
         chksum = adler_32(os, _size, chksum); \
-    else if (st == INFLATE_GZIP)              \
+    else if (INFLATE_HAS_GZIP && st == INFLATE_GZIP) \
         chksum = crc_32r(os, _size, chksum);  \
     op = os;                                  \
 } while (0)
@@ -151,21 +189,32 @@ struct inflate {
     }                                  \
 } while (0)
 
+#if defined(INFLATE_SMALL_TABLES) && defined(__thumb2__)
+#define INFLATE_HAS_RBIT                /* and needs no table for it */
+#define INFLATE_REVERSE_16(V) ({                    \
+    uint32_t _r;                                    \
+    __asm__ ("rbit %0, %1" : "=r"(_r) : "r"(V));    \
+    _r >> 16;                                       \
+})
+#define INFLATE_REVERSE(C,B) INFLATE_REVERSE_16((C) << (16 - (B)))
+#else
+#define INFLATE_REVERSE_16(V) \
+    ((revtab[(V) & 0xff] << 8) | (revtab[((V) >> 8) & 0xff]))
 #define INFLATE_REVERSE(C,B) ({                     \
     uint32_t _c = (C);                              \
     _c <<= (16 - (B));                              \
     ((revtab[_c >> 8]) | (revtab[_c & 0xff] << 8)); \
 })
+#endif
 
 #define INFLATE_DECODE(E,H) ({                            \
     __label__ _found;                                     \
     uint32_t _c = (H)->flat[sreg & (H)->flat_mask];       \
-    uint32_t _b = (_c & 0xff);                            \
+    uint32_t _b = (_c & INFLATE_ENTRY_LONG);              \
     uint32_t _code;                                       \
-    if (_b == 0xff) {                                     \
-        for (_b = (_c >> 8); _b <= (H)->max_bits; _b++) { \
-            _c = (revtab[sreg & 0xff] << 8);              \
-            _c |= (revtab[(sreg >> 8) & 0xff]);           \
+    if (_b == INFLATE_ENTRY_LONG) {                       \
+        for (_b = (_c >> INFLATE_ENTRY_SHIFT); _b <= (H)->max_bits; _b++) { \
+            _c = INFLATE_REVERSE_16(sreg);                \
             _c >>= (16 - _b);                             \
             if (_c <= (H)->max_code[_b]) {                \
                 _code = (H)->decode[(H)->last[_b] - _c];  \
@@ -175,7 +224,7 @@ struct inflate {
         rv = (E);                                         \
         goto bail;                                        \
     }                                                     \
-    _code = (_c >> 8);                                    \
+    _code = (_c >> INFLATE_ENTRY_SHIFT);                  \
 _found:                                                   \
     INFLATE_CONSUME_BITS(_b);                             \
     _code;                                                \
@@ -229,7 +278,7 @@ static int inflate_blocks(struct inflate* it, int st, inflate_reader read, void*
         }
 
         chksum = 1;
-    } else if (st == INFLATE_GZIP) {
+    } else if (INFLATE_HAS_GZIP && st == INFLATE_GZIP) {
         uint8_t flg;
 
         INFLATE_CHECK_LENGTH(-7, 10);
@@ -366,6 +415,7 @@ static int inflate_blocks(struct inflate* it, int st, inflate_reader read, void*
             rv = -22;
             goto bail;
         } else {
+#ifndef INFLATE_HAS_RBIT
             static const uint8_t revtab[256] =
             {
                 0x00, 0x80, 0x40, 0xc0, 0x20, 0xa0, 0x60, 0xe0,
@@ -401,6 +451,7 @@ static int inflate_blocks(struct inflate* it, int st, inflate_reader read, void*
                 0x0f, 0x8f, 0x4f, 0xcf, 0x2f, 0xaf, 0x6f, 0xef,
                 0x1f, 0x9f, 0x5f, 0xdf, 0x3f, 0xbf, 0x7f, 0xff,
             };
+#endif
             uint8_t* tab[3];
             uint32_t tab_lens[3];
             uint32_t tab_bits[3];
@@ -411,7 +462,7 @@ static int inflate_blocks(struct inflate* it, int st, inflate_reader read, void*
             if (type == 2) {
                 static const uint32_t min_tab_sizes[3] = { 257, 1, 4, };
                 static const uint32_t min_tab_bits[3] = { 5, 5, 4, };
-                static const uint32_t clen_order[INFLATE_CODELEN_MAX] = {
+                static const inflate_small clen_order[INFLATE_CODELEN_MAX] = {
                     16, 17, 18,  0,  8,
                      7,  9,  6, 10,  5,
                     11,  4, 12,  3, 13,
@@ -494,6 +545,7 @@ static int inflate_blocks(struct inflate* it, int st, inflate_reader read, void*
 
                 if (max_bits == 0) {
                     h->flat_mask = h->min_bits = h->max_bits = 0;
+                    h->flat[0] = (inflate_entry)0xffffffff;    /* no code is valid */
                     goto table_done;
                 }
 
@@ -527,7 +579,7 @@ static int inflate_blocks(struct inflate* it, int st, inflate_reader read, void*
                 h->min_bits = min_bits;
 
                 for (i = 0, b = (1 << flat_bits); i < b; i++)
-                    h->flat[i] = 0xffffffff;
+                    h->flat[i] = (inflate_entry)0xffffffff;
 
                 for (b = max_bits; b > flat_bits; b--) {
                     code = h->max_code[b];
@@ -540,7 +592,7 @@ static int inflate_blocks(struct inflate* it, int st, inflate_reader read, void*
                     code >>= (b - flat_bits);
 
                     for (; min_code <= code; min_code++)
-                        h->flat[INFLATE_REVERSE(min_code, flat_bits)] = ((b << 8) | 0xff);
+                        h->flat[INFLATE_REVERSE(min_code, flat_bits)] = ((b << INFLATE_ENTRY_SHIFT) | INFLATE_ENTRY_LONG);
                 }
 
                 for (i = 0; i < hb_len; i++) {
@@ -552,7 +604,7 @@ static int inflate_blocks(struct inflate* it, int st, inflate_reader read, void*
                     c = codes[b]++;
 
                     if (b <= flat_bits) {
-                        code = ((i << 8) | b);
+                        code = ((i << INFLATE_ENTRY_SHIFT) | b);
                         ec = ((c + 1) << (flat_bits - b));
 
                         if (ec > (1U << flat_bits)) {
@@ -621,25 +673,25 @@ static int inflate_blocks(struct inflate* it, int st, inflate_reader read, void*
             }
 
             while (1) {
-                static const uint32_t lenbase[INFLATE_SYMBOL_MAX - 257] = {
+                static const inflate_short lenbase[INFLATE_SYMBOL_MAX - 257] = {
                       3,   4,   5,   6,   7,  8,  9,  10,
                      11,  13,  15,  17,  19, 23, 27,  31,
                      35,  43,  51,  59,  67, 83, 99, 115,
                     131, 163, 195, 227, 258,  0,  0,
                 };
-                static const uint32_t lenextra[INFLATE_SYMBOL_MAX - 257] = {
+                static const inflate_small lenextra[INFLATE_SYMBOL_MAX - 257] = {
                     0, 0, 0, 0, 0, 0, 0, 0,
                     1, 1, 1, 1, 2, 2, 2, 2,
                     3, 3, 3, 3, 4, 4, 4, 4,
                     5, 5, 5, 5, 0, 0, 0,
                 };
-                static const uint32_t offbase[INFLATE_OFFSET_MAX] = {
+                static const inflate_short offbase[INFLATE_OFFSET_MAX] = {
                        1,    2,    3,     4,     5,     7,    9,   13,
                       17,   25,   33,    49,    65,    97,  129,  193,
                      257,  385,  513,   769,  1025,  1537, 2049, 3073,
                     4097, 6145, 8193, 12289, 16385, 24577,    0,    0,
                 };
-                static const uint32_t offextra[INFLATE_OFFSET_MAX] = {
+                static const inflate_small offextra[INFLATE_OFFSET_MAX] = {
                      0,  0,  0,  0,  1,  1,  2,  2,
                      3,  3,  4,  4,  5,  5,  6,  6,
                      7,  7,  8,  8,  9,  9, 10, 10,
@@ -734,7 +786,7 @@ static int inflate_blocks(struct inflate* it, int st, inflate_reader read, void*
                 rv = -46;
                 goto bail;
             }
-        } else if (st == INFLATE_GZIP) {
+        } else if (INFLATE_HAS_GZIP && st == INFLATE_GZIP) {
             chksum2 = ((header[3] << 24) | (header[2] << 16) | (header[1] << 8) | (header[0] << 0));
 
             if (~chksum != chksum2) {
@@ -753,6 +805,9 @@ const uint32_t inflate_align = _Alignof(struct inflate);
 
 int inflate(struct inflate* it, int st, inflate_reader read, void* rctx, inflate_writer write, void* wctx) {
     if (it == NULL || read == NULL || write == NULL || st < 0 || st > 2 || (((uintptr_t) it) & (_Alignof(struct inflate) - 1)) != 0)
+        return -48;
+
+    if (!INFLATE_HAS_GZIP && st == INFLATE_GZIP)
         return -48;
 
     return inflate_blocks(it, st, read, rctx, write, wctx);

@@ -5,14 +5,18 @@
 int32_t nw_crawl_app(void *p);
 
 static const char *const help[] = {
-    "A tiny roguelike on the alphabet streets of NW Portland. Walk north,",
+    "A tiny roguelike on the alphabet streets of NW Portland. Walk north," FLIPPER_WRAP
     "one street per floor, to the Witch's Castle.",
     "",
-    "Direction keys move; walk into a local to attack it. Tap SELECT to",
-    "drink a coffee or wait a turn. Hold SELECT, then press a direction, to",
-    "swing the umbrella or fire the slingshot (hold SELECT again for the",
+    "Direction keys move; walk into a local to attack it. "
+    FLIPPER_HELP("Tap SELECT to", "Press A to") FLIPPER_WRAP
+    "drink a coffee or wait a turn. "
+    FLIPPER_HELP("Hold SELECT, then press a direction, to",
+                 "Press B, then press a direction, to") FLIPPER_WRAP
+    FLIPPER_HELP("swing the umbrella or fire the slingshot (hold SELECT again for the",
+                 "swing the umbrella or fire the slingshot (press B again for the") FLIPPER_WRAP
     "street map and character sheet; any key closes it).",
-    "Hold SELECT+UP for half a second to open this menu.",
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open this menu.", ""),
     NULL,
 };
 
@@ -20,7 +24,7 @@ static const char *const credits[] = {
     "NW Crawl",
     "Copyright (c) 2026 rseufert.",
     "github.com/rseufert/nw_crawl",
-    "License: MIT. Full text: rocks/games/nwcrawl/LICENSE.txt on the card.",
+    "License: MIT.",
     NULL,
 };
 

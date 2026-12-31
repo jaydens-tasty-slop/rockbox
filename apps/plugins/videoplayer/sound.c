@@ -99,27 +99,27 @@ static void get_more(const void **start, size_t *size)
         *size = sizeof(silence);
         return;
     }
-    uint32_t n = MIN(avail, ring_frames - rd_pos);
+    uint32_t frames = MIN(avail, ring_frames - rd_pos);
     /* At most one mixer frame, all of which the mixer has used when it
      * asks again: the writer then never overwrites what it still reads. */
-    n = MIN(n, MIX_FRAME_SAMPLES);
+    frames = MIN(frames, MIX_FRAME_SAMPLES);
     last_silent = false;
     *start = &ring[rd_pos * 2];
-    *size = n * 4;
-    rd_pos = rd_pos + n == ring_frames ? 0 : rd_pos + n;
-    ring_rd += n;
-    played += n;
+    *size = frames * 4;
+    rd_pos = rd_pos + frames == ring_frames ? 0 : rd_pos + frames;
+    ring_rd += frames;
+    played += frames;
     if (!eos)
-        stats_sound_left(avail - n);
+        stats_sound_left(avail - frames);
 }
 
 static const struct mixer_play_cbs mixer_cbs = {
     .get_more = get_more,
 };
 
-static uint32_t q_next(uint32_t q)
+static uint32_t q_next(uint32_t place)
 {
-    return q + 1 == 2 * nparts ? 0 : q + 1;
+    return place + 1 == 2 * nparts ? 0 : place + 1;
 }
 
 static uint32_t queued(void)
@@ -136,24 +136,26 @@ static uint32_t ring_free(void)
 /* Input: whole blocks, at least 2 KB of them when blocks are small; MPEG
  * frames: room for one and the next's header (a start is checked against
  * that) */
-static uint32_t input_size(const struct aformat *a)
+static uint32_t input_size(const struct aformat *format)
 {
-    if (a->codec == AC_MPA)
+    if (format->codec == AC_MPA)
         return MPA_MAX_FRAME + 4;
-    return MAX(a->block_align, 2048 / a->block_align * a->block_align);
+    return MAX(format->block_align,
+               2048 / format->block_align * format->block_align);
 }
 
-static uint32_t output_frames(const struct aformat *a)
+static uint32_t output_frames(const struct aformat *format)
 {
-    if (a->codec == AC_MPA)
+    if (format->codec == AC_MPA)
         return MPA_PART_SAMPLES;
-    return input_size(a) / a->block_align * a->samples_per_block;
+    return input_size(format) / format->block_align * format->samples_per_block;
 }
 
-size_t sound_work_size(const struct aformat *a)
+size_t sound_work_size(const struct aformat *format)
 {
-    size_t size = ALIGN_UP(input_size(a), 4) + output_frames(a) * 2 * 2;
-    if (a->codec == AC_MPA)
+    size_t size = ALIGN_UP(input_size(format), 4) +
+                  output_frames(format) * 2 * 2;
+    if (format->codec == AC_MPA)
         size += ALIGN_UP(mpa_state_size(), 4);
     return size;
 }
@@ -171,41 +173,50 @@ static void set_input(uint32_t rate, int channels)
                       channels == 2 ? STEREO_INTERLEAVED : STEREO_MONO);
 }
 
-bool sound_init(const struct aformat *a, void *ring_buf, size_t ring_size,
-                void *work, size_t work_size)
+/* The input, the first part and the decoder's state in the work memory; the
+ * queue's other parts and the ring in the ring's */
+static void divide_memory(const struct aformat *format, uint8_t *ring_buf,
+                          size_t ring_size, void *work)
 {
-    fmt = a;
-    if (ring_size / 4 < 4 * MIX_FRAME_SAMPLES || work_size < sound_work_size(a))
-        return false;
-
-    in_size = input_size(a);
-    pcm_frames = output_frames(a);
+    in_size = input_size(format);
+    pcm_frames = output_frames(format);
     in = work;
     parts[0].pcm = (int16_t *)ALIGN_UP((uintptr_t)in + in_size, 4);
     nparts = 1;
-    if (a->codec == AC_MPA)
+    if (format->codec == AC_MPA)
         mpa_init((uint8_t *)parts[0].pcm + pcm_frames * 4);
 
-    out_rate = rb->mixer_get_frequency();
-    size_t part = pcm_frames * 4;
-    size_t keep = RING_KEEP_MS * out_rate / 1000 * 4;
+    const size_t part = pcm_frames * 4;
+    const size_t keep = RING_KEEP_MS * out_rate / 1000 * 4;
     void *stack = NULL;
-    if (a->codec == AC_MPA &&
+    if (format->codec == AC_MPA &&
         ring_size >= keep + DECODER_STACK + (QUEUE_MIN - 1) * part)
         stack = ring_buf;
     if (worker_start(decode_run, stack, DECODER_STACK))
     {
-        ring_buf = (uint8_t *)ring_buf + DECODER_STACK;
+        ring_buf += DECODER_STACK;
         ring_size -= DECODER_STACK;
         while (nparts < QUEUE_PARTS && ring_size >= keep + part)
         {
-            parts[nparts++].pcm = ring_buf;
-            ring_buf = (uint8_t *)ring_buf + part;
+            parts[nparts++].pcm = (int16_t *)ring_buf;
+            ring_buf += part;
             ring_size -= part;
         }
     }
-    ring = ring_buf;
+    ring = (int16_t *)ring_buf;
     ring_frames = ring_size / 4;
+}
+
+bool sound_init(const struct aformat *format, void *ring_buf, size_t ring_size,
+                void *work, size_t work_size)
+{
+    fmt = format;
+    if (ring_size / 4 < 4 * MIX_FRAME_SAMPLES ||
+        work_size < sound_work_size(format))
+        return false;
+
+    out_rate = rb->mixer_get_frequency();
+    divide_memory(format, ring_buf, ring_size, work);
 
     dsp = rb->dsp_get_config(CODEC_IDX_AUDIO);
     rb->dsp_configure(dsp, DSP_SET_OUT_FREQUENCY, out_rate);
@@ -216,7 +227,7 @@ bool sound_init(const struct aformat *a, void *ring_buf, size_t ring_size,
     rb->dsp_configure(dsp, DSP_RESET, 0);
     rb->dsp_configure(dsp, DSP_SET_SAMPLE_DEPTH, 16);
     in_rate = 0;
-    set_input(a->rate ? a->rate : 44100, a->channels);
+    set_input(format->rate ? format->rate : 44100, format->channels);
 #if INPUT_SRC_CAPS != 0
     rb->audio_set_input_source(AUDIO_SRC_PLAYBACK, SRCF_PLAYBACK);
     rb->audio_set_output_source(AUDIO_SRC_PLAYBACK);
@@ -271,117 +282,129 @@ static const int8_t ima_index[16] = {
     -1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8
 };
 
-static inline int16_t ima_sample(int *pred, int *idx, unsigned nib)
+static inline int16_t ima_sample(int *predictor, int *index, unsigned nibble)
 {
-    int step = ima_steps[*idx];
+    int step = ima_steps[*index];
     int diff = step >> 3;
 
-    if (nib & 1)
+    if (nibble & 1)
         diff += step >> 2;
-    if (nib & 2)
+    if (nibble & 2)
         diff += step >> 1;
-    if (nib & 4)
+    if (nibble & 4)
         diff += step;
-    *pred = (nib & 8) ? MAX(*pred - diff, -32768) : MIN(*pred + diff, 32767);
-    *idx = MIN(MAX(*idx + ima_index[nib], 0), 88);
-    return *pred;
+    *predictor = (nibble & 8) ? MAX(*predictor - diff, -32768)
+                              : MIN(*predictor + diff, 32767);
+    *index = MIN(MAX(*index + ima_index[nibble], 0), 88);
+    return *predictor;
 }
 
-static void ima_wav_block(const uint8_t *p, int16_t *out)
+static void ima_wav_block(const uint8_t *data, int16_t *out)
 {
-    int ch = fmt->channels;
-    int pred[2], idx[2];
+    int channels = fmt->channels;
+    int predictor[2], index[2];
 
-    for (int c = 0; c < ch; c++, p += 4)
+    for (int channel = 0; channel < channels; channel++, data += 4)
     {
-        pred[c] = (int16_t)(p[0] | (p[1] << 8));
-        idx[c] = MIN(p[2], 88);
-        out[c] = pred[c];
+        predictor[channel] = (int16_t)(data[0] | (data[1] << 8));
+        index[channel] = MIN(data[2], 88);
+        out[channel] = predictor[channel];
     }
-    out += ch;
-    for (uint32_t s = 1; s < fmt->samples_per_block; s += 8, out += 8 * ch)
+    out += channels;
+    for (uint32_t sample = 1; sample < fmt->samples_per_block;
+         sample += 8, out += 8 * channels)
     {
-        for (int c = 0; c < ch; c++)
+        for (int channel = 0; channel < channels; channel++)
         {
-            int16_t *o = out + c;
-            for (int b = 0; b < 4; b++, p++, o += 2 * ch)
+            int16_t *to = out + channel;
+            for (int byte = 0; byte < 4; byte++, data++, to += 2 * channels)
             {
-                o[0] = ima_sample(&pred[c], &idx[c], *p & 15);
-                o[ch] = ima_sample(&pred[c], &idx[c], *p >> 4);
+                to[0] = ima_sample(&predictor[channel], &index[channel],
+                                   *data & 15);
+                to[channels] = ima_sample(&predictor[channel],
+                                          &index[channel], *data >> 4);
             }
         }
     }
 }
 
-static void ima_qt_block(const uint8_t *p, int16_t *out)
+static void ima_qt_block(const uint8_t *data, int16_t *out)
 {
-    int ch = fmt->channels;
+    int channels = fmt->channels;
 
-    for (int c = 0; c < ch; c++, p += 34)
+    for (int channel = 0; channel < channels; channel++, data += 34)
     {
-        int pred = (int16_t)((p[0] << 8) | (p[1] & 0x80));
-        int idx = MIN(p[1] & 0x7f, 88);
-        int16_t *o = out + c;
-        for (int b = 0; b < 32; b++, o += 2 * ch)
+        int predictor = (int16_t)((data[0] << 8) | (data[1] & 0x80));
+        int index = MIN(data[1] & 0x7f, 88);
+        int16_t *to = out + channel;
+        for (int byte = 0; byte < 32; byte++, to += 2 * channels)
         {
-            o[0] = ima_sample(&pred, &idx, p[2 + b] & 15);
-            o[ch] = ima_sample(&pred, &idx, p[2 + b] >> 4);
+            to[0] = ima_sample(&predictor, &index, data[2 + byte] & 15);
+            to[channels] = ima_sample(&predictor, &index, data[2 + byte] >> 4);
         }
     }
 }
 
-/* Decode the next part from the input into pt (frames 0: bytes were
- * skipped). Returns false if the input holds too little. */
-static bool decode_part(struct part *pt)
+static void decode_pcm(const uint8_t *data, uint32_t bytes, int16_t *pcm)
 {
-    const uint8_t *p = in + in_used;
-    uint32_t len = in_fill - in_used;
-    uint32_t bytes, frames;
+    const uint32_t samples = bytes / (fmt->bits / 8);
 
-    pt->rate = 0;
+    if (fmt->bits == 8)
+        for (uint32_t i = 0; i < samples; i++)
+            pcm[i] = (data[i] - 128) << 8;
+    else if (fmt->big_endian)
+        for (uint32_t i = 0; i < samples; i++)
+            pcm[i] = (data[2 * i] << 8) | data[2 * i + 1];
+    else
+        rb->memcpy(pcm, data, bytes);
+}
+
+static void decode_ima(const uint8_t *data, uint32_t blocks, int16_t *pcm)
+{
+    for (; blocks > 0; blocks--)
+    {
+        if (fmt->codec == AC_IMA_WAV)
+            ima_wav_block(data, pcm);
+        else
+            ima_qt_block(data, pcm);
+        data += fmt->block_align;
+        pcm += fmt->samples_per_block * fmt->channels;
+    }
+}
+
+/* Decode the next part from the input (frames 0: bytes were skipped).
+ * Returns false if the input holds too little. */
+static bool decode_part(struct part *part)
+{
+    const uint8_t *data = in + in_used;
+    const uint32_t len = in_fill - in_used;
+    uint32_t bytes;
+
+    part->rate = 0;
     if (fmt->codec == AC_MPA)
     {
-        struct mpa_frame f;
-        bytes = mpa_decode(p, len, pt->pcm, &f);
-        if (bytes == 0 && f.samples == 0)
+        struct mpa_frame frame;
+        bytes = mpa_decode(data, len, part->pcm, &frame);
+        if (bytes == 0 && frame.samples == 0)
             return false;
-        frames = f.samples;
-        pt->rate = f.rate;
-        pt->channels = f.channels;
+        part->frames = frame.samples;
+        part->rate = frame.rate;
+        part->channels = frame.channels;
     }
     else
     {
-        uint32_t align = fmt->block_align;
-        uint32_t blocks = MIN(len / align, pcm_frames / fmt->samples_per_block);
+        const uint32_t blocks = MIN(len / fmt->block_align,
+                                    pcm_frames / fmt->samples_per_block);
         if (blocks == 0)
             return false;
-        bytes = blocks * align;
-        frames = blocks * fmt->samples_per_block;
-        for (uint32_t b = 0; b < blocks; b++)
-        {
-            const uint8_t *bp = p + b * align;
-            int16_t *o = pt->pcm + b * fmt->samples_per_block * fmt->channels;
-            if (fmt->codec == AC_IMA_WAV)
-                ima_wav_block(bp, o);
-            else if (fmt->codec == AC_IMA_QT)
-                ima_qt_block(bp, o);
-        }
+        bytes = blocks * fmt->block_align;
+        part->frames = blocks * fmt->samples_per_block;
         if (fmt->codec == AC_PCM)
-        {
-            int16_t *pcm = pt->pcm;
-            uint32_t n = bytes / (fmt->bits / 8);
-            if (fmt->bits == 8)
-                for (uint32_t i = 0; i < n; i++)
-                    pcm[i] = (p[i] - 128) << 8;
-            else if (fmt->big_endian)
-                for (uint32_t i = 0; i < n; i++)
-                    pcm[i] = (p[2 * i] << 8) | p[2 * i + 1];
-            else
-                rb->memcpy(pcm, p, bytes);
-        }
+            decode_pcm(data, bytes, part->pcm);
+        else
+            decode_ima(data, blocks, part->pcm);
     }
     in_used += bytes;
-    pt->frames = frames;
     return true;
 }
 
@@ -391,13 +414,13 @@ static void decode_run(void)
 {
     while (queued() < nparts)
     {
-        struct part *pt = &parts[q_wr % nparts];
-        if (!decode_part(pt))
+        struct part *part = &parts[q_wr % nparts];
+        if (!decode_part(part))
         {
             ran_dry = true;
             return;
         }
-        if (pt->frames)
+        if (part->frames)
         {
             worker_barrier();
             q_wr = q_next(q_wr);
@@ -418,10 +441,10 @@ static bool next_part(void)
     if (q_rd == q_wr)
         return false;
     worker_barrier();
-    const struct part *pt = &parts[q_rd % nparts];
+    const struct part *part = &parts[q_rd % nparts];
     holding = true;
-    if (pt->rate)
-        set_input(pt->rate, pt->channels);
+    if (part->rate)
+        set_input(part->rate, part->channels);
     if (!timed)
     {
         /* the first samples: drop those before the start */
@@ -430,10 +453,10 @@ static bool next_part(void)
         base_ms = MAX(first_ms, start_ms);
         timed = true;
     }
-    uint32_t skip = MIN(drop, pt->frames);
+    uint32_t skip = MIN(drop, part->frames);
     drop -= skip;
-    src.remcount = pt->frames - skip;
-    src.pin[0] = src.pin[1] = pt->pcm + skip * in_channels;
+    src.remcount = part->frames - skip;
+    src.pin[0] = src.pin[1] = part->pcm + skip * in_channels;
     src.proc_mask = 0;
     return true;
 }
@@ -442,14 +465,14 @@ static bool next_part(void)
  * nothing moved (the ring is full). */
 static bool process(void)
 {
-    uint32_t n = MIN(ring_free(), ring_frames - wr_pos);
-    if (n == 0)
+    uint32_t room = MIN(ring_free(), ring_frames - wr_pos);
+    if (room == 0)
         return false;
 
     struct dsp_buffer dst;
     int32_t before = src.remcount;
     dst.remcount = 0;
-    dst.bufcount = n;
+    dst.bufcount = room;
     dst.p16out = &ring[wr_pos * 2];
     rb->dsp_process(dsp, &src, &dst, true);
     wr_pos = wr_pos + dst.remcount == ring_frames ? 0 : wr_pos + dst.remcount;
@@ -460,7 +483,7 @@ static bool process(void)
 /* With the decoder idle: drop the input it used up, read more if it ran
  * dry, and start its next run. Returns false once the stream has ended
  * and the decoder has had all of it. */
-static bool feed(struct movie *m, struct stream *s)
+static bool feed(struct movie *movie, struct stream *stream)
 {
     if (in_used)
     {
@@ -472,16 +495,16 @@ static bool feed(struct movie *m, struct stream *s)
     {
         if (eos)
             return false;
-        if (s->left == 0)
+        if (stream->left == 0)
         {
-            struct packet p;
-            if (!m->ops->next(m, s, &p))
+            struct packet packet;
+            if (!movie->ops->next(movie, stream, &packet))
             {
                 eos = true;
                 return false;
             }
             if (!timed && in_fill == 0)
-                first_ms = p.ms;
+                first_ms = packet.ms;
             continue;
         }
         if (in_fill == in_size)
@@ -489,10 +512,10 @@ static bool feed(struct movie *m, struct stream *s)
             in_fill = 0;    /* undecodable: start over */
             continue;
         }
-        int32_t n = demux_read(s, in + in_fill, in_size - in_fill);
-        if (n > 0)
+        int32_t got = demux_read(stream, in + in_fill, in_size - in_fill);
+        if (got > 0)
         {
-            in_fill += n;
+            in_fill += got;
             ran_dry = false;
         }
     }
@@ -500,7 +523,7 @@ static bool feed(struct movie *m, struct stream *s)
     return true;
 }
 
-bool sound_fill(struct movie *m, struct stream *s)
+bool sound_fill(struct movie *movie, struct stream *stream)
 {
     bool more = true;               /* the decoder has more to give */
 
@@ -509,7 +532,7 @@ bool sound_fill(struct movie *m, struct stream *s)
         /* the decoder works on while the queue has room (on the second
            core while this one goes on) */
         if (more && !worker_busy() && queued() < nparts)
-            more = feed(m, s);
+            more = feed(movie, stream);
         if (src.remcount > 0)
         {
             if (!process())
@@ -523,10 +546,10 @@ bool sound_fill(struct movie *m, struct stream *s)
         if (worker_busy())
         {
             /* its next part is on the way */
-            uint32_t t0 = stats_us();
+            uint32_t started = stats_us();
             while (q_rd == q_wr && worker_busy())
                 ;
-            stats_time(ST_DECODER, t0);
+            stats_time(ST_DECODER, started);
         }
     }
 }

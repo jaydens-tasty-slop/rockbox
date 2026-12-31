@@ -202,7 +202,7 @@ void DrawBitmapOpaque8bit(int32_t posX, int32_t posY, const uint8_t* bitmapPtr, 
             }
 
             // Draw the rest of the pixels.
-            while( int8_t(clippedStartU + clippedWidth - finalU) >= 0) {
+            while( finalU < clippedStartU + clippedWidth ) {
 
                 // Draw pixel.
                 uint8_t color = *(bitmapScanlinePtr + finalU++);

@@ -16,10 +16,10 @@ static const char *const help[] = {
     "Arcade (falling blocks), 1010 (fit pieces on a grid) and a bridge- "
     "building runner.", "",
     "Directions: move; Up/Down choose in menus.", "",
-    "Select: A (choose / rotate).", "",
-    "Select + Down: B (pause menu, saves the game).", "",
+    AB_HELP("Select: A (choose / rotate).", "A: choose / rotate."), "",
+    AB_HELP("Select + Down: B (pause menu, saves the game).", "B: pause menu, saves the game."), "",
     "Menu: hold Left while pressing A to reset.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

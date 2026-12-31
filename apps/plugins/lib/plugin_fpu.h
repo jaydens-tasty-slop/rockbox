@@ -6,14 +6,14 @@
  *   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
  *                     \/            \/     \/    \/            \/
  *
- * FPU for one plugin thread on YP3 and TS17 (as rockgpt does). The core is
- * soft-float and runs with FP access off and no FP state stacking, so
- * nothing else ever touches the FP registers. A plugin may compile its game
- * code with -mfloat-abi=softfp -mfpu=fpv4-sp-d16 (PLUGIN_FPU set; ABI
- * compatible with the soft-float core) and enable access while it runs,
- * provided only its main thread runs that code: interrupt-context
- * callbacks (mixer get_more, timers) and other threads must stay soft-float
- * (yp3dev/fpucheck.py checks a built plugin).
+ * FPU for one plugin thread on SL6801, SL6806 and Lark (as rockgpt does).
+ * The core is soft-float and runs with FP access off and no FP state
+ * stacking, so nothing else ever touches the FP registers. A plugin may
+ * compile its game code with -mfloat-abi=softfp -mfpu=fpv4-sp-d16
+ * (PLUGIN_FPU set; ABI compatible with the soft-float core) and enable
+ * access while it runs, provided only its main thread runs that code:
+ * interrupt-context callbacks (mixer get_more, timers) and other threads
+ * must stay soft-float (yp3dev/fpucheck.py checks a built plugin).
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -27,7 +27,7 @@
 #ifndef PLUGIN_FPU_H
 #define PLUGIN_FPU_H
 
-#if defined(PLUGIN_FPU) && (defined(YP3_SL6801) || (CONFIG_CPU == LARK)) && \
+#if defined(PLUGIN_FPU) && (defined(SL6801_FAMILY) || (CONFIG_CPU == LARK)) && \
     (CONFIG_PLATFORM & PLATFORM_NATIVE)
 #define PLUGIN_CPACR       (*(volatile unsigned long *)0xe000ed88)
 #define PLUGIN_CPACR_FPU   0x00f00000ul  /* CP10/CP11 full access */
@@ -44,6 +44,8 @@ static inline void plugin_fpu_enable(bool on)
         PLUGIN_CPACR &= ~PLUGIN_CPACR_FPU;
     __asm__ volatile ("dsb\n\tisb" ::: "memory");
 }
+#elif defined(PLUGIN_FPU) && (CONFIG_PLATFORM & PLATFORM_NATIVE)
+#error "built for the FPU, but nothing here turns it on for this target"
 #else
 static inline void plugin_fpu_enable(bool on) { (void)on; }
 #endif

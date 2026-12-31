@@ -34,5 +34,6 @@ void sim_trigger_hp(bool inserted);
 void sim_trigger_lo(bool inserted);
 #ifdef HAVE_BLUETOOTH
 void bt_simtest_init(void);
+void bt_simtest_send(void);     /* SYS_BT_SIM_SEND, in the UI thread */
 #endif
 #endif

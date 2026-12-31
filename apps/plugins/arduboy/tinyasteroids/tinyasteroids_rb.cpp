@@ -16,9 +16,9 @@ static const char *const help[] = {
     "included.", "",
     "Left/Right: rotate.", "",
     "Up: warp to a random spot.", "",
-    "Select: shoot (A).", "",
-    "Select + Down: thrust (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: shoot (A).", "A: shoot."), "",
+    AB_HELP("Select + Down: thrust (B).", "B: thrust."), "",
+    AB_HELP_MENU,
     NULL
 };
 
@@ -28,6 +28,9 @@ static const char *const credits[] = {
     "akkera102 (2017).",
     "",
     "https://github.com/akkera102/06_tiny_asteroids @ b8baea4",
+    "",
+    "Random numbers: TinyMT by Mutsuo Saito and Makoto Matsumoto, "
+    "BSD-3-Clause.",
     "",
     "License: GPL 2 (the repository carries the GPL text). Effects "
     "through ArduboyTones.",

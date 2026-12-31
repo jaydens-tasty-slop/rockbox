@@ -13,9 +13,9 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Hop across the rhombus board, change every tile and avoid the enemies.", "",
     "Up / Down / Left / Right: hop to the next tile.", "",
-    "Select: confirm in menus (A button).", "",
+    AB_HELP("Select: confirm in menus (A button).", "A: confirm in menus."), "",
     "Greyscale is dithered to the 1-bit screen.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

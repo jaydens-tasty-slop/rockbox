@@ -413,6 +413,31 @@ static inline char* get_skin_buffer(struct wps_data* data)
 #define get_skin_buffer(d) skin_buffer
 #endif
 
+#ifndef __PCTOOL__
+/* A skin stays where it is while it is drawn: other threads may allocate
+ * where the drawing yields (text can wait for a glyph from the disk), and
+ * loading the fallback font does it itself.
+ * Returns what skin_unpin() needs. */
+static inline int skin_pin(struct wps_data *data)
+{
+#if defined(HAVE_SKIN_RENDER_YIELD) || defined(HAVE_FONT_TEXT_LOCK)
+    if (data->buflib_handle > 0)
+    {
+        core_pin(data->buflib_handle);
+        return data->buflib_handle;
+    }
+#endif
+    (void)data;
+    return 0;
+}
+
+static inline void skin_unpin(int handle)
+{
+    if (handle > 0)
+        core_unpin(handle);
+}
+#endif
+
 /* wps_data end */
 
 /* gui_wps

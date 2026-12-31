@@ -1,0 +1,3579 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Thai. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: BT_IS_OFF
+  desc: the lobby, one line in red under the list. About 20 letters
+  user: core
+  <source>
+    *: "Bluetooth is off"
+  </source>
+  <dest>
+    *: "บลูทูธปิดอยู่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_BUSY
+  desc: the lobby, one line in red: headphones hold the Bluetooth. Short
+  user: core
+  <source>
+    *: "Disconnect your headphones first"
+  </source>
+  <dest>
+    *: "ตัดการเชื่อมต่อหูฟังก่อน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_UNUSABLE
+  desc: the lobby, one line in red. Short
+  user: core
+  <source>
+    *: "Can't use Bluetooth now"
+  </source>
+  <dest>
+    *: "ใช้บลูทูธไม่ได้ตอนนี้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_NO_ANSWER
+  desc: the lobby, one line in red: the player that was called didn't answer
+  user: core
+  <source>
+    *: "No answer"
+  </source>
+  <dest>
+    *: "ไม่มีการตอบรับ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_OTHER_VERSION
+  desc: the lobby, one line in red: the two players have different versions of the game. Short
+  user: core
+  <source>
+    *: "Both need the same version"
+  </source>
+  <dest>
+    *: "ต้องเป็นเวอร์ชันเดียวกัน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THEY_LEFT
+  desc: the lobby, one line in red. Short
+  user: core
+  <source>
+    *: "The other player left"
+  </source>
+  <dest>
+    *: "อีกฝ่ายออกไปแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_WAS_LOST
+  desc: the lobby, one line in red. Short
+  user: core
+  <source>
+    *: "The connection was lost"
+  </source>
+  <dest>
+    *: "การเชื่อมต่อขาดหาย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SAVED_UNREAD
+  desc: message over the screen, several lines: the kept game can't be read because the card is busy or faulty
+  user: core
+  <source>
+    *: "That game can't be read now. Come back later: until then none is kept"
+  </source>
+  <dest>
+    *: "ตอนนี้อ่านเกมนั้นไม่ได้ โปรดกลับมาใหม่ภายหลัง ระหว่างนี้จะไม่เก็บเกมใดไว้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SAVED_BAD
+  desc: message over the screen: the kept game doesn't make sense any more
+  user: core
+  <source>
+    *: "That game can't go on"
+  </source>
+  <dest>
+    *: "เกมนั้นเล่นต่อไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_NO_LINK
+  desc: the lobby of a player without this kind of connection, small lines. "Player": the device
+  user: core
+  <source>
+    *: "This player can't connect to another one so far"
+  </source>
+  <dest>
+    *: "เครื่องนี้ยังเชื่อมต่อ กับเครื่องอื่นไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CONTINUE
+  desc: button in the lobby: go on with the kept game
+  user: core
+  <source>
+    *: "Continue"
+  </source>
+  <dest>
+    *: "เล่นต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PLAY_COMPUTER
+  desc: button in the lobby and title of the next page: play against the computer. At most 20 letters
+  user: core
+  <source>
+    *: "Play the computer"
+  </source>
+  <dest>
+    *: "เล่นกับคอม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_COMPUTER
+  desc: the opponent's name, and the button above where there is little room. Short
+  user: core
+  <source>
+    *: "Computer"
+  </source>
+  <dest>
+    *: "คอม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TWO_HERE
+  desc: button in the lobby and title of the next page: two people play on this one device. At most 20 letters
+  user: core
+  <source>
+    *: "Two players here"
+  </source>
+  <dest>
+    *: "สองคนเครื่องนี้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TWO
+  desc: the same button where there is little room. Short
+  user: core
+  <source>
+    *: "Two players"
+  </source>
+  <dest>
+    *: "สองคน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_LOOKING
+  desc: the lobby, one line; dots that move come after it
+  user: core
+  <source>
+    *: "Looking for players"
+  </source>
+  <dest>
+    *: "กำลังหาผู้เล่น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_LOOKING_SHORT
+  desc: the same where there is little room; dots that move come after it
+  user: core
+  <source>
+    *: "Looking"
+  </source>
+  <dest>
+    *: "กำลังหา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_OPEN_THERE
+  desc: the lobby while nobody is found, two or three lines. %s: the game's name
+  user: core
+  <source>
+    *: "Open %s on the other player too"
+  </source>
+  <dest>
+    *: "เปิด %s ที่เครื่องของ อีกฝ่ายด้วย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_NOBODY
+  desc: the lobby while nobody is found, as a title above the text before. Short
+  user: core
+  <source>
+    *: "Nobody yet"
+  </source>
+  <dest>
+    *: "ยังไม่พบใคร"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PLAY
+  desc: hint on the bottom line, what the middle key does: play with the one chosen. One word
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "เล่น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SELECT
+  desc: hint on the bottom line, what the middle key does: choose. One word
+  user: core
+  <source>
+    *: "Select"
+  </source>
+  <dest>
+    *: "เลือก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_MENU
+  desc: hint on the bottom line, what the right key does: opens the menu. One word
+  user: core
+  <source>
+    *: "Menu"
+  </source>
+  <dest>
+    *: "เมนู"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_MODE
+  desc: hint on the bottom line of the walkie-talkie: the key changes the mode. One word
+  user: core
+  <source>
+    *: "Mode"
+  </source>
+  <dest>
+    *: "โหมด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_ASKING
+  desc: one line while another player is called; dots that move come after it. %s: the player's name
+  user: core
+  <source>
+    *: "Asking %s"
+  </source>
+  <dest>
+    *: "กำลังเรียก %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CONNECTING
+  desc: one line; dots that move come after it
+  user: core
+  <source>
+    *: "Connecting"
+  </source>
+  <dest>
+    *: "กำลังเชื่อมต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CANCEL
+  desc: button: stop calling
+  user: core
+  <source>
+    *: "Cancel"
+  </source>
+  <dest>
+    *: "ยกเลิก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_START
+  desc: button: start the match
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "เริ่ม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THEY_START
+  desc: one line where the button "Start" is for the other one; dots that move come after it. %s: the other player's name
+  user: core
+  <source>
+    *: "%s starts"
+  </source>
+  <dest>
+    *: "%s จะเป็นคนเริ่ม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_YOUR_NAME
+  desc: menu entry: change the name that others see
+  user: core
+  <source>
+    *: "Your name"
+  </source>
+  <dest>
+    *: "ชื่อของคุณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_LEAVE
+  desc: button: leave the match
+  user: core
+  <source>
+    *: "Leave"
+  </source>
+  <dest>
+    *: "ออก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RECONNECTING
+  desc: one line; dots that move come after it
+  user: core
+  <source>
+    *: "Reconnecting"
+  </source>
+  <dest>
+    *: "กำลังต่อใหม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_OUT_OF_RANGE
+  desc: one line under the other player's name: the two devices are too far apart
+  user: core
+  <source>
+    *: "Out of range"
+  </source>
+  <dest>
+    *: "อยู่นอกระยะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_AGAIN
+  desc: button after a match
+  user: core
+  <source>
+    *: "Play again"
+  </source>
+  <dest>
+    *: "เล่นอีกครั้ง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THEY_RESTART
+  desc: one line after a match; dots that move come after it. %s: the other player's name
+  user: core
+  <source>
+    *: "%s can start again"
+  </source>
+  <dest>
+    *: "%s เริ่มใหม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SAVE_GAME
+  desc: button and menu entry: write the game to the card
+  user: core
+  <source>
+    *: "Save the game"
+  </source>
+  <dest>
+    *: "บันทึกเกม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_ASK_LEAVE
+  desc: question with Yes and No
+  user: core
+  <source>
+    *: "Leave?"
+  </source>
+  <dest>
+    *: "ออกหรือไม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_ASK_LEAVE_GAME
+  desc: question with Yes and No
+  user: core
+  <source>
+    *: "Leave the game?"
+  </source>
+  <dest>
+    *: "ออกจากเกมหรือไม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CARD_FULL
+  desc: short message
+  user: core
+  <source>
+    *: "The card is full"
+  </source>
+  <dest>
+    *: "การ์ดเต็ม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CARD_FAILED
+  desc: short message
+  user: core
+  <source>
+    *: "Can't write to the card"
+  </source>
+  <dest>
+    *: "เขียนลงการ์ดไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_YOU_WON
+  desc: result, large. Short
+  user: core
+  <source>
+    *: "You won!"
+  </source>
+  <dest>
+    *: "คุณชนะ!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_YOU_LOST
+  desc: result, large. Short
+  user: core
+  <source>
+    *: "You lost"
+  </source>
+  <dest>
+    *: "คุณแพ้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DRAW
+  desc: result, large: nobody won. Short
+  user: core
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "เสมอ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_POINTS
+  desc: points of both players, or games won. Only signs
+  user: core
+  <source>
+    *: "{1} : {2}"
+  </source>
+  <dest>
+    *: "~{1} : {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_EASY
+  desc: how well the computer plays
+  user: core
+  <source>
+    *: "Easy"
+  </source>
+  <dest>
+    *: "ง่าย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_MEDIUM
+  desc: how well the computer plays
+  user: core
+  <source>
+    *: "Medium"
+  </source>
+  <dest>
+    *: "ปานกลาง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_HARD
+  desc: how well the computer plays
+  user: core
+  <source>
+    *: "Hard"
+  </source>
+  <dest>
+    *: "ยาก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_LEVEL
+  desc: label of a choice: how well the computer plays
+  user: core
+  <source>
+    *: "Level"
+  </source>
+  <dest>
+    *: "ระดับ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SPEED
+  desc: label of a choice: how fast the game is
+  user: core
+  <source>
+    *: "Speed"
+  </source>
+  <dest>
+    *: "ความเร็ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SLOW
+  desc: a choice for the speed
+  user: core
+  <source>
+    *: "Slow"
+  </source>
+  <dest>
+    *: "ช้า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_NORMAL
+  desc: a choice for the speed
+  user: core
+  <source>
+    *: "Normal"
+  </source>
+  <dest>
+    *: "ปกติ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_FAST
+  desc: a choice for the speed
+  user: core
+  <source>
+    *: "Fast"
+  </source>
+  <dest>
+    *: "เร็ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_HOLD_CENTRE
+  desc: short message when a match begins: how to leave. The centre key is the round one in the middle
+  user: core
+  <source>
+    *: "Hold the centre key to leave"
+  </source>
+  <dest>
+    *: "กดปุ่มกลางค้าง: ออก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RESIGN
+  desc: menu entry: give up the game
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "Resign"
+  </source>
+  <dest>
+    *: "ยอมแพ้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_LEAVE_GAME
+  desc: menu entry
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "Leave the game"
+  </source>
+  <dest>
+    *: "ออกจากเกม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_ASK_RESIGN
+  desc: question with Yes and No
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "Resign this game?"
+  </source>
+  <dest>
+    *: "ยอมแพ้เกมนี้หรือไม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_YOU_RESIGNED
+  desc: why the game is over, a line under the result
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "You resigned"
+  </source>
+  <dest>
+    *: "คุณยอมแพ้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THEY_RESIGNED
+  desc: why the game is over, a line under the result. {1}: the other player's name
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "{1} resigned"
+  </source>
+  <dest>
+    *: "{1} ยอมแพ้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_COMPUTER_WON
+  desc: result, large. Short
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "The computer won"
+  </source>
+  <dest>
+    *: "คอมชนะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CANT_MOVE
+  desc: short message: this piece has no move
+  user: btcheckers,chessbox
+  <source>
+    *: "It can't move"
+  </source>
+  <dest>
+    *: "หมากนี้เดินไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THINKING
+  desc: the line above the board: the computer works out its move
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "Thinking"
+  </source>
+  <dest>
+    *: "กำลังคิด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_YOUR_MOVE
+  desc: the line above the board: it is your turn
+  user: btcheckers,chessbox
+  <source>
+    *: "Your move"
+  </source>
+  <dest>
+    *: "ตาคุณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_THEIR_MOVE
+  desc: the line above the board: it is the other one's turn. %s: their name
+  user: btcheckers,chessbox,btgo
+  <source>
+    *: "%s's move"
+  </source>
+  <dest>
+    *: "ตาของ %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_WHITE_WON
+  desc: result, large, when two people play on one device: the white side. Short
+  user: chessbox
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "ขาวชนะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_BLACK_WON
+  desc: result, large: the black side. Short
+  user: chessbox
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "ดำชนะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_WHITE_TO_MOVE
+  desc: the line above the board: it is the white side's turn
+  user: chessbox
+  <source>
+    *: "White to move"
+  </source>
+  <dest>
+    *: "ตาฝ่ายขาว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_BLACK_TO_MOVE
+  desc: the line above the board
+  user: chessbox
+  <source>
+    *: "Black to move"
+  </source>
+  <dest>
+    *: "ตาฝ่ายดำ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_WHITE_RESIGNED
+  desc: why the game is over, a line under the result
+  user: chessbox
+  <source>
+    *: "White resigned"
+  </source>
+  <dest>
+    *: "ขาวยอมแพ้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_BLACK_RESIGNED
+  desc: why the game is over
+  user: chessbox
+  <source>
+    *: "Black resigned"
+  </source>
+  <dest>
+    *: "ดำยอมแพ้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_WHITE_WON
+  desc: result, large, when two people play on one device: the white side. Short
+  user: btgo
+  <source>
+    *: "White won"
+  </source>
+  <dest>
+    *: "ขาวชนะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_BLACK_WON
+  desc: result, large: the black side. Short
+  user: btgo
+  <source>
+    *: "Black won"
+  </source>
+  <dest>
+    *: "ดำชนะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_WHITE_TO_MOVE
+  desc: the line above the board: it is the white side's turn
+  user: btgo
+  <source>
+    *: "White to move"
+  </source>
+  <dest>
+    *: "ตาฝ่ายขาว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_BLACK_TO_MOVE
+  desc: the line above the board
+  user: btgo
+  <source>
+    *: "Black to move"
+  </source>
+  <dest>
+    *: "ตาฝ่ายดำ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_WHITE_RESIGNED
+  desc: why the game is over, a line under the result
+  user: btgo
+  <source>
+    *: "White resigned"
+  </source>
+  <dest>
+    *: "ขาวยอมแพ้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_BLACK_RESIGNED
+  desc: why the game is over
+  user: btgo
+  <source>
+    *: "Black resigned"
+  </source>
+  <dest>
+    *: "ดำยอมแพ้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_DRAW
+  desc: result, large: the chess word for a draw. Short
+  user: chessbox
+  <source>
+    *: "A draw"
+  </source>
+  <dest>
+    *: "เสมอ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG
+  desc: the game's name; as it is
+  user: btpong
+  <source>
+    *: "Pong"
+  </source>
+  <dest>
+    *: "~Pong"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG_LOWER_WON
+  desc: result, large, when two people play on one device: the one whose bat is at the bottom
+  user: btpong
+  <source>
+    *: "The lower side won"
+  </source>
+  <dest>
+    *: "ฝั่งล่างชนะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG_UPPER_WON
+  desc: result, large: the one whose bat is at the top
+  user: btpong
+  <source>
+    *: "The upper side won"
+  </source>
+  <dest>
+    *: "ฝั่งบนชนะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG_POINTS
+  desc: label of a choice: who has so many points has won
+  user: btpong
+  <source>
+    *: "Points"
+  </source>
+  <dest>
+    *: "แต้ม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG_HELP
+  desc: the help. {1} is where one of the two next texts goes, or nothing: keep it right after the first sentence
+  user: btpong
+  <source>
+    *: "Left and Right move your bat.{1}|The further from its middle you hit the ball, the more it is turned aside.|Hold the centre key to leave."
+    touchscreen: "Slide a finger in the lower half to move your bat.|Two players here: each has a half of the screen.{1}|The further from its middle you hit the ball, the more it is turned aside.|Swipe back to leave."
+  </source>
+  <dest>
+    *: "Left และ Right เลื่อนไม้ตีของคุณ{1}|ยิ่งตีลูกห่างจากกลางไม้ ลูกยิ่งเบี่ยงมาก|กดปุ่มกลางค้างเพื่อออก"
+    touchscreen: "เลื่อนนิ้วที่ครึ่งล่าง เพื่อขยับไม้ตี|เล่นสองคนในเครื่องนี้: แต่ละคนใช้ครึ่งจอ{1}|ยิ่งตีลูกห่างจากกลางไม้ ลูกยิ่งเบี่ยงมาก|ปัดย้อนกลับเพื่อออก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_PONG_HELP_TWO
+  desc: part of the help of players on which two can play; the sign | begins a paragraph. "Two players here" is the button
+  user: btpong
+  <source>
+    *: "|Two players here: Up and Down move the upper bat, Up to the left."
+    touchscreen: " Lift your finger once you have hit the ball."
+  </source>
+  <dest>
+    *: "|สองคนเครื่องนี้: Up และ Down เลื่อนไม้ตีบน โดย Up คือไปทางซ้าย"
+    touchscreen: " ยกนิ้วขึ้นเมื่อตีลูกแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL
+  desc: the game's name; falling blocks for two. "Rockblox" stays
+  user: blockduel
+  <source>
+    *: "Rockblox duel"
+  </source>
+  <dest>
+    *: "ดวล Rockblox"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_CLEARED
+  desc: a line under the result. {1}: how many lines the player removed
+  user: blockduel
+  <source>
+    *: "Lines cleared: {1}"
+  </source>
+  <dest>
+    *: "ล้างได้: {1} แถว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_NEXT
+  desc: above the piece that comes next, in a very narrow column: at most 6 letters
+  user: blockduel
+  <source>
+    *: "Next"
+  </source>
+  <dest>
+    *: "ถัดไป"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_LINES
+  desc: above the number of lines removed, in a very narrow column: at most 6 letters
+  user: blockduel
+  <source>
+    *: "Lines"
+  </source>
+  <dest>
+    *: "แถว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_HELP
+  desc: the help. {1}: one of the next two texts; keep it where it is
+  user: blockduel
+  <source>
+    *: "Left and Right move, {1} Hold the centre key to leave.|Two lines or more at once send rubble to the other player. The red bar is what comes to you; clear lines to stop it."
+    touchscreen: "Slide sideways to move a piece and down to hurry it. Tap to turn it, flick down to drop it.|Two lines or more at once send rubble to the other player. The red bar is what comes to you; clear lines to stop it."
+  </source>
+  <dest>
+    *: "Left และ Right เลื่อน {1} กดปุ่มกลางค้างเพื่อออก|ล้างสองแถวขึ้นไปพร้อมกัน จะส่งเศษบล็อกไปให้อีกฝ่าย แถบสีแดงคือของที่กำลังมาหาคุณ ล้างแถวเพื่อหยุดมัน"
+    touchscreen: "เลื่อนไปข้างๆ เพื่อย้ายชิ้น เลื่อนลงเพื่อเร่ง แตะเพื่อหมุน สะบัดลงเพื่อทิ้ง|ล้างสองแถวขึ้นไปพร้อมกัน จะส่งเศษบล็อกไปให้อีกฝ่าย แถบสีแดงคือของที่กำลังมาหาคุณ ล้างแถวเพื่อหยุดมัน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_KEYS
+  desc: part of the help, in the middle of its first sentence and to the end of that. Names of keys
+  user: blockduel
+  <source>
+    *: "Up turns, Down hurries, Select drops."
+  </source>
+  <dest>
+    *: "Up หมุน, Down เร่ง, Select ทิ้ง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_KEYS_AB
+  desc: the same for players with the keys Back and Menu
+  user: blockduel
+  <source>
+    *: "Up or Back turns, Down hurries, Menu drops."
+  </source>
+  <dest>
+    *: "Up หรือ Back หมุน, Down เร่ง, Menu ทิ้ง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_DUEL_ABOUT
+  desc: credits
+  user: blockduel
+  <source>
+    *: "The rules and pieces are Rockblox's, by Eli Sherer and Björn Stenberg.|GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "กติกาและชิ้นส่วนเป็นของ Rockblox โดย Eli Sherer และ Björn Stenberg|GNU General Public License รุ่น 2 หรือใหม่กว่า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS
+  desc: the game's name: each player steers a ribbon that grows
+  user: ribbons
+  <source>
+    *: "Ribbons"
+  </source>
+  <dest>
+    *: "ริบบิ้น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_YOU
+  desc: your points, beside the other one's. %d: a number
+  user: ribbons
+  <source>
+    *: "You %d"
+  </source>
+  <dest>
+    *: "คุณ %d"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_READY
+  desc: large over the field before a round begins. Short
+  user: ribbons
+  <source>
+    *: "Ready"
+  </source>
+  <dest>
+    *: "เตรียมตัว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_YOURS
+  desc: large over the field: you won this round. Short
+  user: ribbons
+  <source>
+    *: "Your round"
+  </source>
+  <dest>
+    *: "รอบของคุณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_THEIRS
+  desc: large over the field: the other one won this round. Short
+  user: ribbons
+  <source>
+    *: "Their round"
+  </source>
+  <dest>
+    *: "รอบของเขา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_BOTH
+  desc: large over the field: both ribbons ran into something. Short
+  user: ribbons
+  <source>
+    *: "Both crashed"
+  </source>
+  <dest>
+    *: "ชนทั้งคู่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_ROUNDS
+  desc: label of a choice: who has won so many rounds has won
+  user: ribbons
+  <source>
+    *: "Rounds to win"
+  </source>
+  <dest>
+    *: "จำนวนรอบที่ชนะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_RIBBONS_HELP
+  desc: the help
+  user: ribbons
+  <source>
+    *: "Your ribbon grows from the bottom. The arrows turn it. Don't touch the edge, the other ribbon or your own.|Hold the centre key to leave."
+    touchscreen: "Your ribbon grows from the bottom. Swipe to turn it. Don't touch the edge, the other ribbon or your own.|The finger may stay down for the next turn."
+  </source>
+  <dest>
+    *: "ริบบิ้นของคุณยืดจากด้านล่าง ใช้ปุ่มลูกศรเลี้ยว อย่าชนขอบ ริบบิ้นอีกฝ่าย หรือของตัวเอง|กดปุ่มกลางค้างเพื่อออก"
+    touchscreen: "ริบบิ้นของคุณยืดจากด้านล่าง ปัดเพื่อเลี้ยว อย่าชนขอบ ริบบิ้นอีกฝ่าย หรือของตัวเอง|วางนิ้วค้างไว้ สำหรับเลี้ยวครั้งต่อไปได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA
+  desc: the game's name: sink the other fleet, squares on paper. Your language's usual name for this game
+  user: broadside
+  <source>
+    *: "Broadside"
+  </source>
+  <dest>
+    *: "เรือรบ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_YOU_SANK
+  desc: one line. %d: how many squares long the ship was. Short
+  user: broadside
+  <source>
+    *: "You sank a ship of %d!"
+  </source>
+  <dest>
+    *: "คุณจมเรือยาว %d ช่อง!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_THEY_SANK
+  desc: one line. %d: how many squares long your ship was. Short
+  user: broadside
+  <source>
+    *: "They sank your ship of %d"
+  </source>
+  <dest>
+    *: "เรือ %d ช่องของคุณจมแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_HIT
+  desc: one line: the shot hit
+  user: broadside
+  <source>
+    *: "Hit!"
+  </source>
+  <dest>
+    *: "โดน!"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_MISS
+  desc: one line: the shot missed
+  user: broadside
+  <source>
+    *: "Miss"
+  </source>
+  <dest>
+    *: "พลาด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_SHIP_SUNK
+  desc: one line where there is little room
+  user: broadside
+  <source>
+    *: "Ship sunk"
+  </source>
+  <dest>
+    *: "เรือจม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_THEIRS_SUNK
+  desc: a line under the result. {1}: the other player's name
+  user: broadside
+  <source>
+    *: "{1}'s fleet is sunk"
+  </source>
+  <dest>
+    *: "กองเรือของ {1} จมหมด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_YOURS_SUNK
+  desc: a line under the result. {1}: the other player's name
+  user: broadside
+  <source>
+    *: "{1} sank your fleet"
+  </source>
+  <dest>
+    *: "{1} จมกองเรือของคุณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_COMPUTERS_SUNK
+  desc: the same against the computer
+  user: broadside
+  <source>
+    *: "The computer's fleet is sunk"
+  </source>
+  <dest>
+    *: "กองเรือของคอมจมหมด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_COMPUTER_SANK
+  desc: the same against the computer
+  user: broadside
+  <source>
+    *: "The computer sank your fleet"
+  </source>
+  <dest>
+    *: "คอมจมกองเรือของคุณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_YOUR_FLEET
+  desc: title above the board while you place your ships
+  user: broadside
+  <source>
+    *: "Your fleet"
+  </source>
+  <dest>
+    *: "กองเรือของคุณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_WAITING
+  desc: title above the board: the other one isn't ready
+  user: broadside
+  <source>
+    *: "Waiting"
+  </source>
+  <dest>
+    *: "กำลังรอ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_YOUR_SHOT
+  desc: title above the board: it is your turn to fire
+  user: broadside
+  <source>
+    *: "Your shot"
+  </source>
+  <dest>
+    *: "ตาคุณยิง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_THEY_FIRE
+  desc: title above the board: it is their turn. %s: the other player's name
+  user: broadside
+  <source>
+    *: "%s fires"
+  </source>
+  <dest>
+    *: "ตา %s ยิง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_COMPUTER_FIRES
+  desc: the same against the computer
+  user: broadside
+  <source>
+    *: "The computer fires"
+  </source>
+  <dest>
+    *: "ตาคอมยิง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_PICK
+  desc: one line: what to do
+  user: broadside
+  <source>
+    *: "Pick a ship to move it"
+  </source>
+  <dest>
+    *: "เลือกเรือเพื่อย้าย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_PICK_SHORT
+  desc: the same where there is little room
+  user: broadside
+  <source>
+    *: "Pick a ship"
+  </source>
+  <dest>
+    *: "เลือกเรือ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_PLACE
+  desc: one line: what to do with the ship picked
+  user: broadside
+  <source>
+    *: "Choose a place, or turn it"
+  </source>
+  <dest>
+    *: "เลือกที่วาง หรือหมุน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_PLACE_SHORT
+  desc: the same where there is little room
+  user: broadside
+  <source>
+    *: "Place or turn"
+  </source>
+  <dest>
+    *: "วางหรือหมุน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_THEY_PLACE
+  desc: one line: the other one isn't ready
+  user: broadside
+  <source>
+    *: "They still place their ships"
+  </source>
+  <dest>
+    *: "อีกฝ่ายยังวางเรืออยู่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_THEY_PLACE_SHORT
+  desc: the same where there is little room
+  user: broadside
+  <source>
+    *: "Please wait"
+  </source>
+  <dest>
+    *: "โปรดรอ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_SQUARE
+  desc: one line: what to do
+  user: broadside
+  <source>
+    *: "Choose a square"
+  </source>
+  <dest>
+    *: "เลือกช่อง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_FIRE
+  desc: one line: a second touch fires at the square
+  user: broadside
+  <source>
+    *: "Tap again to fire"
+  </source>
+  <dest>
+    *: "แตะอีกครั้งเพื่อยิง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_SHUFFLE
+  desc: button: place the ships by chance. At most 9 letters
+  user: broadside
+  <source>
+    *: "Shuffle"
+  </source>
+  <dest>
+    *: "สุ่มวาง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_READY
+  desc: button: my ships are placed. At most 9 letters
+  user: broadside
+  <source>
+    *: "Ready"
+  </source>
+  <dest>
+    *: "พร้อม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_NO_TURN
+  desc: short message
+  user: broadside
+  <source>
+    *: "No room to turn it here"
+  </source>
+  <dest>
+    *: "ตรงนี้หมุนไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_NO_FIT
+  desc: short message
+  user: broadside
+  <source>
+    *: "It doesn't fit there"
+  </source>
+  <dest>
+    *: "วางตรงนั้นไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_AFTER_HIT
+  desc: label of a choice: who fires after a hit
+  user: broadside
+  <source>
+    *: "After a hit"
+  </source>
+  <dest>
+    *: "เมื่อยิงโดน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_FIRE_AGAIN
+  desc: a choice for it: the same one fires again. Short
+  user: broadside
+  <source>
+    *: "Fire again"
+  </source>
+  <dest>
+    *: "ยิงอีกครั้ง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_TAKE_TURNS
+  desc: a choice for it: always one after the other. Short
+  user: broadside
+  <source>
+    *: "Take turns"
+  </source>
+  <dest>
+    *: "สลับกันยิง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_SEA_HELP
+  desc: the help
+  user: broadside
+  <source>
+    *: "Find and sink the other fleet before yours is gone. A cross is a hit, a ring is a miss.|To move a ship, choose it, then its new place. Choose it twice to turn it.|Hold Left to leave."
+    touchscreen: "Find and sink the other fleet before yours is gone. A cross is a hit, a ring is a miss.|To move a ship, choose it, then its new place. Choose it twice to turn it."
+  </source>
+  <dest>
+    *: "หาและจมกองเรืออีกฝ่าย ก่อนของคุณจะหมด กากบาทคือโดน วงกลมคือพลาด|ย้ายเรือโดยเลือกเรือ แล้วเลือกที่ใหม่ เลือกซ้ำสองครั้งเพื่อหมุน|กด Left ค้างเพื่อออก"
+    touchscreen: "หาและจมกองเรืออีกฝ่าย ก่อนของคุณจะหมด กากบาทคือโดน วงกลมคือพลาด|ย้ายเรือโดยเลือกเรือ แล้วเลือกที่ใหม่ เลือกซ้ำสองครั้งเพื่อหมุน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS
+  desc: the game's name: checkers or draughts on 8 x 8 squares
+  user: btcheckers
+  <source>
+    *: "Checkers"
+  </source>
+  <dest>
+    *: "หมากฮอส"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_DARK_WON
+  desc: result, large, when two people play on one device: the side with the dark pieces. Short
+  user: btcheckers
+  <source>
+    *: "Dark won"
+  </source>
+  <dest>
+    *: "ฝ่ายเข้มชนะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_LIGHT_WON
+  desc: result, large: the side with the light pieces. Short
+  user: btcheckers
+  <source>
+    *: "Light won"
+  </source>
+  <dest>
+    *: "ฝ่ายอ่อนชนะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_40
+  desc: why it is a draw, two lines. A man is a piece that isn't a king
+  user: btcheckers
+  <source>
+    *: "40 moves each without a man moving or a piece taken"
+  </source>
+  <dest>
+    *: "ฝ่ายละ 40 ตา ไม่มีเบี้ยเดิน และไม่มีการกิน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_DARK_STUCK
+  desc: why the game is over
+  user: btcheckers
+  <source>
+    *: "Dark can't move"
+  </source>
+  <dest>
+    *: "ฝ่ายเข้มเดินไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_LIGHT_STUCK
+  desc: why the game is over
+  user: btcheckers
+  <source>
+    *: "Light can't move"
+  </source>
+  <dest>
+    *: "ฝ่ายอ่อนเดินไม่ได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_DARK_RESIGNED
+  desc: why the game is over
+  user: btcheckers
+  <source>
+    *: "Dark resigned"
+  </source>
+  <dest>
+    *: "ฝ่ายเข้มยอมแพ้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_LIGHT_RESIGNED
+  desc: why the game is over
+  user: btcheckers
+  <source>
+    *: "Light resigned"
+  </source>
+  <dest>
+    *: "ฝ่ายอ่อนยอมแพ้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_MUST_TAKE
+  desc: short message: another piece can take, and that is compulsory
+  user: btcheckers
+  <source>
+    *: "You must take a piece"
+  </source>
+  <dest>
+    *: "คุณต้องกินหมาก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_TAKE
+  desc: the line above the board: it is your turn, and you have to take. Short
+  user: btcheckers
+  <source>
+    *: "Your move: take"
+  </source>
+  <dest>
+    *: "ตาคุณ: ต้องกิน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_YOU_DARK
+  desc: the line above the board: it is your turn, you have the dark pieces
+  user: btcheckers
+  <source>
+    *: "Your move (dark)"
+  </source>
+  <dest>
+    *: "ตาคุณ (เข้ม)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_YOU_LIGHT
+  desc: the line above the board: you have the light pieces
+  user: btcheckers
+  <source>
+    *: "Your move (light)"
+  </source>
+  <dest>
+    *: "ตาคุณ (อ่อน)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_DARK_TO_MOVE
+  desc: the line above the board when two people play on one device
+  user: btcheckers
+  <source>
+    *: "Dark to move"
+  </source>
+  <dest>
+    *: "ตาฝ่ายเข้ม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_LIGHT_TO_MOVE
+  desc: the line above the board
+  user: btcheckers
+  <source>
+    *: "Light to move"
+  </source>
+  <dest>
+    *: "ตาฝ่ายอ่อน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_DARK_TAKES
+  desc: the line above the board: the dark side's turn, and it has to take. Short
+  user: btcheckers
+  <source>
+    *: "Dark must take"
+  </source>
+  <dest>
+    *: "ฝ่ายเข้มต้องกิน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_LIGHT_TAKES
+  desc: the line above the board: the light side's turn, and it has to take. Short
+  user: btcheckers
+  <source>
+    *: "Light must take"
+  </source>
+  <dest>
+    *: "ฝ่ายอ่อนต้องกิน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHECKERS_HELP
+  desc: the help. Resign and Leave are the menu's entries. A man is a piece that isn't a king
+  user: btcheckers
+  <source>
+    *: "Move the cursor to one of your pieces and press Select, then on the square it goes to. A jump over more than one piece goes one landing at a time.|Men move forward, kings both ways. Taking is compulsory; a man that reaches the far side is crowned.|Who can't move loses.|Hold Select for the menu: Resign and Leave. Holding Left leaves too."
+    touchscreen: "Tap one of your pieces, then the square it goes to. A jump over more than one piece goes one landing at a time.|Men move forward, kings both ways. Taking is compulsory; a man that reaches the far side is crowned.|Who can't move loses.|The menu has Resign and Leave."
+  </source>
+  <dest>
+    *: "เลื่อนเคอร์เซอร์ไปที่หมากของคุณ กด Select แล้วกดที่ช่องปลายทาง การกระโดดข้ามหลายตัว ทำทีละจังหวะลง|เบี้ยเดินหน้า ฮอสเดินได้ทั้งสองทาง การกินเป็นภาคบังคับ เบี้ยที่ถึงฝั่งตรงข้ามจะเป็นฮอส|ฝ่ายที่เดินไม่ได้เป็นผู้แพ้|กด Select ค้างเพื่อเปิดเมนู: ยอมแพ้ และ ออกจากเกม การกด Left ค้างก็ออกได้"
+    touchscreen: "แตะหมากของคุณ แล้วแตะช่องปลายทาง การกระโดดข้ามหลายตัว ทำทีละจังหวะลง|เบี้ยเดินหน้า ฮอสเดินได้ทั้งสองทาง การกินเป็นภาคบังคับ เบี้ยที่ถึงฝั่งตรงข้ามจะเป็นฮอส|ฝ่ายที่เดินไม่ได้เป็นผู้แพ้|ในเมนูมี ยอมแพ้ และ ออกจากเกม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS
+  desc: the program's name; the translation is the one in apps/plugins/names
+  user: chessbox
+  <source>
+    *: "Chessbox"
+  </source>
+  <dest>
+    *: "หมากรุก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_CHECKMATE
+  desc: why the game is over, a line under the result
+  user: chessbox
+  <source>
+    *: "Checkmate"
+  </source>
+  <dest>
+    *: "รุกฆาต"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_STALEMATE
+  desc: why it is a draw
+  user: chessbox
+  <source>
+    *: "Stalemate"
+  </source>
+  <dest>
+    *: "อับ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_50
+  desc: why it is a draw, two lines
+  user: chessbox
+  <source>
+    *: "50 moves without a capture or pawn move"
+  </source>
+  <dest>
+    *: "50 ตา ไม่มีการกิน หรือเดินเบี้ย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_REPEATED
+  desc: why it is a draw
+  user: chessbox
+  <source>
+    *: "The same position three times"
+  </source>
+  <dest>
+    *: "ตำแหน่งซ้ำสามครั้ง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_NO_MATERIAL
+  desc: why it is a draw: too few pieces on both sides
+  user: chessbox
+  <source>
+    *: "Neither can mate"
+  </source>
+  <dest>
+    *: "ไม่มีฝ่ายใดรุกจนได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_AGREED
+  desc: why it is a draw: both agreed
+  user: chessbox
+  <source>
+    *: "Agreed"
+  </source>
+  <dest>
+    *: "ตกลงเสมอกัน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_LOST_TRACK
+  desc: the game had to be stopped, an error in the program
+  user: chessbox
+  <source>
+    *: "The computer lost track of the game"
+  </source>
+  <dest>
+    *: "คอมจำเกมไม่ได้แล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_NO_MEMORY
+  desc: the game can't start against the computer
+  user: chessbox
+  <source>
+    *: "No memory for the computer"
+  </source>
+  <dest>
+    *: "หน่วยความจำไม่พอสำหรับคอม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_SAVED
+  desc: short message. Chess Games is a program; its translated name is in apps/plugins/names
+  user: chessbox
+  <source>
+    *: "Saved: see Chess Games"
+  </source>
+  <dest>
+    *: "บันทึกใน เกมหมากรุก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_PROMOTE
+  desc: title of a list with the next four: what the pawn becomes
+  user: chessbox
+  <source>
+    *: "Promote to"
+  </source>
+  <dest>
+    *: "เลื่อนขั้นเป็น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_QUEEN
+  desc: a chess piece
+  user: chessbox
+  <source>
+    *: "Queen"
+  </source>
+  <dest>
+    *: "ควีน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_ROOK
+  desc: a chess piece
+  user: chessbox
+  <source>
+    *: "Rook"
+  </source>
+  <dest>
+    *: "เรือ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_BISHOP
+  desc: a chess piece
+  user: chessbox
+  <source>
+    *: "Bishop"
+  </source>
+  <dest>
+    *: "โคน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_KNIGHT
+  desc: a chess piece
+  user: chessbox
+  <source>
+    *: "Knight"
+  </source>
+  <dest>
+    *: "ม้า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_IN_CHECK
+  desc: short message: that move isn't possible, because
+  user: chessbox
+  <source>
+    *: "Your king is in check"
+  </source>
+  <dest>
+    *: "ขุนของคุณถูกรุกอยู่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_YOU_IN_CHECK
+  desc: the line above the board: check, and it is your turn
+  user: chessbox
+  <source>
+    *: "Check! Your move"
+  </source>
+  <dest>
+    *: "รุก! ตาคุณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_WHITE_IN_CHECK
+  desc: the line above the board
+  user: chessbox
+  <source>
+    *: "Check! White to move"
+  </source>
+  <dest>
+    *: "รุก! ตาฝ่ายขาว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_BLACK_IN_CHECK
+  desc: the line above the board
+  user: chessbox
+  <source>
+    *: "Check! Black to move"
+  </source>
+  <dest>
+    *: "รุก! ตาฝ่ายดำ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_OFFERED
+  desc: the line above the board. %s: the other player's name
+  user: chessbox
+  <source>
+    *: "%s offers a draw"
+  </source>
+  <dest>
+    *: "%s ขอเสมอ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_ACCEPT
+  desc: menu entry
+  user: chessbox
+  <source>
+    *: "Accept the draw"
+  </source>
+  <dest>
+    *: "ตกลงเสมอ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_AGREE
+  desc: menu entry when two people play on one device: both want a draw
+  user: chessbox
+  <source>
+    *: "Agree a draw"
+  </source>
+  <dest>
+    *: "ตกลงเสมอกัน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_OFFER
+  desc: menu entry
+  user: chessbox
+  <source>
+    *: "Offer a draw"
+  </source>
+  <dest>
+    *: "ขอเสมอ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_OFFER_SENT
+  desc: short message
+  user: chessbox
+  <source>
+    *: "Draw offered"
+  </source>
+  <dest>
+    *: "ขอเสมอแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_SWAP
+  desc: menu entry: the computer goes on with my pieces, I with its
+  user: chessbox
+  <source>
+    *: "Swap sides"
+  </source>
+  <dest>
+    *: "สลับฝั่ง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_1_MIN
+  desc: how long the computer thinks, a choice for its level. At most 14 letters
+  user: chessbox
+  <source>
+    *: "1 min a move"
+  </source>
+  <dest>
+    *: "1 นาที/ตา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_3_MIN
+  desc: the same
+  user: chessbox
+  <source>
+    *: "3 min a move"
+  </source>
+  <dest>
+    *: "3 นาที/ตา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_HELP
+  desc: the help. Chess Games is a program (names in apps/plugins/names), My games an entry in it; Swap sides is in the menu
+  user: chessbox
+  <source>
+    *: "Move the cursor to one of your pieces and press Select, then on the square it goes to.|Hold Select for the menu: Resign, a draw and Leave. Holding Left leaves too.|A game that is over is saved: Chess Games shows it, under My games. The menu saves one that isn't.|Against the computer (GNU Chess) a pawn always becomes a queen. While it thinks, any key makes it move at once. On your move, Swap sides in the menu gives it your pieces."
+    touchscreen: "Tap one of your pieces, then the square it goes to. The menu has Resign, a draw and Leave.|A game that is over is saved: Chess Games shows it, under My games. The menu saves one that isn't.|Against the computer (GNU Chess) a pawn always becomes a queen. While it thinks, a tap makes it move at once. On your move, Swap sides in the menu gives it your pieces."
+  </source>
+  <dest>
+    *: "เลื่อนเคอร์เซอร์ไปที่หมากของคุณ กด Select แล้วกดที่ช่องปลายทาง|กด Select ค้างเพื่อเปิดเมนู: ยอมแพ้ ขอเสมอ และ ออกจากเกม การกด Left ค้างก็ออกได้|เกมที่จบแล้วจะถูกบันทึก ดูได้ในเกมหมากรุก ที่ เกมของฉัน เมนูใช้บันทึกเกมที่ยังไม่จบ|เมื่อเล่นกับคอม (GNU Chess) เบี้ยจะเลื่อนขั้นเป็นควีนเสมอ ขณะคอมคิด กดปุ่มใดก็ได้ ให้เดินทันที ในตาของคุณ สลับฝั่ง ในเมนู จะให้คอมใช้หมากของคุณ"
+    touchscreen: "แตะหมากของคุณ แล้วแตะช่องปลายทาง ในเมนูมี ยอมแพ้ ขอเสมอ และ ออกจากเกม|เกมที่จบแล้วจะถูกบันทึก ดูได้ในเกมหมากรุก ที่ เกมของฉัน เมนูใช้บันทึกเกมที่ยังไม่จบ|เมื่อเล่นกับคอม (GNU Chess) เบี้ยจะเลื่อนขั้นเป็นควีนเสมอ ขณะคอมคิด แตะจอให้เดินทันที ในตาของคุณ สลับฝั่ง ในเมนู จะให้คอมใช้หมากของคุณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHESS_ABOUT
+  desc: credits; the copyright lines stay in English
+  user: chessbox
+  <source>
+    *: "The computer is GNU Chess, as in the old Chessbox: Copyright (C) 1986, 1987, 1988 Free Software Foundation, Inc. and Copyright (c) 1988 John Stanback, under the CHESS General Public License, without any warranty.|The board, the rules and the pieces: GNU General Public License, version 2 or later."
+  </source>
+  <dest>
+    *: "คอมคือ GNU Chess เช่นเดียวกับ Chessbox เดิม: Copyright (C) 1986, 1987, 1988 Free Software Foundation, Inc. และ Copyright (c) 1988 John Stanback ภายใต้ CHESS General Public License โดยไม่มีการรับประกันใดๆ|กระดาน กติกา และตัวหมาก: GNU General Public License รุ่น 2 หรือใหม่กว่า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO
+  desc: the board game Go, by your language's usual name
+  user: btgo
+  <source>
+    *: "Go"
+  </source>
+  <dest>
+    *: "โกะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_COUNT
+  desc: the line above the board and the one under the result: points of both sides
+  user: btgo
+  <source>
+    *: "Black {1}, White {2}"
+  </source>
+  <dest>
+    *: "ดำ {1}, ขาว {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_DONE_COUNT
+  desc: the same once you have agreed to it. Short
+  user: btgo
+  <source>
+    *: "Done. Black {1}, White {2}"
+  </source>
+  <dest>
+    *: "จบแล้ว ดำ {1}, ขาว {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_SAVED
+  desc: short message. Go Games is a program; its translated name is in apps/plugins/names
+  user: btgo
+  <source>
+    *: "Saved: see Go Games"
+  </source>
+  <dest>
+    *: "บันทึกใน เกมโกะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_DEAD_MARKED
+  desc: short message: the computer marked the dead stones
+  user: btgo
+  <source>
+    *: "Dead stones marked"
+  </source>
+  <dest>
+    *: "ระบุหมากตายแล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_NONE_DEAD
+  desc: short message
+  user: btgo
+  <source>
+    *: "No dead stones"
+  </source>
+  <dest>
+    *: "ไม่มีหมากตาย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_COMPUTER_PASSES
+  desc: short message
+  user: btgo
+  <source>
+    *: "The computer passes"
+  </source>
+  <dest>
+    *: "คอมขอผ่าน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_MARK
+  desc: message after two passes. Done is a menu entry or button
+  user: btgo
+  <source>
+    *: "Mark the dead groups, then Done in the menu"
+    touchscreen: "Tap the dead groups, then Done"
+  </source>
+  <dest>
+    *: "ระบุหมากตาย เมนู: เสร็จ"
+    touchscreen: "แตะหมากตาย กดเสร็จ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_NO_LIBERTIES
+  desc: short message: a stone there would be taken at once
+  user: btgo
+  <source>
+    *: "No liberties there"
+  </source>
+  <dest>
+    *: "ตรงนั้นไม่มีลมหายใจ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_KO
+  desc: short message: the rule called ko forbids that move
+  user: btgo
+  <source>
+    *: "Ko: play elsewhere first"
+  </source>
+  <dest>
+    *: "โคะ: เดินที่อื่นก่อน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_COUNTING
+  desc: the line above the board: the computer looks for dead stones
+  user: btgo
+  <source>
+    *: "Counting"
+  </source>
+  <dest>
+    *: "กำลังนับ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_MOVING
+  desc: the line above the board: the computer was told to hurry
+  user: btgo
+  <source>
+    *: "Moving"
+  </source>
+  <dest>
+    *: "กำลังเดิน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_YOU_BLACK
+  desc: the line above the board: your turn, you have black
+  user: btgo
+  <source>
+    *: "Your move (black)"
+  </source>
+  <dest>
+    *: "ตาคุณ (ดำ)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_YOU_WHITE
+  desc: the line above the board: your turn, you have white
+  user: btgo
+  <source>
+    *: "Your move (white)"
+  </source>
+  <dest>
+    *: "ตาคุณ (ขาว)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_PASSED_YOU_BLACK
+  desc: the same after the other one passed. Short
+  user: btgo
+  <source>
+    *: "Passed. Your move (black)"
+  </source>
+  <dest>
+    *: "ผ่านแล้ว ตาคุณ (ดำ)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_PASSED_YOU_WHITE
+  desc: the same after the other one passed. Short
+  user: btgo
+  <source>
+    *: "Passed. Your move (white)"
+  </source>
+  <dest>
+    *: "ผ่านแล้ว ตาคุณ (ขาว)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_PASSED_BLACK
+  desc: the line above the board, two people on one device: the other side passed
+  user: btgo
+  <source>
+    *: "Passed. Black to move"
+  </source>
+  <dest>
+    *: "ผ่านแล้ว ตาฝ่ายดำ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_PASSED_WHITE
+  desc: the same
+  user: btgo
+  <source>
+    *: "Passed. White to move"
+  </source>
+  <dest>
+    *: "ผ่านแล้ว ตาฝ่ายขาว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_PASS
+  desc: button and menu entry: give up this turn
+  user: btgo
+  <source>
+    *: "Pass"
+  </source>
+  <dest>
+    *: "ผ่าน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_MOVE_NOW
+  desc: button and menu entry: the computer stops thinking and moves
+  user: btgo
+  <source>
+    *: "Move now"
+  </source>
+  <dest>
+    *: "เดินเลย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_DONE
+  desc: button and menu entry: the dead stones are marked. At most 9 letters
+  user: btgo
+  <source>
+    *: "Done"
+  </source>
+  <dest>
+    *: "เสร็จ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_RESUME
+  desc: button: play on. At most 9 letters
+  user: btgo
+  <source>
+    *: "Resume"
+  </source>
+  <dest>
+    *: "เล่นต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_RESUME_PLAY
+  desc: menu entry: play on
+  user: btgo
+  <source>
+    *: "Resume play"
+  </source>
+  <dest>
+    *: "กลับไปเล่นต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_BOARD
+  desc: label of a choice: 9 x 9, 13 x 13 or 19 x 19
+  user: btgo
+  <source>
+    *: "Board"
+  </source>
+  <dest>
+    *: "กระดาน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_KOMI
+  desc: label of a choice: points that White gets for moving second. The usual word
+  user: btgo
+  <source>
+    *: "Komi"
+  </source>
+  <dest>
+    *: "โคมิ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_HANDICAP
+  desc: label of a choice: stones that Black has on the board before play
+  user: btgo
+  <source>
+    *: "Handicap"
+  </source>
+  <dest>
+    *: "แต้มต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_NO_HANDICAP
+  desc: a choice for it
+  user: btgo
+  <source>
+    *: "None"
+  </source>
+  <dest>
+    *: "ไม่มี"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_THINKS
+  desc: label of a choice: how many seconds the computer thinks
+  user: btgo
+  <source>
+    *: "Thinking"
+  </source>
+  <dest>
+    *: "เวลาคิด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_GO_HELP
+  desc: the help. Pass, Resign, Save, Leave, Done, Resume and Move now are the menu's entries; Go Games is a program (names in apps/plugins/names), My games an entry in it
+  user: btgo
+  <source>
+    *: "Move the cursor and press Select to play. Hold Select for the menu: Pass, Resign, Save and Leave.|A game that is over is saved: Go Games shows it, under My games.|After two passes, select the groups that are dead, then Done in the menu when you both agree, or Resume play.|The score is the area: your living stones and the empty points only they reach. White has komi.|A handicap puts Black's stones on the star points before play, and White moves first; komi 0.5 suits it.|The computer plays on 9 x 9. It thinks for the time chosen; Move now in the menu makes it play sooner. After two passes it marks the dead groups: change any, then Done."
+    touchscreen: "Tap a point to play there; where the points are small, tap it again to confirm. Pass is under the board.|After two passes, tap the groups that are dead, then Done when you both agree, or Resume to play on.|The score is the area: your living stones and the empty points only they reach. White has komi.|A game that is over is saved: Go Games shows it, under My games. The menu saves one that isn't.|A handicap puts Black's stones on the star points before play, and White moves first; komi 0.5 suits it.|The computer plays on 9 x 9. It thinks for the time chosen; Move now makes it play sooner. After two passes it marks the dead groups: change any, then Done."
+  </source>
+  <dest>
+    *: "เลื่อนเคอร์เซอร์ แล้วกด Select เพื่อวางหมาก กด Select ค้างเพื่อเปิดเมนู: ผ่าน ยอมแพ้ บันทึก และ ออกจากเกม|เกมที่จบแล้วจะถูกบันทึก ดูได้ในเกมโกะ ที่ เกมของฉัน|หลังผ่านสองครั้ง เลือกกลุ่มหมากที่ตาย แล้วกด เสร็จ ในเมนู เมื่อตกลงกันได้ หรือ กลับไปเล่นต่อ|คะแนนคิดจากพื้นที่: หมากที่ยังรอด และจุดว่างที่มีแต่หมากคุณถึง ฝ่ายขาวได้โคมิ|แต้มต่อจะวางหมากดำ บนจุดดาวก่อนเริ่ม และขาวเดินก่อน ควรใช้โคมิ 0.5|คอมเล่นบนกระดาน 9 x 9 คิดตามเวลาที่เลือก เลือก เดินเลย ในเมนูเพื่อให้เดินเร็วขึ้น หลังผ่านสองครั้ง คอมจะทำเครื่องหมาย กลุ่มตาย: แก้ได้ตามต้องการ แล้วกด เสร็จ"
+    touchscreen: "แตะจุดเพื่อวางหมาก ถ้าจุดเล็ก ให้แตะซ้ำเพื่อยืนยัน ปุ่มผ่านอยู่ใต้กระดาน|หลังผ่านสองครั้ง แตะกลุ่มหมากที่ตาย แล้วกด เสร็จ เมื่อตกลงกันได้ หรือ เล่นต่อ|คะแนนคิดจากพื้นที่: หมากที่ยังรอด และจุดว่างที่มีแต่หมากคุณถึง ฝ่ายขาวได้โคมิ|เกมที่จบแล้วจะถูกบันทึก ดูได้ในเกมโกะ ที่ เกมของฉัน เมนูใช้บันทึกเกมที่ยังไม่จบ|แต้มต่อจะวางหมากดำ บนจุดดาวก่อนเริ่ม และขาวเดินก่อน ควรใช้โคมิ 0.5|คอมเล่นบนกระดาน 9 x 9 คิดตามเวลาที่เลือก เลือก เดินเลย เพื่อให้เดินเร็วขึ้น หลังผ่านสองครั้ง คอมจะทำเครื่องหมาย กลุ่มตาย: แก้ได้ตามต้องการ แล้วกด เสร็จ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT
+  desc: the program's name; as it is
+  user: rocktochat
+  <source>
+    *: "Rocktochat"
+  </source>
+  <dest>
+    *: "~Rocktochat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_CAME
+  desc: short message. %s: the other player's name
+  user: rocktochat
+  <source>
+    *: "Note from %s"
+  </source>
+  <dest>
+    *: "ข้อความจาก %s"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_YOU
+  desc: above your own notes, like the other one's name above theirs
+  user: rocktochat
+  <source>
+    *: "You"
+  </source>
+  <dest>
+    *: "คุณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_NO_LINK
+  desc: the title: the connection is away. %s: the other player's name. Short
+  user: rocktochat
+  <source>
+    *: "%s: no link"
+  </source>
+  <dest>
+    *: "%s: หลุด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_THEY_DRAW
+  desc: the title: they are drawing a note. %s: the other player's name. Short
+  user: rocktochat
+  <source>
+    *: "%s draws..."
+  </source>
+  <dest>
+    *: "%s กำลังวาด..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_DRAW_ON
+  desc: hint on the bottom line: draw on a copy of this note. Short
+  user: rocktochat
+  <source>
+    *: "Draw on it"
+  </source>
+  <dest>
+    *: "วาดทับ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_NEW
+  desc: button and title: a new note, drawn by hand
+  user: rocktochat
+  <source>
+    *: "New note"
+  </source>
+  <dest>
+    *: "โน้ตใหม่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_NEW_NO_LINK
+  desc: the same title while the connection is away. Short
+  user: rocktochat
+  <source>
+    *: "New note (no link)"
+  </source>
+  <dest>
+    *: "โน้ตใหม่ (หลุด)"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_NONE
+  desc: as a title in the middle of the empty page
+  user: rocktochat
+  <source>
+    *: "No notes yet"
+  </source>
+  <dest>
+    *: "ยังไม่มีโน้ต"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_NONE_HINT
+  desc: the line under it
+  user: rocktochat
+  <source>
+    *: "Draw or write one"
+  </source>
+  <dest>
+    *: "วาดหรือเขียนสักอัน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_PEN
+  desc: hint on the bottom line: the thin pen is chosen. Short
+  user: rocktochat
+  <source>
+    *: "Pen"
+  </source>
+  <dest>
+    *: "ปากกา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_THICK_PEN
+  desc: hint: the thick pen is chosen. Short
+  user: rocktochat
+  <source>
+    *: "Thick pen"
+  </source>
+  <dest>
+    *: "ปากกาหนา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_ERASER
+  desc: hint: the eraser is chosen. Short
+  user: rocktochat
+  <source>
+    *: "Eraser"
+  </source>
+  <dest>
+    *: "ยางลบ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_LETTERS
+  desc: on the button that writes text with the keyboard: two letters of your alphabet, large and small
+  user: rocktochat
+  <source>
+    *: "Ab"
+  </source>
+  <dest>
+    *: "กข"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_LIFT
+  desc: hint on the bottom line: Select lifts the pen; held, it goes to the tools. Short
+  user: rocktochat
+  <source>
+    *: "Lift, hold: tools"
+  </source>
+  <dest>
+    *: "ยก, ค้าง: เครื่องมือ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_PEN_DOWN
+  desc: hint: Select puts the pen on the paper. Short
+  user: rocktochat
+  <source>
+    *: "Pen down"
+  </source>
+  <dest>
+    *: "วางปากกา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_DRAW
+  desc: hint: what Select does, one word
+  user: rocktochat
+  <source>
+    *: "Draw"
+  </source>
+  <dest>
+    *: "วาด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_WRITE
+  desc: hint: what Select does, one word: write text
+  user: rocktochat
+  <source>
+    *: "Write"
+  </source>
+  <dest>
+    *: "เขียน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_UNDO
+  desc: hint: what Select does, one word
+  user: rocktochat
+  <source>
+    *: "Undo"
+  </source>
+  <dest>
+    *: "เลิกทำ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_CLEAR
+  desc: hint: what Select does, one word: empties the paper
+  user: rocktochat
+  <source>
+    *: "Clear"
+  </source>
+  <dest>
+    *: "ล้าง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_SEND
+  desc: hint: what Select does, one word
+  user: rocktochat
+  <source>
+    *: "Send"
+  </source>
+  <dest>
+    *: "ส่ง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_EMPTY
+  desc: short message: the paper is empty
+  user: rocktochat
+  <source>
+    *: "Draw something first"
+  </source>
+  <dest>
+    *: "วาดอะไรก่อน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_SENDING
+  desc: short message
+  user: rocktochat
+  <source>
+    *: "Still sending the last one"
+  </source>
+  <dest>
+    *: "กำลังส่งอันก่อนอยู่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_CHAT_HELP
+  desc: the help. "Ab" is the text on a button: as you translated it. The sign \" is a quotation mark; use those of your language or none
+  user: rocktochat
+  <source>
+    *: "The arrows move over the paper. Select puts the pen down and lifts it.|Hold Select, or go down past the paper's edge, for the tools: pen, text, undo, clear, send.|Select a note in the chat to draw on a copy of it."
+    touchscreen: "Draw with a finger. The first button changes the pen: thin, thick, eraser. Ab writes text.|Undo twice brings back what it took away.|Tap a note in the chat to draw on a copy of it."
+  </source>
+  <dest>
+    *: "ปุ่มลูกศรเลื่อนบนกระดาษ Select วางและยกปากกา|กด Select ค้าง หรือเลื่อนลงเลยขอบกระดาษ เพื่อใช้เครื่องมือ: ปากกา ข้อความ เลิกทำ ล้าง ส่ง|เลือกโน้ตในแชท เพื่อวาดทับบนสำเนา"
+    touchscreen: "วาดด้วยนิ้ว ปุ่มแรกเปลี่ยนปากกา: บาง หนา ยางลบ ปุ่ม กข ใช้เขียนข้อความ|กดเลิกทำสองครั้ง เพื่อเอาสิ่งที่ลบไปคืนมา|แตะโน้ตในแชท เพื่อวาดทับบนสำเนา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK
+  desc: the program's name, a walkie-talkie; as it is
+  user: bttalkie
+  <source>
+    *: "Rockie Talkie"
+  </source>
+  <dest>
+    *: "~Rockie Talkie"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_LINK_LOST
+  desc: status, large. Short
+  user: bttalkie
+  <source>
+    *: "Link lost"
+  </source>
+  <dest>
+    *: "ขาดการเชื่อมต่อ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_NOT_THROUGH
+  desc: status, large: what you say doesn't arrive. Short
+  user: bttalkie
+  <source>
+    *: "Not getting through"
+  </source>
+  <dest>
+    *: "ส่งเสียงไม่ถึง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_BREAKS_UP
+  desc: status, large: their voice has gaps. %s: the other player's name
+  user: bttalkie
+  <source>
+    *: "%s breaks up"
+  </source>
+  <dest>
+    *: "เสียง %s ขาดๆ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_BOTH
+  desc: status, large. Short
+  user: bttalkie
+  <source>
+    *: "Both talking"
+  </source>
+  <dest>
+    *: "พูดพร้อมกัน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_YOU
+  desc: status, large. Short
+  user: bttalkie
+  <source>
+    *: "You are talking"
+  </source>
+  <dest>
+    *: "คุณกำลังพูด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_THEY
+  desc: status, large. %s: the other player's name
+  user: bttalkie
+  <source>
+    *: "%s is talking"
+  </source>
+  <dest>
+    *: "%s กำลังพูด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_MIC_OFF
+  desc: status, large. Short
+  user: bttalkie
+  <source>
+    *: "Microphone off"
+  </source>
+  <dest>
+    *: "ปิดไมค์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_READY
+  desc: status, large. Short
+  user: bttalkie
+  <source>
+    *: "Ready"
+  </source>
+  <dest>
+    *: "พร้อม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HOW_PUSH
+  desc: the line under the status. Right: the key
+  user: bttalkie
+  <source>
+    *: "Press or hold Right"
+    touchscreen: "Tap or hold to talk"
+  </source>
+  <dest>
+    *: "กดหรือกด Right ค้าง"
+    touchscreen: "แตะหรือกดค้างเพื่อพูด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HOW_PUSH_SELECT
+  desc: the same for players on which it is the key Select
+  user: bttalkie
+  <source>
+    *: "Press or hold Select"
+  </source>
+  <dest>
+    *: "กดหรือกด Select ค้าง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HOW_OPEN
+  desc: the line under the status: the microphone is open while you speak
+  user: bttalkie
+  <source>
+    *: "Speak, one at a time"
+  </source>
+  <dest>
+    *: "พูดทีละคน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HOW_PHONE
+  desc: the line under the status: both can speak at once, with headphones
+  user: bttalkie
+  <source>
+    *: "Both at once, headphones on"
+  </source>
+  <dest>
+    *: "พูดพร้อมกัน ใส่หูฟัง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HOW_PHONE_SHORT
+  desc: the same where there is little room
+  user: bttalkie
+  <source>
+    *: "With headphones on"
+  </source>
+  <dest>
+    *: "เมื่อใส่หูฟัง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_STOP
+  desc: the line under the status
+  user: bttalkie
+  <source>
+    *: "Press again to stop"
+    touchscreen: "Tap again to stop"
+  </source>
+  <dest>
+    *: "กดอีกครั้งเพื่อหยุด"
+    touchscreen: "แตะอีกครั้งเพื่อหยุด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_TURN_ON
+  desc: the line under the status: how the microphone goes on again. Right: the key
+  user: bttalkie
+  <source>
+    *: "Right turns it on"
+    touchscreen: "Tap to turn it on"
+  </source>
+  <dest>
+    *: "Right เปิดไมค์"
+    touchscreen: "แตะเพื่อเปิดไมค์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_TURN_ON_SELECT
+  desc: the same for players on which it is the key Select
+  user: bttalkie
+  <source>
+    *: "Select turns it on"
+  </source>
+  <dest>
+    *: "Select เปิดไมค์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_LET_GO
+  desc: the line under the status: release the key or button
+  user: bttalkie
+  <source>
+    *: "Let go to listen"
+  </source>
+  <dest>
+    *: "ปล่อยเพื่อฟัง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_PUSH
+  desc: one of three buttons side by side, the mode in which one presses to talk. At most 6 letters
+  user: bttalkie
+  <source>
+    *: "Push"
+  </source>
+  <dest>
+    *: "กดพูด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_OPEN
+  desc: one of three buttons: the microphone is open. At most 6 letters
+  user: bttalkie
+  <source>
+    *: "Open"
+  </source>
+  <dest>
+    *: "เปิด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_PHONE
+  desc: one of three buttons: both talk at once, as on the telephone. At most 7 letters
+  user: bttalkie
+  <source>
+    *: "Phone"
+  </source>
+  <dest>
+    *: "โทร"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_TALK
+  desc: hint on the bottom line, what the key does. One word
+  user: bttalkie
+  <source>
+    *: "Talk"
+  </source>
+  <dest>
+    *: "พูด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_MUTE
+  desc: hint: the key turns the microphone off. One word
+  user: bttalkie
+  <source>
+    *: "Mute"
+  </source>
+  <dest>
+    *: "ปิดไมค์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_UNMUTE
+  desc: hint: the key turns the microphone on. One word
+  user: bttalkie
+  <source>
+    *: "Unmute"
+  </source>
+  <dest>
+    *: "เปิดไมค์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HELP
+  desc: the help. Names of keys: Right, Select, Up, Down, Left. Phone is the button
+  user: bttalkie
+  <source>
+    *: "Press Right to talk and press again to listen, or hold it while you talk.|Select changes the mode. Open mic sends while you speak, one of you at a time; Right turns your microphone off.|The third mode is for when both of you wear headphones: you can talk at the same time.|Up and Down set the volume, Left leaves."
+    touchscreen: "Tap the large button to talk and tap again to listen, or hold it while you talk.|Open mic sends while you speak, one of you at a time. Tap the button to turn your microphone off.|Phone is for when both of you wear headphones: you can talk at the same time."
+  </source>
+  <dest>
+    *: "กด Right เพื่อพูด แล้วกดอีกครั้งเพื่อฟัง หรือกดค้างขณะพูด|Select เปลี่ยนโหมด โหมดเปิด จะส่งเสียงขณะที่คุณพูด ทีละคน Right ปิดไมค์ของคุณ|โหมดที่สาม ใช้เมื่อทั้งสองคนใส่หูฟัง: พูดพร้อมกันได้|Up และ Down ปรับความดัง Left ออก"
+    touchscreen: "แตะปุ่มใหญ่เพื่อพูด แล้วแตะอีกครั้งเพื่อฟัง หรือกดค้างขณะพูด|โหมดเปิด จะส่งเสียงขณะที่คุณพูด ทีละคน แตะปุ่มเพื่อปิดไมค์|โทร ใช้เมื่อทั้งสองคนใส่หูฟัง: พูดพร้อมกันได้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: BT_TALK_HELP_SELECT
+  desc: the same for players on which the keys Select and Right have changed places
+  user: bttalkie
+  <source>
+    *: "Press Select to talk and press again to listen, or hold it while you talk.|Right changes the mode. Open mic sends while you speak, one of you at a time; Select turns your microphone off.|The third mode is for when both of you wear headphones: you can talk at the same time.|Up and Down set the volume, Left leaves."
+  </source>
+  <dest>
+    *: "กด Select เพื่อพูด แล้วกดอีกครั้งเพื่อฟัง หรือกดค้างขณะพูด|Right เปลี่ยนโหมด โหมดเปิด จะส่งเสียงขณะที่คุณพูด ทีละคน Select ปิดไมค์ของคุณ|โหมดที่สาม ใช้เมื่อทั้งสองคนใส่หูฟัง: พูดพร้อมกันได้|Up และ Down ปรับความดัง Left ออก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

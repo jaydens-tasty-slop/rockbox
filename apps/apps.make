@@ -35,15 +35,15 @@ $(BUILDDIR)/apps/features: $(APPSDIR)/features.txt  $(BUILDDIR)/firmware/common/
 
 # genlang keeps the English IDs it gives .lng files in english.list and
 # reuses them while that is newer than english.lang: other features need
-# new IDs (the YP3 and the Lark players only; other targets build as
-# upstream's).
+# new IDs (the YP3, the SL6806 players and the Lark players only; other
+# targets build as upstream's).
 $(BUILDDIR)/apps/genlang-features:  $(BUILDDIR)/apps/features
 	$(call PRINTS,GEN $(subst $(BUILDDIR)/,,$@))tr \\n : < $< > $@
-ifneq ($(filter yp3 ts17 ts28,$(MODELNAME)),)
+ifneq ($(filter yp3 yp3access yp3t28m ts17 ts28 yp4 m7 d30,$(MODELNAME)),)
 	$(SILENT)rm -f $(BUILDDIR)/apps/lang/english.list
 endif
 
-ifneq ($(filter yp3 ts17 ts28,$(MODELNAME)),)
+ifneq ($(filter yp3 yp3access yp3t28m ts17 ts28 yp4 m7 d30,$(MODELNAME)),)
 # Modules reach core structs (mp3entry, user_settings, ...) by pointer, so a
 # layout change need not change the API size. With HAVE_EXACT_MODULE_API the
 # core and every module link in a hash of the core's view of the module API
@@ -60,6 +60,23 @@ $(BUILDDIR)/ram.link $(BUILDDIR)/apps/plugins/plugin.link \
 $(BUILDDIR)/apps/plugins/overlay_ref.link \
 $(BUILDDIR)/lib/rbcodec/codecs/codec.link: $(MODULE_BUILD_ID_LDS)
 CLEANOBJS += $(MODULE_BUILD_ID_LDS)
+endif
+
+ifneq ($(filter yp3 yp3t28m yp4 m7 d30,$(MODELNAME)),)
+# These functions are copied to RAM (recorder/row_code.h): they may take
+# addresses outside (FAR()), but a direct branch or load there, of the
+# compiler's own too, would miss from the copy
+ROW_CODE_OBJS := $(addprefix $(BUILDDIR)/apps/recorder/,jpeg_load.o resize.o)
+ROW_CODE_CHECKED := $(BUILDDIR)/apps/recorder/row_code.checked
+$(ROW_CODE_CHECKED): $(ROW_CODE_OBJS)
+	$(SILENT)for o in $^; do \
+		if $(OC:%objcopy=%objdump) -r -j .text.row_code -j .text.scaler_code $$o | \
+			grep R_ARM_ | grep -v 'R_ARM_ABS32 '; then \
+			echo "$$o: the code to copy needs FAR() for these"; exit 1; \
+		fi; \
+	done; touch $@
+$(BUILDDIR)/ram.link: $(ROW_CODE_CHECKED)
+CLEANOBJS += $(ROW_CODE_CHECKED)
 endif
 
 ASMDEFS_SRC += $(APPSDIR)/core_asmdefs.c

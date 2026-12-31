@@ -7,12 +7,21 @@
  * Keys: SELECT click = A (act / confirm), long SELECT or SELECT+LEFT = B
  * (action menu / cancel), hold SELECT+UP for 0.5 s = pause menu (resume /
  * help / quit).
+ * On touch players the panels are above the on-screen pad, which has A and B,
+ * and Start for the menu.
  * Save: the game's own 1 KiB EEPROM image in games/ardurogue.sav; quitting
  * from the menu saves the run, as does a USB connection. */
 #include "plugin.h"
 #include "lib/helper.h"
+#include "lib/licenses.h"
 #include "lib/playback_control.h"
 #include "lib/hint_strip.h"
+#include "lib/text_screen.h"
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/pad_game.h"
+#include "lib/pad_keys.h"
+#include "lib/shade_scale.h"
+#endif
 #include <setjmp.h>
 
 #if LCD_WIDTH < 128 || LCD_HEIGHT < 64 || !defined(HAVE_LCD_COLOR)
@@ -22,8 +31,15 @@
 #define SAVE_PATH PLUGIN_GAMES_DATA_DIR "/ardurogue.sav"
 #define PW 128
 #define PH 64
+#ifdef HAVE_ONSCREEN_PAD
+/* the two panels side by side, each half the screen's width */
+#define PANEL_SIZE 64
+#define VIEW_SIZE (LCD_WIDTH / 2)
+#define VIEW_Y ((ONSCREEN_PAD_CANVAS_H - VIEW_SIZE) / 2)
+#else
 #define X0 ((LCD_WIDTH - PW) / 2)
 #define Y0 ((LCD_HEIGHT - PH) / 2 - 4)
+#endif
 
 enum { AR_NONE, AR_UP, AR_DOWN, AR_LEFT, AR_RIGHT, AR_A, AR_B, AR_SAVEQUIT,
        AR_ABANDON };
@@ -34,6 +50,61 @@ extern void ar_load_save(void);
 static jmp_buf quit_env;
 static bool usb;
 static uint8_t shadow[PH / 8][PW]; /* bit y&7 of [y/8][x] */
+
+#ifdef HAVE_ONSCREEN_PAD
+static int panel_x;         /* the first column of the panel being drawn */
+static int title_x = -1;    /* the title's, drawn alone between the two places,
+                             * or -1 for the two panels */
+
+static void panel_row(int y, uint8_t *levels)
+{
+    const uint8_t *page = shadow[y / 8] + panel_x;
+    for(int x = 0; x < PANEL_SIZE; ++x)
+        levels[x] = page[x] >> (y % 8) & 1 ? SHADE_LEVELS : 0;
+}
+
+static void draw_panel(int x)
+{
+    static const struct { unsigned char ink[3], paper[3]; } colors[] = {
+        { { 120, 230, 130 }, { 12, 20, 14 } },  /* map */
+        { { 250, 200, 90 }, { 26, 18, 10 } },   /* text */
+    };
+    int i = x >= PANEL_SIZE;
+
+    panel_x = x;
+    shade_scale_init(PANEL_SIZE, PANEL_SIZE, x * VIEW_SIZE / PANEL_SIZE, VIEW_Y,
+                     VIEW_SIZE, VIEW_SIZE);
+    shade_scale_colors(colors[i].ink, colors[i].paper);
+    shade_scale_draw(panel_row);
+}
+
+static void draw_all(void)
+{
+    if(title_x >= 0)
+        draw_panel(title_x);
+    else {
+        draw_panel(0);
+        draw_panel(PANEL_SIZE);
+    }
+}
+
+static void draw_painted(int x)
+{
+    int new_title = x % PANEL_SIZE ? x : -1;
+    if(new_title != title_x) {
+        title_x = new_title;
+        rb->lcd_clear_display();
+        rb->lcd_update_rect(0, VIEW_Y, LCD_WIDTH, VIEW_SIZE);
+    }
+    draw_panel(x);
+}
+
+static void draw_chrome(void)
+{
+    rb->lcd_set_background(LCD_BLACK);
+    rb->lcd_clear_display();
+}
+#else
 static uint8_t panel[PW];          /* palette of each column: 0 map, 1 text */
 static bool sel_down, sel_used;
 
@@ -59,6 +130,16 @@ static void draw_cols(int c0, int c1)
     rb->lcd_update_rect(X0 + c0, Y0, c1 - c0, PH);
 }
 
+static void draw_all(void)
+{
+    draw_cols(0, PW);
+}
+
+static void draw_painted(int x)
+{
+    draw_cols(x, MIN(x + 64, PW));
+}
+
 static void draw_chrome(void)
 {
     rb->lcd_set_foreground(LCD_RGBPACK(250, 200, 90));
@@ -75,11 +156,12 @@ static void draw_chrome(void)
     rb->lcd_putsxy(2, LCD_HEIGHT - HINT_STRIP_LINE, menu_key_words("Hold Sel+Up=menu", keys, sizeof(keys)));
     rb->lcd_setfont(FONT_UI);
 }
+#endif /* HAVE_ONSCREEN_PAD */
 
 static void redraw(void)
 {
     draw_chrome();
-    draw_cols(0, PW);
+    draw_all();
     rb->lcd_update();
 }
 
@@ -89,23 +171,29 @@ void ar_paint(const uint8_t *b, int offset)
         int dx = offset + x;
         if(dx >= PW)
             break;
+#ifndef HAVE_ONSCREEN_PAD
         panel[dx] = offset >= 64 ? 1 : 0;
+#endif
         for(int page = 0; page < PH / 8; ++page)
             shadow[page][dx] = b[page * 64 + x];
     }
-    draw_cols(offset, MIN(offset + 64, PW));
+    draw_painted(offset);
 }
 
-#ifdef HAVE_BLUETOOTH_HID
-static unsigned pad_prev; /* game controller buttons already down */
+#ifdef HAVE_PAD_BUTTONS
+static unsigned pad_prev; /* game controller or pad buttons already down */
 #endif
 
 void ar_wait(void)
 {
     rb->sleep(HZ / 20);
     rb->button_clear_queue();
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
+#ifdef HAVE_ONSCREEN_PAD
+    pad_prev = rb->button_status();
+#else
     pad_prev = rb->button_status() & BUTTON_PAD_ALL; /* releases cleared too */
+#endif
 #endif
 }
 
@@ -140,34 +228,58 @@ void ar_quit(void)
     longjmp(quit_env, 1);
 }
 
+static void show_text(const char *text)
+{
+    if(usb)
+        return;
+    rb->lcd_set_foreground(LCD_WHITE);
+    rb->lcd_set_background(LCD_BLACK);
+    usb = text_screen(text);
+}
+
+#ifdef HAVE_ONSCREEN_PAD
 static void help(void)
 {
-    rb->splash(0, "Move with the D-pad (bumping attacks). SELECT = A: "
+    show_text("Move with the pad's directions; walking into a monster "
+        "attacks it. A repeats the last action and confirms. B opens the "
+        "action menu (use, drop, throw, shoot, wait, save) and cancels.\n\n"
+        "Descend the stairs, find the Amulet of Yendor and return to the "
+        "surface.\n\n" PAD_HELP_MENU "\n\n"
+        "The power sign on the pad saves the run and "
+        "leaves; a saved run can be loaded once, so save again.");
+}
+#else
+static void help(void)
+{
+    show_text("Move with the D-pad (bumping attacks). SELECT = A: "
         "repeat last action, confirm. Hold SELECT or SELECT+LEFT = B: "
         "action menu (use, drop, throw, shoot, wait, save), cancel.");
-    static char keys2[192];
-    rb->splash(0, menu_key_words(
-        "Hold SELECT+UP for 0.5 s: this menu. Save and Quit keeps your run; it is "
-        "deleted when loaded, so save again before leaving. Descend the "
-        "stairs, find the Amulet of Yendor, return to the surface.",
-        keys2, sizeof(keys2)));
+    show_text("Hold SELECT+UP for 0.5 s: this menu. Save and Quit "
+        "keeps your run; it is deleted when loaded, so save again before "
+        "leaving. Descend the stairs, find the Amulet of Yendor, return "
+        "to the surface.");
 }
+#endif
 
 static void about(void)
 {
-    rb->splash(0, "ArduRogue by Tiberius Brown. github.com/tiberiusbrown/ardurogue. "
-        "License: MPL-2.0 (full text in the plugin source tree, ardurogue/LICENSE). "
+    show_text("ArduRogue by Tiberius Brown.\n"
+        "github.com/ tiberiusbrown/ ardurogue\n\nLicense: MPL-2.0 (full text: "
+        "LICENSE.txt in " LICENSES_DIR " games/ardurogue/).\n\n"
         "Rockbox port for the YP3 player.");
 }
 
 /* Native start / pause menu. Returns AR_NONE to play, else a quit code. */
-static int menu(void)
+static int menu(bool paused)
 {
     MENUITEM_STRINGLIST(m, "ArduRogue", NULL, "Play / Resume", "Help",
                         "About", "Playback Control", "Save and Quit",
                         "Quit without Saving");
     int selected = 0, ret = AR_NONE;
     bool done = false;
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_begin();
+#endif
     while(!done) {
         switch(rb->do_menu(&m, &selected, NULL, false)) {
         case 0: done = true; break;
@@ -181,15 +293,68 @@ static int menu(void)
             ret = AR_SAVEQUIT;
             done = true;
             break;
-        default: done = true; break; /* cancel: back to the game */
+        default: /* cancel: back to the game, if there is one */
+            ret = paused ? AR_NONE : AR_ABANDON;
+            done = true;
+            break;
+        }
+        if(usb && !done) {  /* connected in a text above */
+            ret = AR_SAVEQUIT;
+            done = true;
         }
     }
-    redraw();
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_end();
+#else
     sel_down = sel_used = false;
+#endif
+    redraw();
     rb->button_clear_queue();
     return ret;
 }
 
+#ifdef HAVE_ONSCREEN_PAD
+int ar_wait_btn(void)
+{
+    static const struct { unsigned key; int code; } dirs[] = {
+        { BUTTON_PAD_UP, AR_UP },     { BUTTON_PAD_DOWN, AR_DOWN },
+        { BUTTON_PAD_LEFT, AR_LEFT }, { BUTTON_PAD_RIGHT, AR_RIGHT },
+    };
+    for(;;) {
+        int ev = rb->button_get_w_tmo(HZ);
+        if(ev == BUTTON_NONE)
+            continue;
+        if(rb->default_event_handler(ev) == SYS_USB_CONNECTED) {
+            usb = true;
+            return AR_SAVEQUIT;
+        }
+        if(IS_SYSEVENT(ev))
+            continue;
+        unsigned fresh = pad_pressed(&pad_prev, ev);
+        if(ev & BUTTON_REL)
+            continue;
+        /* walk on while a direction is held */
+        unsigned keys = ev & ~BUTTON_REPEAT;
+        if(fresh & BUTTON_PAD_HOME)
+            return AR_SAVEQUIT;
+        if(fresh & BUTTON_PAD_MENU) {
+            int r = menu(true);
+            pad_prev = rb->button_status();
+            if(r != AR_NONE)
+                return r;
+            continue;
+        }
+        if(fresh & BUTTON_PAD_A)
+            return AR_A;
+        if(fresh & BUTTON_PAD_B)
+            return AR_B;
+        unsigned walk = ev & BUTTON_REPEAT ? keys : fresh;
+        for(unsigned i = 0; i < ARRAYLEN(dirs); ++i)
+            if(walk & dirs[i].key)
+                return dirs[i].code;
+    }
+}
+#else
 /* The pause gesture: SELECT and UP held together for half a second. */
 static bool menu_held(void)
 {
@@ -211,7 +376,7 @@ int ar_wait_btn(void)
         unsigned base = ev & ~(BUTTON_REL | BUTTON_REPEAT);
         if(ev == BUTTON_NONE)
             continue;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         /* Game controller: A is the A button, B the B button (long press
            or chord on the keys), Options or PS opens the menu. An event
            carries every button held: act on new presses only. */
@@ -228,7 +393,7 @@ int ar_wait_btn(void)
             if(fresh & BUTTON_PAD_B)
                 return AR_B;
             if(fresh & (BUTTON_PAD_MENU | BUTTON_PAD_HOME)) {
-                int r = menu();
+                int r = menu(true);
                 pad_prev = rb->button_status() & BUTTON_PAD_ALL;
                 if(r != AR_NONE)
                     return r;
@@ -246,7 +411,7 @@ int ar_wait_btn(void)
         if(ev == BUTTON_SELECT)
             return AR_B;
         if(ev == (BUTTON_POWER | BUTTON_REL)) {
-            int r = menu();
+            int r = menu(true);
             if(r != AR_NONE)
                 return r;
             continue;
@@ -277,7 +442,7 @@ int ar_wait_btn(void)
                 if(base & BUTTON_LEFT)
                     return AR_B;
                 if((base & BUTTON_UP) && menu_held()) {
-                    int r = menu();
+                    int r = menu(true);
                     if(r != AR_NONE)
                         return r;
                 }
@@ -298,17 +463,28 @@ int ar_wait_btn(void)
     }
 }
 
+#endif /* HAVE_ONSCREEN_PAD */
+
 enum plugin_status plugin_start(const void *parameter)
 {
     (void)parameter;
+#ifdef HAVE_ONSCREEN_PAD
+    if(!pad_game_begin(ONSCREEN_PAD_CANVAS_H))
+        return PLUGIN_ERROR;
+#endif
     rb->lcd_set_viewport(NULL);
     rb->lcd_set_drawmode(DRMODE_SOLID);
     backlight_ignore_timeout();
+#ifndef HAVE_ONSCREEN_PAD
     rb->memset(panel, 0, sizeof(panel));
+#endif
     redraw();
     ar_load_save();
-    if(menu() == AR_NONE && !usb && !setjmp(quit_env))
+    if(menu(false) == AR_NONE && !usb && !setjmp(quit_env))
         ar_run();
     backlight_use_settings();
+#ifdef HAVE_ONSCREEN_PAD
+    pad_game_end();
+#endif
     return usb ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
 }

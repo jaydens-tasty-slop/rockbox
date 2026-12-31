@@ -483,6 +483,28 @@ static void val_to_selection(const struct settings_list *setting, int oldvalue,
     }
 }
 
+#ifdef HAVE_TOUCH_FLING
+/* A plugin's options are a page like a menu's: with the theme's title and Back,
+ * which plugins run without, and rows to tap, not the plugin's grid mode.
+ * Returns the touch mode to give back. */
+static enum touchscreen_mode touch_page_begin(void)
+{
+    const enum touchscreen_mode old_mode = touchscreen_get_mode();
+
+    FOR_NB_SCREENS(i)
+        viewportmanager_theme_enable(i, true, NULL);
+    touchscreen_set_list_mode(global_settings.touch_mode);
+    return old_mode;
+}
+
+static void touch_page_end(enum touchscreen_mode old_mode)
+{
+    touchscreen_set_mode(old_mode);
+    FOR_NB_SCREENS(i)
+        viewportmanager_theme_undo(i, false);
+}
+#endif
+
 bool option_screen(const struct settings_list *setting,
                    struct viewport parent[NB_SCREENS],
                    bool use_temp_var, const unsigned char* option_title)
@@ -514,9 +536,7 @@ bool option_screen(const struct settings_list *setting,
     else return false; /* only int/bools can go here */
     push_current_activity(ACTIVITY_OPTIONSELECT);
 #ifdef HAVE_TOUCH_FLING
-    /* a plugin's runs in its grid mode: the rows are tapped, as a menu's */
-    const enum touchscreen_mode old_mode = touchscreen_get_mode();
-    touchscreen_set_mode(global_settings.touch_mode);
+    const enum touchscreen_mode old_mode = touch_page_begin();
 #endif
     gui_synclist_init(&lists, value_setting_get_name_cb,
                       (void*)setting, false, 1, parent);
@@ -546,6 +566,9 @@ bool option_screen(const struct settings_list *setting,
         if (!allow_wrap)
             lists.wraparound = false;
 
+#ifdef HAVE_TOUCH_FLING
+        const int row_before = gui_synclist_get_sel_pos(&lists);
+#endif
         if (list_do_action(CONTEXT_LIST|ALLOW_SOFTLOCK, HZ, /* HZ so the status bar redraws */
                            &lists, &action))
         {
@@ -594,6 +617,17 @@ bool option_screen(const struct settings_list *setting,
         }
         else if (action == ACTION_STD_OK)
         {
+#ifdef HAVE_TOUCH_FLING
+            /* A quick tap selects its row and accepts it at once. A value
+             * between the rows stays if the row does. */
+            selected = gui_synclist_get_sel_pos(&lists);
+            if (selected != row_before)
+            {
+                *variable = selection_to_val(setting, selected);
+                if (var_type == F_T_BOOL && !use_temp_var)
+                    *(bool*)setting->setting = (*variable==1);
+            }
+#endif
             /* setting accepted, store now if it used a temp var */
             if (use_temp_var)
             {
@@ -609,7 +643,7 @@ bool option_screen(const struct settings_list *setting,
         else if(default_event_handler(action) == SYS_USB_CONNECTED)
         {
 #ifdef HAVE_TOUCH_FLING
-            touchscreen_set_mode(old_mode);
+            touch_page_end(old_mode);
 #endif
             pop_current_activity();
             return true;
@@ -629,7 +663,7 @@ bool option_screen(const struct settings_list *setting,
 
     }
 #ifdef HAVE_TOUCH_FLING
-    touchscreen_set_mode(old_mode);
+    touch_page_end(old_mode);
 #endif
     pop_current_activity();
     return false;

@@ -27,7 +27,12 @@
 #include "bt-yp3.h"
 #include "dev-yp3.h"
 #include "mmio-sl6801.h"
-#ifdef YP3_DEV
+/* The bring-up dumps and "bt rf"; not on the T28M, whose dev core is
+ * nearly full */
+#if defined(YP3_DEV) && !defined(YP3_VARIANT_T28M)
+#define BT_RF_DEV
+#endif
+#ifdef BT_RF_DEV
 #include <stdio.h>
 #include "core_alloc.h"
 #endif
@@ -45,13 +50,21 @@
 #define TRIM_RF_DEFAULT     4u          /* not valid (from stock firmware) */
 
 /* ---- Stock settings store (PSMP) ----
- * Flash 0x1fc000..0x1fffff. A log of records: a 12-byte header (magic
- * 55 aa, status, CRC-32 little endian, value length u16, id u16, name
- * length u8), then name and value. A changed setting is appended with the
- * same id and the old record's status bit 0 cleared. The CRC is CRC-32
- * without inversion over name, value, then the header with its CRC bytes
- * as 0xff. */
-#define PSMP_BASE           0x00dfc000  /* XIP view of flash 0x1fc000 */
+ * The flash's last 16 KiB (PSMP_FLASH; the SL6806's has the same format,
+ * Y4-F-0172). A log of records: a 12-byte header (magic 55 aa, status,
+ * CRC-32 little endian, value length u16, id u16, name length u8), then
+ * name and value. A changed setting is appended with the same id and the
+ * old record's status bit 0 cleared. The CRC is CRC-32 without inversion
+ * over name, value, then the header with bytes PSMP_CRC_BLANK..PSMP_LEN - 1
+ * as 0xff: its CRC bytes (the SL6806: its status byte too, Y4-F-0172). */
+#if SL6801_CHIP == 6806
+#define PSMP_FLASH          0x3fc000
+#define PSMP_CRC_BLANK      PSMP_STATUS
+#else
+#define PSMP_FLASH          0x1fc000
+#define PSMP_CRC_BLANK      PSMP_CRC
+#endif
+#define PSMP_BASE           (SL6801_XIP_BASE + PSMP_FLASH)  /* XIP view */
 #define PSMP_SIZE           0x4000
 #define PSMP_HEADER         12
 #define PSMP_MAGIC0         0x55        /* header byte 0 */
@@ -103,7 +116,7 @@
 #define RF_POLL_US          20000u      /* bound on busy polls */
 #define RF_WAIT_LOOPS       100000000u  /* bound if the counter stalled */
 
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
 static uint32_t rf_log_t;   /* counter at the previous RF_LOG */
 static uint32_t rf_log_t0;  /* and at the start of bt_rf_yp3_init() */
 #define RF_LOG(fmt, ...) do { \
@@ -452,7 +465,7 @@ static bool psmp_crc_ok(const uint8_t *p, const struct psmp_rec *r)
 {
     uint8_t header[PSMP_HEADER];
     memcpy(header, p, PSMP_HEADER);
-    memset(header + PSMP_CRC, 0xff, sizeof r->crc);
+    memset(header + PSMP_CRC_BLANK, 0xff, PSMP_LEN - PSMP_CRC_BLANK);
     uint32_t sum = crc_32r(r->name, r->name_len, 0);
     sum = crc_32r(r->value, r->len, sum);
     return crc_32r(header, PSMP_HEADER, sum) == r->crc;
@@ -475,7 +488,7 @@ static const uint8_t *psmp_find(const char *name)
     return found;
 }
 
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
 /* Every record of the store, for "bt rf psmp". */
 static void psmp_list(void)
 {
@@ -539,7 +552,8 @@ static struct rf_cal *rf_cal;   /* the lent buffer, or NULL */
 static bool rf_cal_held;        /* it holds a blob of the right size */
 static bool rf_cal_fresh;       /* measured into it, not reported yet */
 
-/* The PSMP setting freq_drift (4 bytes, little endian), or FREQ_DRIFT_NONE */
+/* The PSMP setting freq_drift (little endian; 2 bytes on the SL6806,
+ * Y4-F-0172), or FREQ_DRIFT_NONE */
 static uint32_t rf_freq_drift(void)
 {
     uint8_t drift[4] = { 0 };
@@ -655,7 +669,7 @@ size_t bt_drv_cal_fresh(void)
 #define CELL_SYNTH          158
 #define CAL_N_OFFSET        7               /* second pass: N + 7 (F-0088) */
 
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
 static bool rf_dump_first_tune;
 static unsigned rf_tune_count;
 static void rf_dump(uint32_t base, uint32_t size);
@@ -666,7 +680,7 @@ static bool rf_tune(unsigned channel, bool per_channel_cal)
 {
     if (!rf_strobe(SYNTH, SYNTH_MANUAL, SYNTH_CHANNEL, channel, SYNTH_START))
         return false;
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
     if (per_channel_cal && rf_dump_first_tune) {   /* F-0137 */
         rf_dump_first_tune = false;
         rf_dump(RF_1000, 0x100);
@@ -674,10 +688,10 @@ static bool rf_tune(unsigned channel, bool per_channel_cal)
         rf_dump(RF_BASE + 0x200, 0x100);
         rf_dump(0x40080060, 0x20);      /* clock gates (F-0152) */
         rf_dump(0x400800c0, 0x40);      /* selectors 0x14..0x23 */
-        rf_dump(0x40085080, 0x40);      /* PMU sequencer ports */
+        rf_dump(PMU_BASE + 0x80, 0x40); /* PMU sequencer ports */
     }
 #endif
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
     if (per_channel_cal && (rf_tune_count < 3 || rf_tune_count == CHANNELS))
         dev_log("bt rf: tune %u at latch 10bc %08lx", rf_tune_count,
                 (unsigned long)REG(RF_BASE + 0x10bc));
@@ -753,7 +767,7 @@ static const struct rf_step rf_meas_prepare[] = {
 
 static bool rf_bringup(void)
 {
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
     {   /* F-0162: register file before any write */
         static const unsigned cells[] = { 0, 158, 244, 287 };
         uint32_t v[4] = { 0 };
@@ -800,14 +814,14 @@ static bool rf_bringup(void)
 #define IQ_SAMPLES          128
 #define IQ_REF_STEP         16          /* bin 2, 0.18 MHz */
 #define IQ_TEST_STEP        48          /* bin 6, 0.53 MHz: the channel edge */
-#define IQ_EDGE_LOSS_DB     1.0         /* most loss allowed at the edge */
+#define IQ_EDGE_LOSS_CDB    100         /* most loss allowed at the edge */
 #define IQ_CAPTURES         4           /* averaged per value */
-#define IQ_LEVEL_MIN_DBFS   (-40.0)     /* below: no tone came back */
+#define IQ_LEVEL_MIN_CDBFS  (-4000)     /* below: no tone came back */
 /* Checks that the loop carried the tone: the reference, below every
  * corner, stays flat over the values (F-0174 map), and the edge loss
  * grows from the widest to the narrowest value. Ours. */
-#define IQ_REF_SPREAD_DB    1.5
-#define IQ_EDGE_RISE_DB     0.5
+#define IQ_REF_SPREAD_CDB   150
+#define IQ_EDGE_RISE_CDB    50
 #define FIELD_TONE_A        6           /* entry 0 = -32 for the tone */
 #define FIELD_TONE_B        3           /* entry 0 = 1 */
 /* This unit's measured value (F-0131, F-0174), when the measurement fails */
@@ -897,16 +911,18 @@ static bool iq_load(unsigned step)
 }
 
 /* The level at every RF_10A4 value for the tone already playing, one
- * unit after each change */
-static bool iq_sweep(unsigned step, double db[IQ_VALUES])
+ * unit after each change, in hundredths of a dBFS */
+static bool iq_sweep(unsigned step, int16_t cdb[IQ_VALUES])
 {
+    double db;
     if (!iq_field3(7))
         return false;
     for (unsigned v = 0; v < IQ_VALUES; v++) {
         rf_set(IQ_REG, B(28, 24), V(IQ_SHIFT, v));
         rf_delay(1);
-        if (!iq_level(step / (TONE_POINTS / IQ_SAMPLES), &db[v]))
+        if (!iq_level(step / (TONE_POINTS / IQ_SAMPLES), &db))
             return false;
+        cdb[v] = db * 100;
     }
     return true;
 }
@@ -915,7 +931,7 @@ static bool iq_sweep(unsigned step, double db[IQ_VALUES])
  * them (`bt rf iqw MASK`) and add bit 6 (gate 35 at the reference
  * capture). */
 #define IQ_WORDS_ALL        0x3f
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
 static unsigned iq_words = IQ_WORDS_ALL;
 #else
 static const unsigned iq_words = IQ_WORDS_ALL;
@@ -992,12 +1008,12 @@ static bool iq_loopback_setup(void)
 /* In measurement mode after the channel sweeps (F-0148, F-0182, F-0186) */
 static bool rf_measure_iq(const uint32_t *channel, uint8_t *iq)
 {
-    static double ref[IQ_VALUES], test[IQ_VALUES];
+    int16_t ref[IQ_VALUES], test[IQ_VALUES];
     /* a fresh block for this group, as for the channels (F-0132), on the
      * static register file (F-0182, F-0186) */
     if (!rf_clocks_on() || !rf_bringup() || !load_cells(channel))
         return false;
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
     /* Dev mask bit 6: gate 35 (USB) on at the reference capture
      * (F-0189 (c)) */
     if ((iq_words & 64) && !sl6801_clock_gate_enable(CLK_GATE_ID_USB))
@@ -1021,7 +1037,7 @@ static bool rf_measure_iq(const uint32_t *channel, uint8_t *iq)
         !rf_strobe(LATCH_B, LATCH_B_MANUAL, 0, 0, LATCH_B_START) ||
         !rf_tune(IQ_CHANNEL, false) || !iq_load(IQ_REF_STEP))
         return false;
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
     rf_dump(RF_1000, 0x100);
     rf_dump(RF_BASE + 0x100, 0x40);  /* RF digital (F-0195 (b)) */
     rf_dump(RF_BASE + 0x300, 0x20);
@@ -1033,31 +1049,31 @@ static bool rf_measure_iq(const uint32_t *channel, uint8_t *iq)
     rf_set(RF_1000, RF_1000_TONE, 0);
     if (!ok)
         return false;
-    double lo = ref[0], hi = ref[0];
+    int lo = ref[0], hi = ref[0];
     for (unsigned v = 1; v < IQ_VALUES; v++) {
         lo = ref[v] < lo ? ref[v] : lo;
         hi = ref[v] > hi ? ref[v] : hi;
     }
-    /* narrowest value with the edge loss within IQ_EDGE_LOSS_DB */
+    /* narrowest value with the edge loss within IQ_EDGE_LOSS_CDB */
     unsigned best = IQ_VALUES;
     for (unsigned v = 0; v < IQ_VALUES; v++)
-        if (ref[v] - test[v] <= IQ_EDGE_LOSS_DB)
+        if (ref[v] - test[v] <= IQ_EDGE_LOSS_CDB)
             best = v;
-    bool carried = lo > IQ_LEVEL_MIN_DBFS && hi - lo <= IQ_REF_SPREAD_DB &&
+    bool carried = lo > IQ_LEVEL_MIN_CDBFS && hi - lo <= IQ_REF_SPREAD_CDB &&
         (ref[IQ_VALUES - 1] - test[IQ_VALUES - 1]) - (ref[0] - test[0]) >=
-            IQ_EDGE_RISE_DB;
-#ifdef YP3_DEV
+            IQ_EDGE_RISE_CDB;
+#ifdef BT_RF_DEV
     for (unsigned v = 0; v < IQ_VALUES; v += 4)
         dev_log("bt rf: iq %2u..%2u ref cdBFS/loss cdB %d/%d %d/%d %d/%d %d/%d", v,
-                v + 3, (int)(ref[v] * 100), (int)((ref[v] - test[v]) * 100),
-                (int)(ref[v + 1] * 100), (int)((ref[v + 1] - test[v + 1]) * 100),
-                (int)(ref[v + 2] * 100), (int)((ref[v + 2] - test[v + 2]) * 100),
-                (int)(ref[v + 3] * 100), (int)((ref[v + 3] - test[v + 3]) * 100));
+                v + 3, ref[v], ref[v] - test[v],
+                ref[v + 1], ref[v + 1] - test[v + 1],
+                ref[v + 2], ref[v + 2] - test[v + 2],
+                ref[v + 3], ref[v + 3] - test[v + 3]);
 #endif
     if (best == IQ_VALUES || !carried) {
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
         dev_log("bt rf: iq reference %d..%d cdBFS: no usable tone",
-                (int)(lo * 100), (int)(hi * 100));
+                lo, hi);
 #endif
         return false;
     }
@@ -1069,7 +1085,7 @@ static bool rf_measure_iq(const uint32_t *channel, uint8_t *iq)
  * and read the two results, at N and at N + 7; part 2, the I/Q value. */
 static bool rf_measure(struct rf_cal *c)
 {
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
     rf_dump_first_tune = false;
     rf_tune_count = 0;
 #endif
@@ -1086,7 +1102,7 @@ static bool rf_measure(struct rf_cal *c)
                             field_bits(FIELD_SYNTH_N, n);
             if (!regfile_write(CELL_SYNTH, word))
                 return false;
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
             if (pass == 0 && i < 2) {   /* F-0138: read it back */
                 uint32_t back = 0;
                 bool ok = regfile_read(CELL_SYNTH, &back);
@@ -1101,7 +1117,7 @@ static bool rf_measure(struct rf_cal *c)
             uint32_t raw_b = REG(TUNE_RESULT_B);
             uint32_t a = raw_a & TUNE_RESULT_A_MASK;
             uint32_t b = (raw_b >> TUNE_RESULT_B_SHIFT) & TUNE_RESULT_B_MASK;
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
             if (pass == 0 && i < 8)     /* compare with F-0142 */
                 dev_log("bt rf: ch %u 10bc %08lx 10c4 %08lx 10c8 %08lx "
                         "10cc %08lx", i,
@@ -1161,12 +1177,19 @@ static bool rf_apply(const struct rf_cal *c, uint32_t freq_drift)
     rf_set(RF_BASE + 0x1020, 0, 1u << 21);
     rf_set(RF_BASE + 0x1024, B(31, 28), 0);
     /* 8 */
+#if SL6801_CHIP == 6806
+    /* The SL6806's crystal trim goes in before the final tune (Y4-F-0170,
+     * S4) */
+    rf_set(PMU_XTAL, B(11, 4), V(4, freq_drift));
+#endif
     if (!rf_tune(FINAL_CHANNEL, false))
         return false;
     rf_set(SYNTH, SYNTH_MANUAL, 0);
     rf_set(RF_BASE + 0x10e4, B(29, 21), V(21, 7));
     /* 9 */
+#if SL6801_CHIP != 6806
     rf_set(PMU_XTAL, B(11, 4), V(4, freq_drift));
+#endif
     rf_set(RF_BASE + 0x10b8, B(30, 29), 0);
     REG(RF_BASE + 0x10bc) = RF_10BC_FINAL;
     if (!rf_strobe(LATCH_A, LATCH_A_MANUAL, LATCH_A_VALUE, V(8, 0x1a),
@@ -1195,7 +1218,11 @@ static bool rf_apply(const struct rf_cal *c, uint32_t freq_drift)
     REG(RF_BASE + 0x2f0) = 0x0022c3e8;
     REG(RF_BASE + 0x270) = 0x9a805e1b;
     REG(RF_BASE + 0x274) = 0x00f00341;
+#if SL6801_CHIP == 6806
+    REG(RF_BASE + 0x280) = 0x0f0ea000;     /* Y4-F-0170, M step 5 */
+#else
     REG(RF_BASE + 0x280) = 0x0eede000;
+#endif
     REG(RF_BASE + 0x20c) = 0x18601111;
     rf_set(RF_BASE + 0x290, 0x3f3f00, 0x393f00);
     REG(RF_BASE + 0x21c) = 0x000cb88a;
@@ -1245,7 +1272,7 @@ bool bt_rf_yp3_init(void)
     bool cached = rf_cal && rf_cal_held && rf_cal_valid(rf_cal, key);
     bool ok;
 
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
     rf_log_t = rf_log_t0 = COUNTER;
 #endif
     RF_LOG("freq_drift %#lx, %s calibration", (unsigned long)freq_drift,
@@ -1279,7 +1306,7 @@ void bt_rf_yp3_off(void)
     sl6801_clock_gate_disable(CLK_GATE_ID_BT);
 }
 
-#ifdef YP3_DEV
+#ifdef BT_RF_DEV
 static bool rf_clocked(void)
 {
     if (rf_clocks_running())
@@ -1334,8 +1361,45 @@ static void dev_init(void)
 }
 
 /* bt rf init | off | regs | cells | cal [clear] | psmp NAME */
+#if SL6801_CHIP == 6806
+/* "bt rf em": how much of the exchange-memory window answers, the BT clocks
+ * on first (the window is on their domain). A marker in each KiB of
+ * BT_EM_BASE..BT_EM_END, then read back: the first KiB that differs, and
+ * what it read (a lower KiB's marker: the memory wraps there). The ROM
+ * controller's pools need it to 0x400369c8 at least (Y4-F-0166). */
+static void em_probe(void)
+{
+    const uint32_t kib = 1024, n = (BT_EM_END - BT_EM_BASE) / kib;
+    if (!bt_yp3_clocks_on()) {
+        dev_log("bt rf em: the BT clocks did not come up");
+        return;
+    }
+    for (uint32_t k = 0; k < n; k++)
+        REG(BT_EM_BASE + k * kib) = 0xa5e30000u | k;
+    REG(BT_EM_END - 4) = 0x5ae3c3a5u;
+    for (uint32_t k = 0; k < n; k++) {
+        uint32_t v = REG(BT_EM_BASE + k * kib);
+        if (v != (0xa5e30000u | k)) {
+            dev_log("bt rf em: %08lx reads %08lx: %lu KiB answer",
+                    (unsigned long)(BT_EM_BASE + k * kib), (unsigned long)v,
+                    (unsigned long)k);
+            return;
+        }
+    }
+    dev_log("bt rf em: all %lu KiB answer (to %08lx), last word %08lx",
+            (unsigned long)n, (unsigned long)BT_EM_END,
+            (unsigned long)REG(BT_EM_END - 4));
+}
+#endif
+
 bool bt_rf_yp3_dev(char *arg)
 {
+#if SL6801_CHIP == 6806
+    if (!strcmp(arg, "em")) {
+        em_probe();
+        return true;
+    }
+#endif
     if (!strcmp(arg, "cal")) {
         const struct rf_cal *c = rf_cal;
         if (!c && dev_cal_handle > 0)
@@ -1369,7 +1433,7 @@ bool bt_rf_yp3_dev(char *arg)
         if (p && psmp_decode(p, &r))
             dev_log("psmp %s: flash %06lx, %u bytes: %02x %02x %02x %02x",
                     arg + 5, (unsigned long)(p - (const uint8_t *)PSMP_BASE
-                                             + 0x1fc000),
+                                             + PSMP_FLASH),
                     (unsigned)r.len, r.value[0], r.value[1],
                     r.len > 2 ? r.value[2] : 0, r.len > 3 ? r.value[3] : 0);
         else

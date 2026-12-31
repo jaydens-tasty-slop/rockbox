@@ -15,9 +15,9 @@ static const char *const help[] = {
     "An Omega Race style arcade shooter: bounce around the arena and "
     "shoot the drones, command ships and mines.", "",
     "Left/Right: rotate. Up: thrust. Down: reverse thrust.", "",
-    "Select: full-auto fire (B).", "",
-    "Select + Down: single shot (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: full-auto fire (B).", "B: full-auto fire."), "",
+    AB_HELP("Select + Down: single shot (A).", "A: single shot."), "",
+    AB_HELP_MENU,
     NULL
 };
 

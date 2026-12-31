@@ -360,7 +360,7 @@ int midi_load(const char *path, char *err, size_t errlen)
     struct cell *tmp = NULL;
     int fd = rb->open(path, O_RDONLY);
     if (fd < 0) {
-        rb->strlcpy(err, "Cannot open file", errlen);
+        rb->strlcpy(err, ui_tr(ROCKTRACK_CANT_OPEN_FILE), errlen);
         return -1;
     }
     long size = rb->ffilesize(fd);
@@ -370,27 +370,27 @@ int midi_load(const char *path, char *err, size_t errlen)
         file = pool_alloc(size);
     if (!x || !file) {
         rb->close(fd);
-        FAIL("MIDI file too big");
+        FAIL(ui_tr(ROCKTRACK_MIDI_TOO_BIG));
     }
     rb->memset(x, 0, sizeof(*x));
     bool ok = rb->read(fd, file, size) == size;
     rb->close(fd);
     if (!ok || rb->memcmp(file, "MThd", 4) || be32(file + 4) < 6)
-        FAIL("Not a MIDI file");
+        FAIL(ui_tr(ROCKTRACK_NOT_MIDI));
     if (file[9] > 1)
-        FAIL("MIDI type 2 is not supported");
+        FAIL(ui_tr(ROCKTRACK_MIDI_TYPE_2));
     unsigned ppq = file[12] << 8 | file[13];
     if (ppq & 0x8000)               /* SMPTE time: ticks per second / 2 */
         ppq = (unsigned)(-(int8_t)(ppq >> 8)) * (ppq & 0xff) / 2;
     if (!ppq)
-        FAIL("Not a MIDI file");
+        FAIL(ui_tr(ROCKTRACK_NOT_MIDI));
 
     parse_file(x, file, size);                      /* count the notes */
     if (!x->count)
-        FAIL("No notes in this file");
+        FAIL(ui_tr(ROCKTRACK_MIDI_NO_NOTES));
     x->n = pool_alloc(x->count * sizeof(struct mnote));
     if (!x->n)
-        FAIL("MIDI file too big");
+        FAIL(ui_tr(ROCKTRACK_MIDI_TOO_BIG));
     x->cap = x->count;
     x->count = 0;
     parse_file(x, file, size);
@@ -445,7 +445,7 @@ int midi_load(const char *path, char *err, size_t errlen)
             if (song.nins >= MAX_INS ||
                 !instr_new_synth(song.nins, p->name, p->src, p->a, p->b,
                                  p->atk, p->dec, p->sus, p->rel))
-                FAIL("Out of memory");
+                FAIL(ui_tr(ROCKTRACK_LOAD_NO_MEMORY));
             ins_of[k] = song.nins;
         }
         n->prog = ins_of[k];
@@ -460,14 +460,14 @@ int midi_load(const char *path, char *err, size_t errlen)
     song.speed = 24 / rpb;
     song.bpm = bpm_of(tempo_us);
     if (!song_set_channels(nch))
-        FAIL("Out of memory");
+        FAIL(ui_tr(ROCKTRACK_LOAD_NO_MEMORY));
 
     int npos = (rows_total + PAT_ROWS - 1) / PAT_ROWS;
     bool cut = npos > MAX_ORD;
     npos = MIN(npos, MAX_ORD);
     tmp = pool_alloc(PAT_ROWS * nch * sizeof(struct cell));
     if (!tmp)
-        FAIL("Out of memory");
+        FAIL(ui_tr(ROCKTRACK_LOAD_NO_MEMORY));
     int npat = 0;
     for (int p = 0; p < npos; p++) {
         int base = p * PAT_ROWS;
@@ -483,9 +483,10 @@ int midi_load(const char *path, char *err, size_t errlen)
         song.nord = p + 1;
     }
     if (cut)
-        app_message("Out of room: the song is cut short");
+        app_message(ui_tr(ROCKTRACK_SONG_CUT));
     else if (dropped)
-        app_message("%d notes dropped: over %d at once", dropped, LANES);
+        app_message_two(ui_plural(ROCKTRACK_NOTES_DROPPED, dropped), dropped,
+                        LANES);
     ret = 0;
 out:
     pool_free(tmp);

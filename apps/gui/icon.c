@@ -32,6 +32,9 @@
 #include "filetypes.h"
 #include "language.h"
 #include "misc.h"
+#ifdef HAVE_PLUGIN_INFO
+#include "plugin_list.h"
+#endif
 
 #include "bitmaps/default_icons.h"
 #if defined(HAVE_REMOTE_LCD) && (NB_SCREENS > 1)
@@ -102,6 +105,18 @@ static void put_iconxy(struct screen * display,
     const int height = ICON_HEIGHT(screen);
     const int is_rtl = lang_is_rtl();
     const struct bitmap *iconset;
+
+#ifdef HAVE_PLUGIN_INFO
+    if (icon >= Icon_Plugin_Item)
+    {
+        int x = is_rtl ? display->getwidth() - xpos - width : xpos;
+        if (screen == SCREEN_MAIN &&
+            plugin_list_draw_icon(display, x, ypos, height,
+                                  icon - Icon_Plugin_Item))
+            return;
+        icon = Icon_Plugin;
+    }
+#endif
 
     if (icon <= Icon_NOICON)
     {
@@ -251,6 +266,31 @@ void icons_init(void)
 #endif
     }
 }
+
+#if defined(HAVE_PLUGIN_INFO) && defined(HAVE_LCD_COLOR)
+int get_icon_centre(enum themable_icons icon)
+{
+    const struct iconset *set = &iconsets[Iconset_user][SCREEN_MAIN];
+    const int width = ICON_WIDTH(SCREEN_MAIN);
+    const int height = ICON_HEIGHT(SCREEN_MAIN);
+    int left = width, right = -1;
+
+    if (!set->loaded || set->bmp.alpha_offset <= 0)
+        return width / 2;
+    /* 4 bits a pixel, 15 is clear; the rows are of an even width */
+    const int stride = ALIGN_UP(width, 2) / 2;
+    const unsigned char *alpha = set->bmp.data + set->bmp.alpha_offset +
+                                 icon * height * stride;
+    for (int y = 0; y < height; y++, alpha += stride)
+        for (int x = 0; x < width; x++)
+            if (((alpha[x / 2] >> (x % 2 * 4)) & 15) < 8)
+            {
+                left = MIN(left, x);
+                right = MAX(right, x);
+            }
+    return right < 0 ? width / 2 : (left + right + 1) / 2;
+}
+#endif
 
 int get_icon_width(enum screen_type screen_type)
 {

@@ -67,6 +67,9 @@ static struct imgview_settings settings =
     true
 };
 static struct imgview_settings old_settings;
+#ifdef IMGVIEW_MENU_HINT
+static bool hint_shown = false;
+#endif
 
 static struct configdata config[] =
 {
@@ -79,6 +82,9 @@ static struct configdata config[] =
     { TYPE_INT, SS_MIN_TIMEOUT, SS_MAX_TIMEOUT,
         { .int_p = &settings.ss_timeout }, "Slideshow Time", NULL },
     { TYPE_BOOL, 0, 1, { .bool_p = &settings.hide_info }, "Hide Info", NULL },
+#ifdef IMGVIEW_MENU_HINT
+    { TYPE_BOOL, 0, 1, { .bool_p = &hint_shown }, "Menu Hint Shown", NULL },
+#endif
 };
 
 static void cb_progress(int current, int total);
@@ -201,6 +207,9 @@ static int change_filename(int direct)
 
     if (entries == 0)
     {
+#ifdef HAVE_PLUGIN_REPAIRS
+        return PLUGIN_OK;               /* the user knows why: skip_picture() */
+#endif
         rb->splash(HZ, "No supported files");
         return PLUGIN_ERROR;
     }
@@ -213,6 +222,15 @@ static int change_filename(int direct)
 
     return PLUGIN_OTHER;
 }
+
+#ifdef HAVE_PLUGIN_REPAIRS
+static int skip_picture(const char *reason)
+{
+    rb->splash(HZ * 2, reason);
+    file_pt[curfile] = NULL;
+    return change_filename(direction);
+}
+#endif
 
 /* switch off overlay, for handling SYS_ events */
 static void cleanup(void *parameter)
@@ -413,7 +431,7 @@ static int ask_and_get_audio_buffer(const char *filename)
             case IMGVIEW_MENU:
                 return PLUGIN_OK;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
                 iv_api.plug_buf = false;
                 buf = rb->plugin_get_audio_buffer(&buf_size);
@@ -476,6 +494,53 @@ static int ask_and_get_audio_buffer(const char *filename)
 }
 #endif /* USE_PLUG_BUF */
 
+#ifdef HAVE_SMALL_PICTURES
+static bool zoomed;             /* or about to be: the edges look around then */
+static long leaving_button;     /* what stopped the decoder */
+
+static bool closes_viewer(long event)
+{
+    return event == SYS_USB_CONNECTED || event == SYS_POWEROFF || event == SYS_REBOOT;
+}
+
+static bool wants_away(void)
+{
+    while (rb->button_queue_count())
+    {
+        long button = rb->button_get(false);
+        bool other = button == IMGVIEW_LEFT || button == IMGVIEW_RIGHT;
+
+        if (closes_viewer(button) || button == IMGVIEW_QUIT
+            || (other && entries > 1 && !zoomed))
+        {
+            leaving_button = button;
+            return true;
+        }
+        if (IS_SYSEVENT(button) && rb->default_event_handler(button))
+        {
+            rb->lcd_clear_display();        /* the core may have shown a message */
+            rb->lcd_update();
+        }
+    }
+    return false;
+}
+
+/* What the button that stopped the decoder asks for */
+static int leave_unfinished(void)
+{
+    iv_api.stop = iv_api.running_slideshow = false;
+    if (leaving_button == IMGVIEW_QUIT)
+        return PLUGIN_OK;
+    if (leaving_button == IMGVIEW_LEFT)
+        return change_filename(DIR_PREV);
+    if (leaving_button == IMGVIEW_RIGHT)
+        return change_filename(DIR_NEXT);
+    if (rb->default_event_handler_ex(leaving_button, cleanup, NULL) == SYS_USB_CONNECTED)
+        return PLUGIN_USB_CONNECTED;
+    return PLUGIN_OTHER;                /* the same picture again */
+}
+#endif
+
 /* callback updating a progress meter while image decoding */
 static void cb_progress(int current, int total)
 {
@@ -506,6 +571,9 @@ static void cb_progress(int current, int total)
     }
 
     rb->yield(); /* be nice to the other threads */
+#ifdef HAVE_SMALL_PICTURES
+    iv_api.stop = iv_api.stop || wants_away();
+#endif
 }
 
 #define VSCROLL (LCD_HEIGHT/8)
@@ -573,12 +641,14 @@ static void pan_view_up(struct image_info *info)
    the bottom */
 static void pan_view_down(struct image_info *info)
 {
+#ifndef HAVE_LCD_PALETTE
     static fb_data *lcd_fb = NULL;
     if (!lcd_fb)
     {
         struct viewport *vp_main = *(rb->screens[SCREEN_MAIN]->current_viewport);
         lcd_fb = vp_main->buffer->fb_ptr;
     }
+#endif
 
     int move;
 
@@ -596,9 +666,13 @@ static void pan_view_down(struct image_info *info)
                image data that had an error history when it was drawn.
              */
             move++, info->y--;
+#ifdef HAVE_LCD_PALETTE
+            rb->lcd_read_row(0, LCD_HEIGHT - move, LCD_WIDTH, rgb_linebuf);
+#else
             rb->memcpy(rgb_linebuf,
                     lcd_fb + (LCD_HEIGHT - move)*LCD_WIDTH,
                     LCD_WIDTH*sizeof (fb_data));
+#endif
         }
 #endif
 
@@ -610,8 +684,12 @@ static void pan_view_down(struct image_info *info)
          && settings.jpeg_dither_mode == DITHER_DIFFUSION)
         {
             /* Cover the first row drawn with previous image data. */
+#ifdef HAVE_LCD_PALETTE
+            rb->lcd_bitmap(rgb_linebuf, 0, LCD_HEIGHT - move, LCD_WIDTH, 1);
+#else
             rb->memcpy(lcd_fb + (LCD_HEIGHT - move)*LCD_WIDTH,
                         rgb_linebuf, LCD_WIDTH*sizeof (fb_data));
+#endif
             info->y++;
         }
 #endif
@@ -791,11 +869,14 @@ static int scroll_bmp(struct image_info *info, bool initial_frame)
             if (lastbutton != IMGVIEW_MENU_PRE)
                 break;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_MENU:
 #endif
 #ifdef USEGSLIB
             grey_show(false); /* switch off greyscale overlay */
+#endif
+#ifdef HAVE_LCD_PALETTE
+            rb->lcd_set_dither(false);
 #endif
             FOR_NB_SCREENS(i)
                 rb->viewportmanager_theme_enable(i, true, NULL);
@@ -810,6 +891,9 @@ static int scroll_bmp(struct image_info *info, bool initial_frame)
             rb->lcd_set_backdrop(NULL);
             rb->lcd_set_foreground(LCD_WHITE);
             rb->lcd_set_background(LCD_BLACK);
+#endif
+#ifdef HAVE_LCD_PALETTE
+            rb->lcd_set_dither(true);
 #endif
             rb->lcd_clear_display();
 
@@ -832,7 +916,7 @@ static int scroll_bmp(struct image_info *info, bool initial_frame)
             break;
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_HOME:
             return PLUGIN_OK;
 
@@ -870,13 +954,29 @@ static int scroll_bmp(struct image_info *info, bool initial_frame)
 
 /********************* main function *************************/
 
+#ifdef HAVE_SMALL_PICTURES
+static bool has_smaller_decoder(void)
+{
+    return image_type == IMAGE_JPEG || image_type == IMAGE_JPEG_PROGRESSIVE;
+}
+#endif
+
+static int smallest_scale(void)
+{
+#ifdef HAVE_SMALL_PICTURES
+    if (image_type == IMAGE_JPEG_SMALL || image_type == IMAGE_PNG)
+        return 64;
+#endif
+    return 8;
+}
+
 /* how far can we zoom in without running out of memory */
 static int min_downscale(int bufsize)
 {
-    int downscale = 8;
+    int downscale = smallest_scale();
 
-    if (imgdec->img_mem(8) > bufsize)
-        return 0; /* error, too large, even 1:8 doesn't fit */
+    if (imgdec->img_mem(downscale) > bufsize)
+        return 0; /* error, too large, even the smallest doesn't fit */
 
     while (downscale > 1 && imgdec->img_mem(downscale/2) <= bufsize)
         downscale /= 2;
@@ -889,7 +989,7 @@ static int max_downscale(struct image_info *info)
 {
     int downscale = 1;
 
-    while (downscale < 8 && (info->x_size/downscale > LCD_WIDTH
+    while (downscale < smallest_scale() && (info->x_size/downscale > LCD_WIDTH
                           || info->y_size/downscale > LCD_HEIGHT))
     {
         downscale *= 2;
@@ -964,17 +1064,37 @@ reload_decoder:
     }
     rb->memset(info, 0, sizeof(*info));
     remaining = buf_size;
+#ifdef HAVE_SMALL_PICTURES
+    zoomed = false;
+#endif
 
+#ifdef HAVE_SMALL_PICTURES
+    iv_api.stop = wants_away();
+    if (iv_api.stop)
+        return leave_unfinished();
+#else
     if (rb->button_get(false) == IMGVIEW_MENU)
         status = PLUGIN_ABORT;
     else
+#endif
         status = imgdec->load_image(filename, info, buf, &remaining, offset, filesize);
 
+#ifdef HAVE_SMALL_PICTURES
+    if (iv_api.stop)
+        return leave_unfinished();
+#endif
     if (status == PLUGIN_JPEG_PROGRESSIVE)
     {
         status = IMAGE_JPEG_PROGRESSIVE;
         goto reload_decoder;
     }
+
+#ifdef HAVE_PLUGIN_REPAIRS
+    if (status == PLUGIN_TOO_LARGE)
+        return skip_picture("This picture is too large");
+    if (status == PLUGIN_ERROR)
+        return skip_picture("This picture can't be shown");
+#endif
 
     if (status == PLUGIN_OUTOFMEM)
     {
@@ -986,6 +1106,16 @@ reload_decoder:
         else
 #endif
         {
+#ifdef HAVE_SMALL_PICTURES
+            if (has_smaller_decoder())
+            {
+                status = IMAGE_JPEG_SMALL;
+                goto reload_decoder;
+            }
+#endif
+#ifdef HAVE_PLUGIN_REPAIRS
+            return skip_picture("Too large for this player's memory");
+#endif
             rb->splash(HZ, "Out of Memory");
             file_pt[curfile] = NULL;
             return change_filename(direction);
@@ -1019,6 +1149,16 @@ reload_decoder:
         else
 #endif
         {
+#ifdef HAVE_SMALL_PICTURES
+            if (has_smaller_decoder())
+            {
+                status = IMAGE_JPEG_SMALL;
+                goto reload_decoder;
+            }
+#endif
+#ifdef HAVE_PLUGIN_REPAIRS
+            return skip_picture("Too large for this player's memory");
+#endif
             rb->splash(HZ, "Too large");
             file_pt[curfile] = NULL;
             return change_filename(direction);
@@ -1037,9 +1177,19 @@ reload_decoder:
     do  /* loop the image prepare and decoding when zoomed */
     {
         cb_progress(0, 0); /* delay showing progress bar*/
+#ifdef HAVE_SMALL_PICTURES
+        zoomed = ds < ds_max;
+#endif
         status = imgdec->get_image(info, frame, ds); /* decode or fetch from cache */
+#ifdef HAVE_SMALL_PICTURES
+        if (iv_api.stop)
+            return leave_unfinished();
+#endif
         if (status == PLUGIN_ERROR)
         {
+#ifdef HAVE_PLUGIN_REPAIRS
+            return skip_picture("This picture can't be shown");
+#endif
             file_pt[curfile] = NULL;
             return change_filename(direction);
         }
@@ -1237,6 +1387,16 @@ enum plugin_status plugin_start(const void* parameter)
                     ARRAYLEN(config), IMGVIEW_SETTINGS_MINVERSION);
     rb->memcpy(&old_settings, &settings, sizeof (settings));
 
+#ifdef IMGVIEW_MENU_HINT
+    if (!hint_shown)
+    {
+        rb->splash(HZ * 2, ID2P(IMGVIEW_MENU_HINT));
+        hint_shown = true;
+        configfile_save(IMGVIEW_CONFIGFILE, config,
+                        ARRAYLEN(config), IMGVIEW_SETTINGS_VERSION);
+    }
+#endif
+
     /* Turn off backlight timeout */
     backlight_ignore_timeout();
 
@@ -1244,6 +1404,9 @@ enum plugin_status plugin_start(const void* parameter)
     rb->lcd_set_backdrop(NULL);
     rb->lcd_set_foreground(LCD_WHITE);
     rb->lcd_set_background(LCD_BLACK);
+#endif
+#ifdef HAVE_LCD_PALETTE
+    rb->lcd_set_dither(true);
 #endif
 
     do

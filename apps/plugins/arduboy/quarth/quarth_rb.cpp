@@ -14,9 +14,10 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "A Quarth-style puzzle shooter: fire blocks at the descending block "
     "groups to fill gaps and make them vanish.", "",
-    "Left/Right: move the ship. Select (B): fire. Sel+Down (A): pause. "
+    "Left/Right: move the ship. "
+    AB_HELP("Select (B): fire. Sel+Down (A): pause. ", "B: fire. A: pause. ")
     "Up: speed up.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

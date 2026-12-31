@@ -21,10 +21,10 @@ static const char *const help[] = {
     "rockets of matching colour or shape, then set them off.", "",
     "Left/Right: aim one degree (hold to keep turning).", "",
     "Up: aim 15 degrees.", "",
-    "Select (tap): select the rocket in the line of fire.", "",
-    "Down: detonate the selected rockets.", "",
-    "Select+Left/Right: aim 15 degrees the other way.", "",
-    "Hold Select+Up for 0.5 s: pause menu.",
+    PK_HELP("Select (tap)", "A") ": select the rocket in the line of fire.", "",
+    PK_HELP("Down", "B") ": detonate the selected rockets.", "",
+    PK_HELP("Select+Left/Right", "Down") ": aim 15 degrees the other way.", "",
+    PK_HELP_MENU,
     NULL
 };
 

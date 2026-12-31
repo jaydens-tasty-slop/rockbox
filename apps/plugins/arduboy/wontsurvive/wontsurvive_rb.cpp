@@ -13,9 +13,10 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "A simple arcade game: dodge the enemy and survive.", "",
-    "Up/Down: move. Select (A): easy mode / retry. Sel+Down (B): hard "
-    "mode / menu.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Up/Down: move. "
+    AB_HELP("Select (A): easy mode / retry. Sel+Down (B): hard mode / menu.",
+            "A: easy mode / retry. B: hard mode / menu."), "",
+    AB_HELP_MENU,
     NULL
 };
 

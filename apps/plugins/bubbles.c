@@ -23,10 +23,20 @@
 #include "plugin.h"
 #include "fixedpoint.h"
 
+#include "lib/highscore.h"
+
+/* Touch players with the plugin UI library: aim with a finger (below) */
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define NATIVE_TOUCH
+#include "lib/ui/ui.h"
+#include "lang.h"
+#include "plugintexts/bubbles.h"
+#include "plugintexts/bubbles_english.h"
+#else
 #include "lib/xlcd.h"
 #include "lib/pluginlib_actions.h"
 #include "lib/playback_control.h"
-#include "lib/highscore.h"
+#endif
 
 /* files */
 #define SCORE_FILE PLUGIN_GAMES_DATA_DIR "/bubbles.score"
@@ -59,6 +69,13 @@ enum {
 #define NUM_COMPRESS 9
 #define MAX_SHOTTIME 1000
 
+#ifdef NATIVE_TOUCH
+/* The board in pixels of its own: the game's screen says where it is */
+#define BUBBLE_WIDTH  24
+#define BUBBLE_HEIGHT 24
+#define ROW_HEIGHT    21
+#define XOFS          0
+#else
 /* keyboard layouts */
 
 #ifdef HAVE_SCROLLWHEEL
@@ -266,6 +283,27 @@ enum {
 #define NEXT_BB_WIDTH   31
 #define NEXT_BB_Y        3
 
+/* 16x16 bubbles: the Sansa E200's layout, centred on any screen that it fits
+ * (240x296: a 240-wide background and the game do not fit the 128 KB plugin
+ * arena) */
+#elif (LCD_HEIGHT >= 220) && (LCD_WIDTH >= 176)
+#define LAYOUT_X        ((LCD_WIDTH - 176) / 2)
+#define LAYOUT_Y        ((LCD_HEIGHT - 220) / 2)
+#define XOFS            (LAYOUT_X + 24)
+#define MAX_FPS         30
+#define YOFS            (LAYOUT_Y + 45)
+
+/* custom text positioning */
+#define LEVEL_TXT_X     (LAYOUT_X + 24)
+#define LEVEL_TXT_WIDTH 31
+#define LEVEL_TXT_Y     (LAYOUT_Y + 5)
+#define SCORE_TXT_X     (LAYOUT_X + 58)
+#define SCORE_TXT_WIDTH 31
+#define SCORE_TXT_Y     (LAYOUT_Y + 5)
+#define NEXT_BB_X       (LAYOUT_X + 112)
+#define NEXT_BB_WIDTH   31
+#define NEXT_BB_Y       (LAYOUT_Y + 3)
+
 /* 12x12 bubbles (iPod Nano) */
 #elif (LCD_HEIGHT == 132) && (LCD_WIDTH == 176)
 #define XOFS          40
@@ -343,6 +381,7 @@ enum {
 #else
     #error BUBBLES: Unsupported LCD type
 #endif
+#endif /* !NATIVE_TOUCH */
 
 #if !defined(ROW_HEIGHT)
 #define ROW_HEIGHT    (BUBBLE_WIDTH-(BUBBLE_WIDTH-EMBLEM_WIDTH)/2)
@@ -356,6 +395,10 @@ enum {
 
 #ifndef YOFS
 #define YOFS 0
+#endif
+
+#if defined(LAYOUT_X) && !defined(LAYOUT_Y)
+#define LAYOUT_Y 0
 #endif
 
 /* shot position */
@@ -1416,41 +1459,60 @@ struct game_context {
     struct tile playboard[BB_HEIGHT][BB_WIDTH];
 };
 
+/* a bubble on its way
+ * bubble is its type
+ * xinc, yinc is what it moves in a step, and xofs, yofs how far it is from
+ *     the cannon, in 1/1024 pixels
+ * lastrow, lastcol is the free place it was last nearest to
+ */
+struct shot {
+    int bubble;
+    long xinc, yinc;
+    long xofs, yofs;
+    int lastrow, lastcol;
+};
+
 static struct highscore highscores[NUM_SCORES];
 
 /* used to denote available resume info */
 static bool resume = false;
+#ifndef NATIVE_TOUCH
 static bool resume_file = false;
+#endif
 static unsigned int highlevel = 0; /* the highest level beaten */
 static unsigned int last_highlevel = 0;
 
 static void bubbles_init(struct game_context* bb);
 static bool bubbles_nextlevel(struct game_context* bb);
 static void bubbles_getonboard(struct game_context* bb);
-static void bubbles_drawboard(struct game_context* bb);
-static int  bubbles_fire(struct game_context* bb);
 static bool bubbles_collision(struct game_context* bb, int y, int x,
                               int nearrow, int nearcol);
 static bool bubbles_ingroup(struct game_context* bb, int row, int col);
 static int  bubbles_searchgroup(struct game_context* bb, int row, int col);
-static int  bubbles_remove(struct game_context* bb);
 static void bubbles_anchored(struct game_context* bb, int row, int col);
+static bool bubbles_loadgame(struct game_context* bb);
+static void bubbles_savegame(struct game_context* bb);
+#ifndef NATIVE_TOUCH
+static void bubbles_drawboard(struct game_context* bb);
+static int  bubbles_fire(struct game_context* bb);
+static int  bubbles_remove(struct game_context* bb);
 static int  bubbles_fall(struct game_context* bb);
 static int  bubbles_checklevel(struct game_context* bb);
 static void bubbles_recordscore(struct game_context* bb);
-static bool bubbles_loadgame(struct game_context* bb);
-static void bubbles_savegame(struct game_context* bb);
 static inline void bubbles_setcolors(void);
 static void bubbles_callback(void* param);
 static int  bubbles_handlebuttons(struct game_context* bb, bool animblock,
                                   int timeout);
 static int  bubbles(struct game_context* bb);
+#endif
 
 /*****************************************************************************
 * bubbles_init() initializes bubbles data structures.
 ******************************************************************************/
 static void bubbles_init(struct game_context* bb) {
+#ifndef NATIVE_TOUCH
     bubbles_setcolors();
+#endif
     /* seed the rand generator */
 
 
@@ -1549,6 +1611,98 @@ static void bubbles_getonboard(struct game_context* bb) {
 }
 
 /*****************************************************************************
+* bubbles_startshot() puts the current bubble in the cannon's direction.
+******************************************************************************/
+static void bubbles_startshot(const struct game_context* bb,
+                              struct shot* shot) {
+    shot->bubble = bb->queue[bb->nextinq];
+    shot->xinc = ((fp14_sin(bb->angle)>>4)*BUBBLE_WIDTH)/3;
+    shot->yinc = ((-1*(fp14_cos(bb->angle)>>4))*BUBBLE_HEIGHT)/3;
+    shot->xofs = shot->yofs = 0;
+    shot->lastrow = BB_HEIGHT-1;
+    shot->lastcol = (BB_WIDTH-1)/2;
+}
+
+/*****************************************************************************
+* bubbles_reload() advances the queue.
+******************************************************************************/
+static void bubbles_reload(struct game_context* bb) {
+    bb->queue[bb->nextinq] = bb->onboard[rb->rand()%bb->onboardcnt];
+    bb->nextinq = (bb->nextinq+1)%NUM_QUEUE;
+}
+
+/*****************************************************************************
+* bubbles_moveshot() moves the bubble one step, bouncing off the sides.
+******************************************************************************/
+static void bubbles_moveshot(struct shot* shot) {
+    shot->yofs += shot->yinc;
+    shot->xofs += shot->xinc;
+
+    if(SHOTX+(shot->xofs>>10) < XOFS) {
+        shot->xofs += 2*((XOFS<<10)-(((SHOTX)<<10)+shot->xofs));
+        shot->xinc *= -1;
+    } else if(SHOTX+(shot->xofs>>10) > XOFS+(BB_WIDTH-1)*BUBBLE_WIDTH) {
+        shot->xofs -= 2*((((SHOTX)<<10)+shot->xofs)-
+                    ((XOFS<<10)+(((BB_WIDTH-1)*BUBBLE_WIDTH)<<10)));
+        shot->xinc *= -1;
+    }
+}
+
+/*****************************************************************************
+* bubbles_shotlands() is true if the bubble has to stay where it is, which
+*     is then at lastrow, lastcol.
+******************************************************************************/
+static bool bubbles_shotlands(struct game_context* bb, struct shot* shot) {
+    long tempxofs = shot->xofs>>10;
+    long tempyofs = shot->yofs>>10;
+    int nearrow, nearcol;
+
+    /* find nearest position */
+    nearrow = ((SHOTY+tempyofs)-
+                  (YOFS+bb->compress*ROW_HEIGHT)+
+                  (ROW_HEIGHT/2))/ROW_HEIGHT;
+    if(nearrow >= BB_HEIGHT) nearrow = BB_HEIGHT-1;
+    if(nearrow < 0) nearrow = 0;
+
+    if(nearrow%2) { /* odd row */
+        nearcol = ((SHOTX+tempxofs)-
+                      (XOFS+ROW_INDENT)+
+                      (BUBBLE_WIDTH/2))/BUBBLE_WIDTH;
+        if(nearcol >= BB_WIDTH-1) nearcol = BB_WIDTH-2;
+    } else {        /* even row */
+        nearcol = ((SHOTX+tempxofs)-XOFS+(BUBBLE_WIDTH/2))/BUBBLE_WIDTH;
+        if(nearcol >= BB_WIDTH) nearcol = BB_WIDTH-1;
+    }
+    if(nearcol < 0) nearcol = 0;
+
+    /* if nearest position is occupied attach to last position */
+    if(bb->playboard[nearrow][nearcol].type >= 0) return true;
+
+    /* save last position */
+    shot->lastrow = nearrow;
+    shot->lastcol = nearcol;
+
+    /* if collision with neighbor then attach shot */
+    if(bubbles_collision(bb, YOFS+SHOTY+tempyofs, SHOTX+tempxofs,
+                         nearrow, nearcol)) return true;
+
+    /* if at top then attach shot to the ceiling */
+    return nearrow == 0 && SHOTY+tempyofs <= YOFS+bb->compress*ROW_HEIGHT;
+}
+
+/*****************************************************************************
+* bubbles_countshot() advances the compressor after every NUM_COMPRESS shots.
+******************************************************************************/
+static void bubbles_countshot(struct game_context* bb) {
+    bb->shots++;
+    if(bb->shots >= NUM_COMPRESS) {
+        bb->shots = 0;
+        bb->compress++;
+    }
+}
+
+#ifndef NATIVE_TOUCH
+/*****************************************************************************
 * bubbles_drawboard() draws the game board to the buffer but does not update
 *     the lcd.
 ******************************************************************************/
@@ -1580,8 +1734,14 @@ static void bubbles_drawboard(struct game_context* bb) {
 #ifdef HAVE_LCD_COLOR
 #ifdef LAYOUT_X
     /* the layout's background, centred */
-    rb->lcd_bitmap(bubbles_background, LAYOUT_X, 0,
-                   LCD_WIDTH - 2 * LAYOUT_X, LCD_HEIGHT);
+    rb->lcd_bitmap(bubbles_background, LAYOUT_X, LAYOUT_Y,
+                   LCD_WIDTH - 2 * LAYOUT_X, LCD_HEIGHT - 2 * LAYOUT_Y);
+#elif defined(HAVE_LCD_PALETTE)
+    /* the left panel; the rest is the background colour */
+    rb->lcd_set_dither(true);
+    rb->lcd_bitmap(bubbles_background, 0, 0, BMPWIDTH_bubbles_background,
+                   BMPHEIGHT_bubbles_background);
+    rb->lcd_set_dither(false);
 #else
     rb->lcd_bitmap(bubbles_background, 0, 0, LCD_WIDTH, LCD_HEIGHT);
 #endif
@@ -1730,26 +1890,13 @@ static void bubbles_drawboard(struct game_context* bb) {
 *     the compressor.
 ******************************************************************************/
 static int bubbles_fire(struct game_context* bb) {
-    int bubblecur;
-    long shotxinc, shotyinc;
-    long shotxofs, shotyofs;
-    int shotxdirec = 1;
+    struct shot shot;
     long tempxofs, tempyofs;
-    int nearrow, nearcol;
-    int lastrow = BB_HEIGHT-1;
-    int lastcol = (BB_WIDTH-1)/2;
     int buttonres;
     long lasttick, currenttick;
 
-    /* get current bubble */
-    bubblecur = bb->queue[bb->nextinq];
-    shotxinc = ((fp14_sin(bb->angle)>>4)*BUBBLE_WIDTH)/3;
-    shotyinc = ((-1*(fp14_cos(bb->angle)>>4))*BUBBLE_HEIGHT)/3;
-    shotxofs = shotyofs = 0;
-
-    /* advance the queue */
-    bb->queue[bb->nextinq] = bb->onboard[rb->rand()%bb->onboardcnt];
-    bb->nextinq = (bb->nextinq+1)%NUM_QUEUE;
+    bubbles_startshot(bb, &shot);
+    bubbles_reload(bb);
     bubbles_drawboard(bb);
     rb->lcd_update_rect(0, 0, XOFS, LCD_HEIGHT);
 
@@ -1757,26 +1904,13 @@ static int bubbles_fire(struct game_context* bb) {
     lasttick = *rb->current_tick;
 
     while(true) {
-        /* move the bubble one step */
-        shotyofs += shotyinc;
-        shotxofs += shotxinc*shotxdirec;
-
-        /* check for bounce off sides */
-        if(SHOTX+(shotxofs>>10) < XOFS) {
-            shotxofs += 2*((XOFS<<10)-(((SHOTX)<<10)+shotxofs));
-            shotxdirec *= -1;
-        } else if(SHOTX+(shotxofs>>10) > XOFS+(BB_WIDTH-1)*BUBBLE_WIDTH) {
-            shotxofs -= 2*((((SHOTX)<<10)+shotxofs)-
-                        ((XOFS<<10)+(((BB_WIDTH-1)*BUBBLE_WIDTH)<<10)));
-            shotxdirec *= -1;
-        }
-
-        tempxofs = shotxofs>>10;
-        tempyofs = shotyofs>>10;
+        bubbles_moveshot(&shot);
+        tempxofs = shot.xofs>>10;
+        tempyofs = shot.yofs>>10;
 
         /* display shot */
         bubbles_drawboard(bb);
-        rb->lcd_bitmap_part(bubbles_emblem, 0, EMBLEM_HEIGHT*bubblecur,
+        rb->lcd_bitmap_part(bubbles_emblem, 0, EMBLEM_HEIGHT*shot.bubble,
                        STRIDE(  SCREEN_MAIN,
                                 BMPWIDTH_bubbles_emblem,
                                 BMPHEIGHT_bubbles_emblem),
@@ -1790,43 +1924,8 @@ static int bubbles_fire(struct game_context* bb) {
         rb->lcd_set_drawmode(DRMODE_SOLID);
         rb->lcd_update_rect(XOFS, 0, BB_WIDTH*BUBBLE_WIDTH, LCD_HEIGHT);
 
-        /* find nearest position */
-        nearrow = ((SHOTY+tempyofs)-
-                      (YOFS+bb->compress*ROW_HEIGHT)+
-                      (ROW_HEIGHT/2))/ROW_HEIGHT;
-        if(nearrow >= BB_HEIGHT) nearrow = BB_HEIGHT-1;
-
-        if(nearrow%2) { /* odd row */
-            nearcol = ((SHOTX+tempxofs)-
-                          (XOFS+ROW_INDENT)+
-                          (BUBBLE_WIDTH/2))/BUBBLE_WIDTH;
-            if(nearcol >= BB_WIDTH-1) nearcol = BB_WIDTH-2;
-        } else {        /* even row */
-            nearcol = ((SHOTX+tempxofs)-XOFS+(BUBBLE_WIDTH/2))/BUBBLE_WIDTH;
-            if(nearcol >= BB_WIDTH) nearcol = BB_WIDTH-1;
-        }
-        if(nearcol < 0) nearcol = 0;
-
-        /* if nearest position is occupied attach to last position */
-        if(bb->playboard[nearrow][nearcol].type >= 0) {
-            bb->playboard[lastrow][lastcol].type = bubblecur;
-            break;
-        }
-
-        /* save last position */
-        lastrow = nearrow;
-        lastcol = nearcol;
-
-        /* if collision with neighbor then attach shot */
-        if(bubbles_collision(bb, YOFS+SHOTY+tempyofs, SHOTX+tempxofs,
-                             nearrow, nearcol)) {
-            bb->playboard[nearrow][nearcol].type = bubblecur;
-            break;
-        }
-
-        /* if at top then attach shot to the ceiling */
-        if(nearrow == 0 && SHOTY+tempyofs <= YOFS+bb->compress*ROW_HEIGHT) {
-            bb->playboard[nearrow][nearcol].type = bubblecur;
+        if(bubbles_shotlands(bb, &shot)) {
+            bb->playboard[shot.lastrow][shot.lastcol].type = shot.bubble;
             break;
         }
 
@@ -1848,20 +1947,17 @@ static int bubbles_fire(struct game_context* bb) {
     rb->lcd_update();
 
     /* clear appropriate bubbles from playing board */
-    if(bubbles_ingroup(bb, lastrow, lastcol)) {
+    if(bubbles_ingroup(bb, shot.lastrow, shot.lastcol)) {
         buttonres = bubbles_remove(bb);
         if(buttonres != BB_NONE) return buttonres;
     }
 
     /* update shots and compress amount */
-    bb->shots++;
-    if(bb->shots >= NUM_COMPRESS) {
-        bb->shots = 0;
-        bb->compress++;
-    }
+    bubbles_countshot(bb);
 
     return BB_NONE;
 }
+#endif /* !NATIVE_TOUCH */
 
 /*****************************************************************************
 * bubbles_collision() determines if a fired bubble has collided with another
@@ -2051,12 +2147,11 @@ static int bubbles_searchgroup(struct game_context* bb, int row, int col) {
 }
 
 /*****************************************************************************
-* bubbles_remove() removes all bubbles in the current group and all
-*     unanchored bubbles from the play board.
+* bubbles_markremoved() marks all bubbles in the current group and all
+*     unanchored bubbles, and gives each its way down.
 ******************************************************************************/
-static int bubbles_remove(struct game_context* bb) {
+static void bubbles_markremoved(struct game_context* bb) {
     int i, j;
-    int buttonres;
 
     /* determine all anchored bubbles */
     for(j=0; j<BB_WIDTH; j++) {
@@ -2071,15 +2166,29 @@ static int bubbles_remove(struct game_context* bb) {
             if(bb->playboard[i][j].type >= 0 &&
               (!bb->playboard[i][j].anchored || bb->playboard[i][j].ingroup)) {
                 bb->playboard[i][j].delete = true;
+                bb->playboard[i][j].fallx = rb->rand()%25 - 12;
+                bb->playboard[i][j].fallvel = rb->rand()%5 + 6;
             }
         }
     }
+}
 
-    /* animate falling bubbles */
-    buttonres = bubbles_fall(bb);
-    if(buttonres != BB_NONE) return buttonres;
+/*****************************************************************************
+* bubbles_falloffset() is how far a removed bubble has fallen: follows
+*     y=x^2-8x scaled to bubble size.
+******************************************************************************/
+static void bubbles_falloffset(const struct tile* tile, int count,
+                               int* xofs, int* yofs) {
+    *xofs = ((tile->fallx*count)*BUBBLE_WIDTH)/48;
+    *yofs = ((count*count - tile->fallvel*count)*BUBBLE_HEIGHT)/20;
+}
 
-    /* remove bubbles */
+/*****************************************************************************
+* bubbles_clearremoved() takes the marked bubbles off the play board.
+******************************************************************************/
+static void bubbles_clearremoved(struct game_context* bb) {
+    int i, j;
+
     for(i=0; i<BB_HEIGHT; i++) {
         for(j=0; j<BB_WIDTH; j++) {
             if(bb->playboard[i][j].delete) {
@@ -2093,9 +2202,27 @@ static int bubbles_remove(struct game_context* bb) {
     }
 
     bubbles_getonboard(bb);
+}
+
+#ifndef NATIVE_TOUCH
+/*****************************************************************************
+* bubbles_remove() removes all bubbles in the current group and all
+*     unanchored bubbles from the play board.
+******************************************************************************/
+static int bubbles_remove(struct game_context* bb) {
+    int buttonres;
+
+    bubbles_markremoved(bb);
+
+    /* animate falling bubbles */
+    buttonres = bubbles_fall(bb);
+    if(buttonres != BB_NONE) return buttonres;
+
+    bubbles_clearremoved(bb);
 
     return BB_NONE;
 }
+#endif
 
 /*****************************************************************************
 * bubbles_anchored() marks all bubbles that are anchored in some way to the
@@ -2195,6 +2322,7 @@ static void bubbles_anchored(struct game_context* bb, int row, int col) {
     }
 }
 
+#ifndef NATIVE_TOUCH
 /*****************************************************************************
 * bubbles_fall() makes removed bubbles fall from the screen.
 ******************************************************************************/
@@ -2207,19 +2335,7 @@ static int bubbles_fall(struct game_context* bb) {
     bool onscreen;
     long lasttick, currenttick;
 
-    /* give all falling bubbles an x axis movement */
-    for(i=0; i<BB_HEIGHT; i++) {
-        for(j=0; j<BB_WIDTH; j++) {
-            if(bb->playboard[i][j].delete) {
-                bb->playboard[i][j].fallx = rb->rand()%25 - 12;
-                bb->playboard[i][j].fallvel = rb->rand()%5 + 6;
-            }
-        }
-    }
-
-    /* draw bubbles falling off the screen
-     * follows y=x^2-8x scaled to bubble size
-     */
+    /* draw bubbles falling off the screen */
     lasttick = *rb->current_tick;
 
     for(count=1; ;count++) {
@@ -2230,9 +2346,8 @@ static int bubbles_fall(struct game_context* bb) {
             for(j=0; j<BB_WIDTH; j++) {
                 if(bb->playboard[i][j].delete) {
                     indent = (i%2 ? ROW_INDENT : 0);
-                    xofs = ((bb->playboard[i][j].fallx*count)*BUBBLE_WIDTH)/48;
-                    yofs = ((count*count - bb->playboard[i][j].fallvel*count)*
-                           BUBBLE_HEIGHT)/20;
+                    bubbles_falloffset(&bb->playboard[i][j], count,
+                                       &xofs, &yofs);
 
                     /* draw bubble if it is still on the screen */
                     if(YOFS+ROW_HEIGHT*i+bb->compress*ROW_HEIGHT+yofs
@@ -2283,40 +2398,60 @@ static int bubbles_fall(struct game_context* bb) {
     return BB_NONE;
 }
 
+#endif /* !NATIVE_TOUCH */
+
+/*****************************************************************************
+* bubbles_islost() checks for bubbles below the cut off point.
+******************************************************************************/
+static bool bubbles_islost(const struct game_context* bb) {
+    int i, j;
+
+    for(i=0; i<=bb->compress; i++) {
+        for(j=0; j<BB_WIDTH; j++) {
+            if(bb->playboard[BB_HEIGHT-1-i][j].type >= 0) return true;
+        }
+    }
+    return false;
+}
+
+/*****************************************************************************
+* bubbles_iscleared() checks for bubbles above the cut off point.
+******************************************************************************/
+static bool bubbles_iscleared(const struct game_context* bb) {
+    int i, j;
+
+    for(i=0; i<BB_HEIGHT-1-bb->compress; i++) {
+        for(j=0; j<BB_WIDTH; j++) {
+            if(bb->playboard[i][j].type >= 0) return false;
+        }
+    }
+    return true;
+}
+
+/*****************************************************************************
+* bubbles_scorelevel() adds the points for a complete level and returns them.
+******************************************************************************/
+static int bubbles_scorelevel(struct game_context* bb) {
+    int points = MAX(100 - bb->elapsedlvl/100, 0);
+
+    bb->score += points;
+    return points;
+}
+
+#ifndef NATIVE_TOUCH
 /*****************************************************************************
 * bubbles_checklevel() checks the state of the playboard for a win or loss.
 ******************************************************************************/
 static int bubbles_checklevel(struct game_context* bb) {
-    int i, j;
-    int points;
     char str[13];
 
     bubbles_drawboard(bb);
     rb->lcd_update();
 
-    /* check for bubbles below cut off point */
-    for(i=0; i<=bb->compress; i++) {
-        for(j=0; j<BB_WIDTH; j++) {
-            if(bb->playboard[BB_HEIGHT-1-i][j].type >= 0) return BB_LOSE;
-      }
-    }
+    if(bubbles_islost(bb)) return BB_LOSE;
+    if(!bubbles_iscleared(bb)) return BB_NONE;
 
-    /* check for bubbles above cut off point */
-    for(i=0; i<BB_HEIGHT-1-bb->compress; i++) {
-        for(j=0; j<BB_WIDTH; j++) {
-            if(bb->playboard[i][j].type >= 0) return BB_NONE;
-        }
-    }
-
-    /* level complete, record score */
-    points = 100 - bb->elapsedlvl/100;
-    if(points > 0) {
-        bb->score += points;
-    } else {
-        points = 0;
-    }
-
-    rb->snprintf(str, 12, "%d points", points);
+    rb->snprintf(str, 12, "%d points", bubbles_scorelevel(bb));
     rb->splash(HZ, str);
 
     /* advance to the next level */
@@ -2351,6 +2486,8 @@ static void bubbles_recordscore(struct game_context* bb) {
         highscore_show(position, highscores, NUM_SCORES, true);
     }
 }
+
+#endif /* !NATIVE_TOUCH */
 
 /*****************************************************************************
 * bubbles_loaddata() loads highest level beaten.
@@ -2393,6 +2530,30 @@ static void bubbles_savedata(void) {
 }
 
 /*****************************************************************************
+* bubbles_isvalid() checks what a file on the card said.
+******************************************************************************/
+static bool bubbles_isvalid(const struct game_context* bb) {
+    int i, j;
+
+    for(i=0; i<BB_HEIGHT; i++) {
+        for(j=0; j<BB_WIDTH; j++) {
+            int type = bb->playboard[i][j].type;
+            if(type < -1 || type >= NUM_BUBBLES) return false;
+        }
+    }
+    if(bb->onboardcnt < 1 || bb->onboardcnt > NUM_BUBBLES) return false;
+    for(i=0; i<bb->onboardcnt; i++) {
+        if(bb->onboard[i] < 0 || bb->onboard[i] >= NUM_BUBBLES) return false;
+    }
+    for(i=0; i<NUM_QUEUE; i++) {
+        if(bb->queue[i] < 0 || bb->queue[i] >= NUM_BUBBLES) return false;
+    }
+    return bb->nextinq >= 0 && bb->nextinq < NUM_QUEUE &&
+           bb->compress >= 0 && bb->compress < BB_HEIGHT &&
+           bb->level >= 1 && bb->level <= NUM_LEVELS;
+}
+
+/*****************************************************************************
 * bubbles_loadgame() loads the saved game and returns load success.
 ******************************************************************************/
 static bool bubbles_loadgame(struct game_context* bb) {
@@ -2405,7 +2566,7 @@ static bool bubbles_loadgame(struct game_context* bb) {
 
     /* read in saved game */
     if(rb->read(fd, bb, sizeof(struct game_context))
-            < (long)sizeof(struct game_context))
+            < (long)sizeof(struct game_context) || !bubbles_isvalid(bb))
     {
         ret = false;
     }
@@ -2438,6 +2599,7 @@ static void bubbles_savegame(struct game_context* bb) {
     rb->close(fd);
 }
 
+#ifndef NATIVE_TOUCH
 /*****************************************************************************
 * bubbles_setcolors() set the foreground and background colors.
 ******************************************************************************/
@@ -2445,6 +2607,20 @@ static inline void bubbles_setcolors(void) {
 #ifdef HAVE_LCD_COLOR
     rb->lcd_set_background(LCD_RGBPACK(181,181,222));
     rb->lcd_set_foreground(LCD_BLACK);
+#endif
+#ifdef HAVE_LCD_PALETTE
+    /* bubbles that are easy to tell apart; the background is dithered */
+    static const fb_data colors[] = {
+        FB_RGBPACK(181, 181, 222), FB_RGBPACK(0, 0, 0),
+        FB_RGBPACK(255, 255, 255), FB_RGBPACK(95, 93, 104),
+        FB_RGBPACK(225, 95, 105), FB_RGBPACK(32, 40, 200),
+        FB_RGBPACK(90, 100, 230), FB_RGBPACK(20, 180, 70),
+        FB_RGBPACK(100, 235, 140), FB_RGBPACK(225, 195, 20),
+        FB_RGBPACK(250, 235, 100), FB_RGBPACK(165, 20, 210),
+        FB_RGBPACK(215, 95, 240), FB_RGBPACK(205, 40, 50),
+        FB_RGBPACK(240, 110, 20), FB_RGBPACK(255, 165, 90),
+    };
+    rb->lcd_set_palette(colors, ARRAYLEN(colors));
 #endif
 }
 
@@ -2457,7 +2633,7 @@ static void bubbles_callback(void* param) {
     highscore_save(SCORE_FILE, highscores, NUM_SCORES);
 }
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* A game controller: Y pauses (A fires, B and Options or PS leave, via
  * pla_main_ctx; its d-pad aims) */
 static const struct button_mapping bubbles_pad_ctx[] = {
@@ -2475,7 +2651,7 @@ static int bubbles_handlebuttons(struct game_context* bb, bool animblock,
     int buttonres;
     long start;
     const struct button_mapping *plugin_contexts[]
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                      = { bubbles_pad_ctx, pla_main_ctx,
 #else
                      = { pla_main_ctx,
@@ -2582,7 +2758,7 @@ static int bubbles_menu(struct game_context* bb) {
                         "Quit without Saving", "Quit");
 
     while(!startgame){
-        switch (rb->do_menu(&menu, &selected, NULL, false))
+        switch (plugin_do_menu(&menu, &selected, NULL, false))
         {
             case 0: /* resume game */
                 startgame = true;
@@ -2612,6 +2788,17 @@ static int bubbles_menu(struct game_context* bb) {
                 return BB_QUIT_WITHOUT_SAVING;
             case 6: /* save and quit  */
                 return BB_QUIT;
+#ifdef PLUGIN_MENU_BACK
+            case GO_TO_PREVIOUS:    /* Back (the key, the theme's, the
+                                     * swipe): the game in play resumed (not
+                                     * one saved on the card), or as Quit */
+                if (resume && !resume_file)
+                {
+                    startgame = true;
+                    break;
+                }
+                return BB_QUIT;
+#endif
             case MENU_ATTACHED_USB:
                 bubbles_callback(bb);
                 return BB_USB;
@@ -2745,3 +2932,602 @@ enum plugin_status plugin_start(const void* parameter) {
     rb->lcd_setfont(FONT_UI);
     return ret;
 }
+
+#else /* NATIVE_TOUCH */
+
+enum { ID_NEW_GAME = 1 };
+
+enum {
+    WAIT_HZ = 2,                /* the time for a shot runs */
+    MOVE_HZ = 30,
+    STEPS_PER_TICK = 2,
+    HURRY_TIME = MAX_SHOTTIME * 7 / 10,
+    LINE_Y = ROW_HEIGHT * (BB_HEIGHT - 2) + BUBBLE_HEIGHT,
+    BOARD_WIDTH = BB_WIDTH * BUBBLE_WIDTH,
+    BOARD_HEIGHT = SHOTY + BUBBLE_HEIGHT,
+    MAX_PATH_STEPS = 90,        /* of the aim line */
+    SHORT_PATH_STEPS = 8,
+};
+
+static struct game_context game;
+static bool playing;            /* past the start menu */
+static bool have_game;          /* one that can be gone on with, and saved */
+static ui_text_id over_text;    /* the game is over, and why; or 0 */
+static bool new_record;
+
+static enum { AIMING, FLYING, FALLING } phase;
+static struct shot shot;        /* FLYING */
+static int fall_count;          /* FALLING */
+static bool finger_aims;        /* the aim line is out */
+static long last_tick;
+
+/* ---- drawing ---- */
+
+/* The board's pixels start here on the screen */
+static struct rect board_rect(void)
+{
+    return (struct rect){ (LCD_WIDTH - BOARD_WIDTH) / 2, ui_metrics.header,
+                          BOARD_WIDTH, BOARD_HEIGHT };
+}
+
+/* A mark of its own for each kind of bubble, in white strokes; the first is
+ * a ring and the last a dot */
+static const struct { int count; struct ui_stroke strokes[4]; } marks[] = {
+    [1] = { 2, { { 50, 5, 50, 95 }, { 5, 50, 95, 50 } } },
+    [2] = { 2, { { 10, 10, 90, 90 }, { 90, 10, 10, 90 } } },
+    [3] = { 1, { { 5, 50, 95, 50 } } },
+    [4] = { 1, { { 50, 5, 50, 95 } } },
+    [5] = { 3, { { 50, 5, 95, 85 }, { 95, 85, 5, 85 }, { 5, 85, 50, 5 } } },
+    [6] = { 4, { { 12, 12, 88, 12 }, { 88, 12, 88, 88 }, { 88, 88, 12, 88 },
+                 { 12, 88, 12, 12 } } },
+};
+
+static const ui_color bubble_colors[NUM_BUBBLES] = {
+    0xD03A3A, 0x2F6FD6, 0x2E9A4E, 0xC08E0A, 0x8E48C8, 0xDB6A1E, 0x1C93A3,
+    0xCC4C8C,
+};
+
+/* A palette has no room for a rim of each colour */
+#ifdef HAVE_LCD_PALETTE
+#define RIM_COLOR(color)    ((ui_color)0x1B2026)
+#else
+#define RIM_COLOR(color)    ui_mix(color, 0x000000, 35)
+#endif
+
+/* x, y: its top left on the screen */
+static void draw_bubble(int x, int y, int type)
+{
+    struct rect r = { x, y, BUBBLE_WIDTH, BUBBLE_HEIGHT };
+    int middle_x = rect_mid_x(r), middle_y = rect_mid_y(r);
+    int radius = BUBBLE_WIDTH / 2, mark = BUBBLE_WIDTH * 45 / 100;
+
+    if (type < 0 || !ui_visible(r))
+        return;
+    ui_circle(middle_x, middle_y, radius, RIM_COLOR(bubble_colors[type]));
+    ui_circle(middle_x, middle_y, radius - 1, bubble_colors[type]);
+    if (type == 0)
+        ui_ring(middle_x, middle_y, mark / 2 + 1, 2, 0xFFFFFF);
+    else if (type == NUM_BUBBLES - 1)
+        ui_circle(middle_x, middle_y, mark / 3, 0xFFFFFF);
+    else
+        ui_strokes(rect_centered(r, mark, mark), marks[type].strokes,
+                   marks[type].count, 2, 0xFFFFFF);
+}
+
+static void draw_bubbles(struct rect board)
+{
+    for (int i = 0; i < BB_HEIGHT; i++)
+        for (int j = 0; j < BB_WIDTH - i % 2; j++) {
+            const struct tile *tile = &game.playboard[i][j];
+            int x = i % 2 * ROW_INDENT + j * BUBBLE_WIDTH;
+            int y = (i + game.compress) * ROW_HEIGHT;
+
+            if (tile->delete) {
+                int fallen_x, fallen_y;
+                bubbles_falloffset(tile, fall_count, &fallen_x, &fallen_y);
+                x += fallen_x;
+                y += fallen_y;
+            }
+            draw_bubble(board.x + x, board.y + y, tile->type);
+        }
+}
+
+/* Where the bubble will go, with its bounces: all the way while a finger
+ * aims, else the direction only */
+static void draw_path(struct rect board)
+{
+    int steps = finger_aims ? MAX_PATH_STEPS : SHORT_PATH_STEPS;
+    int middle_x = board.x + SHOTX + BUBBLE_WIDTH / 2;
+    int middle_y = board.y + SHOTY + BUBBLE_HEIGHT / 2;
+    struct shot path;
+
+    bubbles_startshot(&game, &path);
+    for (int i = 1; i <= steps; i++) {
+        bubbles_moveshot(&path);
+        if (bubbles_shotlands(&game, &path))
+            break;
+        if (i % 2 == 0)
+            ui_circle(middle_x + (path.xofs >> 10),
+                      middle_y + (path.yofs >> 10), 2,
+                      ui_mix(bubble_colors[path.bubble], ui_colors.text, 30));
+    }
+}
+
+/* Below the line: the next bubble, the one to shoot, and a word of warning */
+static void draw_cannon(struct rect board)
+{
+    struct rect strip = { board.x, board.y + LINE_Y + 2, board.w,
+                          board.h - LINE_Y - 2 };
+    struct rect line = rect_inset(strip, 4, 0);
+    const char *next = ui_tr(BUBBLES_NEXT);
+    int waiting = (game.nextinq + 1) % NUM_QUEUE;
+
+    ui_fill((struct rect){ board.x, board.y + LINE_Y, board.w, 2 },
+            ui_colors.outline);
+    if (game.elapsedshot >= HURRY_TIME)
+        ui_text(line, ui_tr(BUBBLES_HURRY), ui_colors.negative, UI_RIGHT);
+    ui_text(line, next, ui_colors.text_dim, UI_LEFT);
+    rect_cut_left(&line, ui_text_width(next) + 4);
+    draw_bubble(rect_cut_left(&line, BUBBLE_WIDTH).x,
+                rect_mid_y(strip) - BUBBLE_HEIGHT / 2, game.queue[waiting]);
+    if (phase == AIMING && !over_text)
+        draw_path(board);
+    draw_bubble(board.x + SHOTX, board.y + SHOTY, game.queue[game.nextinq]);
+}
+
+static void draw_game_over(struct rect board)
+{
+    int gap = ui_metrics.gap;
+    struct rect card = rect_centered(board, board.w - 2 * gap,
+                                     2 * ui_metrics.text + ui_metrics.button +
+                                     4 * gap);
+
+    ui_fill_alpha(board, ui_colors.background, 140);
+    ui_card(card, 0);
+    card = rect_inset(card, gap, gap);
+    ui_text(rect_cut_top(&card, ui_metrics.text), ui_tr(over_text),
+            ui_colors.text, UI_CENTER);
+    rect_cut_top(&card, gap);
+    ui_text(rect_cut_top(&card, ui_metrics.text),
+            ui_tr(new_record ? BUBBLES_NEW_RECORD : BUBBLES_TRY_AGAIN),
+            new_record ? ui_colors.positive : ui_colors.text_dim, UI_CENTER);
+    ui_button(rect_cut_bottom(&card, ui_metrics.button),
+              ui_tr(BUBBLES_NEW_GAME), UI_PRIMARY, ID_NEW_GAME);
+}
+
+static void draw_header(void)
+{
+    struct rect area = ui_screen_area();
+    struct rect bar = { area.x, area.y, area.w, ui_metrics.header };
+    char level[32], score[40], points[12];
+
+    rb->snprintf(level, sizeof(level), ui_tr(BUBBLES_LEVEL),
+                 MIN((int)game.level, NUM_LEVELS));
+    rb->snprintf(score, sizeof(score), ui_tr(BUBBLES_SCORE), game.score);
+    rb->snprintf(points, sizeof(points), "%d", game.score);
+    ui_header(&area, level, true);
+    /* between the title and the menu's button */
+    rect_cut_left(&bar, ui_metrics.target + ui_metrics.gap * 3 / 2 +
+                        ui_text_width(level));
+    rect_cut_right(&bar, ui_metrics.target + ui_metrics.gap);
+    ui_text(bar, ui_text_width(score) > bar.w ? points : score,
+            ui_colors.text, UI_RIGHT);
+}
+
+static void board_draw(void)
+{
+    struct rect board = board_rect();
+
+    draw_header();
+    struct rect previous = ui_clip(board);
+    ui_fill(board, ui_colors.surface);
+    /* the ceiling comes down */
+    ui_fill((struct rect){ board.x, board.y, board.w,
+                           game.compress * ROW_HEIGHT }, ui_colors.outline);
+    draw_cannon(board);
+    draw_bubbles(board);
+    if (phase == FLYING)
+        draw_bubble(board.x + SHOTX + (shot.xofs >> 10),
+                    board.y + SHOTY + (shot.yofs >> 10), shot.bubble);
+    ui_clip_restore(previous);
+    if (over_text)
+        draw_game_over(board);
+}
+
+/* ---- the course of a shot ---- */
+
+static void redraw_shot(void)
+{
+    struct rect board = board_rect();
+
+    ui_redraw_rect((struct rect){ board.x + SHOTX + (shot.xofs >> 10),
+                                  board.y + SHOTY + (shot.yofs >> 10),
+                                  BUBBLE_WIDTH, BUBBLE_HEIGHT });
+}
+
+static void start_aiming(void)
+{
+    phase = AIMING;
+    game.elapsedshot = 0;
+    last_tick = *rb->current_tick;
+    ui_set_tick_rate(WAIT_HZ);
+    ui_redraw();
+}
+
+static void fire(void)
+{
+    finger_aims = false;
+    game.elapsedlvl += game.elapsedshot;
+    game.elapsedshot = 0;
+    bubbles_startshot(&game, &shot);
+    bubbles_reload(&game);
+    phase = FLYING;
+    ui_set_tick_rate(MOVE_HZ);
+    ui_redraw_rect(board_rect());
+}
+
+static void finish_game(ui_text_id why)
+{
+    over_text = why;
+    have_game = false;
+    new_record = highscore_update(game.score, game.level - 1, "", highscores,
+                                  NUM_SCORES) == 0;
+    ui_set_tick_rate(0);
+    ui_redraw();
+}
+
+/* The bubble is in its place and what it took with it is gone */
+static void end_shot(void)
+{
+    char text[64], points_text[12], level[12];
+
+    bubbles_countshot(&game);
+    start_aiming();
+    if (bubbles_islost(&game)) {
+        finish_game(BUBBLES_GAME_OVER);
+        return;
+    }
+    if (!bubbles_iscleared(&game))
+        return;
+
+    int points = bubbles_scorelevel(&game);
+    if (!bubbles_nextlevel(&game)) {
+        highlevel = NUM_LEVELS - 1;
+        finish_game(BUBBLES_YOU_WIN);
+        return;
+    }
+    rb->snprintf(points_text, sizeof(points_text), "%d", points);
+    rb->snprintf(level, sizeof(level), "%d", game.level);
+    ui_format(text, sizeof(text), ui_tr(BUBBLES_LEVEL_DONE), points_text,
+              level);
+    ui_toast(text);
+}
+
+static void land(void)
+{
+    game.playboard[shot.lastrow][shot.lastcol].type = shot.bubble;
+    if (!bubbles_ingroup(&game, shot.lastrow, shot.lastcol)) {
+        end_shot();
+        return;
+    }
+    bubbles_markremoved(&game);
+    phase = FALLING;
+    fall_count = 0;
+}
+
+static void fly(void)
+{
+    redraw_shot();
+    for (int i = 0; i < STEPS_PER_TICK; i++) {
+        bubbles_moveshot(&shot);
+        if (bubbles_shotlands(&game, &shot)) {
+            land();
+            ui_redraw_rect(board_rect());
+            return;
+        }
+    }
+    redraw_shot();
+}
+
+static bool any_in_sight(void)
+{
+    for (int i = 0; i < BB_HEIGHT; i++)
+        for (int j = 0; j < BB_WIDTH; j++) {
+            int x, y;
+
+            if (!game.playboard[i][j].delete)
+                continue;
+            bubbles_falloffset(&game.playboard[i][j], fall_count, &x, &y);
+            if ((i + game.compress) * ROW_HEIGHT + y < BOARD_HEIGHT)
+                return true;
+        }
+    return false;
+}
+
+static void end_fall(void)
+{
+    bubbles_clearremoved(&game);
+    end_shot();
+}
+
+static void fall(void)
+{
+    fall_count++;
+    ui_redraw_rect(board_rect());
+    if (!any_in_sight())
+        end_fall();
+}
+
+/* A shot has its time, and then goes by itself. It stands still while
+ * something else is over the board. */
+static void wait_for_shot(void)
+{
+    bool hurried = game.elapsedshot >= HURRY_TIME;
+    long now = *rb->current_tick;
+
+    game.elapsedshot += MIN(now - last_tick, HZ);
+    last_tick = now;
+    if (game.elapsedshot > MAX_SHOTTIME)
+        fire();
+    else if (!hurried && game.elapsedshot >= HURRY_TIME)
+        ui_redraw_rect(board_rect());
+}
+
+static void board_tick(void)
+{
+    if (over_text)
+        return;
+    if (phase == FLYING)
+        fly();
+    else if (phase == FALLING)
+        fall();
+    else
+        wait_for_shot();
+}
+
+/* Without the animation: the board is about to be saved */
+static void settle_at_once(void)
+{
+    if (phase == FLYING) {
+        do
+            bubbles_moveshot(&shot);
+        while (!bubbles_shotlands(&game, &shot));
+        land();
+    }
+    if (phase == FALLING)
+        end_fall();
+}
+
+/* ---- high scores ---- */
+
+static void scores_draw(void)
+{
+    struct rect area = ui_screen_area();
+    char score[24], level[32];
+
+    ui_header(&area, ui_tr(BUBBLES_HIGH_SCORES), false);
+    if (!highscores[0].score) {
+        ui_message(area, UI_ICON_STAR, ui_tr(BUBBLES_NO_SCORES),
+                   ui_tr(BUBBLES_PLAY_A_GAME));
+        return;
+    }
+    for (int i = 0; i < NUM_SCORES && highscores[i].score; i++) {
+        rb->snprintf(score, sizeof(score), "%d.  %d", i + 1,
+                     highscores[i].score);
+        rb->snprintf(level, sizeof(level), ui_tr(BUBBLES_LEVEL),
+                     highscores[i].level);
+        ui_list_row(rect_cut_top(&area, ui_metrics.row), UI_ICON_NONE, score,
+                    level);
+    }
+}
+
+static const struct ui_screen scores_screen = {
+    .name = "scores", .draw = scores_draw,
+};
+
+/* ---- the menu ---- */
+
+static int start_level = 1;
+
+static void start_game(bool new_game)
+{
+    resume = !new_game;
+    if (new_game)
+        game.level = start_level - 1;   /* bubbles_init() goes on to it */
+    bubbles_init(&game);
+    rb->remove(SAVE_FILE);
+    playing = have_game = true;
+    over_text = 0;
+    finger_aims = false;
+    start_aiming();
+}
+
+/* false: the menu is done */
+static bool run_menu(void)
+{
+    enum { RESUME, NEW_GAME, LEVEL, SCORES, QUIT_WITHOUT_SAVING, ENTRIES };
+    char level_entry[48];
+    const char *const names[ENTRIES] = {
+        ui_tr(BUBBLES_RESUME_GAME), ui_tr(BUBBLES_START_NEW_GAME), level_entry,
+        ui_tr(BUBBLES_HIGH_SCORES), ui_tr(LANG_QUIT_WITHOUT_SAVING),
+    };
+    int first = have_game ? RESUME : NEW_GAME;
+    const struct ui_app_menu menu = {
+        .title = ui_tr(BUBBLES_NAME), .entries = names + first,
+        .count = (have_game ? ENTRIES : QUIT_WITHOUT_SAVING) - first,
+        .help = ui_tr(BUBBLES_HELP), .about = ui_tr(BUBBLES_ABOUT),
+    };
+
+    rb->snprintf(level_entry, sizeof(level_entry), ui_tr(BUBBLES_START_LEVEL),
+                 start_level);
+    int chosen = ui_app_menu(&menu);
+
+    switch (chosen < 0 ? chosen : chosen + first) {
+    case RESUME:
+        if (!playing)
+            start_game(false);
+        return false;
+    case NEW_GAME:
+        if (have_game && !ui_confirm(ui_tr(BUBBLES_GIVE_UP)))
+            return true;
+        start_game(true);
+        return false;
+    case LEVEL:
+        rb->set_int(ui_tr(BUBBLES_CHOOSE_START_LEVEL), "", UNIT_INT,
+                    &start_level, NULL, 1, 1, highlevel + 1, NULL);
+        return true;
+    case SCORES:
+        ui_push(&scores_screen);
+        return false;
+    case QUIT_WITHOUT_SAVING:
+        have_game = false;
+        ui_quit();
+        return false;
+    default:
+        if (!playing)
+            ui_quit();
+        return false;
+    }
+}
+
+static void open_menu(void)
+{
+    while (run_menu())
+        ;
+    last_tick = *rb->current_tick;
+}
+
+static void board_enter(void)
+{
+    ui_use_colors(bubble_colors, NUM_BUBBLES);
+    if (!playing) {
+        open_menu();
+        return;
+    }
+    last_tick = *rb->current_tick;
+    if (!over_text)
+        ui_set_tick_rate(phase == AIMING ? WAIT_HZ : MOVE_HZ);
+}
+
+/* ---- events ---- */
+
+/* above the line, where a finger aims */
+static bool in_field(int x, int y)
+{
+    struct rect field = board_rect();
+
+    field.h = LINE_Y;
+    return rect_contains(field, x, y);
+}
+
+static void aim_at(int x, int y)
+{
+    struct rect board = board_rect();
+    int across = x - (board.x + SHOTX + BUBBLE_WIDTH / 2);
+    int up = board.y + SHOTY + BUBBLE_HEIGHT / 2 - y;
+
+    game.angle = MIN_ANGLE;
+    while (game.angle < MAX_ANGLE &&
+           fp14_sin(game.angle) * up < fp14_cos(game.angle) * across)
+        game.angle++;
+}
+
+static bool touch_event(const struct ui_event *event)
+{
+    bool above_line = event->y < board_rect().y + LINE_Y;
+
+    if (phase != AIMING || over_text)
+        return false;
+    switch (event->type) {
+    case UI_TOUCH_DOWN:
+        finger_aims = false;
+        /* fall through */
+    case UI_TOUCH_DRAG:
+        if (!in_field(event->start_x, event->start_y))
+            return false;
+        finger_aims = above_line;
+        if (above_line)
+            aim_at(event->x, event->y);
+        ui_redraw_rect(board_rect());
+        return true;
+    case UI_TOUCH_UP:
+    case UI_TOUCH_TAP:
+        if (finger_aims)
+            fire();
+        return false;
+    default:
+        return false;
+    }
+}
+
+/* A game controller: left and right aim, Select shoots */
+static bool controller_event(const struct ui_event *event)
+{
+    int step = event->repeat ? 6 : 2;
+
+    switch (event->type) {
+    case UI_KEY_LEFT:
+        game.angle = MAX(game.angle - step, MIN_ANGLE);
+        return true;
+    case UI_KEY_RIGHT:
+        game.angle = MIN(game.angle + step, MAX_ANGLE);
+        return true;
+    case UI_KEY_SELECT:
+        if (over_text)
+            return false;
+        if (phase == AIMING)
+            fire();
+        return true;
+    default:
+        return false;
+    }
+}
+
+static bool board_event(const struct ui_event *event)
+{
+    switch (event->type) {
+    case UI_ACTIVATE:
+        start_game(true);
+        return true;
+    case UI_KEY_MENU:
+        open_menu();
+        return true;
+    default:
+        return controller_event(event) || touch_event(event);
+    }
+}
+
+static void leave(enum plugin_status status)
+{
+    (void)status;
+    if (playing && have_game)
+        settle_at_once();               /* it may end the game */
+    if (playing && have_game) {
+        resume = true;
+        bubbles_savegame(&game);
+    }
+    bubbles_savedata();
+    highscore_save(SCORE_FILE, highscores, NUM_SCORES);
+}
+
+static const struct ui_screen board_screen = {
+    .name = "board", .enter = board_enter, .draw = board_draw,
+    .event = board_event, .owns_drag = in_field, .tick = board_tick,
+    UI_PAUSES_LOCKED(ui_always, NULL)
+};
+
+enum plugin_status plugin_start(const void *parameter)
+{
+    static const struct ui_app bubbles = {
+        .name = "bubbles", .first = &board_screen, .leave = leave,
+        .texts = &bubbles_texts,
+    };
+
+    (void)parameter;
+    have_game = bubbles_loadgame(&game);
+    bubbles_loaddata();
+    highscore_load(SCORE_FILE, highscores, NUM_SCORES);
+    return ui_run(&bubbles);
+}
+
+#endif /* NATIVE_TOUCH */

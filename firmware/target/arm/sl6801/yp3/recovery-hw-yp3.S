@@ -3,7 +3,9 @@
  * recovery configuration, validated on the hardware: with PMU reason 7
  * armed, the watchdog resets the SoC ~16 s after the last feed and the ROM
  * then enters USB recovery. Register roles are known only as far as this
- * sequence establishes them. */
+ * sequence establishes them.
+ * The SL6806 starts its watchdog through the ROM instead
+ * (yp4/recovery-flags-yp4.c); the feed and the stop below serve it too. */
 #include "config.h"
 #include "cpu.h"
     .syntax unified
@@ -12,6 +14,7 @@
 
 /* The watchdog block's registers are in sl6801.h. */
 
+#if SL6801_CHIP != 6806
     .section .init.yp3_recovery_tail,"ax",%progbits
 
 /* r0 = WDT_CAL value, r1 = emergency port word, r2 = PMU_D8 value (bit 1
@@ -44,6 +47,10 @@ yp3_recovery_watchdog_prepare:
     bx lr
     .ltorg
     .size yp3_recovery_watchdog_prepare,.-yp3_recovery_watchdog_prepare
+#endif
+
+/* Feed and stop. SL6806: the ROM's feed (0xbcd0) stores the same key in
+ * the same register, and its stop (0xbcc4) the same 0 (Y4-F-0041). */
 
     .section .text.yp3_recovery_refresh,"ax",%progbits
     .global yp3_recovery_watchdog_refresh

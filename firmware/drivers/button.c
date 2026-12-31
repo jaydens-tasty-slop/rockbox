@@ -53,8 +53,26 @@
 
 #if defined(HAVE_BLUETOOTH_HID) && !defined(BOOTLOADER)
 #include "bluetooth.h"
+#endif
+
+#if defined(HAVE_ONSCREEN_PAD) && !defined(BOOTLOADER)
+#include "onscreen_pad.h"
+#endif
+
+#if defined(HAVE_PAD_BUTTONS) && !defined(BOOTLOADER)
 #if defined(BUTTON_MAIN) && (BUTTON_MAIN & BUTTON_PAD_ALL)
 #error "the target's buttons overlap BUTTON_PAD_*: set BUTTON_PAD_SHIFT"
+#endif
+#ifdef HAVE_TOUCHSCREEN
+#if ((BUTTON_TOPLEFT | BUTTON_TOPMIDDLE | BUTTON_TOPRIGHT | BUTTON_MIDLEFT | \
+      BUTTON_CENTER | BUTTON_MIDRIGHT | BUTTON_BOTTOMLEFT | \
+      BUTTON_BOTTOMMIDDLE | BUTTON_BOTTOMRIGHT) & BUTTON_PAD_ALL)
+#error "the touch grid overlaps BUTTON_PAD_*: set BUTTON_PAD_SHIFT"
+#endif
+#endif
+#if ((BUTTON_REL | BUTTON_REPEAT | BUTTON_TOUCHSCREEN | BUTTON_MULTIMEDIA | \
+      BUTTON_REDRAW) & BUTTON_PAD_ALL)
+#error "the button modifiers overlap BUTTON_PAD_*"
 #endif
 #endif
 
@@ -89,11 +107,85 @@ static bool enable_sw_poweroff = true;
 #define REPEAT_INTERVAL_START   (16*HZ/100)
 /* speed repeat finishes at, in centiseconds */
 #define REPEAT_INTERVAL_FINISH  (5*HZ/100)
+
+#ifdef HAVE_POWEROFF_HOLD_TIMED
+/* Power held past the usual repeat count's ~2 s: the stuck-UI backstop
+ * (button_tick) */
+#define POWEROFF_HOLD_TICKS     (4*HZ)
+#define POWEROFF_CUT_TICKS      (15*HZ)
+#endif
+
+#ifdef HAVE_DEVLOG
+#include "devlog.h"
+#endif
+
 /* repeat interval for touch events */
 #define REPEAT_INTERVAL_TOUCH   (4*HZ/100)
 
 static int lastdata = 0;
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+static bool keylock_dark; /* locked: other keys leave the screen out */
+
+void button_keylock_screen_off(bool locked)
+{
+    keylock_dark = locked;
+}
+#endif
 static int button_read(int *data);
+
+#ifdef HAVE_WAKING_TOUCH
+/* whatever the touch driver reports for a finger, in either of its modes */
+#define TOUCH_BITS (BUTTON_TOUCHSCREEN | BUTTON_TOPLEFT | BUTTON_TOPMIDDLE | \
+                    BUTTON_TOPRIGHT | BUTTON_MIDLEFT | BUTTON_CENTER | \
+                    BUTTON_MIDRIGHT | BUTTON_BOTTOMLEFT | BUTTON_BOTTOMMIDDLE | \
+                    BUTTON_BOTTOMRIGHT)
+
+#ifndef HAVE_KEYLOCK_SCREEN_OFF
+#define keylock_dark false      /* locked, a touch lights the screen as well */
+#endif
+
+static bool touch_only_wakes;
+
+bool button_touch_only_wakes(void)
+{
+    return touch_only_wakes;
+}
+
+/* The light itself, also when an app switched it. Where the user or an app
+ * has set it to be always off, touch works in the dark. */
+static bool screen_is_dark(void)
+{
+    return !backlight_is_shown() && backlight_get_current_timeout() >= 0;
+}
+
+static void light_screen(void)
+{
+    backlight_on_ignore(false, 0);  /* selective backlight: no action will
+                                     * come of this touch to do it */
+    backlight_on();
+    buttonlight_on();
+    reset_poweroff_timer();
+}
+
+/* Leaves a waking touch out of the buttons read, before anyone sees it. It is
+ * decided as the first finger lands, so that one held while the screen goes
+ * dark goes on. On locked keys a touch does what it did: nothing. */
+static int without_waking_touch(int btn)
+{
+    static bool was_touched;
+    bool is_touched = btn & TOUCH_BITS;
+
+    if (!is_touched)
+        touch_only_wakes = false;
+    else if (!was_touched && !keylock_dark && screen_is_dark())
+    {
+        touch_only_wakes = true;
+        light_screen();
+    }
+    was_touched = is_touched;
+    return touch_only_wakes ? btn & ~TOUCH_BITS : btn;
+}
+#endif
 
 #ifdef HAVE_TOUCHSCREEN
 static long last_touchscreen_touch;
@@ -234,6 +326,40 @@ static void button_tick(void)
     button_remote_post();
 
     btn = button_read(&data);
+
+#ifdef HAVE_POWEROFF_HOLD_TIMED
+    /* The hold below is counted in posted repeats, and they stop while an
+     * event nobody reads sits in the queue: with the UI thread stuck, Power
+     * held did nothing. Timed here it always ends in a power-off:
+     * sys_poweroff() has the power thread force it 20 s on, whatever the UI
+     * does, and a hold that long cuts the power at once. A hold from
+     * power-on counts only once Power has been up (-1 until then), as the
+     * repeats do (button_init()). */
+    static long power_held = -1;
+    if (!(btn & POWEROFF_BUTTON)) {
+        power_held = 0;
+    } else if (power_held >= 0
+#if CONFIG_CHARGING && !defined(HAVE_POWEROFF_WHILE_CHARGING)
+               && !charger_inserted()
+#endif
+               ) {
+        power_held++;
+        if (power_held == POWEROFF_HOLD_TICKS && enable_sw_poweroff) {
+#ifdef HAVE_DEVLOG
+            dev_log("Power held %ld s: power off", power_held / HZ);
+#endif
+            sys_poweroff();
+        }
+        if (power_held == POWEROFF_CUT_TICKS) {
+#ifdef HAVE_DEVLOG
+            dev_log("Power held %ld s: power cut", power_held / HZ);
+#endif
+#if (CONFIG_PLATFORM & PLATFORM_NATIVE)
+            power_off();
+#endif
+        }
+    }
+#endif
 
     check_audio_peripheral_state();
 
@@ -394,6 +520,9 @@ static void button_tick(void)
                         }
                         else
 #endif
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+                        if (!keylock_dark || btn == KEYLOCK_SCREEN_OFF_BUTTON)
+#endif
                         {
                             backlight_on();
                             buttonlight_on();
@@ -411,12 +540,23 @@ static void button_tick(void)
                     }
                     else
 #endif
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+                    if (keylock_dark && btn != KEYLOCK_SCREEN_OFF_BUTTON)
+                    {
+                        /* locked: the press leaves the screen as it is,
+                         * as a phone's; action.c drops it or lets through
+                         * what the advanced keylock allows */
+                        skip_release = filter_first_keypress_disabled(btn, data);
+                    }
+                    else
+#endif
                     {
                         skip_release = keypress_filter_fn(btn, data);
 #ifdef HAVE_KEYLOCK_SCREEN_OFF
                         /* Power on a dark screen only lights it: its
                          * release would lock the keys (action.c) */
-                        if (btn == BUTTON_POWER && !is_backlight_on(false))
+                        if (btn == KEYLOCK_SCREEN_OFF_BUTTON &&
+                            !is_backlight_on(false))
                             skip_release = true;
 #endif
                         backlight_on();
@@ -436,6 +576,11 @@ static void button_tick(void)
             count = 0;
         }
     }
+#ifdef HAVE_STUCK_UI_WATCH
+    /* a new press, if the UI has something to read for it (a press the
+     * backlight's first-keypress filter ate into an empty queue has none) */
+    button_stuck_tick((btn & ~lastbtn) && !button_queue_empty());
+#endif
     lastbtn = btn & ~(BUTTON_REL | BUTTON_REPEAT);
 
     lastdata = data;
@@ -598,8 +743,14 @@ static int button_read(int *data)
 #endif
     int retval;
 
+#ifdef HAVE_WAKING_TOUCH
+    btn = without_waking_touch(btn);
+#endif
 #if defined(HAVE_BLUETOOTH_HID) && !defined(BOOTLOADER)
     btn |= bt_hid_buttons();    /* a Bluetooth game controller or keyboard */
+#endif
+#if defined(HAVE_ONSCREEN_PAD) && !defined(BOOTLOADER)
+    btn = onscreen_pad_buttons(btn, *data); /* fingers on the on-screen pad */
 #endif
 
 #ifdef HAVE_LCD_FLIP
@@ -626,12 +777,18 @@ static int button_read(int *data)
 
 int button_status(void)
 {
+#ifdef HAVE_STUCK_UI_WATCH
+    button_served();
+#endif
     return lastbtn;
 }
 
 #ifdef HAVE_BUTTON_DATA
 int button_status_wdata(int *pdata)
 {
+#ifdef HAVE_STUCK_UI_WATCH
+    button_served();
+#endif
     *pdata = lastdata;
     return lastbtn;
 }

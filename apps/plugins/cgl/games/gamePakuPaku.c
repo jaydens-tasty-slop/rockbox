@@ -89,7 +89,8 @@ CS = {
 static int charactersCount = 10;
 
 static Options options = {
-    .viewSizeX = 100, .viewSizeY = 50, .soundSeed = 4, .isDarkColor = true};
+    .viewSizeX = 100, .viewSizeY = 50, .soundSeed = 4, .isDarkColor = true,
+    .usesDirections = true};
 
 typedef struct {
   float x;

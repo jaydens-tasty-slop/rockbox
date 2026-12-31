@@ -164,6 +164,16 @@ static const struct usb_string_descriptor* const usb_strings[USB_STRING_INDEX_MA
     [USB_STRING_INDEX_SERIAL] = &usb_string_iSerial,
 };
 
+#ifdef HAVE_USB_ONLY_START
+/* in place of usb_string_iProduct */
+static const struct usb_string_descriptor *product_name;
+
+void usb_core_set_product(const struct usb_string_descriptor *name)
+{
+    product_name = name;
+}
+#endif
+
 static int usb_address = 0;
 static int usb_config = 0;
 static bool initialized = false;
@@ -259,6 +269,10 @@ struct ep_alloc_state {
     struct usb_class_driver* owner[2];
 };
 
+#ifdef HAVE_USB_REMOTE
+extern struct usb_class_driver usb_cdrv_remote;
+#endif
+
 struct config_state {
     struct usb_drv_ep_alloc_ctx ep_alloc_ctx;
     struct ep_alloc_state ep_alloc_states[USB_NUM_ENDPOINTS];
@@ -271,6 +285,9 @@ static struct usb_class_driver* drivers[USB_NUM_DRIVERS] =
 {
 #ifdef USB_ENABLE_STORAGE
     [USB_DRIVER_MASS_STORAGE] = &usb_cdrv_storage,
+#endif
+#ifdef HAVE_USB_REMOTE
+    [USB_DRIVER_REMOTE] = &usb_cdrv_remote,
 #endif
 #ifdef USB_ENABLE_SERIAL
     [USB_DRIVER_SERIAL] = &usb_cdrv_serial,
@@ -834,6 +851,12 @@ static void request_handler_device_get_descriptor(struct usb_ctrlrequest* req, u
             if((unsigned)index < USB_STRING_INDEX_MAX) {
                 size = usb_strings[index]->bLength;
                 ptr = usb_strings[index];
+#ifdef HAVE_USB_ONLY_START
+                if (index == USB_STRING_INDEX_PRODUCT && product_name) {
+                    size = product_name->bLength;
+                    ptr = product_name;
+                }
+#endif
             }
             else if(index == 0xee) {
                 /* We don't have a real OS descriptor, and we don't handle
@@ -877,6 +900,10 @@ static void usb_core_init_interfaces(void)
 {
     if(usb_state == DEFAULT) {
         set_serial_descriptor();
+#ifdef HAVE_USB_REMOTE
+        device_descriptor.idProduct = drivers[USB_DRIVER_REMOTE]->enabled ?
+                                      USB_REMOTE_PRODUCT_ID : USB_PRODUCT_ID;
+#endif
         usb_core_set_serial_function_id();
         allocate_interfaces_and_endpoints();
     }
@@ -1203,18 +1230,35 @@ static void usb_core_control_request_handler(struct usb_ctrlrequest* req, uint8_
     }
 }
 
+#ifdef USB_KEEP_SETUP_OVER_RESET
+static bool check_for_new_setup(void);
+#endif
+
 static void do_bus_reset(void) {
+#ifdef USB_KEEP_SETUP_OVER_RESET
+    /* in one piece: a SETUP in between would lose its state to EP0_READY */
+    int oldlevel = disable_irq_save();
+#endif
     usb_address = 0;
     usb_state = DEFAULT;
     bus_reset_pending = false;
     set_ep0_state(EP0_READY);
+#ifdef USB_KEEP_SETUP_OVER_RESET
+    control_cancelled = false;
+    check_for_new_setup();
+    restore_irq(oldlevel);
+#else
     have_pending_request = false;
+#endif
 }
 
 /* called by usb_drv_int() */
 void usb_core_bus_reset(void)
 {
     logf("usb_core: bus reset");
+#ifdef USB_KEEP_SETUP_OVER_RESET
+    have_pending_request = false;   /* it came before this reset */
+#endif
     if(bus_reset_pending) {
         return;
     }
@@ -1401,6 +1445,12 @@ void usb_core_control_cancelled(void)
 void usb_core_setup_received(struct usb_ctrlrequest* req) {
     if(bus_reset_pending) {
         logf("usb_core: bus resetting tick=%lu", current_tick);
+#ifdef USB_KEEP_SETUP_OVER_RESET
+        /* The host asks again only after seconds: this waits for the USB
+         * thread, which an app that seldom yields can hold up. */
+        pending_request = *req;
+        have_pending_request = true;
+#endif
         return;
     }
     /* Drivers cancel abandoned EP0 transfers before delivering replacement

@@ -6,9 +6,9 @@ static const char *const help[] = {
     "Build walls to confine the bouncing balls: claim 75% of the board to "
     "clear the level. A wall that is hit by a ball while growing is lost "
     "and costs a life.", "",
-    "Arrows move the cursor. SELECT (A) builds a wall; SELECT+DOWN (B) "
-    "switches its direction. The high score is saved.", "",
-    "Hold SELECT+UP for 0.5 s for this pause menu.",
+    "Arrows move the cursor. " GB_HELP("SELECT (A)", "A") " builds a wall; "
+    GB_HELP("SELECT+DOWN (B)", "B") " switches its direction. The high score is saved.", "",
+    GB_HELP_MENU,
     NULL
 };
 
@@ -17,8 +17,7 @@ static const char *const credits[] = {
     "Gamebuino Classic JezzBall by Thomas Pietrzak, a tribute to "
     "the TI-89 game.",
     "github.com/ArduboyCollection/gamebuino-jezzball",
-    "License: GPL-3.0; full text in LICENSE.txt in "
-    "rocks/games/gamebuino/gbjezzball/.",
+    "License: GPL-3.0.",
     NULL
 };
 

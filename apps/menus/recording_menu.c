@@ -288,7 +288,7 @@ static int recmenu_callback(int action,
         case ACTION_REQUEST_MENUITEM:
             if (this_item == &recsource && no_source_in_menu)
                 return ACTION_EXIT_MENUITEM;
-#if defined(YP3_SL6801) || defined(TS17_LARK) || defined(TS28_LARK)
+#if defined(SL6801_FAMILY) || defined(TS17_LARK) || defined(TS28_LARK)
             /* one recording rate: nothing to choose */
             if (this_item == &recfrequency &&
                 !(REC_SAMPR_CAPS & (REC_SAMPR_CAPS - 1)))

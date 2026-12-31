@@ -39,6 +39,11 @@ bool load_game (const char *filename);
 /* Save the data in the SGF tree to a file. Returns false on failure */
 bool save_game (const char *filename);
 
+#ifdef HAVE_PLUGIN_REPAIRS
+/* Remove the scratch file and its unfinished copy */
+void forget_autosave (void);
+#endif
+
 /* The number of the current move (starts at 0, first move is 1) */
 extern int move_num;
 

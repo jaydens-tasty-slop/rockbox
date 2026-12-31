@@ -785,7 +785,7 @@ int transition_swipe_back(void)
                 g.x - g.ox, speed, away ? "back" : "stays");
         return away ? ACTION_STD_CANCEL : ACTION_NONE;
     }
-    if (g.id != GESTURE_DRAGSTART || g.ox >= back_zone())
+    if (g.id != GESTURE_DRAGSTART || !gesture_from_left(&g, back_zone()))
         return ACTION_TOUCHSCREEN;
     const char *why = NULL;
 #ifdef HAVE_UI_TRANSITIONS
@@ -1053,12 +1053,15 @@ static bool at_home(void)
  * reports (17-36 px between its first reports on the TS28, 1.4-3 m/s);
  * a scroll from a list's last rows, which lie in the bottom zone too,
  * starts from rest. Up from the bottom is Home only if it became a drag
- * at 25 scroll thresholds a second or more (2.5 in/s); slower, it is the
- * screen's (the list scrolls). */
+ * at 25 scroll thresholds a second or more (2.5 in/s; less where the
+ * target says so); slower, it is the screen's (the list scrolls). */
+#ifndef TOUCH_HOME_SPEED
+#define TOUCH_HOME_SPEED 25
+#endif
 bool transition_arrived_moving(const struct gesture_event *g)
 {
     const long ticks = MAX(1, g->last_tick - g->start_tick);
-    return (g->oy - g->y) * HZ / ticks >= touchscreen_get_scroll_threshold() * 25;
+    return (g->oy - g->y) * HZ / ticks >= touchscreen_get_scroll_threshold() * TOUCH_HOME_SPEED;
 }
 
 int transition_edge_swipe(int screen)
@@ -1073,14 +1076,14 @@ int transition_edge_swipe(int screen)
         edge_drag = 0;
         edge_drag_touch = g.start_tick;
         if (abs(g.y - g.oy) > abs(g.x - g.ox)) {
-            if (g.oy < zone && g.y > g.oy)
+            if (g.y > g.oy && gesture_from_top(&g, zone))
                 edge_drag = 1;
-            else if (g.oy >= H - zone && g.y < g.oy &&
+            else if (g.y < g.oy && gesture_from_bottom(&g, zone) &&
                      transition_arrived_moving(&g) &&
                      ((screen & EDGE_NO_HOME) || !at_home()))
                 edge_drag = -1;
         }
-        if (g.oy < zone || g.oy >= H - zone)
+        if (edge_drag || g.oy < zone || g.oy >= H - zone)
             dev_log("gesture: t%ld drag %d,%d>%d,%d: %s", current_tick, g.ox, g.oy,
                     g.x, g.y, edge_drag ? "the edge's" : "not along it");
 #ifdef HAVE_UI_TRANSITIONS
@@ -1290,11 +1293,14 @@ void transition_commit(void)
             return;
     }
 #endif
-    if (!lcd_held()) {          /* drawing took too long: it showed as it went */
-        lcd_hold(0);
+    if (!lcd_held()) {          /* drawing took too long: it showed as it went, */
+        next.from = 0;
+        lcd_hold(0);            /* but for the parts drawn while held */
+        lcd_update();
         return;
     }
     if (!differs(snap, framebuffer(), 32)) {    /* a clock or a cursor at most */
+        next.from = 0;
         lcd_hold(0);
         lcd_update();
         return;

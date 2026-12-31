@@ -22,6 +22,10 @@ struct bt_device {
     bt_addr_t addr;
     uint32_t cod;               /* class of device, 0 if unknown */
     char name[BT_NAME_MAX];     /* "" until known */
+#ifdef HAVE_BT_TRANSFER
+    bool sender;                /* bt_paired_devices(): paired to send or
+                                 * take files and never played audio */
+#endif
 };
 
 /* Class of device: major class peripheral (keyboards, game controllers),
@@ -71,6 +75,10 @@ bool bt_pairing_code(char *buf);
  * (BUTTON_PAD_*, firmware/bluetooth/hid.c); the button driver adds them to
  * the target's own. Any context. */
 int bt_hid_buttons(void);
+#ifdef HAVE_GAMEPAD_GAMES
+/* One is connected and its buttons arrive */
+bool bt_hid_connected(void);
+#endif
 #endif
 
 /* The stack posts SYS_BT_AUDIO_CONNECTED when a headset's stream is ready
@@ -102,10 +110,118 @@ int bt_battery(void);
 void bt_addr_format(const bt_addr_t *addr, char *buf);
 bool bt_addr_parse(const char *s, bt_addr_t *addr);
 
+#ifdef HAVE_PLAYBACK_DIAG
+/* How the audio link fares (the diagnostic log). The counts run since
+ * power-on; behind_ms and low_kbps are the worst since the last call. */
+struct bt_media_health {
+    uint32_t packets;           /* media packets sent */
+    uint32_t waits;             /* ticks that waited for ACL buffers: the
+                                 * controller resends what the headset missed */
+    uint16_t restarts;          /* fell too far behind: the headset ran dry */
+    uint16_t steps_down;        /* bitrate lowered, the link too slow */
+    uint16_t behind_ms;
+    uint16_t kbps, low_kbps;    /* SBC bitrate now, and the lowest */
+    uint8_t max_bitpool;
+    const char *mode;           /* channel mode */
+};
+/* false while no stream is configured. Any thread. */
+bool bt_media_health(struct bt_media_health *h);
+#endif
+
 /* The debug screen: what the stack knows of the controller, the link, the
  * stream and the profiles, one printf-style call of line() per line
  * (apps/debug_menu.c passes simplelist_addline). Any thread. */
 typedef void (*bt_dbg_line_fn)(const char *fmt, ...) ATTRIBUTE_PRINTF(1, 2);
 void bt_dbg_info(bt_dbg_line_fn line);
+
+#ifdef HAVE_BT_FILES
+/* Discoverable for the given seconds while nothing is connected: a device
+ * that searches finds the player and may connect to send a file. 0 ends it. */
+#define BT_DISCOVERABLE_TIME 120    /* s: what the menu offers */
+bool bt_discoverable(int seconds);
+
+/* Files sent to the player (OBEX object push), one at a time. An offer
+ * posts SYS_BT_FILE_OFFER, again every 2 s until the apps answer it with
+ * bt_file_accept(), which names the file to write (whose directory must
+ * exist and name must not), or bt_file_reject(); an offer left unanswered
+ * for BT_FILE_ANSWER_TIME is refused as busy. Once accepted the stack
+ * writes the file as it arrives, fastest with the memory of a stopped
+ * playback (audio_hard_stop() before accepting): it takes up to ~80 KB
+ * until the file ends. bt_file_cancel() stops it, and a file
+ * that does not arrive whole is deleted. bt_file_info() describes offer id
+ * (0: the latest): answered, it is no longer BT_FILE_OFFERED; it is still
+ * known after it ends, while the next is offered and arrives, without its
+ * name once a new one is offered or the sender is gone; false for any
+ * other. Any thread. */
+#define BT_FILE_NAME_MAX 128    /* file name buffer incl. NUL (UTF-8) */
+#define BT_FILE_ANSWER_TIME 45  /* s */
+enum bt_file_state {
+    BT_FILE_OFFERED,        /* waiting for an answer */
+    BT_FILE_RECEIVING,      /* accepted, being written */
+    BT_FILE_DONE,           /* all of it written and closed */
+    BT_FILE_FAILED,         /* refused, cancelled, broken off or not
+                             * written: no file left */
+};
+struct bt_file {
+    unsigned int id;        /* which offer: each has its own */
+    enum bt_file_state state;
+    uint32_t size;          /* bytes, as announced; 0: not announced */
+    uint32_t done;          /* bytes written */
+    char name[BT_FILE_NAME_MAX];    /* as sent, made a safe file name */
+    char device[BT_NAME_MAX];       /* the sender's name, else address */
+    bool paired;            /* the sender proved it is a device the user
+                             * connected to or took a file from before */
+    bool checked;           /* it came with checksums: no damage unseen */
+};
+bool bt_file_info(unsigned int id, struct bt_file *file);
+bool bt_file_accept(unsigned int id, const char *path);
+void bt_file_reject(unsigned int id);
+void bt_file_cancel(unsigned int id);
+#endif
+
+#ifdef HAVE_BT_SEND
+/* Files sent to a computer or phone (OBEX object push). bt_push_start()
+ * closes the link to a headset, then connects to the device, pairing it if
+ * need be; once the connection is ready, bt_push_file() sends a file (its
+ * absolute PATH stays the caller's until the file's result is in), then
+ * the next once it is ready again. bt_push_cancel() stops the file being
+ * sent (before the receiver took it, or while connecting: the connection
+ * too). bt_push_end() disconnects. However it ends, the headset is then
+ * called again. The apps stop playback first: the sending takes up to
+ * ~66 KB of that memory, until the state is BT_PUSH_CLOSED. false:
+ * Bluetooth is off, or its one link is taken by another transfer or a
+ * plugin. Any thread. */
+enum bt_push_state {
+    BT_PUSH_CONNECTING,     /* paging, pairing, finding its file service */
+    BT_PUSH_READY,          /* connected: the last file's result is in */
+    BT_PUSH_OFFERED,        /* a file sent, not yet taken (the receiver's
+                             * user may be asked) */
+    BT_PUSH_SENDING,        /* taken, being sent */
+    BT_PUSH_ENDING,         /* bt_push_end(), no answer yet */
+    BT_PUSH_CLOSED,         /* the connection ended: result says why */
+};
+enum bt_push_result {
+    BT_PUSH_OK,
+    BT_PUSH_DECLINED,       /* the receiver refused the file */
+    BT_PUSH_CANCELLED,
+    BT_PUSH_FAILED,         /* not read, or refused on the way */
+    BT_PUSH_LOST,           /* the connection was lost */
+    BT_PUSH_UNREACHABLE,    /* no connection to the device */
+    BT_PUSH_NO_SERVICE,     /* it takes no files */
+    BT_PUSH_NO_MEMORY,
+};
+struct bt_push {
+    enum bt_push_state state;
+    enum bt_push_result result; /* the last file's, else the connection's */
+    unsigned int files;     /* files whose result is in */
+    uint32_t size, done;    /* the file's bytes, and those sent */
+    bool checked;           /* they go with checksums: no damage unseen */
+};
+bool bt_push_start(const bt_addr_t *addr);
+bool bt_push_file(const char *path);
+void bt_push_cancel(void);
+void bt_push_end(void);
+void bt_push_status(struct bt_push *push);
+#endif
 
 #endif /* BLUETOOTH_H */

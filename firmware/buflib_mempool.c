@@ -114,7 +114,7 @@ struct buflib_callbacks buflib_ops_locked = {
 
 #define IS_MOVABLE(a) \
     (!a[BUFLIB_IDX_OPS].ops || a[BUFLIB_IDX_OPS].ops->move_callback)
-#if defined(YP3_SL6801)
+#if defined(SL6801_FAMILY) || defined(HAVE_BLUETOOTH)
 /* Compaction leaves a pinned block where it is too (move_block()). Counted
  * as movable, a pinned block between two holes made buflib_allocatable()
  * report their sum, and an allocation of that size failed. */
@@ -885,7 +885,7 @@ buflib_allocatable(struct buflib_context* ctx)
 
     /* select the best */
     max_free_space = MAX(max_free_space, free_space);
-#if defined(YP3_SL6801) || defined(HAVE_BLUETOOTH)
+#if defined(SL6801_FAMILY) || defined(HAVE_BLUETOOTH)
     /* A block in a hole needs its header there too (free_space_at_end()
      * takes it off). With Bluetooth's pinned blocks at the heap's top (or,
      * without HAVE_CORE_ALLOC_TOP, anywhere: the TS28) the largest space

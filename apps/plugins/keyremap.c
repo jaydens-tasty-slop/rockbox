@@ -1595,6 +1595,14 @@ int menu_action_root(int *action, int selected_item, bool* exit, struct gui_sync
                     keytest.keymap = NULL;
                     keytest.context = -1;
                 }
+#ifdef HAVE_MODERN_PLUGINS
+                if (keytest.context < 0) /* the list would be blank */
+                {
+                    keytest.keymap = NULL;
+                    rb->splash(HZ * 2, "No keys to test: add some in Edit Keymap");
+                    goto default_handler;
+                }
+#endif
                 keytest.action = ACTION_NONE;
                 keytest.countdown = 0;
             }
@@ -2109,6 +2117,11 @@ static void synclist_set(int id, int selected_item, int items, int sel_size)
     {
         keyset.view_columns = printcell_set_columns(&lists, NULL,
                                                   ACTVIEW_HEADER, Icon_Rockbox);
+#ifdef HAVE_TOUCH_GESTURES
+        /* the theme's header shows the title, not the columns' names */
+        lang_strlcpy(menu_title, mainitem(M_SETKEYS)->name, sizeof(menu_title));
+        rb->gui_synclist_set_title(&lists, menu_title, Icon_Rockbox);
+#endif
         printcell_enable(true);
         int curcol = printcell_get_column_selected();
         if (keyset.view_lastcol >= keyset.view_columns)
@@ -2149,6 +2162,9 @@ enum plugin_status plugin_start(const void* parameter)
     int action;
     bool redraw = true;
     bool exit = false;
+#ifdef HAVE_MODERN_PLUGINS
+    bool goes_home = false;
+#endif
     if (parameter)
     {
         //
@@ -2182,12 +2198,42 @@ enum plugin_status plugin_start(const void* parameter)
     if (!exit)
     {
         const struct mainmenu *mainm = &mainmenu[M_ROOT];
+#ifdef HAVE_TOUCH_GESTURES
+        /* the theme's header: Back, the menu button, and the swipe for Home */
+        rb->viewportmanager_theme_enable(SCREEN_MAIN, true, NULL);
+#endif
         synclist_set(mainm->index, 0, mainm->items, 1);
         rb->gui_synclist_draw(&lists);
+#ifdef HAVE_TOUCH_FLING
+        /* taps on the lines, not the button grid */
+        rb->touchscreen_set_mode(rb->global_settings->touch_mode);
+#endif
 
         while (!exit)
         {
+#ifdef HAVE_MODERN_PLUGINS
+            /* Home leaves all the lists, one after the other */
+            if (goes_home)
+                action = ACTION_STD_CANCEL;
+            else
+#endif
             action = rb->get_action(CONTEXT_LIST, HZ / 10);
+#ifdef HAVE_TOUCH_FLING
+            /* a touch is the list's first: it says what was tapped */
+            if (action == ACTION_TOUCHSCREEN)
+            {
+                if (rb->gui_synclist_do_button(&lists, &action))
+                    continue;
+                selected_item = rb->gui_synclist_get_sel_pos(&lists);
+            }
+#endif
+#ifdef HAVE_MODERN_PLUGINS
+            if (action == ACTION_STD_MENU && lists.data != MENU_ID(M_TESTKEYS))
+            {
+                goes_home = true;
+                action = ACTION_STD_CANCEL;
+            }
+#endif
 
             if (action == ACTION_NONE)
             {
@@ -2200,16 +2246,31 @@ enum plugin_status plugin_start(const void* parameter)
             else
                 redraw = true;
 
+#ifdef HAVE_MODERN_PLUGINS
+            const bool on_first = lists.data == MENU_ID(M_ROOT);
+#endif
             ret = menu_action_cb(&action, selected_item, &exit, &lists);
+#ifdef HAVE_MODERN_PLUGINS
+            /* the first list asked about the keymap, and stays: as by Back */
+            if (on_first && !exit)
+                goes_home = false;
+#endif
             if (rb->gui_synclist_do_button(&lists, &action))
                 continue;
             selected_item = rb->gui_synclist_get_sel_pos(&lists);
 
             mainmenu[M_SETKEYS].items = ctx_data.ctx_count + ctx_data.act_count + 2;
         }
+#ifdef HAVE_TOUCH_GESTURES
+        rb->viewportmanager_theme_undo(SCREEN_MAIN, false);
+#endif
     }
     rb->closedir(kmffiles_dirp);
 
+#ifdef HAVE_MODERN_PLUGINS
+    if (goes_home && ret == PLUGIN_OK)
+        return PLUGIN_GOTO_ROOT;
+#endif
     return ret;
 }
 

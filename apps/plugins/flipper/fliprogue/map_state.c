@@ -12,17 +12,13 @@ void fr_record_tile_delta(FrGame* game, uint8_t x, uint8_t y) {
     if(!floor->generated) return;
     uint16_t pos = (uint16_t)y * FR_MAP_W + x;
     uint8_t tile = fr_tile_core(game, x, y);
-    for(uint8_t i = 0; i < floor->tile_delta_count; i++) {
-        if(floor->tile_delta_pos[i] == pos) {
-            floor->tile_delta_tile[i] = tile;
-            return;
-        }
-    }
-    if(floor->tile_delta_count < FR_MAX_TILE_DELTAS) {
-        floor->tile_delta_pos[floor->tile_delta_count] = pos;
-        floor->tile_delta_tile[floor->tile_delta_count] = tile;
-        floor->tile_delta_count++;
-    }
+    uint8_t i = 0;
+    while(i < floor->tile_delta_count && floor->tile_deltas[i].pos != pos) i++;
+    if(i == FR_MAX_TILE_DELTAS) return;
+    if(i == floor->tile_delta_count) floor->tile_delta_count++;
+    floor->tile_deltas[i].pos = pos;
+    floor->tile_deltas[i].terrain = tile & FR_TILE_TERRAIN_MASK;
+    floor->tile_deltas[i].hidden_door = (tile & FR_TILE_HIDDEN_DOOR) != 0;
 }
 
 uint8_t fr_get_terrain(const FrGame* game, uint8_t x, uint8_t y) {

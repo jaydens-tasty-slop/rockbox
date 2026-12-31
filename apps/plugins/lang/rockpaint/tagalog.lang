@@ -1,0 +1,807 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Tagalog. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: ROCKPAINT_NAME
+  desc: the app: title of its menu
+  user: core
+  <source>
+    *: "Rockpaint"
+  </source>
+  <dest>
+    *: "~Rockpaint"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_HELP
+  desc: help; | starts a new paragraph. At most 1000 characters. It names tools of the screen Tools. The last paragraph is the credits: names and licence stay.
+  user: core
+  <source>
+    *: "Draw with your finger. The four squares in the bar have all tools.|The arrow slides the picture clear of the bar and the top edge, and back. A stroke can also go on under the bar.|Undo takes back the last change; again brings it back.|Fill, Text and Pick colour: touch the picture. All others: drag.|Curve: drag a line, then bend it.|Select: drag a box around something, then drag it away.|Fade and Glow go from the paper's colour to the brush's.|A quick stroke up from the bottom edge goes home, one down from the top edge opens Now Playing: start a little further in.|The picture is still here when you come back.|By Antoine Cellerier, with parts of Eli Sherer's Rockpaint. GNU GPL 2 or later."
+  </source>
+  <dest>
+    *: "Gumuhit gamit ang daliri. Nasa apat na parisukat sa bar ang lahat ng tool.|Iniaalis ng arrow ang larawan sa likod ng bar at itaas na gilid, at ibinabalik. Puwede ring magpatuloy ang guhit sa ilalim ng bar.|Binabawi ng Undo ang huling pagbabago; ibinabalik ito kapag inulit.|Punan, Teksto at Kunin kulay: hawakan ang larawan. Sa iba: mag-drag.|Kurba: mag-drag ng linya, saka ibaluktot.|Pumili: mag-drag ng kahon sa paligid, saka i-drag palayo.|Mula sa kulay ng papel papunta sa kulay ng brush ang Fade at Glow.|Ang mabilis na guhit pataas mula sa ibabang gilid ay umuuwi, ang pababa mula sa itaas ay nagbubukas ng Laro: magsimula nang kaunti sa loob.|Nandito pa rin ang larawan pagbalik mo.|Ni Antoine Cellerier, na may bahagi ng Rockpaint ni Eli Sherer. GNU GPL 2 o mas bago."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NEW
+  desc: menu entry: clears the picture and starts a new one
+  user: core
+  <source>
+    *: "New"
+  </source>
+  <dest>
+    *: "Bago"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SAVE_AS
+  desc: menu entry: save the picture under another name
+  user: core
+  <source>
+    *: "Save as"
+  </source>
+  <dest>
+    *: "I-save bilang"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID
+  desc: menu entry and title of its menu: lines over the picture that help to draw
+  user: core
+  <source>
+    *: "Grid"
+  </source>
+  <dest>
+    *: "~Grid"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NO_GRID
+  desc: menu entry under Grid: no lines
+  user: core
+  <source>
+    *: "No grid"
+  </source>
+  <dest>
+    *: "Walang grid"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID_5
+  desc: menu entry under Grid: how far apart the lines are
+  user: core
+  <source>
+    *: "5 pixels"
+  </source>
+  <dest>
+    *: "5 pixel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID_10
+  desc: menu entry under Grid: how far apart the lines are
+  user: core
+  <source>
+    *: "10 pixels"
+  </source>
+  <dest>
+    *: "10 pixel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GRID_20
+  desc: menu entry under Grid: how far apart the lines are
+  user: core
+  <source>
+    *: "20 pixels"
+  </source>
+  <dest>
+    *: "20 pixel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_WIDTH
+  desc: menu entry, and title of the screen that asks for a number of pixels
+  user: core
+  <source>
+    *: "Picture width"
+  </source>
+  <dest>
+    *: "Lapad ng larawan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_HEIGHT
+  desc: menu entry, and title of the screen that asks for a number of pixels
+  user: core
+  <source>
+    *: "Picture height"
+  </source>
+  <dest>
+    *: "Taas ng larawan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NEW_PICTURE
+  desc: in place of the file's name over a picture that has none yet
+  user: core
+  <source>
+    *: "New picture"
+  </source>
+  <dest>
+    *: "Bagong larawan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TOOLS
+  desc: title of the screen with all tools
+  user: core
+  <source>
+    *: "Tools"
+  </source>
+  <dest>
+    *: "Mga tool"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BRUSH
+  desc: a tool, under its picture in a grid of three columns; also a tab: the colour of the brush. Very short.
+  user: core
+  <source>
+    *: "Brush"
+  </source>
+  <dest>
+    *: "~Brush"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FILL
+  desc: a tool, under its picture: fills an area with colour. Very short.
+  user: core
+  <source>
+    *: "Fill"
+  </source>
+  <dest>
+    *: "Punan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SELECT
+  desc: a tool, under its picture: a frame around a part of the picture, to move it. Very short.
+  user: core
+  <source>
+    *: "Select"
+  </source>
+  <dest>
+    *: "Pumili"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_PICK_COLOUR
+  desc: a tool, under its picture: takes the colour from a place in the picture. Very short.
+  user: core
+  <source>
+    *: "Pick colour"
+  </source>
+  <dest>
+    *: "Kunin kulay"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_LINE
+  desc: a tool, under its picture: a straight line. Very short.
+  user: core
+  <source>
+    *: "Line"
+  </source>
+  <dest>
+    *: "Linya"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_CURVE
+  desc: a tool, under its picture: a line that is bent afterwards. Very short.
+  user: core
+  <source>
+    *: "Curve"
+  </source>
+  <dest>
+    *: "Kurba"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TEXT
+  desc: a tool, under its picture: writes text on the picture. Very short.
+  user: core
+  <source>
+    *: "Text"
+  </source>
+  <dest>
+    *: "Teksto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BOX
+  desc: a tool, under its picture: the outline of a rectangle. Very short.
+  user: core
+  <source>
+    *: "Box"
+  </source>
+  <dest>
+    *: "Kahon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SOLID_BOX
+  desc: a tool, under its picture: a filled rectangle. Very short.
+  user: core
+  <source>
+    *: "Solid box"
+  </source>
+  <dest>
+    *: "Buong kahon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_OVAL
+  desc: a tool, under its picture: the outline of an ellipse. Very short.
+  user: core
+  <source>
+    *: "Oval"
+  </source>
+  <dest>
+    *: "Obalo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SOLID_OVAL
+  desc: a tool, under its picture: a filled ellipse. Very short.
+  user: core
+  <source>
+    *: "Solid oval"
+  </source>
+  <dest>
+    *: "Buong obalo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FADE
+  desc: a tool, under its picture: a gradient from one colour to the other along a line. Very short.
+  user: core
+  <source>
+    *: "Fade"
+  </source>
+  <dest>
+    *: "~Fade"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_GLOW
+  desc: a tool, under its picture: a gradient from the middle outwards. Very short.
+  user: core
+  <source>
+    *: "Glow"
+  </source>
+  <dest>
+    *: "~Glow"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_ERASER
+  desc: a tool, under its picture. Very short.
+  user: core
+  <source>
+    *: "Eraser"
+  </source>
+  <dest>
+    *: "Pambura"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BRUSH_SIZE
+  desc: title of the screen with strokes of different thickness
+  user: core
+  <source>
+    *: "Brush size"
+  </source>
+  <dest>
+    *: "Laki ng brush"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_COLOUR
+  desc: title of the screen with all colours
+  user: core
+  <source>
+    *: "Colour"
+  </source>
+  <dest>
+    *: "Kulay"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_PAPER
+  desc: tab beside Brush: the colour behind the drawing. Very short.
+  user: core
+  <source>
+    *: "Paper"
+  </source>
+  <dest>
+    *: "Papel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_MIX
+  desc: button, two colour fields wide: opens the screen where one makes a colour. Very short.
+  user: core
+  <source>
+    *: "Mix..."
+  </source>
+  <dest>
+    *: "Haluin..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_PAPER_COLOUR
+  desc: title of the screen where one makes the colour of the paper
+  user: core
+  <source>
+    *: "Paper colour"
+  </source>
+  <dest>
+    *: "Kulay ng papel"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BRUSH_COLOUR
+  desc: title of the screen where one makes the colour of the brush
+  user: core
+  <source>
+    *: "Brush colour"
+  </source>
+  <dest>
+    *: "Kulay ng brush"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_USE
+  desc: button: take the colour that was made
+  user: core
+  <source>
+    *: "Use"
+  </source>
+  <dest>
+    *: "Gamitin"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_MOVE
+  desc: button of one finger's width: the selected part is moved away from its place. At most 6 letters.
+  user: core
+  <source>
+    *: "Move"
+  </source>
+  <dest>
+    *: "Lipat"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_COPY
+  desc: button of one finger's width: the selected part also stays in its place. At most 6 letters.
+  user: core
+  <source>
+    *: "Copy"
+  </source>
+  <dest>
+    *: "Kopya"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SELECTION
+  desc: title of the menu with changes to the selected part
+  user: core
+  <source>
+    *: "Selection"
+  </source>
+  <dest>
+    *: "Pinili"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_INVERT
+  desc: menu entry: each colour becomes its opposite
+  user: core
+  <source>
+    *: "Invert colours"
+  </source>
+  <dest>
+    *: "Baligtarin ang kulay"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FLIP_ACROSS
+  desc: menu entry: mirror the selected part, left becomes right
+  user: core
+  <source>
+    *: "Flip left to right"
+  </source>
+  <dest>
+    *: "I-flip pakaliwa-kanan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_FLIP_DOWN
+  desc: menu entry: mirror the selected part, top becomes bottom
+  user: core
+  <source>
+    *: "Flip upside down"
+  </source>
+  <dest>
+    *: "I-flip pataas-pababa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TURN_RIGHT
+  desc: menu entry: turn the selected part a quarter to the right
+  user: core
+  <source>
+    *: "Turn right"
+  </source>
+  <dest>
+    *: "Ipihit pakanan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TURN_LEFT
+  desc: menu entry: turn the selected part a quarter to the left
+  user: core
+  <source>
+    *: "Turn left"
+  </source>
+  <dest>
+    *: "Ipihit pakaliwa"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_TURN_OVER
+  desc: menu entry: turn the selected part by 180 degrees
+  user: core
+  <source>
+    *: "Turn half way round"
+  </source>
+  <dest>
+    *: "Ipihit nang 180"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_DRAG_TEXT
+  desc: message: the text one wrote is on the picture and can be moved
+  user: core
+  <source>
+    *: "Drag it into place"
+  </source>
+  <dest>
+    *: "I-drag sa puwesto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_DRAG_SELECTION
+  desc: message: the selected part can be moved now
+  user: core
+  <source>
+    *: "Drag it to its new place"
+  </source>
+  <dest>
+    *: "I-drag sa bagong puwesto"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BEND
+  desc: message after a line was drawn with Curve
+  user: core
+  <source>
+    *: "Drag to bend the line"
+  </source>
+  <dest>
+    *: "I-drag para ibaluktot"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_BAD_FONT
+  desc: message: a font file is damaged or too large
+  user: core
+  <source>
+    *: "That font can't be loaded"
+  </source>
+  <dest>
+    *: "Di ma-load ang font na iyon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_CLEARED
+  desc: message after New: the button Undo gets the earlier picture back
+  user: core
+  <source>
+    *: "Undo brings the last one back"
+  </source>
+  <dest>
+    *: "Ibinabalik ng Undo ang huli"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_CANT_OPEN
+  desc: message: the file isn't a picture, or it is damaged
+  user: core
+  <source>
+    *: "Can't open that picture"
+  </source>
+  <dest>
+    *: "Di mabuksan ang larawang iyon"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SAVING
+  desc: message while the picture is written to the card
+  user: core
+  <source>
+    *: "Saving..."
+  </source>
+  <dest>
+    *: "Sine-save..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NOT_SAVED
+  desc: message: the card is full or can't be written
+  user: core
+  <source>
+    *: "The picture can't be saved"
+  </source>
+  <dest>
+    *: "Di ma-save ang larawan"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_SAVED
+  desc: message: the picture is on the card
+  user: core
+  <source>
+    *: "Saved"
+  </source>
+  <dest>
+    *: "Na-save"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_REPLACE
+  desc: question, yes or no: a file with the name typed exists
+  user: core
+  <source>
+    *: "Replace the picture of that name?"
+  </source>
+  <dest>
+    *: "Palitan ang larawang may ganyang pangalan?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_LEAVE
+  desc: question, yes or no, when going back with a picture that isn't saved. Kept: it is there again next time.
+  user: core
+  <source>
+    *: "Leave Rockpaint? The picture is kept."
+  </source>
+  <dest>
+    *: "Umalis sa Rockpaint? Itatabi ang larawan."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NO_MEMORY
+  desc: message before the app closes again: the player's memory is too full
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "Kulang ang memorya"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_DISCARD
+  desc: question, yes or no, before New or Open: the drawing isn't saved and would be gone
+  user: core
+  <source>
+    *: "Discard this drawing?"
+  </source>
+  <dest>
+    *: "Itapon ang guhit na ito?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCKPAINT_NOT_KEPT
+  desc: message on leaving: the drawing couldn't be written to the card, so the app stays open
+  user: core
+  <source>
+    *: "The picture can't be kept. Is the card full?"
+  </source>
+  <dest>
+    *: "Di maitabi ang larawan. Puno ba ang card?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

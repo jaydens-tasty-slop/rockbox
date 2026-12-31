@@ -38,9 +38,11 @@
 #include "icon.h"
 #include "icons.h"
 #include "option_select.h"
+#include "list.h"
 #include "string-extra.h"
 #include "wps.h"
 #ifdef HAVE_TOUCHSCREEN
+#include "audio.h"
 #include "sound.h"
 #include "misc.h"
 #ifdef HAVE_TOUCH_GESTURES
@@ -225,6 +227,9 @@ int sb_get_backdrop(enum screen_type screen)
 }
 #endif
 static bool force_waiting[NB_SCREENS];
+#ifdef SB_WAITS_FOR_LIST
+#define MOTION_UPDATE_DELAY (5*HZ)
+#endif
 void sb_skin_update(enum screen_type screen, bool force)
 {
     struct wps_data *data = skin_get_gwps(CUSTOM_STATUSBAR, screen)->data;
@@ -232,6 +237,13 @@ void sb_skin_update(enum screen_type screen, bool force)
     int i = screen;
     if (!data->wps_loaded)
         return;
+#ifdef SB_WAITS_FOR_LIST
+    /* drawing it and sending the screen holds up a moving list by two frames:
+     * once the list rests, in a long movement as late as this */
+    if (!force && !force_waiting[i] && list_in_motion(&screens[screen]) &&
+        TIME_BEFORE(current_tick, next_update[i] + MOTION_UPDATE_DELAY))
+        return;
+#endif
     if (TIME_AFTER(current_tick, next_update[i]) || force ||
         force_waiting[i])
     {
@@ -274,6 +286,41 @@ void sb_skin_force_next_update(void)
         force_waiting[i] = true;
 }
 
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+/* The main screen's ui viewport on a panel with rounded corners: the list
+ * title sits centred in the curved band under the status bar, and the lists
+ * take the full width between that band and one as deep at the bottom,
+ * which is left clear. The lists keep their rows' starts clear of the
+ * curve (gui/bitmap/list.c); the rest runs into it. */
+static void sb_corner_layout(char *ptr, int remaining, int bar_position)
+{
+    int top = bar_position == STATUSBAR_TOP ? STATUSBAR_HEIGHT + 1 : 1;
+    int bottom = LCD_HEIGHT -
+                 (bar_position == STATUSBAR_BOTTOM ? STATUSBAR_HEIGHT : 0);
+    int title_h = font_get(screens[SCREEN_MAIN].getuifont())->height;
+    int left, right, need_l, need_r;
+
+    viewport_corner_insets(top, title_h, &left, &right);
+    int len = snprintf(ptr, remaining, "%%V(%d,%d,%d,%d,1)\n%%s%%ac%%Lt\n",
+                       left, top, LCD_WIDTH - left - right, title_h);
+    remaining -= len;
+    ptr += len;
+
+    /* the lists' top row, then the lowest row as clear as it */
+    top += title_h + 1;
+    viewport_corner_insets(top, 1, &need_l, &need_r);
+    while (bottom > top)
+    {
+        viewport_corner_insets(bottom - 1, 1, &left, &right);
+        if (left <= need_l && right <= need_r)
+            break;
+        bottom--;
+    }
+    snprintf(ptr, remaining, "%%ax%%Vi(-,0,%d,-,%d,1)\n",
+             top, bottom - top);
+}
+#endif
+
 /* This creates and loads a ".sbs" based on the user settings for:
  *  - regular statusbar
  *  - colours
@@ -297,6 +344,17 @@ char* sb_create_from_settings(enum screen_type screen)
         {
             y = screens[screen].lcdheight - STATUSBAR_HEIGHT;
         }
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+        if (screen == SCREEN_MAIN)
+        {
+            /* clear of the panel's rounded corners */
+            int left, right;
+            viewport_corner_insets(y, height, &left, &right);
+            len = snprintf(ptr, remaining, "%%V(%d,%d,%d,%d,0)\n%%wi\n",
+                           left, y, LCD_WIDTH - left - right, height);
+        }
+        else
+#endif
         len = snprintf(ptr, remaining, "%%V(0,%d,-,%d,0)\n%%wi\n",
                        y, height);
         remaining -= len;
@@ -345,6 +403,15 @@ char* sb_create_from_settings(enum screen_type screen)
 
     if (!ptr2[0] || ptr2[0] == '-')
     {
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+#if NB_SCREENS > 1
+        if (screen == SCREEN_MAIN)
+#endif
+        {
+            sb_corner_layout(ptr, remaining, bar_position);
+            return buf;
+        }
+#endif
         int y = 0, height;
         switch (bar_position)
         {
@@ -383,10 +450,10 @@ int sb_touch_to_button(int context)
     static int last_context = -1;
     int button, offset;
 #ifdef HAVE_TOUCH_GESTURES
-    /* the edges before the areas, where Menu is Home (not the recording
-     * screen's settings, a question, the keyboard or a plugin's own; Now
-     * Playing and the radio take theirs themselves), also on a screen
-     * drawn without the theme (the graphical EQ), but a plugin's */
+    /* the edges before the areas, where Menu is Home (not a question, the
+     * keyboard or a plugin's own; Now Playing and the radio take theirs
+     * themselves, the recording screen's are below), also on a screen drawn
+     * without the theme (the graphical EQ), but a plugin's */
     const int ctx = context & ~(ALLOW_SOFTLOCK | CONTEXT_LOCKED | CONTEXT_REMOTE);
     if ((!bypass_sb_touchregions || !in_plugin_activity()) &&
         !(ctx & (CONTEXT_PLUGIN | CONTEXT_CUSTOM | CONTEXT_CUSTOM2)) &&
@@ -400,6 +467,20 @@ int sb_touch_to_button(int context)
         if (button != ACTION_TOUCHSCREEN)
             return button;
     }
+#ifdef HAVE_RECORDING
+    /* Menu is the recording screen's settings: Home asks, and leaves as Back
+     * does; while it records nothing leaves (nor rises with the finger) */
+    if (ctx == CONTEXT_RECSCREEN) {
+        const bool rec = audio_status() & AUDIO_STATUS_RECORD;
+        button = transition_edge_swipe(EDGE_NO_PULL | (rec ? EDGE_NO_HOME : 0));
+        if (button == ACTION_STD_MENU) {
+            transition_ask_home();
+            return ACTION_STD_CANCEL;
+        }
+        if (button != ACTION_TOUCHSCREEN)
+            return ACTION_NONE;
+    }
+#endif
 #endif
     if (bypass_sb_touchregions)
         return ACTION_TOUCHSCREEN;

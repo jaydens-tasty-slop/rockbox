@@ -33,6 +33,9 @@ enum image_type {
 #endif
     IMAGE_GIF,
     IMAGE_JPEG_PROGRESSIVE,
+#ifdef HAVE_SMALL_PICTURES
+    IMAGE_JPEG_SMALL,           /* one that the others have no memory for */
+#endif
 
     MAX_IMAGE_TYPES
 };

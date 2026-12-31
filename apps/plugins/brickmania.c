@@ -25,6 +25,7 @@
 #include "plugin.h"
 #include "lib/configfile.h"
 #include "lib/display_text.h"
+#include "lib/game_touch.h"
 #include "lib/helper.h"
 #include "lib/highscore.h"
 #include "lib/playback_control.h"
@@ -217,6 +218,7 @@ CONFIG_KEYPAD == SANSA_M200_PAD
 #define LEFT    BUTTON_VOL_DOWN
 #define RIGHT   BUTTON_VOL_UP
 #define SELECT  BUTTON_MENU
+#define CONTINUE_TEXT "Tap To Continue"
 #elif CONFIG_KEYPAD == ONDAVX777_PAD
 #define QUIT    BUTTON_POWER
 
@@ -446,7 +448,11 @@ CONFIG_KEYPAD == SANSA_M200_PAD
 /* Continue text is used as a string later when the game is paused.  This allows
  *  targets to specify their own text if needed.
  */
-#if !defined(CONTINUE_TEXT)
+#ifdef USE_GAME_TOUCH
+#undef CONTINUE_TEXT
+#define CONTINUE_TEXT "Slide, and lift to go on"
+#define READY_TEXT    "Slide, and lift to start"
+#elif !defined(CONTINUE_TEXT)
 #define CONTINUE_TEXT "Press SELECT To Continue"
 #endif
 
@@ -496,7 +502,18 @@ CONFIG_KEYPAD == SANSA_M200_PAD
 #define GAMEOVER_WIDTH   FIXED3(BMPWIDTH_brickmania_gameover)
 #define GAMEOVER_HEIGHT  FIXED3(BMPHEIGHT_brickmania_gameover)
 
+#ifdef USE_GAME_TOUCH
+/* The ball stays below the row with the score and the menu button */
+#define CEILING             FIXED3(GAME_TOUCH_BUTTON)
+#define TOPMARGIN           (CEILING + BRICK_HEIGHT)
+#define SCORE_Y             ((GAME_TOUCH_BUTTON - 8) / 2)
+#define SCORE_RIGHT         (LCD_WIDTH - GAME_TOUCH_BUTTON)
+#else
+#define SCORE_Y             0
+#define SCORE_RIGHT         LCD_WIDTH
+#define CEILING             0
 #define TOPMARGIN           MAX(BRICK_HEIGHT, FIXED3(8))
+#endif
 
 #define STRINGPOS_FINISH    (GAMESCREEN_HEIGHT - (GAMESCREEN_HEIGHT / 6))
 #define STRINGPOS_NAVI      (STRINGPOS_FINISH - 10)
@@ -1417,6 +1434,11 @@ static void brickmania_loadgame(void)
     {
         vscore = score;
         resume = true;
+#ifdef USE_GAME_TOUCH
+        /* saved before there was a ceiling: none may be over it */
+        for (int i = 0; i < MAX_BALLS; i++)
+            ball[i].pos_y = MAX(ball[i].pos_y, CEILING + 1);
+#endif
     }
 
     rb->close(fd);
@@ -1496,6 +1518,13 @@ static int brickmania_help(void)
         "Destroy", "all", "the", "bricks", "by", "bouncing",            /*  9 */
         "the", "ball", "of", "them", "using", "the", "paddle.", "", "", /* 18 */
         "Controls", "",                                                 /* 20 */
+#ifdef USE_GAME_TOUCH
+        "Slide:", "Moves", "the", "paddle", "",                         /* 25 */
+        "Lift:", "Releases", "the", "ball/Fire!", "",                   /* 30 */
+        "[...]:", "Returns", "to", "menu", "",                          /* 35 */
+        "Up", "from", "the", "bottom", "edge:",
+        "Saves", "the", "game", "and", "leaves", "",                    /* 46 */
+#else
 #if CONFIG_KEYPAD == COWON_D2_PAD
         "- & +:",
 #else
@@ -1508,6 +1537,8 @@ static int brickmania_help(void)
         "NAVI:",
 #elif CONFIG_KEYPAD == COWON_D2_PAD
         "MENU:",
+#elif CONFIG_KEYPAD == TS28_PAD
+        "Tap:",
 #else
         "SELECT:",
 #endif
@@ -1538,6 +1569,7 @@ static int brickmania_help(void)
 #error No info about the suicide button, cannot complete help screen.
 #endif
         "Kills", "all","the", "balls","(suicide)","",                   /* 46 */
+#endif
         "",                                                             /* 47 */
         "Specials", "",                                                 /* 49 */
         "N", "Normal:", "returns", "paddle", "to", "normal", "",        /* 56 */
@@ -1557,7 +1589,13 @@ static int brickmania_help(void)
         { 21, TEXT_UNDERLINE},
         { 26, TEXT_UNDERLINE},
         { 31, TEXT_UNDERLINE},
-#if defined(THREE_KEYS_SUICIDE)
+#if defined(USE_GAME_TOUCH)
+        { 36, TEXT_UNDERLINE},
+        { 37, TEXT_UNDERLINE},
+        { 38, TEXT_UNDERLINE},
+        { 39, TEXT_UNDERLINE},
+        { 40, TEXT_UNDERLINE},
+#elif defined(THREE_KEYS_SUICIDE)
         { 37, TEXT_UNDERLINE},
         { 38, TEXT_UNDERLINE},
         { 39, TEXT_UNDERLINE},
@@ -1589,6 +1627,10 @@ static int brickmania_help(void)
 
     return 0;
 }
+
+#ifdef USE_GAME_TOUCH
+static bool left_for_home;
+#endif
 
 static int brickmania_menu_cb(int action,
                               const struct menu_item_ex *this_item,
@@ -1628,7 +1670,21 @@ static int brickmania_menu(void)
                         "Quit without Saving", "Quit");
     rb->button_clear_queue();
     while (true) {
-        switch (rb->do_menu(&main_menu, &selected, NULL, false)) {
+        int result = plugin_do_menu_home(&main_menu, &selected, NULL, false);
+#ifdef PLUGIN_MENU_BACK
+        if (result == GO_TO_PREVIOUS)   /* Back (the key, the theme's, the
+                                         * swipe): as Resume in a game (not
+                                         * one saved on the card), else as
+                                         * Quit */
+            result = (resume && !resume_file) ? 0 : 8;
+#endif
+#ifdef USE_GAME_TOUCH
+        if (result == GO_TO_ROOT) {
+            left_for_home = true;
+            result = 8;
+        }
+#endif
+        switch (result) {
             case 0:
                 if(game_state!=ST_READY)
                     game_state = ST_PAUSE;
@@ -1724,6 +1780,39 @@ static void error_newround(const char * message)
     newround();
 }
 
+#ifdef USE_GAME_TOUCH
+/* The next key; a finger's touches come as the keys that they stand for.
+ * *finger_x: where it is or was, -1 if there was none. */
+static int brickmania_read_touch(int *finger_x)
+{
+    int button;
+
+    *finger_x = game_touch.held ? game_touch.x : -1;
+    while ((button = rb->button_get(false)) != BUTTON_NONE)
+    {
+        if (IS_SYSEVENT(button) || !(button & BUTTON_TOUCHSCREEN))
+            return button;
+        enum game_touch_event event = game_touch_event(button);
+        if (game_touch.held)
+            *finger_x = game_touch.x;
+        switch (event)
+        {
+            case GAME_TOUCH_TAP:
+            case GAME_TOUCH_UP:
+                return SELECT;
+            case GAME_TOUCH_MENU:
+                return QUIT;
+            case GAME_TOUCH_HOME:
+                left_for_home = true;
+                return QUIT;
+            default:
+                break;
+        }
+    }
+    return BUTTON_NONE;
+}
+#endif
+
 static int brickmania_game_loop(void)
 {
     int j,i,k;
@@ -1743,6 +1832,9 @@ static int brickmania_game_loop(void)
     if (brickmania_menu()) {
         return 1;
     }
+#ifdef USE_GAME_TOUCH
+    game_touch_begin();
+#endif
     resume = false;
     resume_file = false;
 
@@ -1779,7 +1871,7 @@ static int brickmania_game_loop(void)
             if (vscore<score) vscore++;
             rb->snprintf(s, sizeof(s), "%d", vscore);
             rb->lcd_getstringsize(s, &sw, NULL);
-            rb->lcd_putsxy(LCD_WIDTH/2-sw/2, 0, s);
+            rb->lcd_putsxy(LCD_WIDTH/2-sw/2, SCORE_Y, s);
 
             /* write life num */
             rb->snprintf(s, sizeof(s), "Life: %d", life);
@@ -1789,20 +1881,30 @@ static int brickmania_game_loop(void)
             rb->lcd_getstringsize(s, &sw, NULL);
             if (sw >= (LCD_WIDTH/2-i/2))
                 rb->snprintf(s, sizeof(s), "L: %d", life);
-            rb->lcd_putsxy(0, 0, s);
+            rb->lcd_putsxy(0, SCORE_Y, s);
 
             /* write level */
             rb->snprintf(s, sizeof(s), "Level %d", level+1);
             rb->lcd_getstringsize(s, &sw, NULL);
 
-            if (LCD_WIDTH-sw <= (LCD_WIDTH/2+i/2)+1)
+            if (SCORE_RIGHT-sw <= (LCD_WIDTH/2+i/2)+1)
             {
                 rb->snprintf(s, sizeof(s), "Lvl %d", level+1);
                 rb->lcd_getstringsize(s, &sw, NULL);
             }
 
-            rb->lcd_putsxy(LCD_WIDTH-sw, 0, s);
+            rb->lcd_putsxy(SCORE_RIGHT-sw, SCORE_Y, s);
             i = 0;
+#ifdef USE_GAME_TOUCH
+            rb->lcd_hline(0, LCD_WIDTH-1, INT3(CEILING) - 1);
+            game_touch_draw_button();
+            if (game_state == ST_READY)
+            {
+                rb->lcd_getstringsize(READY_TEXT, &sw, NULL);
+                rb->lcd_putsxy(LCD_WIDTH/2-sw/2, INT3(STRINGPOS_NAVI),
+                               READY_TEXT);
+            }
+#endif
 
             /* continue game */
             if (game_state == ST_PAUSE)
@@ -1844,7 +1946,7 @@ static int brickmania_game_loop(void)
                 for(k=0;k<used_fires;k++)
                 {
                     fire[k].top -= SPEED_FIRE;
-                    if (fire[k].top < 0)
+                    if (fire[k].top < CEILING)
                     {
                         used_fires--;
                         fire[k].top = fire[used_fires].top;
@@ -2188,13 +2290,13 @@ static int brickmania_game_loop(void)
 
                     /* Did the Ball hit the top of the screen? */
                     screen_edge.p1.x = 0;
-                    screen_edge.p1.y = 0;
+                    screen_edge.p1.y = CEILING;
 
                     screen_edge.p2.x = GAMESCREEN_WIDTH;
-                    screen_edge.p2.y = 0;
+                    screen_edge.p2.y = CEILING;
                     /* the test for pos_y prevents the ball from bouncing back
                      * from _over_ the top to infinity on some rare cases */
-                    if (ball[k].pos_y > 0 &&
+                    if (ball[k].pos_y > CEILING &&
                         check_lines(&misc_line, &screen_edge, &pt_hit))
                     {
                         ball[k].tempy = pt_hit.y + 1;
@@ -2424,7 +2526,12 @@ static int brickmania_game_loop(void)
                 }
             }
 
+#ifdef USE_GAME_TOUCH
+            int finger_x;
+            int button = brickmania_read_touch(&finger_x);
+#else
             int button=rb->button_get(false);
+#endif
             int move_button = rb->button_status();
 
 #if defined(HAS_BUTTON_HOLD) && !defined(HAVE_REMOTE_LCD_AS_MAIN)
@@ -2434,12 +2541,18 @@ static int brickmania_game_loop(void)
 #endif
 
 #ifdef HAVE_TOUCHSCREEN
+#ifdef USE_GAME_TOUCH
+            if (finger_x >= 0)
+            {
+                short touch_x = FIXED3(finger_x);
+#else
             if( move_button & BUTTON_TOUCHSCREEN)
             {
                 int data;
                 short touch_x;
                 rb->button_status_wdata(&data);
                 touch_x = FIXED3(data >> 16);
+#endif
 
                 if(flip_sides)
                 {
@@ -2511,11 +2624,11 @@ static int brickmania_game_loop(void)
 
             switch(button)
             {
-#if defined(HAVE_TOUCHSCREEN)
+#if defined(HAVE_TOUCHSCREEN) && !defined(USE_GAME_TOUCH)
                 case (BUTTON_REL | BUTTON_TOUCHSCREEN):
 #endif
                 case UP:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_A:
 #endif
                 case SELECT:
@@ -2573,18 +2686,27 @@ static int brickmania_game_loop(void)
 #ifdef RC_QUIT
                 case RC_QUIT:
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_MENU:
                 case BUTTON_PAD_HOME:
 #endif
                 case QUIT:
                     resume = true;
+#ifdef USE_GAME_TOUCH
+                    if (left_for_home)
+                    {
+                        if (game_state != ST_READY)
+                            game_state = ST_PAUSE;
+                        brickmania_savegame();
+                        return 1;
+                    }
+#endif
                     return 0;
                     break;
 
                 /* MI: added suicide button in case the ball gets stuck or
                  whatever */
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
                 case BUTTON_PAD_Y:
 #endif
                 case SUICIDE:
@@ -2688,5 +2810,9 @@ enum plugin_status plugin_start(const void* parameter)
     /* Turn on backlight timeout (revert to settings) */
     backlight_use_settings();
 
+#ifdef USE_GAME_TOUCH
+    if (left_for_home)
+        return PLUGIN_GOTO_ROOT;
+#endif
     return PLUGIN_OK;
 }

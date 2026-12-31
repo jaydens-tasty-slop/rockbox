@@ -120,7 +120,13 @@ enum themable_icons skinlist_get_item_icon(int offset, bool wrap)
     int item = offset_to_item(offset, wrap);
     if (item < 0 || !current_list || current_list->callback_get_item_icon == NULL)
         return Icon_NOICON;
-    return current_list->callback_get_item_icon(item, current_list->data);
+    enum themable_icons icon =
+        current_list->callback_get_item_icon(item, current_list->data);
+#ifdef HAVE_PLUGIN_INFO
+    if (icon >= Icon_Plugin_Item)   /* the skin has its own images */
+        icon = Icon_Plugin;
+#endif
+    return icon;
 }
 
 static bool is_selected = false;
@@ -199,6 +205,7 @@ bool skinlist_draw(struct screen *display, struct gui_synclist *list)
     label = (char *)SKINOFFSETTOPTR(get_skin_buffer(wps.data), listcfg[screen]->label);
     if (!label)
         return false;
+    const int pinned = skin_pin(wps.data);
 
     display->set_viewport(parent);
     display->clear_viewport();
@@ -284,9 +291,19 @@ bool skinlist_draw(struct screen *display, struct gui_synclist *list)
             }
         }
     }
+#ifdef HAVE_PLUGIN_INFO
+    const int above = list->divider - list_start_item;
+    if (list->divider && !listcfg[screen]->tile &&
+        above > 0 && above <= cur_line)
+    {
+        display->set_viewport(parent);
+        list_draw_divider(display, above * listcfg[screen]->height);
+    }
+#endif
     current_column = -1;
     current_row = -1;
     current_drawing_line = list->selected_item;
+    skin_unpin(pinned);
     sb_skin_force_next_update(); /* update scroll bar */
     return true;
 }

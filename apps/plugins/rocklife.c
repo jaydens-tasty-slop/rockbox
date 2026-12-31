@@ -62,6 +62,7 @@
 #include "plugin.h"
 #include "lib/pluginlib_actions.h"
 #include "lib/helper.h"
+#include "lib/swipe_leave.h"
 
 
 
@@ -92,8 +93,17 @@ const struct button_mapping *plugin_contexts[]
 #define GRID_W LCD_WIDTH
 #define GRID_H LCD_HEIGHT
 
+#ifdef HAVE_LCD_PALETTE /* players with little RAM */
+#define ROCKLIFE_ONE_GRID
+unsigned char grid_a[GRID_W][GRID_H];
+#elif defined(SL6801_FAMILY) && (LCD_WIDTH*LCD_HEIGHT > 128*160)
+/* two screen-sized grids (139 KB at 240x296) overflow its 128 KB plugin
+ * arena: they come from the audio buffer (stops playback) */
+#define GRIDS_IN_AUDIO_BUFFER
+#else
 unsigned char grid_a[GRID_W][GRID_H];
 unsigned char grid_b[GRID_W][GRID_H];
+#endif
 int generation = 0;
 int population = 0;
 int status_line = 0;
@@ -301,6 +311,16 @@ static void show_grid(char *pgrid){
     unsigned char age;
 
     rb->lcd_clear_display();
+#ifdef HAVE_LCD_PALETTE /* no framebuffer to draw in: a row at a time */
+    static fb_data row[GRID_W];
+    for(y=0; y<GRID_H; y++){
+        for(x=0; x<GRID_W; x++){
+            age = *pgrid++;
+            row[x] = age ? FB_RGBPACK(age, age, age) : FB_RGBPACK(182, 198, 229);
+        }
+        rb->lcd_bitmap(row, 0, y, GRID_W, 1);
+    }
+#else
     for(y=0; y<GRID_H; y++){
         for(x=0; x<GRID_W; x++){
             age = get_cell(x, y, pgrid);
@@ -314,6 +334,7 @@ static void show_grid(char *pgrid){
             }
         }
     }
+#endif
     if(status_line){
 #if LCD_DEPTH > 1
         rb->lcd_set_foreground( LCD_BLACK );
@@ -370,7 +391,15 @@ static inline bool check_cell(unsigned char *n)
  * (pgrid) we try to re-use previously accessed neighbourhood
  * information which is stored in an 3x3 array.
  */
+#ifdef ROCKLIFE_ONE_GRID
+/* The new cells replace the old ones, each row once no row needs its old
+ * cells: the next row does, and the last row does the first one's. */
+static void next_generation(char *pgrid){
+    static char next_rows[3][GRID_W];
+    char *pnext_row;
+#else
 static void next_generation(char *pgrid, char *pnext_grid){
+#endif
     int x, y;
     bool cell;
     unsigned char age;
@@ -392,6 +421,9 @@ static void next_generation(char *pgrid, char *pnext_grid){
 
     /* go through the grid */
     for(y=0; y<GRID_H; y++){
+#ifdef ROCKLIFE_ONE_GRID
+        pnext_row = next_rows[y ? y & 1 : 2];
+#endif
         for(x=0; x<GRID_W; x++){
             if(y==0 && x==0){
                 /* first cell in first row, we have to load all neighbours */
@@ -447,10 +479,17 @@ static void next_generation(char *pgrid, char *pnext_grid){
                 /* prevent overflow */
                 if(age<252)
                     age++;
+#ifdef ROCKLIFE_ONE_GRID
+                pnext_row[x] = age;
+            }
+            else
+                pnext_row[x] = 0;
+#else
                 set_cell_age(x, y, age, pnext_grid);
             }
             else
                 set_cell_age(x, y, 0, pnext_grid);
+#endif
 #if 0
             DEBUGF("x=%d,y=%d\n", x, y);
             DEBUGF("cell: %d\n", cell);
@@ -460,7 +499,15 @@ static void next_generation(char *pgrid, char *pnext_grid){
             DEBUGF("----------------\n");
 #endif
         }
+#ifdef ROCKLIFE_ONE_GRID
+        if(y>=2)
+            memcpy(pgrid + (y-1)*GRID_W, next_rows[(y-1) & 1], GRID_W);
+#endif
     }
+#ifdef ROCKLIFE_ONE_GRID
+    memcpy(pgrid + (GRID_H-1)*GRID_W, next_rows[(GRID_H-1) & 1], GRID_W);
+    memcpy(pgrid, next_rows[2], GRID_W);
+#endif
     generation++;
 }
 
@@ -477,9 +524,23 @@ enum plugin_status plugin_start(const void* parameter)
     int usb = 0;
     int pattern = 0;
     char *pgrid;
+#ifndef ROCKLIFE_ONE_GRID
     char *pnext_grid;
     char *ptemp;
+#endif
+#ifdef GRIDS_IN_AUDIO_BUFFER
+    size_t size;
+#endif
     (void)(parameter);
+
+#ifdef GRIDS_IN_AUDIO_BUFFER
+    pgrid = rb->plugin_get_audio_buffer(&size);
+    if (size < 2 * GRID_W * GRID_H) {
+        rb->splash(HZ, "Not enough memory");
+        return PLUGIN_ERROR;
+    }
+    pnext_grid = pgrid + GRID_W * GRID_H;
+#endif
 
     backlight_ignore_timeout();
 
@@ -491,10 +552,24 @@ enum plugin_status plugin_start(const void* parameter)
     rb->lcd_set_background(LCD_DEFAULT_BG);
 #endif /* HAVE_LCD_COLOR */
 #endif /* LCD_DEPTH > 1 */
+#ifdef HAVE_LCD_PALETTE
+    /* the background, and a cell's greys from young to old */
+    fb_data colors[LCD_PALETTE_COLORS] = { FB_RGBPACK(182, 198, 229) };
+    for (int i = 1; i < LCD_PALETTE_COLORS; i++)
+    {
+        int grey = (i - 1) * 252 / (LCD_PALETTE_COLORS - 2);
+        colors[i] = FB_RGBPACK(grey, grey, grey);
+    }
+    rb->lcd_set_palette(colors, LCD_PALETTE_COLORS);
+#endif
 
+#ifndef GRIDS_IN_AUDIO_BUFFER
     /* link pointers to grids */
     pgrid      = (char *)grid_a;
+#ifndef ROCKLIFE_ONE_GRID
     pnext_grid = (char *)grid_b;
+#endif
+#endif
 
     init_grid(pgrid);
 
@@ -524,11 +599,15 @@ enum plugin_status plugin_start(const void* parameter)
         case ROCKLIFE_NEXT:
         case ROCKLIFE_NEXT_REP:
             /* calculate next generation */
+#ifdef ROCKLIFE_ONE_GRID
+            next_generation(pgrid);
+#else
             next_generation(pgrid, pnext_grid);
             /* swap buffers, grid is the new generation */
             ptemp = pgrid;
             pgrid = pnext_grid;
             pnext_grid = ptemp;
+#endif
             /* show new generation */
             show_grid(pgrid);
             break;
@@ -536,11 +615,15 @@ enum plugin_status plugin_start(const void* parameter)
             stop = 0;
             while(!stop){
                 /* calculate next generation */
+#ifdef ROCKLIFE_ONE_GRID
+                next_generation(pgrid);
+#else
                 next_generation(pgrid, pnext_grid);
                 /* swap buffers, grid is the new generation */
                 ptemp = pgrid;
                 pgrid = pnext_grid;
                 pnext_grid = ptemp;
+#endif
                 /* show new generation */
                 rb->yield();
                 show_grid(pgrid);

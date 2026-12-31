@@ -1154,7 +1154,7 @@ enum plugin_status plugin_start(const void* parameter)
         switch (button)
         {
             case CALENDAR_QUIT:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B:
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
@@ -1164,7 +1164,7 @@ enum plugin_status plugin_start(const void* parameter)
 #ifdef CALENDAR_NEXT_MONTH
             case CALENDAR_NEXT_MONTH:
             case CALENDAR_NEXT_MONTH | BUTTON_REPEAT:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
             case BUTTON_PAD_R1 | BUTTON_REPEAT:
 #endif
@@ -1174,7 +1174,7 @@ enum plugin_status plugin_start(const void* parameter)
 #ifdef CALENDAR_PREV_MONTH
             case CALENDAR_PREV_MONTH:
             case CALENDAR_PREV_MONTH | BUTTON_REPEAT:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L1:
             case BUTTON_PAD_L1 | BUTTON_REPEAT:
 #endif
@@ -1202,7 +1202,7 @@ enum plugin_status plugin_start(const void* parameter)
                 break;
 
             case CALENDAR_SELECT:
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
                 any_events(&shown, true);

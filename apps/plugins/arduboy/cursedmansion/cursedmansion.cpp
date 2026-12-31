@@ -173,6 +173,7 @@ void setSpotValue(int i, int j, int floorNumber, char value) {
   }
   if (!found) {
     int emptySpace = getFirstEmptyItemSpot();
+    if (emptySpace < 0) return;
     items[emptySpace].y = i;
     items[emptySpace].x = j;
     items[emptySpace].floorNumber = floorNumber;
@@ -1620,7 +1621,7 @@ void moveMob(Mob *mob) {
           sound.tones(GAME_OVER);
         }
         //if bat take item in use away
-        if (mob->mobType == 2) {
+        if (mob->mobType == 2 && player.itemInUse != NO_ITEM) {
           generateItem(player.itemInUse);
           player.itemInUse = NO_ITEM;
         }

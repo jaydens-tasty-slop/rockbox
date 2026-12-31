@@ -11,28 +11,17 @@
 #include "gpio-yp3.h"
 #include "mmio-sl6801.h"
 
-/* PWM block channel 3 (PWM_BASE, sl6801.h). */
-#define PWM3_BASE       PWM_CH_BASE(3)
-/* Control word: PWM_CTRL_BIT6 is written alone, then the channel profile
- * is ORed in (bit 4, bit 5, bits 3:0). Bit 28 must be clear before the
- * compare word is written, hence "busy". */
-#define PWM3_CONTROL    (PWM3_BASE + 0x00u)
-#define PWM_CTRL_ENABLE (1u << 4)   /* clearing it disables the channel */
-#define PWM_CTRL_BIT5   (1u << 5)   /* role unknown */
-#define PWM_CTRL_BIT6   (1u << 6)   /* written alone first; role unknown */
-#define PWM_CTRL_LOW4(n) ((n) & 0xfu) /* role unknown */
-#define PWM_CTRL_BUSY   (1u << 28)
+/* PWM channel 3 (registers: sl6801.h). */
+#define PWM3_CONTROL    PWM_CONTROL(3)
 /* The backlight setting is 0x3f. */
 #define PWM3_SETUP      (PWM_CTRL_ENABLE | PWM_CTRL_BIT5 | \
                          PWM_CTRL_LOW4(0x0fu))
-/* Compare word: period in bits 31:16, duty count in bits 15:0 (48000, percent * 480). 48000 counts at the 24 MHz PWM clock = 500 Hz
- * (the mic picks it up as a 500 Hz hum). */
-#define PWM3_COMPARE    (PWM3_BASE + 0x04u)
+/* 48000 counts at the 24 MHz PWM clock = 500 Hz (the mic picks it up as a
+ * 500 Hz hum). */
+#define PWM3_COMPARE    PWM_COMPARE(3)
 #define PWM3_PERIOD     48000u
 #define PWM3_PER_PERCENT (PWM3_PERIOD / 100u)   /* 480 counts = 1 % duty */
-/* Selector 0x27 source bit: clear = source 10 (decimal), used here. */
-#define SELECTOR27_SOURCE (1u << 4)
-#define SELECTOR27_BITS (SELECTOR27_SOURCE | CLK_SEL_ENABLE)
+#define SELECTOR27_BITS (CLK_SEL_27_SOURCE | CLK_SEL_ENABLE)
 #define POLL_MAX        10000u
 #define COLD_DUTY_PERCENT 25u       /* cold-setup duty, before settings load */
 
@@ -65,8 +54,8 @@ int yp3_backlight_cold_setup(void)
     uint32_t selector = REG(CLK_SEL_27);
     if ((selector & ~SELECTOR27_BITS) != other_bits)
         return -1;
-    if (selector & SELECTOR27_SOURCE) {
-        selector &= ~SELECTOR27_SOURCE; /* source 10 */
+    if (selector & CLK_SEL_27_SOURCE) {
+        selector &= ~CLK_SEL_27_SOURCE; /* source 10 */
         REG(CLK_SEL_27) = selector;
     }
     if (!(selector & CLK_SEL_ENABLE)) {

@@ -6,11 +6,13 @@ int32_t nupogodi_app(void *p);
 static const char *const help[] = {
     "Catch the eggs the chickens drop (Elektronika IM-02, Nu, pogodi!).",
     "",
-    "Up/Down and Left/Right put the wolf's basket at one of the four",
-    "corners; an egg is caught when it reaches your corner. Three broken",
-    "eggs end the game. SELECT switches the sound on and off, and starts",
+    "Up/Down and Left/Right put the wolf's basket at one of the four" FLIPPER_WRAP
+    "corners; an egg is caught when it reaches your corner. Three broken" FLIPPER_WRAP
+    "eggs end the game. "
+    FLIPPER_HELP("SELECT switches the sound on and off, and starts",
+                 "A switches the sound on and off, and starts") FLIPPER_WRAP
     "a new game after game over.",
-    "Hold SELECT+UP for half a second to open this menu.",
+    FLIPPER_HELP("Hold SELECT+UP for half a second to open this menu.", ""),
     NULL,
 };
 
@@ -18,7 +20,7 @@ static const char *const credits[] = {
     "Nu pogodi",
     "Copyright (c) 2023 Vadim Balashov (sionyx).",
     "github.com/sionyx/flipper_nupogodi",
-    "License: MIT. Full text: rocks/games/nupogodi/LICENSE.txt on the card.",
+    "License: MIT.",
     NULL,
 };
 

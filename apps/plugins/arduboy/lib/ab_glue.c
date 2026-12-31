@@ -5,12 +5,31 @@
 #include "lib/helper.h"
 #include "lib/display_text.h"
 #include "lib/playback_control.h"
+#include "lib/game_keys.h"
 #include "lib/hint_strip.h"
 #include "ab_glue.h"
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/pad_game.h"
+#include "lib/pad_keys.h"
+#endif
+#if defined(HAVE_ONSCREEN_PAD) || defined(HAVE_PLUGIN_CANVAS)
+#define VIEW_SCALED     /* the picture as wide as the screen */
+#include "lib/shade_scale.h"
+#endif
 
 #define SCREEN_W 128
 #define SCREEN_H 64
-#define OFFSET_Y ((LCD_HEIGHT - SCREEN_H) / 2)
+#ifdef HAVE_ONSCREEN_PAD        /* the picture is above the pad */
+#define VIEW_SPACE_H ONSCREEN_PAD_CANVAS_H
+#else
+#define VIEW_SPACE_H LCD_HEIGHT
+#endif
+#ifdef VIEW_SCALED
+#define VIEW_H (LCD_WIDTH * SCREEN_H / SCREEN_W)
+#else
+#define VIEW_H SCREEN_H
+#endif
+#define OFFSET_Y ((VIEW_SPACE_H - VIEW_H) / 2)
 
 extern void exit(int status);
 extern int rb_atexit(void (*fn)(void));
@@ -38,17 +57,23 @@ static struct {
     int sound;
 } cfg = {0, 1};
 
-static fb_data fg_color, bg_color, mid_color;
 static uint8_t prev_buf[SCREEN_W * SCREEN_H / 8];
+#ifndef VIEW_SCALED
+static fb_data fg_color, bg_color, mid_color;
 static fb_data line_buf[SCREEN_W * 8];
+#endif
 
 static void apply_palette(void)
 {
     const struct palette *p = &palettes[cfg.palette];
+#ifdef VIEW_SCALED
+    shade_scale_colors(p->fg, p->bg);
+#else
     fg_color = LCD_RGBPACK(p->fg[0], p->fg[1], p->fg[2]);
     bg_color = LCD_RGBPACK(p->bg[0], p->bg[1], p->bg[2]);
     mid_color = LCD_RGBPACK((p->fg[0] + p->bg[0]) / 2, (p->fg[1] + p->bg[1]) / 2,
                             (p->fg[2] + p->bg[2]) / 2);
+#endif
 }
 
 static void file_name(char *buf, size_t n, const char *ext)
@@ -240,7 +265,8 @@ static long paused_ticks;   /* time spent in the menu */
 
 unsigned long ab_millis(void)
 {
-    return (unsigned long)(*rb->current_tick - tick_base - paused_ticks) * 10;
+    return (unsigned long)(*rb->current_tick - tick_base - paused_ticks -
+                           LOCKED_TICKS) * 10;
 }
 
 void ab_delay(unsigned long ms)
@@ -300,6 +326,15 @@ static const struct ab_rule default_keys[] = {
     {0, 0}
 };
 
+static const struct ab_rule *game_rules(void)
+{
+    return ab_game.keys ? ab_game.keys : default_keys;
+}
+
+#ifdef HAVE_GAME_KEYS
+static struct game_buttons game_buttons = {.a = AB_B_A, .b = AB_B_B};
+#endif
+
 static long select_since = -1;
 static long menu_since = -1;
 static bool menu_requested, menu_fired;
@@ -309,16 +344,31 @@ static long set_since;
 
 static long tap_until;
 
+#ifdef HAVE_ONSCREEN_PAD
+/* The pad has the Arduboy's own keys: the rules see its directions, and
+ * ab_buttons() takes A and B. */
+static unsigned status_keys(void)
+{
+    return pad_directions(rb->button_status(), AB_P_UP, AB_P_DOWN,
+                          AB_P_LEFT, AB_P_RIGHT);
+}
+#else
+static unsigned status_keys(void)
+{
+    return rb->button_status() & BUTTON_MAIN;
+}
+#endif
+
 static unsigned phys_keys(void)
 {
-    unsigned s = rb->button_status() & BUTTON_MAIN;
+    unsigned s = status_keys();
     long now = *rb->current_tick;
     if (s != last_set) {
         last_set = s;
         set_since = now;
     }
     unsigned long_ms = ab_game.long_ms ? ab_game.long_ms : 400;
-    if (s & BUTTON_SELECT) {
+    if (s & AB_P_SELECT) {
         if (select_since < 0)
             select_since = now;
         if ((now - select_since) * 10 >= (long)long_ms)
@@ -394,8 +444,14 @@ uint8_t ab_buttons(void)
         out |= AB_B_A;
     if (raw & BUTTON_SELECT)
         out |= AB_B_B;
+#elif defined(HAVE_GAME_KEYS)
+    /* Menu and Back are the pad's A and B below, the centre is what is left;
+     * the game's rules see the directions alone. */
+    if (s & BUTTON_SELECT)
+        out |= game_center(&game_buttons);
+    s &= ~(BUTTON_SELECT | AB_P_LONG | AB_P_TAP);
 #endif
-    const struct ab_rule *keys = ab_game.keys ? ab_game.keys : default_keys;
+    const struct ab_rule *keys = game_rules();
     const struct ab_rule *r;
     /* A rule on SELECT alone that is a prefix of a SELECT chord waits a
      * moment, so a chord pressed a few ms apart does not fire it first. */
@@ -418,7 +474,7 @@ uint8_t ab_buttons(void)
         }
 next:   ;
     }
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     {
         /* Game pad: A and B are the Arduboy buttons, Options opens the
          * pause menu (once per press), PS leaves. */
@@ -451,20 +507,51 @@ next:   ;
 
 static void draw_background(void)
 {
-#ifdef TS17_LARK
+#ifdef HAVE_ONSCREEN_PAD
+    rb->lcd_set_background(LCD_BLACK);
+    rb->lcd_clear_display();
+#elif defined(TS17_LARK)
     /* The per-game hints name Select chords the TS17 can't press. */
-    hint_strip_draw("Vol+=A  Ctr=B|On/off=menu", OFFSET_Y + SCREEN_H);
+    hint_strip_draw("Vol+=A  Ctr=B|On/off=menu", OFFSET_Y + VIEW_H);
 #else
-    hint_strip_draw(ab_game.hint, OFFSET_Y + SCREEN_H);
+    hint_strip_draw(ab_game.hint, OFFSET_Y + VIEW_H);
 #endif
     rb->lcd_update();
 }
+
+#ifdef VIEW_SCALED
+/* the picture being drawn: two bit planes, eight rows to a page */
+static struct {
+    const uint8_t *plane[2];
+    uint8_t shade[4];           /* by the planes' bits, the second one high */
+} picture;
+
+static void picture_row(int y, uint8_t *levels)
+{
+    const uint8_t *low = picture.plane[0] + y / 8 * SCREEN_W;
+    const uint8_t *high = picture.plane[1] + y / 8 * SCREEN_W;
+    int bit = y % 8;
+
+    for (int x = 0; x < SCREEN_W; x++)
+        levels[x] = picture.shade[((high[x] >> bit & 1) << 1) |
+                                  (low[x] >> bit & 1)];
+}
+#endif
 
 /* A game that fakes grey by alternating dither patterns frame to frame sets
  * ab_game.blend: each pixel is then drawn from the last two frames (both
  * lit: lit, both dark: dark, differing: the mid colour). */
 void ab_present(const uint8_t *buf, int invert)
 {
+#ifdef VIEW_SCALED
+    picture.plane[0] = ab_game.blend ? prev_buf : buf;
+    picture.plane[1] = buf;
+    for (int lit = 0; lit < 4; lit++) {
+        int level = ((lit & 1) + (lit >> 1)) * SHADE_LEVELS / 2;
+        picture.shade[lit] = invert ? SHADE_LEVELS - level : level;
+    }
+    shade_scale_draw(picture_row);
+#else
     fb_data lut[4] = {bg_color, mid_color, mid_color, fg_color};
     if (invert) {
         lut[0] = fg_color;
@@ -486,9 +573,10 @@ void ab_present(const uint8_t *buf, int invert)
         }
         rb->lcd_bitmap(line_buf, 0, OFFSET_Y + page * 8, SCREEN_W, 8);
     }
+    rb->lcd_update_rect(0, OFFSET_Y, SCREEN_W, SCREEN_H);
+#endif
     if (ab_game.blend)
         rb->memcpy(prev_buf, buf, sizeof(prev_buf));
-    rb->lcd_update_rect(0, OFFSET_Y, SCREEN_W, SCREEN_H);
     ab_pump();
 }
 
@@ -496,6 +584,13 @@ void ab_present(const uint8_t *buf, int invert)
  * from the palette's background to its foreground. */
 void ab_present_gray(const uint8_t *lo, const uint8_t *hi, int levels)
 {
+#ifdef VIEW_SCALED
+    picture.plane[0] = lo;
+    picture.plane[1] = hi;
+    for (int l = 0; l < 4; l++)
+        picture.shade[l] = MIN(l, levels) * SHADE_LEVELS / levels;
+    shade_scale_draw(picture_row);
+#else
     const struct palette *p = &palettes[cfg.palette];
     fb_data lut[4];
     for (int l = 0; l < 4; l++) {
@@ -514,6 +609,7 @@ void ab_present_gray(const uint8_t *lo, const uint8_t *hi, int levels)
         rb->lcd_bitmap(line_buf, 0, OFFSET_Y + page * 8, SCREEN_W, 8);
     }
     rb->lcd_update_rect(0, OFFSET_Y, SCREEN_W, SCREEN_H);
+#endif
     ab_pump();
 }
 
@@ -585,12 +681,21 @@ static const char *const layer_credits[] = {
     NULL
 };
 
-#ifdef TS17_LARK
+#ifdef HAVE_ONSCREEN_PAD
+#define KEYS_HELP
+static const char *const keys_help[] = {PAD_KEYS_HELP, NULL};
+#elif defined(TS17_LARK)
+#define KEYS_HELP
 /* The game's help below names Select chords the TS17 can't press. */
-static const char *const ts17_help[] = {
+static const char *const keys_help[] = {
     "On the TS17: Vol+ is A,", "the centre key is B.",
     "A tap of on/off opens", "the menu. Ignore the", "Select chords below.", "",
     NULL
+};
+#elif defined(HAVE_GAME_KEYS)
+#define KEYS_HELP
+static const char *const keys_help[] = {
+    "Menu is A, Back is B. Hold Center for the pause menu.", "", NULL
 };
 #endif
 
@@ -598,7 +703,7 @@ static bool show_text(const char *title, const char *const *a,
                       const char *const *b)
 {
     static char text[TEXT_BYTES];
-    static char line[256];      /* a line, its keys as this board's */
+    static char line[KEY_WORDS_SIZE];      /* a line, its keys as this board's */
     static char *words[MAX_WORDS];
     static struct style_text style[] = {
         {0, TEXT_CENTER | TEXT_UNDERLINE}, LAST_STYLE_ITEM};
@@ -672,7 +777,10 @@ static char menu_title[48];
 static void game_menu(bool resume)
 {
     int sel = 0;
-    long t0 = *rb->current_tick;
+    long t0 = *rb->current_tick - LOCKED_TICKS;
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_begin();
+#endif
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(false);
 #endif
@@ -686,7 +794,7 @@ static void game_menu(bool resume)
     MENUITEM_STRINGLIST(pause_menu, menu_title, NULL, "Resume", "Settings",
                         "Help", "About", "Playback Control", "Quit");
     for (;;) {
-        switch (rb->do_menu(resume ? &pause_menu : &start_menu, &sel, NULL,
+        switch (plugin_do_menu(resume ? &pause_menu : &start_menu, &sel, NULL,
                             false)) {
         case 0:
             goto done;
@@ -694,8 +802,8 @@ static void game_menu(bool resume)
             settings_menu();
             break;
         case 2:
-#ifdef TS17_LARK
-            if (show_text("Help", ts17_help, ab_game.help))
+#ifdef KEYS_HELP
+            if (show_text("Help", keys_help, ab_game.help))
 #else
             if (show_text("Help", ab_game.help, NULL))
 #endif
@@ -711,7 +819,11 @@ static void game_menu(bool resume)
             break;
         case MENU_ATTACHED_USB:
             exit(PLUGIN_USB_CONNECTED);
-        default: /* Quit or cancel */
+        case GO_TO_PREVIOUS: /* Back: to the game, or out if none runs */
+            if (resume)
+                goto done;
+            exit(PLUGIN_OK);
+        default: /* Quit */
             exit(PLUGIN_OK);
         }
     }
@@ -722,9 +834,12 @@ done:
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(true);
 #endif
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_end();
+#endif
     draw_background();
     rb->button_clear_queue();
-    paused_ticks += *rb->current_tick - t0;
+    paused_ticks += *rb->current_tick - LOCKED_TICKS - t0;
     menu_requested = menu_fired = false;
     menu_since = select_since = -1;
 }
@@ -733,12 +848,14 @@ void ab_pump(void)
 {
     long btn;
     while ((btn = rb->button_get(false)) != BUTTON_NONE) {
+#ifndef HAVE_ONSCREEN_PAD
         /* SELECT is the power key: a hold of about a second during play is
          * a game gesture, not a shutdown, so SYS_POWEROFF is dropped here
          * (the menus still pass it on). */
         if (btn == SYS_POWEROFF)
             continue;
-#ifdef HAVE_BLUETOOTH_HID
+#endif
+#ifdef HAVE_PAD_BUTTONS
         /* the pad's Options and PS from the queue too: a tap is not lost
          * while the game reads no buttons */
         if (!IS_SYSEVENT(btn) && !(btn & (BUTTON_REL | BUTTON_REPEAT))) {
@@ -753,7 +870,7 @@ void ab_pump(void)
     }
     /* A game in a long animation or delay() reads no buttons: check the
      * pause chord here too, or one held then is never seen. */
-    menu_check(rb->button_status() & BUTTON_MAIN);
+    menu_check(status_keys());
     if (menu_requested)
         game_menu(true);
     if (eeprom_dirty && *rb->current_tick - eeprom_changed > 3 * HZ)
@@ -775,6 +892,9 @@ static void cleanup(void)
     rb->cpu_boost(false);
 #endif
     backlight_use_settings();
+#ifdef HAVE_ONSCREEN_PAD
+    pad_game_end();
+#endif
 }
 
 enum plugin_status plugin_start(const void *param)
@@ -788,6 +908,17 @@ enum plugin_status plugin_start(const void *param)
     rb_atexit(cleanup);
     tick_base = *rb->current_tick;
     ab_srand(*rb->current_tick * 2654435761u);
+#ifdef HAVE_ONSCREEN_PAD
+    if (!pad_game_begin(ONSCREEN_PAD_CANVAS_H))
+        exit(PLUGIN_ERROR);
+#endif
+#ifdef VIEW_SCALED
+    shade_scale_init(SCREEN_W, SCREEN_H, 0, OFFSET_Y, LCD_WIDTH, VIEW_H);
+#endif
+#ifdef HAVE_GAME_KEYS
+    game_buttons.rules = (const struct game_rule *)game_rules();
+    game_key_names(&game_buttons);
+#endif
     game_menu(false);
     setup();
     for (;;) {

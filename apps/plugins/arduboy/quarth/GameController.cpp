@@ -260,9 +260,9 @@ void GameController::createLine() {
         insertObject(4, 4, 10, false);
     }*/
     
-    uint8_t obj[5];
+    uint8_t obj[10]; // each of the 10 objects at most once
     
-    for (uint8_t i = 0; i < 5; i++) obj[i] = 0;
+    for (uint8_t i = 0; i < 10; i++) obj[i] = 0;
     
     uint8_t objCount = 0;
     uint8_t width = m_gameData.m_drawingObject;

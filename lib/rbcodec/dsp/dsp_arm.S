@@ -22,11 +22,20 @@
  #include "rbcodecconfig.h"
 
     .syntax unified
+
+/* On the SL6806 each can be placed in SRAM by itself (app.lds) */
+.macro CHANNEL_MODE_SECTION name
+#if defined(SL6801_CHIP) && SL6801_CHIP == 6806
+    .section    .text.\name, "ax",%progbits
+#else
+    .section    .text, "ax",%progbits
+#endif
+.endm
 /****************************************************************************
  *  void channel_mode_proc_mono(struct dsp_proc_entry *this,
  *                              struct dsp_buffer **buf_p)
  */
-    .section    .text, "ax",%progbits
+    CHANNEL_MODE_SECTION channel_mode_proc_mono
     .global channel_mode_proc_mono
     .type   channel_mode_proc_mono, %function
 channel_mode_proc_mono:
@@ -68,7 +77,7 @@ channel_mode_proc_mono:
  * void channel_mode_proc_custom(struct dsp_proc_entry *this,
  *                               struct dsp_buffer **buf_p)
  */
-    .section    .text, "ax",%progbits
+    CHANNEL_MODE_SECTION channel_mode_proc_custom
     .global channel_mode_proc_custom
     .type   channel_mode_proc_custom, %function
 channel_mode_proc_custom:
@@ -143,7 +152,7 @@ channel_mode_proc_custom:
  *  void channel_mode_proc_karaoke(struct dsp_proc_entry *this,
  *                                 struct dsp_buffer **buf_p)
  */
-    .section    .text, "ax",%progbits
+    CHANNEL_MODE_SECTION channel_mode_proc_karaoke
     .global channel_mode_proc_karaoke
     .type   channel_mode_proc_karaoke, %function
 channel_mode_proc_karaoke:
@@ -516,7 +525,11 @@ resample_hermite:
 /****************************************************************************
  *  void pga_process(struct dsp_proc_entry *this, struct dsp_buffer **buf_p)
  */
+#ifdef CPU_ARM_MICRO
+    .section    .text.pga_process, "ax",%progbits
+#else
     .section    .text, "ax",%progbits
+#endif
     .global pga_process
     .type   pga_process, %function
 pga_process:

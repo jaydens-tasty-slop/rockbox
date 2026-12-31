@@ -543,6 +543,7 @@ void Game::checkThing(uint8_t x, uint8_t y) {
             deleteThing(thing[x][y] - 1);
             thing[x][y] = 0;
             done = 1;
+            break;
           }
         }
       }

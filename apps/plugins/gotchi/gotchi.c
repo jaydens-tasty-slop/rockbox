@@ -16,15 +16,26 @@
  * again the time that passed is fast-forwarded, up to a limit that can be
  * set in the menu (the original device runs at 32768 Hz, so this is
  * quick but not free).
+ *
+ * This file is the machine and, for players with keys, its front end; touch
+ * players have gotchi_touch.c.
  ***************************************************************************/
 #include "plugin.h"
+#include "lib/licenses.h"
+#include "tama/cpu.h"
+#include "tama/hw.h"
+#include "gotchi.h"
+#include "lib/ui/ui_saved.h"
+#ifdef GOTCHI_TOUCH
+#include "lib/ui/ui.h"
+#define show_message ui_splash      /* a tap ends it */
+#else
+#define show_message rb->splash     /* the keys' version isn't built on lib/ui */
 #include "lib/helper.h"
 #include "lib/display_text.h"
 #include "lib/playback_control.h"
 #include "lib/hint_strip.h"
-#include "tama/cpu.h"
-#include "tama/hw.h"
-#include "gotchi_view.h"
+#endif
 
 #if LCD_WIDTH < 128 || LCD_HEIGHT < 128 || !defined(HAVE_LCD_COLOR)
 #error "gotchi needs a colour LCD of at least 128x128"
@@ -39,9 +50,6 @@
 #define SAVE_VERSION 1
 #define AUTOSAVE_SECS 600
 
-/* Emulated seconds fast-forwarded per chunk while catching up. */
-#define CATCHUP_CHUNK 4
-
 static u12_t rom[ROM_WORDS];
 static uint32_t rom_sum;
 static bool emu_ready;
@@ -49,23 +57,16 @@ static bool emu_ready;
 static struct tama_screen screen;
 static bool dirty;
 
-struct settings {
-    int sound;   /* 0 off, 1 on */
-    int catchup; /* index into catchup_secs */
-};
-static struct settings cfg = { 1, 2 };
+static struct gotchi_settings cfg = { 1, 2 };
 
-static const uint32_t catchup_secs[] = { 0, 600, 3600, 3 * 3600, 8 * 3600 };
-static const struct opt_items catchup_names[] = {
-    { "Off", -1 }, { "10 minutes", -1 }, { "1 hour", -1 }, { "3 hours", -1 },
-    { "8 hours", -1 },
+static const uint32_t catchup_secs[CATCHUP_CHOICES] = {
+    0, 600, 3600, 3 * 3600, 8 * 3600
 };
-static const struct opt_items onoff_names[] = { { "Off", -1 }, { "On", -1 } };
 
 struct save_file {
     uint32_t magic, version, rom_sum;
     uint32_t rtc;               /* time of the save, seconds */
-    struct settings cfg;
+    struct gotchi_settings cfg;
     cpu_state_t cpu;
 };
 
@@ -92,7 +93,7 @@ static void audio_more(const void **start, size_t *size)
     *size = sizeof(pcm);
 }
 
-static void beep_stop(void)
+void gotchi_quiet(void)
 {
     if (beep_open)
         rb->mixer_channel_stop(PCM_MIXER_CHAN_BEEP);
@@ -123,7 +124,7 @@ static void hal_play_frequency(bool_t en)
     if (en)
         beep_start();
     else
-        beep_stop();
+        gotchi_quiet();
 }
 
 /* -------------------------------------------------------------- display */
@@ -151,36 +152,6 @@ static hal_t hal = {
     .set_frequency = hal_set_frequency,
     .play_frequency = hal_play_frequency,
 };
-
-static uint32_t last_rgb = 0xffffffffu;
-
-void gotchi_fill(int x, int y, int w, int h, uint32_t rgb)
-{
-    if (rgb != last_rgb) {
-        rb->lcd_set_foreground(LCD_RGBPACK(rgb >> 16, (rgb >> 8) & 0xff, rgb & 0xff));
-        last_rgb = rgb;
-    }
-    rb->lcd_fillrect(x, y, w, h);
-}
-
-static void redraw(void)
-{
-    int y = VIEW_PANEL_Y + VIEW_PANEL_H + 4;
-    last_rgb = 0xffffffffu;
-    rb->lcd_set_drawmode(DRMODE_SOLID);
-    gotchi_draw(&screen);
-    rb->lcd_setfont(FONT_SYSFIXED);
-    rb->lcd_set_foreground(HINT_STRIP_FG);
-    rb->lcd_set_background(LCD_BLACK);
-    last_rgb = 0xffffffffu;
-    rb->lcd_putsxy(2, y, "Left=A  select");
-    rb->lcd_putsxy(2, y + HINT_STRIP_LINE, "Sel=B  confirm");
-    rb->lcd_putsxy(2, y + 2 * HINT_STRIP_LINE, "Right=C  cancel");
-    char keys[24];
-    rb->lcd_putsxy(2, y + 3 * HINT_STRIP_LINE, menu_key_words("Hold Sel+Up=menu", keys, sizeof(keys)));
-    rb->lcd_update();
-    dirty = false;
-}
 
 /* ------------------------------------------------------------ ROM, saves */
 
@@ -216,41 +187,39 @@ static uint32_t rtc_now(void)
     return (uint32_t)rb->mktime(rb->get_time());
 }
 
-static void save_state(void)
+static struct save_file sv;         /* too big for the stack of some callers */
+static struct ui_saved save = {
+    .path = SAVE_PATH, .parts = { { &sv, sizeof(sv) } },
+};
+
+bool gotchi_save(void)
 {
-    static struct save_file sv; /* too big for the stack of some callers */
     if (!emu_ready)
-        return;
+        return true;
+    rb->memset(&sv, 0, sizeof(sv));
     sv.magic = SAVE_MAGIC;
     sv.version = SAVE_VERSION;
     sv.rom_sum = rom_sum;
     sv.rtc = rtc_now();
     sv.cfg = cfg;
     cpu_get_state(&sv.cpu);
-    int fd = rb->open(SAVE_PATH, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-    if (fd < 0) {
-        rb->splash(HZ * 2, "Cannot write save file");
-        return;
-    }
-    rb->write(fd, &sv, sizeof(sv));
-    rb->close(fd);
+    return ui_saved_store(&save) == UI_FILE_SAVED;
 }
 
 /* Returns the seconds since the save, or -1 if there is no usable save. */
 static long load_state(void)
 {
-    static struct save_file sv;
     long elapsed;
-    int fd = rb->open(SAVE_PATH, O_RDONLY);
-    if (fd < 0)
-        return -1;
-    ssize_t n = rb->read(fd, &sv, sizeof(sv));
-    rb->close(fd);
-    if (n != (ssize_t)sizeof(sv) || sv.magic != SAVE_MAGIC ||
+    bool is_read = ui_saved_load(&save);
+
+    if (save.is_unread)
+        show_message(HZ * 4, "Your pet can't be read now. Come back later: "
+                     "this new one won't be saved");
+    if (!is_read || sv.magic != SAVE_MAGIC ||
         sv.version != SAVE_VERSION || sv.rom_sum != rom_sum)
         return -1;
     cfg = sv.cfg;
-    if (cfg.catchup < 0 || cfg.catchup >= (int)ARRAYLEN(catchup_secs))
+    if (cfg.catchup < 0 || cfg.catchup >= CATCHUP_CHOICES)
         cfg.catchup = 0;
     cpu_set_state(&sv.cpu);
     elapsed = (long)(rtc_now() - sv.rtc);
@@ -258,6 +227,174 @@ static long load_state(void)
 }
 
 /* ------------------------------------------------------------- emulation */
+
+struct gotchi_settings *gotchi_settings(void)
+{
+    return &cfg;
+}
+
+const struct tama_screen *gotchi_screen(void)
+{
+    return &screen;
+}
+
+bool gotchi_changed(void)
+{
+    bool changed = dirty;
+
+    dirty = false;
+    return changed;
+}
+
+bool gotchi_ready(void)
+{
+    return emu_ready;
+}
+
+static uint32_t seconds_behind(uint32_t elapsed)
+{
+    return MIN(elapsed, catchup_secs[cfg.catchup]);
+}
+
+bool gotchi_load(uint32_t *behind)
+{
+    *behind = 0;
+    if (!load_rom())
+        return false;
+    rb->memset(&screen, 0, sizeof(screen));
+    g_hal = &hal;
+    cpu_init(rom);
+    hw_init();
+    emu_ready = true;
+    long elapsed = load_state();
+    if (elapsed >= 0) {
+        cpu_refresh_display();
+        if (elapsed > 3)
+            *behind = seconds_behind(elapsed);
+    }
+    return true;
+}
+
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+uint32_t gotchi_seconds_behind(uint32_t elapsed)
+{
+    return seconds_behind(elapsed);
+}
+#endif
+
+bool gotchi_skip_ahead(uint32_t seconds)
+{
+    muted = true;
+    gotchi_quiet();
+    emu_ready = !cpu_run(cpu_get_ticks() + seconds * CPU_TICK_HZ);
+    muted = false;
+    return emu_ready;
+}
+
+static struct {
+    long last;                  /* the tick it has run to */
+    uint32_t target, fraction;
+} pace;
+
+void gotchi_resume(void)
+{
+    pace.last = *rb->current_tick;
+    pace.target = cpu_get_ticks();
+    pace.fraction = 0;
+}
+
+bool gotchi_run(void)
+{
+    long now = *rb->current_tick;
+
+    pace.fraction += (uint32_t)(now - pace.last) * CPU_TICK_HZ;
+    pace.target += pace.fraction / HZ;
+    pace.fraction %= HZ;
+    pace.last = now;
+    emu_ready = !cpu_run(pace.target);
+    return emu_ready;
+}
+
+void gotchi_press(int button, bool down)
+{
+    static const button_t buttons[3] = { BTN_LEFT, BTN_MIDDLE, BTN_RIGHT };
+
+    hw_set_button(buttons[button],
+                  down ? BTN_STATE_PRESSED : BTN_STATE_RELEASED);
+}
+
+void gotchi_release_all(void)
+{
+    for (int i = 0; i < 3; i++)
+        gotchi_press(i, false);
+}
+
+void gotchi_new_pet(void)
+{
+    rb->memset(&screen, 0, sizeof(screen));
+    cpu_reset();
+    gotchi_release_all();
+}
+
+#ifndef GOTCHI_TOUCH
+/* ---------------------------------------------- the front end with keys */
+
+static const struct opt_items catchup_names[CATCHUP_CHOICES] = {
+    { "Off", -1 }, { "10 minutes", -1 }, { "1 hour", -1 }, { "3 hours", -1 },
+    { "8 hours", -1 },
+};
+static const struct opt_items onoff_names[] = { { "Off", -1 }, { "On", -1 } };
+
+/* the pet's screen fills the width of the player's */
+#define PANEL_Y 14
+#define PANEL_H 100
+#define COL_BEZEL 0x202820
+
+static uint32_t last_rgb = 0xffffffffu;
+
+void gotchi_fill(int x, int y, int w, int h, uint32_t rgb)
+{
+    if (rgb != last_rgb) {
+        rb->lcd_set_foreground(LCD_RGBPACK(rgb >> 16, (rgb >> 8) & 0xff, rgb & 0xff));
+        last_rgb = rgb;
+    }
+    rb->lcd_fillrect(x, y, w, h);
+}
+
+static void redraw(void)
+{
+    static const struct gotchi_layout layout = {
+        .y = PANEL_Y, .h = PANEL_H, .dot = 4, .icon = 1,
+    };
+    int y = PANEL_Y + PANEL_H + 4;
+    last_rgb = 0xffffffffu;
+    rb->lcd_set_drawmode(DRMODE_SOLID);
+    gotchi_fill(0, 0, 128, PANEL_Y, COL_BEZEL);
+    gotchi_draw(&screen, &layout);
+    gotchi_fill(0, PANEL_Y + PANEL_H, 128, 2, COL_BEZEL);
+    rb->lcd_setfont(FONT_SYSFIXED);
+    rb->lcd_set_foreground(HINT_STRIP_FG);
+    rb->lcd_set_background(LCD_BLACK);
+    last_rgb = 0xffffffffu;
+    rb->lcd_putsxy(2, y, "Left=A  select");
+#ifdef HAVE_GAME_KEYS
+    rb->lcd_putsxy(2, y + HINT_STRIP_LINE, "Menu=B  confirm");
+    rb->lcd_putsxy(2, y + 2 * HINT_STRIP_LINE, "Back=C  cancel");
+#else
+    rb->lcd_putsxy(2, y + HINT_STRIP_LINE, "Sel=B  confirm");
+    rb->lcd_putsxy(2, y + 2 * HINT_STRIP_LINE, "Right=C  cancel");
+#endif
+    char keys[24];
+    rb->lcd_putsxy(2, y + 3 * HINT_STRIP_LINE, menu_key_words("Hold Sel+Up=menu", keys, sizeof(keys)));
+    rb->lcd_update();
+    dirty = false;
+}
+
+static void save_state(void)
+{
+    if (!gotchi_save())
+        rb->splash(HZ * 2, "The pet may not be saved");
+}
 
 static void show_text(const char *text);
 
@@ -268,14 +405,12 @@ static bool catch_up(uint32_t seconds)
     long shown = 0;
     bool ok = true;
 
-    muted = true;
-    beep_stop();
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(true);
 #endif
     while (done < seconds) {
         uint32_t chunk = MIN(seconds - done, (uint32_t)CATCHUP_CHUNK);
-        if (cpu_run(cpu_get_ticks() + chunk * CPU_TICK_HZ)) {
+        if (!gotchi_skip_ahead(chunk)) {
             ok = false;
             break;
         }
@@ -291,62 +426,45 @@ static bool catch_up(uint32_t seconds)
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(false);
 #endif
-    muted = false;
     return ok;
 }
 
 static bool emu_start(void)
 {
-    if (emu_ready)
+    uint32_t behind;
+
+    if (gotchi_ready())
         return true;
-    if (!load_rom()) {
-        show_text("The Tamagotchi P1 ROM is missing or wrong. This player "
+    if (!gotchi_load(&behind)) {
+        show_text(NO_ROM_TEXT " This player "
                   "cannot ship it, so copy your own rom.bin (12288 bytes) "
                   "to\n/.rockbox/rocks/games/tamagotchi/rom.bin\nand try "
                   "again.");
         return false;
     }
-    rb->memset(&screen, 0, sizeof(screen));
-    g_hal = &hal;
-    cpu_init(rom);
-    hw_init();
-    emu_ready = true;
-    long elapsed = load_state();
-    if (elapsed >= 0) {
-        cpu_refresh_display();
-        uint32_t limit = catchup_secs[cfg.catchup];
-        if (limit && elapsed > 3) {
-            if (!catch_up(MIN((uint32_t)elapsed, limit))) {
-                show_text("The ROM stopped on an unknown instruction. It "
-                          "is probably not a Tamagotchi P1 ROM.");
-                emu_ready = false;
-                return false;
-            }
-        }
+    if (behind && !catch_up(behind)) {
+        show_text(BAD_ROM_TEXT);
+        return false;
     }
     return true;
 }
 
 enum run_result { RUN_MENU, RUN_USB };
 
-static const int btn_map[3][2] = {
-    { BUTTON_LEFT, BTN_LEFT }, { BUTTON_SELECT, BTN_MIDDLE },
-    { BUTTON_RIGHT, BTN_RIGHT },
-};
+static const int btn_map[3] = { BUTTON_LEFT, BUTTON_SELECT, BUTTON_RIGHT };
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
 /* Game controller: X, A and B press the left, middle and right icon button */
 static const int pad_map[3] = { BUTTON_PAD_X, BUTTON_PAD_A, BUTTON_PAD_B };
 #endif
 
 static enum run_result run(void)
 {
-    long last = *rb->current_tick, last_draw = last, last_save = last;
-    uint32_t target = cpu_get_ticks(), frac = 0;
+    long last_draw = *rb->current_tick, last_save = last_draw;
     unsigned held = 0;
     long hold_start = 0;
 
-    muted = false;
+    gotchi_resume();
     redraw();
     for (;;) {
         long ev = rb->button_get_w_tmo(1);
@@ -357,7 +475,7 @@ static enum run_result run(void)
         if (ev == (BUTTON_POWER | BUTTON_REL))
             return RUN_MENU;
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         if (ev == BUTTON_PAD_MENU || ev == BUTTON_PAD_HOME)
             return RUN_MENU;
 #endif
@@ -373,27 +491,20 @@ static enum run_result run(void)
             hold_start = 0;
         }
         for (int i = 0; i < 3; i++) {
-#ifdef HAVE_BLUETOOTH_HID
-            bool down = st & (btn_map[i][0] | pad_map[i]);
+#ifdef HAVE_PAD_BUTTONS
+            bool down = st & (btn_map[i] | pad_map[i]);
 #else
-            bool down = st & btn_map[i][0];
+            bool down = st & btn_map[i];
 #endif
             if (down != !!(held & (1u << i))) {
                 held ^= 1u << i;
-                hw_set_button(btn_map[i][1],
-                              down ? BTN_STATE_PRESSED : BTN_STATE_RELEASED);
+                gotchi_press(i, down);
             }
         }
 
         long now = *rb->current_tick;
-        frac += (uint32_t)(now - last) * CPU_TICK_HZ;
-        target += frac / HZ;
-        frac %= HZ;
-        last = now;
-        if (cpu_run(target)) {
-            show_text("The ROM stopped on an unknown instruction. It is "
-                      "probably not a Tamagotchi P1 ROM.");
-            emu_ready = false;
+        if (!gotchi_run()) {
+            show_text(BAD_ROM_TEXT);
             return RUN_MENU;
         }
 
@@ -406,12 +517,6 @@ static enum run_result run(void)
             save_state();
         }
     }
-}
-
-static void release_buttons(void)
-{
-    for (int i = 0; i < 3; i++)
-        hw_set_button(btn_map[i][1], BTN_STATE_RELEASED);
 }
 
 /* ----------------------------------------------------------------- menus */
@@ -443,10 +548,17 @@ static void show_text(const char *text)
 
 static void help(void)
 {
-    show_text("LEFT, SELECT and RIGHT are the three buttons of the "
+#ifdef HAVE_GAME_KEYS
+#define THREE_KEYS "LEFT, Menu and Back"
+#define MENU_KEYS "Center"
+#else
+#define THREE_KEYS "LEFT, SELECT and RIGHT"
+#define MENU_KEYS "SELECT and UP together"
+#endif
+    show_text(THREE_KEYS " are the three buttons of the "
               "Tamagotchi: A selects an icon, B confirms, C cancels. "
               "First set the clock with B, or the pet will not hatch.\n"
-              "Hold SELECT and UP together for half a second to open this menu and pause the pet. When you quit "
+              "Hold " MENU_KEYS " for half a second to open this menu and pause the pet. When you quit "
               "it is saved, and the time away is fast-forwarded next time, "
               "up to the Catch-up limit in Settings.");
 }
@@ -456,8 +568,8 @@ static void about(void)
     show_text("Tamagotchi P1 emulator.\nTamaLIB by Jean-Christophe Rona, "
               "ArduinoGotchi by Gary Kwok.\n"
               "github.com/GaryZ88/ArduinoGotchi\n"
-              "License: GPL-2.0 or later (full text: LICENSE.txt next to "
-              "the ROM).\nThe Tamagotchi ROM is not included.\n"
+              "License: GPL-2.0 or later (full text: LICENSE.txt in "
+              LICENSES_DIR " games/tamagotchi/).\nThe Tamagotchi ROM is not included.\n"
               "Rockbox port for the YP3 player.");
 }
 
@@ -472,7 +584,7 @@ static void settings(void)
             break;
         case 1:
             rb->set_option("Catch-up limit", &cfg.catchup, RB_INT,
-                           catchup_names, ARRAYLEN(catchup_names), NULL);
+                           catchup_names, CATCHUP_CHOICES, NULL);
             break;
         default:
             return;
@@ -488,17 +600,22 @@ static int menu(bool *usb)
                         "Help", "About", "Playback Control", "New Pet",
                         "Save and Quit");
     int sel = 0;
+    bool started = false;
     for (;;) {
-        switch (rb->do_menu(&m, &sel, NULL, false)) {
+        int r = plugin_do_menu(&m, &sel, NULL, false);
+        if (r == GO_TO_PREVIOUS)    /* Back: to the pet, or out if none runs */
+            r = started ? M_RESUME : M_QUIT;
+        switch (r) {
         case M_RESUME:
             if (!emu_start())
                 break;
-            release_buttons();
+            started = true;
+            gotchi_release_all();
             if (run() == RUN_USB) {
                 *usb = true;
                 return M_QUIT;
             }
-            beep_stop();
+            gotchi_quiet();
             rb->lcd_clear_display();
             rb->button_clear_queue();
             break;
@@ -512,17 +629,13 @@ static int menu(bool *usb)
             }
             break;
         case M_NEWPET:
-            if (emu_ready && rb->yesno_pop("Hatch a new pet?")) {
-                rb->memset(&screen, 0, sizeof(screen));
-                cpu_reset();
-                release_buttons();
-            }
+            if (gotchi_ready() && rb->yesno_pop("Hatch a new pet?"))
+                gotchi_new_pet();
             break;
         case MENU_ATTACHED_USB:
             *usb = true;
             return M_QUIT;
         case M_QUIT:
-        case GO_TO_PREVIOUS:
             return M_QUIT;
         default:
             break;
@@ -542,7 +655,8 @@ enum plugin_status plugin_start(const void *parameter)
     backlight_ignore_timeout();
     menu(&usb);
     save_state();
-    beep_stop();
+    gotchi_quiet();
     backlight_use_settings();
     return usb ? PLUGIN_USB_CONNECTED : PLUGIN_OK;
 }
+#endif /* !GOTCHI_TOUCH */

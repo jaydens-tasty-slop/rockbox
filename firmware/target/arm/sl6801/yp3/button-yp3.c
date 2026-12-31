@@ -2,8 +2,10 @@
 /* Buttons: Up/Down on the ADC ladder, Left/Right on GPIO3.12 (probed with
  * two pin configurations), centre key via a PMU event signalled on GPIO2.2
  * (IRQ3). The YP3-V: Up, centre and the volume keys on channel 1, Down,
- * Left and Right on channel 0, the PMU key its side Power. The scan runs
- * from the kernel tick, one bounded phase per tick. */
+ * Left and Right on channel 0, the PMU key its side Power. The YP3-T28M
+ * (its own build): Vol+ and Vol- on the ladder, Power as the centre key,
+ * nothing on GPIO3.12 (F-0245). The scan runs from the kernel tick, one
+ * bounded phase per tick. */
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -19,6 +21,9 @@
 #include "dev-yp3.h"
 #include "mmio-sl6801.h"
 #include "board-yp3.h"
+#ifdef HAVE_TOUCHSCREEN
+#include "touch-yp3.h"
+#endif
 
 #define SETTLE_TICKS      1000u   /* 1 ms of the 1 MHz counter */
 
@@ -29,6 +34,14 @@ struct ladder_band {
     uint16_t buttons;
 };
 
+#ifdef YP3_VARIANT_T28M
+/* YP3-T28M (F-0245, band edges from stock firmware): Vol+ below 0x390,
+ * Vol- below 0xc90; 0xd00..0xf3f is where the YP3's idle level sits
+ * (F-0049). No level measured on this board. */
+static const struct ladder_band ladder_t28m[] = {
+    {0x390, BUTTON_VOL_UP}, {0xc90, BUTTON_VOL_DOWN},
+};
+#else
 /* YP3: Up and Down; Left/Right are on GPIO3.12. 0xd00..0xf50 is a level
  * of unverified meaning (an SD detect?), not a button. */
 static const struct ladder_band ladder_yp3[] = {
@@ -82,8 +95,14 @@ static const struct ladder_band ladder_yp3a2[] = {
     {0x200, BUTTON_RIGHT}, {0x300, BUTTON_LEFT}, {0x3b8, BUTTON_UP | BUTTON_LEFT},
     {0x5a0, BUTTON_LEFT}, {0xb00, BUTTON_UP}, {0xd00, BUTTON_DOWN},
 };
+#endif
 
 /* Left/Right on GPIO3.12 (YP3 only): */
+#ifdef YP3_VARIANT_T28M
+#define NO_GPIO_KEYS()    true      /* GPIO3.12 not set or read (F-0245) */
+#else
+#define NO_GPIO_KEYS()    (yp3_board() != YP3_BOARD_YP3)
+#endif
 #define GPIO_LR_NONE      0x00u
 #define GPIO_LR_LEFT      0x42u
 #define GPIO_LR_RIGHT     0x43u
@@ -102,6 +121,15 @@ static const struct ladder_band ladder_yp3a2[] = {
 #define IRQ_PAD_FIELD     (0xfu << (4u * GPIO_CENTER_KEY_PIN))
 #define IRQ_PAD_CENTER    (0x3u << (4u * GPIO_CENTER_KEY_PIN))
 #define MUX_FIELD         0xfu         /* one GPIO_MUX field */
+
+#ifdef YP3_VARIANT_T28M
+/* The T28M's Power key (the PMU key, F-0245) sends BUTTON_BACK alone: the
+ * keymaps (action.c) and the games match whole button codes, and Power
+ * with Back would match neither Back's entries nor Power's. So Power is
+ * Back (Cancel; held: Home at the first repeat, then power-off through
+ * POWEROFF_BUTTON) and the keymap's keylock on BUTTON_POWER is lost. */
+#define CENTER_BUTTON     BUTTON_BACK
+#endif
 
 /* Unpress if the IRQ path has not seen a release: poll every 100 ms. */
 #define CENTER_POLL_TICKS (HZ / 10)
@@ -137,6 +165,9 @@ KEYS_ICODE static uint32_t ladder_band_buttons(uint32_t raw,
 
 KEYS_ICODE static uint32_t ladder_decode(uint32_t raw)
 {
+#ifdef YP3_VARIANT_T28M
+    return ladder_band_buttons(raw, LADDER(ladder_t28m));
+#else
     switch (yp3_board()) {
     case YP3_BOARD_YP3S: return ladder_band_buttons(raw, LADDER(ladder_yp3s));
     case YP3_BOARD_YP3A: return ladder_band_buttons(raw, LADDER(ladder_yp3a));
@@ -148,6 +179,7 @@ KEYS_ICODE static uint32_t ladder_decode(uint32_t raw)
     case YP3_BOARD_YP3A2: return ladder_band_buttons(raw, LADDER(ladder_yp3a2));
     default:             return ladder_band_buttons(raw, LADDER(ladder_yp3));
     }
+#endif
 }
 
 /* Centre key (GPIO2.2): pin mux, IRQ pad and mask, clearing a stale
@@ -269,8 +301,12 @@ static int event_advance(void)
  * and the key level from the power status. */
 static void center_decode(void)
 {
+#ifdef YP3_VARIANT_T28M
+    int pmu_key = CENTER_BUTTON;
+#else
     /* The YP3-V's PMU key is a side Power key: its centre is on the ladder */
     int pmu_key = yp3_board() == YP3_BOARD_YP3V ? BUTTON_POWER : BUTTON_SELECT;
+#endif
     uint8_t keys = event_values[EVENT_KEYS];
     yp3_pmu_events30 |= event_values[EVENT_CHARGER];
 #ifdef YP3_DEV
@@ -305,14 +341,21 @@ static void center_decode(void)
 }
 
 /* Centre (power) key held this long: clean Rockbox shutdown, handled by
- * default_event_handler() in the UI thread. Off while a plugin runs. */
+ * default_event_handler() in the UI thread. Off while a plugin runs. The
+ * T28M's Power key powers off through button.c (POWEROFF_BUTTON) instead. */
 #define POWER_HOLD_TICKS  (3 * HZ)
+#ifdef YP3_VARIANT_T28M
+static bool power_hold_enabled = false;
+#else
 static bool power_hold_enabled = true;
 static bool in_plugin;      /* plugin.c: the hold is off while one runs */
+#endif
 
 void button_set_power_hold(bool enable)
 {
+#ifndef YP3_VARIANT_T28M
     in_plugin = !enable;
+#endif
     /* The YP3-V's PMU key is a side Power key no game holds: its hold stays
      * on in plugins, a way out of those whose exit chord (Select+Up) its
      * keys can't press, Select and Up sharing one ladder there */
@@ -357,15 +400,18 @@ static __attribute__((noinline)) int yp3c_plugin_keys(int btn) /* in flash */
 static void center_tick(void)
 {
     static unsigned held_ticks, power_ticks;
+    static bool power_sent;
     if (!center_ready)
         return;
     if (center_tap && !--center_tap)
         center_buttons = 0;
     if (center_buttons && power_hold_enabled) {
-        if (++power_ticks == POWER_HOLD_TICKS)
-            button_queue_try_post(SYS_POWEROFF, 0);
+        /* refused while another event waits: every tick tries again */
+        if (!power_sent && ++power_ticks >= POWER_HOLD_TICKS)
+            power_sent = button_queue_try_post(SYS_POWEROFF, 0);
     } else {
         power_ticks = 0;
+        power_sent = false;
     }
     /* A lost key interrupt would leave a release unread and Select stuck
      * down, which blocks every other key. While Select is down, poll the
@@ -514,7 +560,7 @@ KEYS_ICODE static void scan_tick(void)
     switch (scan_phase) {
     case 0:
         ladder_buttons = ladder_decode(REG(ADC_KEY_SAMPLE));
-        if (yp3_board() != YP3_BOARD_YP3) {     /* no keys on GPIO3.12 */
+        if (NO_GPIO_KEYS()) {           /* no keys on GPIO3.12 */
             finish_scan();
             break;
         }
@@ -549,6 +595,9 @@ KEYS_ICODE static void scan_tick(void)
 
 void button_init_device(void)
 {
+#ifdef HAVE_TOUCHSCREEN
+    yp3_touch_init();
+#endif
     adc_init();
     if (!yp3_adc_ready())
         return;
@@ -556,7 +605,11 @@ void button_init_device(void)
     center_init();
 }
 
+#ifdef HAVE_BUTTON_DATA
+KEYS_ICODE int button_read_device(int *data)
+#else
 KEYS_ICODE int button_read_device(void)
+#endif
 {
     /* Called from the tick: advance one bounded scan phase; settle time
      * elapses between ticks. */
@@ -597,6 +650,18 @@ KEYS_ICODE int button_read_device(void)
             dev_log("keys: no scan for 2 s (ready %d adc %d phase %d)",
                         buttons_ready, yp3_adc_ready(), scan_phase);
     }
+#endif
+#ifdef YP3_VARIANT_T28M
+    int buttons = (int)(published_buttons | center_buttons);
+#ifdef YP3_DEV
+    int dev = dev_held_buttons();
+    if (dev & BUTTON_POWER)     /* a key script's P: the Power key, Back */
+        dev = (dev & ~BUTTON_POWER) | CENTER_BUTTON;
+    buttons |= dev;
+#endif
+    return buttons | yp3_touch_buttons(data);
+#else
+#ifdef YP3_DEV
     int btn = (int)(published_buttons | center_buttons) | dev_held_buttons();
 #else
     int btn = (int)(published_buttons | center_buttons);
@@ -606,5 +671,6 @@ KEYS_ICODE int button_read_device(void)
     else if (yp3_board() == YP3_BOARD_YP3C)
         btn = yp3c_plugin_keys(btn);
     return btn;
+#endif
 }
 

@@ -84,6 +84,10 @@ struct System {
     struct Engine* e;
     struct keymapping_t keymap;
 
+#ifdef HAVE_MODERN_PLUGINS
+    fb_data *picture;       /* a frame of 320x200 before it is scaled */
+    uint8_t *pages;         /* struct Video's four */
+#endif
     void *membuf;
     size_t bytes_left;
 

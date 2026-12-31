@@ -68,7 +68,9 @@ struct shortcut {
     enum shortcut_type type;
     int8_t icon;
     char name[MAX_SHORTCUT_NAME];
+#ifndef HAVE_NO_VOICE
     char talk_clip[MAX_PATH];
+#endif
     const struct settings_list *setting;
     union {
         char path[MAX_PATH];
@@ -81,7 +83,14 @@ struct shortcut {
     } u;
 };
 
+#ifndef SHORTCUTS_PER_HANDLE    /* by target: 1 takes the least memory */
 #define SHORTCUTS_PER_HANDLE 4
+#endif
+#ifdef HAVE_NO_VOICE
+#define SHORTCUT_TALK_CLIP(sc) ""
+#else
+#define SHORTCUT_TALK_CLIP(sc) ((sc)->talk_clip)
+#endif
 struct shortcut_handle {
     struct shortcut shortcuts[SHORTCUTS_PER_HANDLE];
     int next_handle;
@@ -181,7 +190,11 @@ static void remove_shortcut(int index)
     int this = index, next = index + 1;
     struct shortcut *prev = get_shortcut(this, NULL);
 
+#if SHORTCUTS_PER_HANDLE > 1
     while (next <= shortcut_count)
+#else   /* nothing is allocated behind the last one */
+    while (next < shortcut_count)
+#endif
     {
         struct shortcut *sc = get_shortcut(next, NULL);
         memcpy(prev, sc, sizeof(struct shortcut));
@@ -278,7 +291,7 @@ static void shortcuts_ata_idle_callback(void)
 
         /* write name:, icon:, talkclip: */
         fdprintf(fd, "\nname: %s\nicon: %d\ntalkclip: %s\n\n",
-                 sc->name, sc->icon, sc->talk_clip);
+                 sc->name, sc->icon, SHORTCUT_TALK_CLIP(sc));
     }
     close(fd);
     if (first_idx_to_writeback == 0)
@@ -427,8 +440,10 @@ static int readline_cb(int n, char *buf, void *parameters)
         else
             sc->icon = atoi(value);
     }
+#ifndef HAVE_NO_VOICE
     else if (nm_op == 4) /*talkclip*/
         strmemccpy(sc->talk_clip, value, MAX_PATH);
+#endif
 
     return 0;
 }
@@ -538,9 +553,9 @@ static int shortcut_menu_speak_item(int selected_item, void * data)
     if (!sc)
         return 0;
 
-    if (sc->talk_clip[0])
+    if (SHORTCUT_TALK_CLIP(sc)[0])
     {
-        talk_file(NULL, NULL, sc->talk_clip, NULL, NULL, false);
+        talk_file(NULL, NULL, SHORTCUT_TALK_CLIP(sc), NULL, NULL, false);
         return 0;
     }
     switch (sc->type)

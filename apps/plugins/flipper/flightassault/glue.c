@@ -6,9 +6,10 @@ int32_t flight_assault(void *p);
 static const char *const help[] = {
     "Shoot the enemy ships coming from the right.",
     "",
-    "Arrow keys move the ship, SELECT fires.",
-    "Collect shields and extra lives. The game ends when all lives are gone.",
-    "Hold SELECT+UP for half a second to open this menu (Quit is here).",
+    FLIPPER_HELP("Arrow keys move the ship, SELECT fires.", "Arrow keys move the ship, A fires."),
+    "Collect shields and extra lives. The game ends when all lives are gone;",
+    FLIPPER_HELP("SELECT starts a new one.", "A starts a new one."),
+    FLIPPER_HELP_MENU,
     NULL,
 };
 
@@ -17,7 +18,6 @@ static const char *const credits[] = {
     "Copyright (C) @evillero",
     "github.com/evillero/flight_assault",
     "License: GPL v3.",
-    "Full text: rocks/games/flightassault/LICENSE.txt on the card.",
     NULL,
 };
 

@@ -75,6 +75,16 @@ int plugin_open(const char *plugin, const char *parameter);
 #include "button.h"
 #include "action.h"
 #include "gesture.h"
+#ifdef HAVE_ACCELEROMETER
+#include "accelerometer.h"
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+#include "onscreen_pad.h"
+#endif
+#include "player_link.h"
+#ifdef HAVE_BT_REMOTE
+#include "bt_remote.h"
+#endif
 #include "load_code.h"
 #include "usb.h"
 #include "font.h"
@@ -135,6 +145,9 @@ int plugin_open(const char *plugin, const char *parameter);
 
 #ifdef HAVE_ALBUMART
 #include "albumart.h"
+#ifdef HAVE_ALBUMART_CACHE
+#include "albumart_cache.h"
+#endif
 #endif
 
 #ifdef HAVE_REMOTE_LCD
@@ -145,8 +158,14 @@ int plugin_open(const char *plugin, const char *parameter);
 
 #include "filetypes.h"
 
+#ifdef HAVE_USB_REMOTE
+#include "usb_remote.h"
+#endif
 #ifdef USB_ENABLE_HID
 #include "usbstack/usb_hid_usage_tables.h"
+#endif
+#ifdef YP3_SL6801
+#include "board-yp3.h"
 #endif
 
 
@@ -173,6 +192,13 @@ int plugin_open(const char *plugin, const char *parameter);
 
 #endif
 
+/* Back in a game's menu (do_menu() returns GO_TO_PREVIOUS) returns to the game,
+ * or leaves a start menu. Elsewhere these menus take no Back, as ever. */
+#if defined(HAVE_TOUCH_GESTURES) || CONFIG_KEYPAD == YP3_PAD || \
+    defined(D30_SL6806)
+#define PLUGIN_MENU_BACK
+#endif
+
 #define PLUGIN_MAGIC 0x526F634B /* RocK */
 
 /*
@@ -180,7 +206,7 @@ int plugin_open(const char *plugin, const char *parameter);
  * when this happens please take the opportunity to sort in
  * any new functions "waiting" at the end of the list.
  */
-#define PLUGIN_API_VERSION 289
+#define PLUGIN_API_VERSION 294
 
 /* 239 Marks the removal of ARCHOS HWCODEC and CHARCELL */
 
@@ -274,6 +300,14 @@ struct plugin_api {
             int x, int y, int width, int height);
     void (*lcd_bitmap_transparent)(const fb_data *src, int x, int y,
             int width, int height);
+#ifdef HAVE_LCD_PALETTE
+    /* The screen shows LCD_PALETTE_COLORS colours at a time: a plugin's own
+     * (the theme's come back when it exits), pictures in a mix of them, and
+     * a row of pixels as they look */
+    void (*lcd_set_palette)(const fb_data *colors, int count);
+    bool (*lcd_set_dither)(bool on);
+    void (*lcd_read_row)(int x, int y, int width, fb_data *out);
+#endif
 #if MEMORYSIZE > 2
     void (*lcd_blit_yuv)(unsigned char * const src[3],
                          int src_x, int src_y, int stride,
@@ -1083,6 +1117,61 @@ struct plugin_api {
 #ifdef HAVE_KEY_TEXT
     const char *(*key_text)(enum key_text what);
 #endif
+#if defined(HAVE_MODERN_PLUGINS) && CONFIG_RTC
+    int (*set_time)(const struct tm *tm);
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+    void (*onscreen_pad_enable)(int top);
+    const struct onscreen_pad_layout *(*onscreen_pad_layout)(void);
+    unsigned (*onscreen_pad_hit)(int x, int y);
+    unsigned (*onscreen_pad_held)(void);
+#endif
+#ifdef HAVE_MODERN_PLUGINS
+    void (*card_space)(unsigned long *total_kib, unsigned long *free_kib);
+#ifdef HAVE_LCD_ENABLE
+    bool (*lcd_active)(void);
+#endif
+#endif
+#ifdef YP3_SL6801
+    enum yp3_board (*yp3_board)(void);
+#endif
+#if defined(HAVE_ALBUMART_CACHE) && defined(HAVE_SMALL_PICTURES)
+    size_t (*jpeg_row_code_size)(void);
+#endif
+#if defined(HAVE_ALBUMART_CACHE) && defined(HAVE_MODERN_PLUGINS)
+    enum albumart_result (*albumart_cache_make)(const char *track);
+    bool (*albumart_cache_stop)(void);
+#endif
+#ifdef HAVE_ACCELEROMETER
+    bool (*accelerometer_read)(int *x, int *y, int *z);
+#endif
+#ifdef HAVE_PLAYER_LINK
+    const struct player_link_api *player_link;
+#endif
+#ifdef HAVE_USB_REMOTE
+    const struct usb_remote_api *usb_remote;
+#endif
+#ifdef TOUCHSCREEN_POINTS
+    int (*touchscreen_read_points)(struct touch_point *pts, int max);
+#endif
+#ifdef HAVE_BT_REMOTE
+    const struct bt_remote_api *bt_remote;
+#endif
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+    /* Power's tap in a plugin (apps/plugin_lock.h) */
+    void (*plugin_keeps_running_locked)(bool on);
+    bool (*plugin_is_locked)(void);
+    long (*plugin_locked_ticks)(void);
+#endif
+#ifdef HAVE_PLUGIN_VSCROLL
+    void (*lcd_vscroll)(int top, int height, int dy);
+#ifdef HAVE_LCD_VSCROLL_SWITCH
+    const int *lcd_vscroll_way;
+#endif
+#endif
+#ifdef HAVE_GAMEPAD_GAMES
+    bool (*bt_hid_connected)(void);
+#endif
 };
 
 /* plugin header */
@@ -1091,9 +1180,33 @@ struct plugin_header {
     enum plugin_status(*entry_point)(const void*);
     const struct plugin_api **api;
     size_t api_size;
+#ifdef HAVE_PLUGIN_CANVAS
+    bool full_panel;        /* else it has the canvas (plugin_canvas.h) */
+#endif
+#ifdef HAVE_GAME_KEYS
+    const void *own_keys;   /* 0, or it takes the player's keys as they are */
+#endif
 };
 
 #ifdef PLUGIN
+#if !defined(HAVE_PLUGIN_CANVAS)
+#define PLUGIN_HEADER_PANEL
+#elif defined(PLUGIN_FULL_PANEL)
+#define PLUGIN_HEADER_PANEL , true
+#else
+#define PLUGIN_HEADER_PANEL , false
+#endif
+#ifdef HAVE_GAME_KEYS
+/* The size of the linker script's own-keys section, not an address. Programs
+ * that run lib/ui's loop are in it; a game with a use of its own for the
+ * player's keys puts PLUGIN_OWN_KEYS in one of its files. */
+extern const char plugin_own_keys_size[];
+#define PLUGIN_HEADER_KEYS , plugin_own_keys_size
+#define PLUGIN_OWN_KEYS \
+        static const char own_keys __attribute__((used, section(".own_keys")));
+#else
+#define PLUGIN_HEADER_KEYS
+#endif
 #if (CONFIG_PLATFORM & PLATFORM_NATIVE)
 extern unsigned char plugin_start_addr[];
 extern unsigned char plugin_end_addr[];
@@ -1103,14 +1216,16 @@ extern unsigned char plugin_end_addr[];
         __attribute__ ((section (".header")))= { \
         { PLUGIN_MAGIC, TARGET_ID, PLUGIN_API_VERSION, \
           plugin_start_addr, plugin_end_addr LC_HEADER_BUILD_ID }, \
-        plugin__start, &rb, sizeof(struct plugin_api) };
+        plugin__start, &rb, sizeof(struct plugin_api) \
+        PLUGIN_HEADER_PANEL PLUGIN_HEADER_KEYS };
 #else /* PLATFORM_HOSTED */
 #define PLUGIN_HEADER \
         const struct plugin_api *rb DATA_ATTR; \
         const struct plugin_header __header \
         __attribute__((visibility("default"))) = { \
             { PLUGIN_MAGIC, TARGET_ID, PLUGIN_API_VERSION, NULL, NULL }, \
-            plugin__start, &rb, sizeof(struct plugin_api) };
+            plugin__start, &rb, sizeof(struct plugin_api) \
+        PLUGIN_HEADER_PANEL };
 #endif /* CONFIG_PLATFORM */
 #endif /* PLUGIN */
 
@@ -1126,13 +1241,74 @@ extern unsigned char plugin_end_addr[];
 #endif
 
 int plugin_load(const char* plugin, const void* parameter);
+#ifdef HAVE_MUSIC_AFTER_PLUGIN
+/* the music stopped for the running plugin stays stopped when it is left */
+void plugin_forget_music(void);
+#endif
+#ifdef HAVE_USB_AFTER_PLUGIN
+/* false: USB is answered later, or was */
+bool plugin_lets_usb_in(intptr_t *seqnum);
+#endif
 #ifdef HAVE_DEVLOG
 /* the dev shell's play and playlist refuse while it does */
 bool plugin_holds_audio_buffer(void);
+/* plugins' screen updates so far: of the whole LCD, of a part */
+extern unsigned long plugin_updates, plugin_part_updates;
+#endif
+
+/* The time that a game stood still, locked by Power's tap: for one that
+ * counts by current_tick */
+#ifdef HAVE_KEYLOCK_SCREEN_OFF
+#define LOCKED_TICKS (rb->plugin_locked_ticks())
+#else
+#define LOCKED_TICKS 0
 #endif
 
 /* defined by the plugin */
 extern const struct plugin_api *rb;
+
+#if defined(HAVE_MODERN_PLUGINS) || defined(PLUGIN_MENU_BACK)
+/* As plugin_do_menu(), for a game that has its own answer to Home on touch
+ * players: GO_TO_ROOT there. On the others Home is Back. */
+static inline int plugin_do_menu_home(const struct menu_item_ex *menu,
+                                      int *start_selected,
+                                      struct viewport parent[NB_SCREENS],
+                                      bool hide_theme)
+{
+    int result = rb->do_menu(menu, start_selected, parent, hide_theme);
+
+#ifdef PLUGIN_MENU_BACK
+    if (result == GO_TO_PREVIOUS_MUSIC)
+        result = GO_TO_PREVIOUS;
+#ifndef HAVE_TOUCH_GESTURES
+    if (result == GO_TO_ROOT)
+        result = GO_TO_PREVIOUS;
+#endif
+#endif
+    return result;
+}
+
+/* rb->do_menu() for a game's menu that takes Back: Home (the Menu key on some
+ * players) and the way to Now Playing leave the menu as Back does, so that
+ * neither ends a paused game */
+static inline int plugin_do_menu(const struct menu_item_ex *menu,
+                                 int *start_selected,
+                                 struct viewport parent[NB_SCREENS],
+                                 bool hide_theme)
+{
+    int result = plugin_do_menu_home(menu, start_selected, parent, hide_theme);
+
+#ifdef PLUGIN_MENU_BACK
+    if (result == GO_TO_ROOT)
+        result = GO_TO_PREVIOUS;
+#endif
+    return result;
+}
+#else
+#define plugin_do_menu_home(...) rb->do_menu(__VA_ARGS__)
+#define plugin_do_menu(...)      rb->do_menu(__VA_ARGS__)
+#endif
+
 enum plugin_status plugin_start(const void* parameter);
 enum plugin_status plugin__start(const void* parameter)
     NO_PROF_ATTR;

@@ -15,9 +15,11 @@ static const char *const help[] = {
     "A pinball table with scrolling view: keep the ball in play and "
     "score.", "",
     "Left: left flipper.", "",
-    "Select: right flipper (B); confirms in menus.", "",
-    "Select + Down: launch the ball with the plunger (A).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: right flipper (B); confirms in menus.",
+            "B: right flipper; confirms in menus."), "",
+    AB_HELP("Select + Down: launch the ball with the plunger (A).",
+            "A: launch the ball with the plunger."), "",
+    AB_HELP_MENU,
     NULL
 };
 

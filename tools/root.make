@@ -211,10 +211,19 @@ $(RBINFO): $(BUILDDIR)/$(BINARY)
 	$(SILENT)echo Creating $(@F)
 	$(SILENT)$(TOOLSDIR)/mkinfo.pl $@
 
+# In parts: each is one shell argument, and Linux allows 128 KiB for that
+# (a large plugin set in a tree with a long path had more)
+DEP_OTHER_SRC = $(OTHER_SRC:%.lua=)
+
 $(DEPFILE) dep:
 	$(call PRINTS,Generating dependencies)
 	$(call mkdepfile,$(DEPFILE)_,$(SRC))
-	$(call mkdepfile,$(DEPFILE)_,$(OTHER_SRC:%.lua=))
+	$(call mkdepfile,$(DEPFILE)_,$(wordlist 1,500,$(DEP_OTHER_SRC)))
+	$(call mkdepfile,$(DEPFILE)_,$(wordlist 501,1000,$(DEP_OTHER_SRC)))
+	$(call mkdepfile,$(DEPFILE)_,$(wordlist 1001,1500,$(DEP_OTHER_SRC)))
+	$(call mkdepfile,$(DEPFILE)_,$(wordlist 1501,2000,$(DEP_OTHER_SRC)))
+	$(call mkdepfile,$(DEPFILE)_,$(wordlist 2001,2500,$(DEP_OTHER_SRC)))
+	$(call mkdepfile,$(DEPFILE)_,$(wordlist 2501,99999,$(DEP_OTHER_SRC)))
 	$(call mkdepfile,$(DEPFILE)_,$(ASMDEFS_SRC))
 	$(call bmpdepfile,$(DEPFILE)_,$(BMP) $(PBMP))
 	@mv $(DEPFILE)_ $(DEPFILE)

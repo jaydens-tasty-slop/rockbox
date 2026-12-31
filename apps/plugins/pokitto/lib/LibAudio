@@ -44,10 +44,14 @@ Handle &playVoice(int voice, const char *path, int volume, int slowdown);
 void stopVoice(int voice);
 void playNote(uint32_t note, uint8_t wave, uint16_t volume, uint32_t ms);
 
-template <int V> Handle &play(const File &f) { return playVoice(V, f.path(), 255, 1); }
+template <int V> Handle &play(const File &f) {
+    static_assert(V < PK_VOICES, "no such voice");
+    return playVoice(V, f.path(), 255, 1);
+}
 /* Volume 0..255; each sample is repeated `slowdown` times. */
 template <int V> Handle &play(const Clip &c, int volume = 255, int slowdown = 1)
 {
+    static_assert(V < PK_VOICES, "no such voice");
     return playVoice(V, c.path, volume, slowdown);
 }
 template <int V> void stop() { stopVoice(V); }

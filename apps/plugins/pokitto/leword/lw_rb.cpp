@@ -20,9 +20,9 @@ static const char *const help[] = {
     "Guess the hidden word in six tries. After each guess the letters "
     "show whether they are in the word and in the right place.", "",
     "Directions: move over the keyboard.", "",
-    "Select: type the letter under the cursor.", "",
-    "Select+Down: delete a letter; hold it to quit the puzzle.", "",
-    "Hold Select+Up for 0.5 s: pause menu.", "",
+    PK_HELP("Select", "A") ": type the letter under the cursor.", "",
+    PK_HELP("Select+Down", "B") ": delete a letter; hold it to quit the puzzle.", "",
+    PK_HELP_MENU, "",
     "The images load into the music buffer, so the music player stops while "
     "it runs.",
     NULL

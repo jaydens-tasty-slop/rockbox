@@ -1,0 +1,265 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Hungarian. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: ROCK88_SHOT
+  desc: over the bar, at the right: {1} the number of the film's shot, {2} how many it has. At most 17 letters
+  user: core
+  <source>
+    *: none
+    touchscreen: "Shot {1} of {2}"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Snitt: {1}/{2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_RESUME
+  desc: menu entry: go on with the film
+  user: core
+  <source>
+    *: none
+    touchscreen: "Resume"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Folytatás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_FROM_START
+  desc: menu entry: play the film from the start
+  user: core
+  <source>
+    *: none
+    touchscreen: "Play from the start"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Lejátszás elejétől"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_HALF
+  desc: the film's speed: half of the normal one
+  user: core
+  <source>
+    *: none
+    touchscreen: "Half"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Félsebesség"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_DOUBLE
+  desc: the film's speed: twice the normal one
+  user: core
+  <source>
+    *: none
+    touchscreen: "Double"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Dupla sebesség"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_RAIN_ON
+  desc: menu entry: the film shows rain; choosing it switches it off
+  user: core
+  <source>
+    *: none
+    touchscreen: "Rain: on"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Eső: be"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_RAIN_OFF
+  desc: menu entry: the film shows no rain; choosing it switches it on
+  user: core
+  <source>
+    *: none
+    touchscreen: "Rain: off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Eső: ki"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_REFLECTIONS_ON
+  desc: menu entry: the wet street mirrors the lights
+  user: core
+  <source>
+    *: none
+    touchscreen: "Reflections: on"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tükröződés: be"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_REFLECTIONS_OFF
+  desc: menu entry: the wet street doesn't mirror the lights
+  user: core
+  <source>
+    *: none
+    touchscreen: "Reflections: off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Tükröződés: ki"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_RATE_ON
+  desc: menu entry: shows how many pictures a second are drawn
+  user: core
+  <source>
+    *: none
+    touchscreen: "Frame rate: on"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Képkockaszám: be"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_RATE_OFF
+  desc: menu entry: doesn't show how many pictures a second are drawn
+  user: core
+  <source>
+    *: none
+    touchscreen: "Frame rate: off"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Képkockaszám: ki"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_HELP
+  desc: help. '|' starts a paragraph
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap the film to pause it, and again to go on.|Drag sideways anywhere to move through the film.|While it is paused you can drag the bar, and go to the shot before or after with the buttons."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Koppintson a filmre a szünethez, majd újra a folytatáshoz.|Oldalra húzva bárhol léptethet a filmben.|Szünetben húzhatja a sávot, és a gombokkal az előző vagy következő snittre léphet."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_ABOUT
+  desc: credits: ESP 88 is the film's name, Jet a program's; CubeCoders made both
+  user: core
+  <source>
+    *: none
+    touchscreen: "Rock88 is a small version of ESP 88, a film made for CubeCoders' Jet engine. The twelve shots, the cars and the city are theirs. Copyright 2026 CubeCoders Limited, MIT license."
+  </source>
+  <dest>
+    *: none
+    touchscreen: "A Rock88 az ESP 88 kis változata; ez a film a CubeCoders Jet motorjához készült. A tizenkét snitt, az autók és a város az övék. Copyright 2026 CubeCoders Limited, MIT license."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_HINT
+  desc: shown for a moment when the film starts. At most 30 letters, 63 bytes
+  user: core
+  <source>
+    *: none
+    touchscreen: "Tap to pause, drag to move"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Koppintás: szünet, húzás: mozgás"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_NO_MEMORY
+  desc: message, then the program ends
+  user: core
+  <source>
+    *: none
+    touchscreen: "Rock88: not enough memory"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rock88: nincs elég memória"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: ROCK88_CANT_READ
+  desc: message, then the program ends: rock88.r88 is the file with the film
+  user: core
+  <source>
+    *: none
+    touchscreen: "Rock88: can't read rock88.r88"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "Rock88: rock88.r88 nem olvasható"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

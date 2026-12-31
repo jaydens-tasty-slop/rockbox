@@ -176,6 +176,9 @@ const ColorIndex INDEX_DARKBLUE = ColorIndex::darkblue;
 const ColorIndex INDEX_BLUE = ColorIndex::blue;
 const ColorIndex INDEX_LIGHTBLUE = ColorIndex::lightblue;
 
+/* what getPixelIndex() gives */
+inline bool operator==(uint8_t a, ColorIndex b) { return a == (uint8_t)b; }
+
 extern const uint16_t defaultColorPalette[16];
 
 /* ---- Image ---------------------------------------------------------- */
@@ -212,6 +215,7 @@ public:
     void nextFrame();
     void setFrame(uint16_t f);
     uint16_t getFrame() { return frame; }
+    uint8_t getPixelIndex(int16_t x, int16_t y);    /* of the frame; indexed images */
 
     const void *data;
     bool wide;
@@ -273,6 +277,8 @@ public:
     /* Classic fonts: the layer has one font, the call is ignored */
     void setFont(const uint8_t *) {}
     uint8_t fontWidth, fontHeight;   /* cell size, set by init / setFontSize */
+    uint8_t getFontWidth() { return fontWidth; }
+    uint8_t getFontHeight() { return fontHeight; }
     void setCursor(int16_t x, int16_t y) { cursorX = x; cursorY = y; }
     void setCursorX(int16_t x) { cursorX = x; }
     void setCursorY(int16_t y) { cursorY = y; }
@@ -300,6 +306,7 @@ public:
     void drawRect(int16_t x, int16_t y, int16_t w, int16_t h);
     void drawRoundRect(int16_t x, int16_t y, int16_t w, int16_t h, int16_t r);
     void fillRect(int16_t x, int16_t y, int16_t w, int16_t h);
+    void fillRoundRect(int16_t x, int16_t y, int16_t w, int16_t h, int16_t r);
     void drawCircle(int16_t x, int16_t y, int16_t r);
     void fillCircle(int16_t x, int16_t y, int16_t r);
     void fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
@@ -419,8 +426,16 @@ struct Sound_FX {
     uint16_t length;
 };
 
+struct TuneSpec;
+struct SongSpec;
+
 class Sound {
 public:
+    /* gb_tunes.h */
+    void fx(const TuneSpec *tune);
+    void playSong(const SongSpec *song, bool loop);
+    void stopSong();
+    bool isSongPlaying();
     void fx(const Sound_FX &f) { play(&f, 1); }
     template <size_t N> void fx(const Sound_FX (&f)[N]) { play(f, N); }
     void fx(const Sound_FX *f) { play(f, 0); }
@@ -433,6 +448,7 @@ public:
     void stop(int8_t id);
     bool isPlaying(int8_t id) { return id >= 0 && gb_music_playing(); }
     void stopFX();
+    bool isFxPlaying();
     /* a square tone of freq Hz for ms milliseconds (20 ms steps) */
     void tone(uint32_t freq, uint32_t ms) {
         static Sound_FX t;
@@ -516,6 +532,7 @@ public:
     void fill(Color) {}
     void fill(ColorIndex) {}
     void drawPixel(uint8_t, uint8_t, Color) {}
+    void drawPixel(uint8_t, uint8_t, ColorIndex) {}
     void drawPixel(uint8_t, uint8_t) {}
     void fillRect(uint8_t, uint8_t, uint8_t, uint8_t) {}
     void drawImage(uint8_t, uint8_t, Image &) {}
@@ -632,6 +649,7 @@ int snprintf(char *buf, size_t len, const char *fmt, ...);
 unsigned long millis();
 long map(long x, long in_min, long in_max, long out_min, long out_max);
 void delay(unsigned long ms);
+extern "C" int rand();
 long random(long max);
 long random(long min, long max);
 void randomSeed(unsigned long seed);

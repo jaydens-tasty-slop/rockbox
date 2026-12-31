@@ -1,0 +1,359 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Spanish. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: GOTCHI_CHOOSE
+  desc: under the button A, a third of the screen wide: goes to the next icon
+  user: core
+  <source>
+    *: "Choose"
+  </source>
+  <dest>
+    *: "Elegir"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_YES
+  desc: under the button B, a third of the screen wide
+  user: core
+  <source>
+    *: "Yes"
+  </source>
+  <dest>
+    *: "Sí"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_CANCEL
+  desc: under the button C, a third of the screen wide
+  user: core
+  <source>
+    *: "Cancel"
+  </source>
+  <dest>
+    *: "Cancelar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_CATCHING_UP
+  desc: line above a bar: the time since the last use passes quickly for the pet
+  user: core
+  <source>
+    *: "Your pet catches up"
+  </source>
+  <dest>
+    *: "Tu mascota se pone al día"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_MINUTES
+  desc: under the bar: {1} minutes of {2} have passed
+  user: core
+  <source>
+    *: "{1} of {2} minutes"
+  </source>
+  <dest>
+    *: "{1} de {2} minutos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_SKIP
+  desc: button: don't let the rest of that time pass
+  user: core
+  <source>
+    *: "Skip"
+  </source>
+  <dest>
+    *: "Saltar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_NO_ROM
+  desc: title in the middle of the screen. The ROM is the program of the toy, a file on the card.
+  user: core
+  <source>
+    *: "The Tamagotchi P1 ROM is missing or wrong."
+  </source>
+  <dest>
+    *: "Falta la ROM del Tamagotchi P1 o no es correcta."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_NO_ROM_WHY
+  desc: under GOTCHI_NO_ROM. Names of files and folders stay.
+  user: core
+  <source>
+    *: "It can't come with this player. Copy your own rom.bin (12288 bytes) to the card, into the folder tamagotchi in .rockbox/rocks/games."
+  </source>
+  <dest>
+    *: "No puede venir con el reproductor. Copia tu propio rom.bin (12288 bytes) a la tarjeta, en la carpeta tamagotchi de .rockbox/rocks/games."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_NO_ROM_SHORT
+  desc: GOTCHI_NO_ROM_WHY for large fonts, in fewer words
+  user: core
+  <source>
+    *: "Copy your rom.bin into the folder tamagotchi in .rockbox/rocks/games."
+  </source>
+  <dest>
+    *: "Copia tu rom.bin en la carpeta tamagotchi de .rockbox/rocks/games."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_BAD_ROM
+  desc: message in the middle of the screen
+  user: core
+  <source>
+    *: "The ROM stopped on an unknown instruction. It is probably not a Tamagotchi P1 ROM."
+  </source>
+  <dest>
+    *: "La ROM se detuvo en una instrucción desconocida. Seguramente no es una ROM del Tamagotchi P1."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_NOT_SAVED
+  desc: short message: saving failed
+  user: core
+  <source>
+    *: "The pet may not be saved"
+  </source>
+  <dest>
+    *: "Quizá no se guardó la mascota"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_LIMIT
+  desc: menu entry, and title of the list: how much of the time away the pet lives through
+  user: core
+  <source>
+    *: "Catch-up limit"
+  </source>
+  <dest>
+    *: "Límite de puesta al día"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_10_MINUTES
+  desc: in the list GOTCHI_LIMIT
+  user: core
+  <source>
+    *: "10 minutes"
+  </source>
+  <dest>
+    *: "10 minutos"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_1_HOUR
+  desc: in the list GOTCHI_LIMIT
+  user: core
+  <source>
+    *: "1 hour"
+  </source>
+  <dest>
+    *: "1 hora"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_3_HOURS
+  desc: in the list GOTCHI_LIMIT
+  user: core
+  <source>
+    *: "3 hours"
+  </source>
+  <dest>
+    *: "3 horas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_8_HOURS
+  desc: in the list GOTCHI_LIMIT
+  user: core
+  <source>
+    *: "8 hours"
+  </source>
+  <dest>
+    *: "8 horas"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_START
+  desc: menu entry before the pet has started
+  user: core
+  <source>
+    *: "Start"
+  </source>
+  <dest>
+    *: "Empezar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_RESUME
+  desc: menu entry: back to the pet
+  user: core
+  <source>
+    *: "Resume"
+  </source>
+  <dest>
+    *: "Continuar"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_TRY_AGAIN
+  desc: menu entry: look for the ROM again
+  user: core
+  <source>
+    *: "Try again"
+  </source>
+  <dest>
+    *: "Intentar de nuevo"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_SOUND_ON
+  desc: menu entry, which turns the sound off
+  user: core
+  <source>
+    *: "Sound: on"
+  </source>
+  <dest>
+    *: "Sonido: activado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_SOUND_OFF
+  desc: menu entry, which turns the sound on
+  user: core
+  <source>
+    *: "Sound: off"
+  </source>
+  <dest>
+    *: "Sonido: desactivado"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_NEW_PET
+  desc: menu entry
+  user: core
+  <source>
+    *: "New pet"
+  </source>
+  <dest>
+    *: "Nueva mascota"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_HATCH
+  desc: question before the present pet is gone
+  user: core
+  <source>
+    *: "Hatch a new pet?"
+  </source>
+  <dest>
+    *: "¿Incubar una mascota nueva?"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_HELP
+  desc: help; | starts a new paragraph. A, B and C are the toy's buttons.
+  user: core
+  <source>
+    *: "The three buttons are the toy's. A chooses an icon, B says yes, C cancels.|First set the clock with B, or the pet will not hatch.|When you leave, the pet is saved. The time away passes quickly when you come back, up to the catch-up limit."
+  </source>
+  <dest>
+    *: "Los tres botones son los del juguete. A elige un icono, B dice sí, C cancela.|Primero pon en hora el reloj con B, o la mascota no nacerá.|Al salir se guarda la mascota. El tiempo de ausencia pasa rápido cuando vuelves, hasta el límite de puesta al día."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: GOTCHI_ABOUT
+  desc: about text; | starts a new paragraph. Names, address and licence stay.
+  user: core
+  <source>
+    *: "Tamagotchi P1 emulator. TamaLIB by Jean-Christophe Rona, ArduinoGotchi by Gary Kwok, github.com/GaryZ88/ ArduinoGotchi|License: GPL-2.0 or later (full text: LICENSE.txt in /.rockbox/licenses/ games/tamagotchi/).|The Tamagotchi ROM is not included."
+  </source>
+  <dest>
+    *: "Emulador del Tamagotchi P1. TamaLIB de Jean-Christophe Rona, ArduinoGotchi de Gary Kwok, github.com/GaryZ88/ ArduinoGotchi|Licencia: GPL-2.0 o posterior (texto completo: LICENSE.txt en /.rockbox/licenses/ games/tamagotchi/).|La ROM del Tamagotchi no está incluida."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

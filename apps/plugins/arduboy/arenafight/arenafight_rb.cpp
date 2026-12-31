@@ -15,10 +15,10 @@ static const char *const help[] = {
     "A turn-based arena fighter: pick a class, buy equipment and fight "
     "through the arena to the bosses.", "",
     "Directions: move the cursor.", "",
-    "Select: confirm (A).", "",
-    "Select + Down: B (starts the game on the title; back / special in "
-    "menus).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: confirm (A).", "A: confirm."), "",
+    AB_HELP("Select + Down: B (starts the game on the title; back / special in menus).",
+            "B: starts the game on the title; back / special in menus."), "",
+    AB_HELP_MENU,
     NULL
 };
 

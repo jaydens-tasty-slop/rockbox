@@ -20,6 +20,9 @@
  ****************************************************************************/
 
 #include "shortcuts.h"
+#ifdef HAVE_PLUGIN_REPAIRS
+#include "lib/ui/ui_files.h"
+#endif
 
 #define SHORTCUTS_FILENAME "/shortcuts.link"
 
@@ -79,7 +82,19 @@ bool load_sc_file(sc_file_t *file, char *filename, bool must_exist,
     /* We start to load a new file -> prepare it */
     init_sc_file(&sc_file, entry_buf, entry_bufsize);
 
+#ifdef HAVE_PLUGIN_REPAIRS
+    /* a save that was cut off is completed or forgotten first */
+    if (ui_file_try_recover(filename) == UI_FILE_INCOMPLETE) {
+        rb->splashf(HZ*2, "Couldn't open %s", filename);
+        goto end_of_proc;
+    }
+#endif
     fd = rb->open(filename, O_RDONLY);
+#ifdef HAVE_PLUGIN_REPAIRS
+    /* else a new file would take the place of one that can't be read */
+    if (fd < 0 && !ui_file_is_missing(filename))
+        must_exist = true;
+#endif
     if (fd < 0) {
         /* The file didn't exist on disk */
         if (!must_exist) {
@@ -102,6 +117,12 @@ bool load_sc_file(sc_file_t *file, char *filename, bool must_exist,
     }
 
     while ((amountread=rb->read_line(fd,sc_content, sizeof(sc_content)))) {
+#ifdef HAVE_PLUGIN_REPAIRS
+        if (amountread < 0) {           /* a save would lose the rest */
+            rb->splashf(HZ*2, "Couldn't read %s", filename);
+            goto end_of_proc;
+        }
+#endif
         if (is_control(sc_content, file)) {
             continue;
         }
@@ -305,6 +326,42 @@ bool parse_name_value(char *line, char *name, int namesize,
 }
 
 
+#ifdef HAVE_PLUGIN_REPAIRS
+static void write_text(const char *text)
+{
+    ui_file_write(text, rb->strlen(text));
+}
+
+/* After a cut or on a full card it is the old file, or all of the new one */
+bool dump_sc_file(sc_file_t *file, char *filename)
+{
+    char number[12];
+
+    if (ui_file_recover(filename) && ui_file_begin(filename)) {
+        /* Always there, so that it can be changed without having to remember
+         * its name */
+        rb->snprintf(number, sizeof(number), "%d", file->show_last_segments);
+        write_text(CONTROL_PREFIX INSTR_DISPLAY_LAST_SEGMENTS
+                   NAME_VALUE_SEPARATOR);
+        write_text(number);
+        write_text("\n");
+        for (int i = 0; i < file->entry_cnt; i++) {
+            const sc_entry_t *entry = &file->entries[i];
+
+            write_text(entry->path);
+            if (entry->explicit_disp) {
+                write_text(PATH_DISP_SEPARATOR);
+                write_text(entry->disp);
+            }
+            write_text("\n");
+        }
+        if (ui_file_finish(true) == UI_FILE_SAVED)
+            return true;
+    }
+    rb->splash(HZ*2, "Changes NOT saved");
+    return false;
+}
+#else
 bool dump_sc_file(sc_file_t *file, char *filename)
 {
     DEBUGF("Dumping shortcuts to the file '%s'\n", filename);
@@ -358,3 +415,4 @@ void write_entry_to_file(int fd, sc_entry_t *entry)
     }
     rb->fdprintf(fd, "\n");
 }
+#endif

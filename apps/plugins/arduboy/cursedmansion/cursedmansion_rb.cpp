@@ -14,10 +14,13 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Find the three pieces of the urn and escape the mansion, avoiding "
     "the ghost, the giant spider and the bats.", "",
-    "D-pad: move. Select (A): use the item you carry (the scepter "
-    "protects from spiders and bats). Select+Down (B): light a match in "
-    "dark mode. Choose difficulty, lights and bats in the start screen.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "D-pad: move. "
+    AB_HELP("Select (A): use the item you carry (the scepter protects from spiders and bats). "
+            "Select+Down (B): light a match in dark mode. ",
+            "A: use the item you carry (the scepter protects from spiders and bats). B: light a "
+            "match in dark mode. ")
+    "Choose difficulty, lights and bats in the start screen.", "",
+    AB_HELP_MENU,
     NULL
 };
 

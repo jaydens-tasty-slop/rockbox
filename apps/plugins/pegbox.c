@@ -19,12 +19,21 @@
  ****************************************************************************/
 #include "plugin.h"
 #include "lib/configfile.h"
+
+/* Touch players with the plugin UI library (below) */
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+#define NATIVE_TOUCH
+#include "lib/ui/ui.h"
+#include "plugintexts/pegbox.h"
+#include "plugintexts/pegbox_english.h"
+#include "lib/ui/ui_saved.h"
+#else
 #include "lib/display_text.h"
 #include "lib/playback_control.h"
 
 #include "pluginbitmaps/pegbox_header.h"
 #include "pluginbitmaps/pegbox_pieces.h"
-
+#endif
 
 
 #define CONFIG_FILE_NAME "pegbox.cfg"
@@ -42,6 +51,7 @@
 #define HOLE      6
 #define PLAYER    7
 
+#ifndef NATIVE_TOUCH
 #if (CONFIG_KEYPAD == IRIVER_H100_PAD) || \
     (CONFIG_KEYPAD == IRIVER_H300_PAD)
 #define PEGBOX_SELECT   BUTTON_SELECT
@@ -745,6 +755,8 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define PEGBOX_RESTART  (BUTTON_VOL_UP | BUTTON_UP)
 #define PEGBOX_LVL_UP   (BUTTON_VOL_UP | BUTTON_RIGHT)
 #define PEGBOX_LVL_DOWN (BUTTON_VOL_UP | BUTTON_LEFT)
+#elif defined(HAVE_GAME_KEYS)   /* Menu is A, Back is B */
+#define PEGBOX_RESTART  BUTTON_PAD_B    /* the levels: in the menu */
 #else
 #define PEGBOX_RESTART  (BUTTON_SELECT | BUTTON_UP)
 #define PEGBOX_LVL_UP   (BUTTON_SELECT | BUTTON_RIGHT)
@@ -754,11 +766,17 @@ CONFIG_KEYPAD == MROBE500_PAD
 #define PEGBOX_DOWN     BUTTON_DOWN
 #define PEGBOX_RIGHT    BUTTON_RIGHT
 #define PEGBOX_LEFT     BUTTON_LEFT
+#ifdef HAVE_GAME_KEYS
+#define QUIT_TEXT       "Hold CENTER"
+#define RESTART_TEXT    "BACK"
+#define SELECT_TEXT     "MENU"
+#else
 #define QUIT_TEXT       "Long SELECT"
 #define RESTART_TEXT    "SELECT+UP"
 #define LVL_UP_TEXT     "SELECT+RIGHT"
 #define LVL_DOWN_TEXT   "SELECT+LEFT"
 #define SELECT_TEXT     "SELECT release"
+#endif
 
 #elif CONFIG_KEYPAD == PSP_PAD
 #define PEGBOX_SELECT   BUTTON_SELECT
@@ -946,6 +964,7 @@ static struct ts_raster pegbox_raster =
 static struct ts_raster_button_mapping pegbox_raster_btn =
     { &pegbox_raster, false, false, true, false, true, {0, 0}, 0, 0, 0 };
 #endif
+#endif /* !NATIVE_TOUCH */
 
 
 struct game_context {
@@ -1109,6 +1128,7 @@ char levels[NUM_LEVELS][ROWS][COLS] = {
      {0, 0, 4, 6, 0, 6, 0, 6, 0, 6, 0, 1,}}
 };
 
+#ifndef NATIVE_TOUCH
 /***********************************************************************
 * pegbox_draw_board() draws the game's current level.
 ************************************************************************/
@@ -1180,6 +1200,13 @@ static void pegbox_draw_board(struct game_context* pb)
     rb->lcd_update();
 }
 
+#else /* NATIVE_TOUCH: what the rules below call, further down */
+static void pegbox_draw_board(struct game_context* pb);
+static void pegbox_new_piece(struct game_context* pb, unsigned int x_loc,
+                             unsigned int y_loc);
+static void pegbox_say(int text);
+#endif
+
 /*****************************************************************************
 * pegbox_load_level() loads the player's current level from the array and sets the
 * player's position.
@@ -1193,6 +1220,7 @@ static void pegbox_load_level(struct game_context* pb)
             pb->playboard[r][c] = levels[pb->level-1][r][c];
 }
 
+#ifndef NATIVE_TOUCH
 /*****************************************************************************
 * pegbox_new_piece() creates a new piece at a specified location. The player
 * navigates through the pieces and selects one.
@@ -1255,7 +1283,7 @@ static void pegbox_new_piece(struct game_context* pb, unsigned int x_loc,
                 else
                     pb->playboard[x_loc][y_loc] = CIRCLE;
                 break;
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_A:
 #endif
             case PEGBOX_SELECT:
@@ -1264,6 +1292,11 @@ static void pegbox_new_piece(struct game_context* pb, unsigned int x_loc,
         }
     }
 }
+
+#define pegbox_say(text) rb->splash(HZ*2, text)
+#define PEGBOX_FELL "You fell down a hole!"
+#define PEGBOX_ILLEGAL "Illegal Move!"
+#endif /* !NATIVE_TOUCH */
 
 /*****************************************************************************
 * pegbox_move_player() moves the player and pieces and updates the board accordingly.
@@ -1296,7 +1329,7 @@ static void pegbox_move_player(struct game_context* pb, signed int x_dir,
 
     if (type1 == HOLE) {
         pegbox_draw_board(pb);
-        rb->splash(HZ*2, "You fell down a hole!");
+        pegbox_say(PEGBOX_FELL);
         pegbox_load_level(pb);
     }
     else if (type1 == SPACE)
@@ -1321,7 +1354,7 @@ static void pegbox_move_player(struct game_context* pb, signed int x_dir,
                 pb->playboard[r2][c2] = SPACE;
         }
         else {
-            rb->splash(HZ*2, "Illegal Move!");
+            pegbox_say(PEGBOX_ILLEGAL);
             pegbox_load_level(pb);
         }
     }
@@ -1329,6 +1362,7 @@ static void pegbox_move_player(struct game_context* pb, signed int x_dir,
     pegbox_draw_board(pb);
 }
 
+#ifndef NATIVE_TOUCH
 /***********************************************************************
 * pegbox_help() display help text
 ************************************************************************/
@@ -1343,8 +1377,10 @@ static bool pegbox_help(void)
         "allow", "you", "to", "choose", "a", "replacement", "block.", "", "",
         "Controls", "",
         RESTART_TEXT, "to", "restart", "level", "",
+#ifndef HAVE_GAME_KEYS
         LVL_UP_TEXT, "to", "go", "up", "a", "level", "",
         LVL_DOWN_TEXT, "to", "go", "down", "a", "level", "",
+#endif
         SELECT_TEXT, "to", "choose", "peg", "",
         QUIT_TEXT, "to", "quit"
     };
@@ -1395,7 +1431,14 @@ static unsigned int pegbox_menu(struct game_context* pb, bool ingame)
     rb->button_clear_queue();
 
     while (true) {
-        switch (rb->do_menu(&main_menu, &selected, NULL, false)) {
+        int result = plugin_do_menu(&main_menu, &selected, NULL, false);
+#ifdef PLUGIN_MENU_BACK
+        if (result == GO_TO_PREVIOUS)   /* Back (the key, the theme's, the
+                                         * swipe): as Resume in a game,
+                                         * else as Quit */
+            result = ingame ? 0 : 6;
+#endif
+        switch (result) {
             case 0:
                 pb->level = last_level;
                 pegbox_draw_board(pb);
@@ -1477,7 +1520,7 @@ static int pegbox_main(struct game_context* pb)
                 pegbox_move_player(pb, 0, -1);
                 break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME:
 #endif
@@ -1488,7 +1531,7 @@ static int pegbox_main(struct game_context* pb)
                 break;
 
 #ifdef PEGBOX_RESTART
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_Y:
 #endif
             case PEGBOX_RESTART:
@@ -1498,7 +1541,7 @@ static int pegbox_main(struct game_context* pb)
 #endif
 
 #ifdef PEGBOX_LVL_UP
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_R1:
             case (BUTTON_PAD_R1|BUTTON_REPEAT):
 #endif
@@ -1515,7 +1558,7 @@ static int pegbox_main(struct game_context* pb)
 #endif
 
 #ifdef PEGBOX_LVL_DOWN
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_L1:
             case (BUTTON_PAD_L1|BUTTON_REPEAT):
 #endif
@@ -1586,3 +1629,483 @@ enum plugin_status plugin_start(const void* parameter)
 
     return PLUGIN_OK;
 }
+
+#else /* NATIVE_TOUCH */
+
+/* By touch: a finger drawn over the board moves the player a square at a
+ * time, and a tap moves it one square that way. */
+
+enum { ID_BOARD = 1, ID_RESTART, ID_LEVEL_DOWN, ID_LEVEL_UP, ID_PIECES };
+
+static struct game_context game;
+/* Two crosses have met: the new piece can still be another */
+static struct { bool open; int row, col; } choice;
+static bool solved_all;
+static bool finger_is_done;             /* it has to land again */
+
+/* Where the player and how many pegs there are */
+static void pegbox_draw_board(struct game_context* pb)
+{
+    pb->num_left = 0;
+    for (int r = 0; r < ROWS; r++)
+        for (int c = 0; c < COLS; c++) {
+            unsigned int type = pb->playboard[r][c];
+
+            if (type == PLAYER) {
+                pb->player_row = r;
+                pb->player_col = c;
+            }
+            else if (type != WALL && type != SPACE && type != HOLE)
+                pb->num_left++;
+        }
+    ui_redraw();
+}
+
+static void pegbox_new_piece(struct game_context* pb, unsigned int x_loc,
+                             unsigned int y_loc)
+{
+    pb->playboard[x_loc][y_loc] = TRIANGLE;
+    choice.open = true;
+    choice.row = x_loc;
+    choice.col = y_loc;
+}
+
+static void pegbox_say(int text)
+{
+    finger_is_done = true;              /* the level has begun again */
+    ui_toast(ui_tr(text));
+}
+
+/* ---- drawing ---- */
+
+static struct rect board, buttons;
+
+static void lay_out(void)
+{
+    struct rect area = ui_screen_area();
+    int square = LCD_WIDTH / COLS;
+
+    rect_cut_top(&area, ui_metrics.header + ui_metrics.gap);
+    board = rect_cut_top(&area, ROWS * square);
+    board = rect_centered(board, COLS * square, ROWS * square);
+    rect_cut_top(&area, ui_metrics.gap);
+    buttons = area;
+}
+
+static struct rect square_rect(int row, int col)
+{
+    bool mirrored = ui_mirror_pause();
+    struct rect r = rect_cell(board, col, COLS, row, ROWS, 0);
+
+    ui_mirror_resume(mirrored);
+    return r;
+}
+
+static const ui_color peg_colors[] = {
+    [TRIANGLE] = 0xE8820C, [CROSS] = 0xE0393E, [SQUARE] = 0x2F86E6,
+    [CIRCLE] = 0x3FA535,
+};
+
+static void share_colors(void)
+{
+    ui_use_colors(&peg_colors[TRIANGLE], CIRCLE - TRIANGLE + 1);
+}
+
+static void draw_strokes(struct rect r, const struct ui_stroke *strokes,
+                         int count, ui_color color)
+{
+    ui_strokes(r, strokes, count, MAX(r.w / 6, 2), color);
+}
+
+static void draw_player(struct rect r)
+{
+    int x = rect_mid_x(r), y = rect_mid_y(r);
+
+    ui_circle(x, y, r.w * 45 / 100, ui_colors.accent);
+    ui_circle(x, y, r.w * 18 / 100, ui_colors.on_accent);
+}
+
+static void draw_piece(struct rect r, unsigned int type)
+{
+    static const struct ui_stroke triangle[] = {
+        { 50, 18, 84, 80 }, { 84, 80, 16, 80 }, { 16, 80, 50, 18 },
+    };
+    static const struct ui_stroke cross[] = {
+        { 20, 20, 80, 80 }, { 80, 20, 20, 80 },
+    };
+    int x = rect_mid_x(r), y = rect_mid_y(r);
+
+    switch (type) {
+        case WALL:
+            ui_fill(r, ui_colors.outline);
+            break;
+        case TRIANGLE:
+            draw_strokes(r, triangle, ARRAYLEN(triangle), peg_colors[type]);
+            break;
+        case CROSS:
+            draw_strokes(r, cross, ARRAYLEN(cross), peg_colors[type]);
+            break;
+        case SQUARE:
+            ui_fill_round(rect_inset(r, r.w / 8, r.h / 8), 2,
+                          peg_colors[type]);
+            break;
+        case CIRCLE:
+            ui_ring(x, y, r.w * 40 / 100, MAX(r.w / 6, 2), peg_colors[type]);
+            break;
+        case HOLE:
+            ui_circle(x, y, r.w * 42 / 100, ui_colors.text);
+            break;
+        case PLAYER:
+            draw_player(r);
+            break;
+    }
+}
+
+static void draw_squares(void)
+{
+    ui_fill(board, ui_colors.surface);
+    for (int row = 0; row < ROWS; row++)
+        for (int col = 0; col < COLS; col++)
+            if (ui_visible(square_rect(row, col)))
+                draw_piece(square_rect(row, col), game.playboard[row][col]);
+    if (choice.open)
+        ui_outline_round(rect_inset(square_rect(choice.row, choice.col),
+                                    -2, -2), 4, 2, ui_colors.accent);
+}
+
+static void draw_buttons(void)
+{
+    bool mirrored = ui_mirror_pause();  /* the arrows point outwards */
+    struct rect area = buttons;
+    struct rect row = rect_cut_top(&area, ui_metrics.button);
+    struct rect down = rect_cut_left(&row, row.h);
+    struct rect up = rect_cut_right(&row, row.h);
+
+    ui_icon_button(down, UI_ICON_PREVIOUS, UI_SECONDARY, ID_LEVEL_DOWN);
+    ui_icon_button(up, UI_ICON_NEXT, UI_SECONDARY, ID_LEVEL_UP);
+    ui_button(rect_inset(row, ui_metrics.gap, 0),
+              ui_tr(solved_all ? PEGBOX_PLAY_AGAIN : PEGBOX_START_AGAIN),
+              solved_all ? UI_PRIMARY : UI_SECONDARY, ID_RESTART);
+    ui_text(area, ui_tr(solved_all ? PEGBOX_ALL_SOLVED : PEGBOX_SWIPE),
+            ui_colors.text_dim, UI_CENTER);
+    ui_mirror_resume(mirrored);
+}
+
+/* Two crosses became one piece: which? */
+static void draw_choice(void)
+{
+    static const ui_text_id names[] = {
+        [TRIANGLE] = PEGBOX_TRIANGLE, [CROSS] = PEGBOX_CROSS,
+        [SQUARE] = PEGBOX_SQUARE, [CIRCLE] = PEGBOX_CIRCLE,
+    };
+    bool mirrored = ui_mirror_pause();  /* Left goes to the left */
+    struct rect area = buttons;
+
+    ui_text(rect_cut_top(&area, ui_metrics.text), ui_tr(PEGBOX_CHOOSE_PIECE),
+            ui_colors.text, UI_CENTER);
+    rect_cut_top(&area, ui_metrics.gap);
+    area = rect_cut_top(&area, ui_metrics.button);
+    for (int type = TRIANGLE; type <= CIRCLE; type++) {
+        struct rect r = rect_column(area, type - TRIANGLE, 4, ui_metrics.gap);
+        int size = MIN(r.w, r.h) * 7 / 10;
+
+        ui_card(r, ID_PIECES + type);
+        ui_name(ID_PIECES + type, ui_tr(names[type]));
+        draw_piece(rect_centered(r, size, size), type);
+        if ((int)game.playboard[choice.row][choice.col] == type)
+            ui_outline_round(r, ui_metrics.radius, 2, ui_colors.accent);
+    }
+    ui_mirror_resume(mirrored);
+}
+
+static void board_draw(void)
+{
+    struct rect area = ui_screen_area();
+    char title[64];
+
+    lay_out();
+    rb->snprintf(title, sizeof(title), ui_tr(PEGBOX_LEVEL_AND_LEFT),
+                 game.level, game.num_left);
+    ui_header(&area, title, true);
+    ui_target(board, ID_BOARD);
+    if (ui_visible(board))
+        draw_squares();
+    if (choice.open)
+        draw_choice();
+    else
+        draw_buttons();
+}
+
+/* ---- playing ---- */
+
+static void start_level(int level)
+{
+    game.level = level;
+    choice.open = solved_all = false;
+    finger_is_done = true;
+    pegbox_load_level(&game);
+    pegbox_draw_board(&game);
+}
+
+static void check_solved(void)
+{
+    if (game.num_left > 0 || solved_all)
+        return;
+    if (game.level == NUM_LEVELS) {
+        solved_all = true;
+        ui_toast(ui_tr(PEGBOX_CONGRATULATIONS));
+        return;
+    }
+    start_level(game.level + 1);
+    game.highlevel = MAX(game.highlevel, game.level);
+    ui_toast(ui_tr(PEGBOX_NICE));
+}
+
+static void move(int across, int down)
+{
+    int row = game.player_row + down, col = game.player_col + across;
+
+    /* the rules look at the next square before they see that it is outside */
+    if (choice.open || solved_all || row < 0 || row >= ROWS || col < 0 ||
+        col >= COLS)
+        return;
+    pegbox_move_player(&game, across, down);
+    if (!choice.open)
+        check_solved();
+}
+
+/* The levels that were reached, round their ends */
+static void change_level(int by)
+{
+    int count = game.highlevel;
+
+    start_level((game.level - 1 + by + count) % count + 1);
+}
+
+static void choose_piece(int type)
+{
+    game.playboard[choice.row][choice.col] = type;
+    choice.open = false;
+    pegbox_draw_board(&game);
+}
+
+/* ---- the menu ---- */
+
+static void select_level(void)
+{
+    static char names[NUM_LEVELS][28];
+    const char *levels_reached[NUM_LEVELS];
+
+    for (unsigned int i = 0; i < game.highlevel; i++) {
+        rb->snprintf(names[i], sizeof(names[i]), ui_tr(PEGBOX_LEVEL), i + 1);
+        levels_reached[i] = names[i];
+    }
+    int level = ui_choose(ui_tr(PEGBOX_SELECT_LEVEL), levels_reached,
+                          game.highlevel, game.level - 1);
+    if (level >= 0)
+        start_level(level + 1);
+}
+
+static void open_menu(void)
+{
+    enum { RESUME, RESTART, SELECT_LEVEL, ENTRIES };
+    const char *const entries[ENTRIES] = {
+        ui_tr(PEGBOX_RESUME_GAME), ui_tr(PEGBOX_START_AGAIN),
+        ui_tr(PEGBOX_SELECT_LEVEL),
+    };
+    const struct ui_app_menu menu = {
+        .title = "Pegbox", .entries = entries, .count = ENTRIES,
+        .help = ui_tr(PEGBOX_HELP), .about = ui_tr(PEGBOX_ABOUT),
+    };
+
+    switch (ui_app_menu(&menu)) {
+        case RESTART:
+            start_level(game.level);
+            break;
+        case SELECT_LEVEL:
+            select_level();
+            break;
+    }
+    share_colors();                     /* the appearance may have changed */
+}
+
+/* ---- events ---- */
+
+/* Towards the point, the longer way first */
+static void move_towards(int across, int down)
+{
+    if (abs(across) > abs(down))
+        move(across > 0 ? 1 : -1, 0);
+    else
+        move(0, down > 0 ? 1 : -1);
+}
+
+/* A step for each square's width that the finger goes */
+static void drag(const struct ui_event *event)
+{
+    static int from_x, from_y;
+    int step = LCD_WIDTH / COLS * 5 / 4;
+
+    if (event->type == UI_TOUCH_DOWN) {
+        from_x = event->x;
+        from_y = event->y;
+        finger_is_done = !rect_contains(board, event->x, event->y);
+        return;
+    }
+    int across = event->x - from_x, down = event->y - from_y;
+    if (finger_is_done || MAX(abs(across), abs(down)) < step)
+        return;
+    from_x = event->x;
+    from_y = event->y;
+    move_towards(across, down);
+}
+
+static void tap_board(int x, int y)
+{
+    struct rect r = square_rect(game.player_row, game.player_col);
+
+    if (!rect_contains(r, x, y))
+        move_towards(x - rect_mid_x(r), y - rect_mid_y(r));
+}
+
+static void activate(const struct ui_event *event)
+{
+    switch (event->target) {
+        case ID_BOARD:
+            tap_board(event->x, event->y);
+            break;
+        case ID_RESTART:
+            start_level(solved_all ? 1 : game.level);
+            break;
+        case ID_LEVEL_DOWN:
+            change_level(-1);
+            break;
+        case ID_LEVEL_UP:
+            change_level(1);
+            break;
+        default:
+            choose_piece(event->target - ID_PIECES);
+            break;
+    }
+}
+
+/* A game controller: the direction keys move, or go through the pieces */
+static void direction_key(int across, int down)
+{
+    int type = game.playboard[choice.row][choice.col] - TRIANGLE;
+
+    if (choice.open)
+        game.playboard[choice.row][choice.col] =
+            TRIANGLE + (type + across + down + 4) % 4;
+    else
+        move(across, down);
+}
+
+static bool board_event(const struct ui_event *event)
+{
+    switch (event->type) {
+        case UI_TOUCH_DOWN:
+        case UI_TOUCH_DRAG:
+            drag(event);
+            return false;               /* a move redraws */
+        case UI_ACTIVATE:
+            activate(event);
+            break;
+        case UI_KEY_LEFT:
+            direction_key(-1, 0);
+            break;
+        case UI_KEY_RIGHT:
+            direction_key(1, 0);
+            break;
+        case UI_KEY_UP:
+            direction_key(0, -1);
+            break;
+        case UI_KEY_DOWN:
+            direction_key(0, 1);
+            break;
+        case UI_KEY_SELECT:
+            if (choice.open)
+                choose_piece(game.playboard[choice.row][choice.col]);
+            else if (solved_all)
+                start_level(1);
+            break;
+        case UI_KEY_MENU:
+            open_menu();
+            break;
+        default:
+            return false;
+    }
+    return true;
+}
+
+static bool board_owns_drag(int x, int y)
+{
+    return x >= UI_BACK_EDGE && rect_contains(board, x, y);
+}
+
+/* ---- what is kept: the levels as before, and the board ---- */
+
+static struct configdata config[] = {
+    {TYPE_INT, 1, NUM_LEVELS, { .int_p = (int *)&game.level }, "level", NULL},
+    {TYPE_INT, 1, NUM_LEVELS, { .int_p = (int *)&game.highlevel },
+     "highlevel", NULL},
+};
+
+static struct { int level; unsigned char squares[ROWS][COLS]; } kept;
+
+static struct ui_saved saved = {
+    .path = PLUGIN_GAMES_DATA_DIR "/pegbox.sav",
+    .parts = { { &kept, sizeof(kept) } },
+};
+
+/* false: the kept board isn't one of the present level, or is done */
+static bool take_back_board(void)
+{
+    int players = 0;
+
+    if (!ui_saved_load(&saved) || kept.level != (int)game.level)
+        return false;
+    for (int r = 0; r < ROWS; r++)
+        for (int c = 0; c < COLS; c++) {
+            if (kept.squares[r][c] > PLAYER)
+                return false;
+            players += kept.squares[r][c] == PLAYER;
+            game.playboard[r][c] = kept.squares[r][c];
+        }
+    pegbox_draw_board(&game);
+    return players == 1 && game.num_left > 0;
+}
+
+static void leave(enum plugin_status status)
+{
+    (void)status;
+    kept.level = game.level;
+    for (int r = 0; r < ROWS; r++)
+        for (int c = 0; c < COLS; c++)
+            kept.squares[r][c] = game.playboard[r][c];
+    ui_saved_store(&saved);
+    configfile_save(CONFIG_FILE_NAME, config, ARRAYLEN(config), 0);
+}
+
+static const struct ui_screen board_screen = {
+    .name = "board", .enter = share_colors, .draw = board_draw,
+    .event = board_event, .owns_drag = board_owns_drag, .grid = true,
+};
+
+enum plugin_status plugin_start(const void* parameter)
+{
+    static const struct ui_app app = {
+        .name = "pegbox", .first = &board_screen, .leave = leave,
+        .texts = &pegbox_texts,
+    };
+
+    (void)parameter;
+    game.level = game.highlevel = 1;
+    configfile_load(CONFIG_FILE_NAME, config, ARRAYLEN(config), 0);
+    game.highlevel = MAX(game.highlevel, game.level);
+    if (!take_back_board())
+        start_level(game.level);
+    return ui_run(&app);
+}
+
+#endif /* NATIVE_TOUCH */

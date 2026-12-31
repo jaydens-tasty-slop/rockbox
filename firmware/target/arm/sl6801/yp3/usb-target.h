@@ -7,13 +7,18 @@
 #include "config.h"
 #include "cpu.h"
 
-/* A successful prepare grants exclusive controller access with IRQ41 masked,
- * IRQ42/DMA and the separate IRQ43 transfer owner retired, and no other
- * callback/timer able to reconnect it. It must establish accessible MMIO and
- * verified clocks/PHY/pins without enabling controller interrupts. */
+/* The controller's supplies, clocks and PHY pins on, its handlers installed
+ * but its interrupts left off. False: its registers can't be used. */
 bool yp3_usb_board_prepare(void);
 void yp3_usb_board_release(void);
+#if SL6801_CHIP == 6806
+/* Before any return to the ROM: the USB words as the boot left them */
+void yp3_usb_board_restore_boot(void);
+#endif
 bool yp3_usb_board_vbus_valid(void);
+#if SL6801_CHIP == 6806
+unsigned usb_drv_frame(void);
+#endif
 /* controller IRQ41 and DMA IRQ42 */
 void yp3_usb_board_irq_enable(bool enable);
 /* IRQ42: the controller's DMA engine (usb-drv-yp3.c). */
@@ -23,13 +28,10 @@ enum yp3_usb_controller_stage {
     YP3_USB_CONTROLLER_DISCONNECTED,
     YP3_USB_CONTROLLER_FLUSHED
 };
-/* Called with SOFTCONN clear and interrupt sources masked. DISCONNECTED must
- * complete a bounded, accepted disconnect wait and device-mode/speed setup
- * before indexed endpoint writes. FLUSHED must complete the accepted settling
- * boundary before consuming status/enabling sources. The wait time units are
- * not established. Failure retains ownership in quarantine; do not
- * speculate about restoring the previous owner. */
-bool yp3_usb_board_controller_stage(enum yp3_usb_controller_stage stage);
+/* The board's part of usb_drv_init(), with SOFTCONN clear and the interrupt
+ * sources masked: DISCONNECTED before the endpoint set-up, FLUSHED after the
+ * endpoint flushes, before the sources are enabled. Each ends with a wait. */
+void yp3_usb_board_controller_stage(enum yp3_usb_controller_stage stage);
 
 /* Controller register access by offset from USB_BASE (sl6801.h). */
 #define YP3_USB_READ8(o) (*(volatile uint8_t *)(USB_BASE + (o)))

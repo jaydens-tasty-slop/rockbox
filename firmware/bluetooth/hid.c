@@ -124,6 +124,13 @@ int bt_hid_buttons(void)
     return held;
 }
 
+#ifdef HAVE_GAMEPAD_GAMES
+bool bt_hid_connected(void)
+{
+    return bt && bt->hid.up;
+}
+#endif
+
 bool hid_device(void)
 {
     return BT_COD_INPUT(bt->link.cod);

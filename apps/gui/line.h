@@ -76,6 +76,11 @@ struct line_desc {
     /* height of the line separator (in pixels). 0 to disable drawing
      * of the separator */
     int8_t separator_height;
+#ifdef HAVE_LCD_ROUNDED_CORNERS
+    /* keep the line's decoration and text to the part of its row that the
+     * panel's rounded corners leave visible */
+    bool clear_corners;
+#endif
 };
 
 /* default initializer, can be used for static initialitation also.

@@ -42,12 +42,16 @@ extern short timeout;
 extern unsigned char GameCnt; /* Bug fix rolls over at 255 instead of overflow */
 extern short Game50,castld[2],kingmoved[2],OperatorTime;
 extern struct TimeControlRec TimeControl;
+#ifdef HAVE_LCD_PALETTE /* players with little RAM: allocated */
+extern struct GameRec *GameList;
+#else
 extern struct GameRec GameList[MAX_GAME_CNT];
+#endif
 
 /* ---- The beginning of a GNUChess v2 APIfication ---- */
 void SetTimeControl(void);
 void GNUChess_Initialize(void);
-#ifdef YP3_SL6801
+#ifdef SL6801_FAMILY
 bool GNUChess_Alloc(void);
 #endif
 int  VerifyMove(short player, char s[],short iop,unsigned short *mv, char *move_buffer);

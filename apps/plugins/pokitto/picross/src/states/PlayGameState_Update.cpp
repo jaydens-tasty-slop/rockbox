@@ -87,11 +87,13 @@ void PlayGameState::update(StateMachine & machine) {
     			}
     
     			if (PC::buttons.pressed(BTN_A)) {
+#ifndef HAVE_ONSCREEN_PAD   // its Select is button C
     				// Rockbox port: two quick taps of Select toggle the cell
     				// twice (no net change), then open the menu (button C).
     				uint32_t now = PC::getTime();
     				if (now - this->lastATap < 350) { this->openMenu = true; this->lastATap = 0; }
     				else { this->lastATap = now; }
+#endif
 
     
     				GridValue current = puzzle.getGrid(FilterValue::PlayerSelection);

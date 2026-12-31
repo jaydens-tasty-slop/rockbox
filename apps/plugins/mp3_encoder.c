@@ -489,7 +489,11 @@ static const uint16_t sfBand[6][23] =
 /* Table B.2.c: 24 kHz */
 {0,6,12,18,24,30,36,44,54,66,80,96,114,136,162,194,232,278,330,394,464,540,576},
 /* Table B.2.a: 16 kHz */
+#ifdef HAVE_PLUGIN_REPAIRS
+{0,6,12,18,24,30,36,44,54,66,80,96,116,140,168,200,238,284,336,396,464,522,576},
+#else
 {0,6,12,18,24,30,36,44,45,66,80,96,116,140,168,200,238,248,336,396,464,522,576},
+#endif
 /* Table B.8.b: 44.1 kHz */
 {0,4, 8,12,16,20,24,30,36,44,52,62, 74, 90,110,134,162,196,238,288,342,418,576},
 /* Table B.8.c: 48 kHz */
@@ -2080,6 +2084,20 @@ static int find_samplerate_index(uint16_t freq, int *mp3_type)
   return 0;
 }
 
+#ifdef HAVE_PLUGIN_REPAIRS
+/* A higher one gives a file that nothing plays */
+static int highest_bitrate(bool stereo, uint16_t sample_rate)
+{
+  if(sample_rate == 16000 && !stereo)
+    return 112;                 /* a block's length has 12 bits */
+  if(sample_rate <= 24000)
+    return 160;                 /* the last in bitr_index[] */
+  if(sample_rate == 32000 && stereo)
+    return 224;                 /* a frame has to fit in bbuf */
+  return stereo ? 320 : 160;
+}
+#endif
+
 static void init_mp3_encoder_engine(bool stereo, int bitrate, uint16_t sample_rate)
 {
   uint32_t  avg_byte_per_frame;
@@ -2093,7 +2111,11 @@ static void init_mp3_encoder_engine(bool stereo, int bitrate, uint16_t sample_ra
   cfg.samplerate    = sample_rate;
   cfg.channels      = stereo ? 2 : 1;
   cfg.mpg.mode      = stereo ? 0 : 3; /* 0=stereo, 3=mono */
+#ifdef HAVE_PLUGIN_REPAIRS
+  cfg.mpg.bitrate   = MIN(bitrate, highest_bitrate(stereo, sample_rate));
+#else
   cfg.mpg.bitrate   = stereo ? bitrate : bitrate > 160 ? 160 : bitrate;
+#endif
   cfg.mpg.smpl_id   = find_samplerate_index(cfg.samplerate, &cfg.mpg.type);
   cfg.mpg.bitr_id   = find_bitrate_index(cfg.mpg.type, cfg.mpg.bitrate);
   cfg.mpg.num_bands = num_bands[stereo ? cfg.mpg.type : 2][cfg.mpg.bitr_id];
@@ -2171,6 +2193,10 @@ static void set_scale_facs(int *mdct_freq)
   }
 }
 
+#ifdef HAVE_PLUGIN_REPAIRS
+static bool encode_stopped(void);   /* after the keymaps */
+#endif
+
 static void compress(void)
 {
   int      i, gr, gr_cnt;
@@ -2183,6 +2209,10 @@ static void compress(void)
       rb->lcd_putsxyf(4, 20, "Frame %d / %d", frames,
           wav_size/cfg.smpl_per_frm/cfg.channels/2);
       rb->lcd_update();
+#ifdef HAVE_PLUGIN_REPAIRS
+      if(encode_stopped())
+        break;
+#endif
     }
     /* encode one mp3 frame in this loop */
     memset(CodedData.bbuf, 0, sizeof(CodedData.bbuf));
@@ -2361,7 +2391,11 @@ static void compress(void)
     {
       /* copy iram mp3 buffer to sdram/file */
       rb->write(mp3file, enc_buffer, enc_chunk & ~3);
+#ifdef HAVE_PLUGIN_REPAIRS
+      memcpy(enc_buffer, enc_buffer + (enc_chunk & ~3), enc_chunk & 3);
+#else
       memcpy(enc_buffer, enc_buffer + (enc_chunk >> 2), enc_chunk & 3);
+#endif
       enc_chunk &= 3;
     }
 
@@ -2637,6 +2671,24 @@ CONFIG_KEYPAD == MROBE500_PAD
 #endif
 #endif
 
+#ifdef HAVE_PLUGIN_REPAIRS
+/* The keys looked at every 8 frames: a press counts as served then, where a
+ * long encode left it waiting for the stuck-UI watch (a release powers off).
+ * A quit key held stops the encode, the .mp3 closed as at its end. Nothing
+ * is taken from the queue: events (USB, the card's) wait for after it. */
+static bool encode_stopped(void)
+{
+    return rb->button_status() & (MP3ENC_DONE
+#if defined(BUTTON_BACK) && BUTTON_BACK != MP3ENC_DONE
+                                  | BUTTON_BACK
+#endif
+#if defined(BUTTON_POWER) && BUTTON_POWER != MP3ENC_DONE
+                                  | BUTTON_POWER
+#endif
+                                  );
+}
+#endif
+
 enum plugin_status plugin_start(const void* parameter)
 {
     int   rat, srat, nrat; /* for rate selection */
@@ -2654,6 +2706,13 @@ enum plugin_status plugin_start(const void* parameter)
         return PLUGIN_ERROR;
 
     enc_buffer = rb->plugin_get_audio_buffer(&enc_buffer_size);
+#ifdef HAVE_PLUGIN_REPAIRS
+    if (!enc_buffer || enc_buffer_size < sizeof(CodedData.bbuf) + 4)
+    {
+        rb->splash(HZ*2, "Not enough memory");
+        return PLUGIN_ERROR;
+    }
+#endif
 
 #ifdef CPU_COLDFIRE
     coldfire_set_macsr(0); /* integer mode */
@@ -2669,7 +2728,7 @@ enum plugin_status plugin_start(const void* parameter)
     nrat = 9;
     srat = 4; /* set 128kBit as default */
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     while(cont && (butt = rb->button_get_w_tmo(HZ/10)) != MP3ENC_SELECT
           && butt != BUTTON_PAD_A)
 #else
@@ -2678,7 +2737,7 @@ enum plugin_status plugin_start(const void* parameter)
     {
         switch(butt)
         {
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             case BUTTON_PAD_B:
             case BUTTON_PAD_MENU:
             case BUTTON_PAD_HOME: cont = 0;             break;

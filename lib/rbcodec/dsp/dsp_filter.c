@@ -286,6 +286,52 @@ void filter_flush(struct dsp_filter *f)
  * DC component left.
  */
 #if (!defined(CPU_COLDFIRE) && !defined(CPU_ARM)) || defined(CPU_ARM_MICRO)
+#ifdef SL6801_CHIP   /* SL6801 and SL6806 */
+/* One sample. x[n] and y[n] take the places of x[n - 2] and y[n - 2], so two
+ * steps with the names swapped leave them in order, and none is moved. */
+#define FILTER_STEP(x1, x2, y1, y2) \
+    { \
+        int64_t acc = (int64_t) x2 * f->coefs[2]; \
+        acc += (int64_t) y2 * f->coefs[4]; \
+        x2 = *p; \
+        acc += (int64_t) x1 * f->coefs[1]; \
+        acc += (int64_t) y1 * f->coefs[3]; \
+        acc += (int64_t) x2 * f->coefs[0]; \
+        uint32_t lo = acc; \
+        uint64_t out = ((uint64_t) ((uint32_t) (acc >> 32) << shift | \
+                                    lo >> (32 - shift)) << 32 | \
+                        lo << shift) + frac; \
+        *p++ = y2 = out >> 32; \
+        frac = out; \
+    }
+
+/* filter_process() below, to the bit, in 23 instructions a sample instead of
+ * 39: ten bands of EQ took a fifth of the CPU */
+void filter_process(struct dsp_filter *f, int32_t * const buf[], int count,
+                    unsigned int channels)
+{
+    const unsigned int shift = f->shift;    /* 1 to 31 */
+
+    for (unsigned int c = 0; c < channels; c++) {
+        int32_t *h = f->history[c], *p = buf[c], *end = p + (count & ~1);
+        int32_t x1 = h[0], x2 = h[1], y1 = h[2], y2 = h[3];
+        uint32_t frac = f->frac[c];
+
+        while (p < end) {
+            FILTER_STEP(x1, x2, y1, y2);
+            FILTER_STEP(x2, x1, y2, y1);
+        }
+        if (count & 1) {
+            FILTER_STEP(x1, x2, y1, y2);
+            h[0] = x2; h[1] = x1; h[2] = y2; h[3] = y1;
+        } else {
+            h[0] = x1; h[1] = x2; h[2] = y1; h[3] = y2;
+        }
+
+        f->frac[c] = frac;
+    }
+}
+#else
 void filter_process(struct dsp_filter *f, int32_t * const buf[], int count,
                     unsigned int channels)
 {
@@ -319,6 +365,7 @@ void filter_process(struct dsp_filter *f, int32_t * const buf[], int count,
         f->frac[c] = frac;
     }
 }
+#endif
 #endif /* CPU */
 
 /* ring buffer */

@@ -4,11 +4,18 @@
  * ../README. */
 #include "plugin.h"
 #include "lib/helper.h"
+#include "lib/licenses.h"
 #include "lib/display_text.h"
 #include "lib/playback_control.h"
+#include "lib/game_keys.h"
 #include "lib/hint_strip.h"
 #include "lib/plugin_fpu.h"
 #include "gb_glue.h"
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/pad_game.h"
+#include "lib/pad_keys.h"
+#include "lib/touch_edges.h"
+#endif
 
 extern void exit(int status) NORETURN_ATTR;
 extern int rb_atexit(void (*fn)(void));
@@ -190,7 +197,8 @@ static long paused_ticks;   /* time spent in the menu */
 
 unsigned long gb_millis(void)
 {
-    return (unsigned long)(*rb->current_tick - tick_base - paused_ticks) * 10;
+    return (unsigned long)(*rb->current_tick - tick_base - paused_ticks -
+                           LOCKED_TICKS) * 10;
 }
 
 static uint32_t rng_state = 0x2545f491;
@@ -222,6 +230,96 @@ void *gb_heap_area(size_t *size)
 
 /* ---- keys -------------------------------------------------------------- */
 
+static bool menu_requested;
+
+#ifdef HAVE_PAD_BUTTONS
+/* Game controller, or the on-screen pad: A, B and the META menu key (X) */
+static uint8_t controller_buttons(unsigned status)
+{
+    return (status & BUTTON_PAD_A ? GB_B_A : 0) |
+           (status & BUTTON_PAD_B ? GB_B_B : 0) |
+           (status & BUTTON_PAD_X ? GB_B_MENU : 0);
+}
+#endif
+
+#ifdef GB_ALWAYS_UPRIGHT
+#define SIDEWAYS false
+#else
+#define SIDEWAYS (gb_game.view == GB_VIEW_ROT90)
+#endif
+
+#ifdef HAVE_ONSCREEN_PAD
+/* The pad has the console's own keys, its Select for the menu key: no chords
+ * and no game's rules for them. */
+uint8_t gb_buttons(void)
+{
+    unsigned status = rb->button_status();
+
+    return pad_directions(status, GB_B_UP, GB_B_DOWN, GB_B_LEFT, GB_B_RIGHT) |
+           (status & BUTTON_PAD_Y ? GB_B_MENU : 0) |
+           controller_buttons(status);
+}
+
+static void menu_chord_check(void)
+{
+}
+
+static void menu_chord_reset(void)
+{
+}
+
+/* A gb_game.touch game: no pad. Back's and Home's swipes open the pause
+ * menu: Home never throws a game away. */
+static struct touch_edges edges;
+static enum gb_finger finger;
+static int finger_x, finger_y;
+static enum touchscreen_mode touch_mode;    /* to give back at the end */
+
+/* Where it is now: a move's event can be 0.3 s late */
+static void follow_finger(void)
+{
+    int data;
+
+    if (rb->button_status_wdata(&data) & BUTTON_TOUCHSCREEN) {
+        finger_x = data >> 16;
+        finger_y = data & 0xffff;
+    }
+}
+
+static void touch_event(long button)
+{
+    struct gesture_event g;
+    bool pressed;
+    bool gesture = touch_edges_feed(&edges, button, &g, &pressed);
+
+    if (pressed) {
+        finger = GB_TOUCH_DOWN;
+        finger_x = edges.x;
+        finger_y = edges.y;
+    }
+    else if (!edges.down && finger == GB_TOUCH_DOWN)
+        finger = GB_TOUCH_UP;
+    if (!gesture)
+        return;
+#ifdef HAVE_TOUCH_GESTURES
+    if (g.id == GESTURE_DRAGSTART &&
+        touch_edges_drag_start(&edges, &g) != TOUCH_EDGE_NONE)
+        finger = GB_TOUCH_NONE;
+    else if (g.id == GESTURE_RELEASE) {
+        enum touch_edge edge = touch_edges_release(&edges, &g);
+        if (edge == TOUCH_EDGE_HOME || edge == TOUCH_EDGE_BACK)
+            menu_requested = true;
+    }
+#endif
+}
+
+static void touch_begin(void)
+{
+    rb->touchscreen_set_mode(TOUCHSCREEN_POINT);
+    touch_edges_reset(&edges);
+    finger = GB_TOUCH_NONE;
+}
+#else
 /* SELECT = A, SELECT+DOWN = B, SELECT+LEFT = MENU. */
 static const struct gb_rule default_keys[] = {
     {GB_P_SELECT | GB_P_DOWN, GB_B_B},
@@ -234,9 +332,18 @@ static const struct gb_rule default_keys[] = {
     {0, 0}
 };
 
+static const struct gb_rule *game_rules(void)
+{
+    return gb_game.keys ? gb_game.keys : default_keys;
+}
+
+#ifdef HAVE_GAME_KEYS
+static struct game_buttons game_buttons = {.a = GB_B_A, .b = GB_B_B};
+#endif
+
 static long select_since = -1;
 static long menu_since = -1;
-static bool menu_requested, menu_fired;
+static bool menu_fired;
 
 static unsigned last_set;
 static long set_since;
@@ -318,8 +425,14 @@ uint8_t gb_buttons(void)
         out |= GB_B_B;
     if (raw & BUTTON_VOL_DOWN)
         out |= GB_B_MENU;
+#elif defined(HAVE_GAME_KEYS)
+    /* Menu and Back are the pad's A and B below, the centre is MENU or what
+     * is left; the game's rules see the directions alone. */
+    if (s & BUTTON_SELECT)
+        out |= game_center(&game_buttons);
+    s &= ~(BUTTON_SELECT | GB_P_LONG);
 #endif
-    const struct gb_rule *keys = gb_game.keys ? gb_game.keys : default_keys;
+    const struct gb_rule *keys = game_rules();
     const struct gb_rule *r;
     /* A rule on SELECT alone that is a prefix of a SELECT chord waits a
      * moment, so a chord pressed a few ms apart does not fire it first. */
@@ -342,7 +455,7 @@ uint8_t gb_buttons(void)
         }
 next:   ;
     }
-    if (gb_game.view == GB_VIEW_ROT90) {
+    if (SIDEWAYS) {
         /* The player is held turned clockwise: the physical D-pad is
          * rotated against the screen. */
         uint8_t d = out & (GB_B_UP | GB_B_DOWN | GB_B_LEFT | GB_B_RIGHT);
@@ -352,12 +465,8 @@ next:   ;
         if (d & GB_B_RIGHT) out |= GB_B_DOWN;
         if (d & GB_B_DOWN)  out |= GB_B_LEFT;
     }
-#ifdef HAVE_BLUETOOTH_HID
-    /* Game controller: A, B and the META menu key (X) */
-    unsigned pad = rb->button_status();
-    if (pad & BUTTON_PAD_A) out |= GB_B_A;
-    if (pad & BUTTON_PAD_B) out |= GB_B_B;
-    if (pad & BUTTON_PAD_X) out |= GB_B_MENU;
+#ifdef HAVE_PAD_BUTTONS
+    out |= controller_buttons(rb->button_status());
 #endif
     menu_check(s);
     /* A pause chord that is not a gameplay combo (menu_ms < 1000) presses
@@ -367,14 +476,58 @@ next:   ;
     return out;
 }
 
+/* A game in a long animation or delay() reads no buttons: check the pause
+ * chord from the event loop too, or one held then is never seen. */
+static void menu_chord_check(void)
+{
+    menu_check(rb->button_status() & BUTTON_MAIN);
+}
+
+static void menu_chord_reset(void)
+{
+    menu_fired = false;
+    menu_since = select_since = -1;
+}
+#endif /* HAVE_ONSCREEN_PAD */
+
 /* ---- display ----------------------------------------------------------- */
 
+/* Rows drawn at once; fewer where a wide screen's take much of a small arena */
+#if PLUGIN_BUFFER_SIZE <= 0x20000 && LCD_WIDTH >= 240
+#define BAND 4
+#else
 #define BAND 8
+#endif
 
 static fb_data line_buf[LCD_WIDTH * BAND];
 static uint8_t xmap[LCD_WIDTH];
 static uint8_t ymap[LCD_HEIGHT];
 static int view_w, view_h, view_y;
+static bool view_stale;     /* the panel shows something else */
+
+#ifdef HAVE_ONSCREEN_PAD
+#define ROOM_H (gb_game.touch ? LCD_HEIGHT : GB_ROOM_H)
+
+enum gb_finger gb_touch(int *x, int *y)
+{
+    enum gb_finger now = finger;
+
+    if (finger == GB_TOUCH_DOWN)
+        follow_finger();
+    *x = finger_x * gb_game.width / view_w;
+    *y = (finger_y - view_y) * gb_game.height / view_h;
+    if (finger == GB_TOUCH_UP)
+        finger = GB_TOUCH_NONE;
+    return now;
+}
+#else
+#define ROOM_H GB_ROOM_H
+#endif
+
+void gb_open_menu(void)
+{
+    menu_requested = true;
+}
 
 #if LCD_PIXELFORMAT == RGB565SWAPPED
 #define LCD_FROM_565(v) ((fb_data)((((v) & 0xff) << 8) | ((v) >> 8)))
@@ -384,27 +537,31 @@ static int view_w, view_h, view_y;
 
 static void draw_background(void)
 {
-#ifdef TS17_LARK
+#ifdef HAVE_ONSCREEN_PAD
+    rb->lcd_set_background(LCD_BLACK);
+    rb->lcd_clear_display();
+#elif defined(TS17_LARK)
     /* The per-game hints name Select chords the TS17 can't press. */
     hint_strip_draw("Vol+=A  Ctr=B|Vol-=Menu|On/off=pause menu", view_y + view_h);
 #else
     hint_strip_draw(gb_game.hint, view_y + view_h);
 #endif
     rb->lcd_update();
+    view_stale = true;
 }
 
 static void view_init(void)
 {
-    if (gb_game.view == GB_VIEW_ROT90) {
+    if (SIDEWAYS) {
         view_w = LCD_WIDTH;
         view_h = LCD_HEIGHT;
         view_y = 0;
     } else {
         view_w = LCD_WIDTH;
         view_h = gb_game.height * LCD_WIDTH / gb_game.width;
-        if (view_h > LCD_HEIGHT)
-            view_h = LCD_HEIGHT;
-        view_y = (LCD_HEIGHT - view_h) / 2;
+        if (view_h > ROOM_H)
+            view_h = ROOM_H;
+        view_y = (ROOM_H - view_h) / 2;
         for (int x = 0; x < view_w; x++)
             xmap[x] = x * gb_game.width / view_w;
         for (int y = 0; y < view_h; y++)
@@ -412,21 +569,88 @@ static void view_init(void)
     }
 }
 
+#ifdef HAVE_LCD_PALETTE
+/* The LCD's colours are the game's while a gb_game.touch game of 16 colours
+ * is on it (the pad needs some of the others'); a menu has the theme's. */
+static const uint16_t *lcd_palette_from;
+
+static void game_palette(const uint16_t *palette, const fb_data *colors)
+{
+    if (gb_game.touch && palette != lcd_palette_from)
+        rb->lcd_set_palette(colors, 16);
+    lcd_palette_from = palette;
+}
+
+static void theme_palette(void)
+{
+    if (lcd_palette_from && gb_game.touch)
+        rb->lcd_set_palette(rb->global_settings->lcd_palette.colors,
+                            rb->global_settings->lcd_palette.count);
+    lcd_palette_from = NULL;
+}
+#else
+static inline void game_palette(const uint16_t *palette, const fb_data *colors)
+{
+    (void)palette;
+    (void)colors;
+}
+
+static inline void theme_palette(void)
+{
+}
+#endif
+
+/* A sum of a band's pixels in the game's screen, to tell whether it has
+ * changed: a slow panel takes a frame's time for all of it. It is turned at
+ * each word, or changes in the words' top bits would cancel each other. */
+static uint32_t band_sum(const uint8_t *fb, int y0, int rows, int stride,
+                         uint32_t sum)
+{
+    const uint32_t *p = (const uint32_t *)(fb + ymap[y0] * stride);
+    const uint32_t *end =
+        (const uint32_t *)(fb + (ymap[y0 + rows - 1] + 1) * stride);
+
+    while (p < end)
+        sum = ((sum << 5 | sum >> 27) ^ *p++) * 16777619u;
+    return sum;
+}
+
 void gb_present(const uint8_t *fb, const uint16_t *palette, int indexed)
 {
+    static uint32_t sums[(LCD_HEIGHT + BAND - 1) / BAND];
     fb_data pal[16];
     const int w = gb_game.width;
     const bool idx = indexed;
     if (idx) {
         for (int i = 0; i < 16; i++)
             pal[i] = LCD_FROM_565(palette[i]);
+        game_palette(palette, pal);
     }
+    /* whole words in a row, and rows that are in the view's order */
+    const int stride = idx ? w / 2 : w * 2;
+    const bool summed = !SIDEWAYS && !(stride & 3) && !((uintptr_t)fb & 3);
+    uint32_t seed = 2166136261u;
+    for (int i = 0; idx && i < 16; i++)
+        seed = (seed ^ palette[i]) * 16777619u;
+    int changed = 0;            /* rows above this band, not yet sent */
     for (int y0 = 0; y0 < view_h; y0 += BAND) {
         int n = view_h - y0 < BAND ? view_h - y0 : BAND;
+        if (summed) {
+            uint32_t sum = band_sum(fb, y0, n, stride, seed);
+            if (sum == sums[y0 / BAND] && !view_stale) {
+                if (changed)
+                    rb->lcd_update_rect(0, view_y + y0 - changed, view_w,
+                                        changed);
+                changed = 0;
+                continue;
+            }
+            sums[y0 / BAND] = sum;
+        }
+        changed += n;
         for (int j = 0; j < n; j++) {
             fb_data *d = line_buf + j * view_w;
             int y = y0 + j;
-            if (gb_game.view == GB_VIEW_ROT90) {
+            if (SIDEWAYS) {
                 /* LCD (x, y) shows game pixel (159 - y, x) */
                 int sx = (gb_game.width - 1) - y;
                 for (int x = 0; x < view_w; x++) {
@@ -454,7 +678,9 @@ void gb_present(const uint8_t *fb, const uint16_t *palette, int indexed)
         }
         rb->lcd_bitmap(line_buf, 0, view_y + y0, view_w, n);
     }
-    rb->lcd_update_rect(0, view_y, view_w, view_h);
+    if (changed)
+        rb->lcd_update_rect(0, view_y + view_h - changed, view_w, changed);
+    view_stale = false;
     gb_pump();
 }
 
@@ -464,17 +690,30 @@ static inline fb_data from_swapped(uint16_t v)
     return LCD_FROM_565(native);
 }
 
+/* The first of size view pixels that shows game pixel i, or a later one, of
+ * game_size: the inverse of xmap and ymap */
+static int first_view_pixel(int i, int size, int game_size)
+{
+    return (i * size + game_size - 1) / game_size;
+}
+
 void gb_blit_rect(int x, int y, int w, int h, const uint16_t *s)
 {
-    if (gb_game.view != GB_VIEW_ROT90) {
-        for (int r = 0; r < h; r++) {
-            for (int i = 0; i < w; i++) {
-                uint16_t v = s[r * w + i];
-                line_buf[i] = from_swapped(v);
-            }
-            rb->lcd_bitmap(line_buf, x, y + view_y + r, w, 1);
+    view_stale = true;
+    if (!SIDEWAYS) {
+        /* the view's pixels that show one of the rect's (see view_init) */
+        int left = MAX(0, first_view_pixel(x, view_w, gb_game.width));
+        int right = MIN(view_w, first_view_pixel(x + w, view_w, gb_game.width));
+        int top = MAX(0, first_view_pixel(y, view_h, gb_game.height));
+        int bottom = MIN(view_h, first_view_pixel(y + h, view_h, gb_game.height));
+
+        for (int vy = top; vy < bottom; vy++) {
+            const uint16_t *row = s + (ymap[vy] - y) * w;
+            for (int vx = left; vx < right; vx++)
+                line_buf[vx - left] = from_swapped(row[xmap[vx] - x]);
+            rb->lcd_bitmap(line_buf, left, view_y + vy, right - left, 1);
         }
-        rb->lcd_update_rect(x, y + view_y, w, h);
+        rb->lcd_update_rect(left, view_y + top, right - left, bottom - top);
         return;
     }
     /* game (sx, sy) shows at LCD (sy, W - 1 - sx): the rect becomes h wide
@@ -536,10 +775,19 @@ static void music_mix(int16_t *buf, int frames, uint32_t mixrate)
     }
 }
 
+static volatile bool sound_held;    /* a menu is open */
+
 static void audio_get_more(const void **start, size_t *size)
 {
-    int fx = gb_sound_fill(mono_buf, AUDIO_FRAMES, rb->mixer_get_frequency());
-    if (!fx && !mus.active) {
+    bool more = false;
+    if (cfg.sound && !sound_held) {
+        uint32_t rate = rb->mixer_get_frequency();
+        more = gb_sound_fill(mono_buf, AUDIO_FRAMES, rate);
+        if (gb_game.synth && gb_game.synth(mono_buf, AUDIO_FRAMES, rate))
+            more = true;
+        more |= mus.active;
+    }
+    if (!more) {
         *start = NULL;
         *size = 0;
         return;
@@ -572,6 +820,12 @@ void gb_audio_lock(int lock)
 int gb_audio_enabled(void)
 {
     return cfg.sound;
+}
+
+int gb_player_playing(void)
+{
+    return (rb->audio_status() & (AUDIO_STATUS_PLAY | AUDIO_STATUS_PAUSE)) ==
+           AUDIO_STATUS_PLAY;
 }
 
 void gb_music_buffer(void *buf, size_t size)
@@ -710,7 +964,9 @@ static void music_pump(void)
 #define MAX_WORDS 220
 #define TEXT_BYTES 2400
 
+static char licence[96];
 static const char *const layer_credits[] = {
+    licence, "",
     "Gamebuino META layer for Rockbox:", "",
     "own implementation of the Gamebuino-Meta API",
     "(github.com/Gamebuino/Gamebuino-Meta, LGPL-3.0).", "",
@@ -718,20 +974,32 @@ static const char *const layer_credits[] = {
     NULL
 };
 
-#ifdef TS17_LARK
+#ifdef HAVE_ONSCREEN_PAD
+static const char *const keys_help[] = {PAD_KEYS_HELP, NULL};
+#define KEYS_HELP (gb_game.touch ? NULL : keys_help)
+#elif defined(TS17_LARK)
+#define KEYS_HELP keys_help
 /* The game's help below names Select chords the TS17 can't press. */
-static const char *const ts17_help[] = {
+static const char *const keys_help[] = {
     "On the TS17: Vol+ is A,", "the centre key is B,", "Vol- is Menu. A tap of",
     "on/off opens the pause", "menu. Ignore the", "Select chords below.", "",
     NULL
 };
+#elif defined(HAVE_GAME_KEYS)
+#define KEYS_HELP keys_help
+static const char *const keys_help[] = {
+    "Menu is A, Back is B, Center is MENU. Hold Center for the pause menu.",
+    "", NULL
+};
+#else
+#define KEYS_HELP NULL
 #endif
 
 static bool show_text(const char *title, const char *const *a,
                       const char *const *b)
 {
     static char text[TEXT_BYTES];
-    static char line[256];      /* a line, its keys as this board's */
+    static char line[KEY_WORDS_SIZE];      /* a line, its keys as this board's */
     static char *words[MAX_WORDS];
     static struct style_text style[] = {
         {0, TEXT_CENTER | TEXT_UNDERLINE}, LAST_STYLE_ITEM};
@@ -797,7 +1065,15 @@ static char menu_title[48];
 static void game_menu(bool resume)
 {
     int sel = 0;
-    long t0 = *rb->current_tick;
+    long t0 = *rb->current_tick - LOCKED_TICKS;
+    sound_held = true;
+    theme_palette();
+#ifdef HAVE_ONSCREEN_PAD
+    if (gb_game.touch)
+        rb->touchscreen_set_mode(touch_mode);
+    else
+        pad_full_ui_begin();
+#endif
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(false);
 #endif
@@ -811,7 +1087,7 @@ static void game_menu(bool resume)
     MENUITEM_STRINGLIST(pause_menu, menu_title, NULL, "Resume", "Settings",
                         "Help", "About", "Playback Control", "Quit");
     for (;;) {
-        switch (rb->do_menu(resume ? &pause_menu : &start_menu, &sel, NULL,
+        switch (plugin_do_menu(resume ? &pause_menu : &start_menu, &sel, NULL,
                             false)) {
         case 0:
             goto done;
@@ -819,14 +1095,13 @@ static void game_menu(bool resume)
             settings_menu();
             break;
         case 2:
-#ifdef TS17_LARK
-            if (show_text("Help", ts17_help, gb_game.help))
-#else
-            if (show_text("Help", gb_game.help, NULL))
-#endif
+            if (show_text("Help", KEYS_HELP, gb_game.help))
                 exit(PLUGIN_USB_CONNECTED);
             break;
         case 3:
+            rb->snprintf(licence, sizeof(licence), "Full license text in the "
+                         "folder " LICENSES_DIR " games/gamebuino/ %s",
+                         gb_game.name);
             if (show_text(gb_game.title, gb_game.credits, layer_credits))
                 exit(PLUGIN_USB_CONNECTED);
             break;
@@ -836,7 +1111,11 @@ static void game_menu(bool resume)
             break;
         case MENU_ATTACHED_USB:
             exit(PLUGIN_USB_CONNECTED);
-        default: /* Quit or cancel */
+        case GO_TO_PREVIOUS: /* Back: to the game, or out if none runs */
+            if (resume)
+                goto done;
+            exit(PLUGIN_OK);
+        default: /* Quit */
             exit(PLUGIN_OK);
         }
     }
@@ -847,25 +1126,52 @@ done:
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(true);
 #endif
+#ifdef HAVE_ONSCREEN_PAD
+    if (gb_game.touch)
+        touch_begin();
+    else
+        pad_full_ui_end();
+#endif
     draw_background();
     rb->button_clear_queue();
-    paused_ticks += *rb->current_tick - t0;
-    menu_requested = menu_fired = false;
-    menu_since = select_since = -1;
+    paused_ticks += *rb->current_tick - LOCKED_TICKS - t0;
+    menu_requested = false;
+    menu_chord_reset();
+    sound_held = false;
+    gb_audio_start();
 }
 
 void gb_pump(void)
 {
     long btn;
     while ((btn = rb->button_get(false)) != BUTTON_NONE) {
+#ifndef HAVE_ONSCREEN_PAD
         /* SELECT doubles as the power key and may be held in play: the
          * pause menu is the way out. */
         if (btn == SYS_POWEROFF)
             continue;
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+        if (gb_game.touch && !IS_SYSEVENT(btn) && (btn & BUTTON_TOUCHSCREEN)) {
+            touch_event(btn);
+            continue;
+        }
+        /* a tap shorter than a slow frame shows only here */
+        if (!IS_SYSEVENT(btn) && !(btn & (BUTTON_REL | BUTTON_REPEAT))) {
+            if (btn & BUTTON_PAD_HOME)
+                gb_quit();
+            if (btn & (BUTTON_PAD_MENU | BUTTON_BACK))
+                menu_requested = true;
+        }
+#endif
+#ifdef TS17_LARK
+        if (btn == BUTTON_POWER)    /* so does a tap in a slow frame here */
+            menu_requested = true;
+#endif
         if (rb->default_event_handler(btn) == SYS_USB_CONNECTED)
             exit(PLUGIN_USB_CONNECTED);
     }
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* Game controller: Options opens the pause menu, PS leaves */
     static bool pad_menu_down;
     unsigned pad = rb->button_status();
@@ -880,9 +1186,7 @@ void gb_pump(void)
     }
 #endif
     music_pump();
-    /* A game in a long animation or delay() reads no buttons: check the
-     * pause chord here too, or one held then is never seen. */
-    menu_check(rb->button_status() & BUTTON_MAIN);
+    menu_chord_check();
     if (menu_requested)
         game_menu(true);
     if (save_dirty && *rb->current_tick - save_changed > 3 * HZ)
@@ -900,11 +1204,18 @@ static void cleanup(void)
             gb_file_close(fd);
     save_flush();
     cfg_save();
+    theme_palette();
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(false);
 #endif
     backlight_use_settings();
     plugin_fpu_enable(false);
+#ifdef HAVE_ONSCREEN_PAD
+    if (gb_game.touch)
+        rb->touchscreen_set_mode(touch_mode);
+    else
+        pad_game_end();
+#endif
 }
 
 /* plugin_crt0 runs the game's C++ static constructors before plugin_start,
@@ -923,7 +1234,16 @@ enum plugin_status plugin_start(const void *param)
     plugin_fpu_enable(true);
     tick_base = *rb->current_tick;
     gb_srand(*rb->current_tick * 2654435761u);
+#ifdef HAVE_ONSCREEN_PAD
+    touch_mode = rb->touchscreen_get_mode();
+    if (!gb_game.touch && !pad_game_begin(ONSCREEN_PAD_CANVAS_H))
+        exit(PLUGIN_ERROR);
+#endif
     view_init();
+#ifdef HAVE_GAME_KEYS
+    game_buttons.rules = (const struct game_rule *)game_rules();
+    game_key_names(&game_buttons);
+#endif
     game_menu(false);
     setup();
     for (;;)

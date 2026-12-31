@@ -221,7 +221,13 @@ void screen_dump(void)
 #endif
 #elif LCD_DEPTH == 16
             dst_end = dst + LCD_WIDTH;
-            src = FBADDR(0, y);
+#ifdef HAVE_LCD_PALETTE
+            fb_data row[LCD_WIDTH];
+            lcd_read_row(0, y, LCD_WIDTH, row);
+            src = row;
+#else
+            src = FBADDR_PANEL(0, y);
+#endif
 
             do
             {

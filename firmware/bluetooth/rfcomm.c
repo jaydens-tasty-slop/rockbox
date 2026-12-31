@@ -60,8 +60,58 @@ static const uint8_t rpn_default[RPN_LEN - 1] = {
 };
 
 #define DEFAULT_MTU     127     /* N1 without parameter negotiation */
-#define OUR_MTU         LEN_SHORT_MAX
+/* Object push data comes and goes in frames as long as our L2CAP MTU
+ * allows */
+#define OUR_MTU         (obex_dlc() || push_mine() ? \
+                         BT_MTU - HDR_MAX - FCS_LEN : LEN_SHORT_MAX)
+#define FIRST_CREDITS   (obex_dlc() ? 1 : RX_CREDITS)
 #define RX_CREDITS      7       /* frames we let the remote send ahead */
+
+#ifdef HAVE_BT_FILES
+/* The data channel is obex.c's, not hfp.c's */
+static bool obex_dlc(void)
+{
+    const struct rfcomm *r = &bt->rfcomm;
+    return !r->initiator && r->dlci >> 1 == OPP_CHANNEL;
+}
+#else
+#define obex_dlc()      false
+#endif
+
+/* The data channel opened, or closed: tell its layer */
+static void dlc_layer(bool open)
+{
+#ifdef HAVE_BT_FILES
+    if (obex_dlc()) {
+        if (open)
+            obex_open(false);
+        else
+            obex_closed();
+        return;
+    }
+#endif
+    if (push_mine()) {
+        if (open)
+            push_open();
+        else
+            push_closed();
+        return;
+    }
+    if (open)
+        hfp_open();
+    else
+        hfp_closed();
+}
+
+/* Do we serve the channel, now? */
+static bool served(uint8_t channel)
+{
+#ifdef HAVE_BT_FILES
+    if (channel == OPP_CHANNEL)
+        return obex_accept();
+#endif
+    return channel == HFP_AG_CHANNEL;
+}
 
 /* The FCS: CRC-8 (x^8 + x^2 + x + 1, reflected), over the address and
  * control bytes, and the length for frames other than UIH */
@@ -100,22 +150,22 @@ uint8_t *rfcomm_data(void)
     return bt->tx + BT_HDR + HDR_MAX;
 }
 
-/* A UIH frame with the len bytes at rfcomm_data(); on the data channel
- * with flow control, credits ride along once the remote's run low */
-static void uih_send(uint8_t dlci, size_t len)
+/* The frames the remote may have on their way now */
+static uint8_t window(void)
+{
+#ifdef HAVE_BT_FILES
+    if (obex_dlc())
+        return bt->rfcomm.dlc == DLC_OPEN ? obex_credits() : 0;
+#endif
+    return RX_CREDITS;
+}
+
+/* The header of a UIH frame of len bytes: its length. On the data channel
+ * with flow control, credits ride along once the remote's run low. */
+static inline size_t uih_header(uint8_t *hdr, uint8_t dlci, size_t len)
 {
     struct rfcomm *r = &bt->rfcomm;
-    uint8_t hdr[HDR_MAX];
     size_t h = 0;
-    bool data = dlci && r->cfc;
-
-    if (data && len) {
-        if (!r->tx_credits) {
-            logf("bt: rfcomm: no credits, %u bytes dropped", (unsigned)len);
-            return;
-        }
-        r->tx_credits--;
-    }
     hdr[h++] = address(dlci, true);
     hdr[h++] = UIH;
     if (len > LEN_SHORT_MAX) {
@@ -124,11 +174,29 @@ static void uih_send(uint8_t dlci, size_t len)
     } else {
         hdr[h++] = len << 1 | EA;
     }
-    if (data && r->rx_credits < RX_CREDITS) {
+    uint8_t credits = dlci && r->cfc ? window() : 0;
+    if (r->rx_credits < credits) {
         hdr[1] |= PF;
-        hdr[h++] = RX_CREDITS - r->rx_credits;
-        r->rx_credits = RX_CREDITS;
+        hdr[h++] = credits - r->rx_credits;
+        r->rx_credits = credits;
     }
+    return h;
+}
+
+/* A UIH frame with the len bytes at rfcomm_data() */
+static void uih_send(uint8_t dlci, size_t len)
+{
+    struct rfcomm *r = &bt->rfcomm;
+    uint8_t hdr[HDR_MAX];
+
+    if (dlci && r->cfc && len) {
+        if (!r->tx_credits) {
+            logf("bt: rfcomm: no credits, %u bytes dropped", (unsigned)len);
+            return;
+        }
+        r->tx_credits--;
+    }
+    size_t h = uih_header(hdr, dlci, len);
     uint8_t *o = bt->tx + BT_HDR;
     memmove(o + h, rfcomm_data(), len);
     memcpy(o, hdr, h);
@@ -151,6 +219,51 @@ void rfcomm_send(size_t len)
         memmove(d, d + n, len);
     }
 }
+
+#ifdef HAVE_BT_FILES
+/* obex.c's answer, at most a frame */
+bool rfcomm_answer(const uint8_t *p, size_t len)
+{
+    struct rfcomm *r = &bt->rfcomm;
+    if (r->dlc != DLC_OPEN || (r->cfc && !r->tx_credits) || len > r->mtu)
+        return false;
+    memcpy(rfcomm_data(), p, len);
+    uih_send(r->dlci, len);
+    return true;
+}
+
+/* Credits once the remote's have run down to half of what obex.c takes */
+void rfcomm_credit(void)
+{
+    struct rfcomm *r = &bt->rfcomm;
+    uint8_t credits = window();
+    if (r->dlc == DLC_OPEN && r->cfc && r->rx_credits < credits &&
+        r->rx_credits <= credits / 2)
+        uih_send(r->dlci, 0);
+}
+#endif
+
+#ifdef HAVE_BT_SEND
+#if RFCOMM_HEADROOM != BT_HDR + HDR_MAX || RFCOMM_OVERHEAD != HDR_MAX + FCS_LEN
+#error RFCOMM_HEADROOM, RFCOMM_OVERHEAD
+#endif
+/* push.c's frame, sent from where it is, with one of the remote's credits:
+ * the byte after it, which the FCS takes, is put back */
+bool rfcomm_send_frame(uint8_t *data, size_t len)
+{
+    struct rfcomm *r = &bt->rfcomm;
+    uint8_t hdr[HDR_MAX], last = data[len];
+    size_t h = uih_header(hdr, r->dlci, len);
+    uint8_t *o = data - h;
+    if (r->cfc)
+        r->tx_credits--;
+    memcpy(o, hdr, h);
+    data[len] = fcs(o, 2);
+    bool sent = acl_send(o - BT_HDR, r->l2->rcid, h + len + FCS_LEN, false);
+    data[len] = last;
+    return sent;
+}
+#endif
 
 /* A multiplexer message with n values at rfcomm_data() + MCC_HDR */
 static void mcc_send(uint8_t type, bool command, size_t n)
@@ -190,7 +303,7 @@ static void dlc_opened(void)
     r->dlc = DLC_OPEN;
     msc_send();
     logf("bt: rfcomm dlci %u open%s", r->dlci, r->cfc ? ", credits" : "");
-    hfp_open();
+    dlc_layer(true);
 }
 
 /* Session over: the data channel goes with it */
@@ -198,6 +311,12 @@ static void session_reset(void)
 {
     struct rfcomm *r = &bt->rfcomm;
     bool open = r->dlc == DLC_OPEN;
+#ifdef HAVE_BT_FILES
+    if (open && obex_dlc()) {
+        obex_closed();
+        open = false;
+    }
+#endif
     memset(r, 0, sizeof *r);
     if (open)
         hfp_closed();
@@ -225,7 +344,7 @@ static void pn_rx(const uint8_t *v, size_t n, bool command)
         r->cfc = cl == PN_CFC_REQ;
         r->mtu = pn_mtu(v);
         r->tx_credits = v[7] & PN_K_MASK;
-        r->rx_credits = r->cfc ? RX_CREDITS : 0;
+        r->rx_credits = r->cfc ? FIRST_CREDITS : 0;
         pn_send(false, r->cfc ? PN_CFC_ACK : 0, r->rx_credits);
     } else if (r->dlc == DLC_W4_PN && dlci == r->dlci) {
         r->cfc = cl == PN_CFC_ACK;
@@ -311,7 +430,7 @@ static void frame_rx(const uint8_t *p, size_t n)
                 control_send(0, UA);
             }
         } else if (r->state == RS_OPEN && r->dlc == DLC_NONE &&
-                   dlci >> 1 == HFP_AG_CHANNEL) {
+                   served(dlci >> 1)) {
             if (r->dlci != dlci) {      /* no parameter negotiation */
                 r->dlci = dlci;
                 r->cfc = false;
@@ -344,7 +463,7 @@ static void frame_rx(const uint8_t *p, size_t n)
             l2cap_close(r->l2);
         } else if (dlci == r->dlci && r->dlc == DLC_OPEN) {
             r->dlc = DLC_NONE;
-            hfp_closed();
+            dlc_layer(false);
             if (r->initiator)
                 l2cap_close(r->l2);
         }
@@ -356,7 +475,18 @@ static void frame_rx(const uint8_t *p, size_t n)
             r->tx_credits = MIN(r->tx_credits + credits, 255);
             if (len && r->cfc && r->rx_credits)
                 r->rx_credits--;
-            if (len)
+#ifdef HAVE_BT_FILES
+            if (obex_dlc()) {
+                if (len)
+                    obex_rx(p, len);    /* obex_run() gives credits */
+                if (credits && r->dlc == DLC_OPEN)
+                    obex_writable();
+                break;
+            }
+#endif
+            if (len && push_mine())
+                push_rx(p, len);
+            else if (len)
                 hfp_rx(p, len);
             if (r->cfc && r->rx_credits <= RX_CREDITS / 2)
                 uih_send(dlci, 0);      /* more credits */
@@ -399,8 +529,11 @@ void rfcomm_event(struct l2cap_chan *c, int ev, const uint8_t *p, size_t len)
             frame_rx(p, len);
         break;
     case CHAN_CLOSED:
-        if (c == r->l2)
+        if (c == r->l2) {
             session_reset();
+            if (push_mine())
+                push_closed();      /* its data channel refused, too */
+        }
         break;
     }
 }

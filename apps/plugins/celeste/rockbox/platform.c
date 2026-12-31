@@ -1,11 +1,17 @@
 /* Rockbox display, controls, menu and checkpoints. MIT; see ../LICENSE. */
 #include "plugin.h"
+#include "lib/licenses.h"
 #include "lib/helper.h"
 #include "lib/playback_control.h"
 #include "lib/pluginlib_actions.h"
+#include "lib/gamepad_game.h"
 #include "api.h"
-#if CONFIG_KEYPAD == YP3_PAD
+#if CONFIG_KEYPAD == YP3_PAD || defined(HAVE_PAD_BUTTONS)
 #include "lib/text_screen.h"
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+#include "lib/pad_game.h"
+#include "lib/pad_keys.h"
 #endif
 #ifndef CELESTE_COLOR
 #ifdef HAVE_LCD_COLOR
@@ -19,9 +25,47 @@
 #endif
 #define SAVE_PATH PLUGIN_GAMES_DATA_DIR "/celeste.sav"
 #define TEMP_PATH PLUGIN_GAMES_DATA_DIR "/celeste.tmp"
+#ifdef HAVE_ONSCREEN_PAD
+/* One and a half times the size above the pad, a line of text below it */
+#define CANVAS_H ONSCREEN_PAD_CANVAS_H
+#define PAD_VIEW_SIZE 192
+#define PAD_VIEW_X ((LCD_WIDTH-PAD_VIEW_SIZE)/2)
+#if LCD_WIDTH < PAD_VIEW_SIZE || CANVAS_H < PAD_VIEW_SIZE+12
+#error "Celeste's picture doesn't fit above the on-screen pad"
+#endif
+#else
 #define SIDE MIN(LCD_WIDTH,LCD_HEIGHT)
 #define VIEW_SIZE (SIDE>=128 ? (SIDE/128)*128 : SIDE)
+#endif
 void ce_zero(void *p,size_t n){rb->memset(p,0,n);}
+static bool usb,menu_requested;
+static unsigned pulses,pulse_age;
+#ifdef HAVE_ONSCREEN_PAD
+/* The pad has PICO-8's keys, A to jump and B to dash: none of the chords
+ * and double taps that five keys need. */
+static bool leave;          /* the pad's power key */
+static unsigned pad_down;   /* its keys, as the events so far left them */
+static void clear_input(void)
+{
+    pulses=pulse_age=pad_down=0;
+}
+static void input_event(int raw)
+{
+    if(raw==BUTTON_NONE)return;
+    if(rb->default_event_handler(raw)==SYS_USB_CONNECTED){usb=true;return;}
+    if(IS_SYSEVENT(raw))return;
+    unsigned pressed=pad_pressed(&pad_down,raw);
+    if(pressed&BUTTON_PAD_A){pulses|=1u<<CE_JUMP;pulse_age=0;}
+    if(pressed&BUTTON_PAD_B){pulses|=1u<<CE_DASH;pulse_age=0;}
+    if(pressed&BUTTON_PAD_MENU)menu_requested=true;
+    if(pressed&BUTTON_PAD_HOME)leave=true;
+}
+static unsigned sample_keys(void)
+{
+    unsigned status=rb->button_status();
+    return pulses|pad_directions(status,1u<<CE_UP,1u<<CE_DOWN,1u<<CE_LEFT,1u<<CE_RIGHT);
+}
+#else
 /* Use the shared Rockbox maps for physical keys, wheel and touchscreen.
  * Read raw releases too: PLA intentionally omits many direction releases. */
 #if defined(YP3_PAD) && CONFIG_KEYPAD == YP3_PAD
@@ -89,10 +133,9 @@ static bool wheel_button(unsigned base)
 #endif
     (void)base;return false;
 }
-static bool usb,menu_requested,center_armed,center_used,dash_pending,diagonal_memory=true;
+static bool center_armed,center_used,dash_pending,diagonal_memory=true;
 static unsigned long dash_at,tap_at,last_at[4];
-static unsigned held[4],pulses,dash_keys,tap_direction;
-static unsigned pulse_age;
+static unsigned held[4],dash_keys,tap_direction;
 static unsigned last_h,last_v;
 static void clear_input(void)
 {
@@ -129,7 +172,7 @@ static void input_event(int raw)
         return;
     }
 #endif
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
     /* Game controller: A jumps, B dashes towards the held directions,
      * Options and PS open the menu. */
     if(base==BUTTON_PAD_A || base==BUTTON_PAD_B || base==BUTTON_PAD_MENU || base==BUTTON_PAD_HOME) {
@@ -198,11 +241,17 @@ static unsigned sample_keys(void)
     if(pulses&(1u<<CE_DASH))keys=(keys&~15u)|dash_keys;
     return keys;
 }
+#endif /* HAVE_ONSCREEN_PAD */
 static void consume(int accepted)
 {
     /* Dash freeze lasts two frames: keep an action through freeze, but never
      * queue it indefinitely across a death/respawn or cutscene. */
-    if(accepted || ++pulse_age>6){pulses=dash_keys=0;pulse_age=0;}
+    if(accepted || ++pulse_age>6){
+        pulses=pulse_age=0;
+#ifndef HAVE_ONSCREEN_PAD
+        dash_keys=0;
+#endif
+    }
 }
 static unsigned char_col(const char *s,int x,int y)
 {
@@ -211,6 +260,60 @@ static unsigned char_col(const char *s,int x,int y)
     unsigned c=(unsigned char)s[i];if(c<32||c>=128)c='?';
     return (ce_font[(c-32)*5+y]&(128>>(x%4)))?7:0;
 }
+#ifdef HAVE_ONSCREEN_PAD
+/* A colour with room to add up four */
+#define SPREAD(r,g,b) ((uint32_t)(r)<<20|(uint32_t)(g)<<10|(b))
+static fb_data quarter(uint32_t sum)
+{
+    return FB_RGBPACK(sum>>22,(sum>>12)&255,(sum>>2)&255);
+}
+/* Two of the game's pixels make three of the panel's, the middle one a mix of
+ * both: all of them stay the same width. */
+static void draw_picture(void)
+{
+    static fb_data row[PAD_VIEW_SIZE];
+    uint32_t palette[16];
+    for(unsigned i=0;i<16;++i) {
+        const uint8_t *rgb=ce_rgb[ce_screen_palette[i]];
+        palette[i]=SPREAD(rgb[0],rgb[1],rgb[2]);
+    }
+    for(int y=0;y<PAD_VIEW_SIZE;++y) {
+        int above=y/3*2+(y%3==2),below=y/3*2+(y%3!=0);
+        fb_data *d=row;
+        for(int x=0;x<128;x+=2) {
+            uint32_t left=palette[ce_pixel(x,above)]+palette[ce_pixel(x,below)];
+            uint32_t right=palette[ce_pixel(x+1,above)]+palette[ce_pixel(x+1,below)];
+            *d++=quarter(2*left);
+            *d++=quarter(left+right);
+            *d++=quarter(2*right);
+        }
+        rb->lcd_bitmap(row,PAD_VIEW_X,y,PAD_VIEW_SIZE,1);
+        if((y&15)==0)rb->yield();
+    }
+}
+/* the line below, the game's own letters at twice the size */
+static void draw_status(const char *text)
+{
+    int width=rb->strlen(text)*4,x0=(LCD_WIDTH-2*width)/2;
+    int y0=(CANVAS_H+PAD_VIEW_SIZE-10)/2;
+    rb->lcd_set_foreground(LCD_BLACK);
+    rb->lcd_fillrect(0,y0,LCD_WIDTH,10);
+    rb->lcd_set_foreground(LCD_WHITE);
+    for(int y=0;y<5;++y)
+        for(int x=0;x<width;++x)
+            if(char_col(text,x,y))rb->lcd_fillrect(x0+2*x,y0+2*y,2,2);
+}
+static void present(void)
+{
+    int level,deaths,fruit,dashes,time;char text[32];
+    ce_status(&level,&deaths,&fruit,&dashes,&time);
+    if(ce_title())text[0]='\0';
+    else if(ce_practice())rb->snprintf(text,sizeof(text),"P%02d %dF BEST:%dF",level+1,time,ce_best_time());
+    else rb->snprintf(text,sizeof(text),"%d/30  D:%d  DASH:%d",fruit,deaths,dashes);
+    draw_picture();draw_status(text);
+    rb->lcd_update_rect(0,0,LCD_WIDTH,CANVAS_H);
+}
+#else
 static void present(void)
 {
     int ox=(LCD_WIDTH-VIEW_SIZE)/2,oy=(LCD_HEIGHT-VIEW_SIZE)/2;
@@ -270,6 +373,7 @@ static void present(void)
     }
     rb->lcd_update();
 }
+#endif /* HAVE_ONSCREEN_PAD */
 static uint32_t crc32(const uint8_t *p,unsigned n)
 {
     uint32_t c=~0u;while(n--){c^=*p++;for(unsigned i=0;i<8;++i)c=(c>>1)^((0u-(c&1u))&0xedb88320u);}return ~c;
@@ -305,10 +409,60 @@ static int menu_cb(int action,const struct menu_item_ex *this_item,struct gui_sy
 {
     (void)this_list;
     int i=(intptr_t)this_item;
+#ifdef HAVE_ONSCREEN_PAD
+    if(action==ACTION_REQUEST_MENUITEM && i==6)     /* for double-tap dashes */
+        return ACTION_EXIT_MENUITEM;
+#endif
     if(action==ACTION_REQUEST_MENUITEM &&
        ((ce_title() && (i==0 || i==3 || i==10)) || (!ce_practice() && (i==4 || i==5))))
         return ACTION_EXIT_MENUITEM;
     return action;
+}
+static void show_text(const char *text)
+{
+    if(usb)return;
+#if LCD_DEPTH>1
+    rb->lcd_set_foreground(LCD_WHITE);rb->lcd_set_background(LCD_BLACK);
+#endif
+#if CONFIG_KEYPAD == YP3_PAD || defined(HAVE_PAD_BUTTONS)
+    usb=text_screen(text);
+#else
+    rb->splash(HZ*5,text);
+#endif
+}
+static void show_help(void)
+{
+#ifdef HAVE_ONSCREEN_PAD
+    show_text("The pad's left and right move, A jumps (also off walls), B dashes in "
+        "the direction held (up, up and left, ...). You have one dash per jump, "
+        "from level 22 two; it refills on the ground. There is no second jump: "
+        "dash in the air instead.\n\n"
+        PAD_HELP_MENU "\n\nThe power sign on the pad saves and leaves.");
+#elif defined(HAVE_GAMEPAD_GAMES)
+    show_text("Left/Right: move. A or Up: jump (also off walls). B: dash in the "
+        "direction held (Up, Left+Up, ...). You have one dash per jump, from level "
+        "22 two; it refills on the ground. There is no second jump: dash in the "
+        "air instead (double-tapping a direction also dashes).\n\n"
+        "Options, or a swipe up, opens the menu.");
+#elif defined(HAVE_GAME_KEYS)
+    show_text("Left/Right: move. Menu or Up: jump (also off walls). Back or Center: dash in "
+        "the direction held (Up, Left+Up, ...); you have one dash per jump and it "
+        "refills on the ground, and from level 22 two.");
+    show_text("There is no second jump: dash in the air instead (double-tapping "
+        "a direction also dashes). Hold Center for the menu.");
+#else
+    show_text("Left/Right: move. Up: jump (also off walls). Centre: dash in the direction "
+        "held (Up, Left+Up, ...); you have one dash per jump and it refills on the "
+        "ground, and from level 22 two.");
+    show_text("There is no second jump: dash in the air instead (double-tapping "
+        "a direction also dashes). Hold Centre for the menu.");
+#endif
+}
+static void show_about(void)
+{
+    show_text("Celeste Classic: Maddy Thorson and Noel Berry. "
+        "CEleste (TI-84 CE port): John Cesarz. MIT licence, (c) 2018 Noel Berry; "
+        "full text in " LICENSES_DIR " games/celeste. Rockbox port: YP3.");
 }
 /* Native Rockbox menu, shown at launch and on a centre click or Cancel.
  * Returns true to quit the plugin. */
@@ -318,6 +472,9 @@ static bool menu(void)
       "Retry Room","Previous Room","Next Room","Diagonal Memory","Help",
       "About","Playback Control","Save and Quit","Quit without Saving");
     int selected=0;bool quit=false,go=false;
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_begin();
+#endif
     menu_requested=false;clear_input();
     while(!go&&!quit&&!usb){
         switch(rb->do_menu(&m,&selected,NULL,false)){
@@ -327,14 +484,11 @@ static bool menu(void)
           case 3:ce_retry();go=true;break;
           case 4:ce_change_room(-1);go=true;break;
           case 5:ce_change_room(1);go=true;break;
+#ifndef HAVE_ONSCREEN_PAD
           case 6:rb->set_bool("Diagonal Memory",&diagonal_memory);break;
-          case 7:rb->splash(0,"Left/Right: move. Up: jump (also off walls). Centre: dash in the direction "
-              "held (Up, Left+Up, ...); you have one dash per jump and it refills on the ground, and "
-              "from level 22 two. There is no second jump: dash in the air instead (double-tapping "
-              "a direction also dashes). Hold Centre for the menu.");break;
-          case 8:rb->splash(0,"Celeste Classic: Maddy Thorson and Noel Berry. "
-              "CEleste (TI-84 CE port): John Cesarz. MIT licence, (c) 2018 Noel Berry; "
-              "full text in .rockbox/licenses. Rockbox port: YP3.");break;
+#endif
+          case 7:show_help();break;
+          case 8:show_about();break;
           case 9:playback_control(NULL);break;
           case 10:if(save_game())quit=true;break;
           case 11:quit=true;break;
@@ -342,6 +496,9 @@ static bool menu(void)
           default:if(ce_title())quit=true;else go=true;break;
         }
     }
+#ifdef HAVE_ONSCREEN_PAD
+    pad_full_ui_end();
+#endif
     rb->lcd_set_viewport(NULL);
 #if LCD_DEPTH>1
     rb->lcd_set_background(LCD_BLACK);
@@ -356,6 +513,9 @@ enum plugin_status plugin_start(const void *parameter)
     if (exit_hint(EXIT_HINT_CENTER))
         return PLUGIN_USB_CONNECTED;
 #endif
+#ifdef HAVE_ONSCREEN_PAD
+    if(!pad_game_begin(ONSCREEN_PAD_CANVAS_H))return PLUGIN_ERROR;
+#endif
     (void)parameter;int old_mode=rb->lcd_get_drawmode();
 #if LCD_DEPTH>1
     unsigned old_fg=rb->lcd_get_foreground(),old_bg=rb->lcd_get_background();
@@ -363,18 +523,29 @@ enum plugin_status plugin_start(const void *parameter)
 #if LCD_DEPTH>=16
     fb_data *old_backdrop=rb->lcd_get_backdrop();rb->lcd_set_backdrop(NULL);
 #endif
-#ifdef HAVE_TOUCHSCREEN
+#if defined(HAVE_TOUCHSCREEN) && !defined(HAVE_ONSCREEN_PAD) && !defined(HAVE_GAMEPAD_GAMES)
     int old_touch=rb->touchscreen_get_mode();rb->touchscreen_set_mode(TOUCHSCREEN_BUTTON);
 #endif
     rb->lcd_set_viewport(NULL);rb->lcd_set_drawmode(DRMODE_SOLID);
 #if LCD_DEPTH>1
     rb->lcd_set_background(LCD_BLACK);
 #endif
+#if defined(HAVE_LCD_PALETTE) && CELESTE_COLOR
+    fb_data palette[16];
+    for(int i=0;i<16;++i)palette[i]=FB_RGBPACK(ce_rgb[i][0],ce_rgb[i][1],ce_rgb[i][2]);
+    rb->lcd_set_palette(palette,16);
+#endif
     rb->lcd_clear_display();backlight_ignore_timeout();
 #ifdef HAVE_ADJUSTABLE_CPU_FREQ
     rb->cpu_boost(true);
 #endif
-    usb=false;menu_requested=true;diagonal_memory=true;clear_input();rb->button_clear_queue();
+    usb=false;menu_requested=true;
+#ifdef HAVE_ONSCREEN_PAD
+    leave=false;
+#else
+    diagonal_memory=true;
+#endif
+    clear_input();rb->button_clear_queue();
     ce_init();load_game();present();
     unsigned long last=*rb->current_tick;unsigned pending=0;
     int prev_level,d,f,j,t;ce_status(&prev_level,&d,&f,&j,&t);
@@ -382,6 +553,9 @@ enum plugin_status plugin_start(const void *parameter)
         input_event(rb->button_get_w_tmo(1));
         for(unsigned i=0;i<32&&!usb;++i){int b=rb->button_get_w_tmo(0);if(b==BUTTON_NONE)break;input_event(b);}
         if(usb)break;
+#ifdef HAVE_ONSCREEN_PAD
+        if(leave){save_game();break;}
+#endif
         if(menu_requested){if(menu())break;if(!usb)present();last=*rb->current_tick;pending=0;}
         if(usb)break;
         unsigned long now=*rb->current_tick;pending+=MIN(now-last,(unsigned long)(HZ/4))*30u;last=now;
@@ -403,8 +577,11 @@ enum plugin_status plugin_start(const void *parameter)
 #if LCD_DEPTH>=16
     rb->lcd_set_backdrop(old_backdrop);
 #endif
-#ifdef HAVE_TOUCHSCREEN
+#if defined(HAVE_TOUCHSCREEN) && !defined(HAVE_ONSCREEN_PAD) && !defined(HAVE_GAMEPAD_GAMES)
     rb->touchscreen_set_mode(old_touch);
+#endif
+#ifdef HAVE_ONSCREEN_PAD
+    pad_game_end();
 #endif
     if(ce_fault)rb->splash(HZ*3,"CEleste: object pool full");
     return usb?PLUGIN_USB_CONNECTED:ce_fault?PLUGIN_ERROR:PLUGIN_OK;

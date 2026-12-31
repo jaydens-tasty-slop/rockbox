@@ -13,10 +13,11 @@ static const struct ab_rule keys[] = {
 
 static const char *const help[] = {
     "A side-scrolling shooter: fly the bat and blast what comes at you.", "",
+    "The title screen is blank: B starts the game.", "",
     "Left/Right: speed; Down: dive.", "",
-    "Select: flap (A).", "",
-    "Select + Down: shoot a sonic wave (B).", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP("Select: flap (A).", "A: flap."), "",
+    AB_HELP("Select + Down: shoot a sonic wave (B).", "B: shoot a sonic wave."), "",
+    AB_HELP_MENU,
     NULL
 };
 

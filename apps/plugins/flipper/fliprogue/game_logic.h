@@ -352,25 +352,27 @@ typedef struct {
     uint8_t flags;
 } FrItem;
 
-typedef struct {
-    uint8_t type;
+/* rockbox: what 18 floors keep is packed to its values' ranges; bytes took
+ * 3 KB more */
+typedef struct __attribute__((packed)) {
+    uint16_t type : 4;
+    uint16_t x : 6;
+    uint16_t y : 5;
     uint8_t subtype;
-    uint8_t x;
-    uint8_t y;
     uint8_t amount;
     uint8_t flags;
 } FrSavedItem;
 
 typedef struct {
-    bool active;
-    uint8_t x;
-    uint8_t y;
-    uint8_t type;
-    uint8_t hidden;
-    uint8_t source_x;
-    uint8_t source_y;
-    int8_t dir_x;
-    int8_t dir_y;
+    uint32_t active : 1;
+    uint32_t x : 6;
+    uint32_t y : 5;
+    uint32_t type : 3;
+    uint32_t hidden : 1;
+    uint32_t source_x : 6;
+    uint32_t source_y : 5;
+    signed int dir_x : 2;
+    signed int dir_y : 2;
 } FrTrap;
 
 typedef enum {
@@ -388,18 +390,24 @@ typedef struct {
     uint8_t cells[FR_EXPLORED_BYTES];
 } FrTerrainField;
 
-typedef struct {
-    bool active;
-    uint8_t type;
-    uint8_t x;
-    uint8_t y;
+typedef struct __attribute__((packed)) {
+    uint32_t active : 1;
+    uint32_t type : 5;
+    uint32_t x : 6;
+    uint32_t y : 5;
+    uint32_t flags : 4;                 /* FR_ACTOR_* */
     uint8_t hp;
     uint8_t effects;
     uint8_t fx_timer[8];
-    uint8_t flags;
     uint8_t pack_id;
     uint8_t cooldown;
 } FrSavedActor;
+
+typedef struct {
+    uint16_t pos : 11;                  /* y * FR_MAP_W + x */
+    uint16_t terrain : 4;
+    uint16_t hidden_door : 1;
+} FrTileDelta;
 
 typedef struct {
     bool generated;
@@ -409,8 +417,7 @@ typedef struct {
     uint8_t down_y;
     uint8_t tile_delta_count;
     uint8_t explored[FR_FLOOR_EXPLORED_BYTES];
-    uint16_t tile_delta_pos[FR_MAX_TILE_DELTAS];
-    uint8_t tile_delta_tile[FR_MAX_TILE_DELTAS];
+    FrTileDelta tile_deltas[FR_MAX_TILE_DELTAS];
     FrSavedActor actors[FR_MAX_ACTORS];
     FrSavedItem items[FR_MAX_ITEMS];
     FrTrap traps[FR_MAX_TRAPS];

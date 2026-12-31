@@ -30,9 +30,17 @@
 #endif
 
 bool is_backlight_on(bool ignore_always_off);
+#ifdef HAVE_BACKLIGHT_SHOWN
+/* whether the light is on now; is_backlight_on() is also true whenever
+ * the timeout is "always on" (plugins), lit or not (dev health) */
+bool backlight_is_shown(void);
+#endif
 void backlight_on_ignore(bool value, int timeout);
 void backlight_on(void);
 void backlight_off(void);
+#ifdef HAVE_SHUTDOWN_UNPLUG
+void backlight_shutdown_cancelled(void);
+#endif
 void backlight_set_timeout(int value);
 
 #ifdef HAVE_BACKLIGHT

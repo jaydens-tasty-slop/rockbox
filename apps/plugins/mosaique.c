@@ -20,6 +20,7 @@
 #include "plugin.h"
 #include "lib/mylcd.h"
 #include "lib/pluginlib_actions.h"
+#include "lib/swipe_leave.h"
 
 
 #define GFX_X (LCD_WIDTH/2-1)

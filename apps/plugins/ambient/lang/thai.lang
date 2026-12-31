@@ -1,0 +1,1556 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Thai. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: AMBIENT_LAMP
+  desc: the app: title of its menu; and the name of its first light, a plain coloured screen. Short.
+  user: core
+  <source>
+    *: "Lamp"
+  </source>
+  <dest>
+    *: "โคมไฟ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_READING_LIGHT
+  desc: name of a light: white, to read by. One line.
+  user: core
+  <source>
+    *: "Reading light"
+  </source>
+  <dest>
+    *: "ไฟอ่านหนังสือ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_NIGHT_LIGHT
+  desc: name of a light: dim and red. One line.
+  user: core
+  <source>
+    *: "Night light"
+  </source>
+  <dest>
+    *: "ไฟกลางคืน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SIGNAL_LIGHT
+  desc: name of a light that flashes, to be seen by others. One line.
+  user: core
+  <source>
+    *: "Signal light"
+  </source>
+  <dest>
+    *: "ไฟสัญญาณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_CANDLE
+  desc: a colour of light: that of a candle flame. Short.
+  user: core
+  <source>
+    *: "Candle"
+  </source>
+  <dest>
+    *: "แสงเทียน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WARM_WHITE
+  desc: a colour of light. Short.
+  user: core
+  <source>
+    *: "Warm white"
+  </source>
+  <dest>
+    *: "ขาววอร์ม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SOFT_WHITE
+  desc: a colour of light. Short.
+  user: core
+  <source>
+    *: "Soft white"
+  </source>
+  <dest>
+    *: "ขาวนวล"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WHITE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "White"
+  </source>
+  <dest>
+    *: "ขาว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COOL_WHITE
+  desc: a colour of light, a bluish white. Short.
+  user: core
+  <source>
+    *: "Cool white"
+  </source>
+  <dest>
+    *: "ขาวคูล"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PAPER_WHITE
+  desc: a colour of light, the white of paper. Short.
+  user: core
+  <source>
+    *: "Paper white"
+  </source>
+  <dest>
+    *: "ขาวกระดาษ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SKY_BLUE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Sky blue"
+  </source>
+  <dest>
+    *: "ฟ้าคราม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_BLUE
+  desc: a colour, also of northern lights. Short.
+  user: core
+  <source>
+    *: "Blue"
+  </source>
+  <dest>
+    *: "น้ำเงิน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_VIOLET
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Violet"
+  </source>
+  <dest>
+    *: "ม่วง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PINK
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Pink"
+  </source>
+  <dest>
+    *: "ชมพู"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_RED
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Red"
+  </source>
+  <dest>
+    *: "แดง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DEEP_RED
+  desc: a colour of light. Short.
+  user: core
+  <source>
+    *: "Deep red"
+  </source>
+  <dest>
+    *: "แดงเข้ม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ORANGE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Orange"
+  </source>
+  <dest>
+    *: "ส้ม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_AMBER
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Amber"
+  </source>
+  <dest>
+    *: "อำพัน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GREEN
+  desc: a colour, also of northern lights. Short.
+  user: core
+  <source>
+    *: "Green"
+  </source>
+  <dest>
+    *: "เขียว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TURQUOISE
+  desc: a colour. Short.
+  user: core
+  <source>
+    *: "Turquoise"
+  </source>
+  <dest>
+    *: "เทอร์ควอยซ์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FLASH
+  desc: how the signal light goes on and off: flashes. Short.
+  user: core
+  <source>
+    *: "Flash"
+  </source>
+  <dest>
+    *: "กะพริบ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_QUICK
+  desc: how the signal light goes on and off: fast. Short.
+  user: core
+  <source>
+    *: "Quick"
+  </source>
+  <dest>
+    *: "เร็ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SOS
+  desc: the signal light gives the distress signal. Short.
+  user: core
+  <source>
+    *: "SOS"
+  </source>
+  <dest>
+    *: "~SOS"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_EMBERS
+  desc: name of a moving picture: glowing embers; also one of its looks. Short.
+  user: core
+  <source>
+    *: "Embers"
+  </source>
+  <dest>
+    *: "ถ่านคุ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OPEN_FIRE
+  desc: a look of the embers: a fire in a fireplace. Short.
+  user: core
+  <source>
+    *: "Open fire"
+  </source>
+  <dest>
+    *: "เตาผิง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRIFTWOOD
+  desc: a look of the embers: a fire of driftwood. Short.
+  user: core
+  <source>
+    *: "Driftwood"
+  </source>
+  <dest>
+    *: "ขอนลอยน้ำ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_RAIN
+  desc: name of a moving picture: rain on a window. Short.
+  user: core
+  <source>
+    *: "Rain"
+  </source>
+  <dest>
+    *: "ฝน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_CITY
+  desc: name of a moving picture of a city at night; and a look of the rain. Short.
+  user: core
+  <source>
+    *: "City"
+  </source>
+  <dest>
+    *: "เมือง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DUSK
+  desc: a look of the city and of the rain: the evening sky. Short.
+  user: core
+  <source>
+    *: "Dusk"
+  </source>
+  <dest>
+    *: "พลบค่ำ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GARDEN
+  desc: a look of the rain. Short.
+  user: core
+  <source>
+    *: "Garden"
+  </source>
+  <dest>
+    *: "สวน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_NIGHT_SKY
+  desc: name of a moving picture: stars. Short.
+  user: core
+  <source>
+    *: "Night sky"
+  </source>
+  <dest>
+    *: "ฟ้ายามคืน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WINTER
+  desc: a look of the night sky: the winter sky. Short.
+  user: core
+  <source>
+    *: "Winter"
+  </source>
+  <dest>
+    *: "ฤดูหนาว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SUMMER
+  desc: a look of the night sky. Short.
+  user: core
+  <source>
+    *: "Summer"
+  </source>
+  <dest>
+    *: "ฤดูร้อน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_NORTH
+  desc: a look of the night sky: the northern sky. Short.
+  user: core
+  <source>
+    *: "North"
+  </source>
+  <dest>
+    *: "ฟ้าเหนือ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_AURORA
+  desc: name of a moving picture: northern lights. Short.
+  user: core
+  <source>
+    *: "Aurora"
+  </source>
+  <dest>
+    *: "แสงเหนือ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ROSE
+  desc: a look: rose colours. Short.
+  user: core
+  <source>
+    *: "Rose"
+  </source>
+  <dest>
+    *: "กุหลาบ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAVA_LAMP
+  desc: name of a moving picture: a lava lamp. Short.
+  user: core
+  <source>
+    *: "Lava lamp"
+  </source>
+  <dest>
+    *: "โคมลาวา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SUNSET
+  desc: a look of the lava lamp and of the sea. Short.
+  user: core
+  <source>
+    *: "Sunset"
+  </source>
+  <dest>
+    *: "อาทิตย์ตก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAGOON
+  desc: a look of the lava lamp: greens and blues. Short.
+  user: core
+  <source>
+    *: "Lagoon"
+  </source>
+  <dest>
+    *: "ลากูน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ORCHID
+  desc: a look of the lava lamp: purples. Short.
+  user: core
+  <source>
+    *: "Orchid"
+  </source>
+  <dest>
+    *: "กล้วยไม้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SEA
+  desc: name of a moving picture: the sea. Short.
+  user: core
+  <source>
+    *: "Sea"
+  </source>
+  <dest>
+    *: "ทะเล"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MOONLIGHT
+  desc: a look of the sea. Short.
+  user: core
+  <source>
+    *: "Moonlight"
+  </source>
+  <dest>
+    *: "แสงจันทร์"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MORNING
+  desc: a look of the sea. Short.
+  user: core
+  <source>
+    *: "Morning"
+  </source>
+  <dest>
+    *: "ยามเช้า"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRIFT
+  desc: name of a moving picture: things that float down in the wind. Short.
+  user: core
+  <source>
+    *: "Drift"
+  </source>
+  <dest>
+    *: "ปลิวลม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LEAVES
+  desc: a look of Drift: falling leaves. Short.
+  user: core
+  <source>
+    *: "Leaves"
+  </source>
+  <dest>
+    *: "ใบไม้ร่วง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_BLOSSOM
+  desc: a look of Drift: petals of blossom. Short.
+  user: core
+  <source>
+    *: "Blossom"
+  </source>
+  <dest>
+    *: "กลีบดอกไม้"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SNOW
+  desc: a look of Drift. Short.
+  user: core
+  <source>
+    *: "Snow"
+  </source>
+  <dest>
+    *: "หิมะ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MIDNIGHT
+  desc: a look of the city. Short.
+  user: core
+  <source>
+    *: "Midnight"
+  </source>
+  <dest>
+    *: "เที่ยงคืน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_MIST
+  desc: a look of the city. Short.
+  user: core
+  <source>
+    *: "Mist"
+  </source>
+  <dest>
+    *: "หมอก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FIREWORKS
+  desc: name of a moving picture. Short.
+  user: core
+  <source>
+    *: "Fireworks"
+  </source>
+  <dest>
+    *: "ดอกไม้ไฟ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COLOURFUL
+  desc: a look of the fireworks: all colours. Short.
+  user: core
+  <source>
+    *: "Colours"
+  </source>
+  <dest>
+    *: "หลากสี"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GOLD
+  desc: a look of the fireworks. Short.
+  user: core
+  <source>
+    *: "Gold"
+  </source>
+  <dest>
+    *: "สีทอง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PASTEL
+  desc: a look of the fireworks. Short.
+  user: core
+  <source>
+    *: "Pastel"
+  </source>
+  <dest>
+    *: "พาสเทล"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SILK
+  desc: name of a moving picture: waving silk. Short.
+  user: core
+  <source>
+    *: "Silk"
+  </source>
+  <dest>
+    *: "ผ้าไหม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OCEAN
+  desc: a look of the silk: blues. Short.
+  user: core
+  <source>
+    *: "Ocean"
+  </source>
+  <dest>
+    *: "มหาสมุทร"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COPPER
+  desc: a look of the silk. Short.
+  user: core
+  <source>
+    *: "Copper"
+  </source>
+  <dest>
+    *: "ทองแดง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_STIR
+  desc: bottom row, what a key does with the embers: stir them. Very short.
+  user: core
+  <source>
+    *: "Stir"
+  </source>
+  <dest>
+    *: "เขี่ย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DROP
+  desc: bottom row, what a key does with the rain: let a drop fall. Very short.
+  user: core
+  <source>
+    *: "Drop"
+  </source>
+  <dest>
+    *: "หยด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WISH
+  desc: bottom row, what a key does with the stars: make a wish on a shooting star. Very short.
+  user: core
+  <source>
+    *: "Wish"
+  </source>
+  <dest>
+    *: "อธิษฐาน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WAVE
+  desc: bottom row, what a key does with the northern lights: send a wave through them. Very short.
+  user: core
+  <source>
+    *: "Wave"
+  </source>
+  <dest>
+    *: "คลื่น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WARM
+  desc: bottom row, what a key does with the lava lamp: heat it. Very short.
+  user: core
+  <source>
+    *: "Warm"
+  </source>
+  <dest>
+    *: "อุ่น"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_RIPPLE
+  desc: bottom row, what a key does with the sea: make ripples. Very short.
+  user: core
+  <source>
+    *: "Ripple"
+  </source>
+  <dest>
+    *: "ระลอก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_GUST
+  desc: bottom row, what a key does with Drift: a gust of wind. Very short.
+  user: core
+  <source>
+    *: "Gust"
+  </source>
+  <dest>
+    *: "ลมพัด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_WINDOW
+  desc: bottom row, what a key does with the city: switch a window on or off. Very short.
+  user: core
+  <source>
+    *: "Window"
+  </source>
+  <dest>
+    *: "หน้าต่าง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAUNCH
+  desc: bottom row, what a key does with the fireworks: send one up. Very short.
+  user: core
+  <source>
+    *: "Launch"
+  </source>
+  <dest>
+    *: "จุด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PUSH
+  desc: bottom row, what a key does with the silk: push it. Very short.
+  user: core
+  <source>
+    *: "Push"
+  </source>
+  <dest>
+    *: "ผลัก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SCENES
+  desc: button and bottom row: opens the list of lights and moving pictures. Very short.
+  user: core
+  <source>
+    *: "Scenes"
+  </source>
+  <dest>
+    *: "ฉาก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COLOUR
+  desc: bottom row: Left and Right change the colour of the light. Very short.
+  user: core
+  <source>
+    *: "Colour"
+  </source>
+  <dest>
+    *: "สี"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SHOW
+  desc: bottom row of the list: Select shows the light or picture. Very short.
+  user: core
+  <source>
+    *: "Show"
+  </source>
+  <dest>
+    *: "แสดง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LIGHTS_AND_SCENES
+  desc: title of the list, and menu entry. One line.
+  user: core
+  <source>
+    *: "Lights and scenes"
+  </source>
+  <dest>
+    *: "แสงไฟและฉาก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OFF_IN
+  desc: under the colour's name: the sleep timer's minutes left. One line.
+  user: core
+  <source>
+    *: "Off in %d min"
+  </source>
+  <dest>
+    *: "ปิดใน %d นาที"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRAG_HINT
+  desc: touchscreen only: a line of help under a light. One line.
+  user: core
+  <source>
+    *: "Drag anywhere to change it"
+  </source>
+  <dest>
+    *: "ลากตรงไหนก็ได้ เพื่อเปลี่ยน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DRAG_HINT_SHORT
+  desc: touchscreen only: AMBIENT_DRAG_HINT where that is too wide.
+  user: core
+  <source>
+    *: "Drag to change it"
+  </source>
+  <dest>
+    *: "ลากเพื่อเปลี่ยน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TOUCH_HINT
+  desc: touchscreen only: a line of help under a moving picture. One line.
+  user: core
+  <source>
+    *: "Touch it to play with it"
+  </source>
+  <dest>
+    *: "แตะเพื่อเล่นกับภาพ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LEAVE_HINT
+  desc: keys: a line under a light: holding the key back leaves. One line.
+  user: core
+  <source>
+    *: "Hold Left: leave"
+  </source>
+  <dest>
+    *: "กด Left ค้าง: ออก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LOOK_HINT
+  desc: keys: a line under a moving picture: the key back changes its look, held it leaves. One line.
+  user: core
+  <source>
+    *: "Left: look, held: leave"
+  </source>
+  <dest>
+    *: "Left: เปลี่ยนแบบ ค้าง: ออก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TIMER_RESTARTED
+  desc: shows for a moment: the sleep timer counts from the start again. One line.
+  user: core
+  <source>
+    *: "Timer started again"
+  </source>
+  <dest>
+    *: "เริ่มจับเวลาใหม่แล้ว"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TAP_FOR_CONTROLS
+  desc: touchscreen: shows for a moment when the app opens. One line.
+  user: core
+  <source>
+    *: "Tap for the controls"
+  </source>
+  <dest>
+    *: "แตะเพื่อดูปุ่มควบคุม"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FULL
+  desc: value of the menu entry Colours: strong colours. Short.
+  user: core
+  <source>
+    *: "Full"
+  </source>
+  <dest>
+    *: "เต็มที่"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SOFT
+  desc: value of Colours: less strong. Short.
+  user: core
+  <source>
+    *: "Soft"
+  </source>
+  <dest>
+    *: "นุ่มนวล"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PALE
+  desc: value of Colours: pale. Short.
+  user: core
+  <source>
+    *: "Pale"
+  </source>
+  <dest>
+    *: "ซีดจาง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_THE_LAMP
+  desc: value of 'Opens with': the app starts with the plain lamp. Short.
+  user: core
+  <source>
+    *: "The lamp"
+  </source>
+  <dest>
+    *: "โคมไฟ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LAST_SCENE
+  desc: value of 'Opens with': the app starts with what was shown last. Short.
+  user: core
+  <source>
+    *: "The last scene"
+  </source>
+  <dest>
+    *: "ฉากล่าสุด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SCREEN_OFF
+  desc: value of the menu entry Timer: at its end the screen goes off. Short.
+  user: core
+  <source>
+    *: "Screen off"
+  </source>
+  <dest>
+    *: "ปิดหน้าจอ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_PLAYER_OFF
+  desc: value of the menu entry Timer: at its end the player switches off. Short.
+  user: core
+  <source>
+    *: "Player off"
+  </source>
+  <dest>
+    *: "ปิดเครื่อง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SMALL_CLOCK
+  desc: menu entry, followed by On or Off. Short.
+  user: core
+  <source>
+    *: "Small clock"
+  </source>
+  <dest>
+    *: "นาฬิกาเล็ก"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_FOLLOWS_MUSIC
+  desc: menu entry, followed by On or Off: the pictures move with the music. One line.
+  user: core
+  <source>
+    *: "Moves with music"
+  </source>
+  <dest>
+    *: "ขยับตามเพลง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_LOOK
+  desc: setting: how the scenes are painted, AMBIENT_SMOOTH or AMBIENT_DITHERED; the line is 'Look: Dithered'. Not the verb, and not a scene's own look.
+  user: core
+  <source>
+    *: "Look"
+  </source>
+  <dest>
+    *: "ลายภาพ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SMOOTH
+  desc: a value of AMBIENT_LOOK: soft colour gradients
+  user: core
+  <source>
+    *: "Smooth"
+  </source>
+  <dest>
+    *: "เรียบเนียน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_DITHERED
+  desc: a value of AMBIENT_LOOK: 16 colours, mixed as a pattern of dots, like old computer pictures; 'dotted' will do
+  user: core
+  <source>
+    *: "Dithered"
+  </source>
+  <dest>
+    *: "จุดผสมสี"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_COLOURS
+  desc: menu entry: how strong the colours of the lights are. Short.
+  user: core
+  <source>
+    *: "Colours"
+  </source>
+  <dest>
+    *: "สีสัน"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SIGNAL
+  desc: menu entry: how the signal light flashes. Short.
+  user: core
+  <source>
+    *: "Signal"
+  </source>
+  <dest>
+    *: "สัญญาณ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_OPENS_WITH
+  desc: menu entry: what the app shows when it starts. Short.
+  user: core
+  <source>
+    *: "Opens with"
+  </source>
+  <dest>
+    *: "เปิดด้วย"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_TIMER
+  desc: menu entry: what the sleep timer does at its end. Short.
+  user: core
+  <source>
+    *: "Timer"
+  </source>
+  <dest>
+    *: "ตั้งเวลา"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SLEEP_TIMER
+  desc: title of the list of times. One line.
+  user: core
+  <source>
+    *: "Sleep timer"
+  </source>
+  <dest>
+    *: "ตั้งเวลาปิด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SLEEP_TIMER_LEFT
+  desc: menu entry: the sleep timer and its minutes left
+  user: core
+  <source>
+    *: "Sleep timer: %d min"
+  </source>
+  <dest>
+    *: "ตั้งเวลาปิด: %d นาที"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_SLEEP_TIMER_OFF
+  desc: menu entry: there is no sleep timer
+  user: core
+  <source>
+    *: "Sleep timer: Off"
+  </source>
+  <dest>
+    *: "ตั้งเวลาปิด: ปิด"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_5_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "5 minutes"
+  </source>
+  <dest>
+    *: "5 นาที"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_10_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "10 minutes"
+  </source>
+  <dest>
+    *: "10 นาที"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_15_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "15 minutes"
+  </source>
+  <dest>
+    *: "15 นาที"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_30_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "30 minutes"
+  </source>
+  <dest>
+    *: "30 นาที"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_45_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "45 minutes"
+  </source>
+  <dest>
+    *: "45 นาที"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_1_HOUR
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "1 hour"
+  </source>
+  <dest>
+    *: "1 ชั่วโมง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_90_MINUTES
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "1 hour and a half"
+  </source>
+  <dest>
+    *: "1 ชั่วโมงครึ่ง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_2_HOURS
+  desc: a choice of the sleep timer
+  user: core
+  <source>
+    *: "2 hours"
+  </source>
+  <dest>
+    *: "2 ชั่วโมง"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP
+  desc: help; | starts a new paragraph. 'Lamp' is the app's name. {1} is AMBIENT_HELP_SWIPE or AMBIENT_HELP_QUIT, and AMBIENT_HELP_LOOK, on the players they are for. At most about 900 letters.
+  user: core
+  <source>
+    *: "Up and Down: brightness. Left and Right: colour. Select: other lights and scenes. Hold Select: this menu. Hold Left: leave.|In a scene Left changes its look, and Right stirs it.|{1}Sleep timer: the light gets dimmer over the last minutes, 10 at most, and then the screen or the player goes off. Touch a key while it dims to start the time again.|The signal light never flashes three times a second or more, because that can bring on seizures. Even so, don't look into it.|A lit screen uses the battery fast: a bright one can empty it in a few hours. Dimmer lasts longer."
+    touchscreen: "Drag up and down for brightness, sideways for colour. Tap for the controls, and again to hide them.|Touch a scene to play with it: stir the embers, let a drop fall.|{1}Sleep timer: the light gets dimmer over the last minutes, 10 at most, and then the screen or the player goes off. Touch a key while it dims to start the time again.|The signal light never flashes three times a second or more, because that can bring on seizures. Even so, don't look into it.|A lit screen uses the battery fast: a bright one can empty it in a few hours. Dimmer lasts longer."
+  </source>
+  <dest>
+    *: "Up และ Down: ความสว่าง Left และ Right: สี Select: แสงและฉากอื่น กด Select ค้าง: เมนูนี้ กด Left ค้าง: ออก|ในฉากภาพ ปุ่ม Left จะเปลี่ยนแบบ และ Right จะกระตุ้นภาพ|{1}ตั้งเวลาปิด: แสงจะค่อยๆ หรี่ลง ในช่วงนาทีท้ายๆ ไม่เกิน 10 นาที แล้วหน้าจอหรือเครื่องจะปิด กดปุ่มใดก็ได้ ขณะกำลังหรี่ เพื่อเริ่มจับเวลาใหม่|ไฟสัญญาณไม่เคยกะพริบ ถึงสามครั้งต่อวินาที เพราะอาจทำให้ชักได้ ถึงอย่างนั้น ก็อย่าจ้องมอง|หน้าจอที่ติดสว่าง ใช้แบตเตอรี่เร็ว แบบสว่างมาก อาจหมดใน ไม่กี่ชั่วโมง แบบหรี่จะอยู่ได้นานกว่า"
+    touchscreen: "ลากขึ้นลงเพื่อปรับความสว่าง ลากไปข้างๆ เพื่อเปลี่ยนสี แตะเพื่อดูปุ่มควบคุม และแตะอีกครั้งเพื่อซ่อน|แตะฉากภาพเพื่อเล่นกับมัน เช่น เขี่ยถ่าน หรือปล่อยหยดน้ำ|{1}ตั้งเวลาปิด: แสงจะค่อยๆ หรี่ลง ในช่วงนาทีท้ายๆ ไม่เกิน 10 นาที แล้วหน้าจอหรือเครื่องจะปิด แตะจอขณะกำลังหรี่ เพื่อเริ่มจับเวลาใหม่|ไฟสัญญาณไม่เคยกะพริบ ถึงสามครั้งต่อวินาที เพราะอาจทำให้ชักได้ ถึงอย่างนั้น ก็อย่าจ้องมอง|หน้าจอที่ติดสว่าง ใช้แบตเตอรี่เร็ว แบบสว่างมาก อาจหมดใน ไม่กี่ชั่วโมง แบบหรี่จะอยู่ได้นานกว่า"
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP_LOOK
+  desc: players with full colour: stands in AMBIENT_HELP; keep the | at its end. 'Look: Dithered' as in the menu.
+  user: core
+  <source>
+    *: "Look: Dithered paints the scenes in 16 colours, mixed as a pattern of dots.|"
+  </source>
+  <dest>
+    *: "ลายภาพ: จุดผสมสี จะวาดฉากด้วย 16 สี ผสมกันเป็นลายจุด|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP_SWIPE
+  desc: touchscreen with swipes from its edges: stands in AMBIENT_HELP; keep the | at its end. 'Lamp' is not named.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Swipe up from the bottom edge to leave.|"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "ปัดขึ้นจากขอบล่าง เพื่อออก|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_HELP_QUIT
+  desc: other touchscreens: stands in AMBIENT_HELP; keep the | at its end. 'Quit' is the menu entry, 'Lamp' the app.
+  user: core
+  <source>
+    *: none
+    touchscreen: "Quit in this menu leaves Lamp.|"
+  </source>
+  <dest>
+    *: none
+    touchscreen: "เลือกออกในเมนูนี้ เพื่อออกจากโคมไฟ|"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: AMBIENT_ABOUT
+  desc: about text; | starts a new paragraph. 'Lamp' is the app's name.
+  user: core
+  <source>
+    *: "Lamp, for Rockbox. Free software under the GNU GPL, version 2 or later.|All the scenes are drawn as they move: there are no pictures."
+  </source>
+  <dest>
+    *: "โคมไฟ สำหรับ Rockbox ซอฟต์แวร์เสรี ภายใต้ GNU GPL รุ่น 2 หรือใหม่กว่า|ฉากทั้งหมดวาดสดขณะเคลื่อนไหว ไม่ได้ใช้รูปภาพ"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

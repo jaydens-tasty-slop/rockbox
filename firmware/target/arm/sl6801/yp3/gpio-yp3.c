@@ -34,6 +34,9 @@ static const struct {
     { 3, 0, PIN_OWNER_KEYS }, { 3, 12, PIN_OWNER_KEYS },
     { 2, 2, PIN_OWNER_KEYS },
     { 1, 22, PIN_OWNER_USB }, { 1, 23, PIN_OWNER_USB },
+#ifdef YP3_VARIANT_T28M
+    { 1, 6, PIN_OWNER_KEYS },       /* the touch chip's reset */
+#endif
 };
 
 /* The YP3-V's pads that differ (F-0258, F-0259): its GPIO1.30 is a key

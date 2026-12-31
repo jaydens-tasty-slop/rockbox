@@ -28,6 +28,7 @@
 #include "game.h"
 #include "board.h"
 #include "display.h"
+#include "touch.h"
 #include "sgf.h"
 #include "sgf_storage.h"
 #include "types.h"
@@ -239,6 +240,10 @@ time_formatter (char *dest, size_t size, int menu_item, const char *unknown)
     return dest;
 }
 
+#ifdef GBN_TOUCH
+#define plugin_start goban_start
+#endif
+
 enum plugin_status
 plugin_start (const void *parameter)
 {
@@ -248,6 +253,16 @@ plugin_start (const void *parameter)
 #endif
 
     rb->mkdir (DEFAULT_SAVE_DIR);
+
+#ifdef HAVE_LCD_PALETTE
+    const fb_data palette[] =
+    {
+        FB_SCALARPACK (BOARD_COLOR), FB_SCALARPACK (BACKGROUND_COLOR),
+        FB_SCALARPACK (WHITE_COLOR), FB_SCALARPACK (BLACK_COLOR),
+        FB_SCALARPACK (CURSOR_COLOR), FB_SCALARPACK (MARK_COLOR),
+    };
+    rb->lcd_set_palette (palette, ARRAYLEN (palette));
+#endif
 
     global_setup ();
 
@@ -281,7 +296,11 @@ plugin_start (const void *parameter)
             /* delete the scratch file if we loaded a game and it wasn't
              * from the scratch file
              */
+#ifdef HAVE_PLUGIN_REPAIRS
+            forget_autosave ();
+#else
             rb->remove (DEFAULT_SAVE);
+#endif
         }
     }
 
@@ -291,6 +310,16 @@ plugin_start (const void *parameter)
     for (;;)
     {
         btn = rb->button_get_w_tmo (HZ * 30);
+#ifdef GBN_TOUCH
+        if (btn & BUTTON_TOUCHSCREEN)
+        {
+            btn = touch_button (btn);
+            if (btn == BUTTON_NONE)
+            {
+                continue;
+            }
+        }
+#endif
 #if defined(GBN_BUTTON_PLAY_PRE)
         int prev_btn = last_btn;
         if (btn != BUTTON_NONE)
@@ -329,7 +358,7 @@ plugin_start (const void *parameter)
 #if defined(GBN_BUTTON_ADVANCE)
         case GBN_BUTTON_ADVANCE:
         case GBN_BUTTON_ADVANCE | BUTTON_REPEAT:
-#if defined(HAVE_BLUETOOTH_HID) && defined(GBN_PAD_ADVANCE)
+#if defined(HAVE_PAD_BUTTONS) && defined(GBN_PAD_ADVANCE)
         case GBN_PAD_ADVANCE:
         case GBN_PAD_ADVANCE | BUTTON_REPEAT:
 #endif
@@ -347,7 +376,7 @@ plugin_start (const void *parameter)
 #if defined(GBN_BUTTON_RETREAT)
         case GBN_BUTTON_RETREAT:
         case GBN_BUTTON_RETREAT | BUTTON_REPEAT:
-#if defined(HAVE_BLUETOOTH_HID) && defined(GBN_PAD_RETREAT)
+#if defined(HAVE_PAD_BUTTONS) && defined(GBN_PAD_RETREAT)
         case GBN_PAD_RETREAT:
         case GBN_PAD_RETREAT | BUTTON_REPEAT:
 #endif
@@ -362,12 +391,12 @@ plugin_start (const void *parameter)
             break;
 #endif
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_A | BUTTON_REL:
 #endif
         case GBN_BUTTON_PLAY:
 #if defined(GBN_BUTTON_PLAY_PRE)
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
             if (prev_btn != GBN_BUTTON_PLAY_PRE && prev_btn != BUTTON_PAD_A)
 #else
             if (prev_btn != GBN_BUTTON_PLAY_PRE)
@@ -505,7 +534,7 @@ plugin_start (const void *parameter)
             draw_screen_display ();
             break;
 
-#ifdef HAVE_BLUETOOTH_HID
+#ifdef HAVE_PAD_BUTTONS
         case BUTTON_PAD_HOME:
             save_game (DEFAULT_SAVE);
 
@@ -513,6 +542,9 @@ plugin_start (const void *parameter)
             return PLUGIN_OK;
 
         case BUTTON_PAD_MENU:
+#endif
+#if defined(HAVE_TOUCH_GESTURES) && defined(BUTTON_BACK)
+        case BUTTON_BACK:
 #endif
         case GBN_BUTTON_MENU:
             if (do_main_menu ())
@@ -528,7 +560,7 @@ plugin_start (const void *parameter)
 
 #if defined(GBN_BUTTON_CONTEXT)
         case GBN_BUTTON_CONTEXT:
-#if defined(HAVE_BLUETOOTH_HID) && defined(GBN_PAD_CONTEXT)
+#if defined(HAVE_PAD_BUTTONS) && defined(GBN_PAD_CONTEXT)
         case GBN_PAD_CONTEXT:
 #endif
             do_context_menu ();
@@ -539,7 +571,7 @@ plugin_start (const void *parameter)
 #if defined(GBN_BUTTON_NEXT_VAR)
         case GBN_BUTTON_NEXT_VAR:
         case GBN_BUTTON_NEXT_VAR | BUTTON_REPEAT:
-#if defined(HAVE_BLUETOOTH_HID) && defined(GBN_PAD_NEXT_VAR)
+#if defined(HAVE_PAD_BUTTONS) && defined(GBN_PAD_NEXT_VAR)
         case GBN_PAD_NEXT_VAR:
         case GBN_PAD_NEXT_VAR | BUTTON_REPEAT:
 #endif
@@ -600,6 +632,20 @@ plugin_start (const void *parameter)
 
     return PLUGIN_OK;
 }
+
+#ifdef GBN_TOUCH
+#undef plugin_start
+enum plugin_status
+plugin_start (const void *parameter)
+{
+    /* the grid mode would turn taps into directions */
+    enum touchscreen_mode mode = rb->touchscreen_get_mode ();
+    rb->touchscreen_set_mode (TOUCHSCREEN_POINT);
+    enum plugin_status status = goban_start (parameter);
+    rb->touchscreen_set_mode (mode);
+    return status;
+}
+#endif
 
 static void
 global_cleanup (void)
@@ -720,7 +766,11 @@ do_main_menu (void)
         case MAIN_SAVE_AS:
             rb->strcpy (new_save_file, save_file);
 
+#ifdef HAVE_PLUGIN_REPAIRS     /* 0 is OK: only cancelling saved */
+            if (rb->kbd_input(new_save_file, SAVE_FILE_LENGTH, NULL) < 0)
+#else
             if (!rb->kbd_input(new_save_file, SAVE_FILE_LENGTH, NULL))
+#endif
             {
                 break;
             }
@@ -774,9 +824,14 @@ do_main_menu (void)
 
         case MAIN_QUIT:
         case MENU_ATTACHED_USB:
+#ifdef GBN_TOUCH
+        case GO_TO_ROOT:    /* Home */
+            return true;
+#else
             return true;
 
         case GO_TO_ROOT:
+#endif
         case GO_TO_PREVIOUS:
         default:
 
@@ -1035,7 +1090,11 @@ enum context_menu_selections
 static void
 do_context_menu (void)
 {
+#ifdef HAVE_PLUGIN_REPAIRS
+    int selection = 0;
+#else
     int selection;
+#endif
     bool done = false;
     int temp;
 

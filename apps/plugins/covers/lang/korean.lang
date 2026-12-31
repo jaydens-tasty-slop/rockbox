@@ -1,0 +1,670 @@
+#             __________               __   ___.
+#   Open      \______   \ ____   ____ |  | _\_ |__   _______  ___
+#   Source     |       _//  _ \_/ ___\|  |/ /| __ \ /  _ \  \/  /
+#   Jukebox    |    |   (  <_> )  \___|    < | \_\ (  <_> > <  <
+#   Firmware   |____|_  /\____/ \___  >__|_ \|___  /\____/__/\_ \
+#                     \/            \/     \/    \/            \/
+#
+# Korean. Machine translation (Claude, 2026-12), not checked by a speaker.
+# Correct it freely, and add a line here saying which texts a person has checked.
+<phrase>
+  id: COVERS_NAME
+  desc: the app: title of its screens and its menu. Short.
+  user: core
+  <source>
+    *: "Covers"
+  </source>
+  <dest>
+    *: "커버"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_HELP
+  desc: help; | starts a new paragraph. "Covers" and "Rockbox" are names. cover.jpg and folder.jpg are file names. "Make all pictures" is the menu entry of that name. {1} is where COVERS_HELP_THEME goes, or nothing.
+  user: core
+  <source>
+    *: "Your albums by their pictures. Open one to see and play its songs.|Left and Right move, and a held Right goes faster. On the shelf, Up opens the page of letters, and Down shows many small pictures. Hold Select for the menu, and hold Left to leave.|The albums come from Rockbox's database. After copying music to the card, update the database and open Covers again.|The first time, small pictures are made of all covers. Until then an album shows its initials on a colour. Make all pictures does it in one go.{1}|Pictures can be in the songs' tags or beside them as cover.jpg or folder.jpg: JPEG or BMP, not PNG."
+    touchscreen: "Your albums by their pictures. Open one to see and play its songs.|Flick through them or drag the bar below. A-Z goes to a letter.|The albums come from Rockbox's database. After copying music to the card, update the database and open Covers again.|The first time, small pictures are made of all covers. Until then an album shows its initials on a colour. Make all pictures does it in one go.{1}|Pictures can be in the songs' tags or beside them as cover.jpg or folder.jpg: JPEG or BMP, not PNG."
+  </source>
+  <dest>
+    *: "그림으로 보는 내 앨범입니다. 앨범을 열어 노래를 보고 재생하세요.|왼쪽/오른쪽으로 이동하며, 오른쪽을 길게 누르면 빨라집니다. 선반에서 위는 글자 페이지, 아래는 작은 그림 여러 개를 보여 줍니다. 선택을 길게 누르면 메뉴, 왼쪽을 길게 누르면 나갑니다.|앨범은 록박스 데이터베이스에서 가져옵니다. 카드에 음악을 복사한 뒤에는 데이터베이스를 업데이트하고 커버를 다시 여세요.|처음에는 모든 표지의 작은 그림을 만듭니다. 그때까지 앨범은 색 바탕에 첫 글자로 표시됩니다. 모든 그림 만들기를 하면 한 번에 끝납니다.{1}|그림은 노래 태그에 있거나 옆에 cover.jpg 또는 folder.jpg로 둘 수 있습니다. JPEG나 BMP이며 PNG는 안 됩니다."
+    touchscreen: "그림으로 보는 내 앨범입니다. 앨범을 열어 노래를 보고 재생하세요.|넘겨 보거나 아래 막대를 끌어 보세요. A-Z로 글자에 이동합니다.|앨범은 록박스 데이터베이스에서 가져옵니다. 카드에 음악을 복사한 뒤에는 데이터베이스를 업데이트하고 커버를 다시 여세요.|처음에는 모든 표지의 작은 그림을 만듭니다. 그때까지 앨범은 색 바탕에 첫 글자로 표시됩니다. 모든 그림 만들기를 하면 한 번에 끝납니다.{1}|그림은 노래 태그에 있거나 옆에 cover.jpg 또는 folder.jpg로 둘 수 있습니다. JPEG나 BMP이며 PNG는 안 됩니다."
+  </dest>
+  <voice>
+    *: ""
+    touchscreen: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_HELP_THEME
+  desc: help, where {1} stands in COVERS_HELP, only on players that keep the covers of Now Playing on the card. 'It' is the menu entry Make all pictures. It begins with | for a new paragraph.
+  user: core
+  <source>
+    *: "|It also makes the covers for Now Playing. Run it again after changing the theme."
+  </source>
+  <dest>
+    *: "|지금 재생 중 화면의 표지도 만듭니다. 테마를 바꾼 뒤에는 다시 실행하세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NO_MEMORY
+  desc: title of a message. One line.
+  user: core
+  <source>
+    *: "Not enough memory"
+  </source>
+  <dest>
+    *: "메모리 부족"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_FREE_MEMORY
+  desc: under COVERS_NO_MEMORY: what to do about it. It can take several lines.
+  user: core
+  <source>
+    *: "Stop the music or choose a lighter theme."
+  </source>
+  <dest>
+    *: "음악을 멈추거나 더 가벼운 테마를 고르세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SORT_BY
+  desc: menu entry and title: the order of the albums
+  user: core
+  <source>
+    *: "Sort by"
+  </source>
+  <dest>
+    *: "정렬 기준"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SHELF_OR_GRID
+  desc: menu entry: switches between one large cover in front and many small ones
+  user: core
+  <source>
+    *: "Shelf or grid"
+  </source>
+  <dest>
+    *: "선반 또는 격자"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_MAKE_ALL
+  desc: menu entry: make the small pictures of all albums now
+  user: core
+  <source>
+    *: "Make all pictures"
+  </source>
+  <dest>
+    *: "모든 그림 만들기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ALBUMS_FOUND_OTHER
+  desc: how many albums were found so far. One line.
+  user: core
+  <source>
+    *: "%d albums"
+  </source>
+  <dest>
+    *: "앨범 %d개"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_READING_MUSIC
+  desc: title of a waiting screen. One line.
+  user: core
+  <source>
+    *: "Reading your music"
+  </source>
+  <dest>
+    *: "음악 읽는 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SONGS_SO_FAR_OTHER
+  desc: while the database is built. One line.
+  user: core
+  <source>
+    *: "%d songs so far"
+  </source>
+  <dest>
+    *: "지금까지 %d곡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_BUILDING
+  desc: title of a waiting screen. One line.
+  user: core
+  <source>
+    *: "Building the database"
+  </source>
+  <dest>
+    *: "데이터베이스 만드는 중"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_CANNOT_LIST
+  desc: title: the list of albums couldn't be made
+  user: core
+  <source>
+    *: "The albums can't be listed"
+  </source>
+  <dest>
+    *: "앨범 목록을 만들 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_CARD_PROTECTED
+  desc: under the title above
+  user: core
+  <source>
+    *: "The card may be full or write-protected."
+  </source>
+  <dest>
+    *: "카드가 가득 찼거나 쓰기 금지일 수 있습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NO_MUSIC
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No music yet"
+  </source>
+  <dest>
+    *: "아직 음악 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_COPY_MUSIC
+  desc: under the title above
+  user: core
+  <source>
+    *: "Copy some to the card, then update the database."
+  </source>
+  <dest>
+    *: "카드에 음악을 복사한 뒤 데이터베이스를 업데이트하세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NO_DATABASE
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No database yet"
+  </source>
+  <dest>
+    *: "아직 데이터베이스 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_OPEN_DATABASE
+  desc: under the title above. "Database" and "Initialize Now" as Rockbox's menu has them.
+  user: core
+  <source>
+    *: "Covers finds your albums in it. In the main menu: Database, then Initialize Now."
+  </source>
+  <dest>
+    *: "커버는 데이터베이스에서 앨범을 찾습니다. 메인 메뉴의 데이터베이스에서 지금 초기화를 선택하세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_OPEN_DATABASE_SHORT
+  desc: COVERS_OPEN_DATABASE for large fonts, a few words
+  user: core
+  <source>
+    *: "Open Database in the main menu"
+  </source>
+  <dest>
+    *: "메인 메뉴의 데이터베이스 열기"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SONGS_OTHER
+  desc: how many songs an album has
+  user: core
+  <source>
+    *: "%d songs"
+  </source>
+  <dest>
+    *: "%d곡"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ARTIST_AND_YEAR
+  desc: {1} the artist, {2} the year
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_YEAR_AND_SONGS
+  desc: {1} the year, {2} how many songs
+  user: core
+  <source>
+    *: "{1}, {2}"
+  </source>
+  <dest>
+    *: "~{1}, {2}"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_READING
+  desc: while an album's songs are read. One line.
+  user: core
+  <source>
+    *: "Reading..."
+  </source>
+  <dest>
+    *: "읽는 중..."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NO_SONGS
+  desc: title of an empty screen. One line.
+  user: core
+  <source>
+    *: "No songs found"
+  </source>
+  <dest>
+    *: "노래 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_DATABASE_CHANGED
+  desc: under the title above. "Covers" is the app.
+  user: core
+  <source>
+    *: "The database was changed. Open Covers again."
+  </source>
+  <dest>
+    *: "데이터베이스가 바뀌었습니다. 커버를 다시 여세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NOT_IN_DATABASE
+  desc: a short message: Covers was opened for a song, and that has no album there
+  user: core
+  <source>
+    *: "Its album isn't in the database"
+  </source>
+  <dest>
+    *: "이 앨범은 데이터베이스에 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_CANNOT_PLAY
+  desc: a short message. One line.
+  user: core
+  <source>
+    *: "It can't be played"
+  </source>
+  <dest>
+    *: "재생할 수 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_SONGS_ADDED_OTHER
+  desc: a short message
+  user: core
+  <source>
+    *: "%d songs added"
+  </source>
+  <dest>
+    *: "%d곡 추가됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NOT_ADDED
+  desc: a short message. One line.
+  user: core
+  <source>
+    *: "Not added"
+  </source>
+  <dest>
+    *: "추가 안 됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_PLAY_AFTER_SONG
+  desc: menu entry: the album plays after the song that plays
+  user: core
+  <source>
+    *: "Play after this song"
+  </source>
+  <dest>
+    *: "이 노래 다음에 재생"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ADD_AT_END
+  desc: menu entry: the album goes to the end of the playlist
+  user: core
+  <source>
+    *: "Add at the end"
+  </source>
+  <dest>
+    *: "끝에 추가"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ADD_TO_PLAYLIST
+  desc: title of that menu
+  user: core
+  <source>
+    *: "Add to the playlist"
+  </source>
+  <dest>
+    *: "재생목록에 추가"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ALL_PICTURES
+  desc: title of the screen that makes all small pictures. One line.
+  user: core
+  <source>
+    *: "All pictures"
+  </source>
+  <dest>
+    *: "전체 그림"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_CARD_FULL
+  desc: title. One line.
+  user: core
+  <source>
+    *: "The card is full"
+  </source>
+  <dest>
+    *: "카드가 가득 참"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_OTHERS_COLOURED
+  desc: under the title above
+  user: core
+  <source>
+    *: "The other albums keep their coloured covers."
+  </source>
+  <dest>
+    *: "나머지 앨범은 색 표지로 남습니다."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_ALL_READY
+  desc: title: every album has its picture. One line.
+  user: core
+  <source>
+    *: "All albums are ready"
+  </source>
+  <dest>
+    *: "모든 앨범 준비됨"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_YOU_CAN_LEAVE
+  desc: under the progress bar. "Covers" is the app.
+  user: core
+  <source>
+    *: "You can leave this page, but keep Covers open."
+  </source>
+  <dest>
+    *: "이 페이지를 나가도 되지만 커버는 열어 두세요."
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_BY_ARTIST
+  desc: title of the grid of covers: their order. One line.
+  user: core
+  <source>
+    *: "By artist"
+  </source>
+  <dest>
+    *: "아티스트순"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_BY_ALBUM
+  desc: the same
+  user: core
+  <source>
+    *: "By album"
+  </source>
+  <dest>
+    *: "앨범순"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_BY_YEAR
+  desc: the same
+  user: core
+  <source>
+    *: "By year"
+  </source>
+  <dest>
+    *: "연도순"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_LETTER
+  desc: title of the page of first letters. One line.
+  user: core
+  <source>
+    *: "Letter"
+  </source>
+  <dest>
+    *: "글자"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_GO_THERE
+  desc: what Select does on that page. Short.
+  user: core
+  <source>
+    *: "Go there"
+  </source>
+  <dest>
+    *: "이동"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_GRID
+  desc: button and hint: the view with many small covers. Very short.
+  user: core
+  <source>
+    *: "Grid"
+  </source>
+  <dest>
+    *: "격자"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_PLAY
+  desc: a button in a row of three: plays the album. Short.
+  user: core
+  <source>
+    *: "Play"
+  </source>
+  <dest>
+    *: "재생"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_VARIOUS_ARTISTS
+  desc: in place of an artist, for an album with songs by several
+  user: core
+  <source>
+    *: "Various artists"
+  </source>
+  <dest>
+    *: "여러 아티스트"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_NO_ALBUM
+  desc: in place of an album's title, for the songs that have none
+  user: core
+  <source>
+    *: "No album"
+  </source>
+  <dest>
+    *: "앨범 없음"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>
+<phrase>
+  id: COVERS_OTHER_LETTERS
+  desc: in place of a first letter that the font lacks. Very short.
+  user: core
+  <source>
+    *: "Other"
+  </source>
+  <dest>
+    *: "기타"
+  </dest>
+  <voice>
+    *: ""
+  </voice>
+</phrase>

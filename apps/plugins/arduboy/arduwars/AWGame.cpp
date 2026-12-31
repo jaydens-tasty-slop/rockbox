@@ -929,6 +929,9 @@ UnitType AWGame::showShopForBuildingAndPlayer(MapTileType building, AWPlayer &aP
     if (arduboy.justPressed(UP_BUTTON)){
       menuCursorIDX--;
     }
+    // limit and wrap the cursor
+    menuCursorIDX = max(menuCursorIDX, 0);
+    menuCursorIDX = min(menuCursorIDX, numberOfUnits-1);
     // Exit on A button press
     if (arduboy.justPressed(A_BUTTON)){
       return UnitType::None;
@@ -950,9 +953,6 @@ UnitType AWGame::showShopForBuildingAndPlayer(MapTileType building, AWPlayer &aP
       }
     }
 
-    // limit and wrap the cursor
-    menuCursorIDX = max(menuCursorIDX, 0);
-    menuCursorIDX = min(menuCursorIDX, numberOfUnits-1);
     yOffset = (4-menuCursorIDX)*textPadding;
     yOffset = min(yOffset, 0);
 

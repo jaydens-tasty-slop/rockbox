@@ -243,6 +243,12 @@ extern long     ogg_sync_pageseek(ogg_sync_state *oy,ogg_page *og);
 extern int      ogg_sync_pageout(ogg_sync_state *oy, ogg_page *og);
 */
 extern int      ogg_stream_pagein(ogg_stream_state *os, ogg_page *og, bool copy_body);
+#ifdef TREMOR_ONE_PAGE
+extern char    *ogg_sync_buffer_stream(ogg_sync_state *oy, ogg_stream_state *os,
+                                       long size);
+extern int      ogg_stream_pagein_sync(ogg_stream_state *os, ogg_page *og,
+                                       ogg_sync_state *oy);
+#endif
 extern int      ogg_stream_packetout(ogg_stream_state *os,ogg_packet *op);
 extern int      ogg_stream_packetpeek(ogg_stream_state *os,ogg_packet *op);
 

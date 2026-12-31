@@ -14,9 +14,11 @@ static const struct ab_rule keys[] = {
 static const char *const help[] = {
     "Wacky platformer with RPG elements: explore the village, find "
     "clues and items, avoid the enemies.", "",
-    "Left/Right: walk. Select: jump. Select+Down: pepper spray (once "
-    "found). Down: menu. Up: enter a door.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    "Left/Right: walk. "
+    AB_HELP("Select: jump. Select+Down: pepper spray (once found). ",
+            "A: jump. B: pepper spray (once found). ")
+    "Down: menu. Up: enter a door.", "",
+    AB_HELP_MENU,
     NULL
 };
 

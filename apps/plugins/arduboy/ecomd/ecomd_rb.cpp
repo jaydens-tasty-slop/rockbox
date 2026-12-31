@@ -15,10 +15,10 @@ static const char *const help[] = {
     "Collect crates, pick up weapons and survive the waves of enemies "
     "in the arena.", "",
     "Left/Right: move.", "",
-    "Select: jump (B).", "",
-    "Select + Down: fire (A).", "",
+    AB_HELP("Select: jump (B).", "B: jump."), "",
+    AB_HELP("Select + Down: fire (A).", "A: fire."), "",
     "Up: pause.", "",
-    "Hold Select + Up for 0.5 s: pause menu.",
+    AB_HELP_MENU,
     NULL
 };
 

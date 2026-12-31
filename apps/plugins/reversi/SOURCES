@@ -1,5 +1,9 @@
 reversi-game.c
+#if defined(HAVE_TOUCHSCREEN) && defined(HAVE_MODERN_PLUGINS)
+reversi-touch.c
+#else
 reversi-gui.c
+#endif
 reversi-strategy.c
 reversi-strategy-naive.c
 reversi-strategy-simple.c

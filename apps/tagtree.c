@@ -59,6 +59,9 @@
 #include "plugin.h"
 #include "language.h"
 #include "playlist_catalog.h"
+#ifdef HAVE_BACKDROP_YIELD
+#include "gui/skin_engine/skin_engine.h"
+#endif
 
 #define str_or_empty(x) (x ? x : "(NULL)")
 
@@ -96,6 +99,7 @@ enum table {
     TABLE_ALLSUBENTRIES,
     TABLE_ALLSUBENTRIES_SORTED_BY_ALBUMS,
     TABLE_PLAYTRACK,
+    TABLE_COVERS,       /* not a table: the line opens the Covers app */
 };
 
 static const struct id3_to_search_mapping {
@@ -127,17 +131,16 @@ enum variables {
 };
 
 /* Capacity 10 000 entries (for example 10k different artists) */
-#ifdef TAGCACHE_LOWMEM
-#define UNIQBUF_SIZE (8*1024)   /* 2048 unique values per list */
-#else
+#ifndef TAGCACHE_LOWMEM     /* else allocated for each search */
 #define UNIQBUF_SIZE (64*1024)
-#endif
 static uint32_t uniqbuf[UNIQBUF_SIZE / sizeof(uint32_t)];
+#endif
 
 #define MAX_TAGS 5
 #define MAX_MENU_ID_SIZE 32
 
 #define RELOAD_TAGTREE (-1024)
+#define TAGTREE_NO_MEMORY (-1025)
 
 static int(*qsort_fn)(const char*, const char*, size_t);
 /* dummmy functions to allow compatibility strncasecmp */
@@ -169,13 +172,17 @@ static int strncasecmp_inv(const char *a, const char *b, size_t n)
  * sort_inverse = true
  */
 struct display_format {
+#ifdef TAGCACHE_LOWMEM
+    char *name;
+#else
     char name[32];
+#endif
     struct tagcache_search_clause *clause[TAGCACHE_MAX_CLAUSES];
-    int clause_count;
+    tagnum_t clause_count;
     char *formatstr;
-    int group_id;
-    int tags[MAX_TAGS];
-    int tag_count;
+    tagnum_t group_id;
+    tagnum_t tags[MAX_TAGS];
+    tagnum_t tag_count;
 
     int limit;
     int strip;
@@ -186,31 +193,67 @@ static struct display_format *formats[TAGMENU_MAX_FMTS];
 static int format_count;
 
 #ifdef TAGCACHE_LOWMEM
-/* Each "By First Letter" menu adds ~30 entries: keep entries small. */
+/* The menus are in memory while the database is browsed: strings to length,
+ * lists for the arrays that are mostly empty. */
 #define MENUENTRY_MAX_NAME 32
+struct si_clause {
+    struct tagcache_search_clause c;
+    struct si_clause *next;
+};
+struct menu_entry {
+    const unsigned char *name;  /* a lang ID or in the buffer */
+    struct menu_entry *next;
+    struct search_instruction {
+        struct si_clause *clauses;  /* of all levels, in their order */
+        tagnum_t tagorder[MAX_TAGS];
+        tagnum_t tagorder_count;
+        tagnum_t format_id[MAX_TAGS];
+        tagnum_t clause_count[MAX_TAGS];
+    } si;
+    tagnum_t type;
+    tagnum_t link;
+};
+
+struct menu_root {
+    const unsigned char *title; /* a lang ID or in the buffer */
+    char *id;
+    struct menu_entry *entries;
+    int itemcount;
+};
+
+/* The entries picked at each level of the search in use (csi) */
+static int result_seek[MAX_TAGS];
+#define RESULT_SEEK(level) result_seek[level]
+
+static struct menu_entry *menu_item(const struct menu_root *root, int i)
+{
+    struct menu_entry *entry = root->entries;
+    while (i-- > 0)
+        entry = entry->next;
+    return entry;
+}
+
+static struct tagcache_search_clause *si_clause(
+                    const struct search_instruction *si, int level, int i)
+{
+    struct si_clause *clause = si->clauses;
+    while (level-- > 0)
+        i += si->clause_count[level];
+    while (i-- > 0)
+        clause = clause->next;
+    return &clause->c;
+}
 #else
 #define MENUENTRY_MAX_NAME 64
-#endif
 struct menu_entry {
-#ifdef TAGCACHE_LOWMEM
-    char *_name;                /* allocated to length */
-#else
     char _name[MENUENTRY_MAX_NAME];
-#endif
     const unsigned char *name;
     int type;
     struct search_instruction {
-#ifndef TAGCACHE_LOWMEM
         char name[MENUENTRY_MAX_NAME];  /* unused */
-#endif
         int tagorder[MAX_TAGS];
         int tagorder_count;
-#ifdef TAGCACHE_LOWMEM
-        /* per level, allocated with its first clause (most have none) */
-        struct tagcache_search_clause **clause[MAX_TAGS];
-#else
         struct tagcache_search_clause *clause[MAX_TAGS][TAGCACHE_MAX_CLAUSES];
-#endif
         int format_id[MAX_TAGS];
         int clause_count[MAX_TAGS];
         int result_seek[MAX_TAGS];
@@ -225,6 +268,10 @@ struct menu_root {
     int itemcount;
     struct menu_entry *items[TAGMENU_MAX_ITEMS];
 };
+#define RESULT_SEEK(level) csi->result_seek[level]
+#define menu_item(root, i) ((root)->items[i])
+#define si_clause(si, level, i) ((si)->clause[level][i])
+#endif
 
 /* Statusbar text of the current view. */
 static char current_title[MAX_TAGS][128];
@@ -251,6 +298,60 @@ static int tagtree_handle;
 static size_t tagtree_bufsize, tagtree_buf_used;
 
 #define UPDATE(x, y) { x = (typeof(x))((char*)(x) + (y)); }
+#ifdef TAGCACHE_LOWMEM
+/* Every pointer into the buffer (names may be lang IDs, a letter's condition
+ * has constant strings), each followed before it is changed: the data hasn't
+ * moved yet. */
+#define MOVE(x) do { \
+        if ((uintptr_t)(x) - (uintptr_t)current < tagtree_buf_used) \
+            UPDATE(x, diff) } while (0)
+static int move_callback(int handle, void* current, void* new)
+{
+    (void)handle;
+    ptrdiff_t diff = new - current;
+
+    for (int i = 0; i < menu_count; i++)
+    {
+        struct menu_root *root = menus[i];
+        struct menu_entry *entry, *next;
+        for (entry = root->entries; entry; entry = next)
+        {
+            struct si_clause *clause, *next_clause;
+            next = entry->next;
+            for (clause = entry->si.clauses; clause; clause = next_clause)
+            {
+                next_clause = clause->next;
+                MOVE(clause->c.str);
+                MOVE(clause->next);
+            }
+            MOVE(entry->name);
+            MOVE(entry->si.clauses);
+            MOVE(entry->next);
+        }
+        MOVE(root->title);
+        MOVE(root->id);
+        MOVE(root->entries);
+        MOVE(menus[i]);
+    }
+
+    for (int i = 0; i < format_count; i++)
+    {
+        for (int j = 0; j < formats[i]->clause_count; j++)
+        {
+            MOVE(formats[i]->clause[j]->str);
+            MOVE(formats[i]->clause[j]);
+        }
+        MOVE(formats[i]->name);
+        MOVE(formats[i]->formatstr);
+        MOVE(formats[i]);
+    }
+
+    MOVE(menu);
+    MOVE(csi);
+    return BUFLIB_CB_OK;
+}
+#undef MOVE
+#else
 static int move_callback(int handle, void* current, void* new)
 {
     (void)handle; (void)current; (void)new;
@@ -283,17 +384,9 @@ static int move_callback(int handle, void* current, void* new)
                         UPDATE(mentry->si.clause[k][l]->str, diff);
                     UPDATE(mentry->si.clause[k][l], diff);
                 }
-#ifdef TAGCACHE_LOWMEM
-                if (mentry->si.clause[k])
-                    UPDATE(mentry->si.clause[k], diff);
-#endif
             }
             if ((char *) menuroot->items[j]->name == (char *) menuroot->items[j]->_name)
                 UPDATE(menuroot->items[j]->name, diff);
-#ifdef TAGCACHE_LOWMEM
-            if (menuroot->items[j]->_name)
-                UPDATE(menuroot->items[j]->_name, diff);
-#endif
             UPDATE(menuroot->items[j], diff);
         }
         if ((char *) menus[i]->title == (char *) menus[i]->_title)
@@ -317,6 +410,7 @@ static int move_callback(int handle, void* current, void* new)
     }
     return BUFLIB_CB_OK;
 }
+#endif
 #undef UPDATE
 
 static struct buflib_callbacks ops = {
@@ -376,6 +470,34 @@ static char* tagtree_strdup(const char* buf)
     return dest;
 }
 
+#ifdef TAGCACHE_LOWMEM
+/* A new menu, not yet in menus[] */
+static struct menu_root *new_menu(const char *id)
+{
+    struct menu_root *root = tagtree_alloc0(sizeof(struct menu_root));
+    if (!root)
+        return NULL;
+    char str[MAX_MENU_ID_SIZE];     /* cut as on the other players */
+    strmemccpy(str, id, sizeof(str));
+    root->id = tagtree_strdup(str);
+    if (!root->id)
+        return NULL;
+    return root;
+}
+
+/* The lang ID of an English name longer than a character, for voicing and
+ * translation, else the name in the buffer; NULL: no room */
+static const unsigned char *lang_or_strdup(const char *name)
+{
+    int lang_id = name[0] && name[1] ? lang_english_to_id(name) : -1;
+    if (lang_id >= 0)
+        return ID2P(lang_id);
+    return tagtree_strdup(name);
+}
+#else
+#define new_menu(id) tagtree_alloc0(sizeof(struct menu_root))
+#endif
+
 /* save to call without locking */
 static int get_token_str(char *buf, int size)
 {
@@ -399,7 +521,7 @@ static int get_token_str(char *buf, int size)
     return 0;
 }
 
-static int get_tag(int *tag)
+static int get_tag(tagnum_t *tag)
 {
     /* case insensitive matching ahead - these should all be lower case */
 #define TAG_TABLE \
@@ -498,7 +620,7 @@ static int get_tag(int *tag)
     return -1;
 }
 
-static int get_clause(int *condition)
+static int get_clause(tagnum_t *condition)
 {
     /* one or two operator conditionals */
     #define OPS2VAL(op1, op2) ((uint16_t)op1 << 8 | (uint16_t)op2)
@@ -583,7 +705,12 @@ static bool read_clause(struct tagcache_search_clause *clause)
     if (i<ARRAYLEN(id3_to_search_mapping)) /* runtime search operand found */
     {
         clause->source = source_runtime+i;
+#ifdef TAGCACHE_LOWMEM
+        /* alloc_search_strings() has a place for what is searched */
+        clause->str = tagtree_strdup("");
+#else
         clause->str = tagtree_alloc(SEARCHSTR_SIZE);
+#endif
     }
     else
     {
@@ -611,7 +738,7 @@ static bool read_clause(struct tagcache_search_clause *clause)
 
 static bool read_variable(char *buf, int size)
 {
-    int condition;
+    tagnum_t condition;
 
     if (!get_clause(&condition))
         return false;
@@ -634,8 +761,16 @@ static int get_format_str(struct display_format *fmt)
 
     memset(fmt, 0, sizeof(struct display_format));
 
+#ifdef TAGCACHE_LOWMEM
+    if (get_token_str(buf, 32) < 0)
+        return -10;
+    fmt->name = tagtree_strdup(buf);
+    if (!fmt->name)
+        return -10;
+#else
     if (get_token_str(fmt->name, sizeof fmt->name) < 0)
         return -10;
+#endif
 
     /* Determine the group id */
     fmt->group_id = 0;
@@ -812,25 +947,25 @@ static int get_condition(struct search_instruction *inst)
     }
 
 #ifdef TAGCACHE_LOWMEM
-    if (!inst->clause[inst->tagorder_count])
-    {
-        inst->clause[inst->tagorder_count] = tagtree_alloc0(
-            TAGCACHE_MAX_CLAUSES * sizeof(struct tagcache_search_clause *));
-        if (!inst->clause[inst->tagorder_count])
-        {
-            logf("tagtree failed to allocate %s", "clause list");
-            return -3;
-        }
-    }
-#endif
+    struct si_clause *link = tagtree_alloc0(sizeof(struct si_clause));
+    new_clause = link ? &link->c : NULL;
+#else
     new_clause = tagtree_alloc0(sizeof(struct tagcache_search_clause));
+#endif
     if (!new_clause)
     {
         logf("tagtree failed to allocate %s", "search clause");
         return -3;
     }
 
+#ifdef TAGCACHE_LOWMEM
+    struct si_clause **last = &inst->clauses;
+    while (*last)
+        last = &(*last)->next;
+    *last = link;
+#else
     inst->clause[inst->tagorder_count][clause_count] = new_clause;
+#endif
 
     if (*strp == '|')
     {
@@ -861,7 +996,7 @@ static int get_condition(struct search_instruction *inst)
 static bool parse_search(struct menu_entry *entry, const char *str)
 {
     int ret;
-    int type;
+    tagnum_t type;
     struct search_instruction *inst = &entry->si;
     char buf[MAX_PATH];
     int i;
@@ -876,8 +1011,8 @@ static bool parse_search(struct menu_entry *entry, const char *str)
         logf("No name found.");
         return false;
     }
-    entry->_name = tagtree_strdup(name);
-    if (!entry->_name)
+    entry->name = lang_or_strdup(name);
+    if (!entry->name)
         return false;
 #else
     if (get_token_str(entry->_name, sizeof entry->_name) < 0)
@@ -885,7 +1020,6 @@ static bool parse_search(struct menu_entry *entry, const char *str)
         logf("No name found.");
         return false;
     }
-#endif
 
     /* Attempt to entry name to lang_id for voicing/translation
     (excepted for single character entries like those in the 'First Letter' menus)
@@ -900,6 +1034,7 @@ static bool parse_search(struct menu_entry *entry, const char *str)
     }
     else
         entry->name = entry->_name;
+#endif
 
     /* Parse entry type */
     if (get_tag(&entry->type) <= 0)
@@ -927,13 +1062,15 @@ static bool parse_search(struct menu_entry *entry, const char *str)
         }
 
         /* Allocate a new menu unless link is found. */
-        menus[menu_count] = tagtree_alloc0(sizeof(struct menu_root));
+        menus[menu_count] = new_menu(buf);
         if (!menus[menu_count])
         {
             logf("tagtree failed to allocate %s", "menu");
             return false;
         }
+#ifndef TAGCACHE_LOWMEM
         strmemccpy(menus[menu_count]->id, buf, MAX_MENU_ID_SIZE);
+#endif
         entry->link = menu_count;
         ++menu_count;
 
@@ -1188,6 +1325,28 @@ static bool alloc_menu_parse_buf(char *buf, int type)
     /* allocate a new menu item (if needed) initialize it with data parsed
        from buf Note: allows setting menu type, type ignored when < 0
     */
+#ifdef TAGCACHE_LOWMEM
+    const size_t used = tagtree_buf_used;
+    struct menu_entry *entry = tagtree_alloc0(sizeof(struct menu_entry));
+    if (!entry)
+        return false;
+
+    core_pin(tagtree_handle);
+    if (parse_search(entry, buf))
+    {
+        if (type >= 0)
+            entry->type = type;
+        struct menu_entry **last = &menu->entries;
+        while (*last)
+            last = &(*last)->next;
+        *last = entry;
+        menu->itemcount++;
+    }
+    else
+        tagtree_buf_used = used;    /* only the entry has pointers to it */
+    core_unpin(tagtree_handle);
+    return !tagtree_oom;
+#else
     /* Allocate */
     if (menu->items[menu->itemcount] == NULL)
         menu->items[menu->itemcount] = tagtree_alloc0(sizeof(struct menu_entry));
@@ -1207,8 +1366,65 @@ static bool alloc_menu_parse_buf(char *buf, int type)
     }
     core_unpin(tagtree_handle);
     return true;
+#endif
 }
 
+#ifdef TAGCACHE_LOWMEM
+/* A first letter menu is one entry here, with the first row's search. The
+ * rows are made as the menu is shown (first_letter_name()), the search for one
+ * as it is entered (set_first_letter()). */
+#define FIRST_LETTER_ROWS (1 + 26 + 1)      /* numeric, A-Z, special */
+static const char first_letters[26][2] =
+{
+    "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M",
+    "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
+};
+
+static char *first_letter_name(int row)
+{
+    if (row == 0)
+        return ID2P(LANG_DISPLAY_NUMERIC);
+    if (row == FIRST_LETTER_ROWS - 1)
+        return ID2P(LANG_DISPLAY_SPECIAL_CHARACTER);
+    return (char *)first_letters[row - 1];
+}
+
+static void set_first_letter(struct search_instruction *si, int row)
+{
+    struct tagcache_search_clause *clause = si_clause(si, 0, 0);
+    si->clause_count[0] = 1;
+    if (row == 0)
+    {
+        /* the second clause, < ":", is always there */
+        si->clause_count[0] = 2;
+        clause->type = clause_gt;
+        clause->str = "/";
+    }
+    else if (row == FIRST_LETTER_ROWS - 1)
+    {
+        clause->type = clause_not_begins_oneof;
+        clause->str = "a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|"
+                      "0|1|2|3|4|5|6|7|8|9";
+    }
+    else
+    {
+        clause->type = clause_begins_with;
+        clause->str = (char *)first_letters[row - 1];
+    }
+}
+
+static void build_firstletter_menu(char *buf, size_t bufsz)
+{
+    char subitem[32];
+    strmemccpy(subitem, buf, sizeof(subitem));
+    /* "/" and ":" are the characters before "0" and after "9" */
+    snprintf(buf, bufsz,
+             "\"#\"-> %s ? %s > \"/\" & %s < \":\" -> %s =\"fmt_title\"",
+             subitem, subitem, subitem,
+             strcasestr(subitem, "artist") ? "album -> title" : "title");
+    alloc_menu_parse_buf(buf, menu_byfirstletter);
+}
+#else
 static void build_firstletter_menu(char *buf, size_t bufsz)
 {
 #if 0 /* GCC complains about this I can't find a definitive answer */
@@ -1259,12 +1475,13 @@ static void build_firstletter_menu(char *buf, size_t bufsz)
         return;
     }
 }
+#endif /* TAGCACHE_LOWMEM */
 
 static bool parse_menu(const char *filename);
 static int parse_line(int n, char *buf, void *parameters)
 {
     char data[256];
-    int variable;
+    tagnum_t variable;
     static bool read_menu;
     int i;
     char *p;
@@ -1274,6 +1491,8 @@ static int parse_line(int n, char *buf, void *parameters)
     /* parsed on entering the database, possibly while playing: let the
        codec run between lines */
     yield();
+    if (tagtree_oom)
+        return -2;
 #endif
 
     /* Strip possible <CR> at end of line. */
@@ -1320,6 +1539,12 @@ static int parse_line(int n, char *buf, void *parameters)
                 if (add_format(strp) < 0)
                 {
                     logf("Format add fail: %s", data);
+#ifdef TAGCACHE_LOWMEM
+                    /* not kept for the next format: that may be the next
+                       load's, and this buffer is freed by then */
+                    if (format_count < TAGMENU_MAX_FMTS)
+                        formats[format_count] = NULL;
+#endif
                 }
                 break;
 
@@ -1335,13 +1560,7 @@ static int parse_line(int n, char *buf, void *parameters)
                     logf("Load menu fail: %s", data);
                 }
                 break;
-            case menu_byfirstletter:
-#ifdef TAGCACHE_LOWMEM
-                /* ~28 entries per menu: too much RAM to browse while
-                   playing. Links to it show nothing and are hidden. */
-                return 0;
-#endif
-                /* Fallthrough */
+            case menu_byfirstletter: /* Fallthrough */
             case var_menu_start:
                 if (menu_count >= TAGMENU_MAX_MENUS)
                 {
@@ -1366,7 +1585,7 @@ static int parse_line(int n, char *buf, void *parameters)
 
                 if (menu == NULL)
                 {
-                    menus[menu_count] = tagtree_alloc0(sizeof(struct menu_root));
+                    menus[menu_count] = new_menu(data);
                     if (!menus[menu_count])
                     {
                         logf("tagtree failed to allocate %s", "menu");
@@ -1374,21 +1593,32 @@ static int parse_line(int n, char *buf, void *parameters)
                     }
                     menu = menus[menu_count];
                     ++menu_count;
+#ifndef TAGCACHE_LOWMEM
                     strmemccpy(menu->id, data, MAX_MENU_ID_SIZE);
+#endif
                 }
 
+#ifdef TAGCACHE_LOWMEM
+                if (get_token_str(data, MENUENTRY_MAX_NAME) < 0)
+#else
                 if (get_token_str(menu->_title, sizeof(menu->_title)) < 0)
+#endif
                 {
                     logf("%%menu_start title empty");
                     return 0;
                 }
-
+#ifdef TAGCACHE_LOWMEM
+                menu->title = lang_or_strdup(data);
+                if (!menu->title)
+                    return -2;
+#else
                 /* Attempt to match title to lang_id for voicing/translation */
                 int lang_id = lang_english_to_id(menu->_title);
                 if (lang_id >= 0)
                     menu->title = ID2P(lang_id);
                 else
                     menu->title = menu->_title;
+#endif
 
                 logf("menu: %s id: %ld", P2STR(menu->title), P2ID(menu->title));
 
@@ -1519,6 +1749,45 @@ static void tagtree_unload(struct tree_context *c)
         tree_unlock_cache(c);
 }
 
+#ifdef TAGCACHE_LOWMEM
+/* A search is asked for its strings each time it is opened, and one is open
+ * at a time: all have the same few places for them. */
+static bool alloc_search_strings(void)
+{
+    char *strings = NULL;
+    int count = 0;
+
+    for (int pass = 0; pass < 2; pass++)
+    {
+        for (int i = 0; i < menu_count; i++)
+        {
+            struct menu_entry *entry = menus[i]->entries;
+            for (; entry; entry = entry->next)
+            {
+                struct si_clause *clause = entry->si.clauses;
+                int n = 0;
+                for (; clause; clause = clause->next)
+                {
+                    if (clause->c.source == source_constant)
+                        continue;
+                    if (strings)
+                        clause->c.str = strings + n * SEARCHSTR_SIZE;
+                    n++;
+                }
+                count = MAX(count, n);
+            }
+        }
+        if (count == 0)
+            return true;
+        if (!strings)
+            strings = tagtree_alloc0(count * SEARCHSTR_SIZE);
+        if (!strings)
+            return false;
+    }
+    return true;
+}
+#endif
+
 static bool initialize_tagtree(void) /* also used when user selects 'Reload' in 'custom menu'*/
 {
     max_history_level = 0;
@@ -1550,7 +1819,11 @@ static bool initialize_tagtree(void) /* also used when user selects 'Reload' in 
     else
         tagnavi_file = TAGNAVI_DEFAULT_CONFIG;
 
-    if (!parse_menu(tagnavi_file))
+    if (!parse_menu(tagnavi_file)
+#ifdef TAGCACHE_LOWMEM
+        || tagtree_oom || !alloc_search_strings()
+#endif
+        )
     {
         tagtree_unload(NULL);
         return false;
@@ -1620,6 +1893,10 @@ bool tagtree_ready(void)
 #ifdef TAGCACHE_LOWMEM
     if (!tagnavi_loaded)
         tagnavi_loaded = initialize_tagtree();
+#ifdef HAVE_BACKDROP_YIELD
+    while (!tagnavi_loaded && tagtree_oom && skin_backdrops_yield_one())
+        tagnavi_loaded = initialize_tagtree();
+#endif
 #endif
     return tagnavi_loaded;
 }
@@ -1735,6 +2012,65 @@ static void tcs_get_basename(struct tagcache_search *tcs, bool is_basename)
     }
 }
 
+#ifdef TAGCACHE_LOWMEM
+static int uniq_handle;
+
+/* What a search needs to drop its duplicates, until free_uniq(); a list
+ * straight from the sorted tag file (no numbers, no condition) has none.
+ * Only from what is free, as the menus. */
+static bool alloc_uniq(struct tagcache_search *tcs, int level)
+{
+    bool filtered = level > 0 || TAGCACHE_IS_NUMERIC(tcs->type);
+    for (int i = 0; i <= level; i++)
+        filtered = filtered || csi->clause_count[i] > 0;
+
+    long size = filtered ? tagcache_search_uniqbits_size(tcs) : 0;
+    if (size <= 0)
+        return true;
+    const long room = core_allocatable();
+    if (room < size)
+    {
+        /* numbers: the list of the large ones may be shorter */
+        if (!TAGCACHE_IS_NUMERIC(tcs->type) || room < UNIQ_NUMBER_BITS / 8)
+            return false;
+        size = ALIGN_DOWN(room, sizeof(uint32_t));
+    }
+    uniq_handle = core_alloc(size);
+    if (uniq_handle <= 0)
+        return false;
+    core_pin(uniq_handle);
+    tagcache_search_set_uniqbits(tcs, core_get_data(uniq_handle), size);
+    return true;
+}
+
+static void free_uniq(void)
+{
+    if (uniq_handle > 0)
+    {
+        core_unpin(uniq_handle);
+        uniq_handle = core_free(uniq_handle);
+    }
+}
+#else
+static inline void free_uniq(void) {}
+#endif
+
+#ifdef TAGCACHE_LOWMEM
+/* A search in order can take seconds from one hit to the next: its progress is
+ * shown, and Cancel looked for, between them too, but twice a second: drawn
+ * more often it made the search a quarter longer */
+static int entries_found;
+
+static bool search_keep_on(void)
+{
+    static long next_tick;
+    if (TIME_BEFORE(current_tick, next_tick))
+        return true;
+    next_tick = current_tick + HZ/2;
+    return show_search_progress(false, entries_found, 0, 0);
+}
+#endif
+
 static int retrieve_entries(struct tree_context *c, int offset, bool init)
 {
     logf( "%s", __func__);
@@ -1788,7 +2124,15 @@ static int retrieve_entries(struct tree_context *c, int offset, bool init)
         return -1;
 
     /* Prevent duplicate entries in the search list. */
+#ifdef TAGCACHE_LOWMEM
+    if (!alloc_uniq(&tcs, level))
+    {
+        tagcache_search_finish(&tcs);
+        return TAGTREE_NO_MEMORY;
+    }
+#else
     tagcache_search_set_uniqbuf(&tcs, uniqbuf, UNIQBUF_SIZE);
+#endif
 
     if (level || is_basename|| csi->clause_count[0] || TAGCACHE_IS_NUMERIC(tag))
         sort = true;
@@ -1803,13 +2147,13 @@ static int retrieve_entries(struct tree_context *c, int offset, bool init)
             cc.tag = csi->tagorder[i];
             cc.type = clause_is;
             cc.numeric = true;
-            cc.numeric_data = csi->result_seek[i];
+            cc.numeric_data = RESULT_SEEK(i);
             tagcache_search_add_clause(&tcs, &cc);
         }
         else
         {
             tagcache_search_add_filter(&tcs, csi->tagorder[i],
-                                       csi->result_seek[i]);
+                                       RESULT_SEEK(i));
         }
     }
 
@@ -1821,7 +2165,7 @@ static int retrieve_entries(struct tree_context *c, int offset, bool init)
         int j;
 
         for (j = 0; j < csi->clause_count[i]; j++)
-            tagcache_search_add_clause(&tcs, csi->clause[i][j]);
+            tagcache_search_add_clause(&tcs, si_clause(csi, i, j));
     }
 
     current_offset = offset;
@@ -1857,6 +2201,15 @@ static int retrieve_entries(struct tree_context *c, int offset, bool init)
         sort_limit = 0;
         strip = 0;
     }
+
+#ifdef TAGCACHE_LOWMEM
+    /* a format may need the song of an entry: only titles have theirs */
+    if (tag == tag_title || !fmt)
+        tagcache_search_in_order(&tcs);
+    entries_found = 0;
+    if (init)
+        tcs.keep_on = search_keep_on;
+#endif
 
     /* lock buflib out due to possible yields */
     tree_lock_cache(c);
@@ -1904,6 +2257,9 @@ static int retrieve_entries(struct tree_context *c, int offset, bool init)
 
     while (tagcache_get_next(&tcs, tcs_buf, tcs_bufsz))
     {
+#ifdef TAGCACHE_LOWMEM
+        entries_found = total_count + 1;
+#endif
         if (total_count++ < offset)
             continue;
 
@@ -2002,6 +2358,7 @@ static int retrieve_entries(struct tree_context *c, int offset, bool init)
 
                     logf("format_str() failed");
                     tagcache_search_finish(&tcs);
+                    free_uniq();
                     tree_unlock_cache(c);
                     core_unpin(tagtree_handle);
                     return 0;
@@ -2054,6 +2411,7 @@ entry_skip_formatter:
             if (!show_search_progress(false, total_count, 0, 0))
             {   /* user aborted */
                 tagcache_search_finish(&tcs);
+                free_uniq();
                 tree_unlock_cache(c);
                 core_unpin(tagtree_handle);
                 return current_entry_count;
@@ -2079,6 +2437,7 @@ entry_skip_formatter:
     if (!init)
     {
         tagcache_search_finish(&tcs);
+        free_uniq();
         tree_unlock_cache(c);
         core_unpin(tagtree_handle);
         return current_entry_count;
@@ -2089,9 +2448,13 @@ entry_skip_formatter:
         if (!show_search_progress(false, total_count, 0, 0))
             break;
         total_count++;
+#ifdef TAGCACHE_LOWMEM
+        entries_found = total_count;
+#endif
     }
 
     tagcache_search_finish(&tcs);
+    free_uniq();
     tree_unlock_cache(c);
     core_unpin(tagtree_handle);
 
@@ -2140,12 +2503,41 @@ static bool menu_is_empty(int m, int depth)
     struct menu_root *r = menus[m];
     for (int i = 0; i < r->itemcount; i++)
     {
-        if (r->items[i]->type != menu_load ||
-            !menu_is_empty(r->items[i]->link, depth + 1))
+        if (menu_item(r, i)->type != menu_load ||
+            !menu_is_empty(menu_item(r, i)->link, depth + 1))
             return false;
     }
     return true;
 }
+
+#ifdef HAVE_COVERS_SHORTCUTS
+static bool lists_all_albums(const struct menu_entry *item)
+{
+    return item->type == menu_next && item->si.tagorder[0] == tag_album &&
+           item->si.clause_count[0] == 0;
+}
+
+static int open_covers(void)
+{
+    if (!tagcache_is_usable())
+    {
+        splash(HZ, ID2P(LANG_TAGCACHE_BUSY));
+        return 0;
+    }
+    if (!covers_may_open())
+        return 0;
+    switch (plugin_load(COVERS_PLUGIN, NULL))
+    {
+        case PLUGIN_GOTO_WPS:
+            return GO_TO_WPS;
+        case PLUGIN_GOTO_ROOT:
+        case PLUGIN_USB_CONNECTED:
+            return GO_TO_ROOT;
+        default:
+            return 0;
+    }
+}
+#endif
 
 static int load_root(struct tree_context *c)
 {
@@ -2164,21 +2556,26 @@ static int load_root(struct tree_context *c)
     if (menu->itemcount > c->cache.max_entries)
             panicf("%s tree_cache too small", __func__);
 
+#ifdef HAVE_COVERS_SHORTCUTS
+    bool wants_covers = c->currextra == rootmenu &&
+                        menu->itemcount < c->cache.max_entries &&
+                        file_exists(COVERS_PLUGIN);
+#endif
     int shown = 0;
     for (i = 0; i < menu->itemcount; i++)
     {
         /* Links to menus with nothing in them (e.g. a missing custom
            config) lead nowhere: leave them out. */
-        if (menu->items[i]->type == menu_load &&
-            menu_is_empty(menu->items[i]->link, 0))
+        if (menu_item(menu, i)->type == menu_load &&
+            menu_is_empty(menu_item(menu, i)->link, 0))
             continue;
 
-        dptr->name = (char*)menu->items[i]->name;
+        dptr->name = (char*)menu_item(menu, i)->name;
 
         logf( "%s loading menu %d name: %s, lang_id %ld", __func__, i,
              P2STR((unsigned char*)dptr->name),P2ID((unsigned char*)dptr->name));
 
-        switch (menu->items[i]->type)
+        switch (menu_item(menu, i)->type)
         {
             case menu_next:
                 dptr->newtable = TABLE_NAVIBROWSE;
@@ -2188,7 +2585,7 @@ static int load_root(struct tree_context *c)
 
             case menu_load:
                 dptr->newtable = TABLE_ROOT;
-                dptr->extraseek = menu->items[i]->link;
+                dptr->extraseek = menu_item(menu, i)->link;
                 dptr->customaction = ONPLAY_NO_CUSTOMACTION;
                 break;
 
@@ -2199,6 +2596,19 @@ static int load_root(struct tree_context *c)
                 break;
 
             case menu_byfirstletter:
+#ifdef TAGCACHE_LOWMEM
+                if (shown + FIRST_LETTER_ROWS + menu->itemcount - i - 1 >
+                    c->cache.max_entries)
+                    panicf("%s tree_cache too small", __func__);
+                for (int row = 0; row < FIRST_LETTER_ROWS; row++, dptr++, shown++)
+                {
+                    dptr->name = first_letter_name(row);
+                    dptr->newtable = TABLE_NAVIBROWSE;
+                    dptr->extraseek = i + row * TAGMENU_MAX_ITEMS;
+                    dptr->customaction = ONPLAY_CUSTOMACTION_FIRSTLETTER;
+                }
+                continue;
+#endif
                 dptr->newtable = TABLE_NAVIBROWSE;
                 dptr->extraseek = i;
                 dptr->customaction = ONPLAY_CUSTOMACTION_FIRSTLETTER;
@@ -2207,6 +2617,18 @@ static int load_root(struct tree_context *c)
 
         dptr++;
         shown++;
+#ifdef HAVE_COVERS_SHORTCUTS
+        if (wants_covers && lists_all_albums(menu_item(menu, i)))
+        {
+            dptr->name = ID2P(LANG_ALBUMS_BY_COVER);
+            dptr->newtable = TABLE_COVERS;
+            dptr->extraseek = 0;
+            dptr->customaction = ONPLAY_NO_CUSTOMACTION;
+            dptr++;
+            shown++;
+            wants_covers = false;
+        }
+#endif
     }
 
     current_offset = 0;
@@ -2268,6 +2690,11 @@ int tagtree_load(struct tree_context* c)
 
     if (count < 0)
     {
+#ifdef TAGCACHE_LOWMEM
+        if (count == TAGTREE_NO_MEMORY)
+            splash(HZ*3, ID2P(LANG_TAGCACHE_NO_MEMORY));
+        else
+#endif
         if (count != RELOAD_TAGTREE)
             splash(HZ, ID2P(LANG_TAGCACHE_BUSY));
         else /* unload and re-init tagtree */
@@ -2332,6 +2759,11 @@ int tagtree_enter(struct tree_context* c, bool is_visible)
     }
     newextra = dptr->newtable;
 
+#ifdef HAVE_COVERS_SHORTCUTS
+    if (newextra == TABLE_COVERS)
+        return open_covers();
+#endif
+
     if (c->dirlevel >= MAX_DIR_LEVELS)
         return 0;
 
@@ -2382,7 +2814,14 @@ int tagtree_enter(struct tree_context* c, bool is_visible)
             {
                 int i, j;
 
-                csi = &menu->items[seek]->si;
+#ifdef TAGCACHE_LOWMEM
+                struct menu_entry *item = menu_item(menu, seek % TAGMENU_MAX_ITEMS);
+                csi = &item->si;
+                if (item->type == menu_byfirstletter)
+                    set_first_letter(csi, seek / TAGMENU_MAX_ITEMS);
+#else
+                csi = &menu_item(menu, seek)->si;
+#endif
                 c->currextra = 0;
 
                 unsigned char *name = dptr->name;
@@ -2399,10 +2838,10 @@ int tagtree_enter(struct tree_context* c, bool is_visible)
                     {
                         char* searchstring;
 
-                        if (csi->clause[i][j]->type == clause_logical_or)
+                        if (si_clause(csi, i, j)->type == clause_logical_or)
                             continue;
 
-                        source = csi->clause[i][j]->source;
+                        source = si_clause(csi, i, j)->source;
 
                         if (source == source_constant)
                             continue;
@@ -2411,7 +2850,7 @@ int tagtree_enter(struct tree_context* c, bool is_visible)
                         if (is_visible)
                             max_history_level = c->dirlevel - 1;
 
-                        searchstring=csi->clause[i][j]->str;
+                        searchstring=si_clause(csi, i, j)->str;
                         *searchstring = '\0';
 
                         id3 = audio_current_track();
@@ -2445,8 +2884,8 @@ int tagtree_enter(struct tree_context* c, bool is_visible)
                                 core_unpin(tagtree_handle);
                                 return 0;
                             }
-                            if (csi->clause[i][j]->numeric)
-                                csi->clause[i][j]->numeric_data = atoi(searchstring);
+                            if (si_clause(csi, i, j)->numeric)
+                                si_clause(csi, i, j)->numeric_data = atoi(searchstring);
                         }
 
 
@@ -2479,7 +2918,7 @@ int tagtree_enter(struct tree_context* c, bool is_visible)
             }
 
             c->currtable = newextra;
-            csi->result_seek[c->currextra] = seek;
+            RESULT_SEEK(c->currextra) = seek;
             if (c->currextra < csi->tagorder_count-1)
                 c->currextra++;
             else
@@ -2585,6 +3024,9 @@ static bool* fill_random_playlist_indexes(bool *bool_array, size_t arr_sz,
     if (track_count * sizeof(bool) > arr_sz || max_slots > track_count)
         return NULL;
 
+#ifdef HAVE_TAGTREE_REPAIRS
+    arr_sz = track_count;   /* not the whole buffer: 0.3 s, a gap in the music */
+#endif
     for (i = 0; i < arr_sz; i++) /* fill max_slots with TRUE */
         bool_array[i] = i < max_slots;
 
@@ -2684,7 +3126,8 @@ static bool insert_all_playlist(struct tree_context *c,
         {
             /* (voiced) */
             splash_progress(i, n, "%s (%s)", str(LANG_WAIT), str(LANG_OFF_ABORT));
-            if (action_userabort(TIMEOUT_NOBLOCK))
+            if (playlist ? action_userabort(TIMEOUT_NOBLOCK)
+                         : playlist_insert_context_userabort(&context))
             {
                 exit_loop_now = true;
                 break;
@@ -3064,6 +3507,26 @@ int tagtree_get_attr(struct tree_context* c)
 
     return attr;
 }
+
+#ifdef HAVE_COVERS_SHORTCUTS
+bool tagtree_is_at_album(struct tree_context *c)
+{
+    if (c->selected_item < c->special_entry_count)
+        return false;
+    return tagtree_get_attr(c) == FILE_ATTR_AUDIO ||
+           (c->currtable == TABLE_NAVIBROWSE &&
+            csi->tagorder[c->currextra] == tag_album);
+}
+#endif
+
+#ifdef HAVE_PLUGIN_REPAIRS
+bool tagtree_has_songs(struct tree_context *c)
+{
+    const struct tagentry *entry = tagtree_get_entry(c, c->selected_item);
+    return entry && entry->newtable != TABLE_ROOT &&
+           entry->newtable != TABLE_COVERS;
+}
+#endif
 
 int tagtree_get_icon(struct tree_context* c)
 {
