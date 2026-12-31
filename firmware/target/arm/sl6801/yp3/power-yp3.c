@@ -136,9 +136,7 @@ static const unsigned short core_ldo_mv[32] =
  * firmware; hardware need not established). The values found at boot stand
  * in for the fast ones and are put back exactly, since only the 192 MHz /
  * 1050 mV state is known to work. */
-#define MEM_TIMING_A_FIELDS      0x07bf07bfu  /* bits outside the field are kept */
 #define MEM_TIMING_A_SLOW        0x05820582u
-#define MEM_TIMING_B_FIELDS      0x1fu
 #define MEM_TIMING_B_SLOW        0x12u
 #define CORE_MV_SLOW_TIMING      1020               /* below: slow timing */
 
@@ -520,7 +518,8 @@ static int battery_sample(int mv)
 
 /* Charge current per board, mA (stock firmware's settings; the cells'
  * ratings are not known). A board no known stock build names may be
- * another model: it charges at the YP3's, the family's lowest. */
+ * another model: it charges at the YP3's, the family's lowest. So does the
+ * YP3-A3, whose stock's setting is 200 (F-0302), until a unit has run this. */
 unsigned yp3_charge_current_ma(void)
 {
     switch (yp3_board_is_known() ? yp3_board() : YP3_BOARD_YP3) {
@@ -657,7 +656,6 @@ void system_exception_wait(void)
  * (GUESS). */
 #define CLK_SEL_DIV_POLLS        10000u
 #define CLK_REG_FC               0x400800fcu
-#define P_60                     (PMU_BASE + 0x60)
 #define P_B0                     (PMU_BASE + 0xb0)
 #define P_B8                     (PMU_BASE + 0xb8)
 #define P_D0                     (PMU_BASE + 0xd0)

@@ -163,6 +163,11 @@
 #define PIN_KEY_LR_PULLDOWN YP3_PIN(3, 12, MUX_GPIO, 0, DIR_0, PULL_DOWN)
 #define PIN_KEY_LR_INPUT    YP3_PIN_INPUT(PIN_KEY_LR_PULLUP)
 #define PIN_KEY_LR_BIT      YP3_PIN_BIT(PIN_KEY_LR_PULLUP)
+#ifdef YP3_LAYOUT_12000
+/* The YP3-A3's card detect, low with a card in: its boot loader isn't known
+ * to set the pad (F-0302) */
+#define PIN_CARD_DETECT     YP3_PIN(3, 12, MUX_GPIO, 0, DIR_0, PULL_NONE)
+#endif
 /* Centre key: PMU event line on GPIO2.2 (mux 0xe, the pad's IRQ input). */
 #define GPIO_CENTER_KEY_BANK 2u
 #define GPIO_CENTER_KEY_PIN  2u

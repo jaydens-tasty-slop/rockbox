@@ -34,9 +34,6 @@
  * the working config writes ((PMU[0x20] | 0x80) << 8) | 0x20. Read as
  * value << 8 | PMU index; that layout is inferred, not documented. */
 #define EMERGENCY_CMD(index, value) ((value) << 8 | (index))
-/* PMU_D8 bit 1: cleared as in the validated recovery config; role
- * unknown. */
-#define PMU_D8_BIT1       2u
 
 /* Bridge transfer timing, as yp3dev does it: up to 64 status polls, 500 us
  * apart. The whole arming may read the 1 MHz counter

@@ -139,6 +139,10 @@ KEYS_ICODE static uint32_t ladder_decode(uint32_t raw)
 {
     switch (yp3_board()) {
     case YP3_BOARD_YP3S: return ladder_band_buttons(raw, LADDER(ladder_yp3s));
+#ifdef YP3_LAYOUT_12000
+    case YP3_BOARD_MP230:   /* their stock's bands lie in these (F-0302, F-0353) */
+    case YP3_BOARD_K177:
+#endif
     case YP3_BOARD_YP3A: return ladder_band_buttons(raw, LADDER(ladder_yp3a));
     case YP3_BOARD_YP3V:
         return ladder_band_buttons(raw, LADDER(ladder_yp3v)) |
@@ -550,6 +554,9 @@ KEYS_ICODE static void scan_tick(void)
 void button_init_device(void)
 {
     adc_init();
+#ifdef YP3_LAYOUT_12000
+    yp3_pin_config(PIN_OWNER_KEYS, PIN_CARD_DETECT);    /* nothing here reads it yet */
+#endif
     if (!yp3_adc_ready())
         return;
     buttons_ready = true;

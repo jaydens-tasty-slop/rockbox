@@ -19,25 +19,7 @@
 #include "config.h"
 #include "cpu.h"
 
-/* SPI NOR flash controller registers: sl6801.h. XIP read mode: the command
- * word the controller uses for XIP fetches.
- * The low byte is the flash opcode. The rest matches the controller's raw
- * command word for that opcode with bit 22 cleared and the
- * common bits 0x00a08000 added; the ROM initialiser also sets bit 25.
- * The meaning of the individual bits is not known. */
-/* Cold value, left by the boot ROM and bootloader: single-wire READ 0x03. */
-#define XIP_READ_SINGLE         0x02a09503
-/* Quad I/O fast read 0xEB. Needs the flash's QE bit, which this part has
- * set (SR2 == 2); we rely on it being set. */
-#define XIP_READ_QUAD           0x02a6bdeb
-
-/* NOR pads: bank 0 pads 0-5 (flash IO0-3, CLK, CS) get mux function 2, set
- * before switching to quad reads. They share the mux
- * word GPIO_MUX(0, 0..7) (yp3/gpio-yp3.h, 4 bits per pad) with pads 6-7,
- * whose fields are kept. */
-#define NOR_PAD_MUX             GPIO_BASE
-#define NOR_PAD_MUX_KEEP        0xff000000  /* pads 6-7 */
-#define NOR_PAD_MUX_FUNC2       0x00222222  /* pads 0-5: function 2 */
+/* SPI NOR flash controller registers and the XIP read words: sl6801.h. */
 
     .macro yp3_prepare_xip refusal
     /* Entry state: thread mode, privileged, only PRIMASK masking. */

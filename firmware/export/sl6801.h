@@ -5,9 +5,25 @@
 #define SL6801_RAM_SIZE 0x00080000
 /* Preserve the ROM working region until its standalone ABI is understood. */
 #define SL6801_CORE_RAM_BASE 0x00804c00
+/* Where the boot loader copies FIRM's first 4 KiB (tools/yp3/package.py puts
+ * the address in FIRM's header) */
+#ifdef YP3_LAYOUT_12000
+#define SL6801_PREFIX_RAM (SL6801_CORE_RAM_BASE + 0x40)
+#else
+#define SL6801_PREFIX_RAM SL6801_CORE_RAM_BASE
+#endif
 #define SL6801_MODULE_BASE 0x00860000
+/* FIRM: its header and prefix, then XIP code from 8 KiB on, up to the
+ * settings at 0x1fc000. YP3_LAYOUT_12000: an image for the players whose
+ * longer boot loader ends at 0x10a57 (F-0298 to F-0300); any other image
+ * overwrites its end. */
+#ifdef YP3_LAYOUT_12000
+#define SL6801_FLASH_BASE 0x00c14000
+#define SL6801_FLASH_SIZE 0x001e8000
+#else
 #define SL6801_FLASH_BASE 0x00c10000
 #define SL6801_FLASH_SIZE 0x001ec000
+#endif
 /* M4 alignment requirement; no architectural L1 cache assumed. */
 #if (CONFIG_PLATFORM & PLATFORM_NATIVE)
 #define CACHEALIGN_BITS 2
@@ -40,8 +56,24 @@
 /* 1 = enabled (set by the ROM initialiser). */
 #define SPI_NOR_CONTROL         0x00
 /* XIP read mode: the command word the controller uses for XIP fetches, the
- * low byte being the flash opcode (values in xip-setup.inc). */
+ * low byte being the flash opcode. */
 #define SPI_NOR_XIP_READ        0x20
+/* XIP read words: the low byte is the flash opcode. The rest matches the
+ * controller's raw command word for that opcode with bit 22 cleared and the
+ * common bits 0x00a08000 added; the ROM initialiser also sets bit 25.
+ * The meaning of the individual bits is not known. */
+/* Cold value, left by the boot ROM and bootloader: single-wire READ 0x03. */
+#define XIP_READ_SINGLE         0x02a09503
+/* Quad I/O fast read 0xEB. Needs the flash's QE bit, which this part has
+ * set (SR2 == 2); we rely on it being set. */
+#define XIP_READ_QUAD           0x02a6bdeb
+/* NOR pads: bank 0 pads 0-5 (flash IO0-3, CLK, CS) get mux function 2, set
+ * before switching to quad reads. They share the mux
+ * word GPIO_MUX(0, 0..7) (yp3/gpio-yp3.h, 4 bits per pad) with pads 6-7,
+ * whose fields are kept. */
+#define NOR_PAD_MUX             GPIO_BASE
+#define NOR_PAD_MUX_KEEP        0xff000000  /* pads 6-7 */
+#define NOR_PAD_MUX_FUNC2       0x00222222  /* pads 0-5: function 2 */
 /* The "XIP mapping register"; field meaning unknown. The
  * bootloader leaves 0 or 0x30; Rockbox must set 0x40 before its first XIP fetch. */
 #define SPI_NOR_XIP_MAP         0x24
@@ -53,10 +85,14 @@
  * ROM's USB mode sets bit 0, then bit 6. Role of either bit unknown. */
 #define SYS_REG_00              0x40000000
 /* Memory timing words: slow values below 1020 mV
- * core voltage; both are reset by the watchdog and the RESET pin.
- * Fields in power-yp3.c. */
+ * core voltage (power-yp3.c); both are reset by the watchdog and the RESET
+ * pin. */
 #define MEM_TIMING_A            0x40000004u
 #define MEM_TIMING_B            0x40000008u
+#define MEM_TIMING_A_FIELDS     0x07bf07bfu     /* bits outside the field are kept */
+#define MEM_TIMING_B_FIELDS     0x1fu
+#define MEM_TIMING_A_FAST       0x04830483u     /* as the boot loader sets it */
+#define MEM_TIMING_B_FAST       0x13u
 /* Core select: bit 0 reads 1 on the secondary core (CPU1), 0 on CPU0. The
  * ROM reset code sends the secondary core to the entry stored at
  * 0x30000600; our startup code uses it to keep
@@ -81,6 +117,8 @@
  * (set by the bootloader; we never change it). */
 #define CLK_PLL2                0x40080000
 #define CLK_PLL2_ENABLE         0xc0010000u
+#define CLK_PLL2_READY          (1u << 28)
+#define CLK_PLL2_COLD           0xd0010801u
 /* Audio PLL, two words.
  * Word 0: bits 31:30 enable (set 0xc0000000 to start), bit 28 locked (poll
  * after enabling), low bits 0x3040 select the 22.579 MHz MCLK (44.1 kHz
@@ -265,6 +303,8 @@
 /* Power-sequencer port P+0xd8, role unknown. Arming the recovery watchdog
  * writes it back with bit 1 cleared. */
 #define PMU_D8                  0x400850d8
+#define PMU_D8_BIT1             0x2u    /* cleared before the watchdog's start */
+#define P_60                    0x40085060      /* 0 running, 1 for the power-off */
 
 /* I2C controller 0 (0x40089000): the FM tuner bus; clock gate 0x50. The
  * register layout is in fmradio-i2c-yp3.c. */
@@ -409,6 +449,12 @@
 #define SCB_CPUID               0xe000ed00
 #define SCB_ICSR                0xe000ed04
 #define SCB_VTOR                0xe000ed08
+#define SCB_CCR                 0xe000ed14
+#define SCB_CCR_NONBASETHRDENA  (1 << 0)        /* thread mode may be entered with
+                                                 * an exception active */
+#define SCB_CCR_STKALIGN        (1 << 9)
+#define SYST_CSR                0xe000e010
+#define MPU_CTRL                0xe000ed94
 #define SCB_SHPR3               0xe000ed20      /* system handler priorities
                                                    12..15 (byte 0: DebugMon) */
 #define SCB_DFSR                0xe000ed30      /* debug fault status */

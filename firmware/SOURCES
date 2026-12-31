@@ -2123,6 +2123,9 @@ target/arm/sl6801/yp3/recovery-watchdog-yp3.c
 target/arm/sl6801/yp3/recovery-hw-yp3.S
 target/arm/sl6801/yp3/recovery-entry-yp3.S
 target/arm/sl6801/yp3/recovery-flags-yp3.c
+#ifdef YP3_LAYOUT_12000
+target/arm/sl6801/yp3/boot-any-yp3.c
+#endif
 #endif
 target/arm/sl6801/yp3/power-yp3.c
 target/arm/sl6801/yp3/debug-yp3.c

@@ -13,6 +13,8 @@ STARTUP(target/arm/sl6801/yp3/crt0.o)
 /* Flash: XIP code at SL6801_FLASH_BASE (flash offset 0x10000). The stock
  * bootloader copies the first 4 KiB of FIRM ([0xE430, 0xF430) in flash, filled
  * by the packager from the start of .text) to SRAM 0x804c00 and runs it.
+ * YP3_LAYOUT_12000: XIP code at 0x14000, [0x12470, 0x13470) copied to
+ * SRAM 0x804c40 (SL6801_PREFIX_RAM).
  * RAM: core data/bss/stacks from 0x804c00 up to the shared codec/plugin
  * arena at SL6801_MODULE_BASE; the top YP3_DIAG_RETAINED_BYTES hold records
  * that survive a watchdog reset. */

@@ -24,8 +24,8 @@
 #define VECTOR_TABLE_BYTES      ((16 + VECTOR_IRQS) * 4)
 
     /*
-     * The stock loader copies the first 4 KiB of the FIRM to 0x804c00 and
-     * enters that SRAM copy.  This stub uses only registers and a literal in
+     * The stock loader copies the first 4 KiB of the FIRM to
+     * SL6801_PREFIX_RAM and enters that SRAM copy.  This stub uses only registers and a literal in
      * the copied bytes, then transfers to the absolute XIP continuation.
      * Keep this section first in .text and below the copy boundary.
      */
@@ -48,9 +48,16 @@ yp3_stock_stub_entry:
 yp3_stock_stub_xip_setup:
 #endif
     cpsid   i
+#ifdef YP3_LAYOUT_12000
+    /* from any state (boot-any-yp3.c), still on the early entry's stack */
+    bl      yp3_early_window
+    cmp     r0, #0
+    beq     yp3_stock_stub_refused
+#else
     /* Stock loader setup alone does not establish the high-flash aperture.
      * This must run in the copied SRAM bytes, before the first XIP fetch. */
     yp3_prepare_xip yp3_stock_stub_refused
+#endif
     ldr     r0, 1f
     bx      r0
     .global yp3_stock_stub_refused

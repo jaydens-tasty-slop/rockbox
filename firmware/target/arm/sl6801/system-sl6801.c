@@ -19,12 +19,38 @@
  * safety limit). */
 #define CLK_GATE_POLLS     10000u
 
+#ifdef YP3_LAYOUT_12000
+struct yp3_boot_found yp3_boot_found;   /* Debug > View HW info shows it */
+
+static void boot_found_keep(void)
+{
+    const struct yp3_boot_found *f = &yp3_boot_found;
+    yp3_boot_found = *EARLY_FOUND;
+    dev_log("boot loader left lr %08lx msp %08lx vtor %08lx core %08lx, faults %lx",
+            (unsigned long)f->lr, (unsigned long)f->msp, (unsigned long)f->vtor,
+            (unsigned long)f->core, (unsigned long)f->done);
+    dev_log(" clk08 %08lx pll2 %08lx root %08lx cpu %08lx ahb %08lx counter %08lx "
+            "gates %08lx %08lx %08lx timing %08lx %02lx",
+            (unsigned long)f->clk08, (unsigned long)f->pll2, (unsigned long)f->root, (unsigned long)f->cpu,
+            (unsigned long)f->ahb, (unsigned long)f->counter,
+            (unsigned long)f->gates[0], (unsigned long)f->gates[1],
+            (unsigned long)f->gates[2], (unsigned long)f->timing[0],
+            (unsigned long)f->timing[1]);
+    dev_log(" nor clock %08lx control %08lx read %08lx map %08lx",
+            (unsigned long)f->nor_clock, (unsigned long)f->nor_control,
+            (unsigned long)f->nor_read, (unsigned long)f->nor_map);
+}
+#endif
+
 /* Clocks, XIP and the recovery watchdog are set up before C runs (copied
  * early entry + crt0.S); SysTick is started by the kernel
  * (kernel-sl6801.c). */
 void system_init(void)
 {
     yp3_dev_init();
+#ifdef YP3_LAYOUT_12000
+    boot_found_keep();
+#endif
 #ifdef YP3_WATCHDOG_POWEROFF
     /* before anything touches storage or the LCD */
     yp3_recovery_check_watchdog_reset();

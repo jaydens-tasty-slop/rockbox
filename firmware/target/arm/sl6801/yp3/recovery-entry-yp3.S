@@ -6,7 +6,10 @@
  * USB in dev builds) and arms the ~16 s watchdog (recovery-hw-yp3.S), then
  * continues to the XIP setup in crt0.S. All code
  * here must stay inside the copied prefix, below the temporary stack (app.lds
- * asserts this); calls and branches are PC-relative. */
+ * asserts this); calls and branches are PC-relative.
+ * YP3_LAYOUT_12000: that boot loader leaves another state (F-0342), and in
+ * it nothing found is a reason to stop: the entry sets what it needs, keeps
+ * what it found (struct yp3_boot_found) and never returns. */
 #include "config.h"
 #include "cpu.h"
 #include "pmu-yp3.h"
@@ -16,7 +19,7 @@
 .thumb
 /* Temporary stack: its top is 16 bytes below the end of the 4 KiB copied
  * prefix; app.lds keeps code below loadaddress + 0xbf0, leaving it ~1 KiB. */
-#define YP3_EARLY_STACK (SL6801_CORE_RAM_BASE + 0x1000 - 0x10)
+#define YP3_EARLY_STACK (SL6801_PREFIX_RAM + 0x1000 - 0x10)
 /* Stock loader entry context:
  * LoadFirmwareFromFlash calls the copied prefix with this MSP and LR. */
 #define YP3_EARLY_LOADER_MSP 0x83be58
@@ -46,6 +49,84 @@
 .type yp3_early_recovery_entry,%function
 .thumb_func
 yp3_early_recovery_entry:
+#ifdef YP3_LAYOUT_12000
+ mrs r8,primask
+ cpsid i
+ mrs r7,control
+ mrs r6,ipsr
+ mov r4,lr
+ mrs r5,msp
+ mrs r9,basepri
+ mrs r10,faultmask
+ /* No MPU, SysTick or traps; masks open but PRIMASK; MSP, ours. The vector
+  * table and the NVIC are crt0's to set, before it unmasks. */
+ movs r0,#0
+ ldr r1,=MPU_CTRL
+ str r0,[r1]
+ ldr r1,=SYST_CSR
+ str r0,[r1]
+ ldr r1,=SCB_CCR
+ mov r2,#SCB_CCR_STKALIGN
+ str r2,[r1]
+ ldr r1,=FPU_FPCCR
+ str r0,[r1]
+ msr basepri,r0
+ cpsie f
+ msr control,r0
+ isb
+ ldr r1,=YP3_EARLY_STACK
+ msr msp,r1
+ isb
+ cbz r6,1f
+ /* Called from an exception handler: leave it, into thread mode, or no
+  * interrupt of its priority would ever come */
+ ldr r1,=SCB_CCR
+ orr r2,r2,#SCB_CCR_NONBASETHRDENA
+ str r2,[r1]
+ dsb
+ mov r2,#0x01000000         /* xPSR: Thumb */
+ adr r1,1f
+ push {r1,r2}
+ push {r0-r3,r12,lr}
+ mvn lr,#6                  /* 0xfffffff9: thread mode, MSP, no FP frame */
+ bx lr
+ .balign 4
+1:
+ ldr r3,=EARLY_FOUND_ADDRESS
+ orr r6,r6,r7,lsl #12
+ orr r6,r6,r8,lsl #16
+ orr r6,r6,r10,lsl #17
+ orr r7,r6,r9,lsl #20
+ ldr r6,=SCB_VTOR
+ ldr r6,[r6]
+ stmia r3,{r4-r7}           /* lr, msp, vtor, core */
+ bl yp3_early_devices
+ /* The watchdog before the clocks: if one stops the CPU, it resets */
+ sub sp,#OUT_SIZE
+ mov r0,sp
+ bl yp3_early_recovery_arm_flags
+ cbz r0,2f
+ ldr r0,=WDT_CAL_16S
+ ldr r1,[sp,#OUT_EMERGENCY_CMD]
+ ldr r2,[sp,#OUT_PMU_D8]
+ bl yp3_recovery_watchdog_prepare
+ b 3f
+2:
+ /* The PMU wasn't as expected, or took only a part. A reason half set is
+  * 0, 1 or 7, never 6 (recovery-flags-yp3.c). On without the early
+  * watchdog, dev builds too: back in the boot loader the player would sit
+  * there with interrupts masked (F-0343). */
+ ldr r1,=EARLY_FOUND_ADDRESS
+ movs r0,#BOOT_UNARMED
+ str r0,[r1,#BOOT_FOUND_DONE]
+ ldr r1,=WDT_BASE
+ movs r0,#0
+ str r0,[r1,#WDT_SELECTOR]
+3:
+ add sp,#OUT_SIZE
+ bl yp3_early_clocks
+ b.w yp3_stock_stub_xip_setup
+#else /* !YP3_LAYOUT_12000 */
  /* Refuse (return 0 to the loader, see early_invalid) unless the context is
   * the stock loader's: its return address, thread mode, MSP in use, IRQs
   * masked by PRIMASK only, its stack, our core type, ROM VTOR, no live FP
@@ -160,6 +241,7 @@ early_invalid:
  movs r0,#0
  msr apsr_nzcvq,r12
  bx lr
+#endif
 .ltorg
 .size yp3_early_recovery_entry,.-yp3_early_recovery_entry
 

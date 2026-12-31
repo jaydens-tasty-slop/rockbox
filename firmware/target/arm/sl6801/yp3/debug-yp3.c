@@ -13,6 +13,7 @@
 #include "mmio-sl6801.h"
 #include "pmu-yp3.h"
 #include "board-yp3.h"
+#include "recovery-yp3.h"
 #include <string.h>
 
 /* The board, what told it, and the installer's board flag (flash
@@ -20,7 +21,11 @@
 static int board_lines(int line)
 {
     static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V",
-                                        "YP3-C", "YP3-A2" };
+                                        "YP3-C", "YP3-A2",
+#ifdef YP3_LAYOUT_12000
+                                        "YP3-A3 (MP230)", "YP3-A3 (K177)",
+#endif
+                                      };
 #if defined(YP3_VARIANT_A) || defined(YP3_VARIANT_S)
     lcd_putsf(0, line++, "Board %s by build", names[yp3_board()]);
 #else
@@ -28,7 +33,11 @@ static int board_lines(int line)
     static const char *const hows[] = { "?", "stock build", "key test", "app pick", "CLI pick" };
     struct yp3_board_info b;
     yp3_board_info(&b);
+#ifdef YP3_LAYOUT_12000     /* no room for "Board" before these names */
+    lcd_putsf(0, line++, "%s %s", names[yp3_board()], sources[b.source]);
+#else
     lcd_putsf(0, line++, "Board %s %s", names[yp3_board()], sources[b.source]);
+#endif
 #endif
     lcd_putsf(0, line++, "Charge %u mA, %s", yp3_charge_current_ma(),
               yp3_board_is_known() ? "named" : "unsure");
@@ -51,6 +60,18 @@ static int board_lines(int line)
     else
         lcd_putsf(0, line++, "Table no FIRM entry");
 #endif
+#ifdef YP3_LAYOUT_12000
+    const struct yp3_boot_found *f = &yp3_boot_found;
+    lcd_putsf(0, line++, "LR %06lx SP %06lx", (unsigned long)f->lr, (unsigned long)f->msp);
+    lcd_putsf(0, line++, "VT %06lx core %lx", (unsigned long)f->vtor, (unsigned long)f->core);
+    lcd_putsf(0, line++, "PLL %08lx %lx", (unsigned long)f->pll2, (unsigned long)f->root);
+    lcd_putsf(0, line++, "CPU %lx AHB %lx", (unsigned long)f->cpu, (unsigned long)f->ahb);
+    lcd_putsf(0, line++, "MEM %08lx %lx", (unsigned long)f->timing[0], (unsigned long)f->timing[1]);
+    lcd_putsf(0, line++, "NOR %lx %lx %lx", (unsigned long)f->nor_clock,
+              (unsigned long)f->nor_control, (unsigned long)f->nor_map);
+    lcd_putsf(0, line++, " %08lx faults %lx", (unsigned long)f->nor_read,
+              (unsigned long)f->done);
+#endif
     return line;
 }
 
@@ -61,6 +82,9 @@ bool dbg_hw_info(void)
         int line = 0;
         struct storage_info info;
         lcd_clear_display();
+#ifdef YP3_LAYOUT_12000     /* not all lines fit: an owner's report needs these */
+        line = board_lines(line);
+#endif
         lcd_putsf(0, line++, "SoC   SL6801 (2x M4)");
         lcd_putsf(0, line++, "CPU   %ld MHz", cpu_frequency / 1000000);
         lcd_putsf(0, line++, "CLK   %08lx", (unsigned long)REG(CLK_CPU));
@@ -81,7 +105,9 @@ bool dbg_hw_info(void)
                   (unsigned long)((uint64_t)info.num_sectors *
                                   info.sector_size >> 20));
         lcd_putsf(0, line++, "Up    %ld s", current_tick / HZ);
+#ifndef YP3_LAYOUT_12000
         line = board_lines(line);
+#endif
         lcd_update();
         int btn = button_get_w_tmo(HZ / 2);
         if (btn == BUTTON_LEFT || btn == BUTTON_SELECT)

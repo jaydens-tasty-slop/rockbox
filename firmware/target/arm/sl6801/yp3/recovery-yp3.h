@@ -23,6 +23,20 @@
                                        landed */
 #define EARLY_OUT_WORDS         4
 
+#ifdef YP3_LAYOUT_12000
+#ifndef YP3_RECOVERY_WATCHDOG
+#error "YP3_LAYOUT_12000 starts through the early entry: YP3_RECOVERY_WATCHDOG"
+#endif
+/* What the boot loader left, until system_init() keeps it: at the start of
+ * the codec arena, which nothing uses before that */
+#define EARLY_FOUND_ADDRESS SL6801_MODULE_BASE
+/* yp3_boot_found.done, at this offset: what didn't go as it should */
+#define BOOT_FOUND_DONE     16
+#define BOOT_PLL2_LATE      1   /* its ready bit never came */
+#define BOOT_SINGLE_READS   2   /* quad flash reads failed */
+#define BOOT_UNARMED        4   /* no watchdog in this run */
+#endif
+
 #ifdef __ASSEMBLER__
     .macro yp3_recovery_wait
     ldr r0, =SL6801_COUNTER_LO
@@ -32,6 +46,19 @@
     .endm
 #else
 #include <stdint.h>
+
+#ifdef YP3_LAYOUT_12000
+struct yp3_boot_found {
+    uint32_t lr, msp, vtor;     /* recovery-entry-yp3.S writes these four */
+    uint32_t core;              /* IPSR | CONTROL << 12 | PRIMASK << 16 |
+                                 * FAULTMASK << 17 | BASEPRI << 20 */
+    uint32_t done;              /* BOOT_* */
+    uint32_t clk08, pll2, root, cpu, ahb, nor_clock, counter, gates[3], timing[2];
+    uint32_t nor_control, nor_read, nor_map;
+};
+#define EARLY_FOUND ((struct yp3_boot_found *)EARLY_FOUND_ADDRESS)
+extern struct yp3_boot_found yp3_boot_found;    /* system-sl6801.c */
+#endif
 
 /* Program the watchdog (mode 0x2001, selector 0x71, calibration word
  * 0x7fff00: ~16 s) and the PMU emergency command (recovery-hw-yp3.S).

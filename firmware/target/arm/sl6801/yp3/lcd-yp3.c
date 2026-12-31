@@ -630,9 +630,9 @@ static int panel_restart(struct cold_ctx *c)
     yp3_pin_write(PIN_OWNER_LCD, reset, false);
     if (delay_units(10)) return 1;
     yp3_pin_write(PIN_OWNER_LCD, reset, true);
-    if (delay_units(yp3_board() == YP3_BOARD_YP3A ? 120 : 50)) return 1;
+    if (delay_units(YP3_BOARD_LIKE_A(yp3_board()) ? 120 : 50)) return 1;
 
-    if (yp3_board() == YP3_BOARD_YP3A) return send_table(TABLE(init_yp3a));
+    if (YP3_BOARD_LIKE_A(yp3_board())) return send_table(TABLE(init_yp3a));
     if (yp3_board() == YP3_BOARD_YP3S) return send_table(TABLE(init_yp3s));
     if (yp3_board() == YP3_BOARD_YP3A2) return send_table(TABLE(init_yp3a2));
     if (panel_init(c)) return 1;
@@ -659,8 +659,15 @@ static void controller_config(void)
  * First the board flag an installer wrote (board_flag()), then the stock
  * partition table at flash 0xd000, which Rockbox never
  * writes: its firmware entry (from stock firmware) gives "FIRM", 0xe000,
- * then the stock firmware's length, which differs per board. */
+ * then the stock firmware's length, which differs per board.
+ * (YP3_LAYOUT_12000: the table is at 0x11000, and FIRM at 0x12000.) */
+#ifdef YP3_LAYOUT_12000
+#define STOCK_FIRM_ENTRY    ((const volatile uint32_t *)0xc11010u)  /* XIP */
+#define STOCK_FIRM_START    0x12000u
+#else
 #define STOCK_FIRM_ENTRY    ((const volatile uint32_t *)0xc0d010u)  /* XIP */
+#define STOCK_FIRM_START    0xe000u
+#endif
 #define STOCK_FIRM_TAG      0x4d524946u                             /* "FIRM" */
 /* Not listed: 0x178418, a later YP3 build that has also been found on a
  * YP3-A (the table keeps the length of the stock last installed): it is
@@ -670,6 +677,10 @@ static const struct stock_firm {
     enum yp3_board board;
     bool cell_unknown;      /* charges as a board no stock build names */
 } stock_firm[] = {
+#ifdef YP3_LAYOUT_12000     /* no other board's stock has this table */
+    { 0x16f050u, YP3_BOARD_MP230, true },   /* rockbox issue 42's (F-0301) */
+    { 0x179970u, YP3_BOARD_K177, true },    /* rockbox issue 71's (F-0353) */
+#else
     { 0x192b18u, YP3_BOARD_YP3 },
     { 0x192570u, YP3_BOARD_YP3 },      /* the Genai GN-408's stock */
     { 0x194880u, YP3_BOARD_YP3 },      /* 2.0.46, with a 0x500 boot header (below) */
@@ -686,6 +697,7 @@ static const struct stock_firm {
     { 0x194b40u, YP3_BOARD_YP3C, true },   /* a second YP3-C stock build */
     { 0x1cb8c0u, YP3_BOARD_YP3A2, true },   /* rockbox issue 65's (F-0324): its
                                             * stock charges at 200 */
+#endif
 };
 
 /* Then, for a table not listed, the boot loader's header word at flash 0x1c
@@ -699,7 +711,7 @@ static const struct stock_firm {
 static const struct stock_firm *listed_stock(uint32_t *len)
 {
     *len = 0;
-    if (STOCK_FIRM_ENTRY[0] == STOCK_FIRM_TAG && STOCK_FIRM_ENTRY[1] == 0xe000u) {
+    if (STOCK_FIRM_ENTRY[0] == STOCK_FIRM_TAG && STOCK_FIRM_ENTRY[1] == STOCK_FIRM_START) {
         *len = STOCK_FIRM_ENTRY[2];
         for (unsigned i = 0; i < sizeof stock_firm / sizeof stock_firm[0]; i++)
             if (stock_firm[i].len == *len)
@@ -722,12 +734,17 @@ static const struct stock_firm *listed_stock(uint32_t *len)
 #define BOARD_FLAG_VERSION  1u
 #define BOARD_FLAG_HOW_STOCK 1u     /* "how": a stock build it knows names it */
 static const struct { char id[16]; enum yp3_board board; } flag_ids[] = {
+#ifdef YP3_LAYOUT_12000
+    { "yp3-mp230", YP3_BOARD_MP230 },
+    { "yp3-k177", YP3_BOARD_K177 },
+#else
     { "yp3",   YP3_BOARD_YP3 },
     { "yp3-s", YP3_BOARD_YP3S },
     { "yp3-a", YP3_BOARD_YP3A },
     { "yp3-v", YP3_BOARD_YP3V },
     { "yp3-c", YP3_BOARD_YP3C },
     { "yp3-a2", YP3_BOARD_YP3A2 },
+#endif
 };
 
 static uint32_t le32(const uint8_t *p)
@@ -801,6 +818,13 @@ static void board_from_flash(void)
                                  : listed >= 0;
     if (stock && stock->cell_unknown)
         yp3_board_known = false;
+#ifdef YP3_LAYOUT_12000
+    yp3_board_known = false;    /* until one has run it */
+    if (flash_board < 0) {      /* nothing at run time tells the two apart */
+        flash_board = YP3_BOARD_MP230;
+        board_source = YP3_SOURCE_BOOT;
+    }
+#else
     if (flash_board < 0) {
         board_source = YP3_SOURCE_MEASURED;
         if (BOOT_HEADER_1C == BOOT_HEADER_1C_YP3V) {
@@ -808,6 +832,7 @@ static void board_from_flash(void)
             board_source = YP3_SOURCE_BOOT;
         }
     }
+#endif
     if (flash_board >= 0)
         yp3_board_id = flash_board;
 }
@@ -889,7 +914,11 @@ static int detect_board(struct cold_ctx *c, bool *started)
     }
 #ifdef YP3_DEV
     static const char *const names[] = { "YP3", "YP3-S", "YP3-A", "YP3-V",
-                                        "YP3-C", "YP3-A2" };
+                                        "YP3-C", "YP3-A2",
+#ifdef YP3_LAYOUT_12000
+                                        "YP3-A3 (MP230)", "YP3-A3 (K177)",
+#endif
+                                      };
     dev_log("board: %s (%s, how %u, %s by stock, stock firmware %06lx, boot "
             "header %03lx, key ladder %03lx, TE edges %u)", names[yp3_board_id],
             flash_flag ? "flag" : "no flag", flash_how,
@@ -907,9 +936,11 @@ static int cold_start(void)
     /* Cold boot leaves clock source 8 disabled (CLK_ROOT == 0x51); it is
      * enabled below after the 0x5c gate is acknowledged. Refuse unless
      * CLK_ROOT is in its cold state (or a transfer is in flight). */
+#ifndef YP3_LAYOUT_12000    /* there boot-any-yp3.c has set and reset both */
     if (REG(CLK_ROOT) != CLK_ROOT_COLD)
         return 1;
     if (REG(LCD_STATUS) & LCD_STATUS_BUSY) return 1;
+#endif
 
     /* The key ladder pad must be analog before the LCD bus works (else
      * coloured noise; only its mux is set here, the full setup is what the

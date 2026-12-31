@@ -44,6 +44,14 @@ CLOCK_CODE void yp3_nor_clock_init(void)
     uint32_t mask;
     uint32_t clock = REG(CLK_SEL_2B);
     __asm__ volatile("mrs %0,primask" : "=r"(mask));
+#ifdef YP3_LAYOUT_12000
+    /* boot-any-yp3.c has set all this. Single reads aren't proven at the
+     * faster clock: stay at the slow one, as when the switch doesn't take. */
+    if (REG(SPI_NOR_BASE + SPI_NOR_XIP_READ) == XIP_READ_QUAD)
+        yp3_nor_clock32_set((clock & ~NOR_CLK_FIELDS) | NOR_CLOCK);
+    (void)mask;
+    return;
+#endif
     /* Expected state: IRQs masked, bootloader clock, controller enabled and
      * XIP mapped by crt0. Anything else: park rather than guess. */
     if (mask != 1u || (clock & NOR_CLK_FIELDS) != NOR_CLK_COLD ||

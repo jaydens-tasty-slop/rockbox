@@ -22,6 +22,9 @@ yp3_nor_clock32_set:
     dsb
     ldr r2, =CLK_SEL_2B
     ldr r0, [r2]
+#ifdef YP3_LAYOUT_12000
+    push {r0}
+#endif
     bic r0, r0, #CLK_SEL_2B_GATE
     str r0, [r2]                 /* Gate off (selector 0x2b = 43). */
     ldr r0, [r2]
@@ -38,8 +41,17 @@ yp3_nor_clock32_set:
     dsb
     isb
     ldr r0, [r2]
+#ifdef YP3_LAYOUT_12000
+    pop {r12}
+    cmp r0, r1
+    it ne
+    strne r12, [r2]             /* back to the clock that worked */
+    dsb
+    isb
+#else
     cmp r0, r1
     bne yp3_nor_clock32_park
+#endif
     msr primask, r3
     bx lr
 .global yp3_nor_clock32_park

@@ -44,6 +44,9 @@ XIP_CODEC_ALL := $(XIP_CODEC_NAMES)
 xipcodecs-all: $(XIP_CODEC_ALL:%=$(XIPCODECDIR)/%.flash)
 XIPCODECS := $(XIP_CODEC_NAMES:%=$(XIPCODECDIR)/%.flash)
 XIPCODEC_FLASH := $(XIPCODECDIR)/codecs.flash
+# the area from the config (CPU address, size), for the packer
+XIP_CODEC_AREA := $(shell echo XIP_CODEC_AREA_START XIP_CODEC_AREA_SIZE | \
+	$(CC) $(PPCFLAGS) -E -P -x c -include config.h - | tail -n 1)
 
 xipcodecs: $(XIPCODEC_FLASH)
 
@@ -107,4 +110,4 @@ $(XIPCODECDIR)/%.flash: $(XIPCODECDIR)/%.elf $(XIPCODEC_DIR)/xip-codec.py
 
 $(XIPCODEC_FLASH): $(XIPCODECS) $(XIPCODEC_DIR)/xip-codec.py
 	$(call PRINTS,XIP $(@F))python3 $(XIPCODEC_DIR)/xip-codec.py pack \
-		$@ $(XIPCODECS)
+		$@ $(XIP_CODEC_AREA) $(XIPCODECS)

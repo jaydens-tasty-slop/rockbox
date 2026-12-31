@@ -227,8 +227,12 @@
  * links below the area; the dev sdpush bundle starts at its end. */
 #ifndef SIMULATOR   /* the simulator loads them whole */
 #define HAVE_XIP_CODECS
+#ifdef YP3_LAYOUT_12000     /* its core starts 16 KiB later */
+#define XIP_CODEC_AREA_START 0x00ce4000 /* flash offset 0x0e4000 */
+#else
 #define XIP_CODEC_AREA_START 0x00ce0000 /* flash offset 0x0e0000 */
-#define XIP_CODEC_AREA_SIZE  0x00070000 /* to flash offset 0x150000 */
+#endif
+#define XIP_CODEC_AREA_SIZE  0x00070000 /* to flash offset 0x154000, 0x150000 */
 #endif
 /* HE-AAC: the SBR decoder (config.h enables it only with a 512 KiB codec
  * area) with its state trimmed to fit the arena plus the playback memory
