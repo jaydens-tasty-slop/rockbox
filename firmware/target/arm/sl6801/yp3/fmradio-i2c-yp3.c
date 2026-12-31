@@ -5,6 +5,8 @@
  *   +0 control (bit31 reset/busy, [3:0] divider: 24 MHz >> (n+1))
  *   +4 command (bit31 go, bit0 START, bit1 READ, bit2 NACK, bit3 STOP)
  *   +8 tx data, +0xc rx data, +0x10 status (bit15 NACK, write 1 to clear)
+ * On the YP3-M800 the touch keys are on this bus too, polled from the button
+ * tick: a transfer takes the bus from that poll (touchkeys-yp3.h).
  */
 #include "config.h"
 #include "system.h"
@@ -12,19 +14,9 @@
 #include "gpio-yp3.h"
 #include "power.h"
 #include "mmio-sl6801.h"
+#include "i2c-yp3.h"
+#include "touchkeys-yp3.h"
 
-#define I2C(o)      REG(I2C0_BASE + (o))
-#define I2C_CTRL    0x00u
-#define I2C_CMD     0x04u
-#define I2C_TX      0x08u
-#define I2C_RX      0x0cu
-#define I2C_STATUS  0x10u
-#define CMD_GO      0x80000000u
-#define CMD_START   0x01u
-#define CMD_READ    0x02u
-#define CMD_NACK    0x04u
-#define CMD_STOP    0x08u
-#define STATUS_NACK 0x8000u
 /* Controller reset writes this to the status register: bit 15 clears a stale NACK; bit 14's role is unknown. */
 #define STATUS_RESET_CLEAR 0xc000u
 #define CTRL_RESET  0x80000000u   /* set to reset; reads 1 until done */
@@ -33,6 +25,7 @@
 /* 24 MHz / 2^(n+1): 8 is ~47 kHz; 6 (~190 kHz, the tuner takes
  * 400) cut the RDS poll from 6.4% to 2.5% CPU */
 #define CTRL_DIV_190KHZ 6u
+#define CTRL_DIV_94KHZ  7u
 #define POLLS       100000u       /* bound on every busy poll */
 /* Delay between the I2C setup and the reference clock: 100 ms (purpose not
  * established). */
@@ -67,8 +60,8 @@ static bool i2c_start(unsigned char address)
 /* False if init found the controller's clock gate dead: no bus access. */
 static bool i2c_ready;
 
-int fmradio_i2c_write(unsigned char address, const unsigned char *buf,
-                      int count)
+static int i2c_write(unsigned char address, const unsigned char *buf,
+                     int count)
 {
     if (!i2c_ready || !i2c_start(address & ~1))
         return -1;
@@ -85,7 +78,7 @@ int fmradio_i2c_write(unsigned char address, const unsigned char *buf,
     return 0;
 }
 
-int fmradio_i2c_read(unsigned char address, unsigned char *buf, int count)
+static int i2c_read(unsigned char address, unsigned char *buf, int count)
 {
     if (!i2c_ready || !i2c_start(address | 1))
         return -1;
@@ -99,20 +92,73 @@ int fmradio_i2c_read(unsigned char address, unsigned char *buf, int count)
     return 0;
 }
 
-void fmradio_i2c_init(void)
+int fmradio_i2c_write(unsigned char address, const unsigned char *buf,
+                      int count)
+{
+    touchkeys_bus_take();
+    int r = i2c_write(address, buf, count);
+    touchkeys_bus_give();
+    return r;
+}
+
+int fmradio_i2c_read(unsigned char address, unsigned char *buf, int count)
+{
+    touchkeys_bus_take();
+    int r = i2c_read(address, buf, count);
+    touchkeys_bus_give();
+    return r;
+}
+
+/* The controller's clock, pads, reset and rate */
+static bool i2c_open(uint32_t scl, uint32_t sda, uint32_t div)
 {
     /* Clock gate 0x50 (request + ack), then clock 0x3a. */
     i2c_ready = sl6801_clock_gate_enable(CLK_GATE_ID_I2C0);
     if (!i2c_ready)
-        return;
+        return false;
     REG(CLK_SEL_3A) |= CLK_SEL_ENABLE;
-    yp3_pin_config(PIN_OWNER_TUNER, PIN_TUNER_SCL);
-    yp3_pin_config(PIN_OWNER_TUNER, PIN_TUNER_SDA);
+    yp3_pin_config(PIN_OWNER_TUNER, scl);
+    yp3_pin_config(PIN_OWNER_TUNER, sda);
     I2C(I2C_CTRL) |= CTRL_RESET;
     for (unsigned i = 0; i < POLLS && (I2C(I2C_CTRL) & CTRL_RESET); i++)
         ;
     I2C(I2C_STATUS) = STATUS_RESET_CLEAR;
-    I2C(I2C_CTRL) = (I2C(I2C_CTRL) & ~CTRL_DIV_MASK) | CTRL_DIV_190KHZ;
+    I2C(I2C_CTRL) = (I2C(I2C_CTRL) & ~CTRL_DIV_MASK) | div;
+    return true;
+}
+
+/* The touch key chip's rate is not known beyond the 100 kHz that stock
+ * firmware asks for, so the tuner takes that too there. */
+bool yp3_i2c_open_keys(void)
+{
+    return i2c_open(PIN_TUNER_SCL_M800, PIN_TUNER_SDA_M800, CTRL_DIV_94KHZ);
+}
+
+/* One byte is read and nothing written, so another chip there would keep its
+ * set-up. A bus held low answers at every address: the one beside it, which no
+ * known board uses, must not. The chip may miss the first try, so a few. */
+#define NOBODYS_ADDRESS     0x5au
+#define KEYS_TRIES          5
+#define KEYS_TRY_US         20000u
+
+bool yp3_i2c_keys_answer(void)
+{
+    unsigned char byte;
+    bool answer = false;
+    if (yp3_i2c_open_keys())
+        for (unsigned i = 0; i < KEYS_TRIES && !answer; i++) {
+            sl6801_udelay(KEYS_TRY_US);
+            answer = i2c_read(TOUCHKEYS_ADDRESS, &byte, 1) == 0 &&
+                     i2c_read(NOBODYS_ADDRESS, &byte, 1) != 0;
+        }
+    i2c_open(PIN_TUNER_SCL, PIN_TUNER_SDA, CTRL_DIV_190KHZ);
+    return answer;
+}
+
+void fmradio_i2c_init(void)
+{
+    if (!i2c_open(PIN_TUNER_SCL, PIN_TUNER_SDA, CTRL_DIV_190KHZ))
+        return;
     sl6801_udelay(SETUP_DELAY_US);
     /* 12 MHz tuner reference: clock 0x1c, enable, out on
      * GPIO3.11; the tuner runs in 12 MHz mode (RDA5802_POWERCFG_INIT). */
