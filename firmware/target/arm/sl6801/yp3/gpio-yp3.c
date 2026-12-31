@@ -31,7 +31,7 @@ static const struct {
     { 1, 20, PIN_OWNER_AUDIO }, { 1, 21, PIN_OWNER_AUDIO },
     { 1, 30, PIN_OWNER_AUDIO },
     { 1, 17, PIN_OWNER_BACKLIGHT },
-    { 1, 6, PIN_OWNER_BACKLIGHT },  /* the YP3-M800's key light */
+    { 1, 6, PIN_OWNER_BACKLIGHT },  /* the YP3-B27's key light */
     { 3, 0, PIN_OWNER_KEYS }, { 3, 12, PIN_OWNER_KEYS },
     { 2, 2, PIN_OWNER_KEYS },
     { 1, 22, PIN_OWNER_USB }, { 1, 23, PIN_OWNER_USB },

@@ -15,6 +15,11 @@
  *    its key ladder are its own (F-0324 to F-0326). No unit has run Rockbox
  *    yet. Only the flash names it: the installer's flag or its stock build,
  *    never a measurement.
+ *  - YP3-B27 (rockbox issue 68): the YP3's power, an ST7735S panel, the seven
+ *    front keys on a touch chip on the tuner's I2C bus, their light on
+ *    GPIO1.6, Vol+ and Vol- on the key ladder, a power key on the PMU (F-0333
+ *    to F-0335, from its stock firmware). No unit has run this yet. Named by
+ *    the flag or its stock build, else by an answer from its touch chip.
  * One image runs on all of them: the panel driver detects the board before
  * its first start (lcd-yp3.c), before anything else asks. -DYP3_VARIANT_S or
  * -DYP3_VARIANT_A fixes the board at build time instead (bring-up), and
@@ -32,6 +37,7 @@ enum yp3_board {
     YP3_BOARD_YP3V,
     YP3_BOARD_YP3C,
     YP3_BOARD_YP3A2,
+    YP3_BOARD_B27,
 };
 
 /* yp3_board_is_known(): whether a known stock build names the board (not
@@ -74,6 +80,7 @@ static inline bool yp3_board_is_known(void)
 enum yp3_board_source {
     YP3_SOURCE_FLAG,        /* the installer's board flag */
     YP3_SOURCE_STOCK,       /* a stock build the list knows */
+    YP3_SOURCE_KEYS,        /* a touch key chip, the YP3-B27's */
     YP3_SOURCE_BOOT,        /* the YP3-V's boot loader */
     YP3_SOURCE_MEASURED,    /* the key ladder and the panel's TE */
 };
@@ -106,7 +113,14 @@ static inline int yp3_board_switch(void)
  * row 0, and it sleeps on the plain commands. */
 static inline bool yp3_board_st7735(void)
 {
-    return yp3_board_switch() || yp3_board() == YP3_BOARD_YP3A2;
+    return yp3_board_switch() || yp3_board() == YP3_BOARD_YP3A2 ||
+           yp3_board() == YP3_BOARD_B27;
+}
+
+/* The PMU's key is a side Power key, not the centre key */
+static inline bool yp3_board_power_key(void)
+{
+    return yp3_board() == YP3_BOARD_YP3V || yp3_board() == YP3_BOARD_B27;
 }
 
 #endif

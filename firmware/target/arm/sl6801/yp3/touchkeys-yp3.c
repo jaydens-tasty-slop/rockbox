@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Copyright (C) 2026 Jayden Milne */
-/* Touch keys of the YP3-M800: a capacitive key chip at 7-bit address 0x2c on
- * the tuner's I2C bus (F-0334, F-0362). The register list is written once at
+/* Touch keys of the YP3-B27: a capacitive key chip at 7-bit address 0x2c on
+ * the tuner's I2C bus (F-0334). The register list is written once at
  * the start. The poll (write 0x31, then read two bytes in a new transfer) runs
  * from the button tick, one bus command per tick, and never waits there. The
  * second byte read has a bit for each key; exactly one bit set is a key.
@@ -73,8 +73,8 @@ void touchkeys_init(void)
 /* ---- the poll, from the button tick ---- */
 
 /* Menu and Back are a game controller's buttons, which every screen and plugin
- * knows (keymap-pad.c): Home and B. The owner of a YP3-M800 has pressed all
- * seven (F-0360). */
+ * knows (keymap-pad.c): Home and B. All seven were pressed on another player
+ * with this chip (F-0360), none on a YP3-B27 yet. */
 static const uint32_t key_buttons[8] = {
     [0] = BUTTON_DOWN, [1] = BUTTON_LEFT, [2] = BUTTON_UP,
     [3] = BUTTON_SELECT, [4] = BUTTON_RIGHT, [5] = BUTTON_PAD_HOME,

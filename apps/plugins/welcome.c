@@ -36,9 +36,12 @@
 #else
 /* Home (keymap-yp3.c), and only Home, to teach it: Up + Left (the YP3-S's
  * Up + Right reads as it too), or a tap of on/off where a board has that key
- * (the TS17, which can't press the chord, and the YP3-V) */
+ * (the TS17, which can't press the chord, and the YP3-V), or the YP3-B27's
+ * Menu key, which plugins get as a game controller's */
 #define CONTINUE_KEYS    (BUTTON_UP | BUTTON_LEFT)
-#ifdef BUTTON_POWER
+#if defined(YP3_SL6801) && defined(HAVE_BLUETOOTH_HID)
+#define CONTINUE_ALT     (BUTTON_POWER | BUTTON_PAD_MENU)
+#elif defined(BUTTON_POWER)
 #define CONTINUE_ALT     BUTTON_POWER
 #else
 #define CONTINUE_ALT     0
@@ -90,7 +93,7 @@ enum plugin_status plugin_start(const void *parameter)
     const char *home = rb->key_text(KEY_TEXT_WELCOME);
     char text[sizeof(welcome_text) + 128];
 
-    if (boot && seen())
+    if (boot && (!*home || seen()))     /* a player with no words has no need */
         return PLUGIN_OK;
     /* A boot with the cable in (straight after an install) goes into USB
      * mode: leave the cable to the UI and show this on a later boot */

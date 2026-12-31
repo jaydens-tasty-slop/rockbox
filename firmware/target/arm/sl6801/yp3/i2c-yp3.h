@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Copyright (C) 2026 Jayden Milne */
 /* I2C controller 0 (fmradio-i2c-yp3.c): the tuner's bus, and the touch key
- * chip's on the YP3-M800 (touchkeys-yp3.c). */
+ * chip's on the YP3-B27 (touchkeys-yp3.c). */
 #ifndef I2C_YP3_H
 #define I2C_YP3_H
 
@@ -24,7 +24,7 @@
 
 #define TOUCHKEYS_ADDRESS 0x58u     /* the touch key chip's, 0x2c << 1 */
 
-/* Opens the bus again as the YP3-M800 has it. fmradio_i2c_init() runs before
+/* Opens the bus again as the YP3-B27 has it. fmradio_i2c_init() runs before
  * the board is known. */
 bool yp3_i2c_open_keys(void);
 /* Whether a touch key chip answers. For the board's choice, before the chip or

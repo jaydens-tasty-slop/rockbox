@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Copyright (C) 2026 Jayden Milne */
-/* The YP3-M800's front keys: a touch key chip (touchkeys-yp3.c) */
+/* The YP3-B27's front keys: a touch key chip (touchkeys-yp3.c) */
 #ifndef TOUCHKEYS_YP3_H
 #define TOUCHKEYS_YP3_H
 

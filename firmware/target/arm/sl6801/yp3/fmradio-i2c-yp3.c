@@ -5,7 +5,7 @@
  *   +0 control (bit31 reset/busy, [3:0] divider: 24 MHz >> (n+1))
  *   +4 command (bit31 go, bit0 START, bit1 READ, bit2 NACK, bit3 STOP)
  *   +8 tx data, +0xc rx data, +0x10 status (bit15 NACK, write 1 to clear)
- * On the YP3-M800 the touch keys are on this bus too, polled from the button
+ * On the YP3-B27 the touch keys are on this bus too, polled from the button
  * tick: a transfer takes the bus from that poll (touchkeys-yp3.h).
  */
 #include "config.h"
@@ -131,7 +131,7 @@ static bool i2c_open(uint32_t scl, uint32_t sda, uint32_t div)
  * firmware asks for, so the tuner takes that too there. */
 bool yp3_i2c_open_keys(void)
 {
-    return i2c_open(PIN_TUNER_SCL_M800, PIN_TUNER_SDA_M800, CTRL_DIV_94KHZ);
+    return i2c_open(PIN_TUNER_SCL_B27, PIN_TUNER_SDA_B27, CTRL_DIV_94KHZ);
 }
 
 /* One byte is read and nothing written, so another chip there would keep its
