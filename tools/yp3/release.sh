@@ -14,12 +14,17 @@
 # firmware for flash (its codecs load from the card), every plugin (one that
 # fails fails the build), and the same card tree with its own themes.
 #
+# PLAYER=yp3mp230 builds the yp3 target for the YP3-A3 (MP230, K177), whose
+# longer boot loader has the firmware at 0x12000 (YP3_LAYOUT_12000),
+# rockbox-yp3mp230-VERSION.tar.xz: the YP3's card, and a package that names
+# that layout. It needs a mkpkg.py that knows yp3mp230.
+#
 # Fetched, and kept in YP3_CACHE: the Arm GNU toolchain (pinned by sha256)
 # and the Pokitto games' upstream repositories at pinned commits
 # (apps/plugins/pokitto/tools/fetch_upstream.sh), for their card data.
 #
 # Environment:
-#   PLAYER      yp3 (default) or ts17
+#   PLAYER      yp3 (default), yp3mp230 or ts17
 #   MKPKG       rockslop's packaging/mkpkg.py (required)
 #   YP3_ASSETS  what is not built from source (required): a directory, or
 #               the http(s)/file URL of a .tar.xz of one, holding
@@ -52,10 +57,13 @@ case "$VERSION" in
 esac
 PLAYER=${PLAYER:-yp3}
 case "$PLAYER" in
-    yp3)  RAM=1 ;;
+    yp3|yp3mp230) RAM=1 ;;
     ts17) RAM=4 ;;
-    *) die "PLAYER is yp3 or ts17, not '$PLAYER'" ;;
+    *) die "PLAYER is yp3, yp3mp230 or ts17, not '$PLAYER'" ;;
 esac
+# the configure target, and what else its build is told
+TARGET=$PLAYER; LAYOUT=
+[ "$PLAYER" != yp3mp230 ] || { TARGET=yp3; LAYOUT=" -DYP3_LAYOUT_12000"; }
 TREE=$(cd "$(dirname "$0")/../.." && pwd)
 OUT=$(realpath -m "$2")
 CACHE=$(realpath -m "${YP3_CACHE:-$OUT/cache}")
@@ -107,7 +115,7 @@ case "$YP3_ASSETS" in
         A=$OUT/assets ;;
     *)  A=$(realpath "$YP3_ASSETS") ;;
 esac
-THEMES=themes/.rockbox; [ "$PLAYER" = yp3 ] || THEMES=themes-$PLAYER/.rockbox
+THEMES=themes/.rockbox; [ "$TARGET" = yp3 ] || THEMES=themes-$PLAYER/.rockbox
 for f in $THEMES rockgpt-C2-3k.llm draft-D0kd.llm; do
     [ -e "$A/$f" ] || die "assets: no $A/$f"
 done
@@ -121,15 +129,15 @@ LOG=$OUT/build.log
 mkdir -p "$B"
 cd "$B"
 [ -f Makefile ] || "$SRC/tools/configure" --no-ccache --compiler-prefix="$TCDIR/bin/arm-none-eabi-" \
-    --target="$PLAYER" --ram=$RAM --rbdir=/.rockbox --type=N >/dev/null
-SWITCH=$(echo "$PLAYER" | tr a-z A-Z)
+    --target="$TARGET" --ram=$RAM --rbdir=/.rockbox --type=N >/dev/null
+SWITCH=$(echo "$TARGET" | tr a-z A-Z)
 mk() {
-    make EXTRA_DEFINES=-D${SWITCH}_RECOVERY_WATCHDOG POKITTO_UPSTREAM="$CACHE/pokitto" "$@"
+    make EXTRA_DEFINES="-D${SWITCH}_RECOVERY_WATCHDOG$LAYOUT" POKITTO_UPSTREAM="$CACHE/pokitto" "$@"
 }
 # Generated headers first: in a parallel build some apps/ objects can
 # compile before lang.h exists.
 mk "$B/lang_enum.h" > "$LOG" 2>&1 || true
-if [ "$PLAYER" = yp3 ]; then
+if [ "$TARGET" = yp3 ]; then
     mk -j"$JOBS" "$B/rockbox.elf" "$B/lib/rbcodec/codecs/xip/codecs.flash" >> "$LOG" 2>&1 ||
         { tail -30 "$LOG"; die "build failed (log: $LOG)"; }
     # -k: a few big plugins (duke3d, ...) do not fit the plugin buffer
@@ -150,7 +158,7 @@ mk NODEPS=1 fulltar >> "$LOG" 2>&1 || { tail -30 "$LOG"; die "fulltar failed"; }
 rm -rf "$C"
 mkdir -p "$C"
 tar -xf rockbox-full.tar -C "$C"
-rm -f "$C/.rockbox/rockbox.$PLAYER"   # the firmware goes to flash, not the card
+rm -f "$C/.rockbox/rockbox.$TARGET"   # the firmware goes to flash, not the card
 [ -f "$C/.rockbox/rockbox-info.txt" ] || die "the card tree has no .rockbox/rockbox-info.txt"
 # A language file whose strings got lost in the build raises no error. Each has
 # as many (bytes 4 and 5) as English, chinese-trad 15 more: it has some twice
@@ -182,6 +190,13 @@ if [ "$PLAYER" = yp3 ]; then
         --codecs "$B/lib/rbcodec/codecs/xip/codecs.flash" --card "$C" \
         --version "$VERSION" --title "Rockbox for the YP3, YP3-S, YP3-A, YP3-V and YP3-C" \
         --boards yp3,yp3-s,yp3-a,yp3-v,yp3-c -o "$OUT/$PKG"
+elif [ "$PLAYER" = yp3mp230 ]; then
+    head -c 2097152 /dev/zero | tr '\0' '\377' > "$OUT/erased.bin"
+    python3 "$SRC/tools/yp3/package.py" --board mp230 "$B/rockbox.elf" "$OUT/erased.bin" \
+        "$OUT/flash.bin" "$B/lib/rbcodec/codecs/xip/codecs.flash"
+    rm "$OUT/erased.bin"
+    python3 "$MKPKG" yp3mp230 --bin "$OUT/flash.bin" --card "$C" \
+        --version "$VERSION" --title "Rockbox for the YP3-A3 (test build)" -o "$OUT/$PKG"
 else
     # mkpkg checks the image starts with the pinned rescue stub and leaves
     # it out: rockslop writes its own copy once
